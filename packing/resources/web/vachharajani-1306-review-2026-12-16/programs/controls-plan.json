@@ -1,0 +1,25 @@
+{
+  "lane": "lane-r1306",
+  "issue": 1306,
+  "counts": [115, 138, 163, 190, 219, 250, 283, 318],
+  "family": "n = k^2 - 6, every integer k >= 11",
+  "frozen_before_clone": true,
+  "synthetic_selftests": [
+    {"id": "K0a", "checker": "r1293_lean_audit (reused by digest)", "description": "a synthetic module with one of each escape token in code position", "expected": "every token counted at least once"},
+    {"id": "K0b", "checker": "r1293_lean_audit (reused by digest)", "description": "the same tokens only inside comments and string literals", "expected": "zero tokens counted"},
+    {"id": "K0c", "checker": "r1293_lean_audit (reused by digest)", "description": "a three-module synthetic Git repository with one missing module and one external root", "expected": "closure of two present modules, one missing module named, one external root named"},
+    {"id": "K0d", "checker": "r1306_register", "description": "a synthetic case directory in which one count between k^2 - 6 and k^2 holds a verified upper bound below k", "expected": "refused, naming the count"},
+    {"id": "K0e", "checker": "r1306_register", "description": "a synthetic case directory in which every such count holds the upper bound k", "expected": "accepted"}
+  ],
+  "subject_controls": [
+    {"id": "K1_nat_subtraction", "target": "the source's statement, by reading and, if a build is reached, in Lean", "perturbation": "none", "expected": "for k >= 11, k^2 - 6 + 6 = k^2 in the naturals; the review names every lemma of the chain stated at a k where k^2 - 6 truncates, or says there is none"},
+    {"id": "K2_reference_bridge", "target": "R1306Reference.lean against the source's definitions module", "perturbation": "none", "expected": "the source's theorem, taken as a hypothesis, implies this lane's reference statement, type-checked in Lean with the three standard axioms; if the proof does not fit the timebox the control is recorded undecided, not passed"},
+    {"id": "K3_predicate_sanity", "target": "the source's packing predicate, in Lean, if a build is reached", "perturbation": "none", "expected": "one axis-parallel unit square fits at side 1 (the predicate is satisfiable); two unit squares at the same pose do not form a packing (distinct indices are compared, interiors meet); a packing at side L gives one at any larger side or, failing that lemma, IsOptimal n L and IsOptimal n M give L = M. Each that is not proved in the timebox is recorded undecided"},
+    {"id": "K4_wrong_statement_refused", "target": "the source's top theorem, in Lean, if its module is built or its statement is taken as an axiom-free hypothesis", "perturbation": "the theorem's proof term offered for IsOptimal (k^2 - 7) k and for IsOptimal (k^2 - 6) (k - 1)", "expected": "a type mismatch from the elaborator each time; this shows only that the name carries the statement read"},
+    {"id": "K5_axiom_report_live", "target": "this lane's Lean setup", "perturbation": "a theorem of this lane's proved with sorry, and one stated as an axiom, each printed with #print axioms", "expected": "sorryAx and the axiom's name appear, so an axiom report of the three standard axioms from the same setup means what it says"},
+    {"id": "K6_register_consistency", "target": "r1306_register on this repository's case files", "perturbation": "none", "expected": "for k = 11 .. 18 no count from k^2 - 6 to k^2 holds an upper bound below k; the statuses and bounds are printed"},
+    {"id": "K7_manifest", "target": "the author's SHA-256 source manifest against the Git blobs at the pin", "perturbation": "none", "expected": "every listed file matches; files of the closure that the manifest lacks, and listed files the commit lacks, are counted"},
+    {"id": "K8_step_at_first_k", "target": "reading of the general argument", "perturbation": "none", "expected": "every hypothesis of the lemma that passes from the base range to all k is discharged at the first k it is used for; the review names the lemma, its hypotheses, and what fails at k = 10"}
+  ],
+  "agreement": "the audit's escape counts over the closure of the theorem are zero for every kernel-escape token; the axiom list in the author's receipt is propext, Classical.choice, Quot.sound; the statement read is this repository's s(k^2 - 6) = k; K6 accepts"
+}

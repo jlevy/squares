@@ -1,0 +1,4 @@
+'R1306.packable_iff_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.isOptimal_iff_refOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.r1306_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=4

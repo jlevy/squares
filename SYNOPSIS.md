@@ -2108,6 +2108,7 @@ case or experiment separately.
 | [Viktor Bystrov’s Lean 4 Formalization of $s(18) = (7+\sqrt7)/2$ (#1293): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md) | dated review record | record | retained | — |
 | [Gold14526’s Lower Bound s(38) > 6.580002039 (#1286): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md) | dated review record | record | retained | — |
 | [wand125’s Lean 4 Proof of s(11) and of the Eight Optimal Layouts (#1297): Stage 4 Technical Review](docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md) | dated review record | record | retained | — |
+| [Poojan Vachharajani’s Lean 4 Proof of $s(k^2 - 6) = k$ for Every $k \ge 11$ (#1306): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |

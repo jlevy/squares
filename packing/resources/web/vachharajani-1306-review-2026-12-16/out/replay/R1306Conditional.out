@@ -1,0 +1,4 @@
+'R1306.r1306_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.r1306_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.r1306_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=4

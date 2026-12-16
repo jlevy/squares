@@ -1,0 +1,4 @@
+R1306AxiomLive.lean:9:8: warning: declaration uses `sorry`
+'R1306.k5_via_sorry' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'R1306.k5_via_axiom' depends on axioms: [propext, Classical.choice, Quot.sound, k5_declared]
+rc=0 seconds=4

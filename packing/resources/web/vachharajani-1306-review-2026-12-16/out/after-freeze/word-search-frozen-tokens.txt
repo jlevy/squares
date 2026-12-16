@@ -1,0 +1,7 @@
+# git grep at 55900d3b29caf27c2defa5cdec1f3649547b29ac over k2minus6/ (all files, comments included), run after the closure-wide run of the frozen audit was stopped at its 30-minute limit
+# word tokens of r1293_lean_audit.py that are escapes and were not in the first word search: reduceNat ofNat_decide addAndCompile evalExpr meta
+# literal tokens: +native, 'native := true', #eval, #exit, the guillemet
+k2minus6/AUDIT.md:46:| metaprogramming (`elab`, `macro`, `syntax`, `initialize`, `run_cmd`, `#eval`, `import Lean`) | 0 | |
+k2minus6/AUDIT.md:47:| `#exit` | 0 | |
+k2minus6/tools/artifacts.py:61:        assert not re.search(r'\b(?:sorry|admit|axiom|native_decide|ofReduceBool|sorryAx|skipKernelTC)\b|\+native',text)
+# end

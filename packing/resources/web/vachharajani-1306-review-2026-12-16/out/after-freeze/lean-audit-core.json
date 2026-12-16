@@ -1,0 +1,60 @@
+{
+ "bytes": 1636740,
+ "commit": "55900d3b29caf27c2defa5cdec1f3649547b29ac",
+ "external_import_roots": {
+  "Mathlib": 84,
+  "Std": 1
+ },
+ "lean_files_under_root": 133858,
+ "lines": 30176,
+ "missing_project_modules": {},
+ "modules": 353,
+ "per_module_digest": "4076f17d373614dd80bcc02e522910af58f4d8fe95e8f81c72f0622333ab8da1",
+ "root": "k2minus6/lean/SqPack",
+ "roots": [
+  "SqPack.Draft.R35Spine",
+  "SqPack.MeasureCover",
+  "SqPack.Draft.R35FamilyCases",
+  "SqPack.Draft.R36Border190",
+  "SqPack.Draft.R29Corners163",
+  "SqPack.Draft.R30SeamFold",
+  "SqPack.Draft.R30SeamSmall",
+  "SqPack.Draft.R30SeamLarge",
+  "SqPack.Exists"
+ ],
+ "scan_all": false,
+ "set_option_modules": {
+  "linter.style.longLine false": 34,
+  "maxHeartbeats 0": 144,
+  "maxHeartbeats 1000000": 4,
+  "maxHeartbeats 2000000": 2,
+  "maxHeartbeats 4000000": 1,
+  "maxHeartbeats 800000": 1,
+  "maxRecDepth 100000": 8,
+  "maxRecDepth 1000000": 147,
+  "maxRecDepth 16000": 3,
+  "maxRecDepth 8192": 1
+ },
+ "token_totals": {
+  "#print axioms": 532,
+  "@[": 89,
+  "Classical": 2,
+  "abbrev": 28,
+  "decide": 305,
+  "def": 1155,
+  "inductive": 19,
+  "instance": 16,
+  "lemma": 33,
+  "linarith": 1018,
+  "nlinarith": 132,
+  "noncomputable": 149,
+  "norm_num": 346,
+  "omega": 229,
+  "open": 243,
+  "positivity": 177,
+  "private": 239,
+  "scoped": 22,
+  "structure": 74,
+  "theorem": 1583
+ }
+}

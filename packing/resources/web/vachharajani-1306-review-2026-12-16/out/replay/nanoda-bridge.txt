@@ -1,0 +1,18 @@
+theorem R1306.r1306_bridge (h :
+    (forall (k : Nat),
+    LE.le (OfNat.ofNat 11) k → SqPack.IsOptimal (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 6))
+      (Nat.cast k))) :
+  R1306.Claim :=
+  _
+
+theorem R1306.isOptimal_iff_refOptimal (n : Nat) (L : Real) : Iff (SqPack.IsOptimal n L) (R1306.RefOptimal n L) := _
+
+theorem R1306.packable_iff_fits (n : Nat) (L : Real) : Iff (SqPack.Packable n L) (R1306.Fits n L) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 13718 declarations with no errors
