@@ -3778,7 +3778,7 @@ repositories:
       other file. Main retains it. Nothing to import.
 
   # The records pass of 16 December 2026 read the two commits behind the author's comments
-  # of 09:02:47Z and 10:15:56Z on #1278, eleven commits of Mira-Cult/math, and main past
+  # of 09:02:47Z and 10:15:56Z on #1278, 29 commits of Mira-Cult/math, and main past
   # the 0975893 read,
   # and adds the note the response read of #1114 says its watch row owes (lane rec1216,
   # think-xyjd).
@@ -3803,11 +3803,15 @@ repositories:
       pending; think-8f45 holds the import of all eleven counts and think-uq5s the stage
       4 review. Not imported, nothing checked, nothing run.
   - url: https://github.com/Mira-Cult/math
-    read_through: e2caaf6526f91908b5004162b4100c88d655324d
+    read_through: 44be71fb362c08654b3280fdbece605ba0db4583
     read_on: '2026-12-16'
     bead: think-x05n
     note: >-
-      Eleven commits of 16 December past the 0235cd9 read. The last nine (10:12:16Z to
+      Twenty-nine commits past the 0235cd9 read, through the head of 11:04:03Z on 16
+      December. The last eighteen (two merges of that repository's pull requests 71 and
+      66, with commits of 14 and 16 December, 127 files) revise papers and add a rainbow
+      Schur roundup and standalone writeups on other mathematics; none touches
+      notes/geometry/unit-square-packing-18/. The nine before them (10:12:16Z to
       10:12:57Z, by mira-emmy, eight files under notes/finite-simple-bol-loops/) add a
       Bol-loop affine-trace theorem and its index rows, other mathematics with nothing
       for this record. The first two are 330796c (09:44:52Z, by Mira, "Mirror the
