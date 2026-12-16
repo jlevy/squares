@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 139
+version: 140
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -94,7 +94,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T19:57:25.174Z
+updated_at: 2026-12-16T20:18:53.563Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -210,3 +210,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 ~19:30Z: issue 1306 (Vachharajani, Lean, s(k^2-6)=k for k>=11, pin 55900d3b) triaged in PR 1307 (merged); import bead think-uf7y; blind review running under think-tivd. Proofs repo read through 5d7e89c4. Author README says full build is 83 parts on 192-core/768 GB machines (far past the 40 CPU-hour cap); folder is 6.3 GB / 133,891 files. New unowned watch row: Hakkush-07/square-packing head e1c773328bba ("s(k^2-6)=k", adds verification/external/six-deletions/). Owner questions: priority/credit 1290 vs 1306, how the family is recorded, T-421 fate, retention, AI statement.
 
 2026-12-16 19:52Z cycle: sweep (intake1216k.log) shows no new issue; Hakkush-07/square-packing head a0a6adbc963b ("s(75)=9, so s(k^2-6)=k for k>=9") and main unowned; watch-read lane running under think-2aii. Review of 1306 (think-tivd) still running. No intake PR open.
+
+2026-12-16 ~20:25Z: PR 1308 merged (watch reads: Hakkush-07/square-packing through a0a6adb, main through 7474872). Hakkush-07 (Karakus) states s(75)=9 and s(k^2-6)=k for k>=9, a rectangle bound (ab-7 for a,b>=14) and cube corollaries; computer-assisted, Lean theorems take certificates as hypotheses checked outside Lean; vendors de Winter (9547af0) and Vachharajani files. No issue reports it; held by think-jn0z, not imported, nothing checked. Register at n=75: open, upper 9, lower 8.954065 (T-403). Owner questions: credit/priority among three sources (k=9 Karakus only; k=10 de Winter and Karakus), whether s(75)=9 is imported and reviewed without an issue, evidence class, rectangle/cube statements, retention.
