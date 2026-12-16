@@ -1,0 +1,33 @@
+{
+ "K0a": {
+  "pass": true,
+  "from": "r1293_selftest.py",
+  "exit": 0
+ },
+ "K0b": {
+  "pass": true,
+  "from": "r1293_selftest.py",
+  "exit": 0
+ },
+ "K0c": {
+  "pass": true,
+  "from": "r1293_selftest.py",
+  "exit": 0
+ },
+ "K0d": {
+  "pass": true,
+  "exit": 1,
+  "last": "REFUSED",
+  "refusals": [
+   "REFUSED: n=118: reported_upper 10999/1000 is below k=11",
+   "REFUSED: n=118: verified_upper 10999/1000 is below k=11"
+  ]
+ },
+ "K0e": {
+  "pass": true,
+  "exit": 0,
+  "last": "ACCEPTED",
+  "refusals": []
+ },
+ "all_pass": true
+}
