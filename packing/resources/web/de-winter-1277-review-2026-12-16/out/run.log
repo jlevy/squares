@@ -1,0 +1,60 @@
+n=127 n127.yaml 121533 bytes
+  both routes: route1 True (1.32 s) route2 True (0.37 s); ceiling 11.798204264379 claim 11.798204264379; margin 2.589462236e-03
+  n=127 K1a: expected accept; route1 True route2 True
+  n=127 K1b: expected refuse; route1 False route2 False
+  n=127 K2a: expected accept; route1 True route2 True
+  n=127 K2b: expected refuse; route1 False route2 False
+  n=127 K3a: expected refuse; route1 False route2 False
+  n=127 K3b: expected refuse; route1 False route2 False
+  n=127 K4: expected refuse; route1 False route2 False
+n=232 n232.yaml 175072 bytes
+  both routes: route1 True (3.84 s) route2 True (0.56 s); ceiling 15.758852775263 claim 15.758852775263; margin 6.788482771e-04
+  n=232 K1a: expected accept; route1 True route2 True
+  n=232 K1b: expected refuse; route1 False route2 False
+  n=232 K2a: expected accept; route1 True route2 True
+  n=232 K2b: expected refuse; route1 False route2 False
+  n=232 K3a: expected refuse; route1 False route2 False
+  n=232 K3b: expected refuse; route1 False route2 False
+  n=232 K4: expected refuse; route1 False route2 False
+n=271 n271.yaml 213927 bytes
+  both routes: route1 True (5.72 s) route2 True (0.78 s); ceiling 16.945502780446 claim 16.945502780446; margin 2.284110718e-03
+  n=271 K1a: expected accept; route1 True route2 True
+  n=271 K1b: expected refuse; route1 False route2 False
+  n=271 K2a: expected accept; route1 True route2 True
+  n=271 K2b: expected refuse; route1 False route2 False
+  n=271 K3a: expected refuse; route1 False route2 False
+  n=271 K3b: expected refuse; route1 False route2 False
+  n=271 K4: expected refuse; route1 False route2 False
+n=304 n304.yaml 279903 bytes
+  both routes: route1 True (10.19 s) route2 True (1.12 s); ceiling 17.920671785176 claim 17.920671785176; margin 2.723081646e-04
+  n=304 K1a: expected accept; route1 True route2 True
+  n=304 K1b: expected refuse; route1 False route2 False
+  n=304 K2a: expected accept; route1 True route2 True
+  n=304 K2b: expected refuse; route1 False route2 False
+  n=304 K3a: expected refuse; route1 False route2 False
+  n=304 K3b: expected refuse; route1 False route2 False
+  n=304 K4: expected refuse; route1 False route2 False
+n=306 n306.yaml 263465 bytes
+  both routes: route1 True (8.61 s) route2 True (1.13 s); ceiling 17.962897893543 claim 17.962897893543; margin 6.710609077e-08
+  n=306 K1a: expected accept; route1 True route2 True
+  n=306 K1b: expected refuse; route1 False route2 False
+  n=306 K2a: expected accept; route1 True route2 True
+  n=306 K2b: expected refuse; route1 False route2 False
+  n=306 K3a: expected refuse; route1 False route2 False
+  n=306 K3b: expected refuse; route1 False route2 False
+  n=306 K4: expected refuse; route1 False route2 False
+n=308 n308.yaml 253797 bytes
+  both routes: route1 True (7.6 s) route2 True (0.87 s); ceiling 17.993248956824 claim 17.993248956824; margin 1.669365120e-04
+  n=308 K1a: expected accept; route1 True route2 True
+  n=308 K1b: expected refuse; route1 False route2 False
+  n=308 K2a: expected accept; route1 True route2 True
+  n=308 K2b: expected refuse; route1 False route2 False
+  n=308 K3a: expected refuse; route1 False route2 False
+  n=308 K3b: expected refuse; route1 False route2 False
+  n=308 K4: expected refuse; route1 False route2 False
+CONTROLS 42/42 unexpected=[]
+DECISIONS 6/6 accepted by both routes
+
+real	4m59.641s
+user	4m30.620s
+sys	0m0.196s

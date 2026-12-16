@@ -1,0 +1,101 @@
+{
+ "format": "measure-identity-v1",
+ "n": 127,
+ "inputs": {
+  "issue-1277": {
+   "input": "witness-center-basis",
+   "path": "n127.yaml",
+   "outside_repository": true,
+   "sha256": "7f24d97326b7fec50ce51908c7e6667a130d6fad120cce31b0ec8a482a1151a6",
+   "side": "2949551066094635701251995556202304078070509458260977348959706597058931826157/250000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "house": {
+   "input": "witness-center-basis",
+   "path": "packing/witnesses/known-best/n-127.yaml",
+   "sha256": "83191526aedaf9dd4300b3dad70b35e447f2469c75521e2969c0fc310aeb7485",
+   "side": "11800793726614962238623103308879/1000000000000000000000000000000"
+  }
+ },
+ "tilts": {
+  "issue-1277": {
+   "exactly_turned": 74,
+   "tilted_beyond_1_degree": 57,
+   "tilted_positive": 0,
+   "tilted_negative": 57,
+   "tilt_range_degrees": [
+    26.521812073272343,
+    33.813379114707246
+   ],
+   "near_upright": 17,
+   "near_upright_beyond_1e-3_degrees": [
+    -0.32287303712995197
+   ]
+  },
+  "house": {
+   "exactly_turned": 57,
+   "tilted_beyond_1_degree": 57,
+   "tilted_positive": 55,
+   "tilted_negative": 2,
+   "tilt_range_degrees": [
+    6.184336168889203,
+    30.24670899146236
+   ],
+   "near_upright": 0,
+   "near_upright_beyond_1e-3_degrees": []
+  }
+ },
+ "pairs": [
+  {
+   "view": "issue-1277",
+   "against": "house",
+   "side_difference": "-2.589462e-03",
+   "side_difference_exact": "-647365559104858403780271017445921929490541739022651040293402941068173843/250000000000000000000000000000000000000000000000000000000000000000000000000",
+   "nearest_centre": {
+    "one_to_one": false,
+    "refusal": "no symmetry matches the two packings square for square"
+   },
+   "assignment": {
+    "symmetry": 0,
+    "largest_move": "1.0537",
+    "moved_beyond": {
+     "1e-9": 126,
+     "1e-6": 126,
+     "1e-3": 123,
+     "1e-2": 70,
+     "1e-1": 67
+    },
+    "largest_turn_degrees": "36.88",
+    "turned_beyond_1e-6": 68
+   },
+   "bands": {
+    "assignment": "identity, least total squared centre displacement",
+    "tilted_paired_same_sign": 1,
+    "tilted_paired_same_sign_within_1e-1": 0,
+    "tilted_paired_opposite_sign": 45,
+    "tilted_paired_opposite_sign_beyond_1e-1": 42,
+    "tilted_paired_with_untilted": 11,
+    "tilt_angles_shared_within_1e-4_degrees": 0
+   },
+   "centred": {
+    "alignment": "box centres",
+    "symmetry": 0,
+    "total_squared": "16.5804",
+    "runner_up_symmetry": 5,
+    "runner_up_total_squared": "20.9973",
+    "largest_move": "1.05531",
+    "rms_move": "0.361323",
+    "bottleneck": "1.0013",
+    "moved_beyond": {
+     "1e-9": 127,
+     "1e-6": 127,
+     "1e-3": 127,
+     "1e-2": 70,
+     "1e-1": 67
+    },
+    "nearest_one_to_one": false,
+    "turned_beyond_1_degree": 68,
+    "tilts_reversed_beyond_1_degree": 45
+   }
+  }
+ ]
+}
