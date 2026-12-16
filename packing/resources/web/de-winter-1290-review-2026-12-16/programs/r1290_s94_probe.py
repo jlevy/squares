@@ -388,9 +388,13 @@ def search(ch: Charges, n: int, seed: int) -> dict:
                 step /= 3
         best = min(best, cur)
     # exact evaluation next to the best pose
-    m = Fraction(math.tan(math.atan(best[3]) / 2)).limit_denominator(10**6)
-    xq = Fraction(best[1]).limit_denominator(10**9)
-    yq = Fraction(best[2]).limit_denominator(10**9)
+    m = Fraction(math.tan(math.atan(best[3]) / 2)).limit_denominator(10**12)
+    xq = Fraction(best[1]).limit_denominator(10**12)
+    yq = Fraction(best[2]).limit_denominator(10**12)
+    # the rational pose must itself be feasible: both centre coordinates at least the half-span
+    tq, sq = 2 * m / (1 - m * m), (1 + m * m) / (1 - m * m)
+    span = (1 + tq) / (2 * sq)
+    xq, yq = max(xq, span), max(yq, span)
     exact = ch.payment_exact(xq, yq, m)
     # the forty least poses of the random pool, re-evaluated with exact lines and points
     hybrid = []

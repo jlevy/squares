@@ -1,0 +1,66 @@
+{
+ "results": [
+  {
+   "grid": "G106_10.588294.txt",
+   "n": 106,
+   "side": "5294147/500000",
+   "board_side": "211766771/20000000",
+   "loader": {
+    "kind": "grid",
+    "ok": true,
+    "errors": [],
+    "n": 106,
+    "side": "5294147/500000",
+    "N_cells": 95,
+    "S": 1000000000,
+    "D": 10000000000,
+    "nonzero_cells": 4449,
+    "total_mass": "264999999651330335574124773451/2500000000000000000000000000",
+    "n_minus_total": "348669664425875226549/2500000000000000000000000000",
+    "n_minus_total_float": 1.394678657703501e-07,
+    "max_density_float": 656.6543037474
+   },
+   "premises_ok": true,
+   "premise_errors": [],
+   "n_minus_total": "348669664425875226549/2500000000000000000000000000",
+   "exact_pose_probe": {
+    "checked": 67,
+    "below_one": 0,
+    "min_capture_float": 1.000075430165887,
+    "min_capture_excess": 7.543016588695828e-05,
+    "min_label": "axis_corner"
+   }
+  },
+  {
+   "grid": "G326_18.198655.txt",
+   "n": 326,
+   "side": "3639731/200000",
+   "board_side": "1819873847/100000000",
+   "loader": {
+    "kind": "grid",
+    "ok": true,
+    "errors": [],
+    "n": 326,
+    "side": "3639731/200000",
+    "N_cells": 109,
+    "S": 1000000000,
+    "D": 10000000000,
+    "nonzero_cells": 8633,
+    "total_mass": "814999999721539716774966435177/2500000000000000000000000000",
+    "n_minus_total": "278460283225033564823/2500000000000000000000000000",
+    "n_minus_total_float": 1.1138411329001343e-07,
+    "max_density_float": 592.6453156609
+   },
+   "premises_ok": true,
+   "premise_errors": [],
+   "n_minus_total": "278460283225033564823/2500000000000000000000000000",
+   "exact_pose_probe": {
+    "checked": 67,
+    "below_one": 0,
+    "min_capture_float": 1.0001344965252301,
+    "min_capture_excess": 0.00013449652523012112,
+    "min_label": "axis_corner"
+   }
+  }
+ ]
+}

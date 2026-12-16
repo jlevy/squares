@@ -1,0 +1,31 @@
+{
+ "count": 114,
+ "reference_side": 11,
+ "board_side": "109501/10000",
+ "board_side_decimal": 10.9501,
+ "knots_reach_board_side": true,
+ "knots_symmetric": true,
+ "line_rows": 111,
+ "line_columns": [
+  110
+ ],
+ "lines_nonnegative": true,
+ "lines_symmetric_under_both_reflections": true,
+ "selector_seeds": 1364,
+ "selector_count_header": [
+  1364
+ ],
+ "selector_weights_nonnegative": true,
+ "point_seeds": 23,
+ "point_weights_nonnegative": true,
+ "threshold": 999900000,
+ "line_cost_exact": "5528204894817/50",
+ "line_cost_ceiling_bound": 110564098124,
+ "selector_cost": 3396302128,
+ "point_cost": 22086808,
+ "total_cost_bound": 113982487060,
+ "count_times_threshold": 113988600000,
+ "margin": 6112940,
+ "margin_positive": true,
+ "threshold_below_one_by": 100000
+}

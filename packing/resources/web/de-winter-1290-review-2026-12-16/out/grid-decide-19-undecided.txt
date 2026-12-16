@@ -1,0 +1,4 @@
+19_4.829189704185.json.gz at side 4.829189704185, clean-room whole-board decision, one worker:
+exit 124
+wall 1800.013 user 1294.746 sys 3.562
+exit 124 is the 30-minute cap of timeout(1): recorded undecided.

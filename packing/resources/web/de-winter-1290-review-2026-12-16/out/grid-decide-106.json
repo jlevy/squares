@@ -1,0 +1,52 @@
+{
+ "results": [
+  {
+   "grid": "G106_10.588294.txt",
+   "n": 106,
+   "side": "5294147/500000",
+   "loader": {
+    "kind": "grid",
+    "ok": true,
+    "errors": [],
+    "n": 106,
+    "side": "5294147/500000",
+    "N_cells": 95,
+    "S": 1000000000,
+    "D": 10000000000,
+    "nonzero_cells": 4449,
+    "total_mass": "264999999651330335574124773451/2500000000000000000000000000",
+    "n_minus_total": "348669664425875226549/2500000000000000000000000000",
+    "n_minus_total_float": 1.394678657703501e-07,
+    "max_density_float": 656.6543037474
+   },
+   "premises_ok": true,
+   "premise_errors": [],
+   "n_minus_total": "348669664425875226549/2500000000000000000000000000",
+   "exact_pose_probe": {
+    "checked": 67,
+    "below_one": 0,
+    "min_capture_float": 1.0013653470911814,
+    "min_capture_excess": 0.0013653470911814125,
+    "min_label": "axis_corner"
+   },
+   "cleanroom_decision": {
+    "ok": true,
+    "status": "DECIDED",
+    "n": 106,
+    "side": "5294147/500000",
+    "input_rows": 4449,
+    "board_rects": 4449,
+    "n_minus_total": "348669664425875226549/2500000000000000000000000000",
+    "initial_bins": 128,
+    "ang_splits": 1059077,
+    "nodes": 10987172,
+    "leaves": 5493650,
+    "least_accepted_int": 281474976914963,
+    "least_accepted_float": 1.0000000007258443,
+    "least_excess": 7.258442735746939e-10,
+    "wall_s": 175.837
+   },
+   "decision_wall_s": 175.8
+  }
+ ]
+}

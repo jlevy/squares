@@ -1,0 +1,96 @@
+Findings of the stage 4 review of issue 1290, frozen before the review was committed.
+Lane lane-r1290, bead think-xu99. Source JoostdeWinter/square-packing at
+9547af042c557afe7f5e7bd24967bef62097a892 (head when read and at this freeze; the issue had
+no comment at either time). Register: main at 8bfbcad106 and again at 2c49c014e2.
+
+STATUS BY CLAIM
+
+A. Exact values s(k^2 - 6) = k, 10 <= k <= 31 (21 new).
+   Upper bound k: immediate (grid less six tiles).
+   Dilation to disjoint closed tiles, and the charge inequality: proved in the text,
+   re-derived by hand. The bound obtained is non-strict, as an exact value needs.
+   n = 94: budget and the finite check of FORMAT.md decided by the clean-room checker
+     (10,125 roots, 1,721,293 paid leaves, 1,219 empty markers, 3,418,699 nodes, depth 45,
+     margin 6,983,424, least leaf slack 0). The author's check.py passes offline.
+     Lemmas 1-6 of the note re-derived by hand; 29,874 exact poses inside 4,979 leaves pay
+     at least the certified bound (least excess 43 units); 150,000-pose search finds none
+     below T. No formal proof.
+   n = 115: total 114,999,519,768 < 115e9 computed here; coverage by the author's
+     check.cpp only, replayed offline (12,500 roots).
+   k = 12..31: all masses, totals and margins computed here and equal to the author's log;
+     reduction to corner15, wall15, edge13, edge12 re-derived by hand; those four decided
+     by the author's check.cpp only, replayed offline (32,135 roots, log identical apart
+     from timings). Pose probes at k = 12, 13, 20, 31 (60,000 each): none below T.
+B. 796 lower bounds.
+   n = 75 (>= 8.987): budget recomputed here (margin 1,505,084); coverage by the author's
+     cover.cpp only, replayed offline (14,812 roots). Non-strict because the dilation
+     argument excludes only sides below the board side.
+   n = 106: premises exact; clean room of the 1246 review decides the grid at its own side
+     10.588294 and at the claimed side 10.58833855 (grid concentric in the larger board).
+   n = 326: premises exact; clean room decides the grid at its own side 18.198655.
+     Claimed side 18.19873847: decided by the same clean room, with the
+     grid concentric in the larger board.
+   n = 19: premises exact, 67 exact poses none below 1; clean-room whole-board decision
+     stopped at the 30-minute cap, undecided here.
+   n = 373, 462, 551, 640, 818, 907, 996, 1000 (period family): the author's logs only.
+   All other rows: the author's logs only. Full replay of the folder not run.
+   Transfers: 794 own-count, 17 border, 6 deletion rows; arithmetic holds at all 23.
+C. Tables: best.csv and comparison.csv checked over every row. Every claimed count open
+   on main; every claim above main's best lower bound; comparison equal to main at 761
+   rows and above main's displayed bound at the 56 T-395 rows; no claim above any of 2,003
+   upper bounds; equality with an upper bound at exactly the 21 exact rows; tightest gap
+   0.013 at n = 75.
+
+CONTROLS
+   10 of 10 mutants refused (clean room and author's check.py at n = 94 agree on the
+   shortfall to the unit: 9,934,917 and 15,628). The author's 12 rejection tests pass.
+   K1 and K2 self-tests flag their mutants. K8 grid consistency holds at sides 10, 11, 12,
+   13, 20, 31.
+
+FINDINGS (none blocking)
+   F1 major  Class B is almost entirely unverified here (2 of 795 strict rows decided
+             independently, both sound); the folder's full replay
+             (58.4 CPU-minutes by its own record) was not run because its programs
+             (124 files, 687,538 bytes) could not be read in full within the timebox.
+   F2 major  Twenty exact values rest on one author's program for the tilted-pose
+             inequalities; only n = 94 has an independent implementation.
+   F3 note   The selector lemma is new; 1,576,884 of 1,721,293 leaves at n = 94 need it.
+   F4 note   The certificates have zero slack; arithmetic is exact, rounding directions
+             were checked.
+   F5 minor  The issue pins no commit or digest and leaves "#NUMBER" unfilled; the
+             comment of 12:17:32Z names the folder but still links tree/main.
+   F6 minor  Three different statements of which AI system did the work (issue and note,
+             folder README, commit trailers).
+   F7 minor  The folder README still says the work has not been submitted to the project.
+   F8 note   56 comparison values (T-395 with deletion) exceed what main displays, by
+             0.0058 to 0.0847; the stated gains there are conservative.
+   F9 note   Open reports overlap: issue 1287 at n = 19 (stronger), issue 1286 at n = 38
+             (weaker). Neither is registered.
+   F10 note  The family's margin stays positive at k = 32 and 33 (3,570,372 and
+             1,618,044) and fails at 34; the claim stops at 31 only because n <= 1000.
+   F11 note  The sample reaches no row of the chord, core, grid and strict families
+             (103 rows).
+
+DEVIATIONS FROM THE FROZEN PLAN
+   1. r1290_s94_probe.py search(): exact re-evaluation pose corrected after the checker
+      freeze (denominator 10^12, centre clamped to the exact half-span). The earlier
+      version rounded the slope so that the tile left the board. Checker unchanged.
+   2. Programs written after the checker freeze: r1290_k6_probe.py (before the author's
+      programs for k >= 12 were opened), r1290_s115_mass.py and
+      r1290_shifted_accounting.py (after reading the author's), r1290_grid_cleanroom.py
+      (adapter over the 1246 clean room), r1290_controls.py, r1290_pin.py.
+   3. Replays went past the frozen sample: all 21 exact values, not only 94, 394, 955.
+   4. "Board side raised" became "threshold raised" for certificates on integer boards.
+   5. main moved during the review; merged, table checks rerun, same result.
+   6. The review text was drafted while the last clean-room decisions were running; it was
+      committed after this freeze.
+   7. n = 19: clean-room decision stopped at the 30-minute cap.
+   8. A comment by the author arrived at 12:17:32Z, naming folder s94_proof as the entry
+      point the issue's "#NUMBER" stood for. It was read before this freeze; it changes
+      no file, and the source head is unchanged.
+
+OWNER QUESTIONS (not decided): how 817 bounds are recorded; evidence class per tier;
+whether a second implementation, a formal proof or a full replay is required first;
+credit and AI disclosure; licence and retention; whether s94_proof is its own report; the
+non-strict bound at 75; counts above 324 without case files; the 56 baseline rows; the 21
+case pages; significance, kind and order against issues 1286 and 1287.
