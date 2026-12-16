@@ -1,0 +1,31 @@
+theorem r1293_conditional (excluded : (forall (i : ConjectureLab.Pack18.ClassId), ConjectureLab.Pack18.Excluded i))
+  (L : Real) :
+  Iff
+    (Exists
+      (fun (x : Fin (OfNat.ofNat 18) → Real) =>
+      Exists
+        (fun (y : Fin (OfNat.ofNat 18) → Real) =>
+        Exists (fun (θ : Fin (OfNat.ofNat 18) → Real) => ConjectureLab.Pack18.Admissible L x y θ))))
+    (LE.le (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 7) (Real.sqrt (OfNat.ofNat 7))) (OfNat.ofNat 2)) L) :=
+  _
+
+theorem r1293_upper (L : Real)
+  (h : LE.le (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 7) (Real.sqrt (OfNat.ofNat 7))) (OfNat.ofNat 2)) L) :
+  Exists
+    (fun (x : Fin (OfNat.ofNat 18) → Real) =>
+    Exists
+      (fun (y : Fin (OfNat.ofNat 18) → Real) =>
+      Exists (fun (θ : Fin (OfNat.ofNat 18) → Real) => ConjectureLab.Pack18.Admissible L x y θ))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 17941 declarations with no errors
+
+real	1m0.034s
+user	0m24.087s
+sys	0m0.722s

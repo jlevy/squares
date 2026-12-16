@@ -1,0 +1,21 @@
+{
+ "accepted": false,
+ "d": 7,
+ "least_best_axis_gap_float": 0.0,
+ "pair_contacts": 26,
+ "pairs_checked": 153,
+ "problems": [
+  "square 4: above the side in y",
+  "square 9: above the side in x",
+  "square 9: above the side in y",
+  "square 10: above the side in x",
+  "square 11: above the side in x",
+  "square 12: above the side in y",
+  "square 13: above the side in x"
+ ],
+ "side": "3499999999999999999999999999999/1000000000000000000000000000000+1/2r7",
+ "side_float": 4.822875655532295,
+ "squares": 18,
+ "tilted": 8,
+ "wall_contacts": 7
+}
