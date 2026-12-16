@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1297 (a reported second Lean 4 formalization of the eleven-square
+  optimum and of its eight optimal layouts, T-060 and T-112) in
+  packing/campaign/result-requests.yaml with triage pending and its one result queued
+  under the import bead think-bx26. Records two watch reads in
+  packing/campaign/intake-watch.yaml. Registers no result, changes no rung or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).
