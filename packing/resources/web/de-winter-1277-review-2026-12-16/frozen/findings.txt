@@ -1,0 +1,64 @@
+Findings of blind stage-4 review lane r1277 on issue 1277, frozen 2026-12-16 UTC
+before the review document was written. Source: JoostdeWinter/square-packing at
+15f6f778e136d1398b9eceb394fc1aceb8857836, folder under325_dec16. Register: main at
+22987ee03e. No finding is blocking, major or minor; all are notes.
+
+Decided (both exact routes accept; 42 of 42 controls as expected):
+  n    exact side (75 decimal places, first 30 shown)   12-place ceiling   register R (ceiling)   R - S
+  127  11.798204264378542805007982224809  11.798204264379  11.800793726615  2.589462236e-03
+  232  15.758852775262987712868391496545  15.758852775263  15.759531623541  6.788482771e-04
+  271  16.945502780445282082292936982768  16.945502780446  16.947786891164  2.284110718e-03
+  304  17.920671785175599647847750577941  17.920671785176  17.920944093341  2.723081646e-04
+  306  17.962897893542098060521901419140  17.962897893543  17.962897960649  6.710609077e-08
+  308  17.993248956823998909207508461226  17.993248956824  17.993415893337  1.669365120e-04
+
+F1 note. Each witness is a terminating decimal of 75 places with no touching pair.
+   Least pair gaps lie between 1.3e-76 and 9.9e-76; five witnesses touch a wall exactly
+   and 232 clears it by 5e-76. The padding is about 1e-75.
+F2 note. Each 12-place ceiling equals the issue's value exactly, and each exact side is
+   strictly below the register's verified upper bound, which equals the side of the
+   standing house witness at every count.
+F3 note. The issue's "Current bound" column is rounded to nearest, not upward: at 232,
+   304, 306 and 308 it is one unit in the twelfth place below the register's ceiling.
+   Its "Decrease" column agrees with the exact margins at its 12 places.
+F4 note, 306. The gain is 6.710609077974e-08 exactly to those digits. The house there
+   (T-408) has contraction margin 1.796290e-19, so the gain is 3.7e11 times the house's
+   padding and within_margin is false: the gain is real under option D. The packing is
+   a refinement of the house: nearest centres pair one to one, the largest move is
+   0.00827, the largest turn 0.538 degrees, 21 squares move beyond 1e-3 and none beyond
+   1e-2, and 13 tilt angles are shared within 1e-4 degrees.
+F5 note. The issue's first-contact sentence reproduces: the source's own first-contact
+   side of each house equals devtools.contraction_margin's contracted side exactly at
+   all six counts, and every new side is below it. The houses at 232 and 304 are already
+   at contact (margin 0). within_margin is false at all six.
+F6 note, identity against the standing houses. 127, 232 and 271 pair one to one with
+   the house under no symmetry (67, 31 and 58 squares beyond 0.1 by optimal
+   assignment). 304 and 308 pair one to one: 304 with 22 squares beyond 0.1, largest
+   move 0.772, 6 squares turned beyond 1 degree; 308 with 10 beyond 0.1, largest move
+   0.193, 119 squares turned beyond 1 degree, largest turn 19.14 degrees. 306 as F4.
+F7 note, provenance and licences as the source states them. The repository is MIT
+   (Copyright 2026 Joost de Winter). credits/SOURCES.md asks that GPT 6.3 Astra be
+   credited for the new search and certificates and lists earlier work per count. It
+   says the 303 donor excerpt from prvsiyan's Kaggle compilation and "the resulting 304
+   layout" retain CC BY-SA 4.0; methods/304 says the same of the modified packing
+   coordinates and records Apache 2.0 for an earlier version of avazaku's notebook.
+   methods/304 also describes a construction from Evan Daniel's 304 alone that reached a
+   numerical side 1.5e-9 above the certified one. Evan Daniel's MIT notice and the
+   Squares Project licence accompany the reused data.
+F8 note. The Kaggle comparison is of sides only; no coordinates are public, so the
+   statements that 127, 232 and 308 match team scores and that teams report smaller
+   sides at 271, 304 and 306 are read, not checked.
+F9 note. The source's verify.py was read and not run, as the lane's brief requires. Its
+   stated totals (1,548 squares, 211,381 pairs, 6,192 wall inequalities) equal this
+   review's counts. Its certificates/N.cert headers state the same n and exact side as
+   the witnesses; the .cert bodies were not otherwise checked.
+F10 note. The issue says GPT-6.3 Astra did the work. This lane is Claude (Anthropic).
+
+Open for the owner: credit at each count, above all at 306 (a refinement of T-408) and
+at 304 and 308 (one to one with the house); whether the CC BY-SA 4.0 statement on the
+304 layout can be met by this repository's licence; whether the credit the source asks
+for, an AI system, is recorded and how; registration and significance.
+
+Not checked: the search methods and replays; the 303 donor relation at 304; any Kaggle
+figure; local optimality (none is claimed); the full two-route contraction decision of
+the houses at 232 and 304 (the exact wall and pair checks ran; see the review).

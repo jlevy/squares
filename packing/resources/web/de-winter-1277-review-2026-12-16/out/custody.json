@@ -1,0 +1,134 @@
+{
+  "repository": "https://github.com/JoostdeWinter/square-packing",
+  "commit": "15f6f778e136d1398b9eceb394fc1aceb8857836",
+  "folder": "under325_dec16",
+  "files_in_folder": 148,
+  "sha256sums_listed": 147,
+  "sha256sums_matching": 147,
+  "witnesses": {
+    "127": {
+      "file": "witnesses/n127.yaml",
+      "bytes": 121533,
+      "sha256": "7f24d97326b7fec50ce51908c7e6667a130d6fad120cce31b0ec8a482a1151a6"
+    },
+    "232": {
+      "file": "witnesses/n232.yaml",
+      "bytes": 175072,
+      "sha256": "cd3990e91188ef99c9d4041b32962c6c37131d523edc51bb9b725c537fa1d9d5"
+    },
+    "271": {
+      "file": "witnesses/n271.yaml",
+      "bytes": 213927,
+      "sha256": "af7dd2136b924ce2310cdc1677fb0d54147871bdf2d3ab5ed0dd66f785772b9a"
+    },
+    "304": {
+      "file": "witnesses/n304.yaml",
+      "bytes": 279903,
+      "sha256": "60fb564912213511c0c47ad9c23e893d376388f475d4e76833c56d25876d95ba"
+    },
+    "306": {
+      "file": "witnesses/n306.yaml",
+      "bytes": 263465,
+      "sha256": "ca9c547a16e21c27c0c7cbf54bbd14c1bce54079169252e3372e04367950157d"
+    },
+    "308": {
+      "file": "witnesses/n308.yaml",
+      "bytes": 253797,
+      "sha256": "dec1bcf82c8345b5b7a70ba677179d5b599a492ea91657e9340db43984bbe3be"
+    }
+  },
+  "certificates": {
+    "127": {
+      "file": "certificates/127.cert",
+      "bytes": 82534,
+      "sha256": "90a25b8073c1adf6bb2ff1117c0a9acd298bd20e1dc8dba86554f53df0bfd3f0"
+    },
+    "232": {
+      "file": "certificates/232.cert",
+      "bytes": 130709,
+      "sha256": "8c346786a1e2b5f4a394b8d8479bad570812262273a6a0ca00a8a89f9d81a587"
+    },
+    "271": {
+      "file": "certificates/271.cert",
+      "bytes": 153608,
+      "sha256": "5640303ceedd49428284e1a20539fa4e6b392bea1a9d1e0beba8af00e36fa827"
+    },
+    "304": {
+      "file": "certificates/304.cert",
+      "bytes": 187650,
+      "sha256": "b1947be06183b7f6193ef38b1489f1b226b11c47f518743497637d7510dcacfd"
+    },
+    "306": {
+      "file": "certificates/306.cert",
+      "bytes": 193434,
+      "sha256": "bf1e3f6bbd60e7839ddc99bc241a43544f86f7c561949b13a3c187119903f81b"
+    },
+    "308": {
+      "file": "certificates/308.cert",
+      "bytes": 179826,
+      "sha256": "4fa59f3364e4b0afccfa3ae2153fc9f2e72f69a6449e3087ee1f54931a2bec40"
+    }
+  },
+  "priorcheck_equals_house_witness": {
+    "127": true,
+    "232": true,
+    "271": true,
+    "304": true,
+    "306": true,
+    "308": true
+  },
+  "read_as_data": {
+    "README.md": {
+      "bytes": 4305,
+      "sha256": "de9802e2881e3beae698c627e8c3b641e4311a1706528e1b027108745fdb6a2e"
+    },
+    "REVIEW.md": {
+      "bytes": 2338,
+      "sha256": "5fce0832fd4ef5b481dd0202284c4e7d1a4ad8f8e280f4ad015de7bb80856e1e"
+    },
+    "SHA256SUMS": {
+      "bytes": 13167,
+      "sha256": "bb43c940a3cae4a56f33f5eab2d2978a5477f7c194e8c04632e0b41f9e44e4b2"
+    },
+    "verify.py": {
+      "bytes": 4478,
+      "sha256": "781b1b278d1d2b6416bc4b399ca79a89405ae6cf8e0bd43de1b72d510cb356f6"
+    },
+    "cornercheck.py": {
+      "bytes": 1918,
+      "sha256": "59b95fb87c6ba4768461da9a68008204eca2cec19681e05733d1451adf9694b1"
+    },
+    "to_witness.py": {
+      "bytes": 1565,
+      "sha256": "4921ae00162b6b4e112e92caa63c2523bf41f8eed55512401128ef60a6e68aad"
+    },
+    "records.csv": {
+      "bytes": 11336,
+      "sha256": "36026905d3d3931b8619faaebe58027ac0d120d91d31488c7580e0b9b1cb201d"
+    },
+    "credits/SOURCES.md": {
+      "bytes": 5104,
+      "sha256": "d173219e6479c3cf0f8b284a43ae9e15e81568246413471c54f1580ba8bb9588"
+    },
+    "credits/public-inputs.csv": {
+      "bytes": 7801,
+      "sha256": "7f87efe53bbb34389b13700264a3f40da3e5e79c21a9cedff95a9930d2dae0c3"
+    },
+    "methods/304/README.md": {
+      "bytes": 4172,
+      "sha256": "2df68b37c1fb2d653c3b5a66e1aade7fd6c5ee6d02c7946535a0255bb0900b0e"
+    },
+    "methods/306/Method.md": {
+      "bytes": 4678,
+      "sha256": "62fb27da601c69a0a68ec4441757320a30d90f08cfe459367ddc62a6cce05279"
+    },
+    "priorcheck/README.md": {
+      "bytes": 2030,
+      "sha256": "3e0ff0349e323d0e92419712913d7a17f2fecc5167f548de1e804c9925479353"
+    },
+    "witnesses/witness.schema.yaml": {
+      "bytes": 9013,
+      "sha256": "754ddd6eea0558344c174302318ed1e7235d9665f37ef4f6fdea1f1e627664dc"
+    }
+  }
+}
