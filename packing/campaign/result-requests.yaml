@@ -13369,8 +13369,9 @@ issues:
       the current records at every count up to 1000 in this issue are now smaller than
       these sides." It reports no result and names no count above 1000. The issue was
       still open on GitHub when this was read, and the statement was not checked against
-      the record. What the comment does to the queued rows and to the rows above 1024
-      that wait on think-f2io is think-3m10's and the owner's, not decided here.
+      the record. Whether the issue is closed as superseded, and what the comment does
+      to the queued rows and to the rows above 1024 that wait on think-f2io, is the
+      owner's with think-3m10, not decided here; no triage state changes.
   - number: 668
     title: 'Improved upper bounds for n = 227, 229, 260: registration request'
     author: JoostdeWinter
@@ -47147,10 +47148,16 @@ issues:
       The author's comment of 16 December 2026 (12:15:05Z, issuecomment-7770274233),
       read into this entry that day (think-4wm2), reads in full: "Superseded by #1281,
       which has the same list plus light refinements at 805, 911 and 980." It reports no
-      result of its own. The issue was still open on GitHub when this was read, and the
-      two lists were not compared here. Whether the pointer's one queued result is
-      dropped in favour of #1281's entry is think-224f's and the owner's, not decided
-      here.
+      result of its own. The issue was still open on GitHub when this was read. #1281
+      was re-read then: it is open, last updated at 08:37:53Z, with no comment; its
+      title is still "Pointer: public Kaggle packings beat the current SquareMath bounds
+      at 183 counts, with light refinements at 805, 911 and 980", and its body still
+      covers the three refinements alone, with one table of three rows, no list of 183
+      counts and no link. So the title of #1281 names the list and its body does not
+      hold it, as its entry recorded at triage; the list of 183 counts is in this
+      issue's body only. Whether this issue is closed as superseded, and whether its one
+      queued result and its import bead think-224f are dropped, kept or moved to #1281's
+      entry, is the owner's, not decided here; triage stays pending.
   - number: 1281
     title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light refinements at 805, 911 and 980'
     author: JoostdeWinter
