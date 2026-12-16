@@ -1,0 +1,115 @@
+{
+ "program": "r1278_route1_controls_v2.py",
+ "python": "3.14.7",
+ "controls_total": 4,
+ "refused_by_both": 4,
+ "controls": {
+  "373": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 78 moved gap + 1e-30 toward square 52",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 52 and 78 overlap"
+     ],
+     [
+      "overlap",
+      "squares 74 and 78 overlap"
+     ]
+    ],
+    "route1_failure_count": 2,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=2 B=2 first=[(74, 78), (52, 78)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 82 violates y<=s"
+     ],
+     [
+      "container",
+      "square 82 violates y<=s"
+     ],
+     [
+      "container",
+      "square 104 violates y<=s"
+     ],
+     [
+      "container",
+      "square 104 violates y<=s"
+     ]
+    ],
+    "route1_failure_count": 45,
+    "route2_refused": true,
+    "route2_reason": [
+     "45 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "64526442195393362977842098389754637232531895171678284928292174608359062559649259004512781453813829219010542330634320535799927896542310047235659243121236662406752385543834360227086691250088898284937493576584483105843613442278700408672596078013756962219/645264422704128480819335894773725897007268321703999492630562130167026098968884719378925980616734011200856745328295417300144751988169768697652707079292656307165255586453530031778627429211105233449419653505556026306423223391854282256497559276890000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 8,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1",
+     "overlapping pairs: A=4 B=4 first=[(0, 5), (0, 1), (0, 2), (0, 224)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-4999999999999999999999999999999999999999999999999999999999999999999999999999999999999/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 372 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 372)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  }
+ }
+}

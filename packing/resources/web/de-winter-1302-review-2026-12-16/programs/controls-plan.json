@@ -1,0 +1,14 @@
+{
+  "lane": "lane-r1302",
+  "issue": 1302,
+  "counts": [373],
+  "frozen_before_fetch": true,
+  "synthetic_selftests": "K0a-K0h of the 1278 packet's r1278_exact.py --selftest, rerun unchanged; expected 8 of 8",
+  "subject_controls": [
+    {"id": "K1_tightest_pair_overlap", "perturbation": "translate one square of the tightest pair toward the other along the separating normal by gap + 1e-30", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K2_box_shrink", "perturbation": "side := greatest corner coordinate - 1e-30", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K3_corner_deform", "perturbation": "one corner of square 0 moved by 1e-30 in x (corners), or basis cosine moved by 1e-30 (center-basis)", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K4_duplicate_square", "perturbation": "last square replaced by a copy of the first, id kept", "expected": "refused by Route 1 and Route 2"}
+  ],
+  "agreement": "Route 1 and Route 2 agree exactly on side, least wall clearance and least pair gap"
+}
