@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1302 (a reported upper bound at n = 373, side 19.800019930720 at 12
+  places) in packing/campaign/result-requests.yaml with triage pending and its one
+  result queued under the import bead think-505i. Adds to the entries for issues 1286,
+  1287, 1290, 1293 and 1297 a note that links each stage 4 review on main and states its
+  verdict. Reads the author's third comment of 16 December on issue 1278 into its entry.
+  Records three watch reads in packing/campaign/intake-watch.yaml. Registers no
+  result, changes no rung or claim status, and modifies no paper content or layout. The
+  paper keeps its current version (v0.2.7).
