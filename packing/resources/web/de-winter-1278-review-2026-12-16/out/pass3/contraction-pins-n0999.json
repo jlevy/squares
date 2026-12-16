@@ -1,0 +1,36 @@
+{
+ "format": "contraction-margin-v1",
+ "n": 999,
+ "certificate": {
+  "label": "secondpin",
+  "input": "witness-center-basis",
+  "path": "n0999.yaml",
+  "outside_repository": true,
+  "sha256": "1a4b45b1da67c8c3264d2b70bf91da5baf0d86124f0e08cbd5f655076d028a02"
+ },
+ "side": "3124463343419967/97656250000000",
+ "lambda_star": "195312500000000/195312500000019",
+ "one_minus_lambda_star": "9.728000e-14",
+ "binding_pair": [
+  528,
+  530
+ ],
+ "contracted_side": "199965653978877349/6250000000000608",
+ "margin": "61009700985916873/19073486328126855468750000000",
+ "margin_float": "3.198665e-12",
+ "against": {
+  "certificate": {
+   "label": "thirdpin",
+   "input": "witness-center-basis",
+   "path": "n0999.yaml",
+   "outside_repository": true,
+   "sha256": "c5f985d866498a992c6f4baddbafb6998ba623a3d905aa1114d190812623f9f1"
+  },
+  "side": "3199378408652412977075243831405760762192442824464593119252576617081408068147/100000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gain": "72055009633230924756168594239237807557175535406880747423382918591931853/100000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gain_float": "7.205501e-04",
+  "gain_over_margin": "225265854.2663",
+  "within_margin": false
+ },
+ "cpu_seconds": 35.66
+}

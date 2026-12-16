@@ -1,0 +1,26 @@
+{
+ "note": "Third pass. Copies read by devtools.contraction_margin and devtools.measure_identity: the source document re-serialized as JSON, with the review's claim block added where the source has none. Not retained (OR-18).",
+ "files": {
+  "n0421.yaml": {
+   "source_sha256": "fe3cb1114883cea2f9936190a3678d0eb98906bf98d0535ebeafacaeec7e63f3",
+   "source_bytes": 241306,
+   "derived_sha256": "80ad3dfb5ecdc6a010302089941576775cd9c324428754cd4526f430415b67ea",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0876.yaml": {
+   "source_sha256": "79b3cc345102abb39b82633bdd55369cb9dff68317373f6850a2221286cf1fe6",
+   "source_bytes": 482837,
+   "derived_sha256": "58054f368023803121f9715b37515149842cc29aaee11c32bfa52c256b529d2e",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0999.yaml": {
+   "source_sha256": "c6416298c7da044ea3ef8f417a9f81de58427ba2e4d7e5b0fee339251c750e80",
+   "source_bytes": 543492,
+   "derived_sha256": "c5f985d866498a992c6f4baddbafb6998ba623a3d905aa1114d190812623f9f1",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  }
+ }
+}

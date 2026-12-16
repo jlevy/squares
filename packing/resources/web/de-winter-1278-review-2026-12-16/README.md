@@ -17,6 +17,12 @@ A second pass covers the six packings the author replaced after the first pass, 
 same repository. `programs/issue-1278-comments.json` is the comment that announced them.
 Its receipts are in `out/pass2/`, and nothing of the first pass was changed.
 
+A third pass, by the follow-up lane `lane-r1278c`, covers the three packings the author
+replaced again, at 421, 876 and 999, at commit
+`8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8`. `programs/issue-1278-comments-pass3.json`
+holds both comments as read then. Its receipts are in `out/pass3/`, and nothing of the
+first two passes was changed.
+
 ## Order of Work
 
 | Step | Commit | Digests |
@@ -25,9 +31,11 @@ Its receipts are in `out/pass2/`, and nothing of the first pass was changed.
 | Clean-room checker, driver and self-test receipt frozen before the fetch | `6edc0ab06f` | `frozen/checker-frozen-digests.txt` |
 | Receipts and findings frozen before the review prose | `c70994e5da` | `frozen/findings-frozen-digests.txt` |
 | Second pass: receipts and findings frozen before its prose | `5db87367cb` | `frozen/pass2-frozen-digests.txt` |
+| Third pass: receipts and findings frozen before its prose | `2256316afb` | `frozen/pass3-frozen-digests.txt` |
 
-`frozen/findings.txt` lists the four deviations from the frozen plan, and
-`frozen/pass2-findings.txt` the two of the second pass.
+`frozen/findings.txt` lists the four deviations from the frozen plan,
+`frozen/pass2-findings.txt` the two of the second pass, and `frozen/pass3-findings.txt`
+the four of the third.
 
 ## Programs
 
@@ -54,6 +62,11 @@ Each decides or measures what its first line says, and nothing of the source is 
   passes and compares each second-version side with the first version's, with the
   standing side, with the comment's two columns and with the manifest's neighbouring
   counts. It decides nothing about validity.
+- `programs/r1278_pass3_compare.py` is the third pass’s bookkeeping, on the model of the
+  second’s. It runs `r1278_pin_equivalence.py` on the three replaced counts, then reads
+  the receipts of all three passes and compares each third-version side with both
+  earlier versions’, with the standing side, with the second comment’s two columns and
+  with the manifest’s neighbouring counts. It decides nothing about validity.
 - `programs/plan.md` and `programs/controls-plan.json` are the frozen plan and controls.
 
 ## How to Run
@@ -101,6 +114,28 @@ and `$DERIVED2` the claim-carrying copies of the two versions:
   "firstpin=witness-center-basis:$DERIVED1/n0421.yaml" --out "$OUT/pass2/identity-pins-n0421.json"
 ```
 
+For the third pass, with `$SRC3`, `$PIN3`, `subjects3.json` and `$DERIVED3` the same
+things for the three files replaced again:
+
+```bash
+"$PY" -I programs/r1278_route1_controls_v2.py --subjects subjects3.json \
+  --standing-dir "$STANDING" --schema packing/witnesses/witness.schema.yaml \
+  --work "$TMPDIR/mutants3" --out "$OUT/pass3"
+
+"$PY" -I programs/r1278_pass3_compare.py "$PIN3" "$SRC3" "$OUT" "$OUT/pass2" "$OUT/pass3" \
+  "$STANDING/manifest.json" "$OUT/pass3"
+
+# contraction_margin and measure_identity as above, with $DERIVED3 and --out under pass3/;
+# then each third version against the second, by both tools:
+"$PY" -I programs/r1278_runmod.py packing devtools.measure_identity --n 421 \
+  "thirdpin=witness-center-basis:$DERIVED3/n0421.yaml" \
+  "secondpin=witness-center-basis:$DERIVED2/n0421.yaml" --out "$OUT/pass3/identity-pins-n0421.json"
+"$PY" -I programs/r1278_runmod.py packing devtools.contraction_margin --n 421 \
+  "secondpin=witness-center-basis:$DERIVED2/n0421.yaml" \
+  --against "thirdpin=witness-center-basis:$DERIVED3/n0421.yaml" \
+  --no-routes --out "$OUT/pass3/contraction-pins-n0421.json"
+```
+
 ## Receipts
 
 | File in `out/` | Result |
@@ -131,6 +166,23 @@ and `$DERIVED2` the claim-carrying copies of the two versions:
 | `contraction-n*.json` | `devtools.contraction_margin --no-routes`: `within_margin: false` at all six |
 | `identity-n*.json` | `devtools.measure_identity` of each second version against the standing packing |
 | `identity-pins-n*.json` | `devtools.measure_identity` of each second version against the first: 707, 876, 937 and 999 pair one to one, 421 and 1000 do not |
+
+## Third-Pass Receipts
+
+| File in `out/pass3/` | Result |
+| --- | --- |
+| `custody.json` | Byte length, Git blob and SHA-256 of the same 31 paths at the third commit, and the 7 that changed since the second |
+| `route1-sqpack.json` | Route 1: 3 of 3 valid over 88,410 to 498,501 pairs, 0 touching pairs; the loader refuses all three as submitted for a missing `claim` block |
+| `route2-cleanroom.json` | Route 2: 3 of 3 valid, 0 Method A/B disagreements, exact agreement with Route 1 on side, least wall clearance and least pair gap |
+| `controls.json` | Controls `K1`-`K4` on the three: 12 of 12 refused by both routes |
+| `standing-comparison.json` | The three standing witnesses verified again, with exact sides and exact margins |
+| `pin-equivalence.json` | The three replaced `.pin` certificates equal their witness files exactly |
+| `pin-comparison.json` | Each third-version side is below both earlier versions’ and below the standing side; the second comment’s bounds are exact 12-place ceilings; its decreases match the exact margins; no neighbouring count moves |
+| `derived-digests.json` | The copies the two maintained tools read |
+| `contraction-n*.json` | `devtools.contraction_margin --no-routes` against the standing witness: `within_margin: false` at all three |
+| `contraction-pins-n*.json` | The same tool with the second version as certificate and the third as comparison: `within_margin: false` at all three |
+| `identity-n*.json` | `devtools.measure_identity` of each third version against the standing packing |
+| `identity-pins-n*.json` | `devtools.measure_identity` of each third version against the second: 421 and 876 pair one to one, 999 does not |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
