@@ -1,0 +1,20 @@
+{
+  "frozen_before": "any listing, clone or read of JoostdeWinter/square-packing",
+  "controls": [
+    {"id": "K0", "what": "self-tests of the clean-room programs on synthetic data, run before the source's data is read by them", "expected": "all pass"},
+    {"id": "K1", "what": "contradiction check over every row of best.csv: claimed lower bound against every upper bound main holds (case files n <= 324: verified and reported upper lanes; n = 325..1000: the published witness manifest and the trivial grid)", "expected": "no claimed lower bound strictly above an upper bound; a claim equal to an upper bound only at the exact-value counts", "self_test": "a synthetic row placed 1e-9 above an upper bound is flagged"},
+    {"id": "K2", "what": "comparison.csv against main: each comparison value against the verified and reported lower lanes (n <= 324) and against the general theorems on main for n > 324 (strip bound of T-083, the families s(k^2 - c) = k for c = 0..5, Karakus's k^2 + k - 5 family, monotonicity)", "expected": "report every count where the comparison value differs from main's best lower bound and every count where the claim does not exceed it", "self_test": "a synthetic comparison value lowered by 1e-6 is flagged"},
+    {"id": "K3", "what": "arithmetic of the family: k^2 - 6 for k = 10..31 is 22 counts, 21 without 190; the list in the issue matches; the k x k grid less six tiles packs each count in side k", "expected": "exact match"},
+    {"id": "K4", "what": "exact premises of every certificate read: nonnegativity, symmetry as claimed, exact total against the count (total < n, or n*T > total where a threshold is used), claimed side an exact rational", "expected": "pass; a certificate with total raised to the count is refused"},
+    {"id": "K5", "what": "two mutated certificates per accepting checker: masses scaled by 99/100, and the board side raised", "expected": "refused by every checker that accepted the original"},
+    {"id": "K6", "what": "exact unit-square pose probes on sampled certificates (axis-parallel at corner, wall and centre; 45 degrees at corner and wall; pseudo-random poses from a fixed seed)", "expected": "no pose captures less than the threshold; this measures and decides nothing"},
+    {"id": "K7", "what": "custody: full commit id, per-file SHA-256 of what was read, no path traversal, no symlink", "expected": "recorded"},
+    {"id": "K8", "what": "strictness at an exact value: the certificate evaluated on the k x k grid's closed and open squares, and the six-tile-removed packing; the limit or dilation step written out", "expected": "consistent; a certificate that would exclude the grid itself is a blocking defect"},
+    {"id": "K9", "what": "transfer check for shared certificates: each claimed count against the count and side its certificate proves (monotone in n: s(n+1) >= s(n); any border or deletion rule the source states)", "expected": "every row derivable from a named certificate; rows that are not are listed"}
+  ],
+  "sample_rule": {
+    "exact_values": [94, 394, 955],
+    "lower_bounds_required": [326, 75],
+    "lower_bounds_rule": "smallest and largest class-B count, and every class-B count n with n mod 89 == 17"
+  }
+}
