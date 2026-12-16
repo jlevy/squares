@@ -5,7 +5,7 @@ title: "Intermittent CI failure: overview check fails with atlas.html 390px dark
 kind: bug
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-cls
 labels: []
 dependencies: []
@@ -13,7 +13,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T13:17:24.858Z
-updated_at: 2026-12-16T14:49:32.418Z
+updated_at: 2026-12-16T15:07:03.325Z
 started_at: 2026-12-16T13:17:27.514Z
 ---
 
@@ -32,3 +32,5 @@ Fix: chooser in the first response, hidden only under @media (scripting: none); 
 Left open, not fixed: (a) under 4x throttle only, atlas.html 1280 read 0.147 in 2/40 (article 742->1216 px wide at ~1.9 s), cause not established, never seen hosted; (b) at container load ~8, results.html 1280 light read 0.101 and 0.126 in 2/5 runs of the job's command; (c) test_native_frontier_passes_the_unchanged_http_load_and_nojs_budgets fails here on longestTaskMs on the unmodified efab60f1ff tree too.
 
 PRs 1294 and 1296 need nothing but a fresh CI run; until PR 1300 merges that run can fail the same way.
+
+Hosted CI on de65ee5f00 (16 Dec, 15:05 UTC): overview and pages-required green, atlas.html 0 with no shift entry in all four settings. suite-c red, and packing-required with it, on a wall verdict only: tests/test_render_poster_n1024.py::test_site_posters_three_card_wiring_and_default_invariance 47.05 s against the 45 s per-test ceiling, on a runner that took 851.8 s for a shard recorded at 190.24 s; no test failed. Needs a fresh run; nothing was re-run. The two new tests are skipped on pull requests (their files are not in SITE_LAYOUT_TESTS and the suite shards have no browser), as the existing tests in those files are; they passed locally with SQPACK_REQUIRE_CHROMIUM=1.
