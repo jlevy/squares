@@ -1,0 +1,3 @@
+b68ad19e96e07a9c19b13deb35e2a0823badc9e58384a68c68369fe49062dfc6  programs/r1278_exact.py
+e00dbd37e7ce5c8338c810493780db93e1b9bd2b4fe2a14dd28b7ffcd08e8583  programs/r1278_route1_controls.py
+4c8b38c336f0423d2fb9aa4fec3498cef218a8729e125719b0dec96476e1ecc2  out/selftest.json

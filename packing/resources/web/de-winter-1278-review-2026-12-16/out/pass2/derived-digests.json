@@ -1,0 +1,47 @@
+{
+ "note": "Second pass. Copies read by devtools.contraction_margin and devtools.measure_identity: the source document re-serialized as JSON, with the review's claim block added where the source has none. Not retained (OR-18).",
+ "files": {
+  "n0421.yaml": {
+   "source_sha256": "ac3539d37757bc11ee4eb2670a3b5a55e38cd629ea7b7fcaf27392f601580d3c",
+   "source_bytes": 240268,
+   "derived_sha256": "d1b5b6d63d23b2ef49a59a2a12a6032e84abfae35abb1af77d7c831ab1300d30",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0707.yaml": {
+   "source_sha256": "26e6f682825e3c25c325a0ee11fdd59b597e8d712c72cd11342bb768e7708f4c",
+   "source_bytes": 399316,
+   "derived_sha256": "dc8e70369053e1451b8eebd81e4af1d3e66f21d9c960b364cc4a017c4ef5781b",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0876.yaml": {
+   "source_sha256": "c6c40077c040d0348d54cef0a10f5b7ff48a6b956c8ac5eeead60b9a1c29a59d",
+   "source_bytes": 158732,
+   "derived_sha256": "bfbb6e78a194486b3ea03540441f95f7d9c9985cf2cde260d236f9f0bf716f96",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0937.yaml": {
+   "source_sha256": "87e4472a508206959b046948dc14810ebe4d5dbcff14b9ee311571505d8789be",
+   "source_bytes": 552241,
+   "derived_sha256": "b0486f920fb2c62d13c203099a21a168980c8338329a25ec03fd3c7f115cf6e2",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0999.yaml": {
+   "source_sha256": "e6af9a45bb28fc167e33c6a58223fb9f11ba060623763e1864ff7c84bc76cf34",
+   "source_bytes": 176645,
+   "derived_sha256": "1a4b45b1da67c8c3264d2b70bf91da5baf0d86124f0e08cbd5f655076d028a02",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n1000.yaml": {
+   "source_sha256": "f8fb1bb07c4d59252c549be4c3e0e4e2ad198c287c56876bbbe2d894758c8170",
+   "source_bytes": 546226,
+   "derived_sha256": "6d272802cadf0c3ce5f7658595944ca866472ce7f782147e92f456b8c25c2759",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  }
+ }
+}

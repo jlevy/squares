@@ -1,0 +1,71 @@
+Second pass of lane-r1278 on issue 1278, frozen 2026-12-16 UTC before its review prose.
+Reason: the author's comment of 2026-12-16T09:02:47Z (programs/issue-1278-comments.json)
+replaces six of the eight pinwheel packings. The first-pass verdicts stand as frozen in
+findings.txt; nothing there is changed.
+Source: JoostdeWinter/square-packing at 84c36205cc245aacaa4a47dc537f0715bb26b8ed, one
+commit after the first pin 52aabe548c21d02b9b0641a447d71b437c7c0aca. That commit changes
+13 files of pinwheels_dec16/: README.md, six .pin certificates and six witness files, at
+n = 421, 707, 876, 937, 999, 1000. The three programs of pinwheels_dec16/, the files at
+343 and 556, and all of n735_n912_n978/ are byte-identical at both pins.
+Checkers: r1278_exact.py and r1278_route1_controls_v2.py, unchanged since their freeze
+(checker-frozen-digests.txt still verifies), run the same way on the six replaced files.
+
+DECIDED (both exact routes, exact agreement on side, least wall clearance, least pair gap)
+- All six replaced witnesses are packings of n unit squares in [0, S2]^2. Zero touching
+  pairs, zero wall contacts, zero Method A/B disagreements.
+- Each bound in the comment is the exact 12-place ceiling of S2 (6/6).
+- Each S2 is strictly below the first-pin side S1 at the same count (6/6):
+  421 by 0.002348658656, 707 by 0.000057817595, 876 by 0.000021174648,
+  937 by 0.000001232992, 999 by 0.000001406155, 1000 by 0.000122752310.
+- Each S2 is strictly below the exact side of the standing witness (6/6); the six
+  standing files were re-verified on both routes in the same run.
+- 24/24 subject controls refused by both routes.
+- The six replaced .pin certificates hold exactly the packings of the six replaced
+  witness files (6/6, square by square).
+
+MEASURED (maintained tools, read through copies carrying a review-added claim block)
+- devtools.contraction_margin --no-routes: within_margin false at all six; gain over
+  margin from 1.01e7 (937) to 1.27e9 (421); the standing 1000 witness has margin 0.
+- devtools.measure_identity against the standing packings: no count pairs with fewer
+  than 254 squares moved beyond 0.1; no tilt angle shared.
+- devtools.measure_identity against the first-pin packings: 707, 876, 937 and 999 pair
+  one to one with the first-pin packing, largest move 0.026, 0.024, 0.094 and 0.086, no
+  square moved beyond 0.1; 421 and 1000 do not pair (205 of 421 and 419 of 1000 squares
+  moved beyond 0.1).
+- Neighbour monotonicity against the manifest's standing sides: no cascade at any of the
+  six.
+
+FINDINGS (numbered on from F9)
+F10 minor The six replaced files under pinwheels_dec16/witnesses/ still carry no `claim`
+          block; the loader refuses all six as submitted, as in F1. to_witness.py is
+          unchanged at the second pin.
+F11 note  n = 1000: the comment's decrease 0.000207836238 is against the claim-only
+          figure 31.996998725105293, as in F2. Against the register's witness (side 32)
+          the margin is 0.003209111133.
+F12 note  The comment's "decrease" column agrees with the exact margin against the
+          standing witness, rounded to nearest at 12 places, at the five counts other
+          than 1000.
+F13 note  Two versions now exist for each of the six counts. The issue body is unchanged
+          and still states the first-pin figures; the first-pin files are no longer at
+          the source's head and remain reachable at commit 52aabe5. Both versions are
+          valid; the second is the smaller at every count.
+F14 note  The commit that replaced the six carries a Co-Authored-By: Claude Opus 5.5
+          trailer, as in F6.
+F15 note  Padding left in the replaced certificates: least pair gap exactly 1e-57 at
+          421, 707, 937 and 1000, and about 1e-13 at 876 and 999, as in F9.
+F16 note  Read only: the comment's Kaggle statements (421 ties the best score of 15
+          December 2026; 876, 937 and 1000 shorter by about 6.3e-5, 1.1e-4, 2.1e-4), and
+          the revised README's statement that Kaggle teams report shorter sides at 707
+          and 999.
+
+DEVIATIONS
+D5  r1278_pass2_compare.py was written while the second run was in progress and
+    corrected after its first execution: nine manifest entries have an algebraic side,
+    read as binary64 for the neighbour check, and two redundant fields were removed. It
+    decides nothing about validity.
+D6  The second pass was not blind to the first: the same lane had read the author's
+    programs and its own first-pass results. Its checkers were frozen before either.
+
+OPEN OWNER QUESTIONS (added; not decided here)
+Q7 which version of the six counts an import reads, and whether the first-pin packings
+are recorded at all.

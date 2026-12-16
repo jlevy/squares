@@ -1,0 +1,101 @@
+{
+ "format": "measure-identity-v1",
+ "n": 1000,
+ "inputs": {
+  "issue1278": {
+   "input": "witness-center-basis",
+   "path": "n1000.yaml",
+   "outside_repository": true,
+   "sha256": "7553c4994f436d01638d32ae9139620d169fafd446d8b635c420acf04a102700",
+   "side": "3199691364117642489102734898640136116931359268558625853460404922185317827447/100000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "standing": {
+   "input": "witness-center-basis",
+   "path": "n-1000.yaml",
+   "outside_repository": true,
+   "sha256": "9d8d109e746b52649bff94c39f92e5029cbb1f1922525ba7fbd045607487487c",
+   "side": "32"
+  }
+ },
+ "tilts": {
+  "issue1278": {
+   "exactly_turned": 405,
+   "tilted_beyond_1_degree": 376,
+   "tilted_positive": 376,
+   "tilted_negative": 0,
+   "tilt_range_degrees": [
+    2.642169627155294,
+    24.378364666249382
+   ],
+   "near_upright": 29,
+   "near_upright_beyond_1e-3_degrees": [
+    -0.05966914721750527,
+    -0.00802066171468141,
+    -0.001176530366549855
+   ]
+  },
+  "standing": {
+   "exactly_turned": 0,
+   "tilted_beyond_1_degree": 0,
+   "tilted_positive": 0,
+   "tilted_negative": 0,
+   "tilt_range_degrees": [],
+   "near_upright": 0,
+   "near_upright_beyond_1e-3_degrees": []
+  }
+ },
+ "pairs": [
+  {
+   "view": "issue1278",
+   "against": "standing",
+   "side_difference": "-3.086359e-03",
+   "side_difference_exact": "-308635882357510897265101359863883068640731441374146539595077814682172553/100000000000000000000000000000000000000000000000000000000000000000000000000",
+   "nearest_centre": {
+    "one_to_one": false,
+    "refusal": "no symmetry matches the two packings square for square"
+   },
+   "assignment": {
+    "symmetry": 7,
+    "largest_move": "1.41203",
+    "moved_beyond": {
+     "1e-9": 803,
+     "1e-6": 803,
+     "1e-3": 798,
+     "1e-2": 569,
+     "1e-1": 548
+    },
+    "largest_turn_degrees": "24.38",
+    "turned_beyond_1e-6": 381
+   },
+   "bands": {
+    "assignment": "identity, least total squared centre displacement",
+    "tilted_paired_same_sign": 0,
+    "tilted_paired_same_sign_within_1e-1": 0,
+    "tilted_paired_opposite_sign": 0,
+    "tilted_paired_opposite_sign_beyond_1e-1": 0,
+    "tilted_paired_with_untilted": 376,
+    "tilt_angles_shared_within_1e-4_degrees": 0
+   },
+   "centred": {
+    "alignment": "box centres",
+    "symmetry": 7,
+    "total_squared": "365.965",
+    "runner_up_symmetry": 0,
+    "runner_up_total_squared": "366.805",
+    "largest_move": "1.41422",
+    "rms_move": "0.604951",
+    "bottleneck": "1.13715",
+    "moved_beyond": {
+     "1e-9": 1000,
+     "1e-6": 1000,
+     "1e-3": 1000,
+     "1e-2": 572,
+     "1e-1": 551
+    },
+    "nearest_one_to_one": false,
+    "turned_beyond_1_degree": 376,
+    "tilts_reversed_beyond_1_degree": 0
+   }
+  }
+ ]
+}

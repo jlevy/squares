@@ -1,0 +1,76 @@
+Findings of lane-r1278 on issue 1278, frozen 2026-12-16 UTC before the review prose.
+Source: JoostdeWinter/square-packing at 52aabe548c21d02b9b0641a447d71b437c7c0aca.
+
+DECIDED (both exact routes, exact agreement on side, least wall clearance, least pair gap)
+- All eleven witnesses are packings of n unit squares in [0, S]^2: 343, 421, 556, 707,
+  735, 876, 912, 937, 978, 999, 1000. Zero touching pairs, zero wall contacts, zero
+  Method A/B disagreements.
+- Each issue "new bound" is the exact 12-place ceiling of S (11/11).
+- Each S is strictly below the exact side of the standing witness of
+  corpus/n-325-1024/witnesses/v1 (11/11), every standing file matching its receipt
+  digest and itself valid on both routes.
+- 44/44 subject controls refused by both routes.
+- The eight .pin certificates hold exactly the packings of the eight pinwheel witness
+  files (8/8, square by square).
+
+MEASURED (maintained tools, read through copies carrying a review-added claim block)
+- devtools.contraction_margin --no-routes: within_margin false at all eleven; gain over
+  margin from 2.49e6 (343) to 7.36e8 (556); the standing 1000 witness is a grid of margin 0.
+- devtools.measure_identity: no count pairs with fewer than 35 squares moved beyond 0.1;
+  912 pairs one to one by nearest centre (35 moved beyond 0.1, no shared tilt); 978
+  shares 9 tilt angles with the standing packing; the other nine share none.
+- Neighbour monotonicity against the manifest's standing sides: no count below any of
+  the eleven has a standing side above the new side, and none above has one below.
+
+FINDINGS
+F1 minor  pinwheels_dec16/witnesses/n*.yaml (8 files; to_witness.py lines 17-21): no
+          `claim` block, which witness.schema.yaml requires; sqpack's loader refuses all
+          eight ("witness: 'claim' is a required property"). They also omit
+          softschema.schema, which the loader defaults. Geometry unaffected. The three
+          files of n735_n912_n978 load as submitted.
+F2 note   n = 1000: the issue's "current bound" 31.996998725105 is the claim-only figure
+          the partition manifest carries in claim_only_note (Kaggle team "Cats and boxes",
+          2026-11-14, no public coordinates). The register's witness at 1000 is the
+          integer grid, side 32. Margin against the register 0.003086358824; against
+          the claim-only figure 0.000085083929, as the issue states.
+F3 note   The issue's "current bound" column is the standing side rounded to nearest:
+          at 707, 912, 937 and 978 it is 1e-12 below the 12-place ceiling. The
+          "decrease" column agrees with the exact margin to 12 places at the ten counts
+          other than 1000.
+F4 note   n735_n912_n978/witnesses/*.yaml metadata: source.path "../lineage.csv" names
+          a file the folder does not hold; certificate.replay "python verify.py N" names
+          a script the folder does not hold (it holds check.py); certificate.pairs_tested
+          is n(n-1)/2, where check.py counts close pairs.
+F5 note   Source checkers read, not run: pinwheels_dec16/verify.py (integer separating
+          axes, skip at centre distance^2 >= 2), verify_vertices.py (bounding boxes then
+          separating axes), n735_n912_n978/check.py (unit basis, containment, 3/2
+          filter, separating axes). Sound as read. verify.py and check.py fail by
+          `assert`, which python -O removes; verify.py prints n(n-1)/2 as its count.
+F6 note   The issue and both READMEs say GPT-6.3 Astra did the work; the commits carry
+          Co-Authored-By: Claude Opus 5.5 trailers. This review ran on a Claude-family
+          system, which overlaps the trailer's family.
+F7 note   An earlier commit, 5a3ea6f, held a 973 witness; 3304698 removed it ("tie
+          earlier public packings"). The issue claims nothing at 973 and nothing at 973
+          was reviewed. The three files at 735, 912, 978 are byte-identical at 3304698
+          and 52aabe5.
+F8 note   Side-only Kaggle leaderboard figures and the "every public coordinate
+          collection I checked" statement are read only.
+
+DEVIATIONS FROM THE FROZEN PLAN
+D1  r1278_route1_controls_v2.py replaces the frozen driver in route1(): absent
+    softschema.schema takes the loader default; a document refused only for a missing
+    claim is decided with a review-added claim block, the as-submitted verdict kept.
+    Written after the witness headers were read, before any source program was opened.
+D2  K0a expects 6 touching pairs (the two diagonal pairs touch at a corner), where
+    controls-plan.json says 4.
+D3  The author's four programs were read while the frozen run was in progress, before
+    its output was seen; no checker was changed afterwards.
+D4  r1278_pin_equivalence.py and r1278_runmod.py were added after the freeze; neither
+    decides validity.
+
+OPEN OWNER QUESTIONS (not decided here)
+Q1 credit and its wording per count; Q2 licence acceptability (MIT root, Evan Daniel MIT
+notices, Apache-2.0 and CC BY-SA 4.0 texts in n735_n912_n978/credits/, no licence named
+for the Squares-Feeder collection); Q3 kind per count; Q4 registration and the n > 324
+path; Q5 which reference the reply states at 1000; Q6 how the eight claim-less witness
+files are read at import.
