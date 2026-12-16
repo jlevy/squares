@@ -1766,6 +1766,9 @@ documents:
     authority: record
     lifecycle: retained
   - path: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    role: review
+    authority: record
+    lifecycle: retained
   - path: docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
     role: review
     authority: record
