@@ -1,0 +1,11 @@
+{
+ "seed": 1309,
+ "poses": 200,
+ "fan_directions_per_family": 401,
+ "greatest_line_payment_difference": 9.775161743164062e-06,
+ "selector_copies_tested_per_pose": 52104,
+ "copies_paid_in_all": 152166,
+ "copies_within_1e-4_of_the_boundary_left_out": 107,
+ "paid_by_the_seven_directions_and_failing_on_the_fan": 0,
+ "failing_the_seven_directions_and_surviving_the_fan": 0
+}

@@ -1,0 +1,8 @@
+{
+ "source_rows": 52104,
+ "own_rows": 52104,
+ "own_values_integral": true,
+ "distinct_rows": 52104,
+ "equal_as_multisets": true,
+ "source_file_sha256": "ab8e15c4559c89f3c1d4117299a593d97245ba2dfb4808e5993a35c54c836df0"
+}

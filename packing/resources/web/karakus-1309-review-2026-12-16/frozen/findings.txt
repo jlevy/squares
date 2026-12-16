@@ -1,0 +1,63 @@
+Findings of lane-r1309 on issue 1309, frozen before the review document was committed.
+Source: Hakkush-07/square-packing at a0a6adbc963ba07b7c18cc302a6dae1e37911ae8.
+
+Verdicts
+A  s(75) = 9.  Reduction (dilation, exclusivity, selector tests at knots and at z = t, eight-vertex
+   rule for lines, wall cut) re-derived by hand from Section 7 of the paper.  Finite check decided by
+   this review's clean-room program at T = 997,950,000 (96,000 roots, 13,630,390 boxes, 6,862,249
+   paid leaves, 946 empty, none undecided) and at T = 997,400,000.  M = 74,804,053,508 and both
+   margins recomputed.  Both of the author's checkers pass here, sanitized: 10,847,758 and
+   14,129,306 boxes, as the issue states.  No defect found.  No formal proof of the reduction.
+B  Rectangle bound.  Mass G ab - 6,258,339,660 recomputed on eight boards and its constants on the
+   source array.  Reduction to corner, wall and cap re-derived by hand.  Corner (19,845 roots) and
+   wall (3,000 large-slope roots, 648,780 small-slope starting boxes) decided by the authors'
+   programs only, replayed here.  1,521,680 sampled poses on six boards, none below G.  No defect
+   found.  No independent decision of the geometry.
+C  Every k >= 9.  Chain complete: 9 from A; 10 to 13 from the source of issue 1290 as reviewed in
+   this record; from 14 from B.  The author's all.py, which runs the uniform check, both side-nine
+   checkers and de Winter's three earlier checkers (sides 10, 11, 12 to 31), exits 0 here in 875 s
+   with "PASS uniform rectangles, four corner obstructions and all finite replays."  That is a
+   replay of the authors' programs, not an independent decision of sides 10 to 13.
+
+Findings
+F1  Claim A holds as far as this review can decide it.
+F2  Claim B: no defect, no independent decision of its geometry.
+F3  The cross-check shares the argument, the affine cut bounds, the wall rule, the selector tests
+    and the Python accounting with the primary.  It is a second implementation, not a second
+    derivation.  The folder's README says so.
+F4  Section 7: "At each intervening knot the fixed test uses a radius no larger than this bound"
+    describes a cap the checker applies; as an inequality about the radius it is false, since
+    rho(z, a) >= sqrt(1 + a^2)/2 for z >= a.  cover.cpp caps; cross.cpp has no interior knot.
+F5  Two vendored documentation files (eighteen/README.md, refit.md) differ from the origin in links;
+    code and data are byte-identical.
+F6  The Lean theorems take the certificates as hypotheses (Row.Certified, Uniform).  Not built here.
+F7  The replay reported in the issue's one comment is of the author's code.
+F8  Both side-nine checkers refuse NDEBUG; the tightest 64-bit product has a factor of 1.9 of
+    headroom at the loader's bound on a selector value; sanitized replays report nothing.
+F9  nine/cover.cpp is de Winter's side-ten checker adapted (board, mesh, slope bands, no point
+    charges, worker partition); its selector and line routines are his.  cross.cpp is new.
+
+Deviations from the frozen plan
+D1  A soundness defect in this review's checker was found by its own leaf probe and corrected before
+    the checker freeze: the vertex index of vertical lines.  159 of 1,340 sampled leaves had a vertex
+    with true line payment below the certified line bound.  All earlier cover runs were discarded.
+D2  Two splitting blow-ups in the checker fixed before the freeze.
+D3  --skip-budget added for the synthetic self-test only.
+D4  r1309_rect_probe.py, r1309_images_compare.py, r1309_overflow_bounds.py and
+    r1309_pointwise_compare.py were written after the checker freeze and after the source's programs
+    had been read.  They are not blind.
+D5  verify.py of the uniform check ran with -B and without -I, as its README instructs, because it
+    imports large.py and obstruction.py from its own folder; both had been read.
+D6  No Lean build.  Obstruction.lean not read; Assembly.lean and Cap.lean read by their statements.
+D7  all.py was run in full only at the end, after eleven/check.cpp had been read in full and
+    ninetyfour/cover.cpp as its difference from nine/cover.cpp.  This file was first written without
+    that run and amended before its digest was taken.
+
+Owner questions (decided by nobody in this lane)
+Q1  Credit and priority among issues 1290, 1306 and 1309.
+Q2  Evidence class for s(75) = 9.
+Q3  Evidence class for the rectangle bound and for k >= 14.
+Q4  Whether the rectangle bound and the cube corollaries are recorded.
+Q5  Licence and custody of an import.
+Q6  Whether a Lean build at the pin precedes any wording that mentions Lean.
+Q7  The range of k to register.

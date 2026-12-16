@@ -1,0 +1,15 @@
+== cover.cpp, threshold raised to 1000100000 (source edited in a scratch copy), cells 0 mod 64
+UNDECIDED 10 10 0
+exit 1 seconds 1
+== cover.cpp, line masses scaled by 99/100 (cost assertion on lines removed in a scratch copy), cells 0 mod 64
+UNDECIDED 10 10 0
+exit 1 seconds 0
+== cross.cpp, threshold raised to 1000100000, cells 0 mod 64
+undecided 10 10 0
+exit 1 seconds 0
+== cross.cpp, line masses scaled by 99/100 (two cost assertions removed), cells 0 mod 64
+undecided 10 10 0
+exit 1 seconds 0
+== cover.cpp unchanged, built without the sanitizer, cells 0 mod 64 (positive control)
+OK 0 64 100 600 184427 24 65522775876 9281277632 997950000
+exit 0 seconds 4
