@@ -1,0 +1,64 @@
+Findings of the blind stage 4 review of issue 1302, frozen 2026-12-16 UTC before the
+review prose. Source: JoostdeWinter/square-packing at
+da4722b87cb17e8c2f1f2cb7bebf682a71f50589, folder n373_dec16.
+
+Verdict. SquareMath/n373.yaml is a packing of 373 unit squares in a square of side
+S = 39600039861438586440617671527634697494571107813992488540672314886426717095573854116186150956877387974538399178716328884688101 / (2 * 10^124)
+  = 19.8000199307192932203088357638173487472855539069962442703361574432133585477869270580930754784386939872691995893581644423440505,
+by Route 1 (sqpack.witness.exact_verify, GMP, 69,378 pairs) and Route 2 (r1278_exact.py,
+3,457 pairs by Method A, 324 clipped by Method B, 0 disagreements), which agree exactly on
+side, least wall clearance and least pair gap. Controls K1-K4: 4 of 4 refused by both.
+ceil12(S) = 19.800019930720, the issue's figure. Standing side at 373:
+198036954362559171/10^16 = 19.8036954362559171 (receipt digest matches, both routes
+accept). Exact margin 0.003675505536623879691164236182... . contraction_margin:
+standing margin 9.439e-10, gain over margin 3.89e6, within_margin false.
+
+F1 (note). The witness file loads as submitted: it carries a claim block
+(coordinate_provenance verified, method exact-algebraic) and names witness.schema.yaml;
+the folder ships a copy of that schema byte-identical to this repository's
+(SHA-256 754ddd6e...). "verified" is the schema's word for coordinates this repository
+can re-derive; whether an imported copy keeps it is the import's.
+F2 (note). exact/n373.pin and coordinates/n0373.txt hold the witness's packing square by
+square; exact/side.txt is S; the folder's SHA256SUMS matches all 17 files it lists.
+F3 (note). The issue's "current value" 19.80369543625592 is the standing side rounded to
+14 places (2.9e-15 above it); its decrease 0.003675506 is the exact margin rounded to 9.
+comparison.csv computes its gain from the binary64 19.803695436255918 and so differs
+from the exact margin from the 16th decimal on.
+F4 (note). Padding: least wall clearance exactly 5e-116, least pair gap just under 1e-115,
+no touching pair and no wall contact. The bound proved is S.
+F5 (note). benchmarks.csv and comparison.csv class the packing "Refinement" and name a
+"prior" of the author's, 19.80002054006474954961..., from
+"Square-Packing-Second-Wave.zip/exact/n373.pin", 6.09e-7 above S and itself below the
+standing side. No file of that name is in the repository at any commit, and the issue
+does not mention it. Not reviewed.
+F6 (note). Kaggle statements read only. benchmarks.csv records a "requested_cutoff" of
+19.80001993071929 and Nevska's reported side as 19.8000199307192932203...0699624 (50
+places); that figure is S truncated at 50 places (hand check after the checker freeze:
+0 <= S - figure < 1e-50). Kaggle/result.csv is a score row from the Kaggle metric
+362888901 for the author's own export Kaggle/n373.csv. No leaderboard was fetched.
+code/metric_check.py loads a Kaggle metric notebook pinned by SHA-256 and executes it;
+neither it nor the notebook was run or fetched.
+F7 (note). The author's programs, read and not run. verify.py: integer walls by axis
+half-width, pairs at squared centre distance >= 2 skipped, four-axis test with contact
+allowed; it returns n(n-1)/2 as its pair count, not the number it tested by axes.
+verify_vertices.py: integer corners, bounding boxes, four-axis projections, counts every
+pair. verify_package.py refuses to run with assertions disabled, which answers the note
+made on the earlier folders. Sound as read.
+F8 (note). AI disclosure: the issue and README say GPT-6.3 Astra; the commit carries a
+Co-Authored-By: Claude Opus 5.5 trailer and a Claude-Session line.
+F9 (note). Identity against the standing packing: no symmetry pairs the two square for
+square; 70 squares move beyond 0.1, largest move 1.005; the new packing tilts 107 squares
+beyond 1 degree, all one way (24.87 to 30.03 degrees), the standing one 104, 52 each way
+(26.50 to 26.96 degrees); no tilt angle is shared within 1e-4 degrees.
+F10 (note). Neighbours: against the manifest's sides no count below 373 stands above S
+and none above 373 stands below it.
+
+Deviations from the frozen plan.
+D1. Route 2 is the 1278 packet's verifier, written by another lane; this lane wrote no
+verifier. Stated in the plan.
+D2. The author's programs were read after both routes had decided and their output had
+been seen, as planned.
+D3. The 50-place comparison in F6 and the float conversions of the gaps were computed by
+hand after the checker freeze; they decide nothing.
+D4. The maintained tools read a byte-identical copy of the witness placed beside this
+repository's schema; no claim block was added.

@@ -1,0 +1,45 @@
+{
+ "program": "r1302_bookkeeping.py",
+ "figures": {
+  "issue_figures_found_in_body": true,
+  "side": "39600039861438586440617671527634697494571107813992488540672314886426717095573854116186150956877387974538399178716328884688101/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "side_decimal": "19.8000199307192932203088357638173487472855539069962442703361574432133585477869270580930754784386939872691995893581644423440505",
+  "side_times_10_to_124_is_an_integer": true,
+  "issue_printed_is_prefix_of_side": true,
+  "issue_bound_is_ceil12": true,
+  "side_le_issue_bound": true,
+  "standing_side": "198036954362559171/10000000000000000",
+  "standing_decimal": "19.8036954362559171",
+  "issue_current": "19.80369543625592",
+  "issue_current_minus_standing": "0.00000000000000290000",
+  "issue_current_is_standing_rounded_to_14": true,
+  "margin_exact": "7351011073247759382328472365302505428892186007511459327685113573282904426145883813849043122612025461600821283671115311899/2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "margin_decimal_30": "0.003675505536623879691164236182",
+  "issue_decrease": "0.003675506",
+  "issue_decrease_is_margin_rounded_to_9": true,
+  "new_strictly_below_standing": true
+ },
+ "neighbours": {
+  "entries": 700,
+  "entries_read_as_binary64": 9,
+  "counts_below_373_with_standing_side_above_new": [],
+  "counts_above_373_with_standing_side_below_new": [],
+  "nearest": {
+   "372": {
+    "side": "19.7933708787865791",
+    "author": "Sergio Fern\u00e1ndez Rubio (GeiserX)",
+    "source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)"
+   },
+   "373": {
+    "side": "19.8036954362559171",
+    "author": "Sergio Fern\u00e1ndez Rubio (GeiserX)",
+    "source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)"
+   },
+   "374": {
+    "side": "19.8261471912852149",
+    "author": "Sergio Fern\u00e1ndez Rubio (GeiserX)",
+    "source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)"
+   }
+  }
+ }
+}

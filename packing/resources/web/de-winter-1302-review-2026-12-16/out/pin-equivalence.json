@@ -1,0 +1,20 @@
+{
+ "program": "r1302_bookkeeping.py",
+ "pin": {
+  "pin_count": 373,
+  "pin_rows": 373,
+  "witness_squares": 373,
+  "denominator_is_10_to_the": 124,
+  "same_side": true,
+  "squares_differing": 0,
+  "same": true
+ },
+ "coordinates_txt": {
+  "rows": 373,
+  "same_side": true,
+  "squares_differing": 0,
+  "same": true,
+  "side_txt_equals_exact_side": true,
+  "side_txt_decimals": 124
+ }
+}
