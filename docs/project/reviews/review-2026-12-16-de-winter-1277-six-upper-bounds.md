@@ -115,7 +115,7 @@ not on whether the packing is valid.
 | --- | --- | --- |
 | Each witness is a packing of $n$ unit squares in the box of its side | decided | true at all six counts, two routes, 0 disagreements |
 | Each stated bound is the side rounded up at 12 places | decided | true: each exact 12-place ceiling equals the issue’s value |
-| Each side is below the current known-best bound | decided | true against `verified_upper_bound` on `main`, exact rationals |
+| Each side is below the current known-best bound | decided | true against the register’s verified upper bound on `main`, exact rationals |
 | The “Current bound” column | decided | rounded to nearest; one unit low in the twelfth place at four counts (F3) |
 | The “Decrease” column | decided | agrees with the exact margins at its 12 places |
 | Each new side beats the previous packing contracted to first contact | measured | true: `within_margin: false` at all six (F5) |
