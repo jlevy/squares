@@ -5,14 +5,14 @@ title: "Import Poojan Vachharajani: Lean 4 proof of s(k^2 - 6) = k for every k >
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T19:01:31.238Z
-updated_at: 2026-12-16T19:01:31.238Z
+updated_at: 2026-12-16T19:01:47.419Z
 ---
 Import bead for jlevy/squares issue 1306 (pj-mathematician, Poojan Vachharajani, opened 2026-12-16T18:40:03Z; two comments when read, through 18:57:59Z), entered in packing/campaign/result-requests.yaml with triage pending by lane-t1306 (think-oqfm) on branch claude/intake-1306-triage-t1306. Stage 4 blind review: think-tivd (lane-r1306).
 
@@ -22,7 +22,7 @@ Source as named: pj-mathematician/square-packing-proofs, folder k2minus6/, relea
 
 Measured on the Git objects, nothing else checked:
 - 55900d3 exists (authored and committed 2026-12-16T18:22:27Z, one commit past the e04c283 read); the annotated tag v1.1.0 names it.
-- The commit changes 133,894 files (55,995,459 insertions, 18 deletions). Folder k2minus6 holds 133,891 files of 6,283,309,168 bytes, of which 133,861 files (6,267,594,610 bytes) are under k2minus6/lean/SqPack, the Lake project (the issue writes k2minus6/lean/). The whole tree at the commit is 205,740 files of 8,094,798,618 bytes (s190/ is the other 71,843).
+- The commit changes 133,894 files (55,995,459 insertions, 18 deletions). Folder k2minus6 holds 133,891 files of 6,283,309,168 bytes, of which 133,861 files (6,267,594,610 bytes) are under k2minus6/lean/SqPack, the Lake project (the issue writes k2minus6/lean/). The whole tree at the commit is 205,740 files of 8,094,798,618 bytes (s190/ holds 71,844 and the root five).
 - k2minus6/lean/SqPack/SqPack/R38CanonicalEleven.lean line 6 states `theorem isOptimal_sq_sub_six_from_eleven {size : N} (lower : 11 <= size) : SqPack.IsOptimal (size ^ 2 - 6) (size : R)` as the README quotes it. lean-toolchain names leanprover/lean4:v4.36.0. receipts/print_axioms.txt line 118 gives [propext, Classical.choice, Quot.sound] for the theorem. LICENSE at the root is Apache 2.0.
 - Two commits follow the pin: bb7c1b4 (README badge DOI changed from 10.5281/zenodo.25241145 to 10.5281/zenodo.25303260) and 5d7e89c (18:55:30Z; k2minus6/README.md and AUDIT.md only: a related-results paragraph naming the k^2-3, k^2-4, k^2-5 reports and issue 1290; "No Lean file changed"). The pin is by commit and stands.
 
