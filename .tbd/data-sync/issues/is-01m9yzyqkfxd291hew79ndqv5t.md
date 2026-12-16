@@ -5,14 +5,14 @@ title: "Import pointer by Joost de Winter: public Kaggle packings (goodpjw2008 U
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T08:36:57.582Z
-updated_at: 2026-12-16T08:36:57.582Z
+updated_at: 2026-12-16T11:29:16.902Z
 ---
 Issue 1279 (account JoostdeWinter, opened 2026-12-16T08:16:38Z, no comments at triage): "Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts". A pointer of the kind of issue 1271, at about 23 times its scale. Entered in result-requests.yaml with triage pending by lane t1278 (think-1mx0). Nothing was fetched from Kaggle, nothing imported, checked or run.
 
@@ -36,3 +36,8 @@ Open, for the owner, not decided here:
 4. Source pin: no dataset version is named; Kaggle datasets are versioned and move (1271 named starter kit v193 and Packing Atlas v55).
 5. Whether to ask the author to attach the CSV (the reply is the coordinator's).
 6. Report order at each count against other open reports was not examined.
+
+## Notes
+
+16 December 2026 (lane t1290, think-l9by): the description names think-1mx0 only as the triage lane that entered issue 1279; that bead is closed and this import never waited on it. What it waits on is the owner's decisions listed in the description (whether and how to import at this scale, credit, licences, the dataset versions to pin), and no bead or pull request stands in its way.
+blocked_on: none
