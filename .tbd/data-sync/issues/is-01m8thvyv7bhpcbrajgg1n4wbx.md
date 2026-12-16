@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 124
+version: 125
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -85,7 +85,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T16:48:01.494Z
+updated_at: 2026-12-16T17:05:49.216Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -189,3 +189,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 ~16:10Z: PR 1301 merged (review of issue 1297, wand125 P1 Clip r9 at e2c24cab; think-ngva closed). Formal statements match the s(11) problem and the classification; kernel-only trust base, three standard axioms; 72 of 114 modules compiled here with digests equal to the author builds, 71 kernel-replayed; the 42-module witness chain and CheckFinal not replayed (memory: Run modules peak near 10 GiB, a lane process was OOM-killed). T and the eight layouts agree exactly with the record. Owner questions: whether and as what a second formalization is recorded, bearing on T-112 C3, credit, licence (none stated), full replay on a larger host.
 
 - 2026-12-16 ~17:45Z: PR 1300 merged (f389e8d8; atlas first-paint fix, think-pusk closed) after an independent review confirmed the diagnosis (0.3924 on main with scripts delayed, 0 on the branch; 0 of 125 racing runs over 0.1), found no reader-facing regression, and added a browser-free guard test to the quick lane. Owner items: the two browser tests run only after merge (moving them onto the frontend job is a tier decision); visible change at first paint; results.html shift under CPU throttle is pre-existing. Main (with the fix) merged into the 1290 review branch, head 56ffe981, CI running.
+
+- 2026-12-16 ~18:10Z: PR 1296 merged (review of issue 1290; think-xu99 closed) after its head with the atlas fix merged in passed every check. No intake PR is open. Open review beads waiting on inputs: think-7l26 (1287, archive unreachable), think-l7ga (1253 update zip), think-x05n (Mira seven-tilt layout), think-h94p (1114 reply and owner questions).

@@ -3,9 +3,9 @@ type: is
 id: is-01m9z981tpmexqaca9j8mdppg0
 title: "Blind stage-4 review of issue 1290 (de Winter: s(k^2 - 6) = k for 10 <= k <= 31 and 796 raised lower bounds, folder lower_bounds_dec16)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1290
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T11:19:20.150Z
-updated_at: 2026-12-16T13:10:56.188Z
+updated_at: 2026-12-16T17:05:48.785Z
 started_at: 2026-12-16T11:19:21.902Z
+closed_at: 2026-12-16T17:05:48.783Z
+close_reason: PR 1296 merged
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
