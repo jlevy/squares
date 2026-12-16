@@ -1,0 +1,20 @@
+result rows: 15 main: 13 controls: 2
+distinct files: 13
+stored digest in the list: 13
+regenerated digest = listed: 13
+bytes identical flag: Counter({'True': 13})
+e1check2 ACCEPT: 13 checker_f1 ACCEPT: 13 verdict: Counter({'PROVED': 13})
+cases: ['(10,12,13,19)', '(10,13,14,16)', '(10,13,16,19)', '(13,14,15,16)', '(5,13,14,22)', '(7,10,16,19)', '(7,14,15,16)', '(7,15,16,19)'] 8
+bytes: 446524683 containment leaves: 55
+total cpu h: 3.7 wall h: 3.72
+started: 2026-12-11 20:22:10 to 2026-12-12 00:55:47
+control: z3_108_113.cert True True 3 trees identical; splits main/control 1/1, splits on the angle of tile 0 main/control 0/0
+control: b092_m1_na.cert False False 199 line 485138: main=b'S 0 0 533' control=b'S 0 2 264'; splits main/control 59/99, splits on the angle of tile 0 main/contr
+options rows: 177 files = listed: True digests = listed: True
+  by driver/engine: Counter({('open_case/h1_tree.py', 'engine_f1'): 154, ('open_case/h1_certify.py', 'engine_f1'): 15, ('open_case/h1_certify.py', 'engine_h1'): 8})
+  regenerated yes: 13 = result files: True
+  cases: Counter({'(7,15,16,19)': 57, '(5,13,14,22)': 29, '(10,12,13,19)': 23, '(7,10,16,19)': 18, '(10,13,14,16)': 16, '(13,14,15,16)': 12, '(7,14,15,16)': 12, '(10,13,16,19)': 10})
+  options sources: {'run record  engine record ; SHA-256 recorded': 164, 'run record  engine record ; SHA-256 recorded by the check': 2, 'no run record; options inferred from the file name and header, confirmed by regeneration (records/h1_regeneration_2026-12-11/results.tsv)': 4, 'engine-stage record  ; no SHA-256 recorded': 7}
+of the 13, digest read by a Lean fact: 10
+of the 177, digest read by a Lean fact: 133
+h1 digests in the tree table: 188 listed digests among them: 177
