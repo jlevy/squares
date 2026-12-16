@@ -24,43 +24,13 @@ ESCAPES = [
     "declare_syntax_cat", "notation", "+native", "#eval",
 ]
 
-CODE = """
-import Mathlib.Tactic
-theorem a : 1 = 1 := by sorry
-theorem b : 1 = 1 := by admit
-axiom c : False
-theorem d : 2 + 2 = 4 := by native_decide
-theorem d' : 2 + 2 = 4 := by decide +native
-theorem e : True := Lean.ofReduceBool _ _ rfl
-#eval Lean.reduceBool true
-theorem f : True := Lean.trustCompiler
-@[implemented_by g] def h := 1
-@[extern "x"] def i : Nat := 1
-unsafe def j := 1
-partial def k : Nat := k
-opaque l : Nat
-@[csimp] theorem m : h = h := rfl
-set_option debug.skipKernelTC true
-run_cmd pure ()
-run_elab pure ()
-initialize pure ()
-elab "foo" : tactic => pure ()
-macro "bar" : tactic => `(tactic| rfl)
-syntax "baz" : term
-declare_syntax_cat qux
-notation "Z" => Nat
-"""
+# The two Lean fixtures live in files, not in strings here: the repository's gate against
+# JavaScript in Python reads Lean's `=>` as an arrow function. Their text is what the frozen
+# self-test (r1293_selftest.frozen.txt) held inline.
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+CODE = (FIXTURES / "k0a-escapes.lean").read_text()
 
-DECOY = '''
-import Mathlib.Tactic
--- sorry admit axiom native_decide +native ofReduceBool #eval
-/- sorry /- nested axiom unsafe -/ still comment native_decide implemented_by -/
-/-- doc: sorry axiom extern partial opaque csimp skipKernelTC run_cmd run_elab -/
-theorem t : 1 = 1 := rfl
-def s : String := "sorry axiom native_decide \\" unsafe initialize elab macro syntax"
-/-! module doc declare_syntax_cat notation trustCompiler reduceBool -/
-def u : String := "+native #eval"
-'''
+DECOY = (FIXTURES / "k0b-decoy.lean").read_text()
 
 
 def k0ab() -> dict:
