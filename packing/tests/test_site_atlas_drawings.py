@@ -12,7 +12,7 @@ from typing import Any
 
 import pytest
 
-from devtools import preview_site, render_frontier_page
+from devtools import check_site_rendering, preview_site, render_frontier_page
 from sqpack.probes import probe
 from tests import site_browser, site_renders
 
@@ -155,3 +155,43 @@ def test_drawing_chooser_keyboard_and_unscripted_default(
             )
     finally:
         page.close()
+
+
+def _control_boxes(browser: Any, address: str, width: int, *, atlas_scripts: bool) -> Any:
+    """Where the atlas's controls box and each strip in it stand at `width`, with the
+    atlas's own scripts run or refused; scripting itself stays on either way."""
+    context = browser.new_context(viewport={"width": width, "height": 900})
+    try:
+        if not atlas_scripts:
+            context.route("**/atlas-*.js", lambda route: route.abort())
+        page = context.new_page()
+        page.goto(address, wait_until="load")
+        check_site_rendering.wait_for_fonts(page)
+        controls = page.locator("[data-atlas-controls]")
+        strips = controls.locator(":scope > *")
+        assert page.locator("[data-atlas-drawings]").is_visible()
+        return [controls.bounding_box(), *(strip.bounding_box() for strip in strips.all())]
+    finally:
+        context.close()
+
+
+@pytest.mark.parametrize("width", [390, 1280])
+@pytest.mark.parametrize("name", ["index.html", "atlas.html"])
+def test_the_controls_stand_where_the_atlas_scripts_leave_them(
+    browser: Any, site: str, name: str, width: int
+) -> None:
+    """The first response lays the controls out as the scripts leave them (think-pusk).
+
+    The drawings strip arrived `hidden` and `atlas-view.js` revealed it. A frame painted
+    before that script ran showed Scale and Range on one line at 390 px; the reveal put
+    three strips on three lines and moved the key and the tiles down 67 px, one of the
+    two moves in the layout shift of 0.392 that the rendering gate read whenever the
+    paint won the race: alone it reads 0.019, the tiles' empty box alone 0.209, and the
+    two in one frame 0.392. Refusing the atlas's scripts holds the page at that first
+    frame, so the comparison does not depend on which came first.
+    """
+    address = f"{site}/{name}"
+    first = _control_boxes(browser, address, width, atlas_scripts=False)
+    settled = _control_boxes(browser, address, width, atlas_scripts=True)
+    assert None not in first
+    assert first == settled
