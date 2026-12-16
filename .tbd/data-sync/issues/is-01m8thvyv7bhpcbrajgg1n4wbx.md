@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 100
+version: 102
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -72,10 +72,11 @@ child_order_hints:
   - is-01m9z7qf82g0gtzz9sxa2yym3x
   - is-01m9z7v9r4dysxdqdr4p8xftg5
   - is-01m9z7vb9q4cebxdkt3sj9pmd6
+  - is-01m9z981tpmexqaca9j8mdppg0
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T10:54:55.287Z
+updated_at: 2026-12-16T11:19:22.703Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -151,3 +152,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 ~10:45Z: PR 1285 merged (review-2026-12-16-de-winter-1278-eleven-upper-bounds.md; pins 52aabe54 and 84c36205). First pass 11 of 11 accepted by two exact routes; second pass 6 of 6 replaced witnesses accepted, each smaller. Minor finding: the eight pinwheel witness files lack a claim block, so the loader refuses them as submitted. At 1000 the register holds the integer grid of side 32, not the Kaggle figure the issue compares with. A third author version (comment 10:15:56Z, source 8a6dbbf6; 421, 876, 999 replaced again) is NOT covered; think-uq5s stays open for a third pass.
 
 - 2026-12-16 10:55Z: new issues 1286 (Gold14526, s(38) > 6.580002039) and 1287 (Gold14526, s(18) > 4.815 and s(19) > 4.883, stated as weaker than values already reported). Launched lane-r1286 (think-8ew7) and lane-r1287 (think-7l26), blind reviews; triage bead think-xzjc waits for the records PR 1288 to merge (same files). lane-r1278c is on the third version of 1278.
+
+- 2026-12-16 11:25Z: PR 1289 merged (third pass on 1278 at pin 8a6dbbf6: 421, 876, 999 accepted by both exact routes; think-uq5s closed). New issue 1290 (de Winter: 21 exact values s(k^2-6)=k and 796 raised lower bounds; source head 9547af04): review bead think-xu99, lane-r1290.
