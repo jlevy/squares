@@ -3845,12 +3845,13 @@ repositories:
       digest. The packet retains no file of the source. No Lean file was built and no
       board replayed. Nothing to import by this read.
   - url: https://github.com/jlevy/squares
-    read_through: a6bf72dca8b2507ee1a16a921269282ad25668d4
+    read_through: 2dd2058b577d1be1547855d9b26b5734bf37dacf
     read_on: '2026-12-16'
     note: >-
-      Main through #1282: the eleven commits past the 0975893 read, the merges of #1283
+      Main through #1285: the commits past the 0975893 read, the merges of #1283
       (issues 1278, 1279 and 1281 entered with triage pending, three reads in this
       file), #1284 (the response read of the 16 December answers on issue 1114, with its
-      packet) and #1282 (the stage 4 review of issue 1277, with its packet), 56 files.
-      They add two review documents with their document-map and SYNOPSIS rows and
-      register nothing. Main retains it. Nothing to import.
+      packet), #1282 (the stage 4 review of issue 1277, with its packet) and #1285 (the
+      stage 4 review of issue 1278, with its packet). They add three review documents
+      with their document-map and SYNOPSIS rows and register nothing. Main retains it.
+      Nothing to import.

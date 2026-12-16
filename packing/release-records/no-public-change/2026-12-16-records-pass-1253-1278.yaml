@@ -9,8 +9,8 @@ reason: >-
   Reads the authors' comments of 16 December into the entries for issues 1253 (a stated
   MIT licence and an attached update, queued under the new bead think-l7ga) and 1278 (two
   comments replacing six witnesses with smaller stated sides, under think-8f45) in
-  packing/campaign/result-requests.yaml, adds to the entries for issues 1114 and 1277 the
-  notes that point at the two reviews of 16 December now on main, corrects the measure of
+  packing/campaign/result-requests.yaml, adds to the entries for issues 1114, 1277 and
+  1278 the notes that point at the three reviews of 16 December now on main, corrects the measure of
   three replay costs in the 1114 entry from CPU-hours to summed wall time, and records
   four watch reads in packing/campaign/intake-watch.yaml. Registers no result, changes no
   rung or claim status, and modifies no paper content or layout. The paper keeps its

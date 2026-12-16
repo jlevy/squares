@@ -47024,11 +47024,28 @@ issues:
       else: its README and the certificate and witness of each of the three counts. So
       the folder has held three packings at 421, 876 and 999 (at 52aabe5, 84c3620 and
       8a6dbbf) and two at 707, 937 and 1000 (at 52aabe5 and 84c3620); each earlier one
-      exists only at its commit. Nothing is retained, checked or run here. Whether the
-      review lane's pin covers the files of 8a6dbbf was not established by this read:
-      it was told of the first update, and this second one is recorded in think-8f45 for
-      it. Which commit the import pins at each count, and whether any earlier packing is
-      recorded, are open there.
+      exists only at its commit. Nothing is retained, checked or run by this read. Which
+      commit the import pins at each count, and whether any earlier packing is recorded,
+      are open in think-8f45.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-xyjd):
+      docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
+      (think-uq5s; receipts in packing/resources/web/de-winter-1278-review-2026-12-16/).
+      Its verdict covers two of the three versions. First, all eleven packings at
+      52aabe548c21d02b9b0641a447d71b437c7c0aca are valid and each proves the bound the
+      issue states, by two exact routes, with nine findings, one minor and eight notes,
+      none blocking. Second, in a second pass that was not blind to the first, all six
+      packings replaced at 84c36205cc245aacaa4a47dc537f0715bb26b8ed (the comment of
+      09:02:47Z) are valid, each proves the bound that comment states and each is
+      smaller than the packing it replaces. It does not cover the third version: the
+      packings at 421, 876 and 999 of 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8, which
+      the comment of 10:15:56Z reports, are reviewed by no one, and the review says
+      itself that a commit after 84c3620 is not covered. So the smallest sides stated
+      at 421, 876 and 999 are unreviewed, while those at 343, 556, 707, 735, 912, 937,
+      978 and 1000 are the reviewed ones. The review ran none of the author's programs
+      and fetched no source packing. It registers nothing: triage stays pending, every
+      result stays queued on think-8f45, and every owner question stays open.
   - number: 1279
     title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
     author: JoostdeWinter
