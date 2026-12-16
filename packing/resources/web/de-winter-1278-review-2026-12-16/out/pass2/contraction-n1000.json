@@ -1,0 +1,36 @@
+{
+ "format": "contraction-margin-v1",
+ "n": 1000,
+ "certificate": {
+  "label": "standing",
+  "input": "witness-center-basis",
+  "path": "n-1000.yaml",
+  "outside_repository": true,
+  "sha256": "9d8d109e746b52649bff94c39f92e5029cbb1f1922525ba7fbd045607487487c"
+ },
+ "side": "32",
+ "lambda_star": "1",
+ "one_minus_lambda_star": "0.000000e+00",
+ "binding_pair": [
+  1,
+  2
+ ],
+ "contracted_side": "32",
+ "margin": "0",
+ "margin_float": "0.000000e+00",
+ "against": {
+  "certificate": {
+   "label": "issue1278",
+   "input": "witness-center-basis",
+   "path": "n1000.yaml",
+   "outside_repository": true,
+   "sha256": "6d272802cadf0c3ce5f7658595944ca866472ce7f782147e92f456b8c25c2759"
+  },
+  "side": "3199679088886686182500340888304297207281177802401540822374240058597504844013/100000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gain": "320911113313817499659111695702792718822197598459177625759941402495155987/100000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gain_float": "3.209111e-03",
+  "gain_over_margin": null,
+  "within_margin": false
+ },
+ "cpu_seconds": 31.64
+}

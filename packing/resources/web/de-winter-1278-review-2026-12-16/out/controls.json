@@ -1,0 +1,1154 @@
+{
+ "program": "r1278_route1_controls_v2.py",
+ "python": "3.14.7",
+ "controls_total": 44,
+ "refused_by_both": 44,
+ "controls": {
+  "343": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 191 moved gap + 1e-30 toward square 141",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 141 and 191 overlap"
+     ],
+     [
+      "overlap",
+      "squares 143 and 191 overlap"
+     ]
+    ],
+    "route1_failure_count": 2,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=2 B=2 first=[(141, 191), (143, 191)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 152 violates x<=s"
+     ],
+     [
+      "container",
+      "square 152 violates x<=s"
+     ],
+     [
+      "container",
+      "square 153 violates x<=s"
+     ],
+     [
+      "container",
+      "square 153 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 68,
+    "route2_refused": true,
+    "route2_reason": [
+     "67 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "12499999999570145250000000000000000000000000000000000000000000000000000000000003695497823405000000000000000000000000000000000000000000003695497823341458871324809749/12500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003695497823405000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 8,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1",
+     "overlapping pairs: A=4 B=4 first=[(0, 7), (0, 1), (0, 133), (0, 54)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-3332746085822723153826127931606871244875896995908321926369519375991972533327458615749770781518087124356635102895678045961382464827646191720450027110708963633665605737955230613083095208028826060106505070774100595437536748138496896491278700101923691408765861786017121308285965727628264017770003716149922801729285307406234144515763139815732061986960825589617064413696348267/5331491466128374224622255733042553862303787918659233215362423147670917666382273920674394955168916443910981831353604880479698264851835730988407933232672450265448804428382560809716676676707198850306177933462420999594643685695036129512206591473295365981247599037995490156199339179938003219165305272450000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 342 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 342)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "421": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 50 moved gap + 1e-30 toward square 3",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 3 and 50 overlap"
+     ],
+     [
+      "overlap",
+      "squares 4 and 50 overlap"
+     ]
+    ],
+    "route1_failure_count": 2,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=2 B=2 first=[(4, 50), (3, 50)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "124999999996423807500000000000000000000000000000000000000000000000000000000000000000000004900000000000000000000000000000000000000000000000000000002449999999929907313/250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004900000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 145 violates x<=s"
+     ],
+     [
+      "container",
+      "square 145 violates x<=s"
+     ],
+     [
+      "container",
+      "square 146 violates x<=s"
+     ],
+     [
+      "container",
+      "square 146 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 80,
+    "route2_refused": true,
+    "route2_reason": [
+     "79 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "2683928811795665170788035935751868841531934881310643395104649813725238325263754591383362872241028863894550575478390038652153921149555191888810655602554124779792684574946203141691032095881159386207583371593088844192707048779523114646311216519942974592045538787119110490618494670156309998033684700507717765918342057/2683928812052398990930086369531014503475050112139382866072199808101297632505994794169214929617920194400492487533295075981551127563802862992923046099776245719474405928359989686470779612356240264809804647590629388165885439873880836018129430072928623116871560533243548076146619110573445960880877144900000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 8,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1",
+     "overlapping pairs: A=4 B=4 first=[(0, 7), (0, 1), (0, 160), (0, 153)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-6594721387321043641786515640159971650722106226573278462173218561368817961557977064327205001104087293958870453831702981355534106482282385806894553769582889040594826876567396037594163484476622555103084477034833614171135325364744997837533333260095477570450361371492775706145203977645000332709569936131131015077159074915211780205926431963552924932990641064123671545571082329/10735715248209595963720345478124058013900200448557531464288799232405534487622325429922578346918611352769309655319406124417722386167451481404259903847212241921376131232349728167444815903596996048623982274943095767527285619936754988687220021044582662757205618251122856117996897805727808429245833776900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "124999999996423807500000000000000000000000000000000000000000000000000000000000000000000004900000000000000000000000000000000000000000000000000000002449999999929907313/250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004900000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 420 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 420)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "124999999996423807500000000000000000000000000000000000000000000000000000000000000000000004900000000000000000000000000000000000000000000000000000002449999999929907313/250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004900000000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "556": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 16 moved gap + 1e-30 toward square 3",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 2 and 16 overlap"
+     ],
+     [
+      "overlap",
+      "squares 3 and 16 overlap"
+     ]
+    ],
+    "route1_failure_count": 2,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=2 B=2 first=[(3, 16), (2, 16)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 54 violates x<=s"
+     ],
+     [
+      "container",
+      "square 54 violates x<=s"
+     ],
+     [
+      "container",
+      "square 55 violates x<=s"
+     ],
+     [
+      "container",
+      "square 55 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 92,
+    "route2_refused": true,
+    "route2_reason": [
+     "91 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "1024964954862692895330656949776074347065032242489289252297053280754181491532636659793557327509376853830752622091315517219931003984932561253430301415628873/1024975494656226479333639542116494558288362402970421015235706739460538933913730854990633741680786586361940765382119491915240685220136879396527516920900000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 10,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1",
+     "overlapping pairs: A=6 B=6 first=[(0, 5), (0, 429), (0, 1), (0, 430), (0, 18)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-129109724795994078407893285864535261493039745455029816744909096441754543408140210689599528611901516305316588648301012253357863504318565337207204774261682665082337539460641034827752987980597777/204995098931245295866727908423298911657672480594084203047141347892107786782746170998126748336157317272388153076423898383048137044027375879305503384180000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 555 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 555)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000000000000000"
+   }
+  },
+  "707": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 1 moved gap + 1e-30 toward square 0",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 1 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 1)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "699/12500000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 451 violates x<=s"
+     ],
+     [
+      "container",
+      "square 451 violates x<=s"
+     ],
+     [
+      "container",
+      "square 452 violates x<=s"
+     ],
+     [
+      "container",
+      "square 452 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 74,
+    "route2_refused": true,
+    "route2_reason": [
+     "73 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "21096452227975814105013473576530416909532101104756369869620965342127/200937763087469272086418366264687355872067152127432115236939062350781250000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 4,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "54006917703618083798242662520611531703219006657879408408966645350738227503281999809/514400673503921336541231017637599631032491909446226215006563999618000000000000000000000000000000",
+    "route2_least_wall_clearance": "699/12500000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 706 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 706)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "699/12500000000000000"
+   }
+  },
+  "735": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 45 moved gap + 1e-30 toward square 43",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 42 and 45 overlap"
+     ],
+     [
+      "overlap",
+      "squares 43 and 45 overlap"
+     ]
+    ],
+    "route1_failure_count": 2,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=2 B=2 first=[(43, 45), (42, 45)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/250000000000000000000000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 113 violates x<=s"
+     ],
+     [
+      "container",
+      "square 113 violates x<=s"
+     ],
+     [
+      "container",
+      "square 434 violates x<=s"
+     ],
+     [
+      "container",
+      "square 434 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 94,
+    "route2_refused": true,
+    "route2_reason": [
+     "94 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "644385419766180625281922005412584545143684899156210439192307159458021373/114811963577792452541085946347551444925444586491103967433890246162760940100000000000000000000000000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 4,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "644385419766180625281922005412584545143684899156210439192307159458021373/114811963577792452541085946347551444925444586491103967433890246162760940100000000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/250000000000000000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 734 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 734)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "1/250000000000000000000000000000000000"
+   }
+  },
+  "876": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 448 moved gap + 1e-30 toward square 429",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 429 and 448 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(429, 448)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "3/156250000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 429 violates x<=s"
+     ],
+     [
+      "container",
+      "square 429 violates x<=s"
+     ],
+     [
+      "container",
+      "square 430 violates x<=s"
+     ],
+     [
+      "container",
+      "square 430 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 104,
+    "route2_refused": true,
+    "route2_reason": [
+     "103 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "3/78125000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 4,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "3/78125000000000",
+    "route2_least_wall_clearance": "3/156250000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 875 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 875)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "3/156250000000000"
+   }
+  },
+  "912": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 320 moved gap + 1e-30 toward square 312",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 312 and 320 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(312, 320)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "43/1000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 339 violates x<=s"
+     ],
+     [
+      "container",
+      "square 339 violates x<=s"
+     ],
+     [
+      "container",
+      "square 370 violates x<=s"
+     ],
+     [
+      "container",
+      "square 370 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 48,
+    "route2_refused": true,
+    "route2_reason": [
+     "48 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "32496106716024303262721278781149465627482297920541888919534558773/682890963246941933306909391543414054813466318216626173552451802250000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 4,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "32496106716024303262721278781149465627482297920541888919534558773/682890963246941933306909391543414054813466318216626173552451802250000000000000",
+    "route2_least_wall_clearance": "43/1000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 911 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 911)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "43/1000000000000000"
+   }
+  },
+  "937": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 135 moved gap + 1e-30 toward square 134",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 134 and 135 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(134, 135)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/20000000000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 385 violates x<=s"
+     ],
+     [
+      "container",
+      "square 385 violates x<=s"
+     ],
+     [
+      "container",
+      "square 386 violates x<=s"
+     ],
+     [
+      "container",
+      "square 386 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 116,
+    "route2_refused": true,
+    "route2_reason": [
+     "115 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "8040070868679801797949965745503483057878163031621202135801122922558453084821312749336631646857928828260849802624554513523902615073626217482035315862426645094669060645652264066602914354171486241255401873432008744128759523549877201406451313981884424135722377993794691814669366284329671330996967629048241825700380647360539565239853131320311740614757/80400708687609302813272113608460859605021748051710084498708367776738702760950741104877120758163608968433123846676901539845402579382540895798113512803964527212868790979075052288492789913046841140766597901403680182527087050754637615739375556590675066170642559991828925974931056596957864482573604050000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 4,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "8040070868679801797949965745503483057878163031621202135801122922558453084821312749336631646857928828260849802624554513523902615073626217482035315862426645094669060645652264066602914354171486241255401873432008744128759523549877201406451313981884424135722377993794691814669366284329671330996967629048241825700380647360539565239853131320311740614757/80400708687609302813272113608460859605021748051710084498708367776738702760950741104877120758163608968433123846676901539845402579382540895798113512803964527212868790979075052288492789913046841140766597901403680182527087050754637615739375556590675066170642559991828925974931056596957864482573604050000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/20000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 936 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 936)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "1/20000000000000000000000"
+   }
+  },
+  "978": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 309 moved gap + 1e-30 toward square 308",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 308 and 309 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(308, 309)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "11/1000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 376 violates x<=s"
+     ],
+     [
+      "container",
+      "square 376 violates x<=s"
+     ],
+     [
+      "container",
+      "square 394 violates x<=s"
+     ],
+     [
+      "container",
+      "square 394 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 68,
+    "route2_refused": true,
+    "route2_reason": [
+     "68 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "36992352352679666891889991084027616452683223872379273383152203/2544501861160832888662155974795738569456310072268669291819090250000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 4,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "36992352352679666891889991084027616452683223872379273383152203/2544501861160832888662155974795738569456310072268669291819090250000000000000",
+    "route2_least_wall_clearance": "21999999999999999/2000000000000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 977 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 977)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "11/1000000000000000"
+   }
+  },
+  "999": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 460 moved gap + 1e-30 toward square 385",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 385 and 460 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(385, 460)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "45327/3125000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 482 violates x<=s"
+     ],
+     [
+      "container",
+      "square 482 violates x<=s"
+     ],
+     [
+      "container",
+      "square 483 violates x<=s"
+     ],
+     [
+      "container",
+      "square 483 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 112,
+    "route2_refused": true,
+    "route2_reason": [
+     "111 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "4532673244514788850647965037024541872051410446903788140696713484939/312500000000000000000036835979072656250000000803047495690443726632812500000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 4,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "4532673244514788850647965037024541872051410446903788140696713484939/312500000000000000000036835979072656250000000803047495690443726632812500000000",
+    "route2_least_wall_clearance": "45327/3125000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 998 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 998)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "45327/3125000000000000"
+   }
+  },
+  "1000": {
+   "K1_tightest_pair_overlap": {
+    "perturbation": "square 464 moved gap + 1e-30 toward square 463",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 463 and 464 overlap"
+     ],
+     [
+      "overlap",
+      "squares 464 and 471 overlap"
+     ]
+    ],
+    "route1_failure_count": 2,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=2 B=2 first=[(464, 471), (463, 464)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000"
+   },
+   "K2_box_shrink": {
+    "perturbation": "side set to greatest corner coordinate - 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "container",
+      "square 378 violates x<=s"
+     ],
+     [
+      "container",
+      "square 378 violates x<=s"
+     ],
+     [
+      "container",
+      "square 379 violates x<=s"
+     ],
+     [
+      "container",
+      "square 379 violates x<=s"
+     ]
+    ],
+    "route1_failure_count": 114,
+    "route2_refused": true,
+    "route2_reason": [
+     "113 corners outside the box"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "999999999927730700000000000000000000000000000000000000000000000000000000000001306104659604900000000000000000000000000000000000000000001306104659557711444349062858773/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001306104659604900000000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+   },
+   "K3_corner_deform": {
+    "perturbation": "basis cosine of square 0 raised by 1e-30",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "shape",
+      "square 0 edge 0 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 1 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 2 is not unit length"
+     ],
+     [
+      "shape",
+      "square 0 edge 3 is not unit length"
+     ]
+    ],
+    "route1_failure_count": 9,
+    "route2_refused": true,
+    "route2_reason": [
+     "square 0: basis is not a unit vector",
+     "square 0: edge 0 does not have length 1",
+     "square 0: edge 1 does not have length 1",
+     "square 0: edge 2 does not have length 1",
+     "square 0: edge 3 does not have length 1",
+     "overlapping pairs: A=5 B=5 first=[(0, 10), (0, 1), (0, 393), (0, 107), (0, 108)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-192186688139917422424527874565203173243528096913703563631413220381306237044767554765243173769997474564508956419335701750019265293666737901178744362015348190734075971816534306569919862002657971939185027167354890599187244946254987501616243246104706192361667829633038217843531857059284020998164200024110082444418130945861688066025753562324091/317329700937615525929739650042488122245107993151993380119822799302661028259741053748443413684066090111786733752195801163165501660192638261032821724875078205242708377765509045418388421600837355518472444962639306149649512205655857851926941191517860251156170381575894692753623699458021299454748864753125000000000000000000000000000000000000000000000000000000000000000000000",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000"
+   },
+   "K4_duplicate_square": {
+    "perturbation": "last square given the first square's geometry",
+    "route1_refused": true,
+    "route1_reason": [
+     [
+      "overlap",
+      "squares 0 and 999 overlap"
+     ]
+    ],
+    "route1_failure_count": 1,
+    "route2_refused": true,
+    "route2_reason": [
+     "overlapping pairs: A=1 B=1 first=[(0, 999)]"
+    ],
+    "route2_method_ab_disagreements": 0,
+    "route2_least_pair_gap": "-1",
+    "route2_least_wall_clearance": "1/2000000000000000000000000000000000000000000000000000000000"
+   }
+  }
+ }
+}

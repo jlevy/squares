@@ -1,0 +1,21 @@
+{
+ "decisions": {},
+ "program": "r1278_exact.py",
+ "python": "3.14.7",
+ "selftest": {
+  "K0a": true,
+  "K0b": true,
+  "K0c": true,
+  "K0d": true,
+  "K0e": true,
+  "K0f": true,
+  "K0g": true,
+  "K0g_counts": {
+   "disjoint": 122,
+   "overlapping": 178,
+   "touching": 3
+  },
+  "K0h": true,
+  "all_passed": true
+ }
+}
