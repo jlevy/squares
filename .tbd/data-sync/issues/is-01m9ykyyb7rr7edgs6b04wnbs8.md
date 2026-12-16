@@ -5,14 +5,14 @@ title: "Evidence update for T-395 (#1228): Karakuş's c2dc512 changes eight file
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T05:07:21.575Z
-updated_at: 2026-12-16T05:07:21.575Z
+updated_at: 2026-12-16T05:20:11.138Z
 ---
 Found by lane w1216a on the watch read of 2026-12-16 (sweep of 04:55Z, think-lg43). NOT imported, NOT reviewed, nothing checked, nothing run. File facts only; whether any registered evidence moves is for this bead's owner.
 
@@ -36,3 +36,5 @@ File pins at c2dc512 are the same blobs as at the head 8be3389 for these paths (
 The rest of the commit is outside unit squares in a square: a proposed computer-assisted proof of s_3(16) = 3 (verification/external/sixteen/, CubePacking/Sixteen/), s_3(114) > 4.98595 and s_3(n) = 5 for 115 <= n <= 125 from square-containing sections and the planar s(21) = 5 (papers/twenty-squares-from-114-cubes), a fractional piercing bound 52/3 <= tau*_3(3) <= 18 and tau_3(3) = 20 (proposed), described in the read for the owner.
 
 Owner question: does T-395's half-integer-gain evidence take this Lean theorem (a packet at c2dc512 or 8be3389 and a replay under think-t4at), or does the registered evidence stay at f87a048.
+
+blocked_on: none

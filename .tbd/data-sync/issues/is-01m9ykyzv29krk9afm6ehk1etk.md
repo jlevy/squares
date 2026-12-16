@@ -5,14 +5,14 @@ title: "Evidence update for T-383 (#1050): Mira-Cult/math 34804d25 changes proof
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T05:07:23.106Z
-updated_at: 2026-12-16T05:07:23.106Z
+updated_at: 2026-12-16T05:20:12.031Z
 ---
 Found by lane w1216a on the watch read of 2026-12-16 (sweep of 04:55Z, think-lg43). NOT imported, NOT reviewed, nothing checked, nothing run. File facts only; whether any registered evidence moves is for this bead's owner. think-8x11 (delegate codex-intake-1119-01a1fb) owns T-383's import and retention and was not touched.
 
@@ -27,3 +27,5 @@ No other file of the folder changes in the 56 commits; README.md of the folder d
 What it may bear on: the stage 4 review of #1050 (docs/project/reviews/review-2026-11-20-mira-1050-n18.md) read proof.md and ran check_stabs.py at the pin; the pin is by commit and digest and stands. The proof text's account of which cases use the reflection changed, and a checker's failure mode under -O changed; whether the review's case map already treats case 92 as reflected, and whether any replay here ran with -O, was not looked at.
 
 Owner question: does T-383's evidence note the upstream correction (a re-read of the case 92 terminal regions against the review's case map), under think-8x11 or here.
+
+blocked_on: none
