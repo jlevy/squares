@@ -4013,3 +4013,58 @@ repositories:
       add one review document with its packet and its document-map and SYNOPSIS rows,
       extend one review document and its packet, change two campaign records and add
       one release record, and register nothing. Main retains it. Nothing to import.
+  # The watch read of 16 December 2026 after the sweep of 19:52Z, lane w1216k (think-2aii).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: a0a6adbc963ba07b7c18cc302a6dae1e37911ae8
+    read_on: '2026-12-16'
+    bead: think-jn0z
+    note: >-
+      Two commits of 16 December past the 8be3389 read. e1c7733 (18:55:55Z): "s(k^2-6)=k",
+      on 55 files. It adds SquarePacking/Finite/SixDeletions.lean with five modules under
+      SixDeletions/, Finite/StrictCover.lean and CubePacking/SevenDeletions.lean, the
+      manuscript papers/six-deletions-from-a-square-grid (tex and pdf), and
+      verification/external/six-deletions/ (36 files at the head). Of those, 21 under
+      upstream/ are, by its README, unchanged copies with a digest list: the eleven/,
+      analytical/ninetyfour/ and analytical/eighteen/ certificates and checkers of
+      JoostdeWinter/square-packing at 9547af0, lower_bounds_dec16 (MIT, in
+      LICENSE-de-Winter.txt), the source of #1290, and Vachharajani's FundedData.lean
+      from s190 at 3a9d064 (Apache-2.0), the folder T-421's packet pins. The source
+      states, as a computer-assisted theorem, that for integers a, b >= 14 a covering
+      measure of mass ab - 6.258339660 exists, so a rectangle of width below a and
+      height below b holds at most ab - 7 unit squares; with de Winter's certificates
+      at sides 10 to 13 it states s(k^2 - 6) = k for every k >= 10, and by its six-face
+      transfer s_3(k^3 - 7) = k for unit cubes. a0a6adb (19:41:41Z), the head: "s(75)=9,
+      so s(k^2-6)=k for k>=9", on 25 files. It adds nine/ (line masses, 6,513
+      directional selector seeds, two C++ checkers, the first adapted from de Winter's
+      side-ten checker, and two Python drivers) and states s(75) = 9, hence the family
+      from k = 9 and s_3(722) = 9, with the cube statement extended to k >= 5 by its
+      weighted-plane check. Its status by its own account: computer-assisted. The Lean
+      theorems (minimumSide_75, minimumSide_six_deletions,
+      packingNumber_rectangle_six_deletions) take the certificates as hypotheses
+      (nine.Certified or nineCross.Certified, Uniform, FiniteChecks), which the external
+      Python and C++ checks and the paper supply; the README says the line-array
+      interpretation, the reduction to finitely many directions and the coverage of all
+      positions and tilts are outside Lean. It credits Vachharajani (#1261) with s(190)
+      = 14 and the periodic-wall idea and de Winter (#1290) with sides 10 to 31, and
+      does not name #1306. Against this record: #1290 reports the family for 10 <= k <=
+      31 (think-0dwa) and #1306 a Lean proof for every k >= 11 (think-uf7y, review
+      think-tivd), both with triage pending, and no issue reports this source. s(75) =
+      9 is a value neither issue claims: the register holds n = 75 open, with verified
+      upper bound 9 and verified lower bound 1790813/200000 = 8.954065 (T-403), and
+      #1290 reports s(75) >= 8.987. The rectangle bound is also new to the record.
+      think-jn0z holds the import and the owner's questions, credit among the three
+      sources included: not imported, nothing retained, nothing checked, nothing run.
+      The 3a9d064 and 9547af0 copies were not compared with their origins.
+      SquarePacking/Finite/TileBounds.lean, a file of the f87a048 pin for #1228
+      (T-395), has one private lemma made public; that pin is by commit and stands, and
+      no file under verification/external/square-packing/ changes. Apache-2.0 code, CC
+      BY 4.0 papers.
+  - url: https://github.com/jlevy/squares
+    read_through: 7474872a0ff6cecace8f639a3525524b2ef712a5
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1307: the two commits past the 742df2e read, the merge of #1307 and
+      its one commit (issue 1306 entered with triage pending, review notes in the
+      entries for issues 1278 and 1302, two comments read and two reads in this file).
+      They change two campaign records and add one release record, and register
+      nothing. Main retains it. Nothing to import.
