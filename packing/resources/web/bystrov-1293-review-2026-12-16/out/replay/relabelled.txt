@@ -1,0 +1,16 @@
+== R1293Relabelled.lean (mask of 1ffe00.p18 replaced by 0x1efbef)
+$S/r1293/lean/R1293Relabelled.lean:14:0: error: rejected cut in r1293Relabelled.stage1
+
+real	0m4.962s
+user	0m2.602s
+sys	0m0.788s
+rc=1
+== R1293Unaltered.lean (the same trace, untouched)
+
+real	1m33.753s
+user	1m7.540s
+sys	0m1.387s
+rc=0
+== traces
+0b4e9da71650f17105cfa8df6862e16a62ab2bc537a88bdb355faa5f743a3908  relabelled-1efbef.p18
+fcb30ddf0a6773833dc36b4edf8c386f2d9489660807dbeada1ed3c5d3564a84  control-1ffe00.p18

@@ -1,0 +1,18 @@
+theorem ConjectureLab.Pack18.upper_bound :
+  Exists
+    (fun (p : Fin (OfNat.ofNat 18) → ConjectureLab.Pack18.Tile) =>
+    ConjectureLab.Pack18.isPacking (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 7) (Real.sqrt (OfNat.ofNat 7))) (OfNat.ofNat 2))
+      p) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11672 declarations with no errors
+
+real	0m12.884s
+user	0m5.156s
+sys	0m0.154s

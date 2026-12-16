@@ -1,0 +1,22 @@
+r1293_conditional : (∀ (i : ClassId), Excluded i) → ∀ (L : ℝ), (∃ x y θ, Admissible L x y θ) ↔ (7 + √7) / 2 ≤ L
+r1293_upper : ∀ (L : ℝ), (7 + √7) / 2 ≤ L → ∃ x y θ, Admissible L x y θ
+'r1293_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r1293_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.Rack.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.terminal_count' depends on axioms: [propext]
+'ConjectureLab.Pack18.routes_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.checked_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.centered_of_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.checked_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.Clip.exclude_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.Block.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.CutTree.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.Clip.scene_to_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.lower_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConjectureLab.Pack18.exists_admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m7.958s
+user	0m2.062s
+sys	0m0.921s

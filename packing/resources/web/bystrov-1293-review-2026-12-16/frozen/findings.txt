@@ -1,0 +1,294 @@
+Findings of lane-r1293 on issue 1293, frozen 2026-12-16 UTC before the review prose and
+before reading the review on main of Mira Cult's report (issue 1050, T-383).
+Subject: ViktorBystrov72/math at b8287deda6c948f3b35261734ecb865404a672c3, theorem
+ConjectureLab.Pack18.exact_side, and the release asset packing18-lean.tar.xz.
+
+This file is frozen while the partial replay of the trace-checked modules is still
+running. What that replay reached is in frozen/replay-addendum.txt, frozen separately when
+it was stopped; nothing below depends on it.
+
+SEEN BEFORE THIS FREEZE, BEYOND THE PLAN'S DISCLOSURE
+- For H9 the T-383 record and the case page n-018.md were read. Their claim text
+  summarizes the review of issue 1050: 181 orbits refuted across 235 terminals, 6 orbits
+  (53, 55, 82, 92, 115, 137) closing across 193 guard terminals, a 428-terminal replay of
+  the producer's code in 48 minutes with 5 of 5 mutations refused, the clean-room refuter
+  deciding 0 of 6 sampled cases, no licence on Mira-Cult/math, a wrong decimal in its
+  README. The review document itself was not opened.
+
+CUSTODY (H1)
+- The pin exists: commit b8287ded, tree 55256985d6995d3fc6b0acac92799a3f7fa6e093, dated
+  2026-12-13T07:58:29Z, 900 files, 7,298,014 bytes, 468 .lean files.
+- The asset came in one unauthenticated GET of the release URL in the issue: HTTP 200,
+  313,511,944 bytes, SHA-256 75d8c52a9f6608ab5080ed9b66fa84eef82dde27687dcec7ac9acd1ab76db045,
+  both as stated. 1,177 tar entries, no links, no path outside its folder. Its inner
+  manifest packing18-inputs.sha256 lists 1,176 files and all verify.
+- The asset is the commit's 900 files, byte for byte (900 compared by Git blob id, 0
+  differ), plus 276 .p18 traces under research/pack-18-squares/formal/certificates/
+  (about 870 MB unpacked). The import closure of the theorem needs all 276 at elaboration
+  time and none is in Git.
+- Paper: only the aiXiv abstract page was fetched. It names OpenAI Codex as author and
+  CC BY 4.0, and agrees with the issue. The PDF was not read.
+
+STATEMENT (H2): FAITHFUL
+- exact_side (L : Real) : (exists x y theta : Fin 18 -> Real, Admissible L x y theta)
+  <-> (7 + Real.sqrt 7) / 2 <= L.
+- place x y t u v = (x + u cos t - v sin t, y + u sin t + v cos t).
+  Admissible L x y theta is: for every i and all |u| <= 1/2, |v| <= 1/2 both coordinates
+  of place_i u v lie in Set.Icc 0 L; and for all i != j and all |u|, |v|, |a|, |b| < 1/2,
+  place_i u v != place_j a b.
+- Each item of plan H2: the tile is the full closed unit square (image of [-1/2, 1/2]^2
+  under a rotation and a translation); the angle is any real, one per tile; centres are
+  any reals, one pair per tile; containment is in the closed box; disjointness is of open
+  interiors, so contact is allowed; indices are distinct; L carries no side hypothesis;
+  the constant is (7 + sqrt 7)/2. The parametrization is by angle through Real.cos and
+  Real.sin, so no pose is missed. No declaration of the closure shadows Real, Set, Fin,
+  abs, cos, sin or sqrt; the only notations are local (cosUV, sinUV in PackingEndpoint;
+  three infix operators in FastVertex).
+- This is this repository's s(18) as a statement about every real L. It is the iff, so it
+  gives both that the infimum is (7 + sqrt 7)/2 and that it is attained.
+- K6: the predicate transcribed and evaluated by a different method (120-digit decimals,
+  polygon clipping) agrees with the exact checker on the construction (admissible), on
+  the box lowered by 10^-30 (not admissible) and on the single-axis moves of 10^-30 (the
+  same two squares free). A first run with too coarse an area threshold disagreed on
+  corner contacts; the threshold was the cause and is recorded in the program.
+
+TRUST BASE (H3)
+- Toolchain: lean-toolchain says leanprover/lean4:v4.36.0; lake-manifest pins Mathlib at
+  fc4f59e577feb1a4956671bc04ac18aaaf8cd842; lakefile.toml sets no options.
+- This lane's scan over the import closure of ConjectureLab.SquarePacking18 at the pin:
+  390 modules, 27,495 lines, 1,261,735 bytes, none missing, external roots Lean (1 import)
+  and Mathlib (140). Zero occurrences in code position of: sorry, admit, axiom,
+  native_decide, +native, ofReduceBool, reduceBool, trustCompiler, implemented_by, extern,
+  unsafe, opaque, csimp, skipKernelTC, run_cmd, run_elab, initialize, macro, syntax,
+  #eval. devtools.lean_closure agrees: 390 modules, nothing missing, its 12 patterns all
+  zero. Over all 468 .lean files of the commit the same tokens are zero as well.
+- Present and read: decide 813 times, always as `decide +kernel` (kernel reduction to
+  Eq.refl, no compiler trusted); 9 elab commands, 15 meta, 5 partial, 3 addDecl, all in
+  five metaprogram modules (Decode, BuildIndex, GuardRead, BranchRead, SparseRead); 4
+  Decidable instances; set_option only Elab.async, maxHeartbeats and maxRecDepth.
+- The five metaprogram modules were read in full. They read a .p18 file with
+  IO.FS.readBinFile, build proof terms that apply lemmas proved in the project to data
+  decoded from the file, with Eq.refl Bool.true where a check must evaluate to true, and
+  add each as a theorem or a definition with Lean.addDecl, which type-checks it in the
+  kernel. They add no axiom, write nothing but an optional progress log (when the
+  environment sets CHECK18_PROGRESS and CHECK18_LOG), start no process and read no other
+  file. partial functions are elaboration-time only and cannot enter a proof term.
+- So the trust base is: Lean's kernel, with its GMP-backed arithmetic on Nat literals,
+  which the decide +kernel checks lean on heavily; Mathlib at the pinned revision; the
+  axioms propext, Classical.choice and Quot.sound; and, for the claim that the build
+  succeeded, whoever ran it.
+- Axioms per the author's record (verification.txt, sha256 8ba90e54...035a): 17 reports,
+  all [propext, Classical.choice, Quot.sound] except terminal_count [propext]. Axioms
+  measured here on the part built here: see REPLAY.
+
+CERTIFICATES (H4): UNTRUSTED HINTS
+- The 276 traces are data read at elaboration time; a wrong or altered trace can make a
+  module fail to build and cannot make a false theorem pass, because every statement the
+  decoder emits is checked by the kernel against the project's proved lemmas. 276
+  distinct paths are referenced by 276 commands: bound18 4, branch18 27, check18 69,
+  corners18 71, enclose18 24, exclude18 73, seed18 8.
+- Because they are outside Git, the proof is pinned by the pair (commit, asset digest),
+  not by the commit alone.
+
+COMPOSITION (H5): NO GAP FOUND BY READING
+- exact_side <- exists_admissible_iff, fits_angles_exact <- upper_bound, isPacking.enlarge,
+  lower_bound <- lower_real <- centered_support <- centered_of_exclusions <-
+  all_exclusions <- Block.complete over 63 blocks: 45 from Clip.exclude_many (one mask
+  obstruction each) and 18 from checked_class (leaf theorems plus CutTree.sound on
+  checked_partitions).
+- canonical <- exists_triple (Rack.cover, ownership by nearest mark, injectivity) +
+  Mirror.transport + routes_checked. The symmetry reduction is proved, the route table is
+  checked by decide +kernel over all a < b < c.
+- lower_real: L <= 4 is sent to side 9/2 by enlarging the box (9/2 < H), L > U has
+  nothing to prove (H < U), and 4 < L <= U is the window the exclusions cover. No scaling
+  step exists or is needed: the box is centred in [0, U]^2 with U = 4822876/10^6, and the
+  cover is proved there once.
+- Excluded i := for all L and p, 4 < L -> L < H -> Scene L (holes i) p -> False. Scene
+  assumes of the three omitted marks nothing at all, and of each owned mark that it is a
+  nearest mark of its tile and within the contraction 499995/1000000 of half-width.
+- The 18 leaf classes end in Resolves s := for all L a, 4 < L -> Instance s L a -> H <= L,
+  reached through CenteredSupport and side_from_support, whose inequality is
+  (L - 3)^2 + (L - 4)^2 >= 4, i.e. L >= (7 + sqrt 7)/2. That is where the exact constant
+  enters; the 45 obstructions hold for every L <= U.
+- No hypothesis reaches the top undischarged; no statement about a discretized
+  configuration lacks a proved reduction from the general one.
+
+INVENTORY, RECOUNTED FROM THE LEAN TEXT (out/after-freeze/counts.json)
+- 187 classes, 428 regions. 45 mask blocks name 169 classes holding 178 regions, with no
+  class named twice. The other 18 classes (0, 8, 22, 53, 54, 55, 82, 85, 86, 92, 100, 115,
+  130, 132, 133, 137, 139, 143) hold 250 regions (class 53 alone 114) and cite 250 leaf
+  theorems: 151 direct, 60 faces, 39 chord. Every stated count of the issue is matched.
+- all_428_regions restates the inventory: all_terminals is derived from all_exclusions,
+  so it holds of any region whatever. The 178 regions of the 169 obstruction classes are
+  never used one by one; one obstruction closes its whole class.
+
+UPPER BOUND (H6): RECOMPUTED EXACTLY, AND IT IS HAMALAINEN'S LAYOUT
+- Construction.lean's 18 frames, transcribed by hand (coordinates in sixteenths over
+  Q(sqrt 7)): r1293_upper accepts. 18 unit directions, containment in [0, (7+sqrt 7)/2]^2,
+  153 pairs each with a separating edge normal; 26 pair contacts, 14 wall contacts, 8
+  tilted squares, all at 24.2952 degrees.
+- K1 (box lowered by 10^-30): refused, squares 4, 9, 10, 11, 12, 13 outside. K2 (each
+  square moved 10^-30 toward the centre along each axis): squares 1 and 10 (0-indexed)
+  each have a free move; the other 16 have none.
+- devtools.measure_identity against W-known-best-n018: side difference exactly 0,
+  identity symmetry, one-to-one, largest displacement 4.4e-16, 8 tilts in both. It is
+  Hamalainen's eight-tilt packing as the record holds it. It is not the six-tilt layout
+  of Mira Cult's report (6 tilted squares; transcribed and accepted separately by the
+  same checker, 24 pair contacts, 12 wall contacts), nor a seven-tilt one.
+- In Lean the construction is checked by `decide +kernel` on a Boolean checker over
+  integer pairs a + b sqrt 7 (theorem verified), lifted by check_sound.
+
+COVER AND CLASSES (H7): REPRODUCED CLEAN-ROOM
+- The 21 marks in RackCheck.lean are Mira Cult's layout on [0, 2000]^2, scaled by
+  4822876/(2000 * 10^6), the same integers the review of issue 1287 kept.
+- r1287_hitting (frozen, exact Fraction arithmetic, no symmetry assumed) at side
+  4822876/10^6 and contraction w = 99999/100000: accepted, 187 leaves, 49 s. So every unit
+  square in the box holds a mark within 0.499995 of its centre in its own maximum norm,
+  which is the source's Owns bound.
+- K3 (one mark deleted, once per orbit, 5 runs): refused each time with an exact unhit
+  pose. K4 (w = 0.98999): refused, unhit pose at t = 17/64; so the cover has less than
+  one percent of slack in w.
+- r1287_orbits on the marks: 187 classes of triples by enumeration and by Burnside. The
+  source's 187 representatives are a transversal of the 1,330 triples: none missing,
+  none doubled. K5: one representative removed, refused; one replaced by a symmetric
+  image of another, refused.
+
+A CONTROL WRITTEN AFTER READING (not clean-room; out/after-freeze/known-packings.json)
+- No known optimal packing is an instance of a trace that claims impossibility. Both the
+  eight-tilt and the six-tilt packing, centred in the U box, under all 8 symmetries, leave
+  marks {4, 10, 16} or the mirror {5, 10, 15} unowned, which is class 53; no tile has
+  tied nearest marks; the greatest owner distance is 0.44046 < 0.499995. Of the 169
+  traces whose header claims Impossible, neither packing is an instance of any. The check
+  is not vacuous: the eight-tilt packing is an instance of Leaf53_95.p18 and
+  Seed53Tight.p18, the six-tilt one of Leaf53_0.p18, each a leaf closed by a chord guard.
+  Only trace headers were read for this.
+
+REPLAY (H8): PARTIAL, AND WHAT RAN
+- Reachability: elan 4.5.0 from its GitHub release, the toolchain
+  leanprover/lean4:v4.36.0 from releases.lean-lang.org, and the Mathlib cache, all
+  through the session proxy with no workaround and no credential. Lean (version 4.36.0,
+  x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), the same
+  commit as the author's record, which is arm64-apple-darwin.
+- Every build step ran under env -i with PATH, HOME and LEAN_NUM_THREADS only, and under
+  unshare -n once the downloads were done. No script of the source was run.
+- A full replay was judged outside the four-hour timebox on a shared four-core machine:
+  the author's record gives 13.6 CPU-hours for leanchecker alone over 390 modules and
+  "many hours" for a first build.
+- Built here with Lean's kernel, from source at the pin: the modules of the closure
+  outside Verified/ that the lane's own file R1293Conditional.lean imports. That file
+  proves, with no trace:
+    r1293_upper : for all L, (7 + sqrt 7)/2 <= L -> exists x y theta, Admissible L x y theta
+    r1293_conditional : (for all i, Excluded i) -> for all L,
+        (exists x y theta, Admissible L x y theta) <-> (7 + sqrt 7)/2 <= L
+  `#print axioms` gives [propext, Classical.choice, Quot.sound] for both, and for
+  upper_bound, Rack.cover, canonical, routes_checked, checked_partitions,
+  centered_of_exclusions, checked_class, Clip.exclude_many, Block.complete,
+  CutTree.sound, Clip.scene_to_instance, lower_real, exists_admissible_iff;
+  terminal_count gives [propext]. These agree with the author's record where it has the
+  same names.
+- A second kernel. The toolchain ships lean4export 3.1.0 and nanoda_bin 0.4.17, a type
+  checker written in Rust, an implementation separate from Lean's own kernel. With only propext,
+  Classical.choice and Quot.sound permitted and an unpermitted axiom a hard error:
+    upper_bound and its closure: 11,672 declarations, no errors, 13 s;
+    r1293_conditional and r1293_upper: 17,941 declarations, no errors, 60 s;
+    checked_partitions, checked_class, Block.complete, Clip.exclude_many, CutTree.sound,
+    Clip.scene_to_instance, routes_checked, terminal_count, Rack.cover, canonical:
+    13,923 declarations, no errors, 57 s.
+- K7, the lane's own negative test after the author's reject.py (read, not run): a trace
+  of 8 bytes with a well-formed header that claims tile 0 alone, unrestricted, on a grid
+  of size 8, is impossible. Fed to #check18 and to #exclude18, each fails with
+  "(kernel) application type mismatch", two errors in all and no declaration added. This
+  shows the decoders hand a false conclusion to the kernel and the kernel refuses it, for
+  this one input; it is an illustration, not a proof of the decoders, which need none
+  because every declaration they add is kernel-checked.
+- So what is not replayed here is exactly `for all i, Excluded i`: the 45 obstruction
+  theorems and the 250 leaf theorems that the traces certify, and the final
+  `decide +kernel` of AllClasses that they cover all 187 classes. The count of those
+  modules built here is in the addendum.
+
+AGAINST THE RECORD ON MAIN (2c49c014e2), facts only
+- n = 18: verified upper bound (7 + sqrt 7)/2 (E-lifted-q7-upper, W-known-best-n018);
+  verified lower lane 4 + sqrt(2)/2 = 4.70710678... (T-396, V3/C3); reported lower lane
+  (7 + sqrt 7)/2 (T-383, Mira Cult, optimality, V0/C1). The case is open with
+  reported_status proved.
+- The claim here is the same value as T-383 by the same 21 marks, 187 classes and 428
+  regions, proved in Lean. Its split differs from the one T-383 records: here 169 classes
+  fall to 45 shared obstructions and 18 classes (the 6 of T-383 among them) to 250
+  leaves, 99 of which use a chord or face guard.
+
+VERDICT PER CLAIM
+- U (upper bound): formally proved and replayed here, in Lean's kernel and in a second
+  kernel, and recomputed exactly by clean-room code.
+- L (lower bound): formally proved per the author's record and audited by reading. The
+  reduction from the general statement to the 187 exclusions is formally proved and
+  replayed here in two kernels; the cover and the class count are also reproduced by
+  clean-room code. The 187 exclusions rest on the author's build record, less whatever
+  the addendum lists as built here.
+- E (exact value): follows from U and L in Lean (r1293_conditional, replayed); its status
+  is that of L.
+- F (the formal claim as worded in the issue): the statement, the toolchain, the axiom
+  list and every count are confirmed; that the whole of exact_side type-checks is the
+  author's record, not replayed here in full.
+
+FINDINGS
+- F1 (major, open; not a defect of the proof). The full build was not replayed here. The
+  187 exclusions, which are the whole computational content of the lower bound, are
+  formal on the author's record alone, apart from the modules in the addendum. Cost to
+  close: one full build and leanchecker run, by the author's figures over 13.6 CPU-hours,
+  within the 40 CPU-hour cap and outside this lane's timebox.
+- F2 (note). The author's record is a summary, from one machine (Apple silicon), of a
+  build that "reused previously checked modules". No log of a build from clean and no
+  second platform is recorded.
+- F3 (note). One kernel in the author's record: the build and leanchecker are both
+  Lean's own kernel. The toolchain ships a second one, and it checked the 17,941
+  declarations under the reduction in a minute; whether it can check the trace modules in
+  reasonable time is not known.
+- F4 (note). The proof is not reproducible from the Git commit alone: 276 traces, 870 MB,
+  live only in the release asset. Commit and asset digest have to be pinned together.
+- F5 (minor). The formal folder's README links the release under
+  ViktorBystrov72/lean-conjecture-lab; the issue and the working download link are under
+  ViktorBystrov72/math.
+- F6 (note). `all_428_regions` reads as if 428 regions were each excluded by its own
+  argument. 250 are (the leaves); the other 178 belong to 169 classes excluded whole by
+  45 obstructions. The count 428 is a fact about the partition table, proved by
+  terminal_count; the theorem that carries the proof is all_exclusions.
+- F7 (note). The construction is Hamalainen's eight-tilt layout, W-known-best-n018. The
+  formalization does not contain the six-tilt packing.
+- F8 (note). The marks, the classes and the region table follow Mira Cult's study
+  (PartitionData cites Mira-Cult/math at 78bec6a). What is new is that every step is a
+  kernel-checked theorem, and that the split of the 428 regions is the formalizer's own.
+- F9 (note). Stated authorship is an AI system (OpenAI Codex); this reviewer is of a
+  different system family.
+- F10 (note). The cover has little slack: it fails at contraction 0.98999 and holds at
+  0.99999. This is a property of the marks, not a defect.
+- F11 (note). Elaboration reads files and environment variables. Read in full, it does
+  nothing else; a reader replaying the build should still run it without network and
+  credentials, as was done here.
+
+QUESTIONS FOR THE AUTHOR
+1. Is there a log of a build from clean (no reused modules), and one on Linux x86-64?
+2. Peak memory and wall time of the slowest modules, so a replay can be sized.
+3. Has any part been checked by a second kernel (nanoda or lean4lean)?
+4. Are the 276 traces reproducible bit for bit by prepare.py on another platform?
+5. Does the MIT licence cover the traces in the release asset, and what covers the data
+   derived from Mira Cult's study?
+6. The README's release link names another repository; which is canonical?
+
+OWNER QUESTIONS (listed, not decided)
+- Whether and how to register: kind, and credit among the formalizer (Bystrov), the
+  argument (Mira Cult), the construction (Hamalainen), and the stated AI authorship.
+- Evidence class and rungs for a formal proof whose reduction is replayed in two kernels
+  and whose 187 exclusions rest on the author's build record.
+- Whether to fund the full replay (over 13.6 CPU-hours by the author's figures), and
+  whether a second-kernel pass is wanted.
+- What becomes of T-383 and of the verified lower lane at 18 (T-396).
+- Licence: MIT on the repository (its LICENSE file is in the asset too), CC BY 4.0 on the
+  paper per its abstract page, and Mira-Cult/math unlicensed per the T-383 record.
+- Retention of a 313 MB asset by digest only (OR-18).
+- How this bears on issue 1287's weaker bounds at 18 by the same marks.
+- Whether intake reads the paper.
+
+NOT CHECKED
+- The 187 exclusions beyond what the addendum lists; leanchecker on any module; the
+  author's prepare.py, search.cpp and generators (not read: they produce hints, not
+  proof); the paper's PDF; Mathlib itself; the Lean kernel.
