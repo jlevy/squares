@@ -4080,3 +4080,18 @@ repositories:
       which reports the source of that a0a6adb read: Hakkush-07/square-packing was still
       at a0a6adb and pj-mathematician/square-packing-proofs at 5d7e89c, the reads this
       file holds, so neither takes a new read.
+  # The records pass of 16 December 2026 after the reviews of issues 1306 and 1309,
+  # lane rec1216o (think-y2h4).
+  - url: https://github.com/jlevy/squares
+    read_through: 3069072ca08c9a226fe7b1d9cc70b6e04719d799
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1312: the 17 commits past the 0f232a8 read, the merges of #1310
+      (issue 1309 entered with triage pending, its three results queued on think-jn0z,
+      four comments read into the entries for issues 1281, 1290 and 1306, and one read
+      in this file), #1311 (the stage 4 review of issue 1306, Vachharajani's Lean proof
+      of s(k² − 6) = k for every k >= 11, replayed in part) and #1312 (the stage 4
+      review of issue 1309, Karakuş's s(75) = 9, rectangle bound and the family for
+      every k >= 9). They add two review documents with their packets, 66 and 47 files,
+      and their document-map and SYNOPSIS rows, change two campaign records, add one
+      release record, and register nothing. Main retains it. Nothing to import.
