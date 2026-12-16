@@ -1,0 +1,13 @@
+{
+ "T": 999960000,
+ "C": 93989256576,
+ "closed_min": 1000099292,
+ "closed_max": 1761301092,
+ "closed_below_T": 0,
+ "open_sum": 37860869016,
+ "open_sum_at_most_C": true,
+ "open_below_T": 100,
+ "open_min": 10,
+ "open_max": 550910618,
+ "open_best_94_sum": 37573815004
+}

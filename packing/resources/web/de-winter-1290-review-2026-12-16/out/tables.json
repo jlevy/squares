@@ -1,0 +1,315 @@
+{
+ "family": {
+  "k_range_counts": 22,
+  "new_exact_counts": [
+   94,
+   115,
+   138,
+   163,
+   219,
+   250,
+   283,
+   318,
+   355,
+   394,
+   435,
+   478,
+   523,
+   570,
+   619,
+   670,
+   723,
+   778,
+   835,
+   894,
+   955
+  ],
+  "issue_list_matches": true,
+  "grid_minus_six_fits": true
+ },
+ "best": {
+  "rows": 817,
+  "distinct_counts": 817,
+  "sorted": true,
+  "relations": {
+   ">": 795,
+   ">=": 1,
+   "=": 21
+  },
+  "exact_rows_match_family": true,
+  "exact_rows_side_is_k": true,
+  "weak_rows": [
+   [
+    75,
+    "8987/1000"
+   ]
+  ],
+  "gain_is_side_minus_comparison": true,
+  "mean_gain": 0.04527360381993995,
+  "max_gain": [
+   0.13161006314726748,
+   326
+  ],
+  "min_gain": [
+   3.537788e-05,
+   38
+  ],
+  "distinct_proofs": 308,
+  "counts_le_324": 219,
+  "counts_ge_325": 598
+ },
+ "comparison_csv": {
+  "rows": 1000,
+  "covers_1_to_1000": true,
+  "open_rows": 817,
+  "open_rows_equal_best_rows": true,
+  "status_counts": {
+   "closed": 140,
+   "open": 817,
+   "reported-closed": 43
+  },
+  "source_counts": {
+   "T-180": 542,
+   "T-395": 56,
+   "T-403": 218,
+   "T-422": 1
+  },
+  "best_fields_agree": true
+ },
+ "baseline_vs_main": {
+  "equal_to_main_best_lower": 237,
+  "equal_within_assembler_display_2e-12": 524,
+  "above_main_best_lower_by_source": {
+   "T-395": 56
+  },
+  "above_main_best_lower_range": {
+   "count": 56,
+   "min": [
+    0.005761508820357521,
+    990
+   ],
+   "max": [
+    0.08468018687450064,
+    337
+   ]
+  },
+  "below_main_best_lower": [],
+  "claim_not_above_main": [],
+  "claimed_count_not_open_on_main": [],
+  "open_on_main_not_claimed": [],
+  "least_claim_minus_main_best_lower": [
+   3.537788e-05,
+   38
+  ]
+ },
+ "contradictions": {
+  "rows_checked": 817,
+  "upper_bounds_compared": 2003,
+  "claims_above_an_upper_bound": [],
+  "claims_equal_to_an_upper_bound_counts": [
+   94,
+   115,
+   138,
+   163,
+   219,
+   250,
+   283,
+   318,
+   355,
+   394,
+   435,
+   478,
+   523,
+   570,
+   619,
+   670,
+   723,
+   778,
+   835,
+   894,
+   955
+  ],
+  "equal_only_at_exact_rows": true,
+  "tightest_positive_gap": [
+   0.013,
+   75,
+   "verified_upper"
+  ],
+  "five_tightest_gaps_n_ge_325": [
+   [
+    0.017002357,
+    954
+   ],
+   [
+    0.017784418,
+    893
+   ],
+   [
+    0.018644001,
+    834
+   ],
+   [
+    0.019593241,
+    777
+   ],
+   [
+    0.020646943,
+    722
+   ]
+  ],
+  "five_tightest_gaps_n_le_324": [
+   [
+    0.013,
+    75
+   ],
+   [
+    0.03155321,
+    218
+   ],
+   [
+    0.03341416,
+    249
+   ],
+   [
+    0.0357282914,
+    58
+   ],
+   [
+    0.04048015,
+    317
+   ]
+  ]
+ },
+ "transfers": {
+  "kinds": {
+   "own": 794,
+   "border": 17,
+   "deletion": 6
+  },
+  "arithmetic_failures": [],
+  "distinct_proof_and_parameters": 719,
+  "source_count_below_claimed_count": [
+   [
+    268,
+    267
+   ],
+   [
+    302,
+    301
+   ],
+   [
+    487,
+    486
+   ],
+   [
+    579,
+    578
+   ],
+   [
+    844,
+    843
+   ],
+   [
+    964,
+    963
+   ]
+  ],
+  "source_count_above_claimed_count": [
+   [
+    197,
+    226,
+    1
+   ],
+   [
+    236,
+    267,
+    1
+   ],
+   [
+    530,
+    577,
+    1
+   ],
+   [
+    531,
+    578,
+    1
+   ],
+   [
+    532,
+    578,
+    1
+   ],
+   [
+    627,
+    843,
+    4
+   ],
+   [
+    678,
+    843,
+    3
+   ],
+   [
+    679,
+    843,
+    3
+   ],
+   [
+    731,
+    843,
+    2
+   ],
+   [
+    732,
+    843,
+    2
+   ],
+   [
+    785,
+    962,
+    3
+   ],
+   [
+    786,
+    843,
+    1
+   ],
+   [
+    787,
+    843,
+    1
+   ],
+   [
+    842,
+    962,
+    2
+   ],
+   [
+    901,
+    962,
+    1
+   ],
+   [
+    902,
+    963,
+    1
+   ],
+   [
+    903,
+    963,
+    1
+   ]
+  ],
+  "proofs_with_several_source_sides": [
+   "('core', ('0', '0', '0'))",
+   "('exact12-31', ('0', '0', '0'))",
+   "('strict', ('0', '0', '0'))"
+  ],
+  "proofs_with_several_source_sides_count": 3
+ },
+ "selftest": {
+  "K1_mutant_flagged": true,
+  "K2_mutant_flagged": true
+ }
+}
