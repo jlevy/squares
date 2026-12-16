@@ -13046,7 +13046,7 @@ issues:
       backlog ledger records each in report order as a beyond-horizon row, superseded on entry
       by a later report. The 8 above 1024 wait on think-llit's walk above 1024: the owner
       answered on 23 October that counts above 1024 are tracked (D1, think-f2io).
-    read_through: '2026-10-17T07:06:07Z'
+    read_through: '2026-12-16T12:15:18Z'
     results:
     - key: n464
       claim: s(464) <= 21.988813022694, rounded upward; exact certificate side is authoritative.
@@ -13363,6 +13363,14 @@ issues:
       committed ledger before posting: the rule, and a table giving each count's side, verdict
       and best now as the ledger has them, with the row's place in the record. The issue stays
       open.
+
+      The author's comment of 16 December 2026 (12:15:18Z, issuecomment-7770279827),
+      read into this entry that day (think-4wm2), reads in full: "Closing as superseded:
+      the current records at every count up to 1000 in this issue are now smaller than
+      these sides." It reports no result and names no count above 1000. The issue was
+      still open on GitHub when this was read, and the statement was not checked against
+      the record. What the comment does to the queued rows and to the rows above 1024
+      that wait on think-f2io is think-3m10's and the owner's, not decided here.
   - number: 668
     title: 'Improved upper bounds for n = 227, 229, 260: registration request'
     author: JoostdeWinter
@@ -39987,14 +39995,15 @@ issues:
     title: 'Raised lower bound for n = 20: s(20) > 99/20 = 4.95'
     author: JoostdeWinter
     opened: '2026-11-20'
-    state: open
+    state: closed
+    closed: '2026-12-16'
     kind: result-report
     triage: done
     summary: >-
       De Winter reports s(20) > 99/20, raising the recorded lower endpoint by 3/80. The
       pinned proof at 3a5130340b08 uses Bentz's 22 marks and Mira Cult's exclusion kernel.
       Source retention, mathematical review and controlled replay are queued.
-    read_through: '2026-11-21T06:59:02Z'
+    read_through: '2026-12-16T12:14:55Z'
     results:
     - key: n20-lower-99-over-20
       claim: >-
@@ -40143,6 +40152,15 @@ issues:
       small-equal-tilt (0 < tan(theta/2) <= 1/24) sub-lemma at V3/C3 in pure Python 3.14
       with zero Mira-Cult/math files touched; #1055, think-6ul3, and think-guls remain open
       for the Mira-Cult-blocked unrestricted bounds and [1/24, 23/25] large-angle band.
+
+      The author's comment of 16 December 2026 (12:14:55Z, issuecomment-7770269471),
+      read into this entry that day (think-4wm2), reads in full: "Closing as superseded
+      by #1227: s(20) = 5 is now proved and registered (T-397)." He closed the issue
+      himself at 12:18:26Z, so the entry's state follows GitHub; no final comment of the
+      project was posted, and none is recorded under replies. The comment reports no
+      result. The results queued on think-6ul3 and think-guls stay as they were: whether
+      the author's close withdraws them, and what reply the close is owed, is those
+      beads' and the owner's, not decided here.
 
   - number: 1060
     title: 'Raised lower bounds for 166 counts, including s(129) > 11.49685 and s(318) > 17.97459518711171'
@@ -47069,7 +47087,7 @@ issues:
       the original authors. The sides were computed in floating point from the published
       coordinates, so by the issue's own words each layout still needs an exact
       certificate before registration; it offers none.
-    read_through: '2026-12-16T08:16:38Z'
+    read_through: '2026-12-16T12:15:05Z'
     results:
     - key: kaggle-183-public-packings
       claim: >-
@@ -47125,6 +47143,14 @@ issues:
       exact certificate and a review; credit for each count; what the datasets' licences
       let the record retain; and which dataset versions to pin. No case label exists for
       these counts, so the issue carries `intake` alone.
+
+      The author's comment of 16 December 2026 (12:15:05Z, issuecomment-7770274233),
+      read into this entry that day (think-4wm2), reads in full: "Superseded by #1281,
+      which has the same list plus light refinements at 805, 911 and 980." It reports no
+      result of its own. The issue was still open on GitHub when this was read, and the
+      two lists were not compared here. Whether the pointer's one queued result is
+      dropped in favour of #1281's entry is think-224f's and the owner's, not decided
+      here.
   - number: 1281
     title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light refinements at 805, 911 and 980'
     author: JoostdeWinter
@@ -47359,7 +47385,7 @@ issues:
       A table best.csv lists each count's bound, and one driver replays 310 shared
       certificates, by the issue in about 14 minutes on an 8-core PC. He says GPT-6.3
       Astra did the work.
-    read_through: '2026-12-16T11:11:41Z'
+    read_through: '2026-12-16T12:17:32Z'
     results:
     - key: exact-values-k2-minus-6-k10-to-k31
       claim: >-
@@ -47436,6 +47462,23 @@ issues:
       folder; and whether s94_proof is a separate report. The stage 4 blind review is
       think-xu99's (lane r1290, branch claude/intake-2026-12-16-review-1290). No case
       label fits a report over 817 counts, so the issue carries `intake` alone.
+
+      The author's comment of 16 December 2026 (12:17:32Z, issuecomment-7770338784),
+      read into this entry that day (think-4wm2), offers "a short entry point for
+      review: the case n = 94 on its own", in folder s94_proof of the same repository,
+      linked at its main branch and not at a commit. It names NOTE.pdf (five pages),
+      check.py (415 lines of standard-library Python, stated to print "PASS s(94) = 10 |
+      10125 roots | margin 6983424" in about two minutes), tests/run_tests.py (twelve
+      damaged or weakened certificates rejected, three by a shortfall as small as 1) and
+      FORMAT.md. It says the three charge files are byte for byte those of the full
+      package (analytical/ninetyfour), that both checkers give the same margin, and that
+      the line weights started from the side-14 data of Poojan Vachharajani's
+      square-packing-proofs (doi 10.5281/zenodo.25241146) and were reoptimized for n =
+      94. It reports no new result and fills the place the issue's body left as
+      "#NUMBER" with a folder, not an issue. The repository's head was still 9547af0
+      when this was read, so the folder is the one the note above describes; nothing of
+      it was checked or run. Whether s94_proof is a report of its own stays open in
+      think-0dwa, and the comment is for think-xu99's review to weigh.
   - number: 1293
     title: 'Lean verification of s(18) = (7 + √7)/2 for arbitrary rotations: registration request'
     author: ViktorBystrov72
