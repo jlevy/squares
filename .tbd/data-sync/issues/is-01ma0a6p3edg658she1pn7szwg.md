@@ -3,9 +3,9 @@ type: is
 id: is-01ma0a6p3edg658she1pn7szwg
 title: "Blind stage-4 review of issue 1309 (Karakus: s(75)=9 and the rectangle bound, pin a0a6adbc)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1309
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T20:55:18.382Z
-updated_at: 2026-12-16T22:49:20.487Z
+updated_at: 2026-12-16T23:05:10.739Z
 started_at: 2026-12-16T20:55:19.880Z
+closed_at: 2026-12-16T23:05:10.737Z
+close_reason: PR 1312 merged; review on main, nothing registered
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

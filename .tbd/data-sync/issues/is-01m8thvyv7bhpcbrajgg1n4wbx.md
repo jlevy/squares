@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 147
+version: 148
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -96,7 +96,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T22:54:39.859Z
+updated_at: 2026-12-16T23:05:11.101Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -224,3 +224,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 ~22:35Z: PR 1311 merged (review of 1306: review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md). Pin and SHA256SUMS hold; statement equals s(k^2-6)=k (bridge proved in two kernels); kernel-only by reading; not an induction (boards at 11, 12; corner fact at 13, 14; periodic argument for k>=15). Replayed: upper bound all k, counting step, budget identity, conditional theorem from four cells plus one family hypothesis; 346 modules built. Not replayed: the periodic transfer (25 modules, three exceed 7 GiB) and nearly all ~133,000 certificate modules (full build ~1,700 CPU-hours here); author's build is a join of 83 bundles (F1 major, open). Zenodo unread (403). Scratch build tree kept at scratchpad/r1306. Owner questions listed in the review. Review of 1309 (think-2shi) still running.
 
 2026-12-16 22:52Z cycle: sweep (intake1216n.log) nothing new; main's own merges unread (next records pass). Draft PR 1312 (review of 1309, think-2shi) is open, lane still working.
+
+2026-12-16 ~23:15Z: PR 1312 merged (review of 1309: review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md). (A) s(75)=9: finite cover check independently verified by a clean-room integer checker (13,630,390 boxes, 0 undecided), M and margins recomputed; author's two checkers replayed; reduction to the finite check re-derived by hand, no formal proof. (B) rectangle bound: mass accounting independently verified; corner/wall geometry by author's programs replayed only; Lean read, not built. (C) chain complete for k>=9 at author-program status for sides 11-13 and >=14. No defect found. Next records pass: review notes on entries 1306 and 1309, main watch read, the 1279 deleted-comment discrepancy. Owner questions Q1-Q7 in the review.
