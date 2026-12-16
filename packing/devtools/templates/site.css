@@ -2388,6 +2388,14 @@ html[data-site-atlas-follow]
 .site-atlas-grid .site-atlas-ranges[hidden] {
   display: none;
 }
+/* The drawings chooser is in the first response, so the controls take their lines
+   before any script runs and nothing below them moves when one does (think-pusk).
+   Without scripting it could change nothing, so it is not shown. */
+@media (scripting: none) {
+  .site-atlas-grid .site-atlas-drawings {
+    display: none;
+  }
+}
 /* The web atlas key shows angle colors and contact shades, centered as a group
    with each explanatory line aligned left. */
 .kpress .site-atlas-grid .site-atlas-legend {
@@ -2842,6 +2850,21 @@ html[data-site-nav-enhanced="true"]
   .site-atlas-grid:not([data-atlas-canvas-failed]):has(.site-atlas-cells[data-atlas-pose-bundle])
   .site-atlas-row {
   display: none;
+}
+/* Those rows out of layout, the tiles' box is empty until the canvas is mounted and
+   has read its bundle, and whatever follows the atlas stood in the window until then:
+   a frame painted first showed the footer under the controls, and the mount pushed it
+   out, a layout shift of 0.209 at 390 px (think-pusk). The box keeps a window's height,
+   the least the canvas stage takes, from the first paint until the canvas has drawn its
+   first tiles (`data-atlas-canvas-stage`), and then takes the height the canvas gives
+   it. */
+html[data-site-nav-enhanced="true"]
+  .site-page
+  .site-atlas-grid:not([data-atlas-canvas-failed]):not([data-atlas-canvas-stage]):has(
+    .site-atlas-cells[data-atlas-pose-bundle]
+  )
+  .site-atlas-cells {
+  min-block-size: 100vh;
 }
 .site-atlas-canvas-host {
   position: relative;

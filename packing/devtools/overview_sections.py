@@ -3719,7 +3719,14 @@ def atlas_view_tabs(panel: str = ATLAS_PANEL) -> str:
 
 
 def atlas_drawing_tabs(panel: str = ATLAS_PANEL) -> str:
-    """A page-local comparison, starting with the policy-selected default drawings."""
+    """A page-local comparison, starting with the policy-selected default drawings.
+
+    The strip is present and laid out in the first response, as the other choosers are:
+    arriving `hidden` and revealed by `overview/atlas-view.js`, it wrapped the controls
+    onto two more lines whenever a frame was painted before that script ran (think-pusk).
+    A reader without scripting cannot use it, and the stylesheet hides it from them
+    (`@media (scripting: none)`).
+    """
     return _atlas_tablist(
         (("regularized", "Regularized"), ("original", "Original")),
         default="regularized",
@@ -3727,7 +3734,7 @@ def atlas_drawing_tabs(panel: str = ATLAS_PANEL) -> str:
         data="data-atlas-drawing-tab",
         classes="site-atlas-drawings",
         name="Atlas drawings",
-        extra="data-atlas-drawings hidden ",
+        extra="data-atlas-drawings ",
         descriptions={
             "regularized": "Cleaner drawings selected by the regularization policy.",
             "original": "Current packings as published.",
