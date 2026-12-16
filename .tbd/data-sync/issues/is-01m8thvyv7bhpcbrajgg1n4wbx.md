@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 122
+version: 123
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -85,7 +85,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T15:09:19.749Z
+updated_at: 2026-12-16T15:58:01.803Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -185,3 +185,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 ~15:25Z: PR 1299 merged (triage of issue 1297, import bead think-bx26; think-w8vj closed). PR 1294 merged after its head with main merged in (60e7c5b1) passed all checks (review of issue 1286; think-8ew7 closed, second pass waits on the archive). PR 1296 (review of 1290) failed the overview check a second time on head af937a6f, merges cleanly, HELD for think-pusk or the owner. think-oe1o shows a stale wait on the closed think-4wm2 (to clear in the next records pass).
 
 - 2026-12-16 ~16:00Z: lane-cls found the cause of the overview failure (think-pusk): two real layout shifts on atlas.html counted when Chromium paints before the atlas scripts run (drawings chooser revealed by script; tile box with no height until the canvas mounts). Reproduced on main at 390 px in 30 of 40 local runs; 0 of 60 with both fixes. Draft PR 1300 (head de65ee5f) holds the fix; its CI failed only suite-c on a per-test wall ceiling on a slow runner. Independent review launched (lane-rev1300) before any merge; PR 1296 stays held.
+
+- 2026-12-16 ~16:10Z: PR 1301 merged (review of issue 1297, wand125 P1 Clip r9 at e2c24cab; think-ngva closed). Formal statements match the s(11) problem and the classification; kernel-only trust base, three standard axioms; 72 of 114 modules compiled here with digests equal to the author builds, 71 kernel-replayed; the 42-module witness chain and CheckFinal not replayed (memory: Run modules peak near 10 GiB, a lane process was OOM-killed). T and the eight layouts agree exactly with the record. Owner questions: whether and as what a second formalization is recorded, bearing on T-112 C3, credit, licence (none stated), full replay on a larger host.
