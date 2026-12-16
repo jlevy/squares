@@ -1,0 +1,442 @@
+{
+ "K4": {
+  "order_modules": 114,
+  "closure_modules": 114,
+  "same_module_set": true,
+  "order_lines": 6819,
+  "order_bytes": 1725253,
+  "modules_with_a_digest_or_size_mismatch": [],
+  "closure_missing": [],
+  "closure_external_roots": {
+   "Mathlib": 17
+  },
+  "closure_escape_total": 0
+ },
+ "K5": {
+  "rows": 32,
+  "rows_with_only_standard_axioms": 32,
+  "named_theorems_present": {
+   "S11.Single.completed": true,
+   "S11.Single.exact_pose": true,
+   "S11.Single.describe": true,
+   "S11.Single.count_eight": true
+  }
+ },
+ "replays": [
+  {
+   "receipt": "replay-geometric.json",
+   "lean_version": "Lean (version 4.29.0-rc8, x86_64-unknown-linux-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release)",
+   "modules_compiled": 62,
+   "modules_failed": [],
+   "not_reached": [],
+   "olean_digest_equal_to_both_recorded_builds": 62,
+   "olean_digest_differs": [],
+   "wall_s_sum": 690.5,
+   "slowest": [
+    [
+     218.2,
+     "ElevenCornerFrame"
+    ],
+    [
+     45.8,
+     "ElevenCore"
+    ],
+    [
+     44.6,
+     "ElevenCorner"
+    ],
+    [
+     39.3,
+     "ElevenBoxes"
+    ],
+    [
+     30.3,
+     "ElevenCornerAxis"
+    ]
+   ],
+   "audits": {
+    "AuditNat.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "ecc31947a94c0a6d269811a2b2bf1d84611502368d2f36beea19b4752c330eb7",
+     "axiom_answers": 1,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 1,
+     "declarations": [
+      "S11.Tri.natProbe_sound"
+     ],
+     "errors": 0
+    },
+    "CheckGuard.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "b6636e937f1c15079d776e905ffd0f6501d0f176d8e9a91811a3d7c08e353063",
+     "axiom_answers": 3,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 3,
+     "declarations": [
+      "S11.Tri.post_sound",
+      "S11.Tri.screen_sound",
+      "S11.Trial.Arc.selected"
+     ],
+     "errors": 0
+    },
+    "CheckPatch.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "bd5605175dc84c43b8b6e87933b4dfbba3eada117c57941aa7dd2413d11a24ac",
+     "axiom_answers": 3,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 3,
+     "declarations": [
+      "S11.Tri.accelerated_sound",
+      "S11.Tri.advance",
+      "S11.Tri.replay_sound"
+     ],
+     "errors": 0
+    },
+    "CheckSolve.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "435f242f87440fb2d4da8d295b865d2f7e2d997ba20d4c905b284a80545c843a",
+     "axiom_answers": 7,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 7,
+     "declarations": [
+      "S11.Tri.doubled",
+      "S11.Tri.enough_sound",
+      "S11.Tri.firstStage",
+      "S11.Tri.step_frame",
+      "S11.Tri.terminal",
+      "S11.Tri.whole_sound",
+      "S11.Tri.write_other"
+     ],
+     "errors": 0
+    },
+    "CheckTriGeo.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "f76ecb86da6850763ad7d40264fad62db01155c1cc6413eb867af989f8a12376",
+     "axiom_answers": 8,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 8,
+     "declarations": [
+      "S11.Tri.eleven_count",
+      "S11.Tri.exact_eleven",
+      "S11.Tri.initial",
+      "S11.Tri.near_pose",
+      "S11.Tri.no_diagonal",
+      "S11.Tri.start_sound",
+      "S11.Tri.trim_sound",
+      "S11.Tri.which"
+     ],
+     "errors": 0
+    }
+   }
+  },
+  {
+   "receipt": "replay-mutants.json",
+   "lean_version": "Lean (version 4.29.0-rc8, x86_64-unknown-linux-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release)",
+   "modules_compiled": 48,
+   "modules_failed": [],
+   "not_reached": [],
+   "olean_digest_equal_to_both_recorded_builds": 48,
+   "olean_digest_differs": [],
+   "wall_s_sum": 428.6,
+   "slowest": [
+    [
+     104.5,
+     "ElevenCornerFrame"
+    ],
+    [
+     61.9,
+     "ElevenBoxes"
+    ],
+    [
+     25.5,
+     "CountAll"
+    ],
+    [
+     21.4,
+     "ElevenCore"
+    ],
+    [
+     13.2,
+     "ElevenFamily"
+    ]
+   ],
+   "audits": {
+    "Unchanged.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "f76ecb86da6850763ad7d40264fad62db01155c1cc6413eb867af989f8a12376",
+     "axiom_answers": 8,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 8,
+     "declarations": [
+      "S11.Tri.eleven_count",
+      "S11.Tri.exact_eleven",
+      "S11.Tri.initial",
+      "S11.Tri.near_pose",
+      "S11.Tri.no_diagonal",
+      "S11.Tri.start_sound",
+      "S11.Tri.trim_sound",
+      "S11.Tri.which"
+     ],
+     "errors": 0
+    },
+    "MutantSide.lean": {
+     "exit": 1,
+     "skipped": null,
+     "source_sha256": "fadb3cb5359507c947fc11faa45f7d7fcb400f95ad98755fb0956c6e630b90e4",
+     "axiom_answers": 8,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 8,
+     "declarations": [
+      "S11.Tri.eleven_count",
+      "S11.Tri.exact_eleven",
+      "S11.Tri.initial",
+      "S11.Tri.near_pose",
+      "S11.Tri.no_diagonal",
+      "S11.Tri.start_sound",
+      "S11.Tri.trim_sound",
+      "S11.Tri.which"
+     ],
+     "errors": 1
+    },
+    "MutantClosed.lean": {
+     "exit": 1,
+     "skipped": null,
+     "source_sha256": "bc5f5c53a3c7476a9b661cc9ae22b796ef8a7f852c0227842a0ea4000eb9e436",
+     "axiom_answers": 8,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 8,
+     "declarations": [
+      "S11.Tri.eleven_count",
+      "S11.Tri.exact_eleven",
+      "S11.Tri.initial",
+      "S11.Tri.near_pose",
+      "S11.Tri.no_diagonal",
+      "S11.Tri.start_sound",
+      "S11.Tri.trim_sound",
+      "S11.Tri.which"
+     ],
+     "errors": 1
+    },
+    "MutantCount.lean": {
+     "exit": 1,
+     "skipped": null,
+     "source_sha256": "de30b2f6d796ed2fe2bb292e6e918b851a6cc59d3964bd018338ad1241df34d5",
+     "axiom_answers": 8,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 8,
+     "declarations": [
+      "S11.Tri.eleven_count",
+      "S11.Tri.exact_eleven",
+      "S11.Tri.initial",
+      "S11.Tri.near_pose",
+      "S11.Tri.no_diagonal",
+      "S11.Tri.start_sound",
+      "S11.Tri.trim_sound",
+      "S11.Tri.which"
+     ],
+     "errors": 1
+    },
+    "MutantRange.lean": {
+     "exit": 1,
+     "skipped": null,
+     "source_sha256": "868f7ebfcc00f504103e20d8f83861d126feee05cf14c5d32de62437d542bb31",
+     "axiom_answers": 8,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 8,
+     "declarations": [
+      "S11.Tri.eleven_count",
+      "S11.Tri.exact_eleven",
+      "S11.Tri.initial",
+      "S11.Tri.near_pose",
+      "S11.Tri.no_diagonal",
+      "S11.Tri.start_sound",
+      "S11.Tri.trim_sound",
+      "S11.Tri.which"
+     ],
+     "errors": 1
+    }
+   }
+  },
+  {
+   "receipt": "replay-chain.json",
+   "lean_version": "Lean (version 4.29.0-rc8, x86_64-unknown-linux-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release)",
+   "modules_compiled": 72,
+   "modules_failed": [
+    "Run960"
+   ],
+   "not_reached": [
+    "Run1914",
+    "Run2874",
+    "Run3832",
+    "Run4780",
+    "Run5740",
+    "Run6683",
+    "Run7643",
+    "Run8603",
+    "TriSeed116",
+    "TriGate116P0",
+    "TriGate116P4",
+    "TriGate116P8",
+    "Run9305",
+    "Run10129",
+    "Run10948",
+    "Run11707",
+    "Run12529",
+    "Run13372",
+    "Run14167",
+    "Run14997",
+    "Run15840",
+    "Run16710",
+    "Run17518",
+    "Run18346",
+    "Run19228",
+    "Run20165",
+    "Run21125",
+    "Run22085",
+    "Run23045",
+    "TriSeed232",
+    "TriGate232P0",
+    "TriGate232P4",
+    "Run23097",
+    "Run24057",
+    "Run25017",
+    "Run25977",
+    "Run26937",
+    "Run27897",
+    "TriGate0P0",
+    "TriResolved",
+    "TriFinal"
+   ],
+   "olean_digest_equal_to_both_recorded_builds": 72,
+   "olean_digest_differs": [],
+   "wall_s_sum": 2776.4,
+   "slowest": [
+    [
+     599.1,
+     "Run0"
+    ],
+    [
+     341.7,
+     "TriGate58P8"
+    ],
+    [
+     227.1,
+     "TriGate58P0"
+    ],
+    [
+     216.1,
+     "TriGate58P12"
+    ],
+    [
+     200.6,
+     "TriGate58P4"
+    ]
+   ],
+   "audits": {
+    "AuditNat.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "ecc31947a94c0a6d269811a2b2bf1d84611502368d2f36beea19b4752c330eb7",
+     "axiom_answers": 1,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 1,
+     "declarations": [
+      "S11.Tri.natProbe_sound"
+     ],
+     "errors": 0
+    },
+    "CheckGuard.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "b6636e937f1c15079d776e905ffd0f6501d0f176d8e9a91811a3d7c08e353063",
+     "axiom_answers": 3,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 3,
+     "declarations": [
+      "S11.Tri.post_sound",
+      "S11.Tri.screen_sound",
+      "S11.Trial.Arc.selected"
+     ],
+     "errors": 0
+    },
+    "CheckPatch.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "bd5605175dc84c43b8b6e87933b4dfbba3eada117c57941aa7dd2413d11a24ac",
+     "axiom_answers": 3,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 3,
+     "declarations": [
+      "S11.Tri.accelerated_sound",
+      "S11.Tri.advance",
+      "S11.Tri.replay_sound"
+     ],
+     "errors": 0
+    },
+    "CheckSolve.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "435f242f87440fb2d4da8d295b865d2f7e2d997ba20d4c905b284a80545c843a",
+     "axiom_answers": 7,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 7,
+     "declarations": [
+      "S11.Tri.doubled",
+      "S11.Tri.enough_sound",
+      "S11.Tri.firstStage",
+      "S11.Tri.step_frame",
+      "S11.Tri.terminal",
+      "S11.Tri.whole_sound",
+      "S11.Tri.write_other"
+     ],
+     "errors": 0
+    },
+    "CheckTriGeo.lean": {
+     "exit": 0,
+     "skipped": null,
+     "source_sha256": "f76ecb86da6850763ad7d40264fad62db01155c1cc6413eb867af989f8a12376",
+     "axiom_answers": 8,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 8,
+     "declarations": [
+      "S11.Tri.eleven_count",
+      "S11.Tri.exact_eleven",
+      "S11.Tri.initial",
+      "S11.Tri.near_pose",
+      "S11.Tri.no_diagonal",
+      "S11.Tri.start_sound",
+      "S11.Tri.trim_sound",
+      "S11.Tri.which"
+     ],
+     "errors": 0
+    },
+    "CheckResolved.lean": {
+     "exit": null,
+     "skipped": "imports not built here",
+     "source_sha256": null,
+     "axiom_answers": 0,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 0,
+     "declarations": [],
+     "errors": 0
+    },
+    "CheckFinal.lean": {
+     "exit": null,
+     "skipped": "imports not built here",
+     "source_sha256": null,
+     "axiom_answers": 0,
+     "answers_equal_to_axioms_tsv": true,
+     "answers_with_only_standard_axioms": 0,
+     "declarations": [],
+     "errors": 0
+    }
+   }
+  }
+ ]
+}
