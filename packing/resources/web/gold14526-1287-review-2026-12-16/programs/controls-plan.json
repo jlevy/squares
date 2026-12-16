@@ -1,0 +1,26 @@
+{
+  "lane": "lane-r1287",
+  "issue": 1287,
+  "counts": [18, 19],
+  "frozen_before_fetch": true,
+  "synthetic_selftests": [
+    {"id": "K0a", "checker": "R1 hitting", "description": "marks on the grid (i+1/2, j+1/2)/2 scaled so the spacing is 0.45, board side 2, contraction w = 0.95", "expected": "accept (every unit tile holds a grid mark with slack)"},
+    {"id": "K0b", "checker": "R1 hitting", "description": "K0a with the mark nearest the board centre removed", "expected": "accept or refuse as the geometry decides; the verdict is compared with a brute-force sample of 10^5 poses, which must agree"},
+    {"id": "K0c", "checker": "R1 hitting", "description": "four marks at the centres of the unit cells of a board of side 2, w = 0.99", "expected": "refuse, with an explicit unhit pose returned and re-checked exactly"},
+    {"id": "K0d", "checker": "R1 hitting", "description": "one mark at the centre of a board of side 1 + 1/100, w = 0.97, then w = 0.999", "expected": "accept at 0.97 (every tile there holds the centre within its contraction), refuse or undecided at 0.999 is reported"},
+    {"id": "K0e", "checker": "R2 orbits", "description": "a synthetic D4-symmetric set of 21 points (centre, three orbits of 4, one orbit of 8); brute-force orbit count of 3-subsets and 2-subsets against Burnside", "expected": "equal counts"},
+    {"id": "K0f", "checker": "R3/R4 geometry kernel", "description": "exact separating-axis test on unit squares: touching pair accepted, pair overlapped by 1e-30 refused, 3-4-5 rotated contact accepted", "expected": "as stated"},
+    {"id": "K0g", "checker": "R5 pruner", "description": "soundness: the classes realized by W-known-best-n018, W-known-best-n019 and their scalings, run at sides at or above the packing's side", "expected": "never closed; a closure is a defect of this lane's pruner and voids R5"}
+  ],
+  "subject_controls": [
+    {"id": "K1_side_inflated", "target": "R1 on each mark set", "perturbation": "board side 6 with the marks scaled to it (36 disjoint axis-parallel unit cells, 21 marks)", "expected": "refused, with an explicit unhit pose"},
+    {"id": "K2_mark_deleted", "target": "R1 on each mark set", "perturbation": "one mark deleted, once per symmetry orbit of marks", "expected": "refused with an explicit unhit pose; an acceptance is reported as a measurement, since it would mean 20 marks suffice"},
+    {"id": "K3_contraction_tightened", "target": "R1 on each mark set", "perturbation": "contraction factor lowered from w to w - 1/50", "expected": "reported as measured (refusal expected if the stated contraction is near the cover's slack)"},
+    {"id": "K4_orbit_list_mutated", "target": "R2", "perturbation": "one class removed from the plan's list; one class replaced by a symmetric image of another", "expected": "refused: a subset in no listed orbit; a subset in two listed orbits"},
+    {"id": "K5_author_side_above_packing", "target": "the author's exclusion solver (replay)", "perturbation": "the class realized by a known packing, run at a test side at or above that packing's side (18: at or above (7+sqrt 7)/2; 19: at or above 3+(4/3)sqrt 2), if the driver allows a side to be set without editing the solver", "expected": "does not close; a closure is a blocking soundness defect"},
+    {"id": "K6_author_plan_truncated", "target": "the author's driver (replay)", "perturbation": "one class deleted from a copy of the plan; one terminal branch or one child of a centre split deleted from a copy of the plan", "expected": "the driver refuses each"},
+    {"id": "K7_author_mark_moved", "target": "the author's coverage checks and driver (replay)", "perturbation": "one mark coordinate of a copy of the mark set moved by 1/100", "expected": "refused by the manifest check, or by the coverage check, or by the symmetry check; which one is recorded"},
+    {"id": "K8_author_side_lowered_is_not_needed", "target": "reading only", "perturbation": "none", "expected": "the review states whether the driver, not the plan, fixes the test side of each class and the claimed minimum"}
+  ],
+  "agreement": "R2's class counts equal the issue's 187 and 35; R1 accepts both mark sets at the cap the proof states; the replay's class and terminal counts equal the bundled logs and the issue"
+}
