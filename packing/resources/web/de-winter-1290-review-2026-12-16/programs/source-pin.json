@@ -1,0 +1,127 @@
+{
+ "repository": "JoostdeWinter/square-packing",
+ "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+ "git_tree_lower_bounds_dec16": "69b7e09279423017b520e46ce0672273397064c8",
+ "git_tree_s94_proof": "6e75c8f5a27fed1f003274cfbe753a7b6614e11e",
+ "files": {
+  "LICENSE": {
+   "bytes": 1072,
+   "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+  },
+  "s94_proof/README.md": {
+   "bytes": 2353,
+   "sha256": "e39080627e277c84b22dcc2b635e11024cc31f144270af184a9f01f9404e1286"
+  },
+  "s94_proof/NOTE.tex": {
+   "bytes": 18637,
+   "sha256": "f27d4a167b6b99efb781bcd7f0e96fdb1c8a700b9d72b3f42acc1907d63ac950"
+  },
+  "s94_proof/NOTE.pdf": {
+   "bytes": 325291,
+   "sha256": "ecb7158d9d024ba90509a3aa902e3fdd68862300fafdb400284e57361c8bee89"
+  },
+  "s94_proof/FORMAT.md": {
+   "bytes": 9974,
+   "sha256": "253f09740bd70de67f325f92fc02140a032741095702efbf8351d1e2c58de276"
+  },
+  "s94_proof/CROSSCHECK.md": {
+   "bytes": 3231,
+   "sha256": "34b7f829b52df5b5070078fb19a1eb3aafbecebb425808c68378dc06c867e3c9"
+  },
+  "s94_proof/check.py": {
+   "bytes": 14526,
+   "sha256": "cbde7a99fd85564b675b407d49fabff05ecac0d60abe749196d9043940cc93a5"
+  },
+  "s94_proof/tests/run_tests.py": {
+   "bytes": 3771,
+   "sha256": "57e1fd4c6c706b3f5cf9ea16eda3b6bff9add781b4077421da223147e7300123"
+  },
+  "s94_proof/tests/cases.json": {
+   "bytes": 1592,
+   "sha256": "cea2376f22469c3dd21096dad2186b51e8c9e4ce68ba189dd0ef212b41e4bc52"
+  },
+  "s94_proof/SHA256SUMS": {
+   "bytes": 1156,
+   "sha256": "f1439aff7f40446bee468cf704c8cb7dd65fcec6b35dec7902b81970435ce292"
+  },
+  "s94_proof/certificates/claim.txt": {
+   "bytes": 35,
+   "sha256": "264c2843d32b1acfe6b72b777b8755c9641803bf71cb1e2f7a3fbdc1486d905b"
+  },
+  "s94_proof/certificates/lines.txt": {
+   "bytes": 52652,
+   "sha256": "d274b959e0b323eb436342a71067c31a94b52a3da9a3c802e1718ea63dd55d33"
+  },
+  "s94_proof/certificates/points.txt": {
+   "bytes": 370,
+   "sha256": "54ec21d03392d2952eeafa130f349d8fbbc022dca5b9f37c364d5a0c97a1af4c"
+  },
+  "s94_proof/certificates/selectors.txt": {
+   "bytes": 153272,
+   "sha256": "1b86a0b1523320da03ee9aa68c167fc6da64673834d953aa89c2604d89e36a0b"
+  },
+  "s94_proof/certificates/cover.txt": {
+   "bytes": 3507574,
+   "sha256": "becd6ee857a70403aaad35a79c32e4351e8642d60ff2c9002d5f77d4ab5d66ea"
+  },
+  "lower_bounds_dec16/README.md": {
+   "bytes": 8321,
+   "sha256": "67ea73c19471dff63cfbfab072d402efffc7751bd0147878bd141e8d8388c770"
+  },
+  "lower_bounds_dec16/PROOFS.md": {
+   "bytes": 8527,
+   "sha256": "52015f13e14397d785bceaf47b0bcb0a71a4a9aeb42f8068835428ad66372a44"
+  },
+  "lower_bounds_dec16/LIMITS.md": {
+   "bytes": 3670,
+   "sha256": "69b5df65d5f8af9adc675beed2ed5a162d9f3240660e5d747aa79c2dd8c458fe"
+  },
+  "lower_bounds_dec16/SOURCES.md": {
+   "bytes": 3393,
+   "sha256": "fd9bfe7607c9ba0d00ed1ca17ea309f7c8e9774287520fd461b0e7db16555fe7"
+  },
+  "lower_bounds_dec16/VERIFICATION.md": {
+   "bytes": 18909,
+   "sha256": "c3f842d7f831da784ec750744bd9e0201f36afe13a474a46a04b79484428b435"
+  },
+  "lower_bounds_dec16/SHA256SUMS": {
+   "bytes": 282448,
+   "sha256": "8112dfc76632801dbe3077e78725d9168ed492cfc2afa4aa7e4fb48e73a2ec3e"
+  },
+  "lower_bounds_dec16/best.csv": {
+   "bytes": 102265,
+   "sha256": "e5c2e09220391f0f8624fa786133baf5d850aa99bbc2c01827aeb493e4429d91"
+  },
+  "lower_bounds_dec16/comparison.csv": {
+   "bytes": 245603,
+   "sha256": "e4ad20085c14b6d5a38d1ec65a73cf3133fc393f725f20b65123d10d7132e486"
+  },
+  "lower_bounds_dec16/exact.csv": {
+   "bytes": 1415,
+   "sha256": "60a820d7028c509a8e5f0538c741bb1c7480a34b43cb2320f55dbd65be776aee"
+  },
+  "lower_bounds_dec16/standalone.csv": {
+   "bytes": 99863,
+   "sha256": "1356ea5a66bbad036a0b9ebc00558f1603ba03084646e1b9dd6b7b2465072b26"
+  },
+  "lower_bounds_dec16/economy.csv": {
+   "bytes": 97772,
+   "sha256": "368e6652d6e5739ce881f5e02e5e1bc2c27804b737efb95e254666df6d942f35"
+  },
+  "lower_bounds_dec16/proof-index.csv": {
+   "bytes": 92794,
+   "sha256": "cbf173477f5ea1340ca9a9a6175d6f2d83c9050c38a352b7b9a995921c2a4141"
+  },
+  "lower_bounds_dec16/verify.py": {
+   "bytes": 21754,
+   "sha256": "e2ececabd7688244da6ef75744e51a52597a72a2824778cfc9a46a0231ca3496"
+  },
+  "lower_bounds_dec16/frontier/baseline/README.md": {
+   "bytes": 6711,
+   "sha256": "f744f92c8ed69c6ff2e1171bb3b77571c81f9fbe58db8294e99429750e7a84c9"
+  }
+ },
+ "extracted_files": 2698,
+ "extracted_bytes": 32462625,
+ "symlinks": 0
+}

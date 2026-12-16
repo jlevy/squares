@@ -1,0 +1,34 @@
+{
+ "results": [
+  {
+   "grid": "19_4.829189704185.json.gz",
+   "n": 19,
+   "side": "965837940837/200000000000",
+   "board_side": "965837940837/200000000000",
+   "loader": {
+    "kind": "json_field",
+    "ok": true,
+    "errors": [],
+    "n": 19,
+    "side": "965837940837/200000000000",
+    "frame": "969837940837/200000000000",
+    "input_rows": 366,
+    "board_rects": 2928,
+    "total_mass": "9499999950001/500000000000",
+    "n_minus_total": "49999/500000000000",
+    "n_minus_total_float": 9.9998e-08,
+    "cropped_outside_board_mass": "0"
+   },
+   "premises_ok": true,
+   "premise_errors": [],
+   "n_minus_total": "49999/500000000000",
+   "exact_pose_probe": {
+    "checked": 67,
+    "below_one": 0,
+    "min_capture_float": 1.0003164669893734,
+    "min_capture_excess": 0.00031646698937337625,
+    "min_label": "tilt45_wall_mid"
+   }
+  }
+ ]
+}

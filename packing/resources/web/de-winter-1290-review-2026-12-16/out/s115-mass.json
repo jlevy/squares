@@ -1,0 +1,18 @@
+{
+ "rows": 111,
+ "columns": [
+  110
+ ],
+ "nonnegative": true,
+ "symmetric_under_both_reflections": true,
+ "total": 114999519768,
+ "count_times_threshold": 115000000000,
+ "margin": 480232,
+ "margin_positive": true,
+ "closed_grid_tile_min": 1000444416,
+ "closed_grid_tiles_below_threshold": 0,
+ "open_grid_tile_max": 601672988,
+ "open_grid_tiles_below_threshold": 121,
+ "open_grid_sum": 51185421784,
+ "open_grid_sum_at_most_total": true
+}

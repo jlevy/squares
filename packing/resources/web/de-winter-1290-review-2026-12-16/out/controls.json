@@ -1,0 +1,162 @@
+{
+ "cleanroom_s94_lines_scaled_99_100": {
+  "exit": 1,
+  "wall_s": 0.0,
+  "stdout_tail": [
+   "{\"result\": \"FAIL\", \"reason\": \"payment below T at a leaf: a=0 b=2048 x=[500000000,500061036] y=[500000000,500061036] short by 9934917\"}"
+  ],
+  "stderr_tail": [],
+  "checker_said": []
+ },
+ "cleanroom_s94_threshold_raised_to_1": {
+  "exit": 1,
+  "wall_s": 0.0,
+  "stdout_tail": [
+   "{\"result\": \"FAIL\", \"reason\": \"payment below T at a leaf: a=0 b=262144 x=[500000000,518359375] y=[500000000,507812500] short by 15628\"}"
+  ],
+  "stderr_tail": [],
+  "checker_said": []
+ },
+ "author_s94_lines_scaled_99_100": {
+  "exit": 1,
+  "wall_s": 0.8,
+  "stdout_tail": [
+   "FAIL root (5, 5, 0): leaf 10 has 990025083, needs 999960000 after points (shortfall 9934917)"
+  ],
+  "stderr_tail": [],
+  "checker_said": []
+ },
+ "author_s94_threshold_raised_to_1": {
+  "exit": 1,
+  "wall_s": 0.8,
+  "stdout_tail": [
+   "FAIL root (5, 5, 0): leaf 69 has 999984372, needs 1000000000 after points (shortfall 15628)"
+  ],
+  "stderr_tail": [],
+  "checker_said": []
+ },
+ "author_s94_own_rejection_tests": {
+  "exit": 0,
+  "wall_s": 7.6,
+  "stdout_tail": [
+   "REJECTED  selector removed with count corrected  |  root (5, 13, 2): leaf 45 has 999719784, needs 999959466 after points (shortfall 239682)",
+   "REJECTED  point weight reduced from 955 to 205  |  root (5, 14, 0): leaf 614 has 999958953, needs 999958954 after points (shortfall 1)",
+   "PASS 12 rejection tests"
+  ],
+  "stderr_tail": [],
+  "checker_said": []
+ },
+ "author_k12_31_masses_scaled_99_100": {
+  "exit": 1,
+  "wall_s": 3.3,
+  "stdout_tail": [
+   "29 835 532093707644 302760000000 111375000 800000 9067356 1000000000",
+   "30 894 555293709972 338560000000 111375000 800000 7295028 1000000000",
+   "31 955 578493712300 376360000000 111375000 800000 5462700 1000000000"
+  ],
+  "stderr_tail": [
+   "    raise CalledProcessError(retcode, process.args,",
+   "                             output=stdout, stderr=stderr)",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpvcrube8_/check'), PosixPath('$WORK/tmp/tmpvcrube8_/15'), PosixP"
+  ],
+  "checker_said": [
+   "FAIL 500000000 500000000 0 1 990947982",
+   "Unresolved corner15 cell 5 5 tilt 0",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpvcrube8_/check'), PosixPath('$WORK/tmp/tmpvcrube8_/15'), PosixP"
+  ]
+ },
+ "author_k12_31_thresholds_raised": {
+  "exit": 1,
+  "wall_s": 3.0,
+  "stdout_tail": [
+   "29 835 532093707644 302760000000 111375000 800000 9067356 1000000000",
+   "30 894 555293709972 338560000000 111375000 800000 7295028 1000000000",
+   "31 955 578493712300 376360000000 111375000 800000 5462700 1000000000"
+  ],
+  "stderr_tail": [
+   "    raise CalledProcessError(retcode, process.args,",
+   "                             output=stdout, stderr=stderr)",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmp5vdrj05c/check'), PosixPath('$WORK/tmp/tmp5vdrj05c/15'), PosixP"
+  ],
+  "checker_said": [
+   "FAIL 500000000 500000000 0 1 1000966528",
+   "Unresolved corner15 cell 5 5 tilt 0",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmp5vdrj05c/check'), PosixPath('$WORK/tmp/tmp5vdrj05c/15'), PosixP"
+  ]
+ },
+ "author_s115_masses_scaled_99_100": {
+  "exit": 1,
+  "wall_s": 1.4,
+  "stdout_tail": [
+   "SHA256 e55d24d233ed6da73922084d9142a9a5aaf5be4d78684d643a41501681a5aca8",
+   "115 line mass 114999519768 margin 480232 axis min 1000444416"
+  ],
+  "stderr_tail": [
+   "    raise CalledProcessError(retcode, process.args,",
+   "                             output=stdout, stderr=stderr)",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpxuugho2i/check'), PosixPath('$WORK/s115-masses_scaled_99_100/li"
+  ],
+  "checker_said": [
+   "FAIL 500000000 500000000 0 1 990438726",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpxuugho2i/check'), PosixPath('$WORK/s115-masses_scaled_99_100/li"
+  ]
+ },
+ "author_s115_threshold_raised": {
+  "exit": 1,
+  "wall_s": 1.5,
+  "stdout_tail": [
+   "SHA256 e55d24d233ed6da73922084d9142a9a5aaf5be4d78684d643a41501681a5aca8",
+   "115 line mass 114999519768 margin 480232 axis min 1000444416"
+  ],
+  "stderr_tail": [
+   "    raise CalledProcessError(retcode, process.args,",
+   "                             output=stdout, stderr=stderr)",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpcc3ybqni/check'), PosixPath('$WORK/s115-threshold_raised/lines."
+  ],
+  "checker_said": [
+   "FAIL 500000000 500000000 0 1 1000444374",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpcc3ybqni/check'), PosixPath('$WORK/s115-threshold_raised/lines."
+  ]
+ },
+ "author_s75_lines_scaled_99_100": {
+  "exit": 1,
+  "wall_s": 2.8,
+  "stdout_tail": [
+   "points.txt SHA256 b1a747e41081cd973b0a7161fd2ab93428b08673a43f964f19f30b491b5fc32c",
+   "Line cost bound 71635585128 selector cost 2613518688 point cost 13044832 total 74262148648",
+   "Threshold 999830000 strict margin 725101352"
+  ],
+  "stderr_tail": [
+   "    raise CalledProcessError(retcode, process.args,",
+   "                             output=stdout, stderr=stderr)",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpgswfs2ls/check'), PosixPath('$WORK/s75-lines_scaled_99_100/75/l"
+  ],
+  "checker_said": [
+   "UNDECIDED 0 0 0",
+   "subprocess.CalledProcessError: Command '[PosixPath('$WORK/tmp/tmpgswfs2ls/check'), PosixPath('$WORK/s75-lines_scaled_99_100/75/l"
+  ]
+ },
+ "author_s75_board_side_raised_to_8_992": {
+  "exit": 1,
+  "wall_s": 0.3,
+  "stdout_tail": [
+   "points.txt SHA256 b1a747e41081cd973b0a7161fd2ab93428b08673a43f964f19f30b491b5fc32c",
+   "Line cost bound 72423601612 selector cost 2613518688 point cost 13044832 total 75050165132",
+   "Threshold 999830000 strict margin -62915132"
+  ],
+  "stderr_tail": [
+   "    assert margin>0",
+   "           ^^^^^^^^",
+   "AssertionError"
+  ],
+  "checker_said": [
+   "AssertionError"
+  ]
+ },
+ "summary": {
+  "mutants": 10,
+  "mutants_refused": 10,
+  "not_refused": [],
+  "author_own_tests_pass": true
+ }
+}

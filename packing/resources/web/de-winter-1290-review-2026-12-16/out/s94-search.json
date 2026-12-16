@@ -1,0 +1,22 @@
+{
+ "random_poses": 150000,
+ "refinement_evaluations": 2999,
+ "T": 999960000,
+ "least_payment_float": 1000099322.2405307,
+ "least_minus_T": 139322.2405307293,
+ "at": {
+  "x": 0.5000009313314187,
+  "y": 0.5000009313314187,
+  "t": 1.862664571888134e-06
+ },
+ "exact_pose": {
+  "x": "396611700868/793221924231",
+  "y": "396611700868/793221924231",
+  "half_angle_tangent": "878321/943080158668"
+ },
+ "exact_payment_floor": 1000099322,
+ "exact_payment_at_least_T": true,
+ "poses_below_T": 0,
+ "least_of_forty_exact_reevaluations": 1000099322.2419751,
+ "exact_reevaluations_below_T": 0
+}

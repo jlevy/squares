@@ -1,0 +1,92 @@
+{
+ "parts": [
+  {
+   "result": "PASS",
+   "part": 0,
+   "nparts": 4,
+   "rows": 10125,
+   "roots_checked": 2532,
+   "T": 999960000,
+   "C": 93989256576,
+   "margin": 6983424,
+   "paid_leaves": 440237,
+   "empty_markers": 270,
+   "nodes": 874426,
+   "max_depth": 35,
+   "leaves_using_selectors": 405302,
+   "min_leaf_slack": 0,
+   "point_copies": 280,
+   "selector_copies": 8928
+  },
+  {
+   "result": "PASS",
+   "part": 1,
+   "nparts": 4,
+   "rows": 10125,
+   "roots_checked": 2531,
+   "T": 999960000,
+   "C": 93989256576,
+   "margin": 6983424,
+   "paid_leaves": 421411,
+   "empty_markers": 319,
+   "nodes": 836881,
+   "max_depth": 45,
+   "leaves_using_selectors": 384089,
+   "min_leaf_slack": 0,
+   "point_copies": 280,
+   "selector_copies": 8928
+  },
+  {
+   "result": "PASS",
+   "part": 2,
+   "nparts": 4,
+   "rows": 10125,
+   "roots_checked": 2531,
+   "T": 999960000,
+   "C": 93989256576,
+   "margin": 6983424,
+   "paid_leaves": 447339,
+   "empty_markers": 324,
+   "nodes": 888747,
+   "max_depth": 37,
+   "leaves_using_selectors": 410202,
+   "min_leaf_slack": 0,
+   "point_copies": 280,
+   "selector_copies": 8928
+  },
+  {
+   "result": "PASS",
+   "part": 3,
+   "nparts": 4,
+   "rows": 10125,
+   "roots_checked": 2531,
+   "T": 999960000,
+   "C": 93989256576,
+   "margin": 6983424,
+   "paid_leaves": 412306,
+   "empty_markers": 306,
+   "nodes": 818645,
+   "max_depth": 45,
+   "leaves_using_selectors": 377291,
+   "min_leaf_slack": 0,
+   "point_copies": 280,
+   "selector_copies": 8928
+  }
+ ],
+ "times": [
+  "wall 141.940 user 24.144 sys 0.027",
+  "wall 138.692 user 22.894 sys 0.020",
+  "wall 141.733 user 23.878 sys 0.030",
+  "wall 139.012 user 23.255 sys 0.011"
+ ],
+ "totals": {
+  "roots_checked": 10125,
+  "paid_leaves": 1721293,
+  "empty_markers": 1219,
+  "nodes": 3418699,
+  "leaves_using_selectors": 1576884,
+  "max_depth": 45,
+  "min_leaf_slack": 0
+ },
+ "all_pass": true
+}
