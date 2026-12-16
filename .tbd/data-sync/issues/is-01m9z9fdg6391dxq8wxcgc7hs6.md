@@ -3,9 +3,9 @@ type: is
 id: is-01m9z9fdg6391dxq8wxcgc7hs6
 title: "Triage issue 1290 (de Winter: 21 exact values and 796 lower bounds), note the third pass on 1278, and watch reads"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1290
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T11:23:21.478Z
-updated_at: 2026-12-16T11:45:28.399Z
+updated_at: 2026-12-16T11:58:37.628Z
 started_at: 2026-12-16T11:23:23.743Z
+closed_at: 2026-12-16T11:58:37.627Z
+close_reason: PR 1292 merged
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
