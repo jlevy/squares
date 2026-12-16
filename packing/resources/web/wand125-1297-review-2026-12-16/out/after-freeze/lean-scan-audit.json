@@ -1,0 +1,94 @@
+{
+  "kind": "r1297-lean-scan/v1",
+  "files": 7,
+  "lines": 157,
+  "nonblank_lines": 137,
+  "bytes": 6111,
+  "token_totals": {
+    "decide": 2
+  },
+  "set_option_totals": {},
+  "import_roots": {
+    "TriFinal": 1,
+    "TriGuardSound": 1,
+    "TriMain": 1,
+    "TriNat": 1,
+    "TriPatch": 1,
+    "TriResolved": 1,
+    "TriRoute": 1
+  },
+  "per_file": {
+    "AuditNat.lean": {
+      "tokens": {
+        "decide": 2
+      },
+      "set_option": {},
+      "imports": [
+        "TriNat"
+      ],
+      "lines": 12,
+      "nonblank_lines": 12,
+      "bytes": 499
+    },
+    "CheckFinal.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriFinal"
+      ],
+      "lines": 46,
+      "nonblank_lines": 39,
+      "bytes": 1885
+    },
+    "CheckGuard.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriGuardSound"
+      ],
+      "lines": 16,
+      "nonblank_lines": 12,
+      "bytes": 547
+    },
+    "CheckPatch.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriPatch"
+      ],
+      "lines": 9,
+      "nonblank_lines": 9,
+      "bytes": 398
+    },
+    "CheckResolved.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriResolved"
+      ],
+      "lines": 9,
+      "nonblank_lines": 9,
+      "bytes": 319
+    },
+    "CheckSolve.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriRoute"
+      ],
+      "lines": 11,
+      "nonblank_lines": 10,
+      "bytes": 356
+    },
+    "CheckTriGeo.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriMain"
+      ],
+      "lines": 54,
+      "nonblank_lines": 46,
+      "bytes": 2107
+    }
+  }
+}

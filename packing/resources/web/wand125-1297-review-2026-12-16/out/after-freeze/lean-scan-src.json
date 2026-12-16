@@ -1,0 +1,1646 @@
+{
+  "kind": "r1297-lean-scan/v1",
+  "files": 114,
+  "lines": 6819,
+  "nonblank_lines": 5986,
+  "bytes": 1725253,
+  "token_totals": {
+    "decide": 259,
+    "instance": 2
+  },
+  "set_option_totals": {
+    "maxHeartbeats 1000000": 2,
+    "maxHeartbeats 10000000": 49,
+    "maxHeartbeats 1200000": 1,
+    "maxHeartbeats 1300000": 3,
+    "maxHeartbeats 1400000": 1,
+    "maxHeartbeats 1500000": 2,
+    "maxHeartbeats 1800000": 2,
+    "maxHeartbeats 2100000": 1,
+    "maxHeartbeats 2500000": 1,
+    "maxHeartbeats 3200000": 1,
+    "maxHeartbeats 4500000": 2,
+    "maxHeartbeats 800000": 1,
+    "maxHeartbeats 900000": 2,
+    "maxRecDepth 2048": 1,
+    "maxRecDepth 4096": 3,
+    "maxRecDepth 8192": 49
+  },
+  "import_roots": {
+    "BridgeNarrow": 1,
+    "BridgeSymm": 3,
+    "BridgeTrial": 2,
+    "CountAll": 1,
+    "CoverSpec": 1,
+    "ElevenAngle": 2,
+    "ElevenBoxes": 1,
+    "ElevenCore": 1,
+    "ElevenCorner": 1,
+    "ElevenCornerAxis": 1,
+    "ElevenCornerFrame": 1,
+    "ElevenCornerPoint": 1,
+    "ElevenFamily": 1,
+    "ElevenFinal": 1,
+    "ElevenMarks": 1,
+    "ElevenNear": 3,
+    "ElevenPlaces": 1,
+    "ElevenPose": 2,
+    "ElevenProj": 1,
+    "ElevenSections": 1,
+    "ElevenSymm": 2,
+    "GeoFinish": 2,
+    "GeoInit": 3,
+    "GeoNat": 2,
+    "GeoProjection": 1,
+    "GeoTurns": 3,
+    "Mathlib": 17,
+    "PairNat": 1,
+    "PairSpec": 2,
+    "Run0": 1,
+    "Run10129": 1,
+    "Run10948": 1,
+    "Run11707": 1,
+    "Run12529": 1,
+    "Run13372": 1,
+    "Run14167": 1,
+    "Run14997": 1,
+    "Run15840": 1,
+    "Run16710": 1,
+    "Run17518": 1,
+    "Run18346": 1,
+    "Run1914": 1,
+    "Run19228": 1,
+    "Run20165": 1,
+    "Run21125": 1,
+    "Run22085": 1,
+    "Run23045": 2,
+    "Run23097": 1,
+    "Run24057": 1,
+    "Run25017": 1,
+    "Run25977": 1,
+    "Run26937": 1,
+    "Run27897": 1,
+    "Run2874": 1,
+    "Run3832": 1,
+    "Run4780": 1,
+    "Run5740": 1,
+    "Run6683": 1,
+    "Run7643": 1,
+    "Run8603": 2,
+    "Run9305": 1,
+    "Run960": 1,
+    "SingleMirror": 1,
+    "SingleSolo": 2,
+    "Tn5Points": 1,
+    "Tn5SAT": 1,
+    "Tn5Separation": 1,
+    "Tn5Width": 2,
+    "TriDecode": 1,
+    "TriDigit": 2,
+    "TriDigitProof": 1,
+    "TriDigitWrite": 1,
+    "TriGate0P0": 1,
+    "TriGate116P0": 1,
+    "TriGate116P4": 1,
+    "TriGate116P8": 1,
+    "TriGate232P0": 1,
+    "TriGate232P4": 1,
+    "TriGate58P0": 1,
+    "TriGate58P12": 1,
+    "TriGate58P16": 1,
+    "TriGate58P20": 1,
+    "TriGate58P24": 1,
+    "TriGate58P4": 1,
+    "TriGate58P8": 1,
+    "TriGeo": 2,
+    "TriGeoNat": 2,
+    "TriGoal": 1,
+    "TriGuard": 1,
+    "TriGuardNat": 1,
+    "TriGuardSound": 1,
+    "TriLabels": 1,
+    "TriMain": 1,
+    "TriMask": 1,
+    "TriMinimum": 1,
+    "TriMove": 2,
+    "TriNat": 1,
+    "TriOct": 2,
+    "TriPatch": 4,
+    "TriPlane": 2,
+    "TriPoints": 1,
+    "TriQuick": 1,
+    "TriReady": 1,
+    "TriResolved": 1,
+    "TriRoute": 3,
+    "TriSeed": 3,
+    "TriSeed116": 1,
+    "TriSeed232": 1,
+    "TriSeed58": 1,
+    "TriSpec": 4,
+    "TriTransition": 5,
+    "TriWords": 2,
+    "TriWork": 1,
+    "WallModel": 1
+  },
+  "per_file": {
+    "BridgeNarrow.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 800000": 1
+      },
+      "imports": [
+        "BridgeTrial"
+      ],
+      "lines": 94,
+      "nonblank_lines": 82,
+      "bytes": 3546
+    },
+    "BridgeSymm.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenFinal"
+      ],
+      "lines": 87,
+      "nonblank_lines": 72,
+      "bytes": 3118
+    },
+    "BridgeTrial.lean": {
+      "tokens": {
+        "decide": 1
+      },
+      "set_option": {},
+      "imports": [
+        "GeoFinish",
+        "BridgeSymm"
+      ],
+      "lines": 146,
+      "nonblank_lines": 121,
+      "bytes": 5190
+    },
+    "CountAll.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 1300000": 1,
+        "maxHeartbeats 1500000": 1
+      },
+      "imports": [
+        "BridgeSymm",
+        "Mathlib.Data.Set.Card"
+      ],
+      "lines": 161,
+      "nonblank_lines": 133,
+      "bytes": 6320
+    },
+    "CoverSpec.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "PairSpec"
+      ],
+      "lines": 8,
+      "nonblank_lines": 5,
+      "bytes": 156
+    },
+    "ElevenAngle.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenNear"
+      ],
+      "lines": 126,
+      "nonblank_lines": 104,
+      "bytes": 4460
+    },
+    "ElevenBoxes.lean": {
+      "tokens": {
+        "decide": 2
+      },
+      "set_option": {
+        "maxHeartbeats 2500000": 1
+      },
+      "imports": [
+        "ElevenPose"
+      ],
+      "lines": 57,
+      "nonblank_lines": 51,
+      "bytes": 2308
+    },
+    "ElevenCore.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 1300000": 2,
+        "maxHeartbeats 2100000": 1
+      },
+      "imports": [
+        "ElevenPlaces"
+      ],
+      "lines": 223,
+      "nonblank_lines": 206,
+      "bytes": 10103
+    },
+    "ElevenCorner.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenCornerFrame"
+      ],
+      "lines": 77,
+      "nonblank_lines": 65,
+      "bytes": 2442
+    },
+    "ElevenCornerAxis.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenNear"
+      ],
+      "lines": 183,
+      "nonblank_lines": 161,
+      "bytes": 8009
+    },
+    "ElevenCornerFrame.lean": {
+      "tokens": {
+        "decide": 8
+      },
+      "set_option": {
+        "maxHeartbeats 1200000": 1,
+        "maxHeartbeats 4500000": 1
+      },
+      "imports": [
+        "ElevenCornerPoint"
+      ],
+      "lines": 121,
+      "nonblank_lines": 105,
+      "bytes": 4852
+    },
+    "ElevenCornerPoint.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenCornerAxis"
+      ],
+      "lines": 136,
+      "nonblank_lines": 120,
+      "bytes": 5601
+    },
+    "ElevenFamily.lean": {
+      "tokens": {
+        "decide": 2
+      },
+      "set_option": {
+        "maxHeartbeats 1800000": 2,
+        "maxRecDepth 4096": 1
+      },
+      "imports": [
+        "ElevenBoxes"
+      ],
+      "lines": 81,
+      "nonblank_lines": 73,
+      "bytes": 3787
+    },
+    "ElevenFinal.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenFamily",
+        "ElevenSymm",
+        "ElevenCore",
+        "ElevenCorner"
+      ],
+      "lines": 45,
+      "nonblank_lines": 35,
+      "bytes": 1320
+    },
+    "ElevenMarks.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenNear"
+      ],
+      "lines": 67,
+      "nonblank_lines": 59,
+      "bytes": 2712
+    },
+    "ElevenNear.lean": {
+      "tokens": {
+        "decide": 1
+      },
+      "set_option": {
+        "maxHeartbeats 1400000": 1
+      },
+      "imports": [
+        "ElevenPose"
+      ],
+      "lines": 175,
+      "nonblank_lines": 158,
+      "bytes": 7164
+    },
+    "ElevenPlaces.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenProj",
+        "ElevenSections"
+      ],
+      "lines": 79,
+      "nonblank_lines": 69,
+      "bytes": 3383
+    },
+    "ElevenPose.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 1500000": 1
+      },
+      "imports": [
+        "Mathlib.Topology.Order.IntermediateValue",
+        "WallModel"
+      ],
+      "lines": 216,
+      "nonblank_lines": 185,
+      "bytes": 7465
+    },
+    "ElevenProj.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenAngle"
+      ],
+      "lines": 44,
+      "nonblank_lines": 33,
+      "bytes": 1507
+    },
+    "ElevenSections.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "ElevenAngle"
+      ],
+      "lines": 109,
+      "nonblank_lines": 99,
+      "bytes": 4588
+    },
+    "ElevenSymm.lean": {
+      "tokens": {
+        "decide": 3
+      },
+      "set_option": {},
+      "imports": [
+        "ElevenMarks"
+      ],
+      "lines": 131,
+      "nonblank_lines": 115,
+      "bytes": 5811
+    },
+    "GeoFinish.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "GeoInit"
+      ],
+      "lines": 87,
+      "nonblank_lines": 74,
+      "bytes": 3688
+    },
+    "GeoInit.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "GeoNat",
+        "GeoTurns"
+      ],
+      "lines": 93,
+      "nonblank_lines": 76,
+      "bytes": 3485
+    },
+    "GeoNat.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "CoverSpec"
+      ],
+      "lines": 64,
+      "nonblank_lines": 52,
+      "bytes": 2380
+    },
+    "GeoProjection.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "PairSpec",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "lines": 241,
+      "nonblank_lines": 209,
+      "bytes": 8935
+    },
+    "GeoTurns.lean": {
+      "tokens": {
+        "decide": 1
+      },
+      "set_option": {},
+      "imports": [
+        "GeoProjection"
+      ],
+      "lines": 175,
+      "nonblank_lines": 154,
+      "bytes": 7518
+    },
+    "PairNat.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [],
+      "lines": 14,
+      "nonblank_lines": 14,
+      "bytes": 457
+    },
+    "PairSpec.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "PairNat",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "lines": 35,
+      "nonblank_lines": 31,
+      "bytes": 1065
+    },
+    "Run0.lean": {
+      "tokens": {
+        "decide": 7
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate58P24",
+        "TriRoute",
+        "TriPatch"
+      ],
+      "lines": 14,
+      "nonblank_lines": 14,
+      "bytes": 62472
+    },
+    "Run10129.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run9305"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 43882
+    },
+    "Run10948.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run10129"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 52546
+    },
+    "Run11707.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run10948"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 46661
+    },
+    "Run12529.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run11707"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 38198
+    },
+    "Run13372.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run12529"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 49799
+    },
+    "Run14167.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run13372"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 46171
+    },
+    "Run14997.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run14167"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 45155
+    },
+    "Run15840.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run14997"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 47788
+    },
+    "Run16710.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run15840"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 45498
+    },
+    "Run17518.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run16710"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 43318
+    },
+    "Run18346.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run17518"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 47747
+    },
+    "Run1914.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run960"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 54842
+    },
+    "Run19228.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run18346"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 43548
+    },
+    "Run20165.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run19228"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 44105
+    },
+    "Run21125.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run20165"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 38603
+    },
+    "Run22085.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run21125"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 40240
+    },
+    "Run23045.lean": {
+      "tokens": {
+        "decide": 1
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run22085"
+      ],
+      "lines": 7,
+      "nonblank_lines": 7,
+      "bytes": 3556
+    },
+    "Run23097.lean": {
+      "tokens": {
+        "decide": 6
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate232P4",
+        "TriRoute",
+        "TriPatch"
+      ],
+      "lines": 14,
+      "nonblank_lines": 14,
+      "bytes": 32746
+    },
+    "Run24057.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run23097"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 37126
+    },
+    "Run25017.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run24057"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 33024
+    },
+    "Run25977.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run25017"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 31988
+    },
+    "Run26937.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run25977"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 27791
+    },
+    "Run27897.lean": {
+      "tokens": {
+        "decide": 2
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run26937"
+      ],
+      "lines": 8,
+      "nonblank_lines": 8,
+      "bytes": 11295
+    },
+    "Run2874.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run1914"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 47056
+    },
+    "Run3832.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run2874"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 50476
+    },
+    "Run4780.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run3832"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 52369
+    },
+    "Run5740.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run4780"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 50517
+    },
+    "Run6683.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run5740"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 48665
+    },
+    "Run7643.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run6683"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 56502
+    },
+    "Run8603.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run7643"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 45768
+    },
+    "Run9305.lean": {
+      "tokens": {
+        "decide": 6
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate116P8",
+        "TriRoute",
+        "TriPatch"
+      ],
+      "lines": 14,
+      "nonblank_lines": 14,
+      "bytes": 33575
+    },
+    "Run960.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run0"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 57002
+    },
+    "SingleMirror.lean": {
+      "tokens": {
+        "instance": 2,
+        "decide": 9
+      },
+      "set_option": {
+        "maxHeartbeats 900000": 1,
+        "maxRecDepth 2048": 1
+      },
+      "imports": [
+        "SingleSolo",
+        "BridgeSymm"
+      ],
+      "lines": 184,
+      "nonblank_lines": 159,
+      "bytes": 7446
+    },
+    "SingleSolo.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 900000": 1
+      },
+      "imports": [
+        "ElevenSymm"
+      ],
+      "lines": 120,
+      "nonblank_lines": 103,
+      "bytes": 4669
+    },
+    "Tn5Points.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "Tn5Width"
+      ],
+      "lines": 89,
+      "nonblank_lines": 77,
+      "bytes": 3404
+    },
+    "Tn5SAT.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "Tn5Width"
+      ],
+      "lines": 154,
+      "nonblank_lines": 142,
+      "bytes": 7054
+    },
+    "Tn5Separation.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "Tn5Points",
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Order.DenselyOrdered",
+        "Mathlib.Topology.Algebra.Ring.Real",
+        "Mathlib.Topology.Constructions.SumProd",
+        "Tn5SAT"
+      ],
+      "lines": 88,
+      "nonblank_lines": 78,
+      "bytes": 3377
+    },
+    "Tn5Width.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "lines": 91,
+      "nonblank_lines": 81,
+      "bytes": 3331
+    },
+    "TriDecode.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriWords"
+      ],
+      "lines": 105,
+      "nonblank_lines": 91,
+      "bytes": 4191
+    },
+    "TriDigit.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [],
+      "lines": 17,
+      "nonblank_lines": 16,
+      "bytes": 615
+    },
+    "TriDigitProof.lean": {
+      "tokens": {
+        "decide": 5
+      },
+      "set_option": {},
+      "imports": [
+        "TriDigit"
+      ],
+      "lines": 92,
+      "nonblank_lines": 83,
+      "bytes": 3050
+    },
+    "TriDigitWrite.lean": {
+      "tokens": {
+        "decide": 2
+      },
+      "set_option": {},
+      "imports": [
+        "TriDigitProof"
+      ],
+      "lines": 39,
+      "nonblank_lines": 33,
+      "bytes": 1510
+    },
+    "TriFinal.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriMain",
+        "TriResolved"
+      ],
+      "lines": 30,
+      "nonblank_lines": 23,
+      "bytes": 1070
+    },
+    "TriGate0P0.lean": {
+      "tokens": {
+        "decide": 3
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run27897"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 403
+    },
+    "TriGate116P0.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run8603",
+        "TriSeed116"
+      ],
+      "lines": 12,
+      "nonblank_lines": 12,
+      "bytes": 529
+    },
+    "TriGate116P4.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate116P0"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 468
+    },
+    "TriGate116P8.lean": {
+      "tokens": {
+        "decide": 3
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate116P4"
+      ],
+      "lines": 9,
+      "nonblank_lines": 9,
+      "bytes": 382
+    },
+    "TriGate232P0.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run23045",
+        "TriSeed232"
+      ],
+      "lines": 12,
+      "nonblank_lines": 12,
+      "bytes": 535
+    },
+    "TriGate232P4.lean": {
+      "tokens": {
+        "decide": 2
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate232P0"
+      ],
+      "lines": 8,
+      "nonblank_lines": 8,
+      "bytes": 304
+    },
+    "TriGate58P0.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriSeed58"
+      ],
+      "lines": 11,
+      "nonblank_lines": 11,
+      "bytes": 482
+    },
+    "TriGate58P12.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate58P8"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 450
+    },
+    "TriGate58P16.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate58P12"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 453
+    },
+    "TriGate58P20.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate58P16"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 457
+    },
+    "TriGate58P24.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate58P20"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 455
+    },
+    "TriGate58P4.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate58P0"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 449
+    },
+    "TriGate58P8.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriGate58P4"
+      ],
+      "lines": 10,
+      "nonblank_lines": 10,
+      "bytes": 449
+    },
+    "TriGeo.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriPlane",
+        "TriGuardNat",
+        "TriGoal"
+      ],
+      "lines": 69,
+      "nonblank_lines": 58,
+      "bytes": 2731
+    },
+    "TriGeoNat.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriOct"
+      ],
+      "lines": 130,
+      "nonblank_lines": 114,
+      "bytes": 4137
+    },
+    "TriGoal.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriSpec",
+        "GeoFinish"
+      ],
+      "lines": 10,
+      "nonblank_lines": 7,
+      "bytes": 194
+    },
+    "TriGuard.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriGeoNat"
+      ],
+      "lines": 14,
+      "nonblank_lines": 10,
+      "bytes": 462
+    },
+    "TriGuardNat.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriGuard"
+      ],
+      "lines": 49,
+      "nonblank_lines": 42,
+      "bytes": 1651
+    },
+    "TriGuardSound.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriGeo",
+        "GeoTurns"
+      ],
+      "lines": 63,
+      "nonblank_lines": 56,
+      "bytes": 2292
+    },
+    "TriLabels.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {
+        "maxHeartbeats 3200000": 1,
+        "maxHeartbeats 4500000": 1,
+        "maxRecDepth 4096": 2
+      },
+      "imports": [
+        "TriPoints",
+        "SingleMirror"
+      ],
+      "lines": 50,
+      "nonblank_lines": 41,
+      "bytes": 2095
+    },
+    "TriMain.lean": {
+      "tokens": {
+        "decide": 1
+      },
+      "set_option": {},
+      "imports": [
+        "TriMinimum",
+        "CountAll"
+      ],
+      "lines": 102,
+      "nonblank_lines": 87,
+      "bytes": 3271
+    },
+    "TriMask.lean": {
+      "tokens": {
+        "decide": 4
+      },
+      "set_option": {},
+      "imports": [
+        "TriWords",
+        "TriOct",
+        "TriDigitWrite"
+      ],
+      "lines": 109,
+      "nonblank_lines": 93,
+      "bytes": 4839
+    },
+    "TriMinimum.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriReady",
+        "BridgeNarrow"
+      ],
+      "lines": 99,
+      "nonblank_lines": 85,
+      "bytes": 3900
+    },
+    "TriMove.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriMask",
+        "TriQuick",
+        "TriNat",
+        "TriGuardSound"
+      ],
+      "lines": 113,
+      "nonblank_lines": 99,
+      "bytes": 4325
+    },
+    "TriNat.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriPlane"
+      ],
+      "lines": 232,
+      "nonblank_lines": 208,
+      "bytes": 9961
+    },
+    "TriOct.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriSpec",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "lines": 66,
+      "nonblank_lines": 53,
+      "bytes": 3025
+    },
+    "TriPatch.lean": {
+      "tokens": {
+        "decide": 1
+      },
+      "set_option": {},
+      "imports": [
+        "TriMove",
+        "TriDecode"
+      ],
+      "lines": 73,
+      "nonblank_lines": 62,
+      "bytes": 2872
+    },
+    "TriPlane.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 1000000": 1
+      },
+      "imports": [
+        "TriGeoNat",
+        "GeoInit"
+      ],
+      "lines": 133,
+      "nonblank_lines": 120,
+      "bytes": 5496
+    },
+    "TriPoints.lean": {
+      "tokens": {
+        "decide": 1
+      },
+      "set_option": {
+        "maxHeartbeats 1000000": 1
+      },
+      "imports": [
+        "TriGeo",
+        "BridgeTrial",
+        "SingleSolo"
+      ],
+      "lines": 45,
+      "nonblank_lines": 40,
+      "bytes": 1726
+    },
+    "TriQuick.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "GeoTurns",
+        "TriSpec"
+      ],
+      "lines": 88,
+      "nonblank_lines": 80,
+      "bytes": 3714
+    },
+    "TriReady.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriLabels"
+      ],
+      "lines": 81,
+      "nonblank_lines": 74,
+      "bytes": 3225
+    },
+    "TriResolved.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriGate0P0"
+      ],
+      "lines": 8,
+      "nonblank_lines": 5,
+      "bytes": 120
+    },
+    "TriRoute.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriTransition",
+        "GeoInit"
+      ],
+      "lines": 113,
+      "nonblank_lines": 104,
+      "bytes": 4856
+    },
+    "TriSeed.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriPatch",
+        "TriTransition"
+      ],
+      "lines": 39,
+      "nonblank_lines": 31,
+      "bytes": 1538
+    },
+    "TriSeed116.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run8603",
+        "TriSeed",
+        "TriTransition"
+      ],
+      "lines": 9,
+      "nonblank_lines": 9,
+      "bytes": 21044
+    },
+    "TriSeed232.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "Run23045",
+        "TriSeed",
+        "TriTransition"
+      ],
+      "lines": 9,
+      "nonblank_lines": 9,
+      "bytes": 9613
+    },
+    "TriSeed58.lean": {
+      "tokens": {},
+      "set_option": {
+        "maxHeartbeats 10000000": 1,
+        "maxRecDepth 8192": 1
+      },
+      "imports": [
+        "TriSeed",
+        "TriTransition"
+      ],
+      "lines": 12,
+      "nonblank_lines": 12,
+      "bytes": 32378
+    },
+    "TriSpec.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "GeoNat"
+      ],
+      "lines": 84,
+      "nonblank_lines": 71,
+      "bytes": 3233
+    },
+    "TriTransition.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriWork"
+      ],
+      "lines": 112,
+      "nonblank_lines": 96,
+      "bytes": 4507
+    },
+    "TriWords.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriSpec",
+        "TriDigit"
+      ],
+      "lines": 50,
+      "nonblank_lines": 43,
+      "bytes": 1059
+    },
+    "TriWork.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "TriMove"
+      ],
+      "lines": 55,
+      "nonblank_lines": 46,
+      "bytes": 1569
+    },
+    "WallModel.lean": {
+      "tokens": {},
+      "set_option": {},
+      "imports": [
+        "Tn5Separation",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"
+      ],
+      "lines": 222,
+      "nonblank_lines": 188,
+      "bytes": 8488
+    }
+  }
+}

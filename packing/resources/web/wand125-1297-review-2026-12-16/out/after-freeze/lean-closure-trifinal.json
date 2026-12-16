@@ -1,0 +1,3054 @@
+{
+  "kind": "lean-import-closure/v1",
+  "source_url": "https://github.com/wand125/square-packing",
+  "commit": "e2c24cabb4c599878e75315a4e96ab9d556e2cb8",
+  "tree": "afb20d4bf91499fe2e17e73d7079432ea7b32677",
+  "root": "lean/n11-four-sections/Kit/src",
+  "targets": [
+    "TriFinal"
+  ],
+  "toolchain": "",
+  "packages": [],
+  "libraries": [
+    "BridgeNarrow",
+    "BridgeSymm",
+    "BridgeTrial",
+    "CountAll",
+    "CoverSpec",
+    "ElevenAngle",
+    "ElevenBoxes",
+    "ElevenCore",
+    "ElevenCorner",
+    "ElevenCornerAxis",
+    "ElevenCornerFrame",
+    "ElevenCornerPoint",
+    "ElevenFamily",
+    "ElevenFinal",
+    "ElevenMarks",
+    "ElevenNear",
+    "ElevenPlaces",
+    "ElevenPose",
+    "ElevenProj",
+    "ElevenSections",
+    "ElevenSymm",
+    "GeoFinish",
+    "GeoInit",
+    "GeoNat",
+    "GeoProjection",
+    "GeoTurns",
+    "PairNat",
+    "PairSpec",
+    "Run0",
+    "Run10129",
+    "Run10948",
+    "Run11707",
+    "Run12529",
+    "Run13372",
+    "Run14167",
+    "Run14997",
+    "Run15840",
+    "Run16710",
+    "Run17518",
+    "Run18346",
+    "Run1914",
+    "Run19228",
+    "Run20165",
+    "Run21125",
+    "Run22085",
+    "Run23045",
+    "Run23097",
+    "Run24057",
+    "Run25017",
+    "Run25977",
+    "Run26937",
+    "Run27897",
+    "Run2874",
+    "Run3832",
+    "Run4780",
+    "Run5740",
+    "Run6683",
+    "Run7643",
+    "Run8603",
+    "Run9305",
+    "Run960",
+    "SingleMirror",
+    "SingleSolo",
+    "Tn5Points",
+    "Tn5SAT",
+    "Tn5Separation",
+    "Tn5Width",
+    "TriDecode",
+    "TriDigit",
+    "TriDigitProof",
+    "TriDigitWrite",
+    "TriFinal",
+    "TriGate0P0",
+    "TriGate116P0",
+    "TriGate116P4",
+    "TriGate116P8",
+    "TriGate232P0",
+    "TriGate232P4",
+    "TriGate58P0",
+    "TriGate58P12",
+    "TriGate58P16",
+    "TriGate58P20",
+    "TriGate58P24",
+    "TriGate58P4",
+    "TriGate58P8",
+    "TriGeo",
+    "TriGeoNat",
+    "TriGoal",
+    "TriGuard",
+    "TriGuardNat",
+    "TriGuardSound",
+    "TriLabels",
+    "TriMain",
+    "TriMask",
+    "TriMinimum",
+    "TriMove",
+    "TriNat",
+    "TriOct",
+    "TriPatch",
+    "TriPlane",
+    "TriPoints",
+    "TriQuick",
+    "TriReady",
+    "TriResolved",
+    "TriRoute",
+    "TriSeed",
+    "TriSeed116",
+    "TriSeed232",
+    "TriSeed58",
+    "TriSpec",
+    "TriTransition",
+    "TriWords",
+    "TriWork",
+    "WallModel"
+  ],
+  "modules": [
+    {
+      "module": "BridgeNarrow",
+      "path": "lean/n11-four-sections/Kit/src/BridgeNarrow.lean",
+      "blob": "80333a70f5265a15c7719d9956ceca668553673f",
+      "bytes": 3546,
+      "lines": 94,
+      "imports": [
+        "BridgeTrial"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "BridgeSymm",
+      "path": "lean/n11-four-sections/Kit/src/BridgeSymm.lean",
+      "blob": "09497cad90958ad5c60f0b79fb75bfdd49acbe16",
+      "bytes": 3118,
+      "lines": 87,
+      "imports": [
+        "ElevenFinal"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "BridgeTrial",
+      "path": "lean/n11-four-sections/Kit/src/BridgeTrial.lean",
+      "blob": "e6cb50791511f996905fd07128b1d5cfc4ebd7b3",
+      "bytes": 5190,
+      "lines": 146,
+      "imports": [
+        "GeoFinish",
+        "BridgeSymm"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "CountAll",
+      "path": "lean/n11-four-sections/Kit/src/CountAll.lean",
+      "blob": "110112ee68e336d19da5d8c310612e1febcf95d7",
+      "bytes": 6320,
+      "lines": 161,
+      "imports": [
+        "BridgeSymm",
+        "Mathlib.Data.Set.Card"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "CoverSpec",
+      "path": "lean/n11-four-sections/Kit/src/CoverSpec.lean",
+      "blob": "2b69eff5a42edcdf544cf259ee46b1ce0db652b6",
+      "bytes": 156,
+      "lines": 8,
+      "imports": [
+        "PairSpec"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenAngle",
+      "path": "lean/n11-four-sections/Kit/src/ElevenAngle.lean",
+      "blob": "79022aeaf529175b473c4e2835b1aebae90b0ca1",
+      "bytes": 4460,
+      "lines": 126,
+      "imports": [
+        "ElevenNear"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenBoxes",
+      "path": "lean/n11-four-sections/Kit/src/ElevenBoxes.lean",
+      "blob": "e0df8261e66a492054e2de894515a6e9ff1affa6",
+      "bytes": 2308,
+      "lines": 57,
+      "imports": [
+        "ElevenPose"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenCore",
+      "path": "lean/n11-four-sections/Kit/src/ElevenCore.lean",
+      "blob": "75ec80ae0597c361a9636be7ae1bf2c2de5adf4f",
+      "bytes": 10103,
+      "lines": 223,
+      "imports": [
+        "ElevenPlaces"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenCorner",
+      "path": "lean/n11-four-sections/Kit/src/ElevenCorner.lean",
+      "blob": "06363688232aad886c4c351f97592bd4d5dcef75",
+      "bytes": 2442,
+      "lines": 77,
+      "imports": [
+        "ElevenCornerFrame"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenCornerAxis",
+      "path": "lean/n11-four-sections/Kit/src/ElevenCornerAxis.lean",
+      "blob": "6f5a0ca56476949b164cd1884b3848fa8e617e33",
+      "bytes": 8009,
+      "lines": 183,
+      "imports": [
+        "ElevenNear"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenCornerFrame",
+      "path": "lean/n11-four-sections/Kit/src/ElevenCornerFrame.lean",
+      "blob": "47abb1c92ccd0ad2278a07e492b82e239d1e438d",
+      "bytes": 4852,
+      "lines": 121,
+      "imports": [
+        "ElevenCornerPoint"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenCornerPoint",
+      "path": "lean/n11-four-sections/Kit/src/ElevenCornerPoint.lean",
+      "blob": "e6a2687033b27bfebb6f11df61eb0890be4397fe",
+      "bytes": 5601,
+      "lines": 136,
+      "imports": [
+        "ElevenCornerAxis"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenFamily",
+      "path": "lean/n11-four-sections/Kit/src/ElevenFamily.lean",
+      "blob": "edee30bde9c6ef9f58e0a47d12a0f0e1a42f5968",
+      "bytes": 3787,
+      "lines": 81,
+      "imports": [
+        "ElevenBoxes"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenFinal",
+      "path": "lean/n11-four-sections/Kit/src/ElevenFinal.lean",
+      "blob": "45ec8555137e4808281f52e93b44bbfa0bdccb32",
+      "bytes": 1320,
+      "lines": 45,
+      "imports": [
+        "ElevenFamily",
+        "ElevenSymm",
+        "ElevenCore",
+        "ElevenCorner"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenMarks",
+      "path": "lean/n11-four-sections/Kit/src/ElevenMarks.lean",
+      "blob": "3a6c18e62898d4a9791700fdea89f62b6d181c25",
+      "bytes": 2712,
+      "lines": 67,
+      "imports": [
+        "ElevenNear"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenNear",
+      "path": "lean/n11-four-sections/Kit/src/ElevenNear.lean",
+      "blob": "f01a870ff6c33142035a43e2f4d37dd7fd6d910b",
+      "bytes": 7164,
+      "lines": 175,
+      "imports": [
+        "ElevenPose"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenPlaces",
+      "path": "lean/n11-four-sections/Kit/src/ElevenPlaces.lean",
+      "blob": "aa0c82740269d39c66f71bee12cf4e6d1b2dd131",
+      "bytes": 3383,
+      "lines": 79,
+      "imports": [
+        "ElevenProj",
+        "ElevenSections"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenPose",
+      "path": "lean/n11-four-sections/Kit/src/ElevenPose.lean",
+      "blob": "08ce86d97beab6420a161ee508818de00296548c",
+      "bytes": 7465,
+      "lines": 216,
+      "imports": [
+        "Mathlib.Topology.Order.IntermediateValue",
+        "WallModel"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenProj",
+      "path": "lean/n11-four-sections/Kit/src/ElevenProj.lean",
+      "blob": "3f3a5c6390a8bbf6eaac8c8361fe9f496fe2f67a",
+      "bytes": 1507,
+      "lines": 44,
+      "imports": [
+        "ElevenAngle"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenSections",
+      "path": "lean/n11-four-sections/Kit/src/ElevenSections.lean",
+      "blob": "09673a64c2356f7187da5bfbd8c47ef7f898f6c3",
+      "bytes": 4588,
+      "lines": 109,
+      "imports": [
+        "ElevenAngle"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "ElevenSymm",
+      "path": "lean/n11-four-sections/Kit/src/ElevenSymm.lean",
+      "blob": "a8547a0f862708839ed2e3389514d88434d15fce",
+      "bytes": 5811,
+      "lines": 131,
+      "imports": [
+        "ElevenMarks"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "GeoFinish",
+      "path": "lean/n11-four-sections/Kit/src/GeoFinish.lean",
+      "blob": "38839287b04ff9a32cd537039e0722794f829e19",
+      "bytes": 3688,
+      "lines": 87,
+      "imports": [
+        "GeoInit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "GeoInit",
+      "path": "lean/n11-four-sections/Kit/src/GeoInit.lean",
+      "blob": "b1c73cbc766b0556c55088668d8ff64153f5dd44",
+      "bytes": 3485,
+      "lines": 93,
+      "imports": [
+        "GeoNat",
+        "GeoTurns"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "GeoNat",
+      "path": "lean/n11-four-sections/Kit/src/GeoNat.lean",
+      "blob": "7c4b2eb3e7dd881ae1f3bbc93d9f0defd42dde9b",
+      "bytes": 2380,
+      "lines": 64,
+      "imports": [
+        "CoverSpec"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "GeoProjection",
+      "path": "lean/n11-four-sections/Kit/src/GeoProjection.lean",
+      "blob": "fd267575d3d9157ace27c83f0cbd43eec035a4b4",
+      "bytes": 8935,
+      "lines": 241,
+      "imports": [
+        "PairSpec",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "GeoTurns",
+      "path": "lean/n11-four-sections/Kit/src/GeoTurns.lean",
+      "blob": "5fe6b32302d0f8deae234f179a4c09a42e819665",
+      "bytes": 7518,
+      "lines": 175,
+      "imports": [
+        "GeoProjection"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PairNat",
+      "path": "lean/n11-four-sections/Kit/src/PairNat.lean",
+      "blob": "49bca49d004740e3359e1157fcdd24ab5a0ad4ec",
+      "bytes": 457,
+      "lines": 14,
+      "imports": [],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PairSpec",
+      "path": "lean/n11-four-sections/Kit/src/PairSpec.lean",
+      "blob": "674c7dab94d641c9b652eadb5a036975b9cd54de",
+      "bytes": 1065,
+      "lines": 35,
+      "imports": [
+        "PairNat",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run0",
+      "path": "lean/n11-four-sections/Kit/src/Run0.lean",
+      "blob": "5cb2ba90ebad7de2c20ea942bde07d673f852cec",
+      "bytes": 62472,
+      "lines": 14,
+      "imports": [
+        "TriGate58P24",
+        "TriRoute",
+        "TriPatch"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run10129",
+      "path": "lean/n11-four-sections/Kit/src/Run10129.lean",
+      "blob": "8f2cbe0e9443664d614e1638b29fa538caf86f33",
+      "bytes": 43882,
+      "lines": 11,
+      "imports": [
+        "Run9305"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run10948",
+      "path": "lean/n11-four-sections/Kit/src/Run10948.lean",
+      "blob": "065fd8028249e2c9d5329008824863856fe483ec",
+      "bytes": 52546,
+      "lines": 11,
+      "imports": [
+        "Run10129"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run11707",
+      "path": "lean/n11-four-sections/Kit/src/Run11707.lean",
+      "blob": "a72f8f81613cf2a93ca8575a3fd1c88c2ff914c6",
+      "bytes": 46661,
+      "lines": 11,
+      "imports": [
+        "Run10948"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run12529",
+      "path": "lean/n11-four-sections/Kit/src/Run12529.lean",
+      "blob": "2cb621e8c75e08e24add99a6d0b63378220bb119",
+      "bytes": 38198,
+      "lines": 11,
+      "imports": [
+        "Run11707"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run13372",
+      "path": "lean/n11-four-sections/Kit/src/Run13372.lean",
+      "blob": "5ffd446b6dc9311f87aae7d69681b5b8f4586c86",
+      "bytes": 49799,
+      "lines": 11,
+      "imports": [
+        "Run12529"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run14167",
+      "path": "lean/n11-four-sections/Kit/src/Run14167.lean",
+      "blob": "c296542e245550e2ad77a380cf8cfc7c5578ee38",
+      "bytes": 46171,
+      "lines": 11,
+      "imports": [
+        "Run13372"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run14997",
+      "path": "lean/n11-four-sections/Kit/src/Run14997.lean",
+      "blob": "6da23d3d17b109fe381cc2f8b85dc935066836a3",
+      "bytes": 45155,
+      "lines": 11,
+      "imports": [
+        "Run14167"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run15840",
+      "path": "lean/n11-four-sections/Kit/src/Run15840.lean",
+      "blob": "a6035cf56494687a3efdc79dcf71d0fec7e91553",
+      "bytes": 47788,
+      "lines": 11,
+      "imports": [
+        "Run14997"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run16710",
+      "path": "lean/n11-four-sections/Kit/src/Run16710.lean",
+      "blob": "6603f595b94506c0f154372c4a706ddd51b048eb",
+      "bytes": 45498,
+      "lines": 11,
+      "imports": [
+        "Run15840"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run17518",
+      "path": "lean/n11-four-sections/Kit/src/Run17518.lean",
+      "blob": "5f1d22789a1dd6222fe18b0c3ff3228527894280",
+      "bytes": 43318,
+      "lines": 11,
+      "imports": [
+        "Run16710"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run18346",
+      "path": "lean/n11-four-sections/Kit/src/Run18346.lean",
+      "blob": "7df07248aaa22d806db5aa4e24175ce47df37831",
+      "bytes": 47747,
+      "lines": 11,
+      "imports": [
+        "Run17518"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run1914",
+      "path": "lean/n11-four-sections/Kit/src/Run1914.lean",
+      "blob": "ab8ae5034a090e053363f43d4fcaf495766b7179",
+      "bytes": 54842,
+      "lines": 11,
+      "imports": [
+        "Run960"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run19228",
+      "path": "lean/n11-four-sections/Kit/src/Run19228.lean",
+      "blob": "ba9d9e2649ef28ed661645debfa86f1e68647fa8",
+      "bytes": 43548,
+      "lines": 11,
+      "imports": [
+        "Run18346"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run20165",
+      "path": "lean/n11-four-sections/Kit/src/Run20165.lean",
+      "blob": "b5c9585f70ff3e5aa7df8a1dd8c404e0b5a3d802",
+      "bytes": 44105,
+      "lines": 11,
+      "imports": [
+        "Run19228"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run21125",
+      "path": "lean/n11-four-sections/Kit/src/Run21125.lean",
+      "blob": "f1317e393f42acdac4d2954b39d99885ec2ddb56",
+      "bytes": 38603,
+      "lines": 11,
+      "imports": [
+        "Run20165"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run22085",
+      "path": "lean/n11-four-sections/Kit/src/Run22085.lean",
+      "blob": "a9c632224e2399cd5ed4496e8a38ce7db04a4f0c",
+      "bytes": 40240,
+      "lines": 11,
+      "imports": [
+        "Run21125"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run23045",
+      "path": "lean/n11-four-sections/Kit/src/Run23045.lean",
+      "blob": "0541974b789c6376b8217855aaa3ea923a1afdd2",
+      "bytes": 3556,
+      "lines": 7,
+      "imports": [
+        "Run22085"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run23097",
+      "path": "lean/n11-four-sections/Kit/src/Run23097.lean",
+      "blob": "4881502c0a0b538cc83362f9f121a90d34685807",
+      "bytes": 32746,
+      "lines": 14,
+      "imports": [
+        "TriGate232P4",
+        "TriRoute",
+        "TriPatch"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run24057",
+      "path": "lean/n11-four-sections/Kit/src/Run24057.lean",
+      "blob": "1f4f39b9ee59401adf8268db791c9be45adc9360",
+      "bytes": 37126,
+      "lines": 11,
+      "imports": [
+        "Run23097"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run25017",
+      "path": "lean/n11-four-sections/Kit/src/Run25017.lean",
+      "blob": "62344415cde94e8217ea6a6e48450f5068c19ef5",
+      "bytes": 33024,
+      "lines": 11,
+      "imports": [
+        "Run24057"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run25977",
+      "path": "lean/n11-four-sections/Kit/src/Run25977.lean",
+      "blob": "be0b3558bcc64729d500697788d7e3ad20081ced",
+      "bytes": 31988,
+      "lines": 11,
+      "imports": [
+        "Run25017"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run26937",
+      "path": "lean/n11-four-sections/Kit/src/Run26937.lean",
+      "blob": "542635c0eff05b9f4732d01c24bb8acb1a0a7095",
+      "bytes": 27791,
+      "lines": 11,
+      "imports": [
+        "Run25977"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run27897",
+      "path": "lean/n11-four-sections/Kit/src/Run27897.lean",
+      "blob": "399adf5a0a58ee3551993e5591559a7c2d26dc60",
+      "bytes": 11295,
+      "lines": 8,
+      "imports": [
+        "Run26937"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run2874",
+      "path": "lean/n11-four-sections/Kit/src/Run2874.lean",
+      "blob": "f99420a5f4256233305d5a14305d393f1855ab50",
+      "bytes": 47056,
+      "lines": 11,
+      "imports": [
+        "Run1914"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run3832",
+      "path": "lean/n11-four-sections/Kit/src/Run3832.lean",
+      "blob": "408f21c17a4bd90fed5185b28681f6f2636bf34b",
+      "bytes": 50476,
+      "lines": 11,
+      "imports": [
+        "Run2874"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run4780",
+      "path": "lean/n11-four-sections/Kit/src/Run4780.lean",
+      "blob": "36b5ef7008228742c662b276e7c5a1e97680b83b",
+      "bytes": 52369,
+      "lines": 11,
+      "imports": [
+        "Run3832"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run5740",
+      "path": "lean/n11-four-sections/Kit/src/Run5740.lean",
+      "blob": "e5cc6ca046166ef8cf359b69a38e43f1ee07cbab",
+      "bytes": 50517,
+      "lines": 11,
+      "imports": [
+        "Run4780"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run6683",
+      "path": "lean/n11-four-sections/Kit/src/Run6683.lean",
+      "blob": "7da089b4b9519c63c3e1f3f5dbd2b8cc9ddb9bb0",
+      "bytes": 48665,
+      "lines": 11,
+      "imports": [
+        "Run5740"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run7643",
+      "path": "lean/n11-four-sections/Kit/src/Run7643.lean",
+      "blob": "59487f3cdd9a5169de56185a51b64133618343a3",
+      "bytes": 56502,
+      "lines": 11,
+      "imports": [
+        "Run6683"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run8603",
+      "path": "lean/n11-four-sections/Kit/src/Run8603.lean",
+      "blob": "d29436ec91d1c56166ae3dde305ab569e0394464",
+      "bytes": 45768,
+      "lines": 10,
+      "imports": [
+        "Run7643"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run9305",
+      "path": "lean/n11-four-sections/Kit/src/Run9305.lean",
+      "blob": "2aadfb6025d06aed39c6a8a4354f966f05c61096",
+      "bytes": 33575,
+      "lines": 14,
+      "imports": [
+        "TriGate116P8",
+        "TriRoute",
+        "TriPatch"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Run960",
+      "path": "lean/n11-four-sections/Kit/src/Run960.lean",
+      "blob": "abd8913ef5ad9105484a621e168b995cc7531db5",
+      "bytes": 57002,
+      "lines": 11,
+      "imports": [
+        "Run0"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SingleMirror",
+      "path": "lean/n11-four-sections/Kit/src/SingleMirror.lean",
+      "blob": "c860d3236457790cb0989e03f973f8f3f05f01c9",
+      "bytes": 7446,
+      "lines": 184,
+      "imports": [
+        "SingleSolo",
+        "BridgeSymm"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SingleSolo",
+      "path": "lean/n11-four-sections/Kit/src/SingleSolo.lean",
+      "blob": "c23ad6ff0059ba3fd6cddda46de8bab2c6b5bfd6",
+      "bytes": 4669,
+      "lines": 120,
+      "imports": [
+        "ElevenSymm"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Tn5Points",
+      "path": "lean/n11-four-sections/Kit/src/Tn5Points.lean",
+      "blob": "5602e0b9c3442ff561c0dd2b044759815fbdaa96",
+      "bytes": 3404,
+      "lines": 89,
+      "imports": [
+        "Tn5Width"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Tn5SAT",
+      "path": "lean/n11-four-sections/Kit/src/Tn5SAT.lean",
+      "blob": "6a648de823aa13da630baff78c53ab42ad63a8d0",
+      "bytes": 7054,
+      "lines": 154,
+      "imports": [
+        "Tn5Width"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Tn5Separation",
+      "path": "lean/n11-four-sections/Kit/src/Tn5Separation.lean",
+      "blob": "25fe57d2213995dab5233e8b05886e3c440b0ffd",
+      "bytes": 3377,
+      "lines": 88,
+      "imports": [
+        "Tn5Points",
+        "Mathlib.Topology.Homeomorph.Defs",
+        "Mathlib.Topology.Order.DenselyOrdered",
+        "Mathlib.Topology.Algebra.Ring.Real",
+        "Mathlib.Topology.Constructions.SumProd",
+        "Tn5SAT"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Tn5Width",
+      "path": "lean/n11-four-sections/Kit/src/Tn5Width.lean",
+      "blob": "f873f0cddd4c0d487e28dfbd8e92655bc54b81f9",
+      "bytes": 3331,
+      "lines": 91,
+      "imports": [
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriDecode",
+      "path": "lean/n11-four-sections/Kit/src/TriDecode.lean",
+      "blob": "78c3b9cf29d82ffa26c04530aa35d9684862eac7",
+      "bytes": 4191,
+      "lines": 105,
+      "imports": [
+        "TriWords"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriDigit",
+      "path": "lean/n11-four-sections/Kit/src/TriDigit.lean",
+      "blob": "fd828c49cb9dd4b70d3e90c574d078fc1e0ca1ea",
+      "bytes": 615,
+      "lines": 17,
+      "imports": [],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriDigitProof",
+      "path": "lean/n11-four-sections/Kit/src/TriDigitProof.lean",
+      "blob": "863f0201c99a19cf4f04b8682b8450a887658043",
+      "bytes": 3050,
+      "lines": 92,
+      "imports": [
+        "TriDigit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriDigitWrite",
+      "path": "lean/n11-four-sections/Kit/src/TriDigitWrite.lean",
+      "blob": "581169e841cf54cdf980d21b1fbb190926ce9b18",
+      "bytes": 1510,
+      "lines": 39,
+      "imports": [
+        "TriDigitProof"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriFinal",
+      "path": "lean/n11-four-sections/Kit/src/TriFinal.lean",
+      "blob": "a28e2df12096860a5fc9e4e8b183800ea4de6b79",
+      "bytes": 1070,
+      "lines": 30,
+      "imports": [
+        "TriMain",
+        "TriResolved"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate0P0",
+      "path": "lean/n11-four-sections/Kit/src/TriGate0P0.lean",
+      "blob": "c3550fc7fad6f855f486f5fc19be9dd83493d9d3",
+      "bytes": 403,
+      "lines": 10,
+      "imports": [
+        "Run27897"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate116P0",
+      "path": "lean/n11-four-sections/Kit/src/TriGate116P0.lean",
+      "blob": "743f118d7698bcaef47a28a09830200804004c22",
+      "bytes": 529,
+      "lines": 12,
+      "imports": [
+        "Run8603",
+        "TriSeed116"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate116P4",
+      "path": "lean/n11-four-sections/Kit/src/TriGate116P4.lean",
+      "blob": "b1efdf3cf3f54c6938734bbfa7491997219fa5f6",
+      "bytes": 468,
+      "lines": 10,
+      "imports": [
+        "TriGate116P0"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate116P8",
+      "path": "lean/n11-four-sections/Kit/src/TriGate116P8.lean",
+      "blob": "d55146dbd1a16d145c1aac8a23205ec986a59045",
+      "bytes": 382,
+      "lines": 9,
+      "imports": [
+        "TriGate116P4"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate232P0",
+      "path": "lean/n11-four-sections/Kit/src/TriGate232P0.lean",
+      "blob": "7db7f5e5e2be5be540cb227b3e9fa895280f6da7",
+      "bytes": 535,
+      "lines": 12,
+      "imports": [
+        "Run23045",
+        "TriSeed232"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate232P4",
+      "path": "lean/n11-four-sections/Kit/src/TriGate232P4.lean",
+      "blob": "41293e77907f99ed4eae956ca67a1cc50790dcfe",
+      "bytes": 304,
+      "lines": 8,
+      "imports": [
+        "TriGate232P0"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate58P0",
+      "path": "lean/n11-four-sections/Kit/src/TriGate58P0.lean",
+      "blob": "de913e5649e7bb979784da4c56f5d7ca064710cd",
+      "bytes": 482,
+      "lines": 11,
+      "imports": [
+        "TriSeed58"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate58P12",
+      "path": "lean/n11-four-sections/Kit/src/TriGate58P12.lean",
+      "blob": "747d383e5bf42c28418202f958be09311a160de1",
+      "bytes": 450,
+      "lines": 10,
+      "imports": [
+        "TriGate58P8"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate58P16",
+      "path": "lean/n11-four-sections/Kit/src/TriGate58P16.lean",
+      "blob": "514b31876d6099a8f8a62a182db46a9de55e4b30",
+      "bytes": 453,
+      "lines": 10,
+      "imports": [
+        "TriGate58P12"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate58P20",
+      "path": "lean/n11-four-sections/Kit/src/TriGate58P20.lean",
+      "blob": "ed962f42121ac85325500570d7e53f10e40ab9b9",
+      "bytes": 457,
+      "lines": 10,
+      "imports": [
+        "TriGate58P16"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate58P24",
+      "path": "lean/n11-four-sections/Kit/src/TriGate58P24.lean",
+      "blob": "0e12a7f4fb9e2a0f903af14f4dfe2489dc3e8a08",
+      "bytes": 455,
+      "lines": 10,
+      "imports": [
+        "TriGate58P20"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate58P4",
+      "path": "lean/n11-four-sections/Kit/src/TriGate58P4.lean",
+      "blob": "028fef4b3130ab179ad8153eed8259fd000ca1a5",
+      "bytes": 449,
+      "lines": 10,
+      "imports": [
+        "TriGate58P0"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGate58P8",
+      "path": "lean/n11-four-sections/Kit/src/TriGate58P8.lean",
+      "blob": "3c1af4683ec35f9c79d4ad6ddcc15733dfd7a8e8",
+      "bytes": 449,
+      "lines": 10,
+      "imports": [
+        "TriGate58P4"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGeo",
+      "path": "lean/n11-four-sections/Kit/src/TriGeo.lean",
+      "blob": "21a7f76c91a2f177aebea82211ccf032851a7ff2",
+      "bytes": 2731,
+      "lines": 69,
+      "imports": [
+        "TriPlane",
+        "TriGuardNat",
+        "TriGoal"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGeoNat",
+      "path": "lean/n11-four-sections/Kit/src/TriGeoNat.lean",
+      "blob": "00f079ab3a27dde623a50ccc0f17f0d0a67ee15e",
+      "bytes": 4137,
+      "lines": 130,
+      "imports": [
+        "TriOct"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGoal",
+      "path": "lean/n11-four-sections/Kit/src/TriGoal.lean",
+      "blob": "f8de4727ae6bd3cd3ef2868c5d341679a72a255a",
+      "bytes": 194,
+      "lines": 10,
+      "imports": [
+        "TriSpec",
+        "GeoFinish"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGuard",
+      "path": "lean/n11-four-sections/Kit/src/TriGuard.lean",
+      "blob": "8d3a049065bccdc8d703a331d5dba9bc887cb9f2",
+      "bytes": 462,
+      "lines": 14,
+      "imports": [
+        "TriGeoNat"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGuardNat",
+      "path": "lean/n11-four-sections/Kit/src/TriGuardNat.lean",
+      "blob": "9c8e866842141cf23bf586ef01be585a92e58bbe",
+      "bytes": 1651,
+      "lines": 49,
+      "imports": [
+        "TriGuard"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriGuardSound",
+      "path": "lean/n11-four-sections/Kit/src/TriGuardSound.lean",
+      "blob": "7230816c55811055fdfc879476b4f40b17480fe9",
+      "bytes": 2292,
+      "lines": 63,
+      "imports": [
+        "TriGeo",
+        "GeoTurns"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriLabels",
+      "path": "lean/n11-four-sections/Kit/src/TriLabels.lean",
+      "blob": "7eab3ef5228d5ef70b433553f92e61a7e9f6b474",
+      "bytes": 2095,
+      "lines": 50,
+      "imports": [
+        "TriPoints",
+        "SingleMirror"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriMain",
+      "path": "lean/n11-four-sections/Kit/src/TriMain.lean",
+      "blob": "04ed2c1833526dcefa6c83c2bcc8f9fabb69c7a1",
+      "bytes": 3271,
+      "lines": 102,
+      "imports": [
+        "TriMinimum",
+        "CountAll"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriMask",
+      "path": "lean/n11-four-sections/Kit/src/TriMask.lean",
+      "blob": "39781a8756001865522b99700755035d3a8208da",
+      "bytes": 4839,
+      "lines": 109,
+      "imports": [
+        "TriWords",
+        "TriOct",
+        "TriDigitWrite"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriMinimum",
+      "path": "lean/n11-four-sections/Kit/src/TriMinimum.lean",
+      "blob": "0cfb0ab04577b53988750c53ecbc30de4712a32c",
+      "bytes": 3900,
+      "lines": 99,
+      "imports": [
+        "TriReady",
+        "BridgeNarrow"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriMove",
+      "path": "lean/n11-four-sections/Kit/src/TriMove.lean",
+      "blob": "dbb956ebe6647ea573f17935ddd451e9f82c81a4",
+      "bytes": 4325,
+      "lines": 113,
+      "imports": [
+        "TriMask",
+        "TriQuick",
+        "TriNat",
+        "TriGuardSound"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriNat",
+      "path": "lean/n11-four-sections/Kit/src/TriNat.lean",
+      "blob": "c262e9e4df7c4eaf0193c8ffbec5bd0fa5fb4164",
+      "bytes": 9961,
+      "lines": 232,
+      "imports": [
+        "TriPlane"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriOct",
+      "path": "lean/n11-four-sections/Kit/src/TriOct.lean",
+      "blob": "7c9624a6f1752730ec699754cd895401009ea652",
+      "bytes": 3025,
+      "lines": 66,
+      "imports": [
+        "TriSpec",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriPatch",
+      "path": "lean/n11-four-sections/Kit/src/TriPatch.lean",
+      "blob": "0f9c4cceebcade3514363995bbfda28f8f6a8e69",
+      "bytes": 2872,
+      "lines": 73,
+      "imports": [
+        "TriMove",
+        "TriDecode"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriPlane",
+      "path": "lean/n11-four-sections/Kit/src/TriPlane.lean",
+      "blob": "7443735c13d74ce4b49cb35a9b4f3505d81aedad",
+      "bytes": 5496,
+      "lines": 133,
+      "imports": [
+        "TriGeoNat",
+        "GeoInit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriPoints",
+      "path": "lean/n11-four-sections/Kit/src/TriPoints.lean",
+      "blob": "a000304c2f2aa04d68f2dd82b457345f07004994",
+      "bytes": 1726,
+      "lines": 45,
+      "imports": [
+        "TriGeo",
+        "BridgeTrial",
+        "SingleSolo"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriQuick",
+      "path": "lean/n11-four-sections/Kit/src/TriQuick.lean",
+      "blob": "47db26f23888a721b18b9b7e9a72df88d6dd6511",
+      "bytes": 3714,
+      "lines": 88,
+      "imports": [
+        "GeoTurns",
+        "TriSpec"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriReady",
+      "path": "lean/n11-four-sections/Kit/src/TriReady.lean",
+      "blob": "ab33dfb8000d6dbea6c927bf54ea2cdd07e6414e",
+      "bytes": 3225,
+      "lines": 81,
+      "imports": [
+        "TriLabels"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriResolved",
+      "path": "lean/n11-four-sections/Kit/src/TriResolved.lean",
+      "blob": "bba93cc474b043bf1c546103485cb356389e30e9",
+      "bytes": 120,
+      "lines": 8,
+      "imports": [
+        "TriGate0P0"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriRoute",
+      "path": "lean/n11-four-sections/Kit/src/TriRoute.lean",
+      "blob": "41e171a9578671b755c3cdbbe61e7a54c543b063",
+      "bytes": 4856,
+      "lines": 113,
+      "imports": [
+        "TriTransition",
+        "GeoInit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriSeed",
+      "path": "lean/n11-four-sections/Kit/src/TriSeed.lean",
+      "blob": "391db47e3e2707b729b71b926e7a16e714bcb522",
+      "bytes": 1538,
+      "lines": 39,
+      "imports": [
+        "TriPatch",
+        "TriTransition"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriSeed116",
+      "path": "lean/n11-four-sections/Kit/src/TriSeed116.lean",
+      "blob": "7e93631cd7329dc26285983d5bb2fef0b7909d06",
+      "bytes": 21044,
+      "lines": 9,
+      "imports": [
+        "Run8603",
+        "TriSeed",
+        "TriTransition"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriSeed232",
+      "path": "lean/n11-four-sections/Kit/src/TriSeed232.lean",
+      "blob": "c3e203d7e91a934adc769808ad5e07a57d15f0ee",
+      "bytes": 9613,
+      "lines": 9,
+      "imports": [
+        "Run23045",
+        "TriSeed",
+        "TriTransition"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriSeed58",
+      "path": "lean/n11-four-sections/Kit/src/TriSeed58.lean",
+      "blob": "ec97aed8d5f013bc5e00253174ee19e69a16ad12",
+      "bytes": 32378,
+      "lines": 12,
+      "imports": [
+        "TriSeed",
+        "TriTransition"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriSpec",
+      "path": "lean/n11-four-sections/Kit/src/TriSpec.lean",
+      "blob": "032f9d374ec02ee427c5eb5551ab1925db667c52",
+      "bytes": 3233,
+      "lines": 84,
+      "imports": [
+        "GeoNat"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriTransition",
+      "path": "lean/n11-four-sections/Kit/src/TriTransition.lean",
+      "blob": "039fd5dbe1f676d8ae770f8410ad08b88ef6e7b3",
+      "bytes": 4507,
+      "lines": 112,
+      "imports": [
+        "TriWork"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriWords",
+      "path": "lean/n11-four-sections/Kit/src/TriWords.lean",
+      "blob": "4056bb4bce808091f69bc5cd0960a0b04a7dd273",
+      "bytes": 1059,
+      "lines": 50,
+      "imports": [
+        "TriSpec",
+        "TriDigit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "TriWork",
+      "path": "lean/n11-four-sections/Kit/src/TriWork.lean",
+      "blob": "326945e587004debb20496dbcec1e829f7604eb8",
+      "bytes": 1569,
+      "lines": 55,
+      "imports": [
+        "TriMove"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "WallModel",
+      "path": "lean/n11-four-sections/Kit/src/WallModel.lean",
+      "blob": "527b42914ef02fd45beae83b8daa34ab66aa22b9",
+      "bytes": 8488,
+      "lines": 222,
+      "imports": [
+        "Tn5Separation",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    }
+  ],
+  "missing": [],
+  "external": {
+    "Mathlib": 17
+  },
+  "escapes": {
+    "\\bsorry\\b": 0,
+    "^\\s*axiom\\b": 0,
+    "\\bnative_decide\\b": 0,
+    "\\bofReduceBool\\b": 0,
+    "\\bimplemented_by\\b": 0,
+    "@\\[extern": 0,
+    "debug\\.skipKernelTC": 0,
+    "\\bunsafe\\b": 0,
+    "\\+native\\b": 0,
+    "\\bnative\\s*:=\\s*true\\b": 0,
+    "\\breduce(?:Bool|Nat)\\b": 0,
+    "\\btrustCompiler\\b": 0
+  },
+  "scope": [
+    "lean/n11-four-sections/Kit/src/BridgeNarrow.lean",
+    "lean/n11-four-sections/Kit/src/BridgeSymm.lean",
+    "lean/n11-four-sections/Kit/src/BridgeTrial.lean",
+    "lean/n11-four-sections/Kit/src/CountAll.lean",
+    "lean/n11-four-sections/Kit/src/CoverSpec.lean",
+    "lean/n11-four-sections/Kit/src/ElevenAngle.lean",
+    "lean/n11-four-sections/Kit/src/ElevenBoxes.lean",
+    "lean/n11-four-sections/Kit/src/ElevenCore.lean",
+    "lean/n11-four-sections/Kit/src/ElevenCorner.lean",
+    "lean/n11-four-sections/Kit/src/ElevenCornerAxis.lean",
+    "lean/n11-four-sections/Kit/src/ElevenCornerFrame.lean",
+    "lean/n11-four-sections/Kit/src/ElevenCornerPoint.lean",
+    "lean/n11-four-sections/Kit/src/ElevenFamily.lean",
+    "lean/n11-four-sections/Kit/src/ElevenFinal.lean",
+    "lean/n11-four-sections/Kit/src/ElevenMarks.lean",
+    "lean/n11-four-sections/Kit/src/ElevenNear.lean",
+    "lean/n11-four-sections/Kit/src/ElevenPlaces.lean",
+    "lean/n11-four-sections/Kit/src/ElevenPose.lean",
+    "lean/n11-four-sections/Kit/src/ElevenProj.lean",
+    "lean/n11-four-sections/Kit/src/ElevenSections.lean",
+    "lean/n11-four-sections/Kit/src/ElevenSymm.lean",
+    "lean/n11-four-sections/Kit/src/GeoFinish.lean",
+    "lean/n11-four-sections/Kit/src/GeoInit.lean",
+    "lean/n11-four-sections/Kit/src/GeoNat.lean",
+    "lean/n11-four-sections/Kit/src/GeoProjection.lean",
+    "lean/n11-four-sections/Kit/src/GeoTurns.lean",
+    "lean/n11-four-sections/Kit/src/PairNat.lean",
+    "lean/n11-four-sections/Kit/src/PairSpec.lean",
+    "lean/n11-four-sections/Kit/src/Run0.lean",
+    "lean/n11-four-sections/Kit/src/Run10129.lean",
+    "lean/n11-four-sections/Kit/src/Run10948.lean",
+    "lean/n11-four-sections/Kit/src/Run11707.lean",
+    "lean/n11-four-sections/Kit/src/Run12529.lean",
+    "lean/n11-four-sections/Kit/src/Run13372.lean",
+    "lean/n11-four-sections/Kit/src/Run14167.lean",
+    "lean/n11-four-sections/Kit/src/Run14997.lean",
+    "lean/n11-four-sections/Kit/src/Run15840.lean",
+    "lean/n11-four-sections/Kit/src/Run16710.lean",
+    "lean/n11-four-sections/Kit/src/Run17518.lean",
+    "lean/n11-four-sections/Kit/src/Run18346.lean",
+    "lean/n11-four-sections/Kit/src/Run1914.lean",
+    "lean/n11-four-sections/Kit/src/Run19228.lean",
+    "lean/n11-four-sections/Kit/src/Run20165.lean",
+    "lean/n11-four-sections/Kit/src/Run21125.lean",
+    "lean/n11-four-sections/Kit/src/Run22085.lean",
+    "lean/n11-four-sections/Kit/src/Run23045.lean",
+    "lean/n11-four-sections/Kit/src/Run23097.lean",
+    "lean/n11-four-sections/Kit/src/Run24057.lean",
+    "lean/n11-four-sections/Kit/src/Run25017.lean",
+    "lean/n11-four-sections/Kit/src/Run25977.lean",
+    "lean/n11-four-sections/Kit/src/Run26937.lean",
+    "lean/n11-four-sections/Kit/src/Run27897.lean",
+    "lean/n11-four-sections/Kit/src/Run2874.lean",
+    "lean/n11-four-sections/Kit/src/Run3832.lean",
+    "lean/n11-four-sections/Kit/src/Run4780.lean",
+    "lean/n11-four-sections/Kit/src/Run5740.lean",
+    "lean/n11-four-sections/Kit/src/Run6683.lean",
+    "lean/n11-four-sections/Kit/src/Run7643.lean",
+    "lean/n11-four-sections/Kit/src/Run8603.lean",
+    "lean/n11-four-sections/Kit/src/Run9305.lean",
+    "lean/n11-four-sections/Kit/src/Run960.lean",
+    "lean/n11-four-sections/Kit/src/SingleMirror.lean",
+    "lean/n11-four-sections/Kit/src/SingleSolo.lean",
+    "lean/n11-four-sections/Kit/src/Tn5Points.lean",
+    "lean/n11-four-sections/Kit/src/Tn5SAT.lean",
+    "lean/n11-four-sections/Kit/src/Tn5Separation.lean",
+    "lean/n11-four-sections/Kit/src/Tn5Width.lean",
+    "lean/n11-four-sections/Kit/src/TriDecode.lean",
+    "lean/n11-four-sections/Kit/src/TriDigit.lean",
+    "lean/n11-four-sections/Kit/src/TriDigitProof.lean",
+    "lean/n11-four-sections/Kit/src/TriDigitWrite.lean",
+    "lean/n11-four-sections/Kit/src/TriFinal.lean",
+    "lean/n11-four-sections/Kit/src/TriGate0P0.lean",
+    "lean/n11-four-sections/Kit/src/TriGate116P0.lean",
+    "lean/n11-four-sections/Kit/src/TriGate116P4.lean",
+    "lean/n11-four-sections/Kit/src/TriGate116P8.lean",
+    "lean/n11-four-sections/Kit/src/TriGate232P0.lean",
+    "lean/n11-four-sections/Kit/src/TriGate232P4.lean",
+    "lean/n11-four-sections/Kit/src/TriGate58P0.lean",
+    "lean/n11-four-sections/Kit/src/TriGate58P12.lean",
+    "lean/n11-four-sections/Kit/src/TriGate58P16.lean",
+    "lean/n11-four-sections/Kit/src/TriGate58P20.lean",
+    "lean/n11-four-sections/Kit/src/TriGate58P24.lean",
+    "lean/n11-four-sections/Kit/src/TriGate58P4.lean",
+    "lean/n11-four-sections/Kit/src/TriGate58P8.lean",
+    "lean/n11-four-sections/Kit/src/TriGeo.lean",
+    "lean/n11-four-sections/Kit/src/TriGeoNat.lean",
+    "lean/n11-four-sections/Kit/src/TriGoal.lean",
+    "lean/n11-four-sections/Kit/src/TriGuard.lean",
+    "lean/n11-four-sections/Kit/src/TriGuardNat.lean",
+    "lean/n11-four-sections/Kit/src/TriGuardSound.lean",
+    "lean/n11-four-sections/Kit/src/TriLabels.lean",
+    "lean/n11-four-sections/Kit/src/TriMain.lean",
+    "lean/n11-four-sections/Kit/src/TriMask.lean",
+    "lean/n11-four-sections/Kit/src/TriMinimum.lean",
+    "lean/n11-four-sections/Kit/src/TriMove.lean",
+    "lean/n11-four-sections/Kit/src/TriNat.lean",
+    "lean/n11-four-sections/Kit/src/TriOct.lean",
+    "lean/n11-four-sections/Kit/src/TriPatch.lean",
+    "lean/n11-four-sections/Kit/src/TriPlane.lean",
+    "lean/n11-four-sections/Kit/src/TriPoints.lean",
+    "lean/n11-four-sections/Kit/src/TriQuick.lean",
+    "lean/n11-four-sections/Kit/src/TriReady.lean",
+    "lean/n11-four-sections/Kit/src/TriResolved.lean",
+    "lean/n11-four-sections/Kit/src/TriRoute.lean",
+    "lean/n11-four-sections/Kit/src/TriSeed.lean",
+    "lean/n11-four-sections/Kit/src/TriSeed116.lean",
+    "lean/n11-four-sections/Kit/src/TriSeed232.lean",
+    "lean/n11-four-sections/Kit/src/TriSeed58.lean",
+    "lean/n11-four-sections/Kit/src/TriSpec.lean",
+    "lean/n11-four-sections/Kit/src/TriTransition.lean",
+    "lean/n11-four-sections/Kit/src/TriWords.lean",
+    "lean/n11-four-sections/Kit/src/TriWork.lean",
+    "lean/n11-four-sections/Kit/src/WallModel.lean"
+  ]
+}
