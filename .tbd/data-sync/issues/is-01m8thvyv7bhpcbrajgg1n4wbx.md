@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 88
+version: 89
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -67,7 +67,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T09:16:45.211Z
+updated_at: 2026-12-16T09:33:44.895Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -135,3 +135,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 09:35Z: PR 1283 merged (triage of issues 1278, 1279, 1281; import beads think-8f45, think-224f, think-6502; 1114 read_through moved; watch reads for de Winter 52aabe5, Li c0386a1, main). think-1mx0 closed. The attachments named in 1279 and 1281 are not on the issues (nothing to fetch). Issue 1281 has no review lane yet. PR 1282 (review of 1277) open with failing checks, lane still working.
 
 - 2026-12-16 09:50Z: PR 1284 merged (review-2026-12-16-li-1114-second-response.md and its read packet; source pin c0386a19). Q1 verified by digest, Q3 verified (13 author regenerations confirmed plus six of six regenerated here), Q2 record only (two-machine build, nothing built here), Q4 by reading. T-391 unaffected, T-384 stays V0/C1. think-h94p left open: owed are record notes on the 1114 entry and the watch row, the CPU-hours wording correction, and a reply; owner questions (does a two-machine build count as a complete producer build; pin move; Linux rebuild ask; remaining boards; who answers).
+
+- 2026-12-16 10:25Z: PR 1282 merged (review-2026-12-16-de-winter-1277-six-upper-bounds.md and packet; source pin 15f6f778). All six witnesses accepted by two exact routes, each strictly below the house side; 306 gains 6.71e-8 and is not within the contraction margin (new under option D), a one-to-one refinement of T-408. think-592o closed. Registration left to the registering session; owner questions: 304 disposition and credit (author withdrew it in favour of samanyu1808; the pinned witness is 8.17e-10 below the quoted Kaggle side), 306 keep or drop and credit, credit at 308, AI-system credit, CC BY-SA 4.0 on the 304 layout. Coordinator merged main into the review branch before merging so CI ran on the combined SYNOPSIS.

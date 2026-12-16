@@ -3,9 +3,9 @@ type: is
 id: is-01m9yxkfs93sbtw5mv0313weck
 title: "Blind stage-4 review of issue 1277 (de Winter: six upper bounds, folder under325_dec16)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-r1277
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T07:55:51.977Z
-updated_at: 2026-12-16T09:16:04.730Z
+updated_at: 2026-12-16T09:33:44.488Z
 started_at: 2026-12-16T07:55:52.955Z
+closed_at: 2026-12-16T09:33:44.488Z
+close_reason: PR 1282 merged
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
