@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 83
+version: 84
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -65,7 +65,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T08:26:36.632Z
+updated_at: 2026-12-16T08:31:18.006Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -127,3 +127,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 05:45Z (coordinator): PR 1276 merged (watch reads of thirteen repositories, intake-watch.yaml only; 15 success, 66 skipped on head 9a0b31a891). Import beads created, nothing checked: think-unl7 (Karakus 8be3389, order k^(-2/5) claims), think-ubio (Daniel c314477, explicit constants), think-lffy (de Winter ten_squares), think-hfta (T-395 pinned files changed at c2dc512), think-b8tg (T-383 proof.md case 92 at 34804d2). Owner questions listed in the lane report: placement of the three new claims, evidence pins for T-395 and T-383, the MIT licence on square-packing-211, and that the 1246 attachment has no acquisition record.
 
 - 2026-12-16 07:55Z: sweep found issue 1277 (de Winter, upper bounds at n = 127, 232, 271, 304, 306, 308; source JoostdeWinter/square-packing 15f6f778e136) unowned. Launched lane-t1277 (think-1clz: triage, intake label, watch reads incl. jlevy/squares main) and lane-r1277 (think-592o: blind stage-4 review). No registration by this session.
+
+- 2026-12-16 08:45Z: PR 1280 merged (0975893e45; triage of issue 1277, import bead think-1ltd, three watch reads; think-1clz closed). Author comment on 1277 at 08:04Z withdraws 304 (ties samanyu1808 on Kaggle) and offers to drop 306: owner question, relayed to lane-r1277. New issues 1278 (eleven upper bounds 343 to 1000) and 1279 (pointer, 183 public Kaggle packings), and a new author reply on 1114 (commit c0386a1). Launched lane-t1278 (think-1mx0, triage of 1278 and 1279 plus watch reads), lane-r1278 (think-uq5s, blind review of 1278), lane-r1114b (think-h94p, read of the 1114 reply). think-8f45 holds the 735/912/978 packings.
