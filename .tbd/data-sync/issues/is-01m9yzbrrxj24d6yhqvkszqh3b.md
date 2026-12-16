@@ -5,7 +5,7 @@ title: "Blind stage-4 review of issue 1278 (de Winter: eleven upper bounds, fold
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-r1278
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T08:26:36.189Z
-updated_at: 2026-12-16T10:21:55.679Z
+updated_at: 2026-12-16T10:38:46.429Z
 started_at: 2026-12-16T08:26:37.568Z
 ---
 
@@ -30,4 +30,5 @@ lane-r1278, 2026-12-16: blind stage 4 review done in two passes; draft PR 1285, 
 - Held for the owner, not decided: credit, licence acceptability (Apache-2.0 and CC BY-SA 4.0 texts in n735_n912_n978/credits/, no licence named for Squares-Feeder), kind per count, registration and the path above 324, the reference stated at 1000, how the eight claim-less files are read at import, and which version of the six replaced counts an import reads.
 - Validation on the head: packing-validate --edit 71 of 113 steps passed, exit 0; --records 55 of 113 steps passed, exit 0.
 - Review: docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md; packet packing/resources/web/de-winter-1278-review-2026-12-16/.
+- Not covered: the author's second comment (10:15:56Z) replaces 421, 876 and 999 a third time at source commit 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8 (stated bounds 20.967154020948, 29.989254462627, 31.993784086525). Seen after the second pass was pushed and its hosted CI was green (16 of 16); not verified.
 Bead left open for the coordinator.
