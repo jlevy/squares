@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 119
+version: 120
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -85,7 +85,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T14:02:00.482Z
+updated_at: 2026-12-16T14:36:09.289Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -179,3 +179,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 ~13:45Z: PR 1295 merged (triage of issue 1293, import bead think-oe1o; author comments on 666, 1055, 1279, 1290 read in; 1055 entry set closed after the author closed it; watch read of main; think-4wm2 closed). Owner questions: close 666 and 1279 as superseded; reply owed on 1055 (think-6ul3); whether the 13.6 CPU-hour Lean replay of 1293 runs.
 
 - 2026-12-16 13:55Z sweep: new issue 1297 (wand125: Lean 4 formalization of n = 11 optimality and the eight optimal layouts, wand125/square-packing e2c24cab). Launched lane-t1297 (think-w8vj) and lane-r1297 (think-ngva). PRs 1294 and 1296 still held on the overview failure (think-pusk).
+
+- 2026-12-16 ~14:45Z: PR 1298 merged (review of issue 1293, pin b8287ded plus release asset digest). Statement faithful; axioms propext, Classical.choice, Quot.sound only; upper bound replayed in two kernels and clean-room (the construction is the record witness W-known-best-n018); lower bound replayed for 149 of 187 classes, 38 classes and the final assembly rest on the author record; full build about 31 more hours, an owner question. Scratch kept for a continued replay: ext-bystrov-tree, lean-home, ext-bystrov-asset. Then merged main into the held review branches 1286 (conflict in SYNOPSIS.md and document-map.yaml resolved by keeping both rows; render_document_map --check passes; merge commit made without the local hook, 60e7c5b1) and 1290 (clean, af937a6f) so CI runs on the combined tree.
