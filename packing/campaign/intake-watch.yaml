@@ -3685,3 +3685,29 @@ repositories:
       coverage and the site to n = 1024, and #1262 adds a regularizer. Main retains all of
       it; every result in it came in by an issue this record already enters. Nothing to
       import.
+
+  # The triage of issue #1277 on 16 December 2026 read the commit that is its source and
+  # main past the 1c4de75 read (lane t1277, think-1clz).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 15f6f778e136d1398b9eceb394fc1aceb8857836
+    read_on: '2026-12-16'
+    bead: think-1ltd
+    note: >-
+      One commit of 16 December (07:09:22Z) past the 56662d3 read, "Add packings for n =
+      127, 232, 271, 304, 306 and 308". It adds under325_dec16/ (148 files): six exact
+      rational packings as certificates and Witness/v2 copies, a standard-library checker,
+      a first-contact comparison with copies of this record's six house witnesses, method
+      notes with their programs, a replay, decimal exports, a gallery and licence notices
+      for the inputs. It is the source of jlevy/squares#1277, which result-requests.yaml
+      enters with triage pending; think-1ltd holds the import and think-592o the stage 4
+      review. The commit also adds a paragraph to the root README.md, which scoped packets
+      of this repository retain; no other earlier file changes. Not imported, nothing
+      checked, nothing run. The head had moved on to 5a3ea6f (07:58:30Z, a folder for n =
+      735, 912, 973 and 978) by the time of this read, which does not cover it.
+  - url: https://github.com/jlevy/squares
+    read_through: 22987ee03ef67a8f25a92ca7a302fa58a1f1930a
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1276: the two commits past the 1c4de75 read, 9a0b31a and its merge.
+      They add thirteen reads to this file for the heads the sweep of 04:55Z on 16
+      December listed, and change no other file. Main retains it. Nothing to import.
