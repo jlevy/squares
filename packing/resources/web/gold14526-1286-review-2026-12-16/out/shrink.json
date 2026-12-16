@@ -1,0 +1,21 @@
+{
+ "side": "329000101/50000000",
+ "r": "1 - 2^-28",
+ "one_minus_r_over_r": "1/(2^28 - 1)",
+ "proved_side_lower_bracket": "17663058413054075576269049/2684354550000000000000000",
+ "proved_side_lower_bracket_float": 6.580002039244062,
+ "proved_side_upper_bracket_float": 6.580002039244062,
+ "gain_over_side_lower_bracket": 1.924406169679376e-08,
+ "claim": "6580002039/1000000000",
+ "claim_below_proved_side": true,
+ "margin_of_claim": 2.440616967937596e-10,
+ "largest_10_decimal_below": "8225002549/1250000000",
+ "largest_12_decimal_below": "1645000509811/250000000000",
+ "containment": {
+  "trials": 20000,
+  "violations": 0,
+  "tightest_slack": 1.590134507103982e-17,
+  "fails_beyond_bound_near_45_degrees": true,
+  "axis_pose_passes_beyond_bound": true
+ }
+}
