@@ -1,0 +1,95 @@
+Third pass on issue 1278, by lane-r1278c, frozen 2026-12-16 UTC before its review prose.
+Reason: the author's second comment, of 2026-12-16T10:15:56Z
+(programs/issue-1278-comments-pass3.json), replaces three of the eight pinwheel packings
+again. The verdicts of the first and second passes stand as frozen in findings.txt and
+pass2-findings.txt; nothing there is changed.
+Source: JoostdeWinter/square-packing at 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8, the
+head of its main branch when read (10:43Z, and again at 10:49Z) and one commit after the
+second pin 84c36205cc245aacaa4a47dc537f0715bb26b8ed. That commit changes 7 files, all in
+pinwheels_dec16/: README.md, three .pin certificates and three witness files, at
+n = 421, 876, 999. The three programs of pinwheels_dec16/, the files at 343, 556, 707,
+937 and 1000, and all of n735_n912_n978/ are byte-identical at the second and third pins.
+Checkers: r1278_exact.py and r1278_route1_controls_v2.py, unchanged since their freeze
+(checker-frozen-digests.txt and findings-frozen-digests.txt still verify), run the same
+way on the three replaced files.
+The issue had two comments when read, both the author's; the first is unchanged since
+the second pass, and the issue body is unchanged since the first.
+
+DECIDED (both exact routes, exact agreement on side, least wall clearance, least pair gap)
+- All three replaced witnesses are packings of n unit squares in [0, S3]^2. Zero touching
+  pairs, zero wall contacts, zero Method A/B disagreements.
+- Each bound in the second comment is the exact 12-place ceiling of S3 (3/3).
+- Each S3 is strictly below the second-version side S2 at the same count (3/3):
+  421 by 0.000000000005998571, 876 by 0.000000034447823994, 999 by 0.000720550096332309.
+- Each S3 is strictly below the first-version side S1 (3/3):
+  421 by 0.002348658662, 876 by 0.000021209096, 999 by 0.000721956251.
+- Each S3 is strictly below the exact side of the standing witness (3/3), by
+  0.005189374860 (421), 0.004103246814 (876), 0.001259076188 (999); the three standing
+  files were re-verified on both routes in the same run and are the files the second
+  pass read.
+- 12/12 subject controls refused by both routes.
+- The three replaced .pin certificates hold exactly the packings of the three replaced
+  witness files (3/3, square by square).
+
+MEASURED (maintained tools, read through copies carrying a review-added claim block)
+- devtools.contraction_margin --no-routes, standing against third version:
+  within_margin false at all three; gain over margin 1.27e9 (421), 6.98e8 (876),
+  1.95e8 (999).
+- devtools.contraction_margin --no-routes, second version against third version:
+  within_margin false at all three; gain over margin 2.9e44 (421), 9928 (876),
+  2.25e8 (999). The second version's own margin is 2.1e-56 at 421 and about 3e-12 at
+  876 and 999.
+- devtools.measure_identity against the standing packings: no count pairs one to one;
+  254, 574 and 599 squares moved beyond 0.1; no tilt angle shared.
+- devtools.measure_identity against the second-version packings: 421 pairs one to one,
+  4 of 421 squares moved at all, largest move 0.0021, all 171 tilt angles shared;
+  876 pairs one to one, largest move 0.015, 8 squares moved beyond 0.01, none beyond
+  0.1, 280 tilt angles shared; 999 does not pair (444 of 999 squares moved beyond 0.1,
+  one tilt angle shared, tilted squares 373 to 378).
+- Neighbour monotonicity against the manifest's standing sides: no cascade at any of the
+  three.
+
+FINDINGS (numbered on from F16)
+F17 minor The three replaced files under pinwheels_dec16/witnesses/ still carry no `claim`
+          block; the loader refuses all three as submitted, as in F1 and F10.
+          to_witness.py is unchanged at the third pin.
+F18 note  The second comment's "decrease" column agrees with the exact margin against
+          the standing witness, rounded to nearest at 12 places, at all three counts.
+F19 note  Three versions now exist for 421, 876 and 999. The issue body is unchanged and
+          still states the first-version figures; the second-version files are no longer
+          at the source's head and remain reachable at commit 84c3620, the first at
+          52aabe5. All three versions of each count are valid; the third is the smallest.
+          At 421 the third version is the second with four squares moved and a side
+          shorter by 6.0e-12; at 876 it is the second with every square moved by less
+          than 0.016 and a side shorter by 3.4e-8; at 999 it is a rearrangement, shorter
+          by 7.2e-4.
+F20 note  The commit that replaced the three carries a Co-Authored-By: Claude Opus 5.5
+          trailer, as in F6 and F14.
+F21 note  Padding left in the replaced certificates: least pair gap just under 1e-57 at
+          all three (within 1 part in 1e10 of it, not equal). At 876 and 999 the second
+          versions had about 1e-13.
+F22 note  Read only: pinwheels_dec16/README.md at the third pin changes only the three
+          table rows; its sentence that Kaggle teams report shorter sides at 707 and 999
+          is unchanged though the side at 999 changed. The second comment makes no Kaggle
+          statement. Its statement that both exact checkers pass was not replayed.
+
+DEVIATIONS
+D7  r1278_pass3_compare.py was written during this pass, after the routes had run, on
+    the model of r1278_pass2_compare.py, from which it imports two helpers. It decides
+    nothing about validity.
+D8  The third pass was not blind: a different lane from the first two, it read their
+    receipts, findings and review before running. Its checkers were frozen before any
+    of the three versions was fetched.
+D9  The second-version witness files were extracted again from commit 84c3620 (same
+    SHA-256 as out/pass2/custody.json) and their claim-carrying copies rebuilt; the
+    copies have the digests of out/pass2/derived-digests.json. The standing witnesses
+    are the earlier lane's copy of the partition; each matches _receipt.json and the
+    digest in out/pass2/standing-comparison.json. The partition was not downloaded
+    again.
+D10 One measurement has no counterpart in the second pass: contraction_margin of the
+    second version against the third (out/pass3/contraction-pins-n*.json), added because
+    the side at 421 moved by 6.0e-12.
+
+OPEN OWNER QUESTIONS (added; not decided here)
+Q8 which version of 421, 876 and 999 an import reads, now of three, and whether the
+earlier versions are recorded at all. This extends Q7.

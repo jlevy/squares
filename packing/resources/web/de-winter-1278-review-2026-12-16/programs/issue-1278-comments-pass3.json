@@ -1,0 +1,22 @@
+{
+ "issue": 1278,
+ "read_at": "2026-12-16T10:49Z",
+ "comment_count": 2,
+ "first_comment_unchanged_since_second_pass": true,
+ "comments": [
+  {
+   "id": 7764923803,
+   "user": "JoostdeWinter",
+   "created_at": "2026-12-16T09:02:47Z",
+   "updated_at": "2026-12-16T09:02:47Z",
+   "body": "Update: improved pinwheel packings for six of these counts are now in folder pinwheels_dec16 of https://github.com/JoostdeWinter/square-packing (certificates and Witness/v2 files replaced; both exact checkers pass).\n\n| n | New bound (rounded upward at 12 places) | Decrease from the current SquareMath value |\n|---:|---:|---:|\n| 421 | 20.967154020954 | 0.005189374854 |\n| 707 | 26.993277762041 | 0.001847383392 |\n| 876 | 29.989254497074 | 0.004103212366 |\n| 937 | 30.993108152817 | 0.006643176426 |\n| 999 | 31.994504636621 | 0.000538526092 |\n| 1000 | 31.996790888867 | 0.000207836238 |\n\nAgainst the Kaggle per-puzzle leaderboard of 15 December 2026, 421 now ties the best score (Cats and boxes), and 876, 937 and 1000 are shorter than it by about 6.3E-5, 1.1E-4 and 2.1E-4."
+  },
+  {
+   "id": 7767061461,
+   "user": "JoostdeWinter",
+   "created_at": "2026-12-16T10:15:56Z",
+   "updated_at": "2026-12-16T10:15:56Z",
+   "body": "Second update: the packing for 999 is improved further, and 421 and 876 are slightly refined. The files in folder pinwheels_dec16 of https://github.com/JoostdeWinter/square-packing are replaced; both exact checkers pass.\n\n| n | New bound (rounded upward at 12 places) | Decrease from the current SquareMath value |\n|---:|---:|---:|\n| 421 | 20.967154020948 | 0.005189374860 |\n| 876 | 29.989254462627 | 0.004103246814 |\n| 999 | 31.993784086525 | 0.001259076188 |"
+  }
+ ]
+}
