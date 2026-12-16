@@ -3,9 +3,9 @@ type: is
 id: is-01m9zg08ftssbc224se9tgyfsr
 title: "Intermittent CI failure: overview check fails with atlas.html 390px dark cls 0.392 (three PR heads on 16 Dec: 1c89a057 on PR 1282, efab60f1 on PR 1294, ba045400 on PR 1296; passes on main and on re-pushed heads)"
 kind: bug
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: lane-cls
 labels: []
 dependencies: []
@@ -13,8 +13,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T13:17:24.858Z
-updated_at: 2026-12-16T16:46:18.446Z
+updated_at: 2026-12-16T16:47:36.044Z
 started_at: 2026-12-16T13:17:27.514Z
+closed_at: 2026-12-16T16:47:36.043Z
+close_reason: PR 1300 merged after independent review
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
