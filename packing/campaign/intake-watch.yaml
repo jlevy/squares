@@ -3930,3 +3930,52 @@ repositories:
       entries, issue 1055 recorded as closed by its author, and one read in this
       file). They change two campaign records and add one release record, and register
       nothing. Main retains it. Nothing to import.
+  # The triage of issue 1302 on 16 December 2026, lane t1302 (think-k6tb).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: da4722b87cb17e8c2f1f2cb7bebf682a71f50589
+    read_on: '2026-12-16'
+    bead: think-505i
+    note: >-
+      One commit past the 9547af0 read, da4722b (16:55:20Z on 16 December), the head:
+      "Add a packing of 373 squares at side 19.800019930719293". It adds n373_dec16/ (18
+      files, 889,381 bytes: an exact certificate with common denominator 10^124, a
+      Witness/v2 copy with its schema, a third coordinate file, two comparison tables,
+      Kaggle-format coordinates, two method tables naming the two starting crops of
+      pablodiegoo's Kaggle dataset, five Python checkers, a README and SHA256SUMS) and
+      two lines of the root README. No other folder changes, lower_bounds_dec16/,
+      s94_proof/, pinwheels_dec16/, n735_n912_n978/ and under325_dec16/ included, so no
+      file a packet retains or a review in progress reads changes. It is the source of
+      jlevy/squares#1302, which result-requests.yaml enters with triage pending: an
+      upper bound at n = 373, side 19.800019930720 at 12 places. think-505i holds the
+      import and the owner's questions and think-zym8 the stage 4 review. Not imported,
+      nothing retained, nothing checked, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 4d837b7774be62fbf86707f1e17df99a9ce4fee7
+    read_on: '2026-12-16'
+    bead: think-8f45
+    note: >-
+      One commit past the da4722b read, 4d837b7 (17:43:08Z on 16 December), the head:
+      "Refine the pinwheel packings for n = 876 and 937". It changes five files of
+      pinwheels_dec16/ and nothing else: the README's two table rows and the certificate
+      and witness of 876 and of 937, so n373_dec16/, the source of #1302, is unchanged.
+      The author's comment of 17:44:49Z on jlevy/squares#1278 reports it, with 12-place
+      bounds 29.989254462592 at 876 and 30.993108152723 at 937, and result-requests.yaml
+      reads that comment into the entry. These are files the stage 4 review of #1278
+      read at earlier commits: the review on main covers 876 through 8a6dbbf and 937
+      through 84c3620 and not these two packings. think-8f45 holds the import and the
+      measured digests. Not imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 7ee3f3cc5ae5b39362fe2460e631090dcb6d8766
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1296: the 38 commits past the fd7daf2 read, the merges of #1298 (the
+      stage 4 review of issue 1293, Bystrov's Lean formalization at 18), #1299 (issue
+      1297 entered with triage pending and two reads in this file), #1294 (the review of
+      issue 1286, Gold14526's lower bound at 38), #1301 (the review of issue 1297,
+      wand125's Lean proof at 11), #1300 (the atlas page lays out its controls and
+      reserves its tiles' room at first paint, with tests that hold the fix) and #1296
+      (the review of issue 1290, de Winter's exact values and lower bounds). They add
+      four review documents with their packets and their document-map and SYNOPSIS
+      rows, two campaign records' rows and two release records, change the site's
+      stylesheet, one page generator and three tests, and register nothing. Main
+      retains it. Nothing to import.

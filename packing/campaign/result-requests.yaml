@@ -46831,11 +46831,11 @@ issues:
       Daniel's at 157 and 308; 735, 912 and 978 recombine public packings whose authors
       the issue lists and asks to keep credited. It claims no optimality, says each side
       beats the public coordinate collections it checked that day, and notes that Kaggle
-      teams report shorter sides at six of the counts without public coordinates. Two
-      comments by the author on 16 December (09:02:47Z and 10:15:56Z) replace the
-      packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller stated sides, in
-      the same folder at later commits.
-    read_through: '2026-12-16T10:15:56Z'
+      teams report shorter sides at six of the counts without public coordinates. Three
+      comments by the author on 16 December (09:02:47Z, 10:15:56Z and 17:44:49Z)
+      replace the packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller
+      stated sides, in the same folder at later commits.
+    read_through: '2026-12-16T17:44:49Z'
     results:
     - key: n343-upper
       claim: >-
@@ -46909,11 +46909,12 @@ issues:
       source: body
       not_registered: >-
         Triage is pending. The author's comments of 16 December replace this count's
-        certificate and witness twice: the first (09:02:47Z) states s(876) <=
-        29.989254497074, and the second (10:15:56Z) states s(876) <= 29.989254462627
-        (rounded upward at 12 places), 0.004103246814 below the current bound; the side
-        above is the issue body's. The source files are not yet retained, and no
-        certificate has been checked here.
+        certificate and witness three times: the first (09:02:47Z) states s(876) <=
+        29.989254497074, the second (10:15:56Z) states s(876) <= 29.989254462627, and
+        the third (17:44:49Z) states s(876) <= 29.989254462592 (rounded upward at 12
+        places), 0.004103246848 below the current bound; the side above is the issue
+        body's. The source files are not yet retained, and the third certificate has
+        been checked by no one here.
       queued: true
       bead: think-8f45
     - key: n912-upper
@@ -46935,11 +46936,12 @@ issues:
         arms of aligned squares.
       source: body
       not_registered: >-
-        Triage is pending. The author's comment of 16 December (09:02:47Z) replaces this
-        count's certificate and witness and states s(937) <= 30.993108152817 (rounded
-        upward at 12 places), 0.006643176426 below the current bound; the side above is
-        the issue body's. The source files are not yet retained, and neither certificate
-        has been checked here.
+        Triage is pending. The author's comments of 16 December replace this count's
+        certificate and witness twice: the first (09:02:47Z) states s(937) <=
+        30.993108152817, and the third (17:44:49Z) states s(937) <= 30.993108152723
+        (rounded upward at 12 places), 0.006643176520 below the current bound; the side
+        above is the issue body's. The source files are not yet retained, and the newest
+        certificate has been checked by no one here.
       queued: true
       bead: think-8f45
     - key: n978-upper
@@ -47072,6 +47074,31 @@ issues:
       eleven counts is now a reviewed one. The review ran none of the author's programs
       and fetched no source packing. It registers nothing: triage stays pending, every
       result stays queued on think-8f45, and every owner question stays open.
+
+      A third comment by the author, of 2026-12-16T17:44:49Z
+      (https://github.com/jlevy/squares/issues/1278#issuecomment-7780168849), was read
+      into the entry on 16 December 2026 (think-k6tb); read_through moves to it. It says
+      "the packings for 876 and 937 are refined slightly", the files in folder
+      pinwheels_dec16 replaced, "Both exact checkers pass", with new bounds rounded
+      upward at 12 places and their decreases from the SquareMath values: 876,
+      29.989254462592 (0.004103246848); 937, 30.993108152723 (0.006643176520). The
+      source is the repository at 4d837b7774be62fbf86707f1e17df99a9ce4fee7 (17:43:08Z,
+      one commit past da4722b, the commit that added the 373-square packing of #1302),
+      which changes five files of that folder and nothing else: its README and the
+      certificate and witness of each of the two counts. So the folder has now held four
+      packings at 876 (at 52aabe5, 84c3620, 8a6dbbf and 4d837b7) and three at 937 (at
+      52aabe5, 84c3620 and 4d837b7); each earlier one exists only at its commit. The
+      comment names no register id and withdraws no count, so the eleven result keys
+      stand. Nothing is retained, checked or run by this read.
+
+      This changes what the paragraph above says of the review. The review on main
+      covers the packings at 876 through 8a6dbbf and at 937 through 84c3620; the two
+      packings of 4d837b7 are reviewed by no one, so the smallest side stated at 876 and
+      at 937 is no longer a reviewed one, while at the other nine counts it still is.
+      Whether the review takes a fourth pass, which commit the import pins at each
+      count, and whether any earlier packing is recorded are open in think-8f45, which
+      holds the measured digests of the replaced files. Triage stays pending and every
+      owner question stays open.
   - number: 1279
     title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
     author: JoostdeWinter
@@ -47302,6 +47329,26 @@ issues:
       result and the note's weaker 6.58000000025 are recorded; licence and retention of
       the archive and the PDF. The stage 4 blind review is think-8ew7's (lane r1286).
       No case label exists for 38, so the issue carries `intake` alone.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-k6tb): docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+      (lane r1286, think-8ew7; receipts in
+      packing/resources/web/gold14526-1286-review-2026-12-16/). The review session's
+      proxy refused both attachment links with HTTP 403, so the review read the issue
+      text and the upstream archive of JoostdeWinter/square-packing at 284c9ff only; it
+      did not obtain the author's archive or the PDF and did not measure the stated
+      digest. Its verdict, as it states it: for s(38) > 6.58000202 and for s(38) >
+      6.580002039, "no gap found", computationally verified there with the near-axis
+      band independently re-implemented in exact arithmetic and the remainder
+      re-implemented sharing upstream's kernel, loader and tree generator, and not
+      reproduced with the producer's code; the shrinking lemma is proved; the restricted
+      staircase result and the note's 6.58000000025 are asserted and not reviewed. No
+      finding is blocking; its F1, major, is that the archive and the PDF were not
+      obtained, a limit of the review and not a defect of the submission. It registers
+      nothing. Triage stays pending, both results stay queued on think-q6cc, and every
+      owner question stays open, the review's nine among them: whether the two bounds
+      can be registered on this evidence, which value to record, how the attachments
+      reach a review, and the order against issue 1290.
   - number: 1287
     title: 's(18) > 4.815 and s(19) > 4.883 by 21-mark exclusion: registration request'
     author: Gold14526
@@ -47374,6 +47421,27 @@ issues:
       exclusion implementation; licence and retention of the archive. The stage 4 blind
       review is think-7l26's (lane r1287). The issue carries `intake` and `n-18`; no case
       label exists for 19.
+
+      The first pass of the stage 4 blind review is on main, recorded here on 16
+      December 2026 (think-k6tb):
+      docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md (lane
+      r1287, think-7l26; receipts in
+      packing/resources/web/gold14526-1287-review-2026-12-16/). It was made without the
+      certificate: the review session's proxy refused the attachment link with HTTP 403,
+      so the review read the issue text only and, in its words, "gives no verdict on
+      either bound". Both bounds have the status asserted, not assessed. From the
+      issue's statement it proves that the selected marks are distinct and that the
+      symmetry reduction, the scaling step and the strict inequalities follow on three
+      conditions the issue does not state; it recomputes the counts 1,330 and 210, and
+      the 187 and 35 classes conditionally on the orbit structure of the 21 marks,
+      having seen no mark set; and it finds both bounds weaker than the exact values the
+      record holds as reported (0.00788 below at 18, 0.00262 below at 19). Its F1 is
+      blocking for any verdict (the certificate could not be retrieved, a limit of the
+      review environment and no defect of the submission) and its F2 is major and open
+      until the proof text is read. It registers nothing. Triage stays pending, both
+      results stay queued on think-q2vp, and every owner question stays open, the
+      review's six among them: how the archive reaches a review, and whether a second
+      pass runs once it is in hand.
   - number: 1290
     title: 's(k² − 6) = k for 10 ≤ k ≤ 31, and raised lower bounds for 796 more counts'
     author: JoostdeWinter
@@ -47486,6 +47554,30 @@ issues:
       when this was read, so the folder is the one the note above describes; nothing of
       it was checked or run. Whether s94_proof is a report of its own stays open in
       think-0dwa, and the comment is for think-xu99's review to weigh.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-k6tb):
+      docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+      (lane r1290, think-xu99; receipts in
+      packing/resources/web/de-winter-1290-review-2026-12-16/), made at
+      9547af042c557afe7f5e7bd24967bef62097a892 with the comment of 12:17:32Z read before
+      its findings were frozen. Its verdict, as it states it. The exact value at n = 94
+      is "proved in the text and computationally verified here", the reduction
+      re-derived and the finite check decided by an independent program, with no defect
+      found; what remains is that the reduction is a reading and not a formal proof. At
+      the other 20 counts the reduction is proved in the text and the mass arithmetic
+      verified there, and the geometry is verified by the author's program only,
+      replayed there. At n = 75 the budget is verified there and the coverage by the
+      author's program only, and the bound is correctly stated as non-strict. Of the
+      other lower bounds, s(106) > 10.58833855 and s(326) > 18.19873847 are
+      computationally verified there, the premises at n = 19 are verified there with the
+      coverage the author's, and the remaining rows are asserted with the author's logs;
+      no row contradicts an upper bound on main. The tables are verified over every row.
+      No finding is blocking; its two major findings are that the 795 strict bounds are
+      almost entirely unverified there (F1) and that twenty exact values rest on one
+      program for their geometry (F2). It registers nothing. Triage stays pending, both
+      results stay queued on think-0dwa, and every owner question stays open, the
+      review's eleven among them.
   - number: 1293
     title: 'Lean verification of s(18) = (7 + √7)/2 for arbitrary rotations: registration request'
     author: ViktorBystrov72
@@ -47595,6 +47687,24 @@ issues:
       packet's acquisition record and no entry of the site's other projects names it,
       and intake-watch.yaml takes a read only of a repository the record cites, so no
       read of it is entered there. The issue carries `intake` and `n-18`.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-k6tb): docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+      (lane r1293, think-hema; receipts in
+      packing/resources/web/bystrov-1293-review-2026-12-16/), made at
+      b8287deda6c948f3b35261734ecb865404a672c3 and the release asset, whose digest and
+      manifest it reports as checked. Its verdict, as it states it: "no gap found; the
+      upper bound and the whole reduction are replayed here, the 187 exclusions are
+      replayed in part". The statement is the project's s(18); the upper bound and the
+      reduction from the 187 exclusions to the theorem type-check there in Lean's kernel
+      and in a second kernel; modules built there exclude 149 of the 187 classes, 118 of
+      them in both kernels, and for the other 38, all 18 leaf classes among them, the
+      formal claim rests on the author's build record. Nothing blocking and no defect of
+      the proof was found; its F1, major and open, is that the full build was not
+      replayed there. It registers nothing. Triage stays pending, the result stays
+      queued on think-oe1o, and every owner question stays open, the review's nine among
+      them: whether to fund the full replay, and what becomes of T-383 and of the
+      verified lower bound at 18.
   - number: 1297
     title: Lean 4 proof of the eight optimal layouts for eleven squares (T-112, T-060)
     author: wand125
@@ -47717,3 +47827,128 @@ issues:
       claude/intake-2026-12-16-review-1297). wand125/square-packing is a watched
       repository, and intake-watch.yaml takes its read through this commit. The issue
       carries `intake` and `n-11`.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-k6tb):
+      docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+      (lane r1297, think-ngva; receipts in
+      packing/resources/web/wand125-1297-review-2026-12-16/), made at
+      e2c24cabb4c599878e75315a4e96ab9d556e2cb8. As it states its result: "No finding
+      blocks either claim." The theorem says what the issue says, with no hidden
+      hypothesis; the review rebuilt 72 of the 114 modules, each object equal byte for
+      byte to the author's recorded builds, and 71 of them pass the toolchain's
+      leanchecker, so both claims are replayed there given the localization statement
+      `Resolved Fits`. The witness chain that proves `Resolved Fits` was not rebuilt
+      (one module took ten minutes and ten gibibytes, the next was stopped by the host's
+      memory limit, and 33 of the 205 kernel checks ran), so optimality and the
+      classification themselves stand per the author's record, audited by reading. It
+      recomputed that T is the same algebraic number as T-060's, the comparison the note
+      above left unmade, and that the eight layouts are the eight symmetric images of
+      the project's exact Trump packing. Its one minor finding is that the symmetry
+      statement lives in definitions and not in one displayed Lean statement. It
+      registers nothing. Triage stays pending, the result stays queued on think-bx26,
+      and every owner question stays open, the review's seven among them: whether to
+      commission a full replay on a larger host.
+  - number: 1302
+    title: 's(373) ≤ 19.800019930720: smaller certified upper bound'
+    author: JoostdeWinter
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports an exact rational packing of 373 unit squares at side
+      19.8000199307192932203…, rounded upward at 12 places 19.800019930720, in folder
+      n373_dec16 of JoostdeWinter/square-packing (a certificate with common denominator
+      10^124, a Witness/v2 copy and a standard-library checker). The issue gives the
+      value on the site's page for 373 as 19.80369543625592 and the new side as smaller
+      by 0.003675506. It says the two tilted 84-square blocks started as crops of the n
+      = 498 packing in pablodiegoo's CC0 Kaggle dataset and asks that the dataset be
+      credited for them. It notes that a Kaggle team, Nevska, reports the same side to
+      all 50 printed decimals with coordinates that are not public and were not used,
+      and says GPT-6.3 Astra did the work.
+    read_through: '2026-12-16T16:57:20Z'
+    results:
+    - key: n373-upper
+      claim: >-
+        s(373) <= 19.800019930720 (rounded upward at 12 places; the side as the issue
+        prints it is 19.8000199307192932203…), stated as 0.003675506 below the value
+        19.80369543625592 on the site's page for 373, by a packing with two tilted
+        groups whose 84-square blocks started as crops of a public 498-square packing
+        and were then optimised further.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not retained, and the certificate has
+        not been checked here. Credit, the starting dataset's licence and retention, the
+        kind of the result and how the Kaggle comparison is recorded are the owner's, in
+        think-505i.
+      queued: true
+      bead: think-505i
+    beads: [think-505i, think-zym8]
+    answer_bead: think-505i
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body (think-k6tb); it had no
+      comment. The issue links the folder at the repository's main branch and names no
+      commit, release or digest. The source was read at
+      da4722b87cb17e8c2f1f2cb7bebf682a71f50589 (16:55:20Z on 16 December 2026, the head,
+      one commit past the 9547af0 read: "Add a packing of 373 squares at side
+      19.800019930719293"), with `git show` from a clone made without a checkout;
+      nothing is retained, no certificate was checked and no program was run. The commit
+      adds folder n373_dec16 (18 files, 889,381 bytes) and two lines of the root README
+      and changes no other file. The folder holds exact/n373.pin (a header with the
+      count, the side's numerator and the denominator 10^124, then one row per square),
+      SquareMath/n373.yaml (Witness/v2, id W-373-refined-astra) with a copy of the
+      schema, coordinates/n0373.txt, exact/side.txt, comparison.csv, benchmarks.csv,
+      Kaggle/n373.csv and result.csv, methods/original_blocks.csv and progress.csv, five
+      Python files under code/, a README and SHA256SUMS. The repository's licence is
+      MIT; the folder carries no licence or notice file of its own.
+
+      Stated by the issue and the folder and not checked. verify_package.py checks
+      containment and all 69,378 pairs "with two independent integer methods" and the
+      three coordinate formats against each other. The coordinates were rounded to the
+      common denominator "with a small outward margin before the exact check", and "No
+      optimality claim is made." methods/original_blocks.csv lists the two crops of the
+      n = 498 packing of pablodiegoo's dataset "Unit square packing: certified bounds",
+      version 12
+      (https://www.kaggle.com/datasets/pablodiegoo/unit-square-packing-certified-bounds/versions/12),
+      which it marks "CC0: Public Domain". benchmarks.csv gives the category as
+      "Refinement" and an earlier certificate of the author at 373, side
+      19.80002054006474954961…, 6.09e-7 above the new one, from
+      "Square-Packing-Second-Wave.zip/exact/n373.pin"; no folder of the repository at
+      this commit and no issue here holds that archive. comparison.csv gives Nevska's
+      leaderboard entry as 19.80001993071929322030883576381734874728555390699624 and
+      the new exact side as 4.27e-51 above that print ("ahead_of_Kaggle: no"). The
+      issue says "GPT-6.3 Astra did the work" and the README that the search and the
+      certificates were produced with GPT-6.3 Astra (OpenAI) under the direction of
+      Joost de Winter; the commit carries a "Co-Authored-By: Claude Opus 5.5" trailer,
+      the difference the review of #1290 records as its finding F6.
+
+      What the record holds, for the reader of this entry. 373 is beyond the n <= 324
+      corpus, so it has no case file. The one earlier mention of the count in this file
+      is the entry for #715, Couzo's s(373) <= 19.823062082838, recorded as a dated row
+      beyond the corpus. The standing packing at 373 and its exact side were not looked
+      up: the issue's 19.80369543625592 is the author's reading of the site. The
+      dataset is in no register entry; three retained packets name it in a NOTICE file
+      of their source.
+
+      Open for the owner in think-505i, not decided. Credit: the issue asks to credit
+      pablodiegoo's dataset for the starting blocks; who is recorded as the finder,
+      with which statement of the AI system, and how the dataset, its 498-square
+      packing and that packing's own finder, whom the issue does not name, are
+      credited. The dataset's licence and retention: CC0 is the source's statement and
+      was not verified, the dataset was not opened, and whether the 498-square packing
+      or the two crops are retained is not settled. The kind of the result under the
+      exact-sides rule: a new arrangement, a refinement or a re-certification, and
+      against which predecessor option D (think-b0w5) measures it, the standing
+      packing at 373 or the author's own earlier certificate, which was never reported
+      here; devtools.contraction_margin was not run. The Kaggle tie: a team reports
+      the same side to 50 printed decimals without public coordinates, and whether and
+      how that comparison is recorded, and what a side-only leaderboard entry means
+      for report order, are not decided; the leaderboard was not read here. Whether
+      373 joins the batched n = 325 to 1024 partition publish (think-31o1) once
+      reviewed. The stage 4 blind review is think-zym8's (lane r1302, branch
+      claude/intake-2026-12-16-review-1302). JoostdeWinter/square-packing is a watched
+      repository, and intake-watch.yaml takes its read through this commit. No case
+      label exists for 373, so the issue carries `intake` alone.
