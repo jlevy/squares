@@ -1,0 +1,43 @@
+{
+ "retrieved": "2026-12-16T11:10Z",
+ "issue_archive": {
+  "name": "squares38-verification.zip",
+  "link": "https://github.com/user-attachments/files/36427801/squares38-verification.zip",
+  "stated_sha256": "10a643d340a165fa1610b7c7c9688bcf1367c6e7d1beb04ac54efe23a46cec74",
+  "result": "HTTP 403 from the session proxy (GitHub path not available to this session); not retried, no other route tried; not obtained, digest not measured"
+ },
+ "issue_pdf": {
+  "name": "squares38(1).pdf",
+  "link": "https://github.com/user-attachments/files/36427802/squares38.1.pdf",
+  "result": "HTTP 403 from the session proxy; not retried; not obtained"
+ },
+ "upstream_archive": {
+  "name": "attachments/SquarePacking-LowerBounds.zip",
+  "repository": "JoostdeWinter/square-packing",
+  "commit": "284c9ff0e939c6b0ef180048f1b8eb0e6d02d604",
+  "blob": "095de2daf850cda5fab87862cf7d2316f61814dd",
+  "route": "the github.com raw link returned HTTP 403 from the session proxy; the same commit was then fetched with git (depth 1) from the repository the issue names, which this session may read, and the blob written out",
+  "bytes": 6086138,
+  "sha256": "33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00",
+  "matches_1246_packet_pin": true,
+  "members": 1287,
+  "unsafe_member_names": 0,
+  "links": 0,
+  "members_executed_or_decided_on": {
+   "fields/38.json.gz": "6ab4be37f823968fa40ef4f5b4e3d085ece64e5aea3d8629af24662c6a84ffd3",
+   "upstream/coverage.cpp": "d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa",
+   "upstream/geometry.py": "2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e",
+   "upstream/finite.py": "a6c2bd3d8a24b80a5fc23e41e608fcdaaab8ba6ab583c6b389c2bf0f1bc777e3",
+   "extension.py": "bfbad80a3f1b5361ad114d6d83476309654bc8571c52d4141453c2916614d8a8"
+  },
+  "members_read_only": {
+   "PROOF.md": "2512c91592db6faccb27be5a3a3bfb48fc5473f59532bf6297854d5aad74133a",
+   "ARITHMETIC.md": "ff4f476705c1bc88434457a1e9053032801f4933011da1b6421dfba65454afb7",
+   "SOURCES.md": "8be42342c72f54366fadf2b2964e45de64f6079c631b1e61f2d87a1356956946",
+   "replay.py": "2459109bcc9c32106953f360c81ade8c084dd4c901c688bbe6f80af77ff414d6",
+   "gridverify.py": "33ca244e5278bf97ad98994f62fe6881cf3d38da8c942b7cc46fe9dc1201ee18",
+   "results.csv": "30d56cdf5500f65ef3e374b513c4d8f035042293700416070e554a9ff6228806"
+  }
+ },
+ "retained_in_this_packet": "none of the above files"
+}

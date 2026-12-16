@@ -1,0 +1,525 @@
+{
+ "kind": "r1297-leanchecker-replay/v1",
+ "lean_version": "Lean (version 4.29.0-rc8, x86_64-unknown-linux-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release)",
+ "environment_keys": [
+  "HOME",
+  "LEAN_PATH",
+  "PATH"
+ ],
+ "command": "leanchecker MODULE, one module per process",
+ "control_missing_module": {
+  "exit": 1,
+  "wall_s": 2.0,
+  "output_tail": "uncaught exception: Could not find any oleans for: R1297NoSuchModule\n"
+ },
+ "modules": {
+  "PairNat": {
+   "exit": 0,
+   "wall_s": 2.5,
+   "output_tail": "",
+   "olean_sha256": "6b89eead417a8ecfba8b0eee4e85af434aaaafd243d4752e56ee6ee2b8f53cc4"
+  },
+  "PairSpec": {
+   "exit": 0,
+   "wall_s": 3.1,
+   "output_tail": "",
+   "olean_sha256": "339e3a2550120cf6ce33d72cb1a61f40cf1f7562c02040055acbb68b0768d9c4"
+  },
+  "CoverSpec": {
+   "exit": 0,
+   "wall_s": 3.0,
+   "output_tail": "",
+   "olean_sha256": "c0e041a71c79f4c9450b3a631363d6482b55572dbb4b5477daed3568ccd33f32"
+  },
+  "GeoNat": {
+   "exit": 0,
+   "wall_s": 3.0,
+   "output_tail": "",
+   "olean_sha256": "e7808b3ac2e27e21a66c141a7d491b7362b5b6c37ff5cc9ab948585cc978f2a0"
+  },
+  "TriSpec": {
+   "exit": 0,
+   "wall_s": 3.6,
+   "output_tail": "",
+   "olean_sha256": "b1fe815cf6d88b279af81057fd9cd703304800b587c29f9bee377648d01ac6b5"
+  },
+  "TriOct": {
+   "exit": 0,
+   "wall_s": 3.5,
+   "output_tail": "",
+   "olean_sha256": "acef233a9b4e9f605784b763ea58945a2f64afa7847f70848100d6d56658d2fd"
+  },
+  "TriGeoNat": {
+   "exit": 0,
+   "wall_s": 3.3,
+   "output_tail": "",
+   "olean_sha256": "2fadca97bdd27ea8f27436bc47c50ca3b2276d3e2356e03df6cd9f867162b5bb"
+  },
+  "GeoProjection": {
+   "exit": 0,
+   "wall_s": 3.5,
+   "output_tail": "",
+   "olean_sha256": "5dea508aad5df601235fc6c8a76bd1f264cc0467e7e2fa478cebaeca58f5f1f5"
+  },
+  "GeoTurns": {
+   "exit": 0,
+   "wall_s": 3.4,
+   "output_tail": "",
+   "olean_sha256": "a6e98f55d6eec54576065b0475f1d1a94eee1b3762375deb31c864089ce91eb8"
+  },
+  "GeoInit": {
+   "exit": 0,
+   "wall_s": 3.4,
+   "output_tail": "",
+   "olean_sha256": "33b77d2dc2de45f59fe283cfe0eb299c6ae3324992efb12125487754c7ec0681"
+  },
+  "TriPlane": {
+   "exit": 0,
+   "wall_s": 3.2,
+   "output_tail": "",
+   "olean_sha256": "8ab174169868d6d2d605cb63a2587c1b69c2b23986dc44a77e69ee54f42fee2b"
+  },
+  "TriGuard": {
+   "exit": 0,
+   "wall_s": 3.1,
+   "output_tail": "",
+   "olean_sha256": "cf287856479ebb705e94c8228a2220f2961476dddaed3b53b16a37544dd3715b"
+  },
+  "TriGuardNat": {
+   "exit": 0,
+   "wall_s": 3.4,
+   "output_tail": "",
+   "olean_sha256": "2c5a4961b76b5fec9cf4ff3e0c89113d2a9d5a87d0dd2cf892785c178c24f46c"
+  },
+  "GeoFinish": {
+   "exit": 0,
+   "wall_s": 3.4,
+   "output_tail": "",
+   "olean_sha256": "71d494a384072706bc7a8ef936b73c25b13d8ac084417856f4c6bb00c22eedc5"
+  },
+  "TriGoal": {
+   "exit": 0,
+   "wall_s": 3.3,
+   "output_tail": "",
+   "olean_sha256": "530a3ee2663c32c39c0d872d0c4f13b9b5a0e2ebf9234e027d1a0aa59f08a4f3"
+  },
+  "TriGeo": {
+   "exit": 0,
+   "wall_s": 4.1,
+   "output_tail": "",
+   "olean_sha256": "e66731ad319beb038d4071e13fb253df3d87193717afa84db41fd08bfce8d5c7"
+  },
+  "Tn5Width": {
+   "exit": 0,
+   "wall_s": 13.8,
+   "output_tail": "",
+   "olean_sha256": "eff5a3d6dec9800d9aa01929b458a6a73d9d45da3021491b5eaad5a815592638"
+  },
+  "Tn5Points": {
+   "exit": 0,
+   "wall_s": 4.3,
+   "output_tail": "",
+   "olean_sha256": "c48622769b5b9f4106b7925de2630cce454a5a5b509ac646e23f9343ea36e6ac"
+  },
+  "Tn5SAT": {
+   "exit": 0,
+   "wall_s": 4.5,
+   "output_tail": "",
+   "olean_sha256": "5b57f3f2d435b63c1c4767220de51b2dc14003560f767d706e2c086984b5c8a2"
+  },
+  "Tn5Separation": {
+   "exit": 0,
+   "wall_s": 4.5,
+   "output_tail": "",
+   "olean_sha256": "69c7fd1a1169c699f652a181c7fa13aa4aeafb6c40e3bd6eb63904388693b3b3"
+  },
+  "WallModel": {
+   "exit": 0,
+   "wall_s": 4.4,
+   "output_tail": "",
+   "olean_sha256": "6dabe05f71dab392d12c719b6714da2d572ba70aed066343a28c25541792fd57"
+  },
+  "ElevenPose": {
+   "exit": 0,
+   "wall_s": 5.7,
+   "output_tail": "",
+   "olean_sha256": "9d4b87ffe2a3552895788b56cf903f950f154b2d3fb2b7e6d7e5d935a0018ba5"
+  },
+  "ElevenBoxes": {
+   "exit": 0,
+   "wall_s": 4.8,
+   "output_tail": "",
+   "olean_sha256": "c16c31dddeb64f52ff66f416b5eba73c0c4b40c12cb859ec3bd2116b147d3f68"
+  },
+  "ElevenFamily": {
+   "exit": 0,
+   "wall_s": 4.9,
+   "output_tail": "",
+   "olean_sha256": "5b6a48a22f0d8c6ed2064c678d69acefc396fba4fad30397951be40fdfdae183"
+  },
+  "ElevenNear": {
+   "exit": 0,
+   "wall_s": 4.9,
+   "output_tail": "",
+   "olean_sha256": "52274359e83200a4b8fcab0ad16e42d180f20a110fa4d292800611d4f8b9cf80"
+  },
+  "ElevenMarks": {
+   "exit": 0,
+   "wall_s": 4.3,
+   "output_tail": "",
+   "olean_sha256": "313153c147b848a9c9c27f8bd99c02e7c77088d73252256936152b6ce72f22c6"
+  },
+  "ElevenSymm": {
+   "exit": 0,
+   "wall_s": 4.8,
+   "output_tail": "",
+   "olean_sha256": "e20f6634bc396f128ae3028748f824c46be9648c4f95e2a45e5890e10c8c244b"
+  },
+  "ElevenAngle": {
+   "exit": 0,
+   "wall_s": 5.5,
+   "output_tail": "",
+   "olean_sha256": "4819a05794e219d56e46978369c4c28b23e32e2a1f3a85b292f80a54ec984521"
+  },
+  "ElevenProj": {
+   "exit": 0,
+   "wall_s": 5.4,
+   "output_tail": "",
+   "olean_sha256": "a751f591e85687923d272e2781b37d55f1df029f171d9f41e37f8df22e807d80"
+  },
+  "ElevenSections": {
+   "exit": 0,
+   "wall_s": 4.2,
+   "output_tail": "",
+   "olean_sha256": "80ce31edf19c6734fc20ab4a75c6b0360e388ecdb16b22b17a0c05ba6cdb77f7"
+  },
+  "ElevenPlaces": {
+   "exit": 0,
+   "wall_s": 4.7,
+   "output_tail": "",
+   "olean_sha256": "8a97807a41695c439a92f3584870069efb7f0fb4bab1772b9cad0ac0ffe16de5"
+  },
+  "ElevenCore": {
+   "exit": 0,
+   "wall_s": 4.7,
+   "output_tail": "",
+   "olean_sha256": "2f2c71e83a24658e50522055da71cec4e8ba9398f08e0743199ddea3a9365c4f"
+  },
+  "ElevenCornerAxis": {
+   "exit": 0,
+   "wall_s": 5.5,
+   "output_tail": "",
+   "olean_sha256": "5d46a09dc756a66d93b67d4ef48881481515e3777fa988996f01aca0116cf4c3"
+  },
+  "ElevenCornerPoint": {
+   "exit": 0,
+   "wall_s": 4.5,
+   "output_tail": "",
+   "olean_sha256": "70fb2a04e09a7fb109ddfbc695f2d30c4a9fa8e32103d44c0dda2730bb842050"
+  },
+  "ElevenCornerFrame": {
+   "exit": 0,
+   "wall_s": 4.7,
+   "output_tail": "",
+   "olean_sha256": "407581c4032edb2c68b51ac19cb4a94761caf0c2811867ff7ab8d877d97f48d1"
+  },
+  "ElevenCorner": {
+   "exit": 0,
+   "wall_s": 4.1,
+   "output_tail": "",
+   "olean_sha256": "9354a95fc21243f39d5b6d56e954e8cf73b1b66bc33e27925d03b04e30d67a9d"
+  },
+  "ElevenFinal": {
+   "exit": 0,
+   "wall_s": 4.5,
+   "output_tail": "",
+   "olean_sha256": "be0a1fa5e2ab32d069da237cb79127fe73a1e85454ec0ee4a9c9746860560024"
+  },
+  "BridgeSymm": {
+   "exit": 0,
+   "wall_s": 3.6,
+   "output_tail": "",
+   "olean_sha256": "5d7234712864fade7d4f9b9809fc87f756118ca210a4b7aa6637c38e16442cdd"
+  },
+  "BridgeTrial": {
+   "exit": 0,
+   "wall_s": 3.8,
+   "output_tail": "",
+   "olean_sha256": "751e62a1803ac4d5d4eb0dcf10d2b1a2e8ebe460d8777ccd6ca80fb495d1efb7"
+  },
+  "SingleSolo": {
+   "exit": 0,
+   "wall_s": 4.4,
+   "output_tail": "",
+   "olean_sha256": "d44209662ca659a60b0dd78ff456a43dafa9a5eb12d42eca3509885eb482ad6b"
+  },
+  "TriPoints": {
+   "exit": 0,
+   "wall_s": 4.4,
+   "output_tail": "",
+   "olean_sha256": "c9a4f8859be459e512cf36a33f78f6a3bd2e69d0c6abd0f1335218f2eeebc816"
+  },
+  "SingleMirror": {
+   "exit": 0,
+   "wall_s": 3.8,
+   "output_tail": "",
+   "olean_sha256": "ec027f1c651f24025eec21a2997c7b4b0f7c75a85be80b6bd69d42e295e2bcf2"
+  },
+  "TriLabels": {
+   "exit": 0,
+   "wall_s": 4.8,
+   "output_tail": "",
+   "olean_sha256": "30c801f0374a0567573d0680f097df4ffbc0e4e9fb591cc49c16940cbdc5348a"
+  },
+  "TriReady": {
+   "exit": 0,
+   "wall_s": 3.6,
+   "output_tail": "",
+   "olean_sha256": "8d8db01df2a9a0e850345cc890e69c1828d7da3a02750badcb3ece972927429d"
+  },
+  "BridgeNarrow": {
+   "exit": 0,
+   "wall_s": 4.2,
+   "output_tail": "",
+   "olean_sha256": "80be47d1791a885c370370600a5f6041110389d1e85c1992498ee2f17171c61a"
+  },
+  "TriMinimum": {
+   "exit": 0,
+   "wall_s": 3.4,
+   "output_tail": "",
+   "olean_sha256": "cc21711a1a5644870f5c30efbd62550ea2c5363eb47f64071f568747004018e5"
+  },
+  "CountAll": {
+   "exit": 0,
+   "wall_s": 3.8,
+   "output_tail": "",
+   "olean_sha256": "6a78004e8526b1dd648781b6d4ab7e2e1b5b0814095b6aae22b378a809829f1d"
+  },
+  "TriMain": {
+   "exit": 0,
+   "wall_s": 3.5,
+   "output_tail": "",
+   "olean_sha256": "f5d57ce1fb968d222b4fb2908317ed9d4694eac41f82dbf3725b8395cc912316"
+  },
+  "TriDigit": {
+   "exit": 0,
+   "wall_s": 2.0,
+   "output_tail": "",
+   "olean_sha256": "fee2a705e0653f8e3c6bffa291c4c8170ed7fa7c1ecf8f12ce031d4b4eff624f"
+  },
+  "TriWords": {
+   "exit": 0,
+   "wall_s": 2.8,
+   "output_tail": "",
+   "olean_sha256": "6a0d6b1ad5f6cc37daed0d7c8ae8228d635c3ddb166256253d3afd9459c447fe"
+  },
+  "TriDigitProof": {
+   "exit": 0,
+   "wall_s": 2.2,
+   "output_tail": "",
+   "olean_sha256": "cdcaac1e33acbecb71b6525c7704f04c9e5016f87a229504f3150682cd9e872d"
+  },
+  "TriDigitWrite": {
+   "exit": 0,
+   "wall_s": 2.1,
+   "output_tail": "",
+   "olean_sha256": "5f58933e70a7b5ed665ad7b70b1ef9a0c62f47d53dd1528ea68b3c42f8ebda65"
+  },
+  "TriMask": {
+   "exit": 0,
+   "wall_s": 2.8,
+   "output_tail": "",
+   "olean_sha256": "dfed12118bd1a10dfc189209f10260731b4c2c3b067c6fe9a814b012e17f43be"
+  },
+  "TriQuick": {
+   "exit": 0,
+   "wall_s": 3.0,
+   "output_tail": "",
+   "olean_sha256": "36f7c96e6ec7d99adcfcb7c522bc73f821b937e8e9a25e3115b742fc653c7672"
+  },
+  "TriNat": {
+   "exit": 0,
+   "wall_s": 3.1,
+   "output_tail": "",
+   "olean_sha256": "93fa7ede0ac3b293079a9b1576f7410b844c4ba59895f01ecd06cf97e0fab5af"
+  },
+  "TriGuardSound": {
+   "exit": 0,
+   "wall_s": 3.3,
+   "output_tail": "",
+   "olean_sha256": "52fda1557f35716a86610f9e5af3a293b93ce6a41135a666e79a3a6af41efec5"
+  },
+  "TriMove": {
+   "exit": 0,
+   "wall_s": 3.0,
+   "output_tail": "",
+   "olean_sha256": "11140a7f787fc948b8fe27f626fd0af8cc892ee0cdc7cbc2b13626e43e0a41a1"
+  },
+  "TriDecode": {
+   "exit": 0,
+   "wall_s": 3.5,
+   "output_tail": "",
+   "olean_sha256": "0272ee657103e1cf5e26de00e4e32bdce213ccf1daf4d8df7676691df854819c"
+  },
+  "TriPatch": {
+   "exit": 0,
+   "wall_s": 3.4,
+   "output_tail": "",
+   "olean_sha256": "4d861e5d15820e3eec54408620185c6d696c587597daef28f601d257d8984af3"
+  },
+  "TriWork": {
+   "exit": 0,
+   "wall_s": 2.9,
+   "output_tail": "",
+   "olean_sha256": "4ab40d788542de648ec6acd71649128d5f5ac97ab63f592c754c8088974dea8a"
+  },
+  "TriTransition": {
+   "exit": 0,
+   "wall_s": 3.0,
+   "output_tail": "",
+   "olean_sha256": "bf8ceebccd573470dc5c2bc60ef7ba53cf4cf739edab0f12a28247b7f64f3dc9"
+  },
+  "TriSeed": {
+   "exit": 0,
+   "wall_s": 3.2,
+   "output_tail": "",
+   "olean_sha256": "dcb036030598aafd2eb06bb7f8213eddcb5574b84584d2fef37671ec0c22799f"
+  },
+  "TriSeed58": {
+   "exit": 0,
+   "wall_s": 3.0,
+   "output_tail": "",
+   "olean_sha256": "046cfb0447098752551aeea7b0022d50cb0084e5611e3b96ae7faf08442610cf"
+  },
+  "TriGate58P0": {
+   "exit": 0,
+   "wall_s": 193.9,
+   "output_tail": "",
+   "olean_sha256": "879981f186f5db965827f85ff48ef0df91ac779a9407c4a68e0a21304cfa7e00"
+  },
+  "TriGate58P4": {
+   "exit": 0,
+   "wall_s": 187.2,
+   "output_tail": "",
+   "olean_sha256": "2f32ae63471ca371e3ff9de7f3e1b3e58bd8904ce461ed561b9e4c2377bf5940"
+  },
+  "TriGate58P8": {
+   "exit": 0,
+   "wall_s": 165.5,
+   "output_tail": "",
+   "olean_sha256": "29c9b63544b80681b6b710e7a11a2187103af1b05ec852a90e918262103081c4"
+  },
+  "TriGate58P12": {
+   "exit": 0,
+   "wall_s": 133.4,
+   "output_tail": "",
+   "olean_sha256": "57ca7be668f1133acb8b4fed4efff361fc6c619e001a9a6cdc8aa53e683bc432"
+  },
+  "TriGate58P16": {
+   "exit": 0,
+   "wall_s": 120.3,
+   "output_tail": "",
+   "olean_sha256": "232eaa7739b73ad0bfc96e625d5c990a101a721046f6dd06fa2a472065b4fa85"
+  },
+  "TriGate58P20": {
+   "exit": 0,
+   "wall_s": 131.0,
+   "output_tail": "",
+   "olean_sha256": "558e24edd71acaca6154f99acc4bc5b3cfa5090a30c661972baf48f414c7a18e"
+  },
+  "TriGate58P24": {
+   "exit": 0,
+   "wall_s": 141.3,
+   "output_tail": "",
+   "olean_sha256": "f9af421304a68ade75e738893d0fecb9b63307f1ce629d5055b84bc1a7830d84"
+  },
+  "TriRoute": {
+   "exit": 0,
+   "wall_s": 2.9,
+   "output_tail": "",
+   "olean_sha256": "47c1e6c1db39970b11e67ead3533bfdf9b8ddebc1ed077b0e8cd9742c9413538"
+  },
+  "Run0": {
+   "exit": null,
+   "skipped": "named with --skip"
+  }
+ },
+ "passed": [
+  "PairNat",
+  "PairSpec",
+  "CoverSpec",
+  "GeoNat",
+  "TriSpec",
+  "TriOct",
+  "TriGeoNat",
+  "GeoProjection",
+  "GeoTurns",
+  "GeoInit",
+  "TriPlane",
+  "TriGuard",
+  "TriGuardNat",
+  "GeoFinish",
+  "TriGoal",
+  "TriGeo",
+  "Tn5Width",
+  "Tn5Points",
+  "Tn5SAT",
+  "Tn5Separation",
+  "WallModel",
+  "ElevenPose",
+  "ElevenBoxes",
+  "ElevenFamily",
+  "ElevenNear",
+  "ElevenMarks",
+  "ElevenSymm",
+  "ElevenAngle",
+  "ElevenProj",
+  "ElevenSections",
+  "ElevenPlaces",
+  "ElevenCore",
+  "ElevenCornerAxis",
+  "ElevenCornerPoint",
+  "ElevenCornerFrame",
+  "ElevenCorner",
+  "ElevenFinal",
+  "BridgeSymm",
+  "BridgeTrial",
+  "SingleSolo",
+  "TriPoints",
+  "SingleMirror",
+  "TriLabels",
+  "TriReady",
+  "BridgeNarrow",
+  "TriMinimum",
+  "CountAll",
+  "TriMain",
+  "TriDigit",
+  "TriWords",
+  "TriDigitProof",
+  "TriDigitWrite",
+  "TriMask",
+  "TriQuick",
+  "TriNat",
+  "TriGuardSound",
+  "TriMove",
+  "TriDecode",
+  "TriPatch",
+  "TriWork",
+  "TriTransition",
+  "TriSeed",
+  "TriSeed58",
+  "TriGate58P0",
+  "TriGate58P4",
+  "TriGate58P8",
+  "TriGate58P12",
+  "TriGate58P16",
+  "TriGate58P20",
+  "TriGate58P24",
+  "TriRoute"
+ ],
+ "failed": [],
+ "skipped": [
+  "Run0"
+ ],
+ "wall_s_sum": 1323.6
+}

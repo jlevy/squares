@@ -610,3 +610,50 @@ def test_mobile_n1024_follow_arc_and_light_dark_frame_parity(
     finally:
         server.shutdown()
         server.server_close()
+
+
+@pytest.mark.parametrize("width", [390, 1280])
+def test_the_tiles_keep_a_window_of_room_before_the_canvas_is_mounted(
+    rendered_n1024_site: dict[str, Any], wiring_browser: Any, width: int
+) -> None:
+    """Nothing after the atlas stands in the window before its canvas does (think-pusk).
+
+    With scripting on and a pose bundle declared the static rows are out of layout, so
+    the tiles' box was empty until `atlas-canvas.js` mounted its stage: a frame painted
+    before that showed the footer under the controls, and the mount pushed it out of
+    the window. Refusing the atlas's scripts holds the page at that first frame. Once
+    the canvas has drawn, the box is exactly as tall as the canvas makes it.
+    """
+    server = preview_site.serve(rendered_n1024_site["site_dir"], 0, as_pages=True)
+    try:
+        address = f"http://127.0.0.1:{server.server_port}/atlas.html"
+        context = wiring_browser.new_context(viewport={"width": width, "height": 900})
+        try:
+            context.route("**/atlas-*.js", lambda route: route.abort())
+            page = context.new_page()
+            page.goto(address, wait_until="load")
+            assert page.locator(".site-atlas-canvas-host").count() == 0
+            cells = page.locator(".site-atlas-cells").bounding_box()
+            footer = page.locator("footer.kpress-site-footer").bounding_box()
+            assert cells is not None
+            assert footer is not None
+            assert cells["height"] >= 900
+            assert footer["y"] >= 900
+        finally:
+            context.close()
+        page = wiring_browser.new_page(viewport={"width": width, "height": 900})
+        try:
+            page.goto(address, wait_until="load")
+            page.locator("[data-atlas-grid][data-atlas-canvas-ready]").wait_for(
+                state="attached", timeout=15_000
+            )
+            cells = page.locator(".site-atlas-cells").bounding_box()
+            host = page.locator(".site-atlas-canvas-host").bounding_box()
+            assert cells is not None
+            assert host is not None
+            assert cells["height"] == host["height"]
+        finally:
+            page.close()
+    finally:
+        server.shutdown()
+        server.server_close()

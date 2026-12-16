@@ -1,0 +1,88 @@
+Findings of the blind stage 4 review of issue 1286, frozen 2026-12-16 UTC before the
+review document was written. Grades: blocking, major, minor, note.
+
+Claims: C1 s(38) > 329000101/50000000 = 6.58000202 (direct); C2 s(38) > 6.580002039
+(shrinking, r = 1 - 2^-28); C3 restricted staircase result; C4 the PDF note's
+6.58000000025; C5 statements about replays of T-392.
+
+F1 (major, a limit of this review and not a defect of the submission). The session proxy
+answered HTTP 403 to both attachment links of the issue (squares38-verification.zip and
+the PDF). Neither was obtained. The stated SHA-256 was not measured; the author's proofs
+(README.md, shrink.md, note.md), programs (audit_headers.py, verify_extension38.py,
+verify_lower38.py, verify_staircase38.py), logs and manifest were not read or run. C3 and
+C4 were not reviewed at all. Nothing below is a replay of the author's driver.
+
+F2 (note). C1 holds on what was checked here. (a) Field premises, exact: 664 rows, 5,288
+distinct rectangles, total mass 38 - 10^-9, frame 329/50, symmetric, inside the frame.
+(b) t in [0, 1/2500000]: decided by this lane's exact near-axis program, 8 leaves of width
+5*10^-8, least inner-square capture 1 + 8.37*10^-7; exact least axis-parallel capture
+1 + 3.8535*10^-5 at the corner pose. (c) t in [1/2624400, 167/400]: upstream's unmodified
+reference kernel coverage.cpp, under UBSan, over upstream's own angular trees for the
+board of side 6.58000202 with the one depth-8 leaf at zero unlinked: 84 of 84 roots pass,
+2,754,417 nodes, least numerator 281474976916303 against 2^48 = 281474976710656.
+The issue's table gives 2,754,450 nodes and the same least numerator for coverage.cpp;
+the 33 nodes are consistent with the leaf and the 14 nodes the author adds there. The
+trees written here hold 35,631 headers; with 14 that is the issue's 35,645.
+
+F3 (note). C2 holds on what was checked here. The shrinking lemma is proved in the plan
+(H4) and its arithmetic is exact: with r = 1 - 2^-28, (1 - r)/r = 1/(2^28 - 1), and
+L1 + (L1 - sqrt 2)/(2^28 - 1) > 6.58000203924 > 6.580002039 with sqrt 2 bracketed above.
+Computation: band [0, 1/2500000] decided for half-width r/2 with the unit square's centre
+domain (16 leaves of width 2.5*10^-8, least 1 + 1.83*10^-5; exact least axis-parallel
+capture 1 + 3.7131*10^-5); remainder by coverage.cpp with the one line the issue states,
+ocap = W(E)*AQ*(G/2 - 2), 84 of 84 roots, same counts as the unit run at every root.
+
+F4 (note). In coverage.cpp the cap ocap is the only exact threshold that depends on the
+size of the common polygon (functions enclosed and within); side = G/2 - 3 steers
+floating-point proposals only. So the one-line change does what the issue says, and the
+centre boxes stay those of unit squares. The tight run credits the same polygons as the
+reference run because proposals are clipped at G/2 - 3; with the cap reduced by 3 or 4
+lattice units the kernel no longer passes (roots 82-83), so 2 is the largest reduction
+the unmodified proposal constant supports. The gain 1.92*10^-8 is the kernel's own inner
+slack turned into a bound.
+
+F5 (minor). The issue says shrink.md gives a route "using unmodified quick.cpp". It was
+not read (F1). By the 1246 review's audit, quick.cpp's short paths test approximated
+supporting forms against (G/2 - 4)*G to pay a coefficient error of up to 4G, so the area
+they credit is only known to lie in the unit polygon; a concentric smaller square needs
+its own bound on that error. Not load-bearing for C2, which rests on coverage.cpp.
+
+F6 (minor). No fully independent whole-board decision exists. Above the band, C1 and C2
+rest on upstream's kernel, field loader and tree generator, which the author's runs also
+use. This repository's first-party decider (the 1246 packet's, unchanged) did not finish
+C1 on [1/2500000, 83/200] inside the 30-minute cap on a shared host (about 66
+CPU-minutes received), and was not run for C2.
+
+F7 (note). Nothing in the checks here uses T-392, T-403 or any earlier numerical lower
+bound: the field is read as data, its premises are re-decided, and the whole-board mode
+of upstream's domain uses the old side only in the assertion old < side. Whether the
+author's driver is likewise whole-board could not be read (F1); the matching counts of F2
+are consistent with it.
+
+F8 (note). The side 6.58000202 is not the limit of this field at t = 0: the exact largest
+side at which every axis-parallel unit square still captures one is 6.5800021222...
+(6.5800021184... for the r-square). In upstream's header format the angular error is an
+integer multiple of 10^-7, which is what stops the upstream tree at the corner near
+t = 0. This is an observation, not a defect; other angles may bind before t = 0 does.
+
+F9 (note). The issue's arithmetic is right: 6.580002039 - 6.5800012 = 0.000000839, and
+6.58000202 + 0.000000019 = 6.580002039 lies below the proved side by 2.44*10^-10.
+
+F10 (note). Custody and licence. The issue states a SHA-256 for the archive only, none
+for the PDF or for the upstream archive; it states no licence for the archive. The
+upstream archive fetched here matches the 1246 packet's pin 33bee8cb...291b00.
+
+F11 (note). The issue discloses OpenAI ChatGPT/Codex; upstream's SOURCES.md says quick.cpp
+and hull.cpp were developed with OpenAI ChatGPT and Codex, and coverage.cpp is Hakan
+Karakus's after Joost de Winter. This reviewer is Claude, a different system family.
+
+Not to plan. K7 dropped nothing (no row of the field lies within 0.423 of the frame
+boundary); K7b replaces it. K8 was planned on the author's programs and was run on
+upstream's kernel through this lane's runner. The decider of F6 hit its cap. A first
+launch of the two reference runs failed before computing anything (no /usr/bin/time).
+
+Controls. K0a-K0g pass. K1, K2, K6, K7b refused by the axis program; K4 refused by the
+premises; K3 measured; K5 258 exact poses, none below one, least 1 + 3.7131*10^-5 at the
+corner at t = 0; K8a (masses 99/100), K8b (side + 1/500), K8d (cap - 2^20) not passed by
+the kernel; K8c: root 0 as upstream writes it does not pass at depth 8, as the issue
+says; K9 true.

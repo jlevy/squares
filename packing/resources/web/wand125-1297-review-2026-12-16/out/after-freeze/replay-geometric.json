@@ -1,0 +1,682 @@
+{
+ "kind": "r1297-lean-replay/v1",
+ "modules": {
+  "PairNat": {
+   "exit": 0,
+   "wall_s": 0.3,
+   "peak_rss_children_so_far_mib": 437,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "35e50f6e7648a73800e3e6d66a0557f175ed249511ddf2153f07d6926b8afb04",
+   "olean_sha256": "6b89eead417a8ecfba8b0eee4e85af434aaaafd243d4752e56ee6ee2b8f53cc4",
+   "output_tail": ""
+  },
+  "PairSpec": {
+   "exit": 0,
+   "wall_s": 1.4,
+   "peak_rss_children_so_far_mib": 1863,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "db883f0b9dcb4b1a862a746dbdaa50dc7d7968f3ed6a3f40d6674545d9f7be60",
+   "olean_sha256": "339e3a2550120cf6ce33d72cb1a61f40cf1f7562c02040055acbb68b0768d9c4",
+   "output_tail": ""
+  },
+  "CoverSpec": {
+   "exit": 0,
+   "wall_s": 1.5,
+   "peak_rss_children_so_far_mib": 1863,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "870d759e2f4392dbc9c83fee1bd4c29619b9e609c2ee30b6510d09783778a047",
+   "olean_sha256": "c0e041a71c79f4c9450b3a631363d6482b55572dbb4b5477daed3568ccd33f32",
+   "output_tail": ""
+  },
+  "GeoNat": {
+   "exit": 0,
+   "wall_s": 1.6,
+   "peak_rss_children_so_far_mib": 1864,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "627e0acf786b6803e59738e7643a19dbbfba835a6ce2d1c35e5013e0cba5d77b",
+   "olean_sha256": "e7808b3ac2e27e21a66c141a7d491b7362b5b6c37ff5cc9ab948585cc978f2a0",
+   "output_tail": ""
+  },
+  "TriSpec": {
+   "exit": 0,
+   "wall_s": 1.8,
+   "peak_rss_children_so_far_mib": 1864,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "20a3bff431990107c67e78baaaffdee7bd3186abfd68ef0e53e6791d6d9a7d75",
+   "olean_sha256": "b1fe815cf6d88b279af81057fd9cd703304800b587c29f9bee377648d01ac6b5",
+   "output_tail": ""
+  },
+  "TriOct": {
+   "exit": 0,
+   "wall_s": 1.8,
+   "peak_rss_children_so_far_mib": 1918,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "03afe9f916c5f2d92ed9b7569b59e1ac10713ad4e6744862a4dd59b8eb79a956",
+   "olean_sha256": "acef233a9b4e9f605784b763ea58945a2f64afa7847f70848100d6d56658d2fd",
+   "output_tail": ""
+  },
+  "TriGeoNat": {
+   "exit": 0,
+   "wall_s": 2.0,
+   "peak_rss_children_so_far_mib": 1918,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "6ed108485ac917da7c933f6cbf2531ec909b3dd9405cd5b1d28e6d7d6e4d359c",
+   "olean_sha256": "2fadca97bdd27ea8f27436bc47c50ca3b2276d3e2356e03df6cd9f867162b5bb",
+   "output_tail": ""
+  },
+  "GeoProjection": {
+   "exit": 0,
+   "wall_s": 6.1,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "c3553ad5000906772a9fa97a93986170a097cb7abf6daeef7df1d4404ba66295",
+   "olean_sha256": "5dea508aad5df601235fc6c8a76bd1f264cc0467e7e2fa478cebaeca58f5f1f5",
+   "output_tail": ""
+  },
+  "GeoTurns": {
+   "exit": 0,
+   "wall_s": 4.0,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "c0d8294b2d1b64e2006c22b6a05288d0c09cf14d5a6faad5ee18ffd25ceaf4e8",
+   "olean_sha256": "a6e98f55d6eec54576065b0475f1d1a94eee1b3762375deb31c864089ce91eb8",
+   "output_tail": ""
+  },
+  "GeoInit": {
+   "exit": 0,
+   "wall_s": 2.3,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "a518e600ece7230b29d08109f33a93d57729d62db4a8b7fda02391d0632b26f1",
+   "olean_sha256": "33b77d2dc2de45f59fe283cfe0eb299c6ae3324992efb12125487754c7ec0681",
+   "output_tail": ""
+  },
+  "TriPlane": {
+   "exit": 0,
+   "wall_s": 2.8,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "2efa8b077acc34c282064eb2d63883c2aa00abef99e772b8e1d293a56ae4f46a",
+   "olean_sha256": "8ab174169868d6d2d605cb63a2587c1b69c2b23986dc44a77e69ee54f42fee2b",
+   "output_tail": ""
+  },
+  "TriGuard": {
+   "exit": 0,
+   "wall_s": 1.4,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "481c33f4fd88416a72387426ec0dca15c42ee28b0bbeaa8da18b304471b99ab5",
+   "olean_sha256": "cf287856479ebb705e94c8228a2220f2961476dddaed3b53b16a37544dd3715b",
+   "output_tail": ""
+  },
+  "TriGuardNat": {
+   "exit": 0,
+   "wall_s": 1.4,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "40706d4e2705443b157620e9fd4264d7a8d8c5a30430a71006a849edf60d8def",
+   "olean_sha256": "2c5a4961b76b5fec9cf4ff3e0c89113d2a9d5a87d0dd2cf892785c178c24f46c",
+   "output_tail": ""
+  },
+  "GeoFinish": {
+   "exit": 0,
+   "wall_s": 2.0,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "d83344328ee08e7f992dc3dda654ba760bca9e61a174c58d0f9823efb1284250",
+   "olean_sha256": "71d494a384072706bc7a8ef936b73c25b13d8ac084417856f4c6bb00c22eedc5",
+   "output_tail": ""
+  },
+  "TriGoal": {
+   "exit": 0,
+   "wall_s": 1.3,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "b18ad372d81e5827ab9c9a9d2e8bf2c9a69e2af7a56db777b8312f8a15817e85",
+   "olean_sha256": "530a3ee2663c32c39c0d872d0c4f13b9b5a0e2ebf9234e027d1a0aa59f08a4f3",
+   "output_tail": ""
+  },
+  "TriGeo": {
+   "exit": 0,
+   "wall_s": 1.9,
+   "peak_rss_children_so_far_mib": 2058,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "a35beefcde53998475aa531db512b9fc3a2a075c01e96a94849852e986e4a9a1",
+   "olean_sha256": "e66731ad319beb038d4071e13fb253df3d87193717afa84db41fd08bfce8d5c7",
+   "output_tail": ""
+  },
+  "Tn5Width": {
+   "exit": 0,
+   "wall_s": 3.7,
+   "peak_rss_children_so_far_mib": 3636,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "4a7f70244eec5644a2666de6f94dd7cd2073d1b40796b408f11b6b6db62ac96b",
+   "olean_sha256": "eff5a3d6dec9800d9aa01929b458a6a73d9d45da3021491b5eaad5a815592638",
+   "output_tail": ""
+  },
+  "Tn5Points": {
+   "exit": 0,
+   "wall_s": 3.7,
+   "peak_rss_children_so_far_mib": 3636,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "c7b06cd046eaa19dc3478aa0f76146d41e8cb512bd7e0d815a2bba4b3fd770ab",
+   "olean_sha256": "c48622769b5b9f4106b7925de2630cce454a5a5b509ac646e23f9343ea36e6ac",
+   "output_tail": ""
+  },
+  "Tn5SAT": {
+   "exit": 0,
+   "wall_s": 6.2,
+   "peak_rss_children_so_far_mib": 3672,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "270b3ff329207f45d33ecc98bf929d58efc22da81a8fd6b54b9267c0d40645db",
+   "olean_sha256": "5b57f3f2d435b63c1c4767220de51b2dc14003560f767d706e2c086984b5c8a2",
+   "output_tail": ""
+  },
+  "Tn5Separation": {
+   "exit": 0,
+   "wall_s": 3.9,
+   "peak_rss_children_so_far_mib": 3672,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "2de8e368268b7171a0c78374aa38639c86d8638b61b0d77edf700692050194d1",
+   "olean_sha256": "69c7fd1a1169c699f652a181c7fa13aa4aeafb6c40e3bd6eb63904388693b3b3",
+   "output_tail": ""
+  },
+  "WallModel": {
+   "exit": 0,
+   "wall_s": 7.4,
+   "peak_rss_children_so_far_mib": 3672,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "40cd943a5a685ffe695540c61dc8654f9da64496bc688a17fc350527d615c9c5",
+   "olean_sha256": "6dabe05f71dab392d12c719b6714da2d572ba70aed066343a28c25541792fd57",
+   "output_tail": ""
+  },
+  "ElevenPose": {
+   "exit": 0,
+   "wall_s": 13.8,
+   "peak_rss_children_so_far_mib": 3713,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "3126eb22a96d53e6bdf1ab96d893ff4814de572f5f6344112b8850a7590af628",
+   "olean_sha256": "9d4b87ffe2a3552895788b56cf903f950f154b2d3fb2b7e6d7e5d935a0018ba5",
+   "output_tail": ""
+  },
+  "ElevenBoxes": {
+   "exit": 0,
+   "wall_s": 39.3,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "be4b5814b6361c2b1c9a31292a245eeca77db78de70cce1620b814e3027aa991",
+   "olean_sha256": "c16c31dddeb64f52ff66f416b5eba73c0c4b40c12cb859ec3bd2116b147d3f68",
+   "output_tail": ""
+  },
+  "ElevenFamily": {
+   "exit": 0,
+   "wall_s": 9.9,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "4957b9d79159fe8f94641e5f2cfc8e554b5c5b34f027bd94184669166025d483",
+   "olean_sha256": "5b6a48a22f0d8c6ed2064c678d69acefc396fba4fad30397951be40fdfdae183",
+   "output_tail": ""
+  },
+  "ElevenNear": {
+   "exit": 0,
+   "wall_s": 6.3,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "c4d560a778f5b2b3304d74221dcc6aa65d7a95568c20586546657804064aeee9",
+   "olean_sha256": "52274359e83200a4b8fcab0ad16e42d180f20a110fa4d292800611d4f8b9cf80",
+   "output_tail": ""
+  },
+  "ElevenMarks": {
+   "exit": 0,
+   "wall_s": 5.7,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "b755db11f7841c08b4938022ca696e315adb3e9ed1b0c79a6d1d07f02e4078c7",
+   "olean_sha256": "313153c147b848a9c9c27f8bd99c02e7c77088d73252256936152b6ce72f22c6",
+   "output_tail": ""
+  },
+  "ElevenSymm": {
+   "exit": 0,
+   "wall_s": 9.1,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "38590513bd1741eface46605112592797bec5d46107155a7df2d8dfc42de6a78",
+   "olean_sha256": "e20f6634bc396f128ae3028748f824c46be9648c4f95e2a45e5890e10c8c244b",
+   "output_tail": ""
+  },
+  "ElevenAngle": {
+   "exit": 0,
+   "wall_s": 8.7,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "5991a8d53188dbdcae06445c513a8e08a94676a1e93f00463193b9f5592baa4c",
+   "olean_sha256": "4819a05794e219d56e46978369c4c28b23e32e2a1f3a85b292f80a54ec984521",
+   "output_tail": ""
+  },
+  "ElevenProj": {
+   "exit": 0,
+   "wall_s": 7.5,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "b3ef7f9f7061b137fa76e402bbe56008b75bad9fa4d00c7ebc2c562b69cfec74",
+   "olean_sha256": "a751f591e85687923d272e2781b37d55f1df029f171d9f41e37f8df22e807d80",
+   "output_tail": ""
+  },
+  "ElevenSections": {
+   "exit": 0,
+   "wall_s": 12.4,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "9e0dd19a32aa9e6dad851cf5bead59570b8f548c6fa70a236308ff67e3a5aaf2",
+   "olean_sha256": "80ce31edf19c6734fc20ab4a75c6b0360e388ecdb16b22b17a0c05ba6cdb77f7",
+   "output_tail": ""
+  },
+  "ElevenPlaces": {
+   "exit": 0,
+   "wall_s": 21.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "b534255b2ffd6e64dbc7e7fb825a2cb28b069c71114f01445b9ad04ec62d5727",
+   "olean_sha256": "8a97807a41695c439a92f3584870069efb7f0fb4bab1772b9cad0ac0ffe16de5",
+   "output_tail": ""
+  },
+  "ElevenCore": {
+   "exit": 0,
+   "wall_s": 45.8,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "ecc1561807628d1e2cc2be795913635b7103655c3c3a1d0d470dc081d0ced04d",
+   "olean_sha256": "2f2c71e83a24658e50522055da71cec4e8ba9398f08e0743199ddea3a9365c4f",
+   "output_tail": ""
+  },
+  "ElevenCornerAxis": {
+   "exit": 0,
+   "wall_s": 30.3,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "886480208c7c9a329449ad94d278f72af80577919a98b215529899e88d926969",
+   "olean_sha256": "5d46a09dc756a66d93b67d4ef48881481515e3777fa988996f01aca0116cf4c3",
+   "output_tail": ""
+  },
+  "ElevenCornerPoint": {
+   "exit": 0,
+   "wall_s": 16.9,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "34408a30d78f458d242295b959a4d47dbeb8d710f24901ec417b520cdae1f190",
+   "olean_sha256": "70fb2a04e09a7fb109ddfbc695f2d30c4a9fa8e32103d44c0dda2730bb842050",
+   "output_tail": ""
+  },
+  "ElevenCornerFrame": {
+   "exit": 0,
+   "wall_s": 218.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "466f226c9e4efa327f8aa744b22993a7562471c89f2c342603621015dea23291",
+   "olean_sha256": "407581c4032edb2c68b51ac19cb4a94761caf0c2811867ff7ab8d877d97f48d1",
+   "output_tail": ""
+  },
+  "ElevenCorner": {
+   "exit": 0,
+   "wall_s": 44.6,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "293cddd8784c02dd37b41859220310a980e2fdf3143aa85c2c219e4e63303f81",
+   "olean_sha256": "9354a95fc21243f39d5b6d56e954e8cf73b1b66bc33e27925d03b04e30d67a9d",
+   "output_tail": ""
+  },
+  "ElevenFinal": {
+   "exit": 0,
+   "wall_s": 5.5,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "87470462048feb537cc51a5b7008129cc22a9ca111b0851a204c7e9042b364ce",
+   "olean_sha256": "be0a1fa5e2ab32d069da237cb79127fe73a1e85454ec0ee4a9c9746860560024",
+   "output_tail": ""
+  },
+  "BridgeSymm": {
+   "exit": 0,
+   "wall_s": 5.9,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e345f8a3612ed06a1c3c49ade2cfb8ecbe9f17dc58767324d4c98e499bf6d164",
+   "source_sha256": "d7f84f2d3ea61e45ec208a0518f80578cb929adad63f212f939e5267c8a62944",
+   "olean_sha256": "5d7234712864fade7d4f9b9809fc87f756118ca210a4b7aa6637c38e16442cdd",
+   "output_tail": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n"
+  },
+  "BridgeTrial": {
+   "exit": 0,
+   "wall_s": 9.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "3ce42a1588b569d879f75f8ff29ec08e72ea56a6f0ffeb69f4264b5291fbd6ed",
+   "olean_sha256": "751e62a1803ac4d5d4eb0dcf10d2b1a2e8ebe460d8777ccd6ca80fb495d1efb7",
+   "output_tail": ""
+  },
+  "SingleSolo": {
+   "exit": 0,
+   "wall_s": 9.3,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "74f361f1ba7b52bf250bb97176a9ded534f8abf670015c91275b0c611fdc82a3",
+   "olean_sha256": "d44209662ca659a60b0dd78ff456a43dafa9a5eb12d42eca3509885eb482ad6b",
+   "output_tail": ""
+  },
+  "TriPoints": {
+   "exit": 0,
+   "wall_s": 9.9,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "2bd64f557388b298e4d496de395d2ca5fb6078ef212e19ea5dca8fc57ed41551",
+   "olean_sha256": "c9a4f8859be459e512cf36a33f78f6a3bd2e69d0c6abd0f1335218f2eeebc816",
+   "output_tail": ""
+  },
+  "SingleMirror": {
+   "exit": 0,
+   "wall_s": 6.4,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "b40d53b97030ee4e8059feccbe239bc329d21d1834b55bcc1e4c7960c35294fe",
+   "olean_sha256": "ec027f1c651f24025eec21a2997c7b4b0f7c75a85be80b6bd69d42e295e2bcf2",
+   "output_tail": ""
+  },
+  "TriLabels": {
+   "exit": 0,
+   "wall_s": 7.4,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "9f17b63b8a8db960151503a32551c39d5c1a1f1cd74cbc94f638ac09dbc692fc",
+   "olean_sha256": "30c801f0374a0567573d0680f097df4ffbc0e4e9fb591cc49c16940cbdc5348a",
+   "output_tail": ""
+  },
+  "TriReady": {
+   "exit": 0,
+   "wall_s": 6.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "42881f8c45acc1f65a0d8928dc7bd5e61116bd7a0c1a57e380194cffb94c2646",
+   "olean_sha256": "8d8db01df2a9a0e850345cc890e69c1828d7da3a02750badcb3ece972927429d",
+   "output_tail": ""
+  },
+  "BridgeNarrow": {
+   "exit": 0,
+   "wall_s": 12.7,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "60f1c2be7190f0528975f9de6e21fd404906b276375aa45fb6c2b1e462537029",
+   "olean_sha256": "80be47d1791a885c370370600a5f6041110389d1e85c1992498ee2f17171c61a",
+   "output_tail": ""
+  },
+  "TriMinimum": {
+   "exit": 0,
+   "wall_s": 6.9,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "273c02d17e562ef1d91644c8abe5e87882d4d498d29afd4170ba6527a75199b8",
+   "olean_sha256": "cc21711a1a5644870f5c30efbd62550ea2c5363eb47f64071f568747004018e5",
+   "output_tail": ""
+  },
+  "CountAll": {
+   "exit": 0,
+   "wall_s": 27.3,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "63eed6ec53467d2e18690db3d9bfc69d55b8a98d9d9c87187cc96eb3c03fd0e1",
+   "olean_sha256": "6a78004e8526b1dd648781b6d4ab7e2e1b5b0814095b6aae22b378a809829f1d",
+   "output_tail": ""
+  },
+  "TriMain": {
+   "exit": 0,
+   "wall_s": 4.7,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "cfcb69f3fd7e22f8963fe48bdf69a4f1a2e04278596b32b0cfceb7cc51621438",
+   "olean_sha256": "f5d57ce1fb968d222b4fb2908317ed9d4694eac41f82dbf3725b8395cc912316",
+   "output_tail": ""
+  },
+  "TriDigit": {
+   "exit": 0,
+   "wall_s": 0.4,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "d38cd81acccab7d59ebe33867f9b2c13ce24151ffa625855cfe745337acfb006",
+   "olean_sha256": "fee2a705e0653f8e3c6bffa291c4c8170ed7fa7c1ecf8f12ce031d4b4eff624f",
+   "output_tail": ""
+  },
+  "TriWords": {
+   "exit": 0,
+   "wall_s": 2.8,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "fbb201b6c0836784d56b83a1ff121f140635c97c16521c5ef908516255ae3da9",
+   "olean_sha256": "6a0d6b1ad5f6cc37daed0d7c8ae8228d635c3ddb166256253d3afd9459c447fe",
+   "output_tail": ""
+  },
+  "TriDigitProof": {
+   "exit": 0,
+   "wall_s": 1.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "151cb3da41fcbd0ec4d569fbcf0dd3834ed180019a785cff1453d6e3a44e9e93",
+   "olean_sha256": "cdcaac1e33acbecb71b6525c7704f04c9e5016f87a229504f3150682cd9e872d",
+   "output_tail": ""
+  },
+  "TriDigitWrite": {
+   "exit": 0,
+   "wall_s": 0.7,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "742a0b762e322b8658f2cfa776ca0b80e9b8fe154bbff22d3064b5cf1185c4a6",
+   "olean_sha256": "5f58933e70a7b5ed665ad7b70b1ef9a0c62f47d53dd1528ea68b3c42f8ebda65",
+   "output_tail": ""
+  },
+  "TriMask": {
+   "exit": 0,
+   "wall_s": 2.5,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "b385046e3cb468e505f6411b029fd400f6bcfd4300f2dc7dbaf7ffeb22cf8d6b",
+   "olean_sha256": "dfed12118bd1a10dfc189209f10260731b4c2c3b067c6fe9a814b012e17f43be",
+   "output_tail": ""
+  },
+  "TriQuick": {
+   "exit": 0,
+   "wall_s": 2.4,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "fdb7612ae62a91b9feb4ec9161e664371f436a50d121f560ec1249c28961d841",
+   "olean_sha256": "36f7c96e6ec7d99adcfcb7c522bc73f821b937e8e9a25e3115b742fc653c7672",
+   "output_tail": ""
+  },
+  "TriNat": {
+   "exit": 0,
+   "wall_s": 3.8,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "4be86193132d7b2158d43e5acc487d649801467831bf376903c8d79ffc7f8ae4",
+   "olean_sha256": "93fa7ede0ac3b293079a9b1576f7410b844c4ba59895f01ecd06cf97e0fab5af",
+   "output_tail": ""
+  },
+  "TriGuardSound": {
+   "exit": 0,
+   "wall_s": 3.1,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "084cdaa6826eb5a20c7bec7d4878645f6c40987b6b315063c1f209334f3223db",
+   "olean_sha256": "52fda1557f35716a86610f9e5af3a293b93ce6a41135a666e79a3a6af41efec5",
+   "output_tail": ""
+  },
+  "TriMove": {
+   "exit": 0,
+   "wall_s": 2.9,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "8060cbc923eb0c281925a0fd0ab1bd02f496dc2618e3a16b91392428c7da0c96",
+   "olean_sha256": "11140a7f787fc948b8fe27f626fd0af8cc892ee0cdc7cbc2b13626e43e0a41a1",
+   "output_tail": ""
+  },
+  "TriDecode": {
+   "exit": 0,
+   "wall_s": 2.1,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "11d474daa31672dd5d74a1ee2449906ca8f3e750aa189ee0eb486bb12123762a",
+   "olean_sha256": "0272ee657103e1cf5e26de00e4e32bdce213ccf1daf4d8df7676691df854819c",
+   "output_tail": ""
+  },
+  "TriPatch": {
+   "exit": 0,
+   "wall_s": 2.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "faf55da054d156b398e23f15af2147a25bc5b39d55375477a3cfdc5fe5f19fee",
+   "olean_sha256": "4d861e5d15820e3eec54408620185c6d696c587597daef28f601d257d8984af3",
+   "output_tail": ""
+  },
+  "TriWork": {
+   "exit": 0,
+   "wall_s": 2.3,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "7dd599130f4ad99ac27c2440e8545b08a4221ca01b224f6f1bb0b522624c5065",
+   "olean_sha256": "4ab40d788542de648ec6acd71649128d5f5ac97ab63f592c754c8088974dea8a",
+   "output_tail": ""
+  },
+  "TriTransition": {
+   "exit": 0,
+   "wall_s": 2.3,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "382e3865c1701e169cb6558667d2ea939872eaa294b152f64898b804b432ffa5",
+   "olean_sha256": "bf8ceebccd573470dc5c2bc60ef7ba53cf4cf739edab0f12a28247b7f64f3dc9",
+   "output_tail": ""
+  },
+  "TriRoute": {
+   "exit": 0,
+   "wall_s": 2.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_sha256": "137539fef51f6ea39b0e3b97539a044f5a031b862461bb7b397cdd7219a934d5",
+   "olean_sha256": "47c1e6c1db39970b11e67ead3533bfdf9b8ddebc1ed077b0e8cd9742c9413538",
+   "output_tail": ""
+  }
+ },
+ "audits": {
+  "AuditNat.lean": {
+   "exit": 0,
+   "wall_s": 2.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "c60e25a80ec46cb2b9bc686d7832607fe711a1d039dbefa879e6d7bdfd7294f1",
+   "output": "'S11.Tri.natProbe_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "source_sha256": "ecc31947a94c0a6d269811a2b2bf1d84611502368d2f36beea19b4752c330eb7"
+  },
+  "CheckGuard.lean": {
+   "exit": 0,
+   "wall_s": 2.4,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "3dfae2ca939f105c1a4d73e067d6b832b6649450c030372a11eb2ea6de07d222",
+   "output": "'S11.Tri.screen_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.post_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Trial.Arc.selected' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "source_sha256": "b6636e937f1c15079d776e905ffd0f6501d0f176d8e9a91811a3d7c08e353063"
+  },
+  "CheckPatch.lean": {
+   "exit": 0,
+   "wall_s": 2.2,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "d7fc40d023edc5693901078ecfdb7d6d12c63e3c156ab721722cb2229af14836",
+   "output": "'S11.Tri.accelerated_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "source_sha256": "bd5605175dc84c43b8b6e87933b4dfbba3eada117c57941aa7dd2413d11a24ac"
+  },
+  "CheckSolve.lean": {
+   "exit": 0,
+   "wall_s": 2.7,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "9c78bdb7b7df47345bf5253619c330b5f4ff8810740cea994388667779f1c483",
+   "output": "'S11.Tri.enough_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.whole_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.write_other' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.step_frame' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.firstStage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "source_sha256": "435f242f87440fb2d4da8d295b865d2f7e2d997ba20d4c905b284a80545c843a"
+  },
+  "CheckTriGeo.lean": {
+   "exit": 0,
+   "wall_s": 8.0,
+   "peak_rss_children_so_far_mib": 3724,
+   "output_sha256": "cc2cfb79a61b89ac72e9347226c029cb23de4db6bc3d65db7f1d61a4a54332e6",
+   "output": "'S11.Tri.start_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.trim_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.near_pose' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.exact_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.no_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.which' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S11.Tri.eleven_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "source_sha256": "f76ecb86da6850763ad7d40264fad62db01155c1cc6413eb867af989f8a12376"
+  }
+ },
+ "lean_version": "Lean (version 4.29.0-rc8, x86_64-unknown-linux-gnu, commit 513160ea59dfd60defec325636bbc5215a8a6e7e, Release)",
+ "environment_keys": [
+  "HOME",
+  "LEAN_PATH",
+  "PATH"
+ ],
+ "threads_per_process": 2,
+ "jobs": 1,
+ "host_cpus": 4,
+ "built": [
+  "PairNat",
+  "PairSpec",
+  "CoverSpec",
+  "GeoNat",
+  "TriSpec",
+  "TriOct",
+  "TriGeoNat",
+  "GeoProjection",
+  "GeoTurns",
+  "GeoInit",
+  "TriPlane",
+  "TriGuard",
+  "TriGuardNat",
+  "GeoFinish",
+  "TriGoal",
+  "TriGeo",
+  "Tn5Width",
+  "Tn5Points",
+  "Tn5SAT",
+  "Tn5Separation",
+  "WallModel",
+  "ElevenPose",
+  "ElevenBoxes",
+  "ElevenFamily",
+  "ElevenNear",
+  "ElevenMarks",
+  "ElevenSymm",
+  "ElevenAngle",
+  "ElevenProj",
+  "ElevenSections",
+  "ElevenPlaces",
+  "ElevenCore",
+  "ElevenCornerAxis",
+  "ElevenCornerPoint",
+  "ElevenCornerFrame",
+  "ElevenCorner",
+  "ElevenFinal",
+  "BridgeSymm",
+  "BridgeTrial",
+  "SingleSolo",
+  "TriPoints",
+  "SingleMirror",
+  "TriLabels",
+  "TriReady",
+  "BridgeNarrow",
+  "TriMinimum",
+  "CountAll",
+  "TriMain",
+  "TriDigit",
+  "TriWords",
+  "TriDigitProof",
+  "TriDigitWrite",
+  "TriMask",
+  "TriQuick",
+  "TriNat",
+  "TriGuardSound",
+  "TriMove",
+  "TriDecode",
+  "TriPatch",
+  "TriWork",
+  "TriTransition",
+  "TriRoute"
+ ],
+ "failed": [],
+ "not_reached": [],
+ "elapsed_s": 708.7,
+ "cpu_children_s": 517.7
+}

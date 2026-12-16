@@ -1,0 +1,97 @@
+{
+  "standard": {
+    "side_40_digits": "3.87708359002281417730789706010096270637645566846",
+    "images_valid": {
+      "identity": true,
+      "rotate-90": true,
+      "rotate-180": true,
+      "rotate-270": true,
+      "mirror-x": true,
+      "mirror-y": true,
+      "transpose": true,
+      "anti-transpose": true
+    },
+    "touching_pairs": {
+      "identity": 14,
+      "rotate-90": 14,
+      "rotate-180": 14,
+      "rotate-270": 14,
+      "mirror-x": 14,
+      "mirror-y": 14,
+      "transpose": 14,
+      "anti-transpose": 14
+    },
+    "container_contacts": {
+      "identity": 20,
+      "rotate-90": 20,
+      "rotate-180": 20,
+      "rotate-270": 20,
+      "mirror-x": 20,
+      "mirror-y": 20,
+      "transpose": 20,
+      "anti-transpose": 20
+    },
+    "distinct_unlabelled_layouts": 8
+  },
+  "source": {
+    "layouts": [
+      {
+        "index": 0,
+        "tiles": 11,
+        "valid": true,
+        "image": "rotate-270"
+      },
+      {
+        "index": 1,
+        "tiles": 11,
+        "valid": true,
+        "image": "mirror-x"
+      },
+      {
+        "index": 2,
+        "tiles": 11,
+        "valid": true,
+        "image": "identity"
+      },
+      {
+        "index": 3,
+        "tiles": 11,
+        "valid": false,
+        "image": null
+      },
+      {
+        "index": 4,
+        "tiles": 11,
+        "valid": true,
+        "image": "rotate-90"
+      },
+      {
+        "index": 5,
+        "tiles": 11,
+        "valid": true,
+        "image": "mirror-y"
+      },
+      {
+        "index": 6,
+        "tiles": 11,
+        "valid": true,
+        "image": "rotate-180"
+      },
+      {
+        "index": 7,
+        "tiles": 11,
+        "valid": true,
+        "image": "anti-transpose"
+      }
+    ],
+    "source_layouts": 8,
+    "distinct_images_named": 7,
+    "images_missing": [
+      "transpose"
+    ],
+    "every_source_layout_is_an_image": false,
+    "every_source_layout_valid": false,
+    "set_equal_to_the_eight_images": false
+  },
+  "ok": true
+}

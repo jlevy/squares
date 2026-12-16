@@ -1468,6 +1468,55 @@ def test_the_view_tabs_are_the_section_tabs_strip() -> None:
         assert declaration in row, declaration
 
 
+def test_the_atlas_first_response_holds_the_room_its_scripts_would_take(
+    page: str, atlas_page: str
+) -> None:
+    """What the atlas's scripts used to move after a first paint is in the first response.
+
+    The rendering gate read a layout shift of 0.392 on `atlas.html` at 390 px whenever
+    Chromium painted before the atlas's scripts ran (think-pusk): a chooser that arrived
+    `hidden` and was revealed by `atlas-view.js`, and a tiles' box with no height until
+    `atlas-canvas.js` mounted its stage. The browser tests that hold the page at that
+    first frame (`test_site_atlas_drawings`, `test_site_n1024_wiring`) need a Chromium,
+    which no behavioural shard of a pull request has; this reads the same three facts
+    from the markup, the stylesheet and the scripts, with no browser.
+    """
+    for name, markup in (("index.html", page), ("atlas.html", atlas_page)):
+        strips = [
+            attributes
+            for tag, attributes in _Tags(markup).tags
+            if tag == "div" and attributes.get("role") == "tablist"
+            if " site-atlas-" in f" {attributes.get('class') or ''}"
+        ]
+        assert any("data-atlas-drawings" in strip for strip in strips), name
+        assert len(strips) >= 4, (name, strips)
+        for strip in strips:
+            assert "hidden" not in strip, (name, strip)
+    css = render_overview.SITE_CSS.read_text(encoding="utf-8")
+    plain = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+    # A reader without scripting cannot use the drawings chooser, so it is not shown.
+    assert re.search(
+        r"@media \(scripting: none\) \{\s*"
+        r"\.site-atlas-grid \.site-atlas-drawings \{\s*display: none;\s*\}\s*\}",
+        plain,
+    )
+    # The tiles' box keeps a window of room until the canvas has drawn or has failed,
+    # and each script sets the attribute that ends it.
+    reserved = (
+        'html[data-site-nav-enhanced="true"] .site-page '
+        ".site-atlas-grid:not([data-atlas-canvas-failed]):not([data-atlas-canvas-stage]):has( "
+        ".site-atlas-cells[data-atlas-pose-bundle] ) .site-atlas-cells"
+    )
+    assert "min-block-size: 100vh;" in _rule(css, reserved)
+    browser = render_overview.ATLAS_CANVAS_SCRIPT.parent
+    assert "block.dataset.atlasCanvasStage = " in (browser / "atlas-canvas.js").read_text(
+        encoding="utf-8"
+    )
+    assert 'grid.dataset.atlasCanvasFailed = "true";' in (browser / "atlas-grid.js").read_text(
+        encoding="utf-8"
+    )
+
+
 def test_the_triangle_is_sized_and_timed_by_tokens_the_script_reads() -> None:
     """The shared cell minimum and gap and the move's duration and easing are tokens
     of the atlas block. The script reads the scaled cell minimum and gap to say how many

@@ -1,0 +1,135 @@
+Findings of the stage-4 review of issue 1297 (wand125, "P1 Clip r9"), frozen before the
+review document was written and before any earlier review of T-060 or T-112 was read.
+
+Source: wand125/square-packing at e2c24cabb4c599878e75315a4e96ab9d556e2cb8, folder
+lean/n11-four-sections (tree 053a2ce051e101eddbfee5b52eb488b3aeac78aa, 163 files).
+Frozen at 2026-12-16T14:45Z. At that moment the geometric half of the proof had been
+compiled and audited here (62 modules), the witness chain was still compiling (71 of
+the 114 modules done in that run), and the replay verdict for `Resolved Fits` was
+therefore open.
+The outcome of the chain is a measurement and is recorded after this freeze in the
+review; it changes which status a claim gets, and no finding below depends on it.
+
+Statement fidelity (S1-S8), decided by reading and by the audit file's own unfolding
+
+- The theorem `S11.Single.completed`, as `Kit/audit/CheckFinal.lean` restates it without
+  project definitions except `Tile`, `Wheel.square` and `Domino.Placed`, says: there is
+  exactly one real p in (0.3657693, 0.3657694) with
+  5p^8-10p^7-2p^6+14p^5+12p^4-6p^3+2p^2+2p-1 = 0; T = (4+6p)/(1+2p-p^2) lies in
+  [3.8770835, 3.8770836]; for every real a > 0 and every real L, eleven tiles
+  f : Fin 11 -> (x, y, angle) whose closed squares of side a lie in [0,L]^2 with pairwise
+  disjoint topological interiors exist if and only if aT <= L; and the set of all sets
+  {square a (f i)} over placements f in the box of side aT has `Set.ncard` equal to 8.
+- This is this project's s(11) problem: a real angle per tile, closed squares, interiors
+  disjoint so contact is allowed, containment in the closed box, no hypothesis beyond
+  a > 0. T is a fixed algebraic number, not "the least side that works".
+- "Layout" is the set of the eleven closed squares as point sets, so the numbering of
+  the tiles and the four-fold ambiguity of a square's angle are forgotten. "Fixed box"
+  means the box [0,aT]^2 is not moved, so a rotated or reflected packing is a different
+  layout. `ncard = 8` is not the junk value 0, so the set is finite with eight elements.
+- No weakening was found between the formal statement and the English of the issue.
+
+Numbered findings
+
+F1 (minor, presentation). "All eight are rotations and reflections of Trump's packing"
+is not a single displayed statement. `completed` gives the count only. `describe`
+gives: P is a layout at side aT iff exactly one q in Fin 4 x Bool has
+zoom (eight d q) = P, where `eight`, `act`, `turn`, `sw` and `pose` are project
+definitions; `exact_pose` gives every family at side T as a D4-and-relabelling image of
+`pose`. That `act` is the dihedral group of the box and that `pose` is Trump's packing
+are read off the definitions, and are not theorems about isometries or about a cited
+construction. This review closes both by exact computation outside Lean (R2): the eight
+`act k b` images of `pose` are each exactly valid and are, as unlabelled layouts over
+Q(u), exactly the eight images of the project's exact Trump packing.
+
+F2 (note, trust base). The proof uses no `sorry`, no `axiom`, no `native_decide`, no
+`Lean.ofReduceBool`, no `implemented_by`, `extern`, `unsafe`, `partial` or `opaque`, no
+custom syntax, macro or elaborator, and no `#eval` or `run_cmd`; the only options set
+are `maxHeartbeats` and `maxRecDepth`. The finite part is 205 `decide +kernel` calls in
+46 generated modules, each a closed Boolean check by kernel reduction over natural
+numbers. So the trusted base is the Lean 4.29.0-rc8 kernel including its GMP-backed
+`Nat` literal arithmetic, the three standard axioms, and Mathlib at the matching tag.
+The toolchain is a release candidate.
+
+F3 (note). The 50 generated modules (1,479,000 bytes of 1,725,253) carry packed integer
+witnesses. They are hints: `replay_sound`, `advance` and `terminal` turn each accepted
+check into a theorem, so a wrong witness fails to compile and cannot make a false
+statement true. The program that produced the witnesses is not in the folder.
+
+F4 (note). `Kit/env/lakefile.toml` requires Mathlib and declares no library, so
+`lake build` does not build the proof; the documented route is the folder's Python
+driver. This review did not run that driver. It compiled the modules with its own
+driver in the order and with the hashes of `Kit/ORDER.tsv`.
+
+F5 (note, for the owner and the author). No licence is stated for the new material.
+The repository's LICENSE.md says there is no single licence and that a folder without a
+LICENSE takes the nearest enclosing folder's; neither lean/n11-four-sections nor lean/
+has one. UPSTREAM-LICENSE.txt (MIT, wand125) covers the reused *Steps* parts only, and
+REFERENCES.md says so.
+
+F6 (note). The counts in the issue hold by this review's count: 114 source modules,
+6,819 lines, 1,725,253 bytes, 7 audit inputs with 32 `#print axioms` queries and 21
+`example`s. The import closure of `TriFinal` is exactly the 114 modules of ORDER.tsv,
+with every digest, line count and byte count equal, and 17 external imports, all of
+Mathlib. The two builds, the equal object digests and the LeanChecker replay are the
+author's record; this review reproduced the object digests for the modules it compiled
+and did not run LeanChecker.
+
+F7 (note, relation to the record). The package proves the statement T-112 registers
+(eight unlabelled layouts in a fixed box at S = T) together with T-060's (s(11) = T),
+by a route that is not the registered one. It does not mechanise the prose step at
+S = T in the registered uniqueness argument; it replaces it. Shared with the record:
+the statement, the endpoint algebra, Trump's construction. Shared with Ahmed's public
+revision A2: the method family (twelve marks, assignment of tiles to marks, estimates
+for independently rotated tiles), which A2 attributes to anonymously contributed
+material; the package says this in REFERENCES.md. Independent of A1: no 2,184-pattern
+cover, no reduction to case 438, no capture graph. Reused from the author's own
+earlier *Steps* development: the coordinate model and separation lemmas.
+
+Controls
+
+K1 refused: the endpoint with 4+7p in place of 4+6p is not the record's number.
+K2 refused: one tile moved by 1e-9 leaves seven of the eight images and is invalid.
+K3 refused by Lean: four mutants of the final statement (4+7p; closed squares disjoint;
+count 4; upper enclosure 3.8770835) each fail to elaborate against `exact_eleven h`,
+and the unchanged statement elaborates. A changed statement is a different type, so
+this control shows that the audit file's statement is the one Lean checked, digit for
+digit; it is weak as evidence of anything more.
+K4 held: closure = ORDER.tsv, all digests equal.
+K5 held: 32 rows of axioms.tsv, each exactly propext, Classical.choice, Quot.sound.
+
+Replay at the time of the freeze
+
+62 modules (the closure of TriMain, TriRoute, TriPatch, TriGuardSound, TriNat), exit 0
+each; all 62 `.olean` SHA-256 digests equal both builds the author records. Audits
+AuditNat, CheckGuard, CheckPatch, CheckSolve and CheckTriGeo, exit 0, 22 `#print axioms`
+answers, each [propext, Classical.choice, Quot.sound] and equal to the author's row.
+`S11.Tri.exact_eleven : Resolved Fits -> Trial.Eleven` is among them, so both claims
+are replayed here conditional on `Resolved Fits`.
+
+Questions for the author
+
+Q1. Under what licence is the new material offered?
+Q2. Which tools, including AI systems, produced the Lean sources, the witness data and
+    the prose?
+Q3. Can the generator of the 50 witness modules be published?
+Q4. Would you add a corollary that states the symmetry at the level of sets: every
+    layout at side aT is the image of one named layout under an isometry of the box?
+Q5. Which commits of *Steps* and of `n11-optimality-lean` do the reused parts come from?
+Q6. Does the proof build on the stable 4.29.0 toolchain?
+Q7. Can the raw build and LeanChecker logs behind evidence/ be published?
+
+Questions for the owner (listed, not decided)
+
+O1. Whether a second formalization is recorded, and as what: evidence on T-060, on
+    T-112, or neither.
+O2. Whether it bears on T-112's open C3 condition, given that it replaces the prose
+    step at S = T instead of mechanising it.
+O3. Credit: wand125 for the formalization; the anonymous marking framework of A2;
+    Trump, Ahmed, Levy as already recorded.
+O4. Evidence class and rungs for a kernel-only Lean proof replayed here in the part
+    stated above.
+O5. Licence and retention: the 114 modules are 1.7 MB with no stated licence; this
+    packet keeps digests and receipts only.
+O6. Whether to commission a full replay with LeanChecker if this lane's is partial.
+O7. Reviewer and producer independence: the tools behind the package are not stated.
