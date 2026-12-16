@@ -1,0 +1,11 @@
+{
+ "export_file_path": "/SCRATCH/r1306/nanoda/measurecover.export",
+ "use_stdin": false,
+ "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "unpermitted_axiom_hard_error": true,
+ "nat_extension": true,
+ "string_extension": true,
+ "pp_declars": ["SqPack.isOptimal_of_measure_cover","SqPack.not_packable_of_measure_cover"],
+ "pp_to_stdout": true,
+ "print_success_message": true
+}

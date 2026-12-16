@@ -1,0 +1,3 @@
+'R1306.r1306_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.r1306_upper_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=5

@@ -1,0 +1,21 @@
+theorem SqPack.isOptimal_of_measure_cover :
+  forall {count size : Nat} {mass : MeasureTheory.Measure SqPack.Plane},
+  SqPack.IsMeasureCover (Nat.cast size) mass → LT.lt (DFunLike.coe mass (SqPack.box (Nat.cast size)))
+      (Nat.cast count) →
+  LE.le count (HMul.hMul size size) → SqPack.IsOptimal count (Nat.cast size) :=
+  _
+
+theorem SqPack.not_packable_of_measure_cover :
+  forall {count : Nat} {side target : Real} {mass : MeasureTheory.Measure SqPack.Plane},
+  SqPack.IsMeasureCover target mass → LT.lt (DFunLike.coe mass (SqPack.box target)) (Nat.cast count) → LT.lt side
+      target →
+  Not (SqPack.Packable count side) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 36756 declarations with no errors

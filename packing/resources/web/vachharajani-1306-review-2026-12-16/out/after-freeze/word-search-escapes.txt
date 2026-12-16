@@ -1,0 +1,4 @@
+k2minus6/lean/SqPack/SqPack/Draft/FundedTargetR15.lean:9:`logs/fable_r15_fold.out`, 2026-12-14 02:30: `Unknown identifier`, and `funded190_of_raw_cover` reports `sorryAx`).
+k2minus6/lean/SqPack/SquarePacking/Geometry/OrientationGradient.lean:149:/-- The two Cartesian partial derivatives, identified with a Euclidean vector. -/
+k2minus6/lean/SqPack/SquarePacking/Transport/Basic.lean:71:/-- The inverse vertical label has partial derivatives `1/J` and `f/J`. -/
+k2minus6/lean/SqPack/SquarePacking/Transport/Basic.lean:119:most `2 C` times the tile-supremum budget, even on partial edges. -/

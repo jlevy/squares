@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1309 (a reported computer-assisted proof of s(75) = 9, a rectangle bound
+  for sides from 14 and s(k^2 - 6) = k for every k >= 9) in
+  packing/campaign/result-requests.yaml with triage pending and its three results queued
+  under the import bead think-jn0z, with its one comment read. Reads one later comment
+  on issue 1281, one on issue 1290 and two on issue 1306 into their entries as notes.
+  Records one watch read in packing/campaign/intake-watch.yaml. Registers no result,
+  changes no rung or claim status, and modifies no paper content or layout. The paper
+  keeps its current version (v0.2.7).

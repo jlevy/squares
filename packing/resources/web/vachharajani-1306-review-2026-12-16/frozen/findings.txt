@@ -1,0 +1,238 @@
+Findings of lane-r1306 on issue 1306, frozen 2026-12-16 UTC before the review prose and
+before reading the reviews on main of issue 1261 (the same author's s(190) = 14, T-421)
+and of issue 1290 (de Winter, s(k^2 - 6) = k for 10 <= k <= 31).
+Subject: pj-mathematician/square-packing-proofs at
+55900d3b29caf27c2defa5cdec1f3649547b29ac, folder k2minus6/, theorem
+SqPack.isOptimal_sq_sub_six_from_eleven.
+
+This file is frozen while the replay is still running: the modules under the general
+argument for k >= 15 are being built one at a time. What the replay reached is in
+frozen/replay-addendum.txt, frozen separately when it was stopped. Sections S, T and C
+below depend on none of it; section R says what was already built at this freeze.
+
+SEEN BEFORE THIS FREEZE, BEYOND THE PLAN'S DISCLOSURE
+- Nothing of the two reviews. The plan's disclosure stands: forty lines of the T-421
+  entry in results.yaml.
+- After the checker freeze, main moved to 7474872a0f (the triage of this issue by another
+  lane). Its content was not read.
+
+S. THE STATEMENT (H2): FAITHFUL, AND DECIDED IN LEAN
+Read from SqPack/Basic.lean and SqPack/R38CanonicalEleven.lean as Git blobs.
+- Plane := Fin 2 -> Real. USq is a structure of three reals x, y, angle.
+  u p = (p 0 - x) cos angle + (p 1 - y) sin angle; v p = -(p 0 - x) sin angle + (p 1 - y) cos angle.
+  closedSet = {p | |u p| <= 1/2 and |v p| <= 1/2}; openSet the same with <.
+  box L = {p | for both i, 0 <= p i <= L}.
+  IsPacking {n} L (s : Fin n -> USq) := (forall i, closedSet (s i) subset box L) and
+    forall i j, i != j -> Disjoint (openSet (s i)) (openSet (s j)).
+  Packable n L := exists s, IsPacking L s.
+  IsOptimal n L := Packable n L and forall L' : Real, Packable n L' -> L <= L'.
+  theorem isOptimal_sq_sub_six_from_eleven {size : Nat} (lower : 11 <= size) :
+    IsOptimal (size ^ 2 - 6) (size : Real).
+- Each item of plan H2. The tile is the full closed unit square: both frame coordinates
+  bounded by 1/2 in a frame turned by any real angle through Real.cos and Real.sin, so no
+  pose is missed and none is added. Centre and angle are per index. Containment is in
+  the closed [0, L]^2, both coordinates. Disjointness is of the open sets, so contact is
+  allowed. Indices are distinct. The index type is Fin (size^2 - 6). L' is any real, with
+  no side hypothesis, so the second half is "every side that admits a packing is at
+  least size": the minimum, attained. For size >= 11 the subtraction is true subtraction.
+- Shadowing. A word search of all 133,861 files of the project (comments included) for
+  notation, infix, infixl, infixr, prefix, postfix, macro, syntax, elab finds none. Every
+  `instance` and `deriving` in the project's own modules (56 lines matched a wider
+  pattern, all read) is a Decidable, DecidableEq or Repr instance for a type or predicate
+  the project defines. None can change how size ^ 2 - 6, 11 <= size or the cast to Real
+  elaborate. Basic.lean imports Mathlib and nothing else.
+- K2, decided in Lean and in a second kernel. This lane's reference statement
+  (R1306Reference.lean, frozen before the clone: tiles as images of |u|,|v| <= 1/2 under a
+  rotation and a translation in Real x Real, Fits, RefOptimal, Claim) was connected to the
+  source's definitions by R1306Bridge.lean, which imports SqPack.Basic alone:
+    packable_iff_fits (n L) : SqPack.Packable n L <-> R1306.Fits n L
+    isOptimal_iff_refOptimal (n L) : SqPack.IsOptimal n L <-> R1306.RefOptimal n L
+    r1306_bridge : (forall k, 11 <= k -> SqPack.IsOptimal (k^2 - 6) k) -> R1306.Claim
+  All three type-check here with [propext, Classical.choice, Quot.sound], and nanoda_bin
+  checks the export (13,718 declarations, no errors). So the source's theorem, if it
+  holds, is the claim in this lane's blind wording.
+  Limit of K2: the hypothesis of r1306_bridge is this lane's transcription of the
+  theorem's type, elaborated against Basic.lean. That the theorem as compiled has that
+  type rests on the shadowing search above and on the source text; this lane did not
+  compile R38CanonicalEleven.
+- K1. k1_sub_true (k >= 11 -> k^2 - 6 + 6 = k^2) and k1_truncates_iff (k^2 - 6 = 0 <-> k <= 2)
+  type-check here. No lemma of the chain is stated below size 7: the joins are stated
+  for 7 <= size, 11 <= size, 13 <= size and 15 <= size.
+- K3. In Lean, with the source's definitions: one square fits at side 1; two squares at
+  one pose are not a packing at any side; a second side cannot also be optimal; two
+  squares do not fit at side 1; two squares in edge contact fit at side 2. All five
+  type-check, three standard axioms.
+- K4. The statement offered for IsOptimal (k^2 - 7) k and for IsOptimal (k^2 - 6) (k - 1)
+  is refused with a type mismatch each time.
+- K5. This setup reports sorryAx for a theorem proved by sorry and the axiom's name for
+  one proved from a declared axiom.
+
+C. CUSTODY (H1)
+- The pin exists: commit 55900d3b29caf27c2defa5cdec1f3649547b29ac, tree
+  0b6dd828d086090bd1b85d7f29435ac1abea949e, authored 2026-12-16T18:22:27Z. Tree of
+  k2minus6/: 23aa8481360a822e1b23286fd749d2396a76e096; of k2minus6/lean/SqPack:
+  3ab048755cd3c354b2c2d313ed6adf066ba5539e. 205,740 files in the commit, 133,889 under
+  k2minus6/, 133,858 .lean files in the Lake project, 6.27 GB of Lean text.
+- The tag v1.1.0 is an annotated tag (object a92627fa3dd2a3c6a6afeab62c2b688e69be60f9)
+  and resolves to the pin.
+- origin/main was at 5d7e89c47bb655c5bccefb305402fbd9964250aa, two commits after the pin.
+  They change README.md, k2minus6/README.md and k2minus6/AUDIT.md only: the DOI badge and
+  a paragraph on related results. No Lean file differs.
+- Zenodo: https://doi.org/10.5281/zenodo.25303260 answers 302 to zenodo.org; zenodo.org
+  answers this session 403 ("unusual traffic from your network"), for the record page
+  and for its API. The record was not read and is not matched. No other route was tried.
+  At the pin the root README's DOI badge still names 10.5281/zenodo.25241145, the v1.0.0
+  record; main names 25303260. .zenodo.json and CITATION.cff at the pin describe v1.1.0.
+- K7. The author's manifest k2minus6/SHA256SUMS (SHA-256
+  927ce7a82b777643009a5241f81d8c5d5b7d4b200cdca4fde9b6e9744a7453e7) lists 133,861 files;
+  all 133,861 match the Git blobs at the pin; none is missing on either side. The 133,568
+  modules of the theorem's closure are all among them.
+- Licence: Apache-2.0 (LICENSE at the root), as stated.
+
+T. TRUST BASE (H3, H4)
+- lakefile.toml is plain: three lean_lib entries (SqPack, SquarePacking,
+  SquarePackingArchive) and one require, Mathlib at
+  fc4f59e577feb1a4956671bc04ac18aaaf8cd842. No script, no extern_lib, no FFI, no custom
+  target or facet. leanOptions: pp.unicode.fun, relaxedAutoImplicit = false,
+  weak.linter.mathlibStandardSet, maxSynthPendingDepth = 3. lean-toolchain:
+  leanprover/lean4:v4.36.0. lake-manifest.json pins nine packages; the nine checkouts this
+  lane built against are at those revisions.
+- Import closure of SqPack.R38CanonicalEleven, by this lane's one-pass reader
+  (r1306_graph.py, after reading): 133,568 project modules, 6.26 GB, none missing;
+  external roots Mathlib, Init and Std only. One module of a vendored library is in it,
+  SquarePackingArchive.Geometry, through SqPack.ArchiveBridge; no module of the vendored
+  SquarePacking library is.
+- Escape tokens, second reading first: a word search over all 133,861 files with comments
+  left in, for sorry, sorryAx, admit, axiom, native_decide, ofReduceBool, reduceBool,
+  ofReduceNat, trustCompiler, implemented_by, extern, unsafe, opaque, csimp, skipKernelTC,
+  run_cmd, run_elab, run_meta, initialize, builtin_initialize, elab, elab_rules, macro,
+  macro_rules, syntax, declare_syntax_cat, notation, infix(l|r), prefix, postfix, unseal,
+  bv_decide, partial, unsafeCast, lcProof, addDecl, evalDecide, IO, dbg_trace, finds four
+  lines: `sorryAx` in a comment of SqPack/Draft/FundedTargetR15.lean (a note on an old
+  failed build) and the English word "partial" in three doc comments of the vendored
+  SquarePacking library. No "#eval" and no "import Lean" anywhere.
+- The frozen audit (r1293_lean_audit.py) over the 353 modules this lane set out to build
+  first: zero for every escape token. Its run over the whole closure was still going at
+  this freeze (one process per module); its result goes in the addendum.
+- set_option keys over all files: maxHeartbeats, maxRecDepth, profiler,
+  profiler.threshold, Elab.async, and five linter keys. No debug.* key.
+- Attributes: @[simp] 129 times; @[expose] 30 times, all in the vendored SquarePacking
+  library, which is outside the closure; nothing else.
+- 9,421,692 occurrences of `decide +kernel` in the closure, in 127,967 of its modules.
+  `decide +kernel` has the kernel evaluate a Decidable instance to true by reduction; it
+  trusts no compiled code. The kernel's arithmetic on natural-number literals is part of
+  what is trusted, as in any Lean proof.
+- No custom elaborator, no external certificate, no file read at elaboration time: every
+  certificate is Lean source, a `noncomputable def` of data and a theorem that a Boolean
+  checker returns true on it, with a soundness lemma for the checker in the closure.
+- The author's axiom receipt (receipts/print_axioms.txt): 140 reports, each
+  [propext, Classical.choice, Quot.sound]. Not replayed here for the top theorem.
+
+A. ARCHITECTURE (H5, H6)
+- One step turns a weight into the theorem: isOptimal_of_measure_cover (MeasureCover.lean):
+  if every closed unit square inside box size has mass at least 1 and mass (box size) <
+  count, with count <= size * size, then IsOptimal count size. Its proof scales the
+  centres of a packing at a smaller side by size/side > 1, keeps the angles, and gets
+  count pairwise disjoint closed unit squares inside box size. The upper bound is
+  packable_grid (Squares.lean): n <= k * k gives Packable n k.
+- The infinite family is not an induction on k. R38CanonicalEleven splits on k with omega:
+  k >= 13 goes to isOptimal_sq_sub_six_from_thirteen, k = 11, 12 to two named cells.
+  From 13: k >= 15 goes to isOptimal_sq_sub_six_large, k = 13, 14 to two named cells.
+- k >= 15 is one uniform argument with extra = size - 15 as a free natural number
+  (Periodic.all_large_of_two_floors, R27TwoFloors.lean): a weight on the board of side
+  extra + 15 built from a fixed corner module, wall bands of period one, and plain area
+  inside. Mirrors.optimal_of_near_wall and optimal_of_shallow_wall fold any tile into one
+  corner by the board's symmetries; a tile near a corner is handled by Seam13.Near16, a
+  statement about the fixed board of side 14; a tile near a wall is moved by an integer
+  shift into a window of the reference board of side 16 (WallWindow.from_one_wall,
+  finite_phase, canonical_window) where WallWindow.ReferenceFloor bounds its mass; a
+  tile away from the walls sees area only. So the same three facts about fixed boards
+  give every k >= 15:
+    Seam13.Near16 (corner cover of the board of side 14 at threshold 999383734)
+    ThinAtlas.Coarse.Family (thin angles in the wall window of the board of side 16)
+    Crop.WallRoots (thick angles in that window: 10 x 61 x 4 root boxes)
+  isOptimal_sq_sub_six_large_of_three (R35Spine.lean) is that reduction.
+- The four cells: IsOptimal 115 11 and 138 12 (SqPack.T2, boards of their own, 6,447
+  modules, 3.82 GB, 6.93 million kernel decisions); IsOptimal 163 13 (from Near16 and a
+  seam); IsOptimal 190 14 (Border14.optimal_of_border, from Near16 and border roots and
+  cells).
+- Sizes of the generated certificate trees in the closure: Near16 71,637 modules,
+  1.83 GB; the thin family 4,596 modules; the wall roots 39,949 modules; the whole family
+  k >= 15 116,187 modules, 2.15 GB, 2.20 million kernel decisions; 163 and 190 add 11,005
+  modules.
+- K8. The step from fixed boards to all k has no hypothesis that depends on k: the three
+  facts are closed statements, and size = extra + 15 is discharged by omega. Nothing is
+  claimed for k <= 10: isOptimal_sq_sub_six_of_four_cells takes IsOptimal 43 7, 58 8,
+  75 9 and 94 10 as hypotheses and the source says they are not proved.
+- Where the mathematics comes from, as the source states it: the weighted-area argument
+  of the author's s(190) release; at the pin the README names Nagamochi 2005 (k^2 - 1,
+  k^2 - 2) as the closest earlier general result, and main, after the pin, adds the
+  reported families k^2 - 3, k^2 - 4, k^2 - 5 and de Winter's issue 1290.
+- Relation to the s190 release, measured by blob: 7,064 of s190's 71,823 files are
+  byte-identical in k2minus6, among them Basic.lean, MeasureCover.lean and
+  Draft/FundedData.lean (the seeds of the board of side 14). The 64,757 others, the
+  generated tree under SqPack.Draft.R20OneTree, are absent. k2minus6 proves IsOptimal 190 14
+  again, by a different certificate tree on the same weight.
+
+B. THE AUTHOR'S BUILD RECORD
+- The issue says "Build cost: ~11 CPU-hours for the final Lean verification run" and
+  "full per-module exit codes". The folder says otherwise. k2minus6/README.md: 133,858
+  modules; "the 190 tree alone took 10.7 hours on one 192-core, 768 GB machine"; built
+  "as 83 separately verified parts on such machines, each part's compiled output pinned
+  by hash, and joined"; "A single-machine lake build ... needs several hundred GB of disk
+  and days of CPU time". receipts/EXITS.txt has three lines (t2end build rc=0,
+  v11release build rc=0, audit rc=0) and receipts/stages.txt gives 46 s and 225 s for
+  the two builds of the join.
+- So the final job did not build the tree. It installed 83 bundles of compiled output
+  (PARENTS.json: label, SHA-256 pin, number of files), built the two ends on top, and
+  printed the axioms. Lean does not re-check an imported .olean. The axiom report of the
+  top theorem therefore rests on each of the 83 part builds having succeeded on its own
+  machine and on the bundles being those builds' output, which the receipts state by
+  hash and do not show: no log of a part build is in the repository.
+- A full build is far above this project's 40 CPU-hour cap by the author's own figures.
+
+R. REPLAY AT THIS FREEZE
+- Toolchain: Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, x86_64 Linux,
+  reused from an earlier lane; Mathlib's build cache fetched through the session proxy
+  with no workaround (7,128 files). Every build ran under env -i and unshare -n.
+- Built from source here, exit 0: SqPack.Basic, Squares, Small, Cover, Interior,
+  MeasureCover, Exists, Draft.R35FamilyCases and what they import. So the definitions,
+  packable_grid (the upper bound for every k) and isOptimal_of_measure_cover are
+  type-checked here.
+- R1306Reference, R1306Bridge, R1306Controls, R1306AxiomLive compile; R1306Reject is
+  refused as designed.
+- In progress: the 250 modules under R35Spine. A first run with two jobs was stopped by
+  this lane's own memory guard at 8.1 GB; the cause is 122 small modules
+  (R28Stencil_*) that each take about 3.3 GB and 24 s. They are being built one at a
+  time.
+
+G. AGAINST THE RECORD (H8), FROM THE CASE FILES ON MAIN
+- K6 accepts: for k = 11 .. 18 no count from k^2 - 6 to k^2 holds an upper bound below k
+  or a lower bound above it.
+- n = 115, 138, 163, 219, 250, 283, 318: status open, verified upper bound k (the grid),
+  verified lower bounds 10.978227, 11.985493, 12.984077, 14.974311, 15.975919, 16.977338,
+  17.978598.
+- n = 190: proved, 14 on both lanes.
+- By monotonicity the theorem also bounds the counts between k^2 - 6 and k^2. The case
+  files hold deficits 5 and 4 at k = 11 .. 18 (n = 116, 117, 139, 140, 164, 165, 191,
+  192, 220, 221, 251, 252, 284, 285, 319, 320) as reported proved with status open: a
+  verified lower bound below k. A verified s(k^2 - 6) = k would give each of those 16 a
+  verified lower bound of k as well.
+
+FINDINGS
+F1 (major, open, not a defect of the proof). The build was not replayed here beyond the
+  core, and cannot be inside the cap. What "kernel-checked" means for the top theorem is
+  the author's distributed build record (section B).
+F2 (minor, of the issue text). The stated cost, about 11 CPU-hours, is not the cost of
+  checking the theorem; the folder's README gives days of CPU and hundreds of GB.
+F3 (minor, of the issue text). "full per-module exit codes" are not in receipts/; three
+  exit codes are.
+F4 (note). No log of any of the 83 part builds is published, only bundle pins.
+F5 (note). The theorem's closure uses one vendored module, a file of definitions; the
+  credit to the two vendored libraries is for the wider project.
+F6 (note). At the pin the README's DOI badge names the v1.0.0 record.
+F7 (note). k2minus6/.ipynb_checkpoints/README-checkpoint.md is a stray editor copy of the
+  README, identical to it.
+F8 (note). The Zenodo record could not be read from this session.
+F9 (note). Reviewer and lead producer are of the same system family (Claude); the second
+  prover named is of another (OpenAI).

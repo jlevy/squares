@@ -1,0 +1,143 @@
+{
+ "commit": "55900d3b29caf27c2defa5cdec1f3649547b29ac",
+ "project": "k2minus6/lean/SqPack",
+ "graph_sha256": "3b03931783269a39bc3eb9c973b012fed8b50d770fc673701c0f851758e3c063",
+ "all_modules": {
+  "modules": 133858,
+  "bytes": 6267590280,
+  "lines": 55859931,
+  "decide_kernel": 9421744,
+  "modules_with_decide_kernel": 127982
+ },
+ "parts": {
+  "theorem": {
+   "modules": 133568,
+   "bytes": 6259595417,
+   "lines": 55754582,
+   "decide_kernel": 9421692,
+   "modules_with_decide_kernel": 127967
+  },
+  "definitions_and_measure_cover": {
+   "modules": 6,
+   "bytes": 43239,
+   "lines": 954,
+   "decide_kernel": 0,
+   "modules_with_decide_kernel": 0
+  },
+  "spine_k_ge_15": {
+   "modules": 250,
+   "bytes": 876573,
+   "lines": 16072,
+   "decide_kernel": 160,
+   "modules_with_decide_kernel": 147
+  },
+  "family_k_ge_15": {
+   "modules": 116187,
+   "bytes": 2153346746,
+   "lines": 15181668,
+   "decide_kernel": 2201838,
+   "modules_with_decide_kernel": 111253
+  },
+  "near16": {
+   "modules": 71637,
+   "bytes": 1830632737,
+   "lines": 11882537,
+   "decide_kernel": 1717940,
+   "modules_with_decide_kernel": 71417
+  },
+  "thin_family": {
+   "modules": 4596,
+   "bytes": 66494792,
+   "lines": 706579,
+   "decide_kernel": 117437,
+   "modules_with_decide_kernel": 4292
+  },
+  "wall_roots": {
+   "modules": 39949,
+   "bytes": 257056565,
+   "lines": 2607569,
+   "decide_kernel": 366347,
+   "modules_with_decide_kernel": 35427
+  },
+  "from_thirteen": {
+   "modules": 127192,
+   "bytes": 2442446784,
+   "lines": 17175451,
+   "decide_kernel": 2495646,
+   "modules_with_decide_kernel": 122155
+  },
+  "cell_163": {
+   "modules": 4355,
+   "bytes": 120430035,
+   "lines": 706254,
+   "decide_kernel": 100416,
+   "modules_with_decide_kernel": 4220
+  },
+  "cell_190": {
+   "modules": 6790,
+   "bytes": 169682872,
+   "lines": 1306754,
+   "decide_kernel": 193412,
+   "modules_with_decide_kernel": 6696
+  },
+  "cell_115": {
+   "modules": 3718,
+   "bytes": 2225089952,
+   "lines": 22655723,
+   "decide_kernel": 4068531,
+   "modules_with_decide_kernel": 3110
+  },
+  "cell_138": {
+   "modules": 3718,
+   "bytes": 1618666475,
+   "lines": 16017520,
+   "decide_kernel": 2863699,
+   "modules_with_decide_kernel": 3110
+  },
+  "cells_115_138": {
+   "modules": 6448,
+   "bytes": 3817653291,
+   "lines": 38588813,
+   "decide_kernel": 6926061,
+   "modules_with_decide_kernel": 5822
+  },
+  "audit_module": {
+   "modules": 133846,
+   "bytes": 6267481671,
+   "lines": 55859523,
+   "decide_kernel": 9421704,
+   "modules_with_decide_kernel": 127972
+  }
+ },
+ "from_thirteen_beyond_family": {
+  "modules": 11005,
+  "bytes": 289100038,
+  "lines": 1993783,
+  "decide_kernel": 293808,
+  "modules_with_decide_kernel": 10902
+ },
+ "cell_163_beyond_family": {
+  "modules": 4275,
+  "bytes": 119865544,
+  "lines": 695651,
+  "decide_kernel": 100402,
+  "modules_with_decide_kernel": 4211
+ },
+ "cell_190_beyond_family": {
+  "modules": 6727,
+  "bytes": 169231335,
+  "lines": 1298046,
+  "decide_kernel": 193406,
+  "modules_with_decide_kernel": 6691
+ },
+ "external_import_roots_of_theorem_closure": {
+  "Mathlib": 78,
+  "Init": 3,
+  "Std": 1
+ },
+ "missing_project_modules": [],
+ "vendored_modules_in_theorem_closure": [
+  "SquarePackingArchive.Geometry"
+ ],
+ "modules_outside_theorem_closure": 290
+}

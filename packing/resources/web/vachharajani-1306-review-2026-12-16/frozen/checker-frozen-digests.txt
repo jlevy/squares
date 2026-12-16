@@ -1,0 +1,6 @@
+7bf93f2ae630bd7556bbe7e185cb262acbd7b9edbff13767c660b3c1e0631954  programs/R1306Reference.lean
+52bc1672c998a8abe1c0b0a95e17fb59c8c029038827241a019f16bf06e16797  programs/r1306_register.py
+334419e37d33d86d887d8f085d0db6e23757607dea7dd8c8ca550691a81eea9c  programs/r1306_selftest.py
+145a19fd8579cd9866637217027ae11f260c617967ffbb33dbc871c9606f96c0  out/selftest.json
+f06fd6b878c79de8529f250eeb47ada2d606d8a54a3d6bfbf240635b54bf80d1  ../bystrov-1293-review-2026-12-16/programs/r1293_lean_audit.py
+cfad22f0821a29a87beefae999a66db67fe946a8ad6e1c1a1256a4bc2bb5a096  ../bystrov-1293-review-2026-12-16/programs/r1293_selftest.py

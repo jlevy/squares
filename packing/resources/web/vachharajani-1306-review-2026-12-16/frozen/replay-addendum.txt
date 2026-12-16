@@ -1,0 +1,99 @@
+Replay addendum of lane-r1306 on issue 1306, frozen 2026-12-16 UTC when the replay was
+stopped, about two and a half hours after it began. It adds to frozen/findings.txt and
+changes nothing in it. It was written after the reviews of issues 1261 and 1290 had been
+read; nothing in it depends on them.
+
+WHAT WAS BUILT
+- 346 modules of the project have compiled output here; 314 of them are in the closure of
+  SqPack.R38CanonicalEleven, which has 133,568. They hold 2,209 of its 9,421,692
+  `decide +kernel` occurrences. out/replay/replay-summary.json lists every one with the
+  SHA-256 of its source at the pin and of its .olean.
+- Complete here: the closure of SqPack.MeasureCover (6 of 6), of
+  SqPack.Draft.R26Periodic (22 of 22: the weight of the family, its total and
+  budget_exact), of SqPack.Draft.R28StencilAll (147 of 147: the 122 upright stencil
+  modules and Upright.stencils), of SqPack.Draft.W16Corners163 (62 of 62: the statement
+  Near16 and the fold onto the corner), and of SqPack.Draft.R36Border190 (71 of 71:
+  Border14.optimal_of_border, which gives IsOptimal 190 14 from the corner fact, border
+  roots and border cells).
+- Of the 250 modules under SqPack.Draft.R35Spine, the reduction for k >= 15: 225 built,
+  25 not.
+- Four generated certificate modules were built as samples: W16Flat_5_44_1_G70 (the
+  median by size of the 41,031 modules of that kind; 30 KB, 26 kernel decisions) in 47 s
+  at 0.8 GB; T2.Residual12.Batch127 (370 KB, 567 decisions) in 272 s at 1.5 GB;
+  T2.Roots12.BS0of6_124 (625 KB, 1,139 decisions) in 424 s, with the two data modules it
+  imports in 83 s and 119 s, at 1.7 GB. None failed.
+
+WHAT STOPPED
+This lane's guard stops a build when the anonymous memory of its Lean processes passes
+7 GiB. It stopped three modules of the reduction, each a small hand-written file:
+- SqPack.Draft.R26CornerAtoms (1,770 bytes): its theorem `checked`, one kernel decision
+  over 75 rows, passed 8.06 GB within about a minute.
+- SqPack.Draft.R31ThinVertex (7,274 bytes, four kernel decisions): 7.74 GB after about a
+  minute.
+- SqPack.Draft.R26CornerFloor (9,855 bytes, no kernel decision): 7.07 GB after 258 s.
+None was retried with a higher limit. Where each would have peaked is not known.
+A fourth, SqPack.Draft.R29T13Fact11, was stopped at 3.63 GB by a lower limit of 3.6 GB in
+force while another module was running, and was not retried; it is under the cell 163,
+not under the reduction.
+
+ONE PROOF WAS SPLIT BY THIS LANE
+`checked` is `(List.range 75).all rowPass = true`. One row, `rowPass k = true`, takes
+about 30 s and 3.4 GB. programs/replay/split_corner_atoms.py writes the source's file
+with that one proof replaced by 75 kernel decisions and an assembly; every declaration
+keeps its name and type. The split file (SHA-256 a6df6952...958b, from the source's
+d874dab5...86bf) elaborated here in 1,747 s at 3.5 GB, exit 0, with atom_identity on the
+three standard axioms. SqPack.Draft.R26CornerMeasure was then elaborated against it.
+These two are the only modules built from, or against, a text that is not the pin's, and
+no theorem of this lane's depends on either: R1306Conditional imports R26Periodic, which
+is below them.
+
+THE CUT, AS BUILT
+The plan was a conditional theorem at SqPack.Draft.R35Spine: every k >= 11 from three
+closed facts about fixed boards and four cells. R35Spine could not be built (R26CornerFloor
+and R31ThinVertex are under it). The theorem was restated at the highest point that was
+built:
+  def Floors (extra : Nat) : Prop := the source's weight on the board of side extra + 15
+    pays every closed unit square in it (the unit in a pure strip, the corner floor
+    otherwise)
+  r1306_large : (forall extra, Floors extra) -> forall k, 15 <= k -> IsOptimal (k^2 - 6) k
+  r1306_conditional : (forall extra, Floors extra) -> IsOptimal 115 11 -> IsOptimal 138 12
+    -> IsOptimal 163 13 -> IsOptimal 190 14 -> forall k, 11 <= k -> IsOptimal (k^2 - 6) k
+  r1306_claim : the same hypotheses -> R1306.Claim (the blind reference statement)
+All three type-check here on [propext, Classical.choice, Quot.sound]; nanoda_bin checks
+the export (37,024 declarations, no errors). What this covers: the dilation, the corner
+pads, the total of the weight and the budget for every k. What it does not cover: that
+Floors extra holds for every extra given the facts about the boards of side 14 and 16.
+That passage, the periodic transfer, is 25 unbuilt modules and is read, not replayed.
+- r1306_upper (k) : Packable (k^2 - 6) k, and the same in the reference wording,
+  type-check here; nanoda_bin: 13,850 declarations, no errors.
+- isOptimal_of_measure_cover and not_packable_of_measure_cover: nanoda_bin, 36,756
+  declarations, no errors.
+- Every axiom report printed here is a subset of the three standard axioms
+  (out/replay/R1306Built.out and the build logs' counts in direct-log.jsonl).
+
+THE FROZEN AUDIT OVER THE WHOLE CLOSURE DID NOT FINISH
+r1293_lean_audit.py over the 133,568 modules was stopped by this lane at 35 minutes,
+past its 30-minute limit for a single computation, having read about one sixth of the
+bytes. It is recorded undecided. In its place: the word search of the frozen findings
+over all 133,861 files with comments left in, and a second word search for the frozen
+program's remaining escape tokens (reduceNat, ofNat_decide, addAndCompile, evalExpr,
+meta, +native, native := true, #eval, #exit, the guillemet), which finds them in no
+Lean file (out/after-freeze/word-search-frozen-tokens.txt).
+
+COST SEEN, AND WHAT A FULL BUILD WOULD TAKE HERE
+- Rates of the four samples: 1.6 s per kilobyte of source for the near-16 module, 0.7 s
+  per kilobyte for the two T2 modules. By source size that is about 800 CPU-hours for
+  the 1.83 GB under Near16, about 750 for the 3.82 GB of the cells 115 and 138, and
+  between 120 and 270 for the 0.6 GB not sampled: of the order of 1,700 CPU-hours on
+  this machine, single-threaded, before the cost of opening 133,000 modules. Four
+  modules are not a sample to rely on for more than the order of magnitude.
+- Memory: at least three hand-written modules need more than 7 GiB each.
+- This lane's Lean runs took about 2.4 CPU-hours; the whole lane about 3.2.
+
+AFTER THE FREEZE OF THE FINDINGS, NOT IN THEM
+A1 (note). Three small modules of the reduction need more than 7 GiB of memory each to
+  elaborate, and the README's build notes do not say so. One of them splits into 75
+  kernel decisions of 3.4 GB with no change of statement.
+A2 (note). F1 of the frozen findings said the build was not replayed "beyond the core".
+  More exactly: 225 of the 250 modules of the reduction are built, the theorem that
+  joins them is not, and four of the 133,000 certificate modules are.

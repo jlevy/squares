@@ -1,0 +1,17 @@
+{
+ "commit": "55900d3b29caf27c2defa5cdec1f3649547b29ac",
+ "tree": "0b6dd828d086090bd1b85d7f29435ac1abea949e",
+ "tree_k2minus6": "23aa8481360a822e1b23286fd749d2396a76e096",
+ "tree_project": "3ab048755cd3c354b2c2d313ed6adf066ba5539e",
+ "manifest_sha256": "927ce7a82b777643009a5241f81d8c5d5b7d4b200cdca4fde9b6e9744a7453e7",
+ "manifest_lines": 133861,
+ "files_in_commit_under_lean": 133861,
+ "match": 133861,
+ "mismatch": [],
+ "listed_not_in_commit": [],
+ "commit_not_listed": [],
+ "closure_root": "SqPack.R38CanonicalEleven",
+ "closure_modules": 133568,
+ "closure_modules_matched": 133568,
+ "verdict": "ACCEPTED"
+}
