@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 142
+version: 143
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -96,7 +96,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T20:55:18.382Z
+updated_at: 2026-12-16T20:56:14.582Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -214,3 +214,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 19:52Z cycle: sweep (intake1216k.log) shows no new issue; Hakkush-07/square-packing head a0a6adbc963b ("s(75)=9, so s(k^2-6)=k for k>=9") and main unowned; watch-read lane running under think-2aii. Review of 1306 (think-tivd) still running. No intake PR open.
 
 2026-12-16 ~20:25Z: PR 1308 merged (watch reads: Hakkush-07/square-packing through a0a6adb, main through 7474872). Hakkush-07 (Karakus) states s(75)=9 and s(k^2-6)=k for k>=9, a rectangle bound (ab-7 for a,b>=14) and cube corollaries; computer-assisted, Lean theorems take certificates as hypotheses checked outside Lean; vendors de Winter (9547af0) and Vachharajani files. No issue reports it; held by think-jn0z, not imported, nothing checked. Register at n=75: open, upper 9, lower 8.954065 (T-403). Owner questions: credit/priority among three sources (k=9 Karakus only; k=10 de Winter and Karakus), whether s(75)=9 is imported and reviewed without an issue, evidence class, rectangle/cube statements, retention.
+
+2026-12-16 20:52Z cycle: new issue 1309 (Karakus: s(75)=9, rectangle bound, family k>=9, pin a0a6adb; the source think-jn0z already holds). Triage lane think-00q5 (also unread comments on 1281, 1290, 1306 and main watch); blind review lane think-2shi (clean-room check of the side-nine certificate). Review of 1306 (think-tivd) still running. Sweep log intake1216l.log.
