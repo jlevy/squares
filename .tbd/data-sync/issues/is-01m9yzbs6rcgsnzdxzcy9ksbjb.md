@@ -5,7 +5,7 @@ title: Review Li's reply of 16 Dec on issue 1114 (four answers, commit c0386a1)
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-r1114b
 labels:
   - intake
@@ -14,6 +14,20 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T08:26:36.632Z
-updated_at: 2026-12-16T08:26:37.880Z
+updated_at: 2026-12-16T09:03:36.866Z
 started_at: 2026-12-16T08:26:37.880Z
 ---
+
+## Notes
+
+2026-12-16 lane-r1114b: response read done, draft PR 1284 (branch claude/intake-2026-12-16-review-1114-second-response, head af89968cf5ac7e410e0f13e335bbb13ad5ed7e24). Review: docs/project/reviews/review-2026-12-16-li-1114-second-response.md; packet: packing/resources/web/li-1114-second-response-read-2026-12-16/. Source read at c0386a19549645024580b548ab305ab6f6d91363.
+
+Results. Q1 (commit of the sources): verified by digest, the seven receipt digests hold at 24beace and every later commit and at none earlier. Q2 (one-machine build): the author says no; the two-machine record of 12 to 14 December was counted and is consistent, nothing was built here (no Lean on the host, compiled facts unpublished), and two statements of the record have no line behind them. Q3 (h1 regeneration): the author's 13 of 177 counted, six further files regenerated here with the published SHA-256, 0.21 CPU-hours. Q4 (15.1 hours): summed wall time, by reading.
+
+No registry, rung, request entry or watch row changed. T-391 unaffected; T-384 stays V0/C1.
+
+Owner questions listed in the review, none decided: whether the build is a complete producer build (also the author's question); what to retain and whether the pin moves to c0386a19; whether anything must be built here; a Linux rebuild of the last two files; the replay route for the three lower boards; a reviewer of another model family; who answers the author.
+
+Record edits owed after PR 1283 (lane-t1278) merges: a note in the 1114 entry for this review and a summary that reaches 16 December; the CPU-hours wording of the three lower boards' costs; a note on the watch row; T-384 next_rung after the owner decides; a reply on the issue by the coordinator.
+
+Bead left open for the coordinator.
