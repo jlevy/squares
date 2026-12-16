@@ -3859,3 +3859,35 @@ repositories:
       stage 4 review of issue 1278, with its packet). They add three review documents
       with their document-map and SYNOPSIS rows and register nothing. Main retains it.
       Nothing to import.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 9547af042c557afe7f5e7bd24967bef62097a892
+    read_on: '2026-12-16'
+    bead: think-0dwa
+    note: >-
+      Two commits of 16 December past the 8a6dbbf read, through the head. 7407b9d
+      (11:07:49Z), "Add a candidate proof that s(94) = 10", adds s94_proof/ (15 files: a
+      five-page note as NOTE.pdf and NOTE.tex, check.py of 415 lines, FORMAT.md,
+      CROSSCHECK.md, five certificate files and tests for twelve rejections) and a
+      paragraph of the root README. 9547af0 (11:11:07Z), "Add lower bounds for 817
+      counts and exact values s(k² − 6) = k", adds lower_bounds_dec16/ (2,682 files,
+      28,355,762 bytes) and two lines of the root README: three tables of 817 rows
+      (best.csv, standalone.csv and economy.csv), a comparison baseline, the proof
+      families' witnesses and checkers in Python and C++, audit logs, timings, and a
+      copy of the #1246 archive's reference material under ref/. best.csv states 21
+      exact values s(k² − 6) = k, 795 strict lower bounds and one non-strict one, at 75.
+      No other folder changes, pinwheels_dec16/ and n735_n912_n978/ included. They are
+      the source of jlevy/squares#1290, which result-requests.yaml enters with triage
+      pending; think-0dwa holds the import, the owner's questions and the question
+      whether s94_proof/ is a report of its own, and think-xu99 the stage 4 review. Not
+      imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: a377b5792940266646f0638b824acd882421069d
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1288: the nine commits past the 2dd2058 read, the merges of #1289
+      (the third pass of the stage 4 review of issue 1278, on the three pinwheel
+      packings replaced again, with its receipts) and #1288 (the 16 December comments
+      on issues 1253 and 1278 read into their entries, issues 1286 and 1287 entered
+      with triage pending, the notes pointing at the reviews of 1114, 1277 and 1278,
+      and its reads in this file). They extend one review document and its packet and
+      register nothing. Main retains it. Nothing to import.
