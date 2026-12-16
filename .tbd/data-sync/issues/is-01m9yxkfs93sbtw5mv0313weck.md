@@ -5,7 +5,7 @@ title: "Blind stage-4 review of issue 1277 (de Winter: six upper bounds, folder 
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1277
 labels:
   - intake
@@ -14,13 +14,13 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T07:55:51.977Z
-updated_at: 2026-12-16T08:30:57.592Z
+updated_at: 2026-12-16T09:16:04.730Z
 started_at: 2026-12-16T07:55:52.955Z
 ---
 
 ## Notes
 
-lane-r1277, 2026-12-16: blind stage-4 review done; draft PR 1282, branch claude/intake-2026-12-16-review-1277, head 1c89a057fd. Source pinned at 15f6f778e136d1398b9eceb394fc1aceb8857836.
+lane-r1277, 2026-12-16: blind stage-4 review done; draft PR 1282, branch claude/intake-2026-12-16-review-1277, head fd14cacce6 (hosted CI green on it; the first review head 1c89a057fd failed suite-a on test_no_undeclared_consumer_reads_the_field, corrected by rewording one sentence, and overview on a one-off atlas.html CLS reading that passed on the next head). Source pinned at 15f6f778e136d1398b9eceb394fc1aceb8857836.
 
 All six witnesses valid on two exact routes (sqpack.witness.exact_verify GMP; clean-room r1277_exact.py), 42/42 controls, each 12-place ceiling equal to the issue's, each side below the register and below the house at first contact (within_margin false at all six). Margins: 127 2.589462236e-3; 232 6.788482771e-4; 271 2.284110718e-3; 304 2.723081646e-4; 306 6.710609077e-8; 308 1.669365120e-4. 306 is a one-to-one refinement of T-408 (largest move 0.0083). Eleven findings, all notes.
 
