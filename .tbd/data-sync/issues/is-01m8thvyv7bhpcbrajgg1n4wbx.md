@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 86
+version: 87
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -67,7 +67,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T08:37:03.334Z
+updated_at: 2026-12-16T09:15:20.104Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -131,3 +131,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 07:55Z: sweep found issue 1277 (de Winter, upper bounds at n = 127, 232, 271, 304, 306, 308; source JoostdeWinter/square-packing 15f6f778e136) unowned. Launched lane-t1277 (think-1clz: triage, intake label, watch reads incl. jlevy/squares main) and lane-r1277 (think-592o: blind stage-4 review). No registration by this session.
 
 - 2026-12-16 08:45Z: PR 1280 merged (0975893e45; triage of issue 1277, import bead think-1ltd, three watch reads; think-1clz closed). Author comment on 1277 at 08:04Z withdraws 304 (ties samanyu1808 on Kaggle) and offers to drop 306: owner question, relayed to lane-r1277. New issues 1278 (eleven upper bounds 343 to 1000) and 1279 (pointer, 183 public Kaggle packings), and a new author reply on 1114 (commit c0386a1). Launched lane-t1278 (think-1mx0, triage of 1278 and 1279 plus watch reads), lane-r1278 (think-uq5s, blind review of 1278), lane-r1114b (think-h94p, read of the 1114 reply). think-8f45 holds the 735/912/978 packings.
+
+- 2026-12-16 09:35Z: PR 1283 merged (triage of issues 1278, 1279, 1281; import beads think-8f45, think-224f, think-6502; 1114 read_through moved; watch reads for de Winter 52aabe5, Li c0386a1, main). think-1mx0 closed. The attachments named in 1279 and 1281 are not on the issues (nothing to fetch). Issue 1281 has no review lane yet. PR 1282 (review of 1277) open with failing checks, lane still working.
