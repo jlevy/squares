@@ -32,11 +32,13 @@ blob and SHA-256 in
 [`out/custody.json`](../../../packing/resources/web/de-winter-1278-review-2026-12-16/out/custody.json).
 The issue states no digests, so custody pins what was read and compares it with nothing.
 
-**Two versions of six counts.** At 2026-12-16T09:02:47Z, after the first pass was
-complete, the author commented that improved packings at 421, 707, 876, 937, 999 and
-1000 replace the certificates and witness files in `pinwheels_dec16/`. Everything below
-down to [Comparison With the Record on `main`](#comparison-with-the-record-on-main) is
-the first pass, at the commit above, and is kept as written.
+**Two versions of six counts.** At 2026-12-16T09:02:47Z, a minute after the first pass
+froze its findings (`c70994e5da`), the author commented that improved packings at 421,
+707, 876, 937, 999 and 1000 replace the certificates and witness files in
+`pinwheels_dec16/`. Everything from here to the end of
+[Comparison With the Record on `main`](#comparison-with-the-record-on-main) is the first
+pass, at the commit above, and is kept as written apart from the subsection of the
+summary that names the replacements.
 [Second Pass](#second-pass-the-six-replaced-pinwheels) verifies the six replacements at
 commit `84c36205cc245aacaa4a47dc537f0715bb26b8ed` the same way.
 The files at 343, 556, 735, 912 and 978 are byte-identical at both commits.
