@@ -33,8 +33,11 @@ session.
 | Findings frozen before the review prose and before the reviews of issues 1261 and 1290 were read | `4560cb9f4c` | `frozen/findings-frozen-digests.txt` |
 | Replay addendum frozen when the partial replay was stopped, after those two reviews were read | `67655ae9fb` | `frozen/replay-addendum-digests.txt` |
 
-Verify from this directory with `sha256sum -c frozen/<file>`. Every line of all four
-checks.
+Verify from this directory with `sha256sum -c frozen/<file>`. One line of
+`frozen/replay-addendum-digests.txt` fails by design after its commit, the one for
+`programs/replay/split_corner_atoms.py`; see the first deviation below.
+`frozen/after-addendum-digests.txt` has the digests of the amended program, of its data
+file and of the frozen copy.
 
 The findings were frozen while the replay was still running, so that the review could be
 written beside it.
@@ -43,6 +46,14 @@ written beside it.
 
 ## Deviations From the Plan
 
+- **One replay program was amended after the addendum freeze.** The repository's gate
+  against JavaScript in Python reads Lean's `=>` inside a Python string as an arrow
+  function, so the two Lean lines that assemble `checked` moved, byte for byte, from
+  `split_corner_atoms.py` into `programs/replay/split_corner_atoms.assembly.txt`.
+  `programs/replay/split_corner_atoms.frozen.txt` is the frozen file (SHA-256
+  `b9013b0f...863d`, as `replay-addendum-digests.txt` lists it). The amended program
+  writes the same split module, SHA-256 `a6df6952...958b`, compared byte for byte with
+  the one that was built.
 - **The issue had two comments when read, not one.** The plan names one, by
   `JoostdeWinter` at 18:51:15Z. The stored file, frozen with the plan, also holds the
   author's reply at 18:57:59Z.

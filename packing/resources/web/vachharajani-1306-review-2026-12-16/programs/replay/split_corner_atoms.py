@@ -12,11 +12,20 @@ two-line assembly.  Every declaration of the source keeps its name and its type,
 modules that import it elaborate against the same constants; `checked` is still proved
 in the kernel, by this lane's proof and not the source's.
 
+The two lines that assemble `checked` from the rows are read from
+`split_corner_atoms.assembly.txt` beside this file.  They were a string in this program
+when it was frozen (`split_corner_atoms.frozen.txt`); they moved there, byte for byte,
+because the repository's gate against JavaScript in Python reads Lean's arrow in a Python
+string as an arrow function.  The file written is the same, digest for digest.
+
 Usage: python3 -I split_corner_atoms.py SOURCE.lean OUT.lean
 """
 
 import hashlib
 import sys
+from pathlib import Path
+
+ASSEMBLY = Path(__file__).with_name("split_corner_atoms.assembly.txt")
 
 SOURCE_SHA256 = "d874dab55956d2af419c1f36d23868319de04b2ec6961b5ed0b60c9b17c486bf"
 OLD = (
@@ -41,12 +50,8 @@ def replacement() -> str:
         "  interval_cases pos",
     ]
     lines += [f"  · exact r1306_row_{row}" for row in range(75)]
-    lines += [
-        "",
-        "theorem checked : (List.range 75).all rowPass = true :=",
-        "  List.all_eq_true.mpr (fun pos mem => r1306_rows pos (List.mem_range.mp mem))",
-        "",
-    ]
+    with open(ASSEMBLY, encoding="utf-8") as handle:
+        lines += ["", *handle.read().splitlines(), ""]
     return "\n".join(lines)
 
 

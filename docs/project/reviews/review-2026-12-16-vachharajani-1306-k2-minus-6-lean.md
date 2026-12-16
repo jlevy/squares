@@ -20,7 +20,9 @@ one.
 | Zenodo record `10.5281/zenodo.25303260` | not read: `zenodo.org` refused this session (F8) |
 
 **Reviewed at:** `main` at `742df2e235` and, after the triage of this issue merged, at
-`7474872a0f`.
+`7474872a0f`. The branch was merged with `main` at `d4357a9089` before it was pushed;
+that merge brought the intake record of a later issue, #1309, which is quoted under
+[Stated Provenance](#stated-provenance) and not reviewed here.
 
 **Reviewer:** Claude, at the tier and reasoning setting its coordinator assigned, run as
 the blind Stage 4 review lane `lane-r1306` (bead `think-tivd`). The issue says the Lean
@@ -565,6 +567,13 @@ All as the issue and the folder state it, and decided by nobody in this lane.
   side-14 line weights”, and calls it a cross-check on $11 \le k \le 31$. De Winter’s
   comment on this issue, at 18:51:15Z, says the same of his own work, and the author’s
   reply at 18:57:59Z says the body was updated to say so.
+- **Later, from the intake record on `main` and not read by this lane:** Hakan Karakuş
+  opened #1309 at 20:10:09Z, for $s(75) = 9$, a rectangle bound and $s(k^2 - 6) = k$ for
+  every $k \ge 9$, computer-assisted, with a Lean deduction whose coverage checks stay
+  external by the issue’s own account.
+  He commented on this issue at 20:16:29Z, and the author replied at 20:30:00Z that he
+  will look into formalizing $k \ge 9$. The record holds no new commit of the source for
+  that.
 - **AI assistance:** Anthropic Claude Fable 5.2 as prover and lead, OpenAI GPT-6.2 Astra
   as reviewer and second prover, directed and verified by the author.
 - **Limits stated:** $k = 7$ to 10 are not formalized.
@@ -670,6 +679,8 @@ This review decides none of these.
    Both build on the line weights of T-421. The 21 counts for $11 \le k \le 31$ are
    claimed by both, $n = 94$ by #1290 alone, and every $k \ge 32$ by this issue alone.
    How the two are credited and ordered, and whether one entry cites the other, is open.
+   The intake record on `main` adds a third claimant since this review’s findings were
+   frozen: #1309, opened at 20:10:09Z, states the family for every $k \ge 9$.
 2. **The evidence class without a replay.** The statement, the upper bound, the counting
    step and the family’s budget are type-checked here in two kernels, and the reduction
    in part. The certificates are the author’s record.
@@ -720,6 +731,8 @@ This review decides none of these.
   not run.
 - Mathlib and the two kernels themselves.
 - Priority: whether the family was published earlier elsewhere was not searched.
+- Issue #1309 and its source, and the two comments on this issue after 18:57:59Z, which
+  are quoted from the intake record on `main` alone.
 
 ## What I Ran
 

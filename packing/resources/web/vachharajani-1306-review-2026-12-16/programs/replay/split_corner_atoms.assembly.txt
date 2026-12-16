@@ -1,0 +1,2 @@
+theorem checked : (List.range 75).all rowPass = true :=
+  List.all_eq_true.mpr (fun pos mem => r1306_rows pos (List.mem_range.mp mem))
