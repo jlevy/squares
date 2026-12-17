@@ -3,9 +3,9 @@ type: is
 id: is-01ma1t8px8qz66msdfwbv8ta55
 title: "Blind stage-4 review of issue 1318 (de Winter: certified upper bounds at n=544, 581, 902, folder kaggle_level_dec17)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1318
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-17T10:55:16.391Z
-updated_at: 2026-12-17T11:36:54.426Z
+updated_at: 2026-12-17T11:50:21.312Z
 started_at: 2026-12-17T10:55:17.548Z
+closed_at: 2026-12-17T11:50:21.307Z
+close_reason: PR 1320 merged; review on main, nothing registered
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

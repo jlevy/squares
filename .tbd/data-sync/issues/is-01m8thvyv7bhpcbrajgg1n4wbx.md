@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 174
+version: 175
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -105,7 +105,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T11:26:44.491Z
+updated_at: 2026-12-17T11:50:21.741Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -269,3 +269,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 10:52Z cycle: new issue 1318 (de Winter: certified upper bounds at n=544, 581, 902; folder kaggle_level_dec17, head 94b9193cde3e; composites/reoptimizations of public Kaggle packings, no priority claim over leaderboard entrants). Triage lane think-tomy (also watch reads: de Winter, Mira-Cult through 01aaba4, main); blind review lane think-0d11 (two exact routes). Sweep log intake1217k.log.
 
 2026-12-17 ~11:25Z: PR 1319 merged (triage 1318 on think-wyhb; watch reads: de Winter through 94b9193, Mira-Cult through 01aaba4 with geometry untouched, main through eda0338). Counts 544/581/902 are beyond the n<=324 corpus: no T-id; standing packings are the published witnesses in corpus/n-325-1024 (authors avazaku, Sergio Fernandez Rubio, malyshevdanil); exact gains 0.0015751767..., 0.0022682360..., 0.0025790446... as stated sides, nothing verified yet. Source commit carries a Claude Opus 5.5 co-author trailer while the issue says GPT-6.3 Astra. Review lane think-0d11 running.
+
+2026-12-17 ~12:10Z: PR 1320 merged (review of 1318: review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md). All three pass on two exact routes (sqpack exact_verify and a clean-room Fraction checker), pin 94b9193c; exact gains 0.0015751767511036994944 (544), 0.0022682360107272397952 (581), 0.0025790446361763783881 (902); option D: not within contraction margin at any; 544 reads as the standing arrangement with a changed joint, 581 and 902 different arrangements. Kaggle parents not fetched. Owner questions: credit per count, licences, kind, Kaggle scores, registration path into n=325..1024, witness metadata, AI statement (three different attributions). Next records pass: review note on entry 1318, main watch read.
