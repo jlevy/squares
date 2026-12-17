@@ -47205,6 +47205,19 @@ issues:
       issue's body only. Whether this issue is closed as superseded, and whether its one
       queued result and its import bead think-224f are dropped, kept or moved to #1281's
       entry, is the owner's, not decided here; triage stays pending.
+
+      Read again on 16 December 2026 at 23:56Z (think-y2h4). The comment quoted above is
+      no longer on the thread: the list of the issue's comments comes back empty, the
+      issue's comment count is 0, a request for issuecomment-7770274233 by its id
+      returns 404, and the issue's timeline holds one event, the `intake` label of
+      08:37:52Z. The issue is open, with no close time, and was last updated at
+      19:28:34Z, after the comment's time; the API does not say who removed the comment
+      or when. The body still holds the list of 183 counts, equal count for count to the
+      list above, the two dataset links and no attachment link. The record of the
+      comment above is kept as it was read; read_through stays at its time, no later
+      comment existing. #1281 is open with one comment, the one its entry holds. Whether
+      this issue is closed as superseded stays the owner's, in think-224f, and triage
+      stays pending.
   - number: 1281
     title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light refinements at 805, 911 and 980'
     author: JoostdeWinter
@@ -48207,6 +48220,45 @@ issues:
       triage pending, queued on think-jn0z; credit and priority among #1290, #1306 and
       #1309 are the owner's and are not decided here. Triage stays pending and the
       result stays queued on think-uf7y.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-y2h4):
+      docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md (lane
+      r1306, think-tivd; receipts in
+      packing/resources/web/vachharajani-1306-review-2026-12-16/), made at
+      55900d3b29caf27c2defa5cdec1f3649547b29ac. Its verdict, as it states it: "no defect
+      found in anything read or checked here." The pin holds: the tag v1.1.0 resolves to
+      the commit, and every one of the 133,861 lines of k2minus6/SHA256SUMS equals the
+      Git blob at the pin. The statement is the claim: before the source was opened the
+      review wrote its own Lean statement of s(k² − 6) = k over Mathlib alone, and it
+      then proved the source's `Packable` and `IsOptimal` equivalent to its own. The
+      trust base is as the issue says, by reading: a word search of all 133,861 files,
+      comments included, finds no `sorry`, no axiom of the project's own and no
+      `native_decide`, and every certificate is Lean source closed by `decide +kernel`.
+      Replayed there, in Lean's kernel and in nanoda: the statement, the upper bound for
+      every k, the counting step, the family's mass budget, and the whole theorem for k
+      >= 11 given the four cells IsOptimal 115 11, 138 12, 163 13 and 190 14 and one
+      hypothesis for the family. The passage from fixed boards to every k is replayed in
+      part: 225 of the 250 modules under R35Spine were built, three were stopped at the
+      lane's 7 GiB memory limit, and the theorem that joins them was read and not
+      type-checked. The finite certificates that carry the lower bound, about 133,000
+      generated modules and 9.4 million kernel decisions, are not replayed: five were
+      built as samples, and from their rates the review puts a full build at the order
+      of 1,700 CPU-hours, above the cap of 40. For them the formal claim rests on the
+      author's build record, which is a join of 83 bundles of compiled output and not
+      one build: its finding F1, major and open, "and no defect of the proof".
+
+      None of its nine findings and two addendum notes is blocking. F2 and F3 are of the
+      issue text: "~11 CPU-hours" is not the cost of checking the theorem, and "full
+      per-module exit codes" are not in receipts/, which holds three. The Zenodo record
+      was not read (F8), and the reviewer and the lead producer are of the same system
+      family (F9). The review recomputed that 115, 138, 163, 219, 250, 283 and 318 are
+      open on main, each with verified upper bound k, and that 190 is proved, the lookup
+      the note above left unmade. It counts 133,889 files in the folder where the note
+      above counts 133,891; the two counts were not reconciled here. It registers
+      nothing. Triage stays pending, the result stays queued on think-uf7y, and every
+      owner question stays open, the review's nine among them: the evidence class
+      without a replay, and whether to pay for more and for what.
   - number: 1309
     title: 's(75) = 9 and s(k² − 6) = k for every k ≥ 9'
     author: Hakkush-07
@@ -48379,6 +48431,44 @@ issues:
       ask for are recorded anywhere. How the family is recorded beside #1290 and #1306:
       one entry, entries by count, or evidence on others'. Retention of the source's
       vendored de Winter and Vachharajani files. How the AI statement is recorded. The
-      stage 4 blind review is think-2shi's (lane r1309), running when this was entered.
-      The issue carries `intake`; no case label was added, no label existing for 75 and
-      the claim spanning infinitely many counts.
+      stage 4 blind review is think-2shi's (lane r1309); it is on main, as the note below
+      records. The issue carries `intake`; no case label was added, no label existing
+      for 75 and the claim spanning infinitely many counts.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-y2h4):
+      docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+      (lane r1309, think-2shi; receipts in
+      packing/resources/web/karakus-1309-review-2026-12-16/), made at
+      a0a6adbc963ba07b7c18cc302a6dae1e37911ae8. As it states its result: "No defect was
+      found." Claim by claim, at the statuses it gives. s(75) = 9: the reduction of
+      Section 7 of the paper was re-derived by hand, and the finite check it reduces to
+      was decided by a clean-room program written from the paper before either checker
+      was opened (96,000 root boxes, 13,630,390 boxes visited, none undecided, at T =
+      997,950,000 with 75T − M = 42,196,492); both of the author's checkers also pass
+      there, sanitized, at the issue's box counts. "No formal proof of the reduction
+      exists: Lean takes the cover as a hypothesis", and the Lean files were read and
+      not built. The rectangle bound: the mass identity was recomputed on eight boards
+      and re-derived for every a, b >= 14, and the reduction of every board to a corner
+      statement, a wall statement and a cap estimate was re-derived by hand; the corner
+      and wall statements were decided by the author's programs and de Winter's alone,
+      replayed there after reading, with no second implementation; a sample of 1,521,680
+      poses on six boards found none paid below 1, which can refute and cannot prove.
+      The family: the chain is complete as stated for every k >= 9, side 9 from the
+      first claim, sides 10 to 13 from the source of #1290 at the statuses of that
+      issue's review, and sides from 14 from the rectangle bound, so it stands "at the
+      status of its weakest link: the author's program, replayed, for sides 11 to 13 and
+      from 14".
+
+      Its nine findings carry severity none or low. F3: the cross-check is a second
+      implementation by the same author and not a second derivation. F4: one sentence of
+      Section 7 reads as a false inequality where the code applies the cap the proof
+      needs. F5: two vendored documentation files differ from their origin, where the
+      watch row on main calls the copies unchanged. F6: the Lean theorems are
+      conditional on the certificates. F7: the replay reported in the comment above is
+      of the author's code. The cube corollaries were read only, and a clean-room
+      decision of the wall and corner statements is among what was not checked. It
+      registers nothing. Triage stays pending, the three results stay queued on
+      think-jn0z, and every owner question stays open, the review's seven among them:
+      the evidence class of s(75) = 9 and of the rectangle bound, and whether a Lean
+      build precedes any wording that mentions Lean.
