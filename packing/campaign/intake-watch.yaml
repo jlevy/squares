@@ -4095,3 +4095,33 @@ repositories:
       every k >= 9). They add two review documents with their packets, 66 and 47 files,
       and their document-map and SYNOPSIS rows, change two campaign records, add one
       release record, and register nothing. Main retains it. Nothing to import.
+  # The triage of issue 1314 on 17 December 2026, lane t1314 (think-il7h).
+  - url: https://github.com/pj-mathematician/square-packing-proofs
+    read_through: 8243d23b19c2f16b1ccd74fa4ecd082689e7a8bf
+    read_on: '2026-12-17'
+    bead: think-uf7y
+    note: >-
+      One commit of 17 December (00:17:06Z) past the 5d7e89c read: "remove a stray
+      Jupyter checkpoint copy of k2minus6/README.md; ignore .ipynb_checkpoints (no
+      content change)". It deletes k2minus6/.ipynb_checkpoints/README-checkpoint.md (95
+      lines), a file that 55900d3 had added, and adds one line, `.ipynb_checkpoints/`,
+      to .gitignore; nothing else changes, and nothing under k2minus6/lean differs
+      between 55900d3 and this head. Read from a clone made without a checkout, by
+      `git show --stat`; nothing was run. The pin of jlevy/squares#1306 is by commit and
+      stands: 55900d3 is an ancestor of the head, and the tag v1.1.0 still points at it
+      (v1.0.0 at 3a9d064). The commit states no result and nothing in it is new to the
+      record. think-uf7y still holds the import of the commits before it and think-tivd
+      the stage 4 review, which is on main. Not imported, nothing retained, nothing
+      checked.
+  - url: https://github.com/jlevy/squares
+    read_through: b723d2d193c1867ac5837a50468d36d37a277c03
+    read_on: '2026-12-17'
+    note: >-
+      Main through #1313: the two commits past the 3069072 read, the merge of #1313 and
+      its one commit (review notes in the entries for issues 1306 and 1309, a note in
+      the entry for issue 1279 that the comment it quotes is no longer on the thread,
+      and one read in this file). They change two campaign records and add one release
+      record, and register nothing. Main retains it. Nothing to import. Read at the
+      triage of issue 1314, entered that day with triage pending and queued on
+      think-785i. Issues 1281, 1290, 1306 and 1309 had no comment past the read_through
+      their entries hold when they were looked at that day.
