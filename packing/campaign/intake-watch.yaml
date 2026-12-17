@@ -4229,3 +4229,39 @@ repositories:
       Nothing to import. Issues 1281, 1290, 1306, 1309, 1314 and 1318 had no comment
       past the read_through their entries hold when they were looked at on 17 December
       at 12:00Z, and no issue newer than 1318 existed.
+  # The records pass of 17 December 2026 after the project reply on issue 1281, lane
+  # rec1217o (think-b1k0).
+  - url: https://github.com/Mira-Cult/math
+    read_through: 85b63806bb4c38a7615f8bb7b33cc95835236d92
+    read_on: '2026-12-17'
+    bead: think-x05n
+    note: >-
+      Two commits past the 01aaba4 read, both by mira-aegis on 17 December: 0917840
+      (14:28:58Z), "Publish executable guarded cut elimination through Zω", and the
+      head 85b6380 (14:29:33Z), the merge of the repository's pull request 74 from
+      release/guarded-cut-free-20261217. By `git diff --name-only` the 68 paths they
+      touch are all under notes/logic/arithmetic-clock-calibration/: four of its own
+      documents, paper/README.md, and 63 new files of guarded-cut-free/ (54 Lean
+      sources under src/, five receipt files, two documents, a checker in Python and a
+      toolchain pin), 7,972 lines added and 5 removed. That is other mathematics, proof
+      theory of arithmetic, with nothing for this record. Nothing under notes/geometry/
+      changes: its Git tree is the same object, cbd0229, at 01aaba4 and at this head,
+      and so is that of notes/geometry/unit-square-packing-18/, e312d2e, the source of
+      T-383 and jlevy/squares#1050 and of the seven-tilt layout whose import think-x05n
+      owns. The pin at 78bec6a stands and is an ancestor of the head. No bound changes.
+      Read from a clone made without a checkout, by `git log --stat`. Not imported,
+      nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 4118e1d732411473aaddf3f152019074c16cc193
+    read_on: '2026-12-17'
+    note: >-
+      Main through #1321: the two commits past the 4cdd01d read, the records commit of
+      lane rec1217l and its merge. They add the review note to the entry for issue
+      1318, one read of main in this file and one release record, three files in all,
+      and register nothing. Main retains it. Nothing to import. On issues 1281 and
+      1318 the one comment past each entry's read_through, a project reply of 14:54:40Z
+      and one of 15:00:08Z, is recorded in this pass. Issues 1279, 1290, 1306, 1309 and
+      1314 had no comment past the read_through their entries hold when they were
+      looked at on 17 December at 15:05Z, and no issue newer than 1318 existed. Project
+      replies of 15:00Z on issues 1278 and 1302 are not recorded in this pass.
+      JoostdeWinter/square-packing was still at its 94b9193 read.
