@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 162
+version: 163
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -102,7 +102,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T04:54:40.963Z
+updated_at: 2026-12-17T04:55:00.278Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -248,3 +248,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 03:52Z cycle: sweep (intake1217d.log) nothing new; only main's own merge of PR 1315 unread. Draft PR 1316 (first-pass review of 1314, think-p926) open, lane still working.
 
 2026-12-17 ~04:30Z: PR 1316 merged (first-pass review of 1314: review-2026-12-17-gold14526-1314-n28-lower-and-stability.md). A not assessed (needs the table; statement arithmetic and counting argument check out; clean-room 1260 cover on main can decide it once the archive arrives). B estimate not assessed; barrier follows from it. C proved independently by the reviewer (hand proof, not formalized, not second-read); numerics suggest the family minimum is 5+2sqrt2/3, so the claim is true but not sharp. Second pass waits on the archive: think-w74h (open, unclaimed). Next records pass: review note on entry 1314, main watch read.
+
+2026-12-17 04:52Z cycle: sweep (intake1217e.log) no new issue; unread watch rows: main (through 8161a828) and Mira-Cult/math head 43173605f5c0 (2 commits, newest about "Graph Clocks", other mathematics by title). Records pass lane running under think-67tx (1314 review note plus the two reads).
