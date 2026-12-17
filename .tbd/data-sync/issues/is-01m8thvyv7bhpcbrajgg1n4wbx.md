@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 181
+version: 182
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -107,7 +107,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T14:55:22.799Z
+updated_at: 2026-12-17T14:55:47.394Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -281,3 +281,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 12:52Z cycle: sweep (intake1217m.log) nothing new; only main's own merge of PR 1321 unread (next records pass). No lanes running.
 
 2026-12-17 13:52Z cycle: sweep (intake1217n.log) unchanged; nothing new.
+
+2026-12-17 14:52Z cycle: a reply was posted on issue 1281 from the jlevy account at 14:54:40Z (asks de Winter to attach three-refinements.zip for stage 4 at 805/911/980; says 544 and 902 are stage-4 verified via 1318 and queued in the batched 325..1024 corpus update think-31o1). The other session (or the owner) is active again. Records lane think-b1k0 records the reply and reads Mira-Cult/math through 85b6380 and main. Sweep log intake1217o.log.
