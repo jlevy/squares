@@ -1,0 +1,25 @@
+{
+  "lane": "lane-r1314",
+  "issue": 1314,
+  "counts": [28],
+  "frozen_with_no_file_of_the_attachment": true,
+  "controls_run_in_this_pass": [
+    {"id": "K0a", "target": "r1314_parallel_probe.py local model", "description": "the 45-degree tile at a symmetric crossing with d = 1/sqrt(2) + 1/100 is feasible and satisfies the corner inequalities with slack; with d = 1/sqrt(2) - 1/100 the sampler finds no feasible placement", "expected": "as stated"},
+    {"id": "K0b", "target": "r1314_parallel_probe.py global search", "description": "the same search code with 25 parallel and 1 free square, and with 25 parallel and 2 free squares", "expected": "sides near 5 + 1/sqrt(2) = 5.7071 in both cases, the known packings; a result far above shows the search is too weak to say anything at 3 free squares"},
+    {"id": "K0c", "target": "r1314_parallel_probe.py overlap measure", "description": "touching pair, pair overlapped by 1e-9, 3-4-5 rotated contact", "expected": "0, positive, 0 within rounding"},
+    {"id": "K0d", "target": "r1314_text.py", "description": "the consequence of Claim C at 74/5000 and at side 5.82445", "expected": "the derivation fails there: 73 is the largest numerator over 5000 the reconstruction supports"},
+    {"id": "K0e", "target": "Claim C against the record", "description": "count parallel tiles and tilts above arctan(73/5000) in W-known-best-n028, whose side is below 5.82445", "expected": "at most 24 parallel tiles and at least 4 tilted beyond the threshold; anything else refutes Claim C or this lane's reading of it"}
+  ],
+  "controls_that_need_the_archive": [
+    {"id": "K1_mass_scaled", "target": "clean-room cover on the new table", "perturbation": "all masses scaled by 99/100 and by 998/1000", "expected": "refused"},
+    {"id": "K2_board_opened", "target": "clean-room cover on the new table", "perturbation": "board opened by 0.001 and by 0.0001", "expected": "refused at 0.001; at 0.0001 reported as measured, since it says how much slack the stated side leaves"},
+    {"id": "K3_row_dropped", "target": "clean-room cover on the new table", "perturbation": "the heaviest row dropped", "expected": "refused"},
+    {"id": "K4_mass_at_28", "target": "premises", "perturbation": "one weight raised so the completed total reaches 28", "expected": "refused before any cover"},
+    {"id": "K5_old_table_new_board", "target": "clean-room cover", "perturbation": "the issue-1260 table on the new board [-0.00085, 5.74585]^2", "expected": "refused; an acceptance would mean the refinement was not needed and the 1260 bound was already 5.7467"},
+    {"id": "K6_equivariance", "target": "premises", "perturbation": "none: complete the new rows under the eight symmetries and count", "expected": "7,068 distinct rectangles, no collision with differing mass, total 34999969507101/1250000000000"},
+    {"id": "K7_degenerate_support", "target": "premises", "perturbation": "none: least width, least height and least area of the refined supports; supports inside the board", "expected": "all positive; a zero or negative extent voids the statement that edges carry no mass"},
+    {"id": "K8_kernel_identity", "target": "reading", "perturbation": "none: SHA-256 of cover.cpp and cross.cpp against the 1260 archive's", "expected": "equal, or every changed line read"},
+    {"id": "K9_stability_tamper", "target": "the author's stability verifier (replay)", "perturbation": "centre box widened from 7/16 to 1/2; factor 17 lowered to 1; one contact row removed from the certificate; one angular bin removed", "expected": "each refused; the factor at which the verifier first accepts is recorded"}
+  ],
+  "agreement": "Claim C: this lane's proof and the probe agree, and the record's packing is consistent. Claims A and B: no agreement is defined in this pass, since the certificate is not in hand."
+}
