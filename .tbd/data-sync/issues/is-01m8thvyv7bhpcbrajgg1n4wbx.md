@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 171
+version: 172
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -104,7 +104,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T10:55:16.391Z
+updated_at: 2026-12-17T10:56:02.242Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -264,3 +264,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 08:52Z cycle: sweep (intake1217i.log) unchanged; nothing new.
 
 2026-12-17 09:52Z cycle: sweep (intake1217j.log) unchanged; nothing new.
+
+2026-12-17 10:52Z cycle: new issue 1318 (de Winter: certified upper bounds at n=544, 581, 902; folder kaggle_level_dec17, head 94b9193cde3e; composites/reoptimizations of public Kaggle packings, no priority claim over leaderboard entrants). Triage lane think-tomy (also watch reads: de Winter, Mira-Cult through 01aaba4, main); blind review lane think-0d11 (two exact routes). Sweep log intake1217k.log.
