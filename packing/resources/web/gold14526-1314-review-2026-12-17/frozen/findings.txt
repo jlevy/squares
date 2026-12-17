@@ -1,0 +1,89 @@
+Findings of review lane r1314 on issue 1314, frozen 2026-12-17 UTC before the review
+document was written. First pass from the issue text; no file of the attachment was
+obtained by this lane. The triage lane's one request for the link was refused by the
+session's proxy with HTTP 403 (bead think-785i); no note of a retrieved archive existed
+in the scratchpad when these findings were frozen.
+
+Severity is blocking, major, minor or note.
+
+F1, blocking for any verdict on Claims A and B: the certificate is not in hand. A limit
+of the review environment, no defect of the submission.
+
+F2, note, Claim C (theorem): proved here, by this lane's own argument, from the statement
+alone. With L = 5 + d and d < 1: (1) exactly 25 parallel tiles, in a 5 by 5 grid with
+offsets in [0, d], monotone along rows and columns, each containing the block
+(i+d, i+1) x (j+d, j+1); (2) a tilted tile's centre lies in a box [I, I+d] x [J, J+d];
+(3) the strip lemma w <= x0 - I <= d - w with w = (c+s)/2 - d c s, which excludes wall
+boxes for d < 2 sqrt 2 / 3; (4) for d <= 9/10 each of the four parallel tiles round the
+box is separated from the tilted tile by its facing edge, whence offsets above d/2
+between opposite corners for d < 2/sqrt 5; (5) two tilted tiles cannot have row indices
+within 1 of each other, and three indices in 1..4 cannot be pairwise 2 apart. Status:
+proved by hand in the review, not formalized, not checked by a second reader.
+Supporting evidence only: the local sampler found no parallel tile separated only by a
+non-facing edge in 5 runs of 8,000,000 poses at d = 0.75, 0.80, 0.85, 0.88, 0.894
+(5,026 to 145,017 disjoint poses per tile), and found 152,733 or more per tile when the
+centre window of step 3 was dropped (the control).
+
+F3, note, Claim C is not shown sharp. Three seeded searches of 400 starts each, 25
+parallel and 3 free unit squares, all ended with best side 5.942809041582, which is
+5 + 2 sqrt 2 / 3 to 1e-13, 0.04838 above 5 + 2/sqrt 5; 1,147 feasible ends, none below
+the claimed bound. The same code gave 5 + 1/sqrt 2 with one and with two free squares
+(the control), and with two free squares it also ended many times at exactly
+5 + 2/sqrt 5, the side at which two tilted tiles first share a row. Numerical, double
+precision, overlap at most 4e-14.
+
+F4, note, Claim C (consequence): reconstructed and decided exactly. Scale centres about
+the board centre by k = cos e + sin e, keep tiles unit, turn each tile of tilt at most e
+parallel: a packing with at least 25 parallel tiles in side k (L - 1) + 1. With
+tan e = 73/5000 and L = 5.82445 that side is below 5 + 2/sqrt 5; with 74/5000 it is not.
+So 73 is the largest numerator over 5000 this route gives, which is evidence the route
+is the author's. Plain homothety of the whole configuration gives only 60/5000. The
+standing packing (side below 5.82445) has 16 parallel tiles and 12 at tilt 30.29
+degrees: consistent with both parts.
+
+F5, note, Claim A (statement): the arithmetic is consistent. The side is the width of
+the stated board; the increase over T-422 is 31/50000; the board is the base board of
+side 5.745 padded by 0.00085 where issue 1260 padded by 0.00054; the stated total mass
+is the 1260 table's exact total 34999969507101/1250000000000 to the 13 places given;
+136 rows are unchanged. Equal totals and equal counts of 7,068 mean the refinement must
+commute with the eight symmetries on the completed table; that is a condition to check,
+not something the text shows.
+
+F6, note, Claim A (argument): the counting step is sound on conditions the issue leaves
+partly unsaid: masses non-negative; every support a rectangle of positive width and
+height, so the measure charges no segment; the total taken over the completed set of
+7,068; capture at least 1 for every closed unit square inside the closed board. Supports
+need not lie in the board. Strictness needs only that s(28) is attained. The capture
+property itself is not assessed: main retains neither the 1260 table nor any program of
+the author, by the licence finding of the 1260 review.
+
+F7, note, Claim A (checker table): the primary's mass leaves equal the leaves of full
+binary trees over its 101 initial intervals exactly; the secondary's fall 2,199 short
+over 78 intervals. The 1260 replay on main shows the same pattern (0 and 1,387). So the
+secondary closes some leaves without a mass test; which, and why that is sound, is a
+question for the source.
+
+F8, note, Claim A (second pass): the 1260 review's clean-room premises checker and
+whole-board cover are on main, frozen before the 1260 archive was read, and take a
+table and a board. They can decide the new table without any program of the author.
+
+F9, note, Claim B: the escape barrier follows from the stability statement by a
+connectedness argument, strictly, and covers relabelled copies of the reference; the
+statement at h = 0 contains all five neighbourhoods of T-423. The stability statement
+itself is not assessed. What the archive must show is listed in the review.
+
+F10, note, both lower-bound checkers share the input, the symmetry reduction, the
+common-region argument and the cut-loss formula, by the issue's own account.
+
+F11, note, authorship: the issue attributes the refinements, the proofs, the runs and
+the submission to OpenAI ChatGPT/Codex at the author's request. This reviewer is of a
+different system family.
+
+Deviations from the plan. The first seeding of the search gave 5.98995 with two free
+squares and 6.0 with one, so it was replaced before any three-square run was kept; the
+runs retained all use the second seeding. The control K0b was stated as "near 5.7071 in
+both cases" before this lane knew whether 25 parallel and 2 free squares reach that
+side; they do. No control that needs the archive ran.
+
+Not done: custody; the table; either checker; refine.py; PROOF-EN.md; parallel.md; the
+stability proof and its verifier; any replay; controls K1 to K9.
