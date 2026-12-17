@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 151
+version: 152
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -97,7 +97,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T00:18:28.975Z
+updated_at: 2026-12-17T00:55:06.100Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -231,3 +231,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 23:52Z cycle: sweep (intake1216o.log) nothing new. Records pass lane running under think-y2h4 (review notes on 1306/1309 entries, main watch read, 1279 deleted-comment note).
 
 2026-12-17 ~00:20Z: PR 1313 merged (review notes on entries 1306 and 1309; main read through 3069072; fact note on 1279: the 12:15Z "superseded" comment is gone from the thread, API does not say who removed it). No new comments or repository movement. Sweep: record holds every issue, reply and comment; 19 follow-ups on closed issues remain held for the owner. No lanes running.
+
+2026-12-17 00:52Z cycle: sweep (intake1217a.log): no new issue or comment. Two watch rows unread: main's own merge of PR 1313, and pj-mathematician/square-packing-proofs head 8243d23b19c2 (one housekeeping commit: removes a stray checkpoint copy of k2minus6/README.md, "no content change"). Deferred to ride with the next records pass rather than a PR of their own.
