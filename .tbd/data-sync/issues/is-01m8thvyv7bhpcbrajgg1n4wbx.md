@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 189
+version: 190
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -108,7 +108,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T18:55:09.795Z
+updated_at: 2026-12-17T19:55:03.419Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -296,3 +296,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 17:52Z cycle: sweep (intake1217r.log) no new issue or comment. Unread watch rows: main's merge of PR 1323, and vitamoon/vitamoon head 25f5d73cb9ff (2 commits of 17 Dec past d8b6574; coordinator checked by git: README.md only, +12/-23). Both deferred to the next records pass.
 
 2026-12-17 18:52Z cycle: sweep (intake1217s.log) unchanged; nothing new.
+
+2026-12-17 19:52Z cycle: sweep (intake1217t.log) unchanged; nothing new.
