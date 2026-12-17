@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 193
+version: 194
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -110,7 +110,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T21:55:09.741Z
+updated_at: 2026-12-17T21:55:57.965Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -302,3 +302,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 19:52Z cycle: sweep (intake1217t.log) unchanged; nothing new.
 
 2026-12-17 20:52Z cycle: sweep (intake1217u.log) unchanged; nothing new.
+
+2026-12-17 21:52Z cycle: de Winter commented on 1318 at 21:36Z with three more counts (549, 847, 907; same folder, head d5599d1b2fa1). Records lane think-pdrs (reads the update into the entry on think-wyhb; watch reads de Winter, vitamoon, main); second-pass review lane think-pix6 (extends the 1318 review and packet, two exact routes). Sweep log intake1217v.log.
