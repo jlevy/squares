@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 155
+version: 156
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -99,7 +99,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T02:54:56.366Z
+updated_at: 2026-12-17T02:55:46.517Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -237,3 +237,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 00:52Z cycle: sweep (intake1217a.log): no new issue or comment. Two watch rows unread: main's own merge of PR 1313, and pj-mathematician/square-packing-proofs head 8243d23b19c2 (one housekeeping commit: removes a stray checkpoint copy of k2minus6/README.md, "no content change"). Deferred to ride with the next records pass rather than a PR of their own.
 
 2026-12-17 01:52Z cycle: sweep (intake1217b.log) unchanged from 00:52Z; nothing new, the same two deferred watch rows.
+
+2026-12-17 02:52Z cycle: new issue 1314 (Gold14526, n=28: s(28) > 5.74670 over T-422; centre-only stability radius 7/16 strengthening T-423; near-axis restriction 5+2/sqrt5). Certificate is an issue attachment (expected unreachable). Triage lane think-il7h (also the two deferred watch reads); first-pass review lane think-p926 (text-only, with an independent attempt at claim C). Sweep log intake1217c.log.
