@@ -48472,3 +48472,151 @@ issues:
       think-jn0z, and every owner question stays open, the review's seven among them:
       the evidence class of s(75) = 9 and of the rectangle bound, and whether a Lean
       build precedes any wording that mentions Lean.
+  - number: 1314
+    title: 'n = 28, strict lower bound s(28) > 5.74670 and centre-only isolation of radius 7/16'
+    author: Gold14526
+    opened: '2026-12-17'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Gold14526 asks for review of three claims for 28 independently rotating unit
+      squares with disjoint interiors, boundary contact allowed: the strict lower bound
+      s(28) > 57467/10000 = 5.74670, which the issue puts 0.00062 above T-422 of #1260;
+      a centre-only stability statement around David Ellsworth's 2025 packing, with
+      every centre coordinate error at most 7/16 and no initial angular restriction,
+      and an escape barrier of 0.0002, which it says strengthens T-423; and a
+      restriction on near-axis competitors, that a board with at least 25 tiles parallel
+      to it has side at least 5 + 2/sqrt 5. The certificate is an attached archive with
+      a stated SHA-256. It claims no improvement to the upper bound and says global
+      optimality remains open, that nothing is formalized or independently confirmed,
+      and that OpenAI ChatGPT/Codex developed, ran, checked and prepared the work.
+    read_through: '2026-12-17T01:55:52Z'
+    results:
+    - key: n28-lower-57467-over-10000
+      claim: >-
+        s(28) > 57467/10000 = 5.74670, strictly, for unit squares with independent
+        rotations: a measure that changes the supports of 2,938 of the 3,074 input rows
+        of #1260's table and keeps all masses, completing under the eight symmetries of
+        the board to 7,068 distinct rectangles of total mass 27.9999756056808; two
+        checkers cover every position and angle of a unit square inside [-0.00085,
+        5.74585]^2, each square capturing at least one unit of mass, with compactness
+        giving strictness.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive was not retrieved, its stated SHA-256 is not
+        measured, and nothing has been checked or run here. The register holds n = 28
+        open, with verified and reported lower bound 35913/6250 = 5.74608 (T-422) and
+        verified upper bound 5.82444461667406. Credit and the evidence class are the
+        owner's, in think-785i.
+      queued: true
+      bead: think-785i
+    - key: n28-ellsworth-centre-only-stability
+      claim: >-
+        With L* the side of David Ellsworth's 2025 packing, the boards centred and the
+        28 tile centres matched bijectively to the reference: if every coordinate error
+        is at most 7/16, with no initial angular restriction, then at side L* + 2h for
+        0 <= h <= 10^-4 every centre coordinate error is at most 17h and the absolute
+        tangent of every relative angle modulo a quarter turn at most 22h, the factors
+        being 16 and 21 for h <= 0.00005. Hence a continuous motion from the reference
+        to any different configuration of side at most L* uses at some time a side
+        strictly greater than L* + 0.0002.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive was not retrieved, and nothing has been checked
+        or run here. A local statement about one packing, not a bound on s(28); the
+        register holds T-423, the simultaneous-motion local isolation of the same
+        packing over five neighbourhoods. Whether it is recorded, and as what beside
+        T-423, is the owner's, in think-785i.
+      queued: true
+      bead: think-785i
+    - key: n28-near-axis-restriction
+      claim: >-
+        If at least 25 of the 28 tiles are parallel to the board, its side is at least
+        5 + 2/sqrt 5; consequently at side at most 5.82445 at least four tiles have
+        unsigned tilt from the nearest axis greater than arctan(73/5000). By the issue,
+        a direct geometric proof in the archive's parallel.md.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive was not retrieved, and nothing has been checked
+        or run here. A restricted statement with no unrestricted bound on s(28);
+        whether and as what it is recorded is the owner's, in think-785i.
+      queued: true
+      bead: think-785i
+    beads: [think-785i, think-p926]
+    answer_bead: think-785i
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 17 December 2026 from the issue body (think-il7h); it had no
+      comment. The issue was opened at 01:54:34Z and GitHub gave its last update as
+      01:55:52Z when it was read, which is read_through; its events list was empty.
+      The file as the issue names it: squares28-574670.zip
+      (https://github.com/user-attachments/files/36475592/squares28-574670.zip), stated
+      SHA-256 02bf12510e78f57dc7f6cc74910b82fe274e68b2833615809c97be3d125986ad, and
+      inside it lower/rectangles.txt, stated SHA-256
+      8ea26dbc5911348e3f59a800dc718eb7fb7c1d56ff4c7f7e9c5c4f707482ba8c, which the
+      issue asks to have pinned. The archive was not retrieved: one request for the
+      link, made that day, was refused by the session's proxy with HTTP 403, and no
+      other route was tried. Neither digest is measured, and nothing was unpacked,
+      built, checked or run. The issue states no licence.
+
+      What the issue states of its checking, not checked here. The commands, run offline
+      from the extracted folder with Python 3.9 or later and a g++ with C++17 and signed
+      128-bit integers: `sha256sum -c SHA256SUMS`, then lower/rebuild.py,
+      lower/controls.py, `lower/verify.py -j 5`, `lower/cross.py lower/rectangles.txt
+      850000 -j 4` and `stability/verify.py --sanitize`. Its table: the primary checker,
+      101 initial intervals, 381,773,435 nodes, 190,886,768 mass leaves, 91 s wall and
+      341 s CPU; the secondary, 78 initial intervals, 399,258,324 nodes, 199,627,002
+      mass leaves, 162 s wall and 543 s CPU. A full primary replay with
+      undefined-behaviour checks and six workers "produced byte-identical output" in 128
+      s wall and 617 s CPU, and the stability replay with the sanitizer took about 15
+      CPU seconds, on "a shared Linux x86-64 environment". By the issue, lower/refine.py
+      gives the exact rational transformation from #1260's table, and the archive
+      holds the logs, an English proof in lower/PROOF-EN.md and the regeneration
+      procedure. What the two lower-bound checkers share, in its words: "the same input,
+      symmetry reduction, common-region argument and projected cut-loss formula", with
+      "the two integer C++ kernels from #1260 with distinct rounding, partitions and
+      subdivision rules". The stability proof "uses 211 angular bins, a case split and
+      the exact contact certificate from #1260 with a moving-wall estimate", and "The
+      fourfold symmetry belongs to the reference only." This triage prices no replay
+      beyond quoting those times.
+
+      The register at n = 28, read on main that day, as facts. The case is open. The
+      verified upper bound is 5.82444461667406, the catalogue's packing by David
+      Ellsworth (2025), reported at 5.82444461667405, of algebraic degree 6. The
+      verified and reported lower bound is 35913/6250 = 5.74608, T-422 (V3/C3, S2), by
+      this author from #1260, on a measure of 3,074 input rows completing to 7,068
+      rectangles of total mass 27.9999756056808 on [-0.00054, 5.74554]^2: the row count,
+      the rectangle count and the mass the issue now states for the board [-0.00085,
+      5.74585]^2. T-423 (V3/C3, S2), also from #1260, is the simultaneous-motion local
+      isolation of Ellsworth's packing at fixed side L* over five neighbourhoods, among
+      them centre errors at most 0.030 with tangents at most 0.020 modulo quarter turns.
+      By arithmetic done here, which checks no certificate: 57467/10000 − 35913/6250 =
+      31/50000 = 0.00062, the gain the issue states, and the stated board has side
+      5.7467. The issue's bound leaves 0.07774 to the verified upper bound.
+
+      Stated lineage: "The measure builds on Hiroaki Hosono's rectangle data, Joost de
+      Winter's work and #1260. The stability proof builds on Ellsworth's packing, the
+      contact calculation in #1260 and the angular propagation method of #1287. See also
+      Evan Daniel's local result in #420." #1260 is closed with T-422 and T-423
+      registered; #1287, this author's report of lower bounds at 18 and 19, has triage
+      pending, with nothing registered and its first review pass made without its
+      certificate. The credit name asked is Gold14526. Stated AI assistance: "At my
+      request, OpenAI ChatGPT/Codex developed the refinements and proof arguments, ran
+      the computations, checked the results and prepared this submission." Stated scope:
+      no improvement to Ellsworth's upper bound, a separate numerical search of 135,000
+      starts, global optimality open, and the results "have not been formalized in a
+      proof assistant or independently confirmed by the project".
+
+      Open for the owner in think-785i, not decided. Credit, for the account and for the
+      predecessors the issue names. The evidence class of the lower bound, given two
+      checkers that share input, reduction, argument and the kernels of #1260. Whether
+      the centre-only stability statement and its escape barrier are recorded, and as
+      what beside T-423: an entry of its own, a strengthening of T-423 or evidence on
+      it. Whether the near-axis restriction, a restricted statement, is recorded at all
+      and as what. Licence and retention of the archive, and how the attachment reaches
+      a review, the proxy having refused it here. How the AI statement is recorded. A
+      first-pass blind review from the issue text was running under think-p926 (lane
+      r1314) when this was entered. The issue carries `intake`; no case label exists for
+      28, so none was added.

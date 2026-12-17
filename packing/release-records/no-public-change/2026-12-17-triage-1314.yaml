@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1314 (a reported strict lower bound s(28) > 57467/10000 = 5.74670, a
+  centre-only stability statement around Ellsworth's n = 28 packing and a near-axis
+  restriction) in packing/campaign/result-requests.yaml with triage pending and its
+  three results queued under the import bead think-785i. Records two watch reads in
+  packing/campaign/intake-watch.yaml. Registers no result, changes no rung or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).
