@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 150
+version: 151
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -97,7 +97,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T23:55:23.096Z
+updated_at: 2026-12-17T00:18:28.975Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -229,3 +229,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 ~23:15Z: PR 1312 merged (review of 1309: review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md). (A) s(75)=9: finite cover check independently verified by a clean-room integer checker (13,630,390 boxes, 0 undecided), M and margins recomputed; author's two checkers replayed; reduction to the finite check re-derived by hand, no formal proof. (B) rectangle bound: mass accounting independently verified; corner/wall geometry by author's programs replayed only; Lean read, not built. (C) chain complete for k>=9 at author-program status for sides 11-13 and >=14. No defect found. Next records pass: review notes on entries 1306 and 1309, main watch read, the 1279 deleted-comment discrepancy. Owner questions Q1-Q7 in the review.
 
 2026-12-16 23:52Z cycle: sweep (intake1216o.log) nothing new. Records pass lane running under think-y2h4 (review notes on 1306/1309 entries, main watch read, 1279 deleted-comment note).
+
+2026-12-17 ~00:20Z: PR 1313 merged (review notes on entries 1306 and 1309; main read through 3069072; fact note on 1279: the 12:15Z "superseded" comment is gone from the thread, API does not say who removed it). No new comments or repository movement. Sweep: record holds every issue, reply and comment; 19 follow-ups on closed issues remain held for the owner. No lanes running.
