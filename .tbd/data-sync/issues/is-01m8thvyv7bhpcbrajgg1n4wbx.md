@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 158
+version: 159
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -100,7 +100,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T03:18:29.048Z
+updated_at: 2026-12-17T03:54:25.304Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -242,3 +242,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 02:52Z cycle: new issue 1314 (Gold14526, n=28: s(28) > 5.74670 over T-422; centre-only stability radius 7/16 strengthening T-423; near-axis restriction 5+2/sqrt5). Certificate is an issue attachment (expected unreachable). Triage lane think-il7h (also the two deferred watch reads); first-pass review lane think-p926 (text-only, with an independent attempt at claim C). Sweep log intake1217c.log.
 
 2026-12-17 ~03:20Z: PR 1315 merged (triage 1314 on think-785i; watch reads: proofs repo through 8243d23 with pin 55900d3b untouched, main through b723d2d). Archive for 1314 not retrieved (proxy 403 on user-attachments; no other route tried). Register at n=28: lower 5.74608 (T-422), T-423 local isolation, upper 5.82444461667406 (Ellsworth 2025). First-pass review (think-p926) running.
+
+2026-12-17 03:52Z cycle: sweep (intake1217d.log) nothing new; only main's own merge of PR 1315 unread. Draft PR 1316 (first-pass review of 1314, think-p926) open, lane still working.
