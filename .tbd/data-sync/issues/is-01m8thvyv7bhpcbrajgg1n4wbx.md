@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 187
+version: 188
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -108,7 +108,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T16:55:17.138Z
+updated_at: 2026-12-17T17:55:10.478Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -292,3 +292,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 ~16:25Z: PR 1323 merged (project replies on 1278 and 1302 recorded with fact notes; main read through 1acaf039). Same mismatches as 1318: replies state V3/C3 and batching in think-31o1; main holds no rung and think-31o1 (unchanged since 15 Dec) lists only the 11 counts of 1269/1270/1271. Extra on 1278: the reply says witnesses match .pin certificates at every count, but 735/912/978 have no .pin; "we add it on import" though no import exists. No lanes running; record holds every issue, reply and comment.
 
 2026-12-17 16:52Z cycle: sweep (intake1217q.log) nothing new; only main's own merge of PR 1323 unread (next records pass). No lanes running.
+
+2026-12-17 17:52Z cycle: sweep (intake1217r.log) no new issue or comment. Unread watch rows: main's merge of PR 1323, and vitamoon/vitamoon head 25f5d73cb9ff (2 commits of 17 Dec past d8b6574; coordinator checked by git: README.md only, +12/-23). Both deferred to the next records pass.
