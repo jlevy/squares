@@ -5,14 +5,14 @@ title: "Import Gold14526: s(28) > 57467/10000 = 5.74670, centre-only stability o
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-17T02:59:07.454Z
-updated_at: 2026-12-17T02:59:07.454Z
+updated_at: 2026-12-17T04:58:49.157Z
 ---
 Claims, as issue 1314 states them (Gold14526, opened 2026-12-17T01:54:34Z), for 28 independently rotating unit squares with disjoint interiors, boundary contact allowed. (A) The strict lower bound s(28) > 57467/10000 = 5.74670, by the issue 0.00062 above T-422: a measure that changes the supports of 2,938 of the 3,074 input rows of issue 1260's table and keeps all masses, 7,068 distinct rectangles of total mass 27.9999756056808 after completion under the eight symmetries, two checkers covering every pose of a unit square inside [-0.00085, 5.74585]^2. (B) Centre-only stability around David Ellsworth's 2025 packing of side L*: with centres matched bijectively to the reference and every coordinate error at most 7/16, and no initial angular restriction, at side L* + 2h for 0 <= h <= 10^-4 every centre coordinate error is at most 17h and every |tan| of a relative angle modulo a quarter turn at most 22h (16 and 21 for h <= 0.00005); at h = 0 the issue says this strengthens T-423, and it states an escape barrier, a side strictly greater than L* + 0.0002 on any continuous motion from the reference to a different configuration of side at most L*. (C) If at least 25 tiles are parallel to the board its side is at least 5 + 2/sqrt 5; hence at side at most 5.82445 at least four tiles have unsigned tilt from the nearest axis greater than arctan(73/5000).
 
@@ -25,3 +25,7 @@ Stated lineage and credit: credit name Gold14526; the measure builds on Hiroaki 
 The register at n = 28, read on main at b723d2d: open; verified upper bound 5.82444461667406 (Ellsworth 2025, reported 5.82444461667405, degree 6); verified and reported lower bound 35913/6250 = 5.74608 (T-422, V3/C3, S2, Gold14526, issue 1260); T-423 (V3/C3, S2) is the simultaneous-motion local isolation of Ellsworth's packing over five neighbourhoods.
 
 Open, for the project owner, not decided here: credit (the account and the named predecessors); the evidence class of A given two checkers that share input, reduction and kernels; whether B is recorded, and as what beside T-423 (a new entry, a strengthening of it, or evidence on it); whether C, a restricted statement with no bound on s(28), is recorded at all and as what; licence and retention of the archive; how the attachment reaches a review, the proxy having refused it; how the AI statement is recorded. No case label exists for 28. The first-pass blind review from the issue text is think-p926's (lane r1314).
+
+## Notes
+
+First pass of the stage 4 review is on main (PR 1316, lane r1314, think-p926): docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md. Made without the archive: A and B asserted, not assessed; C proved by the reviewer by hand, not formalized, not second-read. Nothing registered. Second pass waits on the archive under think-w74h. Recorded in entry 1314 by PR 1317 (think-67tx).
