@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 165
+version: 166
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -102,7 +102,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T05:55:12.105Z
+updated_at: 2026-12-17T06:55:02.114Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -254,3 +254,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 ~05:20Z: PR 1317 merged (review note on entry 1314 with think-w74h in its beads; watch reads: Mira-Cult/math through 4317360, proof-theory notes only, 18-square folder unchanged; main through 8161a828). No new comments or issues. No lanes running.
 
 2026-12-17 05:52Z cycle: sweep (intake1217f.log) nothing new; only main's own merge of PR 1317 unread (rides with the next records pass). No lanes running.
+
+2026-12-17 06:52Z cycle: sweep (intake1217g.log) no new issue or comment. Unread watch rows: main's merge of PR 1317, and Mira-Cult/math head 01aaba453ab7 (3 commits past 4317360; coordinator checked by git: paths are README.md, notes/combinatorics/zero-free-permanents, notes/roundups; nothing under notes/geometry). Both deferred to the next records pass.
