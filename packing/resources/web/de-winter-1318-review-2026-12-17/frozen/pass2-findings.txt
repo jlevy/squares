@@ -1,0 +1,161 @@
+Second pass of the blind stage 4 review of issue 1318, by lane-r1318b (bead think-pix6),
+frozen 2026-12-17 UTC before its review prose.
+Reason: the author's comment of 2026-12-17T21:36:06Z (programs/issue-1318-comments-pass2.json)
+reports three more counts, 549, 847 and 907, in the same folder. The first-pass verdicts
+stand as frozen in findings.txt; nothing there is changed.
+Source: JoostdeWinter/square-packing at d5599d1b2fa11a9822f7080ba0c8d97c9d7aa78b
+(2026-12-17T22:34:51+01:00, "Add packings of 549, 847 and 907 squares at the Kaggle
+level"), the head when read and when this was frozen, one commit after the first pin
+94b9193cde3e960b6e10b816790cdbcd50e9e88d. The commit changes 126 files: it adds 124
+(44 under n549, 40 under n847, 40 under n907) and changes the root README.md and
+kaggle_level_dec17/README.md. All 115 files of n544, n581 and n902 and the root LICENSE
+are byte-identical at both pins, so the first pass is also the review of those three
+counts at the new head. The folder now holds 240 files, with the root LICENSE 241.
+Checkers: r1318_exact.py, r1318_run.py and r1318_bookkeeping.py, unchanged since their
+freeze (checker-frozen-digests.txt still verifies; the 13 self-tests pass again), called
+by r1318_pass2.py, which sets their count constants and was frozen before any program of
+the three new subfolders was opened (pass2-checker-frozen-digests.txt).
+
+Verdict. Each of the three certificates is a packing of n unit squares in [0, S_n]^2.
+
+  n    S_n exact                                       S_n decimal (terminates)     ceil12
+  549  23889507234607017534209/10^21                   23.889507234607017534209     23.889507234608
+  847  36122765317907992861/1220703125000000000        29.5917693484302277517312    29.591769348431
+  907  7470410553700676587/244140625000000000          30.598801627957971300352     30.598801627958
+
+DECIDED (both exact routes; exact agreement on side, least wall clearance, least pair gap)
+- Route 1 (sqpack.witness.exact_verify, GMP, all 150,426 / 358,281 / 410,871 pairs, on the
+  Witness/v2 file as submitted) and Route 2 (r1318_exact.py on the integer certificate and
+  again on the Witness/v2 file read as JSON; Method A on 5,242 / 7,917 / 8,548 pairs, Method
+  B clipping 620 / 321 / 347, 0 disagreements) accept all three. Zero touching pairs.
+- Every square is exactly unit; every corner lies in [0, S_n]^2; least wall clearance 0.
+- ceil12(S_n) is the comment's figure at each count (3/3).
+- Each S_n is strictly below the exact side of the standing witness; the three standing
+  files match the partition receipt's digests and were verified on both routes here.
+- 12/12 subject controls refused by both routes; in K1 Route 2's least pair gap is exactly
+  -1e-30 and in K2 its least wall clearance is exactly -1e-30.
+- The two encodings hold the same packing, square for square in the same corner order.
+
+Standing sides (corpus/n-325-1024/witnesses/v1; manifest author and source):
+  549  4777912833760089/200000000000000   = 23.889564168800445   prvsiyan (Kaggle notebook, via Evan Daniel's catalogue, 20 November 2026)
+  847  73990107795170479/2500000000000000 = 29.5960431180681916  Sergio Fernandez Rubio (GeiserX), GeiserX/squares-in-squares, 18 November 2026
+  907  306024799071827903/10000000000000000 = 30.6024799071827903 Sergio Fernandez Rubio (GeiserX), GeiserX/squares-in-squares, 18 November 2026
+Exact margins R_n - S_n (each terminates):
+  549  56934193427465791/10^21                   = 0.000056934193427465791
+  847  166944126482962823/39062500000000000000   = 0.0042737696379638482688
+  907  114946225775593739/31250000000000000000   = 0.003678279224818999648
+
+MEASURED (maintained tools; they decide nothing about validity)
+- devtools.contraction_margin --no-routes: standing margins 4.666364e-12, 1.436036e-9,
+  6.515046e-10; gain over margin 1.22e7, 2.98e6, 5.65e6; within_margin false at all three.
+- devtools.measure_identity against the standing packings, and exact tilt counts: F24.
+- Neighbour monotonicity against the manifest's sides: no count moves. The six sides of
+  this review (544, 549, 581, 847, 902, 907) increase with n.
+
+FINDINGS (numbered on from F14; all notes, none blocking)
+F15 (note, number system). As F1: rational throughout, one denominator D = 10^22 in the
+compact file, rotation datum t with tan(theta/2) = t/D, every square exactly unit and not
+scaled. t = 0 on 325 / 720 / 772 rows; no row has 0 < |t|/D < 1e-9. Corner denominators of
+the Witness/v2 files have up to 62 / 64 / 63 digits. The sides terminate at 21, 22 and 21
+decimal places.
+F16 (note, encodings and digests). The two encodings agree (above). Each new subfolder's
+SHA256SUMS matches every file it lists (43 / 39 / 39; only SHA256SUMS itself is unlisted).
+The comment states no digest and no commit.
+F17 (note, witness files). All three load as submitted, with claim (coordinate_provenance
+verified, method exact-algebraic) and the blocks source and certificate, as in F3.
+source.url names a Kaggle dataset (cosmorin's database v11 at 549, Packing Atlas v55 at 847
+and 907), not the folder.
+F18 (note, the comment's figures). The "current SquareMath value" is the standing side
+rounded upward at 14 places: at 549 the side has 15 places and ends in 5, at 847 and 907
+nearest rounding gives ...819 and ...279 where the comment has ...820 and ...280. "Below it
+by" is the exact margin rounded at 8 places. "Beyond the best public coordinates" is the
+least `adjusted` estimate of the subfolder's audit/screen.csv less S_n, rounded at 8 places;
+the estimate is a numerical survey figure and was not checked. At 847 and 907 the two
+columns print the same eight digits: the survey estimate is below the standing side by
+1.44e-9 and 6.52e-10.
+F19 (note, the small gain at 549). The margin is exactly 56934193427465791/10^21, positive.
+The comment's rounded bound 23.889507234608 is itself below the standing side, by
+0.000056934192445. The standing packing's contraction margin is 4.666e-12, so the gain is
+1.22e7 times the padding option D discounts. By the folder's survey the public layout the
+packing starts from is below the standing side by 2.41e-6, 4.2 per cent of the gain; that
+figure is read only.
+F20 (note, slack). No two squares touch in any of the three; least pair gaps about
+8.68e-18, 9.09e-18, 9.74e-18, at the 0-based pairs (174, 175), (118, 119), (94, 97). Walls
+are touched, on 60 / 156 / 184 corner coordinates. The bound proved is S_n.
+F21 (note, bundled references and notices). references/n-NNNN.yaml are this repository's
+standing witnesses byte for byte. Each new subfolder's notices/ holds the four files of
+n581/notices (Squares-Project-LICENSE, Evan-Daniel-LICENSE, GeiserX-NOTICE, Apache-2.0,
+same digests) and two new ones, Nevska-LICENSE.txt and Nevska-NOTICE.txt (Apache 2.0, "Squares
+in Squares Explorer, Copyright 2026 Nevska"). No licence text of a Kaggle dataset is in the
+folder. SOURCES.md states CC BY 4.0 for cosmorin's database v11 and Apache 2.0 for Packing
+Atlas v55, with the Atlas's own note of uncertainty about rights to a prior archive.
+F22 (note, the author's verify.py; read after both routes decided, then run). Not the
+program of the first three subfolders: 8,969 / 8,971 / 8,973 bytes, the three differing in
+constants only. Integers on the compact file: basis identity, walls by half-extent, every
+unordered pair by the four-axis test with tangency allowed, and a required count of
+n(n-1)/2 pairs; corners rebuilt and required equal to the Witness file; both files and the
+reference pinned by SHA-256; the reference parsed by fixed line layout, checked the same
+way and contracted to first contact; S_n required strictly below the contracted reference;
+exact tilt counts. It raises ValueError, uses the standard library only, opens no
+connection and writes no file. Unlike the first three's, it requires nothing of the
+leaderboard score, which it only prints. Sound as read. Run from a second fresh extraction
+with env -i, -I, -B, an empty HOME and unshare -n: exit 0 three times; every printed
+number equals this lane's exact value; the first-contact pairs equal contraction_margin's;
+the pair predicate ran 300,852 / 716,562 / 821,742 times, two full passes each; the output
+equals the subfolder's receipts/check.txt byte for byte at all three. run.py is the file
+of the first three subfolders (same digest) and was not run; method/ and audit/measure.py
+were neither run nor read, beyond run.py's docstring.
+F23 (note, the author's project receipts). receipts/project/contraction-*.json and
+identity-*.json reproduce here: margin, gain and contracted side equal as exact fractions,
+and every block of measure_identity equal (out/pass2/author-verify.json).
+F24 (note, identity against the standing packing; a measurement, kind not decided).
+549: a one-to-one nearest-centre match exists under the identity symmetry; 16 squares move
+beyond 0.1 (largest 0.587), 54 beyond 0.01; squares beyond 15 degrees 218 standing, 219 new
+(exact); exactly axis-parallel 321 standing, 325 new.
+847: no symmetry matches square for square; 201 squares move beyond 0.1 (largest 1.084);
+beyond 15 degrees 104 standing, 117 new; exactly axis-parallel 42 standing, 720 new.
+907: no symmetry matches square for square; 50 squares move beyond 0.1 (largest 0.710),
+159 beyond 0.01; beyond 15 degrees 125 standing, 126 new; exactly axis-parallel 429
+standing, 772 new. Under the least-displacement assignment none of the 126 tilted squares
+is paired with a standing square tilted the same way: 24 with one tilted the other way,
+102 with an untilted one.
+The exact tilt-class counts differ at every count, so none is the standing packing under a
+box symmetry, a relabelling or a uniform contraction of centres.
+F25 (note, neighbours). No count below n stands above S_n and none above n stands below
+it, at all three counts, and the six sides of this review are in order.
+F26 (note, Kaggle statements, read only). audit/leaderboard.json (version 384130835)
+prints Sunstone North Lab at 549 (8 December), Max Gridnev at 847 (14 December) and mambo
+at 907 (15 December). S_n is below each printed score by 6.56e-14, 2.72e-13 and 4.13e-13.
+The comment says "within 3E-13"; by the folder's own record that holds at 549 and 847 and
+not at 907. At 907 the printed score has 15 decimals and its 12-place ceiling is
+30.598801627959, one unit above the comment's figure. audit/score-history.csv lists
+earlier scores of other teams, the nearest above S_n by 3.0e-11 (rahulb26, 4 December, at
+549), 1.2e-10 (Cats and boxes, 29 November, at 847) and 6.2e-12 (bbarclay6, 4 December, at
+907). No leaderboard was fetched.
+F27 (note, AI disclosure). The comment says nothing about AI. The READMEs name GPT-6.3
+Astra (OpenAI). The new witness files' certificate.notes say "Computed with OpenAI ChatGPT
+(Codex)", where the first three say "OpenAI GPT-6 (Codex)". The commit carries
+Co-Authored-By: Claude Opus 5.5 and a Claude-Session line. This review ran on Claude.
+F28 (note, stated provenance and third-party data in the folder, read only). 549:
+method/donor.csv is said to hold the 549 rows of chimera_submission.csv from cosmorin's
+database v11; audit/register.json quotes the Union register v203's credit to JoeGun
+(jonathan1506) and venkateshwar jambula. 847 and 907: method/end534.tsv is said to hold a
+19-square end of the 534-square packing in submission_V54.csv of Packing Atlas v55, which
+the register associates with JoeGun; the READMEs say no 847 or 907 coordinates were an
+input, and that 907 extends the author's 735 construction (issue 1278). None was compared
+with a source.
+F29 (note, the project's reply). A reply of 2026-12-17T15:00:08Z on the issue, posted from
+the project account by another session, says the first three counts are "ACCEPTED
+(V3/C3)". The first pass states no rung and main holds none for those counts
+(packing/campaign/result-requests.yaml, the entry for 1318). This pass states none either.
+
+Deviations from programs/pass2-plan.md.
+D8. Custody covers the folder and the root LICENSE, as the first pass's did. The change to
+the root README.md was read with git diff and is not in out/pass2/custody.json.
+D9. r1318_pass2_author_compare.py was written after verify.py had been read and run; the
+frozen r1318_author_compare.py does not apply because the new verify.py prints other lines.
+It decides nothing about validity. The frozen r1318_count_pairs.py applied unchanged.
+D10. Whether 549, 847 or 907 is among the 183 counts of the pointer in issue 1281 (F13) was
+not determined: that issue's body does not list them.
+D11. Route 2 measured 5,242 / 7,917 / 8,548 pair gaps (squared centre distance below 8), as
+in D2.

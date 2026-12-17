@@ -1,0 +1,67 @@
+{
+ "program": "r1318_pass2.py books",
+ "python": "3.14.7",
+ "549": {
+  "threshold_on_abs_2cs": "1/2",
+  "new": {
+   "squares": 549,
+   "abs_2cs_above_threshold": 219,
+   "abs_2cs_zero": 325,
+   "abs_2cs_below_3_over_100": 326
+  },
+  "standing": {
+   "squares": 549,
+   "abs_2cs_above_threshold": 218,
+   "abs_2cs_zero": 321,
+   "abs_2cs_below_3_over_100": 326
+  },
+  "readme_standing_and_new": [
+   218,
+   219
+  ],
+  "readme_counts_confirmed": true,
+  "counts_differ": true
+ },
+ "847": {
+  "threshold_on_abs_2cs": "1/2",
+  "new": {
+   "squares": 847,
+   "abs_2cs_above_threshold": 117,
+   "abs_2cs_zero": 720,
+   "abs_2cs_below_3_over_100": 730
+  },
+  "standing": {
+   "squares": 847,
+   "abs_2cs_above_threshold": 104,
+   "abs_2cs_zero": 42,
+   "abs_2cs_below_3_over_100": 743
+  },
+  "readme_standing_and_new": [
+   104,
+   117
+  ],
+  "readme_counts_confirmed": true,
+  "counts_differ": true
+ },
+ "907": {
+  "threshold_on_abs_2cs": "1/2",
+  "new": {
+   "squares": 907,
+   "abs_2cs_above_threshold": 126,
+   "abs_2cs_zero": 772,
+   "abs_2cs_below_3_over_100": 781
+  },
+  "standing": {
+   "squares": 907,
+   "abs_2cs_above_threshold": 125,
+   "abs_2cs_zero": 429,
+   "abs_2cs_below_3_over_100": 782
+  },
+  "readme_standing_and_new": [
+   125,
+   126
+  ],
+  "readme_counts_confirmed": true,
+  "counts_differ": true
+ }
+}

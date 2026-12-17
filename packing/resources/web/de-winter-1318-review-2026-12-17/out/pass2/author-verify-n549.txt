@@ -1,0 +1,10 @@
+PASS  549 unit squares, both exact encodings, four walls, 150,426 pairs
+Side                         23.889507234607017534209
+12-place upper bound         23.889507234608
+PASS  Reference walls, 150,426 pairs, first-contact pair (166, 175)
+Listed, rounded down         23.8895641688004450000000
+Contracted, rounded down     23.8895641687957786361071
+Gain beyond contraction >=   0.0000569341887611018981
+Tilted more than 15 degrees       218 before, 219 after
+Kaggle score minus new side  0.00000000000006555291001524150483200718218192514751
+Archived leaderboard         version 384130835 Sunstone North Lab

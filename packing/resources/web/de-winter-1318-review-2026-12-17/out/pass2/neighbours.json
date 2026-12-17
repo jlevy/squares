@@ -1,0 +1,79 @@
+{
+ "program": "r1318_pass2.py books",
+ "python": "3.14.7",
+ "549": {
+  "manifest_counts": 700,
+  "manifest_author": "prvsiyan",
+  "manifest_source_name": "Kaggle competition notebook",
+  "manifest_source_tier": "evand_seed",
+  "manifest_source_url": "https://www.kaggle.com/code/prvsiyan/a-square-deal-research-to-verified-packings",
+  "manifest_source_date": "2026-11-20",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-11-20",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/prvsiyan/a-square-deal-research-to-verified-packings",
+   "who": "prvsiyan"
+  },
+  "manifest_side_exact": "4777912833760089/200000000000000",
+  "below_n_with_standing_side_above_new": [],
+  "above_n_with_standing_side_below_new": [],
+  "standing_side_n_minus_1": "23.8714463976743509",
+  "standing_side_n_plus_1": "23.9040143823770361",
+  "non_exact_entries": 9
+ },
+ "847": {
+  "manifest_counts": 700,
+  "manifest_author": "Sergio Fern\u00e1ndez Rubio (GeiserX)",
+  "manifest_source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)",
+  "manifest_source_tier": "geiserx_f64",
+  "manifest_source_url": "https://github.com/GeiserX/squares-in-squares/tree/71e8a1c9",
+  "manifest_source_date": "2026-11-18",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-11-20",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/prvsiyan/a-square-deal-research-to-verified-packings",
+   "who": "prvsiyan"
+  },
+  "manifest_side_exact": "73990107795170479/2500000000000000",
+  "below_n_with_standing_side_above_new": [],
+  "above_n_with_standing_side_below_new": [],
+  "standing_side_n_minus_1": "29.5808987673089464",
+  "standing_side_n_plus_1": "29.6058845085071184",
+  "non_exact_entries": 9
+ },
+ "907": {
+  "manifest_counts": 700,
+  "manifest_author": "Sergio Fern\u00e1ndez Rubio (GeiserX)",
+  "manifest_source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)",
+  "manifest_source_tier": "geiserx_f64",
+  "manifest_source_url": "https://github.com/GeiserX/squares-in-squares/tree/71e8a1c9",
+  "manifest_source_date": "2026-11-18",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-11-20",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/prvsiyan/a-square-deal-research-to-verified-packings",
+   "who": "prvsiyan"
+  },
+  "manifest_side_exact": "306024799071827903/10000000000000000",
+  "below_n_with_standing_side_above_new": [],
+  "above_n_with_standing_side_below_new": [],
+  "standing_side_n_minus_1": "30.5913781508397127",
+  "standing_side_n_plus_1": "30.6058845085428430",
+  "non_exact_entries": 9
+ },
+ "pending_sides_of_this_review": {
+  "sides": {
+   "544": "23.7941295452996529005056",
+   "549": "23.8895072346070175342090",
+   "581": "24.5937748817863849602048",
+   "847": "29.5917693484302277517312",
+   "902": "30.5140787740619704216119",
+   "907": "30.5988016279579713003520"
+  },
+  "increasing_with_n": true,
+  "pairs_out_of_order": []
+ }
+}

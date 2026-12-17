@@ -1,0 +1,10 @@
+PASS  907 unit squares, both exact encodings, four walls, 410,871 pairs
+Side                         30.598801627957971300352
+12-place upper bound         30.598801627958
+PASS  Reference walls, 410,871 pairs, first-contact pair (473, 906)
+Listed, rounded down         30.6024799071827903000000
+Contracted, rounded down     30.6024799065312857005929
+Gain beyond contraction >=   0.0036782785733144002409
+Tilted more than 15 degrees       125 before, 126 after
+Kaggle score minus new side  0.000000000000412699648
+Archived leaderboard         version 384130835 mambo

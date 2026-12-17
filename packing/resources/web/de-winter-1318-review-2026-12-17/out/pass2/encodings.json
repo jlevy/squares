@@ -1,0 +1,28 @@
+{
+ "program": "r1318_pass2.py books",
+ "python": "3.14.7",
+ "549": {
+  "squares_pin": 549,
+  "squares_witness": 549,
+  "side_equal": true,
+  "squares_with_the_same_four_corners": 549,
+  "squares_with_the_same_corner_order": 549,
+  "same_packing": true
+ },
+ "847": {
+  "squares_pin": 847,
+  "squares_witness": 847,
+  "side_equal": true,
+  "squares_with_the_same_four_corners": 847,
+  "squares_with_the_same_corner_order": 847,
+  "same_packing": true
+ },
+ "907": {
+  "squares_pin": 907,
+  "squares_witness": 907,
+  "side_equal": true,
+  "squares_with_the_same_four_corners": 907,
+  "squares_with_the_same_corner_order": 907,
+  "same_packing": true
+ }
+}

@@ -1,0 +1,10 @@
+PASS  847 unit squares, both exact encodings, four walls, 358,281 pairs
+Side                         29.5917693484302277517312
+12-place upper bound         29.591769348431
+PASS  Reference walls, 358,281 pairs, first-contact pair (78, 79)
+Listed, rounded down         29.5960431180681916000000
+Contracted, rounded down     29.5960431166321560343373
+Gain beyond contraction >=   0.0042737682019282826061
+Tilted more than 15 degrees       104 before, 117 after
+Kaggle score minus new side  0.00000000000027235769418913878734892360604252886882
+Archived leaderboard         version 384130835 Max Gridnev

@@ -1,0 +1,196 @@
+{
+ "program": "r1318_pass2_author_compare.py",
+ "python": "3.14.7",
+ "549": {
+  "output_bytes": 607,
+  "output_sha256": "2d187abf926f51d01d01c3e315ee23f238a3bf0c8d545cc2ec6f330fb1ad2d31",
+  "shipped_receipts_check_txt_sha256": "2d187abf926f51d01d01c3e315ee23f238a3bf0c8d545cc2ec6f330fb1ad2d31",
+  "output_lines": [
+   "PASS  549 unit squares, both exact encodings, four walls, 150,426 pairs",
+   "Side                         23.889507234607017534209",
+   "12-place upper bound         23.889507234608",
+   "PASS  Reference walls, 150,426 pairs, first-contact pair (166, 175)",
+   "Listed, rounded down         23.8895641688004450000000",
+   "Contracted, rounded down     23.8895641687957786361071",
+   "Gain beyond contraction >=   0.0000569341887611018981",
+   "Tilted more than 15 degrees       218 before, 219 after",
+   "Kaggle score minus new side  0.00000000000006555291001524150483200718218192514751",
+   "Archived leaderboard         version 384130835 Sunstone North Lab"
+  ],
+  "pair_predicate_calls": 300852,
+  "pairs_per_packing": 150426,
+  "this_lane_contracted_side_22_places": "23.8895641687957786361071",
+  "this_lane_gain_beyond_contraction_22_places": "0.0000569341887611018981",
+  "this_lane_gain_beyond_contraction_exact": "83012080930828884787015972371145650567210675586648469454923098287438934534733681986544260972832494563675288266059/1458035720490386730911367504005027584661100431281380474277257555504580275015009127068640241255349000000000000000000000",
+  "checks": {
+   "pass_line_names_all_pairs": true,
+   "side_equal": true,
+   "ceil12_equal": true,
+   "reference_line_names_all_pairs": true,
+   "first_contact_pair_equal": true,
+   "listed_equal": true,
+   "contracted_equal": true,
+   "gain_beyond_contraction_equal": true,
+   "tilt_counts_equal": true,
+   "kaggle_difference_equal": true,
+   "pair_predicate_calls_are_two_full_passes": true,
+   "output_is_the_shipped_receipt": true
+  },
+  "all_equal": true,
+  "project_receipts": {
+   "contraction": {
+    "format": true,
+    "n": true,
+    "side": true,
+    "lambda_star": true,
+    "binding_pair": true,
+    "contracted_side": true,
+    "margin": true,
+    "against_side": true,
+    "against_gain": true,
+    "against_gain_over_margin": true,
+    "against_within_margin": true,
+    "same_standing_file": true,
+    "same_new_file": true
+   },
+   "identity": {
+    "side_difference_exact": true,
+    "nearest_centre": true,
+    "assignment": true,
+    "bands": true,
+    "centred": true,
+    "tilts_new": true,
+    "tilts_standing": true
+   },
+   "all_equal": true
+  }
+ },
+ "847": {
+  "output_bytes": 599,
+  "output_sha256": "6226d87968aeee24dc8848d520957c9f2d2f3d9633371b1c691ef60270ca4d05",
+  "shipped_receipts_check_txt_sha256": "6226d87968aeee24dc8848d520957c9f2d2f3d9633371b1c691ef60270ca4d05",
+  "output_lines": [
+   "PASS  847 unit squares, both exact encodings, four walls, 358,281 pairs",
+   "Side                         29.5917693484302277517312",
+   "12-place upper bound         29.591769348431",
+   "PASS  Reference walls, 358,281 pairs, first-contact pair (78, 79)",
+   "Listed, rounded down         29.5960431180681916000000",
+   "Contracted, rounded down     29.5960431166321560343373",
+   "Gain beyond contraction >=   0.0042737682019282826061",
+   "Tilted more than 15 degrees       104 before, 117 after",
+   "Kaggle score minus new side  0.00000000000027235769418913878734892360604252886882",
+   "Archived leaderboard         version 384130835 Max Gridnev"
+  ],
+  "pair_predicate_calls": 716562,
+  "pairs_per_packing": 358281,
+  "this_lane_contracted_side_22_places": "29.5960431166321560343373",
+  "this_lane_gain_beyond_contraction_22_places": "0.0042737682019282826061",
+  "this_lane_gain_beyond_contraction_exact": "31941281754577946809162559952476149778209711879821937000071014792269935748902025792369101565795556896828504878772858807449240859252291985862860344007/7473798354381117684499355473563984917119408181909939626239281117666451860885404990200846952223761872396565320174930081227617214185562744140625000000000",
+  "checks": {
+   "pass_line_names_all_pairs": true,
+   "side_equal": true,
+   "ceil12_equal": true,
+   "reference_line_names_all_pairs": true,
+   "first_contact_pair_equal": true,
+   "listed_equal": true,
+   "contracted_equal": true,
+   "gain_beyond_contraction_equal": true,
+   "tilt_counts_equal": true,
+   "kaggle_difference_equal": true,
+   "pair_predicate_calls_are_two_full_passes": true,
+   "output_is_the_shipped_receipt": true
+  },
+  "all_equal": true,
+  "project_receipts": {
+   "contraction": {
+    "format": true,
+    "n": true,
+    "side": true,
+    "lambda_star": true,
+    "binding_pair": true,
+    "contracted_side": true,
+    "margin": true,
+    "against_side": true,
+    "against_gain": true,
+    "against_gain_over_margin": true,
+    "against_within_margin": true,
+    "same_standing_file": true,
+    "same_new_file": true
+   },
+   "identity": {
+    "side_difference_exact": true,
+    "nearest_centre": true,
+    "assignment": true,
+    "bands": true,
+    "centred": true,
+    "tilts_new": true,
+    "tilts_standing": true
+   },
+   "all_equal": true
+  }
+ },
+ "907": {
+  "output_bytes": 565,
+  "output_sha256": "16692025341b7126210f9773e6b91ae64d838e69090afdeb0bf7127d5d480803",
+  "shipped_receipts_check_txt_sha256": "16692025341b7126210f9773e6b91ae64d838e69090afdeb0bf7127d5d480803",
+  "output_lines": [
+   "PASS  907 unit squares, both exact encodings, four walls, 410,871 pairs",
+   "Side                         30.598801627957971300352",
+   "12-place upper bound         30.598801627958",
+   "PASS  Reference walls, 410,871 pairs, first-contact pair (473, 906)",
+   "Listed, rounded down         30.6024799071827903000000",
+   "Contracted, rounded down     30.6024799065312857005929",
+   "Gain beyond contraction >=   0.0036782785733144002409",
+   "Tilted more than 15 degrees       125 before, 126 after",
+   "Kaggle score minus new side  0.000000000000412699648",
+   "Archived leaderboard         version 384130835 mambo"
+  ],
+  "pair_predicate_calls": 821742,
+  "pairs_per_packing": 410871,
+  "this_lane_contracted_side_22_places": "30.6024799065312857005929",
+  "this_lane_gain_beyond_contraction_22_places": "0.0036782785733144002409",
+  "this_lane_gain_beyond_contraction_exact": "2841714315851760412810258910036599750393696641503917548304579980939726193307878263477077/772566367449207703259235790470358278402688810353373484590760815021043390869140625000000000",
+  "checks": {
+   "pass_line_names_all_pairs": true,
+   "side_equal": true,
+   "ceil12_equal": true,
+   "reference_line_names_all_pairs": true,
+   "first_contact_pair_equal": true,
+   "listed_equal": true,
+   "contracted_equal": true,
+   "gain_beyond_contraction_equal": true,
+   "tilt_counts_equal": true,
+   "kaggle_difference_equal": true,
+   "pair_predicate_calls_are_two_full_passes": true,
+   "output_is_the_shipped_receipt": true
+  },
+  "all_equal": true,
+  "project_receipts": {
+   "contraction": {
+    "format": true,
+    "n": true,
+    "side": true,
+    "lambda_star": true,
+    "binding_pair": true,
+    "contracted_side": true,
+    "margin": true,
+    "against_side": true,
+    "against_gain": true,
+    "against_gain_over_margin": true,
+    "against_within_margin": true,
+    "same_standing_file": true,
+    "same_new_file": true
+   },
+   "identity": {
+    "side_difference_exact": true,
+    "nearest_centre": true,
+    "assignment": true,
+    "bands": true,
+    "centred": true,
+    "tilts_new": true,
+    "tilts_standing": true
+   },
+   "all_equal": true
+  }
+ }
+}

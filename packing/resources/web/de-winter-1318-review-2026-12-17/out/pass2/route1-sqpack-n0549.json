@@ -1,0 +1,29 @@
+{
+ "program": "r1318_run.py",
+ "python": "3.14.7",
+ "n": 549,
+ "valid": true,
+ "loader_as_submitted": "accepted",
+ "softschema_schema_named": "witness.schema.yaml",
+ "claim_as_submitted": {
+  "coordinate_provenance": "verified",
+  "method": "exact-algebraic",
+  "limitations": "An upper bound only. No optimality or priority claim."
+ },
+ "representation": "corners",
+ "side": "23889507234607017534209/1000000000000000000000",
+ "pairs_tested": 150426,
+ "touching_pairs": 0,
+ "container_contacts": 60,
+ "minimum_containment_clearance": "0",
+ "minimum_best_pair_gap": "1673538426183716464603284092260042544502061929130892066909284608417666631589/192832258943023732047252138414570276670592571842657508773292014857851680176086425781250000000",
+ "failure_count": 0,
+ "failures_first": [],
+ "seconds": 6.79,
+ "bytes": 343280,
+ "sha256": "0cf4db51450cab7762cf381f768af4dd2501c8cdb749ed7f3450dca807e92133",
+ "claimed12": "23.889507234608",
+ "side_le_claimed": true,
+ "claimed_is_exact_ceil12": true,
+ "routes_agree_exactly": true
+}
