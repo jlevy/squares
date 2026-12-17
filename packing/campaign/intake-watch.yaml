@@ -4265,3 +4265,19 @@ repositories:
       looked at on 17 December at 15:05Z, and no issue newer than 1318 existed. Project
       replies of 15:00Z on issues 1278 and 1302 are not recorded in this pass.
       JoostdeWinter/square-packing was still at its 94b9193 read.
+  # The records pass of 17 December 2026 for the project replies on issues 1278 and
+  # 1302, lane rec1217p (think-uf79).
+  - url: https://github.com/jlevy/squares
+    read_through: 1acaf0396dc7e6f42fa20444108ce9ef31091b84
+    read_on: '2026-12-17'
+    note: >-
+      Main through #1322: the two commits past the 4118e1d read, the records commit of
+      lane rec1217o and its merge. They record the project replies of 17 December on
+      issues 1281 and 1318 with a note on each, two reads in this file and one release
+      record, three files in all, and register nothing. Main retains it. Nothing to
+      import. On issues 1278 and 1302 the one comment past each entry's read_through, a
+      project reply of 15:00:05Z and one of 15:00:06Z, is recorded in this pass. Issues
+      1279, 1281, 1290, 1306, 1309, 1314 and 1318 had no comment past the read_through
+      their entries hold when they were looked at on 17 December at 15:57Z, and no
+      issue newer than 1318 existed. JoostdeWinter/square-packing was still at its
+      94b9193 read, and the sweep named no other watched repository without an owner.
