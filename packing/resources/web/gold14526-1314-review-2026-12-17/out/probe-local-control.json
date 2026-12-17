@@ -1,0 +1,60 @@
+[
+ {
+  "d": 0.894,
+  "window": false,
+  "poses": 4000000,
+  "a_sw": {
+   "disjoint": 523311,
+   "least_facing_gap": -1.38496562039548,
+   "separated_only_by_another_edge": 152937
+  },
+  "b_se": {
+   "disjoint": 522789,
+   "least_facing_gap": -1.3752009024654606,
+   "separated_only_by_another_edge": 152733
+  },
+  "d_nw": {
+   "disjoint": 524042,
+   "least_facing_gap": -1.3764672696417275,
+   "separated_only_by_another_edge": 153612
+  },
+  "e_ne": {
+   "disjoint": 525298,
+   "least_facing_gap": -1.382824537362353,
+   "separated_only_by_another_edge": 153735
+  },
+  "a_and_e_disjoint": 22712,
+  "d_and_b_disjoint": 22334,
+  "least_jump_minus_half_d": -0.8168257688356076,
+  "least_cross_jump_minus_half_d": -0.8157390528732458
+ },
+ {
+  "d": 0.99,
+  "window": false,
+  "poses": 4000000,
+  "a_sw": {
+   "disjoint": 691052,
+   "least_facing_gap": -1.479995485672847,
+   "separated_only_by_another_edge": 221011
+  },
+  "b_se": {
+   "disjoint": 689958,
+   "least_facing_gap": -1.4691822074281946,
+   "separated_only_by_another_edge": 221043
+  },
+  "d_nw": {
+   "disjoint": 691556,
+   "least_facing_gap": -1.4705845603415102,
+   "separated_only_by_another_edge": 221732
+  },
+  "e_ne": {
+   "disjoint": 692776,
+   "least_facing_gap": -1.4776244876831424,
+   "separated_only_by_another_edge": 221969
+  },
+  "a_and_e_disjoint": 45881,
+  "d_and_b_disjoint": 45055,
+  "least_jump_minus_half_d": -0.9739070985079502,
+  "least_cross_jump_minus_half_d": -0.9990483098201142
+ }
+]
