@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 185
+version: 186
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -108,7 +108,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T15:55:30.475Z
+updated_at: 2026-12-17T16:23:50.280Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -288,3 +288,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 ~15:30Z: PR 1322 merged (replies recorded on 1281 and 1318, each with a fact note where the reply differs from main; Mira-Cult through 85b6380, logic notes only; main through 4118e1d7). The other session posted project replies at 15:00Z on 1278, 1302, 1318 stating "ACCEPTED (V3/C3)" and batching in think-31o1; main holds no V3/C3 for these and think-31o1 lists only the counts of 1269/1270/1271. Replies on 1278 and 1302 still to record. Owner question: correct the replies or bring the record and think-31o1 into line.
 
 2026-12-17 15:52Z cycle: sweep (intake1217p.log) no new issue; unowned: project replies on 1278 and 1302 (15:00Z), main. Records lane think-uf79 records both with fact checks against main and think-31o1.
+
+2026-12-17 ~16:25Z: PR 1323 merged (project replies on 1278 and 1302 recorded with fact notes; main read through 1acaf039). Same mismatches as 1318: replies state V3/C3 and batching in think-31o1; main holds no rung and think-31o1 (unchanged since 15 Dec) lists only the 11 counts of 1269/1270/1271. Extra on 1278: the reply says witnesses match .pin certificates at every count, but 735/912/978 have no .pin; "we add it on import" though no import exists. No lanes running; record holds every issue, reply and comment.

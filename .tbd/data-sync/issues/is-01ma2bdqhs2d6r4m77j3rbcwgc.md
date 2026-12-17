@@ -3,9 +3,9 @@ type: is
 id: is-01ma2bdqhs2d6r4m77j3rbcwgc
 title: "Records pass: project replies of 17 December on issues 1278 and 1302, main watch read"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-rec1217p
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-17T15:55:06.679Z
-updated_at: 2026-12-17T16:22:55.058Z
+updated_at: 2026-12-17T16:23:49.865Z
 started_at: 2026-12-17T15:55:07.616Z
+closed_at: 2026-12-17T16:23:49.865Z
+close_reason: PR 1323 merged
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
