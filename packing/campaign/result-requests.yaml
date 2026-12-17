@@ -48667,3 +48667,188 @@ issues:
       reaches a review, the evidence class of the lower bound, whether the stability
       statement and the restriction are recorded and as what, and whether a second
       pass runs.
+  - number: 1318
+    title: 'Smaller certified upper bounds for n = 544, 581 and 902'
+    author: JoostdeWinter
+    opened: '2026-12-17'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports exactly certified packings at n = 544, 581 and 902, each
+      with a side below what the issue calls the current SquareMath value and below the
+      best public coordinates he could find, in folder kaggle_level_dec17 of
+      JoostdeWinter/square-packing, one subfolder per count with an offline exact
+      checker. By the issue, 544 combines 75 squares of a public 542-square packing with
+      469 of a public 544-square packing, both from Kaggle datasets, and reoptimizes the
+      joint; 581 is a new diagonal-strip construction that uses a 19-square end pattern
+      from a public 534-square packing; and 902 starts from a public Kaggle layout, most
+      of its gain over SquareMath already public. It says Kaggle leaderboard entrants
+      reached the same scores earlier, within 2E-10, with coordinates that are not
+      public, makes no priority claim over them, and says GPT-6.3 Astra did the work.
+    read_through: '2026-12-17T10:20:19Z'
+    results:
+    - key: n544-upper
+      claim: >-
+        s(544) <= 23.794129545300 (rounded upward at 12 places), stated as 0.00157518
+        below the SquareMath value 23.79570472205076 and 0.00010159 beyond the best
+        public coordinates, by a packing that combines 75 squares from the 542-square
+        packing in goodpjw2008's Union Register v179 with 469 squares from the
+        544-square packing in jinusun's Bank Merge + Hopper v77 (credited there to
+        jonathan1506) and reoptimizes the joint.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not retained, and no certificate has
+        been checked here. Credit for a composite of third-party public packings, the
+        Kaggle sources' licences and retention, the kind of the result and how the
+        earlier leaderboard score is recorded are the owner's, in think-wyhb.
+      queued: true
+      bead: think-wyhb
+    - key: n581-upper
+      claim: >-
+        s(581) <= 24.593774881787 (rounded upward at 12 places), stated as 0.00226824
+        below the SquareMath value 24.59604311779712 and 0.00226823 beyond the best
+        public coordinates, by a new diagonal-strip construction that uses a 19-square
+        end pattern from the 534-square packing in Evgen Dvorkin's Packing Atlas v55 and
+        no 581-square coordinates.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not retained, and no certificate has
+        been checked here. Credit, the licence and retention of the end pattern's
+        source, the kind of the result and how the earlier leaderboard score is recorded
+        are the owner's, in think-wyhb.
+      queued: true
+      bead: think-wyhb
+    - key: n902-upper
+      claim: >-
+        s(902) <= 30.514078774062 (rounded upward at 12 places), stated as 0.00257904
+        below the SquareMath value 30.51665781869815 and 0.00021285 beyond the best
+        public coordinates, by a packing that starts from the public layout in Alex
+        Chilton's starter kit v193 (identical rows in jazivxt's Boxed In v115); the
+        issue says most of its gain over SquareMath was already public.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not retained, and no certificate has
+        been checked here. Credit for a refinement of a third-party public layout, that
+        layout's licence and retention, the kind of the result and how the earlier
+        leaderboard score is recorded are the owner's, in think-wyhb.
+      queued: true
+      bead: think-wyhb
+    beads: [think-wyhb, think-0d11]
+    answer_bead: think-wyhb
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 17 December 2026 from the issue body (think-tomy); it had no
+      comment. The issue links the folder at the repository's main branch and names no
+      commit, release or digest. The source was read at
+      94b9193cde3e960b6e10b816790cdbcd50e9e88d (10:19:51Z on 17 December 2026, the head,
+      one commit past the 4d837b7 read: "Add packings of 544, 581 and 902 squares at the
+      Kaggle level"), with `git show` from a clone made without a checkout; that commit
+      is the pin of this entry. Nothing is retained, no certificate was checked and no
+      program was run. The commit adds folder kaggle_level_dec17 (116 files: a README
+      and subfolders n544 with 41 files and 826,829 bytes, n581 with 36 and 931,960, and
+      n902 with 38 and 1,777,958) and two lines of the root README, and changes no other
+      file. Each subfolder holds witnesses/n-0NNN.txt (a header with the count and the
+      side's numerator over the denominator 10^22, then one row per square) and
+      witnesses/n-0NNN.yaml (Witness/v2, ids W-graph-cut-20261216-n0544,
+      W-six-intervals-20261216-n0581 and W-double-stair-20261217-n0902), verify.py and
+      run.py, a README, REPLAY.md, SOURCES.md and SHA256SUMS, method/ with the search
+      and rebuild programs in Python and C++, audit/ with a survey of public files and
+      one leaderboard row, receipts/, notices/, and under references/ a copy of the
+      published witness of this project at the count. The repository's licence is MIT.
+
+      Stated by the issue and the folder and not checked. The exact sides are
+      23.7941295452996529005056 at 544, 24.5937748817863849602048 at 581 and
+      30.5140787740619704216119 at 902. Each verify.py checks the four walls and every
+      pair of the new packing and of the reference with the standard library alone.
+      Each receipts/project holds what the folder calls local results of this
+      project's two verification routes and of its contraction-margin and identity
+      tools at main 95cef16, with the scope "Local format and side checks only. No
+      filing or project decision." Each audit/screen.csv surveys public files: 133
+      observations over 64 collections at 544, 127 over 62 at 581, 136 over 63 at 902.
+      The leaderboard rows, from version 383697876 of inversion's per-puzzle notebook
+      on Kaggle: Sunstone North Lab at 544 on 13 December 2026 (09:19:44 UTC) and at
+      581 on 7 December (15:47:30 UTC), mambo at 902 on 15 December (11:48:15 UTC),
+      with the new sides 1.01e-13 and 1.32e-13 below the first two prints and 9.36e-13
+      below the third, differences the READMEs call numerical ties; "No optimality or
+      priority claim is made." The leaderboard was not read here.
+
+      The sources and licences as SOURCES.md gives them, none opened or verified here.
+      At 544: `submission.csv` of goodpjw2008's Union Register v179
+      (https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/179),
+      whose register credits samanyu1808, windnict and JoeGun, and `submission.csv` of
+      jinusun's Bank Merge + Hopper v77
+      (https://www.kaggle.com/datasets/jinusun/squares-in-squares-bank-merge-hopper/versions/77),
+      whose source table refers to jonathan1506's notebook; both listings are given as
+      CC BY 4.0. At 581: `submission_V54.csv` of Evgen Dvorkin's Packing Atlas v55
+      (https://www.kaggle.com/datasets/evgendvorkin/squares-in-squares-dataset-v1/versions/55),
+      listed as Apache 2.0, with the remark that the version's verification report
+      "notes uncertainty about rights to an upstream archive"; it says the public
+      register associates the 534-square case with JoeGun (jonathan1506). At 902:
+      `best_current.csv` of Alex Chilton's starter kit v193
+      (https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit/versions/193),
+      with the same 902 rows in jazivxt's Boxed In v115; SOURCES.md states no licence
+      for either and says "File identity alone does not establish first authorship."
+      Against this file: jinusun's dataset is a source no entry named before; Chilton's
+      starter kit v193 and Dvorkin's Packing Atlas v55 are the versions the entry for
+      #1271 names; goodpjw2008's dataset is that of #1279 and #1281, which name no
+      version and v191; and jazivxt's Boxed In appears in earlier entries at v63.
+
+      What the record holds, as facts. All three counts are beyond the n <= 324 corpus:
+      none has a case file, a register result or a T-id, and the exact-side register
+      has no entry for them. The standing packing at each is the published witness of
+      the n = 325 to 1024 partition (corpus/n-325-1024/witnesses/v1, which
+      packing/storage/published-partitions.yaml pins by tree digest). Its manifest.json
+      was fetched on 17 December 2026 (749,613 bytes, SHA-256
+      f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5, the tree digest
+      not recomputed) and gives, each rational and marked accepted on both project
+      routes: at 544 the side 118978523610253783/5000000000000000 = 23.7957047220507566,
+      author avazaku, a Kaggle notebook by way of Evan Daniel's catalogue, source date
+      1 December 2026; at 581 the side 122980215588985561/5000000000000000 =
+      24.5960431177971122, author Sergio Fernández Rubio (GeiserX), from
+      GeiserX/squares-in-squares, source date 18 November 2026; at 902 the side
+      76291644546745367/2500000000000000 = 30.5166578186981468, author malyshevdanil, a
+      Kaggle notebook by way of Evan Daniel's catalogue, source date 24 November 2026.
+      The issue's three "current SquareMath" values are these sides rounded upward at
+      14 places. With the sides the witness headers state, the exact differences,
+      standing less new, are 0.0015751767511036994944 at 544, 0.0022682360107272397952
+      at 581 and 0.0025790446361763783881 at 902, which round to the issue's three
+      figures, and each 12-place bound of the issue is the exact ceiling of the stated
+      side. That arithmetic takes the new sides as the files state them: the packings
+      were not verified here, and devtools.contraction_margin was not run, so the
+      measure of option D (think-b0w5) is not taken. Two older entries hold bounds at
+      544, #715 and #719 at about 23.8284271248, both above the standing side.
+
+      Relation to #1279 and #1281. 544 and 902 are among the 183 counts listed in the
+      body of #1279, the pointer to public Kaggle packings below the SquareMath values;
+      581 is not. The body of #1281 covers 805, 911 and 980 alone and its comment's 17
+      rows name none of 544, 581 and 902, so the pointer at 902 that this issue cites
+      as #1281 is in the list of #1279, which the title of #1281 names and its body
+      does not hold; the folder's READMEs cite issue 1279 for it at 544 and 902. By the
+      folder's own figures the part beyond the best public coordinates it surveyed is
+      0.00010159 at 544 and 0.00021285 at 902 of the differences above, and nearly all
+      of the difference at 581. No side of #1279's attachment is on record to compare.
+
+      Open for the owner in think-wyhb, not decided. Credit: who is recorded as the
+      finder of a packing that is at 544 a composite of two third-party public
+      packings, at 581 a construction on a third party's end pattern and at 902 a
+      refinement of a third party's layout, and how the datasets, their publishers and
+      the people their registers credit are named. The licences of the Kaggle sources
+      and what may be retained: the CC BY 4.0 and Apache 2.0 statements are the
+      source's, the 902 inputs carry none, and no dataset was opened. The earlier
+      leaderboard scores: three entrants reached the same scores to within 2E-10
+      without public coordinates, and whether and how that is recorded, and what a
+      side-only leaderboard entry means for report order, are not decided. The AI
+      statement: the issue says "GPT-6.3 Astra did the work" and the READMEs that
+      GPT-6.3 Astra (OpenAI) did so under the direction of Joost de Winter, while the
+      commit carries a "Co-Authored-By: Claude Opus 5.5" trailer, the difference the
+      review of #1290 records as its finding F6. The kind of each result under the
+      exact-sides rule and against which predecessor it is measured, the standing
+      witness or the public layouts #1279 points to; and whether 544 and 902 ride with
+      #1279's import (think-224f) and whether the three join the batched n = 325 to
+      1024 partition publish (think-31o1) once reviewed. A stage 4 blind review is
+      running under think-0d11 (lane r1318); it is not on main. JoostdeWinter/square-packing
+      is a watched repository, and intake-watch.yaml takes its read through this
+      commit. No case label exists for these counts, so the issue carries `intake`
+      alone.

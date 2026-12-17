@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1318 (reported upper bounds at n = 544, 581 and 902, sides
+  23.794129545300, 24.593774881787 and 30.514078774062 at 12 places) in
+  packing/campaign/result-requests.yaml with triage pending and its three results
+  queued under the import bead think-wyhb. Records three watch reads in
+  packing/campaign/intake-watch.yaml. Registers no result, changes no rung or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).
