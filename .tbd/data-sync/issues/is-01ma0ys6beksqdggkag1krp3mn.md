@@ -3,9 +3,9 @@ type: is
 id: is-01ma0ys6beksqdggkag1krp3mn
 title: First-pass blind review of issue 1314 (Gold14526, n=28) from the issue text; certificate archive is an issue attachment
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1314
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-17T02:54:56.366Z
-updated_at: 2026-12-17T03:44:44.126Z
+updated_at: 2026-12-17T04:00:47.468Z
 started_at: 2026-12-17T02:54:57.384Z
+closed_at: 2026-12-17T04:00:47.468Z
+close_reason: PR 1316 merged; first pass on main; second pass held on think-w74h
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

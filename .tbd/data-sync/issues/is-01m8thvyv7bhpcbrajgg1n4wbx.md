@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 159
+version: 161
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -97,10 +97,11 @@ child_order_hints:
   - is-01ma0ys5vnz8d8t0acwbhqqp7b
   - is-01ma0ys6beksqdggkag1krp3mn
   - is-01ma0z0vhzcb33gtzq22768vf6
+  - is-01ma12hr7911nfdm7n9g34gsk7
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T03:54:25.304Z
+updated_at: 2026-12-17T04:00:47.771Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -244,3 +245,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 ~03:20Z: PR 1315 merged (triage 1314 on think-785i; watch reads: proofs repo through 8243d23 with pin 55900d3b untouched, main through b723d2d). Archive for 1314 not retrieved (proxy 403 on user-attachments; no other route tried). Register at n=28: lower 5.74608 (T-422), T-423 local isolation, upper 5.82444461667406 (Ellsworth 2025). First-pass review (think-p926) running.
 
 2026-12-17 03:52Z cycle: sweep (intake1217d.log) nothing new; only main's own merge of PR 1315 unread. Draft PR 1316 (first-pass review of 1314, think-p926) open, lane still working.
+
+2026-12-17 ~04:30Z: PR 1316 merged (first-pass review of 1314: review-2026-12-17-gold14526-1314-n28-lower-and-stability.md). A not assessed (needs the table; statement arithmetic and counting argument check out; clean-room 1260 cover on main can decide it once the archive arrives). B estimate not assessed; barrier follows from it. C proved independently by the reviewer (hand proof, not formalized, not second-read); numerics suggest the family minimum is 5+2sqrt2/3, so the claim is true but not sharp. Second pass waits on the archive: think-w74h (open, unclaimed). Next records pass: review note on entry 1314, main watch read.
