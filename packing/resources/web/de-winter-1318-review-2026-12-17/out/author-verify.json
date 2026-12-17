@@ -1,0 +1,97 @@
+{
+ "program": "r1318_author_compare.py",
+ "python": "3.14.7",
+ "544": {
+  "output_bytes": 677,
+  "output_sha256": "e5439ba7507f570db0727c1cf3e8dd4643882c277a6aee498a76aab3f8e68787",
+  "output_lines": [
+   "PASS    544 exact unit squares. All four walls and 147,696 pairs per packing.",
+   "Side    23.7941295452996529005056",
+   "Kaggle  23.79412954529975401923132169163975125717671769602074",
+   "Saving  0.00000000000010111872572169163975125717671769602074 against the printed score",
+   "Listed  23.7957047220507566",
+   "Saving  0.0015751767511036994944 against the listed SquareMath side",
+   "Saving  0.001575176746170053870652 after uniform centre contraction, rounded down",
+   "PASS    143 squares tilted over 15 degrees before and 155 now",
+   "Saving  0.0001015873631237674944 against the best estimate in the included public survey",
+   "The survey rows are comparison data. This script does not redownload the public files."
+  ],
+  "pair_predicate_calls": 295392,
+  "pairs_per_packing": 147696,
+  "this_lane_saving_after_contraction_24_places": "0.001575176746170053870652",
+  "checks": {
+   "pass_line_names_all_pairs": true,
+   "side_equal": true,
+   "kaggle_saving_equal": true,
+   "listed_equal": true,
+   "saving_against_listed_equal": true,
+   "saving_after_contraction_equal": true,
+   "public_estimate_saving_equal": true,
+   "tilt_counts_equal": true,
+   "pair_predicate_calls_are_two_full_passes": true
+  },
+  "all_equal": true
+ },
+ "581": {
+  "output_bytes": 668,
+  "output_sha256": "53b1311433f07e070e56bf0f7fd790619f84499eef8da795acf4445371e02bb0",
+  "output_lines": [
+   "PASS    581 exact unit squares. All four walls and 168,490 pairs per packing.",
+   "Side    24.5937748817863849602048",
+   "Kaggle  24.59377488178651707292144384885118582521640615186371",
+   "Saving  0.00000000000013211271664384885118582521640615186371 against the printed score",
+   "Listed  24.5960431177971122",
+   "Saving  0.0022682360107272397952 against the listed SquareMath side",
+   "Saving  0.002268235302898915019226 after uniform centre contraction, rounded down",
+   "PASS    93 strongly tilted squares before and 94 now",
+   "Saving  0.0022682348453668867952 against the best estimate in the included public survey",
+   "The survey rows are comparison data. This script does not redownload the public files."
+  ],
+  "pair_predicate_calls": 336980,
+  "pairs_per_packing": 168490,
+  "this_lane_saving_after_contraction_24_places": "0.002268235302898915019226",
+  "checks": {
+   "pass_line_names_all_pairs": true,
+   "side_equal": true,
+   "kaggle_saving_equal": true,
+   "listed_equal": true,
+   "saving_against_listed_equal": true,
+   "saving_after_contraction_equal": true,
+   "public_estimate_saving_equal": true,
+   "tilt_counts_equal": true,
+   "pair_predicate_calls_are_two_full_passes": true
+  },
+  "all_equal": true
+ },
+ "902": {
+  "output_bytes": 613,
+  "output_sha256": "8d0015e74f04f2c9d2446de62655b0a8cd791488f7095d332ee7da1d9a83fd97",
+  "output_lines": [
+   "PASS    902 unit squares. All four walls and 406,351 pairs per packing.",
+   "PASS    More than 15 degrees from an axis, 299 before and 300 now.",
+   "Side    30.5140787740619704216119",
+   "Kaggle  30.514078774062906",
+   "Saving  0.0000000000009355783881 against the printed score",
+   "Listed  30.5166578186981468",
+   "Saving  0.0025790446361763783881 against the listed SquareMath side",
+   "Saving  0.002579044630116153149778 after uniform centre contraction, rounded down",
+   "Saving  0.0002128479188072863881 against the best estimate in the included public survey",
+   "The survey rows are comparison data. This script does not redownload the public files."
+  ],
+  "pair_predicate_calls": 812702,
+  "pairs_per_packing": 406351,
+  "this_lane_saving_after_contraction_24_places": "0.002579044630116153149778",
+  "checks": {
+   "pass_line_names_all_pairs": true,
+   "side_equal": true,
+   "kaggle_saving_equal": true,
+   "listed_equal": true,
+   "saving_against_listed_equal": true,
+   "saving_after_contraction_equal": true,
+   "public_estimate_saving_equal": true,
+   "tilt_counts_equal": true,
+   "pair_predicate_calls_are_two_full_passes": true
+  },
+  "all_equal": true
+ }
+}

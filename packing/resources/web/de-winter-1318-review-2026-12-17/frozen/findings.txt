@@ -1,0 +1,125 @@
+Findings of the blind stage 4 review of issue 1318, frozen 2026-12-17 UTC before the
+review prose. Source: JoostdeWinter/square-packing at
+94b9193cde3e960b6e10b816790cdbcd50e9e88d, folder kaggle_level_dec17 (116 files, with the
+root LICENSE 117). Issue read at 10:20:19Z state (no comment); body unchanged when
+re-read after the routes had decided (label `intake` added by the triage lane).
+
+Verdict. Each of the three certificates is a packing of n unit squares in [0, S_n]^2.
+
+  n    S_n exact                                     S_n decimal (terminates)     ceil12
+  544  464729092681633845713/19531250000000000000    23.7941295452996529005056    23.794129545300
+  581  240173582829945165627/9765625000000000000     24.5937748817863849602048    24.593774881787
+  902  305140787740619704216119/10^22                30.5140787740619704216119    30.514078774062
+
+Route 1 (sqpack.witness.exact_verify, GMP, all 147,696 / 168,490 / 406,351 pairs, on the
+Witness/v2 file as submitted) and Route 2 (r1318_exact.py, on the integer certificate and
+again on the Witness/v2 file read as JSON; Method A on 5,210 / 5,488 / 9,158 pairs, Method B
+clipping 455 / 258 / 993, 0 disagreements) agree exactly on side, least wall clearance (0)
+and least pair gap. Controls K1-K4: 12 of 12 refused by both routes. Self-tests: 13 of 13.
+ceil12(S_n) is the issue's figure at each count.
+
+Standing sides (corpus/n-325-1024/witnesses/v1, receipt digests match, both routes accept):
+  544  118978523610253783/5000000000000000 = 23.7957047220507566  avazaku (Kaggle notebook, via Evan Daniel's catalogue)
+  581  122980215588985561/5000000000000000 = 24.5960431177971122  Sergio Fernandez Rubio (GeiserX)
+  902  76291644546745367/2500000000000000  = 30.5166578186981468  malyshevdanil (Kaggle notebook, via Evan Daniel's catalogue)
+No T-id: packing/frontier/results.yaml holds no entry above 324.
+Exact margins R_n - S_n: 0.0015751767511036994944, 0.0022682360107272397952,
+0.0025790446361763783881 (each terminates). contraction_margin --no-routes: standing margins
+4.933646e-12, 7.078283e-10, 6.060225e-12; gain over margin 3.19e8, 3.20e6, 4.26e8;
+within_margin false at all three.
+
+F1 (note, number system). Rational throughout. The compact file has one denominator
+D = 10^22 for the side and every centre, and a rotation datum t with tan(theta/2) = t/D, so
+the edge direction ((D^2-t^2)/(D^2+t^2), 2Dt/(D^2+t^2)) is a rational point of the unit
+circle and every square is exactly unit, not scaled. t = 0 on 377 / 479 / 90 rows. At 902,
+454 rows have 0 < |t|/D < 1e-9. The Witness/v2 file stores four corners per square as
+reduced fractions, denominators up to 64 / 64 / 67 digits.
+F2 (note, encodings and digests). The two encodings hold the same packing square for
+square, in the same corner order, with the same side. Each subfolder's SHA256SUMS matches
+every file it lists (40 / 35 / 37; only SHA256SUMS itself is unlisted). The issue states no
+digest.
+F3 (note, witness files). All three load as submitted. Each carries claim
+(coordinate_provenance verified, method exact-algebraic) and two further blocks, source and
+certificate. "verified" is the schema's word for coordinates this repository can re-derive;
+whether an import keeps it is the import's. source.url names a Kaggle dataset of a parent
+packing, not the folder.
+F4 (note, the issue's figures). The "current SquareMath value" is the standing side rounded
+upward at 14 places at all three counts; at 581 nearest rounding gives ...711, the issue has
+...712. "Below it by" is the exact margin rounded at 8 places. "Beyond the best public
+coordinates" is the folder's audit/best.csv estimate less S_n, rounded at 8 places; the
+estimate is a numerical survey figure, not an exact certificate, and was not checked.
+F5 (note, slack). No two squares touch in any of the three; least pair gaps about 8.75e-18,
+9.62e-18, 8.71e-18. Walls are touched (148 / 108 / 60 corner coordinates on the boundary).
+The side stated is the packing's own extent; the bound proved is S_n.
+F6 (note, bundled references and notices). references/n-NNNN.yaml are this repository's
+standing witnesses byte for byte (SHA-256 equal to the partition receipt). notices/ holds
+Squares-Project-LICENSE.txt (byte-identical to this repository's LICENSE), Evan Daniel's MIT
+notice, and at 581 GeiserX's NOTICE and Apache-2.0. The root LICENSE is MIT, Joost de Winter,
+the file earlier reviews pinned. No licence text of a Kaggle dataset is in the folder;
+SOURCES.md states CC BY 4.0 for the two 544 parents and Apache 2.0 for Packing Atlas v55, and
+notes the latter's own report of uncertainty about an upstream archive. No licence is stated
+for the 902 starting layout.
+F7 (note, the author's verify.py; read after both routes decided, then run). Three files
+that differ in constants and the tilt class only. Integers on the compact file: basis
+identity, walls by half-extent, every pair by the four-axis test with tangency allowed (the
+exhaustive flag is set, so no pair is skipped); corners rebuilt and required equal to the
+Witness file; both files pinned by SHA-256; the reference parsed by fixed line layout,
+checked the same way and contracted to first contact; tilt-class counts; arithmetic of the
+survey rows. It raises ValueError, so it also stops under -O. Standard library only, no
+network, no writes. Sound as read. Run from a fresh extraction with env -i, -I, -B and no
+network namespace: exit 0 three times; every printed number equals this lane's exact value;
+the pair predicate ran 295,392 / 336,980 / 812,702 times, two full passes each. At 544 and
+902 the output equals the folder's receipts/offline.txt byte for byte; 581 ships no such
+receipt. main() also requires S < Kaggle score < contracted reference, so the program fails
+if a leaderboard constant changes; COUNTS, REVISION and three imports are unused.
+run.py (identical in the three subfolders) and everything under method/ were not run;
+run.py --prepare downloads dependencies and method/rebuild/replay.py --fetch can request
+Kaggle. Only run.py's docstring was read.
+F8 (note, the author's project receipts). receipts/project/contraction-*.json and
+identity-*.json, made with this repository's tools at 95cef1654a, reproduce here: margin and
+gain equal as exact fractions, and the assignment and centred blocks of measure_identity are
+equal.
+F9 (note, identity against the standing packing; a measurement, kind not decided).
+544: a one-to-one nearest-centre match exists under one box symmetry; 26 squares move beyond
+0.1 (largest 0.819), 153 beyond 0.01; squares beyond 15 degrees 143 standing, 155 new (exact).
+581: no symmetry matches square for square; 124 squares move beyond 0.1 (largest 0.890);
+strongly tilted squares 93 standing, 94 new (exact); 479 of 581 new squares are exactly
+axis-parallel against 49 standing.
+902: no symmetry matches square for square; 640 squares move beyond 0.1 (largest 1.098);
+squares beyond 15 degrees 299 standing, 300 new (exact).
+The exact tilt-class counts differ at every count, so none is the standing packing under a
+box symmetry, a relabelling or a uniform contraction of centres. The public layouts the
+issue names as starting points are not in this repository and were not fetched, so whether
+544 and 902 are refinements of those layouts is as the author states it.
+F10 (note, neighbours). Against the manifest's sides no count below n stands above S_n and
+none above n stands below it, at all three counts.
+F11 (note, Kaggle statements, read only). audit/leaderboard.json prints Sunstone North Lab
+at 544 and 581 and mambo at 902. S_n is below each printed score by 1.01e-13, 1.32e-13 and
+9.36e-13, within 2e-10 as the issue says. At 902 the printed score has 15 decimals and its
+12-place ceiling is 30.514078774063, one unit above the issue's figure. The folder says the
+scores guided the search and that no coordinates of those teams were used. No leaderboard
+was fetched.
+F12 (note, AI disclosure). The issue and the READMEs name GPT-6.3 Astra (OpenAI). The witness
+files' certificate.notes say "Computed with OpenAI GPT-6 (Codex)". The commit carries
+Co-Authored-By: Claude Opus 5.5 and a Claude-Session line. This review ran on Claude.
+F13 (note, cross-reference). The issue cites 1281 for the earlier public gain at 902; the
+folder cites 1279 at 544 and 902, which its author marked superseded by 1281. 544 and 902
+are among the 183 counts of that pointer; 581 is not.
+F14 (note, the survey). audit/screen.csv (133 / 127 / 136 rows) and best.csv are numerical
+estimates from Kaggle files. verify.py checks their arithmetic only. Not checked here.
+
+Deviations from the frozen plan.
+D1. Self-tests: 13, the nine of controls-plan.json and four more (the grid through the pin
+reader, the pin rotation datum, a unit rhombus, a decimal scalar refused).
+D2. Route 2 measures the gap of every pair at squared centre distance below 8 and skips
+only beyond; pairs from 2 to 8 are decided by the filter and measured as well, so that the
+least gap is the least over all pairs.
+D3. H9: the folder's references are the standing witnesses, so H9 reduces to H7. The "best
+public coordinates" are not in the folder.
+D4. Two programs were written after the checker freeze and after verify.py was read:
+r1318_count_pairs.py and r1318_author_compare.py. They decide nothing about validity.
+D5. verify.py ran under the uv-managed CPython 3.14.7 with env -i, -I, -B and unshare -n.
+D6. The two maintained tools read byte-identical copies of the witnesses beside a copy of
+this repository's schema, through r1278_runmod.py of the 1278 packet, used in place.
+D7. Before the plan freeze the python3 on PATH listed the keys of manifest.json once.
+Nothing rests on it.
