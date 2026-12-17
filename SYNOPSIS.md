@@ -2110,6 +2110,7 @@ case or experiment separately.
 | [wand125’s Lean 4 Proof of s(11) and of the Eight Optimal Layouts (#1297): Stage 4 Technical Review](docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md) | dated review record | record | retained | — |
 | [Poojan Vachharajani’s Lean 4 Proof of $s(k^2 - 6) = k$ for Every $k \ge 11$ (#1306): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md) | dated review record | record | retained | — |
 | [Hakan Karakuş’s $s(75) = 9$, a Rectangle Bound and $s(k^2 - 6) = k$ for Every $k \ge 9$ (#1309): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md) | dated review record | record | retained | — |
+| [Gold14526’s Lower Bound s(28) > 57467/10000, Centre-Only Stability and a Near-Axis Restriction (#1314): Stage 4 Mathematical Review, First Pass Without the Certificate](docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |

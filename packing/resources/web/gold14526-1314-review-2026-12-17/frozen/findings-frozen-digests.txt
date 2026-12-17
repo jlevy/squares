@@ -1,0 +1,1 @@
+2c05193e72ece889250a9bbaab743663f4c4fb5243de70597d2fb7b817640c69  frozen/findings.txt

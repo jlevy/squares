@@ -1,0 +1,35 @@
+{
+ "K0c_touching": 0.0,
+ "K0c_overlapped_1e-9": -9.999999717180685e-10,
+ "K0c_rotated_contact": 0.0,
+ "K0c_pass": true,
+ "K0a_above": {
+  "d": 0.7171067811865475,
+  "window": true,
+  "poses": 84831,
+  "a_sw": {
+   "disjoint": 7,
+   "least_facing_gap": 0.0014045604173231752,
+   "separated_only_by_another_edge": 0
+  },
+  "b_se": {
+   "disjoint": 6,
+   "least_facing_gap": 0.00048660183638726817,
+   "separated_only_by_another_edge": 0
+  },
+  "d_nw": {
+   "disjoint": 4,
+   "least_facing_gap": 0.00042954269679840174,
+   "separated_only_by_another_edge": 0
+  },
+  "e_ne": {
+   "disjoint": 11,
+   "least_facing_gap": 0.0007481790686719725,
+   "separated_only_by_another_edge": 0
+  },
+  "a_and_e_disjoint": 0,
+  "d_and_b_disjoint": 0
+ },
+ "K0a_below_poses": 0,
+ "K0a_pass": true
+}
