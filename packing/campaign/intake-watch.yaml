@@ -4213,3 +4213,19 @@ repositories:
       1306, 1309 and 1314 had no comment past the read_through their entries hold when
       they were looked at on 17 December at 11:00Z, and no issue newer than 1318
       existed.
+  # The records pass of 17 December 2026 after the review of issue 1318, lane rec1217l
+  # (think-687w).
+  - url: https://github.com/jlevy/squares
+    read_through: 4cdd01d8036ad7f332b430634e14234fef7a570c
+    read_on: '2026-12-17'
+    note: >-
+      Main through #1320: the eight commits past the eda0338 read, the merges of #1319
+      (issue 1318 entered with triage pending, its three results queued on think-wyhb,
+      three reads in this file and one release record) and #1320 (the stage 4 review of
+      issue 1318, de Winter's upper bounds at n = 544, 581 and 902, all three decided
+      valid on two exact routes at the source's 94b9193). They add one review document
+      with its packet of 43 files and its document-map and SYNOPSIS rows, change two
+      campaign records, add one release record, and register nothing. Main retains it.
+      Nothing to import. Issues 1281, 1290, 1306, 1309, 1314 and 1318 had no comment
+      past the read_through their entries hold when they were looked at on 17 December
+      at 12:00Z, and no issue newer than 1318 existed.

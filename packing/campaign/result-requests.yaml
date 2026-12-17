@@ -48847,8 +48847,71 @@ issues:
       exact-sides rule and against which predecessor it is measured, the standing
       witness or the public layouts #1279 points to; and whether 544 and 902 ride with
       #1279's import (think-224f) and whether the three join the batched n = 325 to
-      1024 partition publish (think-31o1) once reviewed. A stage 4 blind review is
-      running under think-0d11 (lane r1318); it is not on main. JoostdeWinter/square-packing
-      is a watched repository, and intake-watch.yaml takes its read through this
-      commit. No case label exists for these counts, so the issue carries `intake`
-      alone.
+      1024 partition publish (think-31o1) once reviewed. The stage 4 blind review is
+      think-0d11's (lane r1318); it is on main, as the note below records.
+      JoostdeWinter/square-packing is a watched repository, and intake-watch.yaml takes
+      its read through this commit. No case label exists for these counts, so the issue
+      carries `intake` alone.
+
+      The stage 4 blind review is on main, recorded here on 17 December 2026
+      (think-687w):
+      docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+      (lane r1318, think-0d11; receipts in
+      packing/resources/web/de-winter-1318-review-2026-12-17/), made at
+      eda0338ab318fe6ef1603c88d72c86a94972c211 on the source at this entry's pin,
+      94b9193cde3e960b6e10b816790cdbcd50e9e88d, the head when it ended. Its verdict, as
+      it states it: "all three packings are valid, and each proves the upper bound the
+      issue states". Two exact routes decided every file, this repository's
+      sqpack.witness.exact_verify over all pairs in GMP rationals (147,696 pairs at
+      544, 168,490 at 581 and 406,351 at 902) and a clean-room verifier written from
+      the READMEs before the source's programs were opened, run on both encodings; they
+      agree exactly on the side, the least wall clearance and the least pair gap at
+      each count, and 12 of 12 subject controls were refused by both. The author's
+      verify.py was then read and run in isolation, once per count, and every number it
+      prints equals the value held there; the verdict does not rely on that run. It
+      decides the exact sides 23.7941295452996529005056 at 544,
+      24.5937748817863849602048 at 581 and 30.5140787740619704216119 at 902, that each
+      bound of the issue is the exact 12-place ceiling of its side, that the issue's
+      three "current SquareMath" values are the standing sides rounded upward at 14
+      places, and the exact margins, standing less new, 0.0015751767511036994944,
+      0.0022682360107272397952 and 0.0025790446361763783881. The witness files load as
+      submitted, the two encodings hold the same packing at each count, and the
+      reference file of each subfolder is this repository's standing witness byte for
+      byte.
+
+      Measured there, by the maintained tools, which decide nothing about validity. The
+      measure of option D (think-b0w5), devtools.contraction_margin on exact sides: the
+      standing contraction margins are 4.934e-12 at 544, 7.078e-10 at 581 and 6.060e-12
+      at 902, the gains 1.575e-3, 2.268e-3 and 2.579e-3, and `within_margin` is false
+      at every count, so by that measure none of the three is the standing packing with
+      its padding removed. The relation to the standing packings,
+      devtools.measure_identity and exact tilt-class counts: at 544 a symmetry of the
+      box pairs the two packings square for square, 26 squares move beyond 0.1 and 518
+      of 544 lie within 0.1 of a standing square, the standing arrangement with a
+      changed joint; at 581 and at 902 no symmetry pairs them, with 124 and 640 squares
+      moved beyond 0.1, different arrangements from the standing ones. The tilt-class
+      counts differ at every count. The review does not decide the kind of any of the
+      three: "Whether a count is a new arrangement or a refinement is the owner's to
+      record." Against the manifest's sides, adopting the bounds would move no
+      neighbouring count.
+
+      Not checked there. No Kaggle data was fetched, no dataset, notebook, leaderboard
+      or metric, so the public layouts are not in hand: the two parents at 544, the end
+      pattern at 581, the starting layout at 902, the survey estimates and the
+      leaderboard scores are as the author states them, and the issue's "beyond the
+      best public coordinates" figures are read only. The relation of the 902 packing
+      to the public layout it starts from is therefore as the author states it. run.py
+      and the programs under method/ were not run, so no replay of the construction is
+      on file. Three statements about AI differ (its finding F12): the issue and the
+      READMEs name GPT-6.3 Astra (OpenAI), the witness files' certificate notes say
+      "Computed with OpenAI GPT-6 (Codex)", and the commit carries a "Co-Authored-By:
+      Claude Opus 5.5" trailer; the review ran on Claude and says it shares a system
+      family with the trailer. Its fourteen findings are all notes, none blocking; F13
+      is the pointer recorded above, the issue citing #1281 for the earlier public gain
+      at 902 where the folder cites #1279. So the review accepts the three bounds on
+      what it checked. It registers nothing: triage stays pending, the three results
+      stay queued on think-wyhb, and every owner question stays open, the review's
+      eight among them: credit at each count, the acceptability of the licences, the
+      kind, the Kaggle scores, the gain already public, registration and its path into
+      the n = 325 to 1024 partition, the witness's `claim` value and which AI statement
+      the record carries.
