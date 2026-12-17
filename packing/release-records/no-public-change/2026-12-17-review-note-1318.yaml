@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Adds to the entry for issue 1318 in packing/campaign/result-requests.yaml a note that
+  links the stage 4 review on main and states what it decides, measures and leaves
+  unchecked at n = 544, 581 and 902. Records one watch read in
+  packing/campaign/intake-watch.yaml. Registers no result, changes no rung or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).
