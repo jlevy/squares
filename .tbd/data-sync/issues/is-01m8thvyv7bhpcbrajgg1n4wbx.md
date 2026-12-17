@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 164
+version: 165
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -102,7 +102,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T05:13:01.065Z
+updated_at: 2026-12-17T05:55:12.105Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -252,3 +252,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 04:52Z cycle: sweep (intake1217e.log) no new issue; unread watch rows: main (through 8161a828) and Mira-Cult/math head 43173605f5c0 (2 commits, newest about "Graph Clocks", other mathematics by title). Records pass lane running under think-67tx (1314 review note plus the two reads).
 
 2026-12-17 ~05:20Z: PR 1317 merged (review note on entry 1314 with think-w74h in its beads; watch reads: Mira-Cult/math through 4317360, proof-theory notes only, 18-square folder unchanged; main through 8161a828). No new comments or issues. No lanes running.
+
+2026-12-17 05:52Z cycle: sweep (intake1217f.log) nothing new; only main's own merge of PR 1317 unread (rides with the next records pass). No lanes running.
