@@ -3,9 +3,9 @@ type: is
 id: is-01ma1t8pb019b14zh2ackg7xm2
 title: "Triage issue 1318 (de Winter: upper bounds at n=544, 581, 902) and watch reads of de Winter, Mira-Cult and main"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1318
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-17T10:55:15.805Z
-updated_at: 2026-12-17T11:12:53.587Z
+updated_at: 2026-12-17T11:26:44.079Z
 started_at: 2026-12-17T10:55:17.173Z
+closed_at: 2026-12-17T11:26:44.079Z
+close_reason: PR 1319 merged; import bead think-wyhb
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

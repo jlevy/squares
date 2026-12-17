@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 173
+version: 174
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -105,7 +105,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T11:01:39.909Z
+updated_at: 2026-12-17T11:26:44.491Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -267,3 +267,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 09:52Z cycle: sweep (intake1217j.log) unchanged; nothing new.
 
 2026-12-17 10:52Z cycle: new issue 1318 (de Winter: certified upper bounds at n=544, 581, 902; folder kaggle_level_dec17, head 94b9193cde3e; composites/reoptimizations of public Kaggle packings, no priority claim over leaderboard entrants). Triage lane think-tomy (also watch reads: de Winter, Mira-Cult through 01aaba4, main); blind review lane think-0d11 (two exact routes). Sweep log intake1217k.log.
+
+2026-12-17 ~11:25Z: PR 1319 merged (triage 1318 on think-wyhb; watch reads: de Winter through 94b9193, Mira-Cult through 01aaba4 with geometry untouched, main through eda0338). Counts 544/581/902 are beyond the n<=324 corpus: no T-id; standing packings are the published witnesses in corpus/n-325-1024 (authors avazaku, Sergio Fernandez Rubio, malyshevdanil); exact gains 0.0015751767..., 0.0022682360..., 0.0025790446... as stated sides, nothing verified yet. Source commit carries a Claude Opus 5.5 co-author trailer while the issue says GPT-6.3 Astra. Review lane think-0d11 running.
