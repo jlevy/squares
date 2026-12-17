@@ -48543,7 +48543,7 @@ issues:
         whether and as what it is recorded is the owner's, in think-785i.
       queued: true
       bead: think-785i
-    beads: [think-785i, think-p926]
+    beads: [think-785i, think-p926, think-w74h]
     answer_bead: think-785i
     replies: []
     close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -48616,7 +48616,54 @@ issues:
       what beside T-423: an entry of its own, a strengthening of T-423 or evidence on
       it. Whether the near-axis restriction, a restricted statement, is recorded at all
       and as what. Licence and retention of the archive, and how the attachment reaches
-      a review, the proxy having refused it here. How the AI statement is recorded. A
-      first-pass blind review from the issue text was running under think-p926 (lane
-      r1314) when this was entered. The issue carries `intake`; no case label exists for
-      28, so none was added.
+      a review, the proxy having refused it here. How the AI statement is recorded. The
+      first-pass blind review from the issue text is think-p926's (lane r1314); it is on
+      main, as the note below records. The issue carries `intake`; no case label exists
+      for 28, so none was added.
+
+      The first pass of the stage 4 blind review is on main, recorded here on 17
+      December 2026 (think-67tx):
+      docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+      (lane r1314, think-p926; receipts in
+      packing/resources/web/gold14526-1314-review-2026-12-17/), made at
+      b723d2d193c1867ac5837a50468d36d37a277c03. It was made without the certificate: the
+      archive was not in hand, the triage's one request for the link having been
+      refused and the review lane not trying it, and it read the issue text and what
+      main holds; in its
+      words it "gives no verdict on Claims A and B". Claim by claim, at the statuses it
+      gives. The lower bound: asserted, not assessed, and the capture property, every
+      unit square in the board taking at least one unit of mass, rests on the author's
+      two checkers, not read and not replayed. Recomputed there from the statement in
+      exact arithmetic: the side is the board's width and the gain over T-422 is
+      31/50000; the stated count of 7,068 and total mass equal, to the places given,
+      those of #1260's table as main records it, the new table not having been seen.
+      The counting step, from capture, zero mass on edges and total mass below 28 to
+      strictness, is proved there on four conditions: non-negative masses, supports of
+      positive width and height, the total taken over the completed set, and capture
+      for every closed unit square in the closed board. The centre-only stability
+      statement: asserted, not assessed; that its h = 0 case contains every
+      neighbourhood of T-423 is recomputed, of the statement only, and the escape
+      barrier is proved there to follow from the stability statement, which is not
+      assessed. The near-axis restriction: proved there, theorem and consequence, by
+      the reviewer's own argument by hand, written from the statement without the
+      archive's parallel.md; in its words the proof "has not been formalized or read by
+      a second reviewer". 73 is the largest numerator over 5000 that the route it
+      reconstructed gives, 74 failing. Neither stated digest was compared, nothing
+      having been downloaded.
+
+      Of its eleven findings F1 is blocking for any verdict on the first two claims (the
+      certificate was not in hand, "a limit of the review environment and no defect of
+      the submission") and the other ten are notes. Among them: the restriction is not
+      shown sharp, a double-precision search of 25 parallel and three free squares
+      finding nothing below 5 + 2 sqrt 2/3, which it calls evidence and no proof (F3);
+      by the issue's own table the secondary checker has 2,199 fewer mass leaves than
+      a full binary tree over its intervals would give (F7); main holds the clean-room
+      cover of #1260's review, which can decide the new table without the author's
+      programs and has not been run on it (F8); and the two lower-bound checkers share
+      one theorem, as the issue says (F10). It registers nothing. A second pass waits
+      on the archive, under think-w74h: that cover on the new table, then the stability
+      proof. Triage stays pending, the three results stay queued on think-785i, and
+      every owner question stays open, the review's six among them: how the archive
+      reaches a review, the evidence class of the lower bound, whether the stability
+      statement and the restriction are recorded and as what, and whether a second
+      pass runs.

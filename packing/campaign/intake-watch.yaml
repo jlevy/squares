@@ -4125,3 +4125,38 @@ repositories:
       triage of issue 1314, entered that day with triage pending and queued on
       think-785i. Issues 1281, 1290, 1306 and 1309 had no comment past the read_through
       their entries hold when they were looked at that day.
+  # The records pass of 17 December 2026 after the first-pass review of issue 1314,
+  # lane rec1217e (think-67tx).
+  - url: https://github.com/Mira-Cult/math
+    read_through: 43173605f5c0d72ce6bbe7a78e6882e18202d95b
+    read_on: '2026-12-17'
+    bead: think-x05n
+    note: >-
+      Two commits past the 44be71f read, both by mira-aegis on 17 December: 64705d1
+      (04:32:59Z), "Graph clocks: publish standalone Lean for PRA descent and relative
+      Gentzen elimination (#68)", 19 files, and the head 4317360 (04:33:40Z), "Graph
+      Clocks: native PRA descent and selected Gentzen proof budgets (#72)", 9 files.
+      All 27 paths they touch are under notes/logic/arithmetic-clock-calibration/: Lean
+      sources and two archives for a native descent and a relative Gentzen elimination,
+      a rank-profile checker, and a revised paper with its PDF. That is other
+      mathematics, proof theory of arithmetic, with nothing for this record. Neither
+      touches notes/geometry/unit-square-packing-18/, the source of T-383 and
+      jlevy/squares#1050 and of the seven-tilt layout whose import think-x05n owns: the
+      Git tree of that directory is the same object, e312d2e, at 44be71f and at this
+      head. The pin at 78bec6a stands and is an ancestor of the head. No bound changes.
+      Read from a clone made without a checkout, by `git log --stat`. Not imported,
+      nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 8161a828aba814335737d5adb6963371facc6fc2
+    read_on: '2026-12-17'
+    note: >-
+      Main through #1316: the eight commits past the b723d2d read, the merges of #1315
+      (issue 1314 entered with triage pending, its three results queued on think-785i,
+      two reads in this file and one release record) and #1316 (the first pass of the
+      stage 4 review of issue 1314, Gold14526's lower bound at 28 squares, centre-only
+      stability statement and near-axis restriction, made without the certificate).
+      They add one review document with its packet of 20 files and its document-map and
+      SYNOPSIS rows, change two campaign records, add one release record, and register
+      nothing. Main retains it. Nothing to import. Issues 1281, 1290, 1306, 1309 and
+      1314 had no comment past the read_through their entries hold when they were
+      looked at on 17 December at 04:55Z, and no issue newer than 1314 existed.
