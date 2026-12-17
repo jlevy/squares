@@ -5,7 +5,7 @@ title: "Triage issue 1318 (de Winter: upper bounds at n=544, 581, 902) and watch
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-t1318
 labels:
   - intake
@@ -14,6 +14,10 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-17T10:55:15.805Z
-updated_at: 2026-12-17T10:55:17.173Z
+updated_at: 2026-12-17T11:12:53.587Z
 started_at: 2026-12-17T10:55:17.173Z
 ---
+
+## Notes
+
+lane-t1318, 17 Dec 2026: draft PR 1319 (branch claude/intake-1318-triage-t1318, head ab55379) enters issue 1318 with triage pending, three results queued on the new import bead think-wyhb, review bead think-0d11 listed; issue labelled intake. Watch reads: JoostdeWinter/square-packing 94b9193 (pin), Mira-Cult/math 01aaba4, main eda0338. No new comments on 1281, 1290, 1306, 1309, 1314. No T-id at 544/581/902; standing sides from the published n=325-1024 manifest. Owner questions open in think-wyhb. Bead left open for the coordinator.
