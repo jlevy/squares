@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 178
+version: 179
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -106,7 +106,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T12:20:12.203Z
+updated_at: 2026-12-17T12:55:31.325Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -276,3 +276,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 11:52Z cycle (run after the 1320 merge): sweep (intake1217l.log) no new issue; only main unread. Records pass lane running under think-687w (1318 review note, main read).
 
 2026-12-17 ~12:45Z: PR 1321 merged (review note on entry 1318; main read through 4cdd01d8). Entry 1318's not_registered fields still read "no certificate has been checked here" beside the review note (1302 precedent kept); reword only if the owner wants. No new comments, issues or repository movement. No lanes running.
+
+2026-12-17 12:52Z cycle: sweep (intake1217m.log) nothing new; only main's own merge of PR 1321 unread (next records pass). No lanes running.
