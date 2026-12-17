@@ -4160,3 +4160,56 @@ repositories:
       nothing. Main retains it. Nothing to import. Issues 1281, 1290, 1306, 1309 and
       1314 had no comment past the read_through their entries hold when they were
       looked at on 17 December at 04:55Z, and no issue newer than 1314 existed.
+  # The triage of issue 1318 on 17 December 2026, lane t1318 (think-tomy).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 94b9193cde3e960b6e10b816790cdbcd50e9e88d
+    read_on: '2026-12-17'
+    bead: think-wyhb
+    note: >-
+      One commit past the 4d837b7 read, 94b9193 (10:19:51Z on 17 December), the head:
+      "Add packings of 544, 581 and 902 squares at the Kaggle level". It adds
+      kaggle_level_dec17/ (116 files: a README and subfolders n544, n581 and n902 of 41,
+      36 and 38 files, each with a compact integer certificate over the denominator
+      10^22, a Witness/v2 copy, a standard-library checker, search and rebuild programs
+      in Python and C++, a survey of public files, receipts, notices and a copy of this
+      project's published witness at the count) and two lines of the root README. No
+      other folder changes, pinwheels_dec16/, n373_dec16/, lower_bounds_dec16/ and
+      n735_n912_n978/ included, so no file a packet retains or a review on main reads
+      changes. It is the source of jlevy/squares#1318, which result-requests.yaml
+      enters with triage pending and pins at this commit: upper bounds at n = 544, 581
+      and 902, sides 23.794129545300, 24.593774881787 and 30.514078774062 at 12 places.
+      think-wyhb holds the import and the owner's questions and think-0d11 the stage 4
+      review. Read from a clone made without a checkout, by `git show`. Not imported,
+      nothing retained, nothing checked, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 01aaba453ab7326665812495eb5948f70e0f182d
+    read_on: '2026-12-17'
+    bead: think-x05n
+    note: >-
+      Three commits past the 4317360 read, all of 17 December: 630d5cb (06:40:51Z),
+      "Give the zero-free permanent construction a dedicated code workspace", 5 files;
+      2d7a875 (06:41:43Z), "Publish the uniform even-denominator paper and connect the
+      earlier fixed-half edition", 5 files; and the head 01aaba4 (06:42:39Z), the merge
+      of the repository's pull request 73. By `git diff --name-only` the ten paths they
+      touch are the root README.md, eight under
+      notes/combinatorics/zero-free-permanents/ (its README, five files of code/ and
+      the paper's source and PDF) and notes/roundups/2026-12-rainbow-schur/README.md.
+      That is other mathematics, combinatorics, with nothing for this record.
+      Nothing under notes/geometry/ changes: the Git tree of
+      notes/geometry/unit-square-packing-18/, the source of T-383 and jlevy/squares#1050
+      and of the seven-tilt layout whose import think-x05n owns, is the same object,
+      e312d2e, at 4317360 and at this head. The pin at 78bec6a stands and is an
+      ancestor of the head. No bound changes. Read from a clone made without a
+      checkout. Not imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: eda0338ab318fe6ef1603c88d72c86a94972c211
+    read_on: '2026-12-17'
+    note: >-
+      Main through #1317: the two commits past the 8161a82 read, the merge of #1317 and
+      its one commit (a review note in the entry for issue 1314 and two reads in this
+      file). They change two campaign records and add one release record, and register
+      nothing. Main retains it. Nothing to import. Read at the triage of issue 1318,
+      entered that day with triage pending and queued on think-wyhb. Issues 1281, 1290,
+      1306, 1309 and 1314 had no comment past the read_through their entries hold when
+      they were looked at on 17 December at 11:00Z, and no issue newer than 1318
+      existed.
