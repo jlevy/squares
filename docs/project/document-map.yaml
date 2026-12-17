@@ -1781,6 +1781,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+    role: review
+    authority: record
+    lifecycle: retained
   - path: docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
     role: review
     authority: record
