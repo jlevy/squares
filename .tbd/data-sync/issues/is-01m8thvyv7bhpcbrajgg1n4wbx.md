@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 182
+version: 183
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -107,7 +107,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-17T14:55:47.394Z
+updated_at: 2026-12-17T15:26:30.712Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -283,3 +283,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 13:52Z cycle: sweep (intake1217n.log) unchanged; nothing new.
 
 2026-12-17 14:52Z cycle: a reply was posted on issue 1281 from the jlevy account at 14:54:40Z (asks de Winter to attach three-refinements.zip for stage 4 at 805/911/980; says 544 and 902 are stage-4 verified via 1318 and queued in the batched 325..1024 corpus update think-31o1). The other session (or the owner) is active again. Records lane think-b1k0 records the reply and reads Mira-Cult/math through 85b6380 and main. Sweep log intake1217o.log.
+
+2026-12-17 ~15:30Z: PR 1322 merged (replies recorded on 1281 and 1318, each with a fact note where the reply differs from main; Mira-Cult through 85b6380, logic notes only; main through 4118e1d7). The other session posted project replies at 15:00Z on 1278, 1302, 1318 stating "ACCEPTED (V3/C3)" and batching in think-31o1; main holds no V3/C3 for these and think-31o1 lists only the counts of 1269/1270/1271. Replies on 1278 and 1302 still to record. Owner question: correct the replies or bring the record and think-31o1 into line.
