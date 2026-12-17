@@ -1,0 +1,67 @@
+{
+ "program": "r1318_bookkeeping.py",
+ "python": "3.14.7",
+ "544": {
+  "threshold_on_abs_2cs": "1/2",
+  "new": {
+   "squares": 544,
+   "abs_2cs_above_threshold": 155,
+   "abs_2cs_zero": 377,
+   "abs_2cs_below_3_over_100": 386
+  },
+  "standing": {
+   "squares": 544,
+   "abs_2cs_above_threshold": 143,
+   "abs_2cs_zero": 173,
+   "abs_2cs_below_3_over_100": 401
+  },
+  "readme_standing_and_new": [
+   143,
+   155
+  ],
+  "readme_counts_confirmed": true,
+  "counts_differ": true
+ },
+ "581": {
+  "threshold_on_abs_2cs": "24/25",
+  "new": {
+   "squares": 581,
+   "abs_2cs_above_threshold": 94,
+   "abs_2cs_zero": 479,
+   "abs_2cs_below_3_over_100": 487
+  },
+  "standing": {
+   "squares": 581,
+   "abs_2cs_above_threshold": 93,
+   "abs_2cs_zero": 49,
+   "abs_2cs_below_3_over_100": 488
+  },
+  "readme_standing_and_new": [
+   93,
+   94
+  ],
+  "readme_counts_confirmed": true,
+  "counts_differ": true
+ },
+ "902": {
+  "threshold_on_abs_2cs": "1/2",
+  "new": {
+   "squares": 902,
+   "abs_2cs_above_threshold": 300,
+   "abs_2cs_zero": 90,
+   "abs_2cs_below_3_over_100": 584
+  },
+  "standing": {
+   "squares": 902,
+   "abs_2cs_above_threshold": 299,
+   "abs_2cs_zero": 202,
+   "abs_2cs_below_3_over_100": 602
+  },
+  "readme_standing_and_new": [
+   299,
+   300
+  ],
+  "readme_counts_confirmed": true,
+  "counts_differ": true
+ }
+}

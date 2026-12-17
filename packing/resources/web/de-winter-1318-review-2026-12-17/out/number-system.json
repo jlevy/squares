@@ -1,0 +1,52 @@
+{
+ "program": "r1318_bookkeeping.py",
+ "python": "3.14.7",
+ "544": {
+  "pin_common_denominator": "10000000000000000000000",
+  "pin_common_denominator_is_10_to_the": 22,
+  "pin_side_numerator": "237941295452996529005056",
+  "rows": 544,
+  "rows_with_t_zero": 377,
+  "distinct_t": 91,
+  "rows_with_0_lt_abs_t_over_d_lt_1e-9": 2,
+  "largest_abs_t_over_d": "0.335145173589",
+  "witness_side": "464729092681633845713/19531250000000000000",
+  "witness_side_denominator": "19531250000000000000",
+  "witness_corner_denominator_digits_max": 64,
+  "witness_corner_coordinates_integer": 124,
+  "rotation": "tan(theta/2) = t/D, edge ((D^2 - t^2)/(D^2 + t^2), 2Dt/(D^2 + t^2)), a rational point of the unit circle",
+  "squares": "exactly unit, not scaled; square_size is '1'"
+ },
+ "581": {
+  "pin_common_denominator": "10000000000000000000000",
+  "pin_common_denominator_is_10_to_the": 22,
+  "pin_side_numerator": "245937748817863849602048",
+  "rows": 581,
+  "rows_with_t_zero": 479,
+  "distinct_t": 76,
+  "rows_with_0_lt_abs_t_over_d_lt_1e-9": 2,
+  "largest_abs_t_over_d": "0.425340423050",
+  "witness_side": "240173582829945165627/9765625000000000000",
+  "witness_side_denominator": "9765625000000000000",
+  "witness_corner_denominator_digits_max": 64,
+  "witness_corner_coordinates_integer": 128,
+  "rotation": "tan(theta/2) = t/D, edge ((D^2 - t^2)/(D^2 + t^2), 2Dt/(D^2 + t^2)), a rational point of the unit circle",
+  "squares": "exactly unit, not scaled; square_size is '1'"
+ },
+ "902": {
+  "pin_common_denominator": "10000000000000000000000",
+  "pin_common_denominator_is_10_to_the": 22,
+  "pin_side_numerator": "305140787740619704216119",
+  "rows": 902,
+  "rows_with_t_zero": 90,
+  "distinct_t": 394,
+  "rows_with_0_lt_abs_t_over_d_lt_1e-9": 454,
+  "largest_abs_t_over_d": "0.218260614248",
+  "witness_side": "305140787740619704216119/10000000000000000000000",
+  "witness_side_denominator": "10000000000000000000000",
+  "witness_corner_denominator_digits_max": 67,
+  "witness_corner_coordinates_integer": 120,
+  "rotation": "tan(theta/2) = t/D, edge ((D^2 - t^2)/(D^2 + t^2), 2Dt/(D^2 + t^2)), a rational point of the unit circle",
+  "squares": "exactly unit, not scaled; square_size is '1'"
+ }
+}

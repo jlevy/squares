@@ -1,0 +1,28 @@
+{
+ "program": "r1318_bookkeeping.py",
+ "python": "3.14.7",
+ "544": {
+  "squares_pin": 544,
+  "squares_witness": 544,
+  "side_equal": true,
+  "squares_with_the_same_four_corners": 544,
+  "squares_with_the_same_corner_order": 544,
+  "same_packing": true
+ },
+ "581": {
+  "squares_pin": 581,
+  "squares_witness": 581,
+  "side_equal": true,
+  "squares_with_the_same_four_corners": 581,
+  "squares_with_the_same_corner_order": 581,
+  "same_packing": true
+ },
+ "902": {
+  "squares_pin": 902,
+  "squares_witness": 902,
+  "side_equal": true,
+  "squares_with_the_same_four_corners": 902,
+  "squares_with_the_same_corner_order": 902,
+  "same_packing": true
+ }
+}

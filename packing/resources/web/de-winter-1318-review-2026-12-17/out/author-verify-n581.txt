@@ -1,0 +1,10 @@
+PASS    581 exact unit squares. All four walls and 168,490 pairs per packing.
+Side    24.5937748817863849602048
+Kaggle  24.59377488178651707292144384885118582521640615186371
+Saving  0.00000000000013211271664384885118582521640615186371 against the printed score
+Listed  24.5960431177971122
+Saving  0.0022682360107272397952 against the listed SquareMath side
+Saving  0.002268235302898915019226 after uniform centre contraction, rounded down
+PASS    93 strongly tilted squares before and 94 now
+Saving  0.0022682348453668867952 against the best estimate in the included public survey
+The survey rows are comparison data. This script does not redownload the public files.

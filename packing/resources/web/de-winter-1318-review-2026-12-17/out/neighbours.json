@@ -1,0 +1,67 @@
+{
+ "program": "r1318_bookkeeping.py",
+ "python": "3.14.7",
+ "544": {
+  "manifest_counts": 700,
+  "manifest_author": "avazaku",
+  "manifest_source_name": "Kaggle competition notebook",
+  "manifest_source_tier": "evand_seed",
+  "manifest_source_url": "https://www.kaggle.com/code/avazaku/squares-in-squares-contact-residual-search",
+  "manifest_source_date": "2026-12-01",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-12-01",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/avazaku/squares-in-squares-contact-residual-search",
+   "who": "avazaku"
+  },
+  "manifest_side_exact": "118978523610253783/5000000000000000",
+  "below_n_with_standing_side_above_new": [],
+  "above_n_with_standing_side_below_new": [],
+  "standing_side_n_minus_1": "23.7884293754299987",
+  "standing_side_n_plus_1": "23.8127641138688651",
+  "non_exact_entries": 9
+ },
+ "581": {
+  "manifest_counts": 700,
+  "manifest_author": "Sergio Fern\u00e1ndez Rubio (GeiserX)",
+  "manifest_source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)",
+  "manifest_source_tier": "geiserx_f64",
+  "manifest_source_url": "https://github.com/GeiserX/squares-in-squares/tree/71e8a1c9",
+  "manifest_source_date": "2026-11-18",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-11-20",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/prvsiyan/a-square-deal-research-to-verified-packings",
+   "who": "prvsiyan"
+  },
+  "manifest_side_exact": "122980215588985561/5000000000000000",
+  "below_n_with_standing_side_above_new": [],
+  "above_n_with_standing_side_below_new": [],
+  "standing_side_n_minus_1": "24.5808987670579733",
+  "standing_side_n_plus_1": "24.6290191027367607",
+  "non_exact_entries": 9
+ },
+ "902": {
+  "manifest_counts": 700,
+  "manifest_author": "malyshevdanil",
+  "manifest_source_name": "Kaggle competition notebook",
+  "manifest_source_tier": "evand_seed",
+  "manifest_source_url": "https://www.kaggle.com/code/malyshevdanil/squares-in-squares-living-atlas-of-tight-packings",
+  "manifest_source_date": "2026-11-24",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-11-24",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/malyshevdanil/squares-in-squares-living-atlas-of-tight-packings",
+   "who": "malyshevdanil"
+  },
+  "manifest_side_exact": "76291644546745367/2500000000000000",
+  "below_n_with_standing_side_above_new": [],
+  "above_n_with_standing_side_below_new": [],
+  "standing_side_n_minus_1": "30.5036676040921117",
+  "standing_side_n_plus_1": "30.5331692820509663",
+  "non_exact_entries": 9
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "lane": "lane-r1318",
+  "issue": 1318,
+  "counts": [544, 581, 902],
+  "frozen_before_fetch": true,
+  "synthetic_selftests": [
+    {"id": "K0a_grid", "case": "2 by 2 axis-parallel grid in side 2, all contacts", "expected": "accepted"},
+    {"id": "K0b_rotated_touch", "case": "a square rotated by a Pythagorean angle touching an axis-parallel one along a corner", "expected": "accepted"},
+    {"id": "K0c_tiny_overlap", "case": "two squares overlapping by 1e-40", "expected": "refused, by Method A and Method B"},
+    {"id": "K0d_rotated_overlap", "case": "a rotated square whose corner enters a neighbour by 1e-40", "expected": "refused, by Method A and Method B"},
+    {"id": "K0e_outside", "case": "one corner outside the container by 1e-40", "expected": "refused"},
+    {"id": "K0f_not_unit", "case": "one square with a basis of squared length 1 + 1e-40", "expected": "refused"},
+    {"id": "K0g_count", "case": "stated count one more than the squares present", "expected": "refused"},
+    {"id": "K0h_identical", "case": "two identical squares", "expected": "refused, by Method A and Method B"},
+    {"id": "K0i_far_filter", "case": "two squares at squared centre distance exactly 2, corner to corner", "expected": "accepted, and the pair is counted as decided by the filter"}
+  ],
+  "subject_controls": [
+    {"id": "K1_tightest_pair_overlap", "perturbation": "translate one square of the tightest pair toward the other along the separating normal by gap + 1e-30", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K2_box_shrink", "perturbation": "side := greatest corner coordinate - 1e-30 (after the least coordinate is moved to 0 if the container is not at the origin)", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K3_unit_deform", "perturbation": "the rotation datum of square 0 changed so that its basis has squared length 1 + about 2e-30, or one corner moved by 1e-30 if corners are stored", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K4_duplicate_square", "perturbation": "last square replaced by a copy of the first", "expected": "refused by Route 1 and Route 2"}
+  ],
+  "agreement": "Route 1 and Route 2 agree exactly on side, least wall clearance and least pair gap"
+}

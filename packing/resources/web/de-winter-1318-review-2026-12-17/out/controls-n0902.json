@@ -1,0 +1,93 @@
+{
+ "program": "r1318_run.py",
+ "python": "3.14.7",
+ "n": 902,
+ "controls_total": 4,
+ "refused_by_both": 4,
+ "controls": {
+  "K1_tightest_pair_overlap": {
+   "perturbation": "square 380 moved gap + 1e-30 toward square 376 (0-based)",
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 376 and 380 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[376, 380]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+   "route2_least_wall_clearance": "0"
+  },
+  "K2_box_shrink": {
+   "perturbation": "side set to the greatest corner coordinate - 1e-30",
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 658 violates y<=s"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 658 has a corner outside the container"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "254152398252070430426913439849667782650359366452522316994388466889971943622751/29164361858239593525381220453831019548241824644861296780936088920049480093757934570312500000000",
+   "route2_least_wall_clearance": "-1/1000000000000000000000000000000"
+  },
+  "K3_unit_deform": {
+   "perturbation": "corner 1 of square 0 moved 1e-30 in x (the file stores corners)",
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "shape",
+     "square 0 edge 0 is not unit length"
+    ],
+    [
+     "shape",
+     "square 0 edge 1 is not unit length"
+    ],
+    [
+     "shape",
+     "square 0 corner 0 is not a right angle"
+    ],
+    [
+     "shape",
+     "square 0 corner 1 is not a right angle"
+    ]
+   ],
+   "route1_failure_count": 5,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 0: an edge is not of unit length"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "254152398252070430426913439849667782650359366452522316994388466889971943622751/29164361858239593525381220453831019548241824644861296780936088920049480093757934570312500000000",
+   "route2_least_wall_clearance": "0"
+  },
+  "K4_duplicate_square": {
+   "perturbation": "last square given the first square's corners",
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 0 and 901 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[0, 901]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1",
+   "route2_least_wall_clearance": "0"
+  }
+ }
+}

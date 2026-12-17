@@ -1,0 +1,10 @@
+PASS    902 unit squares. All four walls and 406,351 pairs per packing.
+PASS    More than 15 degrees from an axis, 299 before and 300 now.
+Side    30.5140787740619704216119
+Kaggle  30.514078774062906
+Saving  0.0000000000009355783881 against the printed score
+Listed  30.5166578186981468
+Saving  0.0025790446361763783881 against the listed SquareMath side
+Saving  0.002579044630116153149778 after uniform centre contraction, rounded down
+Saving  0.0002128479188072863881 against the best estimate in the included public survey
+The survey rows are comparison data. This script does not redownload the public files.
