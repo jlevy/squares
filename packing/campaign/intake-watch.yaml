@@ -4281,3 +4281,56 @@ repositories:
       their entries hold when they were looked at on 17 December at 15:57Z, and no
       issue newer than 1318 existed. JoostdeWinter/square-packing was still at its
       94b9193 read, and the sweep named no other watched repository without an owner.
+  # The records pass of 17 December 2026 for the author's comment of 21:36:06Z on issue
+  # 1318, lane t1318b (think-pdrs).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: d5599d1b2fa11a9822f7080ba0c8d97c9d7aa78b
+    read_on: '2026-12-17'
+    bead: think-wyhb
+    note: >-
+      One commit past the 94b9193 read, d5599d1 (21:34:51Z on 17 December), the head:
+      "Add packings of 549, 847 and 907 squares at the Kaggle level". It adds
+      subfolders n549, n847 and n907 of kaggle_level_dec17/ (44, 40 and 40 files, laid
+      out as the first three: a compact integer certificate over the denominator 10^22,
+      a Witness/v2 copy, a standard-library checker, method programs, a survey of
+      public files, receipts, notices and a copy of this project's published witness at
+      the count), changes one line of the root README and changes the folder's
+      README.md to cover six counts, 126 files in all. It changes no file of the first
+      three counts: the Git trees of n544, n581 and n902 are the same objects at
+      94b9193 and at this head (354b447, 3dc2e8f and fd09c5a), and of the 117 files the
+      stage 4 review on main pins by digest at 94b9193, 116 are byte-identical here and
+      one differs, kaggle_level_dec17/README.md, the folder's index. No other folder
+      changes. It is the source of the author's comment of 21:36:06Z on
+      jlevy/squares#1318, which result-requests.yaml reads into that entry and pins at
+      this commit: upper bounds at n = 549, 847 and 907, sides 23.889507234608,
+      29.591769348431 and 30.598801627958 at 12 places, added as three results queued
+      on think-wyhb with triage pending. think-wyhb holds the import and the owner's
+      questions and think-pix6 the second pass of the stage 4 review. Read from a clone
+      made without a checkout, by `git show`. Not imported, nothing retained, nothing
+      checked, nothing run.
+  - url: https://github.com/vitamoon/vitamoon
+    read_through: 25f5d73cb9ffd8285a0d08daba41a898bfdbdd2e
+    read_on: '2026-12-17'
+    note: >-
+      Two commits of 17 December past the d8b6574 read: 46424d0 (17:21:34Z), "update
+      00", and the head 25f5d73 (17:23:32Z), "Update 000". By `git diff --stat` they
+      change README.md alone, 12 lines added and 23 removed: the author's profile text
+      (the location and education lines, the list of earlier positions reworded and
+      shortened by two, and the list of hackathon wins removed). No certificate,
+      licence file, SHA256SUMS or packing-certificates.json changes, so every .cert
+      file a packet retains stands as read. No bound changes. Nothing to import. Read
+      from a clone made without a checkout. Nothing retained, nothing checked, nothing
+      run.
+  - url: https://github.com/jlevy/squares
+    read_through: d20bb6ff6ac50465e5254005d04acd56bcd63550
+    read_on: '2026-12-17'
+    note: >-
+      Main through #1323: the two commits past the 1acaf03 read, the records commit of
+      lane rec1217p and its merge. They record the project replies of 17 December on
+      issues 1278 and 1302 with a note on each, one read of main in this file and one
+      release record, three files in all, and register nothing. Main retains it.
+      Nothing to import. On issue 1318 the one comment past the entry's read_through,
+      the author's of 21:36:06Z adding 549, 847 and 907, is read in by this pass.
+      Issues 1278, 1279, 1281, 1290, 1302, 1306, 1309 and 1314 had no comment past the
+      read_through their entries hold when they were looked at on 17 December at
+      22:08Z, and no issue newer than 1318 existed.

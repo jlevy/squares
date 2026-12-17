@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Reads the author's comment of 17 December 2026 on issue 1318 into its entry in
+  packing/campaign/result-requests.yaml: three more reported upper bounds, at n = 549,
+  847 and 907 (sides 23.889507234608, 29.591769348431 and 30.598801627958 at 12
+  places), added as three results queued under the import bead think-wyhb with triage
+  pending. Records three watch reads in packing/campaign/intake-watch.yaml. Registers
+  no result, changes no rung or claim status, and modifies no paper content or layout.
+  The paper keeps its current version (v0.2.7).
