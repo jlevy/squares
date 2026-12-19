@@ -1,0 +1,101 @@
+{
+  "upper_bound": {
+    "wainwright19": {
+      "valid": true,
+      "squares": 19,
+      "wall_contacts": 14,
+      "pair_contacts": 31
+    },
+    "class_A_example": {
+      "valid": true,
+      "squares": 19,
+      "wall_contacts": 14,
+      "pair_contacts": 29
+    },
+    "negative_control_Lstar_minus_1e-9": {
+      "valid": false,
+      "reason": "square 1 outside [0, L]^2"
+    }
+  },
+  "cells_and_census": {
+    "LG": 20983569888,
+    "Lc_gt_Lstar_exact": true,
+    "interior_diameter_lt_1_exact": true,
+    "tiling_area_exact": true,
+    "pairwise_separated_exact": true,
+    "d4_order": 8,
+    "capacity_orbit_complete": true,
+    "burnside_orbits": 22475,
+    "enumerated_orbits": 22475,
+    "census_verdict_counts": {
+      "INFEASIBLE": 22466,
+      "OPEN": 6,
+      "DEFERRED": 3
+    },
+    "hard_count": 6,
+    "deferred_masks": {
+      "29011711": "W",
+      "24832959": "A",
+      "24899259": "B"
+    },
+    "capinst_verified": true,
+    "witness_cell_membership_verified": true
+  },
+  "symbolic_identities": {
+    "vector_combination_exact_zero": true,
+    "zero_face_all_options_exact": true,
+    "wainwright_sharp_G_zero": true
+  },
+  "endgame_cleanroom_150bit": {
+    "classes": {
+      "W": {
+        "total_nodes": 73,
+        "l1_count": 17,
+        "l2_count": 56,
+        "split_count": 4,
+        "captured_verified": 25,
+        "infeasible_recorded": 44,
+        "cleanroom_min_slope": 0.023196,
+        "max_abs_diff_vs_producer_slope": 2.503e-13,
+        "angle_partition_exact_cover": true
+      },
+      "A": {
+        "total_nodes": 17,
+        "l1_count": 17,
+        "l2_count": 0,
+        "split_count": 0,
+        "captured_verified": 5,
+        "infeasible_recorded": 12,
+        "cleanroom_min_slope": 0.023341,
+        "max_abs_diff_vs_producer_slope": 2.503e-13,
+        "angle_partition_exact_cover": true
+      },
+      "B": {
+        "total_nodes": 31,
+        "l1_count": 17,
+        "l2_count": 14,
+        "split_count": 1,
+        "captured_verified": 9,
+        "infeasible_recorded": 21,
+        "cleanroom_min_slope": 0.026747,
+        "max_abs_diff_vs_producer_slope": 0.0001895,
+        "angle_partition_exact_cover": true
+      }
+    },
+    "total_captured_verified": 39,
+    "mutant_controls": {
+      "E1_impossible_Lstar_plus_1e-6": {
+        "rejected": true,
+        "message": "zero-face G < 0 for modified L_target (-3.448e-02)"
+      },
+      "E2_widened_box_breaks_contact": {
+        "rejected": true,
+        "message": "unexcluded contact 2-14 owner 2 side 0"
+      },
+      "E3_angle_window_exceeds_0_35": {
+        "rejected": true,
+        "message": "unexcluded contact 13-8 owner 13 side 2"
+      }
+    }
+  }
+}

@@ -65261,6 +65261,824 @@ results:
     next_rung: >-
       None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
       distinct reviewer and a retained human oversight record.
+  - id: T-436
+    kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: Strydom proves Wainwright’s packing is optimal, `s(19) = 3 + 4√2/3`
+    claim: >-
+      Migael Strydom proves s(19) = 3 + (4/3)√2 = 4.88561808316412673173558496561293…
+      for unrestricted packing of 19 unit squares in a square container with independent
+      rotations, pairwise disjoint open interiors, and boundary contact permitted, closing
+      open case n = 19 in the verified lane at Robert Wainwright’s 1979 packing side while
+      preserving Oscar Fitzharding’s T-194 first-report priority on the reported lane (19
+      December 2026, migaelstrydom/s19-square-packing, tag v1.1, Apache-2.0 licence,
+      jlevy/squares#1329, Anthropic Claude in Claude Code under Migael Strydom’s direction).
+
+      Partitioning [1/2, L_c - 1/2]^2 at L_c = 20,983,569,888 / 2^32 > 3 + (4/3)√2 into 25
+      D_4-symmetric convex cells of capacity at most 1 reduces all 19-square configurations
+      to 22,475 D_4 occupancy orbits: 22,466 census orbits, 6 branched hard orbits, and 77
+      capture angle pieces are refuted by integer-only trace certificates, while all 39
+      remaining captured leaves (W: 25, A: 5, B: 9) force L >= 3 + (4/3)√2 via the
+      three-chain local endgame inequality G >= 0.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from producer’s Anthropic
+      Claude) reproduced with the producer’s code the complete 22,602-run certificate replay
+      from scratch on audited zero-warning UBSan/ASan-tested check/sqcheck.c (284,622,617
+      records, 4.50 GB, 2.303 CPU-h total, 100% byte-identical outputs across all
+      22,602 runs and 121 leaf dumps), and confirmed, independently re-implemented, the exact
+      Q(sqrt(2)) upper bounds (Wainwright and Class A), 25-cell tiling, 22,475-orbit
+      Burnside census, gap-free angle cover, all 39 captured leaves in 150-bit interval
+      arithmetic (3/3 endgame mutant rejections), all 3 capacity proofs, and a 142,722-record
+      positive W differential trace.
+    scope:
+      n_values: [19]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 5
+      rationale: >-
+        Closes the classic open optimal-packing case n = 19 at Wainwright’s 1979 side
+        s(19) = 3 + (4/3)√2 in the verified lane (moving both verified and reported status
+        of n-019.md to proved while preserving Fitzharding’s T-194 first-report priority),
+        with complete 2.3-CPU-hour local replay and independent 150-bit endgame verification
+        at V3/C3.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S5 from
+        docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Strydom s19 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      Mathematical optimality s(19) = 3 + (4/3)√2 is confirmed, reproduced with the
+      producer’s code across all 22,602 bulk certificate traces on audited check/sqcheck.c
+      (E-n019-strydom-1329-optimality-replay, V-strydom-1329-source-sqcheck) and confirmed,
+      independently re-implemented on upper bounds, 25-cell tiling, Burnside orbit census,
+      angle cover, 150-bit local endgame across all 39 leaves, and 4 differential traces
+      (V-strydom-1329-review-endgame), alongside the report
+      (E-n019-strydom-1329-optimality-report). The upper half remains on E-lifted-q2-upper,
+      omitted here so this entry does not displace the verified upper-bound citation.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane F (distinct AI system
+          family from producer’s Anthropic Claude in Claude Code)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Line-by-line audit of check/sqcheck.c (811 LOC) and proof/endgame.py, UBSan/ASan
+          control suite (~700+ runs), full local 22,602-run replay (284,622,617 records,
+          100% byte-identical outputs), independent Q(sqrt(2)) upper-bound, 25-cell
+          tiling, 22,475-orbit census, 150-bit interval endgame verification on all 39
+          leaves, and 4 pure-Python differential trace checks.
+        verdict: accepted
+        covers: [T-436]
+    evidence:
+      - E-n019-strydom-1329-optimality-report
+      - E-n019-strydom-1329-optimality-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
+      - packing/resources/web/strydom-1329-review-2026-12-19/README.md
+      - packing/resources/web/strydom-1329-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/strydom-1329-review-2026-12-19/out/replay_receipt.json
+      - packing/resources/web/strydom-1329-review-2026-12-19/out/cleanroom_receipt.json
+    controls:
+      - packing/resources/web/strydom-1329-review-2026-12-19/out/ubsan_controls.json
+      - packing/resources/web/strydom-1329-review-2026-12-19/out/extra_controls_receipt.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1329 (Migael Strydom, tag v1.1,
+      Apache-2.0). Closes n-019.md in the verified lane while preserving Oscar Fitzharding’s
+      T-194 first-report priority on reported_lower_bound (matching n-017.md’s T-153 /
+      T-417 split). Zero third-party files retained in Git under OR-18.
+    next_rung: >-
+      A compiled clean-room C or Rust re-implementation of CERTIFICATE.md replaying all
+      22,602 traces (finding F1) would lift bulk trace checking to independent
+      re-implementation; a second accepting adversarial review and a retained human
+      oversight record would reach V4/C4, and a replayed proof-assistant formalization
+      would reach V5/C5.
+  - id: T-437
+    kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: Karakuş proves `s(k² − 7) = k` for `11 ≤ k ≤ 14`, closing 4 open cases
+    claim: >-
+      Hakan Karakuş proves s(114) = 11, s(137) = 12, s(162) = 13, and s(189) = 14
+      (s(k^2 - 7) = k for 11 <= k <= 14) for unrestricted packing of unit squares with
+      independent rotations and pairwise disjoint open interiors, closing four open cases in
+      both verified and reported lanes (19 December 2026, Hakkush-07/square-packing,
+      Apache-2.0 with MIT notice, jlevy/squares#1333 Claim A, OpenAI ChatGPT and Codex
+      assistance disclosed).
+
+      Combining the trivial k x k grid minus seven squares with exact integer charge boards
+      under strict compression dilation, n = 137, 162, 189 close directly via line and
+      directional-selector coverage, while n = 114 closes via 20 exceptional roots of which
+      12 marked roots invoke local neighbor compensation on a 96-vertex / 108-edge
+      triangle-free request graph and the remaining 8 residual types partition into 36
+      unit-diameter groups (E = 2,607,456, margin 461,172 ticks). Together with T-439
+      (15 <= k <= 18), T-442 (19 <= k <= 33), and T-443 (every k >= 22), this completes
+      s(k^2 - 7) = k for every integer k >= 11.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI ChatGPT and
+      Codex) audited every C++17, Python, and Lean file, reproduced with the producer’s code
+      all 4 boards from scratch under signed-integer-overflow sanitization (plus full UBSan
+      on 114/local.cpp and 137/direct.cpp) matching every margin to the tick, verified
+      clean-room all budgets plus the complete n = 114 96-vertex / 108-edge triangle-free
+      graph and 36-group partition, and confirmed 3/3 mutant rejections.
+    scope:
+      n_values: [114, 137, 162, 189]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 5
+      rationale: >-
+        Closes four open optimal-packing cases (n = 114, 137, 162, 189) at exact integer
+        sides 11 to 14 in both lanes and anchors the base of the s(k^2 - 7) = k optimality
+        family down to k = 11, including the novel local-compensation triangle-free request
+        graph at n = 114, confirmed at V3/C3.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S5 from
+        docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Karakuş k2m7 11-14 and lower bounds 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      Exact optimality s(k^2 - 7) = k for 11 <= k <= 14 is confirmed, reproduced with the
+      producer’s code across all 4 boards under signed-overflow sanitization and UBSan
+      (E-karakus-1333-k2m7-optimality-replay, V-karakus-1333-source-verify) alongside
+      clean-room budget, compensation-graph, and residual-grouping verification
+      (V-karakus-1333-review-exact) and the report (E-karakus-1333-k2m7-optimality-report).
+      The trivial k x k grid upper bound (E-basic-grid-upper) is omitted here so this entry
+      does not displace the verified upper-bound citation.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane H (distinct AI system
+          family from disclosed OpenAI ChatGPT and Codex assistance)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Full audit of all 11 C++17 verifiers, check.py, and 8 Lean 4 modules, local
+          sanitized replay of n = 114, 137, 162, 189 (plus full UBSan on 114/local.cpp and
+          137/direct.cpp), clean-room verification of all budgets and the complete n = 114
+          96-vertex / 108-edge triangle-free compensation graph and 36-group residual
+          partition, and 3/3 mutant controls.
+        verdict: accepted
+        covers: [T-437]
+    evidence:
+      - E-karakus-1333-k2m7-optimality-report
+      - E-karakus-1333-k2m7-optimality-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+      - packing/resources/web/karakus-1333-review-2026-12-19/README.md
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/cleanroom_1333.json
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_114_clang.log
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_137.log
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_162_clang.log
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_189.log
+    controls:
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_114_local_clang.log
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/137_direct_ubsan.log
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1333 Claim A (Hakan Karakuş,
+      Hakkush-07/square-packing). Closes n = 114, 137, 162, 189 in both verified
+      and reported lanes, superseding T-403 and strictly dominating #1325 / #1330 on these
+      counts. Zero third-party files retained in Git under OR-18.
+    next_rung: >-
+      Clean-room re-implementation of the C++17 box coverage checks would raise mechanism
+      independence; a second accepting adversarial review and a retained human oversight
+      record would reach V4/C4, and a replayed Lean 4 formalization covering the finite
+      geometry would reach V5/C5.
+  - id: T-438
+    kind: lower-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: Karakuş raises strict lower bounds at `n = 42, 57, 74, 93` (up to `s(93) > 399/40`)
+    claim: >-
+      Hakan Karakuş proves four strict lower bounds for unrestricted unit-square packing
+      with independent rotations and disjoint interiors: s(42) > 55/8 = 6.875,
+      s(57) > 3957/500 = 7.914, s(74) > 17893/2000 = 8.9465, and s(93) > 399/40 = 9.975
+      (19 December 2026, Hakkush-07/square-packing, Apache-2.0 with MIT notice,
+      jlevy/squares#1333 Claim B, OpenAI ChatGPT and Codex assistance disclosed).
+
+      Each bound raises both verified and reported lower lanes above T-403 and above
+      issue #1325’s concurrent bounds; at n = 93, strict inequality at side 399/40 follows
+      from a diffuse line-only measure (zero disks or point masses) combined with a
+      continuous tilt/translation perturbation eliminating double-claimed mass in the limit.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI ChatGPT and
+      Codex) audited the strict-inequality perturbation reduction line-by-line, reproduced
+      with the producer’s code all 4 boards locally under GCC 14.2.0 with
+      signed-integer-overflow sanitization (diff-0 against reference logs), verified every
+      budget clean-room in exact rationals, and rejected mutant control 1333-A on n = 93.
+    scope:
+      n_values: [42, 57, 74, 93]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises four open k^2 - 7 lower bounds (k = 7 to 10) across both lanes by +0.0021
+        to +0.0747 over T-403, pushing s(93) strictly past 9.975 via a verified diffuse
+        perturbation argument, confirmed at V3/C3.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S3 from
+        docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Karakuş k2m7 11-14 and lower bounds 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      All four strict lower bounds are confirmed, reproduced with the producer’s code under
+      GCC 14.2.0 signed-overflow sanitization (E-karakus-1333-lower-replay,
+      V-karakus-1333-source-verify) alongside clean-room exact rational budget checks
+      (V-karakus-1333-review-exact) and the report (E-karakus-1333-lower-report).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane H (distinct AI system
+          family from disclosed OpenAI ChatGPT and Codex assistance)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Full audit of lines.cpp, selectors.cpp, 93/verify.cpp, and the n = 93
+          strict-inequality perturbation reduction, local GCC 14.2.0 sanitized replay of
+          n = 42, 57, 74, 93 (diff-0), clean-room exact budget verification, and mutant
+          rejection.
+        verdict: accepted
+        covers: [T-438]
+    evidence:
+      - E-karakus-1333-lower-report
+      - E-karakus-1333-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+      - packing/resources/web/karakus-1333-review-2026-12-19/README.md
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/cleanroom_1333.json
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_42.log
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_57.log
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_74.log
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/verify_93.log
+    controls:
+      - packing/resources/web/karakus-1333-review-2026-12-19/out/SUMMARY.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1333 Claim B (Hakan Karakuş,
+      Hakkush-07/square-packing). Raises both verified and reported lower lanes at
+      n = 42, 57, 74, 93 above T-403 and T-440. Zero third-party files retained in Git
+      under OR-18.
+    next_rung: >-
+      Clean-room re-implementation of the C++17 coverage checks would lift mechanism
+      independence; a second accepting adversarial review and a retained human oversight
+      record would reach V4/C4, and a replayed formalization would reach V5/C5.
+  - id: T-439
+    kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: de Winter proves `s(k² − 7) = k` for `15 ≤ k ≤ 18`, closing 4 open cases
+    claim: >-
+      Joost de Winter proves s(218) = 15, s(249) = 16, s(282) = 17, and s(317) = 18
+      (s(k^2 - 7) = k for 15 <= k <= 18) for unrestricted packing of unit squares with
+      independent rotations and pairwise disjoint open interiors, closing four open cases in
+      both verified and reported lanes (18 December 2026,
+      JoostdeWinter/square-packing, lower_bounds_dec18/, MIT licence,
+      jlevy/squares#1325 Claim A, GPT-6.3 Astra / ChatGPT and Codex disclosed with Claude
+      Opus 5.5 commit trailer).
+
+      Each count pairs the trivial k x k grid minus seven tiles with a line-only charge
+      certificate under strict dilation (margins 326,984; 373,312; 104,860; 475,264 ticks),
+      verified by two distinct C++17 implementations (src/charges.cpp and src/replay.cpp
+      --cross with independent slope denominator and monotone-stack decomposition). Together
+      with T-437 (11 <= k <= 14), T-442 (19 <= k <= 33), and T-443 (k >= 22), this settles
+      s(k^2 - 7) = k for every integer k >= 11.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.3 Astra
+      and Claude Opus 5.5) audited every Python and C++17 file, reproduced with the
+      producer’s code all 4 exact certificates on BOTH src/charges.cpp (357.54 s) and
+      src/replay.cpp --cross (637.21 s) under full -fsanitize=undefined, verified all 724
+      SHA256SUMS digests and all 8 charge budgets clean-room, and rejected 2/2 charge
+      mutants.
+    scope:
+      n_values: [218, 249, 282, 317]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 5
+      rationale: >-
+        Closes four open optimal-packing cases (n = 218, 249, 282, 317) at exact integer
+        sides 15 to 18 in both lanes via dual-checker UBSan-replayed line-charge
+        certificates, completing the k = 15 to 18 span of s(k^2 - 7) = k at V3/C3.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S5 from
+        docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter k2m7 15-18 and lower bounds 2026-12-18]']
+      published: '2026-12-18'
+    composition: >-
+      Exact optimality s(k^2 - 7) = k for 15 <= k <= 18 is confirmed, reproduced with the
+      producer’s code on both audited C++17 checkers (charges.cpp and replay.cpp --cross)
+      under full UBSan (E-de-winter-1325-k2m7-optimality-replay,
+      V-de-winter-1325-source-verify) alongside clean-room manifest and charge-budget
+      verification (V-de-winter-1325-review-exact) and the report
+      (E-de-winter-1325-k2m7-optimality-report). The trivial k x k grid upper bound
+      (E-basic-grid-upper) is omitted here so this entry does not displace the verified
+      upper-bound citation.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane H (distinct AI system
+          family from OpenAI GPT-6.3 Astra and Claude Opus 5.5)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Full source audit of lower_bounds_dec18/, local dual-checker UBSan replay of
+          n = 218, 249, 282, 317 (charges.cpp and replay.cpp --cross), clean-room 724-file
+          manifest and exact charge-budget verification, and negative mutant controls.
+        verdict: accepted
+        covers: [T-439]
+    evidence:
+      - E-de-winter-1325-k2m7-optimality-report
+      - E-de-winter-1325-k2m7-optimality-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+      - packing/resources/web/de-winter-1325-review-2026-12-18/README.md
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/SUMMARY.json
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/cleanroom_1325_and_main.json
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/exact_primary_ubsan.log
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/exact_cross_ubsan.log
+    controls:
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/SUMMARY.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1325 Claim A (Joost de Winter,
+      JoostdeWinter/square-packing, MIT licence). Closes n = 218, 249, 282, 317
+      in both lanes. Zero third-party files retained in Git under OR-18.
+    next_rung: >-
+      Clean-room re-implementation of the line-charge coverage check would elevate
+      mechanism independence; a second accepting adversarial review and a retained human
+      oversight record would reach V4/C4, and a replayed formalization would reach V5/C5.
+  - id: T-440
+    kind: lower-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: de Winter raises 205 open lower bounds below 325 via area and charge proofs
+    claim: >-
+      Joost de Winter proves 205 raised unrestricted lower bounds below 325 (202 strict
+      piecewise-constant area-density proofs and 3 weak shortened-board charge proofs at
+      n = 58, 162, 189), plus unused-area corollaries s(n)^2 > n + 49/8 for all 180 counts
+      k^2 < n <= (k + 1)^2 - 7 (9 <= k <= 17) and s(n)^2 > n + 6 for 66 <= n <= 74 (18
+      December 2026, JoostdeWinter/square-packing, lower_bounds_dec18/, MIT
+      licence, jlevy/squares#1325 Claim B and Claim C, GPT-6.3 Astra / ChatGPT and Codex
+      disclosed with Claude Opus 5.5 commit trailer).
+
+      Every one of the 205 direct certificates strictly beats standing main (superseding
+      T-403, T-422 at n = 28, T-429 at n = 106, and all remaining open Class B rows of
+      issue #1290 below 325); 189 counts stand as current best in both verified and
+      reported lanes after T-437, T-438, and T-441 take 16 higher overlapping counts.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.3 Astra
+      and Claude Opus 5.5) audited all 1,210 lines of the area-density verifier and all
+      charge code, reproduced with the producer’s code the entire 209-claim suite from
+      scratch (1,431.88 s wall on 4 cores, 534,005,566 area leaves across 16,968 angle
+      roots) plus UBSan spot checks on n = 58 and n = 271, verified all 724 SHA256SUMS
+      digests and all 209 frontier comparisons clean-room, and rejected area mutant 1325-C.
+    scope:
+      n_values: [28, 29, 30, 37, 38, 39, 40, 41, 42, 43, 50, 51, 52, 53, 54, 55, 56, 57, 58, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 4
+      rationale: >-
+        Broad corpus-wide breakthrough raising 205 open lower bounds below 325 (189
+        standing as current best after #1333 and #1330, superseding T-403, T-422, T-429,
+        and #1290 Class B) by up to +0.070, and establishing s(n)^2 > n + 6.125 across 180
+        counts via full local replay at V3/C3.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S4 from
+        docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter k2m7 15-18 and lower bounds 2026-12-18]']
+      published: '2026-12-18'
+    composition: >-
+      All 205 lower bounds and both unused-area corollaries are confirmed, reproduced with
+      the producer’s code in a complete local replay of verify.py (E-de-winter-1325-lower-replay,
+      V-de-winter-1325-source-verify) alongside clean-room 724-file manifest, exact budget,
+      and frontier comparison verification (V-de-winter-1325-review-exact) and the report
+      (E-de-winter-1325-lower-report).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane H (distinct AI system
+          family from OpenAI GPT-6.3 Astra and Claude Opus 5.5)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Full source audit of area.py and all 5 area C++17 files plus charge verifiers,
+          complete 209/209 local replay (1,431.88 s wall, 534,005,566 leaves), UBSan spot
+          checks on n = 58 and n = 271, clean-room 724-file manifest and comparison checks,
+          and negative mutant rejection.
+        verdict: accepted
+        covers: [T-440]
+    evidence:
+      - E-de-winter-1325-lower-report
+      - E-de-winter-1325-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+      - packing/resources/web/de-winter-1325-review-2026-12-18/README.md
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/SUMMARY.json
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/cleanroom_1325_and_main.json
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/verify_full_209.log
+    controls:
+      - packing/resources/web/de-winter-1325-review-2026-12-18/out/ubsan_spot_58_271.log
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1325 Claim B and Claim C (Joost de
+      Winter, JoostdeWinter/square-packing, MIT licence). Holds 189 open lower
+      bounds in n = 1..324, superseding T-403, T-422, T-429, and #1290 Class B below 325
+      (the remaining 16 counts of the 205-count scope are taken by higher bounds in T-437,
+      T-438, and T-441). Zero third-party files retained in Git under OR-18.
+    next_rung: >-
+      Clean-room re-implementation of the area-density cover checker would raise mechanism
+      independence; a second accepting adversarial review and a retained human oversight
+      record would reach V4/C4, and a replayed formalization would reach V5/C5.
+  - id: T-441
+    kind: lower-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: de Winter raises 25 lower bounds across `n = 30..833` (8 standing below 325)
+    claim: >-
+      Joost de Winter proves 25 raised unrestricted lower bounds across n = 30..833: 11 below
+      325 — of which 8 stand as current best in both lanes (strict area
+      bounds s(38) > 1316013225591/200000000000 and s(43) > 694363044577/100000000000,
+      non-strict selector bounds s(30) >= 21011063/3564000 and s(58) >= 159607/20000, and
+      repeating-grid bounds s(217) >= 374/25, s(248) >= 31929/2000, s(281) >= 1697/100,
+      s(316) >= 8987/500), with n = 137, 162, 189 further raised by T-437 — plus 14
+      beyond-horizon bounds across n = 352..833 (19 December 2026,
+      JoostdeWinter/square-packing, lower_bounds_dec19/, MIT licence,
+      jlevy/squares#1330 Claim B, GPT-6.3 Astra disclosed with Claude Opus 5.5 commit
+      trailer per finding F2).
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.3 Astra
+      and Claude Opus 5.5) audited all four verifier families line-by-line, confirmed
+      byte-identical archived grid and area accounting via check40.py --compare, reproduced
+      with the producer’s code all 25 lower-bound certificates offline (0 failures, exact
+      roots and max depths), ran 40,000 UBSan 128-bit unit tests, and rejected 5/5 UBSan
+      negative mutants.
+    scope:
+      n_values: [30, 38, 43, 58, 137, 162, 189, 217, 248, 281, 316, 352, 353, 391, 392, 432, 433, 476, 521, 568, 617, 668, 721, 776, 833]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises 25 open lower bounds across n = 30..833 (including 8 standing records below
+        325 at k^2 - 8 and small counts n = 30, 38, 43, 58, plus 14 beyond-horizon counts),
+        replayed offline across all 25 certificates at V3/C3.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S3 from
+        docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter k2m7 19-33 and lower bounds 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      All 25 lower bounds are confirmed, reproduced with the producer’s code across all
+      partitions of check40.py’s audited C++17 verifiers (E-de-winter-1330-lower-replay,
+      V-de-winter-1330-source-check40, V-de-winter-1330-review-replay) alongside the report
+      (E-de-winter-1330-lower-report).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane G (distinct AI system
+          family from OpenAI GPT-6.3 Astra and Claude Opus 5.5)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Full source audit of check40.py, accounting.py, checkers/{line,repeat,replay}.cpp,
+          and archived selector/area verifiers, offline replay of all 25 lower-bound
+          certificates (0 failures, exact roots and depths), 40,000 UBSan unit tests, and
+          5/5 UBSan negative mutants.
+        verdict: accepted
+        covers: [T-441]
+    evidence:
+      - E-de-winter-1330-lower-report
+      - E-de-winter-1330-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+      - packing/resources/web/de-winter-1330-review-2026-12-19/README.md
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/replay_40_1330_receipt.json
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/frontier_comparison_1330.json
+    controls:
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/mutants_1330_receipt.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1330 Claim B (Joost de Winter,
+      JoostdeWinter/square-packing, MIT licence). Holds 8 standing open lower
+      bounds in n = 1..324 (30, 38, 43, 58, 217, 248, 281, 316) and 14 beyond-horizon
+      lower bounds (352..833); n = 137, 162, 189 are further raised to exact integers by
+      T-437. Zero third-party files retained in Git under OR-18.
+    next_rung: >-
+      Clean-room re-implementation of the coverage checkers would lift mechanism
+      independence; a second accepting adversarial review and a retained human oversight
+      record would reach V4/C4, and a replayed formalization would reach V5/C5.
+  - id: T-442
+    kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: de Winter proves `s(k² − 7) = k` for `19 ≤ k ≤ 33` (`n = 354..1082`)
+    claim: >-
+      Joost de Winter proves s(k^2 - 7) = k for every integer 19 <= k <= 33 (15 exact
+      values: s(354) = 19, s(393) = 20, s(434) = 21, s(477) = 22, s(522) = 23, s(569) = 24,
+      s(618) = 25, s(669) = 26, s(722) = 27, s(777) = 28, s(834) = 29, s(893) = 30,
+      s(954) = 31, s(1017) = 32, and s(1082) = 33) for unrestricted unit-square packing
+      with independent rotations and disjoint interiors (19 December 2026,
+      JoostdeWinter/square-packing, lower_bounds_dec19/, MIT licence,
+      jlevy/squares#1330 Claim A, GPT-6.3 Astra disclosed with Claude Opus 5.5 commit
+      trailer per finding F2).
+
+      Bridging T-439 (15 <= k <= 18) and Vachharajani’s uniform infinite family T-443
+      (k >= 22) via 15 independent per-side line-charge certificates (and independently
+      cross-confirming T-443 on 22 <= k <= 33 while providing full local V3/C3 replay for
+      19 <= k <= 21 alongside T-444’s reported Lean 4 cells), this closes the 19 <= k <= 21
+      gap to complete s(k^2 - 7) = k for every k >= 11 at V3/C3.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.3 Astra
+      and Claude Opus 5.5) audited checkers/line.cpp, accounting.py, and check40.py
+      line-by-line, reproduced with the producer’s code all 15 exact certificates offline
+      (0 failures, exact roots and max depths, strict integer margin > 0), ran 40,000 UBSan
+      128-bit unit tests, and rejected 5/5 UBSan negative mutants.
+    scope:
+      n_values: [354, 393, 434, 477, 522, 569, 618, 669, 722, 777, 834, 893, 954, 1017, 1082]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 5
+      rationale: >-
+        Establishes 15 exact beyond-horizon optimal values s(k^2 - 7) = k for 19 <= k <= 33
+        at V3/C3, closing the critical k = 19, 20, 21 bridge between T-439 (k <= 18) and
+        T-443 (every k >= 22) to complete the entire s(k^2 - 7) = k family for all k >= 11,
+        and independently cross-confirming T-443 across 22 <= k <= 33.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S5 from
+        docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter k2m7 19-33 and lower bounds 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      All 15 exact values (19 <= k <= 33) are confirmed, reproduced with the producer’s
+      code on audited checkers/line.cpp (E-de-winter-1330-k2m7-optimality-replay,
+      V-de-winter-1330-source-check40, V-de-winter-1330-review-replay) alongside the report
+      (E-de-winter-1330-k2m7-optimality-report). The upper half is the trivial k x k grid
+      minus seven squares.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane G (distinct AI system
+          family from OpenAI GPT-6.3 Astra and Claude Opus 5.5)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Line-by-line source audit of checkers/{line,repeat,replay}.cpp, accounting.py,
+          and check40.py, offline replay of all 15 exact certificates (0 failures, exact
+          roots and depths), 40,000 UBSan unit tests, and 5/5 UBSan negative mutants.
+        verdict: accepted
+        covers: [T-442]
+    evidence:
+      - E-de-winter-1330-k2m7-optimality-report
+      - E-de-winter-1330-k2m7-optimality-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+      - packing/resources/web/de-winter-1330-review-2026-12-19/README.md
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/replay_40_1330_receipt.json
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/joost_replay40_all.log
+    controls:
+      - packing/resources/web/de-winter-1330-review-2026-12-19/out/mutants_1330_receipt.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1330 Claim A (Joost de Winter,
+      JoostdeWinter/square-packing, MIT licence). Pure beyond-horizon result
+      (n = 354..1082). Cross-confirms T-443 on 22 <= k <= 33 and supplies V3/C3 replay
+      beside T-444 on 19 <= k <= 21. Zero third-party files retained in Git under OR-18.
+    next_rung: >-
+      Clean-room re-implementation of line.cpp or full replay of T-444’s Lean 4 cells would
+      lift mechanism independence on 19 <= k <= 21; a second accepting adversarial review
+      and a retained human oversight record would reach V4/C4, and a replayed formalization
+      would reach V5/C5.
+  - id: T-443
+    kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: Vachharajani proves `s(k² − 7) = k` for every `k ≥ 22` via periodic measure
+    claim: >-
+      Poojan Vachharajani proves the uniform infinite optimality family s(k^2 - 7) = k for
+      every integer k >= 22 — specifically s(477) = 22, s(522) = 23, s(569) = 24,
+      s(618) = 25, s(669) = 26, s(722) = 27, s(777) = 28, s(834) = 29, s(893) = 30,
+      s(954) = 31, s(1017) = 32, and s(1082) = 33, plus all infinitely many k >= 34 beyond
+      — for unrestricted unit-square packing with independent
+      rotations and disjoint interiors (19 December 2026,
+      pj-mathematician/square-packing-proofs, tag v1.3.0, Apache-2.0 licence,
+      jlevy/squares#1331 Component A, Claude Fable 5.2 and GPT-6.2 Astra assistance
+      disclosed).
+
+      A single D_4-symmetric, period-1-on-[10, 13] painted board on the side-23 reference
+      container (529 pixel rates and 53,130 x 2 rail rates, FAMILY66P) has exact
+      9-rectangle total mass mu_k([0, k]^2) <= k^2 - sigma < k^2 - 7 with
+      sigma = 2197817169088645079 / 312500000000000000 = 7.033014941084… > 7 for every
+      k >= 22, and any unit square in [0, k]^2 translates by an integer lattice vector into
+      [0, 23]^2 preserving its measure. Combined with T-437 (11 <= k <= 14), T-439
+      (15 <= k <= 18), and T-442 (19 <= k <= 33), this proves s(k^2 - 7) = k for every
+      integer k >= 11 at V3/C3.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from Claude Fable 5.2 and
+      GPT-6.2 Astra) audited all 16 FAMILY66P source files and the Lean transfer reduction
+      (zero escape constructs), reproduced with the producer’s code the complete side-23
+      FAMILY66P replay under UBSan (807.68 s wall, 18.78 CPU-min, 0 warnings, 10/10 output
+      JSON receipts byte-identical to the published replay records, 61,866,659
+      boxes and 21,099,530 collar vertices, 3/3 negative mutants rejected), and verified
+      clean-room board parity with R50Board.lean, all 9 rectangle integrals, the 38-digit
+      bad-table witness, 600 exact rational side-23 poses, and 180 transfer poses across
+      k in {22, 23, 24, 30, 50, 100}.
+    scope:
+      n_values: [477, 522, 569, 618, 669, 722, 777, 834, 893, 954, 1017, 1082]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 5
+      rationale: >-
+        Establishes the first uniform infinite optimality family s(k^2 - 7) = k for every
+        integer k >= 22 via a single side-23 periodic measure and lattice-shift transfer,
+        completing (with T-437, T-439, T-442) exact optimality for all infinitely many
+        k >= 11 at V3/C3.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S5 from
+        docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Vachharajani k2m7 family 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      Uniform optimality s(k^2 - 7) = k for every k >= 22 is confirmed, reproduced with the
+      producer’s code across the complete UBSan replay of FAMILY66P
+      (E-vachharajani-1331-k2m7-family-replay, V-vachharajani-1331-source-family66p)
+      alongside clean-room board parity, 9-rectangle mass integrals, 38-digit bad-table
+      witness, and 780 exact rational side-23 and transfer poses
+      (V-vachharajani-1331-review-exact), plus the report
+      (E-vachharajani-1331-k2m7-family-report). The scope lists k = 22..33 (n = 477..1082)
+      matching the overlap with T-442; the theorem proves every integer k >= 22 uniformly.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane G (distinct AI system
+          family from Claude Fable 5.2 and GPT-6.2 Astra)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Full audit of all 16 FAMILY66P source files and k2minus7-family/lean/ transfer
+          reduction, full offline UBSan replay of all_replay.sh (10/10 byte-identical JSON
+          digests, 0 warnings), clean-room board parity, 9-rectangle integrals, bad-table
+          witness, 600 side-23 poses, 180 transfer poses, and 3/3 negative mutants.
+        verdict: accepted
+        covers: [T-443]
+    evidence:
+      - E-vachharajani-1331-k2m7-family-report
+      - E-vachharajani-1331-k2m7-family-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/README.md
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/out/cleanroom_1331_receipt.json
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/out/family66p_replay.log
+    controls:
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/out/SUMMARY.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1331 Component A (Poojan
+      Vachharajani, tag v1.3.0, Apache-2.0). Pure beyond-horizon infinite family (every
+      k >= 22), independently cross-confirmed on 22 <= k <= 33 by T-442. Zero third-party
+      files retained in Git under OR-18.
+    next_rung: >-
+      Local Lean 4.36.0 compilation of SqPack.Family7.R50Price (~6 min) and clean-room
+      re-implementation of FAMILY66P’s positive-angle verifiers would elevate independence;
+      a second accepting adversarial review and a retained human oversight record would
+      reach V4/C4, and a replayed full Lean formalization would reach V5/C5.
+  - id: T-444
+    kind: formalization
+    proves_kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: Vachharajani reports Lean 4 proofs of `s(354) = 19`, `s(393) = 20`, `s(434) = 21`
+    claim: >-
+      Poojan Vachharajani reports Lean 4.36.0 / Mathlib kernel-checked proofs of
+      s(354) = 19, s(393) = 20, and s(434) = 21 (isOptimal_354, isOptimal_393,
+      isOptimal_434), formalizing the k = 19, 20, 21 optimality results held at V3/C3 by
+      T-442 (19 December 2026, pj-mathematician/square-packing-proofs, tag v1.3.0,
+      folder k2minus7-cells/, Apache-2.0 licence, 283,807 Lean files, 51.1M decide +kernel
+      decisions, jlevy/squares#1331 Component B, Claude Fable 5.2 and GPT-6.2 Astra
+      assistance disclosed).
+
+      The blind Stage 4 review (Gemini, distinct AI system family from Claude Fable 5.2 and
+      GPT-6.2 Astra) audited all 35 core specification, measure, folding, assembly, tool,
+      and receipt files (Basic.lean byte-identical to audited s190, MeasureCover.lean,
+      LineBoard.lean, BoardFold.lean, PositiveLimit.lean, Cell19/20/21.lean,
+      K2Minus7Cells.lean) with zero escape constructs found. Because lake is absent on the
+      review host and the 283,807-file / 51.1M decide +kernel build exceeds local compute
+      policy (with finding F2 noting part-level release assembly), T-444 stands at V0/C1
+      while all three equalities are independently held at V3/C3 by T-442.
+    scope:
+      n_values: [354, 393, 434]
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: >-
+        Reports end-to-end Lean 4.36.0 kernel-checked formalizations of the three bridge
+        cases s(354) = 19, s(393) = 20, and s(434) = 21 (51.1M decide +kernel decisions,
+        zero custom axioms), audited at the core specification and reduction layer while
+        awaiting cold Lean 4 replay.
+      scored: '2026-12-19'
+      by: >-
+        Stage 5 registration, confirming S4 from
+        docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Vachharajani k2m7 family 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      One reported Lean 4.36.0 formalization (E-vachharajani-1331-k2m7-cells-lean-report,
+      reported_method: proof-assistant-checked) carrying the blind Stage 4 review as its
+      external_review (informally-verified). Stands at V0/C1 because the 283,807-file
+      certificate build has not been replayed here; does not cite T-442’s C++ evidence.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane G (distinct AI system
+          family from Claude Fable 5.2 and GPT-6.2 Astra)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Sparse-checkout audit of all 35 core spec, measure, folding, cell-assembly, and
+          receipt files in k2minus7-cells/ at tag v1.3.0 (zero escape constructs); cold
+          build of 283,807 generated Lean modules not replayed locally.
+        verdict: accepted
+        covers: [T-444]
+    evidence:
+      - E-vachharajani-1331-k2m7-cells-lean-report
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/README.md
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/vachharajani-1331-review-2026-12-19/out/custody.json
+    unfinished_confirmations:
+      - what: >-
+          Cold independent Lean 4.36.0 kernel replay of k2minus7-cells/ (283,807 modules,
+          51.1M decide +kernel decisions) at pj-mathematician/square-packing-proofs tag
+          v1.3.0 confirming #print axioms for isOptimal_354, isOptimal_393, and
+          isOptimal_434 for V3/C3 formalization promotion
+        rung: C3
+        link: docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+        estimated_cost:
+          cpu_hours: 3500
+          cpu_hours_high: 5000
+          basis: >-
+            Scaled from the 51.1M decide +kernel decisions across 283,807 generated modules
+            (compared to #1306’s 9.42M decisions across 133,568 modules priced at 1,700 to
+            2,000 CPU-h in docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md).
+          priced: '2026-12-19'
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1331 Component B (Poojan
+      Vachharajani, tag v1.3.0, Apache-2.0) at V0/C1 (S4). Pure beyond-horizon second
+      certificate formalizing the k = 19, 20, 21 equalities held at V3/C3 by T-442. Zero
+      third-party Lean files retained in Git under OR-18.
+    next_rung: >-
+      Cold independent Lean 4.36.0 kernel replay of k2minus7-cells/ with retained build and
+      axiom receipts would promote T-444 to V3/C3; a second adversarial review and human
+      formalization reviews would reach V4/C4 and V5/C5.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

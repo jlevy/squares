@@ -47711,26 +47711,26 @@ issues:
       - key: lower-bounds-796-open-counts-to-1000
         claim: >-
           Remaining 795 Class B lower bounds up to 1000 from best.csv (after registering
-          n = 106 as T-429): s(75) >= 8.987 (now superseded by Karakuş’s T-424 s(75) = 9)
-          and 794 other strict lower bounds (including clean-room verified beyond-horizon
-          s(326) > 18.19873847).
+          n = 106 as T-429): s(75) >= 8.987 (superseded by Karakuş’s T-424 s(75) = 9)
+          and 794 other strict lower bounds (every n <= 324 count superseded by T-437,
+          T-438, T-439, T-440, and T-441; beyond-horizon rows remain outside the 324-case
+          corpus).
         source: body
         not_registered: >-
-          Held for Wave 2 bulk Class B replay and registration under think-0dwa: the blind
-          Stage 4 review audited and replayed Claim A plus sampled counts 106 and 326
-          clean-room (n = 106 registered as T-429; s(75) >= 8.987 superseded by T-424
-          s(75) = 9); the remaining 793 strict rows stand on folder logs pending full
-          program audit and replay (finding F1).
-        queued: true
-        bead: think-0dwa
+          Superseded on every count in n <= 324 by V3/C3-confirmed Wave 2B registrations
+          T-437 (#1333), T-438 (#1333), T-439 (#1325), T-440 (#1325), and T-441 (#1330),
+          as well as T-424 at n = 75 (and T-429 at n = 106 itself superseded by T-440);
+          unreviewed beyond-horizon Class B rows (above 324, other than clean-room
+          spot-check s(326) > 18.19873847) are closed without further replay.
+        queued: false
     beads:
       - think-0dwa
       - think-xu99
     answer_bead: think-0dwa
     replies: []
     close_when: >-
-      T-425, T-426, and T-429 merge to main, Wave 2 resolves the remaining Class B rows
-      under think-0dwa, and a final Stage 7 reply records the disposition on GitHub.
+      T-425, T-426, T-429, and Wave 2B (T-437..T-441, superseding Class B below 325)
+      merge to main, and a final Stage 7 reply records the disposition on GitHub.
     notes: >-
       Stage 4 blind review landed on main in PR #1296
       (docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md,
@@ -48850,3 +48850,200 @@ issues:
       n211-corners.yaml (exact ordered match with n211.pin), 10/10 tamper controls
       refused, Option D within_margin: false (1.867e15x T-188’s margin). GPT-6.3 Astra
       assistance disclosed. Adopted as W-known-best-n211 with regularize_grid_slack/3 view.
+  - number: 1325
+    title: Exact values s(218) = 15, s(249) = 16, s(282) = 17, s(317) = 18, and raised lower bounds for 205 counts below 325
+    author: JoostdeWinter
+    opened: '2026-12-18'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter proves s(k^2 - 7) = k for 15 <= k <= 18 (n = 218, 249, 282, 317) and
+      205 raised lower bounds below 325 (plus unused-area corollaries) in lower_bounds_dec18/
+      of JoostdeWinter/square-packing@294c1eb0da3b (MIT licence). Registered at V3/C3 as
+      T-439 (S5, closing 4 open cases) and T-440 (S4, 189 standing records below 325).
+    read_through: '2026-12-18T07:44:07Z'
+    results:
+      - key: exact-values-k2-minus-7-15-to-18
+        claim: >-
+          Exact values s(218) = 15, s(249) = 16, s(282) = 17, and s(317) = 18 via
+          line-only charge certificates verified by both charges.cpp and replay.cpp --cross
+          under full UBSan.
+        source: body
+        register:
+          - T-439
+      - key: lower-bounds-205-below-325
+        claim: >-
+          205 raised lower bounds below 325 (202 strict area proofs and 3 weak charge
+          proofs; 189 standing after #1333 and #1330) plus unused-area corollaries
+          s(n)^2 > n + 6.125 (180 counts) and s(n)^2 > n + 6 (66 <= n <= 74).
+        source: body
+        register:
+          - T-440
+    beads: [think-0dwa]
+    answer_bead: think-0dwa
+    replies: []
+    close_when: >-
+      T-439 and T-440 (V3/C3) merge to main, deploy, and the closing Stage 7 reply is
+      posted on GitHub.
+    notes: >-
+      Stage 4 blind review landed on main in PR #1342
+      (docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md;
+      receipts in packing/resources/web/de-winter-1325-review-2026-12-18/). Zero third-party
+      files retained in Git under OR-18.
+  - number: 1329
+    title: 'Independent computer-assisted proof of s(19) = 3 + 4√2/3 with a full replay of about 2 CPU-hours: registration request'
+    author: migaelstrydom
+    opened: '2026-12-19'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Migael Strydom proves s(19) = 3 + 4√2/3 (Wainwright’s 1979 packing side) in
+      migaelstrydom/s19-square-packing tag v1.1 (88d92ec9133c, Apache-2.0 licence),
+      disclosing Anthropic Claude in Claude Code under his direction and claiming no
+      priority over Oscar Fitzharding’s T-194. Registered at V3/C3 (S5) as T-436, closing
+      open case n = 19 while preserving T-194 on reported_lower_bound.
+    read_through: '2026-12-19T13:21:42Z'
+    results:
+      - key: exact-value-n19-wainwright
+        claim: >-
+          Exact optimality s(19) = 3 + (4/3)√2 via 25-cell cover, 22,475-orbit Burnside
+          census, 22,602 integer trace certificates, and 3-chain local endgame inequality
+          on all 39 captured leaves.
+        source: body
+        register:
+          - T-436
+    beads: [think-0dwa]
+    answer_bead: think-0dwa
+    replies: []
+    close_when: >-
+      T-436 (V3/C3, S5) merges to main, deploys, and the closing Stage 7 reply is posted
+      on GitHub.
+    notes: >-
+      Stage 4 blind review landed on main in PR #1341
+      (docs/project/reviews/review-2026-12-19-strydom-1329-s19.md; receipts and independent
+      endgame/tiling/census verifiers in packing/resources/web/strydom-1329-review-2026-12-19/).
+      Zero third-party files retained in Git under OR-18.
+  - number: 1330
+    title: Exact values s(k² − 7) = k for 19 ≤ k ≤ 33, and raised lower bounds for 25 more counts
+    author: JoostdeWinter
+    opened: '2026-12-19'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter proves s(k^2 - 7) = k for 19 <= k <= 33 (n = 354..1082) and 25 raised
+      lower bounds across n = 30..833 in lower_bounds_dec19/ of
+      JoostdeWinter/square-packing@8a1b4c47b2d8 (MIT licence; replay.cpp Apache-2.0).
+      Registered at V3/C3 as T-441 (S3, 8 standing below 325 + 14 beyond-horizon) and T-442
+      (S5, 15 beyond-horizon exact values bridging T-439 and T-443).
+    read_through: '2026-12-19T13:58:34Z'
+    results:
+      - key: lower-bounds-25-counts-30-to-833
+        claim: >-
+          25 raised lower bounds across n = 30..833 (8 standing below 325 at 30, 38, 43,
+          58, 217, 248, 281, 316; 3 beaten by T-437; 14 beyond-horizon at 352..833).
+        source: body
+        register:
+          - T-441
+      - key: exact-values-k2-minus-7-19-to-33
+        claim: >-
+          15 exact beyond-horizon values s(k^2 - 7) = k for 19 <= k <= 33 (n = 354..1082),
+          independently cross-confirming T-443 on 22 <= k <= 33 and supplying V3/C3 replay
+          on 19 <= k <= 21 alongside T-444.
+        source: body
+        register:
+          - T-442
+    beads: [think-0dwa]
+    answer_bead: think-0dwa
+    replies: []
+    close_when: >-
+      T-441 and T-442 (V3/C3) merge to main, deploy, and the closing Stage 7 reply is
+      posted on GitHub.
+    notes: >-
+      Stage 4 blind review landed on main in PR #1341
+      (docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md;
+      receipts in packing/resources/web/de-winter-1330-review-2026-12-19/). Zero third-party
+      files retained in Git under OR-18.
+  - number: 1331
+    title: 's(k^2-7)=k for all k >= 22, and s(354)=19, s(393)=20, s(434)=21 (Lean 4): registration request'
+    author: pj-mathematician
+    opened: '2026-12-19'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Poojan Vachharajani proves s(k^2 - 7) = k for every k >= 22 via the FAMILY66P side-23
+      periodic measure and Lean transfer and reports Lean 4.36.0 cell proofs for k = 19,
+      20, 21 in pj-mathematician/square-packing-proofs@e544dcb0c196 (tag v1.3.0, Apache-2.0).
+      Registered as T-443 (V3/C3, S5, uniform infinite family k >= 22) and T-444 (V0/C1,
+      S4, Lean 4 formalization of s(354) = 19, s(393) = 20, s(434) = 21).
+    read_through: '2026-12-19T14:00:19Z'
+    results:
+      - key: exact-family-k2-minus-7-k22-onwards
+        claim: >-
+          Uniform infinite family s(k^2 - 7) = k for every integer k >= 22 via the
+          FAMILY66P side-23 periodic measure and lattice-shift transfer (sigma > 7.033).
+        source: body
+        register:
+          - T-443
+      - key: lean4-cells-k19-to-k21
+        claim: >-
+          Reported Lean 4.36.0 kernel-checked proofs of s(354) = 19, s(393) = 20, and
+          s(434) = 21 (283,807 files, 51.1M decide +kernel decisions, held at V0/C1 pending
+          cold replay; values held at V3/C3 by T-442).
+        source: body
+        register:
+          - T-444
+    beads: [think-0dwa]
+    answer_bead: think-0dwa
+    replies: []
+    close_when: >-
+      T-443 (V3/C3, S5) and T-444 (V0/C1, S4) merge to main, deploy, and the closing Stage
+      7 reply is posted on GitHub.
+    notes: >-
+      Stage 4 blind review landed on main in PR #1341
+      (docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md;
+      receipts in packing/resources/web/vachharajani-1331-review-2026-12-19/). Zero
+      third-party files retained in Git under OR-18.
+  - number: 1333
+    title: s(k^2-7)=k for k=11,12,13,14
+    author: Hakkush-07
+    opened: '2026-12-19'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Hakan Karakuş proves s(k^2 - 7) = k for 11 <= k <= 14 (n = 114, 137, 162, 189) and
+      four strict lower bounds (n = 42, 57, 74, 93 up to s(93) > 399/40) at
+      Hakkush-07/square-packing@27aca0cc4a75 (Apache-2.0 with MIT notice). Registered at
+      V3/C3 as T-437 (S5, closing 4 open cases and anchoring k >= 11) and T-438 (S3).
+    read_through: '2026-12-19T13:55:42Z'
+    results:
+      - key: exact-values-k2-minus-7-11-to-14
+        claim: >-
+          Exact values s(114) = 11, s(137) = 12, s(162) = 13, and s(189) = 14 via
+          charge boards and the n = 114 96-vertex / 108-edge triangle-free compensation
+          graph.
+        source: body
+        register:
+          - T-437
+      - key: strict-lower-bounds-42-57-74-93
+        claim: >-
+          Four strict lower bounds s(42) > 55/8, s(57) > 3957/500, s(74) > 17893/2000,
+          and s(93) > 399/40 (strict perturbation proof on diffuse line-only measure).
+        source: body
+        register:
+          - T-438
+    beads: [think-0dwa]
+    answer_bead: think-0dwa
+    replies: []
+    close_when: >-
+      T-437 and T-438 (V3/C3) merge to main, deploy, and the closing Stage 7 reply is
+      posted on GitHub.
+    notes: >-
+      Stage 4 blind review landed on main in PR #1342
+      (docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md;
+      receipts in packing/resources/web/karakus-1333-review-2026-12-19/). Zero third-party
+      files retained in Git under OR-18.

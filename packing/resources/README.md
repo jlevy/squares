@@ -2575,6 +2575,53 @@ review.
   (`JoostdeWinter/square-packing@d5f316a4`), in
   [web/de-winter-1326-n211-upper-2026-12-18/](web/de-winter-1326-n211-upper-2026-12-18/README.md).
 
+- **[Strydom s19 2026-12-19]** pins Migael Strydom’s computer-assisted proof of
+  $s(19) = 3 + 4\sqrt{2}/3$ (`T-436`, `V3/C3`, `S5`, closing open case $n = 19$ while
+  preserving Oscar Fitzharding’s `T-194` first-report priority),
+  [jlevy/squares#1329](https://github.com/jlevy/squares/issues/1329)
+  (`migaelstrydom/s19-square-packing` tag `v1.1`, `88d92ec9`, Apache-2.0, zero
+  third-party bytes retained under OR-18), with Stage 4 independent
+  endgame/tiling/census verifiers and full replay receipts in
+  [web/strydom-1329-review-2026-12-19/](web/strydom-1329-review-2026-12-19/README.md).
+
+- **[Karakuş k2m7 11-14 and lower bounds 2026-12-19]** pins Hakan Karakuş’s optimality
+  proofs $s(k^2 - 7) = k$ for $11 \le k \le 14$ ($n = 114, 137, 162, 189$; `T-437`,
+  `V3/C3`, `S5`) and four strict lower bounds at $n = 42, 57, 74, 93$ up to
+  $s(93) > 399/40$ (`T-438`, `V3/C3`, `S3`),
+  [jlevy/squares#1333](https://github.com/jlevy/squares/issues/1333)
+  (`Hakkush-07/square-packing@27aca0cc`, Apache-2.0 with MIT notice, zero third-party
+  bytes retained under OR-18), with Stage 4 clean-room budget/graph checks and sanitized
+  replay logs in
+  [web/karakus-1333-review-2026-12-19/](web/karakus-1333-review-2026-12-19/README.md).
+
+- **[de Winter k2m7 15-18 and lower bounds 2026-12-18]** pins Joost de Winter’s
+  optimality proofs $s(k^2 - 7) = k$ for $15 \le k \le 18$ ($n = 218, 249, 282, 317$;
+  `T-439`, `V3/C3`, `S5`) and 205 raised lower bounds below 325 (189 standing; `T-440`,
+  `V3/C3`, `S4`), [jlevy/squares#1325](https://github.com/jlevy/squares/issues/1325)
+  (`JoostdeWinter/square-packing@294c1eb0`, MIT licence, zero third-party bytes retained
+  under OR-18), with Stage 4 clean-room budget/comparison checks and UBSan/full replay
+  logs in
+  [web/de-winter-1325-review-2026-12-18/](web/de-winter-1325-review-2026-12-18/README.md).
+
+- **[de Winter k2m7 19-33 and lower bounds 2026-12-19]** pins Joost de Winter’s
+  optimality proofs $s(k^2 - 7) = k$ for $19 \le k \le 33$ ($n = 354$ to $1082$;
+  `T-442`, `V3/C3`, `S5`) and 25 raised lower bounds across $n = 30$ to $833$ (8
+  standing below 325, 14 beyond-horizon; `T-441`, `V3/C3`, `S3`),
+  [jlevy/squares#1330](https://github.com/jlevy/squares/issues/1330)
+  (`JoostdeWinter/square-packing@8a1b4c47`, MIT / Apache-2.0, zero third-party bytes
+  retained under OR-18), with Stage 4 40/40 replay and UBSan mutant receipts in
+  [web/de-winter-1330-review-2026-12-19/](web/de-winter-1330-review-2026-12-19/README.md).
+
+- **[Vachharajani k2m7 family 2026-12-19]** pins Poojan Vachharajani’s uniform infinite
+  family $s(k^2 - 7) = k$ for every $k \ge 22$ (`T-443`, `V3/C3`, `S5`, `FAMILY66P`
+  side-23 periodic measure and Lean transfer) plus reported Lean 4 cell proofs for
+  $k = 19, 20, 21$ ($n = 354, 393, 434$; `T-444`, `V0/C1`, `S4`),
+  [jlevy/squares#1331](https://github.com/jlevy/squares/issues/1331)
+  (`pj-mathematician/square-packing-proofs@e544dcb0`, tag `v1.3.0`, Apache-2.0, zero
+  third-party bytes retained under OR-18), with Stage 4 clean-room board/transfer/pose
+  checks and full UBSan replay receipts in
+  [web/vachharajani-1331-review-2026-12-19/](web/vachharajani-1331-review-2026-12-19/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

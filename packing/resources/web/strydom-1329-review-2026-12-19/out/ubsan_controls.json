@@ -1,0 +1,164 @@
+{
+ "cut shifted inward by 1% (cap_0)": {
+  "variants": 172,
+  "rejected": 172,
+  "rejected_at_mutation": 172,
+  "passed": true,
+  "problems": [],
+  "example": "CUT record 41 q -= 1% width"
+ },
+ "cut shifted inward by 1% (cen)": {
+  "variants": 40,
+  "rejected": 40,
+  "rejected_at_mutation": 40,
+  "passed": true,
+  "problems": [],
+  "example": "CUT record 1527 q -= 1% width"
+ },
+ "cut checked against the wrong owner (cen)": {
+  "variants": 40,
+  "rejected": 40,
+  "rejected_at_mutation": 40,
+  "passed": true,
+  "problems": [],
+  "example": "CUT record 6888 owner j -> 3"
+ },
+ "kill of a row that is not dead (cen)": {
+  "variants": 44,
+  "rejected": 44,
+  "rejected_at_mutation": 44,
+  "passed": true,
+  "problems": [],
+  "example": "CUT record 13470 -> KILL"
+ },
+ "truncated + DEAD + END claiming infeasibility": {
+  "variants": 14,
+  "passed": true,
+  "rejected_at_mutation": 14
+ },
+ "truncated byte stream": {
+  "variants": 30,
+  "rejected": 30,
+  "passed": true
+ },
+ "position branch: children do not cover the parent (hard)": {
+  "variants": 2,
+  "rejected": 2,
+  "rejected_at_mutation": 2,
+  "passed": true,
+  "problems": [],
+  "example": "BRPOS record 49491: second child omitted"
+ },
+ "row branch: children do not cover the parent (rows)": {
+  "variants": 2,
+  "rejected": 2,
+  "rejected_at_mutation": 2,
+  "passed": true,
+  "problems": [],
+  "example": "BRROWS record 310925: a row index duplicated, another missing"
+ },
+ "dropped record (END count corrected)": {
+  "variants": 90,
+  "rejected": 86,
+  "not_rejected": [
+   "cen: WCAP record 12763 dropped",
+   "cen: CUT record 6481 dropped",
+   "hard: WCAP record 83651 dropped",
+   "hard: CUT record 58217 dropped"
+  ],
+  "passed": true,
+  "note": "accepted deletions only removed restrictions (WCAP/CUT/BCAP): valid certificates of a weaker state"
+ },
+ "dropped record (END count not corrected)": {
+  "variants": 90,
+  "rejected": 90,
+  "not_rejected": [],
+  "passed": true,
+  "note": ""
+ },
+ "random bit flips": {
+  "variants": 200,
+  "rejected": 173,
+  "accepted_positions": [
+   65874,
+   221457,
+   131178,
+   152259,
+   34728,
+   41662,
+   33468,
+   101295,
+   161343,
+   139469,
+   126220,
+   94240,
+   115918,
+   9008,
+   232283,
+   224248,
+   66624,
+   185776,
+   14992,
+   68930,
+   29921,
+   163984,
+   134149,
+   204145,
+   43506,
+   1392,
+   172931
+  ],
+  "note": "a flip may produce another valid certificate; acceptance is then still sound"
+ },
+ "malformed inputs": {
+  "passed": true,
+  "results": {
+   "trailing byte": "REJECT record 13642: bytes after END [trace byte 234948]",
+   "trailing END": "REJECT record 13642: bytes after END [trace byte 234948]",
+   "wrong instance": "REJECT record 182 (WCAP): CAP: s/e out of range [trace byte 531]",
+   "wrong window": "REJECT header/input: header: window of owner 5 differs [trace byte 41]",
+   "empty input": "REJECT header/input: bad magic",
+   "ABORT trace": "REJECT record 149 (ABORT): ABORT: the engine gave up [trace byte 1122]"
+  }
+ },
+ "positive 0: class W, window 13:k:4121731:4266877": {
+  "engine": "RESULT OPEN nodes=1 dead=0 open=1 cuts=187752 kills=5549 splits=30094 vfail=0",
+  "checker": "ACCEPT OPEN leaves=1",
+  "leaves": 1,
+  "packing_in_a_leaf": true,
+  "cert_bytes": 4483255,
+  "passed": true
+ },
+ "positive 1: class W, window 13:k:4194304:4194305": {
+  "engine": "RESULT OPEN nodes=1 dead=0 open=1 cuts=182186 kills=5896 splits=31137 vfail=0",
+  "checker": "ACCEPT OPEN leaves=1",
+  "leaves": 1,
+  "packing_in_a_leaf": true,
+  "cert_bytes": 4392821,
+  "passed": true
+ },
+ "positive 2: class W, window 13:k:3980246:4408362,9:k:4121731:4266877": {
+  "engine": "RESULT OPEN nodes=1 dead=0 open=1 cuts=135264 kills=4318 splits=21777 vfail=0",
+  "checker": "ACCEPT OPEN leaves=1",
+  "leaves": 1,
+  "packing_in_a_leaf": true,
+  "cert_bytes": 3217064,
+  "passed": true
+ },
+ "positive 3: class A, window 13:k:4121731:4266877": {
+  "engine": "RESULT OPEN nodes=1 dead=0 open=1 cuts=156078 kills=4626 splits=24272 vfail=0",
+  "checker": "ACCEPT OPEN leaves=1",
+  "leaves": 1,
+  "packing_in_a_leaf": true,
+  "cert_bytes": 3694853,
+  "passed": true
+ },
+ "positive 4: class W, window 13:k:4194304:4266877": {
+  "engine": "RESULT OPEN nodes=1 dead=0 open=1 cuts=187368 kills=5945 splits=29120 vfail=0",
+  "checker": "ACCEPT OPEN leaves=1",
+  "leaves": 1,
+  "packing_in_a_leaf": true,
+  "cert_bytes": 4475191,
+  "passed": true
+ }
+}

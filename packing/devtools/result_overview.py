@@ -70,6 +70,7 @@ from devtools.overview_data import (
     RESULTS,
     Overview,
     Result,
+    compress,
     math_html,
     prose_html,
     tex_bounds,
@@ -824,19 +825,33 @@ def head(result: Result, cases: Sequence[int]) -> str:
 
 
 def case_section(result: Result, overview: Overview, cases: Sequence[int]) -> str:
-    """The case drawn and its number line, or, for a broad result, the compact list."""
-    for n in cases:
-        if n not in overview.cases:
-            raise SystemExit(f"{result.id}: case {n} has no record")
-    if is_broad(cases):
-        body = case_list(cases, overview)
-        title = "The cases"
-    else:
-        body = "".join(case_panel(n, overview) for n in cases)
-        title = "The case" if len(cases) == 1 else "The cases"
+    """The case drawn and its number line, or, for a broad result, the compact list.
+
+    Counts beyond the materialized case corpus (above `max(overview.cases)`) render a
+    summary note rather than failing or emitting dead links."""
+    in_corpus = [n for n in cases if n in overview.cases]
+    beyond = [n for n in cases if n not in overview.cases]
+    parts: list[str] = []
+    if in_corpus:
+        if is_broad(in_corpus):
+            parts.append(case_list(in_corpus, overview))
+        else:
+            parts.append("".join(case_panel(n, overview) for n in in_corpus))
+    if beyond:
+        plural = "count" if len(beyond) == 1 else "counts"
+        horizon = max(overview.cases)
+        parts.append(
+            f'<p class="site-result-note">Beyond the {len(overview.cases)}-case corpus, '
+            f"this result covers {len(beyond)} {plural} "
+            f"({math_html(f'n = {compress(beyond)}')}); individual case records above "
+            f"{horizon} are not yet materialized.</p>"
+        )
+    if not parts:
+        raise SystemExit(f"{result.id}: scope has no cases")
+    title = "The case" if len(cases) == 1 else "The cases"
     return (
         f'<section class="site-result-section"><h3 class="site-result-heading">{title}</h3>'
-        f"{body}</section>"
+        f"{''.join(parts)}</section>"
     )
 
 
@@ -1068,12 +1083,13 @@ def links_section(result: Result, overview: Overview, cases: Sequence[int]) -> s
     )
     from devtools.render_case_pages import case_url  # noqa: PLC0415
 
+    in_corpus = [n for n in cases if n in overview.cases]
     record = result.record
     site: list[str] = []
-    if is_broad(cases):
+    if not in_corpus or is_broad(in_corpus):
         site.append(_link("frontier.html", "Frontier Survey"))
     else:
-        for n in cases:
+        for n in in_corpus:
             site.append(_link(case_url(n), f"Case record, {math_html(f'n = {n}')}"))
             site.append(_link(f"frontier.html#n-{n}", f"Frontier row, {math_html(f'n = {n}')}"))
     site.append(_link(result_url(result.id), f"{_esc(result.id)} in the results table"))
@@ -1106,7 +1122,7 @@ def links_section(result: Result, overview: Overview, cases: Sequence[int]) -> s
 
     sources: list[str] = []
     keys = cited_keys(result)
-    found = resources((overview.cases[n] for n in cases), keys)
+    found = resources((overview.cases[n] for n in in_corpus), keys)
     for key in keys:
         resource = found.get(key) or {}
         beside = []
@@ -1151,14 +1167,14 @@ def links_section(result: Result, overview: Overview, cases: Sequence[int]) -> s
     reviewed = _resolve(review) if review else None
 
     case_files: list[str] = []
-    if not is_broad(cases):
-        for n in cases:
+    if in_corpus and not is_broad(in_corpus):
+        for n in in_corpus:
             lines = case_bound_lines(n)
             fields = [
                 _link(_line_url(case_file(n), lines[key]), label) for key, label in CASE_BOUNDS
             ]
             case_files.append(f"{_path_link(case_file(n))} ({', '.join(fields)})")
-    else:
+    elif in_corpus:
         case_files.append("each case\u2019s file is linked from its row above")
 
     github = (

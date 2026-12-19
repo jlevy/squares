@@ -1,0 +1,9 @@
+218   total <= 217498202384   required 218 x 997699676   margin 326984
+PASS s(218) = 15   230496 roots   18716126 visits   depth 40   296.26 s elapsed
+249   total <= 248369942540   required 249 x 997471148   margin 373312
+PASS s(249) = 16   259200 roots   10727922 visits   depth 37   148.31 s elapsed
+282   total <= 281927280140   required 282 x 999742500   margin 104860
+PASS s(282) = 17   204800 roots   13473996 visits   depth 39   101.48 s elapsed
+317   total <= 316828714992   required 317 x 999461168   margin 475264
+PASS s(317) = 18   231200 roots   10766056 visits   depth 36   75.27 s elapsed
+COMPLETE   4 charge certificates

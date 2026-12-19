@@ -29,7 +29,7 @@ import html
 import json
 import re
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -469,14 +469,24 @@ def _records(
     evidence: dict[str, dict],
     register_lines: LineIndex,
     evidence_lines: LineIndex,
+    case_ids: Collection[int] | None = None,
 ) -> list[Link]:
     """The places a reader checks a result: case files, evidence, sources, reviews."""
     links: list[Link] = []
     scope = record["scope"]
-    if "n_values" in scope and len(scope["n_values"]) > CASE_LINKS:
-        links.append(Link(f"{len(scope['n_values'])} cases", "frontier.html"))
-    elif "n_values" in scope:
-        links.extend(Link(f"n = {n}", f"cases/{n}.html") for n in scope["n_values"])
+    if "n_values" in scope:
+        n_values = scope["n_values"]
+        in_corpus = (
+            [n for n in n_values if n in case_ids]
+            if case_ids is not None
+            else [n for n in n_values if n <= 324]
+        )
+        if not in_corpus:
+            links.append(Link(f"{len(n_values)} cases (n > 324)", "frontier.html"))
+        elif len(in_corpus) > CASE_LINKS:
+            links.append(Link(f"{len(n_values)} cases", "frontier.html"))
+        else:
+            links.extend(Link(f"n = {n}", f"cases/{n}.html") for n in in_corpus)
     else:
         links.append(
             Link(
@@ -557,7 +567,7 @@ def load() -> Overview:
                 credit=credit_line(r, sources).replace(r"\|", "|"),
                 ours=not r.get("attribution"),
                 credit_html=result_credit_html(r, sources),
-                records=_records(r, evidence, register_lines, evidence_lines),
+                records=_records(r, evidence, register_lines, evidence_lines, records.cases),
                 standing=(stands := standing(r, records)),
                 status=result_status.status(r, evidence),
                 supersessions=tuple(supersessions(r, stands, records)),

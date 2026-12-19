@@ -1,0 +1,26 @@
+{
+  "mutant_1_line_scaled95_n354": {
+    "rejected": true,
+    "returncode": 1,
+    "stderr_head": "UNDECIDED 0 0 0"
+  },
+  "mutant_2_line_raisedT_n354": {
+    "rejected": true,
+    "returncode": 1,
+    "stderr_head": "UNDECIDED 0 0 0"
+  },
+  "mutant_3_repeat_scaled95_n137": {
+    "rejected": true,
+    "returncode": 1,
+    "stderr_head": "UNDECIDED 0 0 0"
+  },
+  "mutant_4_replay_scaled95_n354": {
+    "rejected": true,
+    "returncode": 1,
+    "stderr_head": "undecided 5 5 0"
+  },
+  "mutant_5_line_broken_symmetry_n354": {
+    "rejected": true,
+    "returncode": -6
+  }
+}

@@ -1,0 +1,11 @@
+Checking 189 unit squares with 4 threads
+clang: warning: overriding deployment version from '16.0' to '26.0' [-Woverriding-deployment-version]
+Side 14 resolution 28 total 188584909980 target 997820000 slack 3070020
+Minimum axis bound 997996666
+PASS side 14 roots 165620 nodes 10299952 depth 33 failures 0
+clang: warning: overriding deployment version from '16.0' to '26.0' [-Woverriding-deployment-version]
+integer slack 3070020
+TABLE 28 side 13970880000 scale 997920000 cost 188584909980
+DONE 182 roots 198744 nodes 23515854 depth 32 target 997820000 loose 0
+PASS 189 14 1 997820000 188584909980 0 0
+PASS seven deletions (189)

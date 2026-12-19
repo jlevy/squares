@@ -656,9 +656,12 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-188",
         "T-340",
         "T-341",
+        "T-403",
         "T-406",
         "T-408",
         "T-409",
+        "T-422",
+        "T-429",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets
@@ -781,12 +784,15 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         assert entry not in by, entry
     assert view.superseding(records.results["T-037"], records) == ("T-060",)
     # T-019's counts are held now by Overbeck's candidate equality (T-153, a report at C1)
-    # on n = 17's reported lane, Mira Cult's reported exact optimality claim at n = 18
-    # (T-383, V0/C1), de Winter's issue-1222 border derivation at n = 18 (T-396),
-    # de Winter's issue-1246 lower bound at n = 19 (T-403), and DrTorkal's exact optimality
-    # proof at n = 17 (T-417, registered 15 December 2026).
+    # on n = 17's reported lane, Fitzharding's reported optimality at n = 19 (T-194, V0/C1),
+    # Mira Cult's reported exact optimality claim at n = 18 (T-383, V0/C1), de Winter's
+    # issue-1222 border derivation at n = 18 (T-396), DrTorkal's exact optimality proof at
+    # n = 17 (T-417), and Strydom's exact optimality proof at n = 19 (T-436, 19 Dec 2026).
     assert view.position_marks(records.results["T-019"], view.SUPERSEDED, records) == [
-        "superseded by T-153 (reported), T-383 (reported), T-396, T-403 and T-417"
+        (
+            "superseded by T-153 (reported), T-194 (reported), T-383 (reported), "
+            "T-396, T-417 and T-436"
+        )
     ]
     # Only a bound supersedes: at n = 13 and 46 a correction and an audit carry the
     # lower bound's evidence beside the optimality results that hold it, at n = 46 since
@@ -828,19 +834,19 @@ def test_a_superseding_report_is_named_as_one() -> None:
     records = view.load_records()
     record = records.results["T-044"]
     (mark,) = view.supersessions(record, view.standing(record, records), records)
-    assert "T-403" in mark.by
+    assert "T-440" in mark.by
     # Li's reported optimality claim at n = 26 (T-384, V0/C1) holds n = 26's reported lane.
     assert mark.reported == frozenset({"T-384"})
     assert "T-384 (reported)" in mark.words()
-    assert "T-403 (reported)" not in mark.words()
-    reported = {**records.results["T-403"], "confirmation": "C1"}
-    before = dataclasses.replace(records, results={**records.results, "T-403": reported})
+    assert "T-440 (reported)" not in mark.words()
+    reported = {**records.results["T-440"], "confirmation": "C1"}
+    before = dataclasses.replace(records, results={**records.results, "T-440": reported})
     (mark,) = view.supersessions(record, view.standing(record, before), before)
     assert mark.reported == {
         result for result in mark.by if before.results[result]["confirmation"] in ("C0", "C1")
     }
-    assert mark.reported == {"T-403", "T-384"}
-    assert "T-403 (reported)" in mark.words()
+    assert mark.reported == {"T-440", "T-384"}
+    assert "T-440 (reported)" in mark.words()
     assert "T-391 (reported)" not in mark.words()
     other = records.results["T-037"]
     marks = view.position_marks(other, view.standing(other, records), records)
@@ -848,10 +854,25 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert all("(reported)" not in words for words in marks)
     other = records.results["T-019"]
     (mark,) = view.supersessions(other, view.standing(other, records), records)
-    assert mark.reported == {"T-153", "T-383"}
+    assert mark.reported == {"T-153", "T-194", "T-383"}
     assert "T-153 (reported)" in mark.words()
+    assert "T-194 (reported)" in mark.words()
     assert "T-383 (reported)" in mark.words()
     assert "T-093 (reported)" not in mark.words()
+
+
+def test_beyond_horizon_results_derive_standing_without_materialized_case_files() -> None:
+    """Pure beyond-horizon results (n > 324) derive standing from kind and confirmation
+    rather than collapsing to superseded when no case record is materialized above 324."""
+    view = render_recent_results
+    records = view.load_records()
+    for result_id in ("T-442", "T-443"):
+        rec = records.results[result_id]
+        assert view.standing(rec, records) == view.HOLDS
+        assert not view.superseded(rec, view.HOLDS)
+    t444 = records.results["T-444"]
+    assert view.standing(t444, records) == view.SECOND_CERTIFICATE_REPORTED
+    assert not view.superseded(t444, view.SECOND_CERTIFICATE_REPORTED)
 
 
 def stating(records: Any, sides: dict[int, str], **changes: Any) -> Record:

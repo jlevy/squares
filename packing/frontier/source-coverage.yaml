@@ -16560,6 +16560,149 @@ sources:
     JoostdeWinter/square-packing@d5f316a44efd4cda2cb4bc5ca0c287c1457686ee (MIT licence).
     Confirmed by maintained dual-route replay, sharp controls, and Stage 4 three-route
     exact review (docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md).
+- id: strydom-1329-s19-2026-12-19
+  title: >-
+    Migael Strydom’s computer-assisted proof of s(19) = 3 + 4√2/3 (issue 1329)
+  role: source-repository
+  url: https://github.com/migaelstrydom/s19-square-packing/tree/88d92ec9133c3b3f88bc5e5b2d83cf868d918fc1
+  local: resources/web/strydom-1329-review-2026-12-19/
+  source_key: '[Strydom s19 2026-12-19]'
+  scope:
+    n_values: [19]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-019.md
+    - resources/web/strydom-1329-review-2026-12-19/README.md
+    - docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
+  evidence:
+    - E-n019-strydom-1329-optimality-report
+    - E-n019-strydom-1329-optimality-replay
+  notes: >-
+    T-436 (s(19) = 3 + (4/3)√2, V3/C3, S5, tag v1.1, Apache-2.0): full 22,602-run replay
+    on audited check/sqcheck.c (284,622,617 records, 100% byte-identical digests) plus
+    independent Q(sqrt(2)) upper-bound, 25-cell tiling, 22,475-orbit census, 150-bit
+    interval endgame across all 39 leaves, and 4 differential trace checks. Closes n-019.md
+    while preserving Fitzharding’s T-194 first-report priority. Zero third-party files in
+    Git under OR-18.
+- id: karakus-1333-k2m7-11-14-and-lower-2026-12-19
+  title: >-
+    Hakan Karakuş’s s(k^2 - 7) = k for 11 <= k <= 14 and four strict lower bounds (issue 1333)
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/27aca0cc4a750ae5af757594885c0ef335f905af
+  local: resources/web/karakus-1333-review-2026-12-19/
+  source_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+  scope:
+    n_values: [42, 57, 74, 93, 114, 137, 162, 189]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-114.md
+    - frontier/n-137.md
+    - frontier/n-162.md
+    - frontier/n-189.md
+    - resources/web/karakus-1333-review-2026-12-19/README.md
+    - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+  evidence:
+    - E-karakus-1333-k2m7-optimality-report
+    - E-karakus-1333-k2m7-optimality-replay
+    - E-karakus-1333-lower-report
+    - E-karakus-1333-lower-replay
+  notes: >-
+    T-437 (s(k^2 - 7) = k for 11 <= k <= 14, V3/C3, S5) and T-438 (strict lower bounds at
+    42, 57, 74, 93 up to s(93) > 399/40, V3/C3, S3), Apache-2.0 with MIT notice. Full
+    sanitized replay of all 8 boards plus clean-room budget and n = 114 96-vertex /
+    108-edge compensation graph verification. Zero third-party files in Git under OR-18.
+- id: de-winter-1325-k2m7-15-18-and-lower-2026-12-18
+  title: >-
+    Joost de Winter’s s(k^2 - 7) = k for 15 <= k <= 18 and 205 lower bounds below 325 (issue 1325)
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18
+  local: resources/web/de-winter-1325-review-2026-12-18/
+  source_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+  scope:
+    n_values: [28, 29, 30, 37, 38, 39, 40, 41, 42, 43, 50, 51, 52, 53, 54, 55, 56, 57, 58, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-18'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-218.md
+    - frontier/n-249.md
+    - frontier/n-282.md
+    - frontier/n-317.md
+    - resources/web/de-winter-1325-review-2026-12-18/README.md
+    - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+  evidence:
+    - E-de-winter-1325-k2m7-optimality-report
+    - E-de-winter-1325-k2m7-optimality-replay
+    - E-de-winter-1325-lower-report
+    - E-de-winter-1325-lower-replay
+  notes: >-
+    T-439 (s(k^2 - 7) = k for 15 <= k <= 18, V3/C3, S5, dual-checker UBSan replay) and
+    T-440 (205 raised lower bounds below 325, 189 standing, V3/C3, S4, complete 209/209
+    replay), MIT licence. Zero third-party files in Git under OR-18.
+- id: de-winter-1330-k2m7-19-33-and-lower-2026-12-19
+  title: >-
+    Joost de Winter’s s(k^2 - 7) = k for 19 <= k <= 33 and 25 lower bounds (issue 1330)
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673/lower_bounds_dec19
+  local: resources/web/de-winter-1330-review-2026-12-19/
+  source_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+  scope:
+    n_values: [30, 38, 43, 58, 137, 162, 189, 217, 248, 281, 316, 352, 353, 354, 391, 392, 393, 432, 433, 434, 476, 477, 521, 522, 568, 569, 617, 618, 668, 669, 721, 722, 776, 777, 833, 834, 893, 954, 1017, 1082]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-030.md
+    - frontier/n-058.md
+    - resources/web/de-winter-1330-review-2026-12-19/README.md
+    - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+  evidence:
+    - E-de-winter-1330-lower-report
+    - E-de-winter-1330-lower-replay
+    - E-de-winter-1330-k2m7-optimality-report
+    - E-de-winter-1330-k2m7-optimality-replay
+  notes: >-
+    T-441 (25 lower bounds across n = 30..833, 8 standing below 325 and 14 beyond-horizon,
+    V3/C3, S3) and T-442 (s(k^2 - 7) = k for 19 <= k <= 33, V3/C3, S5), MIT / Apache-2.0
+    licence, full 40/40 offline replay. Zero third-party files in Git under OR-18.
+- id: vachharajani-1331-k2m7-family-2026-12-19
+  title: >-
+    Poojan Vachharajani’s uniform family s(k^2 - 7) = k for k >= 22 and Lean 4 cells (issue 1331)
+  role: source-repository
+  url: https://github.com/pj-mathematician/square-packing-proofs/tree/e544dcb0c1961ddb24a6e4e19b081b34cacaec2d
+  local: resources/web/vachharajani-1331-review-2026-12-19/
+  source_key: '[Vachharajani k2m7 family 2026-12-19]'
+  scope:
+    n_values: [354, 393, 434, 477, 522, 569, 618, 669, 722, 777, 834, 893, 954, 1017, 1082]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - resources/web/vachharajani-1331-review-2026-12-19/README.md
+    - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+  evidence:
+    - E-vachharajani-1331-k2m7-family-report
+    - E-vachharajani-1331-k2m7-family-replay
+    - E-vachharajani-1331-k2m7-cells-lean-report
+  notes: >-
+    T-443 (uniform infinite family s(k^2 - 7) = k for every k >= 22 via FAMILY66P side-23
+    periodic measure, V3/C3, S5, full UBSan replay + clean-room verification) and T-444
+    (Lean 4 cells for k = 19, 20, 21, V0/C1, S4, formalizing T-442), tag v1.3.0,
+    Apache-2.0. Zero third-party files in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

@@ -1,0 +1,150 @@
+{
+  "review_date_utc": "2026-12-19",
+  "lane": "Lane H (Blind Stage 4 Mathematical Review & Local Replay)",
+  "reviewer_model_family": "Gemini (Antigravity)",
+  "standing_main_commit": "d20bb6ff6ac50465e5254005d04acd56bcd63550",
+  "host": "Apple M1 Pro (arm64 macOS, max 4 parallel cores)",
+  "issues": {
+    "1333": {
+      "author": "Hakan Karakuş (@Hakkush-07)",
+      "repo": "https://github.com/Hakkush-07/square-packing",
+      "commit": "27aca0cc4a750ae5af757594885c0ef335f905af",
+      "subtree": "verification/external/seven-deletions",
+      "subtree_git_sha": "746ac1929282c17ec45ba693178e935c8f2171a2",
+      "license": "Apache-2.0 (with MIT notice for code adapted from de Winter)",
+      "ai_disclosure": "ChatGPT and Codex for mathematical arguments, certificate search, implementation, verification, Lean formalization, and writing",
+      "verdict": "V3/C3",
+      "mechanism": "reproduced with audited producer code (8/8 boards replayed locally with signed-integer-overflow sanitization + full UBSan on 114/local.cpp and 137/direct.cpp) + independent clean-room Python verification of all 8 budgets, disk coverages, and the n=114 96-vertex/108-edge triangle-free compensation graph and 36 residual groups",
+      "review_document": "/Users/levy/wrk/github/squares-tmp/review-k2m7-1325-1333/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md",
+      "claims_verified": {
+        "exact_values": [
+          {"n": 114, "k": 11, "side": "11", "margin_ticks": 461172, "wall_s": 1134.76, "compiler": "clang++ 21.0.0 (-fsanitize=signed-integer-overflow; local.cpp also full UBSan 87.30s)"},
+          {"n": 137, "k": 12, "side": "12", "margin_ticks": 4099036, "wall_s": 606.97, "compiler": "g++-14 14.2.0 (verify.sh diff-0; direct.cpp also full UBSan 11.58s)"},
+          {"n": 162, "k": 13, "side": "13", "margin_ticks": 4552316, "wall_s": 727.93, "compiler": "clang++ 21.0.0 (-fsanitize=signed-integer-overflow, PAY diff-0)"},
+          {"n": 189, "k": 14, "side": "14", "margin_ticks": 3070020, "wall_s": 509.20, "compiler": "g++-14 14.2.0 (verify.sh primary + cross diff-0)"}
+        ],
+        "strict_lower_bounds": [
+          {"n": 42, "k": 7, "side": "6.875", "exact_fraction": "55/8", "margin_ticks": 1863659, "wall_s": 48.73, "compiler": "g++-14 14.2.0 (verify.sh diff-0)"},
+          {"n": 57, "k": 8, "side": "7.914", "exact_fraction": "3957/500", "margin_ticks": 3041841, "wall_s": 41.81, "compiler": "g++-14 14.2.0 (verify.sh diff-0)"},
+          {"n": 74, "k": 9, "side": "8.9465", "exact_fraction": "17893/2000", "margin_ticks": 718135, "wall_s": 195.34, "compiler": "g++-14 14.2.0 (verify.sh diff-0)"},
+          {"n": 93, "k": 10, "side": "9.975", "exact_fraction": "399/40", "margin_ticks": 472509, "wall_s": 380.06, "compiler": "g++-14 14.2.0 (verify.sh diff-0)"}
+        ]
+      },
+      "requested_audits": {
+        "n114_compensation": {
+          "status": "PASS",
+          "vertices": 96,
+          "coexisting_pairs": 4260,
+          "min_coexisting_segment_distance": 0.7351355198193051,
+          "edges": 108,
+          "triangles_across_142880_triples": 0,
+          "max_clique": 2,
+          "max_pair_deficit": 570574,
+          "worst_edge_margin": 29426,
+          "residual_groups": 36,
+          "residual_total_ticks": 2607456,
+          "max_group_diameter": 0.9504316453590969
+        },
+        "n93_strict_perturbation": {
+          "status": "PASS",
+          "exact_mass": "5568063929423/60",
+          "B": 92801065491,
+          "D": 0,
+          "margin_ticks": 472509,
+          "lean_modules_audited": ["Projection.lean", "Perturbation.lean", "Contact.lean"],
+          "lean_sorry_or_custom_axioms": 0
+        }
+      },
+      "mutant_controls": [
+        {"id": "1333-A", "mutation": "data/93.txt ordinary weights * 99/100", "exit_code": 134, "rejected": true, "detail": "Unresolved root 3 3 4"},
+        {"id": "1333-B", "mutation": "114.txt residual cell (28,89,4) deficit +58000 (margin -2828)", "exit_code": 1, "rejected": true, "detail": "check.py AssertionError"},
+        {"id": "1333-C", "mutation": "114-local.txt first MARK segment weight +1", "exit_code": 1, "rejected": true, "detail": "check.py AssertionError on recomputed weight(segment) == w"}
+      ],
+      "standing_main_comparison": {
+        "all_open_on_main": true,
+        "all_strictly_above_main_lb": true,
+        "all_strictly_above_1325_lb": true,
+        "any_exceeds_main_ub": false,
+        "equals_main_ub_counts": [114, 137, 162, 189]
+      },
+      "key_sha256_prefixes": {
+        "verify.sh": "91c2f87b8bcd2ab8",
+        "check.py": "55ce021f656058a7",
+        "inputs.txt": "523a780f733f8fe1",
+        "lines.cpp": "bb8a081e7b9e477c",
+        "selectors.cpp": "4d69f12b17546132",
+        "93/verify.cpp": "d9c4ffaddcade18a",
+        "114/core.hpp": "6f227419f4e05f66",
+        "114/local.cpp": "77592a4d21b15a08",
+        "SquarePacking/Finite/SevenDeletions.lean": "5e7f0a9c106f31d7"
+      }
+    },
+    "1325": {
+      "author": "Joost de Winter (@JoostdeWinter)",
+      "repo": "https://github.com/JoostdeWinter/square-packing",
+      "commit": "294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5",
+      "commit_3448143e4577_touched_lower_bounds_dec18": false,
+      "subtree": "lower_bounds_dec18",
+      "subtree_git_sha": "531214130e72f12bab0b32ae6b5234d26f87b7bc",
+      "license": "MIT",
+      "ai_disclosure": "Issue: 'GPT-6.3 Astra did the work'; source headers: OpenAI ChatGPT and Codex; commit trailer: Co-Authored-By: Claude Opus 5.5",
+      "verdict": "V3/C3",
+      "mechanism": "reproduced in full with audited producer code (209/209 proofs passed locally via verify.py; 4/4 exact values passed both charges.cpp and replay.cpp under full UBSan; n=58 selector and n=271 area proofs passed full UBSan) + independent clean-room verification of all 724 SHA256SUMS, all 8 charge budgets, and all 209 table rows against standing main",
+      "review_document": "/Users/levy/wrk/github/squares-tmp/review-k2m7-1325-1333/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md",
+      "claims_verified": {
+        "total_claims": 209,
+        "exact_values_count": 4,
+        "strict_lower_bounds_count": 202,
+        "weak_lower_bounds_count": 3,
+        "weak_counts": [58, 162, 189],
+        "superseded_by_1333_counts": [42, 57, 74, 93, 114, 137, 162, 189],
+        "exact_values": [
+          {"n": 218, "k": 15, "side": "15", "margin_ticks": 326984, "primary_ubsan_s": 121.85, "cross_ubsan_s": 296.26},
+          {"n": 249, "k": 16, "side": "16", "margin_ticks": 373312, "primary_ubsan_s": 88.29, "cross_ubsan_s": 148.31},
+          {"n": 282, "k": 17, "side": "17", "margin_ticks": 104860, "primary_ubsan_s": 56.72, "cross_ubsan_s": 101.48},
+          {"n": 317, "k": 18, "side": "18", "margin_ticks": 475264, "primary_ubsan_s": 54.29, "cross_ubsan_s": 75.27}
+        ],
+        "full_suite_replay": {
+          "claims_passed": 209,
+          "proofs_passed": 209,
+          "charge_proofs": 7,
+          "area_proofs": 202,
+          "total_area_leaves": 534005566,
+          "wall_s": 1431.88,
+          "jobs": 4,
+          "compiler": "clang++ 21.0.0",
+          "corollary_180_above_6_125": true,
+          "corollary_66_to_74_above_6": true
+        },
+        "ubsan_additional": {
+          "n58_selectors_s": 13.82,
+          "n271_area_s": 23.05
+        }
+      },
+      "mutant_controls": [
+        {"id": "1325-A", "mutation": "charges/317/lines.txt weights * 99/100", "exit_code": 1, "rejected": true, "detail": "UNDECIDED 0 0 0"},
+        {"id": "1325-B", "mutation": "charges/317/points.txt threshold +200000", "exit_code": 1, "rejected": true, "detail": "UNDECIDED 10 19 0"},
+        {"id": "1325-C", "mutation": "n=28 area densities * 99/100", "exit_code": 1, "rejected": true, "detail": "Undecided root 0 (under UBSan)"}
+      ],
+      "standing_main_comparison": {
+        "all_open_on_main": true,
+        "all_strictly_above_main_lb": true,
+        "any_exceeds_main_ub": false,
+        "equals_main_ub_counts": [218, 249, 282, 317],
+        "direct_proofs": 209,
+        "borrowed_proofs": 0
+      },
+      "key_sha256_prefixes": {
+        "SHA256SUMS": "dde6158019532afe",
+        "bounds.csv": "9ee9789d14cf6f7f",
+        "charges.csv": "627e8ef80348ce7d",
+        "verify.py": "096d6dec4cc53f90",
+        "charge.py": "3bbed3d95412ec8e",
+        "area.py": "3248619c519275a6",
+        "src/charges.cpp": "05bfeb3964cb32e4",
+        "src/replay.cpp": "7c71319bac3b57ff",
+        "src/cover.cpp": "83de9852ff285166"
+      }
+    }
+  }
+}

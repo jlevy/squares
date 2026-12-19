@@ -4318,6 +4318,51 @@ T403_PARAGRAPH_RE = re.compile(
 )
 
 
+WAVE2B_RESOURCE = {
+    "key": "[de Winter k2m7 15-18 and lower bounds 2026-12-18]",
+    "role": "lower-bound-proof",
+    "local": "web/de-winter-1325-review-2026-12-18",
+    "url": "https://github.com/JoostdeWinter/square-packing/tree/294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5/lower_bounds_dec18",
+    "retrieved": True,
+}
+WAVE2A_RE_ADOPTED_DEC19 = frozenset({127, 211, 232, 271, 306, 308})
+WAVE2B_PARAGRAPH_RE = re.compile(
+    r"\*\*Lower bound raised, 19 December 2026 \(T-440, #1325\)\.\*\*.*?"
+    r"review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds\.md\)\."
+)
+
+
+def _wave2b_lower_front_projection(n: int, held: dict[str, Any], wrote: dict[str, Any]) -> None:
+    """Check Wave 2B's (19 Dec 2026, T-440) lower adoption and project it back."""
+    assert held["source_reviewed"] == "2026-12-19", n
+    held["source_reviewed"] = "2026-12-19" if n in WAVE2A_RE_ADOPTED_DEC19 else "2026-12-15"
+    assert held["verified_lower_bound"]["evidence"] == ["E-de-winter-1325-lower-replay"], n
+    assert held["reported_lower_bound"]["source_key"] == WAVE2B_RESOURCE["key"], n
+    assert held["reported_lower_bound"]["evidence"] == ["E-de-winter-1325-lower-report"], n
+    wave2b_evs = ("E-de-winter-1325-lower-report", "E-de-winter-1325-lower-replay")
+    held["evidence"] = [e for e in held["evidence"] if e not in wave2b_evs]
+    held["resources"] = [r for r in held["resources"] if r != WAVE2B_RESOURCE]
+    if n in T403_PRIOR_SR:
+        held["verified_lower_bound"] = {
+            **held["verified_lower_bound"],
+            "evidence": ["E-de-winter-1246-220-lower-replay"],
+        }
+        held["reported_lower_bound"] = {
+            **held["reported_lower_bound"],
+            "source_key": T403_RESOURCE["key"],
+            "evidence": ["E-de-winter-1246-220-lower-report"],
+        }
+    else:
+        held["verified_lower_bound"] = wrote["verified_lower_bound"]
+        held["reported_lower_bound"] = wrote["reported_lower_bound"]
+
+
+def _wave2b_lower_body_projection(n: int, body: str) -> str:
+    """Strip Wave 2B's T-440 paragraph from the body."""
+    assert len(WAVE2B_PARAGRAPH_RE.findall(body)) == 1, n
+    return _flat(WAVE2B_PARAGRAPH_RE.sub("", body, count=1))
+
+
 def _t403_lower_front_projection(n: int, held: dict[str, Any], wrote: dict[str, Any]) -> None:
     """Check Wave 3B's (15 Dec 2026, T-403) lower adoption and project it back."""
     assert held["source_reviewed"] == "2026-12-15", n
@@ -4459,6 +4504,7 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         for old, new in LATER_FINDERS:
             written = written.replace(old, new)
         held, wrote = _front(committed), _front(written)
+        _wave2b_lower_front_projection(move.n, held, wrote)
         if move.n in T403_PRIOR_SR:
             _t403_lower_front_projection(move.n, held, wrote)
         if move.n in WAVE2A_PRIOR_SR:
@@ -4472,6 +4518,7 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if (move.n, move.house.result) in LATER_CITATIONS:
             _later_citation_projection((move.n, move.house.result), held)
         historical_body = _body(committed)
+        historical_body = _wave2b_lower_body_projection(move.n, historical_body)
         if move.n in T403_PRIOR_SR:
             historical_body = _t403_lower_body_projection(move.n, historical_body)
         if move.n in WAVE2A_PRIOR_SR:
@@ -4757,8 +4804,10 @@ def test_an_opening_only_refresh_keeps_later_lower_bound_evidence_and_prose(
     assert _flat(marker + new_after.split("\n\n", 1)[0]) == _flat(adopt.opening(move))
     refreshed_front = _front(refreshed)
     replayed_front = _front(adopt.replayed_text(move))
+    _wave2b_lower_front_projection(108, refreshed_front, replayed_front)
     _t403_lower_front_projection(108, refreshed_front, replayed_front)
-    refreshed_body = _t403_lower_body_projection(108, _body(refreshed))
+    refreshed_body = _wave2b_lower_body_projection(108, _body(refreshed))
+    refreshed_body = _t403_lower_body_projection(108, refreshed_body)
     refreshed_body = _t375_lower_projection(
         108, refreshed_front, replayed_front, refreshed_body
     )

@@ -1,0 +1,71 @@
+{
+  "all_22602_certificates_byte_identical_sha256": true,
+  "total_runs": 22602,
+  "total_records": 284622617,
+  "total_bytes": 4499641745,
+  "total_cpu_engine_s": 6300.1,
+  "total_cpu_check_s": 796.8,
+  "total_cpu_hours_engine_plus_check": 1.971,
+  "wall_seconds": 3622.09,
+  "time_user_s": 7969.44,
+  "time_sys_s": 320.73,
+  "time_total_cpu_hours": 2.303,
+  "leaf_files_byte_identical_to_v1_1": 121,
+  "checker_vs_engine_leaves_byte_identical": 121,
+  "steps": {
+    "capacity": {
+      "runs": 3,
+      "records": 2319,
+      "bytes": 13818,
+      "sha256_of_sorted_run_hashes": "9de1adaf5738ad1d975b02bc1a0e6476465f8cafedaa7283a6478de3eafa6ad3",
+      "byte_identical_to_v1_1": true,
+      "cpu_engine_s": 0.0,
+      "cpu_check_s": 0.0
+    },
+    "census": {
+      "runs": 22472,
+      "records": 267483982,
+      "bytes": 4244462418,
+      "sha256_of_sorted_run_hashes": "c3109e8f4dc5e4ab63693739a6949b98e102b61ac5fce2066adb3a16b39cbaa4",
+      "byte_identical_to_v1_1": true,
+      "cpu_engine_s": 4482.3,
+      "cpu_check_s": 596.3
+    },
+    "hard": {
+      "runs": 6,
+      "records": 514633,
+      "bytes": 7935460,
+      "sha256_of_sorted_run_hashes": "09a171c217f54e09fa7146b069448309763d40b820e329eb63ecc82baf49a301",
+      "byte_identical_to_v1_1": true,
+      "cpu_engine_s": 39.4,
+      "cpu_check_s": 4.2
+    },
+    "capture_W": {
+      "runs": 73,
+      "records": 11097187,
+      "bytes": 163284887,
+      "sha256_of_sorted_run_hashes": "b0929b5cdad520ab724ad4dc8aaf3bc07997042f91acdf7ee4f7df917d77fd8b",
+      "byte_identical_to_v1_1": true,
+      "cpu_engine_s": 1254.7,
+      "cpu_check_s": 136.8
+    },
+    "capture_A": {
+      "runs": 17,
+      "records": 2316025,
+      "bytes": 34174357,
+      "sha256_of_sorted_run_hashes": "33e031fa853de83fe33a922b7cc12527e7ec26b76043fb7ceacc236d34e2e5ea",
+      "byte_identical_to_v1_1": true,
+      "cpu_engine_s": 320.3,
+      "cpu_check_s": 33.4
+    },
+    "capture_B": {
+      "runs": 31,
+      "records": 3208471,
+      "bytes": 49770805,
+      "sha256_of_sorted_run_hashes": "33d19a8091cce79c91c6802046b95b120e537106c9a11f82443f1aeb3aa0f7cb",
+      "byte_identical_to_v1_1": true,
+      "cpu_engine_s": 203.4,
+      "cpu_check_s": 26.1
+    }
+  }
+}

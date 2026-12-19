@@ -1,0 +1,166 @@
+=== build
+built build/sqx
+built build/sqcheck
+=== build done (3 s)
+=== checks
+Wainwright packing verified exactly: 19 unit squares, pairwise interior-disjoint, inside the square of side 3 + 4*sqrt(2)/3
+layout: LG = 20983569888 (Lc = 4.885618083178997 > L*), cells tile the centre box, symmetry maps verified; zero-face identity verified
+=== checks done (1 s)
+=== capacity
+  two centres in cell 0: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=1 dead=1 open=0 cuts=172 kills=146 splits=184 vfail=0
+  two centres in cell 1: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=1 dead=1 open=0 cuts=128 kills=86 splits=100 vfail=0
+  two centres in cell 2: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=1 dead=1 open=0 cuts=112 kills=92 splits=124 vfail=0
+certificates capacity: 3 runs, 2,319 records, 0.000 GB, cpu engine 0 s, checker 0 s
+=== capacity done (1 s)
+=== census
+classes 22475 deferred to capture: {29011711: 'W', 24832959: 'A', 24899259: 'B'}
+ .. 4000 216 s
+ .. 8000 485 s
+ .. 12000 852 s
+ .. 16000 1795 s
+ .. 20000 1795 s
+census: {'INFEASIBLE': 22466, 'OPEN': 6, 'DEFERRED': 3} wall 2463 s
+certificates census: 22472 runs, 267,483,982 records, 4.244 GB, cpu engine 4482 s, checker 596 s
+=== census done (2475 s)
+=== hard
+  class 16631679 ####./##.##/#...#/##.##/#####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=59845 kills=4930 splits=4440 vfail=0
+  class 16635774 ####./##.##/#.#.#/##.##/.####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=51676 kills=3598 splits=4147 vfail=0
+  class 25020287 ###.#/##.##/#...#/##.##/#####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=58773 kills=3667 splits=8364 vfail=0
+  class 29214591 ##.##/##.##/#...#/##.##/#####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=51235 kills=3039 splits=4506 vfail=0
+  class 33085311 #####/#...#/#.#.#/##.##/#####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=63281 kills=2407 splits=8482 vfail=0
+  class 33146751 #####/##..#/#...#/##.##/#####: INFEASIBLE (checker)  engine: RESULT INFEASIBLE nodes=3 dead=2 open=0 cuts=59636 kills=2642 splits=7941 vfail=0
+certificates hard: 6 runs, 514,633 records, 0.008 GB, cpu engine 39 s, checker 4 s
+=== hard done (26 s)
+=== capture
+  W L1 sq14:[  0.00, 30.00]                       INFEASIBLE
+  W L1 sq14:[ 30.00, 32.00]                       INFEASIBLE
+  W L1 sq14:[ 32.00, 34.00]                       CAPTURED   endgame(rho) min slope 0.0598
+  W L1 sq14:[ 34.00, 36.00]                       UNRESOLVED RESULT OPEN nodes=1 dead=0 open=1 cuts=197491 kills=9362 splits=23904 vfail=0 [id: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.2440, need >= 1.1877)] [rho: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.1921, need >= 1.1885)]
+  W L1 sq14:[ 36.00, 38.00]                       UNRESOLVED RESULT OPEN nodes=1 dead=0 open=1 cuts=209358 kills=9306 splits=29832 vfail=0 [id: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.2647, need >= 1.1823)] [rho: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.2057, need >= 1.1836)]
+  W L1 sq14:[ 38.00, 40.00]                       UNRESOLVED RESULT OPEN nodes=1 dead=0 open=1 cuts=237640 kills=10245 splits=33842 vfail=0 [id: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.2800, need >= 1.1782)] [rho: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.2053, need >= 1.1836)]
+  W L1 sq14:[ 40.00, 41.50]                       UNRESOLVED RESULT OPEN nodes=1 dead=0 open=1 cuts=258821 kills=10744 splits=36714 vfail=4 [id: contact 10-11: edge 3 of square 10 not excluded (proj <= 1.0646, need >= 1.0358)] [rho: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.2054, need >= 1.1836)]
+  W L1 sq14:[ 41.50, 42.50]                       INFEASIBLE
+  W L1 sq14:[ 42.50, 43.50]                       CAPTURED   endgame(id) min slope 0.0273
+  W L1 sq14:[ 43.50, 44.50]                       CAPTURED   endgame(id) min slope 0.0232
+  W L1 sq14:[ 44.50, 45.50]                       CAPTURED   endgame(id) min slope 0.0390
+  W L1 sq14:[ 45.50, 46.50]                       CAPTURED   endgame(id) min slope 0.0571
+  W L1 sq14:[ 46.50, 47.50]                       CAPTURED   endgame(id) min slope 0.0801
+  W L1 sq14:[ 47.50, 49.00]                       INFEASIBLE
+  W L1 sq14:[ 49.00, 52.00]                       INFEASIBLE
+  W L1 sq14:[ 52.00, 60.00]                       INFEASIBLE
+  W L1 sq14:[ 60.00, 90.00]                       INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[  0.00, 30.00]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 30.00, 41.00]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 41.00, 42.50]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 42.50, 43.50]  CAPTURED   endgame(rho) min slope 0.0811
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 43.50, 44.50]  CAPTURED   endgame(rho) min slope 0.0582
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 44.50, 45.50]  CAPTURED   endgame(rho) min slope 0.0398
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 45.50, 46.50]  CAPTURED   endgame(rho) min slope 0.0398
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 46.50, 47.50]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 47.50, 48.50]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 48.50, 50.00]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 50.00, 52.00]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 52.00, 56.00]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 56.00, 60.00]  INFEASIBLE
+  W L2 sq14:[ 34.00, 36.00] sq19:[ 60.00, 90.00]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[  0.00, 30.00]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 30.00, 41.00]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 41.00, 42.50]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 42.50, 43.50]  CAPTURED   endgame(rho) min slope 0.0801
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 43.50, 44.50]  CAPTURED   endgame(rho) min slope 0.0571
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 44.50, 45.50]  CAPTURED   endgame(rho) min slope 0.0392
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 45.50, 46.50]  CAPTURED   endgame(rho) min slope 0.0235
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 46.50, 47.50]  CAPTURED   endgame(rho) min slope 0.0276
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 47.50, 48.50]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 48.50, 50.00]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 50.00, 52.00]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 52.00, 56.00]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 56.00, 60.00]  INFEASIBLE
+  W L2 sq14:[ 36.00, 38.00] sq19:[ 60.00, 90.00]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[  0.00, 30.00]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 30.00, 41.00]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 41.00, 42.50]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 42.50, 43.50]  CAPTURED   endgame(rho) min slope 0.0801
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 43.50, 44.50]  CAPTURED   endgame(rho) min slope 0.0571
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 44.50, 45.50]  CAPTURED   endgame(rho) min slope 0.0391
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 45.50, 46.50]  CAPTURED   endgame(rho) min slope 0.0233
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 46.50, 47.50]  CAPTURED   endgame(rho) min slope 0.0273
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 47.50, 48.50]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 48.50, 50.00]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 50.00, 52.00]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 52.00, 56.00]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 56.00, 60.00]  INFEASIBLE
+  W L2 sq14:[ 38.00, 40.00] sq19:[ 60.00, 90.00]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[  0.00, 30.00]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 30.00, 41.00]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 41.00, 42.50]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 42.50, 43.50]  CAPTURED   endgame(rho) min slope 0.0801
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 43.50, 44.50]  CAPTURED   endgame(rho) min slope 0.0572
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 44.50, 45.50]  CAPTURED   endgame(rho) min slope 0.0390
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 45.50, 46.50]  CAPTURED   endgame(rho) min slope 0.0232
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 46.50, 47.50]  CAPTURED   endgame(rho) min slope 0.0273
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 47.50, 48.50]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 48.50, 50.00]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 50.00, 52.00]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 52.00, 56.00]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 56.00, 60.00]  INFEASIBLE
+  W L2 sq14:[ 40.00, 41.50] sq19:[ 60.00, 90.00]  INFEASIBLE
+capture class W (mask 29011711): {'INFEASIBLE': 44, 'CAPTURED': 25, 'SPLIT': 4}  CLOSED  (870 s)
+certificates capture_W: 73 runs, 11,097,187 records, 0.163 GB, cpu engine 1255 s, checker 137 s
+  A L1 sq14:[  0.00, 30.00]                       INFEASIBLE
+  A L1 sq14:[ 30.00, 32.00]                       INFEASIBLE
+  A L1 sq14:[ 32.00, 34.00]                       INFEASIBLE
+  A L1 sq14:[ 34.00, 36.00]                       INFEASIBLE
+  A L1 sq14:[ 36.00, 38.00]                       INFEASIBLE
+  A L1 sq14:[ 38.00, 40.00]                       INFEASIBLE
+  A L1 sq14:[ 40.00, 41.50]                       INFEASIBLE
+  A L1 sq14:[ 41.50, 42.50]                       INFEASIBLE
+  A L1 sq14:[ 42.50, 43.50]                       CAPTURED   endgame(id) min slope 0.0274
+  A L1 sq14:[ 43.50, 44.50]                       CAPTURED   endgame(id) min slope 0.0233
+  A L1 sq14:[ 44.50, 45.50]                       CAPTURED   endgame(id) min slope 0.0391
+  A L1 sq14:[ 45.50, 46.50]                       CAPTURED   endgame(id) min slope 0.0573
+  A L1 sq14:[ 46.50, 47.50]                       CAPTURED   endgame(id) min slope 0.0803
+  A L1 sq14:[ 47.50, 49.00]                       INFEASIBLE
+  A L1 sq14:[ 49.00, 52.00]                       INFEASIBLE
+  A L1 sq14:[ 52.00, 60.00]                       INFEASIBLE
+  A L1 sq14:[ 60.00, 90.00]                       INFEASIBLE
+capture class A (mask 24832959): {'INFEASIBLE': 12, 'CAPTURED': 5}  CLOSED  (129 s)
+certificates capture_A: 17 runs, 2,316,025 records, 0.034 GB, cpu engine 320 s, checker 33 s
+  B L1 sq14:[  0.00, 30.00]                       INFEASIBLE
+  B L1 sq14:[ 30.00, 32.00]                       INFEASIBLE
+  B L1 sq14:[ 32.00, 34.00]                       INFEASIBLE
+  B L1 sq14:[ 34.00, 36.00]                       INFEASIBLE
+  B L1 sq14:[ 36.00, 38.00]                       CAPTURED   endgame(rho) min slope 0.0704
+  B L1 sq14:[ 38.00, 40.00]                       CAPTURED   endgame(rho) min slope 0.0291
+  B L1 sq14:[ 40.00, 41.50]                       UNRESOLVED RESULT OPEN nodes=1 dead=0 open=1 cuts=195500 kills=7183 splits=22572 vfail=0 [id: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.2829, need >= 1.1762)] [rho: contact 13-8: edge 3 of square 13 not excluded (proj <= 1.1961, need >= 1.1870)]
+  B L1 sq14:[ 41.50, 42.50]                       INFEASIBLE
+  B L1 sq14:[ 42.50, 43.50]                       CAPTURED   endgame(id) min slope 0.0274
+  B L1 sq14:[ 43.50, 44.50]                       CAPTURED   endgame(id) min slope 0.0267
+  B L1 sq14:[ 44.50, 45.50]                       CAPTURED   endgame(id) min slope 0.0452
+  B L1 sq14:[ 45.50, 46.50]                       INFEASIBLE
+  B L1 sq14:[ 46.50, 47.50]                       INFEASIBLE
+  B L1 sq14:[ 47.50, 49.00]                       INFEASIBLE
+  B L1 sq14:[ 49.00, 52.00]                       INFEASIBLE
+  B L1 sq14:[ 52.00, 60.00]                       INFEASIBLE
+  B L1 sq14:[ 60.00, 90.00]                       INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[  0.00, 30.00]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 30.00, 41.00]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 41.00, 42.50]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 42.50, 43.50]  CAPTURED   endgame(rho) min slope 0.0808
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 43.50, 44.50]  CAPTURED   endgame(rho) min slope 0.0579
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 44.50, 45.50]  CAPTURED   endgame(rho) min slope 0.0399
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 45.50, 46.50]  CAPTURED   endgame(rho) min slope 0.0351
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 46.50, 47.50]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 47.50, 48.50]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 48.50, 50.00]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 50.00, 52.00]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 52.00, 56.00]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 56.00, 60.00]  INFEASIBLE
+  B L2 sq14:[ 40.00, 41.50] sq19:[ 60.00, 90.00]  INFEASIBLE
+capture class B (mask 24899259): {'INFEASIBLE': 21, 'CAPTURED': 9, 'SPLIT': 1}  CLOSED  (117 s)
+certificates capture_B: 31 runs, 3,208,471 records, 0.050 GB, cpu engine 203 s, checker 26 s
+=== capture done (1116 s)
+ALL STEPS PASSED: s(19) = 3 + 4*sqrt(2)/3 (subject to the correctness of this code; see PROOF.md)
+real 3622.09
+user 7969.44
+sys 320.73

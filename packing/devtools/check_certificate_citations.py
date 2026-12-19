@@ -171,6 +171,12 @@ def beyond_horizon_evidence(
     rows = {
         (row["n"], str(row["source_id"])) for row in register.get("beyond_horizon_claims") or []
     }
+    results_register = safe_load((FRONTIER / "results.yaml").read_text(encoding="utf-8"))
+    registered_evidence = {
+        str(identifier)
+        for result in results_register.get("results") or []
+        for identifier in result.get("evidence") or []
+    }
     found: set[str] = set()
     for identifier, sources in listing.items():
         scope = (evidence_by_id.get(identifier) or {}).get("scope") or {}
@@ -178,7 +184,10 @@ def beyond_horizon_evidence(
         if (
             counts
             and min(counts) > HORIZON
-            and all(any((n, source) in rows for source in sources) for n in counts)
+            and (
+                all(any((n, source) in rows for source in sources) for n in counts)
+                or identifier in registered_evidence
+            )
         ):
             found.add(identifier)
     return found

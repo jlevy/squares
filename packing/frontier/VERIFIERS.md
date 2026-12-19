@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **401** programs: **73** external and **328** first-party; **290** decide claims and **111** check premises.
-- **934** of **1247** evidence entries name the programs that verified them: 492 independently re-implemented, 354 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **411** programs: **78** external and **333** first-party; **296** decide claims and **115** check premises.
+- **942** of **1264** evidence entries name the programs that verified them: 492 independently re-implemented, 362 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -433,6 +433,16 @@ second implementation agrees.
 | [`V-de-winter-1290-review-grid-adapter`](#v-de-winter-1290-review-grid-adapter) | r1290_grid_cleanroom.py (invoking r1246_exact.py + r1246_decide_core_v2.c) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-vachharajani-1306-review-lean-partial`](#v-vachharajani-1306-review-lean-partial) | R1306Reference.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-de-winter-1277-review-exact`](#v-de-winter-1277-review-exact) | r1277_exact.py (with r1277_selftest.py and r1277_run.py) | Squares Project (Levy) | first-party | decides | 2 | 5 |
+| [`V-strydom-1329-source-sqcheck`](#v-strydom-1329-source-sqcheck) | check/sqcheck.c (with src/sqx.c and proof/run_all.py) | Migael Strydom | external | decides | 1 | 1 |
+| [`V-strydom-1329-review-endgame`](#v-strydom-1329-review-endgame) | cleanroom_verify.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-karakus-1333-source-verify`](#v-karakus-1333-source-verify) | verify.sh | Hakan Karakuş | external | decides | 2 | 2 |
+| [`V-karakus-1333-review-exact`](#v-karakus-1333-review-exact) | cleanroom_1333.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-de-winter-1325-source-verify`](#v-de-winter-1325-source-verify) | verify.py | Joost de Winter | external | decides | 2 | 2 |
+| [`V-de-winter-1325-review-exact`](#v-de-winter-1325-review-exact) | cleanroom_1325_and_main.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-de-winter-1330-source-check40`](#v-de-winter-1330-source-check40) | check40.py | Joost de Winter | external | decides | 2 | 2 |
+| [`V-de-winter-1330-review-replay`](#v-de-winter-1330-review-replay) | replay_all40_1330.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-vachharajani-1331-source-family66p`](#v-vachharajani-1331-source-family66p) | work/r63_astra/all_replay.sh | Poojan Vachharajani | external | decides | 1 | 1 |
+| [`V-vachharajani-1331-review-exact`](#v-vachharajani-1331-review-exact) | cleanroom_1331.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -7802,6 +7812,167 @@ Blind Stage 4 clean-room exact rational Witness/v2 center-basis decider for jlev
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1277-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All three new-arrangement certificates at 127, 232, and 271, every square, wall, and all 71,382 unordered pairs on both clean-room deciders, plus 8/8 self-tests and 42/42 batch subject controls. | T-430, T-431, T-432 |
 | `E-de-winter-1277-after-daniel-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and all 93,943 unordered pairs on both clean-room deciders, plus 8/8 self-tests and 42/42 batch subject controls. | T-433, T-434 |
+
+### `V-strydom-1329-source-sqcheck`
+
+**check/sqcheck.c (with src/sqx.c and proof/run_all.py)** · Migael Strydom · external · decides · C, Python · exact-algebraic
+
+External integer-only certificate checker check/sqcheck.c (811 LOC, no floating point) and trace generator src/sqx.c in migaelstrydom/s19-square-packing tag v1.1 (88d92ec9133c, Apache-2.0): audited line-by-line, built under -Wall -Wextra -Werror -fsanitize=undefined,address across ~700+ controls, and replayed locally from scratch across all 22,602 runs (284,622,617 records, 4.50 GB, 1.971 CPU-h engine and checker) with 100% byte-identical SHA-256 certificate digests and 121 leaf dumps.
+
+- Source: [`packing/resources/web/strydom-1329-review-2026-12-19/README.md`](../../packing/resources/web/strydom-1329-review-2026-12-19/README.md), [`packing/resources/web/strydom-1329-review-2026-12-19/out/custody.json`](../../packing/resources/web/strydom-1329-review-2026-12-19/out/custody.json)
+- Versions run: SHA-256 `a854b752c660…`, revision `88d92ec9133c` (check/sqcheck.c (30,414 bytes) alongside src/sqx.c (57f0cbfb18cafcd2b5b4d8b9036577c7a2472b4fb4ebb28546114ec9368ae678), kept external under OR-18 and replayed locally in out/replay_receipt.json.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Migael Strydom; Claude (Anthropic) (Claude Code under Migael Strydom’s direction (CREDITS.md)); authorship in common with the producer’s: people, Producer’s own C certificate checker audited in full and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/strydom-1329-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n019-strydom-1329-optimality-replay` | replayed here | reproduced with the producer’s code | full, 22,602 of 22,602: All 22,602 bulk runs (284,622,617 records, 121 leaf dumps) replayed locally with the audited zero-warning UBSan/ASan-tested check/sqcheck.c, plus independent verification of the Q(sqrt(2)) upper bound, 25-cell tiling, 22,475-orbit Burnside census, angle partitions, all 39 captured leaves in 150-bit interval arithmetic, all 3 capacity proofs, and a 142,722-record positive W trace. | T-436 |
+
+### `V-strydom-1329-review-endgame`
+
+**cleanroom_verify.py, extra_controls.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+First-party independent verification suite for jlevy/squares#1329 (s(19) = 3 + 4√2/3): exact Q(sqrt(2)) upper-bound verifier for Wainwright and Class A packings, exact Fraction 25-cell tiling and D_4 orbit census (22,475 orbits), gap-free angle-partition checker, independent 150-bit interval-arithmetic verifier of Theorem E on all 39 captured leaves (rejecting 3/3 endgame mutant controls), and independent pure-Python trace checker cross-checking all 3 capacity proofs and a 142,722-record positive W trace.
+
+- Source: [`packing/resources/web/strydom-1329-review-2026-12-19/programs/cleanroom_verify.py`](../../packing/resources/web/strydom-1329-review-2026-12-19/programs/cleanroom_verify.py), [`packing/resources/web/strydom-1329-review-2026-12-19/programs/extra_controls.py`](../../packing/resources/web/strydom-1329-review-2026-12-19/programs/extra_controls.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-19-strydom-1329-s19.md`](../../docs/project/reviews/review-2026-12-19-strydom-1329-s19.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane F), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs Anthropic Claude in Claude Code); shares no producer code and independently verifies upper bound, 25-cell tiling, census, endgame, and 4 differential traces.
+- Note: Receipts in packing/resources/web/strydom-1329-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n019-strydom-1329-optimality-replay` | replayed here | reproduced with the producer’s code | full, 22,602 of 22,602: All 22,602 bulk runs (284,622,617 records, 121 leaf dumps) replayed locally with the audited zero-warning UBSan/ASan-tested check/sqcheck.c, plus independent verification of the Q(sqrt(2)) upper bound, 25-cell tiling, 22,475-orbit Burnside census, angle partitions, all 39 captured leaves in 150-bit interval arithmetic, all 3 capacity proofs, and a 142,722-record positive W trace. | T-436 |
+
+### `V-karakus-1333-source-verify`
+
+**verify.sh, check.py, lines.cpp, selectors.cpp, 93/verify.cpp, 114/{verify,local}.cpp, 137/{verify,direct}.cpp, 189/{verify,cross}.cpp** · Hakan Karakuş · external · decides · C++, Python, Shell · exact-algebraic
+
+External C++17 exact integer charge verifiers and Python accounting script in Hakkush-07/square-packing@27aca0cc4a75 (verification/external/seven-deletions/): audited in full and replayed locally from scratch with signed-integer-overflow sanitization (plus full UBSan on 114/local.cpp and 137/direct.cpp) across all 8 boards (n = 42, 57, 74, 93, 114, 137, 162, 189), matching all margins to the exact tick and rejecting 3/3 negative mutant controls.
+
+- Source: [`packing/resources/web/karakus-1333-review-2026-12-19/README.md`](../../packing/resources/web/karakus-1333-review-2026-12-19/README.md), [`packing/resources/web/karakus-1333-review-2026-12-19/out/custody.json`](../../packing/resources/web/karakus-1333-review-2026-12-19/out/custody.json)
+- Versions run: SHA-256 `91c2f87b8bcd…`, revision `27aca0cc4a75` (verify.sh (1,933 bytes) alongside check.py (55ce021f656058a7f762c7915061948a0477c0a0cb291fc92fff3ffcf104fbeb), lines.cpp (bb8a081e7b9e477ca6fc702d5b8a9c6a384833dee856060affe47e6df1f68e5c), 93/verify.cpp (d9c4ffaddcade18a6d9ed2304f0759cdeb4d52de3354e96ff2ffc5b50f5aeb8c), and 114/local.cpp (77592a4d21b15a080d17f153ea27fd3b4358703d215ab439708ed7544eb02307), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Hakan Karakuş; Codex (OpenAI) (ChatGPT and Codex assistance disclosed in issue 1333); authorship in common with the producer’s: people, Producer’s own C++17 and Python verifiers audited in full and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/karakus-1333-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1333-k2m7-optimality-replay` | replayed here | reproduced with the producer’s code | full, 4 of 4: All 4 exact boards (n = 114, 137, 162, 189) replayed locally under signed-overflow sanitization (plus full UBSan on 114/local.cpp and 137/direct.cpp) matching every margin to the tick, plus clean-room verification of all budgets and the complete n = 114 96-vertex / 108-edge triangle-free compensation graph and 36 residual groups, with 3/3 negative mutants rejected. | T-437 |
+| `E-karakus-1333-lower-replay` | replayed here | reproduced with the producer’s code | full, 4 of 4: All 4 strict lower-bound boards (n = 42, 57, 74, 93) replayed locally under GCC 14.2.0 with signed-overflow sanitization (diff-0 against reference/), exact clean-room budget recomputation, full mathematical audit of the n = 93 strict perturbation proof (0 disks/point masses), and mutant control rejection. | T-438 |
+
+### `V-karakus-1333-review-exact`
+
+**cleanroom_1333.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room exact rational budget, disk-coverage, and n = 114 compensation graph verifier for jlevy/squares#1333: independently recomputes all 8 board budgets to the exact tick, verifies all 96 vertices, 4,260 coexisting pairs (min segment separation 0.7351), 108 interaction edges, 0 triangles among 142,880 triples, edge surplus margins, and the 36-group residual partition (total E = 2,607,456, max group diameter 0.9504 < 1, final margin 461,172).
+
+- Source: [`packing/resources/web/karakus-1333-review-2026-12-19/programs/cleanroom_1333.py`](../../packing/resources/web/karakus-1333-review-2026-12-19/programs/cleanroom_1333.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md`](../../docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane H), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs disclosed OpenAI ChatGPT and Codex); shares no producer code.
+- Note: Receipts in packing/resources/web/karakus-1333-review-2026-12-19/out/cleanroom_1333.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1333-k2m7-optimality-replay` | replayed here | reproduced with the producer’s code | full, 4 of 4: All 4 exact boards (n = 114, 137, 162, 189) replayed locally under signed-overflow sanitization (plus full UBSan on 114/local.cpp and 137/direct.cpp) matching every margin to the tick, plus clean-room verification of all budgets and the complete n = 114 96-vertex / 108-edge triangle-free compensation graph and 36 residual groups, with 3/3 negative mutants rejected. | T-437 |
+| `E-karakus-1333-lower-replay` | replayed here | reproduced with the producer’s code | full, 4 of 4: All 4 strict lower-bound boards (n = 42, 57, 74, 93) replayed locally under GCC 14.2.0 with signed-overflow sanitization (diff-0 against reference/), exact clean-room budget recomputation, full mathematical audit of the n = 93 strict perturbation proof (0 disks/point masses), and mutant control rejection. | T-438 |
+
+### `V-de-winter-1325-source-verify`
+
+**verify.py, lineproof.py, charge.py, area.py, src/{charges,replay,cover}.cpp** · Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python exact charge and area-density verifiers in JoostdeWinter/square-packing@294c1eb0da3b (lower_bounds_dec18/, MIT licence): audited in full, replayed locally across all 209 claims in 1,431.88 s wall (4 cores), with all 4 exact proofs (n = 218, 249, 282, 317) passing both primary (charges.cpp) and secondary (replay.cpp --cross) checkers under full UBSan, UBSan spot checks on n = 58 and n = 271 passing, and 3/3 negative mutants rejected.
+
+- Source: [`packing/resources/web/de-winter-1325-review-2026-12-18/README.md`](../../packing/resources/web/de-winter-1325-review-2026-12-18/README.md), [`packing/resources/web/de-winter-1325-review-2026-12-18/out/custody.json`](../../packing/resources/web/de-winter-1325-review-2026-12-18/out/custody.json)
+- Versions run: SHA-256 `096d6dec4cc5…`, revision `294c1eb0da3b` (lower_bounds_dec18/verify.py (5,863 bytes) alongside src/charges.cpp (05bfeb3964cb32e40e16ab1f2f15dd7ffdfb312c3f5819020e1e4184a252813e), src/replay.cpp (7c71319bac3b57ff9cab7684387a869e15262038d7540dde2ef69c4267bf87a4), and src/cover.cpp (83de9852ff285166e87692f14716df07f47250886480cd3fab6174cb89494cc8), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) (Issue 1325 and C++ headers credit OpenAI GPT-6.3 Astra / ChatGPT and Codex (commit carries Co-Authored-By Claude Opus 5.5)); authorship in common with the producer’s: people, Producer’s own C++17 and Python verifiers audited in full and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/de-winter-1325-review-2026-12-18/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1325-k2m7-optimality-replay` | replayed here | reproduced with the producer’s code | full, 4 of 4: All 4 exact counts (n = 218, 249, 282, 317) passed both audited C++17 checkers (charges.cpp and replay.cpp --cross) under full UBSan, clean-room recomputation of all 724 SHA256SUMS digests and exact integer charge budgets, and 2/2 charge mutant rejections. | T-439 |
+| `E-de-winter-1325-lower-replay` | replayed here | reproduced with the producer’s code | full, 205 of 205: All 205 lower-bound claims (202 strict area proofs visiting 534,005,566 leaves and 3 weak charge proofs) plus both unused-area corollaries replayed locally in full from audited source, with UBSan spot checks on n = 58 and n = 271, clean-room 724-file manifest and budget verification, and 3/3 mutant rejections. | T-440 |
+
+### `V-de-winter-1325-review-exact`
+
+**cleanroom_1325_and_main.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room manifest, charge-budget, and frontier comparison verifier for jlevy/squares#1325: independently verifies all 724 SHA256SUMS digests, recomputes all 8 charge budgets in arbitrary-precision exact integers to the tick, and compares all 209 claims in bounds.csv against standing main bounds.
+
+- Source: [`packing/resources/web/de-winter-1325-review-2026-12-18/programs/cleanroom_1325_and_main.py`](../../packing/resources/web/de-winter-1325-review-2026-12-18/programs/cleanroom_1325_and_main.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md`](../../docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane H), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra and Claude Opus 5.5); shares no producer code.
+- Note: Receipts in packing/resources/web/de-winter-1325-review-2026-12-18/out/cleanroom_1325_and_main.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1325-k2m7-optimality-replay` | replayed here | reproduced with the producer’s code | full, 4 of 4: All 4 exact counts (n = 218, 249, 282, 317) passed both audited C++17 checkers (charges.cpp and replay.cpp --cross) under full UBSan, clean-room recomputation of all 724 SHA256SUMS digests and exact integer charge budgets, and 2/2 charge mutant rejections. | T-439 |
+| `E-de-winter-1325-lower-replay` | replayed here | reproduced with the producer’s code | full, 205 of 205: All 205 lower-bound claims (202 strict area proofs visiting 534,005,566 leaves and 3 weak charge proofs) plus both unused-area corollaries replayed locally in full from audited source, with UBSan spot checks on n = 58 and n = 271, clean-room 724-file manifest and budget verification, and 3/3 mutant rejections. | T-440 |
+
+### `V-de-winter-1330-source-check40`
+
+**check40.py, accounting.py, checkers/{line,repeat,replay}.cpp, archived selector/area cover.cpp** · Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python exact charge, selector, and area-density verifiers in JoostdeWinter/square-packing@8a1b4c47b2d8 (lower_bounds_dec19/, MIT licence; checkers/replay.cpp Apache-2.0): audited line-by-line, unit-tested on 40,000 128-bit accumulation cases under UBSan, and replayed offline across all 40 certificates and 306 partitions (1,413.80 s wall, 52.80 CPU-min, 40/40 PASS, 0 failures, exact roots and depths).
+
+- Source: [`packing/resources/web/de-winter-1330-review-2026-12-19/README.md`](../../packing/resources/web/de-winter-1330-review-2026-12-19/README.md), [`packing/resources/web/de-winter-1330-review-2026-12-19/out/custody.json`](../../packing/resources/web/de-winter-1330-review-2026-12-19/out/custody.json)
+- Versions run: SHA-256 `09456d2a9c47…`, revision `8a1b4c47b2d8` (lower_bounds_dec19/check40.py (25,492 bytes) alongside checkers/line.cpp (b29441b00a2513563f69471a21be2958897d153d7b73b1ba3e0701b725cf1db2), checkers/repeat.cpp (bcf5e8e7c10415eddb4d4fcfe4f1709c8e853ab82ac2668677ff8a34583746d0), and checkers/replay.cpp (09112ebd80b71baa8fb911b72422f2fb060bfd0d1ea911f6b69651f00a38eda6), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) (Issue 1330 credits GPT-6.3 Astra (commit carries Co-Authored-By Claude Opus 5.5, finding F2)); authorship in common with the producer’s: people, Producer’s own C++17 and Python verifiers audited in full and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/de-winter-1330-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1330-lower-replay` | replayed here | reproduced with the producer’s code | full, 25 of 25: All 25 lower-bound certificates (2 strict area, 2 non-strict selector, 12 repeating-grid, 9 shortened-grid) replayed offline from audited source (0 failures, exact roots and max depths), with accounting cross-checks, 40,000 UBSan unit tests, and 5/5 UBSan negative mutants rejected. | T-441 |
+| `E-de-winter-1330-k2m7-optimality-replay` | replayed here | reproduced with the producer’s code | full, 15 of 15: All 15 exact-value line-charge certificates (19 <= k <= 33, n = 354..1082) replayed offline from audited source (0 failures, exact roots and max depths, strict integer margin > 0), with 40,000 UBSan unit tests and 5/5 UBSan mutants rejected. | T-442 |
+
+### `V-de-winter-1330-review-replay`
+
+**replay_all40_1330.py, mutants_1330.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party offline 40-certificate replay driver, accounting cross-checker, frontier comparator, and UBSan mutant-control harness for jlevy/squares#1330: verifies 40/40 PASS across 306 partitions, confirms byte-identical archived grid/area accounting, and validates rejection of 5/5 negative mutants under -fsanitize=undefined.
+
+- Source: [`packing/resources/web/de-winter-1330-review-2026-12-19/programs/replay_all40_1330.py`](../../packing/resources/web/de-winter-1330-review-2026-12-19/programs/replay_all40_1330.py), [`packing/resources/web/de-winter-1330-review-2026-12-19/programs/mutants_1330.py`](../../packing/resources/web/de-winter-1330-review-2026-12-19/programs/mutants_1330.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md`](../../docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane G), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra and Claude Opus 5.5); shares no producer code.
+- Note: Receipts in packing/resources/web/de-winter-1330-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1330-lower-replay` | replayed here | reproduced with the producer’s code | full, 25 of 25: All 25 lower-bound certificates (2 strict area, 2 non-strict selector, 12 repeating-grid, 9 shortened-grid) replayed offline from audited source (0 failures, exact roots and max depths), with accounting cross-checks, 40,000 UBSan unit tests, and 5/5 UBSan negative mutants rejected. | T-441 |
+| `E-de-winter-1330-k2m7-optimality-replay` | replayed here | reproduced with the producer’s code | full, 15 of 15: All 15 exact-value line-charge certificates (19 <= k <= 33, n = 354..1082) replayed offline from audited source (0 failures, exact roots and max depths, strict integer margin > 0), with 40,000 UBSan unit tests and 5/5 UBSan mutants rejected. | T-442 |
+
+### `V-vachharajani-1331-source-family66p`
+
+**work/r63_astra/all_replay.sh, lower.cpp, chords.cpp, outer_chords.cpp, cap_verify.cpp** · Poojan Vachharajani · external · decides · C++, Python, Shell · exact-algebraic
+
+External C++17 and Python side-23 periodic-measure certificate verifier (FAMILY66P) in pj-mathematician/square-packing-proofs@e544dcb0c196 (tag v1.3.0, Apache-2.0): all 16 source files audited line-by-line, all 4 C++ verifiers built with -Wall -Wextra -fsanitize=undefined (0 warnings), replayed locally in full (807.68 s wall, 18.78 CPU-min, 10/10 output JSON SHA-256 digests identical to receipts/replay/results.sha256, built-in bad-table refusal passed), and 3/3 negative mutants rejected.
+
+- Source: [`packing/resources/web/vachharajani-1331-review-2026-12-19/README.md`](../../packing/resources/web/vachharajani-1331-review-2026-12-19/README.md), [`packing/resources/web/vachharajani-1331-review-2026-12-19/out/custody.json`](../../packing/resources/web/vachharajani-1331-review-2026-12-19/out/custody.json)
+- Versions run: SHA-256 `c22518d8f2f4…`, revision `e544dcb0c196` (k2minus7-family/certificate/FAMILY66P_c22518d8f2f4b052.tar.gz (4,870,147 bytes, 84 members, ALL_SOURCES.sha256 83/83 OK) alongside board/incumbent.board.json (923dac7316257cad3248797fb6646a9b252202c57d8a1011e7e0d46c343fc3e8), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Poojan Vachharajani; Claude Fable 5.2 (Anthropic) and GPT-6.2 Astra (OpenAI) (Issue 1331 discloses Claude Fable 5.2 (prover/lead) and GPT-6.2 Astra (reviewer/second prover)); authorship in common with the producer’s: people, Producer’s own FAMILY66P C++17 and Python verifiers audited in full and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/vachharajani-1331-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-vachharajani-1331-k2m7-family-replay` | replayed here | reproduced with the producer’s code | full, 12 of 12: Complete offline UBSan replay of the FAMILY66P side-23 reference certificate (10/10 output JSON digests byte-identical, 61,866,659 boxes and 21,099,530 collar vertices, 0 warnings, 3/3 negative mutants rejected) plus clean-room verification of R50Board.lean parity, all 9 rectangle integrals (sigma = 7.033014941... > 7), 38-digit bad-table witness, 600 exact rational side-23 poses, and 180 transfer poses across k in {22, 23, 24, 30, 50, 100}. | T-443 |
+
+### `V-vachharajani-1331-review-exact`
+
+**cleanroom_1331.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room board, budget, witness, and transfer verifier for jlevy/squares#1331: independently decodes incumbent.board.json and verifies 100% parity with R50Board.lean (529 pixel rates, 53,130 x 2 rail rates), recomputes all 9 rectangle mass integrals (sigma = 7.033014941... > 7), reproduces the 38-digit bad-table witness by exact Sutherland-Hodgman rational clipping, and verifies 600 exact rational side-23 poses plus 180 transfer poses for k in {22, 23, 24, 30, 50, 100}.
+
+- Source: [`packing/resources/web/vachharajani-1331-review-2026-12-19/programs/cleanroom_1331.py`](../../packing/resources/web/vachharajani-1331-review-2026-12-19/programs/cleanroom_1331.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md`](../../docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane G), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs Anthropic Claude Fable 5.2 and OpenAI GPT-6.2 Astra); shares no producer code.
+- Note: Receipts in packing/resources/web/vachharajani-1331-review-2026-12-19/out/cleanroom_1331_receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-vachharajani-1331-k2m7-family-replay` | replayed here | reproduced with the producer’s code | full, 12 of 12: Complete offline UBSan replay of the FAMILY66P side-23 reference certificate (10/10 output JSON digests byte-identical, 61,866,659 boxes and 21,099,530 collar vertices, 0 warnings, 3/3 negative mutants rejected) plus clean-room verification of R50Board.lean parity, all 9 rectangle integrals (sigma = 7.033014941... > 7), 38-digit bad-table witness, 600 exact rational side-23 poses, and 180 transfer poses across k in {22, 23, 24, 30, 50, 100}. | T-443 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

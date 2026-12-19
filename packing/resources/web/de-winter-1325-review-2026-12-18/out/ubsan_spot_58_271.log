@@ -1,0 +1,5 @@
+2 claims   2 proofs   (1 charge, 1 area)
+58   total <= 57869373036   required 58 x 997749310   margin 86944
+PASS s(58) >= 7.975   11767 roots   3987546 visits   depth 24   13.82 s elapsed
+PASS la271_16.66826577   s(271) > 16.66826577   84 roots   1783481 leaves   23.05 s elapsed
+COMPLETE   2 claims   2 proofs   41.38 s elapsed
