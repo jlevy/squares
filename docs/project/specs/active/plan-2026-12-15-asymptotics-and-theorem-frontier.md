@@ -52,9 +52,11 @@ faster than any other part of the problem:
   every $K \ge 2$ (`#1249`, `V3/C1` with `C3`-grade clean-room checks), determining
   $c^*(k) = \Theta(k^{3/8})$ while advancing the fixed-deficit ladder $s(k^2 - c) = k$
   to `V3/C3` through $c = 6$ ($k \ge 9$, registered via `T-421` and `T-424`–`T-427`,
-  plus `T-428` Lean `V0/C1`, closing $c = 4$ for $k \ge 5$ and $c = 5$ for $k \ge 7$ by
-  monotonicity) and December 19 Stage 4 `V3/C3` reviews covering $c = 7$ for all
-  $k \ge 11$ (`#1333`, `#1325`, `#1330`, `#1331`) awaiting registration.
+  plus `T-428` Lean `V0/C1`, closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ by
+  monotonicity alongside earlier small-$k$ `V3/C3` covers) and December 19 Stage 4
+  `V3/C3` reviews covering $c = 7$ for all $k \ge 11$ (`#1333`, `#1325`, `#1330`, and
+  `#1331` uniform $k \ge 22$ `V3/C3` with Lean cells $k = 19\ldots21$ at `V0/C1`,
+  cross-confirmed via `#1330`) awaiting registration.
 - **Behavior of $s(n)$ just above integers and across rows:** Evan Daniel’s Lean 4.36.0
   formalization (`#1245`, `V0/C1` unbuilt / `V3/C1` audited math) proved
   $\delta_k = s(k^2 + 1) - k \ge c\,k^{-1/2}$ and exact grid optimality on
@@ -169,20 +171,27 @@ and pending intake items tracked in
 > ($11 \le k \le 31$), and Karakuş’s `T-427` (uniform rectangle bound
 > $\nu(a, b) \le ab - 7$ for all integers $a, b \ge 14$ and $s(k^2 - 6) = k$ for all
 > $k \ge 14$) complete $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—and by
-> monotonicity close $c = 4$ ($k \ge 5$) and $c = 5$ ($k \ge 7$) at `V3/C3` as
-> well—while Poojan Vachharajani’s `T-428` records the Lean 4.36.0 $k \ge 11$
-> formalization at `V0/C1` (`think-gyoy`). Separately, PRs `#1334`, `#1341`, and `#1342`
-> landed Stage 4 `V3/C3` reviews awaiting registration for the entire $c = 7$ family
-> $s(k^2 - 7) = k$ for all $k \ge 11$ (`#1333` Karakuş $11 \le k \le 14$, `#1325` de
-> Winter $15 \le k \le 18$ plus 205 lower bounds and unused-area corollaries, `#1330` de
-> Winter $19 \le k \le 33$, `#1331` Vachharajani uniform $k \ge 22$ plus Lean
-> $k = 19\ldots21$), Gold14526’s `n = 28` centre-only stability/escape barrier (`#1314`)
-> and restricted Göbel staircase theorem (`#1286` C3), Park & de Winter’s `s(30) < 6`
-> 13-wall-centre necessary condition (`#1328`), Strydom’s `s(19)` with two optimal
-> classes (`#1329`), and Hosono’s Lean `n = 11` eight-layouts review (`#1297`). Pending
-> intake watches also include Karakuş `8be3389` (`think-unl7`), `79e7a2e`
-> (`think-s786`), Daniel `ExplicitCoarse.lean` (`think-ubio`), and Fang `wedge/`
-> (`think-0fa1`).
+> monotonicity close the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3` (joining
+> earlier small-$k$ `V3/C3` covers to close $c = 4$ for all $k \ge 5$ and $c = 5$ for
+> all $k \ge 7$)—while Poojan Vachharajani’s `T-428` records the Lean 4.36.0 $k \ge 11$
+> formalization at `V0/C1` (`think-gyoy`) and Joost de Winter’s `T-429` records the
+> strict single-count lower bound $s(106) > 10.58833855$ (`#1290` Class B, `V3/C3`,
+> `S2`). Separately, PRs `#1334`, `#1341`, and `#1342` landed Stage 4 `V3/C3` reviews
+> awaiting registration for the entire $c = 7$ family $s(k^2 - 7) = k$ for all
+> $k \ge 11$ (`#1333` Karakuş $11 \le k \le 14$, `#1325` de Winter $15 \le k \le 18$
+> plus 205 lower bounds and unused-area corollaries, `#1330` de Winter
+> $19 \le k \le 33$, `#1331` Vachharajani uniform $k \ge 22$ at `V3/C3`, alongside
+> `#1331` Component B Lean cells $k = 19\ldots21$ at `V0/C1`, values cross-confirmed via
+> `#1330`), Gold14526’s `n = 28` centre-only stability/escape barrier (`#1314`) and
+> restricted Göbel staircase theorem (`#1286` C3), Park & de Winter’s `s(30) < 6`
+> 13-wall-centre necessary condition (`#1328`), and Strydom’s `s(19)` review (`#1329`,
+> closing three checked classes and exhibiting optimal packings in two of them, `W` and
+> `A`, without classifying full $\mathcal{M}_{19}$). Earlier on 16 December (PR
+> `#1301`), Hiroaki Hosono’s Lean `n = 11` eight-layouts review (`#1297`) landed with
+> 72/114 modules rebuilt locally (71/72 `leanchecker`; 42 witness-chain modules pending
+> larger-RAM replay, `V0/C1` on `Resolved Fits`). Pending intake watches also include
+> Karakuş `8be3389` (`think-unl7`), `79e7a2e` (`think-s786`), Daniel
+> `ExplicitCoarse.lean` (`think-ubio`), and Fang `wedge/` (`think-0fa1`).
 
 #### Actor 1: Wasted Space $W(x)$
 
@@ -275,12 +284,14 @@ and pending intake items tracked in
   $k = 4$, i.e. $s(12) = 4$, reported `T-245`/`T-385`, open); $c = 5$ (`T-298` Khalili
   and Gharabaghi `V0/C1` for $k \ge 10$, `think-0h7r` replay and review gaps F1/F2
   pending; $k = 5$ `T-397` and $k = 7\ldots10$ `V3/C3`; $k = 6$ `T-382` `V0/C1`);
-  $c = 6$ (`T-421`, `T-424`–`T-427` registered `V3/C3`, `S5` for every $k \ge 9$, also
-  closing $c = 4$ for $k \ge 5$ and $c = 5$ for $k \ge 7$ at `V3/C3` by monotonicity;
-  `T-428` Lean $k \ge 11$ at `V0/C1`, `think-gyoy`); $c = 7$ (Dec 19 Stage 4 `V3/C3`
-  reviews covering all $k \ge 11$: `#1333` Karakuş $11 \le k \le 14$, `#1325` de Winter
-  $15 \le k \le 18$, `#1330` de Winter $19 \le k \le 33$, and `#1331` Vachharajani
-  uniform $k \ge 22$ plus Lean $k = 19\ldots21$, awaiting registration).
+  $c = 6$ (`T-421`, `T-424`–`T-427` registered `V3/C3`, `S5` for every $k \ge 9$,
+  closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3` by monotonicity
+  alongside earlier small-$k$ covers; `T-428` Lean $k \ge 11$ at `V0/C1`, `think-gyoy`);
+  $c = 7$ (Dec 19 Stage 4 reviews covering all $k \ge 11$ awaiting registration: `#1333`
+  Karakuş $11 \le k \le 14$ `V3/C3`, `#1325` de Winter $15 \le k \le 18$ `V3/C3`,
+  `#1330` de Winter $19 \le k \le 33$ `V3/C3`, and `#1331` Vachharajani uniform
+  $k \ge 22$ `V3/C3` with Lean cells $k = 19\ldots21$ at `V0/C1`, cross-confirmed via
+  `#1330`).
 
 #### Actor 3: Behavior of $s(n)$ Across Rows
 
@@ -432,8 +443,13 @@ places where the December 2026 verified record now supersedes his October 2026 s
 - `problems.html` still repeats Göbel’s folklore $10^{-100}$ constant for Roth and
   Vaughan (1978), which we proved absent from the primary paper (`D-092`).
 - Fixed-deficit proofs have advanced past Daniel’s October $c \le 4$ snapshot to `T-298`
-  ($c = 5$, `V0/C1`), `T-397` ($s(20) = 5$, `V3/C3`), `T-421` ($s(190) = 14$, `V3/C3`),
-  and `T-395` ($W(k + \tfrac{1}{2}) \ge \tfrac{25}{4}$ for $k \ge 6$, `V3/C3`).
+  ($c = 5$, `V0/C1`), `T-397` ($s(20) = 5$, `V3/C3`), `T-421` and `T-424`–`T-427`
+  ($c = 6$ for every $k \ge 9$ at `V3/C3`, including Karakuş’s uniform $a, b \ge 14$
+  rectangle bound and closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ by
+  monotonicity, with Lean formalization `T-428` at `V0/C1`), December 19 Stage 4 `V3/C3`
+  reviews for $c = 7$ across all $k \ge 11$ (`#1333`, `#1325`, `#1330`, `#1331` uniform
+  $k \ge 22$), and `T-395` ($W(k + \tfrac{1}{2}) \ge \tfrac{25}{4}$ for $k \ge 6$,
+  `V3/C3`).
 - `s(11)` and `s(17)` exact algebraic degrees and Galois groups (`T-410`–`T-420`) now
   extend his §4 complexity data points directly (`s(17)` has degree 18 and group
   $S_{18}$, not solvable by radicals).
@@ -499,7 +515,7 @@ only (light and dark `:root`), full no-JS rendering, and automatic `V`/`C`/`S` c
      Crossover Map of $c^*(k)$** over $k = 10^1\ldots10^{27}$, plotting the active
      upper-bound winners (`Grid/Atlas` → `Fang T-163` → `Daniel / Fang Thm A` →
      `Hosono 25 K^{3/8}`, plus Ryu Thm 1.6 point certificates) against the active
-     lower-bound winners (`c = 1..5` → `Ryu log k, k^{1/4}, \sqrt{k}, k^{1/3}` plus
+     lower-bound winners (`c = 1..6` → `Ryu log k, k^{1/4}, \sqrt{k}, k^{1/3}` plus
      Karakuş’s ineffective $\Omega(k^{3/8})$ slope ray), making the effective-constant
      gap immediately visible.
    - **Three structured tables:** (a) compact dynamically computed small-$k$ $c^*(k)$
@@ -890,7 +906,8 @@ followed by prose/tutorial updates and optional register unification.
   `8be3389` above-integer comment), `think-pf37` (Daniel `13da782` $k^{2/5}$ Lean
   bound), `think-8n5b` (intake pass 2026-12-06), `think-t4at` and `think-iie2`
   (`T-395`), `think-hwpr` (`T-081`), `think-0h7r` (`T-298`), `think-6ojx` (`T-421`),
-  `think-fqp6` (`RyuLayers`).
+  `think-gyoy` (`T-428` Lean replay), `think-ubio` (Daniel `ExplicitCoarse.lean`),
+  `think-0fa1` (Fang `wedge/`), and `think-fqp6` (`RyuLayers`).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
