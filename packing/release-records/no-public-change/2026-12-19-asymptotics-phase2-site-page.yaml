@@ -5,7 +5,6 @@ components:
   - paper:square-packing-methods-survey
 paths:
   - packing/devtools/render_asymptotics.py
-  - packing/devtools/render_changelog.py
   - packing/devtools/render_overview.py
   - packing/devtools/site_navigation.py
   - packing/devtools/site_urls.py
@@ -24,9 +23,9 @@ outputs:
   - papers/square-packing-methods-survey.pdf
 reason: >-
   Adds the standalone site page asymptotics.html (render_asymptotics.py,
-  render_overview.py, site_urls.py, render_changelog.py) and adds Results ->
-  Asymptotics to the shared site navigation bar (site_navigation.py) (think-7nv2,
-  PR #1336). Modifies no paper manuscript, mathematical claim, figure, citation,
-  or scholarly paper content (only the shared top-level site navigation chrome
+  render_overview.py, site_urls.py) and adds Results -> Asymptotics to the
+  shared site navigation bar (site_navigation.py) (think-7nv2, PR #1336).
+  Modifies no paper manuscript, mathematical claim, figure, citation, or
+  scholarly paper content (only the shared top-level site navigation chrome
   gains the Asymptotics link); all four papers keep their current versions
   (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).

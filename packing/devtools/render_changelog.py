@@ -222,8 +222,6 @@ def _target(target: str, *, destination: Destination) -> str:
             and path.suffix == ".md"
         ):
             return f"profiles/{path.stem}.html{fragment}"
-        if path == PurePosixPath("packing/frontier/asymptotic-waste-bounds.yaml"):
-            return f"asymptotics.html{fragment}"
         return repo_url(parts.path, fragment)
     return target
 
