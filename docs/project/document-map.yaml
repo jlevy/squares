@@ -1817,6 +1817,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+    role: review
+    authority: record
+    lifecycle: retained
   - path: docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md
     role: review
     authority: record
@@ -1826,6 +1830,10 @@ documents:
     authority: record
     lifecycle: retained
   - path: docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
     role: review
     authority: record
     lifecycle: retained
