@@ -5,16 +5,18 @@ title: "Phase 3: Update research survey, tutorials, and learning docs for dual f
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 spec_path: docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md
 delegate: antigravity-asymptotics
 labels: []
 dependencies: []
 parent_id: is-01m9y19c16eympgsh56cdyhc3q
+child_order_hints:
+  - is-01ma7mdbqm5p4r2dptgdwbtw1n
 hold: null
 hold_until: null
 created_at: 2026-12-15T23:41:12.531Z
-updated_at: 2026-12-19T15:03:45.667Z
+updated_at: 2026-12-19T17:08:23.923Z
 started_at: 2026-12-19T14:26:45.111Z
 ---
 Update packing/frontier/README.md, SYNOPSIS.md (The Problem, Lay of the Land, Theoretical Results, Where This Stands), dated pointer in research-2026-08-22-packing-11-unit-squares.md, TUTORIAL.md (What Happens as n Grows + refresh s(17) example), TUTORIAL-ADVANCED.md (asymptotic/infinite-family proof methods, §8-§12), and site learning templates (tutorials, papers, resources, packing-methods, overview, about, README).
