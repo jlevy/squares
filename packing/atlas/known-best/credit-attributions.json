@@ -834,7 +834,7 @@
         "verified_evidence_ids": ["E-n094-de-winter-1290-optimality-cleanroom","E-de-winter-1290-k2m6-replay","E-n106-de-winter-1290-lower-cleanroom"],
         "local_paths": ["packing/resources/web/de-winter-1290-review-2026-12-16/README.md","packing/resources/web/de-winter-1290-review-2026-12-16/out/s94-cleanroom-check.json","docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md"],
         "primary_urls": ["https://github.com/JoostdeWinter/square-packing","https://github.com/jlevy/squares/issues/1290"],
-        "bibliography_record": {"key":"[de Winter k2m6 and lower bounds 2026-12-16]","authors":["de Winter"],"year":2026,"venue":"GitHub","credit":"de Winter after Vachharajani","lineage":"builds-on-project","dated":"2026-12-16"}
+        "bibliography_record": {"key":"[de Winter k2m6 and lower bounds 2026-12-16]","authors":["de Winter"],"year":2026,"venue":"GitHub","credit":"de Winter after Vachharajani","lineage":"independent","dated":"2026-12-16"}
       }
     ],
     "results": [
@@ -1286,18 +1286,17 @@
       {"id":"drtorkal-2026-n17","authors":["drtorkal"],"date":"2026-12-15","direct_cases":[17],"status":"machine-checked-proof","title":"Global optimality s(17) = L and six-ball classification of optimal 17-square packings","primary_sources":["packing/frontier/results.yaml#T-417","docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md","https://github.com/jlevy/squares/issues/1253"],"result_ids":["T-417"],"evidence_ids":["E-n017-drtorkal-1253-optimality-cleanroom"],"source_keys":["[DrTorkal s17 six-ball 2026-12-15]"],"credited_roles":{"construction":["bidwell"]},"note":"Clean-room C++17 replay and exact algebraic verification independently confirmed s(17) = L and the six-ball D^6 classification (jlevy/squares#1253).","implicit_monotonicity_cases":[]},
       {"id":"de-winter-2026-n20","authors":["de-winter"],"date":"2026-12-12","direct_cases":[20],"status":"machine-checked-proof","title":"Exact weighted grid-and-corner cover proving s(20) = 5","primary_sources":["packing/frontier/results.yaml#T-397","docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md","https://github.com/jlevy/squares/issues/1227"],"result_ids":["T-397"],"evidence_ids":["E-n020-de-winter-1227-w1-cleanroom"],"source_keys":["[de Winter s20 claim 2026-12-12]"],"credited_roles":{},"note":"Clean-room C++17 integer grid-and-corner branch-and-bound replay independently confirmed s(20) = 5 across all 30,491 intervals in 44.3 s (jlevy/squares#1227).","implicit_monotonicity_cases":[]},
       {"id":"vachharajani-2026-n190","authors":["vachharajani"],"date":"2026-12-15","direct_cases":[190],"status":"machine-checked-proof","title":"Exact 175-weight weighted-measure proof of s(190) = 14","primary_sources":["packing/frontier/results.yaml#T-421","docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md","https://github.com/pj-mathematician/square-packing-proofs"],"result_ids":["T-421"],"evidence_ids":["E-n190-vachharajani-1261-optimality-cleanroom"],"source_keys":["[Vachharajani s190 Lean 2026-12-15]"],"credited_roles":{"method-lineage":["karakus","chelokot"]},"note":"Clean-room C++17 exact interval replay independently confirmed s(190) = 14 across 47,854,861 boxes in 91.82 s (jlevy/squares#1261); full Lean 4.36.0 kernel replay is tracked under think-6ojx.","implicit_monotonicity_cases":[]},
-      {"id":"karakus-2026-n75","authors":["Karakuş"],"canonical_names":["Hakan Karakuş"],"year":2026,"date":"2026-12-16","title":"s(75) = 9 by side-nine line-mass and directional-selector charge certificate (jlevy/squares#1309)","primary_urls":["https://github.com/Hakkush-07/square-packing","https://github.com/jlevy/squares/issues/1309"],"status":"accepted","evidence_ids":["E-n075-karakus-1309-optimality-report","E-n075-karakus-1309-optimality-cleanroom"],"result_ids":["T-424"],"source_keys":["[Karakuş s75 and k2m6 2026-12-16]"],"credited_roles":{"method-lineage":["vachharajani","de-winter"]},"note":"Clean-room exact 64/128-bit integer C++17 replay independently confirmed s(75) = 9 across 13,630,390 boxes in 172 s (jlevy/squares#1309).","implicit_monotonicity_cases":[]},
+      {"id":"karakus-2026-n75","authors":["karakus"],"date":"2026-12-16","direct_cases":[75],"status":"machine-checked-proof","title":"Exact side-nine line-mass and directional-selector proof of s(75) = 9","primary_sources":["packing/frontier/results.yaml#T-424","docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md","https://github.com/Hakkush-07/square-packing"],"result_ids":["T-424"],"evidence_ids":["E-n075-karakus-1309-optimality-cleanroom"],"source_keys":["[Karakuş s75 and k2m6 2026-12-16]"],"credited_roles":{"method-lineage":["vachharajani","de-winter"]},"note":"Clean-room exact 64/128-bit integer C++17 replay independently confirmed s(75) = 9 across 13,630,390 boxes in 172 s (jlevy/squares#1309).","implicit_monotonicity_cases":[]},
       {
         "id": "de-winter-2026-k2m6",
-        "authors": ["de Winter"],
-        "canonical_names": ["Joost de Winter"],
-        "year": 2026,
+        "authors": ["de-winter"],
         "date": "2026-12-16",
-        "title": "s(94) = 10 and s(k^2 - 6) = k for 11 <= k <= 31 (jlevy/squares#1290)",
-        "primary_urls": ["https://github.com/JoostdeWinter/square-packing","https://github.com/jlevy/squares/issues/1290"],
-        "status": "accepted",
-        "evidence_ids": ["E-n094-de-winter-1290-optimality-report","E-n094-de-winter-1290-optimality-cleanroom","E-de-winter-1290-k2m6-report","E-de-winter-1290-k2m6-replay"],
+        "direct_cases": [94,115,138,163,219,250,283,318],
+        "status": "machine-checked-proof",
+        "title": "Exact optimality s(94) = 10 and s(k^2 - 6) = k for 11 <= k <= 31",
+        "primary_sources": ["packing/frontier/results.yaml#T-425","packing/frontier/results.yaml#T-426","docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md","https://github.com/JoostdeWinter/square-packing"],
         "result_ids": ["T-425","T-426"],
+        "evidence_ids": ["E-n094-de-winter-1290-optimality-cleanroom","E-de-winter-1290-k2m6-replay"],
         "source_keys": ["[de Winter k2m6 and lower bounds 2026-12-16]"],
         "credited_roles": {"method-lineage":["vachharajani"]},
         "note": "Clean-room exact 128-bit integer C++17 replay independently confirmed s(94) = 10 (T-425), and audited offline replay with independent mass/margin verification confirmed s(k^2 - 6) = k for 11 <= k <= 31 (T-426), closing 24 open cases in n = 1..324 (including 16 monotonicity cases at deficits 5 and 4).",
