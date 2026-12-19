@@ -175,8 +175,8 @@ theorems:
     title: Göbel diagonal strips, corner-touching strips, and centered tilted squares
     statement: "s(a^2 + a + 3 + \\lfloor(a-1)\\sqrt{2}\\rfloor) \\le a + 1 + \\tfrac{1}{\\sqrt{2}} \\ (a \\ge 1); \\quad s(2a(a+1)+b^2) \\le a + 1 + \\tfrac{b}{\\sqrt{2}} \\ (a - 1 < \\tfrac{b}{\\sqrt{2}} < a + 1)"
     scope: Infinite 45-degree families (optimal at n = 5, 10, 27; drives the k^2 + 1 plateau 5/sqrt(2) - 3 across k = 8..17)
-    authors: [F. Göbel, Joost de Winter]
-    contributors: [f-gobel, joost-de-winter]
+    authors: [F. Göbel]
+    contributors: [f-gobel]
     year: 1979
     status: transient
     repo_refs:
@@ -299,16 +299,28 @@ theorems:
     title: 1-body point-depth ceiling and torus-relaxation obstruction
     statement: "L_*(11) \\approx 3.8288 < s(11) \\approx 3.8771; \\quad s_{\\mathrm{torus}}(11) \\le \\tfrac{11}{3} < s(11), \\ s_{\\mathrm{torus}}(17) \\le 4.25 < s(17)."
     scope: Method obstructions for pure point-depth covers (X-027) and seamless torus relaxations (X-050)
-    authors: [Joshua Levy, David William Park, Joost de Winter]
-    contributors: [joshua-levy, david-park, joost-de-winter]
+    authors: [Joshua Levy]
+    contributors: [joshua-levy]
     year: 2026
     status: verified
     rungs: {V: 3, C: 3, S: 3}
     repo_refs:
       - docs/project/research/research-2026-09-10-x027-fractional-duality.md
       - packing/campaign/explorations/X-050-fibonacci-torus-and-boundary-information.md
-      - docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
-    note: "Explains why proving tight lower bounds at n = 11 and n = 17 requires multi-body threshold charges and boundary-aware wall lemmas rather than 1-body covers or periodic torus relaxations (complementary to Hiroaki Hosono's rectangle-density ceiling T-058). On the wall-obstruction side, David William Park and Joost de Winter (#1328, V3/C3, Dec 19 awaiting registration) proved via the rotated-square l_1 wall inequality (U - 1/2)^2 + (V - 1/2)^2 >= 1/4 that any packing of 30 unit squares in side L < 6 requires >= 13 centres within < 497/400 of a wall."
+    note: Explains why proving tight lower bounds at n = 11 and n = 17 requires multi-body threshold charges and boundary-aware wall lemmas rather than 1-body covers or periodic torus relaxations (complementary to Hiroaki Hosono's rectangle-density ceiling T-058).
+
+  - id: G-025
+    theme: duality_and_obstructions
+    title: Park-de Winter necessary wall-centre condition for s(30) < 6
+    statement: "s(30) < 6 \\implies \\ge 13 \\text{ unit-square centres lie within } < \\tfrac{497}{400} \\text{ of a container wall}"
+    scope: "Single-count structural necessary condition at n = 30 via the rotated-square l_1 wall bound (U - 1/2)^2 + (V - 1/2)^2 >= 1/4 (#1328, awaiting registration; claims no numerical bound on s(30))"
+    authors: [David William Park, Joost de Winter]
+    contributors: [david-park, joost-de-winter]
+    year: 2026
+    status: verified
+    rungs: {V: 3, C: 3}
+    review_artifact: docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+    note: "Blind Stage 4 review (#1328, Dec 19 2026) verified the reduction, wall inequality (1), all 5,137,712 lookup-table entries against 50-digit Decimal infima, and full 26,680/26,680 case replay at V3/C3 (awaiting registration; S rung unassigned)."
 
   - id: G-020
     theme: duality_and_obstructions

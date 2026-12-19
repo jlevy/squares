@@ -1586,6 +1586,8 @@ fixed_deficit_families:
     proof_route: "Small-k covers k = 5, 7..10 (T-397, T-252, T-066, T-184, T-191) plus monotonicity from s(k^2 - 6) = k for all k >= 9 (T-424..T-427, V3/C3); Khalili and Gharabaghi's original R = 4 periodic cover + Tight-Tile Lemma T-298 remains V0/C1 pending independent replay (think-0h7r)."
     result_ids: [T-298, T-397, T-382, T-252, T-066, T-184, T-191, T-424, T-425, T-426, T-427]
     review_artifacts:
+      - docs/project/reviews/review-2026-11-14-khalili-gharabaghi-k2m5-973.md
+      - docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
     contributors: [joost-de-winter, hiroaki-hosono, benjamin-greff, hakan-karakus]
@@ -1594,7 +1596,7 @@ fixed_deficit_families:
   - id: A-041
     deficit: 6
     theorem_range: "All k >= 9 registered V3/C3 (T-424 k = 9; T-425 k = 10; T-426 11 <= k <= 31; T-421 k = 14; T-427 uniform a, b >= 14 giving all k >= 14)"
-    small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 5 false (s(19) = 3 + 4 sqrt(2)/3 < 5, #1329 V3/C3 awaiting registration); k = 6, 7, 8 (n = 30, 43, 58) open"
+    small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 4 (s(10) = 3 + sqrt(2)/2 < 4) and k = 5 (s(19) < 5 already proved by packing witness; exact s(19) = 3 + 4 sqrt(2)/3 reviewed V3/C3 in #1329 awaiting registration) false; k = 6, 7, 8 (n = 30, 43, 58) open"
     standing: verified
     rungs: {V: 3, C: 3, S: 5}
     proof_route: "Karakuş s(75) = 9 (T-424, V3/C3) and uniform rectangle bound a, b >= 14 giving all k >= 14 (T-427, V3/C3); de Winter s(94) = 10 and 11 <= k <= 31 (T-425, T-426, V3/C3); Vachharajani s(190) = 14 (T-421, V3/C3) and Lean 4.36.0 k >= 11 formalization (T-428, V0/C1, replay deferred under think-gyoy)."
@@ -1612,8 +1614,8 @@ fixed_deficit_families:
     theorem_range: "All k >= 11 Stage 4 reviewed V3/C3 (Dec 19 reviews #1333, #1325, #1330, #1331 awaiting Stage 5 registration)"
     small_k_status: "11 <= k <= 14 (#1333), 15 <= k <= 18 (#1325), 19 <= k <= 33 (#1330), and uniform k >= 22 (#1331, Lean cells k = 19..21 V0/C1) all V3/C3 reviewed awaiting registration; k = 5, 6 false (s(18), s(29) < k); k = 7..10 open (strict lower bounds in #1333)"
     standing: partial
-    rungs: {V: 3, C: 3, S: 5}
-    proof_route: "Karakuş local-compensation and charge certificates for 11 <= k <= 14 (#1333, V3/C3); de Winter charge certificates for 15 <= k <= 18 (#1325, V3/C3) and directional-selector certificates for 19 <= k <= 33 (#1330, V3/C3); Vachharajani uniform k >= 22 periodic-measure proof (#1331, V3/C3)."
+    rungs: {V: 3, C: 3}
+    proof_route: "Karakuş local-compensation and charge certificates for 11 <= k <= 14 (#1333, V3/C3); de Winter pure line-charge certificates for 15 <= k <= 18 (#1325, V3/C3) and 19 <= k <= 33 (#1330 line.cpp, V3/C3; directional selectors used only on lower bounds n = 30, 58); Vachharajani uniform k >= 22 periodic-measure proof (#1331, V3/C3)."
     review_artifacts:
       - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
       - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
@@ -1669,7 +1671,7 @@ pending_intake:
     claim: "Draft slab and trapezoid waste lower bound >= 7e-6 sqrt(L R) for a straight ceiling rising by R >= 1 at slope <= 1 (claiming Hong Duc Bui's Conjecture 1 with an explicit constant; claims nothing for square containers W(x) or c*(k))."
     authors: [Kevin Fang]
     contributors: [kevin-fang]
-    date: "2026-11-11"
+    date: "2026-11-10"
     source_ref: "TheSnakeFang/squarepack-certs@be93eb16 (wedge/, DOI 10.5281/zenodo.24099178)"
     bead: think-0fa1
     status_note: Tracked in intake-watch.yaml under think-0fa1 as an AI-assisted draft note without formal or program certificates; unregistered and unreviewed.
