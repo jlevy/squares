@@ -1208,7 +1208,7 @@ deficiency_upper_bounds:
       review. It settles no count n <= 324, so it is not in the result register.
   - id: A-021
     actor: c_star
-    regime: Large k >= 1.6*10^7 (superseded by Hosono #1249; 5 Thm 1.6 point certs still undercut)
+    regime: "Large k >= 1.6*10^7 (superseded by Hosono #1249; 5 Thm 1.6 point certs still undercut)"
     display_bound: "c^*(k) < 20.668\\,k^{2/5} + 0.623 \\ (k \\ge 1.6\\times 10^7)"
     effectiveness: explicit
     standing: historical
@@ -1262,7 +1262,7 @@ deficiency_upper_bounds:
       controls) reproduce their recorded outputs. Not refereed.
   - id: A-022
     actor: c_star
-    regime: Asymptotic tier v1.0 (k >= 4*10^26, superseded by v1.1 and Hosono #1249)
+    regime: "Asymptotic tier v1.0 (k >= 4*10^26, superseded by v1.1 and Hosono #1249)"
     display_bound: "c^*(k) < 43.06\\,k^{3/8} + 2\\times 10^{-5} \\ (k \\ge 4\\times 10^{26})"
     effectiveness: explicit
     standing: historical
@@ -1307,7 +1307,7 @@ deficiency_upper_bounds:
       Not refereed.
   - id: A-023
     actor: c_star
-    regime: 12 explicit tiers (k >= 2.48*10^12, superseded everywhere by Hosono #1249)
+    regime: "12 explicit tiers (k >= 2.48*10^12, superseded everywhere by Hosono #1249)"
     display_bound: "c^*(k) < 40.62\\,k^{3/8} + 1.4\\times 10^{-5} \\ (\\text{tier A5, } k \\ge 3.4\\times 10^{26})"
     effectiveness: explicit
     standing: historical
@@ -1465,7 +1465,7 @@ above_integer_bounds:
     source_key: "[Kearney–Shiu 2002]"
     effectiveness: explicit
     standing: current
-    note: Published, refereed (EJC 9 #R14). Best explicit-constant upper bound on delta_k = s(k^2 + 1) - k and establishes n_2 <= 43 (combined with Karakuş T-395 s(37) > 6.5 gives proved bracket 7 <= n_2 <= 43).
+    note: "Published, refereed (EJC 9 #R14). Best explicit-constant upper bound on delta_k = s(k^2 + 1) - k and establishes n_2 <= 43 (combined with Karakuş T-395 s(37) > 6.5 gives proved bracket 7 <= n_2 <= 43)."
 
   - id: A-029
     direction: upper
@@ -1529,7 +1529,7 @@ fixed_deficit_families:
     small_k_status: Complete (k = 2 is T-237; all k >= 3 via T-084)
     standing: verified
     rungs: {V: 3, C: 3, S: 3}
-    proof_route: Karakuş strip measure (T-084, V3/C3); Lean formalization T-386 (V0/C1, #1144).
+    proof_route: "Karakuş strip measure (T-084, V3/C3); Lean formalization T-386 (V0/C1, #1144)."
     result_ids: [T-084, T-237, T-386]
     review_artifacts: [docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md]
     contributors: [hakan-karakus]
@@ -1582,7 +1582,7 @@ fixed_deficit_families:
   - id: A-041
     deficit: 6
     theorem_range: k >= 9 reviewed (Dec 16 Stage 4 reviews awaiting registration); k = 14 (s(190) = 14) registered V3/C3
-    small_k_status: k = 14 registered V3/C3 (T-421); k = 9 (s(75) = 9, #1309) and k = 10 (s(94) = 10, #1290) clean-room checked in Dec 16 reviews; k = 11..31 (#1290) and Lean k >= 11 (#1306) & k >= 9 (#1309) reviewed awaiting registration
+    small_k_status: "k = 14 registered V3/C3 (T-421); k = 9 (s(75) = 9, #1309) and k = 10 (s(94) = 10, #1290) clean-room checked in Dec 16 reviews; k = 11..31 (#1290) and Lean k >= 11 (#1306) & k >= 9 (#1309) reviewed awaiting registration"
     standing: partial
     rungs: {V: 3, C: 3, S: 5}
     proof_route: Vachharajani s(190) = 14 (T-421, V3/C3) and Lean k >= 11 (#1306); de Winter 10 <= k <= 31 with directional selectors (#1290); Karakuş s(75) = 9 + rectangle bound a, b >= 14 giving all k >= 9 (#1309).
@@ -1593,7 +1593,7 @@ fixed_deficit_families:
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
     contributors: [poojan-vachharajani, joost-de-winter, hakan-karakus]
-    note: Only T-421 (k = 14) is registered in results.yaml so far; the three December 16 Stage 4 reviews (#1290, #1306, #1309) found no defect in checked parts and await registration.
+    note: "Only T-421 (k = 14) is registered in results.yaml so far; the three December 16 Stage 4 reviews (#1290, #1306, #1309) found no defect in checked parts and await registration."
 
 pending_intake:
   - id: A-032
