@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -81,3 +82,41 @@ def test_open_questions_cite_evan_daniel_and_erdos_106() -> None:
     assert by_id["Q-025"]["status"] == "disproved"
     assert any(q.get("dynamic_metric") == "first_open_plateau" for q in doc["questions"])
     assert any(q.get("dynamic_metric") == "c_star_staircase" for q in doc["questions"])
+
+
+@pytest.mark.parametrize(
+    "data_file",
+    [
+        "asymptotic-waste-bounds.yaml",
+        "general-theorems.yaml",
+        "open-questions.yaml",
+    ],
+)
+def test_no_unquoted_yaml_hash_truncation(data_file: str) -> None:
+    """Single-line YAML scalars containing ' #' must be quoted so issue refs stay intact."""
+    lines = (FRONTIER / data_file).read_text(encoding="utf-8").splitlines()
+    in_block = False
+    block_indent = 0
+    offenders: list[str] = []
+    for lineno, line in enumerate(lines, 1):
+        stripped = line.lstrip()
+        indent = len(line) - len(stripped)
+        if in_block:
+            if stripped == "" or indent > block_indent:
+                continue
+            in_block = False
+        if not stripped or stripped.startswith("#"):
+            continue
+        if re.match(r"^[a-z_]+:\s*[>|][+-]?\s*$", stripped):
+            in_block = True
+            block_indent = indent
+            continue
+        if re.search(r"\s#", line):
+            match = re.match(r"^\s*-?\s*[a-z_]+:\s*(.*)$", line)
+            value = match.group(1) if match else stripped
+            quoted = (value.startswith('"') and value.endswith('"')) or (
+                value.startswith("'") and value.endswith("'")
+            )
+            if not quoted:
+                offenders.append(f"{data_file}:{lineno}: {line.strip()}")
+    assert offenders == []

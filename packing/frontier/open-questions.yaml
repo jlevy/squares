@@ -31,7 +31,7 @@ sources_acknowledged:
   - name: T. F. Bloom, Erdős Problems (#106)
     url: https://www.erdosproblems.com/106
     revised: "2026-08-28 (accessed 2026-12-17)"
-    note: Primary tracker for Erdős Problem #106 (f(17) > 4 disproof report, Baek-Koizumi-Ueoro 2024, Singh 2026).
+    note: "Primary tracker for Erdős Problem #106 (f(17) > 4 disproof report, Baek-Koizumi-Ueoro 2024, Singh 2026)."
 
 questions:
   # --- Recently Settled / Disproved Landmarks ---
@@ -425,7 +425,7 @@ questions:
   # --- Adjacent Problems ---
   - id: Q-025
     actor: adjacent
-    title: Erdős Problem #106 (maximum sum of sides f(n) of n squares in a unit square)
+    title: "Erdős Problem #106 (maximum sum of sides f(n) of n squares in a unit square)"
     statement: "\\text{Erdős-Graham (1975) conjectured } f(k^2 + 1) = k \\text{ for all } k \\ge 1 \\text{ (equivalently circumference sum } 4k\\text{); also ask when } f(n+1) = f(n)."
     status: disproved
     scope: all_k
