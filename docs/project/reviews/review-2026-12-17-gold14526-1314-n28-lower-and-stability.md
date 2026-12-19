@@ -14,6 +14,15 @@ try it. This review therefore read the issue text and what `main` already holds,
 gives no verdict on Claims A and B. Claim C is a self-contained statement, and this
 review proves it by its own argument.
 
+> [!NOTE]
+> **2026-12-19 Local Unblock Update:** The owner supplied `squares28-574670.zip`
+> locally, closing blocking finding **F1**. All three claims are now decided: Claim A
+> ($s(28) > 57467/10000$) is **confirmed, reproduced with the producer’s code**
+> (`V3/C3`, `same-implementation`); Claim B (centre-only stability and escape barrier)
+> is **confirmed, reproduced with the producer’s code** (`V3/C3`,
+> `same-implementation`); Claim C (near-axis restriction) is **confirmed, independently
+> proved** (`V3/C3`). See [Local Unblock Addendum (2026-12-19)](#local-unblock-addendum-2026-12-19).
+
 **Reviewed at:** `main` at `b723d2d193`.
 
 **Reviewer:** Claude, at the tier and reasoning setting its coordinator assigned, run as
@@ -582,6 +591,158 @@ The import bead is `think-785i`. The packet keeps this lane’s programs and rec
 no file of the source.
 A second pass can start from section 8 of
 [`plan.md`](../../../packing/resources/web/gold14526-1314-review-2026-12-17/programs/plan.md).
+
+## Local Unblock Addendum (2026-12-19)
+
+**Host:** Apple Silicon (`arm64-apple-darwin`), 10 physical cores, CPython 3.14.7
+(`packing/.venv/bin/python3`), Apple Clang (`g++ -std=c++17`). **Licence boundary:**
+`squares28-574670.zip` carries no open-source licence beyond Hosono’s retained notice
+(`lower/LICENSE-Hosono.txt`); zero bytes of third-party source or certificate data are
+copied into Git, and all pre-existing `frozen/` digest files remain untouched.
+
+### Custody and Digest Audit (F1 Closed)
+
+- **`squares28-574670.zip`:** 251,195 bytes; measured SHA-256
+  `02bf12510e78f57dc7f6cc74910b82fe274e68b2833615809c97be3d125986ad` — exact match to
+  the digest stated in issue #1314.
+- **Archive manifest (`SHA256SUMS`):** `shasum -a 256 -c SHA256SUMS` passed **39/39**
+  members.
+- **`lower/rectangles.txt`:** measured SHA-256
+  `8ea26dbc5911348e3f59a800dc718eb7fb7c1d56ff4c7f7e9c5c4f707482ba8c` — exact match to
+  the digest stated in issue #1314.
+- **Byte-for-byte identity with the #1260 archive (`source-files.json`):** six retained
+  files match the #1260 review’s recorded SHA-256 digests identically:
+  - `lower/cover.cpp`:
+    `ae1f3834b4f6c8d7427a9a349f89360311e315e41987f719f285ba6ed7fb2b7a`
+  - `lower/cross.cpp`:
+    `acee7856c5578cb1af6164608c20de9a48cfdac714f0c31f86bfb03ecfd882cd`
+  - `stability/dual.json`:
+    `1e1bb0ff488d55ae617138ebc00908b07ba7a316fbe5bca585c7e878d95914ec`
+  - `stability/exact28.py`:
+    `a8f5796d465697b91cb60363c9c53ed4795f6d1b922f6469fae67461f2fadf20`
+  - `stability/local.py`:
+    `d27d07504f12135302531c47da25d90a2f536d3257078d5de25d78bb8dbcf4b8`
+  - `stability/local-proof.md`:
+    `26d3253a63c54a11b2b0017c7f81a380287c9e5a66c15172a566d9fb13097e3b`
+
+### Claim A: Lower Bound $s(28) > 57467/10000 = 5.74670$
+
+1. **Clean-room exact premises and probes (`r1260_premises.py`):** run on the
+   header-stripped `lower/rectangles.txt` with
+   `--board-lo -17/20000 --board-hi 114917/20000 --n-squares 28 --coord-scale 1/1000000000 --mass-scale 1/100000000000000 --probe --n-random 200`
+   (14 s wall). Result: `ok = true`, `errors = []`, 3,074 input rows completing under
+   $D_4$ to **7,068** distinct rectangles (`collision_same_mass = 17516`,
+   `collision_diff_mass = 0`, `d4_invariant = true`), exact total mass
+   $34999969507101/1250000000000 = 27.9999756056808$ (margin $30492899/1250000000000$
+   below 28), least support width = least support height =
+   $398689/500000000 = 0.000797378 > 0$, least support area
+   $1.0056618528 \times 10^{-6}$, all coordinates inside
+   $[24649573/50000000,\, 262600427/50000000]^2$. All 238 exact rotated probe squares
+   captured at least 1 (0 below 1; minimum exact capture
+   $50050444385851/50000000000000 = 1.00100888771702$ at `t0_corner`). This verifies
+   conditions 1–3 of [The Counting Argument](#the-counting-argument) and answers
+   Question 2.
+2. **Table lineage and author controls:**
+   - `python3 -B lower/rebuild.py` (0.29 s wall, 0.24 s user CPU): `PASS recovered the
+     symmetric T-422 measure from Hosono data`; `PASS refined input reproduced byte for
+     byte, changed rows 2938`. Reading `lower/refine.py` confirms that the piecewise
+     shift is symmetric about $L/2 = 5.745/2$ and moves coinciding symmetric images
+     identically.
+   - `python3 -B lower/controls.py` (1.86 s wall, 0.63 s user CPU): all 3 negative
+     controls pass (`rejected duplicated rectangle`, `rejected excessive total mass`,
+     `unresolved after reducing the masses by 1 percent`).
+3. **Full replay of both audited integer checkers (0-byte diff against archive logs):**
+   - Primary (`lower/verify.py --sanitize`, `cover.cpp` byte-identical to #1260):
+     `PASS 101 slabs, 381773435 nodes, 190886768 mass leaves, 0 empty leaves, max depth 50`,
+     `s(28) > 57467/10000`, zero UBSan findings;
+     `diff -u lower/replay.txt verify_ubsan.out` produced **0 bytes**.
+   - Secondary (`lower/cross.py lower/rectangles.txt 850000`, `cross.cpp` byte-identical
+     to #1260): `PASS nodes=399258324 leaves=199627002`,
+     `Proved lower bound 57467/10000`; `diff -u lower/crosscheck.log cross.out` produced
+     **0 bytes**. Reading `cross.cpp:83` answers Question 3 / F7: after an angle split
+     raises `f.t0`, the wall rim `SIDE + PAD - rho(t0)` can drop below `f.x0` or `f.y0`,
+     making the centre box empty and returning `true` without incrementing `leaves` (the
+     2,199 non-mass leaves are geometrically infeasible wall-pruned boxes).
+4. **Clean-room `r1260_cover.cpp` controls and budget note:**
+   - Negative controls on the 1314 table at 96 intervals (`--threads 4`): `K1`
+     (`--mass-factor 99/100`) returned `FAIL` in 0.012 s wall / 0.011 s CPU
+     (`lb = 999999085597685 < 10^{15}`); `K2` (`--side-delta 1/100`, side 5.7567)
+     returned `FAIL` in 0.379 s wall / 1.359 s CPU (`lb = 999999506834206 < 10^{15}`).
+   - Whole-board clean-room `r1260_cover.py` (`--intervals 4096 --threads 5`) reached
+     the 30 CPU-minute per-issue local compute cap (30.7 CPU-min, 9.6 min wall) without
+     finishing and was cancelled to obey the cap (expected from #1260’s 21.0 CPU-min run
+     scaled by the $1.58\times$ larger node count at side 5.74670). Accordingly, Claim
+     A’s whole-board capture rests on the audited `cover.cpp` and `cross.cpp` kernels
+     (`same-implementation`), not yet on a completed clean-room whole-board cover.
+
+### Claim B: Centre-Only Stability and Escape Barrier
+
+1. **UBSan replay (`python3 -B stability/verify.py --sanitize`):** completed in **14.83
+   s wall** (`13.81 s` user CPU, `0.26 s` sys CPU) with zero sanitizer findings and
+   line-for-line match to `stability/run.log`:
+   - `PASS: 28 unit squares, 112 walls, 378 pairs, 52 pair contacts`
+   - `PASS scaled radius 875000000 wall allowance 200000 grid bins 211, tile 3 positive x displacement >= 0.05 impossible`
+   - `largest coordinate enclosure 19002530 / 2000000000` ($0.009501265 \le 0.02$)
+   - `PASS all 28 tiles within 0.02 and |tan| <= 0.02`
+   - `PASS: Y >= 0, all 168 signed unit rows, residual L1 <= 10^-6`
+   - `PASS contraction in 21 rounds, g = 200000000 / 1000000000000`
+   - At $h \le 10^{-4}$: exact output coefficients `1648960737 / 100000000`
+     ($16.48960737 \le 17$) for centres and `2140859141 / 100000000`
+     ($21.40859141 \le 22$) for tangents.
+   - At $h \le 5 \times 10^{-5}$: exact output coefficients `790887010 / 50000000`
+     ($15.8177402 \le 16$) for centres and `1030859698 / 50000000`
+     ($20.61719396 \le 21$) for tangents.
+     This answers Question 5: 17 and 22 (and 16 and 21) are verified upper bounds on
+     coefficients computed directly by the 100-round exact contraction loop, not merely
+     confirmed inputs.
+2. **Line-by-line source audit (`rigid.cpp`, `stability/verify.py`, `exact28.py`,
+   `local.py`):**
+   - `exact28.py:74-76` builds the 28 tiles by fourfold $+90^\circ$ CCW rotation
+     $(X, Y) \mapsto (L - Y, X)$, so tile $3 \mapsto 10 \mapsto 17 \mapsto 24$ matches
+     `n.rot()` in `rigid.cpp:246-251`. Because the hypotheses (board
+     $[-h, L_\star + h]^2$ and centre boxes of radius $7/16$ around the
+     fourfold-symmetric reference) are strictly invariant under $90^\circ$ rotation,
+     refuting $v_{3x} \ge 0.05$ transfers rigorously to all four sectors without
+     assuming symmetry of a competing packing.
+   - `rigid.cpp:107-145` verifies exact unit lengths ($p \cdot p = \mathrm{den}^2$) and
+     strict CCW ordering across all 211 closed bins covering $[0, \pi/2]$; `half` and
+     `own` round down; `mark` lower enclosures (`verify.py:21`) are expanded outward by
+     $+1$ in `init`, `high = L + 1 - low`, and `n*mark[k] - dist - 1`; `keep` retains
+     the exact integer convex hull enclosing the union of half-plane intersections, and
+     all coordinates stay strictly positive ($> 9.99 \times 10^8$), so integer division
+     in `cross_box` is always exact `floor`.
+   - `stability/verify.py:43-68` extends #1260’s audited `local.py` and byte-identical
+     `dual.json` by adding $g$ to wall rows (`m[1] is None`), matching the moving-wall
+     estimate in `stability/README.md` §2.
+3. **Negative and mutant controls (`S1`–`S3b`, 4/4 refused):**
+   - `S1` (zero column 0 of `dual.json`): `check_dual` raises `ArithmeticError`.
+   - `S2` (widen wall allowance $g$ from $2 \times 10^{-4}$ to $10^{-2}$): contraction
+     fails (`contracted = False` across 100 rounds).
+   - `S3` (widen centre radius in `rigid.cpp` from $7/16 = 0.4375$ to $0.55$):
+     `rigid.cpp` exits with code 2 (branch $v_{3x} \ge 0.05$ fails to close).
+   - `S3b` (widen centre radius from $0.4375$ to $0.45$): `rigid.cpp` exits with code 2
+     (branch fails to close).
+4. **Auxiliary search check
+   (`python3 -B search/check.py search/a.rational search/b.rational`):** both rational
+   witnesses verified (informational only; no claim rests on them).
+
+### Claim C: Comparison With `parallel.md`
+
+Reading `parallel.md` confirms the author’s proof uses the same 25-tile loose-grid,
+strip-lemma, and corner-jump structure that this review proved independently before
+seeing the archive, and the same centre-scaling route for the near-axis corollary (using
+$r = 2000/2029$). This answers Question 4.
+
+### Updated Verdicts (#1314)
+
+| Claim of issue #1314 | Previous status (2026-12-17) | Updated verdict (2026-12-19) |
+| --- | --- | --- |
+| A: $s(28) > 57467/10000 = 5.74670$ | asserted (F1 blocked) | **Confirmed, reproduced with the producer’s code (`V3/C3`, `same-implementation`)** — both audited kernels (`cover.cpp` UBSan, `cross.cpp`, byte-identical to #1260) match logs 0-byte diff; clean-room premises/probes/controls pass; clean-room whole-board cover hit 30 CPU-min cap |
+| B: Centre-only stability (radius $7/16$, $17h$/$22h$ for $h \le 10^{-4}$, $16h$/$21h$ for $h \le 5 \times 10^{-5}$) and escape barrier $> L_\star + 0.0002$ | asserted (F1 blocked) | **Confirmed, reproduced with the producer’s code (`V3/C3`, `same-implementation`)** — `stability/verify.py --sanitize` passes in 14.8 s wall, full source audit passes, 4/4 mutant controls refused, barrier proved by hand |
+| C: $\ge 25$ parallel tiles $\implies L \ge 5 + 2/\sqrt{5}$; at $L \le 5.82445$, $\ge 4$ tilts $> \arctan(73/5000)$ | proved here | **Confirmed, independently proved (`V3/C3`, `proof-audited`)** — independent proof in this review + `parallel.md` audited |
+
+**Remaining open item:** no open-source licence is declared for Gold14526’s own files,
+so third-party code and certificate tables remain outside Git.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
