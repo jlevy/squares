@@ -5,12 +5,12 @@ title: "Publish batched n=325..1024 GCS partition bump (witnesses/v2..posters/v1
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
   - storage
 dependencies: []
 created_at: 2026-12-15T23:40:19.724Z
-updated_at: 2026-12-15T23:40:19.724Z
+updated_at: 2026-12-17T14:54:34.689Z
 ---
-Batch all 11 Stage-4-accepted n>324 upper bounds into one create-only GCS partition bump + Git pin PR: #1269 (n=497, 592), #1270 (n=636 below Goebel's 13+9*sqrt(2)), and #1271 (n=328, 335, 374, 379, 423, 737, 908, 971). Steps: (1) pull corpus/n-325-1024/witnesses/v1 and splice all 11 exact verified witnesses into witnesses/v2; (2) regularize changed counts via regularize_n1024_batch --refine-from v3 into regularized/v4; (3) rebuild pose-bundles/n-1-1024-v5, frontier-records/v5 (updating hardcoded GCS_WITNESS_CUSTODY_URI in packing/devtools/render_n1024_cases.py:72), and posters/n-1-1024/v13; (4) push via devtools.sync_storage push (requires root .env GCP_CREDENTIALS_BASE64); (5) update packing/storage/published-partitions.yaml and docs/project/guides/object-storage.md, verify live deploy, and close #1269, #1270, #1271.
+Batch all 26 Stage-4-accepted (V3/C3) n>324 upper bounds into one create-only GCS partition bump (witnesses/v2..posters/v13) + Git pin PR: #1269 (497, 592), #1270 (636 below Goebel), #1271 (328, 335, 374, 379, 423, 737, 908, 971), #1278 (343, 421, 556, 707, 735, 876, 912, 937, 978, 999, 1000 at @4d837b77; inject claim blocks on 8 pinwheels; check Kaggle licence notes on 735/912/978), #1302 (373 at @da4722b8), and #1318 (544, 581, 902 at @94b9193c; check licence notes on 581/902). Requires root .env GCP_CREDENTIALS_BASE64 for devtools.sync_storage push, plus updating hardcoded GCS_WITNESS_CUSTODY_URI in packing/devtools/render_n1024_cases.py:72 and packing/storage/published-partitions.yaml.

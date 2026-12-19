@@ -3,10 +3,11 @@ type: is
 id: is-01m9y19qedjdkmr3q777rt583e
 title: "Phase 2: Build asymptotics.html, inline SVG figures, and dual-frontier site integration"
 kind: feature
-status: open
+status: in_progress
 priority: 1
-version: 3
+version: 4
 spec_path: docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md
+delegate: antigravity-asymptotics
 labels: []
 dependencies:
   - type: blocks
@@ -14,7 +15,10 @@ dependencies:
   - type: blocks
     target: is-01m9y19rg1a7bem2y45xe3fyx3
 parent_id: is-01m9y19c16eympgsh56cdyhc3q
+hold: null
+hold_until: null
 created_at: 2026-12-15T23:41:12.012Z
-updated_at: 2026-12-15T23:41:13.088Z
+updated_at: 2026-12-19T14:09:58.973Z
+started_at: 2026-12-19T14:09:58.965Z
 ---
 Implement render_asymptotics.py and asymptotics-article.md around W, c*, s, other general theorems, open problems, verification gaps, and historical errata; add 4 data-driven inline SVGs (Phase Diagram, W Exponent Squeeze, Log-Log c* Crossover Map, Row Anatomy); wire into site_navigation.py (Results -> Asymptotics), render_overview.py, site_urls, render_changelog, pages.yml, and reframe frontier.html.
