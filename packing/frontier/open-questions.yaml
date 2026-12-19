@@ -90,7 +90,7 @@ questions:
     lean_conjecture:
       symbol: CStarUnbounded
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
-    related_ids: [A-012, A-014, A-024]
+    related_ids: [A-011, A-012, A-014, A-024]
     review_artifacts:
       - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
       - docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md
@@ -156,7 +156,7 @@ questions:
   - id: Q-008
     actor: W
     title: Unit-square covering waste C(x) = O(x^{3/5}) and C(x) = Theta(W(x))
-    statement: "\\text{Does covering waste } C(x) = s'(x) - x^2 \\text{ satisfy } C(x) = O(x^{3/5}) \\text{ and } C(x) = \\Theta(W(x))?"
+    statement: "\\text{Does covering waste } C(x) = N_{\\mathrm{cov}}(x) - x^2 \\text{ satisfy } C(x) = O(x^{3/5}) \\text{ and } C(x) = \\Theta(W(x))?"
     status: open_question
     scope: large_n
     attributed_to: Fan Chung and Ronald Graham (2009 §5)
@@ -190,7 +190,7 @@ questions:
       Hosono (#1249) drove the upper constant to <= 21.65 asymptotically (<= 25 for all K >= 2),
       whereas Karakuş's Lean k^{3/8} lower bound is ineffective and the best effective lower
       bound is still Ryu's 0.06285 k^{1/3} from k >= 10^{24}.
-    related_ids: [A-012, A-014, A-024]
+    related_ids: [A-011, A-014, A-024]
 
   - id: Q-011
     actor: c_star
@@ -201,13 +201,14 @@ questions:
     attributed_to: Erich Friedman (DS7 Conjecture 1, 1998)
     current_state: >
       True for all best-known packings through k = 18 and proved for fixed deficits c <= 3
-      (V3/C3), with reported/reviewed infinite families for c = 4 (T-081), c = 5 (T-298), and
-      c = 6 (k >= 9 reviewed in #1290/#1306/#1309). Does not follow from c*(k) -> infinity.
+      (V3/C3), with reported/reviewed infinite families for c = 4 (T-081), c = 5 (T-298),
+      c = 6 (k >= 9 reviewed in #1290/#1306/#1309, Lean replays pending), and c = 7 (k >= 19
+      V3/C3 Stage 4 reviews #1330/#1331 awaiting registration). Does not follow from c*(k) -> infinity.
     lean_conjecture:
       symbol: FriedmanMonotone
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
     dynamic_metric: c_star_staircase
-    related_ids: [T-064, T-081, T-298]
+    related_ids: [T-064, T-081, T-298, A-041, A-042]
 
   - id: Q-012
     actor: c_star
@@ -228,37 +229,44 @@ questions:
   - id: Q-013
     actor: c_star
     title: Exact last k with s(k^2 - k) = k
-    statement: "\\text{Which } k \\in \\{4, 5, 6, 7, 8, 9, 10\\} \\text{ satisfy } s(k^2 - k) = k?"
+    statement: "\\text{Which } k \\in \\{4, 6, 7, 8, 9\\} \\text{ satisfy } s(k^2 - k) = k?"
     status: open_question
     scope: finitely_many_k
     attributed_to: Erich Friedman (DS7); Evan Daniel (problems.html §1)
     current_state: >
-      True for k = 2, 3; false for k = 11 (Cantrell 2025, s(110) ~ 10.99679 < 11) and for every
-      k >= 12 (Arslanov, Mustafin, and Shangitbayev 2021). Smallest open case is s(12) = 4
-      (decides c*(4) in {3, 4}); s(90) < 10 is the leading packing target on the upper side.
+      Proved true for k = 2, 3, and 5 (s(20) = 5, T-397, V3/C3, Dec 2026); proved false for
+      k = 10 (s(90) <= 9.99404 < 10, verified Nov 2026 in n-090.md), k = 11 (Cantrell 2025,
+      s(110) ~ 10.99679 < 11), and every k >= 12 (Arslanov, Mustafin, and Shangitbayev 2021).
+      Smallest open case is s(12) = 4 (decides c*(4) in {3, 4}); s(72) < 9 (k = 9) is the
+      leading packing target on the upper side.
     lean_conjecture:
       symbol: GridMinusRowOptimal
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
-    related_ids: [G-009, T-245, T-385]
+    related_ids: [G-009, T-245, T-385, T-397]
 
   - id: Q-014
     actor: c_star
-    title: Fixed-deficit frontier and replay backlog (c = 4, 5, 6, 7+)
-    statement: "\\text{Complete clean-room / Lean replays for } c = 4 \\text{ (T-081)}, \\ c = 5 \\text{ (T-298)}, \\text{ and register } c = 6 \\ (k \\ge 9); \\text{ attack } c = 7."
+    title: Fixed-deficit frontier and replay backlog (c = 4, 5, 6, 7, 8+)
+    statement: "\\text{Complete clean-room / Lean replays for } c = 4 \\text{ (T-081)}, \\ c = 5 \\text{ (T-298)}, \\text{ and } c = 6 \\text{ (\\#1306/\\#1309)}; \\text{ register } c = 6 \\text{ and } c = 7 \\ (k \\ge 19); \\text{ attack } c = 8."
     status: open_question
     scope: family
     attributed_to: Squares Project (2026)
     current_state: >
       c = 0..3 are V3/C3; c = 4 (T-081, 226 CPU-h) and c = 5 (T-298, 145-180 CPU-h) await
-      heavy replay; c = 6 saw major December 16 Stage 4 reviews (#1290 de Winter 10 <= k <= 31,
-      #1306 Vachharajani Lean k >= 11, #1309 Karakuş s(75) = 9 and k >= 9) awaiting
-      registration; small cases s(12) = 4 (c = 4, k = 4) and s(31) = 6 (c = 5, k = 6) remain
-      open in the verified lane.
-    related_ids: [T-064, T-081, T-298, T-397, T-421]
+      heavy replay; c = 6 has registered V3/C3 instance T-421 (k = 14) plus Dec 16 Stage 4
+      reviews (#1290 k = 10 clean-room & k = 11..31 author-replayed; #1306 ~1,700 CPU-h Lean
+      replay pending; #1309 s(75) = 9 clean-room & k >= 14 author-replayed, Lean unbuilt);
+      c = 7 reached V3/C3 for all k >= 19 in Dec 19 Stage 4 reviews (#1330 19 <= k <= 33 and
+      #1331 uniform k >= 22 + Lean cells k = 19..21, awaiting registration; small-k gap k <= 18
+      remains); small cases s(12) = 4 (c = 4, k = 4) and s(31) = 6 (c = 5, k = 6) remain open
+      in the verified lane.
+    related_ids: [T-064, T-081, T-298, T-397, T-421, A-041, A-042]
     review_artifacts:
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+      - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+      - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
 
   # --- Actor 3 (s): Row Behavior & Plateaus ---
   - id: Q-015
@@ -274,7 +282,7 @@ questions:
       comment 1 on #1245 (8be3389, A-032) claims a Lean proof closing the lower bound to
       delta_k asymp k^{-2/5} and exact grid optimality on [k, k + c k^{-2/5}); awaits its own
       intake and Stage 4 review.
-    related_ids: [A-016, A-028, A-029, A-032]
+    related_ids: [A-028, A-029, A-031, A-032]
     review_artifacts: [docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md]
 
   - id: Q-016
@@ -299,9 +307,10 @@ questions:
     scope: one_n
     attributed_to: Evan Daniel (problems.html §3, 2026)
     current_state: >
-      Three record-table candidates remain in the small-n atlas (n = 147, 264, 290; two earlier
-      candidates n = 232 and 295 were broken in October 2026). The first open plateau not yet
-      ruled out by verified lower and upper bounds is computed dynamically from frontier/.
+      Only one non-integer record-table plateau candidate remains in the small-n atlas
+      (n = 290, 291 at 14 + (5/2) sqrt(2)), after n = 232 and 295 (Oct 2026), n = 147 (Nov 2026),
+      and n = 264 (Dec 2026, T-390) were broken. The first open plateau not yet ruled out by
+      verified lower and upper bounds is computed dynamically from frontier/.
     lean_conjecture:
       symbol: NonIntegerPlateauExists
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
@@ -329,7 +338,7 @@ questions:
   - id: Q-019
     actor: s
     title: Finiteness of optimal templates and beating Göbel's strips by an explicit family
-    statement: "\\text{Does a finite template list generate all optima (or up to a constant in } s(n) - \\sqrt{n}\\text{), and does an explicit family with } \\kappa < 1 \\text{ beat Göbel strips below } n = 2043?"
+    statement: "\\text{Does a finite template list generate all optima (or up to a constant in } s(n) - \\sqrt{n}\\text{), and does an explicit family with waste } O(k^{\\kappa}) \\ (\\kappa < 1) \\text{ beat Göbel strips below } n = 2043?"
     status: open_question
     scope: family
     attributed_to: Squares Project (X-049 F1-F3); Evan Daniel (problems.html §5)
@@ -351,8 +360,11 @@ questions:
     current_state: >
       s(11) has degree 8, s(17) has degree 18 with Galois group S_{18} (non-solvable in
       radicals, T-420), and best-known records reach irreducible degree 26,910 (T-415 at
-      n = 304); rational Pythagorean-tilt records exist at n = 50, 230, 261, 293 (none proved
-      optimal).
+      n = 304); current rational non-integer records in 1..324 stand at n = 50 (53/7),
+      n = 171 (95/7), n = 198 (102/7), and n = 230 (643/41), none proved optimal, after
+      earlier rational records at n = 261 and n = 293 were superseded by higher-degree
+      algebraic packings (including T-377, irreducible degree 2,717 with Galois group S_{2717}
+      at n = 293).
     lean_conjecture:
       symbol: DegreeTendsToInfinity
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
@@ -420,7 +432,7 @@ questions:
       (~1,700 CPU-h). Human mathematical refereeing is absent across the entire 2025-2026
       asymptotic wave.
     dynamic_metric: v4_c4_gap
-    related_ids: [A-006, A-007, A-013, A-014, A-015, A-016, A-024, T-081, T-180, T-298]
+    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, T-081, T-180, T-298]
 
   # --- Adjacent Problems ---
   - id: Q-025
