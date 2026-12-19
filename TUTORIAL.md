@@ -2,7 +2,7 @@
 
 - Human oversight: [**Joshua Levy**](https://x.com/ojoshe)
 - Agents: **Opus 5**, **Fable 5**, **Fable 5.1**, **Opus 5.5**, and **GPT-6 Astra**
-- First published October 1, 2026 · Last revised October 22, 2026
+- First published October 1, 2026 · Last revised December 19, 2026
 
 How small a square can hold eleven unit squares?
 A $4\times4$ grid leaves five spaces empty.
@@ -27,8 +27,9 @@ They are computed in the exact number field and clipped to the participating squ
 This basic tutorial develops the geometry and the distinctions needed to read a packing
 result. The [advanced tutorial](TUTORIAL-ADVANCED.md) develops linear programming, exact
 arithmetic, search, regularization, and computer-assisted proofs.
-Result statuses below were checked against the repository’s register on 14 October 2026;
-the [case records](packing/frontier/README.md) hold the maintained bounds.
+Result statuses below were checked against the repository’s register on 19 December 2026
+(with earlier finite-search examples retaining their cited campaign snapshots); the
+[case records](packing/frontier/README.md) hold the maintained bounds.
 
 ## 1. The Problem
 
@@ -328,11 +329,14 @@ Then follow its evidence link.
 A claim about one packing is often much easier to establish than a claim about every
 possible packing.
 
-## 7. What Happens as $n$ Grows
+## 7. What Happens as `n` Grows
 
 Everything above looks at one finite count $n$ at a time—the **finite frontier**. A
 complementary **asymptotic and general-theorem frontier** asks how optimal packings
 behave as $n$ and the container side $x$ grow without bound.
+(In asymptotic notation below, $O(\cdot)$ gives an upper order of growth up to a
+constant factor, $\Omega(\cdot)$ gives a lower order, and $\Theta(\cdot)$ means both
+bounds match in exponent.)
 
 Let $N(x)$ be the largest number of unit squares that fit in a square of side $x$. As
 $x$ moves across one integer cycle $[k, k + 1]$, three distinct questions appear, each
@@ -341,30 +345,37 @@ with its own scaling law:
 - **Wasted space $W(x) := x^2 - N(x)$ (away from integers):** An axis-parallel grid in a
   square of side $k + \tfrac{1}{2}$ leaves area $O(k)$ uncovered.
   Tilting squares does far better: the standing order is
-  $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$, combining upper bounds of Bui (2025) and
-  McClenagan (2026) with Karakuş’s Lean-verified lower bound (`V3/C3`, November 2026).
+  $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$, combining unrefereed, unformalized upper
+  bounds of Bui (2025) and McClenagan (2026) (which state no explicit constant) with
+  Karakuş’s Lean-verified lower bound (`V3/C3`, November 2026, ineffective constant).
 - **Deficiency $c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace$ (just below
   integers):** Uniform lower bounds on $W(x)$ vanish as $x \to k^-$, where the grid is
   optimal until more than $c^{\ast}(k)$ squares are removed.
   The standing order is $c^{\ast}(k) = \Theta(k^{3/8})$, pairing Karakuş’s Lean lower
-  bound with Hiroaki Hosono’s uniform upper bound
-  $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$.
+  bound (`V3/C3`, ineffective constant) with Hiroaki Hosono’s unformalized uniform upper
+  bound $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (`#1249`,
+  `V3/C1` with clean-room checks).
 - **Side excess just above integers $\delta_k := s(k^2 + 1) - k$ (and mid-row
   behavior):** Adding one square past a $k \times k$ grid forces a small jump
-  $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$ (with a December 2026 Lean claim of
-  $\Theta(k^{-2/5})$ awaiting review), while across the middle of a row
+  $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$—combining Evan Daniel’s `#1245` lower
+  bound (`V0/C1` unbuilt Lean / `V3/C1` audited math) with the unrefereed/unformalized
+  $O(k^{3/5})$ upper-bound corollary (and a December 2026 Lean claim of
+  $\Theta(k^{-2/5})$ awaiting review)—while across the middle of a row
   $s(k^2 + \lceil c k\rceil) - k \to c/2$.
+
+None of the 2025–2026 asymptotic theorems yet carries human peer review (`V4/C4`).
 
 Two distinctions prevent misreading asymptotic results:
 
 1. **Effective versus ineffective constants.** A proof by compactness can establish the
    exact exponent—such as $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ or
    $c^{\ast}(k) \ge c\thinspace k^{3/8}$—without producing any numerical value for $c$
-   or the starting threshold $k_0$. Explicit finite bounds (such as Wang, Dong, and Li’s
-   $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$, Ryu’s
-   $c^{\ast}(k) \ge 0.06285\thinspace k^{1/3}$ from $10^{24}$, and Hosono’s
-   $\lceil 25 K^{3/8}\rceil - 2$) remain indispensable even after the asymptotic
-   exponent is matched.
+   or the starting threshold $k_0$. Explicit-constant and finite-range bounds—Wang,
+   Dong, and Li’s $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$ (explicit constant, no
+   printed threshold $x_0$), Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ (hence
+   $c^{\ast}(k) > 0.06285\thinspace k^{1/3} - 1$) for $k \ge 10^{24}$, and Hosono’s
+   $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$—remain indispensable even after the
+   asymptotic exponent is matched.
 2. **Small-`n` patterns are transient.** Clean geometric families such as Göbel’s
    $45^{\circ}$ strips hold many early records, yet every fixed-angle family wastes
    linear area $\Omega(k)$ and eventually loses to multi-angle $O(k^{3/5})$
@@ -376,7 +387,8 @@ historical errata.
 
 ## 8. Further Reading
 
-<a id="contents"></a> <a id="the-state-of-n--11-in-one-table"></a>
+<a id="7-further-reading"></a> <a id="contents"></a>
+<a id="the-state-of-n--11-in-one-table"></a>
 <a id="how-a-weighted-atomic-lower-bound-proof-works"></a>
 <a id="how-the-finite-covering-lp-searches-for-atoms"></a>
 <a id="why-condition-on-corner-squares"></a> <a id="2-the-configuration-space"></a>
