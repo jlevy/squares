@@ -99,6 +99,11 @@ DECLARED_CONSUMERS = {
         "verified ceilings from reported/claim-only upper bounds; never equates a ceiling "
         "with s(n)"
     ),
+    "packing/devtools/render_asymptotics.py": (
+        "reads verified_upper_bound ceilings alongside verified_lower_bound on finite case "
+        "records to compute live small-k c*(k) staircase brackets and the first open plateau "
+        "without ever equating the ceiling with s(n)"
+    ),
     "packing/devtools/render_n1024_cases.py": (
         "writes staged SquarePackingCase/v2 records for n = 325..1024 where "
         "verified_upper_bound records the certified two-route witness ceiling (never s(n)) "

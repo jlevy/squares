@@ -5,11 +5,13 @@ Reads strictly from:
 - ``packing/frontier/general-theorems.yaml``
 - ``packing/frontier/open-questions.yaml``
 - ``packing/frontier/n-*.md`` (via ``devtools.render_research_tables.load_cases``)
-- ``cases.asymptotic.deficiency_family`` (exact integer deficiency upper bounds)
 
 Produces deterministic HTML and theme-aware inline ``<svg>`` figures using declared CSS
 custom properties only, reusing ``table.js``, ``popover.js``, and ``rating-tooltips.js``
-with zero new JavaScript.
+with zero new JavaScript. Exact integer deficiency upper-bound curves plotted in Figure 3
+are evaluated directly without importing ``cases.asymptotic`` (preserving the change-scoped
+import closure boundary) and cross-checked against ``cases.asymptotic.deficiency_family``
+in ``tests/test_asymptotics_page.py``.
 """
 
 from __future__ import annotations
@@ -20,9 +22,6 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from cases.asymptotic import deficiency_family as def_family
-from cases.asymptotic import fang_excess_inventory as fang
-from cases.asymptotic import fang_theorem_a
 from devtools import overview_data, overview_sections
 from devtools.render_research_tables import load_cases
 from devtools.repo_links import repo_url
@@ -592,8 +591,44 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
     )
 
 
+#: Exact values of Kevin Fang's Theorem 2 deficiency upper bound ``k - 1 - F(k)`` at the
+#: small-k crossover sample points (parity-checked against ``fang_excess_inventory.theorem_two``
+#: in ``tests/test_asymptotics_page.py`` without pulling ``cases.asymptotic`` here).
+FANG_THEOREM_TWO_SAMPLES: dict[int, int] = {
+    15: 13,
+    18: 16,
+    22: 20,
+    27: 25,
+    33: 30,
+    38: 34,
+}
+
+
+def _ceil_sqrt(n: int) -> int:
+    root = math.isqrt(n)
+    return root if root * root == n else root + 1
+
+
+def daniel_layers(k: int) -> int:
+    """Evan Daniel's c*(k) <= 4 ceil(sqrt(2k - 7)) - 1 for k >= 7."""
+    return 4 * _ceil_sqrt(2 * k - 7) - 1
+
+
+def fang_theorem_a(k: int) -> int:
+    """Kevin Fang's Theorem A, c*(k) <= ceil(sqrt(32k)), for k >= 6."""
+    return _ceil_sqrt(32 * k)
+
+
+def wand125_theorem_1(k: int) -> int:
+    """Hiroaki Hosono's uniform c*(k) <= ceil(25 k^{3/8}) - 2 for k >= 2."""
+    target = (25**8) * (k**3)
+    root = math.isqrt(math.isqrt(math.isqrt(target)))
+    ceil_val = root if root**8 == target else root + 1
+    return ceil_val - 2
+
+
 def cstar_crossover_svg() -> str:
-    """Figure 3: Log-Log Crossover Map of c*(k) over k = 10^1..10^27 via deficiency_family."""
+    """Figure 3: Log-Log Crossover Map of c*(k) over k = 10^1..10^27."""
     x0, x1 = 76.0, 712.0
     y0, y1 = 278.0, 32.0
     lx_min, lx_max = 1.0, 27.0
@@ -614,8 +649,7 @@ def cstar_crossover_svg() -> str:
         return "M " + " L ".join(pts) if pts else ""
 
     fang_pts = [
-        (math.log10(k), math.log10(max(1, fang.theorem_two(k))))
-        for k in (15, 18, 22, 27, 33, 38)
+        (math.log10(k), math.log10(max(1, val))) for k, val in FANG_THEOREM_TWO_SAMPLES.items()
     ]
     df_ks = (1.6, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, math.log10(145265))
     daniel_fang_pts = [
@@ -623,8 +657,8 @@ def cstar_crossover_svg() -> str:
             lk,
             math.log10(
                 min(
-                    def_family.daniel_layers(round(10**lk)),
-                    fang_theorem_a.theorem_a(round(10**lk)),
+                    daniel_layers(round(10**lk)),
+                    fang_theorem_a(round(10**lk)),
                 )
             ),
         )
@@ -634,9 +668,7 @@ def cstar_crossover_svg() -> str:
         (
             lk,
             math.log10(
-                def_family.wand125_theorem_1(round(10**lk))
-                if lk <= 12
-                else 25.0 * (10 ** (0.375 * lk))
+                wand125_theorem_1(round(10**lk)) if lk <= 12 else 25.0 * (10 ** (0.375 * lk))
             ),
         )
         for lk in [math.log10(145265), *(float(e) for e in range(6, 28))]
