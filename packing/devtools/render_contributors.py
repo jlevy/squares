@@ -73,6 +73,8 @@ if TYPE_CHECKING:
 #: a published address; the occurrence manifest and the schemas sit beside it.
 CONTRIBUTORS = PACKING / PEOPLE_DIR
 MANIFEST = PACKING / OCCURRENCES_MANIFEST
+ASYMPTOTIC_YAML = PACKING / "frontier/asymptotic-waste-bounds.yaml"
+GENERAL_YAML = PACKING / "frontier/general-theorems.yaml"
 DIRECTORY_PATH = f"{PROFILES_DIR}/index.html"
 DIRECTORY_SCRIPT = PACKING / "devtools/overview/profile-directory.js"
 _LINK_LABELS = {
@@ -130,6 +132,8 @@ def inputs() -> tuple[Path, ...]:
         PACKING / "devtools/github_references.py",
         PACKING / "devtools/overview_sections.py",
         PACKING / "frontier/source-coverage.yaml",
+        ASYMPTOTIC_YAML,
+        GENERAL_YAML,
         REPO / "epistemics.md",
         PACKING / "devtools/render_changelog.py",
         PACKING / "site-changelog.yaml",
@@ -509,6 +513,210 @@ def _related_news() -> dict[str, list[tuple[str, str, str]]]:
     from devtools.render_changelog import load, news_entries  # noqa: PLC0415
 
     return news_by_profile(news_entries(load()))
+
+
+_ASYMPTOTIC_STANDING_LABELS: dict[str, str] = {
+    "current": "current",
+    "historical": "historical",
+    "erroneous": "erroneous",
+    "pending_intake": "pending intake",
+    "verified": "verified",
+    "reported": "reported",
+    "partial": "partial",
+    "open": "open",
+    "literature": "literature",
+    "adjacent": "adjacent",
+    "transient": "transient",
+}
+
+
+@dataclass(frozen=True)
+class AsymptoticCredit:
+    """One asymptotic or general-theorem register entry credited on a contributor profile."""
+
+    entry_id: str
+    label: str
+    detail: str
+    standing: str
+
+
+def _plain_formula(tex: str) -> str:
+    """Convert compact TeX bound formulas into readable plain text for profile lists."""
+    text = tex
+    text = re.sub(r"\\text\{([^}]*)\}", r"\1", text)
+    text = re.sub(r"\\(?:t|d)?frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1)/(\2)", text)
+    text = re.sub(r"\\sqrt\{([^{}]+)\}", r"sqrt(\1)", text)
+    for src, dst in (
+        (r"\le", "\u2264"),
+        (r"\ge", "\u2265"),
+        (r"\gg", "\u226b"),
+        (r"\ll", "\u226a"),
+        (r"\approx", "\u2248"),
+        (r"\times", "\u00d7"),
+        (r"\forall", "\u2200"),
+        (r"\delta", "\u03b4"),
+        (r"\varepsilon", "\u03b5"),
+        (r"\lceil", "\u2308"),
+        (r"\rceil", "\u2309"),
+        (r"\lfloor", "\u230a"),
+        (r"\rfloor", "\u230b"),
+        (r"\lVert", "\u2016"),
+        (r"\rVert", "\u2016"),
+        (r"\max", "max"),
+        (r"\min", "min"),
+        (r"\log", "log"),
+        (r"\,", " "),
+        (r"\ ", " "),
+    ):
+        text = text.replace(src, dst)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _with_year(detail: str, year: object) -> str:
+    return f"{detail} ({year})" if year else detail
+
+
+def asymptotic_credits_by_profile(
+    asym_doc: Mapping[str, Any],
+    gen_doc: Mapping[str, Any],
+) -> dict[str, list[AsymptoticCredit]]:
+    """Index asymptotic-waste-bounds and general-theorems entries by contributor slug.
+
+    Reads pure YAML only (never importing `cases.asymptotic`, preserving hosted shard A's
+    input boundary from think-kqi1) and emits only entries that carry live DOM anchors on
+    `asymptotics.html`.
+    """
+    by_profile: dict[str, list[AsymptoticCredit]] = {}
+
+    def _add(row: Mapping[str, Any], credit: AsymptoticCredit) -> None:
+        for slug in row.get("contributors", ()):
+            by_profile.setdefault(str(slug), []).append(credit)
+
+    for row in asym_doc.get("upper_bounds", ()):
+        if not row.get("contributors"):
+            continue
+        formula = _plain_formula(str(row.get("display_bound") or row["bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: W(x) upper bound \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "historical")),
+            ),
+        )
+
+    for row in asym_doc.get("lower_bounds", ()):
+        # Only W and c_star lower bounds render rows in waste/deficiency tables;
+        # actor == "s" rows (e.g. A-016) have their canonical anchor in above_integer_bounds.
+        actor = row.get("actor")
+        if actor not in {"W", "c_star"} or not row.get("contributors"):
+            continue
+        prefix = "W(x) lower bound" if actor == "W" else "c*(k) lower bound"
+        formula = _plain_formula(str(row.get("display_bound") or row["bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: {prefix} \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "historical")),
+            ),
+        )
+
+    for row in asym_doc.get("deficiency_upper_bounds", ()):
+        if not row.get("contributors"):
+            continue
+        formula = _plain_formula(str(row.get("display_bound") or row["bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: c*(k) upper bound \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "historical")),
+            ),
+        )
+
+    for row in asym_doc.get("above_integer_bounds", ()):
+        if not row.get("contributors"):
+            continue
+        direction = "upper" if row.get("direction") == "upper" else "lower"
+        formula = _plain_formula(str(row["display_bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: Above-integer {direction} bound \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "current")),
+            ),
+        )
+
+    for row in asym_doc.get("fixed_deficit_families", ()):
+        if not row.get("contributors"):
+            continue
+        deficit = int(row["deficit"])
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: Exact family s(k\u00b2 \u2212 {deficit}) = k",
+                detail=str(row["theorem_range"]),
+                standing=str(row.get("standing", "partial")),
+            ),
+        )
+
+    for row in asym_doc.get("pending_intake", ()):
+        if not row.get("contributors"):
+            continue
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: Pending intake \u2014 {row['claim']}",
+                detail=f"{row['date']} ({row['source_ref']})",
+                standing="pending_intake",
+            ),
+        )
+
+    for row in asym_doc.get("related_results", ()):
+        # Only actor == "W" related results render rows on asymptotics.html;
+        # actor == "s" entries (e.g. A-026) have their canonical anchor in above_integer_bounds.
+        if row.get("actor") != "W" or not row.get("contributors"):
+            continue
+        first_sentence = str(row.get("result", "")).strip().split(".", 1)[0].strip()
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: W(x) structural reduction",
+                detail=_with_year(first_sentence, row.get("year")),
+                standing=str(row.get("standing", "current")),
+            ),
+        )
+
+    for row in gen_doc.get("theorems", ()):
+        if not row.get("contributors"):
+            continue
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=str(row["id"]),
+                label=f"{row['id']}: {row['title']}",
+                detail=_with_year(str(row.get("scope", "")), row.get("year")),
+                standing=str(row.get("status", "literature")),
+            ),
+        )
+
+    return by_profile
+
+
+@cache
+def _asymptotic_credits() -> dict[str, list[AsymptoticCredit]]:
+    asym_doc = load_yaml(ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
+    gen_doc = load_yaml(GENERAL_YAML.read_text(encoding="utf-8"))
+    return asymptotic_credits_by_profile(asym_doc, gen_doc)
 
 
 @dataclass(frozen=True)
@@ -906,6 +1114,20 @@ def contributor_article(
     pieces.append(resource_list(contributor.id))
     work = credited_work(contributor.id, occurrences, results=records).parts
     pieces.extend(work)
+    if asymptotics := _asymptotic_credits().get(contributor.id):
+        pieces.append(
+            '<section id="asymptotic-theorems">'
+            '<h2 class="site-navigation-heading">Asymptotic and General Theorems</h2>'
+            '<ul class="site-contributor-asymptotics">'
+        )
+        for item in asymptotics:
+            standing = _ASYMPTOTIC_STANDING_LABELS.get(item.standing, item.standing)
+            pieces.append(
+                f'<li><a href="asymptotics.html#{html.escape(item.entry_id)}">'
+                f"{html.escape(item.label)}</a> \u2014 "
+                f"{html.escape(item.detail)} ({html.escape(standing)})</li>"
+            )
+        pieces.append("</ul></section>")
     if news := _related_news().get(contributor.id):
         pieces.append(
             '<section><h2 class="site-navigation-heading">Related News</h2>'
