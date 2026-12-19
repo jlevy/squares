@@ -127,15 +127,18 @@ def test_a_case_page_prints_its_regularization_note_and_nothing_without_one() ->
     assert "(T-101), so it proves no new bound" in earlier
     assert "the upper bound it proves" not in earlier
 
-    # The selected local face drawing keeps the exact side and lineage of T-341.
-    local = regularization(cases[127])
-    assert local.startswith(
+    # n = 127 moved to T-430 (#1277, 19 December 2026) with a regularize_grid_slack/3
+    # drawing, keeping the pure-regularization note for T-430 alongside T-341's earlier note.
+    grid_slack_127 = regularization(cases[127])
+    assert grid_slack_127.startswith(
         '<div class="site-case-note"><span class="site-card-label">Regularized drawing</span>'
-        "<p>Regularized by the Squares Project with exact local placement"
+        "<p>Regularized by the Squares Project"
     )
-    assert "A drawing of T-341" in local
-    assert "a pure regularization, which proves no new bound" in local
-    assert "owed" not in local
+    assert "regularize_grid_slack/3" in grid_slack_127
+    assert "A drawing of T-430" in grid_slack_127
+    assert "a pure regularization, which proves no new bound" in grid_slack_127
+    assert "registered as T-341" in grid_slack_127
+    assert "owed" not in grid_slack_127
 
     # n = 259 was upgraded from local placement to regularize_grid_slack/3 and keeps T-337.
     grid_slack_v3 = regularization(cases[259])

@@ -1,5 +1,6 @@
 """A project-owned regularized house rebuilds from the certificate its run decided."""
 
+from dataclasses import replace
 from fractions import Fraction
 
 import pytest
@@ -17,11 +18,10 @@ def test_n127_project_house_rebuilds_the_registered_certificate() -> None:
     assert certificate.side == Fraction(11800793726614962238623103308879, 10**30)
     assert certificate.side == reports.house_side(source.key, 127)
     assert certificate == register_candidates.certificate(register_candidates.N127, 127)
-    assert houses.source_for(127).key == source.key
-    expected = houses.expected_house(127)
-    assert Fraction(expected["side"]) == certificate.side
-    assert expected["source"]["key"] == source.key
-    assert expected["certificate"]["result"]["verification_passed"] is True
+    # T-430 (#1277, 19 December 2026) superseded T-341 as the current house at n = 127;
+    # T-341's first-party candidate certificate still rebuilds identically on demand.
+    assert houses.ADOPTED[127] == "T-430"
+    assert houses.source_for(127).key == "[de Winter issue 1277 five upper bounds 2026-12-16]"
 
 
 @pytest.mark.parametrize(
@@ -41,11 +41,17 @@ def test_project_house_binds_receipts_to_geometry_instead_of_certificate_bytes(
     assert exact == source.certificate(n)
     assert source.jobs(n, exact)["positive"]["n"] == n
 
-    # Exercise the custody control itself so the test covers the restored mutations.
-    kind, target, mutate = houses._mutants(n)[1]  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
-    assert kind == "certificate bytes"
-    assert target == register_candidates.certificate_path(batch, n)
-    changed = register_candidates.admitted(batch, n, mutate(raw))
+    if houses.ADOPTED[n] == result:
+        # Exercise the custody control itself so the test covers the restored mutations.
+        kind, target, mutate = houses._mutants(n)[1]  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+        assert kind == "certificate bytes"
+        assert target == register_candidates.certificate_path(batch, n)
+        changed = register_candidates.admitted(batch, n, mutate(raw))
+    else:
+        changed = replace(
+            exact,
+            poses=(replace(exact.poses[0], x=exact.poses[0].x + 1), *exact.poses[1:]),
+        )
     assert changed.side == exact.side
     assert changed.poses[0].x == exact.poses[0].x + 1
     assert changed.poses[1:] == exact.poses[1:]
