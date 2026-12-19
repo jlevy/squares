@@ -5779,7 +5779,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/128.html
   canonical: cases/128.html
@@ -6531,7 +6531,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/212.html
   canonical: cases/212.html
@@ -6715,7 +6715,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/233.html
   canonical: cases/233.html
@@ -7059,7 +7059,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/272.html
   canonical: cases/272.html
@@ -7371,7 +7371,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/307.html
   canonical: cases/307.html
@@ -7387,7 +7387,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/309.html
   canonical: cases/309.html
@@ -35993,6 +35993,179 @@ urls:
     - packing/resources/web/de-winter-1290-review-2026-12-16/README.md
     - packing/resources/web/de-winter-1290-review-2026-12-16/out/grid-premises-106-326-claimed-side.json
     - packing/resources/web/de-winter-1290-review-2026-12-16/out/grid-decide-106-board.json
+- path: result/t-430.html
+  canonical: result/t-430.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 127
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 five upper bounds 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1277-upper-report
+    - E-de-winter-1277-exact-feasibility
+    - E-de-winter-1277-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n127.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+- path: result/t-431.html
+  canonical: result/t-431.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 232
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 five upper bounds 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1277-upper-report
+    - E-de-winter-1277-exact-feasibility
+    - E-de-winter-1277-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n232.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+- path: result/t-432.html
+  canonical: result/t-432.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 271
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 five upper bounds 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1277-upper-report
+    - E-de-winter-1277-exact-feasibility
+    - E-de-winter-1277-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n271.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+- path: result/t-433.html
+  canonical: result/t-433.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 306
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 after Daniel 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1277-after-daniel-report
+    - E-de-winter-1277-after-daniel-exact-feasibility
+    - E-de-winter-1277-after-daniel-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n306.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/identity-n306.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+- path: result/t-434.html
+  canonical: result/t-434.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 308
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 after Daniel 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1277-after-daniel-report
+    - E-de-winter-1277-after-daniel-exact-feasibility
+    - E-de-winter-1277-after-daniel-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n308.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+- path: result/t-435.html
+  canonical: result/t-435.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 211
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1326 n211 2026-12-18]'
+      published: '2026-12-18'
+    builds_on: null
+    evidence:
+    - E-de-winter-1326-n211-report
+    - E-de-winter-1326-n211-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1326-n211-upper-2026-12-18/README.md
+    - packing/resources/web/de-winter-1326-n211-upper-2026-12-18/source/n211/n211-basis.yaml
+    - packing/resources/web/de-winter-1326-n211-upper-2026-12-18/receipts/exact-certification.json.xz
+    - docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md
 - path: results.html
   canonical: results.html
   kind: page

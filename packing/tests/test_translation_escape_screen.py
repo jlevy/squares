@@ -296,8 +296,8 @@ GOLDEN_UNSTABLE = {
         304,
         305,
         307,
-        # 308 joined on 15 December 2026 (Wave 3 Stage 5A, T-409, #1243).
-        308,
+        # 308 joined on 15 December 2026 (Wave 3 Stage 5A, T-409, #1243) and left on 19
+        # December 2026 (Wave 2A, T-434, #1277): stable across tolerances.
     ],
 }
 

@@ -228,15 +228,10 @@ class Pending:
 #: with one L step, is 2.88e-3 below T-193's algebraic side there. The pass of 18 November
 #: 2026 (think-i38n) took 292 off: Mykhailo Polkovskyi's certificate of issue 1009 (T-323)
 #: is 1.36e-3 below T-193's algebraic side there.
+#: The adoption of 19 December 2026 (Wave 2A, think-1ltd) took 127 off: Joost de Winter's
+#: certificate of issue 1277 (T-430) is 2.589e-3 below T-341 and below T-369's side there.
 PENDING_ADOPTION: dict[int, Pending] = {
-    **{
-        n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
-        for n in (88, 126, 266, 267, 301)
-    },
-    # T-369 (issue #1063): n=127 lies 1.180e-19 below T-341 (1.257e-34 below T-341 at
-    # first contact) and is staged here rather than adopted in this pass; n=308 is
-    # superseded by T-354 (#1135, 1.6e-3 lower), which remains the house there.
-    127: Pending(house="T-369", bead="think-3iqa", why=NEXT_PULL_REQUEST),
+    n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER) for n in (88, 126, 266, 267, 301)
 }
 
 

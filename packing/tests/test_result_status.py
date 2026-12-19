@@ -650,6 +650,15 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         # superseding T-374's last held count.
         "T-093",
         "T-374",
+        # Wave 2A Stage 5 (19 December 2026, #1277 and #1326, T-430..T-435): replaces the
+        # last houses of T-341 (127), T-340 (232), T-406 (271), T-408 (306), T-409 (308),
+        # and T-188 (211).
+        "T-188",
+        "T-340",
+        "T-341",
+        "T-406",
+        "T-408",
+        "T-409",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets

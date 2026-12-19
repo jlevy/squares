@@ -46697,52 +46697,44 @@ issues:
     opened: '2026-12-16'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports six exact rational packings with sides below the house best
       packings at n = 127, 232, 271, 304, 306 and 308, in folder under325_dec16 of
-      JoostdeWinter/square-packing (certificates, Witness/v2 copies, a standard-library
-      checker and method notes), and says GPT-6.3 Astra did the work. The issue lists the
-      earlier work each packing builds on and asks that those credits be kept. It claims
-      feasibility only, and notes that Kaggle teams report equal or smaller sides without
-      public coordinates. The author's comment of 16 December asks to remove 304, which
-      ties a packing samanyu1808 published on Kaggle the day before, and to credit it to
-      samanyu1808, and offers to drop 306 for its small gain.
+      JoostdeWinter/square-packing@15f6f778e136d1398b9eceb394fc1aceb8857836 (MIT licence),
+      disclosing GPT-6.3 Astra assistance. The five active counts are registered at V3/C3
+      and adopted as houses with strong-generator regularized views: T-430 (n = 127, S3),
+      T-431 (n = 232, S3), T-432 (n = 271, S3), T-433 (n = 306, S2 refinement of T-408),
+      and T-434 (n = 308, S3 further arrangement of T-409). Count n = 304 is excluded per
+      the author’s 16 December withdrawal comment (08:04:11Z, tying samanyu1808’s public
+      Kaggle packing; deleted in commit 3304698149e9) and its CC BY-SA 4.0 donor patch
+      constraint.
     read_through: '2026-12-16T08:04:11Z'
     results:
     - key: n127-upper
       claim: >-
         s(127) <= 11.798204264379 (ceiling at 12 places), stated as 0.002589462236 below
-        the current bound 11.800793726615, by shifting the tilted band of the author's
+        the current bound 11.800793726615, by shifting the tilted band of the author’s
         earlier packing and rebuilding its right end.
       source: body
-      not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate has
-        not been checked here.
-      queued: true
-      bead: think-1ltd
+      register:
+      - T-430
     - key: n232-upper
       claim: >-
         s(232) <= 15.758852775263 (ceiling at 12 places), stated as 0.000678848277 below
         the current bound 15.759531623540, by turning a block of 43 squares beside a column
         and lowering six upright squares.
       source: body
-      not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate has
-        not been checked here.
-      queued: true
-      bead: think-1ltd
+      register:
+      - T-431
     - key: n271-upper
       claim: >-
         s(271) <= 16.945502780446 (ceiling at 12 places), stated as 0.002284110718 below
         the current bound 16.947786891164, with a 6 by 6 pinwheel core and two further
         contact changes.
       source: body
-      not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate has
-        not been checked here.
-      queued: true
-      bead: think-1ltd
+      register:
+      - T-432
     - key: n304-upper
       claim: >-
         s(304) <= 17.920671785176 (ceiling at 12 places), stated as 0.000272308165 below
@@ -46750,71 +46742,43 @@ issues:
         303-square packing into the 304 packing.
       source: body
       not_registered: >-
-        Triage is pending. The author's comment of 16 December (08:04:11Z) asks to remove
-        this count from the request and to credit 304 to samanyu1808, whose public Kaggle
-        packing of 15 December it gives as side 17.920671785993, about 8e-10 above this
-        one. The disposition is the import's; nothing is retained or checked here.
-      queued: true
-      bead: think-1ltd
+        Excluded and not retained per the author’s withdrawal comment of 16 December 2026
+        (08:04:11Z, noting it ties samanyu1808’s 15 December Kaggle packing and asking that
+        304 be removed from the request; deleted by the author in commit 3304698149e9) and
+        its CC BY-SA 4.0 license constraint from the avazaku/prvsiyan 303 donor patch.
+      queued: false
     - key: n306-upper
       claim: >-
         s(306) <= 17.962897893543 (ceiling at 12 places), stated as 0.000000067106 below
         the current bound 17.962897960648, by adjusting two angles before a global refit.
       source: body
-      not_registered: >-
-        Triage is pending. The author's comment of 16 December (08:04:11Z) lets this count
-        stand and offers to drop it, its gain being 6.7e-8, if that is simpler. The
-        disposition is the import's; nothing is retained or checked here.
-      queued: true
-      bead: think-1ltd
+      register:
+      - T-433
     - key: n308-upper
       claim: >-
         s(308) <= 17.993248956824 (ceiling at 12 places), stated as 0.000166936512 below
         the current bound 17.993415893336, with a 7 by 7 pinwheel with uneven arms.
       source: body
-      not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate has
-        not been checked here.
-      queued: true
-      bead: think-1ltd
+      register:
+      - T-434
     beads: [think-1ltd, think-592o]
     answer_bead: think-1ltd
     replies: []
-    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    close_when: >-
+      T-430..T-434 (V3/C3; n = 304 excluded) merge to main, deploy, and the closing Stage 7
+      reply is posted on GitHub.
     notes: >-
-      Entered at triage on 16 December 2026 from the issue body and the author's one
-      comment (08:04:11Z), which corrects 304 and names no register id. The source is JoostdeWinter/square-packing at
-      15f6f778e136d1398b9eceb394fc1aceb8857836 (folder under325_dec16, 148 files; the
-      repository's licence is MIT, and the folder carries further notices for its inputs).
-      The six predecessor files under its priorcheck/ are byte-identical to
-      packing/witnesses/known-best/n-127, n-232, n-271, n-304, n-306 and n-308.yaml on
-      main, so the issue's current bounds are the house sides. The issue also says each
-      new side beats the previous packing contracted to first contact; that is not
-      measured here. After the comment the source's head, 3304698, removes the 304 files
-      from the folder; the commit the issue names still holds them. Credit, the kind of
-      each result, what becomes of 304 and 306, how the Kaggle comparison is recorded and
-      what may be retained are open in think-1ltd. The stage 4 blind review
-      is think-592o's. No case label exists for these counts, so the issue carries
-      `intake` alone.
-
-      The stage 4 blind review is on main, recorded here on 16 December 2026
-      (think-xyjd): docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
-      (lane r1277, think-592o; receipts in
-      packing/resources/web/de-winter-1277-review-2026-12-16/). Its verdict: all six
-      upper bounds hold. Each of the six witnesses at the pinned commit
-      15f6f778e136d1398b9eceb394fc1aceb8857836 is accepted as a packing of n unit
-      squares at its stated side by two exact rational routes that share no code
-      (sqpack.witness.exact_verify and a checker written for the review), with 42 of 42
-      controls behaving as planned; each 12-place ceiling equals the issue's; each exact
-      side is below the register's verified bound on main and below the standing house
-      contracted to first contact (devtools.contraction_margin, within_margin false at
-      all six). No blocking, major or minor finding, eleven notes. It ran no program of
-      the source, examined no Kaggle figure and not samanyu1808's 304 packing, and
-      registers nothing. Triage stays pending: nothing is retained or registered, and
-      every result stays queued on think-1ltd. Every owner question stays open, the
-      review's seven among them: the dispositions at 304 and 306, credit at 306, credit
-      at 304 and 308, how the finder is recorded, the CC BY-SA 4.0 statement on the 304
-      layout, and registration and significance.
+      Retained (five active MIT-licensed witnesses n127, n232, n271, n306, n308; n304
+      excluded per author withdrawal and CC BY-SA 4.0) in
+      web/de-winter-1277-five-upper-bounds-2026-12-16/ at
+      JoostdeWinter/square-packing@15f6f778e136d1398b9eceb394fc1aceb8857836. Blind Stage 4
+      review: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+      (PR #1282, lane r1277, think-592o, Claude vs producer’s GPT-6.3 Astra; receipts in
+      web/de-winter-1277-review-2026-12-16/). All five active counts registered at V3/C3
+      (T-430..T-432, T-434 at S3; T-433 at S2 as a valid Option D within_margin: false
+      refinement of T-408) and adopted as houses with strong-generator regularized views
+      (regularize_grid_slack/3 at 127, 232, 271, 308; chained grid_slack/3 then
+      regularize_grid_blocks/2 at 306).
   - number: 1278
     title: Smaller certified upper bounds for eleven counts between 343 and 1000 (pinwheels and recombinations)
     author: JoostdeWinter
@@ -48839,3 +48803,50 @@ issues:
       scores, the gain already public, the `claim` value and the AI statement. Nothing
       is registered or decided here; triage stays pending and the results stay queued
       on think-wyhb.
+  - number: 1326
+    title: 's(211) ≤ 14.9932696843936748: an asymmetric pinwheel'
+    author: JoostdeWinter
+    opened: '2026-12-18'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter reports an asymmetric pinwheel packing of 211 unit squares in folder
+      n211/ of JoostdeWinter/square-packing@d5f316a44efd4cda2cb4bc5ca0c287c1457686ee (MIT
+      licence), proving s(211) <= 14.9932696843936748 (12-place ceiling 14.993269684394,
+      2.799e-4 below T-188), disclosing GPT-6.3 Astra assistance. Registered as T-435
+      (V3/C3, S3) and adopted as the new house at n = 211 with a same-side
+      regularize_grid_slack/3 view (0/0/0).
+    read_through: '2026-12-19T15:51:45Z'
+    results:
+    - key: n211-upper
+      claim: >-
+        s(211) <= 14.9932696843936748 (16-place ceiling; 12-place ceiling 14.993269684394),
+        2.799419e-4 below T-188, via a new asymmetric pinwheel (86 tilted squares, 125
+        axis-aligned corner squares).
+      source: body
+      register:
+      - T-435
+    beads: [think-7idz]
+    answer_bead: think-7idz
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1326#issuecomment-7870015090
+      date: '2026-12-19'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n211-upper
+        verification: V3
+        confirmation: C3
+        status: reviewed
+    close_when: >-
+      T-435 (V3/C3, S3) merges to main, deploys, and the closing Stage 7 reply is posted on
+      GitHub.
+    notes: >-
+      Retained in web/de-winter-1326-n211-upper-2026-12-18/ at
+      JoostdeWinter/square-packing@d5f316a44efd4cda2cb4bc5ca0c287c1457686ee (MIT licence).
+      Stage 4 review: docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md
+      (PR #1341): three exact rational routes agree identically on n211-basis.yaml and
+      n211-corners.yaml (exact ordered match with n211.pin), 10/10 tamper controls
+      refused, Option D within_margin: false (1.867e15x T-188’s margin). GPT-6.3 Astra
+      assistance disclosed. Adopted as W-known-best-n211 with regularize_grid_slack/3 view.

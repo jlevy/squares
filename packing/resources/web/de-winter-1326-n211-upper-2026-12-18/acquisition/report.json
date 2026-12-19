@@ -1,0 +1,59 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1326",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter issue 1326 n211 2026-12-18]",
+  "report_evidence": "E-de-winter-1326-n211-report",
+  "receipt_format": "de-winter-1326-exact-replay-v1",
+  "witness_prefix": "W-de-winter-1326-n",
+  "claim_limitations": "Complete 2026-12-18 exact rational Witness/v2 center-basis certificate n211/n211-basis.yaml at JoostdeWinter/square-packing@d5f316a44efd4cda2cb4bc5ca0c287c1457686ee (MIT), reported in jlevy/squares#1326. Finite construction feasibility only; local optimality, rigidity, novelty, priority and global optimality are not replayed here.",
+  "read_on": "2026-12-19",
+  "read_at_main": "8e9c91b5d3441a8c9c198ce8a3548ab1b4f1bc5c",
+  "certificates": [
+    {
+      "n": 211,
+      "path": "n211/n211-basis.yaml",
+      "format": "witness-center-basis",
+      "offered": "14.9932696843936748",
+      "first_committed": "2026-12-18T08:43:47Z"
+    }
+  ],
+  "requested": [
+    211
+  ],
+  "replayed": [
+    211
+  ],
+  "houses": [
+    {
+      "n": 211,
+      "reader": "[Couzo verified bounds 2026-10-14]",
+      "source_key": "[Couzo verified bounds 2026-10-14]",
+      "holders": "Daniil Ostashev, improved by Francisco Couzo",
+      "result": "T-188",
+      "reported_value": "14.9935496262994211",
+      "verified_value": "14.9935496262994211",
+      "evidence": [
+        "E-couzo-487b058-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Joost de Winter's asymmetric pinwheel packing at 211 at d5f316a4, issue 1326",
+    "headline": "de Winter lowers s(211) to 14.993269684394 with an asymmetric pinwheel (2.80e-4 below T-188)",
+    "significance": 3,
+    "source_checks": "Issue #1326 reports that the project verifier accepted n211-basis.yaml and that check.py checks containment and all 22,155 pairs in exact integers. No source program ran here.",
+    "credit": "Credit Joost de Winter on a new asymmetric pinwheel arrangement at 211 (inspired by Evan Daniel's n = 157, 308 pinwheels and #1278), with GPT-6.3 Astra assistance disclosed. MIT licensed.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-7idz",
+    "bibliography": {
+      "authors": [
+        "de Winter"
+      ],
+      "lineage": "independent",
+      "credit": "de Winter",
+      "note": "Exact rational Witness/v2 center-basis certificate n211/n211-basis.yaml at JoostdeWinter/square-packing@d5f316a44efd4cda2cb4bc5ca0c287c1457686ee (committed 2026-12-18T08:43:47Z, MIT licence), reported in jlevy/squares#1326: new asymmetric pinwheel arrangement of 211 unit squares proving s(211) <= 14.9932696843936748 (12-place ceiling 14.993269684394, 2.799419e-4 below T-188). GPT-6.3 Astra assistance disclosed. Retained in web/de-winter-1326-n211-upper-2026-12-18/."
+    }
+  }
+}

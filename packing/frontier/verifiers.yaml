@@ -14551,3 +14551,40 @@ verifiers:
           4.36.0 and nanoda_bin. Shares AI system family with lead producer Claude Fable
           5.2 (finding F9).
     note: Receipts in packing/resources/web/vachharajani-1306-review-2026-12-16/out/.
+  - id: V-de-winter-1277-review-exact
+    program: r1277_exact.py (with r1277_selftest.py and r1277_run.py)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Blind Stage 4 clean-room exact rational Witness/v2 center-basis decider for
+      jlevy/squares#1277 (Joost de Winter six upper bounds at n = 127, 232, 271, 304, 306,
+      308): verifies unit basis norm, exact corner containment, and all unordered pairs by
+      both separating edge normals and exact Sutherland-Hodgman polygon clipping in
+      fractions.Fraction arithmetic with zero disagreements, passing 8/8 synthetic
+      self-tests and 42/42 subject tamper controls.
+    source:
+      - packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_exact.py
+      - packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_selftest.py
+      - packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_run.py
+    independence_record: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    independence:
+      read: [mathematics, specification, certificate-format]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 mathematical review lane r1277
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Frozen in commit d2d55a134d before cloning JoostdeWinter/square-packing. Distinct
+          AI system family from the producer’s disclosed GPT-6.3 Astra assistance
+          (finding F10); no source program ran.
+    note: Receipts in packing/resources/web/de-winter-1277-review-2026-12-16/out/.
+

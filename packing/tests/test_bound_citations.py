@@ -977,11 +977,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # De Winter's packing at Daniel's exact optimum (T-098) until the house adoption of 11
     # October 2026 took Daniil Ostashev's issue 501 packing (T-149), and the adoption of 15
     # October 2026 Francisco Couzo's continuation of it, issue 586's certificate (T-182),
-    # and the adoption of 16 October 2026 his further arrangement at 487b058 (T-188). Its
-    # verified lower bound moved from Karakuş's strip bound (T-083) to de Winter's
+    # the adoption of 16 October 2026 his further arrangement at 487b058 (T-188), and the
+    # adoption of 19 December 2026 Joost de Winter's asymmetric pinwheel (T-435, #1326).
+    # Its verified lower bound moved from Karakuş's strip bound (T-083) to de Winter's
     # issue-1246 suite (T-403) on 15 December 2026.
     211: (
-        ("Ostashev & Couzo, GitHub (confirmed T-188)", "external", "verified"),
+        ("de Winter 2026, GitHub (confirmed T-435)", "external", "verified"),
         (
             "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
             "external",

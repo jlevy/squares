@@ -1802,6 +1802,11 @@ def test_every_import_reader_is_the_packet_whose_source_key_names_it() -> None:
         "[de Winter issue 1223 n303 upper bound 2026-12-12]": (
             "[de Winter issue 1223 local minima 2026-12-12]"
         ),
+        #: T-433 (n = 306) and T-434 (n = 308) are issue 1277's certificates under a key
+        #: crediting de Winter after Daniel, read from the shared issue-1277 five-house packet.
+        "[de Winter issue 1277 after Daniel 2026-12-16]": (
+            "[de Winter issue 1277 five upper bounds 2026-12-16]"
+        ),
     }
     for key, reader in readers.items():
         packet = reports.packet_path(reader.args[0])

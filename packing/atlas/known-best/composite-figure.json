@@ -3340,19 +3340,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"11800793726614962238623103308879/1000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"2949551066094635701251995556202304078070509458260977348959706597058931826157/250000000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(127) ≥ 11.506000","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.506"},
         "n": 127,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"11.80079372661496224","source_url":"https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-4z8z-2026-11-23/certificates/n-127.cert","witness_id":"W-known-best-n127","witness_path":"packing/witnesses/known-best/n-127.yaml"},
+          "assessed_geometry": {"reported_side":"11.7982042643785429","source_url":"https://github.com/JoostdeWinter/square-packing/blob/15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16/witnesses/n127.yaml","witness_id":"W-known-best-n127","witness_path":"packing/witnesses/known-best/n-127.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 0 of the retained witness (witness id 1) translates 0.038625 along (0.707107, 0.707107) with the packing still valid, so the configuration admits a non-trivial feasible motion; 22 of its 127 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 0 of the retained witness (witness id 1) translates 0.000083 along (0, -1) with the packing still valid, so the configuration admits a non-trivial feasible motion; 47 of its 127 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -3362,7 +3362,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(127) ≤ 11.800794","provenance":"frontier","relation":"upper-bound","value":"11.80079372661496224"}
+        "side": {"display":"s(127) ≤ 11.798205","provenance":"frontier","relation":"upper-bound","value":"11.7982042643785429"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -5573,19 +5573,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"7496774813149710519467765230441/500000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"149932696843936747609425548355650487441842943760472731838018799395924477/10000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(211) ≥ 14.684000","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"14.684"},
         "n": 211,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"14.9935496262994211","source_url":"https://github.com/franciscouzo/square-packing/blob/487b05809099d8f7d006aaeb6bfc1ebe95cb8d0d/certificates/n211.cert","witness_id":"W-known-best-n211","witness_path":"packing/witnesses/known-best/n-211.yaml"},
+          "assessed_geometry": {"reported_side":"14.9932696843936748","source_url":"https://github.com/JoostdeWinter/square-packing/blob/d5f316a44efd4cda2cb4bc5ca0c287c1457686ee/n211/n211-basis.yaml","witness_id":"W-known-best-n211","witness_path":"packing/witnesses/known-best/n-211.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 0 of the retained witness (witness id 1) translates 0.004184 along (0, 1) with the packing still valid, so the configuration admits a non-trivial feasible motion; 84 of its 211 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 19 of the retained witness (witness id 20) translates 0.004913 along (-0.408136, -0.912921) with the packing still valid, so the configuration admits a non-trivial feasible motion; 16 of its 211 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -5595,7 +5595,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(211) ≤ 14.993550","provenance":"frontier","relation":"upper-bound","value":"14.9935496262994211"}
+        "side": {"display":"s(211) ≤ 14.993270","provenance":"frontier","relation":"upper-bound","value":"14.9932696843936748"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -6119,26 +6119,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {
-          "degree": 1,
-          "degree_provenance": "frontier",
-          "degree_recorded_upstream": true,
-          "exact_form": "9270312719729485877929206373413320495989325279994356754585588147902018110587184487947819712951080632778709877682641406525792984329872459482528829890785707061495821652810135547219579412757666012237586186337567217147007172617278098900363758100631329826464590734619989869582960875654445897909426117736054289275225019721874998198402417524487688089553767430972198452589477200328335963025106448602551664593698321331048229820084561043844787089034096067234445374813673746729769564689079169200687625618289234191131919898927220533576604045243998141553076352626536963615334791811819997/588235294117647058823529411764705882352941176470588235294117660139747159257401467336361151193546869151109875535820966285100341240999861309741583087078902320472176017647058823529411764701813789837722598667956670720086238899315152071578554137848370269991690764572029136234457299724620019118270213963949020037979710625751269519498023451143979303872982865313425336527741723515308701458447866907525455056948131000838712795944865753708999227849401207650378790704223290535374100416479150656560741613024941133941238391330897600414405049312657790600260891462129807065622784225881935",
-          "minimal_polynomial": null,
-          "state": "minimal-polynomial"
-        },
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"1969856596907873464108548937068128948797543630516703374320835334856833787383/125000000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(232) ≥ 15.403000","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"15.403"},
         "n": 232,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"15.7595316235401260","source_url":"https://github.com/user-attachments/files/35205219/n232-rational.zip#232/candidate.json.gz","witness_id":"W-known-best-n232","witness_path":"packing/witnesses/known-best/n-232.yaml"},
+          "assessed_geometry": {"reported_side":"15.7588527752629878","source_url":"https://github.com/JoostdeWinter/square-packing/blob/15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16/witnesses/n232.yaml","witness_id":"W-known-best-n232","witness_path":"packing/witnesses/known-best/n-232.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 7 of the retained witness (witness id 8) translates 0.00323 along (-0.865325, 0.501211) with the packing still valid, so the configuration admits a non-trivial feasible motion; 170 of its 232 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 1 of the retained witness (witness id 2) translates 0.035056 along (0.707107, -0.707107) with the packing still valid, so the configuration admits a non-trivial feasible motion; 66 of its 232 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -6148,7 +6141,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(232) ≤ 15.759532","provenance":"frontier","relation":"upper-bound","value":"15.7595316235401260"}
+        "side": {"display":"s(232) ≤ 15.758853","provenance":"frontier","relation":"upper-bound","value":"15.7588527752629878"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -7175,19 +7168,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"16947786891163543611171899281043/1000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"8472751390222641041146468491384492289594312809865760659442870675887355338129/500000000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(271) ≥ 16.608010","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"16.60801"},
         "n": 271,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"16.9477868911635437","source_url":"https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s271_1213.cert","witness_id":"W-known-best-n271","witness_path":"packing/witnesses/known-best/n-271.yaml"},
+          "assessed_geometry": {"reported_side":"16.9455027804452821","source_url":"https://github.com/JoostdeWinter/square-packing/blob/15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16/witnesses/n271.yaml","witness_id":"W-known-best-n271","witness_path":"packing/witnesses/known-best/n-271.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 0 of the retained witness (witness id 1) translates 0.000293 along (0.413031, 0.910717) with the packing still valid, so the configuration admits a non-trivial feasible motion; 62 of its 271 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 37 of the retained witness (witness id 38) translates 0.003868 along (1, 0) with the packing still valid, so the configuration admits a non-trivial feasible motion; 48 of its 271 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -7197,7 +7190,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(271) ≤ 16.947787","provenance":"frontier","relation":"upper-bound","value":"16.9477868911635437"}
+        "side": {"display":"s(271) ≤ 16.945503","provenance":"frontier","relation":"upper-bound","value":"16.9455027804452821"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8099,19 +8092,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"1796289796064818884026321684209/100000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"17962897893542098060521901419140100330538044134029398330275917732659976961379/1000000000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(306) ≥ 17.627000","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.627"},
         "n": 306,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"17.9628979606481889","source_url":"https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s306_1213.cert","witness_id":"W-known-best-n306","witness_path":"packing/witnesses/known-best/n-306.yaml"},
+          "assessed_geometry": {"reported_side":"17.9628978935420981","source_url":"https://github.com/JoostdeWinter/square-packing/blob/15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16/witnesses/n306.yaml","witness_id":"W-known-best-n306","witness_path":"packing/witnesses/known-best/n-306.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 2 of the retained witness (witness id 3) translates 0.031808 along (0.943937, 0.330126) with the packing still valid, so the configuration admits a non-trivial feasible motion; 78 of its 306 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 8 of the retained witness (witness id 9) translates 0.007478 along (-0.313916, 0.949451) with the packing still valid, so the configuration admits a non-trivial feasible motion; 78 of its 306 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -8121,7 +8114,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(306) ≤ 17.962898","provenance":"frontier","relation":"upper-bound","value":"17.9628979606481889"}
+        "side": {"display":"s(306) ≤ 17.962898","provenance":"frontier","relation":"upper-bound","value":"17.9628978935420981"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8151,19 +8144,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"4498353973334001125671937149741/250000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"3598649791364799781841501692245360012573221795472776545710918592846971140271/200000000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(308) ≥ 17.679000","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.679"},
         "n": 308,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"17.9934158933360046","source_url":"https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s308_1213.cert","witness_id":"W-known-best-n308","witness_path":"packing/witnesses/known-best/n-308.yaml"},
+          "assessed_geometry": {"reported_side":"17.9932489568239990","source_url":"https://github.com/JoostdeWinter/square-packing/blob/15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16/witnesses/n308.yaml","witness_id":"W-known-best-n308","witness_path":"packing/witnesses/known-best/n-308.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 5 of the retained witness (witness id 6) translates 0.000131 along (0.943287, -0.331979) with the packing still valid, so the configuration admits a non-trivial feasible motion; 65 of its 308 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 28 of the retained witness (witness id 29) translates 0.006139 along (0.953668, -0.300862) with the packing still valid, so the configuration admits a non-trivial feasible motion; 53 of its 308 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -8173,7 +8166,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(308) ≤ 17.993416","provenance":"frontier","relation":"upper-bound","value":"17.9934158933360046"}
+        "side": {"display":"s(308) ≤ 17.993249","provenance":"frontier","relation":"upper-bound","value":"17.9932489568239990"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],

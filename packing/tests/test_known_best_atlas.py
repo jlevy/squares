@@ -1739,7 +1739,7 @@ def test_triangle_fast_label_check_requires_the_compact_caption() -> None:
     assert check(canvas, root) == [
         (
             "atlas/known-best/known-best-1-324.svg n=211 side-bound is "
-            "('s(211) ≤ 14.997961',); expected ('s(211) ≤ 14.99355',)"
+            "('s(211) ≤ 14.997961',); expected ('s(211) ≤ 14.99327',)"
         )
     ]
 
@@ -2843,7 +2843,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (147, ["Roberto Ono"], ["Mishapolk"]),
         (228, [], ["Joost de Winter"]),
         (127, ["Joost de Winter"], []),
-        (232, ["Tomáš Kodaj"], ["JoeGun"]),
+        (232, ["Joost de Winter"], []),
         (264, ["Joost de Winter"], []),
         (298, ["Joost de Winter"], []),
         (305, ["Tomáš Kodaj"], ["JoeGun", "Joost de Winter"]),
@@ -2999,7 +2999,7 @@ def test_poster_accents_recent_contributions_independently_in_svg_and_pdf() -> N
         line = cards[211].find(f"svg:text[@data-feature='{feature}']", SVG)
         assert line is not None
         assert "".join(line.itertext()) == (
-            "s(211) ≤ 14.99355" if feature == "side-bound" else "s(211) ≥ 14.68400"
+            "s(211) ≤ 14.99327" if feature == "side-bound" else "s(211) ≥ 14.68400"
         )
         colored = [span for span in line if span.attrib.get("fill") == FIRST_PARTY_ACCENT_COLOR]
         assert len(colored) == 1
