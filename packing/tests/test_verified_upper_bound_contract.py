@@ -99,6 +99,11 @@ DECLARED_CONSUMERS = {
         "verified ceilings from reported/claim-only upper bounds; never equates a ceiling "
         "with s(n)"
     ),
+    "packing/devtools/render_asymptotics.py": (
+        "reads verified_upper_bound ceilings alongside verified_lower_bound on finite case "
+        "records to compute live small-k c*(k) staircase brackets and the first open plateau "
+        "without ever equating the ceiling with s(n)"
+    ),
     "packing/devtools/render_n1024_cases.py": (
         "writes staged SquarePackingCase/v2 records for n = 325..1024 where "
         "verified_upper_bound records the certified two-route witness ceiling (never s(n)) "
@@ -107,6 +112,11 @@ DECLARED_CONSUMERS = {
     "packing/tests/test_assemble_n1024_lower_bounds.py": (
         "checks lower-bound assembly against ceilings and parity fixtures; treats "
         "verified_upper_bound strictly as an upper ceiling, never s(n)"
+    ),
+    "packing/tests/test_asymptotics_page.py": (
+        "tests compute_cstar_staircase and compute_first_open_plateau against synthetic "
+        "verified_upper_bound ceilings to enforce that integer ceilings are never equated "
+        "with s(n)"
     ),
     "packing/tests/test_audit_n1024_sources.py": (
         "tests the n = 325..1024 source inventory's separation between verified ceilings "

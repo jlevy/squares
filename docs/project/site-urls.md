@@ -17,6 +17,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | assets/images/*.{hash}.png | — | asset-file | overview | 2026-10-02 | 2026-10-22 | live |
 | assets/images/tutorial-{trump11,kingbird29}-overview.{hash}.svg | — | asset-file | overview | 2026-10-22 | 2026-10-22 | live |
 | assets/{css,js,fonts}/*.{hash}.{ext} | — | asset-file | shared | 2026-09-29 | 2026-10-22 | live |
+| asymptotics.html | asymptotics.html | page | overview | 2026-12-17 | 2026-12-17 | live |
 | atlas-data/frontier-cases-325-1024.json | atlas-data/frontier-cases-325-1024.json | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
 | atlas-data/meta.json | atlas-data/meta.json | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
 | atlas-data/poses-1-324.bin | atlas-data/poses-1-324.bin | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
@@ -2334,6 +2335,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 
 | Physical path | Bytes | Reason |
 | --- | ---: | --- |
+| asymptotics.html | 800,000 | The Asymptotics and General Theorems page combines four inline SVG figures, live small-k c*(k) staircase tables, and prepared KaTeX formulas across eight structured register tables (W(x), c*(k), s(n), general theorems, 27 open questions with live metrics, and errata); prepared HTML measures 741,618 bytes on 19 December 2026 after Phase 1/2 review fixes (think-7nv2), past the 600,000 page ceiling and leaving only 8,382 bytes under the earlier 750,000 draft ceiling. The ceiling moves to 800,000 as a measured choice well inside the hard two-megabyte limit, leaving 58,382 bytes of headroom; byte measurement only, timing was not re-measured. |
 | atlas.html | 400,000 | On 22 October 2026 the standalone 324-case Visual Atlas measures 295,318 bytes with every drawing visible by default and one shared case popover. The 400,000-byte ceiling leaves 104,682 bytes above this measurement. The complete bounds table has its own Frontier Survey budget. |
 | cases/11.html | 500,000 | Complete n=11 proof/certificate record and prepared bounds measure 416,870 bytes. |
 | cases/17.html | 575,000 | Complete n=17 proof/certificate record and prepared bounds measure 560,811 bytes on 15 December 2026 after T-417..T-420 closed n = 17 at Bidwell's exact degree-18 algebraic side. |

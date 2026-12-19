@@ -129,6 +129,7 @@ name: Certificate page
       - packing/devtools/templates/changelog-article.md
       - packing/devtools/templates/report-results.md
       - packing/devtools/templates/all-results-article.md
+      - packing/devtools/templates/asymptotics-article.md
       - packing/devtools/templates/verification-article.md
       - packing/devtools/templates/recent-results-article.md
       - packing/devtools/templates/visualize-article.md
@@ -170,6 +171,7 @@ name: Certificate page
       - packing/devtools/result_status.py
       - packing/devtools/overview/**
       - packing/devtools/render_frontier_page.py
+      - packing/devtools/render_asymptotics.py
       - packing/devtools/templates/frontier-article.md
       - packing/devtools/render_case_pages.py
       - packing/devtools/templates/cases-article.md

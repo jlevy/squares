@@ -93,6 +93,12 @@ CHANGELOG_ARTICLE = TEMPLATES / "changelog-article.md"
 #: The invitation to report results, with its button: About's and the overview's alike.
 REPORT_RESULTS = TEMPLATES / "report-results.md"
 RESULTS_ARTICLE = TEMPLATES / "all-results-article.md"
+ASYMPTOTICS_ARTICLE = TEMPLATES / "asymptotics-article.md"
+ASYMPTOTICS_PAGE = "asymptotics.html"
+ASYMPTOTICS_DESCRIPTION = (
+    "Asymptotic bounds on wasted space W(x), deficiency c*(k), and s(n), general "
+    "theorems, open problems, and historical errata for square packing."
+)
 VERIFICATION_ARTICLE = TEMPLATES / "verification-article.md"
 VISUALIZE_ARTICLE = TEMPLATES / "visualize-article.md"
 PAPERS_ARTICLE = TEMPLATES / "papers-article.md"
@@ -480,6 +486,7 @@ SITE_PAGES: tuple[str, ...] = (
     "frontier.html",
     "about.html",
     RESULTS_PAGE,
+    ASYMPTOTICS_PAGE,
     VERIFICATION_PAGE,
     f"{PROFILES_DIR}/index.html",
     "papers.html",
@@ -610,6 +617,11 @@ RENDER_INPUTS: tuple[Path, ...] = (
     CHANGELOG_ARTICLE,
     REPORT_RESULTS,
     RESULTS_ARTICLE,
+    ASYMPTOTICS_ARTICLE,
+    PACKING / "devtools" / "render_asymptotics.py",
+    PACKING / "frontier" / "asymptotic-waste-bounds.yaml",
+    PACKING / "frontier" / "general-theorems.yaml",
+    PACKING / "frontier" / "open-questions.yaml",
     VERIFICATION_ARTICLE,
     VISUALIZE_ARTICLE,
     PAPERS_ARTICLE,
@@ -1778,6 +1790,28 @@ def results_page() -> Page:
     return page._replace(html=compact_visual_math_classes(page.html, profile_links=True))
 
 
+def asymptotics_page() -> Page:
+    """Asymptotics, general theorems, open problems, and historical errata."""
+    from devtools import render_asymptotics  # noqa: PLC0415
+
+    values = render_asymptotics.template_values()
+    markdown = fill(
+        ASYMPTOTICS_ARTICLE.read_text(encoding="utf-8"),
+        values,
+        where=ASYMPTOTICS_ARTICLE.name,
+    )
+    return kpress_page(
+        markdown,
+        name=ASYMPTOTICS_PAGE,
+        current="asymptotics",
+        title="Asymptotics",
+        description=ASYMPTOTICS_DESCRIPTION,
+        toc=True,
+        strict_anchors=True,
+        page_scripts=(TABLE_SCRIPT,),
+    )
+
+
 def verification_page() -> Page:
     """The archive's reading guide, with the complete epistemics policy one level deeper."""
     from devtools import overview_data, overview_sections  # noqa: PLC0415
@@ -2214,6 +2248,7 @@ PAGES: dict[str, Callable[[], Page]] = {
     "frontier.html": frontier_page,
     "about.html": about_page,
     RESULTS_PAGE: results_page,
+    ASYMPTOTICS_PAGE: asymptotics_page,
     VERIFICATION_PAGE: verification_page,
     "papers.html": papers_page,
     "tutorials.html": tutorials_page,
