@@ -60,3 +60,21 @@ def test_asymptotics_navigation_and_breadcrumbs() -> None:
     crumbs = site_navigation.breadcrumbs_html("asymptotics.html", "Asymptotics")
     assert "<span>Results</span>" in crumbs
     assert '<span aria-current="page">Asymptotics</span>' in crumbs
+
+
+def test_plotted_deficiency_helpers_match_cases_asymptotic() -> None:
+    """Figure 3 helpers stay pure-stdlib while matching cases.asymptotic exactly."""
+    from cases.asymptotic import (  # noqa: PLC0415
+        deficiency_family as def_family,
+    )
+    from cases.asymptotic import (  # noqa: PLC0415
+        fang_excess_inventory as fang,
+    )
+    from cases.asymptotic import fang_theorem_a  # noqa: PLC0415
+
+    for k, expected in render_asymptotics.FANG_THEOREM_TWO_SAMPLES.items():
+        assert expected == fang.theorem_two(k)
+    for k in (10, 40, 100, 1000, 10000, 145265, 10**6, 10**12):
+        assert render_asymptotics.daniel_layers(k) == def_family.daniel_layers(k)
+        assert render_asymptotics.fang_theorem_a(k) == fang_theorem_a.theorem_a(k)
+        assert render_asymptotics.wand125_theorem_1(k) == def_family.wand125_theorem_1(k)
