@@ -65265,7 +65265,7 @@ results:
     kind: optimality
     registered: '2026-12-19'
     landed: '2026-12-19'
-    headline: Strydom proves Wainwright’s packing is optimal, `s(19) = 3 + 4√2/3`
+    headline: '`s(19) = 3 + 4√2/3`'
     claim: >-
       Migael Strydom proves s(19) = 3 + (4/3)√2 = 4.88561808316412673173558496561293…
       for unrestricted packing of 19 unit squares in a square container with independent
@@ -65633,7 +65633,7 @@ results:
     kind: lower-bound
     registered: '2026-12-19'
     landed: '2026-12-19'
-    headline: de Winter raises 205 open lower bounds below 325 via area and charge proofs
+    headline: de Winter raises 205 open lower bounds for `n < 325` via area and charge proofs
     claim: >-
       Joost de Winter proves 205 raised unrestricted lower bounds below 325 (202 strict
       piecewise-constant area-density proofs and 3 weak shortened-board charge proofs at

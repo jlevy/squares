@@ -18,7 +18,7 @@ contributor:
       handle: migaelstrydom
   sources:
     - id: review-report
-      archive_path: docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
+      archive_path: packing/resources/web/strydom-1329-review-2026-12-19/out/custody.json
       url: https://github.com/jlevy/squares/issues/1329
       locator: >-
         Issue #1329 filed by Migael Strydom (@migaelstrydom) on 2026-12-19 pinning
