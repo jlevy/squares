@@ -16,21 +16,24 @@ $defs:
   rungs:
     type: object
     additionalProperties: false
+    required: [V, C]
     properties:
       V: {type: integer, minimum: 0, maximum: 5}
       C: {type: integer, minimum: 0, maximum: 5}
       S: {type: integer, minimum: 1, maximum: 5}
   actor:
-    enum: [W, c_star, s]
+    enum: [W, c_star, s, adjacent]
   effectiveness:
     enum: [explicit, effective_in_principle, ineffective, none]
   standing:
     enum: [current, historical, erroneous, pending_intake]
   result_ids:
     type: array
+    uniqueItems: true
     items: {type: string, pattern: '^T-[0-9]{3}$'}
   contributors:
     type: array
+    uniqueItems: true
     items: {type: string, pattern: '^[a-z0-9-]+$'}
 properties:
   quantity: {type: string}
@@ -43,7 +46,7 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [bound, exponent, authors, year, source_key]
+      required: [id, bound, exponent, authors, year, source_key]
       properties:
         id: {type: string, pattern: '^A-[0-9]{3}$'}
         actor: {$ref: '#/$defs/actor'}
@@ -82,9 +85,13 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [bound, authors, year, source_key, confidence]
+      required: [id, bound, authors, year, source_key, confidence]
       properties:
         id: {type: string, pattern: '^A-[0-9]{3}$'}
+        canonical_id:
+          type: string
+          pattern: '^A-[0-9]{3}$'
+          description: Optional pointer when a legacy row has its canonical displayed record in another section.
         actor: {$ref: '#/$defs/actor'}
         regime: {type: string, minLength: 1}
         display_bound: {type: string, minLength: 1}
@@ -133,7 +140,7 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [bound, side_condition, authors, year, source_key, confidence, constant]
+      required: [id, bound, side_condition, authors, year, source_key, confidence, constant]
       properties:
         id: {type: string, pattern: '^A-[0-9]{3}$'}
         actor: {$ref: '#/$defs/actor'}
@@ -270,6 +277,7 @@ properties:
         result_ids: {$ref: '#/$defs/result_ids'}
         review_artifacts:
           type: array
+          uniqueItems: true
           items: {type: string, minLength: 1}
         contributors: {$ref: '#/$defs/contributors'}
         note: {type: string, minLength: 1}
@@ -299,9 +307,13 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [result, authors, year, source_key]
+      required: [id, result, authors, year, source_key]
       properties:
         id: {type: string, pattern: '^A-[0-9]{3}$'}
+        canonical_id:
+          type: string
+          pattern: '^A-[0-9]{3}$'
+          description: Optional pointer when a legacy row has its canonical displayed record in another section.
         actor: {$ref: '#/$defs/actor'}
         result: {type: string}
         authors: {type: array, minItems: 1, items: {type: string}}

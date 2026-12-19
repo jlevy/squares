@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import re
+import copy
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +24,34 @@ def _load_without_softschema(name: str) -> dict[str, Any]:
 def _validator(schema_name: str) -> Draft202012Validator:
     schema = yaml.safe_load((FRONTIER / schema_name).read_text(encoding="utf-8"))
     return Draft202012Validator(schema)
+
+
+def _inline_yaml_hash_comments(raw_text: str) -> list[str]:
+    """Return lines containing YAML '#' comments after non-whitespace content.
+
+    Uses PyYAML's scanner token spans so '#' inside quoted scalars and block scalars
+    (including sequence-item block scalars like '- note: >') is preserved while any
+    inline YAML comment — including after a quoted scalar — is caught.
+    """
+    covered = bytearray(len(raw_text))
+    for token in yaml.scan(raw_text):
+        if isinstance(token, yaml.ScalarToken):
+            start = token.start_mark.index
+            end = token.end_mark.index
+            covered[start:end] = b"\x01" * (end - start)
+
+    offenders: list[str] = []
+    offset = 0
+    for lineno, line in enumerate(raw_text.splitlines(keepends=True), 1):
+        content = line.rstrip("\r\n")
+        stripped = content.lstrip()
+        if stripped and not stripped.startswith("#"):
+            for col, ch in enumerate(content):
+                if ch == "#" and not covered[offset + col]:
+                    offenders.append(f"line {lineno}: {stripped}")
+                    break
+        offset += len(line)
+    return offenders
 
 
 @pytest.mark.parametrize(
@@ -84,6 +112,135 @@ def test_open_questions_cite_evan_daniel_and_erdos_106() -> None:
     assert any(q.get("dynamic_metric") == "c_star_staircase" for q in doc["questions"])
 
 
+def test_schema_rejects_missing_id_empty_rungs_and_duplicate_array_items() -> None:
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    asym_validator = _validator("asymptotic-waste-bounds.schema.yaml")
+
+    bad_no_id = copy.deepcopy(asym)
+    del bad_no_id["upper_bounds"][0]["id"]
+    assert list(asym_validator.iter_errors(bad_no_id))
+
+    bad_rungs = copy.deepcopy(asym)
+    bad_rungs["lower_bounds"][0]["rungs"] = {}
+    assert list(asym_validator.iter_errors(bad_rungs))
+
+    bad_dupes = copy.deepcopy(asym)
+    bad_dupes["lower_bounds"][0]["contributors"] = ["hakan-karakus", "hakan-karakus"]
+    assert list(asym_validator.iter_errors(bad_dupes))
+
+    gen = _load_without_softschema("general-theorems.yaml")
+    gen_validator = _validator("general-theorems.schema.yaml")
+
+    bad_gen_rungs = copy.deepcopy(gen)
+    bad_gen_rungs["theorems"][0]["rungs"] = {"S": 3}
+    assert list(gen_validator.iter_errors(bad_gen_rungs))
+
+    bad_gen_theme = copy.deepcopy(gen)
+    bad_gen_theme["theorems"][0]["theme"] = "not_a_theme"
+    assert list(gen_validator.iter_errors(bad_gen_theme))
+
+    qs = _load_without_softschema("open-questions.yaml")
+    q_validator = _validator("open-questions.schema.yaml")
+    bad_q = copy.deepcopy(qs)
+    bad_q["questions"][0]["related_ids"] = ["A-013", "A-013"]
+    assert list(q_validator.iter_errors(bad_q))
+
+
+def test_cross_checks_reject_missing_id_bypass_and_invalid_references() -> None:
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    gen = _load_without_softschema("general-theorems.yaml")
+    qs = _load_without_softschema("open-questions.yaml")
+
+    # Removing id must NOT bypass contributor/result/path checks (A1).
+    bad_asym = copy.deepcopy(asym)
+    row = bad_asym["upper_bounds"][0]
+    del row["id"]
+    row["contributors"] = ["nonexistent-contributor-slug"]
+    row["result_ids"] = ["T-9999"]
+    row["review_artifact"] = "does/not/exist.md"
+    errs = validate_schemas.asymptotic_register_checks(
+        bad_asym, general_doc=gen, questions_doc=qs
+    )
+    assert any("missing required id" in e for e in errs)
+    assert any("nonexistent-contributor-slug" in e for e in errs)
+    assert any("T-9999" in e for e in errs)
+    assert any("does/not/exist.md" in e for e in errs)
+
+
+def test_cross_checks_reject_absolute_and_parent_traversal_paths() -> None:
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    gen = _load_without_softschema("general-theorems.yaml")
+    qs = _load_without_softschema("open-questions.yaml")
+
+    abs_readme = str((validate_schemas.REPO / "README.md").resolve())
+    bad_asym = copy.deepcopy(asym)
+    bad_asym["lower_bounds"][0]["review_artifact"] = abs_readme
+    bad_gen = copy.deepcopy(gen)
+    bad_gen["theorems"][0]["repo_refs"] = ["packing/../README.md"]
+    errs = validate_schemas.asymptotic_register_checks(
+        bad_asym, general_doc=bad_gen, questions_doc=qs
+    )
+    assert any("repository-relative without '..'" in e and abs_readme in e for e in errs)
+    assert any(
+        "repository-relative without '..'" in e and "packing/../README.md" in e for e in errs
+    )
+
+
+def test_cross_checks_reject_duplicates_mismatches_aliases_and_themes() -> None:
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    gen = _load_without_softschema("general-theorems.yaml")
+    qs = _load_without_softschema("open-questions.yaml")
+
+    bad_asym = copy.deepcopy(asym)
+    bad_asym["upper_bounds"][0]["constant"] = "1"
+    bad_asym["upper_bounds"][0]["standing"] = "erroneous"
+    bad_asym["upper_bounds"][1]["id"] = bad_asym["upper_bounds"][0]["id"]
+    bad_asym["fixed_deficit_families"][1]["deficit"] = bad_asym["fixed_deficit_families"][0][
+        "deficit"
+    ]
+    # Aliased rows (canonical_id set) must not carry contributors.
+    aliased = next(row for row in bad_asym["lower_bounds"] if row.get("canonical_id"))
+    aliased["contributors"] = ["evan-daniel"]
+
+    bad_gen = copy.deepcopy(gen)
+    bad_gen["themes"].append(dict(bad_gen["themes"][0]))
+    bad_gen["theorems"][0]["theme"] = "undeclared_theme"
+
+    bad_qs = copy.deepcopy(qs)
+    # Linking an aliased A-NNN row in open-questions.related_ids must fail.
+    bad_qs["questions"][0]["related_ids"] = [aliased["id"], "Z-999"]
+
+    errs = validate_schemas.asymptotic_register_checks(
+        bad_asym, general_doc=bad_gen, questions_doc=bad_qs
+    )
+    assert any("must not carry a constant key" in e for e in errs)
+    assert any("status/standing erroneous mismatch" in e for e in errs)
+    assert any("asymptotic-waste-bounds: duplicate ids" in e for e in errs)
+    assert any("duplicate deficits" in e for e in errs)
+    assert any("must not carry contributors" in e for e in errs)
+    assert any("general-theorems.themes: duplicate keys" in e for e in errs)
+    assert any("undeclared theme 'undeclared_theme'" in e for e in errs)
+    assert any(f"unknown or non-canonical related_id {aliased['id']}" in e for e in errs)
+    assert any("unknown or non-canonical related_id Z-999" in e for e in errs)
+
+
+def test_inline_yaml_hash_detector_handles_edge_cases() -> None:
+    good = (
+        "# Full-line comment #123 is fine\n"
+        'title: "quoted #123"   \n'
+        "items:\n"
+        "  - note: >\n"
+        "      block scalar with #1290 and #1306\n"
+    )
+    assert _inline_yaml_hash_comments(good) == []
+
+    bad_unquoted = "note: reviewed in #1290\n"
+    assert len(_inline_yaml_hash_comments(bad_unquoted)) == 1
+
+    bad_after_quote = 'note: "quoted" # "dropped comment"\n'
+    assert len(_inline_yaml_hash_comments(bad_after_quote)) == 1
+
+
 @pytest.mark.parametrize(
     "data_file",
     [
@@ -93,30 +250,6 @@ def test_open_questions_cite_evan_daniel_and_erdos_106() -> None:
     ],
 )
 def test_no_unquoted_yaml_hash_truncation(data_file: str) -> None:
-    """Single-line YAML scalars containing ' #' must be quoted so issue refs stay intact."""
-    lines = (FRONTIER / data_file).read_text(encoding="utf-8").splitlines()
-    in_block = False
-    block_indent = 0
-    offenders: list[str] = []
-    for lineno, line in enumerate(lines, 1):
-        stripped = line.lstrip()
-        indent = len(line) - len(stripped)
-        if in_block:
-            if stripped == "" or indent > block_indent:
-                continue
-            in_block = False
-        if not stripped or stripped.startswith("#"):
-            continue
-        if re.match(r"^[a-z_]+:\s*[>|][+-]?\s*$", stripped):
-            in_block = True
-            block_indent = indent
-            continue
-        if re.search(r"\s#", line):
-            match = re.match(r"^\s*-?\s*[a-z_]+:\s*(.*)$", line)
-            value = match.group(1) if match else stripped
-            quoted = (value.startswith('"') and value.endswith('"')) or (
-                value.startswith("'") and value.endswith("'")
-            )
-            if not quoted:
-                offenders.append(f"{data_file}:{lineno}: {line.strip()}")
-    assert offenders == []
+    """No inline YAML '#' comments may silently truncate scalar values in the registers."""
+    raw = (FRONTIER / data_file).read_text(encoding="utf-8")
+    assert _inline_yaml_hash_comments(raw) == []
