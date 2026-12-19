@@ -67,8 +67,10 @@ properties:
           enum: [first_open_plateau, n2_bracket, c_star_staircase, v4_c4_gap]
         related_ids:
           type: array
+          uniqueItems: true
           items: {type: string, pattern: '^(A|G|E|T)-[0-9]{3}$'}
         review_artifacts:
           type: array
+          uniqueItems: true
           items: {type: string, minLength: 1}
         external_url: {type: string, minLength: 1}

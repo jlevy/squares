@@ -539,7 +539,7 @@ lower_bounds:
   - id: A-013
     actor: W
     regime: Half-integers and uniform away from integers (Lean 4.36.0)
-    display_bound: "W(k + \\tfrac{1}{2}) \\ge c\\,k^{3/5}; \\ W(x) \\ge c\\min(p, p^{3/5})"
+    display_bound: "W(k + \\tfrac{1}{2}) \\ge c\\,k^{3/5}; \\ W(x) \\ge c\\min(p, p^{3/5}) \\ (p = x\\lVert x\\rVert)"
     exponent: 0.60000
     effectiveness: ineffective
     standing: current
@@ -789,6 +789,7 @@ lower_bounds:
       theorem settles none (think-kqi1).
 
   - id: A-016
+    canonical_id: A-031
     actor: s
     regime: Just above integer sides (Lean 4.36.0, local build pending)
     display_bound: "s(k^2 + 1) - k \\ge c\\,k^{-1/2}; \\ s(k^2 + m) - k \\ge c\\max(k^{-1/2}, m^{3/8}k^{-5/8})"
@@ -799,7 +800,6 @@ lower_bounds:
     review_artifact: docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md
     issue: 1245
     lean_ref: AboveInt.exists_minimumSide_extra_sqrt
-    contributors: [evan-daniel]
     bound: >-
       s(k^2 + 1) - k >= c k^{-1/2} and s(k^2 + m) - k >= c k^{-1/2} for an absolute
       constant c > 0 and every integer k >= 1, m >= 1
@@ -889,14 +889,14 @@ lower_bounds:
 deficiency_upper_bounds:
   - id: A-017
     actor: c_star
-    regime: Small-k theorem-wide leader (k in [15, 33] U [36, 38])
+    regime: "Small-k theorem-wide leader (strictly smallest on [15, 33] U [36, 38]; earlier-report ties at k = 34, 39; Lean T-236 V0/C0)"
     display_bound: "c^*(k) \\le k - 1 - F(k) \\approx \\tfrac{19}{21}k \\ (k \\ge 15)"
     effectiveness: explicit
     standing: current
     rungs: {V: 3, C: 1, S: 4}
     review_artifact: docs/project/reviews/review-2026-10-14-fang-excess-theorem-and-direct-certificates.md
     result_ids: [T-163, T-236]
-    contributors: [kevin-fang]
+    contributors: [kevin-fang, evan-daniel]
     bound: >-
       REPORTED: c*(k) <= k - 1 - F(k) for every integer k >= 15 (Theorem 2), in particular
       c*(k) <= k - 2 (Theorem 1), where c*(k) = max{c : s(k^2-c) = k}. Theorem 1 packs
@@ -979,7 +979,7 @@ deficiency_upper_bounds:
       reviewed by Kevin Fang.
   - id: A-018
     actor: c_star
-    regime: All k >= 6 (L-packing; best-b smallest at k = 6..11)
+    regime: "All k >= 6 (L-packing; best-b smallest at k = 6 and tied at k = 9)"
     display_bound: "c^*(k) \\le 8\\lceil\\sqrt{k - 4}\\rceil - 1 \\ (k \\ge 6)"
     effectiveness: explicit
     standing: historical
@@ -1045,7 +1045,7 @@ deficiency_upper_bounds:
       web/evand-fang-ryu-lean-2026-10-18/, not built here (think-ahr2, think-dgrc).
   - id: A-019
     actor: c_star
-    regime: Mid-range leader (trades lead with Fang Thm A on 40 <= k <= 143,651)
+    regime: "Mid-range leader (leads at k = 35; trades lead with Fang Thm A on 40 <= k <= 144,453; strictly beats Hosono through 144,725 and ties through 145,264)"
     display_bound: "c^*(k) \\le 4\\lceil\\sqrt{2k - 7}\\rceil - 1 \\ (k \\ge 7)"
     effectiveness: explicit
     standing: current
@@ -1114,7 +1114,7 @@ deficiency_upper_bounds:
       register.
   - id: A-020
     actor: c_star
-    regime: Mid-range leader (trades lead with Daniel on 42 <= k <= 144,856)
+    regime: "Mid-range leader (trades lead with Daniel from k = 45 through 144,318; last tie with Hosono at 144,856)"
     display_bound: "c^*(k) \\le \\lceil\\sqrt{32k}\\rceil \\ (k \\ge 6)"
     effectiveness: explicit
     standing: current
@@ -1457,7 +1457,7 @@ above_integer_bounds:
   - id: A-028
     direction: upper
     display_bound: "\\delta_k < \\frac{3}{(2k)^{1/3}} + \\frac{3}{(2k)^{2/3}} \\ (\\forall k \\ge 1); \\ n_2 \\le 43"
-    regime: All k >= 1 (explicit constant; Pell subfamily gives delta_43 <= 0.4888 < 1/2)
+    regime: "All k >= 1 (explicit constant; refined §6 tilted-column construction gives delta_43 <= 0.4888 < 1/2; §4 Pell subfamily approaches 1/2 from above)"
     exponent: -0.33333
     authors: [Michael J. Kearney, Peter Shiu]
     contributors: [michael-j-kearney, peter-shiu]
@@ -1532,7 +1532,7 @@ fixed_deficit_families:
     proof_route: "Karakuş strip measure (T-084, V3/C3); Lean formalization T-386 (V0/C1, #1144)."
     result_ids: [T-084, T-237, T-386]
     review_artifacts: [docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md]
-    contributors: [hakan-karakus]
+    contributors: [hakan-karakus, f-gobel, erich-friedman]
     note: Replaced Nagamochi's refuted Lemma 1 (T-007 / T-085); chelokot's Lean proof is also tracked (think-5i1z).
 
   - id: A-037
@@ -1543,6 +1543,7 @@ fixed_deficit_families:
     rungs: {V: 3, C: 3, S: 3}
     proof_route: chelokot Lean 4.33.0 compensation proof (T-086, built and kernel-verified locally).
     result_ids: [T-086]
+    contributors: [andrey-vlasenko]
     note: Replaced Nagamochi's refuted Lemma 1 (T-007) at deficit c = 2.
 
   - id: A-038
@@ -1553,7 +1554,7 @@ fixed_deficit_families:
     rungs: {V: 3, C: 3, S: 4}
     proof_route: Evan Daniel Valid7 periodic cover + Lean reduction (T-064, V3/C3); Hosono Lean T-250 (V0/C0).
     result_ids: [T-064, T-250]
-    contributors: [evan-daniel, hiroaki-hosono, wolfram-bentz]
+    contributors: [evan-daniel, hiroaki-hosono, wolfram-bentz, michael-j-kearney, peter-shiu]
     note: Complete for every k >= 3.
 
   - id: A-039
@@ -1562,10 +1563,10 @@ fixed_deficit_families:
     small_k_status: k = 5..10 all V3/C3 (T-052, T-051, T-053, T-062, T-067, T-191); k = 4 (s(12) = 4) reported (T-245/T-385), formally open
     standing: reported
     rungs: {V: 0, C: 1, S: 4}
-    proof_route: Evan Daniel ValidTilt9 periodic cover (T-081, V0/C1; ~226 CPU-h replay pending think-8hk1); Hosono Lean T-251 (V0/C0).
+    proof_route: Evan Daniel ValidTilt9 periodic cover (T-081, V0/C1; independent replay pending think-hwpr); Hosono Lean T-251 (V0/C0).
     result_ids: [T-081, T-051, T-052, T-053, T-062, T-067, T-191, T-245, T-251, T-385]
     review_artifacts: [docs/project/reviews/review-2026-10-03-evand-k2m4-claim-chain.md]
-    contributors: [evan-daniel, hiroaki-hosono]
+    contributors: [evan-daniel, hiroaki-hosono, benjamin-greff, jatloe]
     note: Small-k instances k = 5..10 are independently verified V3/C3; uniform family replay and s(12) = 4 remain open.
 
   - id: A-040
@@ -1576,16 +1577,16 @@ fixed_deficit_families:
     rungs: {V: 0, C: 1, S: 4}
     proof_route: Khalili and Gharabaghi R = 4 periodic cover + Tight-Tile Lemma (T-298, V0/C1; ~145-180 CPU-h replay pending think-0h7r).
     result_ids: [T-298, T-397, T-382, T-252, T-066, T-184, T-191]
-    contributors: [joost-de-winter]
+    contributors: [joost-de-winter, hiroaki-hosono, benjamin-greff]
     note: s(20) = 5 closed at V3/C3 on 15 December 2026 (T-397); uniform family replay and review gaps F1/F2 remain pending.
 
   - id: A-041
     deficit: 6
     theorem_range: k >= 9 reviewed (Dec 16 Stage 4 reviews awaiting registration); k = 14 (s(190) = 14) registered V3/C3
-    small_k_status: "k = 14 registered V3/C3 (T-421); k = 9 (s(75) = 9, #1309) and k = 10 (s(94) = 10, #1290) clean-room checked in Dec 16 reviews; k = 11..31 (#1290) and Lean k >= 11 (#1306) & k >= 9 (#1309) reviewed awaiting registration"
+    small_k_status: "k = 14 registered V3/C3 (T-421); k = 9 (s(75) = 9, #1309) and k = 10 (s(94) = 10, #1290) clean-room checked; k = 11..31 (#1290) author-program replayed; #1306 Lean k >= 11 (~1,700 CPU-h replay pending) and #1309 Lean (unbuilt, conditional on cover hypotheses) await registration"
     standing: partial
-    rungs: {V: 3, C: 3, S: 5}
-    proof_route: Vachharajani s(190) = 14 (T-421, V3/C3) and Lean k >= 11 (#1306); de Winter 10 <= k <= 31 with directional selectors (#1290); Karakuş s(75) = 9 + rectangle bound a, b >= 14 giving all k >= 9 (#1309).
+    rungs: {V: 0, C: 1, S: 5}
+    proof_route: "Vachharajani s(190) = 14 (T-421, V3/C3) and conditional Lean k >= 11 (#1306, replay pending); de Winter 10 <= k <= 31 with directional selectors (#1290); Karakuş s(75) = 9 + rectangle bound a, b >= 14 giving k >= 9 (#1309, Lean unbuilt)."
     result_ids: [T-421]
     review_artifacts:
       - docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
@@ -1593,7 +1594,20 @@ fixed_deficit_families:
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
     contributors: [poojan-vachharajani, joost-de-winter, hakan-karakus]
-    note: "Only T-421 (k = 14) is registered in results.yaml so far; the three December 16 Stage 4 reviews (#1290, #1306, #1309) found no defect in checked parts and await registration."
+    note: "Only T-421 (k = 14, V3/C3) is registered in results.yaml so far; aggregate family rung stays V0/C1 pending full replay of #1306 (~1,700 CPU-h) and #1309's unbuilt Lean reduction and Stage 5 registration."
+
+  - id: A-042
+    deficit: 7
+    theorem_range: "k >= 19 reviewed V3/C3 (Dec 19 Stage 4 reviews #1330 and #1331 awaiting registration)"
+    small_k_status: "19 <= k <= 33 clean-room replayed 40/40 (V3/C3, #1330); uniform family k >= 22 verified V3/C3 (#1331, Lean cells k = 19..21 V0/C1 cross-confirmed via #1330); k <= 18 open"
+    standing: partial
+    rungs: {V: 3, C: 3, S: 5}
+    proof_route: "Joost de Winter directional-selector certificates for 19 <= k <= 33 (#1330, V3/C3); Poojan Vachharajani uniform k >= 22 family proof (#1331, V3/C3)."
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+      - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+    contributors: [poojan-vachharajani, joost-de-winter]
+    note: "Both December 19 Stage 4 reviews reached V3/C3 across all k >= 19 (k = 19..21 cross-confirmed via #1330; Lean cells V0/C1) and await Stage 5 registration into results.yaml; small cases k <= 18 remain open."
 
 pending_intake:
   - id: A-032
@@ -1603,6 +1617,7 @@ pending_intake:
     contributors: [hakan-karakus]
     date: "2026-12-14"
     source_ref: "Hakkush-07/square-packing@8be3389 (issue #1245 comment 1)"
+    bead: think-unl7
     issue: 1245
     status_note: Unregistered and unreviewed; awaits its own intake packet and Stage 4 mathematical and Lean review before entering verified bounds.
 
@@ -1640,9 +1655,9 @@ related_results:
     source_key: "[Good-Squares 2025]"
     local: papers/square-packing-good-squares-2504.09489
   - id: A-026
+    canonical_id: A-028
     actor: s
     standing: current
-    contributors: [michael-j-kearney, peter-shiu]
     result: >
       With delta_n = s(n^2 + 1) - n, the area bound gives delta_n > 1/(3n), and
       Theorem 2 proves delta_n < 3/(2n)^{1/3} + 3/(2n)^{2/3} for every n >= 1 by a
@@ -1656,7 +1671,7 @@ related_results:
     source_key: "[Kearney–Shiu 2002]"
     local: papers/kearney-shiu-2002-efficient-packing-unit-squares
   - id: A-027
-    actor: s
+    actor: adjacent
     standing: historical
     result: >
       Erdős Problem #106 from the founding paper: with f(n) the maximal sum of side
