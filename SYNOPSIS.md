@@ -2112,6 +2112,12 @@ case or experiment separately.
 | [Poojan Vachharajani’s Lean 4 Proof of $s(k^2 - 6) = k$ for Every $k \ge 11$ (#1306): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md) | dated review record | record | retained | — |
 | [Hakan Karakuş’s $s(75) = 9$, a Rectangle Bound and $s(k^2 - 6) = k$ for Every $k \ge 9$ (#1309): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md) | dated review record | record | retained | — |
 | [Gold14526’s Lower Bound s(28) > 57467/10000, Centre-Only Stability and a Near-Axis Restriction (#1314): Stage 4 Mathematical Review, First Pass Without the Certificate](docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Three Public-Layout Refinements at 805, 911, and 980 (#1281): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Upper Bound at 211 (#1326): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Exact Values $s(k^2 - 7) = k$ for $19 \le k \le 33$ and 25 Raised Lower Bounds (#1330): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Upper Bounds at 678 and 731 (#1332): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md) | dated review record | record | retained | — |
+| [Migael Strydom’s Computer-Assisted Proof That Nineteen Unit Squares Require Wainwright’s Side, s(19) = 3 + 4√2/3 (#1329): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-19-strydom-1329-s19.md) | dated review record | record | retained | — |
+| [Poojan Vachharajani’s $s(k^2 - 7) = k$ for Every $k \ge 22$ and Lean 4 Cells for $k = 19, 20, 21$ (#1331): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
