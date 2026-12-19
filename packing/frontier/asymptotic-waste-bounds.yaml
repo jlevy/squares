@@ -68,7 +68,13 @@ open_problem: >
   k^{-2/5}, a separate claim awaiting its own intake and Stage 4 review).
 
 upper_bounds:
-  - bound: O(x^{7/11})
+  - id: A-001
+    actor: W
+    regime: All large x
+    display_bound: "W(x) = O(x^{7/11})"
+    effectiveness: none
+    standing: historical
+    bound: O(x^{7/11})
     exponent: 0.63636
     authors: [Paul Erdős, Ronald Graham]
     year: 1975
@@ -82,7 +88,13 @@ upper_bounds:
       estimate for W. The archive's cleaned transcription read it as a two-sided
       Theta(alpha^{7/11}) until 2026-10-02 (D-514). Göbel 1979, printed page 179,
       quotes it as W(z) = O(z^{7/11}).
-  - bound: O(x^{(3-sqrt(3))/2 + eps})
+  - id: A-002
+    actor: W
+    regime: All large x
+    display_bound: "W(x) = O(x^{(3-\\sqrt{3})/2 + \\varepsilon})"
+    effectiveness: none
+    standing: historical
+    bound: O(x^{(3-sqrt(3))/2 + eps})
     exponent: 0.63397
     authors: [Hugh Montgomery]
     year: null
@@ -99,19 +111,31 @@ upper_bounds:
       of that page, which swapped the paragraph's exponents until 2026-10-02 (D-515);
       the exponent above stands. Göbel 1979, printed page 180, also reports
       Montgomery's result as lowering 7/11 to (3-sqrt(3))/2, citing Roth and Vaughan.
-  - bound: O(x^{(3+sqrt(2))/7} log x)
+  - id: A-003
+    actor: W
+    regime: All large x
+    display_bound: "W(x) = O(x^{(3+\\sqrt{2})/7}\\log x)"
+    effectiveness: none
+    standing: historical
+    bound: O(x^{(3+sqrt(2))/7} log x)
     exponent: 0.63060
     authors: [Fan Chung, Ronald Graham]
     year: 2009
     source_key: "[Chung–Graham 2009]"
-    local: null
-    retrieved: false
+    local: papers/chung-graham-2009-packing-equal-squares-into-a-large-square
+    retrieved: true
     note: >
       Not read in the primary. The form is as Wang-Dong-Li 2016 and McClenagan 2026
       (PDF page 1) print it, with the factor log x. The square root over log x that
       this archive's cleaned McClenagan transcription carried until 2026-10-02
       (D-515) is not in its PDF.
-  - bound: O(x^{5/8})
+  - id: A-004
+    actor: W
+    regime: All large x (best explicit constant)
+    display_bound: "W(x) \\le (16\\sqrt{2} + 38)\\,x^{5/8}"
+    effectiveness: explicit
+    standing: historical
+    bound: O(x^{5/8})
     exponent: 0.62500
     authors: [Shuang Wang, Tian Dong, Jiamin Li]
     year: 2016
@@ -126,25 +150,44 @@ upper_bounds:
       although the construction's dimensions are fixed only up to asymptotic
       equivalence (m ~ x^{3/4}), so the inequality is not stated for any particular
       range of x.
-  - bound: O(x^{3/5})
+  - id: A-005
+    actor: W
+    regime: All large x (erroneous proof, W_5 flaw)
+    display_bound: "W(x) = O(x^{3/5}) \\text{ (erroneous)}"
+    effectiveness: none
+    standing: erroneous
+    bound: O(x^{3/5})
     exponent: 0.60000
     authors: [Fan Chung, Ronald Graham]
     year: 2020
     source_key: "[Chung–Graham 2020]"
-    local: null
-    retrieved: false
+    local: papers/chung-graham-2020-efficient-packings-unit-squares-large-square
+    retrieved: true
     status: erroneous
     note: >
       McClenagan states the proof "has an error in it, which brings the best known
       bound back". Treat O(x^{3/5}) as dating from 2025, not 2020.
-  - bound: O(x^{3/5})
+  - id: A-006
+    actor: W
+    regime: All large x (unrefereed, unformalized)
+    display_bound: "W(x) = O(x^{3/5})"
+    effectiveness: none
+    standing: current
+    contributors: [hong-duc-bui]
+    bound: O(x^{3/5})
     exponent: 0.60000
     authors: [Hong Duc Bui]
     year: 2025
     source_key: "[Waste-0.6 2025]"
     local: papers/square-packing-x06-wasted-area-2508.04603
     note: Establishes the 2020 claim by a new construction.
-  - bound: O(x^{3/5})
+  - id: A-007
+    actor: W
+    regime: All large x (unrefereed, unformalized)
+    display_bound: "W(x) = O(x^{3/5})"
+    effectiveness: none
+    standing: current
+    bound: O(x^{3/5})
     exponent: 0.60000
     authors: [Rory McClenagan]
     year: 2026
@@ -158,7 +201,15 @@ upper_bounds:
       rendered page 2026-10-02.
 
 lower_bounds:
-  - bound: w(a) >> (||a|| * a)^{1/2}
+  - id: A-008
+    actor: W
+    regime: Away from integers (a(a - floor(a)) > 1/6)
+    display_bound: "W(a) \\gg (a\\lVert a\\rVert)^{1/2}"
+    exponent: 0.50000
+    effectiveness: none
+    standing: historical
+    contributors: [kf-roth, rc-vaughan]
+    bound: w(a) >> (||a|| * a)^{1/2}
     side_condition: a * (a - [a]) > 1/6
     authors: [Klaus Roth, Bob Vaughan]
     year: 1978
@@ -190,7 +241,18 @@ lower_bounds:
       considered as an asymptotic one." Göbel cites Roth and Vaughan for the bound
       and gives no source for the value. DS7 and McClenagan 2026 (PDF page 1) print
       it as an explicit factor, McClenagan as W(x) > 10^{-100} sqrt(x - floor(x)).
-  - bound: >
+  - id: A-009
+    actor: c_star
+    regime: Just below integer sides (k >= 2, v1.1)
+    display_bound: "k^2 - M(k) \\ge 0.033\\log k"
+    exponent: null
+    effectiveness: explicit
+    standing: historical
+    rungs: {V: 3, C: 1}
+    review_artifact: docs/project/reviews/review-2026-10-05-squarepacker-k2-minus-c.md
+    issue: 368
+    contributors: [ryu-sungjoon]
+    bound: >
       k^2 - M(k) >= 0.033 log k for every integer k >= 2, where M(k) is the largest
       number of unit squares in [0,k]^2 that are pairwise disjoint as closed sets and
       log is the natural logarithm. As s(n) < k exactly when n <= M(k) (Lemma 2.1),
@@ -287,7 +349,18 @@ lower_bounds:
       any count the record holds. Neither implies the other; they share only the
       reduction of Lemma 2.1.
 
-  - bound: >-
+  - id: A-010
+    actor: c_star
+    regime: Just below integer sides (k >= 4.62*10^12)
+    display_bound: "k^2 - M(k) \\ge 0.1\\,k^{1/4}"
+    exponent: 0.25000
+    effectiveness: explicit
+    standing: historical
+    rungs: {V: 3, C: 1}
+    review_artifact: docs/project/reviews/review-2026-11-02-ryu-quarter-cube-strongest-tier.md
+    issue: 414
+    contributors: [ryu-sungjoon]
+    bound: >-
       REPORTED: k^2 - M(k) >= 0.1 k^{1/4} for integer k >= 4.62*10^12,
       and liminf (k^2 - M(k))/k^{1/4} >= 0.1696.
     side_condition: >-
@@ -344,7 +417,18 @@ lower_bounds:
       reviews, analogue tests, extensive Claude assistance and no human peer review. The
       theorem settles no count n <= 324, so no result-register entry or small-n lane
       changes.
-  - bound: >-
+  - id: A-011
+    actor: c_star
+    regime: Just below integer sides (k >= 10^8, best effective lower bound)
+    display_bound: "k^2 - M(k) > 0.06285\\,k^{1/3} \\ (k \\ge 10^{24})"
+    exponent: 0.33333
+    effectiveness: explicit
+    standing: current
+    rungs: {V: 3, C: 1}
+    review_artifact: docs/project/reviews/review-2026-11-02-ryu-quarter-cube-strongest-tier.md
+    issue: 414
+    contributors: [ryu-sungjoon]
+    bound: >-
       REPORTED: k^2 - M(k) > 10^-4 sqrt(k) for integer k in [10^8, 2.5*10^15],
       > 7*10^-5 sqrt(k) on [2.5*10^15, 3.5*10^17], and > 0.06 k^{1/3}
       for integer k >= 3.5*10^17; from 10^21 the coefficient is 0.0625.
@@ -397,7 +481,18 @@ lower_bounds:
       argument. The source reports extensive Claude assistance and AI reviews, not
       human peer review. No small-n bound changes.
 
-  - bound: >-
+  - id: A-012
+    actor: c_star
+    regime: Just below integer sides (all k >= 2, v1.2)
+    display_bound: "k^2 - M(k) \\ge 0.0353\\log k \\ (\\forall k \\ge 2)"
+    exponent: null
+    effectiveness: explicit
+    standing: current
+    rungs: {V: 3, C: 1}
+    review_artifact: docs/project/reviews/review-2026-10-08-squarepacker-k2-minus-c-v12.md
+    issue: 368
+    contributors: [ryu-sungjoon]
+    bound: >-
       REPORTED: k^2 - M(k) >= 0.0353 log k for every integer k >= 2;
       k^2 - M(k) >= 1.99954 (log k - 13.06675)/30.418.
     side_condition: Integer sides and unit squares pairwise disjoint as closed sets in [0,k]^2; natural logarithms.
@@ -441,7 +536,19 @@ lower_bounds:
       The earlier version's V3/C1 record and replay remain unchanged. No upstream
       program was executed for this acquisition.
 
-  - bound: >-
+  - id: A-013
+    actor: W
+    regime: Half-integers and uniform away from integers (Lean 4.36.0)
+    display_bound: "W(k + \\tfrac{1}{2}) \\ge c\\,k^{3/5}; \\ W(x) \\ge c\\min(p, p^{3/5}) \\ (p = x\\lVert x\\rVert)"
+    exponent: 0.60000
+    effectiveness: ineffective
+    standing: current
+    rungs: {V: 3, C: 3, S: 5}
+    review_artifact: docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
+    issue: 1117
+    lean_ref: SquarePacking.WastedSpace.halfInteger_three_fifths
+    contributors: [hakan-karakus]
+    bound: >-
       W(k + 1/2) >= c k^{3/5} for an absolute constant c > 0 and every natural k
       (SquarePacking.WastedSpace.halfInteger_three_fifths; manuscript Theorem 1 states
       every integer k >= 1). The same pin also proves uniformWaste_three_fifths,
@@ -510,7 +617,19 @@ lower_bounds:
       register. NOT IN THE REGISTER: results.yaml holds results by the counts n <= 324
       they settle, and this theorem settles none (think-kqi1).
 
-  - bound: >-
+  - id: A-014
+    actor: c_star
+    regime: Just below integer sides (asymptotic exponent, Lean 4.36.0)
+    display_bound: "c^*(k) \\ge c\\,k^{3/8}"
+    exponent: 0.37500
+    effectiveness: ineffective
+    standing: current
+    rungs: {V: 3, C: 3, S: 5}
+    review_artifact: docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
+    issue: 1117
+    lean_ref: SquarePacking.Deficiency.cStar_three_eighths
+    contributors: [hakan-karakus]
+    bound: >-
       c*(k) >= c k^{3/8} for an absolute constant c > 0 and all sufficiently large
       integers k (SquarePacking.Deficiency.cStar_three_eighths), where
       c*(k) = max{c >= 0 : s(k^2 - c) = k}. The same pin also proves
@@ -567,7 +686,18 @@ lower_bounds:
       results.yaml holds results by the counts n <= 324 they settle, and this theorem
       settles none (think-kqi1).
 
-  - bound: >-
+  - id: A-015
+    actor: W
+    regime: Fixed distance delta from integers (smooth kernel, Lean 4.35)
+    display_bound: "W(L) \\ge c_\\delta L^{5/9}"
+    exponent: 0.55556
+    effectiveness: effective_in_principle
+    standing: historical
+    rungs: {V: 3, C: 1, S: 3}
+    review_artifact: docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
+    issue: 1143
+    lean_ref: SquarePacking.unrestricted_five_ninths
+    bound: >-
       W(L) >= c_delta L^{5/9} for every fixed 0 < delta <= 1/2, an existential constant
       c_delta > 0 and threshold L_delta > 0, and every L >= L_delta with
       delta <= {L} <= 1 - delta (SquarePacking.unrestricted_five_ninths over arbitrary
@@ -658,7 +788,19 @@ lower_bounds:
       REGISTER: results.yaml holds results by the counts n <= 324 they settle, and this
       theorem settles none (think-kqi1).
 
-  - bound: >-
+  - id: A-016
+    canonical_id: A-031
+    actor: s
+    regime: Just above integer sides (Lean 4.36.0, local build pending)
+    display_bound: "s(k^2 + 1) - k \\ge c\\,k^{-1/2}; \\ s(k^2 + m) - k \\ge c\\max(k^{-1/2}, m^{3/8}k^{-5/8})"
+    exponent: -0.50000
+    effectiveness: ineffective
+    standing: current
+    rungs: {V: 0, C: 1, S: 4}
+    review_artifact: docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md
+    issue: 1245
+    lean_ref: AboveInt.exists_minimumSide_extra_sqrt
+    bound: >-
       s(k^2 + 1) - k >= c k^{-1/2} and s(k^2 + m) - k >= c k^{-1/2} for an absolute
       constant c > 0 and every integer k >= 1, m >= 1
       (AboveInt.exists_minimumSide_extra_sqrt,
@@ -745,7 +887,17 @@ lower_bounds:
       (think-kqi1).
 
 deficiency_upper_bounds:
-  - bound: >-
+  - id: A-017
+    actor: c_star
+    regime: "Small-k theorem-wide leader (strictly smallest on [15, 33] U [36, 38]; earlier-report ties at k = 34, 39; Lean T-236 V0/C0)"
+    display_bound: "c^*(k) \\le k - 1 - F(k) \\approx \\tfrac{19}{21}k \\ (k \\ge 15)"
+    effectiveness: explicit
+    standing: current
+    rungs: {V: 3, C: 1, S: 4}
+    review_artifact: docs/project/reviews/review-2026-10-14-fang-excess-theorem-and-direct-certificates.md
+    result_ids: [T-163, T-236]
+    contributors: [kevin-fang, evan-daniel]
+    bound: >-
       REPORTED: c*(k) <= k - 1 - F(k) for every integer k >= 15 (Theorem 2), in particular
       c*(k) <= k - 2 (Theorem 1), where c*(k) = max{c : s(k^2-c) = k}. Theorem 1 packs
       n^2 - n + 1 unit squares in a square of side less than n for every n >= 15, by an
@@ -825,7 +977,17 @@ deficiency_upper_bounds:
       which found no blocking defect. Not refereed; the source states that the search, the
       verifier and the bundle were written and run with Claude (Anthropic), directed and
       reviewed by Kevin Fang.
-  - bound: >-
+  - id: A-018
+    actor: c_star
+    regime: "All k >= 6 (L-packing; best-b smallest at k = 6 and tied at k = 9)"
+    display_bound: "c^*(k) \\le 8\\lceil\\sqrt{k - 4}\\rceil - 1 \\ (k \\ge 6)"
+    effectiveness: explicit
+    standing: historical
+    rungs: {V: 3, C: 1}
+    review_artifact: docs/project/reviews/review-2026-10-10-squarepacker-k2-minus-c-upper.md
+    issue: 471
+    contributors: [ryu-sungjoon]
+    bound: >-
       REPORTED: c*(k) <= 8 ceil(sqrt(k-4)) - 1 < 8 sqrt(k-4) + 7 for every integer
       k >= 6 (Theorem 1.4), where c*(k) = max{c : s(k^2-c) = k}. It comes from an
       explicit L-shaped packing of N(k,b) = (k-b)^2 + b(R(k) + R(k-b)) unit squares in a
@@ -881,7 +1043,15 @@ deficiency_upper_bounds:
       Theorem 1.4 for every k >= 6, with an explicit tilt in place of Lemma 4.2's mean-value
       step, standard axioms and no certificates by the source's account; retained in
       web/evand-fang-ryu-lean-2026-10-18/, not built here (think-ahr2, think-dgrc).
-  - bound: >-
+  - id: A-019
+    actor: c_star
+    regime: "Mid-range leader (leads at k = 35; trades lead with Fang Thm A on 40 <= k <= 144,453; strictly beats Hosono through 144,725 and ties through 145,264)"
+    display_bound: "c^*(k) \\le 4\\lceil\\sqrt{2k - 7}\\rceil - 1 \\ (k \\ge 7)"
+    effectiveness: explicit
+    standing: current
+    lean_ref: RyuLayers.packs_sub_4sqrt2_layers
+    contributors: [evan-daniel]
+    bound: >-
       REPORTED: c*(k) <= 4 ceil(sqrt(2k-7)) - 1 < 4 sqrt(2k-7) + 3 for every integer k >= 7,
       where c*(k) = max{c : s(k^2-c) = k}, proved in Lean: k^2 - 4b unit squares pack in a
       square of side less than k with b = ceil(sqrt(2k-7)) (packs_sub_4sqrt2_layers). The
@@ -942,7 +1112,17 @@ deficiency_upper_bounds:
       that the formalization was done with Claude. Not refereed, and no mathematical review
       here yet (think-f8py). It settles no count n <= 324, so it is not in the result
       register.
-  - bound: >-
+  - id: A-020
+    actor: c_star
+    regime: "Mid-range leader (trades lead with Daniel from k = 45 through 144,318; last tie with Hosono at 144,856)"
+    display_bound: "c^*(k) \\le \\lceil\\sqrt{32k}\\rceil \\ (k \\ge 6)"
+    effectiveness: explicit
+    standing: current
+    rungs: {V: 3, C: 1, S: 2}
+    review_artifact: docs/project/reviews/review-2026-10-25-fang-theorem-a.md
+    issue: 797
+    contributors: [kevin-fang]
+    bound: >-
       REPORTED: c*(k) < 4 sqrt(2k) + 1, so c*(k) <= ceil(sqrt(32k)), for every integer
       k >= 6 (Theorem A): s(n) < k for every n <= k^2 - ceil(sqrt(32k)) - 1. Ryu's L-shaped
       packing with both ends of each band filled by axis-parallel rows (lift 0 at one end,
@@ -1026,7 +1206,17 @@ deficiency_upper_bounds:
       register. Not refereed; the source states Claude assistance and two blind
       language-model reviews of the proof, which it says are not an external mathematical
       review. It settles no count n <= 324, so it is not in the result register.
-  - bound: >-
+  - id: A-021
+    actor: c_star
+    regime: "Large k >= 1.6*10^7 (superseded by Hosono #1249; 5 Thm 1.6 point certs still undercut)"
+    display_bound: "c^*(k) < 20.668\\,k^{2/5} + 0.623 \\ (k \\ge 1.6\\times 10^7)"
+    effectiveness: explicit
+    standing: historical
+    rungs: {V: 3, C: 1}
+    review_artifact: docs/project/reviews/review-2026-10-11-final-asymptotic-and-grading.md
+    issue: 471
+    contributors: [ryu-sungjoon]
+    bound: >-
       REPORTED: c*(k) < (20/3)(3/2)^{2/5} 5.03^{3/5} k^{2/5} + (8/3) 5.03 10^{-4/3}
       < 20.668 k^{2/5} + 0.623 for every integer k >= 1.6*10^7 (Theorem 1.2), and
       c*(k) <= (18.89 + o(1)) k^{2/5}.
@@ -1070,7 +1260,17 @@ deficiency_upper_bounds:
       exactly at b = 400, 1600 and 10^4 (two lifts) and finds U <= B* <= Phi(x) b^{2/3}.
       REPLAYED: the source's const_stair.py and stair_check.py (all five k, seven
       controls) reproduce their recorded outputs. Not refereed.
-  - bound: >-
+  - id: A-022
+    actor: c_star
+    regime: "Asymptotic tier v1.0 (k >= 4*10^26, superseded by v1.1 and Hosono #1249)"
+    display_bound: "c^*(k) < 43.06\\,k^{3/8} + 2\\times 10^{-5} \\ (k \\ge 4\\times 10^{26})"
+    effectiveness: explicit
+    standing: historical
+    rungs: {V: 3, C: 1, S: 4}
+    review_artifact: docs/project/reviews/review-2026-10-11-final-asymptotic-and-grading.md
+    issue: 471
+    contributors: [ryu-sungjoon]
+    bound: >-
       REPORTED: c*(k) < (32/5)(5/3)^{3/8} 15.54^{5/8} k^{3/8} + 2*10^-5
       < 43.06 k^{3/8} + 2*10^-5 for every integer k >= 4*10^26 (Theorem 1.1 of version
       1.0; version 1.1 keeps it and supersedes it by the tier A5,
@@ -1105,7 +1305,17 @@ deficiency_upper_bounds:
       explicit computation (one end at b = 10^16 has about 10^16 pieces). The covering is
       the producer's, and no covering written outside the source's AI family exists (W7).
       Not refereed.
-  - bound: >-
+  - id: A-023
+    actor: c_star
+    regime: "12 explicit tiers (k >= 2.48*10^12, superseded everywhere by Hosono #1249)"
+    display_bound: "c^*(k) < 40.62\\,k^{3/8} + 1.4\\times 10^{-5} \\ (\\text{tier A5, } k \\ge 3.4\\times 10^{26})"
+    effectiveness: explicit
+    standing: historical
+    rungs: {V: 3, C: 1, S: 4}
+    review_artifact: docs/project/reviews/review-2026-10-11-final-asymptotic-and-grading.md
+    issue: 486
+    contributors: [ryu-sungjoon]
+    bound: >-
       REPORTED: for each of twelve tiers, c*(k) < C_i k^{3/8} + a_i for every integer
       k >= k_i (Theorem 1.1 of version 1.1): B1 46.31, 2.2*10^13, 0.035; B1s 45.49,
       4.5*10^13, 0.029; B2 45.08, 6.4*10^13, 0.026; A1 48.76, 4.6*10^14, 0.019; A1s 48.38,
@@ -1150,7 +1360,17 @@ deficiency_upper_bounds:
       per tier, the direct un-normalised covering of the tiers C for b <= 10^16, the
       133-instance re-implementation and the fifteen large end packings are reported and
       not in the release. Not refereed.
-  - bound: >-
+  - id: A-024
+    actor: c_star
+    regime: Uniform for ALL K >= 2 (strictly smallest theorem-wide from K >= 145,265)
+    display_bound: "c^*(K) \\le \\lceil 25 K^{3/8}\\rceil - 2 \\ (\\forall K \\ge 2); \\ \\le 21.65\\,K^{3/8} + O(K^{7/20})"
+    effectiveness: explicit
+    standing: current
+    rungs: {V: 3, C: 1, S: 4}
+    review_artifact: docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md
+    issue: 1249
+    contributors: [hiroaki-hosono]
+    bound: >-
       REPORTED: c*(K) <= ceil(25 K^{3/8}) - 2 for every integer K >= 2 (Theorem 1),
       where c*(K) = max{c : s(K^2 - c) = K}, from packings of K^2 - C unit squares with
       0 < C < 25 K^{3/8} in a square of side strictly less than K; and asymptotically
@@ -1233,8 +1453,200 @@ deficiency_upper_bounds:
       ceil(25 K^{3/8}) - 2 is strictly larger than the grid and atlas at every K <= 18
       (think-kqi1).
 
+above_integer_bounds:
+  - id: A-028
+    direction: upper
+    display_bound: "\\delta_k < \\frac{3}{(2k)^{1/3}} + \\frac{3}{(2k)^{2/3}} \\ (\\forall k \\ge 1); \\ n_2 \\le 43"
+    regime: "All k >= 1 (explicit constant; refined §6 tilted-column construction gives delta_43 <= 0.4888 < 1/2; §4 Pell subfamily approaches 1/2 from above)"
+    exponent: -0.33333
+    authors: [Michael J. Kearney, Peter Shiu]
+    contributors: [michael-j-kearney, peter-shiu]
+    year: 2002
+    source_key: "[Kearney–Shiu 2002]"
+    effectiveness: explicit
+    standing: current
+    note: "Published, refereed (EJC 9 #R14). Best explicit-constant upper bound on delta_k = s(k^2 + 1) - k and establishes n_2 <= 43 (combined with Karakuş T-395 s(37) > 6.5 gives proved bracket 7 <= n_2 <= 43)."
+
+  - id: A-029
+    direction: upper
+    display_bound: "\\delta_k = O(k^{-2/5}); \\ s(k^2 + m) - k \\le \\frac{m}{2k} + O(k^{-2/5})"
+    regime: Fixed m >= 1, large k (immediate corollary of W(x) = O(x^{3/5}))
+    exponent: -0.40000
+    authors: [Hong Duc Bui, Rory McClenagan]
+    contributors: [hong-duc-bui]
+    year: 2025
+    source_key: "[Waste-0.6 2025]"
+    effectiveness: none
+    standing: current
+    note: Follows directly from W(x) = O(x^{3/5}) (X-049); unrefereed, unformalized, and carries no explicit constant.
+
+  - id: A-030
+    direction: lower
+    display_bound: "\\delta_k \\ge \\frac{1}{2k - 1} - O(k^{-3})"
+    regime: All k >= 3 (explicit strip-measure lower bound)
+    exponent: -1.00000
+    authors: [Hakan Karakuş]
+    contributors: [hakan-karakus]
+    year: 2026
+    source_key: "[Karakuş 2026]"
+    effectiveness: explicit
+    standing: current
+    rungs: {V: 3, C: 3, S: 3}
+    review_artifact: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    result_ids: [T-083]
+    note: Best completely explicit V3/C3 lower bound on delta_k = s(k^2 + 1) - k for all finite k >= 3 (improving elementary area 1/(2k)).
+
+  - id: A-031
+    direction: lower
+    display_bound: "\\delta_k \\ge c\\,k^{-1/2}; \\ s(k^2 + m) - k \\ge c\\max(k^{-1/2}, m^{3/8}k^{-5/8})"
+    regime: All k >= 1, 1 <= m <= k (exact grid optimality N(x) = k^2 on [k, k + c k^{-1/2}))
+    exponent: -0.50000
+    effectiveness: ineffective
+    standing: current
+    authors: [Evan Daniel]
+    contributors: [evan-daniel]
+    year: 2026
+    source_key: "[Daniel above-integer Lean 2026-12-14]"
+    rungs: {V: 0, C: 1, S: 4}
+    review_artifact: docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md
+    issue: 1245
+    lean_ref: AboveInt.exists_minimumSide_extra_sqrt
+    note: Lean 4.36.0 development audited mathematically and statically (0 escape tokens); local Lean build pending for V3/C3. Also proves an effective signed tile bound yielding s(k^2 + m) - k >= c m^{1/3} k^{-2/3} without Fourier rigidity.
+
+fixed_deficit_families:
+  - id: A-035
+    deficit: 0
+    theorem_range: All k >= 1
+    small_k_status: Complete (trivial area bound)
+    standing: verified
+    rungs: {V: 3, C: 3, S: 1}
+    proof_route: Area bound s(k^2) >= sqrt(k^2) = k matched by the k x k grid.
+    note: Baseline exact integer family.
+
+  - id: A-036
+    deficit: 1
+    theorem_range: All k >= 2
+    small_k_status: Complete (k = 2 is T-237; all k >= 3 via T-084)
+    standing: verified
+    rungs: {V: 3, C: 3, S: 3}
+    proof_route: "Karakuş strip measure (T-084, V3/C3); Lean formalization T-386 (V0/C1, #1144)."
+    result_ids: [T-084, T-237, T-386]
+    review_artifacts: [docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md]
+    contributors: [hakan-karakus, f-gobel, erich-friedman]
+    note: Replaced Nagamochi's refuted Lemma 1 (T-007 / T-085); chelokot's Lean proof is also tracked (think-5i1z).
+
+  - id: A-037
+    deficit: 2
+    theorem_range: All k >= 2
+    small_k_status: Complete
+    standing: verified
+    rungs: {V: 3, C: 3, S: 3}
+    proof_route: chelokot Lean 4.33.0 compensation proof (T-086, built and kernel-verified locally).
+    result_ids: [T-086]
+    contributors: [andrey-vlasenko]
+    note: Replaced Nagamochi's refuted Lemma 1 (T-007) at deficit c = 2.
+
+  - id: A-038
+    deficit: 3
+    theorem_range: All k >= 3 (uniform proof for k >= 6)
+    small_k_status: Complete (k = 3 Kearney-Shiu; k = 4, 7 Bentz 2010; k = 5, 6 Bentz 2016)
+    standing: verified
+    rungs: {V: 3, C: 3, S: 4}
+    proof_route: Evan Daniel Valid7 periodic cover + Lean reduction (T-064, V3/C3); Hosono Lean T-250 (V0/C0).
+    result_ids: [T-064, T-250]
+    contributors: [evan-daniel, hiroaki-hosono, wolfram-bentz, michael-j-kearney, peter-shiu]
+    note: Complete for every k >= 3.
+
+  - id: A-039
+    deficit: 4
+    theorem_range: All k >= 5 reported (uniform for k >= 8)
+    small_k_status: k = 5..10 all V3/C3 (T-052, T-051, T-053, T-062, T-067, T-191); k = 4 (s(12) = 4) reported (T-245/T-385), formally open
+    standing: reported
+    rungs: {V: 0, C: 1, S: 4}
+    proof_route: Evan Daniel ValidTilt9 periodic cover (T-081, V0/C1; independent replay pending think-hwpr); Hosono Lean T-251 (V0/C0).
+    result_ids: [T-081, T-051, T-052, T-053, T-062, T-067, T-191, T-245, T-251, T-385]
+    review_artifacts: [docs/project/reviews/review-2026-10-03-evand-k2m4-claim-chain.md]
+    contributors: [evan-daniel, hiroaki-hosono, benjamin-greff, jatloe]
+    note: Small-k instances k = 5..10 are independently verified V3/C3; uniform family replay and s(12) = 4 remain open.
+
+  - id: A-040
+    deficit: 5
+    theorem_range: All k >= 7 reported (uniform for k >= 10)
+    small_k_status: k = 5 (T-397 s(20) = 5) and k = 7..10 (T-252, T-066, T-184, T-191) V3/C3; k = 6 (T-382 s(31) = 6) V0/C1
+    standing: reported
+    rungs: {V: 0, C: 1, S: 4}
+    proof_route: Khalili and Gharabaghi R = 4 periodic cover + Tight-Tile Lemma (T-298, V0/C1; ~145-180 CPU-h replay pending think-0h7r).
+    result_ids: [T-298, T-397, T-382, T-252, T-066, T-184, T-191]
+    contributors: [joost-de-winter, hiroaki-hosono, benjamin-greff]
+    note: s(20) = 5 closed at V3/C3 on 15 December 2026 (T-397); uniform family replay and review gaps F1/F2 remain pending.
+
+  - id: A-041
+    deficit: 6
+    theorem_range: k >= 9 reviewed (Dec 16 Stage 4 reviews awaiting registration); k = 14 (s(190) = 14) registered V3/C3
+    small_k_status: "k = 14 registered V3/C3 (T-421); k = 9 (s(75) = 9, #1309) and k = 10 (s(94) = 10, #1290) clean-room checked; k = 11..31 (#1290) author-program replayed; #1306 Lean k >= 11 (~1,700 CPU-h replay pending) and #1309 Lean (unbuilt, conditional on cover hypotheses) await registration"
+    standing: partial
+    rungs: {V: 0, C: 1, S: 5}
+    proof_route: "Vachharajani s(190) = 14 (T-421, V3/C3) and conditional Lean k >= 11 (#1306, replay pending); de Winter 10 <= k <= 31 with directional selectors (#1290); Karakuş s(75) = 9 + rectangle bound a, b >= 14 giving k >= 9 (#1309, Lean unbuilt)."
+    result_ids: [T-421]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
+      - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+      - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
+      - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    contributors: [poojan-vachharajani, joost-de-winter, hakan-karakus]
+    note: "Only T-421 (k = 14, V3/C3) is registered in results.yaml so far; aggregate family rung stays V0/C1 pending full replay of #1306 (~1,700 CPU-h) and #1309's unbuilt Lean reduction and Stage 5 registration."
+
+  - id: A-042
+    deficit: 7
+    theorem_range: "k >= 19 reviewed V3/C3 (Dec 19 Stage 4 reviews #1330 and #1331 awaiting registration)"
+    small_k_status: "19 <= k <= 33 clean-room replayed 40/40 (V3/C3, #1330); uniform family k >= 22 verified V3/C3 (#1331, Lean cells k = 19..21 V0/C1 cross-confirmed via #1330); k <= 18 open"
+    standing: partial
+    rungs: {V: 3, C: 3, S: 5}
+    proof_route: "Joost de Winter directional-selector certificates for 19 <= k <= 33 (#1330, V3/C3); Poojan Vachharajani uniform k >= 22 family proof (#1331, V3/C3)."
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+      - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+    contributors: [poojan-vachharajani, joost-de-winter]
+    note: "Both December 19 Stage 4 reviews reached V3/C3 across all k >= 19 (k = 19..21 cross-confirmed via #1330; Lean cells V0/C1) and await Stage 5 registration into results.yaml; small cases k <= 18 remain open."
+
+pending_intake:
+  - id: A-032
+    actor: s
+    claim: "Lean 4 proof claiming sharp above-integer order delta_k asymp k^{-2/5}, s(k^2 + m) - k asymp k^{-2/5} + m/k (1 <= m <= k), exact grid optimality on [k, k + c k^{-2/5}), and waste >= c eps^{-3/2} for any grid-beating packing at side k + eps."
+    authors: [Hakan Karakuş]
+    contributors: [hakan-karakus]
+    date: "2026-12-14"
+    source_ref: "Hakkush-07/square-packing@8be3389 (issue #1245 comment 1)"
+    bead: think-unl7
+    issue: 1245
+    status_note: Unregistered and unreviewed; awaits its own intake packet and Stage 4 mathematical and Lean review before entering verified bounds.
+
+  - id: A-033
+    actor: W
+    claim: "Uniform below-integer waste lower bound W(k - delta) >= c k^{3/8} for all large k, uniformly over 0 < delta <= 1/2 (plus rectangle counterparts)."
+    authors: [Hakan Karakuş]
+    contributors: [hakan-karakus]
+    date: "2026-12-12"
+    source_ref: "Hakkush-07/square-packing@79e7a2e"
+    bead: think-s786
+    status_note: Tracked in intake-watch.yaml under think-s786; unregistered and unreviewed.
+
+  - id: A-034
+    actor: c_star
+    claim: "Lean 4 deficiency upper bound c*(k) < 18.9 k^{2/5} + 35.7 k^{1/5} + 122 for k >= 3*10^5."
+    authors: [Evan Daniel]
+    contributors: [evan-daniel]
+    date: "2026-10-18"
+    source_ref: "evand/square-packing@13da782"
+    bead: think-pf37
+    status_note: Tracked under think-pf37; superseded numerically everywhere on k >= 3*10^5 by Hosono's uniform ceil(25 K^{3/8}) - 2 (#1249), retained as historical Lean milestone context.
+
 related_results:
-  - result: >
+  - id: A-025
+    actor: W
+    standing: current
+    contributors: [hong-duc-bui]
+    result: >
       In computing the asymptotic growth of wasted space it suffices to consider
       packings with only "good" squares (inclination at most 10^{-10}), the notion
       Roth and Vaughan introduced.
@@ -1242,7 +1654,11 @@ related_results:
     year: 2025
     source_key: "[Good-Squares 2025]"
     local: papers/square-packing-good-squares-2504.09489
-  - result: >
+  - id: A-026
+    canonical_id: A-028
+    actor: s
+    standing: current
+    result: >
       With delta_n = s(n^2 + 1) - n, the area bound gives delta_n > 1/(3n), and
       Theorem 2 proves delta_n < 3/(2n)^{1/3} + 3/(2n)^{2/3} for every n >= 1 by a
       simplified Erdős-Graham construction whose waste is O(n^{2/3}); Erdős and
@@ -1254,10 +1670,19 @@ related_results:
     year: 2002
     source_key: "[Kearney–Shiu 2002]"
     local: papers/kearney-shiu-2002-efficient-packing-unit-squares
-  - result: >
-      Open conjecture from the founding paper: with f(a) the maximal total
-      circumference of a non-overlapping squares packed in a unit square,
-      f(k^2 + 1) = 4k.
+  - id: A-027
+    actor: adjacent
+    standing: historical
+    result: >
+      Erdős Problem #106 from the founding paper: with f(n) the maximal sum of side
+      lengths (equivalently 1/4 total circumference) of n non-overlapping squares packed
+      in a unit square, Erdős and Graham (1975) conjectured f(k^2 + 1) = k.
+      UPDATED 2026-12-17 against T. F. Bloom's Erdős Problems #106
+      (https://www.erdosproblems.com/106, last edited 2026-08-28): Baek, Koizumi, and
+      Ueoro (2024) proved the axis-parallel analogue g(k^2 + 1) = k; Raj Singh (2026)
+      proved k(f(k^2 + 1) - k) is non-decreasing; and the original rotatable conjecture
+      is reported disproved in 2026 via f(17) > 4 (Claude Opus 5 prompted by Silverstein,
+      unverified locally here), leaving f(10) = 3 open.
     authors: [Paul Erdős, Ronald Graham]
     year: 1975
     source_key: "[Erdős–Graham 1975]"

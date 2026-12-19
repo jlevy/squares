@@ -3,18 +3,38 @@ $id: https://github.com/jlevy/squares/packing/frontier/asymptotic-waste-bounds.s
 title: AsymptoticWasteBounds
 description: >
   Bounds on W(x), the wasted area when a square of side x is packed with unit
-  squares. Upper bounds are a chain of successive improvements valid for every
-  large x; the lower-bound side holds Roth and Vaughan's bound, which vanishes as
-  the side approaches an integer, and Ryu's 2026 preprint bounds for exactly that
-  limit. A third list, deficiency_upper_bounds, holds upper bounds for that limit
-  alone: on c*(k) = max{c : s(k^2 - c) = k}, which is lim_{x -> k^-} W(x) - 1 at an
-  integer side k. Roth and Vaughan's obstruction keeps every bound on W(x) for all
-  large x at exponent 1/2 or more, because of the half-integers, but it vanishes as
-  x -> k^-, so a bound there may have a smaller exponent and is not a bound on W(x)
-  at a generic x.
+  squares, alongside deficiency c*(k) = max{c : s(k^2 - c) = k} = lim_{x -> k^-} W(x) - 1,
+  above-integer side-excess bounds on delta_k = s(k^2 + 1) - k, fixed-deficit exact
+  families s(k^2 - c) = k, and tracked pending-intake asymptotic claims.
+  Upper bounds on W(x) are a chain of successive improvements valid for every large x
+  (exponent bounded strictly above 0.5 by Roth-Vaughan and never carrying a `constant`
+  property, preserving cases/asymptotic/deficiency_family.py's freshness guard).
 type: object
 additionalProperties: false
 required: [quantity, definition, open_problem, upper_bounds, lower_bounds, relevance_to_small_n]
+$defs:
+  rungs:
+    type: object
+    additionalProperties: false
+    required: [V, C]
+    properties:
+      V: {type: integer, minimum: 0, maximum: 5}
+      C: {type: integer, minimum: 0, maximum: 5}
+      S: {type: integer, minimum: 1, maximum: 5}
+  actor:
+    enum: [W, c_star, s, adjacent]
+  effectiveness:
+    enum: [explicit, effective_in_principle, ineffective, none]
+  standing:
+    enum: [current, historical, erroneous, pending_intake]
+  result_ids:
+    type: array
+    uniqueItems: true
+    items: {type: string, pattern: '^T-[0-9]{3}$'}
+  contributors:
+    type: array
+    uniqueItems: true
+    items: {type: string, pattern: '^[a-z0-9-]+$'}
 properties:
   quantity: {type: string}
   definition: {type: string}
@@ -26,8 +46,12 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [bound, exponent, authors, year, source_key]
+      required: [id, bound, exponent, authors, year, source_key]
       properties:
+        id: {type: string, pattern: '^A-[0-9]{3}$'}
+        actor: {$ref: '#/$defs/actor'}
+        regime: {type: string, minLength: 1}
+        display_bound: {type: string, minLength: 1}
         bound: {type: string, minLength: 1}
         exponent:
           type: number
@@ -39,6 +63,7 @@ properties:
             every large x. A bound for integer sides approached from below only
             belongs in deficiency_upper_bounds, which has no such floor.
         authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"], description: Path under resources/, without extension.}
@@ -46,6 +71,13 @@ properties:
         status:
           enum: [erroneous]
           description: Present only on a bound whose published proof is known to be flawed.
+        effectiveness: {$ref: '#/$defs/effectiveness'}
+        standing: {$ref: '#/$defs/standing'}
+        rungs: {$ref: '#/$defs/rungs'}
+        review_artifact: {type: string, minLength: 1}
+        issue: {type: integer, minimum: 1}
+        lean_ref: {type: string, minLength: 1}
+        result_ids: {$ref: '#/$defs/result_ids'}
         note: {type: string}
   lower_bounds:
     type: array
@@ -53,11 +85,23 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [bound, authors, year, source_key, confidence]
+      required: [id, bound, authors, year, source_key, confidence]
       properties:
+        id: {type: string, pattern: '^A-[0-9]{3}$'}
+        canonical_id:
+          type: string
+          pattern: '^A-[0-9]{3}$'
+          description: Optional pointer when a legacy row has its canonical displayed record in another section.
+        actor: {$ref: '#/$defs/actor'}
+        regime: {type: string, minLength: 1}
+        display_bound: {type: string, minLength: 1}
         bound: {type: string, minLength: 1}
+        exponent:
+          type: [number, "null"]
+          description: Decimal value of the leading exponent (or null for logarithmic growth).
         side_condition: {type: string}
         authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"]}
@@ -75,6 +119,13 @@ properties:
             The explicit constant, or an explicit statement that the source gives
             none. Never omitted, because a phantom constant is exactly the error
             this dataset exists to prevent.
+        effectiveness: {$ref: '#/$defs/effectiveness'}
+        standing: {$ref: '#/$defs/standing'}
+        rungs: {$ref: '#/$defs/rungs'}
+        review_artifact: {type: string, minLength: 1}
+        issue: {type: integer, minimum: 1}
+        lean_ref: {type: string, minLength: 1}
+        result_ids: {$ref: '#/$defs/result_ids'}
         corollary: {type: string}
         complementary_case: {type: string}
         note: {type: string}
@@ -89,8 +140,12 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [bound, side_condition, authors, year, source_key, confidence, constant]
+      required: [id, bound, side_condition, authors, year, source_key, confidence, constant]
       properties:
+        id: {type: string, pattern: '^A-[0-9]{3}$'}
+        actor: {$ref: '#/$defs/actor'}
+        regime: {type: string, minLength: 1}
+        display_bound: {type: string, minLength: 1}
         bound: {type: string, minLength: 1}
         exponent:
           type: number
@@ -101,6 +156,7 @@ properties:
             at 1/2: Roth and Vaughan's obstruction does not reach x -> k^-.
         side_condition: {type: string, minLength: 1}
         authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"]}
@@ -114,6 +170,13 @@ properties:
           description: >
             The explicit constant and threshold, or an explicit statement that
             the source gives none.
+        effectiveness: {$ref: '#/$defs/effectiveness'}
+        standing: {$ref: '#/$defs/standing'}
+        rungs: {$ref: '#/$defs/rungs'}
+        review_artifact: {type: string, minLength: 1}
+        issue: {type: integer, minimum: 1}
+        lean_ref: {type: string, minLength: 1}
+        result_ids: {$ref: '#/$defs/result_ids'}
         corollary: {type: string}
         complementary_case: {type: string}
         note: {type: string}
@@ -165,15 +228,98 @@ properties:
                 recomputed_by: {const: packing/cases/asymptotic/deficiency_family.py}
                 assessed: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}
                 note: {type: string, minLength: 1}
+  above_integer_bounds:
+    type: array
+    description: >
+      Bounds on the side-excess just above integer squares: delta_k = s(k^2 + 1) - k
+      and s(k^2 + m) - k for 1 <= m <= k, together with exact grid-optimality shelves
+      N(x) = k^2 on [k, k + delta_k).
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, direction, display_bound, regime, authors, year, effectiveness, standing, note]
+      properties:
+        id: {type: string, pattern: '^A-[0-9]{3}$'}
+        direction: {enum: [upper, lower]}
+        display_bound: {type: string, minLength: 1}
+        regime: {type: string, minLength: 1}
+        exponent: {type: [number, "null"]}
+        authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
+        year: {type: [integer, "null"]}
+        source_key: {type: string}
+        effectiveness: {$ref: '#/$defs/effectiveness'}
+        standing: {$ref: '#/$defs/standing'}
+        rungs: {$ref: '#/$defs/rungs'}
+        review_artifact: {type: string, minLength: 1}
+        issue: {type: integer, minimum: 1}
+        lean_ref: {type: string, minLength: 1}
+        result_ids: {$ref: '#/$defs/result_ids'}
+        note: {type: string, minLength: 1}
+  fixed_deficit_families:
+    type: array
+    description: >
+      Fixed-deficit exact optimality families s(k^2 - c) = k (the finite face of c*(k)
+      and Friedman's Conjecture 1), linking theorem-wide proofs and small-k instances
+      to results.yaml and Stage 4 reviews.
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, deficit, theorem_range, small_k_status, standing, proof_route, note]
+      properties:
+        id: {type: string, pattern: '^A-[0-9]{3}$'}
+        deficit: {type: integer, minimum: 0}
+        theorem_range: {type: string, minLength: 1}
+        small_k_status: {type: string, minLength: 1}
+        standing: {enum: [verified, reported, partial, open]}
+        rungs: {$ref: '#/$defs/rungs'}
+        proof_route: {type: string, minLength: 1}
+        result_ids: {$ref: '#/$defs/result_ids'}
+        review_artifacts:
+          type: array
+          uniqueItems: true
+          items: {type: string, minLength: 1}
+        contributors: {$ref: '#/$defs/contributors'}
+        note: {type: string, minLength: 1}
+  pending_intake:
+    type: array
+    description: >
+      Unregistered, unreviewed external asymptotic claims tracked in intake watches or
+      issue comments, surfaced transparently with a Pending Intake badge and never
+      folded into verified bounds until Stage 4 review completes.
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, actor, claim, authors, date, source_ref, status_note]
+      properties:
+        id: {type: string, pattern: '^A-[0-9]{3}$'}
+        actor: {$ref: '#/$defs/actor'}
+        claim: {type: string, minLength: 1}
+        authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
+        date: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}
+        source_ref: {type: string, minLength: 1}
+        bead: {type: string, pattern: '^think-[a-z0-9]{4}$'}
+        issue: {type: integer, minimum: 1}
+        status_note: {type: string, minLength: 1}
   related_results:
     type: array
     items:
       type: object
       additionalProperties: false
-      required: [result, authors, year, source_key]
+      required: [id, result, authors, year, source_key]
       properties:
+        id: {type: string, pattern: '^A-[0-9]{3}$'}
+        canonical_id:
+          type: string
+          pattern: '^A-[0-9]{3}$'
+          description: Optional pointer when a legacy row has its canonical displayed record in another section.
+        actor: {$ref: '#/$defs/actor'}
         result: {type: string}
         authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"]}
+        standing: {$ref: '#/$defs/standing'}
+        note: {type: string}
