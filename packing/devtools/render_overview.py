@@ -1807,6 +1807,7 @@ def asymptotics_page() -> Page:
         title="Asymptotics",
         description=ASYMPTOTICS_DESCRIPTION,
         toc=True,
+        strict_anchors=True,
         page_scripts=(TABLE_SCRIPT,),
     )
 

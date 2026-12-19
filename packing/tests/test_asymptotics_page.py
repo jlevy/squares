@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import re
+
+import pytest
+
 from devtools import render_asymptotics, render_overview, site_navigation
 
 
-def test_asymptotics_page_renders_three_actors_four_svgs_and_tables() -> None:
+def test_asymptotics_page_renders_three_actors_four_svgs_and_all_canonical_anchors() -> None:
     page = render_overview.asymptotics_page()
     assert page.name == "asymptotics.html"
     body = page.html
@@ -15,24 +19,45 @@ def test_asymptotics_page_renders_three_actors_four_svgs_and_tables() -> None:
     assert 'id="fig-cstar-crossover"' in body
     assert 'id="fig-row-anatomy"' in body
     assert body.count('class="site-asym-svg"') == 4
-    # Key row anchors across all three registers
-    for anchor in (
-        "A-001",
-        "A-013",
-        "A-014",
-        "A-024",
-        "A-028",
-        "A-032",
-        "G-001",
-        "E-001",
-        "Q-001",
-        "Q-025",
-    ):
-        assert f'id="{anchor}"' in body
-    # Evan Daniel attribution and Lean Conjectures citation
+
+    # Every canonical YAML register entry renders a live DOM anchor, and every internal
+    # href="#..." on the page resolves to a unique id (A3 / #1338 A2).
+    ids = re.findall(r'\bid="([^"]+)"', body)
+    assert len(ids) == len(set(ids)), "duplicate DOM id on asymptotics.html"
+    id_set = set(ids)
+    asym, gen, questions_doc = render_asymptotics.load_registers()
+    expected_ids = render_asymptotics.anchored_register_ids(asym, gen, questions_doc)
+    missing = sorted(expected_ids - id_set)
+    assert missing == [], f"unrendered canonical register rows: {missing}"
+
+    fragments = re.findall(r'<a\b[^>]*\bhref="#([^"]+)"', body)
+    assert fragments
+    broken = sorted({frag for frag in fragments if frag not in id_set})
+    assert broken == [], f"broken in-page fragment links: {broken}"
+
+    # No raw TeX braces/underscores in hero cards, and fragment cards use data-go="scroll" (A7).
+    cards_html = render_asymptotics.executive_frontier_cards()
+    assert "x^{3/5}" not in cards_html
+    assert "K^{3/8}" not in cards_html
+    assert "n_2" not in cards_html
+    assert 'data-go="scroll"' in cards_html
+    assert 'data-go="page"' not in cards_html
+
+    # All four declared dynamic_metric hooks render live corpus/register prose (B4).
+    assert body.count("Live corpus metric") == 3
+    assert body.count("Live register metric") == 1
+
+    # No dead .site-reset buttons; every <select data-filter="k"> matches data-k rows (A5).
+    assert "site-reset" not in body
+    filter_keys = re.findall(r'<select data-filter="([^"]+)"', body)
+    assert filter_keys
+    assert len(filter_keys) == len(set(filter_keys)), "filter keys collide across tables"
+    for key in filter_keys:
+        assert f'data-{key}="' in body
+
+    # Evan Daniel attribution, Lean Conjectures citation, and table.js asset reuse.
     assert "evand.github.io/square-packing/problems.html" in body
     assert "Conjectures.lean" in body
-    # Reuses hashed table.js asset with zero new JS assets
     assert "assets/js/table." in body
     assert "{{" not in body
 
@@ -43,17 +68,166 @@ def test_asymptotics_page_is_deterministic() -> None:
     assert first == second
 
 
-def test_live_staircase_and_first_open_plateau_are_computed_from_frontier() -> None:
+def test_live_staircase_respects_monotonicity_exact_decimal_and_empty_input() -> None:
     cases = render_asymptotics.load_cases()
     staircase = render_asymptotics.compute_cstar_staircase(cases)
     by_k = {row["k"]: row for row in staircase}
     assert by_k[2]["proved_ge"] == 2
     assert by_k[3]["proved_ge"] == 3
     assert by_k[3]["packing_le"] == 3
+    assert by_k[5]["proved_ge"] == 5
+    assert by_k[5]["exact"] is True
+    assert by_k[10]["packing_le"] <= 9
+    # A1: s(190) = 14 (T-421, c = 6) must prove c*(14) >= 6 despite un-propagated n=191..192.
+    assert by_k[14]["proved_ge"] >= 6
+
+    # B3: Empty corpus returns [] without crashing.
+    assert render_asymptotics.compute_cstar_staircase([]) == []
+
+    # B3: Exact Decimal rejects sub-integer rounded lower bounds and honors tight packings.
+    synthetic = [
+        {
+            "n": 1,
+            "verified_lower_bound": {"value": "1"},
+            "verified_upper_bound": {"value": "1"},
+        },
+        {
+            "n": 2,
+            "verified_lower_bound": {"value": "1.9999999999999996"},
+            "verified_upper_bound": {"value": "1.9999999995"},
+        },
+        {
+            "n": 3,
+            "verified_lower_bound": {"value": "1.9999999999995"},
+            "verified_upper_bound": {"value": "2"},
+        },
+        {
+            "n": 4,
+            "verified_lower_bound": {"value": "2"},
+            "verified_upper_bound": {"value": "2"},
+        },
+    ]
+    syn_row = render_asymptotics.compute_cstar_staircase(synthetic)[0]
+    assert syn_row["k"] == 2
+    assert syn_row["proved_ge"] == 0
+    assert syn_row["packing_le"] == 1
+    assert syn_row["boundary_n"] == 2
+
+    # Missing cases never emit broken cases/0.html links.
+    minimal = [{"n": 4, "verified_lower_bound": {"value": "2"}}]
+    min_row = render_asymptotics.compute_cstar_staircase(minimal)[0]
+    assert min_row["packing_le"] == 2
+    assert min_row["boundary_n"] == 1
+    assert min_row["boundary_in_corpus"] is False
+    assert "cases/0.html" not in render_asymptotics.cstar_staircase_table(minimal)
+    assert "cases/1.html" not in render_asymptotics.cstar_staircase_table(minimal)
+
+
+def test_compute_first_open_plateau_enforces_verified_ceiling_contract() -> None:
+    cases = render_asymptotics.load_cases()
     plateau = render_asymptotics.compute_first_open_plateau(cases)
     assert plateau["first_open_n"] is not None
     assert plateau["first_open_n"] >= 18
     assert plateau["corpus_max_n"] >= 324
+    assert plateau["record_candidates"] == [290]
+
+    # Empty corpus guard (B3).
+    empty = render_asymptotics.compute_first_open_plateau([])
+    assert empty == {"first_open_n": None, "record_candidates": [], "corpus_max_n": 0}
+
+    # A2: Integer verified_upper_bound ceiling (vu = 6) with vl_next < 6 MUST stay open!
+    ceiling_open = [
+        {
+            "n": 2,
+            "verified_lower_bound": {"value": "5.89525"},
+            "verified_upper_bound": {"value": "6"},
+        },
+        {
+            "n": 3,
+            "verified_lower_bound": {"value": "5.9782405"},
+            "verified_upper_bound": {"value": "6"},
+        },
+    ]
+    assert render_asymptotics.compute_first_open_plateau(ceiling_open)["first_open_n"] == 2
+
+    # A2: Unverified reported_upper_bound must NOT rule out a verified plateau.
+    reported_only = [
+        {"n": 2, "reported_upper_bound": {"value": "2.1"}},
+        {
+            "n": 3,
+            "verified_lower_bound": {"value": "2.5"},
+            "reported_upper_bound": {"value": "2.5"},
+        },
+    ]
+    assert render_asymptotics.compute_first_open_plateau(reported_only)["first_open_n"] == 2
+
+    # A2: Exact integer equality vu_n == vl_next == k rules out a *non-integer* plateau.
+    all_ruled_out = [
+        {"n": 2, "verified_upper_bound": {"value": "2"}},
+        {
+            "n": 3,
+            "verified_lower_bound": {"value": "2"},
+            "verified_upper_bound": {"value": "2"},
+        },
+    ]
+    ruled = render_asymptotics.compute_first_open_plateau(all_ruled_out)
+    assert ruled["first_open_n"] is None
+    # B4: first_open_n is None still emits a live metric summary sentence.
+    q_doc = {
+        "questions": [
+            {
+                "id": "Q-017",
+                "actor": "s",
+                "title": "Plateaus",
+                "statement": "s(n)=s(n+1)",
+                "status": "open_question",
+                "scope": "one_n",
+                "attributed_to": "Test",
+                "current_state": "Base.",
+                "dynamic_metric": "first_open_plateau",
+            }
+        ]
+    }
+    html_out = render_asymptotics.open_questions_table(q_doc, all_ruled_out)
+    assert "rule out non-integer plateaus for every pair n &lt; 3" in html_out
+
+
+def test_html_escaping_and_external_url_scheme_validation() -> None:
+    bad_intake = {
+        "pending_intake": [
+            {
+                "id": "A-999",
+                "actor": "s",
+                "authors": ['A <em> & "B"'],
+                "date": "2026-12-19 <tag>",
+                "source_ref": "ref&1",
+                "claim": "x < y",
+                "status_note": "ok",
+            }
+        ]
+    }
+    out = render_asymptotics.pending_intake_block(bad_intake)
+    assert "<em>" not in out
+    assert "&lt;em&gt; &amp; &quot;B&quot;" in out
+    assert "&lt;tag&gt;" in out
+
+    bad_q = {
+        "questions": [
+            {
+                "id": "Q-999",
+                "actor": "W",
+                "title": "Bad URL",
+                "statement": "x",
+                "status": "open_question",
+                "scope": "all_n",
+                "attributed_to": "Test",
+                "current_state": "Test.",
+                "external_url": "javascript:alert(1)",
+            }
+        ]
+    }
+    with pytest.raises(ValueError, match="Unsupported external URL scheme"):
+        render_asymptotics.open_questions_table(bad_q, [])
 
 
 def test_asymptotics_navigation_and_breadcrumbs() -> None:
@@ -62,8 +236,8 @@ def test_asymptotics_navigation_and_breadcrumbs() -> None:
     assert '<span aria-current="page">Asymptotics</span>' in crumbs
 
 
-def test_plotted_deficiency_helpers_match_cases_asymptotic() -> None:
-    """Figure 3 helpers stay pure-stdlib while matching cases.asymptotic exactly."""
+def test_plotted_deficiency_helpers_match_cases_asymptotic_and_guard_domains() -> None:
+    """Figure 3 helpers stay pure-stdlib, match cases.asymptotic, and guard domains."""
     from cases.asymptotic import (  # noqa: PLC0415
         deficiency_family as def_family,
     )
@@ -74,7 +248,21 @@ def test_plotted_deficiency_helpers_match_cases_asymptotic() -> None:
 
     for k, expected in render_asymptotics.FANG_THEOREM_TWO_SAMPLES.items():
         assert expected == fang.theorem_two(k)
-    for k in (10, 40, 100, 1000, 10000, 145265, 10**6, 10**12):
+    for k in (10, 40, 100, 1000, 10_000, 145_265, 10**6, 10**12, 10**27):
         assert render_asymptotics.daniel_layers(k) == def_family.daniel_layers(k)
         assert render_asymptotics.fang_theorem_a(k) == fang_theorem_a.theorem_a(k)
         assert render_asymptotics.wand125_theorem_1(k) == def_family.wand125_theorem_1(k)
+
+    with pytest.raises(ValueError, match="k >= 7"):
+        render_asymptotics.daniel_layers(6)
+    with pytest.raises(ValueError, match="k >= 6"):
+        render_asymptotics.fang_theorem_a(5)
+    with pytest.raises(ValueError, match="k >= 2"):
+        render_asymptotics.wand125_theorem_1(1)
+
+
+def test_row_anatomy_svg_handles_non_default_k_within_viewbox() -> None:
+    cases = render_asymptotics.load_cases()
+    svg = render_asymptotics.row_anatomy_svg(cases, k=10)
+    xs = [float(x) for x in re.findall(r'\bx1="([^"]+)"|\bx="([^"]+)"', svg) for x in x if x]
+    assert all(0.0 <= val <= 760.0 for val in xs)

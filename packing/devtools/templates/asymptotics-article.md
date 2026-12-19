@@ -34,9 +34,10 @@ Two caveats separate this from a finished chapter: Karakuş’s Lean constant is
 **ineffective** (proved by compactness), whereas Bui and McClenagan’s upper bounds are
 **unrefereed, unformalized, and carry no explicit constant** (Wang, Dong, and Li’s
 $(16\sqrt{2} + 38)\,x^{5/8}$ remains the sharpest explicit upper bound).
-For the companion **covering waste** $C(x) = s'(x) - x^2$, Wang, Dong, and Li’s
-$O(x^{5/8})$ also remains the best valid upper bound because Chung and Graham (2020)
-Theorem 2 inherited their flawed $W_5$ recursion.
+For the companion **covering waste** $C(x) = N_{\mathrm{cov}}(x) - x^2$ (where
+$N_{\mathrm{cov}}(x)$ is the minimum number of unit squares covering $[0, x]^2$), Wang,
+Dong, and Li’s $O(x^{5/8})$ also remains the best valid upper bound because Chung and
+Graham (2020) Theorem 2 inherited their flawed $W_5$ recursion.
 
 {{W_SQUEEZE_PLOT}}
 
@@ -108,6 +109,8 @@ moduli spaces, continuous LP duality and method obstructions, and adjacent pierc
 hitting problems.
 
 {{GENERAL_THEOREMS_TABLE}}
+
+{{RELATED_ADJACENT_RESULTS}}
 
 <h2 id="open-problems" class="site-title">5. Open Problems, Verification Gaps, and Historical Errata</h2>
 
