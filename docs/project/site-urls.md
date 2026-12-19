@@ -2335,6 +2335,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 
 | Physical path | Bytes | Reason |
 | --- | ---: | --- |
+| asymptotics.html | 750,000 | The Asymptotics and General Theorems page combines four inline SVG figures, live small-k c*(k) staircase tables, and prepared KaTeX formulas across eight structured register tables (W(x), c*(k), s(n), general theorems, 27 open questions, and errata); prepared HTML measures 692,077 bytes in hosted CI on 19 December 2026 (think-7nv2), past the 600,000 page ceiling. The ceiling moves to 750,000 as a measured choice well inside the hard two-megabyte limit, leaving 57,923 bytes of headroom; its timing was not re-measured. |
 | atlas.html | 400,000 | On 22 October 2026 the standalone 324-case Visual Atlas measures 295,318 bytes with every drawing visible by default and one shared case popover. The 400,000-byte ceiling leaves 104,682 bytes above this measurement. The complete bounds table has its own Frontier Survey budget. |
 | cases/11.html | 500,000 | Complete n=11 proof/certificate record and prepared bounds measure 416,870 bytes. |
 | cases/17.html | 575,000 | Complete n=17 proof/certificate record and prepared bounds measure 560,811 bytes on 15 December 2026 after T-417..T-420 closed n = 17 at Bidwell's exact degree-18 algebraic side. |

@@ -39,6 +39,18 @@ REGISTRATION_DATE = "2026-12-17"
 HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
+    "asymptotics.html": (
+        750_000,
+        (
+            "The Asymptotics and General Theorems page combines four inline SVG figures, "
+            "live small-k c*(k) staircase tables, and prepared KaTeX formulas across eight "
+            "structured register tables (W(x), c*(k), s(n), general theorems, 27 open "
+            "questions, and errata); prepared HTML measures 692,077 bytes in hosted CI "
+            "on 19 December 2026 (think-7nv2), past the 600,000 page ceiling. The ceiling "
+            "moves to 750,000 as a measured choice well inside the hard two-megabyte "
+            "limit, leaving 57,923 bytes of headroom; its timing was not re-measured."
+        ),
+    ),
     "synopsis/the-program-at-a-glance.html": (
         850_000,
         (
