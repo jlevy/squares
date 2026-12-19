@@ -16,6 +16,13 @@ family scope as unassessed currentness, with its review bead, until an assessmen
 whether that scope is current; the gate holds every assessment to the family's
 maintained comparison (`cases.asymptotic.deficiency_family`). They neither create a
 result nor change authorship, scope, assurance or significance in the result register.
+
+Two-register cross-index contract (think-kqi1 / think-zxxr): universal asymptotic and
+general theorems carry stable `A-NNN` and `G-NNN` IDs in
+`packing/frontier/asymptotic-waste-bounds.yaml` and `packing/frontier/general-theorems.yaml`
+with `contributors` and `result_ids` cross-links back to finite `T-NNN` projections in
+`results.yaml`. Contributor Profiles read those two pure-YAML registers directly without
+conflating finite case coverage with universal proofs or importing `cases.asymptotic`.
 """
 
 from __future__ import annotations
