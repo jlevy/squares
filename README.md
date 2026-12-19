@@ -96,11 +96,13 @@ The most significant since August 2026:
   $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all $k \ge 14$
   ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s $s(94) = 10$ and
   $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md)) verified
-  $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—closing $c = 4$ ($k \ge 5$) and
-  $c = 5$ ($k \ge 7$) at `V3/C3` by monotonicity (while Vachharajani’s Lean 4.36.0
-  formalization [T-428](packing/frontier/RESULTS.md) stays `V0/C1`). Four December 19
-  Stage 4 `V3/C3` reviews (`#1333`, `#1325`, `#1330`, `#1331`) also cover $c = 7$ for
-  all $k \ge 11$ awaiting registration.
+  $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—closing the $k \ge 9$ tails of $c = 4$
+  and $c = 5$ at `V3/C3` by monotonicity alongside earlier small-`k` `V3/C3` covers
+  ($c = 4$ for $k \ge 5$, $c = 5$ for $k \ge 7$), while Vachharajani’s Lean 4.36.0
+  formalization [T-428](packing/frontier/RESULTS.md) stays `V0/C1`. Four December 19
+  Stage 4 `V3/C3` reviews (`#1333`, `#1325`, `#1330`, and `#1331`’s uniform $k \ge 22$
+  proof, with its unbuilt Lean cells $k = 19\ldots 21$ at `V0/C1`) also cover $c = 7$
+  for all $k \ge 11$ awaiting registration.
 - **Seventeen squares settled:** on 15 December 2026 DrTorkal proved that John Bidwell’s
   1998 packing is optimal, establishing $s(17) = 4.67553009360455\ldots$ at `V3/C3`
   ([T-417](packing/frontier/RESULTS.md)), together with the exact optimal moduli space
