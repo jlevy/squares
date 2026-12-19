@@ -279,6 +279,7 @@ def cross_checks() -> list[str]:
         for b in a.get(side, [])
         if b["confidence"] == "reconstructed" and not b.get("note")
     )
+    errs.extend(asymptotic_register_checks(a))
     evidence_document = safe_load((FRONTIER / "evidence.yaml").read_text(encoding="utf-8"))
     evidence_records = evidence_document["evidence"]
     evidence_ids = [record["id"] for record in evidence_records]
@@ -317,6 +318,94 @@ def cross_checks() -> list[str]:
     dupes = {k for k in keys if keys.count(k) > 1}
     if dupes:
         errs.append(f"source-availability: key in both lists or duplicated: {sorted(dupes)}")
+    return errs
+
+
+def asymptotic_register_checks(asymptotic_doc: dict | None = None) -> list[str]:
+    """Cross-file invariants for asymptotic, general-theorem, and open-question registers."""
+    errs: list[str] = []
+    asym = (
+        safe_load((FRONTIER / "asymptotic-waste-bounds.yaml").read_text(encoding="utf-8"))
+        if asymptotic_doc is None
+        else asymptotic_doc
+    )
+    assert isinstance(asym, dict)
+    general_doc = safe_load((FRONTIER / "general-theorems.yaml").read_text(encoding="utf-8"))
+    questions_doc = safe_load((FRONTIER / "open-questions.yaml").read_text(encoding="utf-8"))
+    results_doc = safe_load((FRONTIER / "results.yaml").read_text(encoding="utf-8"))
+    known_results = {row["id"] for row in results_doc["results"]}
+    known_people = {path.stem for path in CONTRIBUTORS.glob("*.md")}
+
+    asym_ids: list[str] = []
+    asym_rows: list[tuple[str, dict]] = []
+    for section in (
+        "upper_bounds",
+        "lower_bounds",
+        "deficiency_upper_bounds",
+        "above_integer_bounds",
+        "fixed_deficit_families",
+        "pending_intake",
+        "related_results",
+    ):
+        for row in asym.get(section, []):
+            row_id = row.get("id")
+            if row_id:
+                asym_ids.append(row_id)
+                asym_rows.append((f"asymptotic.{section}:{row_id}", row))
+            if section == "upper_bounds" and "constant" in row:
+                errs.append(f"asymptotic.upper_bounds:{row_id}: must not carry a constant key")
+
+    gen_ids: list[str] = []
+    gen_rows: list[tuple[str, dict]] = []
+    for row in general_doc.get("theorems", []):
+        gen_ids.append(row["id"])
+        gen_rows.append((f"general-theorems:{row['id']}", row))
+    for row in general_doc.get("errata", []):
+        gen_ids.append(row["id"])
+        gen_rows.append((f"general-theorems.errata:{row['id']}", row))
+
+    q_ids: list[str] = []
+    q_rows: list[tuple[str, dict]] = []
+    for row in questions_doc.get("questions", []):
+        q_ids.append(row["id"])
+        q_rows.append((f"open-questions:{row['id']}", row))
+
+    for label, id_list in (
+        ("asymptotic-waste-bounds", asym_ids),
+        ("general-theorems", gen_ids),
+        ("open-questions", q_ids),
+    ):
+        dupes = sorted({item for item in id_list if id_list.count(item) > 1})
+        if dupes:
+            errs.append(f"{label}: duplicate ids: {dupes}")
+
+    known_all_ids = set(asym_ids) | set(gen_ids) | known_results
+
+    for where, row in asym_rows + gen_rows + q_rows:
+        errs.extend(
+            f"{where}: unknown result_id {rid}"
+            for rid in row.get("result_ids", [])
+            if rid not in known_results
+        )
+        errs.extend(
+            f"{where}: unknown contributor {slug!r}"
+            for slug in row.get("contributors", [])
+            if slug not in known_people
+        )
+        review_paths: list[str] = []
+        if row.get("review_artifact"):
+            review_paths.append(row["review_artifact"])
+        review_paths.extend(row.get("review_artifacts", []))
+        review_paths.extend(row.get("repo_refs", []))
+        for rel in review_paths:
+            target = (REPO / rel).resolve()
+            if not target.is_relative_to(REPO.resolve()) or not target.is_file():
+                errs.append(f"{where}: path does not exist: {rel}")
+        errs.extend(
+            f"{where}: unknown related_id {ref}"
+            for ref in row.get("related_ids", [])
+            if ref not in known_all_ids
+        )
     return errs
 
 
