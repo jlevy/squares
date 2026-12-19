@@ -4329,6 +4329,7 @@ WAVE2A_RE_ADOPTED_DEC19 = frozenset({127, 211, 232, 271, 306, 308})
 WAVE2B_PARAGRAPH_RE = re.compile(
     r"\*\*Lower bound raised, 19 December 2026 \(T-440, #1325\)\.\*\*.*?"
     r"review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds\.md\)\."
+    r"(?:\s*Issue 1325 states that [^\n]+?trailer\.)?"
 )
 
 
