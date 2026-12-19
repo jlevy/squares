@@ -882,10 +882,15 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "tutorial-advanced.html": (
-        800_000,
+        950_000,
         (
             "The advanced tutorial retains the original technical derivations and reference "
-            "tables; the complete authored text and prepared formulas measure 771,603 bytes."
+            "tables; the original complete authored text and prepared formulas measured "
+            "771,603 bytes. On 17 December 2026, adding the asymptotic and infinite-family "
+            "proof methods, expanded notation and vocabulary tables, and open-questions "
+            "references (think-fb7m) takes prepared HTML to 912,773 bytes locally, past "
+            "800,000, so the ceiling moves to 950,000 as a measured choice, leaving 37,227 "
+            "bytes of headroom."
         ),
     ),
     "papers/n11-lower-bounds-explainer.html": (
