@@ -40,16 +40,17 @@ HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
     "asymptotics.html": (
-        800_000,
+        850_000,
         (
             "The Asymptotics and General Theorems page combines four inline SVG figures, "
             "live small-k c*(k) staircase tables, and prepared KaTeX formulas across eight "
             "structured register tables (W(x), c*(k), s(n), general theorems, 27 open "
-            "questions with live metrics, and errata); prepared HTML measures 741,618 bytes "
-            "on 19 December 2026 after Phase 1/2 review fixes (think-7nv2), past the "
-            "600,000 page ceiling and leaving only 8,382 bytes under the earlier 750,000 "
-            "draft ceiling. The ceiling moves to 800,000 as a measured choice well inside "
-            "the hard two-megabyte limit, leaving 58,382 bytes of headroom; byte "
+            "questions with live metrics, pending intake, and errata); prepared HTML "
+            "measures 773,340 bytes on 19 December 2026 after integrating T-424..T-428, "
+            "c = 7 k >= 11 reviews, G-024, and pending intake watches (think-7nv2), past "
+            "the 600,000 page ceiling and leaving 26,660 bytes under the earlier 800,000 "
+            "draft ceiling. The ceiling moves to 850,000 as a measured choice well inside "
+            "the hard two-megabyte limit, leaving 76,660 bytes of headroom; byte "
             "measurement only, timing was not re-measured."
         ),
     ),
