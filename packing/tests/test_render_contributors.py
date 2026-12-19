@@ -997,3 +997,72 @@ def test_profile_directory_intro_is_serif_and_accounts_remain_whole_at_narrow_wi
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
+    import ast  # noqa: PLC0415
+
+    from devtools import render_asymptotics  # noqa: PLC0415
+
+    # Pure-YAML input contract (think-kqi1 / think-zxxr): render_contributors must declare
+    # both registers in inputs() and never import cases.asymptotic.
+    declared_inputs = render_contributors.inputs()
+    assert render_contributors.ASYMPTOTIC_YAML in declared_inputs
+    assert render_contributors.GENERAL_YAML in declared_inputs
+    tree = ast.parse(Path(render_contributors.__file__).read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                assert not alias.name.startswith("cases.asymptotic")
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            assert not module.startswith("cases.asymptotic")
+
+    pages = {page.name: page.html for page in render_contributors.contributor_pages()}
+
+    # Every emitted asymptotics.html#<id> fragment across ALL profiles must resolve to a live
+    # DOM anchor on asymptotics.html.
+    asym_doc = load_yaml(render_contributors.ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
+    gen_doc = load_yaml(render_contributors.GENERAL_YAML.read_text(encoding="utf-8"))
+    live_sections = "\n".join(
+        [
+            render_asymptotics.waste_bounds_table(asym_doc),
+            render_asymptotics.deficiency_bounds_table(asym_doc),
+            render_asymptotics.fixed_deficit_table(asym_doc),
+            render_asymptotics.above_integer_table(asym_doc),
+            render_asymptotics.pending_intake_block(asym_doc),
+            render_asymptotics.sn_theorems_table(gen_doc),
+            render_asymptotics.general_theorems_table(gen_doc),
+        ]
+    )
+    live_dom_ids = set(re.findall(r'id="([AG]-\d{3})"', live_sections))
+    emitted_ids: set[str] = set()
+    for path, body in pages.items():
+        if not path.startswith("profiles/") or path == "profiles/index.html":
+            continue
+        for fragment in re.findall(r'href="\.\./asymptotics\.html#([^"]+)"', body):
+            assert fragment in live_dom_ids, f"{path} links to missing anchor #{fragment}"
+            emitted_ids.add(fragment)
+    assert emitted_ids, "expected at least one contributor profile to link to asymptotics.html"
+
+    # Spot-check representative asymptotic & general-theorem authors.
+    expected_links = {
+        "profiles/hakan-karakus.html": ("A-013", "A-014", "A-030", "A-032", "G-001", "G-003"),
+        "profiles/ryu-sungjoon.html": ("A-011", "A-018", "A-023"),
+        "profiles/hiroaki-hosono.html": ("A-024", "A-038", "G-002", "G-016"),
+        "profiles/evan-daniel.html": ("A-019", "A-031", "A-038", "G-007", "G-008"),
+        "profiles/hong-duc-bui.html": ("A-006", "A-025", "A-029", "G-005"),
+        "profiles/kevin-fang.html": ("A-017", "A-020"),
+        "profiles/kf-roth.html": ("A-008",),
+        "profiles/rc-vaughan.html": ("A-008",),
+        "profiles/michael-j-kearney.html": ("A-028",),
+    }
+    for path, anchors in expected_links.items():
+        body = pages[path]
+        assert '<section id="asymptotic-theorems">' in body
+        assert "Asymptotic and General Theorems" in body
+        for anchor in anchors:
+            assert f'href="../asymptotics.html#{anchor}"' in body
+
+    # Contributors with no asymptotic or general-theorem credits omit the section cleanly.
+    assert '<section id="asymptotic-theorems">' not in pages["profiles/mira.html"]
