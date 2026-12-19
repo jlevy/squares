@@ -5337,6 +5337,20 @@ For most $n$ the answer is uninteresting: $s(m^2) = m$ by the grid.
 It becomes interesting just above a perfect square, where the leftovers must be tilted
 in.
 
+The problem’s knowledge frontier has two complementary halves.
+Alongside the finite case table for individual $n$, the counting function
+$N(x) := \max\lbrace n \in \mathbb{N} : s(n) \le x\rbrace$ governs three large-scale asymptotic
+actors across each integer cycle $x \in [k, k + 1]$: wasted space
+$W(x) := x^2 - N(x)$ away from integers, deficiency
+$c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace = \lim_{x \to k^-} W(x) - 1$ just below
+integers, and row behavior of $s(n)$ just above integer squares
+($\delta_k = s(k^2 + 1) - k$) and mid-row.
+Those asymptotic bounds, structural theorems, and open questions are tracked in
+[`asymptotic-waste-bounds.yaml`](packing/frontier/asymptotic-waste-bounds.yaml),
+[`general-theorems.yaml`](packing/frontier/general-theorems.yaml), and
+[`open-questions.yaml`](packing/frontier/open-questions.yaml) and published at
+[squaremath.org/asymptotics.html](https://squaremath.org/asymptotics.html).
+
 At $n = 11$ Walter Trump’s 1979 construction still supplies the exact upper bound.
 T-060’s independently audited global proof supplies the matching lower bound.
 The earlier lower-bound program passed Stromquist’s bound on 2026-09-04:
@@ -5442,6 +5456,12 @@ problem.
 **$n = 17$ adds one mechanism-matched negative result.** It was the only registered
 instance cell testing record-*finding* rather than machinery, and it was the last one
 never run.
+(Later update: in December 2026 `T-417` closed $s(17)$ at Bidwell’s degree-18 side at
+`V3/C3`, with `T-418`–`T-420` establishing its $D^6$ optimal moduli space and
+$\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$ non-solvability in radicals; the early
+search negative result below remains retained as screening history. For the large-`n`
+counterpart to this finite table, see
+[Asymptotics](https://squaremath.org/asymptotics.html).)
 [exp-011](packing/campaign/series/series-000-smoke-and-calibration/experiments/exp-011-h-020-n17.md)
 ran it: the annealer reports $5.0$ on all five binary64 screening seeds—the trivial
 $5\times5$ grid—against Bidwell’s $4.67553$, a gap of $+0.324$. The retained final
@@ -5886,6 +5906,46 @@ novel**—first established here and, to the best of this project’s knowledge,
 previously published; computer-assisted and not externally peer-reviewed.
 [Assurance, Methods, and Claims](#assurance-methods-and-claims) defines the
 qualification.
+
+### Asymptotic and general-theorem frontier
+
+Beyond the finite $n = 11$ and $n = 5$ theorems kept above, the repository tracks
+asymptotic bounds, infinite-family theorems, structural theorems, open problems, and
+historical errata in three schema-enforced registers—[`asymptotic-waste-bounds.yaml`](packing/frontier/asymptotic-waste-bounds.yaml),
+[`general-theorems.yaml`](packing/frontier/general-theorems.yaml), and
+[`open-questions.yaml`](packing/frontier/open-questions.yaml)—published together at
+[squaremath.org/asymptotics.html](https://squaremath.org/asymptotics.html):
+
+- **Wasted space $W(x)$:** $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$, combining Karakuş’s
+  Lean 4.36.0 lower bound (`#1117`, `V3/C3`, ineffective constant) and Bian’s
+  smooth-kernel $L^{5/9}$ Lean 4.35 bound (`#1143`, `V3/C1`) with Bui (2025) and
+  McClenagan’s (2026) unformalized, unrefereed $O(x^{3/5})$ upper bounds (Wang, Dong,
+  and Li’s $(16\sqrt{2} + 38)\thinspace x^{5/8}$ remains the sharpest explicit upper constant, and
+  covering waste $C(x)$ stands at $O(x^{5/8})$ as well). Karakuş (`T-395`, `V3/C3`) also
+  proved the sharp finite-`k` bound $W(k + \tfrac{1}{2}) \ge \tfrac{25}{4}$ for all
+  $k \ge 6$.
+- **Deficiency $c^{\ast}(k)$:** $c^{\ast}(k) = \Theta(k^{3/8})$, combining Karakuş’s Lean 4.36.0
+  lower bound (`V3/C3`, ineffective constant; best effective lower bound is Ryu’s
+  $0.06285\thinspace k^{1/3}$ from $k \ge 10^{24}$) with Hiroaki Hosono’s uniform
+  $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (`#1249`, `V3/C1` with
+  `C3`-grade clean-room checks). Fixed-deficit families $s(k^2 - c) = k$ stand verified
+  through $c = 3$, reported for $c = 4, 5$, and Stage 4 reviewed for $c = 6$ ($k \ge 9$,
+  December 2026 reviews `#1290`, `#1306`, `#1309`; $k = 14$ registered as `T-421`).
+- **Behavior of $s(n)$ across rows:** Global $s(n) - \sqrt{n} = O(n^{-1/5})$, mid-row
+  limit $\lim_{k \to \infty}[s(k^2 + \lceil c k\rceil) - k] = c/2$, proved
+  $7 \le n_2 \le 43$, and just-above-integer bracket
+  $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$ via Evan Daniel’s Lean 4.36.0
+  formalization (`#1245`, `V0/C1` unbuilt / `V3/C1` audited math; Karakuş’s `#1245`
+  comment claiming $\Theta(k^{-2/5})$ awaits Stage 4 review). Every classical fixed-angle
+  family is provably transient ([X-049](packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md)).
+- **Structural and algebraic theorems:** Continuous strong LP duality
+  ([X-027](docs/project/research/research-2026-09-10-x027-fractional-duality.md)),
+  non-solvability of $s(17)$ in radicals (`T-420`, $\operatorname{Gal} = S_{18}$) and
+  record exact sides to degree $26{,}910$ (`T-415`), optimal moduli contrasting point
+  uniqueness at $n = 11$ (`T-112`) with the closed six-ball $D^6$ at $n = 17$
+  (`T-418`, `T-419`), and documented errata including Nagamochi Lemma 1 (`T-085`) and
+  Göbel’s phantom $10^{-100}$ Roth–Vaughan constant (`D-092`). No 2025–2026 asymptotic
+  theorem yet holds human peer review (`V4/C4`).
 
 ### Results relied on from the literature
 
@@ -8412,6 +8472,19 @@ relative to what they govern, a discovery treated as a defect until an independe
 agrees, and new components inheriting the perimeter—that apply to code not yet written.
 
 ## Where This Stands
+
+> [!NOTE]
+> **Dual-frontier update (2026-12-17):** The project’s live frontier now spans two
+> complementary registers: the finite case corpus in
+> [`packing/frontier/STATUS.md`](packing/frontier/STATUS.md) (`frontier.html`, 85 proved
+> and 239 open across $n \le 324$, with $s(11)$, $s(17)$, $s(20)$, and $s(190)$ closed at
+> `V3/C3`) and the asymptotic and general-theorem frontier in
+> [`asymptotic-waste-bounds.yaml`](packing/frontier/asymptotic-waste-bounds.yaml),
+> [`general-theorems.yaml`](packing/frontier/general-theorems.yaml), and
+> [`open-questions.yaml`](packing/frontier/open-questions.yaml)
+> ([squaremath.org/asymptotics.html](https://squaremath.org/asymptotics.html)).
+> Zero 2025–2026 asymptotic theorems yet carry human peer review (`V4/C4`). The historical
+> 2026-09-22 synthesis below is retained verbatim as project record.
 
 **As of 2026-09-22 the current state and execution order are the checked
 [Research Program Status and Roadmap](#research-program-status-and-roadmap) above.** The

@@ -13,8 +13,9 @@ All of it is generated from the record in this repository.
 **On the website:** [News](https://squaremath.org/news.html) ·
 [Changelog](https://squaremath.org/changelog.html) ·
 [Atlas](https://squaremath.org/atlas.html) ·
+[Frontier Survey](https://squaremath.org/frontier.html) ·
 [Results](https://squaremath.org/results.html) ·
-[Frontier Survey](https://squaremath.org/atlas.html#the-frontier-survey) ·
+[Asymptotics](https://squaremath.org/asymptotics.html) ·
 [Explanations](https://squaremath.org/papers.html) ·
 [About](https://squaremath.org/about.html)
 
@@ -55,6 +56,16 @@ with its credit and
 [verification rating](https://squaremath.org/results.html#verification-ladders).
 The most significant since August 2026:
 
+- **Asymptotic and general-theorem frontier
+  ([Asymptotics](https://squaremath.org/asymptotics.html)):** complementing the finite
+  $n \le 324$ frontier, the site tracks large-`n` bounds on wasted space
+  $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ (Karakuş Lean `V3/C3` lower bound with
+  ineffective constant; Bui 2025 and McClenagan 2026 unformalized upper bounds),
+  deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş Lean `V3/C3` lower bound; Hosono’s
+  uniform $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$), above-integer excess
+  $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s Lean `#1245` lower bound), structural
+  theorems (`T-417`–`T-420` closing $s(17)$ at `V3/C3` with $D^6$ moduli and
+  $\operatorname{Gal} = S_{18}$), open questions, and documented historical errata.
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
   Astra-assisted proof
