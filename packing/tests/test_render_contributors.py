@@ -1055,20 +1055,25 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
             "A-014",
             "A-030",
             "A-032",
+            "A-041",
+            "A-042",
             "G-001",
             "G-003",
+            "G-024",
             "E-001",
         ),
         "profiles/ryu-sungjoon.html": ("A-011", "A-018", "A-023"),
         "profiles/hiroaki-hosono.html": ("A-024", "A-038", "G-002", "G-016", "E-004"),
-        "profiles/evan-daniel.html": ("A-019", "A-031", "A-038", "G-007", "G-008"),
+        "profiles/evan-daniel.html": ("A-019", "A-031", "A-038", "A-043", "G-007", "G-008"),
         "profiles/hong-duc-bui.html": ("A-006", "A-025", "A-029", "G-005", "E-002"),
-        "profiles/kevin-fang.html": ("A-017", "A-020"),
+        "profiles/kevin-fang.html": ("A-017", "A-020", "A-044"),
         "profiles/kf-roth.html": ("A-008",),
         "profiles/rc-vaughan.html": ("A-008",),
         "profiles/michael-j-kearney.html": ("A-028", "A-038"),
         "profiles/andrey-vlasenko.html": ("A-037", "E-001"),
         "profiles/poojan-vachharajani.html": ("A-041", "A-042"),
+        "profiles/joost-de-winter.html": ("A-041", "A-042", "G-025"),
+        "profiles/david-park.html": ("G-025",),
     }
     for path, anchors in expected_links.items():
         body = pages[path]
@@ -1091,6 +1096,14 @@ def test_asymptotic_credits_edge_cases_formula_and_html_escaping() -> None:
             {
                 "id": "A-901",
                 "display_bound": r"W(x) \le (16\sqrt{2} + 38)\,x^{5/8}",
+                "authors": ["Test"],
+                "contributors": ["mira"],
+                "standing": "current",
+            },
+            # Boundary-aware TeX control words and grouped subscripts (Review B2).
+            {
+                "id": "A-906",
+                "display_bound": r"\left(s_{k+1}\right) \leq \nu(a, b) \geq k",
                 "authors": ["Test"],
                 "contributors": ["mira"],
                 "standing": "current",
@@ -1148,8 +1161,9 @@ def test_asymptotic_credits_edge_cases_formula_and_html_escaping() -> None:
     by_person = render_contributors.asymptotic_credits_by_profile(asym_doc, {})
     assert isinstance(by_person["mira"], tuple)
     by_id = {item.entry_id: item for item in by_person["mira"]}
-    assert set(by_id) == {"A-901", "A-903", "A-904", "A-905"}
+    assert set(by_id) == {"A-901", "A-903", "A-904", "A-905", "A-906"}
     assert "(16\u221a2 + 38) x^(5/8)" in by_id["A-901"].label
+    assert "(s_(k+1)) \u2264 \u03bd(a, b) \u2265 k" in by_id["A-906"].label
     assert "c min(p, p^(3/5))" in by_id["A-903"].label
     assert "W(k + 1/2)" in by_id["A-903"].label
     assert by_id["A-903"].detail == ""

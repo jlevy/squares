@@ -618,16 +618,17 @@ def _replace_braced_commands(text: str) -> str:
                 out.append(f"\u221a{wrapped}")
                 i = arg[1]
                 continue
-        if text[i] == "^" and i + 1 < n and text[i + 1] == "{":
+        if text[i] in ("^", "_") and i + 1 < n and text[i + 1] == "{":
+            op = text[i]
             arg = _read_braced(text, i + 1)
             if arg is not None:
                 inner = _plain_formula(arg[0])
-                if inner == "*":
+                if op == "^" and inner == "*":
                     out.append("*")
                 elif re.fullmatch(r"[A-Za-z0-9]+", inner):
-                    out.append(f"^{inner}")
+                    out.append(f"{op}{inner}")
                 else:
-                    out.append(f"^({inner})")
+                    out.append(f"{op}({inner})")
                 i = arg[1]
                 continue
         out.append(text[i])
@@ -653,15 +654,24 @@ def _plain_formula(tex: str) -> str:
         (r"\rVert", "\u2016"),
         (r"\lVert", "\u2016"),
         (r"\times", " \u00d7 "),
+        (r"\cdot", " \u00b7 "),
         (r"\delta", "\u03b4"),
         (r"\theta", "\u03b8"),
         (r"\Theta", "\u0398"),
         (r"\Omega", "\u03a9"),
+        (r"\nu", "\u03bd"),
         (r"\ast", "*"),
+        (r"\leq", "\u2264"),
+        (r"\geq", "\u2265"),
         (r"\le", "\u2264"),
         (r"\ge", "\u2265"),
         (r"\gg", "\u226b"),
         (r"\ll", "\u226a"),
+        (r"\left", ""),
+        (r"\right", ""),
+    ):
+        text = re.sub(rf"{re.escape(src)}(?![A-Za-z])", dst, text)
+    for src, dst in (
         (r"\,", " "),
         (r"\ ", " "),
     ):
