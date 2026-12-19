@@ -236,7 +236,7 @@ theorems:
     theme: rigidity_and_moduli
     title: Global uniqueness at n = 11 and closed six-ball moduli space at n = 17
     statement: "\\mathcal{M}_{11} / (D_4 \\times S_{11}) \\cong \\{\\mathrm{pt}\\}; \\quad \\mathcal{M}_{17} / (D_4 \\times S_{17}) \\cong D^6 \\text{ with tilt stability } 560(S - L)."
-    scope: Exact optimal moduli classifications for n = 11 (T-112, Lean #1297) and n = 17 (T-417..T-419)
+    scope: "Exact optimal moduli classifications for n = 11 (T-112, Lean #1297) and n = 17 (T-417..T-419)"
     authors: [Walter Trump, DrTorkal, Hiroaki Hosono]
     contributors: [walter-trump, drtorkal, hiroaki-hosono]
     year: 2026
@@ -245,7 +245,7 @@ theorems:
     result_ids: [T-060, T-112, T-417, T-418, T-419]
     review_artifact: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
     repo_refs: [docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md]
-    note: Contrasts point uniqueness at n = 11 (also partially replayed in Lean by wand125 in #1297) with a positive-dimensional optimal moduli space D^6 at n = 17.
+    note: "Contrasts point uniqueness at n = 11 (also partially replayed in Lean by wand125 in #1297) with a positive-dimensional optimal moduli space D^6 at n = 17."
 
   - id: G-017
     theme: rigidity_and_moduli
