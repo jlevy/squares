@@ -78,7 +78,21 @@ theorems:
     rungs: {V: 3, C: 3, S: 4}
     result_ids: [T-395]
     review_artifact: docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
-    note: Proves s(37) > 6.5 and hence n_2 >= 7; raises verified lower bounds on 39 open counts in 1..324. Unregistered paper corollaries include L ||L|| <= E + 400 E^2 / sqrt(3) and rectangle waste >= 25/4.
+    note: Proves s(37) > 6.5 and hence n_2 >= 7; raises verified lower bounds on 39 open counts in 1..324. Unregistered paper corollaries include L ||L|| <= E + 400 E^2 / sqrt(3) and rectangle waste >= 25/4; Karakuş's FineGrid.lean (c2dc512, think-hfta) tracks the Lean wall-gain formalization.
+
+  - id: G-024
+    theme: universal_bounds
+    title: Karakuş uniform rectangle packing bound (ab - 7)
+    statement: "\\nu(a, b) \\le ab - 7 \\text{ in every } (< a) \\times (< b) \\text{ rectangle for all integers } a, b \\ge 14 \\text{ (unrestricted aspect ratio)}"
+    scope: Every pair of integers a, b >= 14 with no aspect-ratio bound; specializes to s(k^2 - 6) = k for all k >= 14
+    authors: [Hakan Karakuş]
+    contributors: [hakan-karakus]
+    year: 2026
+    status: verified
+    rungs: {V: 3, C: 3, S: 5}
+    result_ids: [T-427]
+    review_artifact: docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    note: Periodic wall measure plus de Winter corner refit of exact total mass ab - 6.258339660 paying >= 1 to every closed unit square; combined with T-424..T-426, completes s(k^2 - 6) = k at V3/C3 for all k >= 9 and closes c = 4 (k >= 5) and c = 5 (k >= 7) by monotonicity.
 
   - id: G-004
     theme: universal_bounds
@@ -161,12 +175,15 @@ theorems:
     title: Göbel diagonal strips, corner-touching strips, and centered tilted squares
     statement: "s(a^2 + a + 3 + \\lfloor(a-1)\\sqrt{2}\\rfloor) \\le a + 1 + \\tfrac{1}{\\sqrt{2}} \\ (a \\ge 1); \\quad s(2a(a+1)+b^2) \\le a + 1 + \\tfrac{b}{\\sqrt{2}} \\ (a - 1 < \\tfrac{b}{\\sqrt{2}} < a + 1)"
     scope: Infinite 45-degree families (optimal at n = 5, 10, 27; drives the k^2 + 1 plateau 5/sqrt(2) - 3 across k = 8..17)
-    authors: [F. Göbel]
-    contributors: [f-gobel]
+    authors: [F. Göbel, Joost de Winter]
+    contributors: [f-gobel, joost-de-winter]
     year: 1979
     status: transient
-    repo_refs: [packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md]
-    note: Every fixed-shape 45-degree family wastes linear area ~ s and is provably beaten by O(x^{3/5}) constructions for large n (X-049); Ellsworth beat the a = 44 Göbel strip at n = 2043.
+    repo_refs:
+      - packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md
+      - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+      - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    note: "Every fixed-shape 45-degree family wastes linear area ~ s and is provably beaten by O(x^{3/5}) constructions for large n (X-049): Joost de Winter (#1270, V3/C3, awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), far below Ellsworth's win over the a = 44 diagonal strip at n = 2043. Separately, Gold14526 (#1286 Claim C3, V3/C3) proved that fixing two opposing Göbel staircase rims at n = 38 forces the restricted threshold 6 + 1/sqrt(2)."
 
   - id: G-011
     theme: construction_families
@@ -230,7 +247,9 @@ theorems:
     rungs: {V: 3, C: 1, S: 3}
     result_ids: [T-012, T-013, T-014, T-261, T-402, T-423]
     review_artifact: docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
-    note: Shows first-order rigidity is too strong for square packing; Connelly-Whiteley second-order stress tests and interval-exact local certificates resolve isolation (T-012..T-014, T-402, T-423 are V3/C3; T-261 is V3/C1, setting the aggregate C rung).
+    repo_refs:
+      - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    note: "Shows first-order rigidity is too strong for square packing; Connelly-Whiteley second-order stress tests and interval-exact local certificates resolve isolation (T-012..T-014, T-402, T-423 are V3/C3; T-261 is V3/C1, setting the aggregate C rung). Gold14526's #1314 (V3/C3, Dec 19 addendum awaiting registration) further proves centre-only stability at n = 28 with radius 7/16 (zero initial angular assumption, 11x wider than T-423), a reconfiguration escape barrier strictly above L_* + 0.0002, and that >= 25 axis-parallel tiles force L >= 5 + 2/sqrt(5)."
 
   - id: G-016
     theme: rigidity_and_moduli
@@ -245,7 +264,7 @@ theorems:
     result_ids: [T-060, T-112, T-417, T-418, T-419]
     review_artifact: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
     repo_refs: [docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md]
-    note: "Contrasts point uniqueness at n = 11 (T-060 V3/C3, T-112 V3/C2 setting the aggregate C rung, plus partial Lean replay by wand125 in #1297) with a positive-dimensional optimal moduli space D^6 at n = 17 (T-417..T-419 V3/C3)."
+    note: "Contrasts point uniqueness at n = 11 (T-060 V3/C3, T-112 V3/C2 setting the aggregate C rung, plus partial Lean replay by wand125 in #1297) with a positive-dimensional optimal moduli space D^6 at n = 17 (T-417..T-419 V3/C3); Joost de Winter's unreviewed ten_squares/ watch (think-lffy) investigates a 5-parameter component at n = 10."
 
   - id: G-017
     theme: rigidity_and_moduli
@@ -280,15 +299,16 @@ theorems:
     title: 1-body point-depth ceiling and torus-relaxation obstruction
     statement: "L_*(11) \\approx 3.8288 < s(11) \\approx 3.8771; \\quad s_{\\mathrm{torus}}(11) \\le \\tfrac{11}{3} < s(11), \\ s_{\\mathrm{torus}}(17) \\le 4.25 < s(17)."
     scope: Method obstructions for pure point-depth covers (X-027) and seamless torus relaxations (X-050)
-    authors: [Joshua Levy]
-    contributors: [joshua-levy]
+    authors: [Joshua Levy, David William Park, Joost de Winter]
+    contributors: [joshua-levy, david-park, joost-de-winter]
     year: 2026
     status: verified
     rungs: {V: 3, C: 3, S: 3}
     repo_refs:
       - docs/project/research/research-2026-09-10-x027-fractional-duality.md
       - packing/campaign/explorations/X-050-fibonacci-torus-and-boundary-information.md
-    note: Explains why proving tight lower bounds at n = 11 and n = 17 requires multi-body threshold charges and boundary-aware wall lemmas rather than 1-body covers or periodic torus relaxations (complementary to Hiroaki Hosono's rectangle-density ceiling T-058).
+      - docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+    note: "Explains why proving tight lower bounds at n = 11 and n = 17 requires multi-body threshold charges and boundary-aware wall lemmas rather than 1-body covers or periodic torus relaxations (complementary to Hiroaki Hosono's rectangle-density ceiling T-058). On the wall-obstruction side, David William Park and Joost de Winter (#1328, V3/C3, Dec 19 awaiting registration) proved via the rotated-square l_1 wall inequality (U - 1/2)^2 + (V - 1/2)^2 >= 1/4 that any packing of 30 unit squares in side L < 6 requires >= 13 centres within < 497/400 of a wall."
 
   - id: G-020
     theme: duality_and_obstructions
