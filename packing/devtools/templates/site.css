@@ -4264,3 +4264,191 @@ html[data-site-nav-enhanced="true"]
   font-family: var(--kpress-font-prose);
   font-weight: 400;
 }
+
+/* ---------- Asymptotics & General Theorems (`asymptotics.html`) ---------- */
+.site-asym-figure {
+  margin-block: 1.5rem;
+}
+.site-asym-svg {
+  background: var(--kpress-doc-bg);
+  border: 1px solid var(--kpress-doc-border);
+  border-radius: 0.35rem;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+.site-asym-figure figcaption {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-font-size-note);
+  margin-block-start: 0.55rem;
+}
+.site-asym-svg .asym-axis {
+  stroke: var(--kpress-doc-text);
+  stroke-width: 1.25;
+}
+.site-asym-svg .asym-grid {
+  stroke: var(--kpress-doc-border);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-tick {
+  stroke: var(--kpress-doc-muted);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-brace {
+  stroke: var(--kpress-doc-accent);
+  stroke-width: 2;
+}
+.site-asym-svg .asym-jump {
+  stroke: var(--site-bound-upper);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.8;
+}
+.site-asym-svg .asym-zone-s {
+  fill: color-mix(in oklch, var(--kpress-doc-accent) var(--site-chip-tint), transparent);
+}
+.site-asym-svg .asym-zone-cstar {
+  fill: color-mix(in oklch, var(--site-bound-upper) var(--site-chip-tint), transparent);
+}
+.site-asym-svg .asym-curve-accent {
+  fill: none;
+  stroke: var(--kpress-doc-accent);
+  stroke-width: 2.2;
+}
+.site-asym-svg .asym-curve-upper {
+  fill: none;
+  stroke: var(--site-bound-upper);
+  stroke-width: 2.2;
+}
+.site-asym-svg .asym-curve-lower {
+  fill: none;
+  stroke: var(--site-bound-lower);
+  stroke-width: 2.2;
+}
+.site-asym-svg .asym-curve-muted {
+  fill: none;
+  stroke: var(--kpress-doc-muted);
+  stroke-width: 1.5;
+}
+.site-asym-svg .asym-dot-accent {
+  fill: var(--kpress-doc-accent);
+}
+.site-asym-svg .asym-dot-upper {
+  fill: var(--site-bound-upper);
+}
+.site-asym-svg .asym-dot-lower {
+  fill: var(--site-bound-lower);
+}
+.site-asym-svg .asym-dot-open {
+  fill: var(--kpress-doc-bg);
+  stroke: var(--site-bound-upper);
+  stroke-width: 2;
+}
+.site-asym-svg .asym-dot-err {
+  fill: var(--kpress-doc-bg);
+  stroke: var(--site-new-result);
+  stroke-width: 2.2;
+}
+.site-asym-svg text {
+  font-family: var(--kpress-font-sans);
+  font-size: 11px;
+}
+.site-asym-svg .asym-label {
+  fill: var(--kpress-doc-text);
+}
+.site-asym-svg .asym-label-muted,
+.site-asym-svg .asym-annot-muted {
+  fill: var(--kpress-doc-muted);
+}
+.site-asym-svg .asym-annot-upper {
+  fill: var(--site-bound-upper);
+  font-weight: 600;
+}
+.site-asym-svg .asym-annot-lower {
+  fill: var(--site-bound-lower);
+  font-weight: 600;
+}
+.site-asym-svg .asym-annot-s {
+  fill: var(--kpress-doc-accent);
+  font-weight: 600;
+}
+.site-asym-svg .asym-annot-err {
+  fill: var(--site-new-result);
+  font-weight: 600;
+}
+.site-asym-formula {
+  font-weight: 500;
+  margin-block-end: 0.2rem;
+}
+.site-asym-state {
+  margin-block: 0.25rem 0.35rem;
+}
+.site-asym-rungs {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.site-asym-chip[data-asym-tone="positive"] {
+  background: color-mix(
+    in oklch,
+    var(--site-bound-upper) var(--site-chip-tint),
+    var(--kpress-doc-bg)
+  );
+  color: var(--kpress-doc-text);
+}
+.site-asym-chip[data-asym-tone="alert"] {
+  background: color-mix(
+    in oklch,
+    var(--site-bound-lower) var(--site-chip-tint),
+    var(--kpress-doc-bg)
+  );
+  color: var(--kpress-doc-text);
+}
+.site-asym-chip[data-asym-tone="caution"] {
+  background: color-mix(
+    in oklch,
+    var(--site-significance) var(--site-chip-tint),
+    var(--kpress-doc-bg)
+  );
+  color: var(--kpress-doc-text);
+}
+.site-asym-chip[data-asym-tone="accent"] {
+  background: color-mix(
+    in oklch,
+    var(--kpress-doc-accent) var(--site-chip-tint),
+    var(--kpress-doc-bg)
+  );
+  color: var(--kpress-doc-text);
+}
+.site-asym-chip[data-asym-tone="neutral"] {
+  background: color-mix(
+    in oklch,
+    var(--kpress-doc-muted) var(--site-chip-tint),
+    var(--kpress-doc-bg)
+  );
+  color: var(--kpress-doc-text);
+}
+.site-asym-details {
+  margin-block-start: 0.35rem;
+}
+.site-asym-callout {
+  background: var(--kpress-doc-surface-bg);
+  border: 1px solid var(--kpress-doc-border);
+  border-inline-start: 3px solid var(--kpress-doc-accent);
+  border-radius: 0.35rem;
+  margin-block: 1.25rem;
+  padding: 0.9rem 1.1rem;
+}
+.kpress .site-asym-callout > h3 {
+  font-family: var(--kpress-font-sans);
+  font-size: 0.95rem;
+  margin-block: 0 0.5rem;
+}
+.kpress .site-asym-callout > ul {
+  margin-block: 0;
+  padding-inline-start: 1.2rem;
+}
+.kpress .site-asym-callout li {
+  margin-block: 0.45rem;
+}
