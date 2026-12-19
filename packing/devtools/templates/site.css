@@ -1085,6 +1085,9 @@ body {
   font-weight: var(--site-font-weight-sans-light);
   margin-block: var(--site-table-space) 0.5rem;
 }
+.site-table-tools[hidden] {
+  display: none;
+}
 @media screen {
   .kpress-table-wrap,
   .site-table-wrap {
@@ -4366,22 +4369,22 @@ html[data-site-nav-enhanced="true"]
 }
 .site-asym-svg .asym-annot-upper {
   fill: var(--site-bound-upper);
-  font-weight: 600;
+  font-weight: var(--site-font-weight-sans-bold);
 }
 .site-asym-svg .asym-annot-lower {
   fill: var(--site-bound-lower);
-  font-weight: 600;
+  font-weight: var(--site-font-weight-sans-bold);
 }
 .site-asym-svg .asym-annot-s {
   fill: var(--kpress-doc-accent);
-  font-weight: 600;
+  font-weight: var(--site-font-weight-sans-bold);
 }
 .site-asym-svg .asym-annot-err {
   fill: var(--site-new-result);
-  font-weight: 600;
+  font-weight: var(--site-font-weight-sans-bold);
 }
 .site-asym-formula {
-  font-weight: 500;
+  font-weight: var(--site-font-weight-sans-medium);
   margin-block-end: 0.2rem;
 }
 .site-asym-state {

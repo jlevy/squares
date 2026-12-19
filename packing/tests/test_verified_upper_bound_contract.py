@@ -113,6 +113,11 @@ DECLARED_CONSUMERS = {
         "checks lower-bound assembly against ceilings and parity fixtures; treats "
         "verified_upper_bound strictly as an upper ceiling, never s(n)"
     ),
+    "packing/tests/test_asymptotics_page.py": (
+        "tests compute_cstar_staircase and compute_first_open_plateau against synthetic "
+        "verified_upper_bound ceilings to enforce that integer ceilings are never equated "
+        "with s(n)"
+    ),
     "packing/tests/test_audit_n1024_sources.py": (
         "tests the n = 325..1024 source inventory's separation between verified ceilings "
         "and reported upper bounds; never reads verified_upper_bound as s(n)"
