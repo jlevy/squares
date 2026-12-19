@@ -426,9 +426,10 @@ questions:
     attributed_to: Evan Daniel (problems.html §4 & §6, 2026); David Ellsworth
     current_state: >
       Semialgebraic curve selection makes plateau-optimality a connected-component property.
-      Optimal moduli can be a single point (n = 11, G-016), two certified distinct optimal
-      classes (n = 19, Migael Strydom #1329, V3/C3 awaiting registration), or a closed 6-ball
-      D^6 (n = 17, T-418); at n = 28, Gold14526 (#1314, V3/C3 awaiting registration) proved
+      Optimal moduli can be a single point (n = 11, G-016) or a closed 6-ball D^6 (n = 17,
+      T-418), while at n = 19 Migael Strydom (#1329, V3/C3 awaiting registration) certifies
+      optimal packings in at least two distinct cell occupancy classes (W and A) without
+      classifying full M_19; at n = 28, Gold14526 (#1314, V3/C3 awaiting registration) proved
       centre-only stability radius 7/16 and a reconfiguration escape barrier strictly above
       L_* + 0.0002; at n = 149 Daniel's exact IP model finds >470 mutually unreachable
       alternatives sharing the Göbel strip side. Unreviewed watches include de Winter's
@@ -491,10 +492,12 @@ questions:
       rectangles, Karakuş's registered T-427 (G-024, V3/C3) proves c*(a, b) >= 6 for all
       a, b >= 14 (unrestricted aspect ratio), alongside Hosono's unreviewed Rect4 (think-d5m3).
       For cubes and hypercubes (outside this 2D repository's verification scope), unreviewed
-      external commits by Karakuş report Lean proofs of s_d(k^d - 1) = k, W_3(L) = O(L^{3/2}),
-      W_d(x) >= C_d W_2(x), c_d*(k) >= 1 + floor(a_d c_2*(k)), c_3*(k) = O(k^{7/5}) (79e7a2e),
-      and s_3(k^3 - 7) = k for k >= 5 (a0a6adb, Dec 16), while Hosono reports small-n 3D/dD
-      exact values; general higher-dimensional deficits and sharp exponents remain open.
+      external commits by Karakuş report pure-Lean proofs of s_d(k^d - 1) = k,
+      W_3(L) = O(L^{3/2}), W_d(x) >= C_d W_2(x), c_d*(k) >= 1 + floor(a_d c_2*(k)), and
+      c_3*(k) = O(k^{7/5}) (79e7a2e), plus a computer-assisted proof of s_3(k^3 - 7) = k for
+      k >= 5 (a0a6adb, Dec 16, Lean taking external C++/Python certificates as hypotheses),
+      while Hosono reports small-n 3D/dD exact values; general higher-dimensional deficits
+      and sharp exponents remain open.
     external_url: https://evand.github.io/square-packing/problems.html
     related_ids: [G-009, G-024, T-427]
 
