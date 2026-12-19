@@ -17,6 +17,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | assets/images/*.{hash}.png | — | asset-file | overview | 2026-10-02 | 2026-10-22 | live |
 | assets/images/tutorial-{trump11,kingbird29}-overview.{hash}.svg | — | asset-file | overview | 2026-10-22 | 2026-10-22 | live |
 | assets/{css,js,fonts}/*.{hash}.{ext} | — | asset-file | shared | 2026-09-29 | 2026-10-22 | live |
+| asymptotics.html | asymptotics.html | page | overview | 2026-12-17 | 2026-12-17 | live |
 | atlas-data/frontier-cases-325-1024.json | atlas-data/frontier-cases-325-1024.json | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
 | atlas-data/meta.json | atlas-data/meta.json | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
 | atlas-data/poses-1-324.bin | atlas-data/poses-1-324.bin | asset-file | overview | 2026-12-14 | 2026-12-14 | live |

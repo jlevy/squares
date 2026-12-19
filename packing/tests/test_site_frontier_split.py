@@ -56,6 +56,7 @@ def test_all_results_is_the_only_complete_result_collection() -> None:
         ("Visual Atlas", "atlas.html"),
         ("Frontier Survey", "frontier.html"),
         ("All Results", "results.html"),
+        ("Asymptotics", "asymptotics.html"),
         ("Verification", "verification.html"),
         ("Report a Result", "report.html"),
     ]
@@ -94,6 +95,7 @@ def test_all_results_collection_actions_share_one_row_after_the_table(
     assert re.findall(action, article[end:]) == [
         ("atlas.html", "Visual Atlas"),
         ("frontier.html", "Frontier Survey"),
+        ("asymptotics.html", "Asymptotics"),
         ("verification.html", "Verification"),
     ]
     assert article[end:].count('class="site-action-row site-more"') == 1
