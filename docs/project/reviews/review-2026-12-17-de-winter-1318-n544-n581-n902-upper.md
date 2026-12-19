@@ -559,6 +559,98 @@ the packet keeps this lane’s programs and receipts and none of the source’s 
 the three short texts `verify.py` printed.
 An import lane can reuse the receipts and the digests in `out/custody.json`.
 
+## Second Pass Addendum (2026-12-19): Five Additional Packings (`n = 533, 549, 789, 847, 907`)
+
+**Date:** 2026-12-19 UTC. **Subject:** five additional subfolders added to
+`kaggle_level_dec17/` of
+[JoostdeWinter/square-packing](https://github.com/JoostdeWinter/square-packing/tree/3448143e457743a5b486c3044a58e2d1711e08dc/kaggle_level_dec17)
+at commit `3448143e457743a5b486c3044a58e2d1711e08dc` (`n533/`, `n549/`, `n789/`,
+`n847/`, and `n907/`), extending issue
+[#1318](https://github.com/jlevy/squares/issues/1318) from three counts to eight.
+Reviewed by Stage 4 verification sweep Lane E (`ub-sweep-dec19`) against
+`corpus/n-325-1024/witnesses/v1/manifest.json` (SHA-256
+`f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5`, 749,613 bytes).
+Receipts are retained outside Git under
+[OR-18](../../../operating-rules.md#or-18-keep-bulk-data-out-of-git-and-never-bind-code-or-verdicts-to-a-git-commit-or-blob).
+
+### Custody and Manifest Checks
+
+The repository root `LICENSE` (1,072 bytes, MIT, SHA-256
+`324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a`) is unchanged from
+the first pass, and third-party `notices/` are retained inside the subfolders.
+Every subfolder’s `SHA256SUMS` was verified locally: `11/11` (`n533`), `44/44` (`n549`),
+`12/12` (`n789`), `40/40` (`n847`), and `40/40` (`n907`) — **147/147 OK**.
+
+| File under `kaggle_level_dec17/` | Format | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `n533/witnesses/n533-basis.yaml` | `Witness/v2` (`center-basis`) | 160,523 | `c898a28eb714ad92f604fd423725187c458c459202bc479d86e642d41f0a4df5` |
+| `n533/certificates/n533.pin` | integer certificate | 53,662 | `2e18e9a1eb2d4ecef2b8d18abf533d0d6da9fe533ce1f9c7780e8d6a3b303344` |
+| `n549/witnesses/n-0549.yaml` | `Witness/v2` (`corners`) | 343,280 | `0cf4db51450cab7762cf381f768af4dd2501c8cdb749ed7f3450dca807e92133` |
+| `n549/witnesses/n-0549.txt` | integer certificate | 32,902 | `c863bf7aeefb8ba7fe7f39137aa8b555ed29c2940573c739cff1bb0ffd39565d` |
+| `n789/witnesses/n789-basis.yaml` | `Witness/v2` (`center-basis`) | 301,141 | `50ba3a67f942d93729f74fc653de66784b7f78fef9c08d404f18c1dc5fc93a6c` |
+| `n789/certificates/n789.pin` | integer certificate | 83,732 | `bf76bd203bd6931ba0b4a661a5cba97a6f91030da2358dfc2c898a3a65891660` |
+| `n847/witnesses/n-0847.yaml` | `Witness/v2` (`corners`) | 382,482 | `6ecf1de0a70a8baf31f2d39fbc990d90fa3d740e2349a2714047e5136e5fa299` |
+| `n847/witnesses/n-0847.txt` | integer certificate | 46,135 | `ffd8f2f637c1b8547cd1ea79d3352898226dc7d242ffeda64c2482def2bdafd3` |
+| `n907/witnesses/n-0907.yaml` | `Witness/v2` (`corners`) | 408,857 | `5de6b9fcb3aaa3caec48e6e09c29ddce5d4ee449ccdd5342466e403bebe9821d` |
+| `n907/witnesses/n-0907.txt` | integer certificate | 49,442 | `7f842a7752c6d73fc17beaee88c7723e48729b18b111c16a638adc6f66480179` |
+
+### Verdict and Exact Bounds (`V3/C3` on All Five Counts)
+
+**Verdict: all five additional packings are valid (`V3/C3`), strictly beat the standing
+sides on `main`, and prove their stated 12-place upper bounds.** Each `Witness/v2` file
+loaded unchanged through `sqpack.witness.load_yaml`, passed schema validation, and was
+decided by two independent exact GMP rational routes (`sqpack.witness.exact_verify` and
+`clean_room_exact_rational_sat_mpq`) with exact agreement on side, wall clearance (`0`),
+and least pair gap. Each companion integer certificate (`.pin` or `.txt`) matched its
+YAML witness square for square in exact file order.
+
+| $n$ | Witness id | Exact certified side $S_n$ (fraction) | 12-place ceiling | Standing side on `main` (holder) | Exact margin (fraction and decimal) | Verdict |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 533 | `W-n533-refinement-20261218` | `235833823639015421604161145315403426021884817/10^43` | `23.583382363902` | `1491460236631800055245714488437203384273/63240926511987246743846500000000000000` (`23.583782194417`, Kirill Tymchishin) | `505713044131015832440894526214762029306121631360561136146942819/1264818530239744934876930000000000000000000000000000000000000000000` (`0.000399830514844812…`) | **`V3/C3`** |
+| 549 | `W-strip-bridge-20261217-n0549` | `23889507234607017534209/10^21` | `23.889507234608` | `4777912833760089/200000000000000` (`23.889564168800445`, prvsiyan) | `56934193427465791/10^21` (`0.000056934193427465791`) | **`V3/C3`** |
+| 789 | `W-n789-refinement-20261218` | `57166777725681552149380591237458886441436481/2*10^42` | `28.583388862841` | `142950082199186731/5000000000000000` (`28.5900164398373462`, GeiserX) | `13255153993140250619408762541113558563519/2*10^42` (`0.006627576996570125…`) | **`V3/C3`** |
+| 847 | `W-strip-extension-20261217-n0847` | `36122765317907992861/1220703125000000000` | `29.591769348431` | `73990107795170479/2500000000000000` (`29.5960431180681916`, GeiserX) | `166944126482962823/39062500000000000000` (`0.0042737696379638482688`) | **`V3/C3`** |
+| 907 | `W-strip-extension-20261217-n0907` | `7470410553700676587/244140625000000000` | `30.598801627958` | `306024799071827903/10^16` (`30.6024799071827903`, GeiserX) | `114946225775593739/31250000000000000000` (`0.003678279224818999648`) | **`V3/C3`** |
+
+The five exact sides as terminating decimals:
+`23.5833823639015421604161145315403426021884817` (`n = 533`), `23.889507234607017534209`
+(`n = 549`), `28.5833888628407760746902956187294432207182405` (`n = 789`),
+`29.5917693484302277517312` (`n = 847`), and `30.598801627957971300352` (`n = 907`).
+
+### Route Telemetry and Tamper Controls
+
+All five packings touch their walls (`wall_clearance = 0`) and keep every square pair
+strictly separated (`touching_pairs = 0`). Five subject tamper controls
+(`side_shrunk_past_wall_1e-30`, `pair_pushed_past_contact_1e-30`, `duplicate_square`,
+`non_unit_shape_1e-30`, and `near_wall_breach_1e-30`) were run on each count — **25/25
+rejected by both Route 1 and Route 2**.
+
+| $n$ | Pairs tested | Container contacts | Least pair gap | Route 1 (s) | Route 2 near / pruned | Route 2 (s) | Companion match | Tamper controls |
+| ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
+| 533 | 141,778 | 166 | $1.468 \times 10^{-42}$ | 7.95 | 16,636 / 125,142 | 0.66 | exact (`n533.pin`) | 5/5 both refuse |
+| 549 | 150,426 | 60 | $8.679 \times 10^{-18}$ | 7.25 | 17,346 / 133,080 | 0.62 | exact (`n-0549.txt`) | 5/5 both refuse |
+| 789 | 310,866 | 154 | $1.471 \times 10^{-42}$ | 29.94 | 25,776 / 285,090 | 2.93 | exact (`n789.pin`) | 5/5 both refuse |
+| 847 | 358,281 | 156 | $9.087 \times 10^{-18}$ | 10.67 | 27,847 / 330,434 | 0.63 | exact (`n-0847.txt`) | 5/5 both refuse |
+| 907 | 410,871 | 184 | $9.737 \times 10^{-18}$ | 12.39 | 30,043 / 380,828 | 0.74 | exact (`n-0907.txt`) | 5/5 both refuse |
+
+### Stated Provenance, Credits, and Import Queue
+
+- **533, 789, 847, and 907:** each uses two copies of the 19-square end pattern from the
+  `n = 534` packing in Evgen Dvorkin’s Packing Atlas v55 (credited to JoeGun /
+  `jonathan1506`), with numerical ties to Kaggle per-puzzle leaderboard scores by Max
+  Gridnev (`n = 533`, $\Delta \approx 5.0 \times 10^{-13}$; `n = 847`,
+  $\Delta \approx 2.72 \times 10^{-13}$), Tyler Vigen (`n = 789`,
+  $\Delta \approx 1.5 \times 10^{-13}$), and mambo (`n = 907`,
+  $\Delta \approx 4.13 \times 10^{-13}$).
+- **549:** starts from `cosmorin`’s database v11 (Union register credits JoeGun /
+  `jonathan1506` and `venkateshwar jambula`), with a numerical tie to Sunstone North Lab
+  ($\Delta \approx 6.56 \times 10^{-14}$).
+- **Not run in this addendum:** the author’s `verify.py` scripts were not replayed in
+  this second pass, and no Kaggle data was fetched.
+  All five counts remain subject to the same owner credit and licence questions recorded
+  in the first pass above; corpus registration for `n > 324` is queued in bead
+  `think-31o1`.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
