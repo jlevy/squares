@@ -65,7 +65,12 @@ open_problem: >
   [k, k + c k^{-1/2}), and s(k^2 + m) - k >= c max(k^{-1/2}, m^{3/8} k^{-5/8}) for
   1 <= m <= k via an explicit sharp signed tile bound and slit-immune Sobolev
   stability (Hakan Karakuş's comment 1 on #1245 reports closing the remaining gap to
-  k^{-2/5}, a separate claim awaiting its own intake and Stage 4 review).
+  k^{-2/5}, a separate claim awaiting its own intake and Stage 4 review). On the
+  fixed-deficit frontier, 19 December 2026 Stage 5 registrations T-424..T-427 (alongside
+  T-421 and Lean formalization T-428 at V0/C1) proved s(k^2 - 6) = k at V3/C3 for every
+  k >= 9 (and closed c = 4 for k >= 5 and c = 5 for k >= 7 at V3/C3 by monotonicity),
+  while December 19 Stage 4 V3/C3 reviews (#1333, #1325, #1330, #1331) cover s(k^2 - 7) = k
+  for every k >= 11 awaiting registration.
 
 upper_bounds:
   - id: A-001
@@ -1559,55 +1564,63 @@ fixed_deficit_families:
 
   - id: A-039
     deficit: 4
-    theorem_range: All k >= 5 reported (uniform for k >= 8)
-    small_k_status: k = 5..10 all V3/C3 (T-052, T-051, T-053, T-062, T-067, T-191); k = 4 (s(12) = 4) reported (T-245/T-385), formally open
-    standing: reported
-    rungs: {V: 0, C: 1, S: 4}
-    proof_route: Evan Daniel ValidTilt9 periodic cover (T-081, V0/C1; independent replay pending think-hwpr); Hosono Lean T-251 (V0/C0).
-    result_ids: [T-081, T-051, T-052, T-053, T-062, T-067, T-191, T-245, T-251, T-385]
-    review_artifacts: [docs/project/reviews/review-2026-10-03-evand-k2m4-claim-chain.md]
-    contributors: [evan-daniel, hiroaki-hosono, benjamin-greff, jatloe]
-    note: Small-k instances k = 5..10 are independently verified V3/C3; uniform family replay and s(12) = 4 remain open.
+    theorem_range: "All k >= 5 verified V3/C3 (small-k covers k = 5..10 + monotonicity from c = 6 T-424..T-427 for k >= 9; direct T-081 periodic cover V0/C1)"
+    small_k_status: "k = 5..18 all V3/C3 in corpus (T-052, T-051, T-053, T-062, T-067, T-191, T-426, T-427); only k = 4 (s(12) = 4, reported T-245/T-385) remains open"
+    standing: verified
+    rungs: {V: 3, C: 3, S: 4}
+    proof_route: "Small-k covers k = 5..10 (T-052, T-051, T-053, T-062, T-067, T-191) plus monotonicity from s(k^2 - 6) = k for all k >= 9 (T-424..T-427, V3/C3); Evan Daniel's original ValidTilt9 periodic cover T-081 remains V0/C1 pending independent replay (think-hwpr), and Hosono Lean T-251 stays V0/C0."
+    result_ids: [T-081, T-051, T-052, T-053, T-062, T-067, T-191, T-245, T-251, T-385, T-424, T-425, T-426, T-427]
+    review_artifacts:
+      - docs/project/reviews/review-2026-10-03-evand-k2m4-claim-chain.md
+      - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+      - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    contributors: [evan-daniel, hiroaki-hosono, benjamin-greff, jatloe, joost-de-winter, hakan-karakus]
+    note: "Theorem-wide s(k^2 - 4) = k for all k >= 5 is now closed at V3/C3 by monotonicity from T-424..T-427 (19 Dec 2026); T-081 remains V0/C1 as an independent direct periodic-cover proof awaiting replay, and s(12) = 4 (k = 4) remains open in the verified lane."
 
   - id: A-040
     deficit: 5
-    theorem_range: All k >= 7 reported (uniform for k >= 10)
-    small_k_status: k = 5 (T-397 s(20) = 5) and k = 7..10 (T-252, T-066, T-184, T-191) V3/C3; k = 6 (T-382 s(31) = 6) V0/C1
-    standing: reported
-    rungs: {V: 0, C: 1, S: 4}
-    proof_route: Khalili and Gharabaghi R = 4 periodic cover + Tight-Tile Lemma (T-298, V0/C1; ~145-180 CPU-h replay pending think-0h7r).
-    result_ids: [T-298, T-397, T-382, T-252, T-066, T-184, T-191]
-    contributors: [joost-de-winter, hiroaki-hosono, benjamin-greff]
-    note: s(20) = 5 closed at V3/C3 on 15 December 2026 (T-397); uniform family replay and review gaps F1/F2 remain pending.
+    theorem_range: "All k >= 7 plus k = 5 verified V3/C3 (small-k covers k = 5, 7..10 + monotonicity from c = 6 T-424..T-427 for k >= 9; direct T-298 periodic cover V0/C1)"
+    small_k_status: "k = 5 (T-397) and k = 7..18 all V3/C3 in corpus (T-252, T-066, T-184, T-191, T-426, T-427); only k = 6 (T-382 s(31) = 6, V0/C1) remains open"
+    standing: verified
+    rungs: {V: 3, C: 3, S: 4}
+    proof_route: "Small-k covers k = 5, 7..10 (T-397, T-252, T-066, T-184, T-191) plus monotonicity from s(k^2 - 6) = k for all k >= 9 (T-424..T-427, V3/C3); Khalili and Gharabaghi's original R = 4 periodic cover + Tight-Tile Lemma T-298 remains V0/C1 pending independent replay (think-0h7r)."
+    result_ids: [T-298, T-397, T-382, T-252, T-066, T-184, T-191, T-424, T-425, T-426, T-427]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+      - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    contributors: [joost-de-winter, hiroaki-hosono, benjamin-greff, hakan-karakus]
+    note: "Theorem-wide s(k^2 - 5) = k for all k >= 7 (and k = 5 via T-397) is now closed at V3/C3 by monotonicity from T-424..T-427 (19 Dec 2026); T-298 remains V0/C1 as an independent direct periodic-cover proof awaiting replay, and s(31) = 6 (k = 6, T-382) remains V0/C1."
 
   - id: A-041
     deficit: 6
-    theorem_range: k >= 9 reviewed (Dec 16 Stage 4 reviews awaiting registration); k = 14 (s(190) = 14) registered V3/C3
-    small_k_status: "k = 14 registered V3/C3 (T-421); k = 9 (s(75) = 9, #1309) and k = 10 (s(94) = 10, #1290) clean-room checked; k = 11..31 (#1290) author-program replayed; #1306 Lean k >= 11 (~1,700 CPU-h replay pending) and #1309 Lean (unbuilt, conditional on cover hypotheses) await registration"
-    standing: partial
-    rungs: {V: 0, C: 1, S: 5}
-    proof_route: "Vachharajani s(190) = 14 (T-421, V3/C3) and conditional Lean k >= 11 (#1306, replay pending); de Winter 10 <= k <= 31 with directional selectors (#1290); Karakuş s(75) = 9 + rectangle bound a, b >= 14 giving k >= 9 (#1309, Lean unbuilt)."
-    result_ids: [T-421]
+    theorem_range: "All k >= 9 registered V3/C3 (T-424 k = 9; T-425 k = 10; T-426 11 <= k <= 31; T-421 k = 14; T-427 uniform a, b >= 14 giving all k >= 14)"
+    small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 5 false (s(19) = 3 + 4 sqrt(2)/3 < 5, #1329 V3/C3 awaiting registration); k = 6, 7, 8 (n = 30, 43, 58) open"
+    standing: verified
+    rungs: {V: 3, C: 3, S: 5}
+    proof_route: "Karakuş s(75) = 9 (T-424, V3/C3) and uniform rectangle bound a, b >= 14 giving all k >= 14 (T-427, V3/C3); de Winter s(94) = 10 and 11 <= k <= 31 (T-425, T-426, V3/C3); Vachharajani s(190) = 14 (T-421, V3/C3) and Lean 4.36.0 k >= 11 formalization (T-428, V0/C1, replay deferred under think-gyoy)."
+    result_ids: [T-421, T-424, T-425, T-426, T-427, T-428]
     review_artifacts:
       - docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
     contributors: [poojan-vachharajani, joost-de-winter, hakan-karakus]
-    note: "Only T-421 (k = 14, V3/C3) is registered in results.yaml so far; aggregate family rung stays V0/C1 pending full replay of #1306 (~1,700 CPU-h) and #1309's unbuilt Lean reduction and Stage 5 registration."
+    note: "Registered at V3/C3 across every integer k >= 9 on 19 December 2026 (T-424..T-427 alongside T-421), also closing c = 4 (k >= 5) and c = 5 (k >= 7) at V3/C3 by monotonicity. Vachharajani's Lean 4.36.0 formalization T-428 (first claimant for k >= 32) remains V0/C1 pending ~1,700 CPU-h replay (think-gyoy), with an unreviewed Dec 18 follow-up k2minus6-k9 on #1306 extending Lean to k >= 9."
 
   - id: A-042
     deficit: 7
-    theorem_range: "k >= 19 reviewed V3/C3 (Dec 19 Stage 4 reviews #1330 and #1331 awaiting registration)"
-    small_k_status: "19 <= k <= 33 clean-room replayed 40/40 (V3/C3, #1330); uniform family k >= 22 verified V3/C3 (#1331, Lean cells k = 19..21 V0/C1 cross-confirmed via #1330); k <= 18 open"
+    theorem_range: "All k >= 11 Stage 4 reviewed V3/C3 (Dec 19 reviews #1333, #1325, #1330, #1331 awaiting Stage 5 registration)"
+    small_k_status: "11 <= k <= 14 (#1333), 15 <= k <= 18 (#1325), 19 <= k <= 33 (#1330), and uniform k >= 22 (#1331, Lean cells k = 19..21 V0/C1) all V3/C3 reviewed awaiting registration; k = 5, 6 false (s(18), s(29) < k); k = 7..10 open (strict lower bounds in #1333)"
     standing: partial
     rungs: {V: 3, C: 3, S: 5}
-    proof_route: "Joost de Winter directional-selector certificates for 19 <= k <= 33 (#1330, V3/C3); Poojan Vachharajani uniform k >= 22 family proof (#1331, V3/C3)."
+    proof_route: "Karakuş local-compensation and charge certificates for 11 <= k <= 14 (#1333, V3/C3); de Winter charge certificates for 15 <= k <= 18 (#1325, V3/C3) and directional-selector certificates for 19 <= k <= 33 (#1330, V3/C3); Vachharajani uniform k >= 22 periodic-measure proof (#1331, V3/C3)."
     review_artifacts:
+      - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+      - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
       - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
-    contributors: [poojan-vachharajani, joost-de-winter]
-    note: "Both December 19 Stage 4 reviews reached V3/C3 across all k >= 19 (k = 19..21 cross-confirmed via #1330; Lean cells V0/C1) and await Stage 5 registration into results.yaml; small cases k <= 18 remain open."
+    contributors: [poojan-vachharajani, joost-de-winter, hakan-karakus]
+    note: "All four December 19 Stage 4 reviews reached V3/C3 covering every integer k >= 11 (with k = 19..21 cross-confirmed via #1330 while #1331 Lean cells stand at V0/C1) and await Stage 5 registration into results.yaml; #1325 also verifies unused-area corollaries s(n)^2 > n + 6.125 across 180 counts k^2 < n <= (k+1)^2 - 7 (9 <= k <= 17) and s(n)^2 > n + 6 on 66..74. Only k = 7..10 remain open."
 
 pending_intake:
   - id: A-032
@@ -1623,13 +1636,13 @@ pending_intake:
 
   - id: A-033
     actor: W
-    claim: "Uniform below-integer waste lower bound W(k - delta) >= c k^{3/8} for all large k, uniformly over 0 < delta <= 1/2 (plus rectangle counterparts)."
+    claim: "Uniform below-integer waste lower bound W(k - delta) >= c k^{3/8} for all large k uniformly over 0 < delta <= 1/2 (plus rectangle counterparts), s(k^2 - m)^2 - (k^2 - m) >= min(m, c k^{3/8}) for 0 <= m <= k, s(k^2 + m) - k >= m^{3/8} k^{-5/8}/3 for k^{3/5} <= m <= k, and a Lean bridge of Daniel's c*(k) = O(k^{2/5})."
     authors: [Hakan Karakuş]
     contributors: [hakan-karakus]
     date: "2026-12-12"
     source_ref: "Hakkush-07/square-packing@79e7a2e"
     bead: think-s786
-    status_note: Tracked in intake-watch.yaml under think-s786; unregistered and unreviewed.
+    status_note: Tracked in intake-watch.yaml under think-s786; unregistered and unreviewed (also tracks revised diagonal-mode W(k + 1/2) Lean proof 7390ca3 under think-nxp7).
 
   - id: A-034
     actor: c_star
@@ -1640,6 +1653,26 @@ pending_intake:
     source_ref: "evand/square-packing@13da782"
     bead: think-pf37
     status_note: Tracked under think-pf37; superseded numerically everywhere on k >= 3*10^5 by Hosono's uniform ceil(25 K^{3/8}) - 2 (#1249), retained as historical Lean milestone context.
+
+  - id: A-043
+    actor: W
+    claim: "Explicit-constant Lean 4 lower bounds proved without compactness (AboveInt/ExplicitCoarse.lean): W(k + 1/2) >= sqrt(k)/28000 for every k >= 1, s(k^2 + m) - k >= (1/2600) m^{1/3} k^{-2/3} for 1 <= m <= k, and rectangle packing excess A(P) <= 235,300,000 E(P)^2."
+    authors: [Evan Daniel]
+    contributors: [evan-daniel]
+    date: "2026-12-14"
+    source_ref: "evand/square-packing@c314477a (AboveInt/ExplicitCoarse.lean)"
+    bead: think-ubio
+    status_note: Tracked in intake-watch.yaml under think-ubio; first reported explicit-constant Lean lower bound of Roth-Vaughan order sqrt(k). Unregistered and unreviewed; awaits intake and Stage 4 Lean review.
+
+  - id: A-044
+    actor: W
+    claim: "Draft slab and trapezoid waste lower bound >= 7e-6 sqrt(L R) for a straight ceiling rising by R >= 1 at slope <= 1 (claiming Hong Duc Bui's Conjecture 1 with an explicit constant; claims nothing for square containers W(x) or c*(k))."
+    authors: [Kevin Fang]
+    contributors: [kevin-fang]
+    date: "2026-11-11"
+    source_ref: "TheSnakeFang/squarepack-certs@be93eb16 (wedge/, DOI 10.5281/zenodo.24099178)"
+    bead: think-0fa1
+    status_note: Tracked in intake-watch.yaml under think-0fa1 as an AI-assisted draft note without formal or program certificates; unregistered and unreviewed.
 
 related_results:
   - id: A-025

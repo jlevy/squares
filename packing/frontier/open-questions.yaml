@@ -106,8 +106,11 @@ questions:
     current_state: >
       Karakuş's V3/C3 Lean proof uses compactness-by-contradiction in OrientationStability.lean
       and yields no explicit constant. Bian's smooth-kernel L^{5/9} proof (#1143) is effective
-      in principle but existentially quantified in Lean and weaker in exponent.
-    related_ids: [A-013, A-015]
+      in principle but existentially quantified in Lean and weaker in exponent. Evan Daniel's
+      unreviewed AboveInt/ExplicitCoarse.lean (A-043, think-ubio) reports the first explicit
+      Lean lower bound of Roth-Vaughan order, W(k + 1/2) >= sqrt(k)/28000 for all k >= 1,
+      without compactness (awaiting Stage 4 review).
+    related_ids: [A-013, A-015, A-043]
     review_artifacts:
       - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
       - docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
@@ -150,8 +153,9 @@ questions:
     current_state: >
       Good-Squares Theorem establishes W(x) = Theta(W*(x)) at fixed tilt 10^{-10} (unrefereed);
       shrinking the tilt cutoff to O(1/log x) or O(x^{-eps}) and Bui's trapezoid conjectures
-      remain open.
-    related_ids: [A-006, A-025]
+      remain open (Kevin Fang's unreviewed draft note wedge/, A-044 / think-0fa1, claims an
+      explicit 7e-6 sqrt(L R) slab bound toward Bui Conjecture 1).
+    related_ids: [A-006, A-025, A-044]
 
   - id: Q-008
     actor: W
@@ -174,9 +178,11 @@ questions:
     attributed_to: Hakan Karakuş (2026 §7)
     current_state: >
       Karakuş's strip measure (T-083 / G-001) recovers the one-sided max(Delta(a), Delta(b))
-      bound cleanly, and #1309 proved nu(a, b) <= ab - 7 for integers a, b >= 14; the general
-      sum bound for real (a, b) remains open.
-    related_ids: [G-001, E-001]
+      bound cleanly, and Karakuş's registered T-427 (G-024, V3/C3, S5) proves nu(a, b) <= ab - 7
+      for all integers a, b >= 14 with unrestricted aspect ratio (alongside unreviewed Hosono
+      watches Rect4 / think-d5m3 and rectangle-closed-form); the general two-sided sum bound
+      for real (a, b) remains open.
+    related_ids: [G-001, G-024, E-001, T-427]
 
   # --- Actor 2 (c*): Deficiency Open Questions ---
   - id: Q-010
@@ -200,15 +206,16 @@ questions:
     scope: all_k
     attributed_to: Erich Friedman (DS7 Conjecture 1, 1998)
     current_state: >
-      True for all best-known packings through k = 18 and proved for fixed deficits c <= 3
-      (V3/C3), with reported/reviewed infinite families for c = 4 (T-081), c = 5 (T-298),
-      c = 6 (k >= 9 reviewed in #1290/#1306/#1309, Lean replays pending), and c = 7 (k >= 19
-      V3/C3 Stage 4 reviews #1330/#1331 awaiting registration). Does not follow from c*(k) -> infinity.
+      True for all best-known packings through k = 18 and now proved at V3/C3 for every fixed
+      deficit c <= 6 above threshold (c = 0..3 direct; c = 6 for all k >= 9 via T-421 and
+      T-424..T-427, which also close c = 4 for k >= 5 and c = 5 for k >= 7 by monotonicity),
+      plus c = 7 Stage 4 reviewed at V3/C3 for all k >= 11 (#1333, #1325, #1330, #1331,
+      awaiting registration). Does not follow from c*(k) -> infinity.
     lean_conjecture:
       symbol: FriedmanMonotone
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
     dynamic_metric: c_star_staircase
-    related_ids: [T-064, T-081, T-298, A-041, A-042]
+    related_ids: [T-064, T-081, T-298, T-424, T-425, T-426, T-427, A-039, A-040, A-041, A-042]
 
   - id: Q-012
     actor: c_star
@@ -247,24 +254,27 @@ questions:
   - id: Q-014
     actor: c_star
     title: Fixed-deficit frontier and replay backlog (c = 4, 5, 6, 7, 8+)
-    statement: "\\text{Complete clean-room / Lean replays for } c = 4 \\text{ (T-081)}, \\ c = 5 \\text{ (T-298)}, \\text{ and } c = 6 \\text{ (\\#1306/\\#1309)}; \\text{ register } c = 6 \\text{ and } c = 7 \\ (k \\ge 19); \\text{ attack } c = 8."
+    statement: "\\text{Register } c = 7 \\ (k \\ge 11); \\text{ decide small } k \\ (s(12), s(31), c = 6 \\text{ at } k = 6..8, c = 7 \\text{ at } k = 7..10); \\text{ attack } c = 8; \\text{ replay direct covers T-081, T-298, and Lean T-428.}"
     status: open_question
     scope: family
     attributed_to: Squares Project (2026)
     current_state: >
-      c = 0..3 are V3/C3; c = 4 (T-081, 226 CPU-h) and c = 5 (T-298, 145-180 CPU-h) await
-      heavy replay; c = 6 has registered V3/C3 instance T-421 (k = 14) plus Dec 16 Stage 4
-      reviews (#1290 k = 10 clean-room & k = 11..31 author-replayed; #1306 ~1,700 CPU-h Lean
-      replay pending; #1309 s(75) = 9 clean-room & k >= 14 author-replayed, Lean unbuilt);
-      c = 7 reached V3/C3 for all k >= 19 in Dec 19 Stage 4 reviews (#1330 19 <= k <= 33 and
-      #1331 uniform k >= 22 + Lean cells k = 19..21, awaiting registration; small-k gap k <= 18
-      remains); small cases s(12) = 4 (c = 4, k = 4) and s(31) = 6 (c = 5, k = 6) remain open
-      in the verified lane.
-    related_ids: [T-064, T-081, T-298, T-397, T-421, A-041, A-042]
+      c = 0..6 are now verified V3/C3 above threshold (19 Dec 2026 registrations T-424..T-427
+      completed c = 6 for all k >= 9 and closed c = 4 for k >= 5 and c = 5 for k >= 7 by
+      monotonicity); direct periodic covers T-081 (c = 4, 226 CPU-h), T-298 (c = 5, 145-180
+      CPU-h), and Vachharajani's Lean formalization T-428 (c = 6, k >= 11, ~1,700 CPU-h,
+      think-gyoy) remain V0/C1 as independent-route replays. c = 7 reached V3/C3 across all
+      k >= 11 in four Dec 19 Stage 4 reviews (#1333 11 <= k <= 14, #1325 15 <= k <= 18, #1330
+      19 <= k <= 33, #1331 uniform k >= 22 + Lean cells k = 19..21) awaiting Stage 5
+      registration; small cases s(12) = 4, s(31) = 6, c = 6 at k = 6..8, and c = 7 at
+      k = 7..10 remain open in the verified lane, and c = 8 is the next family frontier.
+    related_ids: [T-064, T-081, T-298, T-397, T-421, T-424, T-425, T-426, T-427, T-428, A-039, A-040, A-041, A-042]
     review_artifacts:
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+      - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+      - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
       - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
 
@@ -278,11 +288,12 @@ questions:
     attributed_to: Michael J. Kearney and Peter Shiu (2002 §1); Hong Duc Bui (2025 Q1)
     current_state: >
       Reviewed bracket is Omega(k^{-1/2}) <= delta_k <= O(k^{-2/5}) (Evan Daniel #1245 Lean
-      V0/C1 unbuilt / V3/C1 audited math against Bui/McClenagan). Hakan Karakuş's December 14
-      comment 1 on #1245 (8be3389, A-032) claims a Lean proof closing the lower bound to
-      delta_k asymp k^{-2/5} and exact grid optimality on [k, k + c k^{-2/5}); awaits its own
-      intake and Stage 4 review.
-    related_ids: [A-028, A-029, A-031, A-032]
+      V0/C1 unbuilt / V3/C1 audited math against Bui/McClenagan; Daniel's unreviewed
+      ExplicitCoarse.lean, A-043 / think-ubio, also reports explicit (1/2600) m^{1/3} k^{-2/3}
+      without compactness). Hakan Karakuş's December 14 comment 1 on #1245 (8be3389, A-032)
+      claims a Lean proof closing the lower bound to delta_k asymp k^{-2/5} and exact grid
+      optimality on [k, k + c k^{-2/5}); awaits its own intake and Stage 4 review.
+    related_ids: [A-028, A-029, A-031, A-032, A-043]
     review_artifacts: [docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md]
 
   - id: Q-016
@@ -343,11 +354,14 @@ questions:
     scope: family
     attributed_to: Squares Project (X-049 F1-F3); Evan Daniel (problems.html §5)
     current_state: >
-      All known closed-form families are transient (X-049), and Ellsworth's first win over a
-      Göbel strip (a = 44, n = 2043) was a one-off optimization. Whether Göbel strips are
-      optimal among 2-angle families and where 5+-angle regimes spread down each interval remain
-      open.
+      All known closed-form families are transient (X-049): Joost de Winter (#1270, V3/C3,
+      awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square
+      family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), while Ellsworth's first
+      win over a Göbel diagonal strip (a = 44, n = 2043) was a one-off optimization. Whether
+      Göbel strips are optimal among 2-angle families and where 5+-angle regimes spread down
+      each interval remain open.
     related_ids: [G-010, G-011]
+    review_artifacts: [docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md]
 
   # --- Structural, Algebraic, Moduli & Epistemic Open Questions ---
   - id: Q-020
@@ -412,11 +426,19 @@ questions:
     attributed_to: Evan Daniel (problems.html §4 & §6, 2026); David Ellsworth
     current_state: >
       Semialgebraic curve selection makes plateau-optimality a connected-component property.
-      Optimal moduli can be a point (n = 11, G-016) or a closed 6-ball D^6 (n = 17, T-418);
-      at n = 149 Daniel's exact IP model finds >470 mutually unreachable alternatives sharing the
-      Göbel strip side. Quantitative grid-escape distance for c > c*(k) and general stability
-      remain open.
-    related_ids: [G-015, G-016, T-418, T-419]
+      Optimal moduli can be a single point (n = 11, G-016), two certified distinct optimal
+      classes (n = 19, Migael Strydom #1329, V3/C3 awaiting registration), or a closed 6-ball
+      D^6 (n = 17, T-418); at n = 28, Gold14526 (#1314, V3/C3 awaiting registration) proved
+      centre-only stability radius 7/16 and a reconfiguration escape barrier strictly above
+      L_* + 0.0002; at n = 149 Daniel's exact IP model finds >470 mutually unreachable
+      alternatives sharing the Göbel strip side. Unreviewed watches include de Winter's
+      ten_squares/ (5-parameter n = 10 component, think-lffy) and Mira's third n = 18 optimal
+      layout (think-x05n). Quantitative grid-escape distance for c > c*(k) and general
+      stability remain open.
+    related_ids: [G-015, G-016, T-418, T-419, T-423]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+      - docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
 
   - id: Q-024
     actor: structural
@@ -427,12 +449,18 @@ questions:
     attributed_to: Squares Project (epistemics.md)
     current_state: >
       Short-wall local Lean replays (~2-5 min each) can immediately promote Daniel #1245, Bian
-      #1143, Karakuş T-386, and T-395 Lean (think-iie2); heavy replays remain pending for
-      T-081 (226 CPU-h), T-298 (145-180 CPU-h), T-180 (~4,294 CPU-h), and Vachharajani #1306
-      (~1,700 CPU-h). Human mathematical refereeing is absent across the entire 2025-2026
-      asymptotic wave.
+      #1143, Karakuş T-386, and T-395 Lean (think-iie2). Heavy replays remain pending for
+      direct-cover independent checks T-081 (226 CPU-h) and T-298 (145-180 CPU-h, though c = 4
+      and c = 5 are now closed at V3/C3 by monotonicity from T-424..T-427), Hosono T-180
+      (~4,294 CPU-h), Vachharajani T-428 (#1306 Lean c = 6, ~1,700 CPU-h, think-gyoy), Lee
+      T-385 (#1142 HOL Light s(12) = 4), Bystrov #1293 (Lean s(18), ~13.6 CPU-h), and Hosono
+      #1297 (Lean n = 11 eight layouts, 42 witness modules). Human mathematical refereeing is
+      absent across the entire 2025-2026 asymptotic wave.
     dynamic_metric: v4_c4_gap
-    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, T-081, T-180, T-298]
+    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, T-081, T-180, T-298, T-385, T-428]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+      - docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
 
   # --- Adjacent Problems ---
   - id: Q-025
@@ -459,12 +487,16 @@ questions:
     scope: all_k
     attributed_to: Evan Daniel (problems.html §8, 2026)
     current_state: >
-      Rectangle monotonicity is a half-step toward Friedman's conjecture. For cubes and
-      hypercubes, Karakuş's unregistered commit f87a048 reports Lean proofs of
-      s_d(k^d - 1) = k, W_3(L) = O(L^{3/2}), and W_d(x) >= C_d W_2(x); higher deficits remain
-      open.
+      Rectangle monotonicity is a half-step toward Friedman's conjecture; for 2D integer
+      rectangles, Karakuş's registered T-427 (G-024, V3/C3) proves c*(a, b) >= 6 for all
+      a, b >= 14 (unrestricted aspect ratio), alongside Hosono's unreviewed Rect4 (think-d5m3).
+      For cubes and hypercubes (outside this 2D repository's verification scope), unreviewed
+      external commits by Karakuş report Lean proofs of s_d(k^d - 1) = k, W_3(L) = O(L^{3/2}),
+      W_d(x) >= C_d W_2(x), c_d*(k) >= 1 + floor(a_d c_2*(k)), c_3*(k) = O(k^{7/5}) (79e7a2e),
+      and s_3(k^3 - 7) = k for k >= 5 (a0a6adb, Dec 16), while Hosono reports small-n 3D/dD
+      exact values; general higher-dimensional deficits and sharp exponents remain open.
     external_url: https://evand.github.io/square-packing/problems.html
-    related_ids: [G-009]
+    related_ids: [G-009, G-024, T-427]
 
   - id: Q-027
     actor: adjacent
@@ -474,7 +506,10 @@ questions:
     scope: all_n
     attributed_to: Bojan Bašić and Anna Slivková (2018); Gerd Wegner (1965); Marco Caoduro and András Sebő (2024)
     current_state: >
-      Wegner's conjecture was refuted in 2026 for axis-parallel rectangles (64-rectangle
-      counterexample, gap 5/2, G-023) but remains open for axis-parallel squares; Caoduro and
-      Sebő's Q1-Q6 on rotated-square hitting and coloring constants also remain open.
+      On piercing density, Karakuş's unregistered Lean commit f87a048 (noted in G-022) reports
+      rho_2 = 2/sqrt(3) (unreviewed here; c2dc512 also reports 3D cube piercing bounds
+      52/3 <= tau*_3(3) <= 18). Wegner's conjecture was refuted in 2026 for axis-parallel
+      rectangles (64-rectangle counterexample, gap 5/2, G-023) but remains open for
+      axis-parallel squares; Caoduro and Sebő's Q1-Q6 on rotated-square hitting and coloring
+      constants also remain open.
     related_ids: [G-022, G-023, T-087]
