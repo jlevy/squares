@@ -175,8 +175,9 @@ def test_the_register_counts_match_the_frontier_readme() -> None:
     # C3, which proved both, and the s(95) cover proved 96 as well; 242 since 2026-12-07,
     # when wlo2's exact 32-mark proof-tree replay (T-367) proved n = 27; 239 since
     # 2026-12-15, when Wave 4 clean-room replays proved n = 17 (T-417), n = 20 (T-397),
-    # and n = 190 (T-421).
-    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 239)
+    # and n = 190 (T-421); 214 since 2026-12-19, when the s(k^2 - 6) = k (k >= 9) family
+    # (T-424..T-427) closed 25 open cases (9 direct + 16 monotonicity).
+    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 214)
     assert operative["outside_t007_registered_scope_n"] == ""
     assert summary["classes"] == {
         audit.UNAFFECTED: 324,

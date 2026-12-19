@@ -146,15 +146,22 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # already reported-proved), and n = 190 (Vachharajani T-421, newly proved in both
     # lanes): formal-open falls by 2 in 1..100 and by 3 in 1..200/324/1024; reported-open
     # falls by 1 in 1..200/324/1024.
-    "n=1..100": (48, 44, 0),
-    "n=1..200": (131, 119, 0),
-    "n=1..324": (239, 219, 0),
-    # Readiness tripwire for n = 1..1024: n = 1..324 (239, 219, 0) plus the 700
+    # 2026-12-19: s(k^2 - 6) = k (k >= 9) family breakthrough (T-424..T-428 from #1309
+    # Karakuş and #1290 de Winter, plus Lean formalization T-429 from #1306 Vachharajani)
+    # closes 25 open cases in n = 1..324: 9 direct counts newly proved in both lanes
+    # (75, 94, 115, 138, 163, 219, 250, 283, 318) plus 16 monotonicity counts at k^2 - 5
+    # and k^2 - 4 (k = 11..18, already reported-proved on T-298/T-081, now verified proved).
+    # Formal-open falls by 2 in 1..100, 13 in 1..200, and 25 in 1..324/1024; reported-open
+    # falls by 2 in 1..100, 5 in 1..200, and 9 in 1..324/1024.
+    "n=1..100": (46, 42, 0),
+    "n=1..200": (118, 114, 0),
+    "n=1..324": (214, 210, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (214, 210, 0) plus the 700
     # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
     # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
     # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
     # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (883, 835, 0),
+    "n=1..1024": (858, 826, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the

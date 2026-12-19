@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-12-15'
+last_reviewed: '2026-12-19'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
@@ -77019,3 +77019,543 @@ evidence:
       verification by Gemini (distinct AI system family from OpenAI ChatGPT/Codex, F7);
       zero third-party files retained in Git (finding F3).
     source_reviewed: '2026-12-15'
+  - id: E-n075-karakus-1309-optimality-report
+    claim: exact-value
+    scope:
+      n_values: [75]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier, maximum reasoning, blind Stage 4 mathematical
+        review lane r1309 (distinct AI system family from OpenAI ChatGPT and Codex)
+      note: >-
+        docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+        reviewed Hakkush-07/square-packing@a0a6adbc963ba07b7c18cc302a6dae1e37911ae8 with
+        zero defects found: Section 7 reduction re-derived by hand, finite check decided
+        clean-room in exact __int128 C++17 (E-n075-karakus-1309-optimality-cleanroom), and
+        both source checkers replayed offline under UBSan.
+    limitations: >-
+      Hakkush-07/square-packing@a0a6adbc (jlevy/squares#1309) reports s(75) = 9 by a
+      line-mass and directional-selector charge certificate on [0, 9]^2 (total cost M =
+      74,804,053,508 < 75 * 997,950,000); Lean takes the cover as a hypothesis (F6).
+      Independent clean-room verification is recorded in
+      E-n075-karakus-1309-optimality-cleanroom.
+    source_reviewed: '2026-12-19'
+  - id: E-n075-karakus-1309-optimality-cleanroom
+    claim: exact-value
+    scope:
+      n_values: [75]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    certificate: packing/resources/web/karakus-1309-review-2026-12-16/out/nine-cleanroom-cover-primary-threshold.json
+    replay: >-
+      With Hakkush-07/square-packing@a0a6adbc963ba07b7c18cc302a6dae1e37911ae8 extracted
+      outside the repository via git archive, compile programs/r1309_nine_check.cpp and run
+      programs/r1309_cover.py (--T 997950000) and programs/r1309_nine_probe.py in
+      packing/resources/web/karakus-1309-review-2026-12-16/ as documented in its README.md.
+    replay_status: passed
+    verifiers:
+      - V-karakus-1309-review-nine-cpp
+      - V-karakus-1309-review-nine-probe
+    independence_record: docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete blind clean-room exact 64/128-bit integer C++17 verification of
+          s(75) = 9 written from Section 7 of the paper before opening cover.cpp or
+          cross.cpp: exact line cost 65,522,775,876, selector cost 9,281,277,632, total
+          M = 74,804,053,508, margin 75T - M = 42,196,492 at T = 997,950,000, all 52,104
+          selector images matching as multisets, 96,000 root boxes, 13,630,390 boxes
+          visited, 6,862,249 paid leaves, 946 empty, 0 undecided (172 s wall on 4 workers),
+          9,160 exact leaf poses verified above certified bounds, 200 pointwise clipping
+          and 401-direction fan checks, both source checkers replayed offline under UBSan
+          (10,847,758 and 14,129,306 boxes), and all K0-K9 controls and 8/8 mutants
+          refused.
+        checked: 96000
+        of: 96000
+    limitations: >-
+      Establishes s(75) = 9 independently at V3/C3 (distinct AI system family: Claude vs
+      OpenAI ChatGPT and Codex; not a human oversight record). The reduction from the
+      continuum to the finite check is proved in Section 7 and re-derived by hand by one
+      reviewer, with no proof-assistant formalization of the finite reduction (F6).
+    source_reviewed: '2026-12-19'
+  - id: E-n094-de-winter-1290-optimality-report
+    claim: exact-value
+    scope:
+      n_values: [94]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier, maximum reasoning, blind Stage 4 mathematical
+        review lane r1290 (shares system family with source commit trailer per finding F6)
+      note: >-
+        docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+        reviewed JoostdeWinter/square-packing@9547af042c557afe7f5e7bd24967bef62097a892
+        (s94_proof/ and lower_bounds_dec16/analytical/ninetyfour/, byte-identical charge
+        files) with zero defects found: all six lemmas re-derived by hand, finite check
+        decided clean-room in exact __int128 C++17
+        (E-n094-de-winter-1290-optimality-cleanroom), and source check.py replayed offline.
+    limitations: >-
+      JoostdeWinter/square-packing@9547af04 (jlevy/squares#1290, filed 2026-12-16T11:11Z,
+      sole claimant for n = 94) reports s(94) = 10 via a line, point, and directional-selector
+      charge certificate (C = 93,989,256,576 < 94 * 999,960,000, margin 6,983,424).
+      Independent clean-room verification is recorded in
+      E-n094-de-winter-1290-optimality-cleanroom.
+    source_reviewed: '2026-12-19'
+  - id: E-n094-de-winter-1290-optimality-cleanroom
+    claim: exact-value
+    scope:
+      n_values: [94]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    certificate: packing/resources/web/de-winter-1290-review-2026-12-16/out/s94-cleanroom-check.json
+    replay: >-
+      With JoostdeWinter/square-packing@9547af042c557afe7f5e7bd24967bef62097a892 extracted
+      outside the repository via git archive, compile programs/r1290_s94_check.cpp and run
+      all 4 parts plus programs/r1290_s94_probe.py and programs/r1290_controls.py in
+      packing/resources/web/de-winter-1290-review-2026-12-16/ as documented in its
+      README.md.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1290-review-s94-cpp
+      - V-de-winter-1290-review-s94-probe
+    independence_record: docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete blind clean-room exact 128-bit integer C++17 verification of s(94) = 10
+          written from NOTE.tex and FORMAT.md before opening check.py: exact budget C =
+          93,989,256,576 < 94T = 93,996,240,000 (margin 6,983,424), all 10,125 roots,
+          1,721,293 paid leaves, 1,219 empty markers, 3,418,699 nodes, depth 45 (94 CPU-s),
+          29,874 exact leaf poses verified above certified bounds, 150,000 searched poses,
+          offline replay of s94_proof/check.py (552 s) and all 12 author rejection tests,
+          and 4/4 n = 94 mutants refused with identical shortfalls on both checkers.
+        checked: 10125
+        of: 10125
+    limitations: >-
+      Establishes s(94) = 10 independently at V3/C3 (not a human oversight record).
+      Authoring-diversity disclosure (finding F6): the issue names GPT-6.3 Astra and the
+      folder README names OpenAI ChatGPT/Codex, while both source commits carry
+      Co-Authored-By: Claude Opus 5.5 trailers, so the Claude reviewer shares a system
+      family with the commit trailer. No formal proof of Lemmas 1-6 exists.
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1290-k2m6-report
+    claim: exact-value
+    scope:
+      n_values:
+        - 115
+        - 116
+        - 117
+        - 138
+        - 139
+        - 140
+        - 163
+        - 164
+        - 165
+        - 190
+        - 191
+        - 192
+        - 219
+        - 220
+        - 221
+        - 250
+        - 251
+        - 252
+        - 283
+        - 284
+        - 285
+        - 318
+        - 319
+        - 320
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier, maximum reasoning, blind Stage 4 mathematical
+        review lane r1290 (shares system family with source commit trailer per finding F6)
+      note: >-
+        docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+        re-derived the dilation, charging, and four-statement periodic reduction by hand,
+        independently recomputed all 21 exact side-k masses and margins from
+        FundedData.lean, audited eleven/check.cpp and analytical/eighteen/check.cpp in full,
+        and replayed both offline with 4/4 mutants refused (E-de-winter-1290-k2m6-replay).
+    limitations: >-
+      JoostdeWinter/square-packing@9547af04 (jlevy/squares#1290, filed 2026-12-16T11:11Z,
+      first claimant for 11 <= k <= 31) reports s(k^2 - 6) = k for every integer
+      11 <= k <= 31 (and by monotonicity implies s(k^2 - 5) = s(k^2 - 4) = k). Complete
+      offline producer replay and independent mass/margin verification are recorded in
+      E-de-winter-1290-k2m6-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1290-k2m6-replay
+    claim: exact-value
+    scope:
+      n_values:
+        - 115
+        - 116
+        - 117
+        - 138
+        - 139
+        - 140
+        - 163
+        - 164
+        - 165
+        - 190
+        - 191
+        - 192
+        - 219
+        - 220
+        - 221
+        - 250
+        - 251
+        - 252
+        - 283
+        - 284
+        - 285
+        - 318
+        - 319
+        - 320
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    certificate: packing/resources/web/de-winter-1290-review-2026-12-16/out/replay-k12-31-verify.log
+    replay: >-
+      With JoostdeWinter/square-packing@9547af042c557afe7f5e7bd24967bef62097a892 extracted
+      outside the repository via git archive, run eleven/verify.py and
+      analytical/eighteen/verify.py offline under env -i and unshare -n, plus
+      programs/r1290_k6_probe.py, programs/r1290_s115_mass.py, and
+      programs/r1290_controls.py in
+      packing/resources/web/de-winter-1290-review-2026-12-16/ as documented in its
+      README.md.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1290-source-k2m6
+      - V-de-winter-1290-review-k2m6-mass
+      - V-de-winter-1290-review-s94-probe
+    independence_record: docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete isolated offline producer replay of eleven/verify.py (12,500 roots,
+          1,381,791 nodes, depth 34 for n = 115) and analytical/eighteen/verify.py (32,135
+          positive-tilt roots across corner15, wall15, edge13, edge12 for 12 <= k <= 31),
+          plus independent exact integer mass and margin verification across all 21 sides,
+          240,000 pose probes, and 4/4 mutants refused.
+        checked: 21
+        of: 21
+    limitations: >-
+      Reproduced with the producer’s code at V3/C3 (finding F2: tilted-pose geometry for
+      n = 115 and the four statements corner15, wall15, edge13, edge12 for 12 <= k <= 31
+      rests on audited offline replays of the author’s C++ checkers rather than a
+      clean-room re-implementation; patch integration was read and not re-derived).
+      Exact masses, symmetry, periodicity, and margins for all 21 sides were independently
+      recomputed from FundedData.lean alongside 240,000 pose probes (none below T) and 4/4
+      mutants refused. Authoring-diversity disclosure (finding F6): Claude reviewer shares
+      a system family with the source commits’ Co-Authored-By: Claude Opus 5.5 trailers.
+      Covers the 8 direct counts k^2 - 6 (k = 11..18) and the 16 monotonicity counts
+      k^2 - 5, k^2 - 4 (k = 11..18) inside n <= 324 (and 13 further counts up to k = 31).
+    source_reviewed: '2026-12-19'
+  - id: E-karakus-1309-rect-report
+    claim: lower-bound
+    scope:
+      n_values:
+        - 190
+        - 191
+        - 192
+        - 219
+        - 220
+        - 221
+        - 250
+        - 251
+        - 252
+        - 283
+        - 284
+        - 285
+        - 318
+        - 319
+        - 320
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier, maximum reasoning, blind Stage 4 mathematical
+        review lane r1309 (distinct AI system family from OpenAI ChatGPT and Codex)
+      note: >-
+        docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+        re-derived the mass identity G*ab - 6,258,339,660 and the corner/wall/cap reduction
+        by hand, independently recomputed masses across 8 boards, sampled 1,521,680 tilted
+        poses on 6 boards (none below G), and replayed all corner and wall programs offline
+        (E-karakus-1309-rect-replay).
+    limitations: >-
+      Hakkush-07/square-packing@a0a6adbc (jlevy/squares#1309) reports that for every
+      integers a, b >= 14, any rectangle of width < a and height < b holds at most ab - 7
+      unit squares (mass ab - 6.258339660), specializing at a = b = k to s(k^2 - 6) >= k
+      (and hence s(k^2 - 6) = k with the k x k grid) for every integer k >= 14. Complete
+      offline producer replay and independent mass checks are recorded in
+      E-karakus-1309-rect-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-karakus-1309-rect-replay
+    claim: lower-bound
+    scope:
+      n_values:
+        - 190
+        - 191
+        - 192
+        - 219
+        - 220
+        - 221
+        - 250
+        - 251
+        - 252
+        - 283
+        - 284
+        - 285
+        - 318
+        - 319
+        - 320
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    certificate: packing/resources/web/karakus-1309-review-2026-12-16/out/replay-uniform-verify.log
+    replay: >-
+      With Hakkush-07/square-packing@a0a6adbc963ba07b7c18cc302a6dae1e37911ae8 extracted
+      outside the repository via git archive, run verification/external/six-deletions/verify.py
+      (--jobs 4) and all.py offline under env -i, plus programs/r1309_rect_mass.py and
+      programs/r1309_rect_probe.py in
+      packing/resources/web/karakus-1309-review-2026-12-16/ as documented in its README.md.
+    replay_status: passed
+    verifiers:
+      - V-karakus-1309-source-rect
+      - V-karakus-1309-review-rect-mass
+    independence_record: docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete isolated offline producer replay of verify.py (19,845 corner roots in
+          refit.cpp, 6 large-slope wall parts / 8,174,400 nodes in check.cpp via large.py,
+          and 6 small-slope wall parts / 653,334 nodes in small.cpp) and the full all.py
+          chain (875 s), plus independent exact integer mass verification across 8 boards
+          and 1,521,680 convex-clipping sampled poses with mutant control.
+        checked: 13
+        of: 13
+    limitations: >-
+      Reproduced with the producer’s code at V3/C3 (finding F2: corner and wall geometry
+      decided by audited offline replays of refit.cpp, check.cpp via large.py, and
+      small.cpp; small.cpp’s joint estimate and triangle split and check.cpp’s patch
+      integration were read and not re-derived, and Lean’s Uniform hypothesis was read and
+      not built). Mass identity G*ab - 6,258,339,660 across 8 boards, parallel wall bounds,
+      line-58 cap density, and corner margin 836 were independently recomputed in exact
+      integers, and 1,521,680 sampled poses on 6 boards found zero violations (mutant -200
+      units triggered 422 violations). Distinct AI system family (Claude vs OpenAI ChatGPT
+      and Codex; not a human oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-vachharajani-1306-k2m6-lean-report
+    claim: exact-value
+    scope:
+      n_values: [115, 138, 163, 190, 219, 250, 283, 318]
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani k2m6 Lean 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier, maximum reasoning, blind Stage 4 mathematical
+        review lane r1306 (shares AI system family with lead producer Claude Fable 5.2 per
+        finding F9)
+      note: >-
+        docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
+        reviewed pj-mathematician/square-packing-proofs@55900d3b (v1.1.0, Apache-2.0,
+        133,858 Lean 4.36.0 files, 6.27 GB) with zero defects found: replayed the blind
+        statement bridge, universal upper bound, counting step, constant-margin budget, and
+        conditional theorem in Lean 4.36.0 and nanoda_bin, confirmed 133,861/133,861
+        SHA256SUMS blobs and 0 escape tokens across all files, and built 314 closure
+        modules. Full ~1,700 CPU-h certificate build (133,000 generated modules, 9.42M
+        kernel decisions) exceeds compute policy and is deferred under think-gyoy (F1).
+    limitations: >-
+      pj-mathematician/square-packing-proofs@55900d3b (v1.1.0, jlevy/squares#1306,
+      Apache-2.0) reports a Lean 4.36.0 proof of SqPack.isOptimal_sq_sub_six_from_eleven :
+      11 <= k -> IsOptimal (k^2 - 6) k built across 83 hash-pinned compiled bundles (F1,
+      F4). Held at V0/C1 pending ~1,700 CPU-h full local Lean 4.36.0 replay under
+      think-gyoy. Authoring-diversity disclosure (F9): Claude reviewer shares a system
+      family with lead producer Claude Fable 5.2.
+    source_reviewed: '2026-12-19'
+  - id: E-vachharajani-1306-k2m6-lean-partial-replay
+    claim: derived-structure
+    scope:
+      n_values: [115, 138, 163, 190, 219, 250, 283, 318]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Vachharajani k2m6 Lean 2026-12-16]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
+      theorem: >-
+        Two-kernel (Lean 4.36.0 and nanoda_bin) replay of the blind reference bridge
+        (isOptimal_iff_refOptimal, 13,718 declarations), universal upper bound
+        (r1306_upper, 13,850 declarations), counting step (isOptimal_of_measure_cover,
+        36,756 declarations), and conditional theorem from weight floors and four cells
+        (r1306_conditional, r1306_claim, r1306_large, 37,024 declarations, standard axioms
+        only), plus 133,861/133,861 SHA256SUMS blob match, 0 escape tokens across all
+        133,858 Lean files, and 314 of 133,568 closure modules compiled.
+      scope: >-
+        Statement fidelity, trust base, upper bound, counting step, constant-margin budget
+        (765,430,769,744), and conditional theorem for k >= 11; does not replay the ~133,000
+        generated certificate modules or the 25 unbuilt reduction modules above the 7 GiB
+        memory guard.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md;
+        packing/resources/web/vachharajani-1306-review-2026-12-16/out/replay/replay-summary.json;
+        upstream pj-mathematician/square-packing-proofs@55900d3b29caf27c2defa5cdec1f3649547b29ac.
+      assumptions:
+        - >-
+          Full ~1,700 CPU-h Lean 4.36.0 build of SqPack.R38CanonicalEleven (133,568 modules,
+          9,421,692 kernel decisions, >= 8 GiB per worker for R26CornerAtoms/R26CornerFloor/
+          R31ThinVertex) is deferred under think-gyoy.
+      audit_record: docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
+    limitations: >-
+      Scoped strictly to the Stage 4 blind audit and partial two-kernel replay of 16
+      December 2026 at 55900d3b; leaves the ~133,000 generated certificate modules and
+      periodic transfer un-replayed (think-gyoy). Shares AI system family with lead
+      producer Claude Fable 5.2 (F9).
+    source_reviewed: '2026-12-19'
+  - id: E-n106-de-winter-1290-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [106]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier, maximum reasoning, blind Stage 4 mathematical
+        review lane r1290 (clean-room decision executed by Gemini’s #1246 verifier)
+      note: >-
+        docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+        independently verified G106_10.588294 concentric in the claimed 10.58833855 board
+        via the unmodified #1246 blind clean-room verifier
+        (E-n106-de-winter-1290-lower-cleanroom).
+    limitations: >-
+      JoostdeWinter/square-packing@9547af04 (jlevy/squares#1290, Class B) reports the
+      strict lower bound s(106) > 211766771/20000000 = 10.58833855 (+0.04664355 above
+      T-403’s 10.541695). Independent clean-room verification is recorded in
+      E-n106-de-winter-1290-lower-cleanroom.
+    source_reviewed: '2026-12-19'
+  - id: E-n106-de-winter-1290-lower-cleanroom
+    claim: lower-bound
+    scope:
+      n_values: [106]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    certificate: packing/resources/web/de-winter-1290-review-2026-12-16/out/grid-decide-106-board.json
+    replay: >-
+      With JoostdeWinter/square-packing@9547af042c557afe7f5e7bd24967bef62097a892 extracted
+      outside the repository via git archive, run programs/r1290_grid_cleanroom.py against
+      ../../de-winter-1246-review-2026-12-14/programs on
+      lower_bounds_dec16/smallgrid/grids/G106_10.588294.txt at side 10.58833855 as
+      documented in packing/resources/web/de-winter-1290-review-2026-12-16/README.md.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1290-review-grid-adapter
+      - V-de-winter-1246-review-exact
+      - V-de-winter-1246-review-decide
+    independence_record: docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete independent clean-room verification of s(106) > 211766771/20000000 =
+          10.58833855 via the unmodified #1246 Gemini blind clean-room exact Fraction
+          premise checker (106 - M = 1.39e-7 > 0, 67 exact poses >= 1) and exact __int128 C
+          whole-board branch-and-bound decider placing G106_10.588294 concentric in the
+          claimed 10.58833855 board (10,896,696 nodes, least excess 1.3e-9, 645 s wall; also
+          decided at grid side 10.588294 across 10,987,172 nodes, least excess 7.3e-10).
+        checked: 10896696
+        of: 10896696
+    limitations: >-
+      Independently confirmed clean-room at V3/C3 using the unmodified Gemini #1246
+      clean-room verifier (distinct AI system family from the source; not a human
+      oversight record). Other Class B counts of #1290 remain queued under think-0dwa.
+    source_reviewed: '2026-12-19'

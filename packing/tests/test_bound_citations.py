@@ -1091,7 +1091,7 @@ RECORDED_LINKS: dict[tuple[int, str], tuple[list[str], list[str]]] = {
     # Karakuş's general bound since 2026-10-02, read here; its Proposition 5.1 machine-checked
     # here since 2026-10-06. n = 101 stood here until its linear certificate's replay was
     # recorded (T-080) on 3 October.
-    (106, "lower"): (["T-403"], ["T-403"]),
+    (106, "lower"): (["T-429"], ["T-429"]),
     (101, "lower"): (["T-403"], ["T-403"]),
     # This project's own bound, established rather than confirmed, was T-030's until
     # 2026-10-02 (`test_a_novel_first_party_bound_cites_this_project_and_its_result` keeps

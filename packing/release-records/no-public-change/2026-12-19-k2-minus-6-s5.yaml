@@ -1,0 +1,45 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
+  - packing/frontier/README.md
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 5 registration of the s(k^2 - 6) = k (k >= 9) family breakthrough combining #1309
+  (Hakan Karakuş: T-424 s(75) = 9 clean-room V3/C3 S5, and T-427 uniform rectangle bound
+  a, b >= 14 and s(k^2 - 6) = k for all k >= 14 completing k >= 9 at V3/C3 S5), #1290
+  (Joost de Winter: T-425 s(94) = 10 clean-room V3/C3 S5, T-426 s(k^2 - 6) = k for
+  11 <= k <= 31 V3/C3 S5 closing 7 direct and 16 monotonicity cases, and T-429 Class B
+  s(106) > 211766771/20000000 = 10.58833855 clean-room V3/C3 S2), and #1306 (Poojan
+  Vachharajani: T-428 Lean 4.36.0 formalization for all k >= 11 at V0/C1 S5 with ~1,700
+  CPU-h replay deferred under think-gyoy), closing 25 previously open cases in n = 1..324
+  (85 -> 110 proved, 239 -> 214 open; 141 -> 166 proved in 1..1024), adding the landmark
+  S5 News entry in site-changelog.yaml and CHANGELOG.md, refreshing all derived records
+  and credit-attributions.json, and updating validate.py frontier tripwires. Touches no
+  n = 11 content and changes no paper methods, tables, figures, or PDF layout. Via
+  devtools.compare_paper_renders against origin/main (d20bb6ff6a) with local Google Chrome,
+  paper:n11-optimality-review, paper:n11-threshold-bound-review, and
+  paper:square-packing-methods-survey are byte-identical across all 43 rendered files each,
+  and paper:n11-lower-bounds-explainer is deterministic across all 55 rendered files and
+  differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md (the routine register-total count). No PDF is
+  reprinted and all four papers keep their current versions (v0.4.36, v0.1.11, v0.1.4, and
+  v0.2.7).

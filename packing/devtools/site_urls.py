@@ -435,14 +435,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-124.html": (
-        450_000,
+        500_000,
         (
             "Complete 178-case broad scope history and prepared exact bounds measured "
             "304,237 bytes on 10 October 2026. On 10 December 2026, once T-379 (n = 31), "
             "T-380 (n = 161, 188), and T-381 (n = 20) joined its 178-case scope chain, "
-            "the page measured 407,335 bytes locally, past 400,000, so the ceiling moves "
-            "to 450,000 as a measured choice, leaving ~42.7 KB of headroom (matching "
-            "result/t-174.html's step). Its timing was not re-measured; how a broad scope "
+            "the page measured 407,335 bytes locally, past 400,000, moving the ceiling "
+            "to 450,000. On 19 December 2026, once T-424..T-429 (s(k^2 - 6) = k family "
+            "and n = 106) joined its scope chain, the page measured 453,863 bytes locally, "
+            "past 450,000, so the ceiling moves to 500,000 as a measured choice, leaving "
+            "~46.1 KB of headroom. Its timing was not re-measured; how a broad scope "
             "history scales is think-rp0d."
         ),
     ),

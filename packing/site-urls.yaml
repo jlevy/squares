@@ -5595,7 +5595,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/107.html
   canonical: cases/107.html
@@ -5675,7 +5675,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/116.html
   canonical: cases/116.html
@@ -5683,7 +5683,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/117.html
   canonical: cases/117.html
@@ -5691,7 +5691,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/118.html
   canonical: cases/118.html
@@ -5875,7 +5875,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/139.html
   canonical: cases/139.html
@@ -5883,7 +5883,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/14.html
   canonical: cases/14.html
@@ -5899,7 +5899,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/141.html
   canonical: cases/141.html
@@ -6099,7 +6099,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/164.html
   canonical: cases/164.html
@@ -6107,7 +6107,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/165.html
   canonical: cases/165.html
@@ -6115,7 +6115,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/166.html
   canonical: cases/166.html
@@ -6339,7 +6339,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/191.html
   canonical: cases/191.html
@@ -6347,7 +6347,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/192.html
   canonical: cases/192.html
@@ -6355,7 +6355,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/193.html
   canonical: cases/193.html
@@ -6595,7 +6595,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/22.html
   canonical: cases/22.html
@@ -6611,7 +6611,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/221.html
   canonical: cases/221.html
@@ -6619,7 +6619,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/222.html
   canonical: cases/222.html
@@ -6875,7 +6875,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/251.html
   canonical: cases/251.html
@@ -6883,7 +6883,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/252.html
   canonical: cases/252.html
@@ -6891,7 +6891,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/253.html
   canonical: cases/253.html
@@ -7163,7 +7163,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/284.html
   canonical: cases/284.html
@@ -7171,7 +7171,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/285.html
   canonical: cases/285.html
@@ -7179,7 +7179,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/286.html
   canonical: cases/286.html
@@ -7475,7 +7475,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/319.html
   canonical: cases/319.html
@@ -7483,7 +7483,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/32.html
   canonical: cases/32.html
@@ -7499,7 +7499,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/321.html
   canonical: cases/321.html
@@ -11307,7 +11307,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/750.html
   canonical: cases/750.html
@@ -12995,7 +12995,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-15'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/940.html
   canonical: cases/940.html
@@ -35774,6 +35774,225 @@ urls:
     - packing/resources/web/gold14526-1260-review-2026-12-15/README.md
     - packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-local.json
     - packing/resources/web/gold14526-1260-review-2026-12-15/out/source-quick-replays.log
+- path: result/t-424.html
+  canonical: result/t-424.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 75
+    established: null
+    attribution:
+      source_keys:
+      - '[Karakuş s75 and k2m6 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-n075-karakus-1309-optimality-report
+    - E-n075-karakus-1309-optimality-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    - packing/resources/web/karakus-1309-review-2026-12-16/README.md
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/nine-cleanroom-cover-primary-threshold.json
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/nine-account.json
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/nine-leaf-poses.json
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/replay-nine-verify.log
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/replay-nine-crosscheck.log
+- path: result/t-425.html
+  canonical: result/t-425.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 94
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter k2m6 and lower bounds 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-n094-de-winter-1290-optimality-report
+    - E-n094-de-winter-1290-optimality-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+    - packing/resources/web/de-winter-1290-review-2026-12-16/README.md
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/s94-cleanroom-check.json
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/s94-leaf-poses.json
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/s94-grid.json
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/replay-s94-check.log
+- path: result/t-426.html
+  canonical: result/t-426.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 115
+      - 116
+      - 117
+      - 138
+      - 139
+      - 140
+      - 163
+      - 164
+      - 165
+      - 190
+      - 191
+      - 192
+      - 219
+      - 220
+      - 221
+      - 250
+      - 251
+      - 252
+      - 283
+      - 284
+      - 285
+      - 318
+      - 319
+      - 320
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter k2m6 and lower bounds 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1290-k2m6-report
+    - E-de-winter-1290-k2m6-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+    - packing/resources/web/de-winter-1290-review-2026-12-16/README.md
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/k6-probe.json
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/s115-mass.json
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/replay-s115-verify.log
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/replay-k12-31-verify.log
+- path: result/t-427.html
+  canonical: result/t-427.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 190
+      - 191
+      - 192
+      - 219
+      - 220
+      - 221
+      - 250
+      - 251
+      - 252
+      - 283
+      - 284
+      - 285
+      - 318
+      - 319
+      - 320
+    established: null
+    attribution:
+      source_keys:
+      - '[Karakuş s75 and k2m6 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-karakus-1309-rect-report
+    - E-karakus-1309-rect-replay
+    - E-basic-grid-upper
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+    - packing/resources/web/karakus-1309-review-2026-12-16/README.md
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/rect-mass.json
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/rect-probe.json
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/replay-uniform-verify.log
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/replay-all.log
+    - packing/resources/web/karakus-1309-review-2026-12-16/out/replay-all-inputs.txt
+- path: result/t-428.html
+  canonical: result/t-428.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 115
+      - 138
+      - 163
+      - 190
+      - 219
+      - 250
+      - 283
+      - 318
+    established: null
+    attribution:
+      source_keys:
+      - '[Vachharajani k2m6 Lean 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-vachharajani-1306-k2m6-lean-report
+    - E-vachharajani-1306-k2m6-lean-partial-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
+    - packing/resources/web/vachharajani-1306-review-2026-12-16/README.md
+    - packing/resources/web/vachharajani-1306-review-2026-12-16/out/after-freeze/closure-summary.json
+    - packing/resources/web/vachharajani-1306-review-2026-12-16/out/after-freeze/manifest-check.json
+    - packing/resources/web/vachharajani-1306-review-2026-12-16/out/after-freeze/budget.json
+    - packing/resources/web/vachharajani-1306-review-2026-12-16/out/replay/replay-summary.json
+- path: result/t-429.html
+  canonical: result/t-429.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 106
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter k2m6 and lower bounds 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-n106-de-winter-1290-lower-report
+    - E-n106-de-winter-1290-lower-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+    - packing/resources/web/de-winter-1290-review-2026-12-16/README.md
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/grid-premises-106-326-claimed-side.json
+    - packing/resources/web/de-winter-1290-review-2026-12-16/out/grid-decide-106-board.json
 - path: results.html
   canonical: results.html
   kind: page

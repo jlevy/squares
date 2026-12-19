@@ -1,8 +1,8 @@
 {
   "figure": {
     "composites": [
-      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":52,"rigidity_catalogue_annotated":1,"rigidity_established":13,"rigidity_known":14}},
-      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":85,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}}
+      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":54,"rigidity_catalogue_annotated":1,"rigidity_established":13,"rigidity_known":14}},
+      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":110,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}}
     ],
     "entries": [
       {
@@ -1959,11 +1959,11 @@
         "side": {"display":"s(74) ≤ 9","provenance":"frontier","relation":"upper-bound","value":"9.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"9","minimal_polynomial":"s - 9 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(75) ≥ 8.954065","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"8.954065"},
+        "lower": {"correction":false,"display":"s(75) ≥ 9","evidence":["E-n075-karakus-1309-optimality-cleanroom"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"9"},
         "n": 75,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"9.0","source_url":null,"witness_id":"W-known-best-n075","witness_path":"packing/witnesses/known-best/n-075.yaml"},
           "assessments": [
@@ -1982,7 +1982,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(75) ≤ 9","provenance":"frontier","relation":"upper-bound","value":"9.0"}
+        "side": {"display":"s(75) = 9","provenance":"frontier","relation":"equality","value":"9.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -2467,11 +2467,11 @@
         "side": {"display":"s(93) ≤ 10","provenance":"frontier","relation":"upper-bound","value":"10.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"10","minimal_polynomial":"s - 10 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(94) ≥ 9.973250","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.97325"},
+        "lower": {"correction":false,"display":"s(94) ≥ 10","evidence":["E-n094-de-winter-1290-optimality-cleanroom"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"10"},
         "n": 94,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"10.0","source_url":null,"witness_id":"W-known-best-n094","witness_path":"packing/witnesses/known-best/n-094.yaml"},
           "assessments": [
@@ -2490,7 +2490,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(94) ≤ 10","provenance":"frontier","relation":"upper-bound","value":"10.0"}
+        "side": {"display":"s(94) = 10","provenance":"frontier","relation":"equality","value":"10.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -2788,7 +2788,7 @@
       {
         "badges": [{"glyph":"≈","meaning":"only known numerically","style":"muted"}],
         "exactness": {"degree":null,"degree_provenance":"absent","degree_recorded_upstream":false,"exact_form":null,"minimal_polynomial":null,"state":"numeric-only"},
-        "lower": {"correction":false,"display":"s(106) ≥ 10.541695","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"10.541695"},
+        "lower": {"correction":false,"display":"s(106) ≥ 10.588338","evidence":["E-n106-de-winter-1290-lower-cleanroom"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"10.58833855"},
         "n": 106,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -3027,11 +3027,11 @@
         "side": {"display":"s(114) ≤ 11","provenance":"frontier","relation":"upper-bound","value":"11.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"11","minimal_polynomial":"s - 11 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(115) ≥ 10.978227","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"10.978227"},
+        "lower": {"correction":false,"display":"s(115) ≥ 11","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"11"},
         "n": 115,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"11.0","source_url":null,"witness_id":"W-known-best-n115","witness_path":"packing/witnesses/known-best/n-115.yaml"},
           "assessments": [
@@ -3050,14 +3050,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(115) ≤ 11","provenance":"frontier","relation":"upper-bound","value":"11.0"}
+        "side": {"display":"s(115) = 11","provenance":"frontier","relation":"equality","value":"11.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"11","minimal_polynomial":"s - 11 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(116) ≥ 10.947450","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"10.947450961660"},
+        "lower": {"correction":false,"display":"s(116) ≥ 11","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"11"},
         "n": 116,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"11.0","source_url":null,"witness_id":"W-known-best-n116","witness_path":"packing/witnesses/known-best/n-116.yaml"},
           "assessments": [
@@ -3076,14 +3076,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(116) ≤ 11","provenance":"frontier","relation":"upper-bound","value":"11.0"}
+        "side": {"display":"s(116) = 11","provenance":"frontier","relation":"equality","value":"11.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"11","minimal_polynomial":"s - 11 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(117) ≥ 10.954842","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"10.954842886310"},
+        "lower": {"correction":false,"display":"s(117) ≥ 11","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"11"},
         "n": 117,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"11.0","source_url":null,"witness_id":"W-known-best-n117","witness_path":"packing/witnesses/known-best/n-117.yaml"},
           "assessments": [
@@ -3102,7 +3102,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(117) ≤ 11","provenance":"frontier","relation":"upper-bound","value":"11.0"}
+        "side": {"display":"s(117) = 11","provenance":"frontier","relation":"equality","value":"11.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -3639,11 +3639,11 @@
         "side": {"display":"s(137) ≤ 12","provenance":"frontier","relation":"upper-bound","value":"12.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"12","minimal_polynomial":"s - 12 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(138) ≥ 11.985493","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.985493"},
+        "lower": {"correction":false,"display":"s(138) ≥ 12","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"12"},
         "n": 138,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"12.0","source_url":null,"witness_id":"W-known-best-n138","witness_path":"packing/witnesses/known-best/n-138.yaml"},
           "assessments": [
@@ -3662,14 +3662,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(138) ≤ 12","provenance":"frontier","relation":"upper-bound","value":"12.0"}
+        "side": {"display":"s(138) = 12","provenance":"frontier","relation":"equality","value":"12.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"12","minimal_polynomial":"s - 12 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(139) ≥ 11.954842","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.954842886310"},
+        "lower": {"correction":false,"display":"s(139) ≥ 12","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"12"},
         "n": 139,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"12.0","source_url":null,"witness_id":"W-known-best-n139","witness_path":"packing/witnesses/known-best/n-139.yaml"},
           "assessments": [
@@ -3688,14 +3688,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(139) ≤ 12","provenance":"frontier","relation":"upper-bound","value":"12.0"}
+        "side": {"display":"s(139) = 12","provenance":"frontier","relation":"equality","value":"12.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"12","minimal_polynomial":"s - 12 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(140) ≥ 11.957943","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.957943548469026"},
+        "lower": {"correction":false,"display":"s(140) ≥ 12","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"12"},
         "n": 140,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"12.0","source_url":null,"witness_id":"W-known-best-n140","witness_path":"packing/witnesses/known-best/n-140.yaml"},
           "assessments": [
@@ -3714,7 +3714,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(140) ≤ 12","provenance":"frontier","relation":"upper-bound","value":"12.0"}
+        "side": {"display":"s(140) = 12","provenance":"frontier","relation":"equality","value":"12.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -4296,11 +4296,11 @@
         "side": {"display":"s(162) ≤ 13","provenance":"frontier","relation":"upper-bound","value":"13.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"13","minimal_polynomial":"s - 13 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(163) ≥ 12.984077","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"12.984077"},
+        "lower": {"correction":false,"display":"s(163) ≥ 13","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"13"},
         "n": 163,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"13.0","source_url":null,"witness_id":"W-known-best-n163","witness_path":"packing/witnesses/known-best/n-163.yaml"},
           "assessments": [
@@ -4319,14 +4319,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(163) ≤ 13","provenance":"frontier","relation":"upper-bound","value":"13.0"}
+        "side": {"display":"s(163) = 13","provenance":"frontier","relation":"equality","value":"13.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"13","minimal_polynomial":"s - 13 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(164) ≥ 12.957943","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"12.957943548469026"},
+        "lower": {"correction":false,"display":"s(164) ≥ 13","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"13"},
         "n": 164,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"13.0","source_url":null,"witness_id":"W-known-best-n164","witness_path":"packing/witnesses/known-best/n-164.yaml"},
           "assessments": [
@@ -4345,14 +4345,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(164) ≤ 13","provenance":"frontier","relation":"upper-bound","value":"13.0"}
+        "side": {"display":"s(164) = 13","provenance":"frontier","relation":"equality","value":"13.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"13","minimal_polynomial":"s - 13 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(165) ≥ 12.962837","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"12.962837446159188"},
+        "lower": {"correction":false,"display":"s(165) ≥ 13","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"13"},
         "n": 165,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"13.0","source_url":null,"witness_id":"W-known-best-n165","witness_path":"packing/witnesses/known-best/n-165.yaml"},
           "assessments": [
@@ -4371,7 +4371,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(165) ≤ 13","provenance":"frontier","relation":"upper-bound","value":"13.0"}
+        "side": {"display":"s(165) = 13","provenance":"frontier","relation":"equality","value":"13.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -5038,11 +5038,11 @@
         "side": {"display":"s(190) = 14","provenance":"frontier","relation":"equality","value":"14.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"14","minimal_polynomial":"s - 14 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(191) ≥ 13.962837","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"13.962837446159188"},
+        "lower": {"correction":false,"display":"s(191) ≥ 14","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"14"},
         "n": 191,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"14.0","source_url":null,"witness_id":"W-known-best-n191","witness_path":"packing/witnesses/known-best/n-191.yaml"},
           "assessments": [
@@ -5061,14 +5061,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(191) ≤ 14","provenance":"frontier","relation":"upper-bound","value":"14.0"}
+        "side": {"display":"s(191) = 14","provenance":"frontier","relation":"equality","value":"14.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"14","minimal_polynomial":"s - 14 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(192) ≥ 13.967105","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"13.967105263157"},
+        "lower": {"correction":false,"display":"s(192) ≥ 14","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"14"},
         "n": 192,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"14.0","source_url":null,"witness_id":"W-known-best-n192","witness_path":"packing/witnesses/known-best/n-192.yaml"},
           "assessments": [
@@ -5087,7 +5087,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(192) ≤ 14","provenance":"frontier","relation":"upper-bound","value":"14.0"}
+        "side": {"display":"s(192) = 14","provenance":"frontier","relation":"equality","value":"14.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -5780,11 +5780,11 @@
         "side": {"display":"s(218) ≤ 15","provenance":"frontier","relation":"upper-bound","value":"15.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"15","minimal_polynomial":"s - 15 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(219) ≥ 14.974311","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"14.974311"},
+        "lower": {"correction":false,"display":"s(219) ≥ 15","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"15"},
         "n": 219,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"15.0","source_url":null,"witness_id":"W-known-best-n219","witness_path":"packing/witnesses/known-best/n-219.yaml"},
           "assessments": [
@@ -5803,14 +5803,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(219) ≤ 15","provenance":"frontier","relation":"upper-bound","value":"15.0"}
+        "side": {"display":"s(219) = 15","provenance":"frontier","relation":"equality","value":"15.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"15","minimal_polynomial":"s - 15 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(220) ≥ 14.967105","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"14.967105263157"},
+        "lower": {"correction":false,"display":"s(220) ≥ 15","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"15"},
         "n": 220,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"15.0","source_url":null,"witness_id":"W-known-best-n220","witness_path":"packing/witnesses/known-best/n-220.yaml"},
           "assessments": [
@@ -5829,14 +5829,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(220) ≤ 15","provenance":"frontier","relation":"upper-bound","value":"15.0"}
+        "side": {"display":"s(220) = 15","provenance":"frontier","relation":"equality","value":"15.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"15","minimal_polynomial":"s - 15 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(221) ≥ 14.968490","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"14.968490987757593"},
+        "lower": {"correction":false,"display":"s(221) ≥ 15","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"15"},
         "n": 221,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"15.0","source_url":null,"witness_id":"W-known-best-n221","witness_path":"packing/witnesses/known-best/n-221.yaml"},
           "assessments": [
@@ -5855,7 +5855,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(221) ≤ 15","provenance":"frontier","relation":"upper-bound","value":"15.0"}
+        "side": {"display":"s(221) = 15","provenance":"frontier","relation":"equality","value":"15.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -6614,11 +6614,11 @@
         "side": {"display":"s(249) ≤ 16","provenance":"frontier","relation":"upper-bound","value":"16.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"16","minimal_polynomial":"s - 16 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(250) ≥ 15.975919","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"15.975919"},
+        "lower": {"correction":false,"display":"s(250) ≥ 16","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"16"},
         "n": 250,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"16.0","source_url":null,"witness_id":"W-known-best-n250","witness_path":"packing/witnesses/known-best/n-250.yaml"},
           "assessments": [
@@ -6637,14 +6637,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(250) ≤ 16","provenance":"frontier","relation":"upper-bound","value":"16.0"}
+        "side": {"display":"s(250) = 16","provenance":"frontier","relation":"equality","value":"16.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"16","minimal_polynomial":"s - 16 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(251) ≥ 15.968490","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"15.968490987757593"},
+        "lower": {"correction":false,"display":"s(251) ≥ 16","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"16"},
         "n": 251,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"16.0","source_url":null,"witness_id":"W-known-best-n251","witness_path":"packing/witnesses/known-best/n-251.yaml"},
           "assessments": [
@@ -6663,14 +6663,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(251) ≤ 16","provenance":"frontier","relation":"upper-bound","value":"16.0"}
+        "side": {"display":"s(251) = 16","provenance":"frontier","relation":"equality","value":"16.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"16","minimal_polynomial":"s - 16 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(252) ≥ 15.972476","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"15.972476438397816"},
+        "lower": {"correction":false,"display":"s(252) ≥ 16","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"16"},
         "n": 252,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"16.0","source_url":null,"witness_id":"W-known-best-n252","witness_path":"packing/witnesses/known-best/n-252.yaml"},
           "assessments": [
@@ -6689,7 +6689,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(252) ≤ 16","provenance":"frontier","relation":"upper-bound","value":"16.0"}
+        "side": {"display":"s(252) = 16","provenance":"frontier","relation":"equality","value":"16.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -7486,11 +7486,11 @@
         "side": {"display":"s(282) ≤ 17","provenance":"frontier","relation":"upper-bound","value":"17.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"17","minimal_polynomial":"s - 17 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(283) ≥ 16.977338","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"16.977338"},
+        "lower": {"correction":false,"display":"s(283) ≥ 17","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"17"},
         "n": 283,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"17.0","source_url":null,"witness_id":"W-known-best-n283","witness_path":"packing/witnesses/known-best/n-283.yaml"},
           "assessments": [
@@ -7509,14 +7509,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(283) ≤ 17","provenance":"frontier","relation":"upper-bound","value":"17.0"}
+        "side": {"display":"s(283) = 17","provenance":"frontier","relation":"equality","value":"17.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"17","minimal_polynomial":"s - 17 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(284) ≥ 16.972476","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"16.972476438397816"},
+        "lower": {"correction":false,"display":"s(284) ≥ 17","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"17"},
         "n": 284,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"17.0","source_url":null,"witness_id":"W-known-best-n284","witness_path":"packing/witnesses/known-best/n-284.yaml"},
           "assessments": [
@@ -7535,14 +7535,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(284) ≤ 17","provenance":"frontier","relation":"upper-bound","value":"17.0"}
+        "side": {"display":"s(284) = 17","provenance":"frontier","relation":"equality","value":"17.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"17","minimal_polynomial":"s - 17 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(285) ≥ 16.974595","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"16.97459518711171"},
+        "lower": {"correction":false,"display":"s(285) ≥ 17","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"17"},
         "n": 285,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"17.0","source_url":null,"witness_id":"W-known-best-n285","witness_path":"packing/witnesses/known-best/n-285.yaml"},
           "assessments": [
@@ -7561,7 +7561,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(285) ≤ 17","provenance":"frontier","relation":"upper-bound","value":"17.0"}
+        "side": {"display":"s(285) = 17","provenance":"frontier","relation":"equality","value":"17.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8410,11 +8410,11 @@
         "side": {"display":"s(317) ≤ 18","provenance":"frontier","relation":"upper-bound","value":"18.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"18","minimal_polynomial":"s - 18 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(318) ≥ 17.978598","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.978598"},
+        "lower": {"correction":false,"display":"s(318) ≥ 18","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"18"},
         "n": 318,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"18.0","source_url":null,"witness_id":"W-known-best-n318","witness_path":"packing/witnesses/known-best/n-318.yaml"},
           "assessments": [
@@ -8433,14 +8433,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(318) ≤ 18","provenance":"frontier","relation":"upper-bound","value":"18.0"}
+        "side": {"display":"s(318) = 18","provenance":"frontier","relation":"equality","value":"18.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"18","minimal_polynomial":"s - 18 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(319) ≥ 17.974595","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.97459518711171"},
+        "lower": {"correction":false,"display":"s(319) ≥ 18","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"18"},
         "n": 319,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"18.0","source_url":null,"witness_id":"W-known-best-n319","witness_path":"packing/witnesses/known-best/n-319.yaml"},
           "assessments": [
@@ -8459,14 +8459,14 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(319) ≤ 18","provenance":"frontier","relation":"upper-bound","value":"18.0"}
+        "side": {"display":"s(319) = 18","provenance":"frontier","relation":"equality","value":"18.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"18","minimal_polynomial":"s - 18 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(320) ≥ 17.974595","evidence":["E-de-winter-1222-derived-verify"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.97459518711171"},
+        "lower": {"correction":false,"display":"s(320) ≥ 18","evidence":["E-de-winter-1290-k2m6-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"18"},
         "n": 320,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"18.0","source_url":null,"witness_id":"W-known-best-n320","witness_path":"packing/witnesses/known-best/n-320.yaml"},
           "assessments": [
@@ -8485,7 +8485,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(320) ≤ 18","provenance":"frontier","relation":"upper-bound","value":"18.0"}
+        "side": {"display":"s(320) = 18","provenance":"frontier","relation":"equality","value":"18.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8595,7 +8595,7 @@
     "generated_by": "python -m devtools.build_composite_figure_data",
     "provenance_vocabulary": {"absent":"No source on hand supplies it. Not a claim that the fact is unknown to mathematics.","catalogue":"Transcribed here from the retained catalogue, not carried by the frontier record.","derived":"Computed by this repository from a fact it already holds.","frontier":"Read from the case's frontier record, which transcribes a retained source."},
     "range": {"count":324,"first_n":1,"last_n":324},
-    "totals": {"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":85,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}
+    "totals": {"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":110,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}
   },
   "softschema": {"contract":"packing.squares:CompositeFigure/v1","envelope":"figure","schema":"composite-figure.schema.yaml","status":"enforced"}
 }

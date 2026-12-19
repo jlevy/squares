@@ -740,20 +740,20 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         "https://github.com/Hakkush-07/square-packing",
         "Hakan Karaku\u015f",
         (
-            "Reported Apache-2.0 Lean 4.36.0 / Mathlib formalization of the strip-measure"
-            " lower bound (T-083) and s(k\u00b2 \u2212 1) = k for k \u2265 2 (T-084);"
-            " audited line by line and recorded at V0/C1 pending local build (T-386). Also"
-            " proves the half-integer family s(k\u00b2 + k \u2212 5) > k + 1/2 (k \u2265 6,"
-            " sharp at s(37) > 13/2) and L + 1/(84L) (k \u2265 16), raising 39 lower bounds"
-            " at V3/C3 (T-395, #1228)."
+            "Lean 4.36.0 / Mathlib formalization of the strip-measure lower bound (T-083)"
+            " and s(k\u00b2 \u2212 1) = k (T-084; V0/C1, T-386); half-integer family"
+            " s(k\u00b2 + k \u2212 5) > k + 1/2 (k \u2265 6) and L + 1/(84L) raising 39"
+            " lower bounds (T-395, #1228); and s(75) = 9 clean-room (T-424) plus"
+            " uniform rectangle bound for a, b \u2265 14 and s(k\u00b2 \u2212 6) = k"
+            " for all k \u2265 14 completing k \u2265 9 (T-427, #1309)."
         ),
     ),
     (
         "https://github.com/pj-mathematician/square-packing-proofs",
         "Poojan Vachharajani",
         (
-            "Exact weighted-area proof of s(190) = 14, confirmed clean-room in C++17"
-            " (T-421, #1261)."
+            "s(190) = 14 (T-421) and reported Lean 4 s(k\u00b2 \u2212 6) = k"
+            " for k \u2265 11 (T-428, V0/C1)."
         ),
     ),
 )

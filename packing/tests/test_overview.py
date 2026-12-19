@@ -4247,9 +4247,9 @@ def test_only_t060_of_the_s5_results_still_holds(overview: overview_data.Overvie
     holding = {r.id for r in s5 if r.standing == render_recent_results.HOLDS}
     # The audit's reading of the record; update it when the record moves on. T-060's
     # exact n = 11 value superseded T-037's 31/8, T-367 proved s(27) = 5 + sqrt(2)/2
-    # on 2026-12-07, and Wave 4 (2026-12-15) proved n = 17 (T-417), n = 20 (T-397),
-    # and n = 190 (T-421).
-    assert holding == {"T-060", "T-367", "T-397", "T-417", "T-421"}
+    # on 2026-12-07, Wave 4 (2026-12-15) proved n = 17 (T-417), n = 20 (T-397), and
+    # n = 190 (T-421), and 2026-12-19 proved s(k^2 - 6) = k for k >= 9 (T-424..T-426).
+    assert holding == {"T-060", "T-367", "T-397", "T-417", "T-421", "T-424", "T-425", "T-426"}
 
 
 def test_recent_results_has_no_lead_line(page: str) -> None:
