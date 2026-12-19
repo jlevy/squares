@@ -1,0 +1,146 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1277",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter issue 1277 five upper bounds 2026-12-16]",
+  "report_evidence": "E-de-winter-1277-upper-report",
+  "receipt_format": "de-winter-1277-exact-replay-v1",
+  "witness_prefix": "W-de-winter-1277-n",
+  "claim_limitations": "Complete 2026-12-16 exact rational Witness/v2 center-basis certificates under325_dec16/witnesses/n{127,232,271,306,308}.yaml at JoostdeWinter/square-packing@15f6f778e136d1398b9eceb394fc1aceb8857836 (MIT; n = 304 excluded per author withdrawal and CC BY-SA 4.0), reported in jlevy/squares#1277. Finite construction feasibility only; local optimality, rigidity, novelty, priority and global optimality are not replayed here.",
+  "read_on": "2026-12-19",
+  "read_at_main": "8e9c91b5d3441a8c9c198ce8a3548ab1b4f1bc5c",
+  "certificates": [
+    {
+      "n": 127,
+      "path": "under325_dec16/witnesses/n127.yaml",
+      "format": "witness-center-basis",
+      "offered": "11.798204264379",
+      "first_committed": "2026-12-16T07:09:22Z"
+    },
+    {
+      "n": 232,
+      "path": "under325_dec16/witnesses/n232.yaml",
+      "format": "witness-center-basis",
+      "offered": "15.758852775263",
+      "first_committed": "2026-12-16T07:09:22Z"
+    },
+    {
+      "n": 271,
+      "path": "under325_dec16/witnesses/n271.yaml",
+      "format": "witness-center-basis",
+      "offered": "16.945502780446",
+      "first_committed": "2026-12-16T07:09:22Z"
+    },
+    {
+      "n": 306,
+      "path": "under325_dec16/witnesses/n306.yaml",
+      "format": "witness-center-basis",
+      "offered": "17.962897893543",
+      "first_committed": "2026-12-16T07:09:22Z"
+    },
+    {
+      "n": 308,
+      "path": "under325_dec16/witnesses/n308.yaml",
+      "format": "witness-center-basis",
+      "offered": "17.993248956824",
+      "first_committed": "2026-12-16T07:09:22Z"
+    }
+  ],
+  "requested": [
+    127,
+    232,
+    271,
+    306,
+    308
+  ],
+  "replayed": [
+    127,
+    232,
+    271,
+    306,
+    308
+  ],
+  "houses": [
+    {
+      "n": 127,
+      "reader": "[squares project regularized n127 2026-11-23]",
+      "source_key": "[squares project regularized n127 2026-11-23]",
+      "holders": "Joost de Winter (regularized by Joshua Levy)",
+      "result": "T-341",
+      "reported_value": "11.80079372661496224",
+      "verified_value": "11.80079372661496224",
+      "evidence": [
+        "E-squares-project-regularized-n127-exact-feasibility"
+      ]
+    },
+    {
+      "n": 232,
+      "reader": "[de Winter n232 rational certificate 2026-11-21]",
+      "source_key": "[de Winter n232 rational certificate 2026-11-21]",
+      "holders": "Tomáš Kodaj, improved by JoeGun (certified by Joost de Winter)",
+      "result": "T-340",
+      "reported_value": "15.7595316235401260",
+      "verified_value": "15.7595316235401260",
+      "evidence": [
+        "E-de-winter-1062-review-exact-feasibility"
+      ]
+    },
+    {
+      "n": 271,
+      "reader": "[Daniel issue 1243 2026-12-13]",
+      "source_key": "[Daniel issue 1243 2026-12-13]",
+      "holders": "Evan Daniel",
+      "result": "T-406",
+      "reported_value": "16.9477868911635437",
+      "verified_value": "16.9477868911635437",
+      "evidence": [
+        "E-evand-1243-exact-feasibility",
+        "E-evand-1243-review-exact-feasibility"
+      ]
+    },
+    {
+      "n": 306,
+      "reader": "[Daniel issue 1243 2026-12-13]",
+      "source_key": "[Daniel issue 1243 2026-12-13]",
+      "holders": "Evan Daniel",
+      "result": "T-408",
+      "reported_value": "17.9628979606481889",
+      "verified_value": "17.9628979606481889",
+      "evidence": [
+        "E-evand-1243-exact-feasibility",
+        "E-evand-1243-review-exact-feasibility"
+      ]
+    },
+    {
+      "n": 308,
+      "reader": "[Daniel issue 1243 2026-12-13]",
+      "source_key": "[Daniel issue 1243 2026-12-13]",
+      "holders": "Evan Daniel",
+      "result": "T-409",
+      "reported_value": "17.9934158933360046",
+      "verified_value": "17.9934158933360046",
+      "evidence": [
+        "E-evand-1243-exact-feasibility",
+        "E-evand-1243-review-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Joost de Winter's five active certificates at 127, 232, 271, 306 and 308 at 15f6f778, issue 1277",
+    "headline": "de Winter lowers upper bounds at n = 127, 232, 271, 306, and 308 (issue #1277)",
+    "significance": 3,
+    "source_checks": "Issue #1277 reports that under325_dec16/verify.py checks all squares, pairs, and walls across certificates/N.cert and confirms byte-identical Witness/v2 copies. No source program ran here.",
+    "credit": "Credit Joost de Winter on new arrangements at 127, 232, and 271, and Evan Daniel improved by Joost de Winter on the 306 refinement and 308 further arrangement, with GPT-6.3 Astra assistance disclosed. MIT licensed; n = 304 excluded per author withdrawal and CC BY-SA 4.0.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-1ltd",
+    "bibliography": {
+      "authors": [
+        "de Winter"
+      ],
+      "lineage": "independent",
+      "credit": "de Winter",
+      "note": "Five active MIT-licensed exact rational Witness/v2 certificates at JoostdeWinter/square-packing@15f6f778e136d1398b9eceb394fc1aceb8857836 (under325_dec16/witnesses/n{127,232,271,306,308}.yaml, 2026-12-16T07:09:22Z), reported on jlevy/squares#1277 (n = 304 withdrawn by author and excluded due to CC BY-SA 4.0 donor excerpt). New arrangements at 127, 232, and 271; refinement at 306 and further arrangement at 308 carry separate credit key [de Winter issue 1277 after Daniel 2026-12-16]. GPT-6.3 Astra assistance disclosed. Retained in web/de-winter-1277-five-upper-bounds-2026-12-16/."
+    }
+  }
+}

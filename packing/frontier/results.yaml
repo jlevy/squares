@@ -64704,6 +64704,563 @@ results:
       A second accepting adversarial review and a retained human oversight record would
       raise T-429 to V4/C4; a proof-assistant formalization of the area-certificate cover
       would reach V5/C5.
+  - id: T-430
+    kind: upper-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: "de Winter’s new packing of 127 squares, 2.59e-3 below T-341"
+    claim: >-
+      Joost de Winter’s exact rational Witness/v2 center-basis certificate (16 December
+      2026, JoostdeWinter/square-packing, under325_dec16/witnesses/n127.yaml, MIT licence,
+      jlevy/squares#1277) proves s(127) <=
+      2949551066094635701251995556202304078070509458260977348959706597058931826157/250000000000000000000000000000000000000000000000000000000000000000000000000
+      (11.798204264378542805007982224809...), rounding upward to 11.7982042643785429 at 16
+      places and 11.798204264379 at 12 places as printed on issue 1277. It lies
+      2.589462e-3 (2.59e-3) below T-341 (the regularized house of de Winter’s earlier 127
+      band packing).
+
+      Measured by devtools.measure_identity, it is a genuinely new arrangement shifting
+      the tilted band and rebuilding its right end (not one to one with T-341, 67 squares
+      moved beyond 0.1, max move 1.054, max turn 36.88 deg, zero shared tilt angles), and
+      devtools.contraction_margin reports within_margin: false (gain 2.19e16 times T-341’s
+      contraction margin).
+
+      Both maintained exact routes (with duplicate-square, outside-container, and sharp
+      controls) and the blind cross-family Stage 4 review of 16 December 2026 (Claude vs
+      producer’s GPT-6.3 Astra, clean-room r1277_exact.py deciding all 8,001 pairs by both
+      separating edge normals and exact polygon clipping with 0 disagreements, 8 self-tests,
+      and 42 batch subject controls) accept the certificate. Credit Joost de Winter
+      (noting earlier 127 band lineage of de Winter, Alex Chilton, Asterios Panoras, and
+      Evan Daniel); GPT-6.3 Astra assistance under human direction is disclosed. No global
+      optimality is claimed.
+    scope:
+      n_values:
+      - 127
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new verified record at n = 127 via a genuinely new arrangement (2.59e-3 below
+        T-341, zero shared tilt angles), matching the S3 new-arrangement tier of
+        T-404..T-409; establishes no refuted conjecture or optimality value, so S4 does
+        not apply.
+      scored: '2026-12-19'
+      by: >-
+        Wave 2A Stage 5 adoption, confirming S3 per
+        docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 five upper bounds 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      Not compound. V3/C3 is earned independently by E-de-winter-1277-review-exact-feasibility
+      (clean-room stdlib exact decider across a distinct AI system family) alongside
+      E-de-winter-1277-exact-feasibility (both maintained exact routes with sharp
+      controls).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), blind Stage 4 mathematical review lane r1277
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Clean-room exact rational verification (separating edge normals and exact polygon
+        clipping) of all six #1277 Witness/v2 certificates, 8 synthetic self-tests, 42
+        subject controls, measure_identity, and contraction_margin.
+      verdict: accepted
+      covers:
+      - T-430
+    evidence:
+    - E-de-winter-1277-upper-report
+    - E-de-winter-1277-exact-feasibility
+    - E-de-winter-1277-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n127.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    controls:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/sharp-controls-n127.json
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/controls.json
+    notes: >-
+      Adopted as W-known-best-n127 on 19 December 2026 (replacing T-341), with
+      regularize_grid_slack/3 same-side view (0/0/0, 4 axis blocks) in the regularized
+      atlas layer. MIT licensed; GPT-6.3 Astra assistance disclosed. Issue #1277’s sixth
+      filed count n = 304 is excluded per author withdrawal and CC BY-SA 4.0.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+  - id: T-431
+    kind: upper-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: "de Winter’s new packing of 232 squares, 6.79e-4 below T-340"
+    claim: >-
+      Joost de Winter’s exact rational Witness/v2 center-basis certificate (16 December
+      2026, JoostdeWinter/square-packing, under325_dec16/witnesses/n232.yaml, MIT licence,
+      jlevy/squares#1277) proves s(232) <=
+      1969856596907873464108548937068128948797543630516703374320835334856833787383/125000000000000000000000000000000000000000000000000000000000000000000000000
+      (15.758852775262987712868391496545...), rounding upward to 15.7588527752629878 at 16
+      places and 15.758852775263 at 12 places as printed on issue 1277. It lies
+      6.788483e-4 (6.79e-4) below T-340 (de Winter’s rational certificate of Tomáš Kodaj
+      and JoeGun’s packing).
+
+      Measured by devtools.measure_identity, it is a genuinely new arrangement turning a
+      43-square block beside a column and lowering six upright squares (not one to one
+      with T-340, 31 squares moved beyond 0.1, max move 0.960, max turn 30.71 deg, zero
+      shared tilt angles), and devtools.contraction_margin reports within_margin: false
+      (T-340’s house margin is zero).
+
+      Both maintained exact routes (with duplicate-square, outside-container, and sharp
+      controls) and the blind cross-family Stage 4 review of 16 December 2026 (Claude vs
+      producer’s GPT-6.3 Astra, clean-room r1277_exact.py deciding all 26,796 pairs by
+      both separating edge normals and exact polygon clipping with 0 disagreements, 8
+      self-tests, and 42 batch subject controls) accept the certificate. Credit Joost de
+      Winter (noting earlier 232 lineage of Tomáš Kodaj, JoeGun, Alex Chilton, and de
+      Winter T-340); GPT-6.3 Astra assistance under human direction is disclosed. No
+      global optimality is claimed.
+    scope:
+      n_values:
+      - 232
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new verified record at n = 232 via a genuinely new arrangement (6.79e-4 below
+        zero-margin T-340, zero shared tilt angles), matching the S3 new-arrangement tier
+        of T-404..T-409; establishes no refuted conjecture or optimality value, so S4 does
+        not apply.
+      scored: '2026-12-19'
+      by: >-
+        Wave 2A Stage 5 adoption, confirming S3 per
+        docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 five upper bounds 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      Not compound. V3/C3 is earned independently by E-de-winter-1277-review-exact-feasibility
+      (clean-room stdlib exact decider across a distinct AI system family) alongside
+      E-de-winter-1277-exact-feasibility (both maintained exact routes with sharp
+      controls).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), blind Stage 4 mathematical review lane r1277
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Clean-room exact rational verification (separating edge normals and exact polygon
+        clipping) of all six #1277 Witness/v2 certificates, 8 synthetic self-tests, 42
+        subject controls, measure_identity, and contraction_margin.
+      verdict: accepted
+      covers:
+      - T-431
+    evidence:
+    - E-de-winter-1277-upper-report
+    - E-de-winter-1277-exact-feasibility
+    - E-de-winter-1277-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n232.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    controls:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/sharp-controls-n232.json
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/controls.json
+    notes: >-
+      Adopted as W-known-best-n232 on 19 December 2026 (replacing T-340), with
+      regularize_grid_slack/3 same-side view (light_axis 7, uneven_axis 31, near_axis 0)
+      in the regularized atlas layer. MIT licensed; GPT-6.3 Astra assistance disclosed.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+  - id: T-432
+    kind: upper-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: "de Winter’s new 6x6 pinwheel packing of 271 squares, 2.28e-3 below T-406"
+    claim: >-
+      Joost de Winter’s exact rational Witness/v2 center-basis certificate (16 December
+      2026, JoostdeWinter/square-packing, under325_dec16/witnesses/n271.yaml, MIT licence,
+      jlevy/squares#1277) proves s(271) <=
+      8472751390222641041146468491384492289594312809865760659442870675887355338129/500000000000000000000000000000000000000000000000000000000000000000000000000
+      (16.945502780445282082292936982768...), rounding upward to 16.9455027804452821 at 16
+      places and 16.945502780446 at 12 places as printed on issue 1277. It lies
+      2.284111e-3 (2.28e-3) below T-406 (Evan Daniel’s issue 1243 uneven-arm pinwheel
+      house).
+
+      Measured by devtools.measure_identity, it is a genuinely new arrangement featuring a
+      6x6 pinwheel core with two further contact changes (not one to one with T-406, 58
+      squares moved beyond 0.1, max move 1.168, max turn 25.64 deg, zero shared tilt
+      angles), and devtools.contraction_margin reports within_margin: false (gain 1.35e16
+      times T-406’s contraction margin).
+
+      Both maintained exact routes (with duplicate-square, outside-container, and sharp
+      controls) and the blind cross-family Stage 4 review of 16 December 2026 (Claude vs
+      producer’s GPT-6.3 Astra, clean-room r1277_exact.py deciding all 36,585 pairs by
+      both separating edge normals and exact polygon clipping with 0 disagreements, 8
+      self-tests, and 42 batch subject controls) accept the certificate. Credit Joost de
+      Winter (noting inspiration from Evan Daniel’s uneven pinwheels in #1243 and #958);
+      GPT-6.3 Astra assistance under human direction is disclosed. No global optimality is
+      claimed.
+    scope:
+      n_values:
+      - 271
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new verified record at n = 271 via a genuinely new 6x6 pinwheel arrangement
+        (2.28e-3 below T-406, zero shared tilt angles), matching the S3 new-arrangement
+        tier of T-404..T-409; establishes no refuted conjecture or optimality value, so
+        S4 does not apply.
+      scored: '2026-12-19'
+      by: >-
+        Wave 2A Stage 5 adoption, confirming S3 per
+        docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 five upper bounds 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      Not compound. V3/C3 is earned independently by E-de-winter-1277-review-exact-feasibility
+      (clean-room stdlib exact decider across a distinct AI system family) alongside
+      E-de-winter-1277-exact-feasibility (both maintained exact routes with sharp
+      controls).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), blind Stage 4 mathematical review lane r1277
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Clean-room exact rational verification (separating edge normals and exact polygon
+        clipping) of all six #1277 Witness/v2 certificates, 8 synthetic self-tests, 42
+        subject controls, measure_identity, and contraction_margin.
+      verdict: accepted
+      covers:
+      - T-432
+    evidence:
+    - E-de-winter-1277-upper-report
+    - E-de-winter-1277-exact-feasibility
+    - E-de-winter-1277-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n271.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    controls:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/sharp-controls-n271.json
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/controls.json
+    notes: >-
+      Adopted as W-known-best-n271 on 19 December 2026 (replacing T-406), with
+      regularize_grid_slack/3 same-side view (0/0/0, 4 corner axis blocks) in the
+      regularized atlas layer. MIT licensed; GPT-6.3 Astra assistance disclosed.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+  - id: T-433
+    kind: upper-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: "de Winter refines T-408 at `n = 306` to `17.962897893543` (`6.711e-8` below `T-408`)"
+    claim: >-
+      Joost de Winter’s exact rational Witness/v2 center-basis certificate (16 December
+      2026, JoostdeWinter/square-packing, under325_dec16/witnesses/n306.yaml, MIT licence,
+      jlevy/squares#1277) proves s(306) <=
+      17962897893542098060521901419140100330538044134029398330275917732659976961379/1000000000000000000000000000000000000000000000000000000000000000000000000000
+      (17.962897893542098060521901419140...), rounding upward to 17.9628978935420981 at 16
+      places and 17.962897893543 at 12 places as printed on issue 1277. It lies
+      6.710609e-8 (6.711e-8) below T-408 (Evan Daniel’s issue 1243 arrangement).
+
+      Measured by devtools.measure_identity, it is a one-to-one refinement of Evan
+      Daniel’s T-408 arrangement (zero squares moved beyond 0.01, 21 beyond 1e-3, max move
+      0.00827, max turn 0.538 deg, 13 shared tilt angles) obtained by adjusting two angles
+      before a global refit. devtools.contraction_margin reports within_margin: false
+      (gain 3.74e11 times T-408’s contraction margin of 1.796e-19), so under Option D it
+      is a valid new result credited to Evan Daniel, improved by Joost de Winter.
+
+      Both maintained exact routes (with duplicate-square, outside-container, and sharp
+      controls) and the blind cross-family Stage 4 review of 16 December 2026 (Claude vs
+      producer’s GPT-6.3 Astra, clean-room r1277_exact.py deciding all 46,665 pairs by
+      both separating edge normals and exact polygon clipping with 0 disagreements, 8
+      self-tests, and 42 batch subject controls) accept the certificate. GPT-6.3 Astra
+      assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 306
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Valid Option D (within_margin: false) refinement of Evan Daniel’s T-408
+        arrangement at n = 306 lowering the certified side by 6.711e-8, matching the S2
+        refinement tier of T-398 (2.977e-8), T-400, and T-401.
+      scored: '2026-12-19'
+      by: >-
+        Wave 2A Stage 5 adoption, scoring S2 per
+        docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 after Daniel 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      Not compound. V3/C3 is earned independently by
+      E-de-winter-1277-after-daniel-review-exact-feasibility (clean-room stdlib exact
+      decider across a distinct AI system family) alongside
+      E-de-winter-1277-after-daniel-exact-feasibility (both maintained exact routes with
+      sharp controls).
+    regularizations:
+    - n: 306
+      of: T-408
+      by: '[de Winter issue 1277 after Daniel 2026-12-16]'
+      method: >-
+        Two-angle adjustment and global refit of Evan Daniel’s T-408 arrangement with
+        75-place rational exact certificate
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1277-review-2026-12-16/out/identity-n306.json
+        one_to_one: true
+        moved: 21
+        max_move: 0.0082689
+        max_turn_deg: 0.538
+    reviews:
+    - path: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), blind Stage 4 mathematical review lane r1277
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Clean-room exact rational verification (separating edge normals and exact polygon
+        clipping) of all six #1277 Witness/v2 certificates, 8 synthetic self-tests, 42
+        subject controls, measure_identity, and contraction_margin.
+      verdict: accepted
+      covers:
+      - T-433
+    evidence:
+    - E-de-winter-1277-after-daniel-report
+    - E-de-winter-1277-after-daniel-exact-feasibility
+    - E-de-winter-1277-after-daniel-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n306.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/identity-n306.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    controls:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/sharp-controls-n306.json
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/controls.json
+    notes: >-
+      Adopted as W-known-best-n306 on 19 December 2026 (replacing T-408), with chained
+      regularize_grid_slack/3 then regularize_grid_blocks/2 same-side view (light_axis 2,
+      uneven_axis 4, near_axis 0, house_total 769, stage_total 793) in the regularized
+      atlas layer. Retained as a valid Option D (within_margin: false) refinement
+      crediting Evan Daniel, improved by Joost de Winter. MIT licensed; GPT-6.3 Astra
+      assistance disclosed.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+  - id: T-434
+    kind: upper-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: "de Winter improves Daniel’s 308 pinwheel, 1.67e-4 below T-409"
+    claim: >-
+      Joost de Winter’s exact rational Witness/v2 center-basis certificate (16 December
+      2026, JoostdeWinter/square-packing, under325_dec16/witnesses/n308.yaml, MIT licence,
+      jlevy/squares#1277) proves s(308) <=
+      3598649791364799781841501692245360012573221795472776545710918592846971140271/200000000000000000000000000000000000000000000000000000000000000000000000000
+      (17.993248956823998909207508461226...), rounding upward to 17.9932489568239990 at 16
+      places and 17.993248956824 at 12 places as printed on issue 1277. It lies
+      1.669365e-4 (1.67e-4) below T-409 (Evan Daniel’s issue 1243 uneven-arm pinwheel
+      house).
+
+      Measured by devtools.measure_identity, nearest centres pair one to one with T-409
+      while 10 squares move beyond 0.1 (max move 0.193) and 119 turn beyond 1 deg (max
+      turn 19.14 deg, zero shared tilt angles) across two contact changes in the 7x7
+      pinwheel. devtools.contraction_margin reports within_margin: false (gain 9.28e14
+      times T-409’s contraction margin). Recorded as a further arrangement credited to Evan
+      Daniel, improved by Joost de Winter.
+
+      Both maintained exact routes (with duplicate-square, outside-container, and sharp
+      controls) and the blind cross-family Stage 4 review of 16 December 2026 (Claude vs
+      producer’s GPT-6.3 Astra, clean-room r1277_exact.py deciding all 47,278 pairs by
+      both separating edge normals and exact polygon clipping with 0 disagreements, 8
+      self-tests, and 42 batch subject controls) accept the certificate. GPT-6.3 Astra
+      assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 308
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new verified record at n = 308 lowering the certified side by 1.67e-4 via a
+        substantial further arrangement of the 7x7 pinwheel (two contact changes, 119
+        squares turned beyond 1 deg), matching the S3 record-improvement tier of
+        T-404..T-409; establishes no refuted conjecture or optimality value, so S4 does
+        not apply.
+      scored: '2026-12-19'
+      by: >-
+        Wave 2A Stage 5 adoption, confirming S3 per
+        docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1277 after Daniel 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      Not compound. V3/C3 is earned independently by
+      E-de-winter-1277-after-daniel-review-exact-feasibility (clean-room stdlib exact
+      decider across a distinct AI system family) alongside
+      E-de-winter-1277-after-daniel-exact-feasibility (both maintained exact routes with
+      sharp controls).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), blind Stage 4 mathematical review lane r1277
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Clean-room exact rational verification (separating edge normals and exact polygon
+        clipping) of all six #1277 Witness/v2 certificates, 8 synthetic self-tests, 42
+        subject controls, measure_identity, and contraction_margin.
+      verdict: accepted
+      covers:
+      - T-434
+    evidence:
+    - E-de-winter-1277-after-daniel-report
+    - E-de-winter-1277-after-daniel-exact-feasibility
+    - E-de-winter-1277-after-daniel-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/README.md
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/source/under325_dec16/witnesses/n308.yaml
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/decisions.json
+    - docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+    controls:
+    - packing/resources/web/de-winter-1277-five-upper-bounds-2026-12-16/receipts/sharp-controls-n308.json
+    - packing/resources/web/de-winter-1277-review-2026-12-16/out/controls.json
+    notes: >-
+      Adopted as W-known-best-n308 on 19 December 2026 (replacing T-409), with
+      regularize_grid_slack/3 same-side view (0/0/0, 4 corner axis blocks) in the
+      regularized atlas layer. MIT licensed; GPT-6.3 Astra assistance disclosed.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+  - id: T-435
+    kind: upper-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: "de Winter’s asymmetric pinwheel packing of 211 squares, 2.80e-4 below T-188"
+    claim: >-
+      Joost de Winter’s exact rational Witness/v2 center-basis certificate (18 December
+      2026, JoostdeWinter/square-packing, n211/n211-basis.yaml, MIT licence,
+      jlevy/squares#1326) proves s(211) <=
+      149932696843936747609425548355650487441842943760472731838018799395924477/10000000000000000000000000000000000000000000000000000000000000000000000
+      (14.993269684393674760942554835565...), rounding upward to 14.9932696843936748 at 16
+      places as printed on issue 1326 and 14.993269684394 at 12 places. It lies
+      2.799419e-4 (2.80e-4) below T-188 (Daniil Ostashev and Francisco Couzo’s standing
+      house).
+
+      Measured by devtools.measure_identity, it is a genuinely new asymmetric pinwheel
+      arrangement (tilted 4x4 centre meeting two arms of 23 and two arms of 12 squares,
+      all 86 tilted squares turning clockwise, with 125 axis-aligned corner squares; not
+      one to one with T-188, 130 squares moved beyond 0.1, max move 1.119, max turn 31.55
+      deg, zero shared tilt angles), and devtools.contraction_margin reports within_margin:
+      false (gain 1.87e15 times T-188’s contraction margin).
+
+      Both maintained exact routes (with duplicate-square, outside-container, and sharp
+      controls) and the Stage 4 review of 19 December 2026 (three independent exact
+      rational routes agreeing identically on n211-basis.yaml and n211-corners.yaml,
+      exact ordered equality with n211.pin, and 10/10 tamper controls refused) accept the
+      certificate. Credit Joost de Winter (noting inspiration from Evan Daniel’s n = 157,
+      308 pinwheels and #1278); GPT-6.3 Astra assistance under human direction is
+      disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 211
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new verified record at n = 211 via a genuinely new asymmetric pinwheel
+        arrangement (2.80e-4 below T-188, zero shared tilt angles), matching the S3
+        new-arrangement tier of T-404..T-409; establishes no refuted conjecture or
+        optimality value, so S4 does not apply.
+      scored: '2026-12-19'
+      by: >-
+        Wave 2A Stage 5 adoption, confirming S3 per
+        docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1326 n211 2026-12-18]'
+      published: '2026-12-18'
+    composition: >-
+      Not compound. V3/C3 is earned independently by E-de-winter-1326-n211-exact-feasibility
+      across both maintained exact routes (sqpack.witness.exact_verify and
+      devtools.check_rational_witness_independent) with sharp controls, corroborated by
+      the Stage 4 clean-room GMP separating-axis checker and 10/10 tamper controls.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md
+      kind: adversarial
+      reviewer: >-
+        Stage 4 verification sweep (Lane E, ub-sweep-dec19)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-19'
+      scope: >-
+        Three-route exact rational verification (sqpack.witness.exact_verify,
+        clean-room GMP SAT, and devtools.check_rational_witness_independent) of
+        n211-basis.yaml and n211-corners.yaml, companion equality with n211.pin, 10/10
+        tamper controls, contraction_margin, and regularization readiness.
+      verdict: accepted
+      covers:
+      - T-435
+    evidence:
+    - E-de-winter-1326-n211-report
+    - E-de-winter-1326-n211-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1326-n211-upper-2026-12-18/README.md
+    - packing/resources/web/de-winter-1326-n211-upper-2026-12-18/source/n211/n211-basis.yaml
+    - packing/resources/web/de-winter-1326-n211-upper-2026-12-18/receipts/exact-certification.json.xz
+    - docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md
+    controls:
+    - packing/resources/web/de-winter-1326-n211-upper-2026-12-18/receipts/sharp-controls.json
+    notes: >-
+      Adopted as W-known-best-n211 on 19 December 2026 (replacing T-188), with
+      regularize_grid_slack/3 same-side view (0/0/0) in the regularized atlas layer. MIT
+      licensed; GPT-6.3 Astra assistance disclosed.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
@@ -65056,17 +65613,18 @@ regularized_drawings:
         max_turn_deg: 28.4472
       view: packing/atlas/known-best/regularized/n-126-regularized.yaml.gz
     - n: 127
-      of: T-341
+      of: T-430
       by: project
-      method: "regularize_local_stencil/1: exact axis-aligned stack from a fixed source square, with all other placements held and both exact verification routes applied"
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 2
-        max_move: 0.1419948
-        max_turn_deg: 6.18434
+        moved: 11
+        max_move: 0.01193829
+        max_turn_deg: 0.322873
       view: packing/atlas/known-best/regularized/n-127-regularized.yaml.gz
     - n: 129
       of: T-186
@@ -65522,19 +66080,18 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-210-regularized.yaml.gz
     - n: 211
-      of: T-188
+      of: T-435
       by: project
-      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
-      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
-      changes: {straightened: 3, re_angled: 12}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 67
-        max_move: 0.2692113
-        max_turn_deg: 0.381777
+        moved: 9
+        max_move: 0.06483662
+        max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-211-regularized.yaml.gz
     - n: 227
       of: T-225
@@ -65590,7 +66147,7 @@ regularized_drawings:
         max_turn_deg: 4.149e-35
       view: packing/atlas/known-best/regularized/n-230-regularized.yaml.gz
     - n: 232
-      of: T-340
+      of: T-431
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -65599,8 +66156,8 @@ regularized_drawings:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 125
-        max_move: 0.4075205
+        moved: 14
+        max_move: 0.4068417
         max_turn_deg: 0.491345
       view: packing/atlas/known-best/regularized/n-232-regularized.yaml.gz
     - n: 234
@@ -65859,19 +66416,18 @@ regularized_drawings:
         max_turn_deg: 0.307375
       view: packing/atlas/known-best/regularized/n-270-regularized.yaml.gz
     - n: 271
-      of: T-406
+      of: T-432
       by: project
-      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
-      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
-      changes: {re_angled: 7}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 54
-        max_move: 0.04296255
-        max_turn_deg: 0.0993802
+        moved: 34
+        max_move: 0.06007288
+        max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-271-regularized.yaml.gz
     - n: 272
       of: T-369
@@ -66048,17 +66604,16 @@ regularized_drawings:
         max_turn_deg: 3.45053e-90
       view: packing/atlas/known-best/regularized/n-305-regularized.yaml.gz
     - n: 306
-      of: T-408
+      of: T-433
       by: project
-      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_blocks/2: Cohesive Gravity wide-horizon IRL1 full-side surface tension, wall adhesion, deterministic D4-invariant 4-corner gravity, exact 1D X/Y-lattice realization over Q/Q(alpha) with analytic-center floating tie-break, Policy Row 7 seam-relocation admission, and two-route exact verification"
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 64
-        max_move: 0.5365655
+        moved: 57
+        max_move: 0.5365656
         max_turn_deg: 0.346726
       view: packing/atlas/known-best/regularized/n-306-regularized.yaml.gz
     - n: 307
@@ -66076,7 +66631,7 @@ regularized_drawings:
         max_turn_deg: 0.290485
       view: packing/atlas/known-best/regularized/n-307-regularized.yaml.gz
     - n: 308
-      of: T-409
+      of: T-434
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -66085,7 +66640,7 @@ regularized_drawings:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 32
-        max_move: 0.07989949
-        max_turn_deg: 0.0219298
+        moved: 16
+        max_move: 0.01967976
+        max_turn_deg: 0.0481363
       view: packing/atlas/known-best/regularized/n-308-regularized.yaml.gz

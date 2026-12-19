@@ -152,6 +152,50 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "timing was not re-measured."
         ),
     ),
+    "cases/127.html": (
+        340_000,
+        (
+            "Full house history through Wave 2A's adoption of T-430 (#1277, 19 December "
+            "2026); prepared HTML measures 292,153 bytes locally, leaving only 7,847 "
+            "bytes below the 300,000 record ceiling. An adoption grows a case page by 27 "
+            "to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 "
+            "as a measured choice, leaving 47,847 bytes of headroom for one more "
+            "adoption; its timing was not re-measured."
+        ),
+    ),
+    "cases/232.html": (
+        365_000,
+        (
+            "Full house history through Wave 2A's adoption of T-431 (#1277, 19 December "
+            "2026); prepared HTML measures 322,191 bytes locally, past the 300,000 "
+            "record ceiling. An adoption grows a case page by 27 to 33 KB "
+            "(cases/204.html's measurements), so the ceiling moves to 365,000 as a "
+            "measured choice, leaving 42,809 bytes of headroom for one more adoption; "
+            "its timing was not re-measured."
+        ),
+    ),
+    "cases/271.html": (
+        350_000,
+        (
+            "Full house history through Wave 2A's adoption of T-432 (#1277, 19 December "
+            "2026); prepared HTML measures 307,613 bytes locally, past the 300,000 "
+            "record ceiling. An adoption grows a case page by 27 to 33 KB "
+            "(cases/204.html's measurements), so the ceiling moves to 350,000 as a "
+            "measured choice, leaving 42,387 bytes of headroom for one more adoption; "
+            "its timing was not re-measured."
+        ),
+    ),
+    "cases/308.html": (
+        340_000,
+        (
+            "Full house history through Wave 2A's adoption of T-434 (#1277, 19 December "
+            "2026); prepared HTML measures 296,353 bytes locally, leaving only 3,647 "
+            "bytes below the 300,000 record ceiling. An adoption grows a case page by 27 "
+            "to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 "
+            "as a measured choice, leaving 43,647 bytes of headroom for one more "
+            "adoption; its timing was not re-measured."
+        ),
+    ),
     "cases/237.html": (
         340_000,
         (
@@ -364,7 +408,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-085.html": (
-        1_000_000,
+        1_050_000,
         (
             "Complete broad scope history and prepared exact bounds measure 694,374 bytes. "
             "Hosted run 44700685021 measures 796,607 bytes on main 935e79c36 on 20 November "
@@ -380,12 +424,15 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "ceiling moves to 950,000 as a measured choice, leaving 48,635 bytes of "
             "headroom. On 15 December 2026 (PR #1267), once T-404 through T-416 join the "
             "register, the page measures 957,043 bytes, past 950,000, so the ceiling moves "
-            "to 1,000,000 as a measured choice, leaving 42,957 bytes of headroom. Its timing "
+            "to 1,000,000 as a measured choice, leaving 42,957 bytes of headroom. On 19 "
+            "December 2026, once T-430 through T-435 (#1277, #1326) join the register, the "
+            "page measures 1,004,833 bytes locally, past 1,000,000, so the ceiling moves to "
+            "1,050,000 as a measured choice, leaving 45,167 bytes of headroom. Its timing "
             "was not re-measured, and is owed under think-v4me."
         ),
     ),
     "result/t-083.html": (
-        1_000_000,
+        1_050_000,
         (
             "Complete broad scope history and prepared exact bounds measure 688,505 bytes. "
             "Hosted run 44700685021 measures 794,733 bytes on main 935e79c36 on 20 November "
@@ -401,7 +448,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "measured choice, leaving 48,706 bytes of headroom. On 15 December 2026 "
             "(PR #1267), once T-404 through T-416 join the register, the page measures "
             "955,169 bytes, past 950,000, so the ceiling moves to 1,000,000 as a measured "
-            "choice, leaving 44,831 bytes of headroom. Its timing was not re-measured, and "
+            "choice, leaving 44,831 bytes of headroom. On 19 December 2026, once T-430 "
+            "through T-435 (#1277, #1326) join the register, the page measures 1,002,655 "
+            "bytes locally, past 1,000,000, so the ceiling moves to 1,050,000 as a measured "
+            "choice, leaving 47,345 bytes of headroom. Its timing was not re-measured, and "
             "is owed under think-v4me."
         ),
     ),

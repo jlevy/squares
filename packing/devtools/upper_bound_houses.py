@@ -1096,15 +1096,12 @@ FIELD_COUNTS: dict[str, tuple[int, ...]] = {
 
 
 def _sources() -> dict[str, Source]:
-    from devtools import (  # noqa: PLC0415 -- source factory uses Source
-        de_winter_1063_source,
-        n232_rational_source,
-    )
+    from devtools import de_winter_1063_source  # noqa: PLC0415 -- source factory uses Source
 
     sources = [
-        project_candidate_source("T-341", reports.PROJECT_N127_KEY),
+        # 127 (T-341's only house) moved to T-430 on 19 December 2026.
         project_candidate_source("T-342", reports.PROJECT_N305_KEY),
-        n232_rational_source.house_source("T-340"),
+        # 232 (T-340's only house) moved to T-431 on 19 December 2026.
         de_winter_1063_source.house_source("T-369"),
         packet_source("T-134", "couzo-exact-certificates-2026-10-09"),
         packet_source("T-139", "evand-trio126-2026-10-09"),
@@ -1114,7 +1111,7 @@ def _sources() -> dict[str, Source]:
         packet_source("T-182", "couzo-certificates-2026-10-13"),
         packet_source("T-186", "mishapolk-kkt-refinements-2026-10-14"),
         packet_source("T-187", "evand-n146-2026-10-14"),
-        packet_source("T-188", "couzo-verified-bounds-2026-10-14"),
+        # 211 (T-188's only house) moved to T-435 on 19 December 2026.
         field_source("T-193", "evand-exact-cur-2026-10-16", FIELD_COUNTS["T-193"]),
         packet_source("T-195", "pingyou-pr622-certificate-2026-10-15"),
         # 155 (T-197's only house) moved to T-404 on 15 December 2026.
@@ -1290,12 +1287,30 @@ def _sources() -> dict[str, Source]:
             "[de Winter issue 1223 n303 upper bound 2026-12-12]",
         ),
         # The pass of 15 December 2026 (Wave 3) moved 155, 206, 271, 292, 306 and 308 to
-        # Evan Daniel's six new arrangements of issue 1243 (T-404 to T-409). T-197, T-352,
-        # T-323 and T-354 keep no house here now; T-174 retains its remaining houses.
+        # Evan Daniel's six new arrangements of issue 1243 (T-404 to T-409). On 19 December
+        # 2026 (Wave 2A), 271, 306 and 308 moved to T-432, T-433 and T-434, leaving T-404,
+        # T-405 and T-407 here.
         *(
             packet_source(f"T-{number}", "evand-issue1243-2026-12-13")
-            for number in (404, 405, 406, 407, 408, 409)
+            for number in (404, 405, 407)
         ),
+        # The pass of 19 December 2026 (Wave 2A) moved 127, 232, 271, 306 and 308 to Joost
+        # de Winter's five active certificates of issue 1277 (T-430 to T-434; n = 304
+        # excluded per author withdrawal and CC BY-SA 4.0) and 211 to his issue 1326
+        # asymmetric pinwheel (T-435). T-341, T-188, T-340, T-406, T-408 and T-409 keep no
+        # house here now.
+        *(
+            packet_source(f"T-{number}", "de-winter-1277-five-upper-bounds-2026-12-16")
+            for number in (430, 431, 432)
+        ),
+        *(
+            _keyed(
+                packet_source(f"T-{number}", "de-winter-1277-five-upper-bounds-2026-12-16"),
+                "[de Winter issue 1277 after Daniel 2026-12-16]",
+            )
+            for number in (433, 434)
+        ),
+        packet_source("T-435", "de-winter-1326-n211-upper-2026-12-18"),
         # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
         # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
         # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
@@ -1497,7 +1512,7 @@ ADOPTED: dict[int, str] = {
     110: "T-174",
     123: "T-193",
     126: "T-139",
-    127: "T-341",
+    127: "T-430",
     129: "T-186",
     130: "T-369",
     131: "T-174",
@@ -1525,11 +1540,11 @@ ADOPTED: dict[int, str] = {
     208: "T-174",
     209: "T-347",
     210: "T-398",
-    211: "T-188",
+    211: "T-435",
     227: "T-225",
     228: "T-368",
     229: "T-348",
-    232: "T-340",
+    232: "T-431",
     234: "T-349",
     236: "T-218",
     237: "T-295",
@@ -1548,7 +1563,7 @@ ADOPTED: dict[int, str] = {
     268: "T-331",
     269: "T-297",
     270: "T-369",
-    271: "T-406",
+    271: "T-432",
     272: "T-369",
     273: "T-353",
     292: "T-407",
@@ -1561,9 +1576,9 @@ ADOPTED: dict[int, str] = {
     303: "T-401",
     304: "T-369",
     305: "T-342",
-    306: "T-408",
+    306: "T-433",
     307: "T-369",
-    308: "T-409",
+    308: "T-434",
 }
 NUMBERS = tuple(sorted(ADOPTED))
 #: The counts a later pass adopted, by the day it did; every other count of `ADOPTED` was
@@ -1851,6 +1866,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-12-11": frozenset({264, 298}),
     "2026-12-14": frozenset({199, 210, 261, 303}),
     "2026-12-15": frozenset({155, 206, 271, 292, 306, 308}),
+    "2026-12-19": frozenset({127, 211, 232, 271, 306, 308}),
 }
 
 

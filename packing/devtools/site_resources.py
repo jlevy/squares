@@ -515,7 +515,9 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "(T-403, #1246). Exact minimal side polynomials and full symmetric Galois "
             "groups S_d are recorded for 206 and 292 at V3/C2 (T-410, T-412, #1247) and "
             "at V3/C1 pending Linux/GCC replay for 240 (T-411, #1247) and 71, 273, 304 "
-            "and earlier 308 (T-413 to T-416, #1248)."
+            "and earlier 308 (T-413 to T-416, #1248). Six further upper-bound houses at "
+            "127, 232, 271, 306, 308 (T-430 to T-434, #1277) and 211 (T-435, #1326) are "
+            "confirmed at V3/C3 and adopted with strong-generator regularized views."
         ),
     ),
     (

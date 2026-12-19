@@ -7746,6 +7746,74 @@ sources:
       kernels (Lean 4.36.0 and nanoda_bin) and confirmed zero escape tokens across all
       133,861 manifest-verified files; registered as formalization T-428 at V0/C1 (S5)
       pending ~1,700 CPU-h full certificate replay under think-gyoy.
+  - key: '[de Winter issue 1277 five upper bounds 2026-12-16]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: de Winter
+    ai_assistance:
+      sentence: >-
+        Issue 1277 states that GPT-6.3 Astra did the work under Joost de Winter’s
+        direction.
+      marker: GPT-6.3 Astra
+      anchor: Issue 1277
+    note: >-
+      JoostdeWinter/square-packing at 15f6f778e136d1398b9eceb394fc1aceb8857836
+      (2026-12-16T07:09:22Z, MIT licence), under325_dec16/witnesses/n{127,232,271}.yaml,
+      reported in jlevy/squares#1277 (n = 304 withdrawn by author and excluded per CC
+      BY-SA 4.0 donor constraint): three new-arrangement exact rational Witness/v2
+      center-basis certificates at n = 127 (T-430, 11.798204264379, 2.589e-3 below T-341),
+      n = 232 (T-431, 15.758852775263, 6.788e-4 below T-340), and n = 271 (T-432,
+      16.945502780446, 2.284e-3 below T-406). Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md. Retained
+      in web/de-winter-1277-five-upper-bounds-2026-12-16/.
+  - key: '[de Winter issue 1277 after Daniel 2026-12-16]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: de Winter after Daniel
+    ai_assistance:
+      sentence: >-
+        Issue 1277 states that GPT-6.3 Astra did the work under Joost de Winter’s
+        direction.
+      marker: GPT-6.3 Astra
+      anchor: Issue 1277
+    note: >-
+      JoostdeWinter/square-packing at 15f6f778e136d1398b9eceb394fc1aceb8857836
+      (2026-12-16T07:09:22Z, MIT licence), under325_dec16/witnesses/n{306,308}.yaml,
+      reported in jlevy/squares#1277: exact rational Witness/v2 center-basis certificates
+      at n = 306 (T-433, 17.962897893543, 6.711e-8 below T-408, 1-to-1 refinement of Evan
+      Daniel’s T-408 arrangement, within_margin: false) and n = 308 (T-434,
+      17.993248956824, 1.669e-4 below T-409, further arrangement of Evan Daniel’s T-409
+      pinwheel, within_margin: false). Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md. Retained
+      in web/de-winter-1277-five-upper-bounds-2026-12-16/.
+  - key: '[de Winter issue 1326 n211 2026-12-18]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-18'
+    lineage: independent
+    credit: de Winter
+    ai_assistance:
+      sentence: >-
+        Issue 1326 states that GPT-6.3 Astra did the work under Joost de Winter’s
+        direction.
+      marker: GPT-6.3 Astra
+      anchor: Issue 1326
+    note: >-
+      JoostdeWinter/square-packing at d5f316a44efd4cda2cb4bc5ca0c287c1457686ee
+      (2026-12-18T08:43:47Z, MIT licence), n211/n211-basis.yaml, reported in
+      jlevy/squares#1326: new asymmetric pinwheel arrangement of 211 unit squares proving
+      s(211) <= 14.9932696843936748 (12-place ceiling 14.993269684394, 2.799e-4 below
+      T-188, within_margin: false), inspired by Evan Daniel’s n = 157, 308 pinwheels and
+      #1278. Stage 4 review in
+      docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md. Retained in
+      web/de-winter-1326-n211-upper-2026-12-18/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
