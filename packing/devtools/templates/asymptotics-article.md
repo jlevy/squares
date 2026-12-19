@@ -73,7 +73,11 @@ remains the sharpest **effective** lower bound.
 
 For small fixed deficits $c$, exact periodic covers and certificate chains establish
 $s(k^2 - c) = k$ for every $k$ above a threshold—the finite face of Friedman’s
-Conjecture 1.
+Conjecture 1. Deficits $c = 0\ldots 6$ are now verified at `V3/C3` above threshold
+(`T-421` and `T-424`–`T-427` settle $c = 6$ for every $k \ge 9$, closing $c = 4$ for
+$k \ge 5$ and $c = 5$ for $k \ge 7$ by monotonicity), and four December 19 Stage 4
+`V3/C3` reviews (`#1333`, `#1325`, `#1330`, `#1331`) cover $c = 7$ for every $k \ge 11$
+awaiting Stage 5 registration.
 
 {{FIXED_DEFICIT_TABLE}}
 
@@ -95,7 +99,9 @@ area and is provably transient as $k$ grows.
 
 {{ABOVE_INTEGER_TABLE}}
 
-{{PENDING_INTAKE}}
+Unreviewed claims tracking this regime—including Karakuş’s claimed $\delta_k \asymp
+k^{-2/5}$ ([`A-032`](#A-032)) and Daniel’s compactness-free `ExplicitCoarse.lean` bounds
+([`A-043`](#A-043))—are surfaced in the [Pending Intake](#open-problems) callout below.
 
 ### Universal Finite-$n$ Bounds, Transfer Laws, and Classical Families
 
@@ -124,6 +130,8 @@ updated against this repository’s verified December 2026 record.
 
 {{OPEN_QUESTIONS_TABLE}}
 
+{{PENDING_INTAKE}}
+
 ### Verification and Peer-Review Frontier
 
 No 2025–2026 asymptotic theorem on this page carries human peer review or a retained
@@ -131,8 +139,11 @@ human oversight record (`V4/C4`). Both standing two-sided
 orders—$W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$—pair
 Lean-checked ineffective lower bounds (`V3/C3`) with unrefereed upper bounds
 (unformalized for $W(x)$). Short-wall local Lean replays can promote Daniel `#1245`,
-Bian `#1143`, Karakuş `T-386`, and `T-395` Lean (`think-iie2`), whereas heavy replays
-remain pending for `T-081`, `T-298`, `T-180`, and Vachharajani `#1306`.
+Bian `#1143`, Karakuş `T-386`, and `T-395` Lean (`think-iie2`). Although `T-424`–`T-427`
+closed $c = 4, 5, 6$ at `V3/C3` above threshold, heavy independent replays remain
+pending for direct covers `T-081` and `T-298`, Hosono `T-180`, Vachharajani `T-428`
+(`#1306` Lean $c = 6$), Lee `T-385` (`#1142` HOL Light $s(12) = 4$), Bystrov `#1293`,
+and Hosono `#1297`.
 
 ### Retracted Proofs and Historical Errata
 
