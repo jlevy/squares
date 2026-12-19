@@ -1,0 +1,104 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://github.com/jlevy/squares/packing/frontier/general-theorems.schema.yaml
+title: GeneralTheorems
+description: >
+  Structured register of non-asymptotic general theorems on square packing (universal
+  finite-n bounds, exact transfer laws, classical construction families and their
+  asymptotic transience, compactness/algebraicity/Galois structure, rigidity and moduli
+  spaces, continuous LP duality and proof obstructions, and adjacent problems) together
+  with documented historical errata and proof-gap corrections.
+type: object
+additionalProperties: false
+required: [summary, themes, theorems, errata]
+$defs:
+  rungs:
+    type: object
+    additionalProperties: false
+    properties:
+      V: {type: integer, minimum: 0, maximum: 5}
+      C: {type: integer, minimum: 0, maximum: 5}
+      S: {type: integer, minimum: 1, maximum: 5}
+  result_ids:
+    type: array
+    items: {type: string, pattern: '^T-[0-9]{3}$'}
+  contributors:
+    type: array
+    items: {type: string, pattern: '^[a-z0-9-]+$'}
+properties:
+  summary: {type: string, minLength: 1}
+  themes:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [key, label, description]
+      properties:
+        key:
+          enum:
+            - universal_bounds
+            - transfer_laws
+            - construction_families
+            - algebraicity_and_compactness
+            - rigidity_and_moduli
+            - duality_and_obstructions
+            - adjacent_problems
+        label: {type: string, minLength: 1}
+        description: {type: string, minLength: 1}
+  theorems:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, theme, title, statement, scope, authors, year, status, note]
+      properties:
+        id: {type: string, pattern: '^G-[0-9]{3}$'}
+        theme:
+          enum:
+            - universal_bounds
+            - transfer_laws
+            - construction_families
+            - algebraicity_and_compactness
+            - rigidity_and_moduli
+            - duality_and_obstructions
+            - adjacent_problems
+        title: {type: string, minLength: 1}
+        statement: {type: string, minLength: 1}
+        scope: {type: string, minLength: 1}
+        authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
+        year: {type: [integer, "null"]}
+        status: {enum: [verified, reported, literature, adjacent, transient]}
+        rungs: {$ref: '#/$defs/rungs'}
+        result_ids: {$ref: '#/$defs/result_ids'}
+        review_artifact: {type: string, minLength: 1}
+        repo_refs:
+          type: array
+          items: {type: string, minLength: 1}
+        external_url: {type: string, minLength: 1}
+        note: {type: string, minLength: 1}
+  errata:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, subject, claim, finding, corrected_by, year, status]
+      properties:
+        id: {type: string, pattern: '^E-[0-9]{3}$'}
+        subject: {type: string, minLength: 1}
+        claim: {type: string, minLength: 1}
+        finding: {type: string, minLength: 1}
+        corrected_by: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
+        year: {type: [integer, "null"]}
+        status: {enum: [refuted, repaired, phantom_constant, gap_recorded]}
+        defect_ids:
+          type: array
+          items: {type: string, pattern: '^D-[0-9]{3}$'}
+        result_ids: {$ref: '#/$defs/result_ids'}
+        review_artifact: {type: string, minLength: 1}
+        repo_refs:
+          type: array
+          items: {type: string, minLength: 1}
