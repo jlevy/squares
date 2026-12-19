@@ -13,8 +13,9 @@ All of it is generated from the record in this repository.
 **On the website:** [News](https://squaremath.org/news.html) ·
 [Changelog](https://squaremath.org/changelog.html) ·
 [Atlas](https://squaremath.org/atlas.html) ·
+[Frontier Survey](https://squaremath.org/frontier.html) ·
 [Results](https://squaremath.org/results.html) ·
-[Frontier Survey](https://squaremath.org/atlas.html#the-frontier-survey) ·
+[Asymptotics](https://squaremath.org/asymptotics.html) ·
 [Explanations](https://squaremath.org/papers.html) ·
 [About](https://squaremath.org/about.html)
 
@@ -55,6 +56,18 @@ with its credit and
 [verification rating](https://squaremath.org/results.html#verification-ladders).
 The most significant since August 2026:
 
+- **Asymptotic and general-theorem frontier
+  ([Asymptotics](https://squaremath.org/asymptotics.html)):** complementing the finite
+  $n \le 324$ frontier, the site tracks large-`n` bounds on wasted space
+  $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ (Karakuş Lean `V3/C3` lower bound with
+  ineffective constant; Bui 2025 and McClenagan 2026 unrefereed, unformalized upper
+  bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş
+  Lean `V3/C3` lower bound; Hosono’s unformalized uniform $\lceil 25 K^{3/8}\rceil - 2$
+  for every $K \ge 2$ at `V3/C1`), above-integer excess $\delta_k = s(k^2 + 1) - k$
+  (Evan Daniel’s `#1245` lower bound, `V0/C1` unbuilt Lean / `V3/C1` audited math),
+  structural theorems (`T-417`–`T-420` closing $s(17)$ at `V3/C3` with $D^6$ moduli and
+  $\operatorname{Gal} = S_{18}$), open questions, and documented historical errata (no
+  2025–2026 asymptotic theorem yet carries `V4/C4` peer review).
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
   Astra-assisted proof
@@ -82,24 +95,18 @@ The most significant since August 2026:
   $s(k^2 - 5) = k$ for every integer $k \ge 7$, adding reported bounds for eight open
   counts, from $116$ to $319$. The project records it at V0/C1 pending a full replay
   ([T-298](https://squaremath.org/result/t-298.html)).
-- **Seventeen squares reported proved:** on 12 October 2026 two proofs were published,
-  by separate routes, that John Bidwell’s 1998 packing is optimal, so that
-  $s(17) = 4.67553009360455\ldots$. Marc Leonard Overbeck (Kleddamag) published what he
-  calls a candidate proof, one that holds if the 210 obligations it lists hold
-  ([T-153](packing/frontier/RESULTS.md),
-  [#557](https://github.com/jlevy/squares/issues/557)); its README says the mathematics,
-  engines, certificates, checkers, reviews and text were produced by AI systems under
-  his direction, Codex (OpenAI) and Claude (Anthropic).
-  Oscar Fitzharding (ofitzharding) published a Lean 4 proof that leaves no premise open
-  within its stated trust boundary ([T-154](packing/frontier/RESULTS.md),
-  [#565](https://github.com/jlevy/squares/issues/565)); its README says the project “was
-  developed with substantial assistance from Claude and Codex”.
-  The project has partly replayed T-153, which remains at V0/C1. T-154 is at V3/C1 based
-  on the inspected source build, with independent confirmation of the complete build
-  pending. The [case record](packing/frontier/n-017.md) keeps the verified bracket with
-  Guzhou0806’s lower bound $s(17) > 4.66044275$ ([T-093](packing/frontier/RESULTS.md))
-  and the upper bound of Bidwell’s packing, certified exactly from Overbeck’s rational
-  witness ([T-065](packing/frontier/RESULTS.md)).
+- **Seventeen squares settled:** on 15 December 2026 DrTorkal proved that John Bidwell’s
+  1998 packing is optimal, establishing $s(17) = 4.67553009360455\ldots$ at `V3/C3`
+  ([T-417](packing/frontier/RESULTS.md)), together with the exact optimal moduli space
+  $D^6$ and non-solvable Galois group $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$
+  ([T-418–T-420](packing/frontier/RESULTS.md)). Earlier on 12 October 2026, two separate
+  routes had reported the same value: Marc Leonard Overbeck’s conditional candidate
+  proof ([T-153](packing/frontier/RESULTS.md),
+  [#557](https://github.com/jlevy/squares/issues/557), remaining at `V0/C1`) and Oscar
+  Fitzharding’s Lean 4 proof ([T-154](packing/frontier/RESULTS.md),
+  [#565](https://github.com/jlevy/squares/issues/565), at `V3/C1` pending an independent
+  full build). The [case record](packing/frontier/n-017.md) holds the proved value and
+  evidence chain.
 
 ## Papers
 
