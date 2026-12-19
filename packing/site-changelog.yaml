@@ -36,7 +36,7 @@ entries:
       [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (#1309) establish
       s(k² − 6) = k at `V3/C3` for **every integer k ≥ 9** (`T-424`–`T-427`) plus a full
       Lean 4.36.0 formalization for every k ≥ 11 (`T-428`, `V0/C1`) — closing **25 open
-      cases** in n = 1..324 (85 → 110 proved of 324; 141 → 166 of 1,024).
+      cases** in n = 1..324 (85 to 110 proved of 324; 141 to 166 of 1,024).
     details: >-
       **Clean-room base cases (`V3/C3`, independent implementation).**
       [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved s(75) = 9
