@@ -997,3 +997,189 @@ def test_profile_directory_intro_is_serif_and_accounts_remain_whole_at_narrow_wi
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
+    import ast  # noqa: PLC0415
+
+    from devtools import render_overview  # noqa: PLC0415
+
+    # Pure-YAML input contract (think-kqi1 / think-zxxr): render_contributors must declare
+    # deduplicated inputs including both registers and never import cases.asymptotic.
+    declared_inputs = render_contributors.inputs()
+    assert len(declared_inputs) == len(set(declared_inputs))
+    assert render_contributors.ASYMPTOTIC_YAML in declared_inputs
+    assert render_contributors.GENERAL_YAML in declared_inputs
+    tree = ast.parse(Path(render_contributors.__file__).read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                assert not alias.name.startswith("cases.asymptotic")
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            assert not module.startswith("cases.asymptotic")
+            if module == "cases":
+                for alias in node.names:
+                    assert alias.name != "asymptotic"
+
+    pages = {page.name: page.html for page in render_contributors.contributor_pages()}
+
+    # Every emitted asymptotics.html#<id> fragment across ALL profiles must resolve to a live
+    # DOM anchor on the actual rendered asymptotics.html page (A2 / A4), and no rendered
+    # #asymptotic-theorems section may leak raw LaTeX backslashes, braces, or glued operators.
+    asymptotics_html = render_overview.asymptotics_page().html
+    live_dom_ids = set(re.findall(r'\bid="([AGE]-\d{3})"', asymptotics_html))
+    emitted_ids: set[str] = set()
+    for path, body in pages.items():
+        if not path.startswith("profiles/") or path == "profiles/index.html":
+            continue
+        for fragment in re.findall(r'href="\.\./asymptotics\.html#([^"]+)"', body):
+            assert fragment in live_dom_ids, f"{path} links to missing anchor #{fragment}"
+            emitted_ids.add(fragment)
+        section_match = re.search(
+            r'<section id="asymptotic-theorems">.*?</section>', body, flags=re.DOTALL
+        )
+        if section_match:
+            section_text = re.sub(r"<[^>]+>", "", section_match.group(0))
+            assert "\\" not in section_text, f"raw LaTeX leaked in {path}: {section_text}"
+            assert "^{" not in section_text, f"raw TeX superscript in {path}: {section_text}"
+            assert "_{" not in section_text, f"raw TeX subscript in {path}: {section_text}"
+            for bad in ("cmin(", "cmax(", "0.033log", "0.0353log", "c^*("):
+                assert bad not in section_text, f"malformed formula {bad!r} in {path}"
+    assert emitted_ids, "expected at least one contributor profile to link to asymptotics.html"
+
+    # Spot-check representative asymptotic, general-theorem, and erratum-correction authors.
+    expected_links = {
+        "profiles/hakan-karakus.html": (
+            "A-013",
+            "A-014",
+            "A-030",
+            "A-032",
+            "G-001",
+            "G-003",
+            "E-001",
+        ),
+        "profiles/ryu-sungjoon.html": ("A-011", "A-018", "A-023"),
+        "profiles/hiroaki-hosono.html": ("A-024", "A-038", "G-002", "G-016", "E-004"),
+        "profiles/evan-daniel.html": ("A-019", "A-031", "A-038", "G-007", "G-008"),
+        "profiles/hong-duc-bui.html": ("A-006", "A-025", "A-029", "G-005", "E-002"),
+        "profiles/kevin-fang.html": ("A-017", "A-020"),
+        "profiles/kf-roth.html": ("A-008",),
+        "profiles/rc-vaughan.html": ("A-008",),
+        "profiles/michael-j-kearney.html": ("A-028", "A-038"),
+        "profiles/andrey-vlasenko.html": ("A-037", "E-001"),
+        "profiles/poojan-vachharajani.html": ("A-041", "A-042"),
+    }
+    for path, anchors in expected_links.items():
+        body = pages[path]
+        assert '<section id="asymptotic-theorems">' in body
+        assert "Asymptotic and General Theorems" in body
+        for anchor in anchors:
+            assert f'href="../asymptotics.html#{anchor}"' in body
+
+    # Kearney & Shiu A-028 link renders cleanly without raw \frac.
+    assert "3/(2k)^(1/3) + 3/(2k)^(2/3)" in pages["profiles/michael-j-kearney.html"]
+
+    # Contributors with no asymptotic or general-theorem credits omit the section cleanly.
+    assert '<section id="asymptotic-theorems">' not in pages["profiles/mira.html"]
+
+
+def test_asymptotic_credits_edge_cases_formula_and_html_escaping() -> None:
+    # Nested fractions, sqrt, operator spacing, and delimiter cleanup (A1).
+    asym_doc = {
+        "upper_bounds": [
+            {
+                "id": "A-901",
+                "display_bound": r"W(x) \le (16\sqrt{2} + 38)\,x^{5/8}",
+                "authors": ["Test"],
+                "contributors": ["mira"],
+                "standing": "current",
+            },
+            # Missing id must be skipped defensively rather than raising KeyError (A3).
+            {
+                "bound": "x",
+                "authors": ["Test"],
+                "contributors": ["mira"],
+            },
+        ],
+        "lower_bounds": [
+            # Aliased row (canonical_id set) must be skipped (A2).
+            {
+                "id": "A-902",
+                "canonical_id": "A-903",
+                "actor": "s",
+                "bound": "alias",
+                "contributors": ["mira"],
+            },
+            {
+                "id": "A-903",
+                "actor": "W",
+                "display_bound": (
+                    r"W(x) \ge c\min(p, p^{3/5}); \ W(k + \tfrac{1}{2}) \ge c\,k^{3/5}"
+                ),
+                "regime": "",
+                "year": None,
+                "contributors": ["mira"],
+                "standing": "historical",
+            },
+        ],
+        "above_integer_bounds": [
+            {
+                "id": "A-904",
+                "direction": "upper",
+                "display_bound": r"\delta_k < \frac{3}{(2k)^{1/3}} + \frac{3}{(2k)^{2/3}}",
+                "regime": "All k >= 1",
+                "year": 2002,
+                "contributors": ["mira"],
+                "standing": "current",
+            }
+        ],
+        "related_results": [
+            {
+                "id": "A-905",
+                "actor": "W",
+                "result": "Sharp bound delta_8 < 0.536 holds. Second sentence.",
+                "year": 2025,
+                "contributors": ["mira"],
+                "standing": "current",
+            }
+        ],
+    }
+    by_person = render_contributors.asymptotic_credits_by_profile(asym_doc, {})
+    assert isinstance(by_person["mira"], tuple)
+    by_id = {item.entry_id: item for item in by_person["mira"]}
+    assert set(by_id) == {"A-901", "A-903", "A-904", "A-905"}
+    assert "(16\u221a2 + 38) x^(5/8)" in by_id["A-901"].label
+    assert "c min(p, p^(3/5))" in by_id["A-903"].label
+    assert "W(k + 1/2)" in by_id["A-903"].label
+    assert by_id["A-903"].detail == ""
+    assert "3/(2k)^(1/3) + 3/(2k)^(2/3)" in by_id["A-904"].label
+    # Decimal 0.536 must NOT truncate the opening sentence (A3).
+    assert by_id["A-905"].detail == "Sharp bound delta_8 < 0.536 holds (2025)"
+
+    # Empty detail omits dangling em-dash and special HTML characters are escaped (A3 / A4).
+    mira = load_contributors().by_id["mira"]
+    article = render_contributors.contributor_article(
+        mira,
+        (),
+        results=(),
+        asymptotics={
+            "mira": (
+                render_contributors.AsymptoticCredit(
+                    entry_id="A-903",
+                    label='A-903: <b> & "quote"',
+                    detail="",
+                    standing="historical",
+                ),
+                render_contributors.AsymptoticCredit(
+                    entry_id="A-905",
+                    label="A-905: Clean",
+                    detail="x < y & z",
+                    standing="current",
+                ),
+            )
+        },
+    )
+    assert "<b>" not in article
+    assert "&lt;b&gt; &amp; &quot;quote&quot;</a> (historical)</li>" in article
+    assert "x &lt; y &amp; z (current)</li>" in article
