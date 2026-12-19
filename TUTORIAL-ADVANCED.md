@@ -1763,15 +1763,19 @@ governed by distinct proof methods:
   a threshold in one finite check by several complementary techniques: Karakuş’s
   strip-measure rectangle bound (`T-084`, $c = 1$), chelokot’s Lean compensation proof
   over Nagamochi’s measure (`T-086`, $c = 2$), and periodic corner-and-wall covers
-  (`T-064` for $c = 3$, reported `T-081` for $c = 4$, and reported `T-298` with the
-  Tight-Tile Lemma for $c = 5$). At $c = 6$, `T-421` is registered at `V3/C3` for
-  $k = 14$, joined by December 16 Stage 4 reviewed packets awaiting registration or full
-  replay: de Winter `#1290` ($10 \le k \le 31$ via per-count directional-selector
-  certificates), Vachharajani `#1306` (Lean for $k \ge 11$, ~1,700 CPU-h replay
-  pending), and Karakuş `#1309` (combining $s(75) = 9$ and an $a, b \ge 14$ rectangle
-  bound with $k = 10\ldots 13$ for all $k \ge 9$, Lean unbuilt); at $c = 7$, December 19
-  Stage 4 `V3/C3` reviews (`#1330` for $19 \le k \le 33$ and `#1331` uniform for
-  $k \ge 22$ plus Lean cells $k = 19\ldots 21$) await registration.
+  (`T-064` for $c = 3$, plus direct periodic covers `T-081` for $c = 4$ and `T-298` with
+  the Tight-Tile Lemma for $c = 5$, both remaining `V0/C1` pending independent replay).
+  At $c = 6$, `T-421` ($s(190) = 14$) and 19 December 2026 registrations
+  `T-424`–`T-427`—Hakan Karakuş’s $s(75) = 9$ (`T-424`) and uniform $a, b \ge 14$
+  rectangle bound giving all $k \ge 14$ (`T-427`), plus Joost de Winter’s $s(94) = 10$
+  (`T-425`) and $11 \le k \le 31$ (`T-426`)—settle $s(k^2 - 6) = k$ at `V3/C3` for every
+  $k \ge 9$ (closing $c = 4$ for $k \ge 5$ and $c = 5$ for $k \ge 7$ at `V3/C3` by
+  monotonicity, while Poojan Vachharajani’s Lean 4.36.0 $k \ge 11$ formalization `T-428`
+  stays `V0/C1` pending ~1,700 CPU-h replay under `think-gyoy`). At $c = 7$, four
+  December 19 Stage 4 `V3/C3` reviews cover every $k \ge 11$ (`#1333` Karakuş
+  $11 \le k \le 14$, `#1325` de Winter $15 \le k \le 18$, `#1330` de Winter
+  $19 \le k \le 33$, and `#1331` Vachharajani uniform $k \ge 22$ plus Lean cells
+  $k = 19\ldots 21$) awaiting Stage 5 registration.
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s

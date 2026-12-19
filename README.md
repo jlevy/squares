@@ -82,19 +82,25 @@ The most significant since August 2026:
   The [case record](packing/frontier/n-011.md) and
   [review](docs/project/reviews/review-2026-09-29-n11-optimality.md) state what the
   confirmation depends on.
-- **An infinite family of exact values:** Evan Daniel proved $s(k^2 - 3) = k$ for every
-  $k \ge 6$ ([T-064](packing/frontier/RESULTS.md)), and the exact values $s(21) = 5$,
-  $s(32) = 6$, $s(45) = 7$ and $s(60) = 8$
-  ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)), independently of this
-  project. His $s(k^2 - 4) = k$ for every $k \ge 5$
-  ([T-081](https://squaremath.org/result/t-081.html)) added nine reported bounds,
-  $n = 96, 117, \ldots, 320$. The family awaits a full replay here.
-  Benjamin Greff independently established $s(96) = 10$
-  ([T-191](https://squaremath.org/result/t-191.html)).
-- **A reported family for deficit five:** Mohsen Khalili and Sara Gharabaghi report
-  $s(k^2 - 5) = k$ for every integer $k \ge 7$, adding reported bounds for eight open
-  counts, from $116$ to $319$. The project records it at V0/C1 pending a full replay
-  ([T-298](https://squaremath.org/result/t-298.html)).
+- **Infinite fixed-deficit families through $c = 6$ (and $c = 7$ in review):** Evan
+  Daniel proved $s(k^2 - 3) = k$ for every $k \ge 6$
+  ([T-064](packing/frontier/RESULTS.md)) and $s(21) = 5$, $s(32) = 6$, $s(45) = 7$, and
+  $s(60) = 8$ ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)). Direct
+  periodic covers for $c = 4$ (Evan Daniel,
+  [T-081](https://squaremath.org/result/t-081.html)) and $c = 5$ (Mohsen Khalili and
+  Sara Gharabaghi, [T-298](https://squaremath.org/result/t-298.html)) remain `V0/C1`
+  pending full independent replay, alongside Benjamin Greff’s verified
+  $s(95) = s(96) = 10$ ([T-191](https://squaremath.org/result/t-191.html)). On 19
+  December 2026, Poojan Vachharajani’s $s(190) = 14$
+  ([T-421](packing/frontier/RESULTS.md)), Hakan Karakuş’s $s(75) = 9$ and uniform
+  $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all $k \ge 14$
+  ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s $s(94) = 10$ and
+  $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md)) verified
+  $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—closing $c = 4$ ($k \ge 5$) and
+  $c = 5$ ($k \ge 7$) at `V3/C3` by monotonicity (while Vachharajani’s Lean 4.36.0
+  formalization [T-428](packing/frontier/RESULTS.md) stays `V0/C1`). Four December 19
+  Stage 4 `V3/C3` reviews (`#1333`, `#1325`, `#1330`, `#1331`) also cover $c = 7$ for
+  all $k \ge 11$ awaiting registration.
 - **Seventeen squares settled:** on 15 December 2026 DrTorkal proved that John Bidwell’s
   1998 packing is optimal, establishing $s(17) = 4.67553009360455\ldots$ at `V3/C3`
   ([T-417](packing/frontier/RESULTS.md)), together with the exact optimal moduli space
