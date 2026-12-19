@@ -47,11 +47,13 @@ from tests import site_browser
 #: one more in every corpus. 2026-12-15: Wave 4 clean-room replays closed n = 17 (T-417),
 #: n = 20 (T-397 promoted to V3/C3), and n = 190 (T-421), adding two to 1..100 and three
 #: to 1..200, 1..324, and 1..1024.
+#: 2026-12-19: s(k^2 - 6) = k (k >= 9) family breakthrough (T-424..T-427) closes 25 open
+#: cases in n = 1..324 (2 in 1..100, 13 in 1..200, 25 in 1..324 and 1..1024).
 FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (52, 48),
-    "n=1..200": (69, 131),
-    "n=1..324": (85, 239),
-    "n=1..1024": (141, 883),
+    "n=1..100": (54, 46),
+    "n=1..200": (82, 118),
+    "n=1..324": (110, 214),
+    "n=1..1024": (166, 858),
 }
 
 # Source-reported closures from T-062 to T-064, and T-066 and T-067 at n = 59 and 77,
@@ -70,11 +72,15 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # at V0/C1 closes n = 20 in this lane only pending W1-W4. 2026-12-15: Wave 4 promotes
 # T-397 (n = 20) and closes n = 17 (T-417) in the verified lane (both were already
 # reported-proved) and closes n = 190 (T-421) in both lanes.
+# 2026-12-19: T-424 (n = 75), T-425 (n = 94), and T-426 (115, 138, 163, 219, 250, 283,
+# 318) close 9 newly reported-proved cases in 1..324 (2 in 1..100, 5 in 1..200, 9 in
+# 1..324 and 1..1024); the 16 monotonicity cases at k^2 - 5 and k^2 - 4 were already
+# reported-proved on T-298/T-081.
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (56, 44),
-    "n=1..200": (81, 119),
-    "n=1..324": (105, 219),
-    "n=1..1024": (189, 835),
+    "n=1..100": (58, 42),
+    "n=1..200": (86, 114),
+    "n=1..324": (114, 210),
+    "n=1..1024": (198, 826),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"

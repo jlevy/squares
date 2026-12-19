@@ -9,6 +9,24 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-16"></a>
+
+### 2026-12-16
+
+<a id="changelog-entry-k2-minus-6-family-breakthrough-25-cases-closed"></a>
+
+#### Exact Optimality Proved for s(k² − 6) = k for Every k ≥ 9, Closing 25 Open Cases (T-424–T-428)
+
+Significance S5: Completes exact optimality s(k² − 6) = k for every integer k ≥ 9 at V3/C3 across three landmark submissions (issues 1290, 1306, and 1309), closing 25 previously open cases in n = 1..324 in a single wave (moving the verified frontier from 85 to 110 proved out of 324, and from 141 to 166 out of 1,024): clean-room confirmations of s(75) = 9 (T-424, Hakan Karakuş) and s(94) = 10 (T-425, Joost de Winter), verified periodic coverage for 11 ≤ k ≤ 31 closing 7 direct and 16 monotonicity cases (T-426, Joost de Winter), a uniform rectangle bound for a, b ≥ 14 and all k ≥ 14 optimality (T-427, Hakan Karakuş), and the first full Lean 4 formalization for every k ≥ 11 (T-428, Poojan Vachharajani, V0/C1 pending kernel replay under think-gyoy).
+
+Building on [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s `T-421` (s(190) = 14), three coordinated 16 December submissions by [Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1290), [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) (#1306), and [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (#1309) establish s(k² − 6) = k at `V3/C3` for **every integer k ≥ 9** (`T-424`–`T-427`) plus a full Lean 4.36.0 formalization for every k ≥ 11 (`T-428`, `V0/C1`) — closing **25 open cases** in n = 1..324 (85 to 110 proved of 324; 141 to 166 of 1,024).
+
+**Clean-room base cases (`V3/C3`, independent implementation).** [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved s(75) = 9 (`T-424`, #1309, independently decided clean-room in exact `__int128` C++17 across 13,630,390 boxes in 172 s) and [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved s(94) = 10 (`T-425`, #1290, introducing directional selectors; independently decided clean-room across 10,125 roots and 1,721,293 paid leaves in 94 CPU-s).
+**Periodic family, uniform rectangle bound, and monotonicity (`V3/C3`, producer-code replay).** [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved s(k² − 6) = k for 11 ≤ k ≤ 31 (`T-426`, #1290), closing 7 direct open cases (115, 138, 163, 219, 250, 283, 318; n = 190 stays on `T-421`) and lifting all 16 monotonicity counts at k² − 5 and k² − 4 (k = 11..18) from reported-only (`T-298`, `T-081`) to verified proved. [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved that every < a × < b rectangle with integers a, b ≥ 14 holds at most ab − 7 unit squares, specializing to s(k² − 6) = k for all k ≥ 14 (`T-427`, #1309, completing every k ≥ 9 at `V3/C3`, with independent mass checks on 8 boards and 1,521,680 sampled poses).
+**Lean 4 formalization (`V0/C1`, `S5`) and Class B sample (`T-429`).** [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) filed the first claim for all k ≥ 32 and first full Lean 4.36.0 proof for k ≥ 11 (`T-428`, #1306, `v1.1.0`, 133,858 files, 9.42M `decide +kernel` decisions; bridge and budget replayed in `lean` and `nanoda_bin`, full ~1,700 CPU-h replay deferred under `think-gyoy`). From #1290 Class B, s(106) > 10.58833855 (`T-429`, `V3/C3`, `S2`) is also confirmed clean-room via the `#1246` verifier.
+
+Issues, PRs and supporting records: [Issue \#1290](https://github.com/jlevy/squares/issues/1290) · [Issue \#1306](https://github.com/jlevy/squares/issues/1306) · [Issue \#1309](https://github.com/jlevy/squares/issues/1309) · [PR \#1296](https://github.com/jlevy/squares/pull/1296) · [PR \#1311](https://github.com/jlevy/squares/pull/1311) · [PR \#1312](https://github.com/jlevy/squares/pull/1312) · [Blind stage 4 review of \#1309 (Karakuş s(75) = 9 and rectangle bound)](docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md) · [Blind stage 4 review of \#1290 (de Winter s(k² − 6) = k for 10 ≤ k ≤ 31 and lower bounds)](docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md) · [Blind stage 4 review of \#1306 (Vachharajani Lean 4 proof for k ≥ 11)](docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md).
+
 <a id="changelog-date-2026-12-15"></a>
 
 ### 2026-12-15

@@ -240,17 +240,17 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds eleven S5 articles, so the box opens on S5 and shows the three
-    # 15 December Wave 4 closure items: DrTorkal's s(17) proof (T-417..T-420), de Winter's
-    # clean-room confirmed s(20) = 5 (T-397), and Vachharajani's s(190) = 14 proof (T-421).
+    # Today News holds twelve S5 articles, so the box opens on S5 and shows the 16 December
+    # s(k^2 - 6) = k (k >= 9) family breakthrough (T-424..T-428, closing 25 open cases) plus
+    # the top two 15 December Wave 4 closures (de Winter's T-397 and DrTorkal's T-417..T-420).
     assert levels == (5,)
-    assert selected[0]["id"] == "de-winter-1227-s20-optimality-verified"
-    assert selected[1]["id"] == "drtorkal-1253-s17-optimality-and-six-ball"
-    assert selected[2]["id"] == "vachharajani-1261-s190-optimality"
+    assert selected[0]["id"] == "k2-minus-6-family-breakthrough-25-cases-closed"
+    assert selected[1]["id"] == "de-winter-1227-s20-optimality-verified"
+    assert selected[2]["id"] == "drtorkal-1253-s17-optimality-and-six-ball"
     assert [entry.get("result_ids") for entry in selected] == [
+        ["T-424", "T-425", "T-426", "T-427", "T-428"],
         ["T-397"],
         ["T-417", "T-418", "T-419", "T-420"],
-        ["T-421"],
     ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])

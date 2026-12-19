@@ -536,8 +536,11 @@ def test_a_closed_form_carries_its_decimal_and_the_decimal_is_the_exact_value(
         '<span class="site-approx">= 3.9716</span>'
     )
     assert frontier.bound_approx_html(cases[12]["reported_lower_bound"]) == ""
-    assert frontier.bound_approx_html(cases[94]["reported_lower_bound"]) == (
-        '<span class="site-approx">= 9.97325</span>'
+    # n = 94 is proved s(94) = 10 since 19 December 2026 (T-425), a whole number; n = 58
+    # holds the terminating rational 318073/40000 = 7.951825 (T-403) on both lower lanes.
+    assert frontier.bound_approx_html(cases[94]["reported_lower_bound"]) == ""
+    assert frontier.bound_approx_html(cases[58]["reported_lower_bound"]) == (
+        '<span class="site-approx">= 7.951825</span>'
     )
     assert frontier.bound_approx_html(cases[5]["reported_upper_bound"]) == (
         '<span class="site-approx">≈ 2.70710678…</span>'

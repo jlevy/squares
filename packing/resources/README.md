@@ -2526,6 +2526,35 @@ review.
   Git), with blind Stage 4 clean-room receipts in
   [web/gold14526-1260-review-2026-12-15/](web/gold14526-1260-review-2026-12-15/README.md).
 
+- **[Karakuş s75 and k2m6 2026-12-16]** pins Hakan Karakuş’s optimality proof
+  $s(75) = 9$ (`T-424`, `V3/C3`, `S5`, closing open case $n = 75$), uniform rectangle
+  bound for integers $a, b \ge 14$ ($\le ab - 7$ unit squares) and $s(k^2 - 6) = k$ for
+  every $k \ge 14$ completing every $k \ge 9$ (`T-427`, `V3/C3`, `S5`),
+  [jlevy/squares#1309](https://github.com/jlevy/squares/issues/1309)
+  (`Hakkush-07/square-packing@a0a6adbc`, zero third-party bytes retained under OR-18),
+  with blind Stage 4 clean-room C++17 and replay receipts in
+  [web/karakus-1309-review-2026-12-16/](web/karakus-1309-review-2026-12-16/README.md).
+
+- **[de Winter k2m6 and lower bounds 2026-12-16]** pins Joost de Winter’s optimality
+  proofs $s(94) = 10$ (`T-425`, `V3/C3`, `S5`, closing open case $n = 94$) and
+  $s(k^2 - 6) = k$ for $11 \le k \le 31$ (`T-426`, `V3/C3`, `S5`, closing 7 direct and
+  16 monotonicity open cases in $n \le 324$), plus clean-room verified Class B lower
+  bound $s(106) > 211766771/20000000 = 10.58833855$ (`T-429`, `V3/C3`, `S2`),
+  [jlevy/squares#1290](https://github.com/jlevy/squares/issues/1290)
+  (`JoostdeWinter/square-packing@9547af04`, MIT licence, zero third-party bytes retained
+  under OR-18), with blind Stage 4 clean-room and replay receipts in
+  [web/de-winter-1290-review-2026-12-16/](web/de-winter-1290-review-2026-12-16/README.md).
+
+- **[Vachharajani k2m6 Lean 2026-12-16]** pins Poojan Vachharajani’s Lean 4.36.0
+  formalization of $s(k^2 - 6) = k$ for every $k \ge 11$ (`T-428`, `V0/C1`, `S5`, first
+  claimant for $k \ge 32$ and first full Lean 4 proof for $k \ge 11$, full ~1,700 CPU-h
+  replay deferred under `think-gyoy`),
+  [jlevy/squares#1306](https://github.com/jlevy/squares/issues/1306)
+  (`pj-mathematician/square-packing-proofs@55900d3b`, `v1.1.0`, Apache-2.0, zero
+  third-party bytes retained under OR-18), with blind Stage 4 two-kernel partial replay
+  and manifest/escape audit receipts in
+  [web/vachharajani-1306-review-2026-12-16/](web/vachharajani-1306-review-2026-12-16/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

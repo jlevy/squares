@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:SourceCoverage/v1
   schema: source-coverage.schema.yaml
   status: enforced
-last_reviewed: '2026-10-16'
+last_reviewed: '2026-12-19'
 coverage_scope: 'Current public upper-bound catalogues and first-party result releases known to this
   project, the Schadt n=29 witness-contract regression source, and the September 2026 external executable
   lower-bound certificate releases, and every other source dated from 22 August 2026 that a registered
@@ -16352,6 +16352,128 @@ sources:
     isolation of Ellsworth’s n = 28 packing across five neighbourhoods, V3/C3, S2).
     squares28-proof.zip (SHA-256 57a3a0b0...083415) has no licence covering newly authored
     files (F3), so zero third-party bytes are retained in Git.
+- id: karakus-1309-s75-and-k2m6-2026-12-16
+  title: >-
+    Hakan Karakuş’s s(75) = 9, uniform rectangle bound (a, b >= 14), and s(k^2 - 6) = k
+    for every k >= 9 (issue 1309)
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/a0a6adbc963ba07b7c18cc302a6dae1e37911ae8
+  local: resources/web/karakus-1309-review-2026-12-16/
+  source_key: '[Karakuş s75 and k2m6 2026-12-16]'
+  scope:
+    n_values: [75, 190, 191, 192, 219, 220, 221, 250, 251, 252, 283, 284, 285, 318, 319, 320]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-075.md
+    - resources/web/karakus-1309-review-2026-12-16/README.md
+    - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+  evidence:
+    - E-n075-karakus-1309-optimality-report
+    - E-n075-karakus-1309-optimality-cleanroom
+    - E-karakus-1309-rect-report
+    - E-karakus-1309-rect-replay
+  notes: >-
+    T-424 (s(75) = 9, V3/C3, S5, independent clean-room exact __int128 C++17 cover across
+    13,630,390 boxes, closing open case n = 75) and T-427 (uniform rectangle bound: < a x < b
+    with integers a, b >= 14 holds at most ab - 7 unit squares, specializing to
+    s(k^2 - 6) = k for every k >= 14 and completing k >= 9 alongside T-424, T-425, and
+    T-426, V3/C3, S5, same-implementation replay with independent mass accounting and 1.52M
+    sampled poses). Zero third-party files retained in Git under OR-18.
+- id: de-winter-1290-k2m6-and-lower-2026-12-16
+  title: >-
+    Joost de Winter’s exact values s(k^2 - 6) = k for 10 <= k <= 31 and verified strict
+    lower bound s(106) > 10.58833855 (issue 1290)
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/9547af042c557afe7f5e7bd24967bef62097a892
+  local: resources/web/de-winter-1290-review-2026-12-16/
+  source_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+  scope:
+    n_values:
+      - 94
+      - 106
+      - 115
+      - 116
+      - 117
+      - 138
+      - 139
+      - 140
+      - 163
+      - 164
+      - 165
+      - 190
+      - 191
+      - 192
+      - 219
+      - 220
+      - 221
+      - 250
+      - 251
+      - 252
+      - 283
+      - 284
+      - 285
+      - 318
+      - 319
+      - 320
+  reviewed: '2026-12-19'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-094.md
+    - frontier/n-106.md
+    - frontier/n-115.md
+    - resources/web/de-winter-1290-review-2026-12-16/README.md
+    - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+  evidence:
+    - E-n094-de-winter-1290-optimality-report
+    - E-n094-de-winter-1290-optimality-cleanroom
+    - E-de-winter-1290-k2m6-report
+    - E-de-winter-1290-k2m6-replay
+    - E-n106-de-winter-1290-lower-report
+    - E-n106-de-winter-1290-lower-cleanroom
+  notes: >-
+    T-425 (s(94) = 10, V3/C3, S5, independent clean-room exact __int128 C++17 cover across
+    10,125 roots and 1,721,293 paid leaves, closing open case n = 94), T-426 (s(k^2 - 6) =
+    k for 11 <= k <= 31, V3/C3, S5, same-implementation replay with independent mass and
+    margin checks across all 21 sides, closing 7 direct open cases and 16 monotonicity
+    cases in n <= 324 while n = 190 stays on T-421), and T-429 (s(106) >
+    211766771/20000000 = 10.58833855, V3/C3, S2, independent clean-room decision via the
+    #1246 verifier). Remaining Class B rows remain queued for Wave 2 under think-0dwa.
+    Zero third-party files retained in Git under OR-18.
+- id: vachharajani-1306-k2m6-lean-2026-12-16
+  title: >-
+    Poojan Vachharajani’s Lean 4.36.0 formalization of s(k^2 - 6) = k for every k >= 11
+    (issue 1306)
+  role: source-repository
+  url: https://github.com/pj-mathematician/square-packing-proofs/tree/55900d3b29caf27c2defa5cdec1f3649547b29ac/k2minus6
+  local: resources/web/vachharajani-1306-review-2026-12-16/
+  source_key: '[Vachharajani k2m6 Lean 2026-12-16]'
+  scope:
+    n_values: [115, 138, 163, 190, 219, 250, 283, 318]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - resources/web/vachharajani-1306-review-2026-12-16/README.md
+    - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
+  evidence:
+    - E-vachharajani-1306-k2m6-lean-report
+    - E-vachharajani-1306-k2m6-lean-partial-replay
+  notes: >-
+    T-428 (formalization of s(k^2 - 6) = k for every k >= 11, V0/C1, S5, first claimant
+    for k >= 32 by 1h30m and first full Lean 4 proof for k >= 11): blind reference bridge,
+    upper bound, counting step, constant-margin budget, and conditional theorem replayed
+    in Lean 4.36.0 and nanoda_bin alongside a 133,861-file manifest/escape audit; ~1,700
+    CPU-h full build of ~133,000 generated certificate modules deferred under think-gyoy.
+    Zero third-party files retained in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

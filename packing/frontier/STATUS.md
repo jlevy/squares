@@ -84,7 +84,7 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`72`](n-072.md) | `9` | `9` | `2201869/250000` | `2201869/250000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`73`](n-073.md) | `9` | `9` | `8863921/1000000` | `8863921/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`74`](n-074.md) | `9` | `9` | `444413/50000` | `444413/50000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`75`](n-075.md) | `9` | `9` | `1790813/200000` | `1790813/200000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
+| [`75`](n-075.md) | `9` | `9` | `9` | `9` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`76`](n-076.md) | `9` | `9` | `9` | `9` | proved | upper: replayed here; lower: replayed here | — | 2026-11-02 |
 | [`77`](n-077.md) | `9` | `9` | `9` | `9` | proved | upper: replayed here; lower: replayed here | — | 2026-10-02 |
 | [`78`](n-078.md) | `9` | `9` | `9` | `9` | proved | upper: replayed here; lower: replayed here | — | 2026-10-02 |
@@ -103,7 +103,7 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`91`](n-091.md) | `10` | `10` | `2460169/250000` | `2460169/250000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`92`](n-092.md) | `10` | `10` | `1977973/200000` | `1977973/200000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`93`](n-093.md) | `10` | `10` | `99003/10000` | `99003/10000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`94`](n-094.md) | `10` | `10` | `39893/4000` | `39893/4000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
+| [`94`](n-094.md) | `10` | `10` | `10` | `10` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`95`](n-095.md) | `10` | `10` | `10` | `10` | proved | upper: replayed here; lower: replayed here | — | 2026-11-02 |
 | [`96`](n-096.md) | `10` | `10` | `10` | `10` | proved | upper: replayed here; lower: replayed here | — | 2026-11-02 |
 | [`97`](n-097.md) | `10` | `10` | `10` | `10` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
@@ -115,7 +115,7 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`103`](n-103.md) | `100928095310412815244250519418227545234720318544000068153269873777471151427020619699603062010412445428938294781697076774572463729269656831468837491312812017268810211334273813427727938065932761741857025461059903086996608979578939033229873578202811348487704015661615905086116609602862361630832161582189608151186101531485634786668487716806200035152885164916924496508046437370611070769300963176820249236913366636018145372977460800231486683946163084100570623095872104577534/9450875761740824821648876288807454024647797218137859138882489489051310004570391475627397877577000466445012861924582272727794228240051746684840070275526232820858583550478398380501106729919956059423940778109605161577430772037838922602397827643371881109858916448918121656203450795761575671588477316023277251569017188890102726286881221212112779325114975071781677010840316961935629829180636322612553717749549409262451476704324821339609976540780987676264143956339288064659` | `100928095310412815244250519418227545234720318544000068153269873777471151427020619699603062010412445428938294781697076774572463729269656831468837491312812017268810211334273813427727938065932761741857025461059903086996608979578939033229873578202811348487704015661615905086116609602862361630832161582189608151186101531485634786668487716806200035152885164916924496508046437370611070769300963176820249236913366636018145372977460800231486683946163084100570623095872104577534/9450875761740824821648876288807454024647797218137859138882489489051310004570391475627397877577000466445012861924582272727794228240051746684840070275526232820858583550478398380501106729919956059423940778109605161577430772037838922602397827643371881109858916448918121656203450795761575671588477316023277251569017188890102726286881221212112779325114975071781677010840316961935629829180636322612553717749549409262451476704324821339609976540780987676264143956339288064659` | `1302137/125000` | `1302137/125000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`104`](n-104.md) | `10 + (1/2)√2` | `10707106781186547524507915429917/1000000000000000000000000000000` | `10465101/1000000` | `10465101/1000000` | open | upper: replayed here; lower: replayed here | formal upper trails report | 2026-12-15 |
 | [`105`](n-105.md) | `2854551256916106915744834398151514676111884333420604838461511626834017351014435226811343975731053785918305907361898317634367868646170883061913961881343643516913186271487311762170630616712028668658291895788399223410442855206098058382959343186811479/264572331461948992373170008365888873623136380945766290440998223598756402954694335502438666033345148115173178602886488315544726628551535410299977334405105895938492197964569078208342281727363051693139516778295527556468690091272353374167491966966159` | `2854551256916106915744834398151514676111884333420604838461511626834017351014435226811343975731053785918305907361898317634367868646170883061913961881343643516913186271487311762170630616712028668658291895788399223410442855206098058382959343186811479/264572331461948992373170008365888873623136380945766290440998223598756402954694335502438666033345148115173178602886488315544726628551535410299977334405105895938492197964569078208342281727363051693139516778295527556468690091272353374167491966966159` | `1313901/125000` | `1313901/125000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`106`](n-106.md) | `10.822908044132847555194436943331` | `10822908044132847555194436943331/1000000000000000000000000000000` | `2108339/200000` | `2108339/200000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
+| [`106`](n-106.md) | `10.822908044132847555194436943331` | `10822908044132847555194436943331/1000000000000000000000000000000` | `211766771/20000000` | `211766771/20000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`107`](n-107.md) | `10 - (1/2)√2 + sqrt(1 + √2)` | `10846667192843489783051781262887/1000000000000000000000000000000` | `33157/3125` | `33157/3125` | open | upper: replayed here; lower: replayed here | formal upper trails report | 2026-12-15 |
 | [`108`](n-108.md) | `784486179677573581991671750502627647690849586315837067524969581719432573131816575701996805775810683190356963481048249437688278531515088276722668684203536782312550970389724710204791776796466633913283058017708370027620419738095784643318869869830251266633372895467029627071662430818071267/71939390732892786308108684741508629641699074976010803840294931177844619752318328260334740244990201471845694327319816922121412586841233786246385477865838612662698183807605944712358552400692382953629903438860750830990483480097357305500507667288338480599543227312734648617526189636189266` | `784486179677573581991671750502627647690849586315837067524969581719432573131816575701996805775810683190356963481048249437688278531515088276722668684203536782312550970389724710204791776796466633913283058017708370027620419738095784643318869869830251266633372895467029627071662430818071267/71939390732892786308108684741508629641699074976010803840294931177844619752318328260334740244990201471845694327319816922121412586841233786246385477865838612662698183807605944712358552400692382953629903438860750830990483480097357305500507667288338480599543227312734648617526189636189266` | `2666311/250000` | `2666311/250000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`109`](n-109.md) | `77048775744870704249016736832610469086415324701767622918617757120832774961909650280840034508088021596621011577705828367416028128550435308160178796822943658853681668010745854836758324550270597468978493787420957347623/7036874417766398006615713414024855066367484336951114500387011858924703216896760814081444756051720693947120279336617047992243690757003605247166108605326334229018965414512158055871100786464723368461728873374141120512` | `77048775744870704249016736832610469086415324701767622918617757120832774961909650280840034508088021596621011577705828367416028128550435308160178796822943658853681668010745854836758324550270597468978493787420957347623/7036874417766398006615713414024855066367484336951114500387011858924703216896760814081444756051720693947120279336617047992243690757003605247166108605326334229018965414512158055871100786464723368461728873374141120512` | `1339133/125000` | `1339133/125000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
@@ -124,9 +124,9 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`112`](n-112.md) | `11` | `11` | `10815511/1000000` | `10815511/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`113`](n-113.md) | `11` | `11` | `2717603/250000` | `2717603/250000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`114`](n-114.md) | `11` | `11` | `217897/20000` | `217897/20000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`115`](n-115.md) | `11` | `11` | `10978227/1000000` | `10978227/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`116`](n-116.md) | `11` | `11` | `11` | `1375175/125616` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`117`](n-117.md) | `11` | `11` | `11` | `1099921/100405` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`115`](n-115.md) | `11` | `11` | `11` | `11` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`116`](n-116.md) | `11` | `11` | `11` | `11` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`117`](n-117.md) | `11` | `11` | `11` | `11` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`118`](n-118.md) | `11` | `11` | `11` | `11` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`119`](n-119.md) | `11` | `11` | `11` | `11` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`120`](n-120.md) | `11` | `11` | `11` | `11` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |
@@ -147,9 +147,9 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`135`](n-135.md) | `12` | `12` | `5913993/500000` | `5913993/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`136`](n-136.md) | `12` | `12` | `5941/500` | `5941/500` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`137`](n-137.md) | `12` | `12` | `5962223/500000` | `5962223/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`138`](n-138.md) | `12` | `12` | `11985493/1000000` | `11985493/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`139`](n-139.md) | `12` | `12` | `12` | `1200326/100405` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`140`](n-140.md) | `12` | `12` | `12` | `5978971774234513/500000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`138`](n-138.md) | `12` | `12` | `12` | `12` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`139`](n-139.md) | `12` | `12` | `12` | `12` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`140`](n-140.md) | `12` | `12` | `12` | `12` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`141`](n-141.md) | `12` | `12` | `12` | `12` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`142`](n-142.md) | `12` | `12` | `12` | `12` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`143`](n-143.md) | `12` | `12` | `12` | `12` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |
@@ -172,9 +172,9 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`160`](n-160.md) | `13` | `13` | `10287/800` | `10287/800` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`161`](n-161.md) | `13` | `13` | `6447069/500000` | `6447069/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`162`](n-162.md) | `13` | `13` | `12933693/1000000` | `12933693/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`163`](n-163.md) | `13` | `13` | `12984077/1000000` | `12984077/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`164`](n-164.md) | `13` | `13` | `13` | `6478971774234513/500000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`165`](n-165.md) | `13` | `13` | `13` | `3240709361539797/250000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`163`](n-163.md) | `13` | `13` | `13` | `13` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`164`](n-164.md) | `13` | `13` | `13` | `13` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`165`](n-165.md) | `13` | `13` | `13` | `13` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`166`](n-166.md) | `13` | `13` | `13` | `13` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`167`](n-167.md) | `13` | `13` | `13` | `13` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`168`](n-168.md) | `13` | `13` | `13` | `13` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |
@@ -200,8 +200,8 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`188`](n-188.md) | `14` | `14` | `6948381/500000` | `6948381/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`189`](n-189.md) | `14` | `14` | `2786539/200000` | `2786539/200000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`190`](n-190.md) | `14` | `14` | `14` | `14` | proved | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`191`](n-191.md) | `14` | `14` | `14` | `3490709361539797/250000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`192`](n-192.md) | `14` | `14` | `14` | `2123/152` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`191`](n-191.md) | `14` | `14` | `14` | `14` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`192`](n-192.md) | `14` | `14` | `14` | `14` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`193`](n-193.md) | `14` | `14` | `14` | `14` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`194`](n-194.md) | `14` | `14` | `14` | `14` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`195`](n-195.md) | `14` | `14` | `14` | `14` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |
@@ -228,9 +228,9 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`216`](n-216.md) | `15` | `15` | `1486107/100000` | `1486107/100000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`217`](n-217.md) | `15` | `15` | `14903691/1000000` | `14903691/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`218`](n-218.md) | `15` | `15` | `7468601/500000` | `7468601/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`219`](n-219.md) | `15` | `15` | `14974311/1000000` | `14974311/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`220`](n-220.md) | `15` | `15` | `15` | `2275/152` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`221`](n-221.md) | `15` | `15` | `15` | `14968490987757593/1000000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`219`](n-219.md) | `15` | `15` | `15` | `15` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`220`](n-220.md) | `15` | `15` | `15` | `15` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`221`](n-221.md) | `15` | `15` | `15` | `15` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`222`](n-222.md) | `15` | `15` | `15` | `15` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`223`](n-223.md) | `15` | `15` | `15` | `15` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`224`](n-224.md) | `15` | `15` | `15` | `15` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |
@@ -259,9 +259,9 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`247`](n-247.md) | `16` | `16` | `793317/50000` | `793317/50000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`248`](n-248.md) | `16` | `16` | `3181949/200000` | `3181949/200000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`249`](n-249.md) | `16` | `16` | `7970571/500000` | `7970571/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`250`](n-250.md) | `16` | `16` | `15975919/1000000` | `15975919/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`251`](n-251.md) | `16` | `16` | `16` | `15968490987757593/1000000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`252`](n-252.md) | `16` | `16` | `16` | `1996559554799727/125000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`250`](n-250.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`251`](n-251.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`252`](n-252.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`253`](n-253.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`254`](n-254.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`255`](n-255.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |
@@ -292,9 +292,9 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`280`](n-280.md) | `17` | `17` | `421859/25000` | `421859/25000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`281`](n-281.md) | `17` | `17` | `8457541/500000` | `8457541/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`282`](n-282.md) | `17` | `17` | `2118077/125000` | `2118077/125000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`283`](n-283.md) | `17` | `17` | `8488669/500000` | `8488669/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`284`](n-284.md) | `17` | `17` | `17` | `2121559554799727/125000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`285`](n-285.md) | `17` | `17` | `17` | `1697459518711171/100000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`283`](n-283.md) | `17` | `17` | `17` | `17` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`284`](n-284.md) | `17` | `17` | `17` | `17` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`285`](n-285.md) | `17` | `17` | `17` | `17` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`286`](n-286.md) | `17` | `17` | `17` | `17` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`287`](n-287.md) | `17` | `17` | `17` | `17` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`288`](n-288.md) | `17` | `17` | `17` | `17` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |
@@ -327,9 +327,9 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`315`](n-315.md) | `18` | `18` | `1788397/100000` | `1788397/100000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`316`](n-316.md) | `18` | `18` | `17919821/1000000` | `17919821/1000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
 | [`317`](n-317.md) | `18` | `18` | `8973851/500000` | `8973851/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`318`](n-318.md) | `18` | `18` | `8989299/500000` | `8989299/500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-15 |
-| [`319`](n-319.md) | `18` | `18` | `18` | `1797459518711171/100000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
-| [`320`](n-320.md) | `18` | `18` | `18` | `1797459518711171/100000000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-13 |
+| [`318`](n-318.md) | `18` | `18` | `18` | `18` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`319`](n-319.md) | `18` | `18` | `18` | `18` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`320`](n-320.md) | `18` | `18` | `18` | `18` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`321`](n-321.md) | `18` | `18` | `18` | `18` | proved | upper: replayed here; lower: replayed here | — | 2026-10-03 |
 | [`322`](n-322.md) | `18` | `18` | `18` | `18` | proved | upper: replayed here; lower: replayed here | — | 2026-09-07 |
 | [`323`](n-323.md) | `18` | `18` | `18` | `18` | proved | upper: replayed here; lower: external proof (read here), audited here | — | 2026-09-07 |

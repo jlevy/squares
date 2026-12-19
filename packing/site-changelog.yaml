@@ -6,6 +6,71 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: k2-minus-6-family-breakthrough-25-cases-closed
+    date: '2026-12-16'
+    title: 'Exact Optimality Proved for s(k² − 6) = k for Every k ≥ 9, Closing 25 Open Cases (T-424–T-428)'
+    significance:
+      score: 5
+      rationale: >-
+        Completes exact optimality s(k² − 6) = k for every integer k ≥ 9 at V3/C3 across
+        three landmark submissions (issues 1290, 1306, and 1309), closing 25 previously
+        open cases in n = 1..324 in a single wave (moving the verified frontier from 85 to
+        110 proved out of 324, and from 141 to 166 out of 1,024): clean-room confirmations
+        of s(75) = 9 (T-424, Hakan Karakuş) and s(94) = 10 (T-425, Joost de Winter),
+        verified periodic coverage for 11 ≤ k ≤ 31 closing 7 direct and 16 monotonicity
+        cases (T-426, Joost de Winter), a uniform rectangle bound for a, b ≥ 14 and all
+        k ≥ 14 optimality (T-427, Hakan Karakuş), and the first full Lean 4 formalization
+        for every k ≥ 11 (T-428, Poojan Vachharajani, V0/C1 pending kernel replay under
+        think-gyoy).
+    topics: [optimality, lower-bound, formalization, verification]
+    categories: [records]
+    grouping: related
+    pull_requests: [1296, 1311, 1312]
+    issues: [1290, 1306, 1309]
+    result_ids: [T-424, T-425, T-426, T-427, T-428]
+    summary: >-
+      Building on [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s
+      `T-421` (s(190) = 14), three coordinated 16 December submissions by
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1290),
+      [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) (#1306), and
+      [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (#1309) establish
+      s(k² − 6) = k at `V3/C3` for **every integer k ≥ 9** (`T-424`–`T-427`) plus a full
+      Lean 4.36.0 formalization for every k ≥ 11 (`T-428`, `V0/C1`) — closing **25 open
+      cases** in n = 1..324 (85 to 110 proved of 324; 141 to 166 of 1,024).
+    details: >-
+      **Clean-room base cases (`V3/C3`, independent implementation).**
+      [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved s(75) = 9
+      (`T-424`, #1309, independently decided clean-room in exact `__int128` C++17 across
+      13,630,390 boxes in 172 s) and
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved s(94) = 10
+      (`T-425`, #1290, introducing directional selectors; independently decided clean-room
+      across 10,125 roots and 1,721,293 paid leaves in 94 CPU-s).
+
+      **Periodic family, uniform rectangle bound, and monotonicity (`V3/C3`, producer-code
+      replay).** [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved
+      s(k² − 6) = k for 11 ≤ k ≤ 31 (`T-426`, #1290), closing 7 direct open cases (115, 138,
+      163, 219, 250, 283, 318; n = 190 stays on `T-421`) and lifting all 16 monotonicity
+      counts at k² − 5 and k² − 4 (k = 11..18) from reported-only (`T-298`, `T-081`) to
+      verified proved. [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved
+      that every < a × < b rectangle with integers a, b ≥ 14 holds at most ab − 7 unit
+      squares, specializing to s(k² − 6) = k for all k ≥ 14 (`T-427`, #1309, completing
+      every k ≥ 9 at `V3/C3`, with independent mass checks on 8 boards and 1,521,680 sampled
+      poses).
+
+      **Lean 4 formalization (`V0/C1`, `S5`) and Class B sample (`T-429`).**
+      [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) filed the
+      first claim for all k ≥ 32 and first full Lean 4.36.0 proof for k ≥ 11 (`T-428`,
+      #1306, `v1.1.0`, 133,858 files, 9.42M `decide +kernel` decisions; bridge and budget
+      replayed in `lean` and `nanoda_bin`, full ~1,700 CPU-h replay deferred under
+      `think-gyoy`). From #1290 Class B, s(106) > 10.58833855 (`T-429`, `V3/C3`, `S2`) is
+      also confirmed clean-room via the `#1246` verifier.
+    references:
+      - label: 'Blind stage 4 review of #1309 (Karakuş s(75) = 9 and rectangle bound)'
+        target: docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+      - label: 'Blind stage 4 review of #1290 (de Winter s(k² − 6) = k for 10 ≤ k ≤ 31 and lower bounds)'
+        target: docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+      - label: 'Blind stage 4 review of #1306 (Vachharajani Lean 4 proof for k ≥ 11)'
+        target: docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
   - id: drtorkal-1253-s17-optimality-and-six-ball
     date: '2026-12-15'
     title: DrTorkal Proves s(17) Equals Bidwell’s Side and Classifies Optimal Packings as a Six-Ball (T-417–T-420)
@@ -3701,6 +3766,21 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1312
+  title: 'Stage 4 review of issue 1309: s(75) = 9, a rectangle bound, and s(k^2 - 6) = k for every k >= 9'
+  merged_at: '2026-12-16T23:05:06Z'
+  base_ref: main
+  merge_commit: 3069072ca08c9a226fe7b1d9cc70b6e04719d799
+- number: 1311
+  title: 'review(1306): stage 4 review of Vachharajani''s Lean proof of s(k^2 - 6) = k for every k >= 11, replayed in part'
+  merged_at: '2026-12-16T22:32:04Z'
+  base_ref: main
+  merge_commit: 9c190be04c83a6c909a7b4d82c94dc06fc10b099
+- number: 1296
+  title: 'review(1290): stage 4 review of de Winter''s exact values s(k^2 - 6) = k for 10 <= k <= 31 and 796 lower bounds'
+  merged_at: '2026-12-16T17:05:44Z'
+  base_ref: main
+  merge_commit: 7ee3f3cc5ae5b39362fe2460e631090dcb6d8766
 - number: 1266
   title: "Review issue 1227 (W1-W4 addendum): independent clean-room verification of s(20) = 5 (stage 4, review only)"
   merged_at: '2026-12-15T17:54:19Z'
@@ -4571,6 +4651,9 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1312
+  - 1311
+  - 1296
   - 1266
   - 1265
   - 1259

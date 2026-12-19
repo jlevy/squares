@@ -18026,10 +18026,10 @@ occurrences:
     path: packing/frontier/n-075.md
     record_key: '75'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -37297,6 +37297,138 @@ occurrences:
   start: 35
   end: 44
   label: Ellsworth
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    field: /credit
+  expected_text: Karakus after Vachharajani, de Winter
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    field: /credit
+  expected_text: Karakus after Vachharajani, de Winter
+  start: 14
+  end: 26
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş s75 and k2m6 2026-12-16]'
+    field: /credit
+  expected_text: Karakus after Vachharajani, de Winter
+  start: 28
+  end: 37
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    field: /credit
+  expected_text: de Winter after Vachharajani
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    field: /credit
+  expected_text: de Winter after Vachharajani
+  start: 16
+  end: 28
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m6 Lean 2026-12-16]'
+    field: /authors/0
+  expected_text: Vachharajani
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m6 Lean 2026-12-16]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m6 Lean 2026-12-16]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 19
+  end: 26
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m6 Lean 2026-12-16]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 28
+  end: 36
+  label: chelokot
   role: prerequisite
   disposition: unresolved
   evidence: []

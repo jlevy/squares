@@ -324,17 +324,22 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # Wave 4's three 15 December S5 optimality closures lead the box (de Winter's
-    # clean-room confirmed s(20) = 5 T-397, DrTorkal's s(17) proof T-417..T-420, and
-    # Vachharajani's s(190) = 14 proof T-421). Earlier S5 items stay in the archive.
+    # The 16 December s(k^2 - 6) = k (k >= 9) family breakthrough (T-424..T-428, closing
+    # 25 open cases) leads the box, followed by Wave 4's 15 December S5 optimality closures
+    # (de Winter's clean-room s(20) = 5 T-397 and DrTorkal's s(17) proof T-417..T-420).
+    # Earlier S5 items stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
+        "k2-minus-6-family-breakthrough-25-cases-closed",
         "de-winter-1227-s20-optimality-verified",
         "drtorkal-1253-s17-optimality-and-six-ball",
-        "vachharajani-1261-s190-optimality",
     ]
+    family = cards["k2-minus-6-family-breakthrough-25-cases-closed"]
+    assert 'datetime="2026-12-16"' in family
+    assert "T-424" in family
+    assert "V3/C3" in family
     top = cards["de-winter-1227-s20-optimality-verified"]
     assert 'datetime="2026-12-15"' in top
     assert "T-397" in top
@@ -343,7 +348,7 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     assert 'datetime="2026-12-15"' in s17
     assert "T-417" in s17
     assert "V3/C3" in s17
-    s190 = cards["vachharajani-1261-s190-optimality"]
+    s190 = archive_cards["vachharajani-1261-s190-optimality"]
     assert 'datetime="2026-12-15"' in s190
     assert "T-421" in s190
     assert "V3/C3" in s190
@@ -392,6 +397,11 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             ("Hakan Karakuş", "hakan-karakus"),
         ),
         "hosono-1249-uniform-deficiency-upper-bound": (("Hiroaki Hosono", "hiroaki-hosono"),),
+        "k2-minus-6-family-breakthrough-25-cases-closed": (
+            ("Poojan Vachharajani", "poojan-vachharajani"),
+            ("Joost de Winter", "joost-de-winter"),
+            ("Hakan Karakuş", "hakan-karakus"),
+        ),
         "de-winter-1227-s20-optimality-verified": (("Joost de Winter", "joost-de-winter"),),
         "drtorkal-1253-s17-optimality-and-six-ball": (
             ("DrTorkal", "drtorkal"),
@@ -438,7 +448,7 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
-        assert "de-winter-1227-s20-optimality-verified" in cards
+        assert "k2-minus-6-family-breakthrough-25-cases-closed" in cards
         if every:
             assert "wlo2-s27-exact-optimality" in cards
             assert "fitzharding-n19-reported-proof" in cards

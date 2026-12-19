@@ -618,7 +618,7 @@ lower-bound side has underused methods.
 
 Counts below are computed from the artifacts, not asserted.
 
-Of the 239 open cases, **0** have Nagamochi’s formula as their verified lower bound, and
+Of the 214 open cases, **0** have Nagamochi’s formula as their verified lower bound, and
 **187** have Karakuş’s weaker general bound in its place (T-083). Until 2 October 2026
 those 187 rested on Nagamochi’s formula; that day his Lemma 1 was found false
 ([review](../../docs/project/reviews/review-2026-10-02-nagamochi-lemma1-karakus.md),
@@ -662,7 +662,7 @@ until 2 October 2026. The count is checked against the case records by
 `devtools.check_nagamochi_bounds` (`D-430`), because earlier hand-maintained counts
 outlived their case promotions.
 
-Of the 239 open cases, 92 are still held by the trivial grid.
+Of the 214 open cases, 67 are still held by the trivial grid.
 The other 147 carry non-grid constructions.
 Within $n \le 100$, the 33 non-grid open cases comprise 13 hand-built, 11 from simulated
 annealing (ten of the eleven dated 2024–2026; $n = 53$ is Cantrell’s from 2002), 5
@@ -681,11 +681,11 @@ Ranked by gap—the best-known packing minus the verified lower bound, which is 
 | $n$ | gap | record | note |
 | --- | --- | --- | --- |
 | 31 | 0.0218 | grid | $6^2 - 5$, carried to $\frac{11956481}{2000000}$ by de Winter after wlo2, Hosono, Tokoharu, Özden and Levy (T-379) |
-| 94 | 0.0268 | grid | $10^2 - 6$, carried to $\frac{39893}{4000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
 | 12 | 0.0284 | grid | $4^2 - 4$, carried to $\frac{9929}{2500}$ by unnir after Daniel, Ryu and Levy (T-274) |
-| 75 | 0.0459 | grid | $9^2 - 6$, carried to $\frac{1790813}{200000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
 | 58 | 0.0482 | grid | $8^2 - 6$, carried to $\frac{318073}{40000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
 | 26 | 0.0563 | Friedman | $(7 + 3\sqrt{2})/2$, carried to $\frac{1113}{200}$ by de Winter after Hosono and Levy (T-375) |
+| 43 | 0.0571 | grid | $7^2 - 6$, carried to $\frac{6942903}{1000000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
+| 19 | 0.0577 | Wainwright | $3 + \frac{4}{3}\sqrt{2}$, carried to $\frac{193117}{40000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
 
 The $n = 17$ bound is Guzhou0806 / N17 project’s R071, continuing Overbeck’s charge
 (Overbeck building on Squares Project (Joshua Levy), Mira and Guzhou0806): an exact

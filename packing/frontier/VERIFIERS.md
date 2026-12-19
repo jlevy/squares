@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **388** programs: **69** external and **319** first-party; **282** decide claims and **106** check premises.
-- **924** of **1227** evidence entries name the programs that verified them: 484 independently re-implemented, 352 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **400** programs: **73** external and **327** first-party; **289** decide claims and **111** check premises.
+- **929** of **1239** evidence entries name the programs that verified them: 487 independently re-implemented, 354 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -90,7 +90,7 @@ second implementation agrees.
 | [`V-ozden-910-review-bnb`](#v-ozden-910-review-bnb) | bnb.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-exact`](#v-ozden-910-review-exact) | bnb_exact.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
-| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
+| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 20 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 174 | 194 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 163 | 190 |
@@ -406,8 +406,8 @@ second implementation agrees.
 | [`V-de-winter-1223-review-exact`](#v-de-winter-1223-review-exact) | r1223_model.py | Squares Project (Levy) | first-party | decides | 3 | 3 |
 | [`V-de-winter-1223-local-minima-verify`](#v-de-winter-1223-local-minima-verify) | verify.py | Joost de Winter | external | decides | 1 | 1 |
 | [`V-de-winter-1246-lower-verify`](#v-de-winter-1246-lower-verify) | verify.py + replay.py + gridverify.py + extension.py + quick.cpp + upstream/coverage.cpp + upstream/geometry.py | Joost de Winter | external | decides | 1 | 1 |
-| [`V-de-winter-1246-review-exact`](#v-de-winter-1246-review-exact) | r1246_exact.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
-| [`V-de-winter-1246-review-decide`](#v-de-winter-1246-review-decide) | r1246_decide_core.c | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1246-review-exact`](#v-de-winter-1246-review-exact) | r1246_exact.py | Squares Project (Levy) | first-party | premises | 3 | 2 |
+| [`V-de-winter-1246-review-decide`](#v-de-winter-1246-review-decide) | r1246_decide_core.c | Squares Project (Levy) | first-party | decides | 2 | 2 |
 | [`V-evand-1243-review-exact`](#v-evand-1243-review-exact) | r1243_exact.py + r1243_selftest.py + r1243_controls_v2.py | Squares Project (Levy) | first-party | decides | 1 | 6 |
 | [`V-de-winter-1247-1248-review-poly`](#v-de-winter-1247-1248-review-poly) | cleanroom_poly_galois.py + cleanroom_selftest.py + cleanroom_controls.py + cleanroom_run_all.py | Squares Project (Levy) | first-party | decides | 2 | 0 |
 | [`V-de-winter-1247-1248-review-geom`](#v-de-winter-1247-1248-review-geom) | cleanroom_geometry.py | Squares Project (Levy) | first-party | decides | 2 | 0 |
@@ -420,6 +420,18 @@ second implementation agrees.
 | [`V-vachharajani-1261-review-lean-audit`](#v-vachharajani-1261-review-lean-audit) | r1261_lean_audit.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-gold14526-1260-review-cover`](#v-gold14526-1260-review-cover) | r1260_cover.cpp | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-gold14526-1260-review-local`](#v-gold14526-1260-review-local) | r1260_local.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-karakus-1309-review-nine-cpp`](#v-karakus-1309-review-nine-cpp) | r1309_nine_check.cpp | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-karakus-1309-review-nine-probe`](#v-karakus-1309-review-nine-probe) | r1309_nine_probe.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-karakus-1309-source-nine`](#v-karakus-1309-source-nine) | nine/verify.py + nine/cover.cpp + nine/crosscheck.py + nine/cross.cpp | Hakan Karakuş | external | decides | 0 | 0 |
+| [`V-karakus-1309-review-rect-mass`](#v-karakus-1309-review-rect-mass) | r1309_rect_mass.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-karakus-1309-source-rect`](#v-karakus-1309-source-rect) | verify.py + large.py + small.cpp + upstream/analytical/eighteen/{check.cpp | Hakan Karakuş, Joost de Winter | external | decides | 1 | 1 |
+| [`V-de-winter-1290-review-s94-cpp`](#v-de-winter-1290-review-s94-cpp) | r1290_s94_check.cpp | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1290-review-s94-probe`](#v-de-winter-1290-review-s94-probe) | r1290_s94_probe.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-de-winter-1290-source-s94`](#v-de-winter-1290-source-s94) | s94_proof/check.py | Joost de Winter | external | decides | 0 | 0 |
+| [`V-de-winter-1290-review-k2m6-mass`](#v-de-winter-1290-review-k2m6-mass) | r1290_k6_probe.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-de-winter-1290-source-k2m6`](#v-de-winter-1290-source-k2m6) | eleven/verify.py + eleven/check.cpp + analytical/eighteen/verify.py + analytical/eighteen/check.cpp | Joost de Winter | external | decides | 1 | 1 |
+| [`V-de-winter-1290-review-grid-adapter`](#v-de-winter-1290-review-grid-adapter) | r1290_grid_cleanroom.py (invoking r1246_exact.py + r1246_decide_core_v2.c) | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-vachharajani-1306-review-lean-partial`](#v-vachharajani-1306-review-lean-partial) | R1306Reference.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 
 ## By Program
 
@@ -1571,7 +1583,7 @@ Derives and checks the elementary bounds exactly: the grid upper bound, the area
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298 |
+| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298, T-427 |
 | `E-basic-area-lower` | replayed here | independently re-implemented | not recorded | T-237 |
 | `E-n012-monotonicity-lower` | replayed here | independently re-implemented | not recorded | - |
 
@@ -7367,6 +7379,7 @@ Blind Stage 4 clean-room exact Python 3.14 (fractions.Fraction) premise, transfe
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1246-220-lower-replay` | replayed here | reproduced with the producer’s code | full, 219 of 219: all 219 direct whole-board measure certificates across all 84 root half-angle bins each (1,419,066,696 nodes, 219/219 exact node and least-bound matches to bundled receipts, min accepted least 2^48 + 67 at G239_15.614) plus exact 1-square deletion transfer at n = 112 from G111_10.815511 covering all 220 claimed counts, supplemented by 3 unmodified upstream/coverage.cpp UBSan replays (B30_5.89525, F37_6.50009, G126_11.472815), 10,075 UBSan exact area checks, clean-room exact Fraction premises and transfers across all 220/220 claims, and all K0-K7 and T1-T4 controls passing | T-403 |
 | `E-de-winter-1246-220-review-independent` | replayed here | independently re-implemented, clean-room | sample, 4 of 219: direct whole-board grid certificates (G111_10.815511 backing n = 111 and deletion transfer n = 112, G126_11.472815, G130_11.615, and G149_12.43738) independently decided end to end over the full reduced pose space by the clean-room exact-__int128 C decider (45,619,788 v2 nodes in 1,270.1 s wall plus 7,518,706 v1 nodes on G130_11.615), alongside clean-room exact Fraction premises across all 220/220 claims, 1,218 exact pose probes across 29 certificates, 9/9 K0a-K0i self-tests, and all K1-K5 tamper controls refused | T-403 |
+| `E-n106-de-winter-1290-lower-cleanroom` | replayed here | independently re-implemented, clean-room | full, 10,896,696 of 10,896,696: Complete independent clean-room verification of s(106) > 211766771/20000000 = 10.58833855 via the unmodified #1246 Gemini blind clean-room exact Fraction premise checker (106 - M = 1.39e-7 > 0, 67 exact poses >= 1) and exact __int128 C whole-board branch-and-bound decider placing G106_10.588294 concentric in the claimed 10.58833855 board (10,896,696 nodes, least excess 1.3e-9, 645 s wall; also decided at grid side 10.588294 across 10,987,172 nodes, least excess 7.3e-10). | T-429 |
 
 ### `V-de-winter-1246-review-decide`
 
@@ -7383,6 +7396,7 @@ Blind Stage 4 clean-room exact-__int128 C11 whole-board branch-and-bound decider
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1246-220-review-independent` | replayed here | independently re-implemented, clean-room | sample, 4 of 219: direct whole-board grid certificates (G111_10.815511 backing n = 111 and deletion transfer n = 112, G126_11.472815, G130_11.615, and G149_12.43738) independently decided end to end over the full reduced pose space by the clean-room exact-__int128 C decider (45,619,788 v2 nodes in 1,270.1 s wall plus 7,518,706 v1 nodes on G130_11.615), alongside clean-room exact Fraction premises across all 220/220 claims, 1,218 exact pose probes across 29 certificates, 9/9 K0a-K0i self-tests, and all K1-K5 tamper controls refused | T-403 |
+| `E-n106-de-winter-1290-lower-cleanroom` | replayed here | independently re-implemented, clean-room | full, 10,896,696 of 10,896,696: Complete independent clean-room verification of s(106) > 211766771/20000000 = 10.58833855 via the unmodified #1246 Gemini blind clean-room exact Fraction premise checker (106 - M = 1.39e-7 > 0, 67 exact poses >= 1) and exact __int128 C whole-board branch-and-bound decider placing G106_10.588294 concentric in the claimed 10.58833855 board (10,896,696 nodes, least excess 1.3e-9, 645 s wall; also decided at grid side 10.588294 across 10,987,172 nodes, least excess 7.3e-10). | T-429 |
 
 ### `V-evand-1243-review-exact`
 
@@ -7581,6 +7595,189 @@ Blind Stage 4 clean-room exact algebraic and rational-interval lambda-contractio
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n028-gold14526-1260-isolation-cleanroom` | replayed here | independently re-implemented, clean-room | full, 5 of 5: Complete blind clean-room verification of simultaneous-motion local isolation of David Ellsworth’s n = 28 packing at fixed side L_*: degree-6 minimal polynomial and 28-square feasibility (112 walls, 378 pairs, 116 exact contact rows), 168 nonnegative dual multiplier rows (worst l_1 residual 6.970e-11 <= 1e-6), separating-axis persistence (worst non-tight gap -0.136529 < -0.136), finite-round lambda-contraction across all five explicit neighbourhoods (19, 11, 5, 3, and 10 rounds, including |v_ix|, |v_iy| <= 0.030 and |tan delta_i| <= 0.020), byte-for-byte producer local.py replay, and 4/4 tamper controls K6a-K6d refused. | T-423 |
+
+### `V-karakus-1309-review-nine-cpp`
+
+**r1309_nine_check.cpp, r1309_cover.py** · Squares Project (Levy) · first-party · decides · C++, Python · exact-algebraic
+
+Blind Stage 4 clean-room exact 64/128-bit integer C++17 verifier and four-worker driver for jlevy/squares#1309 Claim A (s(75) = 9). Written solely from Section 7 of the paper before any source program was opened: independently expands all 52,104 selector images, verifies line cost 65,522,775,876, selector cost 9,281,277,632, total M = 74,804,053,508 < 75T, and decides 100% coverage over 96,000 root boxes (13,630,390 boxes, 6,862,249 paid leaves, 946 empty, 0 undecided at primary T = 997,950,000; 11,378,334 boxes at T = 997,400,000), passing K0 synthetic tests and refusing 4/4 mutants.
+
+- Source: [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_nine_check.cpp`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_nine_check.cpp), [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_cover.py`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_cover.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md`](../../docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1309, strongest tier, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Frozen at SHA-256 da4d5a2b...f51800 before cover.cpp or cross.cpp was opened. Distinct AI system family (Claude vs OpenAI ChatGPT and Codex disclosed by source).
+- Note: Receipts in packing/resources/web/karakus-1309-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n075-karakus-1309-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 96,000 of 96,000: Complete blind clean-room exact 64/128-bit integer C++17 verification of s(75) = 9 written from Section 7 of the paper before opening cover.cpp or cross.cpp: exact line cost 65,522,775,876, selector cost 9,281,277,632, total M = 74,804,053,508, margin 75T - M = 42,196,492 at T = 997,950,000, all 52,104 selector images matching as multisets, 96,000 root boxes, 13,630,390 boxes visited, 6,862,249 paid leaves, 946 empty, 0 undecided (172 s wall on 4 workers), 9,160 exact leaf poses verified above certified bounds, 200 pointwise clipping and 401-direction fan checks, both source checkers replayed offline under UBSan (10,847,758 and 14,129,306 boxes), and all K0-K9 controls and 8/8 mutants refused. | T-424 |
+
+### `V-karakus-1309-review-nine-probe`
+
+**r1309_nine_probe.py, r1309_images_compare.py, r1309_overflow_bounds.py, r1309_pointwise_compare.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Blind Stage 4 premise, exact-pose, selector-image, and overflow-bound checkers for jlevy/squares#1309 Claim A (s(75) = 9): verifies exact costs, symmetry, grid consistency, 52,104 selector images as multisets, 9,160 exact poses in 1,145 sampled leaves (all above certified bounds), 200 pointwise polygon-clipping and 401-direction fan cross-checks, 60,000 searched poses (none below T), and 36 overflow bounds.
+
+- Source: [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_nine_probe.py`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_nine_probe.py), [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_images_compare.py`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_images_compare.py), [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_overflow_bounds.py`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_overflow_bounds.py), [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_pointwise_compare.py`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_pointwise_compare.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md`](../../docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1309, strongest tier, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, r1309_nine_probe.py was frozen before any source code was opened; the three comparison scripts were written after reading source programs to audit images, overflow bounds, and pointwise formulas. Distinct AI system family (Claude vs OpenAI ChatGPT and Codex).
+- Note: Receipts in packing/resources/web/karakus-1309-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n075-karakus-1309-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 96,000 of 96,000: Complete blind clean-room exact 64/128-bit integer C++17 verification of s(75) = 9 written from Section 7 of the paper before opening cover.cpp or cross.cpp: exact line cost 65,522,775,876, selector cost 9,281,277,632, total M = 74,804,053,508, margin 75T - M = 42,196,492 at T = 997,950,000, all 52,104 selector images matching as multisets, 96,000 root boxes, 13,630,390 boxes visited, 6,862,249 paid leaves, 946 empty, 0 undecided (172 s wall on 4 workers), 9,160 exact leaf poses verified above certified bounds, 200 pointwise clipping and 401-direction fan checks, both source checkers replayed offline under UBSan (10,847,758 and 14,129,306 boxes), and all K0-K9 controls and 8/8 mutants refused. | T-424 |
+
+### `V-karakus-1309-source-nine`
+
+**nine/verify.py + nine/cover.cpp + nine/crosscheck.py + nine/cross.cpp** · Hakan Karakuş · external · decides · C++, Python · exact-algebraic
+
+External side-nine exact integer charge verifiers in Hakkush-07/square-packing@a0a6adbc (verification/external/six-deletions/nine/): primary checker cover.cpp (adapted from de Winter’s side-ten checker; 10,847,758 boxes at T = 997,950,000) and cross-checker cross.cpp (14,129,306 visits at T = 997,500,000), both audited in full and replayed offline under UBSan with 4/4 mutants refused.
+
+- Source: [`packing/resources/web/karakus-1309-review-2026-12-16/README.md`](../../packing/resources/web/karakus-1309-review-2026-12-16/README.md), [`packing/resources/web/karakus-1309-review-2026-12-16/programs/source-pin-after-freeze.json`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/source-pin-after-freeze.json)
+- Versions run: SHA-256 `dc237bbeaabc…`, revision `a0a6adbc963b` (nine/cover.cpp (16,835 bytes) alongside nine/verify.py (58ca03d79fe4d79bff760d116fcaa4ed5f294bc1e163b7a72cd7f927b0900462), nine/cross.cpp (34e6566d2875c009a3411ea1eeb3265f55e2d8a7543ae6ce8d920174c4652df1), and nine/crosscheck.py (0200d777930569730228c82a15e38e0e7d4c87ff8888ac61e3b396d3be23fd0c), kept external under OR-18 and replayed offline under --sanitize in out/replay-nine-*.log.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Hakan Karakuş; Codex (OpenAI) (ChatGPT and Codex assistance disclosed in issue 1309 and source README); authorship in common with the producer’s: people, Producer’s own checkers audited line by line and replayed offline under UBSan.
+- Note: Replayed offline in docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md.
+
+No evidence entry names it yet.
+
+### `V-karakus-1309-review-rect-mass`
+
+**r1309_rect_mass.py, r1309_rect_probe.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Stage 4 exact integer mass-identity verifier and convex-clipping pose probe for jlevy/squares#1309 Claim B (uniform rectangle bound a, b >= 14): independently rebuilds both arrays from FundedData.lean and refit.txt, confirms mass G*ab - 6,258,339,660 across 8 boards, verifies the four general-identity sums, parallel wall payments >= G, line-58 density >= 26,721,540, and corner margin 836, and samples 1,521,680 tilted poses on 6 boards (none below G; mutant lowered by 200 units triggers 422 violations).
+
+- Source: [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_rect_mass.py`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_rect_mass.py), [`packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_rect_probe.py`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/r1309_rect_probe.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md`](../../docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1309, strongest tier, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, r1309_rect_mass.py was written before opening source programs; r1309_rect_probe.py was written after reading source programs (shares no code) to sample whole boards by vertex convex clipping. Distinct AI system family (Claude vs OpenAI).
+- Note: Receipts in packing/resources/web/karakus-1309-review-2026-12-16/out/rect-*.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1309-rect-replay` | replayed here | reproduced with the producer’s code | full, 13 of 13: Complete isolated offline producer replay of verify.py (19,845 corner roots in refit.cpp, 6 large-slope wall parts / 8,174,400 nodes in check.cpp via large.py, and 6 small-slope wall parts / 653,334 nodes in small.cpp) and the full all.py chain (875 s), plus independent exact integer mass verification across 8 boards and 1,521,680 convex-clipping sampled poses with mutant control. | T-427 |
+
+### `V-karakus-1309-source-rect`
+
+**verify.py + large.py + small.cpp + upstream/analytical/eighteen/{check.cpp,refit.cpp}** · Hakan Karakuş, Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External exact integer corner and wall verifiers for jlevy/squares#1309 Claim B (uniform rectangle bound a, b >= 14) in Hakkush-07/square-packing@a0a6adbc: de Winter’s refit.cpp (19,845 corner roots, 2,985,417 nodes at T = 999,970,000), check.cpp specialized by large.py (6 wall parts, 75,000 starting boxes, 8,174,400 nodes for 1/512 <= t <= 1), and Karakuş’s small.cpp (6 wall parts, 648,780 starting boxes, 653,334 nodes for 0 < t <= 1/512). Audited in full and replayed offline in isolation (66 s; full all.py chain 875 s).
+
+- Source: [`packing/resources/web/karakus-1309-review-2026-12-16/README.md`](../../packing/resources/web/karakus-1309-review-2026-12-16/README.md), [`packing/resources/web/karakus-1309-review-2026-12-16/programs/source-pin-after-freeze.json`](../../packing/resources/web/karakus-1309-review-2026-12-16/programs/source-pin-after-freeze.json)
+- Versions run: SHA-256 `6b33f578c096…`, revision `a0a6adbc963b` (small.cpp (9,417 bytes) alongside verify.py (afddfd8022fa077be65092ae555ecebfd4870a787d36dd47d7448760f4db5fec), large.py (d874e3e4b92b02492dfe5cc613bd9cb130a6272f7ad1b71d7441d37602d5606a), refit.cpp (fd06b8a0d91106d6400ff99fdc334269d24828a572cd01eba223fe597bf06d7c), check.cpp (5cc14d684186a4fc9fab1c3c2d0f91d5768c1b7a72617ea306e10b0ac01d2620), and all.py (cf0dd91da835d6fc312b58b7f6ce59fe2a740a72d739b3f47d419fda48328911), kept external under OR-18 and replayed offline in out/replay-uniform-verify.log and out/replay-all.log.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Hakan Karakuş; Joost de Winter; Codex (OpenAI) (ChatGPT and Codex assistance disclosed by both source repositories); authorship in common with the producer’s: people, Authors’ own verification programs audited in full and replayed offline unchanged.
+- Note: Replayed offline in docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1309-rect-replay` | replayed here | reproduced with the producer’s code | full, 13 of 13: Complete isolated offline producer replay of verify.py (19,845 corner roots in refit.cpp, 6 large-slope wall parts / 8,174,400 nodes in check.cpp via large.py, and 6 small-slope wall parts / 653,334 nodes in small.cpp) and the full all.py chain (875 s), plus independent exact integer mass verification across 8 boards and 1,521,680 convex-clipping sampled poses with mutant control. | T-427 |
+
+### `V-de-winter-1290-review-s94-cpp`
+
+**r1290_s94_check.cpp** · Squares Project (Levy) · first-party · decides · C++ · exact-algebraic
+
+Blind Stage 4 clean-room exact 128-bit integer C++17 verifier for jlevy/squares#1290 Claim A at n = 94 (s(94) = 10). Written solely from NOTE.tex and FORMAT.md before any source program was opened: checks claim file, symmetry, nonnegativity, row layering, points, 8,928 selector images, budget C = 93,989,256,576 < 94 * 999,960,000 (margin 6,983,424), all 10,125 roots, 1,721,293 paid leaves, and 1,219 empty markers (depth 45, 94 CPU-s), refusing both K5 mutants with the exact shortfalls of check.py.
+
+- Source: [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_s94_check.cpp`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_s94_check.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md`](../../docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1290, strongest tier, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, Written blind and frozen before opening any producer program. Disclosed per finding F6: the issue names GPT-6.3 Astra and the folder README names OpenAI ChatGPT/Codex, while both source commits carry Co-Authored-By: Claude Opus 5.5 trailers, so this reviewer shares a system family with the commit trailer.
+- Note: Receipts in packing/resources/web/de-winter-1290-review-2026-12-16/out/s94-cleanroom-check.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n094-de-winter-1290-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 10,125 of 10,125: Complete blind clean-room exact 128-bit integer C++17 verification of s(94) = 10 written from NOTE.tex and FORMAT.md before opening check.py: exact budget C = 93,989,256,576 < 94T = 93,996,240,000 (margin 6,983,424), all 10,125 roots, 1,721,293 paid leaves, 1,219 empty markers, 3,418,699 nodes, depth 45 (94 CPU-s), 29,874 exact leaf poses verified above certified bounds, 150,000 searched poses, offline replay of s94_proof/check.py (552 s) and all 12 author rejection tests, and 4/4 n = 94 mutants refused with identical shortfalls on both checkers. | T-425 |
+
+### `V-de-winter-1290-review-s94-probe`
+
+**r1290_s94_probe.py, r1290_tables.py, r1290_controls.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Blind Stage 4 exact rational pose probe, table/contradiction auditor, and mutant driver for jlevy/squares#1290: confirms 29,874 exact poses in 4,979 leaves of n = 94 all exceed certified bounds (least excess 43 units), 150,000 searched poses (none below T), zero contradictions across all 817 rows of best.csv against 2,003 upper bounds, and 10/10 negative-control mutants refused.
+
+- Source: [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_s94_probe.py`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_s94_probe.py), [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_tables.py`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_tables.py), [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_controls.py`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_controls.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md`](../../docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1290, strongest tier, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, r1290_s94_probe.py and r1290_tables.py were frozen before reading source code; r1290_controls.py drives mutants across both clean-room and source checkers. Shares system family with the source commit trailer (finding F6).
+- Note: Receipts in packing/resources/web/de-winter-1290-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n094-de-winter-1290-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 10,125 of 10,125: Complete blind clean-room exact 128-bit integer C++17 verification of s(94) = 10 written from NOTE.tex and FORMAT.md before opening check.py: exact budget C = 93,989,256,576 < 94T = 93,996,240,000 (margin 6,983,424), all 10,125 roots, 1,721,293 paid leaves, 1,219 empty markers, 3,418,699 nodes, depth 45 (94 CPU-s), 29,874 exact leaf poses verified above certified bounds, 150,000 searched poses, offline replay of s94_proof/check.py (552 s) and all 12 author rejection tests, and 4/4 n = 94 mutants refused with identical shortfalls on both checkers. | T-425 |
+| `E-de-winter-1290-k2m6-replay` | replayed here | reproduced with the producer’s code | full, 21 of 21: Complete isolated offline producer replay of eleven/verify.py (12,500 roots, 1,381,791 nodes, depth 34 for n = 115) and analytical/eighteen/verify.py (32,135 positive-tilt roots across corner15, wall15, edge13, edge12 for 12 <= k <= 31), plus independent exact integer mass and margin verification across all 21 sides, 240,000 pose probes, and 4/4 mutants refused. | T-426 |
+
+### `V-de-winter-1290-source-s94`
+
+**s94_proof/check.py** · Joost de Winter · external · decides · Python · exact-algebraic
+
+External standalone 415-line exact integer Python verifier for s(94) = 10 in JoostdeWinter/square-packing@9547af04 (s94_proof/check.py): audited in full and replayed offline in isolation (PASS s(94) = 10 | 10125 roots | margin 6983424; 12/12 rejection tests pass and 2/2 K5 mutants refused).
+
+- Source: [`packing/resources/web/de-winter-1290-review-2026-12-16/README.md`](../../packing/resources/web/de-winter-1290-review-2026-12-16/README.md), [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/source-pin.json`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/source-pin.json)
+- Versions run: SHA-256 `cbde7a99fd85…`, revision `9547af042c55` (s94_proof/check.py (14,526 bytes) alongside s94_proof/tests/run_tests.py (57e1fd4c6c706b3f5cf9ea16eda3b6bff9add781b4077421da223147e7300123), kept external under OR-18 and replayed offline in out/replay-s94-check.log.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) (issue 1290 / OpenAI ChatGPT and Codex (README) / Claude Opus 5.5 trailer (F6)); authorship in common with the producer’s: people, Producer’s own verifier audited in full and replayed offline unchanged.
+- Note: Replayed offline in docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md.
+
+No evidence entry names it yet.
+
+### `V-de-winter-1290-review-k2m6-mass`
+
+**r1290_k6_probe.py, r1290_s115_mass.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Stage 4 independent exact integer mass, symmetry, periodicity, and margin checkers for jlevy/squares#1290 Claim A across 11 <= k <= 31: rebuilds all 20 side-k tables (12 <= k <= 31) from FundedData.lean confirming every mass and margin formula M(k), verifies side-11 total 114,999,519,768 (margin 480,232), and probes 240,000 random poses across k = 12, 13, 20, and 31 (none below T).
+
+- Source: [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_k6_probe.py`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_k6_probe.py), [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_s115_mass.py`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_s115_mass.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md`](../../docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1290, strongest tier, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, r1290_k6_probe.py was written before opening analytical/eighteen/verify.py or check.cpp; r1290_s115_mass.py was written after reading eleven/verify.py. Shares system family with the source commit trailer (finding F6).
+- Note: Receipts in packing/resources/web/de-winter-1290-review-2026-12-16/out/{k6-probe,s115-mass}.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1290-k2m6-replay` | replayed here | reproduced with the producer’s code | full, 21 of 21: Complete isolated offline producer replay of eleven/verify.py (12,500 roots, 1,381,791 nodes, depth 34 for n = 115) and analytical/eighteen/verify.py (32,135 positive-tilt roots across corner15, wall15, edge13, edge12 for 12 <= k <= 31), plus independent exact integer mass and margin verification across all 21 sides, 240,000 pose probes, and 4/4 mutants refused. | T-426 |
+
+### `V-de-winter-1290-source-k2m6`
+
+**eleven/verify.py + eleven/check.cpp + analytical/eighteen/verify.py + analytical/eighteen/check.cpp** · Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External exact 64/128-bit integer C++17 coverage verifiers for s(k^2 - 6) = k (11 <= k <= 31) in JoostdeWinter/square-packing@9547af04: eleven/check.cpp (12,500 roots, 1,381,791 nodes, depth 34 for n = 115) and analytical/eighteen/check.cpp (32,135 positive-tilt roots across corner15, wall15, edge13, and edge12 for 12 <= k <= 31). Audited in full, replayed offline in isolation (12 s and 44 s), and refused 4/4 K5 mutants.
+
+- Source: [`packing/resources/web/de-winter-1290-review-2026-12-16/README.md`](../../packing/resources/web/de-winter-1290-review-2026-12-16/README.md), [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/source-pin-after-freeze.json`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/source-pin-after-freeze.json)
+- Versions run: SHA-256 `5cc14d684186…`, revision `9547af042c55` (analytical/eighteen/check.cpp (15,848 bytes) alongside analytical/eighteen/verify.py (134b7d5aedd1ae76170e85df1e46d95f7934261ba6ac5308072bc75ba2dfcefc), eleven/check.cpp (1aeb50ba33a511703c204faa21e848f69f55281fe5c72c3689b01407ffc009d5), and eleven/verify.py (4e8b89cd4c4323d7891303b1dfe8d2894e5d00d37ec055e1a2ec5a78ebda74a0), kept external under OR-18 and replayed offline in out/replay-s115-verify.log and out/replay-k12-31-verify.log.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) (issue 1290 / OpenAI ChatGPT and Codex (README) / Claude Opus 5.5 trailer (F6)); authorship in common with the producer’s: people, Producer’s own C++ coverage checkers audited in full and replayed offline unchanged.
+- Note: Replayed offline in docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1290-k2m6-replay` | replayed here | reproduced with the producer’s code | full, 21 of 21: Complete isolated offline producer replay of eleven/verify.py (12,500 roots, 1,381,791 nodes, depth 34 for n = 115) and analytical/eighteen/verify.py (32,135 positive-tilt roots across corner15, wall15, edge13, edge12 for 12 <= k <= 31), plus independent exact integer mass and margin verification across all 21 sides, 240,000 pose probes, and 4/4 mutants refused. | T-426 |
+
+### `V-de-winter-1290-review-grid-adapter`
+
+**r1290_grid_cleanroom.py (invoking r1246_exact.py + r1246_decide_core_v2.c)** · Squares Project (Levy) · first-party · decides · C, Python · exact-algebraic
+
+First-party clean-room adapter running the unmodified #1246 blind clean-room exact Fraction premise checker and exact __int128 C branch-and-bound decider on jlevy/squares#1290 Class B grid certificates: independently decides s(106) > 10.588294 (10,987,172 nodes) and concentric claimed side s(106) > 10.58833855 (10,896,696 nodes, least excess 1.3e-9, 645 s) as well as beyond-horizon s(326) > 18.19873847 (30,687,576 nodes).
+
+- Source: [`packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_grid_cleanroom.py`](../../packing/resources/web/de-winter-1290-review-2026-12-16/programs/r1290_grid_cleanroom.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md`](../../docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (adapter calling Gemini clean-room core (V-de-winter-1246-review-decide)), with its own prompt and code; authorship in common with the producer’s: none, Underlying exact Fraction premise checker and __int128 C decider were written blind by Gemini (distinct AI system family) for the #1246 review and invoked unchanged by this adapter.
+- Note: Receipts in packing/resources/web/de-winter-1290-review-2026-12-16/out/grid-decide-106*.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n106-de-winter-1290-lower-cleanroom` | replayed here | independently re-implemented, clean-room | full, 10,896,696 of 10,896,696: Complete independent clean-room verification of s(106) > 211766771/20000000 = 10.58833855 via the unmodified #1246 Gemini blind clean-room exact Fraction premise checker (106 - M = 1.39e-7 > 0, 67 exact poses >= 1) and exact __int128 C whole-board branch-and-bound decider placing G106_10.588294 concentric in the claimed 10.58833855 board (10,896,696 nodes, least excess 1.3e-9, 645 s wall; also decided at grid side 10.588294 across 10,987,172 nodes, least excess 7.3e-10). | T-429 |
+
+### `V-vachharajani-1306-review-lean-partial`
+
+**R1306Reference.lean, R1306Bridge.lean, R1306Upper.lean, R1306Conditional.lean, r1306_graph.py, r1306_manifest.py, r1306_budget.py, r1306_register.py, r1306_selftest.py** · Squares Project (Levy) · first-party · checks premises · Lean, Python · proof-assistant-checked, exact-algebraic
+
+Blind Stage 4 Lean 4.36.0 + nanoda_bin two-kernel bridge/conditional-theorem suite and static manifest/closure/escape/budget audit for jlevy/squares#1306 (Vachharajani s(k^2 - 6) = k for k >= 11): type-checks the blind reference equivalence, universal upper bound, counting step, constant-margin budget (765,430,769,744), and conditional theorem in both kernels (up to 37,024 declarations), verifies 133,861/133,861 SHA256SUMS blobs and 0 escape tokens across 133,858 Lean files, and builds 314 of 133,568 closure modules (full ~1,700 CPU-h certificate build deferred under think-gyoy).
+
+- Source: [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Reference.lean`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Reference.lean), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Bridge.lean`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Bridge.lean), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Upper.lean`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Upper.lean), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Conditional.lean`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/R1306Conditional.lean), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_graph.py`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_graph.py), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_manifest.py`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_manifest.py), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_budget.py`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_budget.py), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_register.py`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_register.py), [`packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_selftest.py`](../../packing/resources/web/vachharajani-1306-review-2026-12-16/programs/r1306_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md`](../../docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md)
+- Independence: its authors read mathematics, specification, producer-code; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1306, strongest tier, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, R1306Reference.lean and r1306_register.py were frozen before cloning the source; bridge and conditional modules type-check against source definitions in Lean 4.36.0 and nanoda_bin. Shares AI system family with lead producer Claude Fable 5.2 (finding F9).
+- Note: Receipts in packing/resources/web/vachharajani-1306-review-2026-12-16/out/.
+
+No evidence entry names it yet.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

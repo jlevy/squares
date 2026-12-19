@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:Bibliography/v1
   schema: bibliography.schema.yaml
   status: enforced
-last_reviewed: '2026-10-18'
+last_reviewed: '2026-12-19'
 # The citation fields a generator needs, keyed by the source keys the frontier records
 # use. The Markdown tables in README.md stay the human index; this file holds only what
 # a line of citation text is built from, for the keys something cites.
@@ -7655,6 +7655,97 @@ sources:
       (T-423, V3/C3, S2). Both independently confirmed clean-room by Gemini in
       docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
       (receipts in web/gold14526-1260-review-2026-12-15/).
+  - key: '[Karakuş s75 and k2m6 2026-12-16]'
+    authors: [Karakuş]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: Karakus after Vachharajani, de Winter
+    ai_assistance:
+      sentence: >-
+        The source README and issue 1309 disclose ChatGPT and Codex (OpenAI) assistance
+        under Hakan Karakuş’s direction.
+      marker: ChatGPT and Codex
+      anchor: T-424|T-427
+    note: >-
+      Hakkush-07/square-packing at a0a6adbc963ba07b7c18cc302a6dae1e37911ae8 (2026-12-16,
+      jlevy/squares#1309; verification/external/six-deletions/ tree
+      0531b86f811935644ffd4fb8ac5ee122c6b49c00, paper
+      papers/six-deletions-from-a-square-grid.tex, and conditional Lean 4 deduction
+      SquarePacking/Finite/SixDeletions.lean; upstream MIT and Apache-2.0 notices preserved,
+      zero source files retained in Git under OR-18): proves s(75) = 9 via a line-mass and
+      directional-selector charge certificate of total cost M = 74,804,053,508 < 75 *
+      997,950,000 (T-424, V3/C3, S5, independently confirmed clean-room in exact __int128
+      C++17 across 13,630,390 boxes), and proves a uniform rectangle bound that every
+      < a x < b rectangle with integers a, b >= 14 holds at most ab - 7 unit squares via a
+      covering measure of mass ab - 6.258339660, deducing s(k^2 - 6) = k for every integer
+      k >= 14 and completing every k >= 9 alongside T-424 and de Winter’s T-425/T-426
+      (T-427, V3/C3, S5, same-implementation replay with independent mass arithmetic and
+      1,521,680 sampled poses). Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+      (receipts in web/karakus-1309-review-2026-12-16/).
+  - key: '[de Winter k2m6 and lower bounds 2026-12-16]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: de Winter after Vachharajani
+    ai_assistance:
+      sentence: >-
+        Issue 1290 and its note name GPT-6.3 Astra (OpenAI), the folder README names OpenAI
+        ChatGPT and Codex under Joost de Winter’s direction, and the two source commits
+        carry Co-Authored-By: Claude Opus 5.5 trailers (finding F6).
+      marker: GPT-6.3 Astra
+      anchor: T-425|T-426|T-429
+    note: >-
+      JoostdeWinter/square-packing at 9547af042c557afe7f5e7bd24967bef62097a892 (2026-12-16,
+      jlevy/squares#1290, folders s94_proof/ and lower_bounds_dec16/, MIT licence with
+      Apache-2.0 notice for vendored FundedData.lean; zero source files retained in Git
+      under OR-18): proves s(94) = 10 via a line, point, and directional-selector charge
+      certificate of cost C = 93,989,256,576 < 94 * 999,960,000 (T-425, V3/C3, S5,
+      independently confirmed clean-room in exact __int128 C++17 across 10,125 roots and
+      1,721,293 paid leaves), proves s(k^2 - 6) = k for every integer 11 <= k <= 31 via a
+      side-11 line measure and a four-statement periodic family built on Vachharajani’s
+      side-14 line table (T-426, V3/C3, S5, same-implementation replay with independent
+      mass/margin arithmetic across all 21 sides, closing 7 direct open cases plus 16
+      monotonicity cases in n <= 324 while n = 190 stays on T-421), and proves the strict
+      lower bound s(106) > 211766771/20000000 = 10.58833855 (T-429, V3/C3, S2, independently
+      decided clean-room via the #1246 verifier on G106_10.588294 concentric in the claimed
+      board). Remaining Class B rows (794 other strict bounds, including clean-room decided
+      beyond-horizon s(326) > 18.19873847; s(75) >= 8.987 superseded by T-424) remain queued
+      for Wave 2 under think-0dwa. Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+      (receipts in web/de-winter-1290-review-2026-12-16/).
+  - key: '[Vachharajani k2m6 Lean 2026-12-16]'
+    authors: [Vachharajani]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: Vachharajani after Karakus, chelokot
+    ai_assistance:
+      sentence: >-
+        Issue 1306 discloses Anthropic Claude Fable 5.2 (prover and lead) and OpenAI
+        GPT-6.2 Astra (reviewer and second prover) under Poojan Vachharajani’s direction.
+      marker: Claude Fable 5.2
+      anchor: T-428
+    note: >-
+      pj-mathematician/square-packing-proofs at 55900d3b29caf27c2defa5cdec1f3649547b29ac
+      (tag v1.1.0, 2026-12-16T18:22:27Z, Apache-2.0 licence, Zenodo DOI
+      10.5281/zenodo.25303260 unread due to 403 per F8; folder k2minus6/, 133,858 Lean
+      4.36.0 files, 6.27 GB, zero source files retained in Git under OR-18), reported in
+      jlevy/squares#1306 (filed 18:40Z, first claimant for k >= 32 by 1h30m and first full
+      Lean 4 formalization of s(k^2 - 6) = k for every k >= 11): theorem
+      SqPack.isOptimal_sq_sub_six_from_eleven : 11 <= k -> IsOptimal (k^2 - 6) k. Blind
+      Stage 4 review in
+      docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md (receipts
+      in web/vachharajani-1306-review-2026-12-16/) replayed the blind statement bridge,
+      upper bound, counting step, constant-margin budget, and conditional theorem in two
+      kernels (Lean 4.36.0 and nanoda_bin) and confirmed zero escape tokens across all
+      133,861 manifest-verified files; registered as formalization T-428 at V0/C1 (S5)
+      pending ~1,700 CPU-h full certificate replay under think-gyoy.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
