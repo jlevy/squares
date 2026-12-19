@@ -50,11 +50,11 @@ faster than any other part of the problem:
   lower bounds (`V3/C1`) and Karakuş’s Lean 4.36.0 $\Omega(k^{3/8})$ lower bound
   (`V3/C3`) met Hiroaki Hosono’s uniform $\lceil 25 K^{3/8}\rceil - 2$ upper bound for
   every $K \ge 2$ (`#1249`, `V3/C1` with `C3`-grade clean-room checks), determining
-  $c^*(k) = \Theta(k^{3/8})$ while leaving an active fixed-deficit ladder
-  $s(k^2 - c) = k$ through $c = 5$, Vachharajani’s first $c = 6$ point $s(190) = 14$
-  (`T-421`, `V3/C3`), and December 16–19 Stage 4 reviews covering $c = 6$ ($k \ge 9$,
-  `#1290`/`#1306`/`#1309`) and $c = 7$ ($k \ge 19$, `#1330`/`#1331`) awaiting
-  registration.
+  $c^*(k) = \Theta(k^{3/8})$ while advancing the fixed-deficit ladder $s(k^2 - c) = k$
+  to `V3/C3` through $c = 6$ ($k \ge 9$, registered via `T-421` and `T-424`–`T-427`,
+  plus `T-428` Lean `V0/C1`, closing $c = 4$ for $k \ge 5$ and $c = 5$ for $k \ge 7$ by
+  monotonicity) and December 19 Stage 4 `V3/C3` reviews covering $c = 7$ for all
+  $k \ge 11$ (`#1333`, `#1325`, `#1330`, `#1331`) awaiting registration.
 - **Behavior of $s(n)$ just above integers and across rows:** Evan Daniel’s Lean 4.36.0
   formalization (`#1245`, `V0/C1` unbuilt / `V3/C1` audited math) proved
   $\delta_k = s(k^2 + 1) - k \ge c\,k^{-1/2}$ and exact grid optimality on
@@ -162,14 +162,27 @@ The inventory below reflects the repository at 85 proved / 239 open finite cases
 and pending intake items tracked in
 [`intake-watch.yaml`](../../../../packing/campaign/intake-watch.yaml).
 
-> **2026-12-19 Addendum (post-cutoff Stage 4 reviews merged on `main`):** Between 16 and
-> 19 December 2026, Stage 4 reviews landed awaiting Stage 5 registration for the $c = 6$
-> family $s(k^2 - 6) = k$ (`#1290` de Winter $10 \le k \le 31$, `#1306` Vachharajani
-> Lean $k \ge 11$, `#1309` Karakuş $s(75) = 9$ and rectangle bound giving $k \ge 9$),
-> the $c = 7$ family $s(k^2 - 7) = k$ (`#1330` de Winter `V3/C3` $19 \le k \le 33$ and
-> `#1331` Vachharajani `V3/C3` uniform family $k \ge 22$ plus Lean $k = 19\ldots21$),
-> and Hiroaki Hosono’s Lean $n = 11$ uniqueness / eight optimal layouts review
-> (`#1297`). Karakuş’s `#1245` comment `8be3389` is tracked under `think-unl7`.
+> **2026-12-19 Addendum (post-cutoff registrations and Stage 4 reviews on `main`):** On
+> 19 December 2026, PR `#1340` registered `T-424`–`T-429` (lifting `STATUS.md` to **110
+> proved / 214 open** across $n \le 324$ and 429 results in `results.yaml`): Hakan
+> Karakuş’s `T-424` ($s(75) = 9$), Joost de Winter’s `T-425` ($s(94) = 10$) and `T-426`
+> ($11 \le k \le 31$), and Karakuş’s `T-427` (uniform rectangle bound
+> $\nu(a, b) \le ab - 7$ for all integers $a, b \ge 14$ and $s(k^2 - 6) = k$ for all
+> $k \ge 14$) complete $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—and by
+> monotonicity close $c = 4$ ($k \ge 5$) and $c = 5$ ($k \ge 7$) at `V3/C3` as
+> well—while Poojan Vachharajani’s `T-428` records the Lean 4.36.0 $k \ge 11$
+> formalization at `V0/C1` (`think-gyoy`). Separately, PRs `#1334`, `#1341`, and `#1342`
+> landed Stage 4 `V3/C3` reviews awaiting registration for the entire $c = 7$ family
+> $s(k^2 - 7) = k$ for all $k \ge 11$ (`#1333` Karakuş $11 \le k \le 14$, `#1325` de
+> Winter $15 \le k \le 18$ plus 205 lower bounds and unused-area corollaries, `#1330` de
+> Winter $19 \le k \le 33$, `#1331` Vachharajani uniform $k \ge 22$ plus Lean
+> $k = 19\ldots21$), Gold14526’s `n = 28` centre-only stability/escape barrier (`#1314`)
+> and restricted Göbel staircase theorem (`#1286` C3), Park & de Winter’s `s(30) < 6`
+> 13-wall-centre necessary condition (`#1328`), Strydom’s `s(19)` with two optimal
+> classes (`#1329`), and Hosono’s Lean `n = 11` eight-layouts review (`#1297`). Pending
+> intake watches also include Karakuş `8be3389` (`think-unl7`), `79e7a2e`
+> (`think-s786`), Daniel `ExplicitCoarse.lean` (`think-ubio`), and Fang `wedge/`
+> (`think-0fa1`).
 
 #### Actor 1: Wasted Space $W(x)$
 
@@ -262,11 +275,12 @@ and pending intake items tracked in
   $k = 4$, i.e. $s(12) = 4$, reported `T-245`/`T-385`, open); $c = 5$ (`T-298` Khalili
   and Gharabaghi `V0/C1` for $k \ge 10$, `think-0h7r` replay and review gaps F1/F2
   pending; $k = 5$ `T-397` and $k = 7\ldots10$ `V3/C3`; $k = 6$ `T-382` `V0/C1`);
-  $c = 6$ (`T-421` `s(190) = 14` registered `V3/C3`, `S5`, Lean replay `think-6ojx`; Dec
-  16 Stage 4 reviews `#1290`, `#1306`, `#1309` cover $k \ge 9$ awaiting registration);
-  $c = 7$ (Dec 19 Stage 4 reviews `#1330` `V3/C3` for $19 \le k \le 33$ and `#1331`
-  `V3/C3` uniform family for $k \ge 22$ plus Lean $k = 19\ldots21$, awaiting
-  registration).
+  $c = 6$ (`T-421`, `T-424`–`T-427` registered `V3/C3`, `S5` for every $k \ge 9$, also
+  closing $c = 4$ for $k \ge 5$ and $c = 5$ for $k \ge 7$ at `V3/C3` by monotonicity;
+  `T-428` Lean $k \ge 11$ at `V0/C1`, `think-gyoy`); $c = 7$ (Dec 19 Stage 4 `V3/C3`
+  reviews covering all $k \ge 11$: `#1333` Karakuş $11 \le k \le 14$, `#1325` de Winter
+  $15 \le k \le 18$, `#1330` de Winter $19 \le k \le 33$, and `#1331` Vachharajani
+  uniform $k \ge 22$ plus Lean $k = 19\ldots21$, awaiting registration).
 
 #### Actor 3: Behavior of $s(n)$ Across Rows
 
@@ -671,9 +685,11 @@ followed by prose/tutorial updates and optional register unification.
   - Run intake and Stage 4 review on Hakan Karakuş’s `#1245` comment 1 (`8be3389`, bead
     `think-unl7`, claimed $\delta_k \asymp k^{-2/5}$) and `79e7a2e` (`think-s786`,
     claimed uniform $W(k - \delta) \ge c\,k^{3/8}$), plus Evan Daniel’s `13da782`
-    (`think-pf37`) as historical $k^{2/5}$ context, and record the December 16–19 Stage
-    4 reviews for $c = 6$ (`#1290`, `#1306`, `#1309`), $c = 7$ (`#1330`, `#1331`), and
-    $n = 11$ Lean (`#1297`).
+    (`think-pf37`) as historical $k^{2/5}$ context, Evan Daniel’s `ExplicitCoarse.lean`
+    (`think-ubio`), and Kevin Fang’s `wedge/` (`think-0fa1`), and record registered
+    `T-424`–`T-428` ($c = 6$ and uniform rectangle bound) plus the December 16–19 Stage
+    4 reviews for $c = 7$ ($k \ge 11$: `#1333`, `#1325`, `#1330`, `#1331`), `#1314`,
+    `#1286` C3, `#1328`, `#1329`, and $n = 11$ Lean (`#1297`).
   - Run the short-wall local Lean replays where a Lean host is available (`#1245`,
     `#1143`, `T-386`, `think-iie2`) so ratings are as current as possible on launch.
   - Verify primary sources for Erdős Problem #106 (`erdosproblems.com/106`, reported
