@@ -19,7 +19,9 @@ $c^*(k) := \max\{c \ge 0 : s(k^2 - c) = k\}$ at the left-hand limit $x \to k^-$,
 
 {{PHASE_DIAGRAM}}
 
-<h2 id="wasted-space" class="site-title">1. Wasted Space $W(x)$</h2>
+<a id="wasted-space"></a>
+
+## 1. Wasted Space
 
 When the container side $x$ is an integer, the axis-parallel grid wastes zero area,
 $W(k) = 0$. Away from integers—worst near half-integers $x = k + \tfrac{1}{2}$—tilting
@@ -43,7 +45,9 @@ Graham (2020) Theorem 2 inherited their flawed $W_5$ recursion.
 
 {{W_TABLE}}
 
-<h2 id="deficiency" class="site-title">2. Deficiency $c^*(k)$ (Just Below Integers)</h2>
+<a id="deficiency"></a>
+
+## 2. Deficiency Just Below Integers
 
 Uniform waste lower bounds keyed to
 $\lVert x \rVert = \operatorname{dist}(x, \mathbb{Z})$ vanish as $x \to k^-$.
@@ -61,27 +65,31 @@ remains the sharpest **effective** lower bound.
 
 {{CSTAR_CROSSOVER_PLOT}}
 
-### Small-$k$ Deficiency Staircase
+### Small-Grid Deficiency Staircase
 
 {{CSTAR_STAIRCASE}}
 
-### Asymptotic and Uniform Bounds on $c^*(k)$
+### Asymptotic and Uniform Deficiency Bounds
 
 {{CSTAR_TABLE}}
 
-### Fixed-Deficit Exact Families $s(k^2 - c) = k$
+### Fixed-Deficit Exact Families
 
 For small fixed deficits $c$, exact periodic covers and certificate chains establish
 $s(k^2 - c) = k$ for every $k$ above a threshold—the finite face of Friedman’s
 Conjecture 1. Deficits $c = 0\ldots 6$ are now verified at `V3/C3` above threshold
-(`T-421` and `T-424`–`T-427` settle $c = 6$ for every $k \ge 9$, closing $c = 4$ for
-$k \ge 5$ and $c = 5$ for $k \ge 7$ by monotonicity), and four December 19 Stage 4
-`V3/C3` reviews (`#1333`, `#1325`, `#1330`, `#1331`) cover $c = 7$ for every $k \ge 11$
-awaiting Stage 5 registration.
+(`T-421` and `T-424`–`T-427` settle $c = 6$ for every $k \ge 9$, closing the $k \ge 9$
+tails of $c = 4$ and $c = 5$ by monotonicity alongside earlier small-$k$ `V3/C3`
+covers), and four December 19 Stage 4 reviews cover $c = 7$ for every $k \ge 11$
+awaiting Stage 5 registration (`#1333`, `#1325`, `#1330`, and `#1331` uniform $k \ge 22$
+at `V3/C3`, with `#1331` Lean cells $k = 19\ldots 21$ at `V0/C1`, values cross-confirmed
+via `#1330`).
 
 {{FIXED_DEFICIT_TABLE}}
 
-<h2 id="behavior-of-sn" class="site-title">3. Behavior of $s(n)$ Across Rows</h2>
+<a id="behavior-of-sn"></a>
+
+## 3. Row Behavior Across Squares
 
 Approaching an integer side from the **right** ($x \to k^+$) governs the first non-grid
 packing $s(k^2 + 1) = k + \delta_k$ and the width of the exact grid-optimality shelf
@@ -95,19 +103,22 @@ area and is provably transient as $k$ grows.
 
 {{ROW_ANATOMY_PLOT}}
 
-### Just Above Integer Squares ($\delta_k = s(k^2 + 1) - k$ and $s(k^2 + m) - k$)
+### Just Above Integer Squares
 
 {{ABOVE_INTEGER_TABLE}}
 
-Unreviewed claims tracking this regime—including Karakuş’s claimed $\delta_k \asymp
-k^{-2/5}$ ([`A-032`](#A-032)) and Daniel’s compactness-free `ExplicitCoarse.lean` bounds
-([`A-043`](#A-043))—are surfaced in the [Pending Intake](#open-problems) callout below.
+Unreviewed claims tracking $\delta_k = s(k^2 + 1) - k$ and $s(k^2 + m) - k$—including
+Karakuş’s claimed $\delta_k \asymp k^{-2/5}$ ([`A-032`](#A-032)) and Daniel’s
+compactness-free `ExplicitCoarse.lean` bounds ([`A-043`](#A-043))—are surfaced in the
+[Pending Intake](#pending-intake) callout below.
 
-### Universal Finite-$n$ Bounds, Transfer Laws, and Classical Families
+### Universal Bounds, Transfer Laws, and Classical Families
 
 {{SN_THEOREMS_TABLE}}
 
-<h2 id="general-theorems" class="site-title">4. Other General Theorems</h2>
+<a id="general-theorems"></a>
+
+## 4. Other General Theorems
 
 Beyond large-$n$ asymptotics, structural theorems govern attainment, algebraic degree
 and Galois groups, local second-order rigidity versus positive-dimensional optimal
@@ -118,7 +129,9 @@ hitting problems.
 
 {{RELATED_ADJACENT_RESULTS}}
 
-<h2 id="open-problems" class="site-title">5. Open Problems, Verification Gaps, and Historical Errata</h2>
+<a id="open-problems"></a>
+
+## 5. Open Problems, Verification Gaps, and Historical Errata
 
 The open-problems register below combines classical questions (Erdős–Graham,
 Chung–Graham, Friedman DS7, Kearney–Shiu, Bui, Bašić–Slivková, Caoduro–Sebő, Wegner)
@@ -137,13 +150,14 @@ updated against this repository’s verified December 2026 record.
 No 2025–2026 asymptotic theorem on this page carries human peer review or a retained
 human oversight record (`V4/C4`). Both standing two-sided
 orders—$W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$—pair
-Lean-checked ineffective lower bounds (`V3/C3`) with unrefereed upper bounds
-(unformalized for $W(x)$). Short-wall local Lean replays can promote Daniel `#1245`,
-Bian `#1143`, Karakuş `T-386`, and `T-395` Lean (`think-iie2`). Although `T-424`–`T-427`
-closed $c = 4, 5, 6$ at `V3/C3` above threshold, heavy independent replays remain
-pending for direct covers `T-081` and `T-298`, Hosono `T-180`, Vachharajani `T-428`
-(`#1306` Lean $c = 6$), Lee `T-385` (`#1142` HOL Light $s(12) = 4$), Bystrov `#1293`,
-and Hosono `#1297`.
+Lean-checked ineffective lower bounds (`V3/C3`) with unrefereed upper bounds (neither
+standing upper bound is formalized in a proof assistant).
+Short-wall local Lean replays can promote Daniel `#1245`, Bian `#1143`, Karakuş `T-386`,
+and `T-395` Lean (`think-iie2`). Although `T-424`–`T-427` closed the $k \ge 9$ tails of
+$c = 4, 5, 6$ at `V3/C3` (joining earlier small-$k$ `V3/C3` covers), heavy independent
+replays remain pending for direct covers `T-081` and `T-298`, Hosono `T-180`,
+Vachharajani `T-428` (`#1306` Lean $c = 6$), Lee `T-385` (`#1142` HOL Light
+$s(12) = 4$), Bystrov `#1293`, and Hosono `#1297`.
 
 ### Retracted Proofs and Historical Errata
 

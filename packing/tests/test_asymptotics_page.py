@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import re
 
 import pytest
@@ -264,6 +265,72 @@ def test_plotted_deficiency_helpers_match_cases_asymptotic_and_guard_domains() -
 
 def test_row_anatomy_svg_handles_non_default_k_within_viewbox() -> None:
     cases = render_asymptotics.load_cases()
-    svg = render_asymptotics.row_anatomy_svg(cases, k=10)
-    xs = [float(x) for x in re.findall(r'\bx1="([^"]+)"|\bx="([^"]+)"', svg) for x in x if x]
-    assert all(0.0 <= val <= 760.0 for val in xs)
+    for k in (10, 17, 18):
+        svg = render_asymptotics.row_anatomy_svg(cases, k=k)
+        xs = [
+            float(x) for m in re.findall(r'\bx1="([^"]+)"|\bx="([^"]+)"', svg) for x in m if x
+        ]
+        assert all(0.0 <= val <= 760.0 for val in xs)
+        # C3: x-axis tick labels stay well separated (>= 40 px apart).
+        tick_xs = sorted(
+            float(x) for x in re.findall(r'<line class="asym-tick" x1="([^"]+)"', svg)
+        )
+        assert len(tick_xs) >= 5
+        assert all(b - a >= 40.0 for a, b in itertools.pairwise(tick_xs))
+
+
+def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
+    """Guard C1 (headings/TOC), C2 (V4/C4 accounting), and C4/B3 (pending intake)."""
+    body = render_overview.asymptotics_page().html
+
+    # C1: Zero literal '$' in <h1>/<h2>/<h3> or sidebar TOC, and all 5 sections indexed.
+    headings = re.findall(r"<h[123]\b[^>]*>.*?</h[123]>", body, flags=re.DOTALL)
+    assert headings
+    assert all("$" not in h for h in headings), f"raw '$' in heading: {headings}"
+    toc_match = re.search(r'<nav class="kpress-toc\b[^>]*>.*?</nav>', body, flags=re.DOTALL)
+    assert toc_match is not None
+    toc_html = toc_match.group(0)
+    assert "$" not in toc_html
+    assert "  " not in re.sub(r"<[^>]+>", "", toc_html)
+    for section_title in (
+        "1. Wasted Space",
+        "2. Deficiency Just Below Integers",
+        "3. Row Behavior Across Squares",
+        "4. Other General Theorems",
+        "5. Open Problems, Verification Gaps, and Historical Errata",
+    ):
+        assert section_title in toc_html
+
+    # C4 & #1338 B3: Dedicated #pending-intake anchor and zero raw ASCII TeX braces in callout.
+    assert 'id="pending-intake"' in body
+    assert 'href="#pending-intake"' in body
+    asym, gen, _ = render_asymptotics.load_registers()
+    pending_html = render_asymptotics.pending_intake_block(asym)
+    assert "^{" not in pending_html
+    assert "_{" not in pending_html
+    assert "<sup>" in pending_html
+
+    # C2: v4_c4_gap buckets are mutually exclusive, sum to total, and require V>=4 and C>=4.
+    gap = render_asymptotics.compute_v4_c4_gap(asym, gen)
+    assert gap["v4_c4"] == 0
+    assert (
+        gap["v4_c4"]
+        + gap["v3_c3"]
+        + gap["v3_c2"]
+        + gap["v3_c1_analytic"]
+        + gap["replay_pending"]
+        + gap["unrated"]
+        == gap["total"]
+    )
+    synthetic_asym = {
+        "upper_bounds": [
+            {"id": "A-901", "year": 2026, "rungs": {"V": 4, "C": 3}},
+            {"id": "A-902", "year": 2026, "rungs": {"V": 4, "C": 4}},
+            {"id": "A-903", "year": 2026, "rungs": {"V": 0, "C": 1}},
+        ]
+    }
+    syn_gap = render_asymptotics.compute_v4_c4_gap(synthetic_asym, None)
+    assert syn_gap["v4_c4"] == 1
+    assert syn_gap["v3_c3"] == 1
+    assert syn_gap["replay_pending"] == 1
+    assert syn_gap["total"] == 3
