@@ -2137,6 +2137,15 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     # Wave 3 (15 December 2026): Evan Daniel's issue 1243 six new rational upper-bound
     # certificates at 155, 206, 271, 292, 306 and 308.
     "[Daniel issue 1243 2026-12-13]": _import("evand-issue1243-2026-12-13"),
+    # Wave 2A (19 December 2026): Joost de Winter's five active MIT certificates of
+    # issue 1277 (127, 232, 271, 306, 308; n = 304 excluded) and issue 1326 at 211.
+    "[de Winter issue 1277 five upper bounds 2026-12-16]": _import(
+        "de-winter-1277-five-upper-bounds-2026-12-16"
+    ),
+    "[de Winter issue 1277 after Daniel 2026-12-16]": _import(
+        "de-winter-1277-five-upper-bounds-2026-12-16"
+    ),
+    "[de Winter issue 1326 n211 2026-12-18]": _import("de-winter-1326-n211-upper-2026-12-18"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }

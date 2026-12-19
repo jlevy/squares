@@ -188,7 +188,7 @@ MOVED_AGAIN = {
 #: T-186 to Doğa Özden's issue-943 certificate (T-287), a new arrangement, and the pass of 18
 #: November 2026 to Mykhailo Polkovskyi's re-solve of it (T-315).
 MOVED_LATER = {
-    271: ("T-406", "2026-12-15"),
+    271: ("T-432", "2026-12-19"),
     204: ("T-370", "2026-12-07"),
     303: ("T-401", "2026-12-14"),
     156: ("T-369", "2026-12-07"),
@@ -237,7 +237,7 @@ T193_BELOW_T186 = (175, 204, 232, 302)
 #: T-146 and below T-193's side there, and the pass of 21 November took 199 on to Joost de
 #: Winter's re-solve of T-284's core (T-285), a new result under option D (think-b0w5).
 #: The 22 November pass adopted de Winter's rational certificate as T-340 at 232.
-OVERTAKEN = {175: "T-267", 199: "T-399", 204: "T-370", 232: "T-340", 292: "T-407"}
+OVERTAKEN = {175: "T-267", 199: "T-399", 204: "T-370", 232: "T-431", 292: "T-407"}
 #: The algebraic houses the pass of 23 October 2026 adopted once the writer wrote an
 #: algebraic side (think-ot5c): PR #574's at 70, 153 and 207 (T-174), and issue 639's exact
 #: forms at the six counts whose forms the packet retains and that owe no correction
@@ -355,7 +355,7 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     assert {n: houses.ADOPTED[n] for n in previous if n not in previous_t174} == {
         29: "T-195",
         105: "T-369",
-        127: "T-341",
+        127: "T-430",
         130: "T-369",
         132: "T-292",
         155: "T-404",
@@ -377,9 +377,9 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
         273: "T-353",
         297: "T-370",
         305: "T-342",
-        306: "T-408",
+        306: "T-433",
         307: "T-369",
-        308: "T-409",
+        308: "T-434",
     }
 
 
@@ -1824,7 +1824,7 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # that of 5 November 2026 took 175 off: T-267 is below it there, and the last pass of 9
     # November 2026 took 199 off: T-284 is below it there, and the pass of 18 November
     # 2026 took 292 off: T-323 is below it there (`OVERTAKEN`).
-    assert sorted(select.PENDING_ADOPTION) == [88, 126, 127, 266, 267, 301]
+    assert sorted(select.PENDING_ADOPTION) == [88, 126, 266, 267, 301]
 
 
 def test_the_retained_integration_diagnostic_keeps_its_executed_bytes() -> None:
@@ -1943,18 +1943,18 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         206: "T-405",
         229: "T-348",
         236: "T-218",
-        271: "T-406",
+        271: "T-432",
         154: "T-222",
         204: "T-370",
         260: "T-369",
-        306: "T-408",
-        308: "T-409",
+        306: "T-433",
+        308: "T-434",
         227: "T-225",
         270: "T-369",
         130: "T-369",
         172: "T-286",
         199: "T-399",
-        232: "T-340",
+        232: "T-431",
         307: "T-369",
         156: "T-369",
         180: "T-369",
@@ -1966,7 +1966,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         297: "T-370",
         228: "T-368",
         90: "T-338",
-        127: "T-341",
+        127: "T-430",
         264: "T-390",
         305: "T-342",
         210: "T-398",
@@ -1979,6 +1979,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         261: "T-400",
         273: "T-353",
         298: "T-390",
+        211: "T-435",
     }
     before = {
         **houses.ADOPTED,
@@ -2029,6 +2030,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         273: "T-174",
         206: "T-174",
         306: "T-174",
+        211: "T-188",
     }
     # 199 was first adopted on 9 November 2026 (T-284), 157 on 11 November 2026 (T-293) and
     # 147 and 90 on 15 November 2026 (T-302, T-303) and 262 on 18 November 2026 (T-319),
@@ -2279,6 +2281,8 @@ def test_each_pass_keeps_the_records_it_moved_as_that_pass_read_them(
             if (day, n) == ("2026-12-14", 303):
                 allowed_sr.add("2026-12-13")
             if day == "2026-12-15" and n in {155, 206, 271, 292, 306, 308}:
+                allowed_sr.add("2026-12-15")
+            if day == "2026-12-19" and n in {127, 211, 232}:
                 allowed_sr.add("2026-12-15")
             assert packing["source_reviewed"] in allowed_sr
             assert f"**House adoption, {adopt.words(earlier[-1])}.**" in archives[day][n]
@@ -4021,7 +4025,7 @@ T388_LOWER_ADOPTED: frozenset[int] = frozenset(
         *range(267, 273),
         *range(302, 309),
     }
-    - {155, 210, 271, 303, 306, 308}
+    - {155, 210, 211, 271, 303, 306, 308}
 )
 T388_PARAGRAPH_RE = re.compile(
     r"\*\*Joost de Winter’s `#1060` conditional lower bound, 10 December 2026\.\*\*.*?"
@@ -4087,7 +4091,8 @@ WAVE2A_T395_FINITE = frozenset({84, 127})
 WAVE2A_PRIOR_SR: dict[int, str] = {
     84: "2026-12-07",
     126: "2026-12-07",
-    127: "2026-11-23",
+    # 127 was re-adopted on 19 December 2026 (T-430), so Wave 2A is already in its prior
+    # archive.
     129: "2026-12-07",
     153: "2026-10-23",
     154: "2026-10-20",
@@ -4244,7 +4249,8 @@ T403_PRIOR_SR: dict[int, str] = {
     110: "2026-12-07",
     123: "2026-12-07",
     126: "2026-12-13",
-    127: "2026-12-13",
+    # 127, 211, 232 were re-adopted on 19 December 2026 (T-430, T-435, T-431), so T-403
+    # is already in their 2026-12-19 prior archive.
     129: "2026-12-13",
     130: "2026-12-07",
     131: "2026-12-07",
@@ -4272,11 +4278,9 @@ T403_PRIOR_SR: dict[int, str] = {
     208: "2026-12-13",
     209: "2026-12-07",
     210: "2026-12-14",
-    211: "2026-10-16",
     227: "2026-10-22",
     228: "2026-12-07",
     229: "2026-12-07",
-    232: "2026-11-22",
     234: "2026-12-07",
     236: "2026-12-13",
     237: "2026-12-13",

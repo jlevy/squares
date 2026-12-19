@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **400** programs: **73** external and **327** first-party; **289** decide claims and **111** check premises.
-- **929** of **1239** evidence entries name the programs that verified them: 487 independently re-implemented, 354 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **401** programs: **73** external and **328** first-party; **290** decide claims and **111** check premises.
+- **934** of **1247** evidence entries name the programs that verified them: 492 independently re-implemented, 354 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 20 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 174 | 194 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 163 | 190 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 177 | 200 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 166 | 196 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -432,6 +432,7 @@ second implementation agrees.
 | [`V-de-winter-1290-source-k2m6`](#v-de-winter-1290-source-k2m6) | eleven/verify.py + eleven/check.cpp + analytical/eighteen/verify.py + analytical/eighteen/check.cpp | Joost de Winter | external | decides | 1 | 1 |
 | [`V-de-winter-1290-review-grid-adapter`](#v-de-winter-1290-review-grid-adapter) | r1290_grid_cleanroom.py (invoking r1246_exact.py + r1246_decide_core_v2.c) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-vachharajani-1306-review-lean-partial`](#v-vachharajani-1306-review-lean-partial) | R1306Reference.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-de-winter-1277-review-exact`](#v-de-winter-1277-review-exact) | r1277_exact.py (with r1277_selftest.py and r1277_run.py) | Squares Project (Levy) | first-party | decides | 2 | 5 |
 
 ## By Program
 
@@ -1786,6 +1787,9 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1223-n261-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 261 exact rational inner packing, every square, wall, and all 33,930 pairs on both maintained routes. | T-400 |
 | `E-de-winter-1223-n303-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 303 exact rational inner packing, every square, wall, and all 45,753 pairs on both maintained routes. | T-401 |
 | `E-evand-1243-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: All six primary certificates at 155, 206, 271, 292, 306 and 308, every square, wall and pair on both maintained routes. | T-404, T-405, T-406, T-407, T-408, T-409 |
+| `E-de-winter-1277-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All three new-arrangement certificates at 127, 232, and 271, every square, wall, and pair on both maintained routes. | T-430, T-431, T-432 |
+| `E-de-winter-1277-after-daniel-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and pair on both maintained routes. | T-433, T-434 |
+| `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1963,6 +1967,9 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-de-winter-1223-n261-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 261 exact rational inner packing, every square, wall, and all 33,930 pairs on both maintained routes. | T-400 |
 | `E-de-winter-1223-n303-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 303 exact rational inner packing, every square, wall, and all 45,753 pairs on both maintained routes. | T-401 |
 | `E-evand-1243-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: All six primary certificates at 155, 206, 271, 292, 306 and 308, every square, wall and pair on both maintained routes. | T-404, T-405, T-406, T-407, T-408, T-409 |
+| `E-de-winter-1277-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All three new-arrangement certificates at 127, 232, and 271, every square, wall, and pair on both maintained routes. | T-430, T-431, T-432 |
+| `E-de-winter-1277-after-daniel-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and pair on both maintained routes. | T-433, T-434 |
+| `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -7778,6 +7785,23 @@ Blind Stage 4 Lean 4.36.0 + nanoda_bin two-kernel bridge/conditional-theorem sui
 - Note: Receipts in packing/resources/web/vachharajani-1306-review-2026-12-16/out/.
 
 No evidence entry names it yet.
+
+### `V-de-winter-1277-review-exact`
+
+**r1277_exact.py (with r1277_selftest.py and r1277_run.py)** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact rational Witness/v2 center-basis decider for jlevy/squares#1277 (Joost de Winter six upper bounds at n = 127, 232, 271, 304, 306, 308): verifies unit basis norm, exact corner containment, and all unordered pairs by both separating edge normals and exact Sutherland-Hodgman polygon clipping in fractions.Fraction arithmetic with zero disagreements, passing 8/8 synthetic self-tests and 42/42 subject tamper controls.
+
+- Source: [`packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_exact.py`](../../packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_exact.py), [`packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_selftest.py`](../../packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_selftest.py), [`packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_run.py`](../../packing/resources/web/de-winter-1277-review-2026-12-16/programs/r1277_run.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md`](../../docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1277), with its own prompt and code; authorship in common with the producer’s: none, Frozen in commit d2d55a134d before cloning JoostdeWinter/square-packing. Distinct AI system family from the producer’s disclosed GPT-6.3 Astra assistance (finding F10); no source program ran.
+- Note: Receipts in packing/resources/web/de-winter-1277-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1277-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All three new-arrangement certificates at 127, 232, and 271, every square, wall, and all 71,382 unordered pairs on both clean-room deciders, plus 8/8 self-tests and 42/42 batch subject controls. | T-430, T-431, T-432 |
+| `E-de-winter-1277-after-daniel-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and all 93,943 unordered pairs on both clean-room deciders, plus 8/8 self-tests and 42/42 batch subject controls. | T-433, T-434 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

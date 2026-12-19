@@ -1,0 +1,12 @@
+{
+  "format": "upper-bound-report-claims-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1326",
+  "source": "https://github.com/JoostdeWinter/square-packing",
+  "revision": "d5f316a44efd4cda2cb4bc5ca0c287c1457686ee",
+  "read_on": "2026-12-19",
+  "read_at_main": "8e9c91b5d3441a8c9c198ce8a3548ab1b4f1bc5c",
+  "horizon": 324,
+  "results": [
+    {"n": 211, "certificate": "n211/n211-basis.yaml", "format": "witness-center-basis", "requested": true, "replayed": true, "offered_side": "14.9932696843936748", "printed_in": "https://github.com/jlevy/squares/issues/1326", "exact_side": "149932696843936747609425548355650487441842943760472731838018799395924477/10000000000000000000000000000000000000000000000000000000000000000000000", "ceiling": "14.9932696843936748", "first_committed": "2026-12-18T08:43:47Z", "grid_side": "15", "case": {"source_key": "[Couzo verified bounds 2026-10-14]", "holders": "Daniil Ostashev, improved by Francisco Couzo", "result": "T-188", "reported_value": "14.9935496262994211", "verified_value": "14.9935496262994211", "evidence": ["E-couzo-487b058-exact-feasibility"], "exact_side": "7496774813149710519467765230441/500000000000000000000000000000", "relation": "below", "difference": "2799419057462779929756253169512558157056239527268161981200604075523/10000000000000000000000000000000000000000000000000000000000000000000000"}, "pending": [], "smallest": "this certificate"}
+  ]
+}

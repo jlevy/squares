@@ -1,0 +1,50 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-1326-n211-upper-2026-12-18",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "d5f316a44efd4cda2cb4bc5ca0c287c1457686ee",
+  "source_commit": "d5f316a44efd4cda2cb4bc5ca0c287c1457686ee",
+  "retrieved_at_utc": "2026-12-19T16:50Z",
+  "git_scope": "A sparse blobless clone of JoostdeWinter/square-packing at commit d5f316a44efd4cda2cb4bc5ca0c287c1457686ee (committed 2026-12-18T08:43:47Z, 'Add a packing of 211 squares with side below 14.99327'), the pin named in jlevy/squares#1326 (filed 2026-12-18T08:44:34Z by Joost de Winter, @JoostdeWinter; bead think-7idz) and accepted by Stage 4 review docs/project/reviews/review-2026-12-19-de-winter-1326-n211-upper.md (PR #1341). The scope is the root LICENSE (MIT, 1,072 bytes) and the n211/ folder. LICENSE, n211/README.md, n211/SHA256SUMS, and the exact rational Witness/v2 center-basis certificate n211/n211-basis.yaml (stored as deterministic gzip under OR-18) are retained; the redundant corner/pin encodings, source scripts, metadata JSONs, Squares-LICENSE.txt copy, method files, and raster PNG are pinned by digest only. No source program ran in writing this packet.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit d5f316a44efd4cda2cb4bc5ca0c287c1457686ee (1,072 bytes). n211/Squares-LICENSE.txt retains this project's CC BY 4.0 notice for prior witness comparison.",
+  "claims": [
+    "n211/n211-basis.yaml states an exact rational Witness/v2 center-basis packing of 211 unit squares with exact side 149932696843936747609425548355650487441842943760472731838018799395924477/10000000000000000000000000000000000000000000000000000000000000000000000 (16-place ceiling 14.9932696843936748, 12-place ceiling 14.993269684394), 2.799419e-4 below T-188.",
+    "n211/n211-corners.yaml and n211/n211.pin encode the identical 211-square asymmetric pinwheel packing (verified exact ordered square-for-square match in Stage 4 review).",
+    "Issue #1326 discloses that GPT-6.3 Astra did the work under Joost de Winter's direction, inspired by Evan Daniel's n = 157, 308 pinwheels and #1278, and claims feasibility only (no optimality claim). No source program ran in writing this packet."
+  ],
+  "scope": [
+    "LICENSE",
+    "n211"
+  ],
+  "pinned_only": [
+    {
+      "match": "n211/n211-corners.yaml",
+      "reason": "Redundant vertex encoding of the identical packing retained in n211-basis.yaml (verified exact ordered square-for-square match in Stage 4 review); pinned by digest only under OR-18."
+    },
+    {
+      "match": "n211/n211.pin",
+      "reason": "Redundant integer half-angle encoding of the identical packing retained in n211-basis.yaml (verified exact ordered square-for-square match in Stage 4 review); pinned by digest only."
+    },
+    {
+      "match": "n211/*.png",
+      "reason": "Raster figure of the packing, which decides nothing; pinned by digest only."
+    },
+    {
+      "match": "n211/*.py",
+      "reason": "Author's own checker scripts, not relied on and never executed in writing this packet; pinned by digest only."
+    },
+    {
+      "match": "n211/method/*",
+      "reason": "Author's search and seed scripts, not run; pinned by digest only."
+    },
+    {
+      "match": "n211/*.json",
+      "reason": "Author's summary metadata and Kaggle score comparison JSON files; pinned by digest only."
+    },
+    {
+      "match": "n211/Squares-LICENSE.txt",
+      "reason": "Copy of this repository's own license text retained for prior-witness comparison; pinned by digest only."
+    }
+  ]
+}

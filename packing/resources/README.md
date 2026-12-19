@@ -2555,6 +2555,26 @@ review.
   and manifest/escape audit receipts in
   [web/vachharajani-1306-review-2026-12-16/](web/vachharajani-1306-review-2026-12-16/README.md).
 
+- **[de Winter issue 1277 five upper bounds 2026-12-16]** and
+  **[de Winter issue 1277 after Daniel 2026-12-16]** retain Joost de Winter’s five
+  active MIT-licensed `Witness/v2` `center-basis` certificates at $n = 127, 232, 271$
+  (`T-430` to `T-432`, `V3/C3`, `S3`, new arrangements), $n = 306$ (`T-433`, `V3/C3`,
+  `S2`, refinement of `T-408`), and $n = 308$ (`T-434`, `V3/C3`, `S3`, further
+  arrangement of `T-409`),
+  [jlevy/squares#1277](https://github.com/jlevy/squares/issues/1277)
+  (`JoostdeWinter/square-packing@15f6f778`, $n = 304$ withdrawn by author and excluded
+  for CC BY-SA 4.0), in
+  [web/de-winter-1277-five-upper-bounds-2026-12-16/](web/de-winter-1277-five-upper-bounds-2026-12-16/README.md),
+  with blind Stage 4 clean-room receipts in
+  [web/de-winter-1277-review-2026-12-16/](web/de-winter-1277-review-2026-12-16/README.md).
+
+- **[de Winter issue 1326 n211 2026-12-18]** retains Joost de Winter’s MIT-licensed
+  `Witness/v2` `center-basis` certificate for an asymmetric pinwheel packing at
+  $n = 211$ (`T-435`, `V3/C3`, `S3`, $2.799 \times 10^{-4}$ below `T-188`),
+  [jlevy/squares#1326](https://github.com/jlevy/squares/issues/1326)
+  (`JoostdeWinter/square-packing@d5f316a4`), in
+  [web/de-winter-1326-n211-upper-2026-12-18/](web/de-winter-1326-n211-upper-2026-12-18/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

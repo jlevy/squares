@@ -4309,6 +4309,253 @@ RESULTS: dict[str, Prose] = {
             "producer’s disclosed Claude Code / Claude Fable 5.2 assistance (finding F9)"
         ),
     ),
+    "T-430": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1277](https://github.com/jlevy/squares/issues/1277), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1277 states that GPT-6.3 Astra did the work under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "Both maintained exact routes read the retained Witness/v2 center-basis file "
+            "directly without running any source program, and the 16 December review’s "
+            "clean-room checker (`r1277_exact.py`) shares no code with either maintained "
+            "route or the source."
+        ),
+        lineage=(
+            "The source shifts the tilted band of de Winter’s earlier 127 packing "
+            "(T-341, retaining earlier credits to Alex Chilton, Asterios Panoras, and "
+            "Evan Daniel) and rebuilds its right end, lowering the side by "
+            "$2.589 \\times 10^{-3}$. Measured by `devtools.measure_identity`, no "
+            "symmetry pairs it one to one with T-341 (67 squares moved beyond 0.1, max "
+            "move $1.054$, max turn $36.88^\\circ$, zero shared tilt angles), and "
+            "`devtools.contraction_margin` reports `within_margin: false` "
+            "($2.19 \\times 10^{16}$ times T-341’s contraction margin). MIT licensed."
+        ),
+        third_route=(
+            ", and the 16 December review’s clean-room checker (`r1277_exact.py`) decided "
+            "every square, wall and all 8,001 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact polygon clipping "
+            "(0 disagreements), with 8 synthetic self-tests and 42 subject controls across "
+            "the batch"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1277), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra assistance (finding F10)"
+        ),
+    ),
+    "T-431": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1277](https://github.com/jlevy/squares/issues/1277), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1277 states that GPT-6.3 Astra did the work under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "Both maintained exact routes read the retained Witness/v2 center-basis file "
+            "directly without running any source program, and the 16 December review’s "
+            "clean-room checker (`r1277_exact.py`) shares no code with either maintained "
+            "route or the source."
+        ),
+        lineage=(
+            "The source turns a block of 43 squares beside a column and lowers six "
+            "upright squares, starting from the Tomáš Kodaj, JoeGun, Alex Chilton, and "
+            "de Winter T-340 packing, lowering the side by $6.788 \\times 10^{-4}$. "
+            "Measured by `devtools.measure_identity`, no symmetry pairs it one to one "
+            "with T-340 (31 squares moved beyond 0.1, max move $0.960$, max turn "
+            "$30.71^\\circ$, zero shared tilt angles), and `devtools.contraction_margin` "
+            "reports `within_margin: false` (T-340’s house margin is zero). MIT licensed."
+        ),
+        third_route=(
+            ", and the 16 December review’s clean-room checker (`r1277_exact.py`) decided "
+            "every square, wall and all 26,796 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact polygon clipping "
+            "(0 disagreements), with 8 synthetic self-tests and 42 subject controls across "
+            "the batch"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1277), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra assistance (finding F10)"
+        ),
+    ),
+    "T-432": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1277](https://github.com/jlevy/squares/issues/1277), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1277 states that GPT-6.3 Astra did the work under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "Both maintained exact routes read the retained Witness/v2 center-basis file "
+            "directly without running any source program, and the 16 December review’s "
+            "clean-room checker (`r1277_exact.py`) shares no code with either maintained "
+            "route or the source."
+        ),
+        lineage=(
+            "The source builds a new $6 \\times 6$ pinwheel core with two further "
+            "contact changes, inspired by Evan Daniel’s uneven pinwheels (#1243 / T-406, "
+            "#958), lowering the side by $2.284 \\times 10^{-3}$. Measured by "
+            "`devtools.measure_identity`, no symmetry pairs it one to one with T-406 "
+            "(58 squares moved beyond 0.1, max move $1.168$, max turn $25.64^\\circ$, "
+            "zero shared tilt angles), and `devtools.contraction_margin` reports "
+            "`within_margin: false` ($1.35 \\times 10^{16}$ times T-406’s contraction "
+            "margin). MIT licensed."
+        ),
+        third_route=(
+            ", and the 16 December review’s clean-room checker (`r1277_exact.py`) decided "
+            "every square, wall and all 36,585 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact polygon clipping "
+            "(0 disagreements), with 8 synthetic self-tests and 42 subject controls across "
+            "the batch"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1277), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra assistance (finding F10)"
+        ),
+    ),
+    "T-433": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1277](https://github.com/jlevy/squares/issues/1277), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1277 states that GPT-6.3 Astra did the work under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "Both maintained exact routes read the retained Witness/v2 center-basis file "
+            "directly without running any source program, and the 16 December review’s "
+            "clean-room checker (`r1277_exact.py`) shares no code with either maintained "
+            "route or the source."
+        ),
+        lineage=(
+            "The source refines Evan Daniel’s T-408 arrangement (#1243, from a search "
+            "started from Francisco Couzo’s packing) by adjusting two angles before a "
+            "global refit, lowering the side by $6.711 \\times 10^{-8}$. Measured by "
+            "`devtools.measure_identity`, it pairs one to one with T-408 (zero squares "
+            "moved beyond 0.01, max move $0.00827$, max turn $0.538^\\circ$, 13 shared "
+            "tilt angles), and `devtools.contraction_margin` reports `within_margin: "
+            "false` ($3.74 \\times 10^{11}$ times T-408’s contraction margin), so under "
+            "Option D it is a valid new refinement credited to Evan Daniel, improved by "
+            "Joost de Winter. MIT licensed."
+        ),
+        third_route=(
+            ", and the 16 December review’s clean-room checker (`r1277_exact.py`) decided "
+            "every square, wall and all 46,665 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact polygon clipping "
+            "(0 disagreements), with 8 synthetic self-tests and 42 subject controls across "
+            "the batch"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1277), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra assistance (finding F10)"
+        ),
+    ),
+    "T-434": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1277](https://github.com/jlevy/squares/issues/1277), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "15f6f778e136d1398b9eceb394fc1aceb8857836/under325_dec16)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1277 states that GPT-6.3 Astra did the work under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "Both maintained exact routes read the retained Witness/v2 center-basis file "
+            "directly without running any source program, and the 16 December review’s "
+            "clean-room checker (`r1277_exact.py`) shares no code with either maintained "
+            "route or the source."
+        ),
+        lineage=(
+            "The source constructs a $7 \\times 7$ pinwheel with uneven arms informed by "
+            "Evan Daniel’s T-409 pinwheel (#1243) with two contact changes, lowering the "
+            "side by $1.669 \\times 10^{-4}$. Measured by `devtools.measure_identity`, "
+            "nearest centres pair one to one with T-409 (10 squares moved beyond 0.1, "
+            "max move $0.193$, 119 squares turned beyond $1^\\circ$, max turn "
+            "$19.14^\\circ$, zero shared tilt angles), and `devtools.contraction_margin` "
+            "reports `within_margin: false` ($9.28 \\times 10^{14}$ times T-409’s "
+            "contraction margin), recorded as a further arrangement credited to Evan "
+            "Daniel, improved by Joost de Winter. MIT licensed."
+        ),
+        third_route=(
+            ", and the 16 December review’s clean-room checker (`r1277_exact.py`) decided "
+            "every square, wall and all 47,278 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact polygon clipping "
+            "(0 disagreements), with 8 synthetic self-tests and 42 subject controls across "
+            "the batch"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1277), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra assistance (finding F10)"
+        ),
+    ),
+    "T-435": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1326](https://github.com/jlevy/squares/issues/1326), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "d5f316a44efd4cda2cb4bc5ca0c287c1457686ee/n211)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1326 states that GPT-6.3 Astra did the work under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "The first route, `sqpack`’s rational witness verifier, reproduces the "
+            "project-verifier check noted on issue 1326; the independent rational corner "
+            "checker (`devtools.check_rational_witness_independent`) shares no geometry "
+            "or verification code with `sqpack` or the source, and the 19 December "
+            "Stage 4 review also decided both `n211-basis.yaml` and `n211-corners.yaml` "
+            "with a clean-room GMP separating-axis checker and confirmed exact ordered "
+            "equality with `n211.pin`."
+        ),
+        lineage=(
+            "The source builds a new asymmetric pinwheel (a tilted $4 \\times 4$ centre "
+            "meeting two long arms of 23 squares and two short arms of 12 squares, all "
+            "86 tilted squares tilted in the same sense, with 125 axis-aligned corner "
+            "squares), inspired by Evan Daniel’s $n = 157, 308$ pinwheels and #1278, "
+            "lowering the side by $2.799 \\times 10^{-4}$ below T-188. Measured by "
+            "`devtools.measure_identity`, no symmetry pairs it one to one with T-188 "
+            "(130 squares moved beyond 0.1, max move $1.119$, max turn $31.55^\\circ$, "
+            "zero shared tilt angles), and `devtools.contraction_margin` reports "
+            "`within_margin: false` ($1.87 \\times 10^{15}$ times T-188’s contraction "
+            "margin). MIT licensed."
+        ),
+        third_route=(
+            ", and the 19 December Stage 4 review’s clean-room GMP separating-axis "
+            "checker decided all 22,155 pairs on both `n211-basis.yaml` and "
+            "`n211-corners.yaml` with 10/10 tamper controls refused"
+        ),
+        diversity="by a Stage 4 review sweep distinct from the producer’s GPT-6.3 Astra run",
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -5245,11 +5492,14 @@ CREDITS: dict[int, Credit] = {
     # and Asterios Panoras whose finder the issues could not establish; a new arrangement
     # relative to T-305's packing (no symmetry one to one, 9 squares beyond a tenth), so de
     # Winter is its finder.
+    # The pass of 19 December 2026 (Wave 2A): Joost de Winter's issue 1277 (T-430), a new
+    # arrangement at 127 shifting the tilted band and rebuilding its right end, 2.589e-3
+    # below T-341 (not one to one, 67 squares moved beyond 0.1, zero shared tilts).
     127: Credit(
         (DE_WINTER,),
         (),
-        "Joshua Levy’s regularization of Joost de Winter’s band packing "
-        "using Evan Daniel’s method",
+        "Joost de Winter’s new band arrangement at 127 (issue 1277), below his earlier "
+        "T-341 packing",
     ),
     # Mykhailo Polkovskyi's KKT refinement of PR 574's re-solve of issue 562's packing
     # (T-186's regularization of T-174), no square moved beyond 1e-3.
@@ -5529,11 +5779,15 @@ CREDITS: dict[int, Credit] = {
     # the phrase names since de Winter's jlevy/squares#1008 (think-dp8t); no symmetry pairs
     # the design with T-057's nearest centres one to one, so de Winter is no finder here.
     # The phrase ends on Couzo, so that the id the page puts after it reads as his.
+    # The pass of 19 December 2026 (Wave 2A): Joost de Winter's issue 1326 (T-435), a new
+    # asymmetric pinwheel arrangement at 211 (86 tilted squares, 125 axis corner squares),
+    # 2.799e-4 below T-188 (not one to one, 130 squares moved beyond 0.1, zero shared
+    # tilts), inspired by Evan Daniel's n = 157, 308 pinwheels and #1278.
     211: Credit(
-        (OSTASHEV,),
-        (COUZO,),
-        "the n = 211 design Daniil Ostashev re-hardened from Evan Daniel’s exact optimum of "
-        "Joost de Winter’s packing, as Francisco Couzo further arranged it",
+        (DE_WINTER,),
+        (),
+        "Joost de Winter’s new asymmetric pinwheel arrangement at 211 (issue 1326), below "
+        "T-188",
     ),
     # Evan Daniel's display regularization (T-225, adopted on 22 October 2026) of Francisco
     # Couzo's issue-672 packing (T-227), solved to its exact side 1.76e-11 below #672's
@@ -5583,10 +5837,15 @@ CREDITS: dict[int, Credit] = {
     # T-307 (adopted in the pass of 16 November 2026), JoeGun's issue 1001 at 232, a new
     # arrangement relative to T-275's packing (35 squares beyond a tenth, 25 tilts
     # reversed); JoeGun's part is 1.045e-7, with the same offer as at 204.
+    # The pass of 19 December 2026 (Wave 2A): Joost de Winter's issue 1277 (T-431), a new
+    # arrangement at 232 turning a 43-square block and lowering six upright squares,
+    # 6.788e-4 below T-340 (not one to one, 31 squares moved beyond 0.1, zero shared
+    # tilts), starting from the Kodaj / JoeGun / Chilton / de Winter packing.
     232: Credit(
-        (KODAJ,),
-        (JOEGUN,),
-        "Joost de Winter’s rational certificate after Tomáš Kodaj and JoeGun",
+        (DE_WINTER,),
+        (),
+        "Joost de Winter’s new arrangement at 232 (issue 1277), starting from Tomáš Kodaj "
+        "and JoeGun’s T-340 packing",
     ),
     # Evan Daniel's basin explorer from a rebuild of issue 481's composition to a different
     # local minimum; the issue credits the composition for the construction, which the
@@ -5780,11 +6039,14 @@ CREDITS: dict[int, Credit] = {
     # the issue 673 reading, as at 146, 236 and 308.
     # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-406), a new
     # from-scratch uneven-arm pinwheel arrangement at 271, 1.15e-3 below T-352.
+    # The pass of 19 December 2026 (Wave 2A): Joost de Winter's issue 1277 (T-432), a new
+    # 6x6 pinwheel arrangement at 271, 2.284e-3 below T-406 (not one to one, 58 squares
+    # moved beyond 0.1, zero shared tilts), inspired by Evan Daniel's uneven pinwheels.
     271: Credit(
-        (DANIEL,),
+        (DE_WINTER,),
         (),
-        "Evan Daniel’s new uneven-arm pinwheel arrangement at 271 (issue 1243), below his "
-        "earlier T-352 packing",
+        "Joost de Winter’s new 6x6 pinwheel arrangement at 271 (issue 1277), inspired by "
+        "Evan Daniel’s uneven pinwheels",
     ),
     # T-174's regularization of T-151's packing, as T-171 re-solved it, measured one to
     # one, no square moved beyond 1.5e-4 (the 14 October review of PR 574).
@@ -5904,11 +6166,14 @@ CREDITS: dict[int, Credit] = {
     # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-408), a new
     # arrangement at 306, 5.36e-4 below T-174 (not one to one, zero shared tilts; search
     # start credited to Francisco Couzo in provenance notes).
+    # The pass of 19 December 2026 (Wave 2A): Joost de Winter's issue 1277 (T-433), a
+    # 1-to-1 refinement of Evan Daniel's T-408 arrangement at 306 (max move 0.00827, max
+    # turn 0.538 deg, 13 shared tilts), 6.711e-8 below T-408 (within_margin: false,
+    # 3.74e11x T-408's contraction margin).
     306: Credit(
         (DANIEL,),
-        (),
-        "Evan Daniel’s new arrangement at 306 (issue 1243), from a search started from "
-        "Francisco Couzo’s packing",
+        (DE_WINTER,),
+        "Joost de Winter’s refinement of Evan Daniel’s T-408 arrangement at 306 (issue 1277)",
     ),
     # T-256 (adopted on 31 October 2026), Francisco Couzo's refinement of ntumlnoob's Kaggle
     # notebook packing, through his a5a5d76 certificate (T-255), which the 31 October review
@@ -5932,11 +6197,15 @@ CREDITS: dict[int, Credit] = {
     # which is the owner's open decision under think-a95t (RW-1 of that review).
     # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-409), a new
     # from-scratch uneven-arm pinwheel arrangement at 308, 2.14e-3 below T-354.
+    # The pass of 19 December 2026 (Wave 2A): Joost de Winter's issue 1277 (T-434), a
+    # further arrangement of Evan Daniel's T-409 pinwheel at 308 (1-to-1 centres, 10 squares
+    # moved beyond 0.1, 119 turned beyond 1 deg, two contact changes), 1.669e-4 below T-409
+    # (within_margin: false).
     308: Credit(
         (DANIEL,),
-        (),
-        "Evan Daniel’s new uneven-arm pinwheel arrangement at 308 (issue 1243), below his "
-        "earlier T-354 packing",
+        (DE_WINTER,),
+        "Joost de Winter’s further arrangement of Evan Daniel’s T-409 uneven-arm pinwheel "
+        "at 308 (issue 1277)",
     ),
 }
 

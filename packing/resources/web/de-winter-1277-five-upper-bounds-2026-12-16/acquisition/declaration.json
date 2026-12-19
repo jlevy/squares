@@ -1,0 +1,31 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-1277-five-upper-bounds-2026-12-16",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "15f6f778e136d1398b9eceb394fc1aceb8857836",
+  "source_commit": "15f6f778e136d1398b9eceb394fc1aceb8857836",
+  "retrieved_at_utc": "2026-12-19T16:50Z",
+  "git_scope": "A sparse blobless clone of JoostdeWinter/square-packing at commit 15f6f778e136d1398b9eceb394fc1aceb8857836 (committed 2026-12-16T07:09:22Z, 'Add packings for n = 127, 232, 271, 304, 306 and 308'), the pin named in jlevy/squares#1277 (filed 2026-12-16T07:10:05Z by Joost de Winter, @JoostdeWinter; bead think-1ltd) and accepted by Stage 4 blind review docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md (PR #1282, receipts in web/de-winter-1277-review-2026-12-16/). The scope retains the root LICENSE (MIT, 1,072 bytes) and the five active MIT-licensed Witness/v2 center-basis certificates under under325_dec16/witnesses/ (n127.yaml, n232.yaml, n271.yaml, n306.yaml, n308.yaml, stored as deterministic gzip under OR-18) plus under325_dec16/README.md, under325_dec16/SHA256SUMS, and under325_dec16/credits/SOURCES.md. n304.yaml and its donor excerpt are intentionally excluded from this packet per the author's withdrawal comment of 2026-12-16T08:04:11Z (and deletion in commit 3304698149e9) and its CC BY-SA 4.0 license constraint. No source program ran in writing this packet.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 15f6f778e136d1398b9eceb394fc1aceb8857836 (1,072 bytes). under325_dec16/credits/SOURCES.md retains Evan Daniel's MIT notice and this project's licence for reused data; the CC BY-SA 4.0 304 layout and its 303 donor excerpt are excluded from this packet.",
+  "claims": [
+    "under325_dec16/witnesses/n127.yaml states an exact rational Witness/v2 center-basis packing of 127 unit squares with exact side 2949551066094635701251995556202304078070509458260977348959706597058931826157/250000000000000000000000000000000000000000000000000000000000000000000000000 (12-place ceiling 11.798204264379), 2.589462e-3 below T-341.",
+    "under325_dec16/witnesses/n232.yaml states an exact rational Witness/v2 center-basis packing of 232 unit squares with exact side 1969856596907873464108548937068128948797543630516703374320835334856833787383/125000000000000000000000000000000000000000000000000000000000000000000000000 (12-place ceiling 15.758852775263), 6.788483e-4 below T-340.",
+    "under325_dec16/witnesses/n271.yaml states an exact rational Witness/v2 center-basis packing of 271 unit squares with exact side 8472751390222641041146468491384492289594312809865760659442870675887355338129/500000000000000000000000000000000000000000000000000000000000000000000000000 (12-place ceiling 16.945502780446), 2.284111e-3 below T-406.",
+    "under325_dec16/witnesses/n306.yaml states an exact rational Witness/v2 center-basis packing of 306 unit squares with exact side 17962897893542098060521901419140100330538044134029398330275917732659976961379/1000000000000000000000000000000000000000000000000000000000000000000000000000 (12-place ceiling 17.962897893543), 6.710609e-8 below T-408 (refinement of Evan Daniel's T-408 arrangement, within_margin: false).",
+    "under325_dec16/witnesses/n308.yaml states an exact rational Witness/v2 center-basis packing of 308 unit squares with exact side 3598649791364799781841501692245360012573221795472776545710918592846971140271/200000000000000000000000000000000000000000000000000000000000000000000000000 (12-place ceiling 17.993248956824), 1.669365e-4 below T-409 (further arrangement of Evan Daniel's T-409 pinwheel, within_margin: false).",
+    "Issue #1277 discloses that GPT-6.3 Astra did the work under Joost de Winter's direction and claims feasibility only (no optimality claim). No source program ran in writing this packet."
+  ],
+  "scope": [
+    "LICENSE",
+    "under325_dec16/README.md",
+    "under325_dec16/SHA256SUMS",
+    "under325_dec16/credits/SOURCES.md",
+    "under325_dec16/witnesses/n127.yaml",
+    "under325_dec16/witnesses/n232.yaml",
+    "under325_dec16/witnesses/n271.yaml",
+    "under325_dec16/witnesses/n306.yaml",
+    "under325_dec16/witnesses/n308.yaml"
+  ],
+  "pinned_only": []
+}
