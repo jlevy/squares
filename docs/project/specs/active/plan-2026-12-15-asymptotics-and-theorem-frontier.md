@@ -1,6 +1,6 @@
 # Feature: Square Packing Asymptotics, General Theorems, and Dual-Frontier Survey
 
-Date: 2026-12-15 (last updated 2026-12-15)
+Date: 2026-12-15 (last updated 2026-12-19)
 
 Author: Joshua Levy, with Antigravity (Gemini) assistance
 
@@ -51,13 +51,15 @@ faster than any other part of the problem:
   (`V3/C3`) met Hiroaki Hosono’s uniform $\lceil 25 K^{3/8}\rceil - 2$ upper bound for
   every $K \ge 2$ (`#1249`, `V3/C1` with `C3`-grade clean-room checks), determining
   $c^*(k) = \Theta(k^{3/8})$ while leaving an active fixed-deficit ladder
-  $s(k^2 - c) = k$ through $c = 5$ and Vachharajani’s first $c = 6$ point $s(190) = 14$
-  (`T-421`, `V3/C3`).
+  $s(k^2 - c) = k$ through $c = 5$, Vachharajani’s first $c = 6$ point $s(190) = 14$
+  (`T-421`, `V3/C3`), and December 16–19 Stage 4 reviews covering $c = 6$ ($k \ge 9$,
+  `#1290`/`#1306`/`#1309`) and $c = 7$ ($k \ge 19$, `#1330`/`#1331`) awaiting
+  registration.
 - **Behavior of $s(n)$ just above integers and across rows:** Evan Daniel’s Lean 4.36.0
   formalization (`#1245`, `V0/C1` unbuilt / `V3/C1` audited math) proved
   $\delta_k = s(k^2 + 1) - k \ge c\,k^{-1/2}$ and exact grid optimality on
   $[k, k + c k^{-1/2})$, with a pending comment from Karakuş (`8be3389`, 14 December
-  2026\) claiming the matching $\Theta(k^{-2/5})$ order.
+  2026, bead `think-unl7`) claiming the matching $\Theta(k^{-2/5})$ order.
 - **Structural theorems:** Exact-side Galois computations proved $s(17)$ is not solvable
   by radicals (`T-420`, $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$, `V3/C3`),
   classified all optimal $n = 17$ packings as a closed six-ball $D^6$ (`T-418`, `T-419`,
@@ -151,14 +153,23 @@ where exact contact graphs, rational and algebraic sides, and fixed-shape famili
 dominate; the asymptotic and general-theorem frontier (`asymptotics.html`) governs what
 happens as $n, x \to \infty$ and what structural laws hold for all $n$.
 
-### 2. Verified and Reported Inventory (Evidence Cutoff 2026-12-15)
+### 2. Verified and Reported Inventory (Evidence Cutoff 2026-12-15; 2026-12-19 Addendum)
 
 The inventory below reflects the repository at 85 proved / 239 open finite cases in
 [`STATUS.md`](../../../../packing/frontier/STATUS.md), 423 registered results in
-[`results.yaml`](../../../../packing/frontier/results.yaml), all 26 rows in
+[`results.yaml`](../../../../packing/frontier/results.yaml), all 27 rows in
 [`asymptotic-waste-bounds.yaml`](../../../../packing/frontier/asymptotic-waste-bounds.yaml),
 and pending intake items tracked in
 [`intake-watch.yaml`](../../../../packing/campaign/intake-watch.yaml).
+
+> **2026-12-19 Addendum (post-cutoff Stage 4 reviews merged on `main`):** Between 16 and
+> 19 December 2026, Stage 4 reviews landed awaiting Stage 5 registration for the $c = 6$
+> family $s(k^2 - 6) = k$ (`#1290` de Winter $10 \le k \le 31$, `#1306` Vachharajani
+> Lean $k \ge 11$, `#1309` Karakuş $s(75) = 9$ and rectangle bound giving $k \ge 9$),
+> the $c = 7$ family $s(k^2 - 7) = k$ (`#1330` de Winter `V3/C3` $19 \le k \le 33$ and
+> `#1331` Vachharajani `V3/C3` uniform family $k \ge 22$ plus Lean $k = 19\ldots21$),
+> and Hiroaki Hosono’s Lean $n = 11$ uniqueness / eight optimal layouts review
+> (`#1297`). Karakuş’s `#1245` comment `8be3389` is tracked under `think-unl7`.
 
 #### Actor 1: Wasted Space $W(x)$
 
@@ -193,14 +204,17 @@ and pending intake items tracked in
   (`T-395`, `#1228`, `V3/C3`, `S4`, 12 December 2026) proved $W(k + \tfrac{1}{2}) \ge
   \tfrac{25}{4}$ for every $k \ge 6$ (sharp at $k = 6$), with unregistered paper
   corollaries on $L\lVert L\rVert \le E + 400 E^2/\sqrt{3}$, rectangle waste, and
-  $W(x) \le 5$ on $[6, 10)$. Pending intake (`think-s786`): Karakuş `79e7a2e` reports
-  uniform below-integer waste $W(k - \delta) \ge c\,k^{3/8}$ uniformly over
-  $0 < \delta \le \tfrac{1}{2}$ for large $k$ (unregistered, unreviewed).
+  characterizing $W(x) \le 5$ on $[6, 10)$ (every grid-beating packing wastes $> 5$, so
+  $W(x) \le 5 \iff x \le \sqrt{\lfloor x\rfloor^2 + 5}$). Pending intake (`think-s786`):
+  Karakuş `79e7a2e` reports uniform below-integer waste $W(k - \delta) \ge c\,k^{3/8}$
+  uniformly over $0 < \delta \le \tfrac{1}{2}$ for large $k$ (unregistered, unreviewed).
 - **Structural reduction and covering counterpart:** Bui (2025a, arXiv:2504.09489,
   unrefereed) proved the Good-Squares Theorem $W(x) = \Theta(W^*(x))$ for tilts
-  $\le 10^{-10}$. For unit-square covering waste $C(x) = s'(x) - x^2$, Wang, Dong, and
-  Li (2016, Thm 2) $C(x) \le (16\sqrt{2} + 38)\,x^{5/8}$ remains the best valid upper
-  bound because Chung and Graham (2020, Thm 2) inherited their flawed packing recursion.
+  $\le 10^{-10}$. For unit-square covering waste $C(x) = N_{\mathrm{cov}}(x) - x^2$
+  (where $N_{\mathrm{cov}}(x)$ is the minimum number of unit squares covering a square
+  of side $x$), Wang, Dong, and Li (2016, Thm 2) $C(x) \le (16\sqrt{2} + 38)\,x^{5/8}$
+  remains the best valid upper bound because Chung and Graham (2020, Thm 2) inherited
+  their flawed packing recursion.
 
 #### Actor 2: Deficiency $c^*(k)$
 
@@ -208,27 +222,32 @@ and pending intake items tracked in
   integer $k \ge 1$ (Karakuş Lean `tendsto_minimumWaste_left_cStar`, `V3/C3`; Ryu Lemma
   2.1).
 - **Lower bounds:** Sungjoon Ryu (`#368`, `#414`, `V3/C1`, Claude-assisted, unrefereed)
-  proved $0.0353\log k$ ($\forall k \ge 2$), $0.1\,k^{1/4}$
-  ($k \ge 4.62\times 10^{12}$), $> 10^{-4}\sqrt{k}$ on $[10^8, 2.5\times 10^{15}]$, and
-  **$0.06285\,k^{1/3}$ from $k \ge 10^{24}$** (still the best effective lower bound,
-  with analytic $K_w = 13$ variants); Karakuş (`#1117`, Lean 4.36.0, `V3/C3`) proved the
-  standing exponent $c^*(k) \ge c\,k^{3/8}$ with an ineffective constant and unnamed
-  threshold.
-- **Upper bounds and exact finite-$k$ crossover frontier** (recomputed deterministically
-  in
-  [`deficiency_family.py`](../../../../packing/cases/asymptotic/deficiency_family.py)):
-  Arslanov, Mustafin, and Shangitbayev (2021, *EJC*) $c^*(k) \le k - 1$
-  ($\forall k \ge 12$); Kevin Fang (`T-163`, `V3/C1`, `S4`; Lean `T-236` `V0/C0`)
-  $k - 1 - F(k)$ (smallest theorem-wide on $k \in [15, 33] \cup [36, 38]$); Ryu Thm 1.3
+  proved explicit lower bounds on $k^2 - M(k) = c^*(k) + 1$: $0.0353\log k$
+  ($\forall k \ge 2$), $0.1\,k^{1/4}$ ($k \ge 4.62\times 10^{12}$), $> 10^{-4}\sqrt{k}$
+  on $[10^8, 2.5\times 10^{15}]$, and **$0.06285\,k^{1/3}$ from $k \ge 10^{24}$** (still
+  the best effective lower bound, with analytic $K_w = 13$ variants); Karakuş (`#1117`,
+  Lean 4.36.0, `V3/C3`) proved the standing exponent $c^*(k) \ge c\,k^{3/8}$ with an
+  ineffective constant and unnamed threshold.
+- **Upper bounds and exact finite-$k$ crossover frontier** (small-$k$ exact upper-bound
+  assessment up to `TAIL = 91` maintained in
+  [`deficiency_family.py`](../../../../packing/cases/asymptotic/deficiency_family.py),
+  paired in Phase 2 with a dedicated curve helper for the $10^1\ldots 10^{27}$ upper and
+  lower envelopes): Arslanov, Mustafin, and Shangitbayev (2021, *EJC*)
+  $c^*(k) \le k - 1$ ($\forall k \ge 12$); Kevin Fang (`T-163`, `V3/C1`, `S4`; Lean
+  `T-236` `V0/C0`) $k - 1 - F(k)$ (strictly smallest theorem-wide on
+  $k \in [15, 33] \cup [36, 38]$, plus earlier-report ties at $k = 34, 39$); Ryu Thm 1.3
   and 1.4 (`#471`, `V3/C1`) $8\lceil\sqrt{k - 4}\rceil - 1$; Evan Daniel (`RyuLayers`,
   reported Lean 4.33.1, `think-fqp6`) $4\lceil\sqrt{2k - 7}\rceil - 1$ and Fang Thm A
-  (`#797`, `V3/C1`, `S2`) $\lceil\sqrt{32k}\rceil$ (trading the lead on $k = 35$ and
-  $40 \le k \le 143{,}651$); Ryu Thm 1.2 ($20.668\,k^{2/5} + 0.623$), Daniel `13da782`
-  ($18.9\,k^{2/5} + \dots$, unregistered `think-pf37`), and Ryu Thm 1.1 v1.0/v1.1
-  ($40.62\text{--}42.09\,k^{3/8}$, `V3/C1`, `S4`); standing best: **Hiroaki Hosono
-  (`wand125`, `#1249`, 14 December 2026, `V3/C1`, `S4` with `C3`-grade clean-room
-  verification of all 2,778 intervals on $[33, 2^{92}]$, the $K > 2^{92}$ rational tail,
-  and 12 SAT packings)** proving the uniform bound
+  (`#797`, `V3/C1`, `S2`) $\lceil\sqrt{32k}\rceil$ (Daniel leads at $k = 35$; Daniel and
+  Fang Thm A trade the lead across $40 \le k \le 144{,}453$, with Daniel first undercut
+  by Hosono at $k = 143{,}652$ and oscillating with Hosono through $k = 145{,}264$); Ryu
+  Thm 1.2 ($20.668\,k^{2/5} + 0.623$), Daniel `13da782` ($18.9\,k^{2/5} + \dots$,
+  unregistered `think-pf37`), and Ryu Thm 1.1 (v1.0: $43.06\,k^{3/8}$ for
+  $k \ge 4\times 10^{26}$; v1.1: $40.62\text{--}48.76\,k^{3/8}$ across 12 tiers,
+  starting with tier C3 at $42.09\,k^{3/8}$ for $k \ge 2.48\times 10^{12}$, `V3/C1`,
+  `S4`); standing best: **Hiroaki Hosono (`wand125`, `#1249`, 14 December 2026, `V3/C1`,
+  `S4` with `C3`-grade clean-room verification of all 2,778 intervals on $[33, 2^{92}]$,
+  the $K > 2^{92}$ rational tail, and 12 SAT packings)** proving the uniform bound
   $c^*(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (strictly smallest
   theorem-wide bound from $K \ge 145{,}265$, cutting Ryu A5 by 38.5%) and the asymptotic
   bound $64(\sqrt{2}/6)^{3/4} K^{3/8} + O(K^{7/20}) \approx 21.65\,K^{3/8}$. Ryu’s five
@@ -238,13 +257,16 @@ and pending intake items tracked in
 - **Fixed-deficit exact families $s(k^2 - c) = k$:** $c = 0$ (`V3/C3`); $c = 1$ (`T-084`
   Karakuş `V3/C3`, Lean `T-386` `V0/C1`, chelokot Lean `think-5i1z`); $c = 2$ (`T-086`
   chelokot Lean `V3/C3`); $c = 3$ (`T-064` Daniel `V3/C3`, Hosono Lean `T-250` `V0/C0`);
-  $c = 4$ (`T-081` Daniel `V0/C1` for $k \ge 8$, `think-8hk1` 226 CPU-h replay pending;
-  individual $k = 5\ldots10$ all `V3/C3`; $k = 4$, i.e. $s(12) = 4$, reported
-  `T-245`/`T-385`, open); $c = 5$ (`T-298` Khalili and Gharabaghi `V0/C1` for
-  $k \ge 10$, `think-0h7r` replay and review gaps F1/F2 pending; $k = 5$ `T-397` and
-  $k = 7\ldots10$ `V3/C3`; $k = 6$ `T-382` `V0/C1`); $c = 6$ open as a family, with
-  Vachharajani’s first closed point $s(190) = 14$ (`T-421`, `V3/C3`, `S5`, 15 December
-  2026; Lean replay `think-6ojx`).
+  $c = 4$ (`T-081` Daniel `V0/C1` for $k \ge 8$, `think-hwpr` 118–435 CPU-h independent
+  route / 226 CPU-h `qx2_zm.py` replay pending; individual $k = 5\ldots10$ all `V3/C3`;
+  $k = 4$, i.e. $s(12) = 4$, reported `T-245`/`T-385`, open); $c = 5$ (`T-298` Khalili
+  and Gharabaghi `V0/C1` for $k \ge 10$, `think-0h7r` replay and review gaps F1/F2
+  pending; $k = 5$ `T-397` and $k = 7\ldots10$ `V3/C3`; $k = 6$ `T-382` `V0/C1`);
+  $c = 6$ (`T-421` `s(190) = 14` registered `V3/C3`, `S5`, Lean replay `think-6ojx`; Dec
+  16 Stage 4 reviews `#1290`, `#1306`, `#1309` cover $k \ge 9$ awaiting registration);
+  $c = 7$ (Dec 19 Stage 4 reviews `#1330` `V3/C3` for $19 \le k \le 33$ and `#1331`
+  `V3/C3` uniform family for $k \ge 22$ plus Lean $k = 19\ldots21$, awaiting
+  registration).
 
 #### Actor 3: Behavior of $s(n)$ Across Rows
 
@@ -289,15 +311,17 @@ and pending intake items tracked in
 - **Compactness, algebraicity, and Galois complexity:** Attainment (Martin 2000, Thm 1);
   algebraicity and finite local-minimum spectrum (Tarski–Seidenberg, `X-045`);
   non-solvability in radicals (`T-420` $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$,
-  `V3/C3`; record exact-side polynomials `T-410`–`T-416` reaching irreducible degree
-  $26{,}910$ with group $S_{26910}$ at $n = 304$).
+  `V3/C3`; exact-side polynomials of upper-bound packings `T-410`–`T-416` at
+  `V3/C1`–`V3/C2`, reaching irreducible degree $26{,}910$ with group $S_{26910}$ at
+  $n = 304$).
 - **Rigidity, uniqueness, and moduli topology:** Second-order rigidity at $n = 5$
   (`T-012`, `T-014`, `V3/C3`) and $n = 40$ (`T-013`, `V3/C3`); local isolation at
-  $n = 28$ (`T-423`, `V3/C3`); local minimality via Grade-C Theorem C (`T-261`) and de
-  Winter (`T-402`); global uniqueness of Trump’s $n = 11$ optimum (`T-112`, `V3/C2`);
-  DrTorkal’s closed six-ball moduli classification $D^6$ for optimal $n = 17$ packings
-  with $560(S - L)$ steep-tilt stability (`T-418`, `T-419`, `V3/C3`); Dewar (2024)
-  contact counts and Alpert et al.
+  $n = 28$ (`T-423`, `V3/C3`); local minimality via Grade-C Theorem C (`T-261`, `V3/C1`)
+  and de Winter (`T-402`, `V3/C3`); global uniqueness of Trump’s $n = 11$ optimum
+  (`T-112`, `V3/C2`, with Hosono’s partial Lean eight-layouts replay `#1297` reviewed
+  Dec 16); DrTorkal’s closed six-ball moduli classification $D^6$ for optimal $n = 17$
+  packings with $560(S - L)$ steep-tilt stability (`T-418`, `T-419`, `V3/C3`); Dewar
+  (2024) contact counts and Alpert et al.
   (2023) hard-square configuration-space homology.
 - **Duality and proof obstructions:** Continuous strong LP duality (`X-027`, settling
   Stromquist’s 2026 question); 1-body point-depth ceiling (`T-058`,
@@ -445,30 +469,30 @@ only (light and dark `:root`), full no-JS rendering, and automatic `V`/`C`/`S` c
    - **Figure 2 (inline `<svg>`): 51-Year Exponent Squeeze (1975–2026)** plotting upper
      exponents descending from $7/11$ to $3/5$ (with Chung–Graham 2020 marked erroneous)
      against lower exponents climbing from $1/2$ through $5/9$ to $3/5$.
-   - **Sortable/filterable table** (`table.js` + `filter-menu.js`) of all $W(x)$ upper,
-     lower, finite-$k$, structural, and covering bounds with columns: Direction, Bound
-     and Regime, Exponent, Constant / Effectiveness (`Explicit`,
-     `Effective in principle`, `Ineffective`, `None`), `V`/`C`/`S` chips, Authors and
-     Year, Standing (`Current`, `Historical`, `Erroneous`, `Pending`), and expandable
-     `<details>` carrying proof method, threshold, review link, and AI-assistance /
-     peer-review disclosure.
+   - **Sortable/filterable table** (`table.js` native `<select data-filter>` controls)
+     of all $W(x)$ upper, lower, finite-$k$, structural, and covering bounds with
+     columns: Direction, Bound and Regime, Exponent, Constant / Effectiveness
+     (`Explicit`, `Effective in principle`, `Ineffective`, `None`), `V`/`C`/`S` chips,
+     Authors and Year, Standing (`Current`, `Historical`, `Erroneous`, `Pending`), and
+     expandable `<details>` carrying proof method, threshold, review link, and
+     AI-assistance / peer-review disclosure.
    - Compact callouts on **Good Squares** ($W = \Theta(W^*)$) and **Covering Waste**
      ($C(x) = O(x^{5/8})$ still standing).
 3. **Section 2 — Deficiency $c^*(k)$ (Just Below Integers):**
    - Left-limit identity $\lim_{x \to k^-} W(x) = c^*(k) + 1$ and why uniform $W(x)$
      lower bounds vanish as $x \to k^-$.
-   - **Figure 3 (inline `<svg>`, driven by `deficiency_family.py`):** **Log-Log
-     Crossover Map of $c^*(k)$** over $k = 10^0\ldots10^{27}$, plotting the exact active
+   - **Figure 3 (inline `<svg>`, verified against `deficiency_family.py`):** **Log-Log
+     Crossover Map of $c^*(k)$** over $k = 10^1\ldots10^{27}$, plotting the active
      upper-bound winners (`Grid/Atlas` → `Fang T-163` → `Daniel / Fang Thm A` →
      `Hosono 25 K^{3/8}`, plus Ryu Thm 1.6 point certificates) against the active
-     lower-bound winners (`c = 1..5` → `Ryu log k, k^{1/4}, k^{1/3}` plus Karakuş’s
-     ineffective $\Omega(k^{3/8})$ slope ray), making the effective-constant gap
-     immediately visible.
+     lower-bound winners (`c = 1..5` → `Ryu log k, k^{1/4}, \sqrt{k}, k^{1/3}` plus
+     Karakuş’s ineffective $\Omega(k^{3/8})$ slope ray), making the effective-constant
+     gap immediately visible.
    - **Three structured tables:** (a) compact dynamically computed small-$k$ $c^*(k)$
      proved-vs-best-packing staircase table (adopting Evan Daniel’s layout, kept live
      from `frontier/`); (b) asymptotic and uniform $c^*(k)$ bounds (filterable by
      direction and effectiveness); (c) fixed-deficit exact families $s(k^2 - c) = k$
-     ($c = 0\ldots6+$), linking directly to `result/t-NNN.html`.
+     ($c = 0\ldots7+$), linking directly to `result/t-NNN.html`.
 4. **Section 3 — Behavior of $s(n)$ Across Rows:**
    - **Figure 4 (inline `<svg>`): Anatomy of a Row $s(k^2 + d) - k$** comparing finite
      atlas excess (at $k = 18$, or the active corpus horizon) against the proved
@@ -529,7 +553,7 @@ breaking existing tests:
      `constant` absent from `upper_bounds`.
    - Extend with an `above_integer_bounds` list (for Kearney–Shiu, Bui/McClenagan
      corollary, Daniel `#1245`, and pending Karakuş `#1245` comment) and a
-     `fixed_deficit_families` list (joining $c = 0\ldots6+$ to `results.yaml`).
+     `fixed_deficit_families` list (joining $c = 0\ldots7+$ to `results.yaml`).
 2. **Add two schema-enforced companion registers under `packing/frontier/`:**
    - `packing/frontier/general-theorems.yaml` + `general-theorems.schema.yaml`
      (`packing.squares:GeneralTheorems/v1`, stable IDs `G-001`, …): structured records
@@ -556,33 +580,36 @@ breaking existing tests:
 
 ### 4. Site Integration, Styling, and Browser Floor
 
-- **Zero new JavaScript for v1:** Reuse `TABLE_SCRIPT` (`table.js`),
-  `FILTER_MENU_SCRIPT` (`filter-menu.js`), `POPOVER_SCRIPT` (`popover.js`), and
-  `rating-tooltips.js`. No additions to `check_site_scripts.FAMILIES` or
-  `tsconfig.overview.json` are required, and every figure and table renders cleanly with
-  JavaScript disabled.
+- **Zero new JavaScript for v1:** Reuse `TABLE_SCRIPT` (`table.js`, using its native
+  `<select data-filter="...">` controls), `POPOVER_SCRIPT` (`popover.js`), and
+  `rating-tooltips.js`. Do not pair `filter-menu.js` with `table.js` (because
+  `filter-menu.js` requires caller-owned selection state and `squares:filterschange`
+  wiring that `table.js` does not consume).
+  No additions to `check_site_scripts.FAMILIES` or `tsconfig.overview.json` are
+  required, and every figure and table renders cleanly with JavaScript disabled.
 - **Colour tokens and SVG discipline:** Document any new semantic plot tokens in
-  `paper-design.md` first and declare them in both light and dark `:root` blocks of
-  `site_style.py` so `devtools.check_colour_tokens` passes with zero raw colours.
+  `packing/devtools/templates/paper-design.md` first and declare them in both light and
+  dark `:root` blocks of `packing/devtools/templates/site.css` (or reuse existing
+  declared tokens there) so `devtools.check_colour_tokens` passes with zero raw colours.
   All four SVGs are deterministic build-time inline `<svg>` generated in Python
-  (`render_asymptotics.py` / helper module), with no titles or prose sentences inside
-  `<svg>` (captions live in `<figcaption>`), fitting cleanly down to 320px viewports.
+  (`render_asymptotics.py`), with no titles or prose sentences inside `<svg>` (captions
+  live in `<figcaption>`), fitting cleanly down to 320px viewports.
 - **Exact site build touchpoints:**
   - New renderer and template: `packing/devtools/render_asymptotics.py` and
     `packing/devtools/templates/asymptotics-article.md`.
   - Navigation and homepage: `packing/devtools/site_navigation.py` (add `Asymptotics`
     under `Results`), `packing/devtools/render_overview.py` (call `render_asymptotics`
-    in the site build and link from `overview-article.md`).
+    in the site build and register all new template/data inputs in
+    `render_overview.inputs()` / `RENDER_INPUTS`).
   - URL inventory and document registry: `packing/devtools/site_urls.py`,
-    `packing/devtools/site-urls.yaml`, `docs/project/site-urls.md` (`site_urls --write`
-    and `--check --history-ref origin/main`), and `site_documents.RECORD_PAGES`.
-  - Changelog and news links: update `render_changelog._target()` so references to
-    `packing/frontier/asymptotic-waste-bounds.yaml` resolve to `asymptotics.html`
-    instead of raw GitHub YAML.
+    `packing/site-urls.yaml`, `docs/project/site-urls.md` (`site_urls --write` and
+    `--check --history-ref origin/main`), and `site_documents.RECORD_PAGES`.
   - Cross-links: bottom `.site-action-row` of `frontier.html` and `results.html`, plus
-    `index.html`.
-  - Deployment triggers: add the new renderer, template, and YAML/schema paths to both
-    `push` and `pull_request` path filters in `.github/workflows/pages.yml`.
+    `tutorials.html` and `resources.html` (preserving canonical GitHub URLs in
+    `render_changelog._target()` per `test_changelog.py`).
+  - Deployment triggers: keep `render_overview.inputs()` and both `push` and
+    `pull_request` path filters in `.github/workflows/pages.yml` synchronized (enforced
+    by `test_the_pages_filter_covers_every_overview_input`).
 
 ### 5. Research Survey Revisions
 
@@ -604,8 +631,8 @@ Revise four survey surfaces so the dual-frontier framing is consistent everywher
 3. **[`SYNOPSIS.md`](../../../../SYNOPSIS.md) (and its published `synopsis/` slices):**
    - `## The Problem`: introduce $W(x)$, $c^*(k)$, and $s(n)$ together as the three
      faces of the packing problem.
-   - `## The Lay of the Land, by n`: frame finite counts alongside the large-$n$ regime
-     and link to `asymptotics.html`.
+   - ``## The Lay of the Land, by `n` ``: frame finite counts alongside the large-$n$
+     regime and link to `asymptotics.html`.
    - `## Theoretical Results`: replace the early $n = 11$/$n = 5$-only scope with an
      up-to-date summary of the asymptotic bounds, infinite-family theorems, exact-side
      Galois results, moduli topology, and continuous LP duality (linking to the
@@ -641,10 +668,12 @@ followed by prose/tutorial updates and optional register unification.
 ### Phase 1: Structured Registers, Schema Contracts, and Pending Intake Triage
 
 - [ ] Triage and verify pending asymptotic items before page launch:
-  - Run intake and Stage 4 review on Hakan Karakuş’s `#1245` comment 1 (`8be3389`,
-    claimed $\delta_k \asymp k^{-2/5}$) and `79e7a2e` (`think-s786`, claimed uniform
-    $W(k - \delta) \ge c\,k^{3/8}$), plus Evan Daniel’s `13da782` (`think-pf37`) as
-    historical $k^{2/5}$ context.
+  - Run intake and Stage 4 review on Hakan Karakuş’s `#1245` comment 1 (`8be3389`, bead
+    `think-unl7`, claimed $\delta_k \asymp k^{-2/5}$) and `79e7a2e` (`think-s786`,
+    claimed uniform $W(k - \delta) \ge c\,k^{3/8}$), plus Evan Daniel’s `13da782`
+    (`think-pf37`) as historical $k^{2/5}$ context, and record the December 16–19 Stage
+    4 reviews for $c = 6$ (`#1290`, `#1306`, `#1309`), $c = 7$ (`#1330`, `#1331`), and
+    $n = 11$ Lean (`#1297`).
   - Run the short-wall local Lean replays where a Lean host is available (`#1245`,
     `#1143`, `T-386`, `think-iie2`) so ratings are as current as possible on launch.
   - Verify primary sources for Erdős Problem #106 (`erdosproblems.com/106`, reported
@@ -667,26 +696,29 @@ followed by prose/tutorial updates and optional register unification.
 
 ### Phase 2: `asymptotics.html`, Inline SVG Figures, and Dual-Frontier Site Integration
 
-- [ ] Add any required plot semantic colour tokens to `paper-design.md` and both light
-  and dark `:root` blocks of `site_style.py`.
+- [ ] Add any required plot semantic colour tokens to
+  `packing/devtools/templates/paper-design.md` and both light and dark `:root` blocks of
+  `packing/devtools/templates/site.css` (or reuse declared tokens there).
 - [ ] Implement `packing/devtools/render_asymptotics.py` and
   `packing/devtools/templates/asymptotics-article.md`:
   - Build the Executive 3-Card Frontier Strip and Sections 1–5 directly from
     `asymptotic-waste-bounds.yaml`, `general-theorems.yaml`, `open-questions.yaml`,
-    `results.yaml`, `frontier/`, and `deficiency_family.py` (with zero prose scraping
-    and dynamic computation of the small-$k$ $c^*(k)$ staircase table and first open
-    non-integer plateau).
+    `results.yaml`, and `frontier/` (with zero prose scraping, dynamic computation of
+    the small-$k$ $c^*(k)$ staircase table and first open non-integer plateau, and
+    pure-stdlib curve helpers parity-tested against `deficiency_family.py` so
+    `render_overview` does not pull `cases.asymptotic` into change-scoped import
+    closures).
   - Build the four deterministic inline `<svg>` figures: One-Cycle Phase Diagram,
-    51-Year $W(x)$ Exponent Squeeze, Log-Log $c^*(k)$ Crossover Map (from
-    `deficiency_family.py`), and Row Anatomy $s(k^2 + d) - k$.
-  - Reuse `table.js`, `filter-menu.js`, `popover.js`, and `rating-tooltips.js` with zero
-    new JavaScript.
+    51-Year $W(x)$ Exponent Squeeze, Log-Log $c^*(k)$ Crossover Map (parity-verified
+    against `deficiency_family.py`), and Row Anatomy $s(k^2 + d) - k$.
+  - Reuse `table.js` (native `<select data-filter>` controls), `popover.js`, and
+    `rating-tooltips.js` with zero new JavaScript.
 - [ ] Wire `asymptotics.html` into `site_navigation.py` (`Results → Asymptotics`),
-  `render_overview.py`, `site_urls.py` (`site-urls.yaml` and
-  `docs/project/site-urls.md`), `site_documents.RECORD_PAGES`,
-  `render_changelog._target()`, `.github/workflows/pages.yml` (both `push` and
-  `pull_request` paths), and cross-links on `frontier.html`, `results.html`, and
-  `index.html`.
+  `render_overview.py` (including `render_overview.inputs()` / `RENDER_INPUTS`),
+  `site_urls.py` (`packing/site-urls.yaml` and `docs/project/site-urls.md`),
+  `site_documents.RECORD_PAGES`, `.github/workflows/pages.yml` (both `push` and
+  `pull_request` paths), and cross-links on `frontier.html`, `results.html`,
+  `tutorials.html`, and `resources.html`.
 - [ ] Update `packing/devtools/templates/frontier-article.md` (`frontier.html`) to frame
   finite vs. asymptotic frontiers and surface the standing asymptotic summary callout.
 
@@ -696,8 +728,8 @@ followed by prose/tutorial updates and optional register unification.
   - [`packing/frontier/README.md`](../../../../packing/frontier/README.md)
     (dual-frontier framing and new schema inventory).
   - [`SYNOPSIS.md`](../../../../SYNOPSIS.md) (`## The Problem`,
-    `## The Lay of the Land, by n`, `## Theoretical Results`, `## Where This Stands`,
-    plus regenerated `### Document Map`).
+    ``## The Lay of the Land, by `n` ``, `## Theoretical Results`,
+    `## Where This Stands`, plus regenerated `### Document Map`).
   - [`docs/project/research/research-2026-08-22-packing-11-unit-squares.md`](../../research/research-2026-08-22-packing-11-unit-squares.md)
     (dated pointer addendum above `### Asymptotic theory, and why it does not help`,
     preserving historical text verbatim).
@@ -737,9 +769,9 @@ followed by prose/tutorial updates and optional register unification.
   `upper_bounds`).
 - **Renderer and dynamic-metric tests:** Add unit tests for `render_asymptotics.py`
   verifying deterministic HTML and inline SVG output, exact data-driven plot coordinates
-  from `deficiency_family.py`, live small-$k$ $c^*(k)$ staircase table computation, live
-  first-open-plateau computation, no broken `T-NNN` or review links, and zero raw
-  unrendered LaTeX or unescaped table bars.
+  parity-verified against `deficiency_family.py`, live small-$k$ $c^*(k)$ staircase
+  table computation, live first-open-plateau computation, no broken `T-NNN` or review
+  links, and zero raw unrendered LaTeX or unescaped table bars.
 - **Site, accessibility, and browser floor:** Run `site_urls --check --history-ref
   origin/main`, `devtools.check_colour_tokens`, `devtools.check_no_embedded_js`,
   `test_site_navigation.py` (including 35em prose measure and 320px mobile viewport),
@@ -838,10 +870,11 @@ followed by prose/tutorial updates and optional register unification.
 - Plan tracking beads: epic `think-1yn9` (Phase 1 `think-kpvh`, Phase 2 `think-7nv2`,
   Phase 3 `think-fb7m`, Phase 4 `think-zxxr`).
 - Related tracking beads: `think-kqi1` (infinite theorem families in result schemas),
-  `think-s786` (Karakuş `79e7a2e` uniform below-integer waste), `think-pf37` (Daniel
-  `13da782` $k^{2/5}$ Lean bound), `think-8n5b` (intake pass 2026-12-06), `think-t4at`
-  and `think-iie2` (`T-395`), `think-8hk1` (`T-081`), `think-0h7r` (`T-298`),
-  `think-6ojx` (`T-421`), `think-fqp6` (`RyuLayers`).
+  `think-s786` (Karakuş `79e7a2e` uniform below-integer waste), `think-unl7` (Karakuş
+  `8be3389` above-integer comment), `think-pf37` (Daniel `13da782` $k^{2/5}$ Lean
+  bound), `think-8n5b` (intake pass 2026-12-06), `think-t4at` and `think-iie2`
+  (`T-395`), `think-hwpr` (`T-081`), `think-0h7r` (`T-298`), `think-6ojx` (`T-421`),
+  `think-fqp6` (`RyuLayers`).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
