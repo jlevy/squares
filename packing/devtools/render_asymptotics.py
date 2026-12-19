@@ -19,6 +19,7 @@ from __future__ import annotations
 import html
 import itertools
 import math
+import re
 from collections.abc import Mapping, Sequence
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -493,11 +494,14 @@ def compute_n2_live_bracket(cases: Sequence[Mapping[str, Any]]) -> dict[str, Any
 def compute_v4_c4_gap(
     asym: Mapping[str, Any] | None, gen: Mapping[str, Any] | None
 ) -> dict[str, int]:
-    """Count 2025-2026 wave entries with V4/C4 peer review vs V3/C3 and C1 replay backlog."""
+    """Count 2025-2026 square-packing wave entries across mutually exclusive rating buckets."""
     total = 0
     v4_c4 = 0
     v3_c3 = 0
-    c1_pending = 0
+    v3_c2 = 0
+    v3_c1_analytic = 0
+    replay_pending = 0
+    unrated = 0
     rows: list[Mapping[str, Any]] = []
     if asym:
         for section in (
@@ -509,12 +513,16 @@ def compute_v4_c4_gap(
         ):
             rows.extend(canonical_asymptotic_rows(asym, section))
     if gen:
-        rows.extend(row for row in (gen.get("theorems") or []) if isinstance(row, Mapping))
+        rows.extend(
+            row
+            for row in (gen.get("theorems") or [])
+            if isinstance(row, Mapping) and row.get("status") != "adjacent"
+        )
     for row in rows:
         year = row.get("year")
         rungs = row.get("rungs")
         is_wave = (isinstance(year, int) and year >= 2025) or (
-            year is None and isinstance(rungs, Mapping) and row.get("deficit", 0) >= 4
+            year is None and isinstance(rungs, Mapping) and int(row.get("deficit", 0)) >= 1
         )
         if not is_wave:
             continue
@@ -522,17 +530,26 @@ def compute_v4_c4_gap(
         if isinstance(rungs, Mapping):
             v = int(rungs.get("V", 0))
             c = int(rungs.get("C", 0))
-            if v >= 4 or c >= 4:
+            if v >= 4 and c >= 4:
                 v4_c4 += 1
-            elif v == 3 and c == 3:
+            elif v >= 3 and c >= 3:
                 v3_c3 += 1
-            elif c == 1:
-                c1_pending += 1
+            elif v >= 3 and c == 2:
+                v3_c2 += 1
+            elif v >= 3 and c == 1:
+                v3_c1_analytic += 1
+            else:
+                replay_pending += 1
+        else:
+            unrated += 1
     return {
         "total": total,
         "v4_c4": v4_c4,
         "v3_c3": v3_c3,
-        "c1_pending": c1_pending,
+        "v3_c2": v3_c2,
+        "v3_c1_analytic": v3_c1_analytic,
+        "replay_pending": replay_pending,
+        "unrated": unrated,
     }
 
 
@@ -663,7 +680,7 @@ def phase_diagram_svg() -> str:
 
 def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
     """Figure 2: 51-Year W(x) Exponent Squeeze (1975-2026) driven from YAML."""
-    x0, x1 = 76.0, 710.0
+    x0, x1 = 96.0, 714.0
     y0, y1 = 248.0, 34.0
     y_min, y_max = 0.48, 0.66
     year_min, year_max = 1974.0, 2027.0
@@ -930,9 +947,13 @@ def cstar_crossover_svg() -> str:
         return "M " + " L ".join(pts) if pts else ""
 
     # Upper envelope: exact integer values across every regime up to 10^27.
+    # For k = 12..14 Arslanov's k - 1 (G-009) leads Daniel/Fang before Fang T-163 at k = 15.
     early_upper_pts = [
-        (math.log10(k), math.log10(min(daniel_layers(k), fang_theorem_a(k))))
-        for k in (10, 12, 14)
+        (
+            math.log10(k),
+            math.log10(min(k - 1 if k >= 12 else 999, daniel_layers(k), fang_theorem_a(k))),
+        )
+        for k in (10, 11, 12, 13, 14)
     ]
     fang_pts = [
         (math.log10(k), math.log10(max(1, val))) for k, val in FANG_THEOREM_TWO_SAMPLES.items()
@@ -963,7 +984,8 @@ def cstar_crossover_svg() -> str:
         (lk, math.log10(0.1 * (10.0 ** (0.25 * lk)) - 1.0))
         for lk in (math.log10(4.62e12), 14.0, 16.0, 18.0, 20.0, 24.0, 27.0)
     ]
-    # A-011 best effective frontier: sqrt(k) on [4e8, 3.5e17], then k^{1/3} on [3.5e17, 10^27].
+    # A-011 best effective frontier: theorem starts at 10^8 where 1e-4 sqrt(k) - 1 = 0;
+    # plotted from k = 4e8 where c*(k) >= 1 crosses the 10^0 baseline.
     ryu_sqrt_1 = [
         (lk, math.log10(1e-4 * (10.0 ** (0.5 * lk)) - 1.0))
         for lk in (math.log10(4e8), 9.0, 10.0, 12.0, 14.0, math.log10(2.5e15))
@@ -981,7 +1003,8 @@ def cstar_crossover_svg() -> str:
         (24.0, math.log10(0.06285 * (10.0**8.0) - 1.0)),
         (27.0, math.log10(0.06285 * (10.0**9.0) - 1.0)),
     ]
-    karakus_ray = [(lk, 1.8 + 0.375 * (lk - 10.0)) for lk in (10.0, 14.0, 18.0, 22.0, 27.0)]
+    # Illustrative slope ray (constant ineffective; offset chosen for legibility).
+    karakus_ray = [(lk, 1.5 + 0.375 * (lk - 10.0)) for lk in (10.0, 14.0, 18.0, 22.0, 27.0)]
     ryu_certs = (
         (5.0, math.log10(1583)),
         (6.0, math.log10(3972)),
@@ -1001,9 +1024,10 @@ def cstar_crossover_svg() -> str:
         elems.append(_svg_text("asym-label", xx, y0 + 18, f"10^{lk}", anchor="middle"))
 
     cross_x = sx(math.log10(145_265))
+    cross_y = sy(math.log10(wand125_theorem_1(145_265)))
     elems.extend(
         [
-            _svg_line("asym-grid", cross_x, y1, cross_x, y0, dash="4 4"),
+            _svg_line("asym-grid", cross_x, y1, cross_x, cross_y, dash="4 4"),
             _svg_line("asym-axis", x0, y0, x1, y0),
             _svg_line("asym-axis", x0, y1, x0, y0),
             _svg_path("asym-curve-muted", _d(ryu_u_pts), dash="5 4"),
@@ -1024,42 +1048,42 @@ def cstar_crossover_svg() -> str:
         [
             _svg_text(
                 "asym-annot-upper",
-                sx(1.4),
-                sy(3.7),
-                "Daniel / Fang Thm A (4\u221a2 \u221ak)",
+                sx(1.9),
+                sy(0.30),
+                "Daniel / Fang (4\u221a2 \u221ak)",
             ),
             _svg_text(
                 "asym-annot-muted",
-                sx(24.0),
-                sy(11.15),
+                sx(21.2),
+                sy(11.45),
                 "Ryu v1.1 (42.09\u219240.62 k^(3/8))",
                 anchor="end",
             ),
             _svg_text(
                 "asym-annot-upper",
-                sx(26.5),
-                sy(9.8),
+                sx(15.2),
+                sy(9.55),
                 "Hosono #1249: \u230825 K^(3/8)\u2309 \u2212 2",
                 anchor="end",
             ),
-            _svg_text("asym-annot-muted", cross_x + 5, y1 + 14, "K = 145,265 crossover"),
+            _svg_text("asym-annot-muted", cross_x + 6, sy(11.45), "K = 145,265 crossover"),
             _svg_text(
                 "asym-annot-lower",
-                sx(26.5),
+                sx(26.8),
                 sy(8.45),
-                "Karaku\u015f \u03a9(k^(3/8)) slope (ineffective c)",
+                "Karaku\u015f \u03a9(k^(3/8))",
                 anchor="end",
             ),
             _svg_text(
                 "asym-annot-lower",
-                sx(26.5),
-                sy(6.35),
-                "Ryu A-011: \u221ak \u2192 0.06285 k^(1/3) (best effective)",
+                sx(26.8),
+                sy(2.35),
+                "Ryu A-011: \u221ak \u2192 0.06285 k^(1/3)",
                 anchor="end",
             ),
             _svg_text(
                 "asym-annot-muted",
-                sx(26.5),
+                sx(26.8),
                 sy(0.85),
                 "Ryu \u23080.0353 ln k\u2309 \u2212 1 (k > 2\u00d710^12)",
                 anchor="end",
@@ -1145,7 +1169,14 @@ def row_anatomy_svg(cases: Sequence[Mapping[str, Any]], k: int = 17) -> str:
             _svg_line("asym-axis", x0, y1, x0, y0),
         ]
     )
-    tick_ds = sorted({0, max_d, k, *(round(max_d * i / 6) for i in range(1, 6))})
+    # Keep 0, k (row midpoint), and max_d, adding interior ticks only when well separated.
+    min_gap = max(2, round(0.11 * max_d))
+    kept = [0, k, max_d]
+    for i in range(1, 6):
+        cand = round(max_d * i / 6)
+        if all(abs(cand - existing) >= min_gap for existing in kept):
+            kept.append(cand)
+    tick_ds = sorted(kept)
     for d in tick_ds:
         xx = sx(float(d))
         elems.append(_svg_line("asym-tick", xx, y0, xx, y0 + 5))
@@ -1599,6 +1630,19 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
     )
 
 
+_BRACED_SUP_RE = re.compile(r"\^\{([^{}]+)\}")
+_BRACED_SUB_RE = re.compile(r"_\{([^{}]+)\}")
+_SIMPLE_EXP_RE = re.compile(r"([A-Za-z0-9)\]])\^([0-9]+)\b")
+
+
+def _format_plain_scripts(text: str) -> str:
+    """HTML-escape plain prose and convert ASCII TeX scripts (^{...}, _{...}, x^2) cleanly."""
+    escaped = _esc(text)
+    escaped = _BRACED_SUP_RE.sub(r"<sup>\1</sup>", escaped)
+    escaped = _BRACED_SUB_RE.sub(r"<sub>\1</sub>", escaped)
+    return _SIMPLE_EXP_RE.sub(r"\1<sup>\2</sup>", escaped)
+
+
 def pending_intake_block(asym: Mapping[str, Any]) -> str:
     """Callout list of unregistered external claims tracked in intake watches or comments."""
     items = canonical_asymptotic_rows(asym, "pending_intake")
@@ -1616,12 +1660,14 @@ def pending_intake_block(asym: Mapping[str, Any]) -> str:
             meta += f" \u00b7 bead <code>{_esc(row['bead'])}</code>"
         lis.append(
             f'<li id="{_esc(rid)}">{_chip("Pending intake", kind="caution")} '
-            f"{_chip(actor, kind='neutral')} <strong>{_esc(row['claim'])}</strong><br>"
-            f'<span class="site-cell-quiet">{meta}. {_esc(row["status_note"])}</span></li>'
+            f"{_chip(actor, kind='neutral')} "
+            f"<strong>{_format_plain_scripts(str(row['claim']))}</strong><br>"
+            f'<span class="site-cell-quiet">{meta}. '
+            f"{_format_plain_scripts(str(row['status_note']))}</span></li>"
         )
     items_html = "".join(lis)
     return (
-        '<div class="site-asym-callout">'
+        '<div id="pending-intake" class="site-asym-callout">'
         "<h3>Pending Intake (Unreviewed Claims)</h3>"
         f"<ul>{items_html}</ul></div>"
     )
@@ -1808,7 +1854,9 @@ def _format_dynamic_metric(
         text = (
             f" Live register metric (2025\u20132026 wave): {v4_gap['v4_c4']} of "
             f"{v4_gap['total']} entries carry V4/C4 peer review ({v4_gap['v3_c3']} at "
-            f"V3/C3, {v4_gap['c1_pending']} at C1 awaiting replay)."
+            f"V3/C3, {v4_gap['v3_c2']} at V3/C2, {v4_gap['v3_c1_analytic']} at V3/C1 "
+            f"audited/unformalized, {v4_gap['replay_pending']} awaiting replay, "
+            f"{v4_gap['unrated']} unrated preprints)."
         )
     return text
 
