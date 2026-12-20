@@ -1773,11 +1773,11 @@ governed by distinct proof methods:
   monotonicity—joining earlier small-`k` `V3/C3` covers to settle $c = 4$ for all
   $k \ge 5$ and $c = 5$ for all $k \ge 7$—while Poojan Vachharajani’s Lean 4.36.0
   $k \ge 11$ formalization `T-428` stays `V0/C1` pending ~1,700 CPU-h replay under
-  `think-gyoy`). At $c = 7$, four December 19 Stage 4 `V3/C3` reviews cover every
-  $k \ge 11$ (`#1333` Karakuş $11 \le k \le 14$, `#1325` de Winter $15 \le k \le 18$,
-  `#1330` de Winter $19 \le k \le 33$, and `#1331` Vachharajani uniform $k \ge 22$ at
-  `V3/C3`, with unbuilt Lean cells $k = 19\ldots 21$ at `V0/C1` and those values
-  cross-confirmed via `#1330`) awaiting Stage 5 registration.
+  `think-gyoy`). At $c = 7$, Wave 2B registered $s(k^2 - 7) = k$ at `V3/C3` for every
+  $k \ge 11$: Karakuş `T-437` ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$)
+  and `T-442` ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at
+  `V3/C3`, with unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`,
+  values cross-confirmed via `T-442`).
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s

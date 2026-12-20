@@ -889,8 +889,8 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "771,603 bytes. On 17-19 December 2026, adding the asymptotic and "
             "infinite-family proof methods, expanded notation and vocabulary tables, "
             "open-questions references, and PR #1337 review updates (think-fb7m) takes "
-            "prepared HTML to 952,088 bytes locally, past 800,000, so the ceiling moves to "
-            "975,000 as a measured choice, leaving 22,912 bytes of headroom. Byte "
+            "prepared HTML to 953,703 bytes locally, past 800,000, so the ceiling moves to "
+            "975,000 as a measured choice, leaving 21,297 bytes of headroom. Byte "
             "measurement only; timing was not re-measured."
         ),
     ),
