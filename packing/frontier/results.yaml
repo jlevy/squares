@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-19'
+last_reviewed: '2026-12-20'
 results:
   - id: T-001
     kind: lower-bound
@@ -66744,6 +66744,103 @@ results:
       An independent clean-room re-implementation of all 26,680 cases would elevate
       confirmation to independent-implementation; a second adversarial review and retained
       human oversight record would reach V4/C4.
+  - id: T-454
+    kind: lower-bound
+    registered: '2026-12-20'
+    landed: '2026-12-20'
+    headline: 'de Winter raises 94 strict lower bounds (`n = 325..733`) and `s(n)² > n + 49/8` to `k = 20`'
+    claim: >-
+      Joost de Winter proves 94 raised strict unrestricted lower bounds across n = 325..733
+      (89 v2 area-density certificates covering 325..350, 362..390, 401..431, 455, 628, and
+      731; 1 new strict line-measure bound s(351) > 18.898; and 4 strict bounds by square
+      deletion at 456, 629, 732, and 733, bracketing 27.145 < s(731) <= 27.523850947699 with
+      #1332), upgrades 6 non-strict #1330 line bounds at 352, 353, 391, 392, 432, and 433
+      from >= to > at unchanged decimals via Hakan Karakuş’s nonintegral-board aligned-tile
+      perturbation, and extends the unused-area corollary s(n)^2 > n + 49/8 across all 96
+      counts with 18 <= k <= 20 and k^2 < n <= (k + 1)^2 - 7 (all 276 counts for
+      9 <= k <= 20 when combined with T-440, T-442, and T-443; 19 December 2026,
+      JoostdeWinter/square-packing, lower_bounds_dec19_area/, MIT licence,
+      jlevy/squares#1344, GPT-6.3 Astra / ChatGPT and Codex disclosed with Claude Opus 5.5
+      commit trailer per finding F1).
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.3 Astra
+      and Claude Opus 5.5) audited all v2 area and strict line C++17/Python verifiers
+      line-by-line, checked 547/547 SHA256SUMS, reproduced with the producer’s code all 89
+      area proofs (7,476 angular roots, 461,526,141 nodes, 257,498,205 leaves, 89/89
+      byte-identical to archived Linux/GCC receipts) and all 7 line proofs (538,176 roots,
+      87,530,547 visits; dual UBSan checkers on n = 351) offline in 697.55 s wall (0.75339
+      CPU-hours), passed 55,295 v2 and 26,475 v1 rational clips under UBSan, independently
+      audited all 89 density integrals, 89 prepaid allowances, 7 line budgets, 100 comparison
+      rows, and 276 intervals in exact Fraction arithmetic (0/100 contradictions against main
+      upper bounds and universal lower bounds), and rejected 8/8 UBSan negative mutants
+      (1344-M1 to 1344-M6).
+    scope:
+      n_values: [325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 455, 456, 628, 629, 731, 732, 733]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 4
+      rationale: >-
+        Broad beyond-horizon corpus advance raising 94 strict lower bounds across
+        n = 325..733 (direct gains 0.016358 to 0.050999, median 0.027311), upgrading 6
+        non-strict #1330 line bounds to strict inequalities, and extending the unused-area
+        corollary s(n)^2 > n + 49/8 through k = 20 (all 276 counts for 9 <= k <= 20 combined
+        with T-440, T-442, and T-443), confirmed across all 96 certificates at V3/C3.
+      scored: '2026-12-20'
+      by: >-
+        Stage 5 registration, confirming S4 from
+        docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter n325-733 lower bounds 2026-12-19]']
+      published: '2026-12-19'
+    composition: >-
+      All 96 direct certificates (89 area + 7 line) plus 4 deletion consequences are
+      confirmed, reproduced with the producer’s code alongside clean-room exact Fraction
+      accounting and 8/8 UBSan mutant controls (E-de-winter-1344-lower-replay,
+      V-de-winter-1344-source-verify, V-de-winter-1344-review-exact) paired with the
+      author’s report (E-de-winter-1344-lower-report).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane L (distinct AI system
+          family from OpenAI GPT-6.3 Astra and Claude Opus 5.5)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Line-by-line audit of replay.py, v2src/, and lines/{verify.py,check.cpp,original.cpp};
+          offline replay of all 89 area proofs (89/89 byte-identical to archived Linux/GCC
+          receipts) and 7 line proofs (dual UBSan on n = 351); 55,295 v2 and 26,475 v1 UBSan
+          rational clips; clean-room exact Fraction audit of 89 densities, 89 allowances, 7
+          line budgets, 100 comparison rows, and 276 intervals; and 8/8 UBSan negative
+          mutants (1344-M1 to 1344-M6).
+        verdict: accepted
+        covers: [T-454]
+    evidence:
+      - E-de-winter-1344-lower-report
+      - E-de-winter-1344-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md
+      - packing/resources/web/de-winter-1344-review-2026-12-19/README.md
+      - packing/resources/web/de-winter-1344-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/de-winter-1344-review-2026-12-19/out/custody.json
+      - packing/resources/web/de-winter-1344-review-2026-12-19/out/cleanroom_audit_receipt.json
+      - packing/resources/web/de-winter-1344-review-2026-12-19/out/replay_comparison_receipt.json
+    controls:
+      - packing/resources/web/de-winter-1344-review-2026-12-19/out/mutants_1344_receipt.json
+    notes: >-
+      Registered on 20 December 2026 for jlevy/squares#1344 (Joost de Winter,
+      JoostdeWinter/square-packing, MIT licence) at V3/C3 (S4). All 100 counts lie strictly
+      beyond the n = 1..324 case corpus (325..733), so zero n-001..324.md case files change.
+      Upgrades 6 non-strict T-441 (#1330) line bounds at 352, 353, 391, 392, 432, 433 to
+      strict inequalities and brackets 27.145 < s(731) <= 27.523850947699 with #1332. Zero
+      third-party bytes in Git under OR-18.
+    next_rung: >-
+      An independent clean-room re-implementation of the v2 area-density and strict
+      line-measure verifiers would elevate confirmation to independent-implementation; a
+      second adversarial review and retained human oversight record would reach V4/C4.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

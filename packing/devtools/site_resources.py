@@ -517,7 +517,11 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "at V3/C1 pending Linux/GCC replay for 240 (T-411, #1247) and 71, 273, 304 "
             "and earlier 308 (T-413 to T-416, #1248). Six further upper-bound houses at "
             "127, 232, 271, 306, 308 (T-430 to T-434, #1277) and 211 (T-435, #1326) are "
-            "confirmed at V3/C3 and adopted with strong-generator regularized views."
+            "confirmed at V3/C3 and adopted with strong-generator regularized views. Exact "
+            "optimality s(k^2 - 7) = k for 15 <= k <= 33 (T-439, T-442; #1325, #1330), "
+            "205 and 25 lower bounds (T-440, T-441), and 94 raised strict beyond-horizon "
+            "lower bounds across 325 to 733 with 6 strictness upgrades and s(n)^2 > n + "
+            "49/8 through k = 20 (T-454, #1344) are confirmed at V3/C3."
         ),
     ),
     (

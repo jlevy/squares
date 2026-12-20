@@ -1,0 +1,206 @@
+{
+  "issue": 1344,
+  "author": "JoostdeWinter",
+  "lane": "L",
+  "reviewer_model_family": "Gemini (Antigravity)",
+  "producer_ai_disclosure": {
+    "issue_and_readme": "GPT-6.3 Astra",
+    "cpp_headers": "OpenAI ChatGPT and Codex",
+    "commit_trailer": "Co-Authored-By: Claude Opus 5.5",
+    "mismatch_noted": true
+  },
+  "verdict": "V3/C3",
+  "reviewed_at_main_commit": "fbbc7b0810a7c4bb8a9596c3b2d3ffaa9a38e85e",
+  "witness_manifest_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5",
+  "pinned_upstream": {
+    "repo": "JoostdeWinter/square-packing",
+    "commit": "370c42de4507152cd9ab2bd7be0e33b1059e0042",
+    "folder": "lower_bounds_dec19_area",
+    "subtree_git_tree": "a10a4b523eee882250e69be49a15728ab2fdc0f1",
+    "license": "MIT",
+    "license_sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+    "file_count_total": 549,
+    "file_count_subtree": 548,
+    "total_bytes": 7627272,
+    "sha256sums_verified": 547,
+    "sha256sums_total": 547
+  },
+  "claims": {
+    "raised_strict_lower_bounds": 94,
+    "area_certificates": 89,
+    "new_line_certificates": 1,
+    "strict_upgrades_of_1330": 6,
+    "monotonicity_deletion_bounds": 4,
+    "direct_increases": 90,
+    "direct_min_gain": {
+      "n": 337,
+      "gain": 0.016357578396,
+      "new": "18.524",
+      "old": "18.507642421604"
+    },
+    "direct_median_gain": 0.0273113785,
+    "direct_max_gain": {
+      "n": 628,
+      "gain": 0.0509992,
+      "new": "25.174",
+      "old": "25.1230008"
+    },
+    "intervals_s2_gt_n_plus_49_8_total": 276,
+    "intervals_k18_20_mins": {
+      "18": {
+        "n": 346,
+        "side": "18.765",
+        "empty_area_exact": "245009/40000",
+        "empty_area_float": 6.125225
+      },
+      "19": {
+        "n": 389,
+        "side": "19.8778",
+        "empty_area_exact": "153173321/25000000",
+        "empty_area_float": 6.12693284
+      },
+      "20": {
+        "n": 406,
+        "side": "20.3009",
+        "empty_area_exact": "612654081/100000000",
+        "empty_area_float": 6.12654081
+      }
+    },
+    "n731_interval_with_1332_ub": {
+      "lb": "27.145",
+      "ub_1332": "27.523850947699",
+      "ub_main_manifest": 27.525116956014198,
+      "gap_with_1332": 0.378850947699
+    }
+  },
+  "frontier_comparison": {
+    "ub_contradictions_vs_main_manifest": 0,
+    "tightest_gap_to_main_ub": {
+      "n": 392,
+      "lb": "19.975",
+      "ub": 20.0,
+      "gap": 0.025
+    },
+    "lb_contradictions_vs_main_universal": 0
+  },
+  "replay": {
+    "host": "Apple M1 Pro (arm64 macOS, Apple clang 21.0.0)",
+    "jobs": 4,
+    "wall_seconds_total": 697.55,
+    "cpu_seconds_total": 2712.22,
+    "cpu_hours_total": 0.75339,
+    "area_wall_seconds": 577.46,
+    "area_cpu_seconds": 2264.08,
+    "line_wall_seconds": 120.09,
+    "line_cpu_seconds": 448.14,
+    "area_proofs_passed": 89,
+    "area_roots_checked": 7476,
+    "area_nodes_total": 461526141,
+    "area_leaves_total": 257498205,
+    "area_receipts_byte_identical_to_linux_gcc": 89,
+    "line_proofs_passed": 7,
+    "line_comparison": [
+      {
+        "n": 351,
+        "side": "9449/500",
+        "roots": 80143,
+        "arch_roots": 80143,
+        "fresh_visits": 8762897,
+        "arch_visits": 8762855,
+        "delta_visits": 42,
+        "fresh_depth": 46,
+        "arch_depth": 46
+      },
+      {
+        "n": 352,
+        "side": "4733/250",
+        "roots": 68607,
+        "arch_roots": 68607,
+        "fresh_visits": 4621499,
+        "arch_visits": 4621495,
+        "delta_visits": 4,
+        "fresh_depth": 31,
+        "arch_depth": 31
+      },
+      {
+        "n": 353,
+        "side": "18971/1000",
+        "roots": 68607,
+        "arch_roots": 68607,
+        "fresh_visits": 17384369,
+        "arch_visits": 17384383,
+        "delta_visits": -14,
+        "fresh_depth": 37,
+        "arch_depth": 37
+      },
+      {
+        "n": 391,
+        "side": "2492/125",
+        "roots": 75712,
+        "arch_roots": 75712,
+        "fresh_visits": 5107287,
+        "arch_visits": 5107293,
+        "delta_visits": -6,
+        "fresh_depth": 30,
+        "arch_depth": 30
+      },
+      {
+        "n": 392,
+        "side": "799/40",
+        "roots": 75712,
+        "arch_roots": 75712,
+        "fresh_visits": 21481434,
+        "arch_visits": 21481414,
+        "delta_visits": 20,
+        "fresh_depth": 37,
+        "arch_depth": 37
+      },
+      {
+        "n": 432,
+        "side": "20939/1000",
+        "roots": 84700,
+        "arch_roots": 84700,
+        "fresh_visits": 7170456,
+        "arch_visits": 7170470,
+        "delta_visits": -14,
+        "fresh_depth": 28,
+        "arch_depth": 28
+      },
+      {
+        "n": 433,
+        "side": "10487/500",
+        "roots": 84700,
+        "arch_roots": 84700,
+        "fresh_visits": 23002605,
+        "arch_visits": 23002599,
+        "delta_visits": 6,
+        "fresh_depth": 50,
+        "arch_depth": 50
+      }
+    ],
+    "n351_dual_ubsan_passed": true,
+    "check_v2_ubsan_rational_clips": 55295,
+    "selftest_ubsan_rational_clips": 26475,
+    "compiler_warnings_wall_wextra": 0
+  },
+  "negative_mutants": {
+    "all_rejected": true,
+    "count": 8,
+    "ids": [
+      "1344-M1",
+      "1344-M2",
+      "1344-M3a",
+      "1344-M3b",
+      "1344-M4a",
+      "1344-M4b",
+      "1344-M5",
+      "1344-M6"
+    ]
+  },
+  "non_blocking_findings": [
+    "F1: AI-authorship disclosure mismatch (issue/README credit GPT-6.3 Astra; commit carries Co-Authored-By: Claude Opus 5.5).",
+    "F2: Non-stable std::sort(..., a.l < b.l) in lines/check.cpp:521 and lines/original.cpp:309 causes minor visit deltas (+42,+4,-14,-6,+20,-14,+6 out of 4.6M-23.0M) on macOS libc++ vs Linux libstdc++ with zero soundness impact; lines/verify.py passes cleanly on macOS.",
+    "F3: replay.py stdout omits deletion print for n=456 (whose direct source n=455 is in prior.csv rather than bounds.csv); n=455 passes full geometric replay."
+  ],
+  "report_path": "review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md"
+}

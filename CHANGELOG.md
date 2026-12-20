@@ -13,6 +13,18 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ### 2026-12-19
 
+<a id="changelog-entry-de-winter-1344-n325-733-lower-bounds"></a>
+
+#### 94 Beyond-Horizon Strict Lower Bounds Across n = 325–733 and s(n)² &gt; n + 49/8 Through k = 20 (T-454)
+
+Significance S4: Broad beyond-horizon lower-bound advance raising 94 strict bounds across n = 325 to 733 (89 v2 area certificates, 1 new line bound at n = 351, and 4 deletion bounds), upgrading 6 non-strict \#1330 line bounds at 352, 353, 391, 392, 432, and 433 to strict inequalities, and extending the unused-area corollary s(n)² exceeding n + 49/8 through k = 20 (all 276 counts for 9 ≤ k ≤ 20 combined with T-440, T-442, and T-443), confirmed at V3/C3.
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1344) raises **94 strict lower bounds** across n = 325 to 733 (`T-454`, `V3/C3`, direct gains 0.016358 to 0.050999, median 0.027311), upgrades six `#1330` line bounds from non-strict to strict, and extends the unused-area corollary **s(n)² > n + 49/8** through k = 20 (all 276 counts for 9 ≤ k ≤ 20 alongside `T-440`, `T-442`, and `T-443`).
+
+**Full 96-certificate offline replay and clean-room audit (`V3/C3`).** Across 89 version-2 area-density proofs with prepaid symmetric shortfall allowances (325 to 350, 362 to 390, 401 to 431, 455, 628, 731), one new strict line-measure bound s(351) > 18.898, six strictness upgrades at 352, 353, 391, 392, 432, and 433 via [Hakan Karakuş](packing/contributors/people/hakan-karakus.md)’s nonintegral-board aligned-tile perturbation, and four square-deletion bounds at 456, 629, 732, and 733 (bracketing 27.145 < s(731) ≤ 27.523850947699 with #1332), the blind Stage 4 review replayed all 96 proofs locally in 697.55 s wall (0.75339 CPU-hours) with 89/89 byte-identical area receipts, dual-checker UBSan on n = 351, 81,770 UBSan rational clips, exact `Fraction` accounting over all 100 comparison rows and 276 intervals (0/100 contradictions against `main`), and 8/8 UBSan negative mutants rejected.
+
+Issues, PRs and supporting records: [Issue \#1344](https://github.com/jlevy/squares/issues/1344) · [PR \#1342](https://github.com/jlevy/squares/pull/1342) · [Stage 4 review of \#1344 (de Winter 94 strict lower bounds across n = 325 to 733 and s(n)^2 &gt; n + 49/8 through k = 20)](docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md).
+
 <a id="changelog-entry-gold14526-s18-lower-bound-formalizations-and-structural-wave"></a>
 
 #### Verified s(18) &gt; 4.815 Closes 93.2% of the Gap, Plus Lean 4 Formalizations and Structural Proofs (T-445–T-453)

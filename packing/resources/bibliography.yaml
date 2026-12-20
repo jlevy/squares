@@ -8072,6 +8072,31 @@ sources:
       docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md; first-party
       receipts in web/park-1328-review-2026-12-19/ (zero third-party bytes in Git under
       OR-18).
+  - key: '[de Winter n325-733 lower bounds 2026-12-19]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-19'
+    lineage: independent
+    credit: de Winter after Karakus, Hosono
+    ai_assistance:
+      sentence: >-
+        Issue 1344, README.md, and SOURCES.md state that GPT-6.3 Astra did the work and C++
+        headers credit OpenAI ChatGPT and Codex, while the source commit carries a
+        Co-Authored-By: Claude Opus 5.5 trailer (finding F1).
+      marker: GPT-6.3 Astra
+      anchor: T-454
+    note: >-
+      JoostdeWinter/square-packing at commit 370c42de4507152cd9ab2bd7be0e33b1059e0042
+      (lower_bounds_dec19_area/, MIT licence), reported in jlevy/squares#1344: 94 raised
+      strict lower bounds across n = 325..733 (89 area, 1 new line at n = 351, 4 by
+      deletion), 6 strictness upgrades of #1330 line bounds at 352, 353, 391, 392, 432, 433
+      from >= to >, and the unused-area corollary s(n)^2 > n + 49/8 through k = 20 (all 276
+      counts for 9 <= k <= 20 combined with T-440, T-442, and T-443; T-454, V3/C3, S4).
+      Stage 4 review in
+      docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md;
+      first-party receipts in web/de-winter-1344-review-2026-12-19/ (zero third-party bytes
+      in Git under OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

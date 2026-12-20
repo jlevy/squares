@@ -1,0 +1,68 @@
+{
+  "all_rejected": true,
+  "count": 8,
+  "mutants": [
+    {
+      "id": "1344-M1",
+      "target": "v2src/cover.cpp (UBSan)",
+      "mutation": "data/731.txt densities * 99/100",
+      "exit_code": 1,
+      "stderr": "unresolved angle 3759 12884901888 14067695088 bound 197133653207337\nRetrying a full root with the original traversal.\nunresolved angle 1644 536870912 536870912 bound 44062722696933\nUndecided root 0",
+      "rejected": true
+    },
+    {
+      "id": "1344-M2",
+      "target": "v2src/cover.cpp (UBSan)",
+      "mutation": "data/731.txt side L * 1.005",
+      "exit_code": 1,
+      "stderr": "unresolved angle 1644 536870912 536870912 bound 44953991419926\nRetrying a full root with the original traversal.\nunresolved angle 1644 536870912 536870912 bound 44953991419926\nUndecided root 0",
+      "rejected": true
+    },
+    {
+      "id": "1344-M3a",
+      "target": "replay.py:budget",
+      "mutation": "allowances/362.txt base_credit + 10^12",
+      "error": "nonpositive proof margin",
+      "rejected": true
+    },
+    {
+      "id": "1344-M3b",
+      "target": "replay.py:budget",
+      "mutation": "allowances/731.txt off-diagonal +1",
+      "error": "asymmetric allowances",
+      "rejected": true
+    },
+    {
+      "id": "1344-M4a",
+      "target": "line_check_ubsan (UBSan)",
+      "mutation": "lines/data/351/lines.txt weights * 99/100",
+      "exit_code": 1,
+      "stderr": "UNDECIDED 0 0 0",
+      "rejected": true
+    },
+    {
+      "id": "1344-M4b",
+      "target": "line_orig_ubsan (UBSan)",
+      "mutation": "lines/data/351/lines.txt weights * 99/100",
+      "exit_code": 1,
+      "stderr": "UNDECIDED 0 0 0",
+      "rejected": true
+    },
+    {
+      "id": "1344-M5",
+      "target": "lines/check.cpp (UBSan)",
+      "mutation": "lines/data/351 threshold T + 500,000",
+      "exit_code": 1,
+      "stderr": "UNDECIDED 0 0 0",
+      "rejected": true
+    },
+    {
+      "id": "1344-M6",
+      "target": "lines/check.cpp (UBSan)",
+      "mutation": "lines/data/351/lines.txt [0][0] + 1 (broken symmetry)",
+      "exit_code": -6,
+      "stderr": "Assertion failed: (base[i][j]==base[steps-i][j]&&base[i][j]==base[i][steps-1-j]), function loadbase, file check.cpp, line 536.",
+      "rejected": true
+    }
+  ]
+}

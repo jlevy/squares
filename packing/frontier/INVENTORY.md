@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1279** evidence records. **750** are formal; **728** of those were established here. **29** are samples, counted separately.
-- **500** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1281** evidence records. **751** are formal; **729** of those were established here. **29** are samples, counted separately.
+- **501** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1302,13 +1302,15 @@ results, it is a statement about what this repository has itself examined.
 | `E-n011-wand125-1297-lean-partial-replay` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | `V-wand125-1297-review-lean-partial` |
 | `E-n030-park-1328-13-centers-report` | 0 | derived-structure | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-n030-park-1328-13-centers-replay` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 26,680 of 26,680: All 26,680 cases across Exclusions A (26,633), B (40), and C (7) closed locally on unmodified audited boxes.cpp (831/831 non-K=4 exact node-for-node match, 25,848 K=4 closed at K=4 plus 1 libc++ tie-break cutoff case 24862271 closed at K=8), 50-digit Decimal audit of all 5,137,712 ff table entries (0 inward violations), 100,000 continuous contacts (0 failures), 2,025/2,025 clean-room orbit checks, 15 clean-room Exclusion A closures, UBSan checks, and 8/8 mutants (M1-M5d). | `V-park-1328-source-boxes`, `V-park-1328-review-audit` |
+| `E-de-winter-1344-lower-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1344-lower-replay` | 0 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 96 of 96: All 96 direct certificates (89 v2 area proofs matching archived Linux/GCC receipts byte-for-byte, 1 new strict line proof at n = 351 under dual UBSan checkers, and 6 strict line proofs upgrading #1330 at 352, 353, 391, 392, 432, 433) replayed offline from audited source, plus 4 monotonicity-by-deletion consequences, clean-room exact Fraction audit of all 89 density integrals, 89 prepaid allowances, 7 line budgets, 100 comparison rows, and 276 unused-area intervals, and 8/8 UBSan negative mutants rejected. | `V-de-winter-1344-source-verify`, `V-de-winter-1344-review-exact` |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 492, verified 775
-- **method**: exact-algebraic 472, interval-certified 266, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 10, published-proof 21, reported 492
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1213
-- **relationship to the producer's code**: generator 7, independent-implementation 493, not-applicable 60, same-implementation 649, shared-components 64, unknown-historical 6
+- **assurance**: numerically-checked 12, reported 493, verified 776
+- **method**: exact-algebraic 473, interval-certified 266, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 10, published-proof 21, reported 493
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1215
+- **relationship to the producer's code**: generator 7, independent-implementation 493, not-applicable 60, same-implementation 651, shared-components 64, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

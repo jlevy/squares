@@ -1,0 +1,87 @@
+{
+  "area_total": 89,
+  "area_byte_identical": 89,
+  "area_diff_count": 0,
+  "area_diffs": [],
+  "area_total_nodes": 461526141,
+  "area_total_leaves": 257498205,
+  "line_comparison": [
+    {
+      "n": 351,
+      "side": "9449/500",
+      "roots": 80143,
+      "arch_roots": 80143,
+      "fresh_visits": 8762897,
+      "arch_visits": 8762855,
+      "delta_visits": 42,
+      "fresh_depth": 46,
+      "arch_depth": 46
+    },
+    {
+      "n": 352,
+      "side": "4733/250",
+      "roots": 68607,
+      "arch_roots": 68607,
+      "fresh_visits": 4621499,
+      "arch_visits": 4621495,
+      "delta_visits": 4,
+      "fresh_depth": 31,
+      "arch_depth": 31
+    },
+    {
+      "n": 353,
+      "side": "18971/1000",
+      "roots": 68607,
+      "arch_roots": 68607,
+      "fresh_visits": 17384369,
+      "arch_visits": 17384383,
+      "delta_visits": -14,
+      "fresh_depth": 37,
+      "arch_depth": 37
+    },
+    {
+      "n": 391,
+      "side": "2492/125",
+      "roots": 75712,
+      "arch_roots": 75712,
+      "fresh_visits": 5107287,
+      "arch_visits": 5107293,
+      "delta_visits": -6,
+      "fresh_depth": 30,
+      "arch_depth": 30
+    },
+    {
+      "n": 392,
+      "side": "799/40",
+      "roots": 75712,
+      "arch_roots": 75712,
+      "fresh_visits": 21481434,
+      "arch_visits": 21481414,
+      "delta_visits": 20,
+      "fresh_depth": 37,
+      "arch_depth": 37
+    },
+    {
+      "n": 432,
+      "side": "20939/1000",
+      "roots": 84700,
+      "arch_roots": 84700,
+      "fresh_visits": 7170456,
+      "arch_visits": 7170470,
+      "delta_visits": -14,
+      "fresh_depth": 28,
+      "arch_depth": 28
+    },
+    {
+      "n": 433,
+      "side": "10487/500",
+      "roots": 84700,
+      "arch_roots": 84700,
+      "fresh_visits": 23002605,
+      "arch_visits": 23002599,
+      "delta_visits": 6,
+      "fresh_depth": 50,
+      "arch_depth": 50
+    }
+  ]
+}

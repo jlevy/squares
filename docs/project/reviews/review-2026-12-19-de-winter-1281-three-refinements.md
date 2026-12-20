@@ -146,6 +146,53 @@ all 15 were rejected by both Route 1 and Route 2:
   partition. Registration into the `n = 325..1024` corpus partition is queued in bead
   `think-31o1`, subject to the licence and credit resolution above.
 
+## Pass 2 Addendum (2026-12-19 UTC)
+
+On 2026-12-19T17:10:28Z, Joost de Winter (`@JoostdeWinter`) posted follow-up comment
+[`issuecomment-7871217841`](https://github.com/jlevy/squares/issues/1281#issuecomment-7871217841)
+uploading the missing tightened archive and verbatim Kaggle attribution notes, and
+explicitly confirming **MIT licence** on both `three-refinements.2.zip` and
+`SquareMath-1281-805-911-980.zip` — **closing findings F1 and F2**. Zero third-party
+bytes from either archive are committed in Git under OR-18.
+
+| Pass 2 attachment / nested witness | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `SquareMath-1281-805-911-980.zip` (MIT confirmed) | 159,473 | `9ccb8a6a3e2376dd7867760496ffe681797daea66d3568126135a498e056d92c` |
+| `SquareMath-1281-credits.txt` (verbatim `goodpjw2008` `per_n.csv` attribution) | 2,262 | `26c12abbc2d50fc1649c7d2161d51d29bcb7e90235b1cd45f9062ca00497c3c1` |
+| `witnesses/n805-basis.yaml` (`W-n805-refinement-20261218`) | 179,147 | `51cffaf322529de451b592167c49a7b68766fc80202a609f44dbcce531350b0f` |
+| `witnesses/n911-basis.yaml` (`W-n911-refinement-20261218`) | 179,689 | `5fc35c6f3bbd11b10805b05b0b63968bfc79e5bae2d0b91785b69013a5a0e8eb` |
+| `witnesses/n980-basis.yaml` (`W-n980-refinement-20261218`) | 202,380 | `9cc796d5a75841a7113353f5b227c4435dcaa9fc6e79297747b7d09475e07a3c` |
+
+### Dual-Route Exact GMP Verification and Selection for `think-31o1`
+
+All three pass-2 witnesses were verified independently on **Route 1**
+(`sqpack.witness.exact_verify` in exact GMP rationals over all unordered pairs,
+`field = Q`) and **Route 2** (independent basis-to-corners exact GMP separating-axis
+verifier), agreeing identically on exact side, exact wall clearance, and exact minimum
+pair gap:
+
+| $n$ | Pass-2 witness id | Exact certified side $S_n$ (fraction) | Pass-2 12-place ceiling | Pass-1 12-place ceiling | Pairs tested | Least wall clearance | Least pair gap | Verdict & selection for `think-31o1` |
+| ---: | --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| 805 | `W-n805-refinement-20261218` | `57658079838408744282107/2000000000000000000000` | `28.829039919205` | `28.829178404440` | 323,610 | $1.033 \times 10^{-33}$ | $8.644 \times 10^{-18}$ | **`V3/C3` — pass-2 selected** (tighter by `1.385e-4` over pass-1; `0.006904` over `main`) |
+| 911 | `W-n911-refinement-20261218` | `37428190239081255207/1220703125000000000` | `30.661173443856` | `30.661201381834` | 414,505 | `0` (exact boundary contact) | $8.368 \times 10^{-18}$ | **`V3/C3` — pass-2 selected** (tighter by `2.794e-5` over pass-1; `0.009217` over `main`) |
+| 980 | `W-n980-refinement-20261218` | `12708213986939631038943/400000000000000000000` | `31.770534967350` | `31.770534967040` | 479,710 | `0` (exact boundary contact) | $9.107 \times 10^{-18}$ | **`V3/C3` valid; pass-1 stays selected** (`W-n980-astra-20261216` is tighter by `3.098e-10`) |
+
+- **Exact pass-2 rational clearances (R1 = R2):**
+  - `n = 805`: wall clearance
+    `1033024596490000033202133648406143/1000000000000000000000000000000001033024596490000000000000000000000`,
+    pair gap
+    `53247183559432817495135356646243776361436112386439293203623765328585439504148069/6159786539898478929240472300339008689693380728182982469763959868373804037095337066650390625000000`.
+  - `n = 911`: wall clearance `0`, pair gap
+    `2084435503226877033196849944533296545910648468069274544079661469880832347/249088022041938799991425960376257384013988577788250621303067170170948181762695312500000000`.
+  - `n = 980`: wall clearance `0`, pair gap
+    `8676540884562516951211711020824548024573/952785769010774544840158051018825136773834228515625000000`.
+- **Disposition:** Findings F1 and F2 are resolved.
+  All three counts are cleared for corpus partition publication in `think-31o1`: pass-2
+  witnesses for `n = 805` (`28.829039919205`) and `n = 911` (`30.661173443856`), and
+  pass-1 witness `W-n980-astra-20261216` (`31.770534967040`) for `n = 980`, which
+  remains strictly tighter than pass-2 by `123915934211/400000000000000000000`
+  (`3.098e-10`).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
