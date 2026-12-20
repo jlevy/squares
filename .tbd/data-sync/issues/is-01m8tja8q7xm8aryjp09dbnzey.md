@@ -3,16 +3,21 @@ type: is
 id: is-01m8tja8q7xm8aryjp09dbnzey
 title: "Import Alexander Urim: packing of 6,257 unit squares, side about 79.554975 (issue 1113)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 3
+version: 4
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-02T05:05:55.942Z
-updated_at: 2026-12-02T06:49:05.600Z
+updated_at: 2026-12-20T21:18:12.017Z
+closed_at: 2026-12-20T21:18:12.017Z
+close_reason: "Completed in Wave 3 (PR #1353, c8098d0627): dual-route exact GMP verified, MIT confirmed (#7362309365), recorded not_registered (beaten by #1019 by 9.12e-10 and n > 1024 policy), issue #1113 closed."
+resolution: null
+duplicate_of: null
 ---
 Stage 1-2 triage of jlevy/squares issue 1113 (alurim, opened 2026-11-26, no comments). Facts only; no verdict.
 

@@ -3,16 +3,21 @@ type: is
 id: is-01ma06wp9pa73hqb2pe3wkx098
 title: "Import Hakan Karakuş: s(75) = 9 by a side-nine certificate, a uniform rectangle bound for a, b >= 14 and s(k^2 - 6) = k for every k >= 9, computer-assisted with Lean deductions (Hakkush-07/square-packing a0a6adb, six-deletions); overlap with issues 1290 and 1306, credit, evidence class and what is recorded for the owner (#1309)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 3
+version: 4
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-16T19:57:25.174Z
-updated_at: 2026-12-16T23:59:51.735Z
+updated_at: 2026-12-20T21:18:13.761Z
+closed_at: 2026-12-20T21:18:13.761Z
+close_reason: "Completed in PR #1340: registered as T-424 (V3/C3), deployed live, issue #1309 closed."
+resolution: null
+duplicate_of: null
 ---
 Found by lane w1216k on the watch read of 2026-12-16 (sweep of 19:52Z, think-2aii). NOT imported, NOT reviewed, nothing retained, nothing checked, nothing built, nothing run: this bead only gives the item an owner. No issue reports this source. Two issues report the same family from other sources: jlevy/squares#1290 (de Winter, 10 <= k <= 31, import think-0dwa) and jlevy/squares#1306 (Vachharajani, Lean, every k >= 11, import think-uf7y, review think-tivd).
 

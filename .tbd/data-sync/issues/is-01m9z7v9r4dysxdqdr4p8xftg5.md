@@ -3,16 +3,21 @@ type: is
 id: is-01m9z7v9r4dysxdqdr4p8xftg5
 title: "Import Gold14526: s(38) > 6.580002039 by near-axis refinement and shrinking, and a restricted Göbel staircase result, squares38-verification.zip (#1286)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-16T10:54:53.700Z
-updated_at: 2026-12-16T10:54:53.700Z
+updated_at: 2026-12-20T21:18:12.746Z
+closed_at: 2026-12-20T21:18:12.746Z
+close_reason: "Completed in Wave 2C (PR #1346, 51ab45e72a): registered as T-449 (V3/C3), deployed live, issue #1286 closed."
+resolution: null
+duplicate_of: null
 ---
 Issue 1286 (account Gold14526, opened 2026-12-16T09:57:42Z, no comments at triage): "s(38) > 6.580002039 by near-axis refinement and shrinking, with a restricted Göbel staircase theorem: registration request". Entered in result-requests.yaml at triage by lane rec1216 (pull request 1288). Nothing was downloaded, unpacked, checked or run.
 

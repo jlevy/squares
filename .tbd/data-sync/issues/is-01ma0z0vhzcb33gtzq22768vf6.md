@@ -3,16 +3,21 @@ type: is
 id: is-01ma0z0vhzcb33gtzq22768vf6
 title: "Import Gold14526: s(28) > 57467/10000 = 5.74670, centre-only stability of Ellsworth's packing with radius 7/16 and an escape barrier, and a near-axis restriction, squares28-574670.zip (#1314)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 2
+version: 3
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-17T02:59:07.454Z
-updated_at: 2026-12-17T04:58:49.157Z
+updated_at: 2026-12-20T21:18:14.099Z
+closed_at: 2026-12-20T21:18:14.099Z
+close_reason: "Completed in Wave 2C (PR #1346, 51ab45e72a): registered as T-447 (V3/C3) and T-448 (V3/C2), deployed live, issue #1314 closed."
+resolution: null
+duplicate_of: null
 ---
 Claims, as issue 1314 states them (Gold14526, opened 2026-12-17T01:54:34Z), for 28 independently rotating unit squares with disjoint interiors, boundary contact allowed. (A) The strict lower bound s(28) > 57467/10000 = 5.74670, by the issue 0.00062 above T-422: a measure that changes the supports of 2,938 of the 3,074 input rows of issue 1260's table and keeps all masses, 7,068 distinct rectangles of total mass 27.9999756056808 after completion under the eight symmetries, two checkers covering every pose of a unit square inside [-0.00085, 5.74585]^2. (B) Centre-only stability around David Ellsworth's 2025 packing of side L*: with centres matched bijectively to the reference and every coordinate error at most 7/16, and no initial angular restriction, at side L* + 2h for 0 <= h <= 10^-4 every centre coordinate error is at most 17h and every |tan| of a relative angle modulo a quarter turn at most 22h (16 and 21 for h <= 0.00005); at h = 0 the issue says this strengthens T-423, and it states an escape barrier, a side strictly greater than L* + 0.0002 on any continuous motion from the reference to a different configuration of side at most L*. (C) If at least 25 tiles are parallel to the board its side is at least 5 + 2/sqrt 5; hence at side at most 5.82445 at least four tiles have unsigned tilt from the nearest axis greater than arctan(73/5000).
 

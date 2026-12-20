@@ -3,16 +3,21 @@ type: is
 id: is-01m9ykyzv29krk9afm6ehk1etk
 title: "Evidence update for T-383 (#1050): Mira-Cult/math 34804d25 changes proof.md (case 92 also uses the reflection) and replay/check_stabs.py of the s(18) proof pinned at 78bec6a; file facts only"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 2
+version: 3
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-16T05:07:23.106Z
-updated_at: 2026-12-16T05:20:12.031Z
+updated_at: 2026-12-20T21:18:12.393Z
+closed_at: 2026-12-20T21:18:12.393Z
+close_reason: "Superseded and completed in Wave 2E (PR #1349, 4f4819354e): T-383 promoted to V3/C3 via #1348 (T-455), n = 18 closed, issues #1050 and #1348 closed."
+resolution: null
+duplicate_of: null
 ---
 Found by lane w1216a on the watch read of 2026-12-16 (sweep of 04:55Z, think-lg43). NOT imported, NOT reviewed, nothing checked, nothing run. File facts only; whether any registered evidence moves is for this bead's owner. think-8x11 (delegate codex-intake-1119-01a1fb) owns T-383's import and retention and was not touched.
 

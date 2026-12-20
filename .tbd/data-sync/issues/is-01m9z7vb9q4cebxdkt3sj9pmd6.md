@@ -3,16 +3,21 @@ type: is
 id: is-01m9z7vb9q4cebxdkt3sj9pmd6
 title: "Import Gold14526: s(18) > 4.815 and s(19) > 4.883 by 21-mark exclusion, squares18-19-verification.zip (#1287)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-16T10:54:55.287Z
-updated_at: 2026-12-16T10:54:55.287Z
+updated_at: 2026-12-20T21:18:13.081Z
+closed_at: 2026-12-20T21:18:13.081Z
+close_reason: "Completed in Wave 2C (PR #1346, 51ab45e72a): registered as T-445 and T-446 (V3/C3), deployed live, issue #1287 closed."
+resolution: null
+duplicate_of: null
 ---
 Issue 1287 (account Gold14526, opened 2026-12-16T10:25:51Z, no comments at triage): "s(18) > 4.815 and s(19) > 4.883 by 21-mark exclusion: registration request". Entered in result-requests.yaml at triage by lane rec1216 (pull request 1288). Nothing was downloaded, unpacked, checked or run.
 

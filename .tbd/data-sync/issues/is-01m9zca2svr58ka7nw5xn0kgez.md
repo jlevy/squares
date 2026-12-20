@@ -3,16 +3,21 @@ type: is
 id: is-01m9zca2svr58ka7nw5xn0kgez
 title: "Import Viktor Bystrov: Lean formalization of s(18) = (7 + sqrt 7)/2 for arbitrary rotations, ViktorBystrov72/math b8287ded with release asset packing18-lean.tar.xz; credit against T-383, evidence class, case-page effect, licence and retention for the owner (#1293)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 2
+version: 3
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-16T12:12:52.411Z
-updated_at: 2026-12-16T17:15:18.859Z
+updated_at: 2026-12-20T21:18:14.835Z
+closed_at: 2026-12-20T21:18:14.835Z
+close_reason: "Imported and registered as T-451 (V0/C1, S5) in Wave 2C (PR #1346) + S5 News in PR #1347; deferred Lean replay (~14-31 CPU-h) tracked in think-x6d4."
+resolution: null
+duplicate_of: null
 ---
 Import bead for jlevy/squares issue 1293 (ViktorBystrov72, opened 2026-12-16T11:50:35Z), entered in packing/campaign/result-requests.yaml with triage pending by lane-t1293 (think-4wm2). Stage 4 blind review: think-hema (lane-r1293, branch claude/intake-2026-12-16-review-1293).
 

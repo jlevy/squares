@@ -3,16 +3,21 @@ type: is
 id: is-01m9z9ss23tnsrhajnm2hxk8re
 title: "Import Joost de Winter: s(k^2 - 6) = k for 10 <= k <= 31 (21 new exact values) and 796 raised lower bounds for the other open counts up to 1000, folder lower_bounds_dec16; recording at scale, credit, evidence class and licence for the owner (#1290)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 3
+version: 4
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-16T11:29:00.995Z
-updated_at: 2026-12-16T14:02:08.699Z
+updated_at: 2026-12-20T21:18:13.419Z
+closed_at: 2026-12-20T21:18:13.419Z
+close_reason: "Completed in PR #1340: registered as T-425 (V3/C3), deployed live, issue #1290 closed."
+resolution: null
+duplicate_of: null
 ---
 Issue 1290 (account JoostdeWinter, opened 2026-12-16T11:11:41Z, no comments at triage): "s(k² − 6) = k for 10 ≤ k ≤ 31, and raised lower bounds for 796 more counts". Entered in result-requests.yaml with triage pending by lane t1290 (think-l9by). Nothing was imported, retained, checked or run; no program of the source was executed. The source repository was read with `git show` from a no-checkout clone.
 
