@@ -189,9 +189,21 @@ and pending intake items tracked in
 > `A`, without classifying full $\mathcal{M}_{19}$). Earlier on 16 December (PR
 > `#1301`), Hiroaki Hosono’s Lean `n = 11` eight-layouts review (`#1297`) landed with
 > 72/114 modules rebuilt locally (71/72 `leanchecker`; 42 witness-chain modules pending
-> larger-RAM replay, `V0/C1` on `Resolved Fits`). Pending intake watches also include
-> Karakuş `8be3389` (`think-unl7`), `79e7a2e` (`think-s786`), Daniel
-> `ExplicitCoarse.lean` (`think-ubio`), and Fang `wedge/` (`think-0fa1`).
+> larger-RAM replay; rung registered in Wave 2C as `T-452`, `V0/C1`). Pending intake
+> watches also include Karakuş `8be3389` (`think-unl7`), `79e7a2e` (`think-s786`),
+> Daniel `ExplicitCoarse.lean` (`think-ubio`), and Fang `wedge/` (`think-0fa1`).
+> 
+> **2026-12-20 Addendum (Waves 2B–2E on `main`):** PRs `#1345`, `#1346`, `#1347`, and
+> `#1349` registered `T-436`–`T-455` (455 registered results) and promoted Mira Cult’s
+> `T-383` ($s(18) = (7 + \sqrt{7})/2$, audited/replayed by Gold14526 in `T-455`) to
+> `V3/C3`, lifting `STATUS.md` to **120 proved / 204 open**. Every December 19 review
+> listed above now holds a registered `T-NNN`: `T-436` ($s(19) = 3 + 4\sqrt{2}/3$,
+> `V3/C3`), `T-437`/`T-439`/`T-442`/`T-443` (closing $s(k^2 - 7) = k$ for every
+> $k \ge 11$ at `V3/C3`, `S5`; `T-444` Lean cells $k = 19\ldots21$ at `V0/C1`),
+> `T-438`/`T-440`/`T-441`/`T-454` (raised lower bounds through $n = 833$ and
+> $s(n)^2 > n + 49/8$ across $9 \le k \le 20$), `T-447`/`T-448` (`#1314`), `T-450`
+> (`#1286` C3), `T-451` (Bystrov Lean `s(18)`, `V0/C1`), `T-452` (`#1297`, `V0/C1`), and
+> `T-453` (`#1328`, `V3/C3`, `S2`).
 
 #### Actor 1: Wasted Space $W(x)$
 
