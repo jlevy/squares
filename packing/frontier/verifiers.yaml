@@ -15628,5 +15628,153 @@ verifiers:
           and Anthropic Claude); shares no producer code.
     note: Receipts in packing/resources/web/gold14526-1348-review-2026-12-20/out/.
 
+  - id: V-de-winter-1350-fast-verify
+    program: >-
+      run.sh, T180-fast-verification-v2/{right.cpp,left.cpp,straddle.cpp},
+      T180-review-edition/{check.cpp,model.hpp,integer.hpp,geometry.hpp,mass.hpp,
+      crosscheck.py,verify.py,rotation.py,stable.py,chord.py,layers.py,groups.py},
+      sharing Hosono’s right/validate_family.py
+    author: Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17+GMP and Python finite-contact and Bernstein alternative verification
+      package in jlevy/squares#1350 (pointing to wand125/square-packing#23, attachment
+      T180-alternative-verification.zip, 1,732,837 bytes, SHA-256
+      d9d0a17071244d6ed8869789f666dce608a12f8b55401020df0eec5de91cdea4, MIT licence):
+      decides all 34 measure families and all 136 local (family, region) records
+      (187,183,108 original leaves) of Hiroaki Hosono’s closed-form lower bound T-180 via
+      47 geometry jobs plus exact rational rotation transfer (68 band identities), sharing
+      Hosono’s exact structure validator validate_family.py verbatim. Audited line-by-line
+      and replayed locally across all four run.sh modes on macOS arm64 / Apple clang 21.0.0
+      + Homebrew GMP 6.3.0: fast-v2 in 138.958 s wall (0.1085 CPU-h), review-edition under
+      -fsanitize=signed-integer-overflow,shift in 920.015 s wall (1.5134 CPU-h, 0 UBSan
+      trips), 47/47 exact hash and counter parity vs Linux/GCC 14.2, byte-identical
+      5,218,494-candidate vertices.csv, and 19/19 built-in rejection controls.
+    source:
+      - packing/resources/web/de-winter-1350-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1350-review-2026-12-20/out/custody.json
+    versions:
+      - sha256: d9d0a17071244d6ed8869789f666dce608a12f8b55401020df0eec5de91cdea4
+        note: >-
+          T180-alternative-verification.zip (173 extracted files; 172/172 root, 80/80
+          fast-v2, and 87/87 review-edition SHA256SUMS verified; right/validate_family.py
+          22e55f17f29a0568f7def24f358d9ad15912c503b0c0af6b1104911543f21786 byte-identical
+          to retained T-180 copy), kept external under OR-18.
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: [validate_family.py]
+      written_by:
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: GPT-6.3 Astra / ChatGPT / Codex (OpenAI)
+          setting: >-
+            Issue 1350 and wand125/square-packing#23 disclose OpenAI ChatGPT, Codex, and
+            GPT-6.3 Astra assistance under Joost de Winter’s direction
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: false
+        note: >-
+          Separate author and fresh finite-contact/Bernstein C++17+GMP implementation from
+          Hosono’s Rust replay4d, sharing Hosono’s validate_family.py verbatim and the
+          OpenAI Codex family lineage (finding F4).
+    note: Receipts in packing/resources/web/de-winter-1350-review-2026-12-20/out/.
+
+  - id: V-de-winter-1350-review-cleanroom
+    program: >-
+      build_custody.py, build_receipts.py, run_mutants.py (Stage 4 custody parity check,
+      first-principles proof audit, and 9-control/mutant harness)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party Stage 4 custody verifier, clean-room exact rational family/rotation
+      parity checker, and 9-control/mutant harness for jlevy/squares#1350: verifies all
+      three SHA256SUMS manifests (172/172 + 80/80 + 87/87), 34/34 family SHA-256 and
+      intervals/replay/validate_family/LICENSE/HOSONO_SPEC byte parity against retained
+      T-180 packets, host arithmetic floor shift and live UBSan trap (R-C1), and strict
+      rejection of 8/8 independent reviewer mutants (R-M1 through R-M8) alongside 19/19
+      built-in rejection controls.
+    source:
+      - packing/resources/web/de-winter-1350-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1350-review-2026-12-20/out/mutants_receipt.json
+      - packing/resources/web/de-winter-1350-review-2026-12-20/out/replay_receipts.json
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: blind Stage 4 mathematical review lane
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Distinct AI system family (Gemini vs Anthropic Claude, OpenAI ChatGPT/Codex, and
+          GPT-6.3 Astra); shares no producer code.
+    note: Receipts in packing/resources/web/de-winter-1350-review-2026-12-20/out/.
+
+  - id: V-de-winter-1128-flint-replay
+    program: >-
+      n83/{curve.py,verify_discriminant.py,moddisc.py,regular.py,galois.py,real_index.py},
+      n84_n86/verify/{degrees.py,single_root.py,galois.py,real_index.py}
+      (python-flint 0.9.0 deterministic replay + 7-mutant harness)
+    author: Joost de Winter
+    provenance: external
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Audited python-flint 0.9.0 deterministic verification suite from pinned
+      JoostdeWinter/square-packing@fb13a169352a830966c6f1909442771c7cd75d14
+      (attachments/exact-83-84-86.zip, SHA-256
+      dc1e456c7e1ecb9e970c24752a7a6e0c443c6f42f922c35680b05c313bb20d19, MIT licence),
+      replayed locally across all 22 deterministic steps (12 for n = 83 including curve.py
+      and 503-prime modular discriminant identity via nmod_poly with PURE_PYTHON=1, 5 for
+      n = 84 including degrees.py 84 --full, 5 for n = 86 including degrees.py 86 --full)
+      in 367.693 s wall (413.60 s CPU) with zero Monte Carlo steps, fresh disjoint Galois
+      witness primes >= 3001, and 7/7 negative mutants rejected.
+    source:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/flint-replay-2026-12-20/SUMMARY.json
+    versions:
+      - sha256: dc1e456c7e1ecb9e970c24752a7a6e0c443c6f42f922c35680b05c313bb20d19
+        note: >-
+          attachments/exact-83-84-86.zip at JoostdeWinter/square-packing@fb13a169352a,
+          kept external under OR-18.
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: GPT-6.2 Astra / Codex (OpenAI)
+          setting: >-
+            Issue 1128 discloses GPT-6.2 Astra / OpenAI Codex assistance (upstream commit
+            trailer names Claude Opus 5.5)
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: >-
+          Producer’s audited python-flint 0.9.0 elimination scripts replayed locally with
+          PURE_PYTHON=1 alongside clean-room Gemini component verifiers
+          (V-de-winter-1128-1129-review-*) and 7/7 rejected negative mutants.
+    note: >-
+      Receipts in
+      packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/flint-replay-2026-12-20/.
+
 
 

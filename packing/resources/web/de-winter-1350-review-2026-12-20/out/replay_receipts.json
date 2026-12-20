@@ -1,0 +1,743 @@
+{
+  "date_utc": "2026-12-20",
+  "host": {
+    "os": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "gmp": "Homebrew gmp 6.3.0 (/opt/homebrew/opt/gmp)",
+    "python": "Python 3.13.7 (driver via run.sh) and CPython 3.14.7 (repo scripts & mutants)"
+  },
+  "runs": {
+    "evidence": {
+      "command": "bash run.sh evidence",
+      "output_dir": "/Volumes/spud-ext3/squares-tmp/review-1350-t180/extracted/T180-AI-handoff/run-evidence-DPO0qlP8",
+      "status": "passed",
+      "example_matches_archived": true,
+      "audit_matches_archived": true,
+      "bounds_matches_archived": true,
+      "review_csv_matches_archived": true,
+      "fast_csv_matches_archived": true
+    },
+    "fast_8": {
+      "command": "CPATH=/opt/homebrew/include LIBRARY_PATH=/opt/homebrew/lib bash run.sh fast 8",
+      "output_dir": "/Volumes/spud-ext3/squares-tmp/review-1350-t180/extracted/T180-AI-handoff/run-fast-zQRsjArX",
+      "status": "passed",
+      "pass_line": "PASS 34 families, all 47 geometry jobs. Top follows by rotation.",
+      "controls_line": "19 invalid or insufficient test inputs rejected",
+      "driver_cpu_s": 390.58,
+      "driver_cpu_hours": 0.1085,
+      "geometry_cpu_s": 341.82893,
+      "elapsed_wall_s": 138.958,
+      "unresolved_paths": 0,
+      "parity_vs_linux_gcc14_archived": true,
+      "parity_mismatches": [],
+      "fresh_txt_sha256": "f239ac27b41dab04120524e1085f56c6722b957b40450000f8347d96fb3190f4",
+      "results_csv_sha256": "56cb4b356d8d18cc53c2e3186834c3bd2f56da45af5d865a5f263e480f61573d"
+    },
+    "review_8_ubsan": {
+      "command": "CPATH=/opt/homebrew/include LIBRARY_PATH=/opt/homebrew/lib bash run.sh review 8",
+      "flags": "-std=c++17 -O2 -march=native -fsanitize=signed-integer-overflow,shift -fno-sanitize-recover=all",
+      "output_dir": "/Volumes/spud-ext3/squares-tmp/review-1350-t180/extracted/T180-AI-handoff/run-review-P0B8RKA9",
+      "status": "passed",
+      "pass_line": "PASS 34 families, all 47 geometry jobs with v2 counts. Top follows by rotation.",
+      "controls_line": "19 invalid or insufficient test inputs rejected",
+      "driver_cpu_s": 5448.122,
+      "driver_cpu_hours": 1.5134,
+      "geometry_cpu_s": 5414.7645,
+      "elapsed_wall_s": 920.015,
+      "ubsan_trips": 0,
+      "unresolved_paths": 0,
+      "parity_vs_linux_gcc14_archived": true,
+      "parity_mismatches": [],
+      "fresh_txt_sha256": "13854aa2b7bded51524be2c7d0108f7e7d41cb368796c554903f02d98150f3b1",
+      "results_csv_sha256": "43ca6e68cca5499516262a8e2d25bf68708447df2a0c0f6cf4b277d4dfba2c2c"
+    },
+    "vertices_crosscheck": {
+      "command": "CPATH=/opt/homebrew/include LIBRARY_PATH=/opt/homebrew/lib bash run.sh vertices",
+      "output_dir": "/Volumes/spud-ext3/squares-tmp/review-1350-t180/extracted/T180-AI-handoff/run-vertices-LbxT6q2V",
+      "status": "passed",
+      "total_mass_candidates": 5218494,
+      "byte_identical_to_archived_linux_gcc14": true,
+      "vertices_csv_sha256": "2d0c90307e512cf1bacc1197e184c29dffe7bf2d38ab82d41e0390759f73cd0c"
+    }
+  },
+  "coverage": {
+    "families": 34,
+    "regions_per_family": 4,
+    "total_region_family_records": 136,
+    "geometry_jobs": 47,
+    "right_groups": 2,
+    "left_groups": 11,
+    "straddle_jobs": 34,
+    "top_transfer": "right/PROOF.md \u00a77 + 68 exact band identities in rotation.py",
+    "original_hosono_leaves_covered": 187183108
+  },
+  "jobs": [
+    {
+      "job": "right",
+      "region": "right",
+      "families": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "geometry_sha256": "bd1c3a0ba8c3be09764958a88976495c94cb99f7affa96dd452de52b28233fdf",
+      "vertices": 32006,
+      "gmp_retries_review": 2005,
+      "review_ubsan_cpu_s": 127.494,
+      "original_hosono_leaves": 24742288
+    },
+    {
+      "job": "fine",
+      "region": "left",
+      "families": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "geometry_sha256": "4d4a6ca8f7b58320362ea28fe79e09ab4fd4c37a73fd640e9afd07c3a3142f8e",
+      "vertices": 72819,
+      "gmp_retries_review": 1723,
+      "review_ubsan_cpu_s": 96.9339,
+      "original_hosono_leaves": 2630844
+    },
+    {
+      "job": "mid",
+      "region": "left",
+      "families": [
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        24,
+        25
+      ],
+      "geometry_sha256": "61be002d75d0037b08770d123b49b21aa2591eca1a0bfe4dde956d666d7383a6",
+      "vertices": 64977,
+      "gmp_retries_review": 1545,
+      "review_ubsan_cpu_s": 77.6859,
+      "original_hosono_leaves": 5338197
+    },
+    {
+      "job": "extra",
+      "region": "left",
+      "families": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "geometry_sha256": "b96b61ec75cbeeb71a8cb0266c6d1fce0fab2e90d10a898f015b8232e859edb8",
+      "vertices": 74774,
+      "gmp_retries_review": 1795,
+      "review_ubsan_cpu_s": 118.182,
+      "original_hosono_leaves": 17471202
+    },
+    {
+      "job": "newright",
+      "region": "right",
+      "families": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        14,
+        20,
+        21,
+        22,
+        23,
+        26,
+        33,
+        34
+      ],
+      "geometry_sha256": "4552e159486a13143cf7b65b68a214e1166cba73ef9e6750f98c969e18abe51f",
+      "vertices": 47513,
+      "gmp_retries_review": 3532,
+      "review_ubsan_cpu_s": 274.373,
+      "original_hosono_leaves": 36477639
+    },
+    {
+      "job": "middle",
+      "region": "left",
+      "families": [
+        14,
+        20,
+        21,
+        22,
+        23,
+        26
+      ],
+      "geometry_sha256": "cfc0604680876d403b0851e27d534529fface84ef1722dd357901f6ce4e27b93",
+      "vertices": 62780,
+      "gmp_retries_review": 1402,
+      "review_ubsan_cpu_s": 66.622,
+      "original_hosono_leaves": 2230290
+    },
+    {
+      "job": "sides",
+      "region": "left",
+      "families": [
+        6,
+        7,
+        33,
+        34
+      ],
+      "geometry_sha256": "236d5924b6dc056db7840f0bdc4d1f31ddcbc700d52c9fc92b082a86d2d1666f",
+      "vertices": 86338,
+      "gmp_retries_review": 2148,
+      "review_ubsan_cpu_s": 184.76,
+      "original_hosono_leaves": 22162045
+    },
+    {
+      "job": "refine1",
+      "region": "left",
+      "families": [
+        1
+      ],
+      "geometry_sha256": "72746a7fac016340ce3b8889767f1af4bda3a88a5342e661c95ebece3edb53ec",
+      "vertices": 95487,
+      "gmp_retries_review": 2433,
+      "review_ubsan_cpu_s": 235.659,
+      "original_hosono_leaves": 645823
+    },
+    {
+      "job": "low2",
+      "region": "left",
+      "families": [
+        2
+      ],
+      "geometry_sha256": "a889d981d73395232a413be3dd81e10990eccf8fd621aad0c97d3d16ea207ac9",
+      "vertices": 97838,
+      "gmp_retries_review": 2471,
+      "review_ubsan_cpu_s": 229.893,
+      "original_hosono_leaves": 970602
+    },
+    {
+      "job": "low3",
+      "region": "left",
+      "families": [
+        3
+      ],
+      "geometry_sha256": "3a8c769729db84a18bff90140725b863001291371d4dbe7c9182d7a70cb08a2e",
+      "vertices": 98081,
+      "gmp_retries_review": 2474,
+      "review_ubsan_cpu_s": 253.17,
+      "original_hosono_leaves": 9718041
+    },
+    {
+      "job": "low4",
+      "region": "left",
+      "families": [
+        4
+      ],
+      "geometry_sha256": "d40e96341df82422d8c44553cc7385276b6130a6ad9cfaa590a0bb1e05986f47",
+      "vertices": 98882,
+      "gmp_retries_review": 2415,
+      "review_ubsan_cpu_s": 263.589,
+      "original_hosono_leaves": 7389594
+    },
+    {
+      "job": "half16",
+      "region": "left",
+      "families": [
+        5
+      ],
+      "geometry_sha256": "72bb549548104b19c01c75a14edd5b380141d943554e2d2653140d32fa7be9eb",
+      "vertices": 95850,
+      "gmp_retries_review": 2369,
+      "review_ubsan_cpu_s": 249.514,
+      "original_hosono_leaves": 6810421
+    },
+    {
+      "job": "half18",
+      "region": "left",
+      "families": [
+        5
+      ],
+      "geometry_sha256": "87d9679bea4684f17d98d285178cb49cea9e4eb640a573a547632f0a30297eeb",
+      "vertices": 93806,
+      "gmp_retries_review": 2332,
+      "review_ubsan_cpu_s": 242.577,
+      "original_hosono_leaves": 0
+    },
+    {
+      "job": "1",
+      "region": "straddle",
+      "families": [
+        1
+      ],
+      "geometry_sha256": "13b497fa021aeb04c3a2f6596f8275cb986a75acd87e26cea68125fe8cfd9a87",
+      "vertices": 196212,
+      "gmp_retries_review": 3482,
+      "review_ubsan_cpu_s": 186.679,
+      "original_hosono_leaves": 177505
+    },
+    {
+      "job": "2",
+      "region": "straddle",
+      "families": [
+        2
+      ],
+      "geometry_sha256": "9f6d2092720c59f24bad7f60974e7c4ecc0ce3ab42039710e13cd9839040c389",
+      "vertices": 177145,
+      "gmp_retries_review": 1700,
+      "review_ubsan_cpu_s": 148.899,
+      "original_hosono_leaves": 243029
+    },
+    {
+      "job": "3",
+      "region": "straddle",
+      "families": [
+        3
+      ],
+      "geometry_sha256": "296ae1cc74416a151ed982972d211b9f58acd09e812b9f43d5572ee63c3dd87a",
+      "vertices": 175292,
+      "gmp_retries_review": 1797,
+      "review_ubsan_cpu_s": 151.525,
+      "original_hosono_leaves": 1216215
+    },
+    {
+      "job": "4",
+      "region": "straddle",
+      "families": [
+        4
+      ],
+      "geometry_sha256": "defd950134302e4df48ddf87e89a87165e1bbf5230197e67c09a1094fa0e2a0f",
+      "vertices": 160110,
+      "gmp_retries_review": 1642,
+      "review_ubsan_cpu_s": 147.33,
+      "original_hosono_leaves": 1009239
+    },
+    {
+      "job": "5",
+      "region": "straddle",
+      "families": [
+        5
+      ],
+      "geometry_sha256": "e2f573cbc546b4205d90aa058c2345f6a15be85ce79216f0ad2297eee1aca4fe",
+      "vertices": 172298,
+      "gmp_retries_review": 2293,
+      "review_ubsan_cpu_s": 172.537,
+      "original_hosono_leaves": 2116598
+    },
+    {
+      "job": "6",
+      "region": "straddle",
+      "families": [
+        6
+      ],
+      "geometry_sha256": "467deddd16f57ac571f470e0356054573b35fad054e82a7bb9ead69f0ad50bca",
+      "vertices": 162355,
+      "gmp_retries_review": 2605,
+      "review_ubsan_cpu_s": 111.343,
+      "original_hosono_leaves": 4270472
+    },
+    {
+      "job": "7",
+      "region": "straddle",
+      "families": [
+        7
+      ],
+      "geometry_sha256": "dce08998d2dc2efde631684e48fe26e4aa45ff23be4feb699610ec9ffaec6e4b",
+      "vertices": 138092,
+      "gmp_retries_review": 1627,
+      "review_ubsan_cpu_s": 94.3862,
+      "original_hosono_leaves": 811865
+    },
+    {
+      "job": "8",
+      "region": "straddle",
+      "families": [
+        8
+      ],
+      "geometry_sha256": "46553a2a97762f20ff5e283f778c029e82936ee4c802a1844bbbbc7d1e83bb20",
+      "vertices": 126363,
+      "gmp_retries_review": 2093,
+      "review_ubsan_cpu_s": 73.5208,
+      "original_hosono_leaves": 484334
+    },
+    {
+      "job": "9",
+      "region": "straddle",
+      "families": [
+        9
+      ],
+      "geometry_sha256": "8095fa4e812a822e967ab589f2409502f350e1e48cd2d506137321c68598f2dd",
+      "vertices": 112889,
+      "gmp_retries_review": 1104,
+      "review_ubsan_cpu_s": 62.2951,
+      "original_hosono_leaves": 331224
+    },
+    {
+      "job": "10",
+      "region": "straddle",
+      "families": [
+        10
+      ],
+      "geometry_sha256": "ad29112a93a22f064a9c0cd7a56472fd60354b9fed48497fc712035c4ea49817",
+      "vertices": 113678,
+      "gmp_retries_review": 1084,
+      "review_ubsan_cpu_s": 58.6953,
+      "original_hosono_leaves": 447329
+    },
+    {
+      "job": "11",
+      "region": "straddle",
+      "families": [
+        11
+      ],
+      "geometry_sha256": "2bfb6552e505fe0e7330d352b592f87a4b5f7b2b9982103b8313429ca198e4c5",
+      "vertices": 109536,
+      "gmp_retries_review": 1160,
+      "review_ubsan_cpu_s": 63.9748,
+      "original_hosono_leaves": 473208
+    },
+    {
+      "job": "12",
+      "region": "straddle",
+      "families": [
+        12
+      ],
+      "geometry_sha256": "cfa1054c53b6ecc33be58660da01a4442e49fa1328c02cfcaee71cc2241af4af",
+      "vertices": 100616,
+      "gmp_retries_review": 1158,
+      "review_ubsan_cpu_s": 58.4436,
+      "original_hosono_leaves": 420627
+    },
+    {
+      "job": "13",
+      "region": "straddle",
+      "families": [
+        13
+      ],
+      "geometry_sha256": "44c69c725e10cbac3c1a5bdee934a3425e99d9c611ba289dbf10c6625462d43f",
+      "vertices": 93521,
+      "gmp_retries_review": 1119,
+      "review_ubsan_cpu_s": 54.5225,
+      "original_hosono_leaves": 488850
+    },
+    {
+      "job": "14",
+      "region": "straddle",
+      "families": [
+        14
+      ],
+      "geometry_sha256": "7c1b996ad266fac7dc1baab66d2a3357e22d6e4f04acd2215b6cd1023b5fa135",
+      "vertices": 101136,
+      "gmp_retries_review": 1120,
+      "review_ubsan_cpu_s": 57.5148,
+      "original_hosono_leaves": 480185
+    },
+    {
+      "job": "15",
+      "region": "straddle",
+      "families": [
+        15
+      ],
+      "geometry_sha256": "e8201e0c40de543c4993bd257a8fedaf35b865cd13a15e9050690a34c33ba830",
+      "vertices": 97664,
+      "gmp_retries_review": 1099,
+      "review_ubsan_cpu_s": 54.3976,
+      "original_hosono_leaves": 497796
+    },
+    {
+      "job": "16",
+      "region": "straddle",
+      "families": [
+        16
+      ],
+      "geometry_sha256": "964a9d2441ce74cfc0e73bf4987afb0fb1741c7a1ea4f34b28f4d9e1ba347918",
+      "vertices": 96907,
+      "gmp_retries_review": 1199,
+      "review_ubsan_cpu_s": 55.0349,
+      "original_hosono_leaves": 484094
+    },
+    {
+      "job": "17",
+      "region": "straddle",
+      "families": [
+        17
+      ],
+      "geometry_sha256": "d03bff73e2c080c039c428afc48e9e8f5cbc39fa9b8f452686f5dd2986bf8b25",
+      "vertices": 97440,
+      "gmp_retries_review": 1137,
+      "review_ubsan_cpu_s": 54.8875,
+      "original_hosono_leaves": 490108
+    },
+    {
+      "job": "18",
+      "region": "straddle",
+      "families": [
+        18
+      ],
+      "geometry_sha256": "36f3ed89c4b64e1a52df4a11fac61f1ca081c23a97d15536565faf4a169d29a6",
+      "vertices": 95980,
+      "gmp_retries_review": 1090,
+      "review_ubsan_cpu_s": 54.5932,
+      "original_hosono_leaves": 482218
+    },
+    {
+      "job": "19",
+      "region": "straddle",
+      "families": [
+        19
+      ],
+      "geometry_sha256": "b7f3aacfc3a89d704c996def69bd6902b158c2d5de570ce8e1feaedb052296d8",
+      "vertices": 92248,
+      "gmp_retries_review": 1054,
+      "review_ubsan_cpu_s": 51.9984,
+      "original_hosono_leaves": 490022
+    },
+    {
+      "job": "20",
+      "region": "straddle",
+      "families": [
+        20
+      ],
+      "geometry_sha256": "06f108b9eaa89633c7ce134f19a2c08adafd6c773aa9242293afc521ea439756",
+      "vertices": 94684,
+      "gmp_retries_review": 1093,
+      "review_ubsan_cpu_s": 52.7821,
+      "original_hosono_leaves": 298442
+    },
+    {
+      "job": "21",
+      "region": "straddle",
+      "families": [
+        21
+      ],
+      "geometry_sha256": "f674dab1de6c7d9fa2aa46c35f9c5f25634efebb508eae6aff1508e1860e8f52",
+      "vertices": 85454,
+      "gmp_retries_review": 1041,
+      "review_ubsan_cpu_s": 47.8114,
+      "original_hosono_leaves": 358990
+    },
+    {
+      "job": "22",
+      "region": "straddle",
+      "families": [
+        22
+      ],
+      "geometry_sha256": "d48a196bc1f107f1df88bac7a2e93a01250bb2e810ba97f277ab0d3025a43f16",
+      "vertices": 93056,
+      "gmp_retries_review": 1065,
+      "review_ubsan_cpu_s": 51.8755,
+      "original_hosono_leaves": 330566
+    },
+    {
+      "job": "23",
+      "region": "straddle",
+      "families": [
+        23
+      ],
+      "geometry_sha256": "251b924f821b6d97443ebb687be01fb3b1ca05c06fd9b6a6baa728dd39cca3bd",
+      "vertices": 93334,
+      "gmp_retries_review": 1055,
+      "review_ubsan_cpu_s": 51.6767,
+      "original_hosono_leaves": 318731
+    },
+    {
+      "job": "24",
+      "region": "straddle",
+      "families": [
+        24
+      ],
+      "geometry_sha256": "a634aa980ed82a238a23ba493c7ea466e965699648b5e6c5fac149ceac25300f",
+      "vertices": 98917,
+      "gmp_retries_review": 1095,
+      "review_ubsan_cpu_s": 54.6395,
+      "original_hosono_leaves": 345479
+    },
+    {
+      "job": "25",
+      "region": "straddle",
+      "families": [
+        25
+      ],
+      "geometry_sha256": "fd35c7f6016a1a6909cc203e9cd2d07a5f5bab1da94d455a1c52abd1d467b404",
+      "vertices": 93047,
+      "gmp_retries_review": 1072,
+      "review_ubsan_cpu_s": 51.1819,
+      "original_hosono_leaves": 349386
+    },
+    {
+      "job": "26",
+      "region": "straddle",
+      "families": [
+        26
+      ],
+      "geometry_sha256": "8ed76095d80e984f3581808f09394a969554e1ccd8e54deca1462abf7559fb92",
+      "vertices": 97651,
+      "gmp_retries_review": 1065,
+      "review_ubsan_cpu_s": 52.922,
+      "original_hosono_leaves": 353796
+    },
+    {
+      "job": "27",
+      "region": "straddle",
+      "families": [
+        27
+      ],
+      "geometry_sha256": "234c1350a9719f7fa1b757dc54c4cf4fac3cf0aae0c1ffd0113629da55856b68",
+      "vertices": 140473,
+      "gmp_retries_review": 1958,
+      "review_ubsan_cpu_s": 89.8977,
+      "original_hosono_leaves": 6348545
+    },
+    {
+      "job": "28",
+      "region": "straddle",
+      "families": [
+        28
+      ],
+      "geometry_sha256": "d89ee1edfe2e04aea91ccaf10d167e7379829099046d5669d8dcd78e89bd3277",
+      "vertices": 152798,
+      "gmp_retries_review": 2761,
+      "review_ubsan_cpu_s": 130.804,
+      "original_hosono_leaves": 2442324
+    },
+    {
+      "job": "29",
+      "region": "straddle",
+      "families": [
+        29
+      ],
+      "geometry_sha256": "466ec59a6ea99bb95919e33615fad1801063ffe38b4a6041456b48fc76108d2f",
+      "vertices": 131429,
+      "gmp_retries_review": 1761,
+      "review_ubsan_cpu_s": 104.837,
+      "original_hosono_leaves": 578798
+    },
+    {
+      "job": "30",
+      "region": "straddle",
+      "families": [
+        30
+      ],
+      "geometry_sha256": "a12aff32840311ddcc91cf4941b4e7a5a66bd6b306716aff67d10af13bee99ba",
+      "vertices": 125859,
+      "gmp_retries_review": 1678,
+      "review_ubsan_cpu_s": 96.69,
+      "original_hosono_leaves": 603532
+    },
+    {
+      "job": "31",
+      "region": "straddle",
+      "families": [
+        31
+      ],
+      "geometry_sha256": "8f3d0ee8c54fd2b8e4e406dd6d11a226729320a45435a7509e78679c0d1f9d22",
+      "vertices": 122588,
+      "gmp_retries_review": 1509,
+      "review_ubsan_cpu_s": 91.3452,
+      "original_hosono_leaves": 640315
+    },
+    {
+      "job": "32",
+      "region": "straddle",
+      "families": [
+        32
+      ],
+      "geometry_sha256": "383738c299de450e084432f04a96cc003a71b92189dd9a7782277348eaa65068",
+      "vertices": 140217,
+      "gmp_retries_review": 2118,
+      "review_ubsan_cpu_s": 119.331,
+      "original_hosono_leaves": 2477340
+    },
+    {
+      "job": "33",
+      "region": "straddle",
+      "families": [
+        33
+      ],
+      "geometry_sha256": "f6787a50fb289070521a85b6040049cebc19b129158bfd102e512084a443d1a3",
+      "vertices": 190514,
+      "gmp_retries_review": 3931,
+      "review_ubsan_cpu_s": 185.891,
+      "original_hosono_leaves": 6739135
+    },
+    {
+      "job": "34",
+      "region": "straddle",
+      "families": [
+        34
+      ],
+      "geometry_sha256": "1390b9b5509f29318988b61896eac461fa145484cc5d9a5b1a4dfbfb7445a998",
+      "vertices": 117840,
+      "gmp_retries_review": 1842,
+      "review_ubsan_cpu_s": 100.049,
+      "original_hosono_leaves": 485906
+    },
+    {
+      "job": "rotation",
+      "region": "top",
+      "families": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "geometry_sha256": "",
+      "vertices": 0,
+      "gmp_retries_review": 0,
+      "review_ubsan_cpu_s": 0.0,
+      "original_hosono_leaves": 12509919
+    }
+  ]
+}

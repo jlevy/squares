@@ -1,0 +1,348 @@
+{
+  "schema": "stage4-flint-mutants-and-crosschecks-v1",
+  "issue": 1128,
+  "started_utc": "2026-12-20T09:48:07Z",
+  "finished_utc": "2026-12-20T09:51:02Z",
+  "python_flint_version": "0.9.0",
+  "n83_503_prime_and_svg_audit": {
+    "original_svg_sha256": "8f3274fa8ddd2c348eda4dc50e4c298438cc95afbd8d94b70bf693e53bb5020c",
+    "matches_exact_side_register_pin": true,
+    "chang_svg_exact_673_coeff_match": true,
+    "curve_0_leading_A_degree_in_W": 32,
+    "candidate_degree": 4816,
+    "sylvester_bound_bit_length": 30637,
+    "prime_bits": 62,
+    "prime_count": 503,
+    "first_prime": 2305843009213693967,
+    "last_prime": 2305843009213716647,
+    "all_distinct_primes_gt_6080": true,
+    "product_bit_length": 30684,
+    "product_exceeds_bound": true
+  },
+  "house_witness_comparisons": {
+    "n83": {
+      "label": "n83",
+      "degree": 672,
+      "height_digits": 724,
+      "content": 1,
+      "sign_change_verified": true,
+      "root_50_digits": "9.6347576486310820292600837937953139319640283244058",
+      "house_exact_form_digits": "31/30",
+      "gap_house_minus_root": "[9.63475764867e-20 +/- 1.40e-32]",
+      "house_strictly_above_root": true
+    },
+    "n84": {
+      "label": "n84",
+      "degree": 640,
+      "height_digits": 585,
+      "content": 1,
+      "sign_change_verified": true,
+      "root_50_digits": "9.6979347990149213070668407806602845379369167634203",
+      "house_exact_form_digits": "285/284",
+      "gap_house_minus_root": "[7.74242885572e-95 +/- 1.69e-108]",
+      "house_strictly_above_root": true
+    },
+    "n86": {
+      "label": "n86",
+      "degree": 258,
+      "height_digits": 318,
+      "content": 1,
+      "sign_change_verified": true,
+      "root_50_digits": "9.8205354074967422098730729259632471609586516659728",
+      "house_exact_form_digits": "475/474",
+      "gap_house_minus_root": "[7.89631748476e-95 +/- 3.04e-108]",
+      "house_strictly_above_root": true
+    }
+  },
+  "fresh_disjoint_galois_primes_ge_3001": {
+    "n83": {
+      "degree": 672,
+      "min_prime_floor": 3001,
+      "content": 1,
+      "irreducible_over_Q": true,
+      "galois_group": "S_672",
+      "irreducibility_witnesses": [
+        {
+          "prime": 3001,
+          "degrees": [
+            1,
+            1,
+            14,
+            23,
+            111,
+            522
+          ]
+        },
+        {
+          "prime": 3011,
+          "degrees": [
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            34,
+            46,
+            582
+          ]
+        },
+        {
+          "prime": 3019,
+          "degrees": [
+            1,
+            1,
+            1,
+            12,
+            14,
+            64,
+            113,
+            167,
+            299
+          ]
+        },
+        {
+          "prime": 3023,
+          "degrees": [
+            2,
+            4,
+            4,
+            5,
+            12,
+            16,
+            61,
+            279,
+            289
+          ]
+        },
+        {
+          "prime": 3067,
+          "degrees": [
+            1,
+            13,
+            15,
+            16,
+            21,
+            93,
+            513
+          ]
+        }
+      ],
+      "jordan_cycle_witness": {
+        "prime": 3467,
+        "degrees": [
+          2,
+          6,
+          8,
+          15,
+          24,
+          30,
+          587
+        ],
+        "prime_cycle": 587
+      },
+      "odd_permutation_witness": {
+        "prime": 3011,
+        "degrees": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          34,
+          46,
+          582
+        ],
+        "parity_cycles": 663
+      }
+    },
+    "n84": {
+      "degree": 640,
+      "min_prime_floor": 3001,
+      "content": 1,
+      "irreducible_over_Q": true,
+      "galois_group": "S_640",
+      "irreducibility_witnesses": [
+        {
+          "prime": 3001,
+          "degrees": [
+            19,
+            25,
+            30,
+            46,
+            184,
+            336
+          ]
+        },
+        {
+          "prime": 3011,
+          "degrees": [
+            1,
+            2,
+            8,
+            13,
+            18,
+            598
+          ]
+        },
+        {
+          "prime": 3019,
+          "degrees": [
+            1,
+            28,
+            34,
+            49,
+            52,
+            133,
+            343
+          ]
+        }
+      ],
+      "jordan_cycle_witness": {
+        "prime": 3023,
+        "degrees": [
+          1,
+          1,
+          23,
+          52,
+          563
+        ],
+        "prime_cycle": 563
+      },
+      "odd_permutation_witness": {
+        "prime": 3019,
+        "degrees": [
+          1,
+          28,
+          34,
+          49,
+          52,
+          133,
+          343
+        ],
+        "parity_cycles": 633
+      }
+    },
+    "n86": {
+      "degree": 258,
+      "min_prime_floor": 3001,
+      "content": 1,
+      "irreducible_over_Q": true,
+      "galois_group": "S_258",
+      "irreducibility_witnesses": [
+        {
+          "prime": 3001,
+          "degrees": [
+            5,
+            11,
+            117,
+            125
+          ]
+        },
+        {
+          "prime": 3011,
+          "degrees": [
+            1,
+            12,
+            245
+          ]
+        }
+      ],
+      "jordan_cycle_witness": {
+        "prime": 3137,
+        "degrees": [
+          1,
+          23,
+          43,
+          191
+        ],
+        "prime_cycle": 191
+      },
+      "odd_permutation_witness": {
+        "prime": 3011,
+        "degrees": [
+          1,
+          12,
+          245
+        ],
+        "parity_cycles": 255
+      }
+    }
+  },
+  "mutants": [
+    {
+      "id": "M1",
+      "case": "n=83 (T-359)",
+      "mutation": "Perturb constant term P_83[0] -> P_83[0] + 1 in 503-prime discriminant identity",
+      "expected": "rejected",
+      "rejected": true,
+      "detail": "Discrepancy detected immediately at first 62-bit prime p=2305843009213693967 (delta != rhs mod p).",
+      "elapsed_seconds": 0.249
+    },
+    {
+      "id": "M2",
+      "case": "n=83 (T-359)",
+      "mutation": "Perturb cofactor constant term H_83[0] -> H_83[0] + 1 in discriminant identity",
+      "expected": "rejected",
+      "rejected": true,
+      "detail": "Discrepancy detected immediately at first 62-bit prime p=2305843009213693967 (delta != rhs mod p).",
+      "elapsed_seconds": 0.238
+    },
+    {
+      "id": "M3",
+      "case": "n=83 (T-359)",
+      "mutation": "Evaluate cofactor nonvanishing certificate cert_nonzero(H_83) at exact integer root W = 11",
+      "expected": "rejected",
+      "rejected": true,
+      "detail": "AssertionError raised as expected: 'insufficient shift or precision for cofactor'",
+      "elapsed_seconds": 4.5
+    },
+    {
+      "id": "M4",
+      "case": "n=84 (T-360)",
+      "mutation": "Perturb constant term P_84[0] -> P_84[0] + 1 and run full elimination replay (degrees.py 84 --full)",
+      "expected": "rejected",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "AssertionError: Recomputed minimal polynomial differs from the stored polynomial.",
+      "elapsed_seconds": 153.997
+    },
+    {
+      "id": "M5",
+      "case": "n=86 (T-361)",
+      "mutation": "Drop 3rd witness equation from 86/system-160.json (relations truncated 3 -> 2)",
+      "expected": "rejected",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "AssertionError: existence test failed",
+      "elapsed_seconds": 0.161
+    },
+    {
+      "id": "M6",
+      "case": "n=86 (T-361)",
+      "mutation": "Replace P_86(W) with reducible (W + 1) * P_86(W) (degree 259, preserving root W*)",
+      "expected": "rejected by both degrees.py and galois.py",
+      "rejected": true,
+      "returncode_degrees": 1,
+      "returncode_galois": 1,
+      "detail": {
+        "degrees_py": "AssertionError",
+        "galois_py": "AssertionError: proper rational factor degrees not all excluded"
+      },
+      "elapsed_seconds": 8.686
+    },
+    {
+      "id": "M7",
+      "case": "n=84 (T-360)",
+      "mutation": "Shift side-polynomial isolating interval center by +1e-50 (outside Krawczyk enclosure)",
+      "expected": "rejected",
+      "rejected": true,
+      "returncode": 1,
+      "detail": "AssertionError",
+      "elapsed_seconds": 1.073
+    }
+  ],
+  "all_mutants_rejected": true,
+  "mutant_count": 7
+}

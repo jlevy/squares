@@ -1,0 +1,70 @@
+{
+  "issue": "https://github.com/jlevy/squares/issues/1350",
+  "upstream_issue": "https://github.com/wand125/square-packing/issues/23",
+  "subject": "Joost de Winter's fast alternative verification of Hiroaki Hosono's closed-form lower bound (T-180)",
+  "date_utc": "2026-12-20",
+  "reviewer": "Gemini (blind Stage 4 mathematical review lane, distinct AI family from Claude, Codex, and GPT-6.3 Astra)",
+  "verdict": "ACCEPTED",
+  "recommended_t180_rung": "V3/C3",
+  "recommended_t180_relation": "shared-components",
+  "recommended_t180_shared_components": [
+    "validate_family.py (Hosono structure/saving checker)"
+  ],
+  "recommended_companion_entry": {
+    "id": "T-456",
+    "kind": "audit",
+    "rung": "V3/C3",
+    "significance": "S3",
+    "credit": "Joost de Winter (MIT licence)"
+  },
+  "frontier_impact": {
+    "n_49_to_324_non_squares": 264,
+    "above_standing_verified_lower_bound": 0,
+    "equal_to_standing_verified_lower_bound": 33,
+    "below_standing_verified_lower_bound": 231,
+    "general_significance": "Establishes T-180 as the verified general closed-form lower bound s(N) >= a(N) for every non-square N >= 49, binding broadly beyond n > 733 / n > 1000 and superseding Nagamochi (T-085) without Lemma 1."
+  },
+  "custody": {
+    "zip_bytes": 1732837,
+    "zip_sha256": "d9d0a17071244d6ed8869789f666dce608a12f8b55401020df0eec5de91cdea4",
+    "extracted_files": 173,
+    "all_manifests_ok": true,
+    "hosono_34_families_byte_identical": true,
+    "hosono_validate_family_byte_identical": true,
+    "hosono_intervals_json_byte_identical": true,
+    "hosono_replay_json_byte_identical": true,
+    "hosono_license_mit": true,
+    "de_winter_license_mit_in_issue_1350": true
+  },
+  "paper_proofs_audit": {
+    "right_proof_sec7_rotation": "SOUND (airtight; additionally verified by 68 exact rational band identities in rotation.py across m=6,7 on all 34 families)",
+    "moving_md_intervals_1_to_5": "SOUND (airtight; all 3 rules + Family 1 0.03-density vertical T reserve paying for V overestimates on b=0.2,0.8,1.6 verified line-by-line from first principles)",
+    "left_straddle_area_arithmetic": "SOUND (Hessian concavity, exact 3-branch quadrant area, shallow-cut chord test, rank-3 contact completeness, Bernstein enclosure induction, and negative-coefficient floorWeight soundness all verified with zero defects)"
+  },
+  "replays": {
+    "evidence": "PASS",
+    "fast_8_wall_s": 138.958,
+    "fast_8_driver_cpu_s": 390.58,
+    "fast_8_geometry_cpu_s": 341.82893,
+    "fast_8_parity_vs_linux_gcc14": true,
+    "review_8_ubsan_wall_s": 920.015,
+    "review_8_ubsan_driver_cpu_s": 5448.122,
+    "review_8_ubsan_geometry_cpu_s": 5414.7645,
+    "review_8_ubsan_trips": 0,
+    "review_8_ubsan_parity_vs_linux_gcc14": true,
+    "vertices_crosscheck_candidates": 5218494,
+    "vertices_crosscheck_byte_identical_to_linux_gcc14": true
+  },
+  "controls_and_mutants": {
+    "built_in_rejection_controls": 19,
+    "independent_reviewer_controls_and_mutants": 9,
+    "all_passed": true
+  },
+  "artifacts": {
+    "review_markdown": "docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md",
+    "custody_json": "packing/resources/web/de-winter-1350-review-2026-12-20/out/custody.json",
+    "replay_receipts_json": "packing/resources/web/de-winter-1350-review-2026-12-20/out/replay_receipts.json",
+    "mutants_receipt_json": "packing/resources/web/de-winter-1350-review-2026-12-20/out/mutants_receipt.json",
+    "summary_json": "packing/resources/web/de-winter-1350-review-2026-12-20/out/SUMMARY.json"
+  }
+}

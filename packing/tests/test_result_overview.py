@@ -75,6 +75,7 @@ def _short_person_names(text: str) -> str:
         ("Kevin Fang", "Fang"),
         ("Mykhailo Polkovskyi", "Polkovskyi"),
         ("Daniil Ostashev", "Ostashev"),
+        ("Joost de Winter", "de Winter"),
         ("Mira", "Mira-acc"),
     ):
         text = re.sub(rf"(?<![\w-]){re.escape(full_name)}(?![\w-])", surname, text)

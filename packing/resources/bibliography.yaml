@@ -8126,6 +8126,35 @@ sources:
       docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md;
       first-party receipts in web/gold14526-1348-review-2026-12-20/ (zero third-party
       bytes in Git under OR-18).
+  - key: '[de Winter T-180 fast verification 2026-12-20]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-20'
+    lineage: independent
+    credit: de Winter after Hosono
+    ai_assistance:
+      sentence: >-
+        Issue 1350 and wand125/square-packing#23 disclose OpenAI ChatGPT, Codex, and
+        GPT-6.3 Astra assistance in mathematics, programming, testing, and report
+        preparation under Joost de Winter’s direction.
+      marker: GPT-6.3 Astra
+      anchor: T-456
+    note: >-
+      jlevy/squares#1350 (pointing to wand125/square-packing#23) attachment
+      T180-alternative-verification.zip (1,732,837 bytes, 173 extracted files, SHA-256
+      d9d0a17071244d6ed8869789f666dce608a12f8b55401020df0eec5de91cdea4, all three
+      SHA256SUMS manifests verified, MIT licence stated in issue 1350 for de Winter’s
+      files and right/LICENSE for Hosono’s files): fast C++17+GMP finite-contact and
+      Bernstein alternative verification package (both fast-v2 and UBSan review-edition
+      checkers, sharing Hosono’s structure validator validate_family.py verbatim) deciding
+      all 34 families and 136 local (family, region) records / 187,183,108 original leaves
+      of T-180 in 0.11 CPU-h fast / 1.51 CPU-h UBSan with 47/47 cross-platform parity and
+      byte-identical 5,218,494-candidate vertices.csv (companion audit T-456, V3/C3, S3,
+      alongside T-180 promotion from V0/C1 to V3/C3). Stage 4 review in
+      docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md;
+      first-party receipts in web/de-winter-1350-review-2026-12-20/ (zero third-party
+      bytes in Git under OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

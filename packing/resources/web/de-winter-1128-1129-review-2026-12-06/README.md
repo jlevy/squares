@@ -52,9 +52,20 @@ $PY programs/verify_algebraic_bridges.py --n83-only
 
 ## Registration Note
 
-These programs and receipts are staged by the review lane and are not yet registered in
-`packing/frontier/verifiers.yaml` or `packing/frontier/evidence.yaml`. The records lane
-owns verifier registration, evidence entries, and any register updates.
+These programs and receipts back `T-357` (#1129, `n = 157`, `V3/C3`) and `T-359`, `T-360`,
+`T-361` (#1128, `n = 83, 84, 86`, promoted to `V3/C3` on 20 December 2026).
+
+## 2026-12-20 Deterministic `python-flint` Replay Receipts (#1128)
+
+On 20 December 2026, all 22 deterministic `python-flint 0.9.0` verification steps for
+issue #1128 (`T-359` at `n = 83`, `T-360` at `n = 84`, `T-361` at `n = 86`, including
+`curve.py`, the 503-prime modular discriminant identity in `verify_discriminant.py` with
+`PURE_PYTHON=1`, full resultant recomputation `degrees.py 84/86 --full`, fresh disjoint
+Galois witness primes `>= 3001`, and 7/7 negative mutant controls) were audited line by
+line and replayed in 367.693 s wall (413.60 s CPU), closing review finding F-1.
+First-party JSON receipts are retained in `out/flint-replay-2026-12-20/` (`SUMMARY.json`,
+`replay_receipts.json`, `mutants_receipt.json`); zero third-party bytes are retained in
+Git under OR-18.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

@@ -6,6 +6,60 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: hosono-de-winter-t180-closed-form-verified
+  date: '2026-12-20'
+  title: 'Closed-Form Lower Bound for All Non-Squares N ≥ 49 Confirmed at V3/C3 (T-180, T-456)'
+  significance:
+    score: 4
+    rationale: >-
+      Promotes Hiroaki Hosono’s general closed-form lower bound s(N) at least a(N) for
+      every non-square N at least 49 (T-180, 34 measure families, 136 local records /
+      187,183,108 original leaves) from V0/C1 to V3/C3 after Joost de Winter’s fast
+      C++17+GMP finite-contact and Bernstein alternative verification package (issue 1350,
+      companion audit T-456, MIT licence) reduces full UBSan verification from 4,294
+      CPU-hours to 1.51 CPU-hours (0.11 CPU-hours fast) with 47/47 cross-platform parity
+      and byte-identical 5,218,494-candidate vertices.csv.
+  topics:
+  - lower-bound
+  - verification
+  categories:
+  - records
+  pull_requests:
+  - 1349
+  issues:
+  - 600
+  - 1350
+  result_ids:
+  - T-180
+  - T-456
+  summary: >-
+    [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md)’s closed-form lower
+    bound **s(N) ≥ a(N)** for every non-square N ≥ 49 (`T-180`, 34 measure families) is
+    promoted from `V0/C1` to **`V3/C3`** following
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s fast C++17+GMP
+    finite-contact and Bernstein alternative verification (`T-456`, issue 1350, MIT),
+    reducing full UBSan verification from 4,294 CPU-hours to 1.51 CPU-hours.
+  details: >-
+    **Full four-mode local replay under UBSan (`V3/C3`, `shared-components`,
+    `third_party_replayed`).** In our second blind Stage 4 review (Gemini, after Claude’s
+    14 October 2026 review), we verified 34/34 Hosono family and input byte parity against
+    retained `T-180` packets, audited `right/PROOF.md §7` (68 exact rational rotation band
+    identities) and `MOVING.md` (including Family 1’s reserved vertical mass transfer)
+    from first principles, and replayed all four modes of `run.sh` on macOS arm64 / Apple
+    clang 21.0.0 + Homebrew GMP 6.3.0: `fast` in 138.958 s wall (0.1085 CPU-h), `review`
+    under UBSan in 920.015 s wall (1.5134 CPU-h, 0 UBSan trips), 47/47 exact hash and
+    counter parity vs Linux/GCC 14.2, byte-identical 5,218,494-candidate `vertices.csv`,
+    and 19/19 built-in controls plus 9/9 independent reviewer controls and mutants
+    rejected. Standing `n <= 324` verified lower bounds are unchanged while `T-180`
+    establishes the verified general closed-form lower bound beyond finite pockets and
+    without Nagamochi’s false Lemma 1 (`T-085`); `T-180` now needs only a retained human
+    oversight record for `V4/C4`. Companion audit `T-456` (`V3/C3`, `S3`) credits Joost de
+    Winter’s fast verification method without disturbing Hosono’s theorem credit.
+  references:
+  - label: 'Blind stage 4 review of issue 1350 (de Winter fast alternative verification of T-180)'
+    target: docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md
+  - label: 'Stage 4 review of T-180 (Hosono closed-form lower bound for N >= 49)'
+    target: docs/project/reviews/review-2026-10-14-wand125-closed-form-lower-bound.md
 - id: mira-cult-gold14526-s18-optimality-confirmed
   date: '2026-12-20'
   title: 'Exact Optimality Confirmed for Eighteen Squares, s(18) = (7 + √7)/2 (T-383, T-455)'
@@ -4096,6 +4150,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1349
+  title: 'intake: confirm s(18) = (7 + √7)/2 at V3/C3 closing n = 18 (T-383), register audit T-455 (#1348), S5 News, and 0-diff sync'
+  merged_at: '2026-12-20T05:24:33Z'
+  base_ref: main
+  merge_commit: 4f4819354ee1e03fd9ff04993d6ac1384550f954
 - number: 1347
   title: 'intake: register Wave 2D (T-454, #1344), #1281 Pass 2 addendum, T-451 S5 News, and 0-diff request sync'
   merged_at: '2026-12-20T02:57:38Z'
@@ -5034,6 +5093,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1349
   - 1347
   - 1346
   - 1342

@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "n": 6257,
+  "side_exact": "522629189907921681355726622/6569409268969785183156881",
+  "side_decimal_35": "79.554974961984731895862935100689711",
+  "shape_failures": 0,
+  "wall_failures": 0,
+  "centers_inside_container": true,
+  "wall_vertex_contacts": 410,
+  "squares_touching_walls": {
+    "x=0": 77,
+    "x=S": 0,
+    "y=0": 79,
+    "y=S": 73
+  },
+  "min_wall_clearance_exact": "0/1",
+  "min_wall_clearance_info": [
+    0,
+    "x=0"
+  ],
+  "min_positive_wall_clearance_exact": "19330714452804494361688958085906578675678005532/26676988111651503819224245435928413619845559928769",
+  "min_positive_wall_clearance_decimal": "0.0007246213242626729002645953",
+  "cell_size_exact": "3/2",
+  "cell_size_squared_gt_2": true,
+  "total_unordered_pairs": 19571896,
+  "grid_pruned_pairs": 19516021,
+  "neighbor_pairs_checked": 55875,
+  "neighbor_pruned_by_d2_gt_2": 33511,
+  "d2_le_2_sat_pairs": 22364,
+  "aabb_interior_overlap_pairs": 5846,
+  "touching_pairs": 22241,
+  "strict_sat_pairs_within_d2_le_2": 123,
+  "overlapping_pairs": 0,
+  "min_pair_gap_exact": "0/1",
+  "min_pair_gap_pair": [
+    0,
+    71
+  ],
+  "min_positive_pair_gap_exact": "82599436227654091297710331307292832061/43157138143226127365340266380216841227613057648161",
+  "min_positive_pair_gap_decimal": "1.913922928659688280303777E-12",
+  "min_positive_pair_gap_pair": [
+    6226,
+    6255
+  ],
+  "random_crosscheck": {
+    "seed": 1019,
+    "samples": 10000,
+    "grid_pruned_sampled": 9976,
+    "neighbor_sampled": 24,
+    "mismatches": 0,
+    "passed": true
+  },
+  "failures": [],
+  "wall_seconds": 2.524
+}

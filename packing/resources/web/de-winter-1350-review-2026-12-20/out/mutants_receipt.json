@@ -1,0 +1,87 @@
+{
+  "all_passed": true,
+  "count": 9,
+  "mutants": [
+    {
+      "id": "R-C1",
+      "target": "Apple clang 21.0.0 arm64 + UBSan",
+      "mutation": "Verify 64-bit long, arithmetic floor __int128 >>, and live UBSan signed-overflow trap",
+      "expected": "SHIFT_FLOOR_OK and non-zero trap on signed overflow",
+      "passed": true,
+      "detail": "shift=SHIFT_FLOOR_OK, overflow_rc=-6, stderr=/Volumes/spud-ext3/squares-tmp/review-1350-t180/mutants/sanity.cpp:14:20: runtime error: signed integer overflow: 4611686018427387904 + 4611",
+      "elapsed_s": 0.68
+    },
+    {
+      "id": "R-M1",
+      "target": "right/validate_family.py",
+      "mutation": "Raise Family 1 certified line slope alpha_1 by +1e-9",
+      "expected": "Rejected (nonzero exit)",
+      "passed": true,
+      "detail": "rc=1, out=VALIDATE NG",
+      "elapsed_s": 0.548
+    },
+    {
+      "id": "R-M2",
+      "target": "rotation.py (right/PROOF.md \u00a77)",
+      "mutation": "Perturb one Family 1 F-segment weight inside Y in (2.1, 4.4) by +1e-4",
+      "expected": "Rejected with ValueError: rotation identity failed",
+      "passed": true,
+      "detail": "rc=1, stderr=ValueError: rotation identity failed",
+      "elapsed_s": 0.074
+    },
+    {
+      "id": "R-M3",
+      "target": "check.cpp (LEFT UBSan) + MOVING.md",
+      "mutation": "Feed Family 1 fixed-only measure (omitting MOVING.md T/V transfer; (1.67,0.50) mass=0.9966<1)",
+      "expected": "Rejected with rc=1, unresolved paths 1",
+      "passed": true,
+      "detail": "rc=1, stderr=unresolved paths 1 at vertex 2 tilt 1",
+      "elapsed_s": 0.407
+    },
+    {
+      "id": "R-M4",
+      "target": "stable.py (MOVING.md Family 1 transfer)",
+      "mutation": "4a: lower vertical T reserve piece on [0.2,0.4] to 0.029 (<0.03); 4b: raise V row y=0.8 density to 0.021 (>0.02)",
+      "expected": "Both strictly rejected with ValueError: bad source family",
+      "passed": true,
+      "detail": "4a_rc=1 (ValueError: bad source family), 4b_rc=1 (ValueError: bad source family)",
+      "elapsed_s": 0.147
+    },
+    {
+      "id": "R-M5",
+      "target": "check.cpp (LEFT UBSan) + Family 5 split",
+      "mutation": "5a: run Family 5 unsplit over [0.16,0.20]; 5b: attenuate half16 weights by ~0.995",
+      "expected": "5b rejected with rc=1 unresolved paths 1 (and record 5a behavior)",
+      "passed": true,
+      "detail": "5a_unsplit_rc=1 (unresolved paths 1 at vertex 24140 tilt 1), 5b_rc=1 (unresolved paths 1 at vertex 1 tilt 1)",
+      "elapsed_s": 60.957
+    },
+    {
+      "id": "R-M6",
+      "target": "check.cpp (RIGHT UBSan)",
+      "mutation": "6a: attenuate Family 1 right densities by ~1%; 6b: remove y=180 density over [250,251)",
+      "expected": "6a rejected with rc=1 unresolved paths 1; 6b rejected by thin-cap guard with rc=2",
+      "passed": true,
+      "detail": "6a_rc=1 (unresolved paths 1 at vertex 1 tilt 1), 6b_rc=2 (invalid input or violated invariant)",
+      "elapsed_s": 0.158
+    },
+    {
+      "id": "R-M7",
+      "target": "check.cpp (STRADDLE UBSan) + chord.py",
+      "mutation": "7a: attenuate Family 24 straddle densities by ~0.5%; 7b: strip y=180 horizontal segments from chord.cap(24)",
+      "expected": "7a rejected with rc=1 unresolved paths 1; 7b chord.cap(24) returns (True, False)",
+      "passed": true,
+      "detail": "7a_rc=1 (unresolved paths 1 at vertex 2 tilt 1), 7b_out=(True, False)",
+      "elapsed_s": 0.178
+    },
+    {
+      "id": "R-M8",
+      "target": "verify.py checks() interval coverage",
+      "mutation": "Shrink Family 10 upper endpoint d1 by -1/1000 to create a delta gap in (0, 1]",
+      "expected": "Rejected with ValueError: intervals or slope",
+      "passed": true,
+      "detail": "rc=42, out=CAUGHT: intervals or slope",
+      "elapsed_s": 0.067
+    }
+  ]
+}

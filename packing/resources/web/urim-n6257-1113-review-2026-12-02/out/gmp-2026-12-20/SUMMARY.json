@@ -1,0 +1,43 @@
+{
+  "review_date_utc": "2026-12-20",
+  "issue_number": 1113,
+  "author_github": "alurim",
+  "credit_name": "Alexander Urim",
+  "ai_assistance": "OpenAI Codex",
+  "license": "MIT (granted in issue comment 7362309365 on 2026-12-02T23:41:30Z)",
+  "n": 6257,
+  "claimed_side_exact": "80762438441087814445293794/1015177724318994542508641",
+  "claimed_side_decimal_35": "79.554974962896458908822795521521545",
+  "certificate_sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+  "bound_verdict": "ACCEPTED",
+  "new_record_verdict": "NOT_SUPPORTED_SUPERSEDED_BY_EARLIER_ISSUE_1019",
+  "dual_route_passed": true,
+  "mutants_passed": true,
+  "mutants_summary": "5/5 rejected",
+  "prior_repo_review": "docs/project/reviews/review-2026-12-02-urim-1113-n6257.md",
+  "comparison": {
+    "vs_karimi_v2_847": {
+      "karimi_side_exact": "6834552194/85896641",
+      "urim_beats_karimi": true,
+      "improvement_decimal": "0.01218988118632658682889125"
+    },
+    "vs_de_winter_1019": {
+      "de_winter_opened": "2026-11-17T22:27:56Z",
+      "urim_opened": "2026-11-26T23:02:11Z",
+      "de_winter_side_exact": "522629189907921681355726622/6569409268969785183156881",
+      "de_winter_verified_gmp": true,
+      "urim_beats_de_winter": false,
+      "urim_above_de_winter_decimal": "9.117270129598604208318339E-10"
+    }
+  },
+  "technical_assurance_of_bound": "V3/C3 (exact-algebraic dual-route GMP replay + 5/5 mutants rejected)",
+  "registration_recommendation": {
+    "register_T_entry": false,
+    "register_beyond_horizon_row": false,
+    "reasons": [
+      "Beyond corpus horizon (n = 6,257 > 324; plan-2026-10-24-rows-above-1024.md excludes beyond-horizon upper bounds from T-NNN register entries).",
+      "Report-order rule (packing/campaign/result-import.md, owner ruling 2026-10-14): issue #1019 (Joost de Winter, opened 2026-11-17, 9 days before #1113) provides a verified exact packing at n = 6,257 that is strictly smaller by 9.117270e-10, so #1113 is a weaker later report and is not recorded as a new row."
+    ],
+    "recommended_intake_action": "Mark #1113 triage: done in packing/campaign/result-requests.yaml with not_registered citing #1019 report-order precedence and think-llit beyond-horizon scope; post follow-up reply on #1113 confirming exact bound verification, acknowledging MIT license, and explaining #1019 precedence."
+  }
+}

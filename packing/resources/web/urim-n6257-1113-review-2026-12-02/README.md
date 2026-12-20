@@ -135,6 +135,17 @@ not retained; the program remakes it from the table.
 To check them, from this directory: `sha256sum -c` on the lines of each list, with the
 paths read under `programs/`, `out/` and `frozen/` as each heading says.
 
+## 2026-12-20 Dual-Route GMP Confirmation and Disposition Receipts
+
+First-party JSON receipts for the 20 December 2026 dual-route exact GMP (`gmpy2.mpq`)
+re-verification (Route 1 `sqpack` Witness/v2 + Route 2 clean-room $H = 3/2$ rational-grid
+SAT + 5/5 mutants + `#1019` comparator GMP check) and MIT licence custody record
+(`#1113#issuecomment-7362309365`) are retained in `out/gmp-2026-12-20/` (`SUMMARY.json`,
+`custody.json`, `replay_receipt.json`, `mutants_receipt.json`,
+`route1_sqpack_receipt.json`, `route2_gmp_receipt.json`, `comparison_exact.json`,
+`dewinter_1019_n6257_gmp_receipt.json`). All frozen 2 December files under `frozen/` and
+`out/` remain untouched. Zero third-party bytes are retained in Git under OR-18.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

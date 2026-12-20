@@ -1,0 +1,22 @@
+{
+  "route": "Route 1: sqpack Witness/v2 validation + materialize_exact_witness + sqpack.verify.verify_packing(bucket=True, mpq)",
+  "witness_v2_schema_valid": true,
+  "witness_id": "W-urim-1113-n6257-exact",
+  "representation": "center-basis",
+  "scalar_kind": "rational",
+  "n": 6257,
+  "side_exact": "80762438441087814445293794/1015177724318994542508641",
+  "valid": true,
+  "pairs_tested_bucketed": 105100,
+  "touching_pairs": 22229,
+  "strict_pairs_bucketed": 82871,
+  "container_contacts": 431,
+  "failures": [],
+  "timings_seconds": {
+    "build_and_schema_validate": 1.819,
+    "exact_materialize_and_gmp": 0.576,
+    "sqpack_verify_packing_gmp_bucketed": 5.743,
+    "total": 8.138
+  },
+  "note_on_unbucketed_exact_verify": "sqpack.witness.exact_verify uses verify_packing(bucket=False) and _margin_summary over all C(6257, 2) = 19,571,896 pairs twice without spatial pruning; therefore Route 1 invokes sqpack.witness.validate_witness_document + materialize_exact_witness + sqpack.verify.verify_packing(bucket=True) over gmpy2.mpq (cell=2.0 > sqrt(2)), cross-checked against Route 2's exact rational grid (H=3/2) and 10,000-pair random unpruned SAT check."
+}

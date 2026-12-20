@@ -1,0 +1,124 @@
+{
+  "review_date_utc": "2026-12-20",
+  "subject": "Issue #1113 (alurim): exact rational packing of n = 6,257 unit squares",
+  "certificate_sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+  "dual_route_agreement": true,
+  "route_1_sqpack": {
+    "route": "Route 1: sqpack Witness/v2 validation + materialize_exact_witness + sqpack.verify.verify_packing(bucket=True, mpq)",
+    "witness_v2_schema_valid": true,
+    "witness_id": "W-urim-1113-n6257-exact",
+    "representation": "center-basis",
+    "scalar_kind": "rational",
+    "n": 6257,
+    "side_exact": "80762438441087814445293794/1015177724318994542508641",
+    "valid": true,
+    "pairs_tested_bucketed": 105100,
+    "touching_pairs": 22229,
+    "strict_pairs_bucketed": 82871,
+    "container_contacts": 431,
+    "failures": [],
+    "timings_seconds": {
+      "build_and_schema_validate": 1.819,
+      "exact_materialize_and_gmp": 0.576,
+      "sqpack_verify_packing_gmp_bucketed": 5.743,
+      "total": 8.138
+    },
+    "note_on_unbucketed_exact_verify": "sqpack.witness.exact_verify uses verify_packing(bucket=False) and _margin_summary over all C(6257, 2) = 19,571,896 pairs twice without spatial pruning; therefore Route 1 invokes sqpack.witness.validate_witness_document + materialize_exact_witness + sqpack.verify.verify_packing(bucket=True) over gmpy2.mpq (cell=2.0 > sqrt(2)), cross-checked against Route 2's exact rational grid (H=3/2) and 10,000-pair random unpruned SAT check."
+  },
+  "route_2_cleanroom_gmp": {
+    "passed": true,
+    "n": 6257,
+    "side_exact": "80762438441087814445293794/1015177724318994542508641",
+    "side_decimal_35": "79.554974962896458908822795521521545",
+    "shape_failures": 0,
+    "wall_failures": 0,
+    "centers_inside_container": true,
+    "wall_vertex_contacts": 431,
+    "squares_touching_walls": {
+      "x=0": 77,
+      "x=S": 77,
+      "y=0": 78,
+      "y=S": 19
+    },
+    "min_wall_clearance_exact": "0/1",
+    "min_wall_clearance_info": [
+      0,
+      "x=0"
+    ],
+    "min_positive_wall_clearance_exact": "23284513957112747818038842649243106692/66691179515071330656106937818245464780384174761",
+    "min_positive_wall_clearance_decimal": "3.491393333634285697386093E-10",
+    "cell_size_exact": "3/2",
+    "cell_size_squared_gt_2": true,
+    "total_unordered_pairs": 19571896,
+    "grid_pruned_pairs": 19515974,
+    "neighbor_pairs_checked": 55922,
+    "neighbor_pruned_by_d2_gt_2": 33572,
+    "d2_le_2_sat_pairs": 22350,
+    "aabb_interior_overlap_pairs": 5912,
+    "touching_pairs": 22229,
+    "strict_sat_pairs_within_d2_le_2": 121,
+    "overlapping_pairs": 0,
+    "min_pair_gap_exact": "0/1",
+    "min_pair_gap_pair": [
+      0,
+      71
+    ],
+    "min_positive_pair_gap_exact": "15631953274191599735873598752325360941/4315713813952819116042500610107010603511865041",
+    "min_positive_pair_gap_decimal": "3.622101452522888183379291E-9",
+    "min_positive_pair_gap_pair": [
+      6226,
+      6255
+    ],
+    "random_crosscheck": {
+      "seed": 20261220,
+      "samples": 10000,
+      "grid_pruned_sampled": 9963,
+      "neighbor_sampled": 37,
+      "mismatches": 0,
+      "passed": true
+    },
+    "failures": [],
+    "wall_seconds": 2.302,
+    "certificate_path": "/Volumes/spud-ext3/squares-tmp/review-1113-n6257/6257.cert",
+    "certificate_sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+    "gmpy2_version": "2.3.1",
+    "python_version": "3.14.7"
+  },
+  "comparator_de_winter_1019_n6257_gmp": {
+    "passed": true,
+    "n": 6257,
+    "side_exact": "522629189907921681355726622/6569409268969785183156881",
+    "side_decimal_35": "79.554974961984731895862935100689711",
+    "d2_le_2_sat_pairs": 22364,
+    "touching_pairs": 22241,
+    "overlapping_pairs": 0,
+    "wall_failures": 0,
+    "min_positive_pair_gap_decimal": "1.913922928659688280303777E-12",
+    "random_crosscheck": {
+      "seed": 1019,
+      "samples": 10000,
+      "grid_pruned_sampled": 9976,
+      "neighbor_sampled": 24,
+      "mismatches": 0,
+      "passed": true
+    }
+  },
+  "exact_comparisons": {
+    "s_urim_exact": "80762438441087814445293794/1015177724318994542508641",
+    "s_urim_dec35": "79.554974962896458908822795521521545",
+    "s_karimi_v2_exact": "6834552194/85896641",
+    "s_karimi_v2_dec35": "79.567164844082785495651686775504993",
+    "s_dewinter_1019_exact": "522629189907921681355726622/6569409268969785183156881",
+    "s_dewinter_1019_dec35": "79.554974961984731895862935100689711",
+    "karimi_minus_urim_exact": "1062961985591659494443447762400/87200356537025643698823975374881",
+    "karimi_minus_urim_dec25": "0.01218988118632658682889125",
+    "urim_minus_dewinter_exact": "6080414989265083054394902132491168955812/6669117951792856051313167924836419874089601108721",
+    "urim_minus_dewinter_dec25": "9.117270129598604208318339E-10",
+    "urim_lt_karimi": true,
+    "urim_lt_dewinter": false,
+    "dewinter_lt_urim": true,
+    "dewinter_claimed_csv_sha256": "4a1f62283e74b0d0da765e35d1fc126bcbe25425a584d0e875179d4774f3e8a2",
+    "dewinter_bounds_csv_sha256": "4653fced9f8af1fd4fd444701036fb07de63db612df32ef12d0b72b212ef6eb7",
+    "dewinter_commit": "cc20a26845789c2502950041c26709eda8a71081"
+  }
+}

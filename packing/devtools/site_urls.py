@@ -697,7 +697,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-180.html": (
-        725_000,
+        750_000,
         (
             "The closed form's result, its scope of 264 counts and prepared math measure "
             "341,524 bytes, and 402,418 on 22 October 2026, when its register list on those "
@@ -734,7 +734,20 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "leaving 44,787 bytes of room. On 19 December 2026, once T-424..T-429 join the "
             "register, hosted CI on PR #1340 measures 687,471 bytes, past 675,000, so the "
             "ceiling moves to 725,000 as a measured choice, leaving 37,529 bytes of room. "
+            "On 20 December 2026, once T-180 is promoted to V3/C3 alongside companion audit "
+            "T-456 (#1350), the page measures 711,333 bytes locally, so the ceiling moves "
+            "to 750,000 as a measured choice, leaving 38,667 bytes of headroom. "
             "This is a byte measurement only; the timing remains owed under think-v4me."
+        ),
+    ),
+    "result/t-456.html": (
+        750_000,
+        (
+            "Companion audit to T-180 covering the same 264 non-square counts (n = 50..323) "
+            "and their complete result chain measures 704,783 bytes locally on 20 December "
+            "2026, past the 300,000 default result ceiling; the ceiling moves to 750,000 as "
+            "a measured choice matching result/t-180.html, leaving 45,217 bytes of headroom. "
+            "Byte measurement only; timing is owed under think-v4me."
         ),
     ),
     "result/t-395.html": (

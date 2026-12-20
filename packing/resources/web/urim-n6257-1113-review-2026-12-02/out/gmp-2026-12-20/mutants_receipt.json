@@ -1,0 +1,77 @@
+{
+  "all_rejected": true,
+  "rejected_count": 5,
+  "total_mutants": 5,
+  "mutants": [
+    {
+      "id": "M1_shrink_side_1e-30",
+      "description": "Shrink container side S past tightest wall clearance by 10^-30",
+      "expected": "REJECT",
+      "rejected": true,
+      "wall_failures": 121,
+      "overlapping_pairs": 0,
+      "shape_failures": 0,
+      "sample_failures": [
+        "square 4069: wall violation x=S (-1E-30)",
+        "square 4092: wall violation x=S (-1E-30)",
+        "square 4115: wall violation x=S (-1E-30)"
+      ],
+      "wall_seconds": 1.622
+    },
+    {
+      "id": "M2_push_tightest_pair_1e-30",
+      "description": "Push tightest pair (0, 71) (gap=0) closer by 10^-30",
+      "expected": "REJECT",
+      "rejected": true,
+      "wall_failures": 0,
+      "overlapping_pairs": 1,
+      "shape_failures": 0,
+      "sample_failures": [
+        "overlap pair (0, 71): gap=-1E-30"
+      ],
+      "wall_seconds": 1.628
+    },
+    {
+      "id": "M3_duplicate_square0_onto_1",
+      "description": "Duplicate square 0 pose onto square 1",
+      "expected": "REJECT",
+      "rejected": true,
+      "wall_failures": 0,
+      "overlapping_pairs": 1,
+      "shape_failures": 0,
+      "sample_failures": [
+        "overlap pair (0, 1): gap=-1"
+      ],
+      "wall_seconds": 1.708
+    },
+    {
+      "id": "M4_perturb_basis_square0_1e-30",
+      "description": "Perturb basis vector u_x of square 0 by +10^-30 (non-unit)",
+      "expected": "REJECT",
+      "rejected": true,
+      "wall_failures": 2,
+      "overlapping_pairs": 1,
+      "shape_failures": 1,
+      "sample_failures": [
+        "square 0: basis not orthonormal",
+        "square 0: wall violation x=0 (-5E-31)",
+        "square 0: wall violation x=0 (-5E-31)"
+      ],
+      "wall_seconds": 1.603
+    },
+    {
+      "id": "M5_push_wall_square_out_1e-30",
+      "description": "Push nearest-wall square 0 (x=0) outside [0, S]^2 by 10^-30",
+      "expected": "REJECT",
+      "rejected": true,
+      "wall_failures": 2,
+      "overlapping_pairs": 0,
+      "shape_failures": 0,
+      "sample_failures": [
+        "square 0: wall violation x=0 (-1E-30)",
+        "square 0: wall violation x=0 (-1E-30)"
+      ],
+      "wall_seconds": 1.675
+    }
+  ]
+}

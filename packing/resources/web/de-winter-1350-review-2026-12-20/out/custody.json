@@ -1,0 +1,929 @@
+{
+  "issue_url": "https://github.com/jlevy/squares/issues/1350",
+  "upstream_issue_url": "https://github.com/wand125/square-packing/issues/23",
+  "zip_url": "https://github.com/user-attachments/files/36284312/T180-alternative-verification.zip",
+  "zip_bytes": 1732837,
+  "zip_sha256": "d9d0a17071244d6ed8869789f666dce608a12f8b55401020df0eec5de91cdea4",
+  "extracted_file_count": 173,
+  "manifests": {
+    ".": {
+      "sha256sums_sha256": "3529d6ec33d52948b6570fb46f21bfaff4176c2ae59f54a1e4572860d02f34f8",
+      "entries_ok": 172,
+      "entries_bad": []
+    },
+    "T180-fast-verification-v2": {
+      "sha256sums_sha256": "c25f83de320ff8e6b809ddccdf558e1e307b03f79d6feeba7309e434aef6544e",
+      "entries_ok": 80,
+      "entries_bad": []
+    },
+    "T180-review-edition": {
+      "sha256sums_sha256": "3067165417780a095f0d5d0e5bf42559be575021907538416a923109529cca71",
+      "entries_ok": 87,
+      "entries_bad": []
+    }
+  },
+  "hosono_repo_parity": {
+    "T180-fast-verification-v2": {
+      "families_matched_vs_intervals_json": "34/34",
+      "family_mismatches": [],
+      "intervals_json_byte_identical": true,
+      "intervals_json_sha256": "a91b0b49988bc5bf8977d1e9f61e2930e2cb1be136bd4ff3140b5ee263591c0c",
+      "replay_json_byte_identical": true,
+      "replay_json_sha256": "f86654130c3b9eb3c2ea0152673fd36ef6d74d85096fd4daddc02d44ef721c93",
+      "validate_family_py_byte_identical": true,
+      "validate_family_py_sha256": "22e55f17f29a0568f7def24f358d9ad15912c503b0c0af6b1104911543f21786",
+      "right_license_byte_identical": true,
+      "right_license_sha256": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904",
+      "hosono_spec_md_sha256": "1dfd5ac7b20646ea8514b40c3cf972e64d57598784f7d90e75b1c21a1d40c2fa",
+      "hosono_spec_matches_cf1_9a28a84": false,
+      "hosono_spec_matches_cf2_0_1_1_update": true
+    },
+    "T180-review-edition": {
+      "families_matched_vs_intervals_json": "34/34",
+      "family_mismatches": [],
+      "intervals_json_byte_identical": true,
+      "intervals_json_sha256": "a91b0b49988bc5bf8977d1e9f61e2930e2cb1be136bd4ff3140b5ee263591c0c",
+      "replay_json_byte_identical": true,
+      "replay_json_sha256": "f86654130c3b9eb3c2ea0152673fd36ef6d74d85096fd4daddc02d44ef721c93",
+      "validate_family_py_byte_identical": true,
+      "validate_family_py_sha256": "22e55f17f29a0568f7def24f358d9ad15912c503b0c0af6b1104911543f21786",
+      "right_license_byte_identical": true,
+      "right_license_sha256": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904",
+      "hosono_spec_md_sha256": "1dfd5ac7b20646ea8514b40c3cf972e64d57598784f7d90e75b1c21a1d40c2fa",
+      "hosono_spec_matches_cf1_9a28a84": false,
+      "hosono_spec_matches_cf2_0_1_1_update": true
+    }
+  },
+  "licences": {
+    "hosono_files": "MIT License (Copyright (c) 2026 wand125), retained in right/LICENSE (SHA-256 c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904)",
+    "de_winter_files": "MIT License granted explicitly by JoostdeWinter in jlevy/squares#1350 body ('My own code and notes in the ZIP are released under the MIT licence. Hosono's files keep their original terms.'); no standalone LICENSE file for de Winter's files is bundled inside the ZIP.",
+    "or18_retention_policy": "Zero third-party source bytes copied into Git; only custody digests, replay receipts, and review prose are staged."
+  },
+  "inventory": [
+    {
+      "relpath": "PROMPT.txt",
+      "bytes": 1443,
+      "sha256": "eb9ed3e77d1a7e3aa6e7b69ff7d42cd08d823885a910a2dbd66292accbef4350"
+    },
+    {
+      "relpath": "SHA256SUMS",
+      "bytes": 18265,
+      "sha256": "3529d6ec33d52948b6570fb46f21bfaff4176c2ae59f54a1e4572860d02f34f8"
+    },
+    {
+      "relpath": "START-HERE.md",
+      "bytes": 3923,
+      "sha256": "b5939eaf4f462745c2067a24c786d56fdfef31ec65a7317976cd8ad6f2f4bccd"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/AREA.md",
+      "bytes": 3205,
+      "sha256": "e39411f6386c9bb5791a6d9134c77aa34cc55767bd67d65e70a459fae7080975"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/ARITHMETIC.md",
+      "bytes": 8335,
+      "sha256": "604107f2862a4f6451982e9a96e0ee41dfb62794fc9c004be310079e6be60561"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/BATCH.md",
+      "bytes": 3206,
+      "sha256": "3443b33b644ccd69961d8bb558d6e8bd58f627d08caf7381d432212f66490d44"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/GLOBAL.md",
+      "bytes": 4400,
+      "sha256": "48d4188016cd1878f76436db5237b8c066554eb4264fa4d817639829f9d1ece1"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/HOSONO_SPEC.md",
+      "bytes": 75601,
+      "sha256": "1dfd5ac7b20646ea8514b40c3cf972e64d57598784f7d90e75b1c21a1d40c2fa"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/LEFT.md",
+      "bytes": 7012,
+      "sha256": "2e6345f706ef55946c897c0caacd120fd3ba5651417d021eae9e72285400caf0"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/MOVING.md",
+      "bytes": 3732,
+      "sha256": "edcddf2d1f62bd7ca58b6640d8472a06e947c58c66e89832ee3ca56f6b9ab69f"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/OPTIMIZATION.md",
+      "bytes": 6080,
+      "sha256": "bd012692d0c1cf2522140705a3a36bde833babd6b0679fa996696dfebcb2ff9b"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/README.md",
+      "bytes": 8330,
+      "sha256": "52dc9f531631a2e77c1f05434bcc52bef5525a2efe5fecff265e29172560ab5b"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/REVIEW-REQUEST.md",
+      "bytes": 1636,
+      "sha256": "ff60b53837e0bd5077f0e8c3b457c30949c04c680bba6a90ad920725148e68fc"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/SHA256SUMS",
+      "bytes": 6724,
+      "sha256": "c25f83de320ff8e6b809ddccdf558e1e307b03f79d6feeba7309e434aef6544e"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/STRADDLE.md",
+      "bytes": 4263,
+      "sha256": "4587f07f56e668e37ae1ced1d153087629d2539c33df80821c7ed492c1eeade8"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/audit.py",
+      "bytes": 1932,
+      "sha256": "b439fece9d2825260120934a51b3f6bb74fe3905415e4f33a5fbca94f2ca977b"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/benchmark.csv",
+      "bytes": 406,
+      "sha256": "e2f508df204b31fba6ff8afa239050f1800c282939e22f7225b7057d5769458c"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/benchmark.py",
+      "bytes": 1295,
+      "sha256": "2763c0bb881af750b2ed529695b43eadd556323ff1a3f5296295d69dd0d356ff"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/bounds.csv",
+      "bytes": 5484,
+      "sha256": "28647250b0a41a26474e294cb24d6eed4439384de27c5da5ebbd1e8d5fe40bee"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/check_moving.py",
+      "bytes": 2590,
+      "sha256": "34363d1f6ecaaf258bd6510cf29674ed62d94b1978fd6482b8dea6e2c5d3f89e"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/chord.py",
+      "bytes": 1121,
+      "sha256": "45e5c363dad2fec1d04fdb53ad7f6d14a8cf1d01b2d374c4c8f205e704da3658"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/combine.py",
+      "bytes": 537,
+      "sha256": "b524c158a888e36a2d968cc1db19bb0409b02744a28d78554c0139bc51928bfb"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/compare.py",
+      "bytes": 2441,
+      "sha256": "6c434f528374e160038b9b87bab823e94207dc6ea68cdbe5096eecc962705394"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/diagnostics/audit.txt",
+      "bytes": 179,
+      "sha256": "71fb66e41d64f4649a6c071cd7e78df56b017073350bfaff2c6afe03b5aa8f49"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/diagnostics/replay.txt",
+      "bytes": 16693,
+      "sha256": "377b868d2e43a1a84bd5f1e5f4e8dae499708415c861288d8a72880a1057fd46"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/evaluate.py",
+      "bytes": 1166,
+      "sha256": "e406e901e2def43ad0b348502e22ec2505d60baf4ad2fd54b497a3905032f217"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/example.py",
+      "bytes": 2184,
+      "sha256": "0d84b3056317940c7e6a6144bc3bbed38a1b5c1f0be3dff9879a6a77fa296bb7"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/groups.py",
+      "bytes": 2202,
+      "sha256": "1d7058b215de77d8a213af93be93a7e234bec17f32b75c59aa27bc39c7565794"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/inputs.py",
+      "bytes": 926,
+      "sha256": "fac241e4edebbcd35869efd02563f300e3c2a8f031d3f5d46707d9b3c9439b8c"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/layers.py",
+      "bytes": 678,
+      "sha256": "912a45a12daabd7b5b4571d516419c3e1dc2e483ce22f2ddc61cc34b969ac598"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/left.cpp",
+      "bytes": 20680,
+      "sha256": "1b76bf1f936a7263397f2950bbeae90dc3d1e81cfa5644f6c443fc420f540780"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/prep.py",
+      "bytes": 444,
+      "sha256": "5c82e0fad8a7f14fbae29cc5da8f84107111d33f0c26226faa381908465ae9bd"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/prepare.py",
+      "bytes": 1546,
+      "sha256": "437e1509e7cfa0e005da88dbc1f491d28e5b438f12af2467480130f28c212de0"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/receipts/first.txt",
+      "bytes": 16692,
+      "sha256": "63e528f16bd8da0ccc526e96e604c72356aba058269a3d28de962d0561355c7d"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/receipts/v1.txt",
+      "bytes": 16870,
+      "sha256": "8a59d78c3ac4daae28505e40b9e8c728365a96e156ffd9aa5ac344919c6742af"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/results.csv",
+      "bytes": 6109,
+      "sha256": "dfde7bd319a49afeb4eec70f9f87fed6ca82e739b9e4dbc1c6515eb139b09bef"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/LICENSE",
+      "bytes": 1064,
+      "sha256": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/PROOF.md",
+      "bytes": 13119,
+      "sha256": "7fe8fd57d21a63c3119cb3222c091dcad32335c191c0527e24df121839ffa480"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_1.json",
+      "bytes": 56491,
+      "sha256": "dc43f3886275da4ccecc3fa21221518f5aa85c862556a6c99067f6884ed8cf72"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_10.json",
+      "bytes": 200527,
+      "sha256": "02a0180aaf35e4c0987beba845fed60da20ec089e1cd572c806fe070f109ef63"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_11.json",
+      "bytes": 201209,
+      "sha256": "421b85796a0024b6b516945f118f1f4be2cc2bba8fb29bc23798dfad8687432a"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_12.json",
+      "bytes": 152610,
+      "sha256": "8a0afab3803b1dc8468c24f75d9cca660d4c38b7036a9c1417f15f43662fce47"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_13.json",
+      "bytes": 161596,
+      "sha256": "1da3993e6aedee650358bda4e36eeb6fc80db0ba891b7cadc90b494d43e31fc6"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_14.json",
+      "bytes": 147811,
+      "sha256": "364ffb6c8500390cea38e0a2ff3c8ef9491cd7f8c66ccc3a9259b44527c90dc6"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_15.json",
+      "bytes": 148691,
+      "sha256": "092d2a787732ae19694d69a1ee069249d62dbde5ef88328cb508003d3dda177a"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_16.json",
+      "bytes": 154172,
+      "sha256": "d4ebd42f6b0e34056fab0ecfb313777d1064a14ae8cb8706e3f88c1099dc2cc0"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_17.json",
+      "bytes": 151635,
+      "sha256": "46fa9b732ac5da1a2ba45f5743756c711447a5aa4c72491df4712f58c47be4c9"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_18.json",
+      "bytes": 149700,
+      "sha256": "0fb7b5a2bb14e7f6f611a687a2654e274938d47e323c2284aed4c01115964fc1"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_19.json",
+      "bytes": 139578,
+      "sha256": "58b031d99a4beae274b678cb2ac1c15f54892ac21dea03e3b901e970e0ab7ca8"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_2.json",
+      "bytes": 489496,
+      "sha256": "127ea953289968f80a7896ba92de6f5a2b8e20c15e7407b51cc9cccb78cdf7fc"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_20.json",
+      "bytes": 148844,
+      "sha256": "d5c172749d19d06ffca459ebf1c4df894b067d21e35b35047d27604654c1cf95"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_21.json",
+      "bytes": 133560,
+      "sha256": "bbf2d02862ec7dd722ee96f239eca144207fdb862602334a970d5cd9d3db3b82"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_22.json",
+      "bytes": 155048,
+      "sha256": "bf2680ca9bd792af062fc0e95f91524e5975027458411934fe2bdf44a187f12c"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_23.json",
+      "bytes": 151670,
+      "sha256": "faaebd2b6b4b87bb0f40b2987d01101d316040745d49ca9260a795ddb2fb07c4"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_24.json",
+      "bytes": 155200,
+      "sha256": "e2012223cee3a9efac2c2c6e0a9039fdaeba3e555afe669a2fe02b34d4db4adf"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_25.json",
+      "bytes": 148804,
+      "sha256": "5bcc263757981efef22e15b22503c92e36f09d708bb6383fe247dcbec56b3444"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_26.json",
+      "bytes": 150763,
+      "sha256": "224f6d0f43d6b864af1ec5cbeb1007fb39880c36881c36649d046dcc1fd72bd3"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_27.json",
+      "bytes": 215056,
+      "sha256": "137bfd20f908246eebd41383a18bce7fcaebc6c461faab7553fa1e7182db76bb"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_28.json",
+      "bytes": 329587,
+      "sha256": "555f74e0110c395610e841f526a0d2e6c1866beffbee777bf1fbe780498bcfd4"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_29.json",
+      "bytes": 329568,
+      "sha256": "f12841620968c4bc30455174918d6985c4097f2afa37cb146aa38badff3c4425"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_3.json",
+      "bytes": 555413,
+      "sha256": "000480527db1e6df475ef8ed35e6edd50cc9b4749d8040e469de4d88d8549f59"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_30.json",
+      "bytes": 329569,
+      "sha256": "8164f41e1c4ea39c2b177953096b9cb4217137cbbaa194b15c5a302fe7656f2b"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_31.json",
+      "bytes": 329566,
+      "sha256": "91ee55d26012578408c95f5a77cd00faa8080883a83b2be987b472abe624464a"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_32.json",
+      "bytes": 360598,
+      "sha256": "51e4d11b27f2b0ed68b18094fe12550e3230b391d3bcfba93a5cd9bc0aa02fc6"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_33.json",
+      "bytes": 409180,
+      "sha256": "1822ed8ab305df723fd51562fc5309bdb310e6e99a568096e3df1cbd30bcb17d"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_34.json",
+      "bytes": 392264,
+      "sha256": "cb43f468985a35164ccdf5d449f7d5fb345978c1d645c4755a89a1a1bc31cc02"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_4.json",
+      "bytes": 580927,
+      "sha256": "f1608b0febaed82c3a84038b5770eec5c71aba822b3adebb7e6da0f375230501"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_5.json",
+      "bytes": 570921,
+      "sha256": "7a2d30c73f92abae9d01d763e8ab9b85aa060a98f9fa4f29488e16b866c2d76a"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_6.json",
+      "bytes": 227330,
+      "sha256": "9e00b5bfef514cf7bb7eae0e3711a7bad98ade1334514129d739dc70e713eaf2"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_7.json",
+      "bytes": 298167,
+      "sha256": "bf5babd290ccee8bfec53bf71213d1f0777c4a6866b78583b6ec5f49c4fcd633"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_8.json",
+      "bytes": 173949,
+      "sha256": "480744dfb710746ced380e6108035116d00cf312734d10c622574e798f8ebb3e"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/fam/family_9.json",
+      "bytes": 200526,
+      "sha256": "ba20d05ea7717c2f50d6fa159283613a325f6b06c8618dd6f440b7132c00c104"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/inputs.py",
+      "bytes": 926,
+      "sha256": "957a8b17db4200da56bbe481de8331d522e832724c75e0fa5e8c3989d3555e3c"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/intervals.json",
+      "bytes": 114939,
+      "sha256": "a91b0b49988bc5bf8977d1e9f61e2930e2cb1be136bd4ff3140b5ee263591c0c"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/replay.json",
+      "bytes": 85151,
+      "sha256": "f86654130c3b9eb3c2ea0152673fd36ef6d74d85096fd4daddc02d44ef721c93"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/run.py",
+      "bytes": 2311,
+      "sha256": "a66f3736594d9665a9d3afa2ef7c26059be30866c37e4f0df9a2c92f8250a1fa"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right/validate_family.py",
+      "bytes": 18020,
+      "sha256": "22e55f17f29a0568f7def24f358d9ad15912c503b0c0af6b1104911543f21786"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/right.cpp",
+      "bytes": 14784,
+      "sha256": "d572c9a3fde255967c161c3565ce84f8a2e88efa4fed49d6ba02b278afd283c9"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/rotation.py",
+      "bytes": 1373,
+      "sha256": "cb1c9fa56ca1b1b515b2bb3ffc8d31c19ea3c53c46b50573f7e6480116ed4cdb"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/stable.py",
+      "bytes": 2320,
+      "sha256": "b6efd7344def776a4115d1cb1e759e905a41e86857fa386bb72cc9b165c14647"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/straddle.cpp",
+      "bytes": 25404,
+      "sha256": "250965e4eca082832d03f3952400b199ae69373ac20e7db6f07b3ba6506e4fca"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/test_area.py",
+      "bytes": 1510,
+      "sha256": "0ae890af4c7922dee9a621389e004a2804c7b55f4ec34e75795294a930e7ab67"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/test_formula.py",
+      "bytes": 1156,
+      "sha256": "15d25bc927a1f9a37baf2e01f437ba2235cfa525f8b4810664be0fdccacc8e96"
+    },
+    {
+      "relpath": "T180-fast-verification-v2/verify.py",
+      "bytes": 5370,
+      "sha256": "76cb47db8ba33216448937b4f9e280d4c1b5ddbc684b6d8c3b10a3c559f7064d"
+    },
+    {
+      "relpath": "T180-review-edition/AREA.md",
+      "bytes": 3205,
+      "sha256": "e39411f6386c9bb5791a6d9134c77aa34cc55767bd67d65e70a459fae7080975"
+    },
+    {
+      "relpath": "T180-review-edition/ARITHMETIC.md",
+      "bytes": 5715,
+      "sha256": "3bd953b9c7da656f4ddfe89141a69629bf14d678ea4d0768a6d6b91103022b50"
+    },
+    {
+      "relpath": "T180-review-edition/BATCH.md",
+      "bytes": 879,
+      "sha256": "7ccc68cd2a5c062d8ce0f80d02a90610ec8e9d06bb9ae15d6f7cf946c506bfa9"
+    },
+    {
+      "relpath": "T180-review-edition/GLOBAL.md",
+      "bytes": 4400,
+      "sha256": "48d4188016cd1878f76436db5237b8c066554eb4264fa4d817639829f9d1ece1"
+    },
+    {
+      "relpath": "T180-review-edition/HOSONO_SPEC.md",
+      "bytes": 75601,
+      "sha256": "1dfd5ac7b20646ea8514b40c3cf972e64d57598784f7d90e75b1c21a1d40c2fa"
+    },
+    {
+      "relpath": "T180-review-edition/LEFT.md",
+      "bytes": 7045,
+      "sha256": "5131afcef316f039ea052fd80d85e33ab161bf47aa93794bf135215770c58470"
+    },
+    {
+      "relpath": "T180-review-edition/MOVING.md",
+      "bytes": 3732,
+      "sha256": "edcddf2d1f62bd7ca58b6640d8472a06e947c58c66e89832ee3ca56f6b9ab69f"
+    },
+    {
+      "relpath": "T180-review-edition/OPTIMIZATION.md",
+      "bytes": 5669,
+      "sha256": "f9ca1108a93890890fa6b494b995af976e337e5e54c78df11140c15a595e5dd7"
+    },
+    {
+      "relpath": "T180-review-edition/README.md",
+      "bytes": 7280,
+      "sha256": "9fe46f72335d5a5fa0b711ce957706fac85d2f306ecb35c826da1bf10dd8cce6"
+    },
+    {
+      "relpath": "T180-review-edition/REVIEW-REQUEST.md",
+      "bytes": 1674,
+      "sha256": "38026eb4ba7b75d370631a0bfa379a3f0d68dc813a24c5d9b06ecb0bc53dd210"
+    },
+    {
+      "relpath": "T180-review-edition/REVIEW.md",
+      "bytes": 6089,
+      "sha256": "e498705834f22819d06d45ed9ca55994d3dece8a776295688ccc713aef6411a3"
+    },
+    {
+      "relpath": "T180-review-edition/SHA256SUMS",
+      "bytes": 7291,
+      "sha256": "3067165417780a095f0d5d0e5bf42559be575021907538416a923109529cca71"
+    },
+    {
+      "relpath": "T180-review-edition/STRADDLE.md",
+      "bytes": 4221,
+      "sha256": "5e3119d361d6844c69d7ab58b87aec3f265c3a1f4b4e651819eccb79563e52c2"
+    },
+    {
+      "relpath": "T180-review-edition/T180-review-guide.html",
+      "bytes": 307560,
+      "sha256": "c30b19c3edc4b758bec87ea89803bad934ed3cf6f4a40dcba0b6b0a01faf4c7f"
+    },
+    {
+      "relpath": "T180-review-edition/audit.py",
+      "bytes": 1932,
+      "sha256": "b439fece9d2825260120934a51b3f6bb74fe3905415e4f33a5fbca94f2ca977b"
+    },
+    {
+      "relpath": "T180-review-edition/benchmark.py",
+      "bytes": 1295,
+      "sha256": "2763c0bb881af750b2ed529695b43eadd556323ff1a3f5296295d69dd0d356ff"
+    },
+    {
+      "relpath": "T180-review-edition/bounds.csv",
+      "bytes": 5484,
+      "sha256": "28647250b0a41a26474e294cb24d6eed4439384de27c5da5ebbd1e8d5fe40bee"
+    },
+    {
+      "relpath": "T180-review-edition/check.cpp",
+      "bytes": 2849,
+      "sha256": "477fac02f3e4a0cc0953331acadecebc7413fd6c66ee13e2e0f0d28aed070c56"
+    },
+    {
+      "relpath": "T180-review-edition/check_moving.py",
+      "bytes": 2590,
+      "sha256": "34363d1f6ecaaf258bd6510cf29674ed62d94b1978fd6482b8dea6e2c5d3f89e"
+    },
+    {
+      "relpath": "T180-review-edition/chord.py",
+      "bytes": 1121,
+      "sha256": "45e5c363dad2fec1d04fdb53ad7f6d14a8cf1d01b2d374c4c8f205e704da3658"
+    },
+    {
+      "relpath": "T180-review-edition/combine.py",
+      "bytes": 537,
+      "sha256": "b524c158a888e36a2d968cc1db19bb0409b02744a28d78554c0139bc51928bfb"
+    },
+    {
+      "relpath": "T180-review-edition/compare.py",
+      "bytes": 2441,
+      "sha256": "6c434f528374e160038b9b87bab823e94207dc6ea68cdbe5096eecc962705394"
+    },
+    {
+      "relpath": "T180-review-edition/crosscheck.py",
+      "bytes": 3643,
+      "sha256": "eb8265d0269917716907ad6bc12cf67ad8d4e66a2f7d09fb1e22d4f1432adf1b"
+    },
+    {
+      "relpath": "T180-review-edition/diagnostics/audit.txt",
+      "bytes": 179,
+      "sha256": "71fb66e41d64f4649a6c071cd7e78df56b017073350bfaff2c6afe03b5aa8f49"
+    },
+    {
+      "relpath": "T180-review-edition/diagnostics/example.txt",
+      "bytes": 4576,
+      "sha256": "ab49a527ef0cf963f61b7c0d178c7b175db982fa1be446d4231f859c024c22ec"
+    },
+    {
+      "relpath": "T180-review-edition/evaluate.py",
+      "bytes": 1166,
+      "sha256": "e406e901e2def43ad0b348502e22ec2505d60baf4ad2fd54b497a3905032f217"
+    },
+    {
+      "relpath": "T180-review-edition/example.py",
+      "bytes": 2184,
+      "sha256": "0d84b3056317940c7e6a6144bc3bbed38a1b5c1f0be3dff9879a6a77fa296bb7"
+    },
+    {
+      "relpath": "T180-review-edition/geometry.hpp",
+      "bytes": 6366,
+      "sha256": "c7748b703cd19863fa0ad655a48d8daa570ce5ebbdf69516c620bba3cd7d062d"
+    },
+    {
+      "relpath": "T180-review-edition/groups.py",
+      "bytes": 2202,
+      "sha256": "1d7058b215de77d8a213af93be93a7e234bec17f32b75c59aa27bc39c7565794"
+    },
+    {
+      "relpath": "T180-review-edition/inputs.py",
+      "bytes": 926,
+      "sha256": "fac241e4edebbcd35869efd02563f300e3c2a8f031d3f5d46707d9b3c9439b8c"
+    },
+    {
+      "relpath": "T180-review-edition/integer.hpp",
+      "bytes": 3309,
+      "sha256": "cfd51f38cc1d1aa3037f1743acdef6a1f8fcb2395941c03bdc2bf608965ec87e"
+    },
+    {
+      "relpath": "T180-review-edition/layers.py",
+      "bytes": 678,
+      "sha256": "912a45a12daabd7b5b4571d516419c3e1dc2e483ce22f2ddc61cc34b969ac598"
+    },
+    {
+      "relpath": "T180-review-edition/mass.hpp",
+      "bytes": 11624,
+      "sha256": "7f89ea219940eb3548a4c30aa751a250617d1167ff05d718714878f1701f3732"
+    },
+    {
+      "relpath": "T180-review-edition/model.hpp",
+      "bytes": 776,
+      "sha256": "7ffdc84d9862ea686696656d59d71a15e64377f5c9cf4b73909c54ebc0fc440f"
+    },
+    {
+      "relpath": "T180-review-edition/prep.py",
+      "bytes": 444,
+      "sha256": "5c82e0fad8a7f14fbae29cc5da8f84107111d33f0c26226faa381908465ae9bd"
+    },
+    {
+      "relpath": "T180-review-edition/prepare.py",
+      "bytes": 1546,
+      "sha256": "437e1509e7cfa0e005da88dbc1f491d28e5b438f12af2467480130f28c212de0"
+    },
+    {
+      "relpath": "T180-review-edition/receipts/review.txt",
+      "bytes": 14572,
+      "sha256": "f66ec34205bc241bc1448566cc2ae4abc481f6b2fa9bdc04a290027c2b8d470a"
+    },
+    {
+      "relpath": "T180-review-edition/receipts/v1.txt",
+      "bytes": 16870,
+      "sha256": "8a59d78c3ac4daae28505e40b9e8c728365a96e156ffd9aa5ac344919c6742af"
+    },
+    {
+      "relpath": "T180-review-edition/receipts/v2.txt",
+      "bytes": 16693,
+      "sha256": "377b868d2e43a1a84bd5f1e5f4e8dae499708415c861288d8a72880a1057fd46"
+    },
+    {
+      "relpath": "T180-review-edition/receipts/vertices.csv",
+      "bytes": 3580,
+      "sha256": "2d0c90307e512cf1bacc1197e184c29dffe7bf2d38ab82d41e0390759f73cd0c"
+    },
+    {
+      "relpath": "T180-review-edition/report.py",
+      "bytes": 2648,
+      "sha256": "10ee0b0d8c4fc62329dc6a316b6a83dd43cfc89a1ec9e1586df28b5c15e76ce3"
+    },
+    {
+      "relpath": "T180-review-edition/results.csv",
+      "bytes": 5439,
+      "sha256": "b36fe76c2a7c626592573c3e1ceea7e9c1167df12db03fbaabfbd391befb89f8"
+    },
+    {
+      "relpath": "T180-review-edition/right/LICENSE",
+      "bytes": 1064,
+      "sha256": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904"
+    },
+    {
+      "relpath": "T180-review-edition/right/PROOF.md",
+      "bytes": 12869,
+      "sha256": "f719a30141730fe34e688d8bccf62d107d46f1c9bc8b799827687d14da1bbc4a"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_1.json",
+      "bytes": 56491,
+      "sha256": "dc43f3886275da4ccecc3fa21221518f5aa85c862556a6c99067f6884ed8cf72"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_10.json",
+      "bytes": 200527,
+      "sha256": "02a0180aaf35e4c0987beba845fed60da20ec089e1cd572c806fe070f109ef63"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_11.json",
+      "bytes": 201209,
+      "sha256": "421b85796a0024b6b516945f118f1f4be2cc2bba8fb29bc23798dfad8687432a"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_12.json",
+      "bytes": 152610,
+      "sha256": "8a0afab3803b1dc8468c24f75d9cca660d4c38b7036a9c1417f15f43662fce47"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_13.json",
+      "bytes": 161596,
+      "sha256": "1da3993e6aedee650358bda4e36eeb6fc80db0ba891b7cadc90b494d43e31fc6"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_14.json",
+      "bytes": 147811,
+      "sha256": "364ffb6c8500390cea38e0a2ff3c8ef9491cd7f8c66ccc3a9259b44527c90dc6"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_15.json",
+      "bytes": 148691,
+      "sha256": "092d2a787732ae19694d69a1ee069249d62dbde5ef88328cb508003d3dda177a"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_16.json",
+      "bytes": 154172,
+      "sha256": "d4ebd42f6b0e34056fab0ecfb313777d1064a14ae8cb8706e3f88c1099dc2cc0"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_17.json",
+      "bytes": 151635,
+      "sha256": "46fa9b732ac5da1a2ba45f5743756c711447a5aa4c72491df4712f58c47be4c9"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_18.json",
+      "bytes": 149700,
+      "sha256": "0fb7b5a2bb14e7f6f611a687a2654e274938d47e323c2284aed4c01115964fc1"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_19.json",
+      "bytes": 139578,
+      "sha256": "58b031d99a4beae274b678cb2ac1c15f54892ac21dea03e3b901e970e0ab7ca8"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_2.json",
+      "bytes": 489496,
+      "sha256": "127ea953289968f80a7896ba92de6f5a2b8e20c15e7407b51cc9cccb78cdf7fc"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_20.json",
+      "bytes": 148844,
+      "sha256": "d5c172749d19d06ffca459ebf1c4df894b067d21e35b35047d27604654c1cf95"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_21.json",
+      "bytes": 133560,
+      "sha256": "bbf2d02862ec7dd722ee96f239eca144207fdb862602334a970d5cd9d3db3b82"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_22.json",
+      "bytes": 155048,
+      "sha256": "bf2680ca9bd792af062fc0e95f91524e5975027458411934fe2bdf44a187f12c"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_23.json",
+      "bytes": 151670,
+      "sha256": "faaebd2b6b4b87bb0f40b2987d01101d316040745d49ca9260a795ddb2fb07c4"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_24.json",
+      "bytes": 155200,
+      "sha256": "e2012223cee3a9efac2c2c6e0a9039fdaeba3e555afe669a2fe02b34d4db4adf"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_25.json",
+      "bytes": 148804,
+      "sha256": "5bcc263757981efef22e15b22503c92e36f09d708bb6383fe247dcbec56b3444"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_26.json",
+      "bytes": 150763,
+      "sha256": "224f6d0f43d6b864af1ec5cbeb1007fb39880c36881c36649d046dcc1fd72bd3"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_27.json",
+      "bytes": 215056,
+      "sha256": "137bfd20f908246eebd41383a18bce7fcaebc6c461faab7553fa1e7182db76bb"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_28.json",
+      "bytes": 329587,
+      "sha256": "555f74e0110c395610e841f526a0d2e6c1866beffbee777bf1fbe780498bcfd4"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_29.json",
+      "bytes": 329568,
+      "sha256": "f12841620968c4bc30455174918d6985c4097f2afa37cb146aa38badff3c4425"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_3.json",
+      "bytes": 555413,
+      "sha256": "000480527db1e6df475ef8ed35e6edd50cc9b4749d8040e469de4d88d8549f59"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_30.json",
+      "bytes": 329569,
+      "sha256": "8164f41e1c4ea39c2b177953096b9cb4217137cbbaa194b15c5a302fe7656f2b"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_31.json",
+      "bytes": 329566,
+      "sha256": "91ee55d26012578408c95f5a77cd00faa8080883a83b2be987b472abe624464a"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_32.json",
+      "bytes": 360598,
+      "sha256": "51e4d11b27f2b0ed68b18094fe12550e3230b391d3bcfba93a5cd9bc0aa02fc6"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_33.json",
+      "bytes": 409180,
+      "sha256": "1822ed8ab305df723fd51562fc5309bdb310e6e99a568096e3df1cbd30bcb17d"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_34.json",
+      "bytes": 392264,
+      "sha256": "cb43f468985a35164ccdf5d449f7d5fb345978c1d645c4755a89a1a1bc31cc02"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_4.json",
+      "bytes": 580927,
+      "sha256": "f1608b0febaed82c3a84038b5770eec5c71aba822b3adebb7e6da0f375230501"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_5.json",
+      "bytes": 570921,
+      "sha256": "7a2d30c73f92abae9d01d763e8ab9b85aa060a98f9fa4f29488e16b866c2d76a"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_6.json",
+      "bytes": 227330,
+      "sha256": "9e00b5bfef514cf7bb7eae0e3711a7bad98ade1334514129d739dc70e713eaf2"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_7.json",
+      "bytes": 298167,
+      "sha256": "bf5babd290ccee8bfec53bf71213d1f0777c4a6866b78583b6ec5f49c4fcd633"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_8.json",
+      "bytes": 173949,
+      "sha256": "480744dfb710746ced380e6108035116d00cf312734d10c622574e798f8ebb3e"
+    },
+    {
+      "relpath": "T180-review-edition/right/fam/family_9.json",
+      "bytes": 200526,
+      "sha256": "ba20d05ea7717c2f50d6fa159283613a325f6b06c8618dd6f440b7132c00c104"
+    },
+    {
+      "relpath": "T180-review-edition/right/inputs.py",
+      "bytes": 926,
+      "sha256": "957a8b17db4200da56bbe481de8331d522e832724c75e0fa5e8c3989d3555e3c"
+    },
+    {
+      "relpath": "T180-review-edition/right/intervals.json",
+      "bytes": 114939,
+      "sha256": "a91b0b49988bc5bf8977d1e9f61e2930e2cb1be136bd4ff3140b5ee263591c0c"
+    },
+    {
+      "relpath": "T180-review-edition/right/replay.json",
+      "bytes": 85151,
+      "sha256": "f86654130c3b9eb3c2ea0152673fd36ef6d74d85096fd4daddc02d44ef721c93"
+    },
+    {
+      "relpath": "T180-review-edition/right/run.py",
+      "bytes": 2311,
+      "sha256": "a66f3736594d9665a9d3afa2ef7c26059be30866c37e4f0df9a2c92f8250a1fa"
+    },
+    {
+      "relpath": "T180-review-edition/right/validate_family.py",
+      "bytes": 18020,
+      "sha256": "22e55f17f29a0568f7def24f358d9ad15912c503b0c0af6b1104911543f21786"
+    },
+    {
+      "relpath": "T180-review-edition/rotation.py",
+      "bytes": 1373,
+      "sha256": "cb1c9fa56ca1b1b515b2bb3ffc8d31c19ea3c53c46b50573f7e6480116ed4cdb"
+    },
+    {
+      "relpath": "T180-review-edition/stable.py",
+      "bytes": 2320,
+      "sha256": "b6efd7344def776a4115d1cb1e759e905a41e86857fa386bb72cc9b165c14647"
+    },
+    {
+      "relpath": "T180-review-edition/test_area.py",
+      "bytes": 1510,
+      "sha256": "0ae890af4c7922dee9a621389e004a2804c7b55f4ec34e75795294a930e7ab67"
+    },
+    {
+      "relpath": "T180-review-edition/test_formula.py",
+      "bytes": 1156,
+      "sha256": "15d25bc927a1f9a37baf2e01f437ba2235cfa525f8b4810664be0fdccacc8e96"
+    },
+    {
+      "relpath": "T180-review-edition/verify.py",
+      "bytes": 5939,
+      "sha256": "b4038c9d8344130a6e8f3de824f50d98092e2a45788daeda4b6eb81fff1ebfa1"
+    },
+    {
+      "relpath": "run.sh",
+      "bytes": 2052,
+      "sha256": "b33c979b2b562f4cd183ed94fa9c665439aa3d609d9c0da512e0a820136f84af"
+    }
+  ]
+}

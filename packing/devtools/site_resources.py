@@ -1079,6 +1079,17 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             " and 185/187-orbit UBSan alternate-chart exclusion (T-455, V3/C3)."
         ),
     ),
+    (
+        "https://github.com/jlevy/squares/issues/1350",
+        "Issue #1350: T-180 fast alternative verification and audit",
+        "Joost de Winter",
+        (
+            "Fast C++17+GMP finite-contact and Bernstein alternative verification of"
+            " Hiroaki Hosono's closed-form lower bound T-180 (all 34 families and 136"
+            " records / 187,183,108 original leaves in 0.11 CPU-h fast / 1.51 CPU-h UBSan,"
+            " promoting T-180 to V3/C3 alongside companion audit T-456, MIT licence)."
+        ),
+    ),
 )
 
 
