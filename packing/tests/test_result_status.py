@@ -666,6 +666,9 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-445",
         "T-446",
         "T-449",
+        # Wave 4 Stage 5 (20 December 2026): T-382 promoted to V3/C3 (#1132 / #1355)
+        # closes n = 31 at s(31) = 6, superseding T-379.
+        "T-379",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets

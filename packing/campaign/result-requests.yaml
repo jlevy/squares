@@ -42292,10 +42292,13 @@ issues:
       confirmation: C1
       status: reviewed
       position: current
-  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  close_when: Wave 4 merges, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Source pin by the issue: wlo2/s31-exact-proof at
-    c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9 (tag claim-2026-12-03). Suggested credit:
+    c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9 (tag claim-2026-12-03). Promoted from V0/C1
+    to V3/C3 (S5, closing open case n = 31) in Wave 4 following Joost de Winter's fast
+    MIT-licensed chord-branching + fresh arc-pair alternative verification (#1355,
+    companion audit T-459). Suggested credit:
     wlo2 after Joost de Winter, Mira Cult and Wolfram Bentz; replaces T-232 (2391/400)
     and supersedes open #1112 (2989/500) and de Winter's #1039, #1042 and #1060 at 31.
     Posted by an AI agent (Claude, Claude Code) on the author's behalf. Reports 230.0
@@ -50184,7 +50187,8 @@ issues:
   title: 'Raised lower bounds for nine counts: 112, 113, 135, 136, 160, 161, 187, 188 and 316'
   author: JoostdeWinter
   opened: '2026-12-20'
-  state: open
+  state: closed
+  closed: '2026-12-20'
   kind: result-report
   triage: done
   summary: >-
@@ -50196,7 +50200,7 @@ issues:
     MIT licence). Confirmed in our blind Stage 4 review (Gemini, full optimized and fatal
     UBSan replays across all 8 area boards and both n = 316 C++17 line checkers, clean-room
     exact Fraction audit, 8/8 UBSan mutants rejected) and registered at V3/C3 (S3) as T-457.
-  read_through: '2026-12-20T17:54:46Z'
+  read_through: '2026-12-20T22:15:50Z'
   results:
   - key: nine-raised-lower-bounds-eight-deletions
     claim: >-
@@ -50216,6 +50220,16 @@ issues:
     kind: acknowledgement
     reported:
     - result: nine-raised-lower-bounds-eight-deletions
+  - url: https://github.com/jlevy/squares/issues/1351#issuecomment-7895617936
+    date: '2026-12-20'
+    by: jlevy
+    kind: import
+    reported:
+    - result: nine-raised-lower-bounds-eight-deletions
+      id: T-457
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: Wave 3B registration merges to main, deploys, and the closing Stage 7 reply
     is posted on GitHub.
   notes: >-
@@ -50228,7 +50242,8 @@ issues:
   title: 'k − s(k² − 8) < 0.95/k for every k ≥ 10, and raised lower bounds for 833, 891, 892, 952 and 953'
   author: JoostdeWinter
   opened: '2026-12-20'
-  state: open
+  state: closed
+  closed: '2026-12-20'
   kind: result-report
   triage: done
   summary: >-
@@ -50242,7 +50257,7 @@ issues:
     and independence from #1351, first-principles prose proof audit of Sections 2 to 8 with
     non-blocking finding F1, 8/8 negative mutants rejected) and registered at V3/C2 (S4) as
     T-458.
-  read_through: '2026-12-20T17:54:48Z'
+  read_through: '2026-12-20T22:15:54Z'
   results:
   - key: k-minus-s-k2-minus-8-family-and-five-counts
     claim: >-
@@ -50262,6 +50277,16 @@ issues:
     kind: acknowledgement
     reported:
     - result: k-minus-s-k2-minus-8-family-and-five-counts
+  - url: https://github.com/jlevy/squares/issues/1352#issuecomment-7895618854
+    date: '2026-12-20'
+    by: jlevy
+    kind: import
+    reported:
+    - result: k-minus-s-k2-minus-8-family-and-five-counts
+      id: T-458
+      verification: V3
+      confirmation: C2
+      status: confirmed
   close_when: Wave 3B registration merges to main, deploys, and the closing Stage 7 reply
     is posted on GitHub.
   notes: >-
@@ -50269,4 +50294,52 @@ issues:
     docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md, receipts in
     packing/resources/web/de-winter-1352-review-2026-12-20/. Source:
     JoostdeWinter/square-packing@f3e1105391d6 eight_deletions_dec20/ (MIT licence; zero
+    third-party source bytes retained in Git under OR-18).
+- number: 1355
+  title: "Pointer: a short second computation for wlo2's s(31) = 6 (T-382)"
+  author: JoostdeWinter
+  opened: '2026-12-20'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter points to JoostdeWinter/square-packing@a51d037df022 s31_chords_dec20/
+    (MIT licence, GPT-6.3 Astra stated in README.md/SOURCES.md with Claude Opus 5.5 commit
+    trailer per finding F1), providing a fast 619-line C++17 chord-branching + fresh
+    arc-pair alternative verifier (check.cc) and 145-line exact Farkas starting-table
+    verifier (start.py) for wlo2's s(31) = 6 theorem (T-382, #1132) with zero dependency
+    on unlicensed Mira-Cult/math, sharing only wlo2's four MIT-licensed inputs (cover6.py,
+    initial-64, cert-64, classes.csv at c9e65f42). Confirmed in our blind Stage 4 review
+    (Gemini, 273/273 classes / 127,123 end states in 0.11 CPU-h optimized, 0.16 CPU-h
+    --plain, and 0.21 CPU-h strict fatal UBSan with 0 trips, 10/10 cross-platform
+    canonical table parity, audit.py + 2,989 random packings, and 16/16 independent
+    controls and mutants rejected), promoting T-382 from V0/C1 to V3/C3 (S5, closing open
+    case n = 31) and registering companion audit T-459 (V3/C3, S3).
+  read_through: '2026-12-20T22:16:17Z'
+  results:
+  - key: s31-short-second-computation
+    claim: >-
+      Fast MIT-licensed chord-branching and fresh arc-pair alternative verification of
+      wlo2's s(31) = 6 optimality theorem (T-382) across all 273 mirror orbits (127,123
+      end states, zero Mira-Cult/math dependency).
+    source: body
+    register:
+    - T-382
+    - T-459
+  beads:
+  - think-0dwa
+  answer_bead: think-0dwa
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1355#issuecomment-7895625105
+    date: '2026-12-20'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: s31-short-second-computation
+  close_when: Wave 4 merges, deploys, and Stage 7 closing reply is posted on GitHub.
+  notes: >-
+    Stage 4 blind review (Gemini) and OR-18 receipt packet landed in Wave 4
+    (docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md;
+    packing/resources/web/de-winter-1355-review-2026-12-20/). Source:
+    JoostdeWinter/square-packing@a51d037df022 s31_chords_dec20/ (MIT licence; zero
     third-party source bytes retained in Git under OR-18).

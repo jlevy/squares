@@ -1,0 +1,222 @@
+{
+  "host": {
+    "os": "macOS Darwin 25.5.0",
+    "arch": "arm64",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "python": "3.14.7"
+  },
+  "canonical_table_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+  "canonical_table_note": "SHA-256 of JSON-serialized 273-row classes.csv excluding search_seconds, root_seconds, peak_kib.",
+  "upstream_reference_linux_gcc13": {
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "jobs": 2,
+    "overall_wall_s": 170.207906,
+    "overall_cpu_s": 332.523954,
+    "geometry_wall_s": 164.036442,
+    "geometry_cpu_s": 326.405886,
+    "classes": 273,
+    "totals": {
+      "nodes": 19820,
+      "line_nodes": 17067,
+      "bisections": 694,
+      "sides": 90342,
+      "terminals": 127123,
+      "central": 17067,
+      "empty_tile": 62718,
+      "sweep": 11524,
+      "empty_side": 35814,
+      "empty_central": 0,
+      "empty_bisection": 0,
+      "stalled": 0,
+      "failed": 0,
+      "sources": 1506230
+    },
+    "max_depth": 18,
+    "raw_classes_csv_sha256": "989f9fd44f8dcd31a47703054d20e9a4f88e8d3ee115e1685056caff25838c2b",
+    "canonical_table_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407"
+  },
+  "local_replays": {
+    "optimized_default": {
+      "command": "python3 -IB verify.py --jobs 6 --out run-opt",
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-ffp-contract=off",
+        "-march=native"
+      ],
+      "jobs": 6,
+      "overall_wall_s": 72.612511,
+      "overall_cpu_s": 394.171606,
+      "overall_cpu_h": 0.1095,
+      "geometry_wall_s": 67.362235,
+      "geometry_cpu_s": 389.37571,
+      "cover_wall_s": 1.116071,
+      "initial_wall_s": 1.173697,
+      "controls_passed": true,
+      "cover_passed": true,
+      "initial_2112_polygons_passed": true,
+      "classes": 273,
+      "totals": {
+        "nodes": 19820,
+        "line_nodes": 17067,
+        "bisections": 694,
+        "sides": 90342,
+        "terminals": 127123,
+        "central": 17067,
+        "empty_tile": 62718,
+        "sweep": 11524,
+        "empty_side": 35814,
+        "empty_central": 0,
+        "empty_bisection": 0,
+        "stalled": 0,
+        "failed": 0,
+        "sources": 1506230
+      },
+      "max_depth": 18,
+      "raw_classes_csv_sha256": "6b1e87a93371a405eaacab9657366ccbea0745cdf38362fc4bab73b0f446917c",
+      "canonical_table_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "compare_py_matches_reference": true
+    },
+    "all_planes_plain": {
+      "command": "python3 -IB verify.py --plain --jobs 6 --out run-plain",
+      "flags": [
+        "-std=c++17",
+        "-O3",
+        "-ffp-contract=off",
+        "-march=native",
+        "-DPLAIN"
+      ],
+      "jobs": 6,
+      "overall_wall_s": 98.509616,
+      "overall_cpu_s": 558.837441,
+      "overall_cpu_h": 0.1552,
+      "geometry_wall_s": 93.422512,
+      "geometry_cpu_s": 554.014292,
+      "classes": 273,
+      "totals": {
+        "nodes": 19820,
+        "line_nodes": 17067,
+        "bisections": 694,
+        "sides": 90342,
+        "terminals": 127123,
+        "central": 17067,
+        "empty_tile": 62718,
+        "sweep": 11524,
+        "empty_side": 35814,
+        "empty_central": 0,
+        "empty_bisection": 0,
+        "stalled": 0,
+        "failed": 0,
+        "sources": 1506230
+      },
+      "max_depth": 18,
+      "raw_classes_csv_sha256": "e70c2f180d719413a359fb2d39555536378977a723420c77de5d8c67ea32d0e1",
+      "canonical_table_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "compare_py_matches_reference": true
+    },
+    "strict_fatal_ubsan": {
+      "flags": [
+        "-std=c++17",
+        "-O2",
+        "-ffp-contract=off",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=undefined",
+        "-fno-omit-frame-pointer",
+        "-Wall",
+        "-Wextra"
+      ],
+      "jobs": 6,
+      "overall_wall_s": 130.516742,
+      "overall_cpu_s": 754.801714,
+      "overall_cpu_h": 0.2097,
+      "geometry_wall_s": 126.483524,
+      "geometry_cpu_s": 751.09157,
+      "classes": 273,
+      "ubsan_trips": 0,
+      "compiler_warnings": "1 benign -Wunknown-pragmas on #pragma GCC ivdep under Apple clang 21.0.0; 0 other warnings under -Wall -Wextra",
+      "totals": {
+        "nodes": 19820,
+        "line_nodes": 17067,
+        "bisections": 694,
+        "sides": 90342,
+        "terminals": 127123,
+        "central": 17067,
+        "empty_tile": 62718,
+        "sweep": 11524,
+        "empty_side": 35814,
+        "empty_central": 0,
+        "empty_bisection": 0,
+        "stalled": 0,
+        "failed": 0,
+        "sources": 1506230
+      },
+      "max_depth": 18,
+      "raw_classes_csv_sha256": "c41ac9cb66b4e08dd569e3348d8c08cc65f55a69f6aa32b5e42daa7d16028ca8",
+      "canonical_table_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "audit_py_and_built_in_tests": {
+      "audit_py_passed": true,
+      "audit_constants_verified": "16,384 directional supports, 128 midpoint constants, 64 chord depths",
+      "audit_evidence_csvs_verified": "8/8 stored evidence CSVs agree on all non-timing, non-memory fields",
+      "random_packings_default": "1,993 packings (27,902 states, 525,476 tile checks, 0 violations)",
+      "random_packings_plain": "996 packings (13,944 states, 261,142 tile checks, 0 violations)",
+      "planted_errors_noticed": "4 of 5 in random packings + 64/64 exact chord depth tightness checks PASS",
+      "chord_depths_angles_checked": 27065
+    }
+  },
+  "cross_platform_10_run_parity": {
+    "upstream_reference_gcc13": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "upstream_clang18": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "upstream_gcc13_plain": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "upstream_gcc13_ubsan": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "upstream_gcc14_4w": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "upstream_gcc14_6w": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "upstream_gcc14_repeat": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "local_arm64_opt": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "local_arm64_plain": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    },
+    "local_arm64_ubsan": {
+      "rows": 273,
+      "canonical_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+      "matches_reference": true
+    }
+  }
+}

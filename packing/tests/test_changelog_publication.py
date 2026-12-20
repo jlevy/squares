@@ -240,19 +240,18 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds sixteen S5 articles, so the box opens on S5 and shows the two
-    # 20 December s(18) items (Bystrov's Lean 4 formalization report T-451 and Mira Cult
-    # / Gold14526's confirmed optimality T-383 with companion audit T-455) plus Wave 2B's
-    # 19 December family landmark (s(k^2 - 7) = k for k >= 11 + 201 lower bounds
-    # T-437..T-444).
+    # Today News holds seventeen S5 articles, so the box opens on S5 and shows the three
+    # 20 December S5 items (Bystrov's Lean 4 formalization report T-451, Mira Cult /
+    # Gold14526's confirmed optimality T-383 with companion audit T-455, and wlo2 / Joost
+    # de Winter's confirmed optimality T-382 with companion audit T-459).
     assert levels == (5,)
     assert selected[0]["id"] == "bystrov-s18-lean4-formalization-t451"
     assert selected[1]["id"] == "mira-cult-gold14526-s18-optimality-confirmed"
-    assert selected[2]["id"] == "k2-minus-7-family-breakthrough-and-201-lower-bounds"
+    assert selected[2]["id"] == "wlo2-de-winter-t382-s31-proved"
     assert [entry.get("result_ids") for entry in selected] == [
         ["T-451"],
         ["T-383", "T-455"],
-        ["T-437", "T-438", "T-439", "T-440", "T-441", "T-442", "T-443", "T-444"],
+        ["T-382", "T-459"],
     ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])

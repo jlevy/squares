@@ -59292,40 +59292,42 @@ results:
   - id: T-382
     kind: optimality
     registered: '2026-12-10'
-    landed: '2026-12-11'
-    headline: "wlo2 reports a computer-assisted optimality proof for 31 squares (side 6)"
+    landed: '2026-12-20'
+    headline: '`s(31) = 6` (wlo2, verified via Joost de Winter’s fast chord-branching replay)'
     claim: |-
-      `wlo2` reports a computer-assisted proof that `s(31) = 6` for unrestricted rotations and pairwise disjoint interiors, meeting the trivial 6 x 6 grid upper bound and settling the `k = 6` case of `s(k^2 - 5) = k` (3 December 2026, issue 1132).
+      `wlo2` proves `s(31) = 6` for unrestricted packing of 31 unit squares in a square container with independent rotations, pairwise disjoint open interiors, and boundary contact permitted, meeting the trivial 6 x 6 grid upper bound, closing open case `n = 31`, and settling the `k = 6` case of `s(k^2 - 5) = k` (3 December 2026, `jlevy/squares#1132`, Claude agents under `wlo2`'s direction; independently verified and re-implemented on 20 December 2026 by Joost de Winter in `jlevy/squares#1355`, MIT licence, GPT-6.3 Astra / Claude Opus 5.5 disclosed).
 
-      The argument embeds any putative packing below side 6 into `[0, 6]^2` via Stromquist box scaling, applies Bentz's 33-mark cover to partition the 528 vacant mark pairs into 273 mirror orbits, and splits them into 273 binary trees totaling 17,959,567 nodes and 8,979,920 leaves (2,298,962 closed by Mira Cult's C++17 integer geometry kernel in a 230 CPU-hour Apple M4 run, 6,680,735 closed by band guards, and 223 closed by pigeonhole guards). A conditional Lean 4.36.0 assembly (`P6.s31_eq_six_except`, 81 `native_decide` axioms) reduces `IsMinimumSide 31 6` to the C++ verdict rows and one unformalized pigeonhole class (index 228).
+      The argument embeds any putative packing below side 6 into `(0, 6)^2` via Stromquist box scaling, applies Wolfram Bentz's 33-mark cover to partition the 528 vacant mark pairs into 273 mirror orbits, and exhausts all 273 orbits. `wlo2`'s original proof closed all 273 orbits across 17,959,567 nodes and 8,979,920 leaves using Mira Cult's unlicensed C++17 kernel (230 CPU-h) plus a conditional Lean 4.36.0 assembly (`P6.s31_eq_six_except`).
 
-      The blind Stage 4 review of 6 December 2026 found no mathematical gap and independently verified in exact rational arithmetic Bentz's 33-mark cover on closed `[0, 6]^2`, all 64 initial rows and all 128 fine-stage rows, the full 273-class / 8,979,920-leaf recount and digest bijection, Lean statement fidelity and coordinate bijection, guard soundness, and all 223 pigeonhole leaves of class index 228. Neither the ~230 CPU-hour C++ exclusion kernel replay nor a local Lean 4.36.0 build has run here, and the C++ kernel depends on unlicensed `Mira-Cult/math` (pinned by revision and digest only, with zero unlicensed source copied). The claim stands at `V0/C1`; the verified lower bound at `n = 31` stays `11956481/2000000 = 5.9782405` (`T-379`).
+      On 20 December 2026, Joost de Winter (`s31_chords_dec20/`, `T-459`, MIT licence, zero `Mira-Cult/math` dependency) eliminated both blockers by sharing only `wlo2`'s four MIT-licensed inputs (`cover6.py`, `initial-64`, `cert-64`, `classes.csv`), independently checking all 2,112 starting polygons via exact arbitrary-precision Farkas certificates (`start.py`, 221,738 implications), and closing all 273 mirror orbits in 127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18) with a fresh 619-line integer C++17 chord-branching and arc-pair verifier (`check.cc`).
 
-      `wlo2`, [s31-exact-proof](https://github.com/wlo2/s31-exact-proof/tree/c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9), 3 December 2026.
+      Two blind Stage 4 reviews (Gemini on 6 December 2026 for `#1132` and Gemini on 20 December 2026 for `#1355`) found zero mathematical or soundness defects. Our 20 December 2026 review replayed all 273 classes locally on macOS arm64 / Apple clang 21.0.0 in optimized (`72.613 s` wall / `0.1095 CPU-h`), `--plain` (`98.510 s` / `0.1552 CPU-h`), and strict fatal UBSan (`130.517 s` / `0.2097 CPU-h`, 0 UBSan trips) modes with 10/10 cross-platform canonical table parity against 7 Linux runs (GCC 13.3, GCC 14.2, Clang 18.1), passed `audit.py` and 2,989 random packings (0 violations), and verified all 16 independent reviewer controls and negative mutants (live UBSan trap, ASan+UBSan on 8 classes, and 14 mutants).
+
+      `wlo2`, [s31-exact-proof](https://github.com/wlo2/s31-exact-proof/tree/c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9), 3 December 2026; fast alternative verification and audit by Joost de Winter, [issue #1355](https://github.com/jlevy/squares/issues/1355), 20 December 2026.
     scope:
       n_values:
       - 31
-    verification: V0
-    confirmation: C1
+    verification: V3
+    confirmation: C3
     significance:
       score: 5
       rationale: >-
-        Scored S5 as a claim settling a central open integer-optimum case (`n = 31`, open
-        since the trivial grid, closing the 0.0218 gap above T-379's 5.9782405 and completing
-        `s(k^2 - 5) = k` at `k = 6`), matching T-245's S5 tier at `n = 12`. The Stage 4
-        review noted S4 vs S3 as a conservative alternative because `n = 31` is an integer
-        optimum; significance scores the claim, independent of its V0/C1 rung.
-      scored: '2026-12-10'
-      by: status-2026-12-10 records pass, building on docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+        S5, settles the central open integer-optimum case `s(31) = 6`, open since the
+        trivial 6 x 6 grid, closing the 0.0218 verified gap above T-379's 5.9782405,
+        settling the `k = 6` case of `s(k^2 - 5) = k`, and moving `n = 31` to `proved` at
+        V3/C3 with 10/10 cross-platform canonical table parity and Joost de Winter's fast
+        MIT-licensed chord-branching verification and companion audit (`T-459`).
+      scored: '2026-12-20'
+      by: Stage 5 Wave 4 promotion, confirming docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md and docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
     novelty: previously-published
     attribution:
       source_keys:
       - '[wlo2 s31 exact proof 2026-12-03]'
       published: '2026-12-03'
     composition: |-
-      One reported optimality claim (`E-n031-wlo2-1132-exact-report`), which carries the blind Stage 4 review of 6 December 2026 as its `external_review` (`informally-verified`) and sets `V0/C1`. The upper half is the trivial 6 x 6 grid (`E-basic-grid-upper`), omitted here so this reported entry does not displace the verified upper-bound citation.
+      Confirmed, re-implemented sharing named components (`V3/C3`, `shared-components`: `cover6.py`, `initial-64`, `cert-64`, `classes.csv`; `third_party_replayed`), by `E-de-winter-1355-s31-replay` (complete 273-class / 127,123-end-state local replay on macOS arm64 / Apple clang 21.0.0 in optimized, `--plain`, and strict fatal UBSan modes with 0 trips, 10/10 cross-platform canonical table parity, exact arbitrary-precision Farkas verification of all 2,112 starting polygons, `audit.py` + 2,989 random packings, and 16/16 independent controls and mutants) and `E-de-winter-1355-s31-third-party-replay` (`origin: independently-external`, `performed_by: independent-external`, enabling `third_party_replayed` across Joost de Winter's 7 Linux runs on GCC 13.3, GCC 14.2, and Clang 18.1), alongside the original report (`E-n031-wlo2-1132-exact-report`) and the 2026-12-06 clean-room premise and cover audit (`E-n031-wlo2-1132-review-audit`).
 
-      `E-n031-wlo2-1132-review-audit` (`claim: derived-structure`) records what the Stage 4 clean-room checkers verified in full (cover, 64/128-bin tables, 8,979,920-leaf recount, Lean defs, guards, and 223 pigeonhole leaves). It does not replay the ~230 CPU-hour C++ exclusion kernel or compile Lean, so it does not raise `V` or `C` above `V0/C1`.
+      The upper half is the trivial 6 x 6 grid (`E-basic-grid-upper`, kept on `n-031.md`'s `verified_upper_bound`). Joost de Winter's fast chord-branching + fresh arc-pair verification package is registered beside `T-382` as companion audit `T-459`.
     reviews:
     - path: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
       kind: adversarial
@@ -59346,35 +59348,57 @@ results:
       verdict: accepted
       covers:
       - T-382
+    - path: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google), blind Stage 4 mathematical review lane (distinct AI system family
+        from Anthropic Claude and OpenAI GPT-6.3 Astra)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-20'
+      scope: >-
+        Custody audit of JoostdeWinter/square-packing@a51d037df022 s31_chords_dec20/
+        (24/24 SHA256SUMS, MIT) and 5/5 byte parity of wlo2@c9e65f42 MIT inputs
+        (cover6.py, initial-64, cert-64, classes.csv, LICENSE; zero Mira-Cult dependency);
+        line-by-line mathematical and source audit of PROOF.md, start.py, check.cc,
+        controls.cc, verify.py, compare.py, audit.py, and tests/; full 273-class local
+        replays on macOS arm64 / Apple clang 21.0.0 in optimized (72.6 s / 0.11 CPU-h),
+        --plain (98.5 s / 0.16 CPU-h), and strict fatal UBSan (130.5 s / 0.21 CPU-h, 0
+        trips) modes with 10/10 cross-platform canonical table parity; audit.py + 2,989
+        random packing tests; clean-room chord/mirror probe; and 16/16 independent
+        reviewer controls and negative mutants rejected.
+      verdict: accepted
+      covers:
+      - T-382
+      - T-459
     evidence:
     - E-n031-wlo2-1132-exact-report
     - E-n031-wlo2-1132-review-audit
+    - E-de-winter-1355-s31-replay
+    - E-de-winter-1355-s31-third-party-replay
     artifacts:
     - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/README.md
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/cover_receipt.json
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/table_and_fine_receipt.json
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/recount_receipt.json
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/guards_receipt.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/README.md
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json
+    controls:
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/mutants_receipt.json
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/cover_receipt.json
     next_rung: |-
-      V3 and C3 require either a complete independent replay of the ~230 CPU-hour C++ exclusion kernel (reproduced with the producer's code, currently above this project's compute policy and blocked on an open-source licence for Mira-Cult/math) or completing the engine-free Lean walk across all 273 classes with a clean single-pass local Lean 4.36.0 build closing the pigeonhole class (index 228) and the 128 fine-stage rows.
+      Both blind Stage 4 adversarial AI reviews on `T-382` (2026-12-06 and 2026-12-20) were conducted by Gemini, so `V4` and `C4` require one additional accepted adversarial review by a distinct reviewer family plus a retained human oversight record checking `trust-boundary`, `certificate-meaning`, and `ai-findings`.
 
-      V4 and C4 additionally require a second accepted adversarial review by a distinct reviewer and a retained human oversight record.
-    unfinished_confirmations:
-    - what: >-
-        complete independent replay of all 8,979,920 leaves through the C++ exclusion
-        kernel (blocked by compute policy and unlicensed Mira-Cult/math) or completion of
-        the engine-free Lean 4.36.0 walk across all 273 classes
-      rung: C3
-      link: think-t2ex
-      estimated_cost:
-        cpu_hours: 230
-        basis: Producer's recorded Apple M4 C++ replay time (230.0 CPU-h across 273 classes)
-        priced: '2026-12-06'
+      Re-implementing the 33-mark cover and starting table without sharing `wlo2`'s files would elevate confirmation from `shared-components` to `independent-implementation`, and a complete locally replayed proof-assistant formalization closing all 273 classes (including class index 228) with independent human formalization reviews would reach Rung 5.
     notes: |-
-      Registered on 10 December 2026 under think-t2ex for jlevy/squares#1132. Moves `n-031.md`'s `reported_status` to `proved` and `reported_lower_bound` to `6` while leaving `verified_lower_bound` at `11956481/2000000 = 5.9782405` (`T-379`) and `status: open`, matching the `T-245` / `n-012.md` convention.
+      Originally registered on the reported lane on 10 December 2026 under `think-t2ex` for `jlevy/squares#1132`; promoted to `V3/C3` on 20 December 2026 in Wave 4 following Joost de Winter's fast MIT-licensed chord-branching + fresh arc-pair alternative verification (`jlevy/squares#1355`, `JoostdeWinter/square-packing`, folder `s31_chords_dec20/`, companion `T-459`) and Gemini's blind Stage 4 review. Closes `packing/frontier/n-031.md` (`status: proved`, `verified_lower_bound: 6`, superseding `T-379` at `n = 31` while leaving `E-basic-grid-upper` on `verified_upper_bound`).
 
-      `wlo2`'s files are dual-licensed MIT / CC BY 4.0 and `lean_cover/ported/` is Apache-2.0, but the C++ exclusion kernel depends on 20 unlicensed upstream files of `Mira-Cult/math` (pinned by revision and digest only; zero unlicensed code copied) and bulk proof archives (22.8 MB, 63.8 MB, and 518 MB release asset) stay out of Git under OR-18. Source discloses Claude (Anthropic) agent assistance under `wlo2`'s direction with no human audit.
+      Joost de Winter's `s31_chords_dec20/` and `wlo2`'s four shared inputs (`cover6.py`, `initial-64`, `cert-64`, `classes.csv`) are all MIT-licensed with zero dependency on unlicensed `Mira-Cult/math`. Under OR-18, zero third-party source or bulk archive bytes are committed in Git; only custody digests, independent replay receipts, and Stage 4 reviews are retained.
   - id: T-383
     kind: optimality
     registered: '2026-12-10'
@@ -67345,6 +67369,114 @@ results:
       A locally built proof-assistant formalization of Sections 2 to 7 or direct geometric
       certificates on the shrunk boards would reach V3/C3; a second adversarial review with
       a retained human oversight record would reach V4/C4.
+
+  - id: T-459
+    kind: audit
+    registered: '2026-12-20'
+    landed: '2026-12-20'
+    headline: 'Joost de Winter audits `T-382` (`s(31)`): 0.11 CPU-h fast / 0.21 CPU-h UBSan chord verifier'
+    claim: >-
+      Joost de Winter provides a fast, MIT-licensed chord-branching and fresh arc-pair
+      alternative verification package for `wlo2`’s thirty-one-square optimality theorem
+      (`T-382`, 20 December 2026, `jlevy/squares#1355`, `JoostdeWinter/square-packing`
+      folder `s31_chords_dec20/`, MIT licence, GPT-6.3 Astra stated in
+      `README.md`/`SOURCES.md` with `Co-Authored-By: Claude Opus 5.5` commit trailer per
+      finding F1), without claiming theorem priority or disturbing `wlo2`’s credit on
+      `T-382`.
+
+      The package eliminates both blockers that held `T-382` at `V0/C1` (~230 CPU-h replay
+      of 8,979,920 leaves and dependency on 20 unlicensed `Mira-Cult/math` files): sharing
+      only `wlo2`’s four MIT-licensed inputs (`cover6.py`, `initial-64`, `cert-64`,
+      `classes.csv`), `start.py` (145 lines) verifies all 2,112 starting outer polygons
+      against `cert-64` in exact arbitrary-precision Python integers (221,738 Farkas
+      implications, 9,450 empty-region contradictions, 42,716 nearest-mark splits), and
+      `check.cc` (619 lines, C++17 integer arithmetic) closes all 273 mirror orbits in
+      127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18).
+
+      The blind Stage 4 review (Gemini, distinct AI system family from Anthropic Claude
+      and OpenAI GPT-6.3 Astra) checked 24/24 `SHA256SUMS` and 5/5 `wlo2` input digests,
+      audited `PROOF.md`, `start.py`, `check.cc`, `controls.cc`, `verify.py`,
+      `compare.py`, `audit.py`, and `tests/` line by line, replayed all 273 classes
+      locally on macOS arm64 / Apple clang 21.0.0 in optimized (`72.613 s` wall / `0.11
+      CPU-h` [0.1095 CPU-h]), `--plain` (`98.510 s` / `0.16 CPU-h` [0.1552 CPU-h]), and
+      strict fatal UBSan (`130.517 s` / `0.21 CPU-h` [0.2097 CPU-h], 0 UBSan trips) modes
+      with 10/10 cross-platform canonical table parity across Linux GCC 13.3, GCC 14.2,
+      Clang 18.1, and macOS Apple clang 21.0.0, passed `audit.py` and 2,989 random
+      packings (786,618 tile checks, 0 violations), and verified all 16 independent
+      reviewer controls and negative mutants (live UBSan trap, ASan+UBSan on 8 classes,
+      and 14 mutants).
+    scope:
+      n_values: [31]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Substantive third-party audit and fast MIT-licensed alternative verification
+        package that reduces full verification of `wlo2`’s `s(31) = 6` proof (`T-382`)
+        from ~230 CPU-hours and 8,979,920 leaves to 0.11 CPU-hours fast / 0.21 CPU-hours
+        under strict fatal UBSan (127,123 end states) while removing all unlicensed
+        `Mira-Cult/math` dependency and checking all 2,112 starting polygons in exact
+        Farkas arithmetic, unblocking `T-382`’s promotion to `V3/C3`; the optimality
+        theorem remains `wlo2`’s (`T-382`), and the fast verification method and audit
+        are the contribution.
+      scored: '2026-12-20'
+      by: >-
+        Stage 5 Wave 4 registration, confirming S3 from
+        docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter s31 chords verification 2026-12-20]']
+      published: '2026-12-20'
+    composition: >-
+      One reported verification package (`E-de-winter-1355-s31-report`) paired with full
+      local replay across optimized, `--plain`, and strict fatal UBSan modes, 10/10
+      cross-platform canonical table parity, `audit.py` + 2,989 random packings, and
+      16/16 independent controls and mutants (`E-de-winter-1355-s31-audit`,
+      `V-de-winter-1355-chords-verify`, `V-de-winter-1355-review-cleanroom`). Joost de
+      Winter’s third-party Linux replays (`E-de-winter-1355-s31-third-party-replay`) and
+      our local replay (`E-de-winter-1355-s31-replay`) are recorded directly on `T-382`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane (distinct AI system
+          family from Anthropic Claude and OpenAI GPT-6.3 Astra)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-20'
+        scope: >-
+          Custody audit (24/24 SHA256SUMS + 5/5 wlo2@c9e65f42 MIT inputs, zero Mira-Cult
+          dependency); line-by-line audit of PROOF.md, start.py, check.cc, controls.cc,
+          verify.py, compare.py, audit.py, tests/; full 273-class local replays in
+          optimized, --plain, and strict fatal UBSan modes (0 trips, 10/10 cross-platform
+          canonical table parity); audit.py + 2,989 random packings; clean-room
+          chord/mirror probe; and 16/16 independent controls and mutants rejected.
+        verdict: accepted
+        covers: [T-382, T-459]
+    evidence:
+      - E-de-winter-1355-s31-report
+      - E-de-winter-1355-s31-audit
+    artifacts:
+      - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+      - packing/resources/web/de-winter-1355-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1355-review-2026-12-20/out/SUMMARY.json
+      - packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json
+      - packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json
+    controls:
+      - packing/resources/web/de-winter-1355-review-2026-12-20/out/mutants_receipt.json
+    notes: >-
+      Companion audit to `T-382` (`jlevy/squares#1355`, `JoostdeWinter/square-packing`,
+      folder `s31_chords_dec20/`, 20 December 2026, MIT licence). Three non-blocking notes
+      recorded in Stage 4 review: F1 (AI disclosure discrepancy between README/SOURCES
+      GPT-6.3 Astra and the submission commit’s Claude Opus 5.5 trailer), F2 (one benign
+      `-Wunknown-pragmas` on `#pragma GCC ivdep` under Apple clang 21.0.0), F3 (`peak_kib`
+      prints 0 on macOS arm64 because `getrusage` is guarded under `__linux__`). Zero
+      third-party source bytes retained in Git under OR-18.
+    next_rung: >-
+      A second accepted adversarial review by a distinct reviewer family plus a retained
+      human oversight record checking `trust-boundary`, `certificate-meaning`, and
+      `ai-findings` would reach V4/C4.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

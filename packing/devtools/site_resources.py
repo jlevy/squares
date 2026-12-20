@@ -525,7 +525,11 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "strict frontier lower bounds at 112 to 188 and 316 (T-457, #1351) are "
             "confirmed at V3/C3, and the uniform eight-deletion family k - s(k^2 - 8) < "
             "0.95/k for all k >= 10 with five beyond-horizon bounds at 833 to 953 "
-            "(T-458, #1352) is confirmed at V3/C2."
+            "(T-458, #1352) is confirmed at V3/C2. A fast MIT-licensed chord-branching "
+            "and arc-pair alternative verifier (s31_chords_dec20/, 0.11 CPU-h fast / "
+            "0.21 CPU-h UBSan, 127,123 end states, zero Mira-Cult dependency) confirms "
+            "wlo2's s(31) = 6 optimality theorem at V3/C3 (T-382) alongside companion "
+            "audit T-459 (#1355)."
         ),
     ),
     (
@@ -711,9 +715,11 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         "https://github.com/wlo2/s31-exact-proof",
         "wlo2",
         (
-            "Reported computer-assisted optimality proof s(31) = 6 via Bentz's 33-mark"
+            "Confirmed computer-assisted optimality proof s(31) = 6 via Bentz's 33-mark"
             " cover, 273 mirror orbits, an 8.98-million-leaf C++ tree search, and a"
-            " conditional Lean 4.36.0 assembly; recorded at V0/C1 (T-382)."
+            " conditional Lean 4.36.0 assembly; confirmed at V3/C3 closing n = 31"
+            " (T-382), with fast chord-branching alternative verification and audit by"
+            " Joost de Winter (T-459, #1355)."
         ),
     ),
     (
@@ -1105,6 +1111,17 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Issue #1352: eight-deletion shrinkage family",
         "Joost de Winter",
         "s(k^2 - 8) > k - 0.95/k for k >= 10 and 833 to 953 (T-458, V3/C2).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1355",
+        "Issue #1355: s(31) = 6 fast chord-branching verification and audit",
+        "Joost de Winter",
+        (
+            "MIT-licensed chord-branching and arc-pair alternative verification of"
+            " wlo2's s(31) = 6 across all 273 classes (127,123 end states, 0.11 CPU-h"
+            " fast / 0.21 CPU-h UBSan, 10/10 cross-platform parity, zero Mira-Cult"
+            " dependency), promoting T-382 to V3/C3 alongside companion audit T-459."
+        ),
     ),
 )
 

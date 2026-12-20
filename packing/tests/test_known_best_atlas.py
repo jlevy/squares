@@ -883,8 +883,8 @@ RETAINED_EQUALITIES = frozenset(
 #: What a rebuild from the current records prints: those 50 cases plus n = 17 (T-417)
 #: and n = 20 (T-397 promoted to V3/C3), closed in Wave 4 on 2026-12-15, plus n = 75
 #: (T-424), n = 94 (T-425), and n = 19 (T-436), closed on 2026-12-19, plus n = 18
-#: (T-383 promoted to V3/C3), closed on 2026-12-20.
-REBUILT_EQUALITIES = RETAINED_EQUALITIES | {17, 18, 19, 20, 75, 94}
+#: (T-383 promoted to V3/C3) and n = 31 (T-382 promoted to V3/C3), closed on 2026-12-20.
+REBUILT_EQUALITIES = RETAINED_EQUALITIES | {17, 18, 19, 20, 31, 75, 94}
 
 
 def _assert_current_composite_equalities(bounds: list[str], expected: frozenset[int]) -> None:
@@ -5401,9 +5401,9 @@ def test_shared_print_attributions_preserve_full_roles_sources_and_corpus_scope(
     assert sorted(
         n for group in metadata["lower_bounds"]["case_groups"] for n in group["cases"]
     ) == list(range(1, 325))
-    assert len(metadata["optimality"]["sources"]) == 44
-    assert len(metadata["optimality"]["cases"]) == 120
-    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 56
+    assert len(metadata["optimality"]["sources"]) == 45
+    assert len(metadata["optimality"]["cases"]) == 121
+    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 57
     assert [case["n"] for case in metadata["construction"]["cases"]] == list(range(1, 325))
     method = next(
         person

@@ -179,8 +179,8 @@ def test_the_register_counts_match_the_frontier_readme() -> None:
     # (T-424..T-427) closed 25 open cases (9 direct + 16 monotonicity); 205 since
     # 2026-12-19 Wave 2B (T-436, T-437, T-439), closing 9 more open cases (n = 19, 114,
     # 137, 162, 189, 218, 249, 282, 317); 204 since 2026-12-20 Wave 2E (T-383 at V3/C3,
-    # closing n = 18).
-    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 204)
+    # closing n = 18); 203 since 2026-12-20 Wave 4 (T-382 at V3/C3, closing n = 31).
+    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 203)
     assert operative["outside_t007_registered_scope_n"] == ""
     assert summary["classes"] == {
         audit.UNAFFECTED: 324,

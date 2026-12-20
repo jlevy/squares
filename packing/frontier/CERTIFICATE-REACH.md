@@ -143,8 +143,8 @@ their own site sets only. 90 heterogeneous reports across a side band
 this register has ever been claimed from one. Rank on `prize` to choose where to
 look; measure and retain the run before believing any extrapolation.
 
-Of 324 registered cases, 121 are foreclosed and 203 are
-not. 116 of the foreclosed sit at the grid bound `ceil(sqrt(n))`,
+Of 324 registered cases, 122 are foreclosed and 202 are
+not. 117 of the foreclosed sit at the grid bound `ceil(sqrt(n))`,
 which is where the refuting grid fits — so that foreclosure costs nothing except
 where the case is open and its conjectured value is that bound.
 The other 5 — n = 5, 10, 11, 17, 18 — are foreclosed by their own packing:
@@ -352,7 +352,6 @@ lower bound, so nothing was on offer.
 | 161 | 13 | 12.9434 | 13.0000 | 12.9702 | 12.9702 | 12.9702 | ceiling | +0.0268 |
 | 12 | 4 | 3.9716 | 4.0000 | 3.9908 | 3.9908 | 3.9908 | ceiling | +0.0192 |
 | 188 | 14 | 13.9523 | 14.0000 | 13.9679 | 13.9679 | 13.9679 | ceiling | +0.0156 |
-| 31 | 6 | 5.9782 | 6.0000 | 5.9862 | 5.9862 | 5.9862 | ceiling | +0.0080 |
 | 217 | 15 | 14.9600 | 15.0000 | 14.9656 | 14.9656 | 14.9656 | ceiling | +0.0056 |
 | 93 | 10 | 9.9750 | 10.0000 | 9.9770 | 9.9770 | 9.9770 | ceiling | +0.0020 |
 | 58 | 8 | 7.9803 | 8.0000 | 7.9816 | 7.9816 | 7.9816 | ceiling | +0.0013 |
@@ -420,7 +419,6 @@ reaches, not this extrapolation.
 | 28 | 6 | 5.7468 | 5.8244 | 5.9862 | — | 5.9862 | packing | +0.0777 | 5.6974 | +0.0000 |
 | 29 | 6 | 5.8212 | 5.9338 | 5.9862 | 5.9308 | 5.9308 | cap | +0.1096 | 5.8044 | +0.0000 |
 | 30 | 6 | 5.8954 | 6.0000 | 5.9862 | 5.9862 | 5.9862 | ceiling | +0.0909 | 5.8691 | +0.0000 |
-| 31 | 6 | 5.9782 | 6.0000 | 5.9862 | 5.9862 | 5.9862 | ceiling | +0.0080 | 5.8691 | +0.0000 |
 | 37 | 7 | 6.5003 | 6.5986 | 6.9839 | — | 6.9839 | packing | +0.0983 | 6.4547 | +0.0000 |
 | 38 | 7 | 6.5801 | 6.7071 | 6.9839 | — | 6.9839 | packing | +0.1270 | 6.5608 | +0.0000 |
 | 39 | 7 | 6.6639 | 6.8107 | 6.9839 | — | 6.9839 | packing | +0.1469 | 6.6622 | +0.0000 |
@@ -640,6 +638,7 @@ reaches, not this extrapolation.
 | 23 | 5 | 5.0000 | 4.9885 | — | ceiling |
 | 24 | 5 | 5.0000 | 4.9885 | — | ceiling |
 | 25 | 5 | 5.0000 | 4.9885 | 4.9885 | ceiling |
+| 31 | 6 | 6.0000 | 5.9862 | 5.9862 | ceiling |
 | 32 | 6 | 6.0000 | 5.9862 | 5.9862 | ceiling |
 | 33 | 6 | 6.0000 | 5.9862 | — | ceiling |
 | 34 | 6 | 6.0000 | 5.9862 | — | ceiling |

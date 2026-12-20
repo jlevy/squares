@@ -1,0 +1,85 @@
+{
+  "review_date_utc": "2026-12-20",
+  "issue": "jlevy/squares#1355",
+  "subject": "Joost de Winter's short second computation for wlo2's s(31) = 6 (T-382)",
+  "verdict": "accepted",
+  "blocking_defects": 0,
+  "major_defects": 0,
+  "minor_or_note_findings": 3,
+  "recommended_rungs": {
+    "T-382": {
+      "claim": "s(31) = 6 (optimality; closes open case n = 31)",
+      "previous_rung": "V0/C1",
+      "recommended_rung": "V3/C3",
+      "significance": "S5",
+      "relationship_to_generator": "shared-components",
+      "shared_components": [
+        "cover6.py",
+        "initial-64",
+        "cert-64",
+        "classes.csv"
+      ],
+      "third_party_replayed": true,
+      "credit": "wlo2 (theorem priority); Joost de Winter (fast alternative verification)"
+    },
+    "T-459": {
+      "kind": "audit",
+      "claim": "Fast chord-branching + fresh arc-pair alternative verification of s(31) = 6 (all 273 classes, 127,123 end states, MIT licence, zero Mira-Cult dependency)",
+      "recommended_rung": "V3/C3",
+      "significance": "S3",
+      "credit": "Joost de Winter"
+    }
+  },
+  "pins": {
+    "reviewed_repo_head": "fdcc7b045173dffbbe23d4d90b982fef694d23ca",
+    "submission_commit_sha": "a51d037df0225d20bf66aacc366a699c66cc72d4",
+    "submission_folder_tree_sha": "9d0a5da69b43157c286af47e4e0f1c0c4335eac7",
+    "submission_license_spdx": "MIT",
+    "submission_license_sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+    "wlo2_commit_sha": "c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9",
+    "wlo2_input_sha256": {
+      "data/cover6.py": "ce83884ff3a49c97eaaa1a8cad69cddbe841898ceb2527a340e9f051a4dcdd8c",
+      "data/initial-64": "55f320de1f4df00e8f85deaaad067c9ef65cccc5b9d520ad743a3bac59a01526",
+      "data/cert-64": "7d0d3eed29947bcf3590333b8ecfffd2680e5455007fefa5556f3603c2d94176",
+      "data/classes.csv": "ad47ca604ff56c9da7d566150ea797940f7ed854e7c84bdc8362c59ecbc74028",
+      "data/LICENSE": "de3c3fb98a8d2fe4fa97a7d8a65dbfe42bdb248454b72870707c1f213a2c204f"
+    }
+  },
+  "replay_summary": {
+    "classes": 273,
+    "end_states_terminals": 127123,
+    "line_branchings": 17067,
+    "coordinate_splits": 694,
+    "max_depth": 18,
+    "canonical_table_sha256": "c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407",
+    "optimized_wall_s": 72.612511,
+    "optimized_cpu_s": 394.171606,
+    "plain_wall_s": 98.509616,
+    "plain_cpu_s": 558.837441,
+    "ubsan_wall_s": 130.516742,
+    "ubsan_cpu_s": 754.801714,
+    "ubsan_trips": 0,
+    "parity_10_of_10_full_runs": true
+  },
+  "controls_summary": {
+    "independent_controls_passed": "16/16",
+    "built_in_controls_passed": "4/4 (controls.cc) + audit.py PASS + tests/run_tests.py PASS (3,000 random packings, 0 violations)"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "note",
+      "summary": "AI-assistance disclosure discrepancy: README.md and SOURCES.md state \"GPT-6.3 Astra did the work\", whereas commit a51d037df0225d20bf66aacc366a699c66cc72d4 carries a Co-Authored-By: Claude Opus 5.5 trailer and Claude-Session header."
+    },
+    {
+      "id": "F2",
+      "severity": "note",
+      "summary": "Benign compiler pragma warning: compiling check.cc with Apple clang 21.0.0 -Wall -Wextra emits 1 benign -Wunknown-pragmas warning on line 227 (#pragma GCC ivdep); 0 other warnings, 0 UBSan trips, 0 ASan trips."
+    },
+    {
+      "id": "F3",
+      "severity": "note",
+      "summary": "macOS peak_kib reporting: check.cc guards getrusage(RUSAGE_SELF) under #if defined(__linux__), so peak_kib prints 0 on macOS arm64; compare.py intentionally ignores timing and peak_kib."
+    }
+  ]
+}

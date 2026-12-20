@@ -1,0 +1,208 @@
+{
+  "review_date_utc": "2026-12-20",
+  "issue": "jlevy/squares#1355",
+  "reviewed_against_repo_head": "fdcc7b045173dffbbe23d4d90b982fef694d23ca",
+  "submission_repo": "https://github.com/JoostdeWinter/square-packing",
+  "submission_folder": "s31_chords_dec20",
+  "head_commit_sha": "a51d037df0225d20bf66aacc366a699c66cc72d4",
+  "commit_date": "2026-12-20T22:19:04+01:00",
+  "folder_tree_sha": "9d0a5da69b43157c286af47e4e0f1c0c4335eac7",
+  "root_license": {
+    "path": "LICENSE",
+    "spdx": "MIT",
+    "copyright": "Copyright (c) 2026 Joost de Winter",
+    "bytes": 1072,
+    "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+  },
+  "sha256sums_verified": "24/24 OK",
+  "file_count_in_folder": 26,
+  "ai_disclosure": {
+    "readme_and_sources_text": "GPT-6.3 Astra did the work.",
+    "git_commit_trailers": [
+      "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "Claude-Session: https://claude.ai/code/session_01STkyfRy3TJsNpb62UwXydy"
+    ],
+    "note": "README.md and SOURCES.md credit GPT-6.3 Astra while commit a51d037df0225d20bf66aacc366a699c66cc72d4 carries a Co-Authored-By: Claude Opus 5.5 trailer and Claude-Session header."
+  },
+  "unlicensed_mira_cult_dependency": false,
+  "pinned_wlo2_inputs": {
+    "repo": "https://github.com/wlo2/s31-exact-proof",
+    "commit_sha": "c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9",
+    "tag": "claim-2026-12-03",
+    "license": "MIT",
+    "files": [
+      {
+        "local_name": "data/cover6.py",
+        "upstream_path": "tools/cover6.py",
+        "bytes": 13403,
+        "sha256": "ce83884ff3a49c97eaaa1a8cad69cddbe841898ceb2527a340e9f051a4dcdd8c",
+        "matches_wlo2_c9e65f42": true,
+        "parity_reference": "data/SHA256SUMS"
+      },
+      {
+        "local_name": "data/initial-64",
+        "upstream_path": "lean_cover/part2/initial-64",
+        "bytes": 772905,
+        "sha256": "55f320de1f4df00e8f85deaaad067c9ef65cccc5b9d520ad743a3bac59a01526",
+        "matches_wlo2_c9e65f42": true,
+        "parity_reference": "lean_cover/receipt.json"
+      },
+      {
+        "local_name": "data/cert-64",
+        "upstream_path": "lean_cover/part2/cert-64",
+        "bytes": 3771275,
+        "sha256": "7d0d3eed29947bcf3590333b8ecfffd2680e5455007fefa5556f3603c2d94176",
+        "matches_wlo2_c9e65f42": true,
+        "parity_reference": "lean_cover/receipt.json"
+      },
+      {
+        "local_name": "data/classes.csv",
+        "upstream_path": "data/classes.csv",
+        "bytes": 51572,
+        "sha256": "ad47ca604ff56c9da7d566150ea797940f7ed854e7c84bdc8362c59ecbc74028",
+        "matches_wlo2_c9e65f42": true,
+        "parity_reference": "data/SHA256SUMS"
+      },
+      {
+        "local_name": "data/LICENSE",
+        "upstream_path": "LICENSE",
+        "bytes": 1738,
+        "sha256": "de3c3fb98a8d2fe4fa97a7d8a65dbfe42bdb248454b72870707c1f213a2c204f",
+        "matches_wlo2_c9e65f42": true,
+        "parity_reference": "wlo2 repo root"
+      }
+    ]
+  },
+  "folder_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 6,
+      "sha256": "c5049c183f87267ff36ee98b52517e1f78670639f3a060baa89d4093a555f59b"
+    },
+    {
+      "path": "PROOF.md",
+      "bytes": 14714,
+      "sha256": "efc6ef2b91db81f0f15194b33ab50b59333e5b260db23d10ce17af774568a292"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8102,
+      "sha256": "6595ea933c910013af16a6838a8181289faf87eb3c10ab520ef54e39e409f5f6"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 2219,
+      "sha256": "1335cd77ec22e93a0ac4e1115425ffb16acb068fc62d5013dbee49d5aa39cad9"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 4117,
+      "sha256": "744e4611de8447093344c27d4e4e22b66be8358b6e09e94b7e9e68da8d3f33ee"
+    },
+    {
+      "path": "audit.py",
+      "bytes": 4799,
+      "sha256": "ec1bb26d759d4478865937a104803c3bf4780eeb02445527422587cf1f820a7c"
+    },
+    {
+      "path": "check.cc",
+      "bytes": 20113,
+      "sha256": "d13544ecfe5900533784a3a3a2e1cd680e9c5c1e854ad45c181afc120f5f524f"
+    },
+    {
+      "path": "compare.py",
+      "bytes": 1356,
+      "sha256": "54811f75e6f8509fbaf05a6086b298776457e6f88a476c094dbf7b568baa99e5"
+    },
+    {
+      "path": "controls.cc",
+      "bytes": 3382,
+      "sha256": "3b4c7ca49240c674847fe55da3eec7f8f20c1a7fae04880329141ec93338187e"
+    },
+    {
+      "path": "evidence/other-runs/machine-a-clang18.csv",
+      "bytes": 31390,
+      "sha256": "e9ea129aa37abfbf7e9e80bd8f087ffabf1580b64f6673942c766433eac60df4"
+    },
+    {
+      "path": "evidence/other-runs/machine-a-gcc13-all-planes.csv",
+      "bytes": 31398,
+      "sha256": "d1e8a562e6d30920034a6a1772d1ec66a2a135bd955bd39871fab0d9a64e023b"
+    },
+    {
+      "path": "evidence/other-runs/machine-a-gcc13-overflow-checks.csv",
+      "bytes": 31405,
+      "sha256": "80db3458d9ec704803dd08c4767dcd544cfab00694438c11141170288b2a5316"
+    },
+    {
+      "path": "evidence/other-runs/machine-b-gcc14-all-planes-six-classes.csv",
+      "bytes": 927,
+      "sha256": "a52ef974f1b1b9cbe336aa229157b924e3d378da5c8219b6b60d6d474c6236b9"
+    },
+    {
+      "path": "evidence/other-runs/machine-b-gcc14-four-workers.csv",
+      "bytes": 31387,
+      "sha256": "7d275f1dbdb57cf44cc9e7e4044c19abf675d458bc21f4b86e3b80b469e4d344"
+    },
+    {
+      "path": "evidence/other-runs/machine-b-gcc14-repeat.csv",
+      "bytes": 31391,
+      "sha256": "71989ddfb5371e4f6e69e50b3d9b320499a5744456514350ac721817e96f36c1"
+    },
+    {
+      "path": "evidence/other-runs/machine-b-gcc14-six-workers.csv",
+      "bytes": 31398,
+      "sha256": "6c63b38aeed5ec93e7e34f70cbca8c02988b48ea410fa88b7fe05cf96e134a75"
+    },
+    {
+      "path": "evidence/reference/classes.csv",
+      "bytes": 31402,
+      "sha256": "989f9fd44f8dcd31a47703054d20e9a4f88e8d3ee115e1685056caff25838c2b"
+    },
+    {
+      "path": "evidence/reference/console.txt",
+      "bytes": 17106,
+      "sha256": "8feee2992dd9909d419d60fd3e7fc8870b0140a3514f7cf53cda589e7f132dd1"
+    },
+    {
+      "path": "evidence/reference/summary.json",
+      "bytes": 2690,
+      "sha256": "b7e6cfc0d3dc0f277e792f2edcca07a5fbf94c02618e65b2b8d302b955b2e2f7"
+    },
+    {
+      "path": "get_data.py",
+      "bytes": 1539,
+      "sha256": "cd09936206f81f1ac529e114909fadcc229904ea7ac28ea356db155270b67719"
+    },
+    {
+      "path": "schedule.csv",
+      "bytes": 8793,
+      "sha256": "24ed0b6239f2811ce2c639aa66df0b20cc7863bb54ad97c53f7656efd36cb4c3"
+    },
+    {
+      "path": "start.py",
+      "bytes": 4894,
+      "sha256": "3d96c8c7c24c4cbd6d5d7da3a7a759a81339ed7cc1ae58da314bdb03540c29fd"
+    },
+    {
+      "path": "tests/random_packings.cc",
+      "bytes": 6862,
+      "sha256": "bc6642edc599dbe2b95dda0281807fab0d3074df48eae57d6bfdd0696feb05bd"
+    },
+    {
+      "path": "tests/results.txt",
+      "bytes": 1231,
+      "sha256": "e5a4df4630a6f39efa850906e32909f543c50a736f688c9054d29b1bc56aeee9"
+    },
+    {
+      "path": "tests/run_tests.py",
+      "bytes": 6164,
+      "sha256": "1d5a5a998520f88812bfe659373fc912769a485ff32de6d92925a6cbeeb7374b"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 8426,
+      "sha256": "6f3587838544373aedc52827b9ac2e82729d701954fb2cddb20a5ebe55f37f20"
+    }
+  ]
+}

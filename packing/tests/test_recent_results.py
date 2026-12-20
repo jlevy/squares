@@ -194,7 +194,9 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     assert without["T-455"] == "audit"
     # T-456, from 2026-12-20: Wave 3 companion audit (#1350, Joost de Winter) for T-180.
     assert without["T-456"] == "audit"
-    assert len(without) == 47
+    # T-459, from 2026-12-20: Wave 4 companion audit (#1355, Joost de Winter) for T-382.
+    assert without["T-459"] == "audit"
+    assert len(without) == 48
 
 
 def test_standing_agrees_with_the_recent_rows(

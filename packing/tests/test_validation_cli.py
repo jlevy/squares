@@ -51,11 +51,12 @@ from tests import site_browser
 #: cases in n = 1..324 (2 in 1..100, 13 in 1..200, 25 in 1..324 and 1..1024).
 #: Wave 2B (2026-12-19: T-436..T-444) closes 9 more open cases (n = 19, 114, 137, 162, 189,
 #: 218, 249, 282, 317): +1 in 1..100, +5 in 1..200, +9 in 1..324 and 1..1024.
+#: Wave 2E (2026-12-20: T-383) closes n = 18; Wave 4 (2026-12-20: T-382) closes n = 31.
 FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (56, 44),
-    "n=1..200": (88, 112),
-    "n=1..324": (120, 204),
-    "n=1..1024": (176, 848),
+    "n=1..100": (57, 43),
+    "n=1..200": (89, 111),
+    "n=1..324": (121, 203),
+    "n=1..1024": (177, 847),
 }
 
 # Source-reported closures from T-062 to T-064, and T-066 and T-067 at n = 59 and 77,

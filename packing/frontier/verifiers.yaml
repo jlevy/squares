@@ -15965,5 +15965,107 @@ verifiers:
           shares no producer code.
     note: Receipts in packing/resources/web/de-winter-1352-review-2026-12-20/out/.
 
+  - id: V-de-winter-1355-chords-verify
+    program: >-
+      verify.py, start.py, check.cc, controls.cc, compare.py, audit.py,
+      tests/{run_tests.py,random_packings.cc}, sharing wlo2’s data/cover6.py
+    author: Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python chord-branching and fresh arc-pair alternative verification
+      package in JoostdeWinter/square-packing@a51d037df022 (s31_chords_dec20/, tree
+      9d0a5da69b43157c286af47e4e0f1c0c4335eac7, 26 files, 24/24 SHA256SUMS verified, MIT
+      licence, jlevy/squares#1355): verifies all 2,112 starting outer polygons in exact
+      arbitrary-precision Python integers (start.py, 145 lines, 221,738 Farkas
+      implications) and closes all 273 mirror orbits of wlo2’s s(31) = 6 theorem (T-382)
+      in 127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18)
+      with a 619-line integer C++17 verifier (check.cc) and zero dependency on unlicensed
+      Mira-Cult/math, sharing wlo2’s four MIT-licensed inputs (cover6.py, initial-64,
+      cert-64, classes.csv at c9e65f42). Audited line-by-line and replayed locally on
+      macOS arm64 / Apple clang 21.0.0 in optimized (72.613 s wall / 0.1095 CPU-h),
+      --plain (98.510 s / 0.1552 CPU-h), and strict fatal UBSan (130.517 s / 0.2097 CPU-h,
+      0 UBSan trips) modes with 10/10 cross-platform canonical table parity across Linux
+      GCC 13.3, GCC 14.2, Clang 18.1, and macOS Apple clang 21.0.0, plus audit.py and
+      2,989 random near-contact packing tests.
+    source:
+      - packing/resources/web/de-winter-1355-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json
+    versions:
+      - sha256: d13544ecfe5900533784a3a3a2e1cd680e9c5c1e854ad45c181afc120f5f524f
+        revision: a51d037df0225d20bf66aacc366a699c66cc72d4
+        note: >-
+          check.cc (619 lines, MIT) alongside start.py
+          (3d96c8c7c24c4cbd6d5d7da3a7a759a81339ed7cc1ae58da314bdb03540c29fd), verify.py
+          (6f3587838544373aedc52827b9ac2e82729d701954fb2cddb20a5ebe55f37f20), controls.cc
+          (3b4c7ca49240c674847fe55da3eec7f8f20c1a7fae04880329141ec93338187e), and shared
+          wlo2@c9e65f42 inputs cover6.py, initial-64, cert-64, classes.csv, kept external
+          under OR-18.
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: [cover6.py, initial-64, cert-64, classes.csv]
+      written_by:
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: GPT-6.3 Astra (OpenAI) / Claude Opus 5.5 (Anthropic)
+          setting: >-
+            README.md and SOURCES.md credit GPT-6.3 Astra under Joost de Winter’s
+            direction while commit a51d037df022 carries a Co-Authored-By: Claude Opus 5.5
+            trailer (finding F1)
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: false
+        note: >-
+          Separate author and fresh chord-branching + arc-pair C++17/Python verifier
+          replacing Mira-Cult/math, sharing wlo2’s four MIT-licensed inputs (cover6.py,
+          initial-64, cert-64, classes.csv) and sharing the Anthropic Claude trailer
+          lineage with wlo2’s #1132 submission (finding F1).
+    note: Receipts in packing/resources/web/de-winter-1355-review-2026-12-20/out/.
+
+  - id: V-de-winter-1355-review-cleanroom
+    program: >-
+      Stage 4 custody parity audit, clean-room chord-depth and mirror-cut probe, and
+      16-control/mutant harness (R-C1, R-C2, R-M1a through R-M8c)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party Stage 4 custody verifier, clean-room chord-depth and root mirror-cut
+      probe, and 16-control/mutant harness for jlevy/squares#1355: verifies 24/24 submission
+      SHA256SUMS and 5/5 byte parity of wlo2@c9e65f42 inputs (cover6.py, initial-64,
+      cert-64, classes.csv, LICENSE), confirms min_k radiusMin[k] = 500,000 > 492,066 =
+      max_k h[k] (strictly positive cap5 coordinates) and 64/64 live bins on central marks
+      15, 16, 17, runs live UBSan overflow trap (R-C1) and ASan+UBSan on 8 hardest/boundary
+      classes (R-C2, 0 trips), and confirms strict rejection of 14/14 independent reviewer
+      mutants (R-M1a through R-M8c) alongside 4/4 built-in controls.
+    source:
+      - packing/resources/web/de-winter-1355-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1355-review-2026-12-20/out/mutants_receipt.json
+      - packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: blind Stage 4 mathematical review lane
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Distinct AI system family (Gemini vs Anthropic Claude and OpenAI GPT-6.3 Astra);
+          shares no producer code.
+    note: Receipts in packing/resources/web/de-winter-1355-review-2026-12-20/out/.
+
 
 

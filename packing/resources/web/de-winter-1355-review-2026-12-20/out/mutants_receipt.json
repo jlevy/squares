@@ -1,0 +1,149 @@
+{
+  "review_date_utc": "2026-12-20",
+  "total_controls": 16,
+  "passed_controls": 16,
+  "all_passed": true,
+  "clean_room_checks": {
+    "h_min": 207106,
+    "h_max": 492066,
+    "radiusMin_min": 500000,
+    "radiusMin_max": 707041,
+    "min_margin_radiusMin_minus_h": 7934,
+    "all_radiusMin_gt_h_ensuring_l_gt_0": true,
+    "root_mirror_cut_live_bins_all_64": {
+      "15": 18446744073709551615,
+      "16": 18446744073709551615,
+      "17": 18446744073709551615
+    }
+  },
+  "controls": [
+    {
+      "id": "R-C1",
+      "target": "Host clang 21 + UBSan",
+      "mutation": "Live signed-overflow trap",
+      "expected": "nonzero exit + sanitizer diagnostic",
+      "passed": true,
+      "detail": "rc=-6, stderr=mutants/ubsan_trap.cc:2:57: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'"
+    },
+    {
+      "id": "R-C2",
+      "target": "check.cc (ASan+UBSan)",
+      "mutation": "ASan+UBSan on 8 key classes [7, 10, 14, 51, 68, 78, 93, 228]",
+      "expected": "0 trips + exact parity",
+      "passed": true,
+      "detail": "8/8 PASS in 81.653s, 0 ASan/UBSan trips, exact node/terminal parity"
+    },
+    {
+      "id": "R-M1a",
+      "target": "start.py",
+      "mutation": "Perturb bin-0 tile-0 outer polygon vertex by +50000 (digest re-signed)",
+      "expected": "Rejected",
+      "passed": true,
+      "detail": "rc=1, err=ValueError: polygon containment"
+    },
+    {
+      "id": "R-M1b",
+      "target": "start.py",
+      "mutation": "Corrupt cert-64 tag-0 Farkas constraint index 4 to 5 (re-signed)",
+      "expected": "Rejected",
+      "passed": true,
+      "detail": "rc=1, err=ValueError: invalid implication"
+    },
+    {
+      "id": "R-M2a",
+      "target": "cover6.py",
+      "mutation": "Drop central mark 16 (3, 103/40)",
+      "expected": "Rejected (NOT PROVED)",
+      "passed": true,
+      "detail": "rc=1, line=CLOSED COVER AT SIDE 6 NOT PROVED (marks 32, modified: drop [16] shift [])"
+    },
+    {
+      "id": "R-M2b",
+      "target": "cover6.py",
+      "mutation": "Enlarge board side to 601/100",
+      "expected": "Rejected (NOT PROVED)",
+      "passed": true,
+      "detail": "rc=1, line=CLOSED COVER AT SIDE 601/100 NOT PROVED (marks 33, modified: drop [] shift [])"
+    },
+    {
+      "id": "R-M2c",
+      "target": "check.cc",
+      "mutation": "Perturb mark 0 x-coordinate by +1 in initial-64",
+      "expected": "Throws runtime_error(\"mark\")",
+      "passed": true,
+      "detail": "rc=-6, err=libc++abi: terminating due to uncaught exception of type std::runtime_error: mark"
+    },
+    {
+      "id": "R-M3",
+      "target": "check.cc (full search)",
+      "mutation": "Run full search(0) on feasible 25-square mask (5x5 packing inside (0,6)^2)",
+      "expected": "Must NOT close (INCOMPLETE, rc=1)",
+      "passed": true,
+      "detail": "rc=1, out=INCOMPLETE popcount=25 nodes=500 failed=228 stalled=45 leaves=228"
+    },
+    {
+      "id": "R-M4",
+      "target": "check.cc",
+      "mutation": "Relax 6-chord contradiction to 7-chord (as on side > 6) on class 68",
+      "expected": "Fails to close (INCOMPLETE, rc=1)",
+      "passed": true,
+      "detail": "rc=1, out=INCOMPLETE 68 1ffdffdff 16 6 13 7 110 9 0 22 25 14 0 2 0"
+    },
+    {
+      "id": "R-M5a",
+      "target": "controls.cc + check.cc",
+      "mutation": "Inflate arc-pair midpoint support mid[k][j] by +2.5e9",
+      "expected": "Rejected by 25-square feasible control",
+      "passed": true,
+      "detail": "rc=-6, err=libc++abi: terminating due to uncaught exception of type std::runtime_error: feasible packing rejected"
+    },
+    {
+      "id": "R-M5b",
+      "target": "random_packings.cc + check.cc",
+      "mutation": "Inflate cross-bin arc-pair support lam[k][d] by +5e8",
+      "expected": "Rejected on rotated feasible packings (rc=1)",
+      "passed": true,
+      "detail": "rc=1, last_line=FAIL 5189 violations"
+    },
+    {
+      "id": "R-M6",
+      "target": "compare.py",
+      "mutation": "Increment class 228 terminals by +1 in classes.csv",
+      "expected": "Rejected (rc=1, reports [228])",
+      "passed": true,
+      "detail": "rc=1, line=Cases with different non-resource fields [228]"
+    },
+    {
+      "id": "R-M7",
+      "target": "verify.py",
+      "mutation": "Flip 1 bit in data/initial-64",
+      "expected": "Rejected (input digest mismatch)",
+      "passed": true,
+      "detail": "rc=1, err=RuntimeError: input digest mismatch initial-64"
+    },
+    {
+      "id": "R-M8a",
+      "target": "check.cc (cap5)",
+      "mutation": "Reverse start/end tie order in cap5 sweep",
+      "expected": "Rejected by controls.cc",
+      "passed": true,
+      "detail": "rc=-6, err=libc++abi: terminating due to uncaught exception of type std::runtime_error: positive chord control"
+    },
+    {
+      "id": "R-M8b",
+      "target": "check.cc (bandCut)",
+      "mutation": "Remove 1-unit strict inset in bandCut (a=v-h[k], b=v+h[k])",
+      "expected": "Throws runtime_error(\"invalid band\")",
+      "passed": true,
+      "detail": "rc=-6, err=libc++abi: terminating due to uncaught exception of type std::runtime_error: invalid band"
+    },
+    {
+      "id": "R-M8c",
+      "target": "check.cc (tree accounting)",
+      "mutation": "Omit full++ after central band closure",
+      "expected": "Throws runtime_error(\"unbalanced proof tree\")",
+      "passed": true,
+      "detail": "rc=-6, err=libc++abi: terminating due to uncaught exception of type std::runtime_error: unbalanced proof tree"
+    }
+  ]
+}
