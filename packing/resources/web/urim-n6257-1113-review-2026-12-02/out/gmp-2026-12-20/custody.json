@@ -1,0 +1,79 @@
+{
+  "issue_number": 1113,
+  "issue_url": "https://github.com/jlevy/squares/issues/1113",
+  "author": "alurim",
+  "created_at": "2026-11-26T23:02:11Z",
+  "updated_at": "2026-12-02T23:41:30Z",
+  "state": "open",
+  "labels": [
+    "intake"
+  ],
+  "body_raw_bytes": 11066,
+  "body_raw_sha256": "9f568c6fed93b65b57cf82b7dba8c301f5d1fef6ac1462f9b6ee1524b31903b8",
+  "body_lf_bytes": 11066,
+  "body_lf_sha256": "9f568c6fed93b65b57cf82b7dba8c301f5d1fef6ac1462f9b6ee1524b31903b8",
+  "issue_json_sha256": "fb09b60fe703380cb63b6d55f5446bae761bd0c659f06958bf875047452d5dac",
+  "comments_json_sha256": "a0f285def59a40ea7c7d8975719fa45f55adcc15ffdfc2add26c280fd7b2fb32",
+  "comments": [
+    {
+      "id": 7336235658,
+      "user": "jlevy",
+      "created_at": "2026-12-02T05:43:56Z",
+      "updated_at": "2026-12-02T05:43:56Z",
+      "url": "https://github.com/jlevy/squares/issues/1113#issuecomment-7336235658",
+      "body_sha256": "39991afb6adfaa231555503457a5464055e82458219082befb0a73cc161a1e6c"
+    },
+    {
+      "id": 7362309365,
+      "user": "alurim",
+      "created_at": "2026-12-02T23:41:30Z",
+      "updated_at": "2026-12-02T23:41:30Z",
+      "url": "https://github.com/jlevy/squares/issues/1113#issuecomment-7362309365",
+      "body_sha256": "f35f1e26adddcfc7495214297b5c19987f0f60652ca4cdddb64f72f017db47fb"
+    }
+  ],
+  "inline_programs": {
+    "generate.py": {
+      "bytes": 2492,
+      "sha256": "7576a754b36e1dafac82c669d7917cc0ddcdefa134929b42c1ae4efc15460c44"
+    },
+    "verify.py": {
+      "bytes": 3069,
+      "sha256": "5d7e1b789f77121d31ded526c3aa9d2c4f8e934a77b6a89325f15bcbeeabb4c5"
+    },
+    "verify_clip.py": {
+      "bytes": 2508,
+      "sha256": "e821535fe2eb054664fc68239ebbf5d3e4efd38198cfc9a92738749202fdbe7b"
+    }
+  },
+  "credit_name": "Alexander Urim",
+  "ai_assistance_disclosed": "OpenAI Codex (ran search and verification; initiated by Alexander Urim)",
+  "license": {
+    "spdx": "MIT",
+    "scope": "generate.py, verify.py, verify_clip.py",
+    "granted_in_comment_id": 7362309365,
+    "granted_at": "2026-12-02T23:41:30Z",
+    "granted_by": "alurim"
+  },
+  "regenerated_certificate": {
+    "filename": "6257.cert",
+    "bytes": 428713,
+    "sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+    "matches_claimed_sha256": true
+  },
+  "comparators_pinned": {
+    "karimi_v2_issue_847": {
+      "repo_path": "packing/resources/web/karimi-records-2026-10-31/source/filled_records.csv",
+      "n": 6257,
+      "side_exact": "6834552194/85896641"
+    },
+    "de_winter_issue_1019": {
+      "repo": "JoostdeWinter/square-packing",
+      "commit": "cc20a26845789c2502950041c26709eda8a71081",
+      "claimed_csv_sha256": "4a1f62283e74b0d0da765e35d1fc126bcbe25425a584d0e875179d4774f3e8a2",
+      "bounds_csv_sha256": "4653fced9f8af1fd4fd444701036fb07de63db612df32ef12d0b72b212ef6eb7",
+      "n": 6257,
+      "side_exact": "522629189907921681355726622/6569409268969785183156881"
+    }
+  }
+}

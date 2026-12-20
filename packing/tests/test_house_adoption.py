@@ -2324,6 +2324,20 @@ LATER_RENAMES = (
     ("ry-xu reports", "Xu reports"),
     ("Ryan Xu reports", "Xu reports"),
     ("The ry-xu construction", "The Xu construction"),
+    (
+        (
+            "Because coverage away from the modified corners depends on T-180 "
+            "(about 5,000 CPU-hours, not replayed under compute policy), this bound is "
+            "recorded on the reported lane only (`V0/C1`), and the verified lower bound "
+            "is unchanged."
+        ),
+        (
+            "Because coverage away from the modified corners depends on T-180 (which was "
+            "then un-replayed) and the `T-388` corner-cut certificate has not been replayed "
+            "here, `T-388` stays on the reported lane only (`V0/C1`), and the verified "
+            "lower bound is unchanged."
+        ),
+    ),
 )
 #: The finder lists those renames changed, which the writer carries from the prior state.
 LATER_FINDERS = (("\n    - ry-xu\n", "\n    - Ryan Xu\n"),)
@@ -2592,6 +2606,7 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             (
                 "E-n084-de-winter-1128-exact-side-report",
                 "E-n083-n084-n086-de-winter-1128-review-components",
+                "E-n084-de-winter-1128-flint-replay",
             ),
             "[de Winter n83 n84 n86 exact sides 2026-12-02]",
             "Since 7 December 2026 the register also holds [`T-360`]",
@@ -2610,6 +2625,7 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             (
                 "E-n086-de-winter-1128-exact-side-report",
                 "E-n083-n084-n086-de-winter-1128-review-components",
+                "E-n086-de-winter-1128-flint-replay",
             ),
             "[de Winter n83 n84 n86 exact sides 2026-12-02]",
             "Since 7 December 2026 the register also holds [`T-361`]",

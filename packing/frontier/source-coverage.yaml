@@ -6192,20 +6192,24 @@ sources:
     - 321
     - 322
     - 323
-  reviewed: '2026-10-14'
+  reviewed: '2026-12-20'
   source_date: '2026-10-13'
   disposition: current-report
   replay_disposition: case-specific
   represented_by:
   - resources/web/wand125-closed-form-2026-10-14/README.md
+  - resources/web/de-winter-1350-review-2026-12-20/README.md
+  - docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md
   evidence:
   - E-wand125-closed-form-report
+  - E-t180-de-winter-1350-fast-replay
   notes: Revision 9a28a84bd55dc124bfa2919bb6c4fb504dda3149, retrieved at 2026-10-14T09:29:10Z; problems/closed-form
     is unchanged since eb0fd19 of 13 October. A theorem for every non-square N >= 49 from a C4-symmetric
-    segment measure on 34 intervals of the fractional part; above the reported lower bound at 156 counts
-    and the verified one at 189. The source's structure check passed here on all 68 families and an exact
-    evaluation here agrees with the source's a(N) at every count to 3600; the 136 records (4,294 CPU-hours
-    by the source) are not replayed. The release is pinned by digest and not retained.
+    segment measure on 34 intervals of the fractional part. Originally held at V0/C1 due to replay4d's
+    4,294 CPU-hour runtime; promoted to V3/C3 (shared-components, third_party_replayed) on 20 December
+    2026 via Joost de Winter's fast C++17+GMP alternative verification (#1350, companion audit T-456),
+    with full local UBSan replay (1.51 CPU-h, 0 UBSan trips, 47/47 exact parity, 5,218,494-candidate
+    byte-identical vertices.csv) and 34/34 Hosono input parity. The release is pinned by digest and not retained.
 - id: mishapolk-records-2026-10-14
   title: Mishapolk's square-packing-records at 46f638c, issue593
   role: source-repository
@@ -14447,7 +14451,7 @@ sources:
   local: resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/
   source_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
   scope: {n_values: [83, 84, 86]}
-  reviewed: '2026-12-06'
+  reviewed: '2026-12-20'
   source_date: '2026-12-02'
   disposition: current-report
   replay_disposition: case-specific
@@ -14461,13 +14465,17 @@ sources:
   - E-n084-de-winter-1128-exact-side-report
   - E-n086-de-winter-1128-exact-side-report
   - E-n083-n084-n086-de-winter-1128-review-components
+  - E-n083-de-winter-1128-flint-replay
+  - E-n084-de-winter-1128-flint-replay
+  - E-n086-de-winter-1128-flint-replay
   notes: >-
     T-359 (n = 83, deg 672, S_672), T-360 (n = 84, deg 640, S_640), and T-361 (n = 86,
-    deg 258, S_258) register the exact side polynomials of issue 1128 at V3/C1, S3.
-    Every packing geometry, polynomial primitivity, global real-root index, irreducibility,
-    and S_d Galois group was deterministically verified clean-room on 6 December 2026;
-    full C3 awaits deterministic FLINT replay of the multivariate elimination bridges
-    (review F-1). Bulk archive attachments/exact-83-84-86.zip is pinned by commit and
+    deg 258, S_258) register the exact side polynomials of issue 1128, promoted from V3/C1
+    to V3/C3 (S3) on 20 December 2026 after deterministic python-flint 0.9.0 replay of all
+    22 steps (6.89 CPU-min, 503-prime modular discriminant identity with PURE_PYTHON=1,
+    full resultant recomputations degrees.py 84/86 --full, fresh disjoint Galois primes
+    >= 3001, and 7/7 negative mutants rejected) closed finding F-1 alongside the 6 December
+    clean-room checks. Bulk archive attachments/exact-83-84-86.zip is pinned by commit and
     SHA-256 only under OR-18 (non-MIT n83/original.svg is not copied into Git).
 - id: de-winter-n53-n133-cut-lower-bounds-2026-12-05
   title: Joost de Winter's eight cut-and-insert strict rational lower bounds (n = 53, 55–58, 93, 132, 133), issue 1134
@@ -16928,6 +16936,55 @@ sources:
     185/187-orbit UBSan alternate-chart exclusion (alternate/verify.py, 464 terminals,
     185/185 exact count parity, 21/21 controls and mutants). Unlicensed archive; zero
     third-party bytes in Git under OR-18.
+- id: de-winter-1350-t180-fast-verification-2026-12-20
+  title: >-
+    Joost de Winter’s fast C++17+GMP alternative verification of T-180 (issue 1350)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1350
+  local: resources/web/de-winter-1350-review-2026-12-20/
+  source_key: '[de Winter T-180 fast verification 2026-12-20]'
+  scope:
+    n_values: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66,
+               67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 82, 83, 84,
+               85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 101,
+               102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114,
+               115, 116, 117, 118, 119, 120, 122, 123, 124, 125, 126, 127, 128,
+               129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141,
+               142, 143, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155,
+               156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168,
+               170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182,
+               183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195,
+               197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209,
+               210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222,
+               223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236,
+               237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249,
+               250, 251, 252, 253, 254, 255, 257, 258, 259, 260, 261, 262, 263,
+               264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276,
+               277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 290,
+               291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303,
+               304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316,
+               317, 318, 319, 320, 321, 322, 323]
+  reviewed: '2026-12-20'
+  source_date: '2026-12-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - resources/web/de-winter-1350-review-2026-12-20/README.md
+    - docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md
+  evidence:
+    - E-t180-de-winter-1350-third-party-replay
+    - E-t180-de-winter-1350-report
+    - E-t180-de-winter-1350-audit
+  notes: >-
+    Companion audit T-456 (V3/C3, S3) and third-party replay on T-180 (promoted from V0/C1
+    to V3/C3, S4, shared-components, third_party_replayed): fast C++17+GMP finite-contact
+    and Bernstein alternative verification package (both fast-v2 0.1085 CPU-h and UBSan
+    review-edition 1.5134 CPU-h with 0 UBSan trips) deciding all 34 families and all 136
+    local records / 187,183,108 original leaves via 47 geometry jobs + 68 rotation band
+    identities, 47/47 exact hash and counter parity vs Linux/GCC 14.2, byte-identical
+    5,218,494-candidate vertices.csv, 19/19 built-in controls + 9/9 reviewer controls and
+    mutants. MIT licence; zero third-party source bytes retained in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

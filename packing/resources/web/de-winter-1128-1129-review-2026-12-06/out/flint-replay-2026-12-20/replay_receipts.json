@@ -1,0 +1,579 @@
+{
+  "schema": "stage4-flint-replay-receipts-v1",
+  "issue": 1128,
+  "started_utc": "2026-12-20T09:41:50Z",
+  "finished_utc": "2026-12-20T09:47:58Z",
+  "environment": {
+    "python_version": "3.14.7 (main, Aug 25 2026, 13:50:14) [Clang 22.1.3 ]",
+    "python_flint_version": "0.9.0",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10
+  },
+  "provenance": {
+    "repo": "https://github.com/JoostdeWinter/square-packing",
+    "commit": "fb13a169352a830966c6f1909442771c7cd75d14",
+    "archive": "attachments/exact-83-84-86.zip",
+    "archive_bytes": 2714275,
+    "archive_sha256": "dc1e456c7e1ecb9e970c24752a7a6e0c443c6f42f922c35680b05c313bb20d19",
+    "license": "MIT (root LICENSE, SHA-256 324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a); n83/original.svg is third-party Kingbird material, not copied into Git",
+    "internal_sha256sums_verified": true
+  },
+  "n83": {
+    "result_id": "T-359",
+    "curve_0_regeneration_check": {
+      "regenerated": "n83/curve-0.json (regenerated)",
+      "archived": "n83/curve-0.json (archived)",
+      "terms_regenerated": 3201,
+      "terms_archived": 3201,
+      "exact_match": true,
+      "match_up_to_sign": true,
+      "sha256_regenerated": "323f20611dbaedb5fbd329b3b5788e2595c3826b1b8d893b94e11985fbc71387",
+      "sha256_archived": "323f20611dbaedb5fbd329b3b5788e2595c3826b1b8d893b94e11985fbc71387"
+    },
+    "totals": {
+      "wall_seconds": 165.155,
+      "cpu_seconds": 262.96,
+      "step_count": 12,
+      "all_passed": true
+    },
+    "steps": [
+      {
+        "step": "n83_verify_fast",
+        "cmd": [
+          "python3",
+          "verify_fast.py",
+          "system-160.json"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 4.076,
+        "real_seconds": 4.06,
+        "user_seconds": 1.77,
+        "sys_seconds": 0.03,
+        "cpu_seconds": 1.8,
+        "stdout_tail": [
+          "Krawczyk subset (0, 1, 2) factor 2.7013523886832044e-27",
+          "VERIFIED 83 3403 direct SAT 109 side [9.6347576486310820292600837937953139319640283244057932322048456426253847090417230751189108184142553399681870408646127988628249597530579478654949784541932652866 +/- 5.33e-158]"
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_identity",
+        "cmd": [
+          "python3",
+          "identity.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.12,
+        "real_seconds": 0.11,
+        "user_seconds": 0.08,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.1,
+        "stdout_tail": [
+          "P 3 (2, 4, 0, 1) 26 (2, 4, 0, 0)",
+          "eq 1 terms 85",
+          "factors [((0, 1, 0), 1, 1, [False, True]), ((6, 2, 6), 85, 1, [False, True])]",
+          "simple reduction True",
+          "eq 2 terms 163",
+          "factors [((1, 0, 1), 4, 1, [False, True]), ((1, 0, 1), 4, 1, [False, True]), ((6, 2, 6), 85, 1, [False, True])]",
+          "simple reduction True",
+          "eq 3 terms 146",
+          "factors [((4, 6, 4), 146, 1, [True, False])]",
+          "simple reduction True"
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_tangent",
+        "cmd": [
+          "python3",
+          "tangent.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.117,
+        "real_seconds": 0.11,
+        "user_seconds": 0.08,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.1,
+        "stdout_tail": [
+          "The stationary polynomial divides the exact differential determinant.",
+          "A is a local coordinate because the complementary Jacobian minor equals [-2.323285629305940861449442573 +/- 1.37e-28]"
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_curvature",
+        "cmd": [
+          "python3",
+          "curvature.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.114,
+        "real_seconds": 0.1,
+        "user_seconds": 0.07,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.09,
+        "stdout_tail": [
+          "Using the exact first-derivative identity established in tangent.py and the two smooth geometric equations:",
+          "Second derivative with respect to the first half-angle tangent [9.1223168790693265967741167839515081 +/- 4.92e-35]",
+          "VERIFIED strict local minimum on this one-dimensional contact curve."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_curve",
+        "cmd": [
+          "python3",
+          "curve.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.568,
+        "real_seconds": 0.56,
+        "user_seconds": 0.28,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.3,
+        "stdout_tail": [
+          "P 1 (4, 2, 2, 1) 30 (4, 1, 2, 0)",
+          "P 2 (6, 0, 4, 1) 39 (6, 0, 4, 0)",
+          "P 3 (2, 4, 0, 1) 26 (2, 4, 0, 0)",
+          "resultantC [28, 8, 0, 6] 1419 14",
+          "factors [([20, 8, 0, 6], 1002, 1), ([1, 0, 0, 0], 2, 2), ([1, 0, 0, 0], 2, 2), ([2, 0, 0, 0], 2, 2)]",
+          "resultantB [96, 0, 0, 32] 3201 49",
+          "factors [([96, 0, 0, 32], 3201, 1)]"
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_regular",
+        "cmd": [
+          "python3",
+          "regular.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 47.231,
+        "real_seconds": 47.22,
+        "user_seconds": 16.45,
+        "sys_seconds": 0.26,
+        "cpu_seconds": 16.71,
+        "stdout_tail": [
+          "P 1 (4, 2, 2, 1) 30 (4, 1, 2, 0)",
+          "P 2 (6, 0, 4, 1) 39 (6, 0, 4, 0)",
+          "P 3 (2, 4, 0, 1) 26 (2, 4, 0, 0)",
+          "VERIFIED all analytic denominators, both discarded real projection factors A\u00b11 and the leading A coefficient of the surviving curve are nonzero.",
+          "VERIFIED the published isolating interval contains the geometric width and exactly one real root of its published polynomial."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_check_cofactor",
+        "cmd": [
+          "python3",
+          "check_cofactor.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.369,
+        "real_seconds": 0.36,
+        "user_seconds": 0.18,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.2,
+        "stdout_tail": [
+          "Cofactor exclusion certified with translation 10/1 and radius 1e-153 . Positive sign: True",
+          "VERIFIED the entire certified geometric width lies inside the nonvanishing cofactor interval."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_irreducible",
+        "cmd": [
+          "python3",
+          "irreducible.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 6.462,
+        "real_seconds": 6.45,
+        "user_seconds": 2.55,
+        "sys_seconds": 0.04,
+        "cpu_seconds": 2.59,
+        "stdout_tail": [
+          "p 1009 degrees [2, 2, 4, 18, 22, 624] surviving degrees 34",
+          "p 1013 degrees [4, 45, 89, 534] surviving degrees 4",
+          "p 1021 degrees [1, 10, 111, 550] surviving degrees 2",
+          "VERIFIED irreducible over Q by degree exclusion. Degree 672 with 3 primes."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_verify_discriminant_503",
+        "cmd": [
+          "python3",
+          "verify_discriminant.py"
+        ],
+        "cwd": "n83",
+        "env_extra": {
+          "PRIME_BITS": "62",
+          "PURE_PYTHON": "1",
+          "JOBS": "8"
+        },
+        "returncode": 0,
+        "wall_seconds": 102.111,
+        "real_seconds": 102.1,
+        "user_seconds": 235.23,
+        "sys_seconds": 3.27,
+        "cpu_seconds": 238.5,
+        "stdout_tail": [
+          "Checked 100 of 503 primes in 20.9 s",
+          "Checked 150 of 503 primes in 28.8 s",
+          "Checked 200 of 503 primes in 37.3 s",
+          "Checked 250 of 503 primes in 48.4 s",
+          "Checked 300 of 503 primes in 58.9 s",
+          "Checked 350 of 503 primes in 69.2 s",
+          "Checked 400 of 503 primes in 79.6 s",
+          "Checked 450 of 503 primes in 90.6 s",
+          "Checked 500 of 503 primes in 100.4 s",
+          "VERIFIED the full integer discriminant identity. Every integer coefficient of the difference has modulus smaller than the product of the checked primes."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_real_index",
+        "cmd": [
+          "python3",
+          "n84_n86/verify/real_index.py",
+          "n83/side-polynomial.json"
+        ],
+        "cwd": ".",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 3.327,
+        "real_seconds": 3.31,
+        "user_seconds": 1.94,
+        "sys_seconds": 0.04,
+        "cpu_seconds": 1.98,
+        "stdout_tail": [
+          "Real roots: 52 below the given root: 26 one-based index: 27 tree nodes: 196",
+          "Root is bracketed separately in 77/8 155/16"
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_galois",
+        "cmd": [
+          "python3",
+          "n84_n86/verify/galois.py",
+          "n83/side-polynomial.json"
+        ],
+        "cwd": ".",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.372,
+        "real_seconds": 0.36,
+        "user_seconds": 0.32,
+        "sys_seconds": 0.01,
+        "cpu_seconds": 0.33,
+        "stdout_tail": [
+          "Degree 672. Proper rational factor degrees excluded at primes [1009, 1013, 1021].",
+          "At p=1033 cycle lengths [1, 1, 2, 3, 8, 9, 39, 176, 433] give a 433-cycle.",
+          "At p=1019 cycle lengths [1, 1, 4, 24, 37, 275, 330] have odd sign.",
+          "PROVEN Galois group S_672 over Q. Its roots are not expressible by radicals."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n83_check_rational",
+        "cmd": [
+          "python3",
+          "n84_n86/verify/check_rational.py",
+          "n83/n83.cert"
+        ],
+        "cwd": ".",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.288,
+        "real_seconds": 0.28,
+        "user_seconds": 0.26,
+        "sys_seconds": 0.0,
+        "cpu_seconds": 0.26,
+        "stdout_tail": [
+          "PASS n83.cert  83 unit squares, 3403 pairs.",
+          "Exact bounding boxes separate 3331 pairs. Both polygon clipping and projections verified the other 72.",
+          "Certified side = 96347576486310820292600837937953139319640283244057932322048456426253847090417230751189108184142553399681870408646127989/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "stderr_lines": []
+      }
+    ]
+  },
+  "n84": {
+    "result_id": "T-360",
+    "totals": {
+      "wall_seconds": 153.481,
+      "cpu_seconds": 121.21,
+      "step_count": 5,
+      "all_passed": true
+    },
+    "steps": [
+      {
+        "step": "n84_degrees_full",
+        "cmd": [
+          "python3",
+          "verify/degrees.py",
+          "84",
+          "--full"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 149.58,
+        "real_seconds": 149.57,
+        "user_seconds": 117.07,
+        "sys_seconds": 0.99,
+        "cpu_seconds": 118.06,
+        "stdout_tail": [
+          "Krawczyk subset (0, 1, 2, 3) factor 4.262657024895884e-27",
+          "VERIFIED 84 3486 direct SAT 143 side [9.6979347990149213070668407806602845379369167634203127972248759709741601640086390866816890372811403577030043665978314277645130607551905106123233949807823064984 +/- 1.37e-158]",
+          "Eliminated t2, retained multidegree (28, 16, 0, 20).",
+          "Eliminated t1, retained multidegree (128, 0, 0, 112).",
+          "Eliminated t3, retained multidegree (640, 0, 0, 0).",
+          "Recomputed both eliminations and selected the unique attained factor.",
+          "PASS n=84, degree=640, every square and every unordered pair verified."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n84_single_root",
+        "cmd": [
+          "python3",
+          "verify/single_root.py",
+          "84"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 1.535,
+        "real_seconds": 1.52,
+        "user_seconds": 1.06,
+        "sys_seconds": 0.03,
+        "cpu_seconds": 1.09,
+        "stdout_tail": [
+          "t3 from t0 and previously recovered angles, degree pairs [(112, 4), (4, 3), (3, 2)].",
+          "t1 from t0 and previously recovered angles, degree pairs [(16, 4), (4, 3), (3, 2)].",
+          "t2 from t0 and previously recovered angles, degree pairs [(4, 4), (4, 3), (3, 2)].",
+          "PASS all 84 centers and rotations belong to the degree-640 field generated by t0. Side [9.69793479901492130706684078066028453793691676342031279722488 +/- 4.04e-60]."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n84_real_index",
+        "cmd": [
+          "python3",
+          "verify/real_index.py",
+          "84/side-polynomial.json"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 1.643,
+        "real_seconds": 1.63,
+        "user_seconds": 1.42,
+        "sys_seconds": 0.03,
+        "cpu_seconds": 1.45,
+        "stdout_tail": [
+          "Real roots: 18 below the given root: 4 one-based index: 5 tree nodes: 160",
+          "Root is bracketed separately in 1241/128 621/64"
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n84_galois",
+        "cmd": [
+          "python3",
+          "verify/galois.py",
+          "84/side-polynomial.json"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.293,
+        "real_seconds": 0.28,
+        "user_seconds": 0.25,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.27,
+        "stdout_tail": [
+          "Degree 640. Proper rational factor degrees excluded at primes [1009, 1013, 1019, 1021, 1031, 1033].",
+          "At p=1031 cycle lengths [1, 6, 8, 10, 95, 111, 409] give a 409-cycle.",
+          "At p=1009 cycle lengths [3, 9, 12, 13, 19, 38, 70, 175, 301] have odd sign.",
+          "PROVEN Galois group S_640 over Q. Its roots are not expressible by radicals."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n84_check_rational",
+        "cmd": [
+          "python3",
+          "verify/check_rational.py",
+          "84/n84.cert"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.43,
+        "real_seconds": 0.41,
+        "user_seconds": 0.33,
+        "sys_seconds": 0.01,
+        "cpu_seconds": 0.34,
+        "stdout_tail": [
+          "PASS n84.cert  84 unit squares, 3486 pairs.",
+          "Exact bounding boxes separate 3387 pairs. Both polygon clipping and projections verified the other 99.",
+          "Certified side = 48489673995074606535334203903301422689684583817101563986124379854870800820043195433408445186405701788515021832989157139/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "stderr_lines": []
+      }
+    ]
+  },
+  "n86": {
+    "result_id": "T-361",
+    "totals": {
+      "wall_seconds": 49.057,
+      "cpu_seconds": 29.43,
+      "step_count": 5,
+      "all_passed": true
+    },
+    "steps": [
+      {
+        "step": "n86_degrees_full",
+        "cmd": [
+          "python3",
+          "verify/degrees.py",
+          "86",
+          "--full"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 46.436,
+        "real_seconds": 46.43,
+        "user_seconds": 27.48,
+        "sys_seconds": 0.44,
+        "cpu_seconds": 27.92,
+        "stdout_tail": [
+          "Krawczyk subset (0, 1, 2) factor 4.54274752803166e-27",
+          "VERIFIED 86 3655 direct SAT 161 side [9.8205354074967422098730729259632471609586516659727822572641666404009192272631939768791796746885807017495917451987335157815482814475374494125784145340640379973 +/- 5.12e-158]",
+          "Eliminated t1, retained multidegree (67, 0, 36).",
+          "Eliminated t2, retained multidegree (258, 0, 0).",
+          "Recomputed both eliminations and selected the unique attained factor.",
+          "PASS n=86, degree=258, every square and every unordered pair verified."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n86_single_root",
+        "cmd": [
+          "python3",
+          "verify/single_root.py",
+          "86"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 1.115,
+        "real_seconds": 1.1,
+        "user_seconds": 0.68,
+        "sys_seconds": 0.03,
+        "cpu_seconds": 0.71,
+        "stdout_tail": [
+          "t2 from t0 and previously recovered angles, degree pairs [(36, 6), (6, 5), (5, 4), (4, 3), (3, 2)].",
+          "t1 from t0 and previously recovered angles, degree pairs [(4, 3), (3, 2)].",
+          "PASS all 86 centers and rotations belong to the degree-258 field generated by t0. Side [9.82053540749674220987307292596324716095865166597278225726417 +/- 3.37e-60]."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n86_real_index",
+        "cmd": [
+          "python3",
+          "verify/real_index.py",
+          "86/side-polynomial.json"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.241,
+        "real_seconds": 0.23,
+        "user_seconds": 0.16,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.18,
+        "stdout_tail": [
+          "Real roots: 20 below the given root: 3 one-based index: 4 tree nodes: 150",
+          "Root is bracketed separately in 157/16 315/32"
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n86_galois",
+        "cmd": [
+          "python3",
+          "verify/galois.py",
+          "86/side-polynomial.json"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.66,
+        "real_seconds": 0.65,
+        "user_seconds": 0.36,
+        "sys_seconds": 0.02,
+        "cpu_seconds": 0.38,
+        "stdout_tail": [
+          "Degree 258. Proper rational factor degrees excluded at primes [1013, 1019, 1021, 1031, 1033, 1039].",
+          "At p=1279 cycle lengths [2, 5, 6, 16, 16, 24, 52, 137] give a 137-cycle.",
+          "At p=1019 cycle lengths [1, 2, 4, 8, 39, 62, 142] have odd sign.",
+          "PROVEN Galois group S_258 over Q. Its roots are not expressible by radicals."
+        ],
+        "stderr_lines": []
+      },
+      {
+        "step": "n86_check_rational",
+        "cmd": [
+          "python3",
+          "verify/check_rational.py",
+          "86/n86.cert"
+        ],
+        "cwd": "n84_n86",
+        "env_extra": {},
+        "returncode": 0,
+        "wall_seconds": 0.605,
+        "real_seconds": 0.6,
+        "user_seconds": 0.23,
+        "sys_seconds": 0.01,
+        "cpu_seconds": 0.24,
+        "stdout_tail": [
+          "PASS n86.cert  86 unit squares, 3655 pairs.",
+          "Exact bounding boxes separate 3599 pairs. Both polygon clipping and projections verified the other 56.",
+          "Certified side = 49102677037483711049365364629816235804793258329863911286320833202004596136315969884395898373442903508747958725993667579/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        ],
+        "stderr_lines": []
+      }
+    ]
+  },
+  "grand_totals": {
+    "wall_seconds": 367.693,
+    "cpu_seconds": 413.6,
+    "step_count": 22,
+    "all_passed": true
+  }
+}

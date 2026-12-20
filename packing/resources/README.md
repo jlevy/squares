@@ -2703,6 +2703,23 @@ review.
   mutants receipts in
   [web/gold14526-1348-review-2026-12-20/](web/gold14526-1348-review-2026-12-20/README.md).
 
+- **[de Winter T-180 fast verification 2026-12-20]** pins Joost de Winter’s fast
+  alternative C++17+GMP finite-contact and Bernstein verification package for Hiroaki
+  Hosono’s closed-form lower bound `T-180` ($s(N) \ge a(N)$ for every non-square
+  $N \ge 49$, all 34 measure families and 136 `(family, region)` records / 187,183,108
+  original leaves, `T-180` promoted from `V0/C1` to `V3/C3`, `S4`, keeping Hosono’s
+  theorem credit; companion audit `T-456`, `V3/C3`, `S3`),
+  [jlevy/squares#1350](https://github.com/jlevy/squares/issues/1350) /
+  [wand125/square-packing#23](https://github.com/wand125/square-packing/issues/23)
+  (`T180-alternative-verification.zip`, 1,732,837 bytes, SHA-256 `d9d0a170…91cdea4`,
+  173 extracted files, all three `SHA256SUMS` manifests verified, MIT licence; zero
+  third-party bytes retained under OR-18), with Stage 4 full local replay (`fast`
+  138.958 s wall / 0.1085 CPU-h, `review` UBSan 920.015 s wall / 1.5134 CPU-h with 0
+  UBSan trips, 47/47 exact parity vs Linux/GCC 14.2, 5,218,494-candidate byte-identical
+  `vertices.csv`, 19/19 built-in controls plus 9/9 independent reviewer controls and
+  mutants) receipts in
+  [web/de-winter-1350-review-2026-12-20/](web/de-winter-1350-review-2026-12-20/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

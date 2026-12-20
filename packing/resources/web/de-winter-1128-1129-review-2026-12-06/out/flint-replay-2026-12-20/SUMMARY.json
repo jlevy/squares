@@ -1,0 +1,152 @@
+{
+  "schema": "stage4-flint-replay-summary-v1",
+  "date": "2026-12-20",
+  "issue": 1128,
+  "target_review": "docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md",
+  "closes_finding": "F-1",
+  "verdict": "accepted_V3_C3",
+  "all_three_earn_V3_C3": true,
+  "issue_1128_ready_to_close": true,
+  "provenance": {
+    "repo": "https://github.com/JoostdeWinter/square-packing",
+    "commit": "fb13a169352a830966c6f1909442771c7cd75d14",
+    "archive": "attachments/exact-83-84-86.zip",
+    "archive_bytes": 2714275,
+    "archive_sha256": "dc1e456c7e1ecb9e970c24752a7a6e0c443c6f42f922c35680b05c313bb20d19",
+    "license": "MIT (root LICENSE, SHA-256 324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a); n83/original.svg is third-party Kingbird material, not copied into Git",
+    "internal_sha256sums_verified": true
+  },
+  "environment": {
+    "python_version": "3.14.7 (main, Aug 25 2026, 13:50:14) [Clang 22.1.3 ]",
+    "python_flint_version": "0.9.0",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10
+  },
+  "cases": {
+    "T-359": {
+      "n": 83,
+      "degree": 672,
+      "height_digits": 724,
+      "real_roots": 52,
+      "root_index": 27,
+      "galois_group": "S_672",
+      "prior_rung": "V3/C1",
+      "new_rung": "V3/C3",
+      "confirmation_basis": "Complete deterministic python-flint 0.9.0 replay of all 12 n83 steps (Krawczyk geometry, analytic contact identities, stationary tangent, strict positive curvature, multivariate resultant elimination regenerating curve-0.json byte-for-byte, denominator/projection regularity, cofactor exclusion, irreducibility, 503-prime 62-bit modular discriminant bridge exceeding the 30,637-bit Sylvester bound, global Descartes root index, Frobenius S_672 proof, and rational cert), plus independent Chang SVG SHA-256/coefficient match, house-gap check, and fresh disjoint Galois primes >= 3001.",
+      "replay_steps_passed": "12/12",
+      "wall_seconds": 165.155,
+      "cpu_seconds": 262.96,
+      "discriminant_503_primes": {
+        "prime_bits": 62,
+        "prime_count": 503,
+        "sylvester_bound_bits": 30637,
+        "prime_product_bits": 30684,
+        "wall_seconds": 102.111,
+        "cpu_seconds": 238.5,
+        "pure_python_flint": true,
+        "jobs": 8
+      },
+      "curve_0_sha256_exact_match": true,
+      "chang_svg_sha256_and_673_coeffs_match": true,
+      "root_50_digits": "9.6347576486310820292600837937953139319640283244058",
+      "gap_house_minus_root": "[9.63475764867e-20 +/- 1.40e-32]",
+      "fresh_galois_primes_ge_3001": {
+        "irreducibility": [
+          3001,
+          3011,
+          3019,
+          3023,
+          3067
+        ],
+        "odd_prime": 3011,
+        "jordan_prime": 3467,
+        "jordan_cycle_length": 587
+      },
+      "mutants_rejected": [
+        "M1",
+        "M2",
+        "M3"
+      ]
+    },
+    "T-360": {
+      "n": 84,
+      "degree": 640,
+      "height_digits": 585,
+      "real_roots": 18,
+      "root_index": 5,
+      "galois_group": "S_640",
+      "prior_rung": "V3/C1",
+      "new_rung": "V3/C3",
+      "confirmation_basis": "Complete deterministic python-flint 0.9.0 replay of all 5 n84 steps including degrees.py 84 --full (recomputing trivariate, bivariate, generator, side-link, and side_eliminant resultants from scratch and verifying exact equality with archived intermediates and minimal polynomial), single_root.py side-field reconstruction, global Descartes root index, Frobenius S_640 proof, and rational cert, plus house-gap check and fresh disjoint Galois primes >= 3001.",
+      "replay_steps_passed": "5/5",
+      "wall_seconds": 153.481,
+      "cpu_seconds": 121.21,
+      "degrees_full_wall_seconds": 149.58,
+      "degrees_full_cpu_seconds": 118.06,
+      "root_50_digits": "9.6979347990149213070668407806602845379369167634203",
+      "gap_house_minus_root": "[7.74242885572e-95 +/- 1.69e-108]",
+      "fresh_galois_primes_ge_3001": {
+        "irreducibility": [
+          3001,
+          3011,
+          3019
+        ],
+        "odd_prime": 3019,
+        "jordan_prime": 3023,
+        "jordan_cycle_length": 563
+      },
+      "mutants_rejected": [
+        "M4",
+        "M7"
+      ]
+    },
+    "T-361": {
+      "n": 86,
+      "degree": 258,
+      "height_digits": 318,
+      "real_roots": 20,
+      "root_index": 4,
+      "galois_group": "S_258",
+      "prior_rung": "V3/C1",
+      "new_rung": "V3/C3",
+      "confirmation_basis": "Complete deterministic python-flint 0.9.0 replay of all 5 n86 steps including degrees.py 86 --full (recomputing bivariate, generator, side-link, and degree-1548 side_eliminant resultant from scratch, factoring into degrees 258 and 1290, excluding the 1290 factor on the isolating interval, and verifying exact equality with archived minimal polynomial), single_root.py side-field reconstruction, global Descartes root index, Frobenius S_258 proof, and rational cert, plus house-gap check and fresh disjoint Galois primes >= 3001.",
+      "replay_steps_passed": "5/5",
+      "wall_seconds": 49.057,
+      "cpu_seconds": 29.43,
+      "degrees_full_wall_seconds": 46.436,
+      "degrees_full_cpu_seconds": 27.92,
+      "root_50_digits": "9.8205354074967422098730729259632471609586516659728",
+      "gap_house_minus_root": "[7.89631748476e-95 +/- 3.04e-108]",
+      "fresh_galois_primes_ge_3001": {
+        "irreducibility": [
+          3001,
+          3011
+        ],
+        "odd_prime": 3011,
+        "jordan_prime": 3137,
+        "jordan_cycle_length": 191
+      },
+      "mutants_rejected": [
+        "M5",
+        "M6"
+      ]
+    }
+  },
+  "grand_totals": {
+    "wall_seconds": 367.693,
+    "cpu_seconds": 413.6,
+    "step_count": 22,
+    "all_passed": true
+  },
+  "mutants_summary": {
+    "total": 7,
+    "rejected": 7,
+    "all_rejected": true
+  },
+  "receipts": [
+    "replay_receipts.json",
+    "mutants_receipt.json",
+    "SUMMARY.json"
+  ]
+}

@@ -2146,7 +2146,7 @@ def test_the_live_record_blocks_each_issue_the_review_of_26_october_lists() -> N
             assert entry["state"] == "open", entry["number"]
             by_type.setdefault(entry["blocked"]["type"], set()).add(entry["number"])
     assert {kind: len(numbers) for kind, numbers in by_type.items()} == {
-        "owner-decision": 21,
+        "owner-decision": 20,
         "owner-reply": 2,
         "standing-hold": 9,
         "author": 1,
