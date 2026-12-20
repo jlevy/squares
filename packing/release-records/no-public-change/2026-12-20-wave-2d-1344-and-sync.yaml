@@ -6,6 +6,7 @@ components:
 paths:
   - packing/campaign/result-requests.yaml
   - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
   - packing/frontier/results.yaml
   - packing/frontier/source-coverage.yaml
 outputs:
