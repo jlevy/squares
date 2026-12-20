@@ -9,6 +9,22 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-20"></a>
+
+### 2026-12-20
+
+<a id="changelog-entry-bystrov-s18-lean4-formalization-t451"></a>
+
+#### Viktor Bystrov Reports Kernel-Only Lean 4 Formalization of s(18) = (7 + √7)/2 (T-451)
+
+Significance S5: Reports a kernel-only Lean 4.36.0 formalization of the classic open case s(18) = (7 + √7)/2 (formalizing T-383, MIT licence, 390 closure modules, standard axioms only), with the upper bound, full conditional reduction, and 149/187 classes already locally replayed and 38 classes queued under think-x6d4.
+
+[Viktor Bystrov](packing/contributors/people/viktor-bystrov.md) (#1293) reports a kernel-only Lean 4.36.0 formalization of **s(18) = (7 + √7)/2** (`T-451`, `V0/C1`, formalizing `T-383`, MIT licence, zero `native_decide`).
+
+**Audited specification and partial local replay (`V0/C1`).** Our blind Stage 4 review audited `ConjectureLab.Pack18.exact_side` and the full conditional reduction (standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` only) and locally replayed 149 of 187 symmetry classes in Lean 4.36.0 and `nanoda_bin`. The remaining 38 closure classes are queued under `think-x6d4` for full cold replay to `V3/C3`.
+
+Issues, PRs and supporting records: [Issue \#1293](https://github.com/jlevy/squares/issues/1293) · [PR \#1346](https://github.com/jlevy/squares/pull/1346) · [Stage 4 review of \#1293 (Viktor Bystrov Lean 4 formalization of s(18))](docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md).
+
 <a id="changelog-date-2026-12-19"></a>
 
 ### 2026-12-19
