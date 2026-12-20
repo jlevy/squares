@@ -647,14 +647,14 @@ def phase_diagram_svg() -> str:
         _svg_text(
             "asym-annot-upper",
             x1 - 12,
-            jump_y - 22,
+            jump_y + 22,
             "Actor 2: c*(k+1) + 1 = \u0398(k^(3/8))",
             anchor="end",
         ),
         _svg_text(
             "asym-annot-muted",
             x1 - 12,
-            jump_y - 7,
+            jump_y + 37,
             "Left-limit jump as x \u2192 (k+1)\u207b",
             anchor="end",
         ),
@@ -1854,9 +1854,9 @@ def _format_dynamic_metric(
         text = (
             f" Live register metric (2025\u20132026 wave): {v4_gap['v4_c4']} of "
             f"{v4_gap['total']} entries carry V4/C4 peer review ({v4_gap['v3_c3']} at "
-            f"V3/C3, {v4_gap['v3_c2']} at V3/C2, {v4_gap['v3_c1_analytic']} at V3/C1 "
-            f"audited/unformalized, {v4_gap['replay_pending']} awaiting replay, "
-            f"{v4_gap['unrated']} unrated preprints)."
+            f"V3/C3, {v4_gap['v3_c2']} at V3/C2, {v4_gap['v3_c1_analytic']} at V3/C1, "
+            f"{v4_gap['replay_pending']} at V0/C1 awaiting replay, "
+            f"{v4_gap['unrated']} unrated)."
         )
     return text
 
