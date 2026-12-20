@@ -79619,4 +79619,185 @@ evidence:
       optimality. Zero third-party bytes retained in Git under OR-18.
     source_reviewed: '2026-12-20'
 
+  - id: E-de-winter-1351-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [112, 113, 135, 136, 160, 161, 187, 188, 316]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter nine lower bounds 2026-12-20]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on jlevy/squares#1351 at
+      JoostdeWinter/square-packing@f3e1105391d6 (eight_deletions_dec20/, MIT licence),
+      reporting nine strict raised lower bounds: eight direct rule-0 area-density bounds at
+      n = 112 (> 108743/10000), 113 (> 2183/200), 135 (> 23793/2000), 136 (> 11933/1000),
+      160 (> 25819/2000), 161 (> 64717/5000), 187 (> 13907/1000), and 188 (> 139523/10000),
+      plus strict line-measure bound s(316) > 719/40 = 17.975 via weighted incompatible-cell
+      clique cover and Karakuş’s nonintegral-board perturbation. Full local optimized and
+      fatal UBSan replays and clean-room exact audits are recorded in
+      E-de-winter-1351-lower-replay.
+    source_reviewed: '2026-12-20'
+
+  - id: E-de-winter-1351-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [112, 113, 135, 136, 160, 161, 187, 188, 316]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter nine lower bounds 2026-12-20]'
+    certificate: packing/resources/web/de-winter-1351-review-2026-12-20/out/SUMMARY.json
+    replay: >-
+      With JoostdeWinter/square-packing@f3e1105391d6889626bdf975f6d111bbdcd1a269 cloned
+      outside the repository, verify 89/89 SHA256SUMS digests, run verify.py --n 112 113
+      135 136 160 161 187 188 --jobs 4 (optimized 43.43 s wall and --sanitize UBSan
+      68.21 s wall; 672 roots, 20,374,493 leaves, 0 debit ticks, exact leaf match on 8/8
+      boards), run check316.py --jobs 4 (line/main.cpp: 28.15 s opt, 50.69 s UBSan; 60,543
+      roots, 19,935,080 nodes) and verify.crosscheck (line/other.cpp + line/other.z:
+      30.62 s opt, 52.88 s UBSan; 337,242 roots, 22,949,404 fresh leaf checks; 0 UBSan
+      findings total), verify all area integrals, line integral, weighted 183-group clique
+      cover, strict diameter gap 4.876e-4, and 0/9 main upper-bound contradictions in exact
+      Fraction arithmetic, and reject 8/8 UBSan negative mutants (1351-M1 through 1351-M8).
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1351-source-verify
+      - V-de-winter-1351-review-exact
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 8 rule-0 area certificates and both independent C++17 n = 316 line-measure
+          verifiers (line/main.cpp and line/other.cpp + line/other.z) replayed locally under
+          optimized and strict fatal UBSan builds (0 warnings, 0 findings), plus clean-room
+          exact Fraction verification of all area integrals, n = 316 line budget and
+          183-group weighted clique cover, 0/9 standing upper-bound contradictions, and 8/8
+          UBSan negative mutants rejected.
+        checked: 9
+        of: 9
+    limitations: >-
+      Reproduced with the producer’s audited C++17 and Python area and dual line verifiers
+      under optimized and fatal UBSan builds alongside clean-room exact Fraction premise
+      and clique-cover verification. Non-blocking finding F2 notes line/fast.cpp:531 lacks
+      a secondary a.r tie-breaker on macOS libc++; hint-free line/main.cpp and secondary
+      line/other.cpp both pass 100% under UBSan. Cross-family Gemini review (distinct from
+      OpenAI GPT-6.3 Astra and Claude Opus 5.5; not a human oversight record). Zero
+      third-party source bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-20'
+
+  - id: E-de-winter-1352-k2m8-family-report
+    claim: lower-bound
+    scope:
+      n_values: [833, 891, 892, 952, 953]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m8 family 2026-12-20]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on jlevy/squares#1352 at
+      JoostdeWinter/square-packing@f3e1105391d6 (eight_deletions_dec20/, MIT licence),
+      building on Poojan Vachharajani’s pinned side-23 FAMILY66P periodic measure (T-443,
+      #1331): proves k - s(k^2 - 8) < 0.95/k for every integer k >= 10 (empty area > 6.1
+      for k >= 10, > 49/8 for k >= 29, > 25/4 for k >= 31), uniform contraction bounds
+      s(k^2 - 8) > k - 0.875/k and s(k^2 - 9) > k - 1.75/k for every k >= 32, and five
+      raised strict beyond-horizon lower bounds at n = 833 (> 2896767/100000), 891
+      (> 598771/20000), 892 (> 749247/25000), 952 (> 773561/25000), and 953
+      (> 3097177/100000). Local side-23 UBSan replay, clean-room exact Fraction audit, and
+      first-principles prose proof audit of Sections 2 to 8 are recorded in
+      E-de-winter-1352-k2m8-family-proof.
+    source_reviewed: '2026-12-20'
+
+  - id: E-de-winter-1352-k2m8-family-proof
+    claim: lower-bound
+    scope:
+      n_values: [833, 891, 892, 952, 953]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[de Winter k2m8 family 2026-12-20]'
+    certificate: packing/resources/web/de-winter-1352-review-2026-12-20/out/SUMMARY.json
+    replay: >-
+      With JoostdeWinter/square-packing@f3e1105391d6889626bdf975f6d111bbdcd1a269 and pinned
+      T-443 base pj-mathematician/square-packing-proofs@e544dcb0c196 cloned outside the
+      repository, verify 89/89 SHA256SUMS and 4/4 T-443 base byte parity, run verify.py --n
+      833 891 892 952 953 (3.22 s) and verify.py --reference --sanitize --jobs 8 (298.15 s
+      wall / 11.10 CPU-min, 0 UBSan violations, 100% SHA-256 parity with retained T-443
+      side-23 receipts across SEED_PRICES, NEAR_EXTERNAL, 7 sweep files, and 3 collar
+      meshes), verify all 5 finite margins, degree-2 forward differences for k >= 32, all 22
+      rows of eight.csv, 714 Section 6 Subcase 2b straddling slices, and 0 upper-bound
+      contradictions in clean-room exact Fraction arithmetic, and reject 8/8 negative
+      mutants (1352-M1 through 1352-M6), accompanying the first-principles line-by-line
+      audit of Sections 2 to 8.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1352-source-contraction
+      - V-de-winter-1352-review-exact
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete local UBSan replay of the side-23 FAMILY66P reference cover (100%
+          SHA-256 parity with T-443), complete clean-room exact Fraction verification of
+          all 5 finite margins, uniform k >= 32 quadratic forward differences, all 22 rows
+          of eight.csv, independence from #1351 across 10 <= k <= 29, 714 boundary slices,
+          and 8/8 negative mutant rejections, paired with complete line-by-line
+          first-principles audit of the Sections 2 to 8 analytic contraction proof.
+        checked: 5
+        of: 5
+    proof:
+      source: >-
+        docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+        (Adversarial Mathematical Audit of Sections 2 to 8 and Clean-Room Verification
+        Against Standing main).
+      theorem: >-
+        For every integer k >= 10, 0 <= k - s(k^2 - 8) < 0.95/k (forcing empty area > 6.1
+        for k >= 10, > 49/8 for k >= 29, and > 25/4 for k >= 31); for every k >= 32 and
+        8 <= d <= 7 + floor((k - 14)/6), s(k^2 - d) > k - (d - sigma)/(2(k - 14)) with
+        sigma = 2197817169088645079/312500000000000000, specializing to s(k^2 - 8) >
+        k - 7/(8k) and s(k^2 - 9) > k - 7/(4k); and specifically s(833) > 2896767/100000,
+        s(891) > 598771/20000, s(892) > 749247/25000, s(952) > 773561/25000, and
+        s(953) > 3097177/100000.
+      scope: >-
+        Unrestricted unit-square packings with independent rotations and disjoint
+        interiors, combining the V3/C3 side-23 FAMILY66P periodic measure (T-443) and
+        standing main lower bounds for 10 <= k <= 29 (T-440, T-441, T-454; independent of
+        #1351) with the audited C^1 non-uniform contraction reduction in Sections 2 to 8.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+        (Sections 2 to 8 step-by-step re-derivation including finding F1 closing the minor
+        prose slip at Section 4 line 163 while confirming |X_i - j| < 0.708 and rho =
+        0.708 b); packing/resources/web/de-winter-1352-review-2026-12-20/out/SUMMARY.json,
+        cleanroom_audit.json, replay_receipts.json, and mutants_receipt.json.
+      assumptions:
+        - Sections 2 to 8 (non-uniform C^1 contraction, inscribed rotated tile, step crossings, turning flux, midpoint hinge lemma, chord shortening, and unused line-mass slice accounting) are audited in prose without a proof-assistant formalization or direct shrunk-board geometric certificates, setting confirmation to C2 (V3/C2) under epistemics.md Scope and Composition.
+      audit_record: docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+    limitations: >-
+      All machine-checkable premises (side-23 FAMILY66P UBSan replay with 100% T-443
+      SHA-256 parity, exact board reconstruction, finite margins, k >= 32 quadratic
+      forward differences, eight.csv independence from #1351, and 8/8 negative mutants)
+      stand at V3/C3; the whole derived theorem takes V3/C2 under epistemics.md Scope and
+      Composition because Sections 2 to 8 are an audited written analytic proof
+      (proof-audited) with one non-blocking prose slip (F1). Cross-family Gemini review
+      (distinct from OpenAI GPT-6.3 Astra and Claude Opus 5.5; not a human oversight
+      record). Zero third-party source bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-20'
+
 

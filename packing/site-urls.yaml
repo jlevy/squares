@@ -37827,6 +37827,76 @@ urls:
     - packing/resources/web/de-winter-1350-review-2026-12-20/out/SUMMARY.json
     - packing/resources/web/de-winter-1350-review-2026-12-20/out/custody.json
     - packing/resources/web/de-winter-1350-review-2026-12-20/out/replay_receipts.json
+- path: result/t-457.html
+  canonical: result/t-457.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-20'
+  lastmod: '2026-12-20'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 112
+      - 113
+      - 135
+      - 136
+      - 160
+      - 161
+      - 187
+      - 188
+      - 316
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter nine lower bounds 2026-12-20]'
+      published: '2026-12-20'
+    builds_on: null
+    evidence:
+    - E-de-winter-1351-lower-report
+    - E-de-winter-1351-lower-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
+    - packing/resources/web/de-winter-1351-review-2026-12-20/README.md
+    - packing/resources/web/de-winter-1351-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/de-winter-1351-review-2026-12-20/out/custody.json
+    - packing/resources/web/de-winter-1351-review-2026-12-20/out/exact_audit.json
+    - packing/resources/web/de-winter-1351-review-2026-12-20/out/replay_receipts.json
+- path: result/t-458.html
+  canonical: result/t-458.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-20'
+  lastmod: '2026-12-20'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 833
+      - 891
+      - 892
+      - 952
+      - 953
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter k2m8 family 2026-12-20]'
+      published: '2026-12-20'
+    builds_on: null
+    evidence:
+    - E-de-winter-1352-k2m8-family-report
+    - E-de-winter-1352-k2m8-family-proof
+    artifacts:
+    - docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+    - packing/resources/web/de-winter-1352-review-2026-12-20/README.md
+    - packing/resources/web/de-winter-1352-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/de-winter-1352-review-2026-12-20/out/custody.json
+    - packing/resources/web/de-winter-1352-review-2026-12-20/out/cleanroom_audit.json
+    - packing/resources/web/de-winter-1352-review-2026-12-20/out/replay_receipts.json
 - path: results.html
   canonical: results.html
   kind: page

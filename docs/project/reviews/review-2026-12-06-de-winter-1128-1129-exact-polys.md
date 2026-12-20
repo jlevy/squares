@@ -367,8 +367,8 @@ It establishes no lower bound and no global optimality for any of the four count
 - **Scope:** Full deterministic `python-flint 0.9.0` confirmation replay of the
   multivariate elimination bridges, the 503-prime modular discriminant identity for
   $n = 83$, exact real-root and registered house-witness checks, fresh disjoint Galois
-  witness primes, and seven adversarial mutant controls for GitHub issue #1128
-  (`T-359` at $n = 83$, `T-360` at $n = 84$, `T-361` at $n = 86$).
+  witness primes, and seven adversarial mutant controls for GitHub issue #1128 (`T-359`
+  at $n = 83$, `T-360` at $n = 84$, `T-361` at $n = 86$).
 - **Verdict:** **F-1 closed.** All 22 deterministic `python-flint` verification steps
   passed from the pinned source archive in 367.693 s wall time (413.60 s CPU, 6.89
   CPU-minutes) with zero Monte Carlo steps, and 7/7 negative controls were rejected.
@@ -387,32 +387,36 @@ It establishes no lower bound and no global optimality for any of the four count
   (2,714,275 bytes, SHA-256
   `dc1e456c7e1ecb9e970c24752a7a6e0c443c6f42f922c35680b05c313bb20d19`).
 - **Internal integrity and licence:** Every member of the archive passed its internal
-  `SHA256SUMS` manifest. Root `LICENSE` (1,072 bytes, SHA-256
-  `324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a`) is MIT; third-party
-  `n83/original.svg` (SHA-256
+  `SHA256SUMS` manifest.
+  Root `LICENSE` (1,072 bytes, SHA-256
+  `324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a`) is MIT;
+  third-party `n83/original.svg` (SHA-256
   `8f3274fa8ddd2c348eda4dc50e4c298438cc95afbd8d94b70bf693e53bb5020c`, matching
   `exact-side-register.json`) remains out of Git under OR-18 and licence policy.
 - **Execution environment:** CPython 3.14.7 with `python-flint 0.9.0` on macOS arm64
-  (10-core Apple M1 Pro). All modular discriminant checks ran through `python-flint`’s
-  own `nmod_poly` API (`PURE_PYTHON=1`, `PRIME_BITS=62`, `JOBS=8`), without compiling or
-  trusting the optional C kernel `n83/residue_kernel.c`.
+  (10-core Apple M1 Pro).
+  All modular discriminant checks ran through `python-flint`’s own `nmod_poly` API
+  (`PURE_PYTHON=1`, `PRIME_BITS=62`, `JOBS=8`), without compiling or trusting the
+  optional C kernel `n83/residue_kernel.c`.
 
 ### Line-by-Line Script Audit
 
-All 15 Python/C files under `n83/` and all 6 scripts under `n84_n86/verify/` were audited
-line by line prior to execution. Every load-bearing algebraic step is exact:
+All 15 Python/C files under `n83/` and all 6 scripts under `n84_n86/verify/` were
+audited line by line prior to execution.
+Every load-bearing algebraic step is exact:
 
 - **Multivariate elimination and factor selection (`n83/curve.py`,
   `n84_n86/verify/degrees.py`):** Resultants lie in the elimination ideal of the input
   relations, so every simultaneous real solution in the Krawczyk box must annihilate at
-  least one irreducible integer factor of the resultant. At $n = 83$, `Res_C(F1.n, F2.n)`
-  splits into one factor depending on $(A, B, W)$ plus $(A - 1)^2$, $(A + 1)^2$, and
-  $(A^2 + 1)^2$ (with $A \pm 1 \neq 0$ certified on the box by `regular.py` and
-  $A^2 + 1 \ge 1$), and `Res_B(sel, F3.n)` is irreducible of bidegree $(96, 32)$. At
-  $n = 84$ and $n = 86$, `selected_factor` asserts that exactly one irreducible factor
-  of each intermediate resultant encloses zero on the Arb Krawczyk box, and
-  `verify_stored_terms` confirms exact coefficient equality (up to sign) against
-  `trivariate.json`, `bivariate.json`, `generator.json`, and `side-link.json`.
+  least one irreducible integer factor of the resultant.
+  At $n = 83$, `Res_C(F1.n, F2.n)` splits into one factor depending on $(A, B, W)$ plus
+  $(A - 1)^2$, $(A + 1)^2$, and $(A^2 + 1)^2$ (with $A \pm 1 \neq 0$ certified on the
+  box by `regular.py` and $A^2 + 1 \ge 1$), and `Res_B(sel, F3.n)` is irreducible of
+  bidegree $(96, 32)$. At $n = 84$ and $n = 86$, `selected_factor` asserts that exactly
+  one irreducible factor of each intermediate resultant encloses zero on the Arb
+  Krawczyk box, and `verify_stored_terms` confirms exact coefficient equality (up to
+  sign) against `trivariate.json`, `bivariate.json`, `generator.json`, and
+  `side-link.json`.
 - **Univariate side resultant and specialization (`n84_n86/verify/degrees.py`):**
   `side_eliminant` computes $\operatorname{Res}_{t_0}(\text{generator}, \text{link})$ by
   exact integer evaluation at $S = 0, 1, \ldots, \deg(\text{generator}) \cdot
@@ -426,18 +430,18 @@ line by line prior to execution. Every load-bearing algebraic step is exact:
   $q_{96}(W) \operatorname{disc}_A(q)(W) = \operatorname{Res}_A(q, q_A)(W)$ holds with
   sign $+1$, and $\deg_W \operatorname{disc}_A(q) \le 190 \times 32 = 6,080$, so
   $N = 6,081$ consecutive points determine the reduction mod $p$ uniquely via exact
-  Newton forward-difference interpolation (`interp`, valid since $p > 2^{61} \gg 6,080$).
-  When $q_{96}(x) \equiv 0 \pmod p$ and $\deg t = 95$, dividing column 1 of the Sylvester
-  matrix by $q_{96}$ and expanding along the first two columns produces sign
-  $(-1)^{96} \cdot (-1) \cdot (-1)^{95 \cdot 94 / 2} = +1$ times
+  Newton forward-difference interpolation (`interp`, valid since
+  $p > 2^{61} \gg 6,080$). When $q_{96}(x) \equiv 0 \pmod p$ and $\deg t = 95$, dividing
+  column 1 of the Sylvester matrix by $q_{96}$ and expanding along the first two columns
+  produces sign $(-1)^{96} \cdot (-1) \cdot (-1)^{95 \cdot 94 / 2} = +1$ times
   $a_{95}^2 \operatorname{disc}_A(t)$, matching line 24 identically; degree drops below
   95 give zero. By submultiplicativity of the polynomial $\ell_1$-norm,
   $L^{95} L_1^{96} + \|q_{96} \cdot c P_{83} H_{83}^2\|_1$ (30,637 bits) upper-bounds
   every coefficient of $q_{96} (\operatorname{disc}_A(q) - c P_{83} H_{83}^2)$. Checking
   503 distinct 62-bit primes (`2305843009213693967` through `2305843009213716647`,
-  product bit-length 30,684) forces that discrepancy polynomial to be identically zero in
-  $\mathbb{Z}[W]$, and because $q_{96} \neq 0$ in the integral domain $\mathbb{Z}[W]$,
-  $\operatorname{disc}_A(q)(W) = c P_{83}(W) H_{83}(W)^2$ identically.
+  product bit-length 30,684) forces that discrepancy polynomial to be identically zero
+  in $\mathbb{Z}[W]$, and because $q_{96} \neq 0$ in the integral domain
+  $\mathbb{Z}[W]$, $\operatorname{disc}_A(q)(W) = c P_{83}(W) H_{83}(W)^2$ identically.
 - **Side-field reconstruction and Galois certification (`single_root.py`, `galois.py`,
   `real_index.py`):** In `single_root.py`, each Euclidean remainder step certifies via
   Arb intervals that the leading divisor coefficient excludes zero, so the degree
@@ -454,19 +458,19 @@ line by line prior to execution. Every load-bearing algebraic step is exact:
 | `T-359` | 83 | 672 | 12/12 | `curve.py` (`curve-0.json` exact SHA-256 match) and 503-prime `verify_discriminant.py` (102.111 s wall, 238.50 s CPU) | 165.155 | 262.96 | **V3/C3** |
 | `T-360` | 84 | 640 | 5/5 | `degrees.py 84 --full` (trivariate, bivariate, generator, side-link, side eliminant: 149.580 s wall, 118.06 s CPU) and `single_root.py 84` | 153.481 | 121.21 | **V3/C3** |
 | `T-361` | 86 | 258 | 5/5 | `degrees.py 86 --full` (bivariate, generator, side-link, degree-1,548 side eliminant factoring into 258 and 1,290: 46.436 s wall, 27.92 s CPU) and `single_root.py 86` | 49.057 | 29.43 | **V3/C3** |
-| **Total** | | | **22/22** | | **367.693** | **413.60** | **All V3/C3** |
+| **Total** |  |  | **22/22** |  | **367.693** | **413.60** | **All V3/C3** |
 
 Additional deterministic checks verified in `replay_receipts.json` and
 `mutants_receipt.json`:
 
 - **Regenerated $n = 83$ curve equality:** Removing `n83/curve-0.json` before running
   `curve.py` regenerated all 3,201 terms with identical SHA-256 digest
-  `323f20611dbaedb5fbd329b3b5788e2595c3826b1b8d893b94e11985fbc71387` and exact coefficient
-  equality.
+  `323f20611dbaedb5fbd329b3b5788e2595c3826b1b8d893b94e11985fbc71387` and exact
+  coefficient equality.
 - **Registered house witness comparison:** For all three counts, Newton-tightened Arb
-  root enclosures match the archive polynomials and sit strictly below the exact rational
-  house sides recorded in `packing/frontier/n-083.md`, `n-084.md`, and `n-086.md`
-  (gaps $9.63475764867 \times 10^{-20}$, $7.74242885572 \times 10^{-95}$, and
+  root enclosures match the archive polynomials and sit strictly below the exact
+  rational house sides recorded in `packing/frontier/n-083.md`, `n-084.md`, and
+  `n-086.md` (gaps $9.63475764867 \times 10^{-20}$, $7.74242885572 \times 10^{-95}$, and
   $7.89631748476 \times 10^{-95}$).
 - **Exact real-root indices and fresh disjoint Galois primes ($\ge 3001$):** Replayed
   root indices match 27 of 52 ($n = 83$), 5 of 18 ($n = 84$), and 4 of 20 ($n = 86$).

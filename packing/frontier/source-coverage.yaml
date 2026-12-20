@@ -16985,6 +16985,73 @@ sources:
     identities, 47/47 exact hash and counter parity vs Linux/GCC 14.2, byte-identical
     5,218,494-candidate vertices.csv, 19/19 built-in controls + 9/9 reviewer controls and
     mutants. MIT licence; zero third-party source bytes retained in Git under OR-18.
+- id: de-winter-1351-nine-lower-bounds-2026-12-20
+  title: >-
+    Joost de Winter’s nine raised strict lower bounds for counts 112–188 and 316 (issue 1351)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1351
+  local: resources/web/de-winter-1351-review-2026-12-20/
+  source_key: '[de Winter nine lower bounds 2026-12-20]'
+  scope:
+    n_values: [112, 113, 135, 136, 160, 161, 187, 188, 316]
+  reviewed: '2026-12-20'
+  source_date: '2026-12-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-112.md
+    - frontier/n-113.md
+    - frontier/n-135.md
+    - frontier/n-136.md
+    - frontier/n-160.md
+    - frontier/n-161.md
+    - frontier/n-187.md
+    - frontier/n-188.md
+    - frontier/n-316.md
+    - resources/web/de-winter-1351-review-2026-12-20/README.md
+    - docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
+  evidence:
+    - E-de-winter-1351-lower-report
+    - E-de-winter-1351-lower-replay
+  notes: >-
+    T-457 (V3/C3, S3, same-implementation): nine raised strict frontier lower bounds at
+    112, 113, 135, 136, 160, 161, 187, 188 (eight direct rule-0 area certificates crossing
+    empty-area milestones 25/4 at 112 and 20/3 at 188) and 316 (> 719/40 = 17.975 via
+    183-group weighted incompatible-cell clique cover and Karakuş’s perturbation, gap
+    0.025 to 18); full optimized and fatal UBSan replay across all 8 area boards and both
+    n = 316 C++17 line checkers, clean-room exact Fraction audit, and 8/8 UBSan mutants.
+    MIT licence; zero third-party source bytes retained in Git under OR-18.
+- id: de-winter-1352-k2-minus-8-family-2026-12-20
+  title: >-
+    Joost de Winter’s eight-deletion shrinkage family k - s(k^2 - 8) < 0.95/k (k >= 10)
+    and five raised lower bounds (issue 1352)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1352
+  local: resources/web/de-winter-1352-review-2026-12-20/
+  source_key: '[de Winter k2m8 family 2026-12-20]'
+  scope:
+    n_values: [833, 891, 892, 952, 953]
+  reviewed: '2026-12-20'
+  source_date: '2026-12-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - resources/web/de-winter-1352-review-2026-12-20/README.md
+    - docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+  evidence:
+    - E-de-winter-1352-k2m8-family-report
+    - E-de-winter-1352-k2m8-family-proof
+  notes: >-
+    T-458 (V3/C2, S4, proof-audited): uniform eight-deletion shrinkage family
+    k - s(k^2 - 8) < 0.95/k for all k >= 10 (sharpening to s(k^2 - 8) > k - 0.875/k and
+    s(k^2 - 9) > k - 1.75/k for k >= 32) and five raised strict beyond-horizon lower
+    bounds at 833, 891, 892, 952, and 953, building by C^1 contraction on Vachharajani’s
+    T-443 side-23 periodic measure; full side-23 UBSan replay (100% T-443 SHA-256 parity),
+    clean-room exact Fraction audits, first-principles prose audit of Sections 2 to 8, and
+    8/8 negative mutants. MIT licence; zero third-party source bytes retained in Git under
+    OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

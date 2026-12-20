@@ -25,6 +25,18 @@ Significance S5: Reports a kernel-only Lean 4.36.0 formalization of the classic 
 
 Issues, PRs and supporting records: [Issue \#1293](https://github.com/jlevy/squares/issues/1293) · [PR \#1346](https://github.com/jlevy/squares/pull/1346) · [Stage 4 review of \#1293 (Viktor Bystrov Lean 4 formalization of s(18))](docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md).
 
+<a id="changelog-entry-de-winter-t458-k2-minus-8-family"></a>
+
+#### Eight-Deletion Shrinkage Family k − s(k² − 8) &lt; 0.95/k for All k ≥ 10 Confirmed at V3/C2 (T-458)
+
+Significance S4: Establishes the first uniform infinite eight-deletion shrinkage family bounding k minus s(k squared minus 8) strictly below 0.95 over k for every integer k at least 10, sharpening to 0.875 over k and bounding nine deletions below 1.75 over k for all k at least 32, alongside five raised strict beyond-horizon lower bounds at 833, 891, 892, 952, and 953 by non-uniform contraction of Vachharajani’s periodic measure (T-443), confirmed at V3/C2 after full side-23 UBSan replay and first-principles proof audit.
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) proves the uniform infinite eight-deletion shrinkage family **k − s(k² − 8) < 0.95/k** for every integer k ≥ 10 (`T-458`, `V3/C2`, `S4`, issue 1352, MIT), sharpening to **s(k² − 8) > k − 0.875/k** and **s(k² − 9) > k − 1.75/k** for all k ≥ 32 and raising five strict beyond-horizon lower bounds (`833, 891, 892, 952, 953`), building by non-uniform C¹ contraction on [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s side-23 periodic measure (`T-443`).
+
+**Side-23 UBSan replay, clean-room exact audit, and line-by-line proof audit (`V3/C2`).** In our blind Stage 4 review (Gemini), we replayed the pinned `FAMILY66P` side-23 reference cover under strict fatal UBSan (298.15 s wall / 11.10 CPU-min, 0 violations, 100% SHA-256 parity with `T-443`), verified all 5 finite contraction margins (`833` above `28.96767`, `891` above `29.93855`, `892` above `29.96988`, `952` above `30.94244`, `953` above `30.97177`), degree-2 forward differences for all k ≥ 32, all 22 rows of `eight.csv` (0 upper-bound contradictions; complete independence from issue 1351 confirmed across 10 ≤ k ≤ 29), and 714 boundary-straddling slices in exact `Fraction` arithmetic, rejected 8/8 negative mutants, and re-derived Sections 2 to 8 line by line from first principles (noting one non-blocking prose slip F1 at Section 4 line 163 whose numerical bound remains strictly valid). Because the analytic contraction reduction is an audited prose proof without a proof-assistant formalization or direct shrunk-board certificates, the derived theorem stands at `V3/C2` while its machine-checkable premises stand at `V3/C3`. Companion registration `T-457` (`V3/C3`, `S3`, issue 1351) independently raises nine open frontier lower bounds (`112..188` and `316` above `17.975`, gap `0.025` to `18`).
+
+Issues, PRs and supporting records: [Issue \#1352](https://github.com/jlevy/squares/issues/1352) · [PR \#1353](https://github.com/jlevy/squares/pull/1353) · [Stage 4 review of issue 1352 (de Winter eight-deletion shrinkage family and five bounds)](docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md) · [Stage 4 review of issue 1351 (de Winter nine frontier lower bounds)](docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md).
+
 <a id="changelog-entry-hosono-de-winter-t180-closed-form-verified"></a>
 
 #### Closed-Form Lower Bound for All Non-Squares N ≥ 49 Confirmed at V3/C3 (T-180, T-456)

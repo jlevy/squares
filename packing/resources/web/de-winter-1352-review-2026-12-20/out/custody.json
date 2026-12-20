@@ -1,0 +1,128 @@
+{
+  "reviewed_at_main": "4f4819354ee1e03fd9ff04993d6ac1384550f954",
+  "issue_1352": {
+    "repo": "JoostdeWinter/square-packing",
+    "commit": "f3e1105391d6889626bdf975f6d111bbdcd1a269",
+    "root_tree": "82a7203010801dbd92e58cf92d3cef6cfdbbd7ee",
+    "eight_deletions_dec20_tree": "498d1d1dcac6bb8ab25b738f248a2d81a6c823b4",
+    "license": "MIT",
+    "license_sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+    "subtree_file_count": 91,
+    "subtree_total_bytes": 6897369,
+    "sha256sums_verified": 89,
+    "sha256sums_total": 89,
+    "key_files": {
+      "LICENSE": {
+        "bytes": 1072,
+        "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+      },
+      "eight_deletions_dec20/README.md": {
+        "bytes": 9372,
+        "sha256": "0346174d81790334663c50c21f1f4795465a0ddf69a5c81d9c08eda20186b1e1"
+      },
+      "eight_deletions_dec20/FAST.md": {
+        "bytes": 7512,
+        "sha256": "87577907c47a24456993f1c2b7aa59fffdcdaa6d11ffca47fcf35831f76170c8"
+      },
+      "eight_deletions_dec20/Issue.md": {
+        "bytes": 3039,
+        "sha256": "60b8253298b166eb5f37aff6fe0bfc8dfc0c22fdcf8a8350663d841f67fb3b51"
+      },
+      "eight_deletions_dec20/SHA256SUMS": {
+        "bytes": 7552,
+        "sha256": "b655c70694865def4351a7a26f3c1955a46ae9408fd62c88d447ac0d8cb1c4af"
+      },
+      "eight_deletions_dec20/SquareMath-Eight-Deletions.pdf": {
+        "bytes": 377926,
+        "sha256": "55209d5c8a6d8c34daa2e45fd71e7f2162d0d86377271c31c80b35405090cd33"
+      },
+      "eight_deletions_dec20/SquareMath-Eight-Deletions.tex": {
+        "bytes": 30936,
+        "sha256": "ee5673298a370d37a50c21318c471f1757e743cf6e8b7319972a4c8829d0fc41"
+      },
+      "eight_deletions_dec20/bounds.csv": {
+        "bytes": 1383,
+        "sha256": "377319dc4ac692aa4173c489c4a5e4592bb07342e184ca62e1fee7ef08af93ab"
+      },
+      "eight_deletions_dec20/eight.csv": {
+        "bytes": 1005,
+        "sha256": "72c526d67b285cfc08b0320504be9d95313d19d207cc8110e653568c882c5395"
+      },
+      "eight_deletions_dec20/contraction.py": {
+        "bytes": 5776,
+        "sha256": "25480281a8a4f58c247a680acfc643acf18978541de4287c0254e672e833d6be"
+      },
+      "eight_deletions_dec20/from_literal.py": {
+        "bytes": 3034,
+        "sha256": "8c2f48d10d2d9315991d4594900f4d69dd0a1e7098dd26ceeb227b9809cfdf38"
+      },
+      "eight_deletions_dec20/controls.py": {
+        "bytes": 3667,
+        "sha256": "3a4e3601daa401f8e5a5ec5fdaa48f68c6097aead2a1508c072259ab1388a298"
+      },
+      "eight_deletions_dec20/get_base.py": {
+        "bytes": 1527,
+        "sha256": "9284f36b1c40ed2d2e24b18650e94cd977835d4b086ebf541344bedabba9e3b1"
+      },
+      "eight_deletions_dec20/tables.py": {
+        "bytes": 2174,
+        "sha256": "9ef0435e9eaa76afc4313362c9f0c1b2646eae49d949e03d1f69b4fb2f6f7352"
+      },
+      "eight_deletions_dec20/verify.py": {
+        "bytes": 8188,
+        "sha256": "98fc7fa24c0a5e48fdcf4d5ac643408bd1c7b17717448b66fc416dcd51df787f"
+      },
+      "eight_deletions_dec20/verify_files.py": {
+        "bytes": 511,
+        "sha256": "8b337d693b90fa8425221854b7516883b0485ec81b66d058bcb914a5cc245356"
+      },
+      "eight_deletions_dec20/reference/run.py": {
+        "bytes": 7122,
+        "sha256": "c86957a9a3d8ce17e86e03b2d040b3eae252e38b65814fd8cf8ec22f6cc4726e"
+      },
+      "eight_deletions_dec20/reference/filter.cpp": {
+        "bytes": 2075,
+        "sha256": "bcb4c7551b215308d1285bde813610607dc1683e61ecbb47c9d0584e9317afba"
+      },
+      "eight_deletions_dec20/reference/positive.cpp": {
+        "bytes": 15141,
+        "sha256": "3cb943ca13cae7fcdafb479e3d1ace7df084029a36aeae3d705e1d9533db18e0"
+      },
+      "eight_deletions_dec20/reference/geometry.py": {
+        "bytes": 11378,
+        "sha256": "6a51350816f599d20cb5c65628dd4ae4367944d4ecd093e8b245a52632c9ac8f"
+      },
+      "eight_deletions_dec20/reference/sweep.py": {
+        "bytes": 5248,
+        "sha256": "d07db1cf843f9f3ec82b769948735bf0175a9f9ad5b02aec3ab6856dd0a07ff6"
+      }
+    },
+    "base_reference_pinned_repo": "pj-mathematician/square-packing-proofs",
+    "base_reference_pinned_commit": "e544dcb0c1961ddb24a6e4e19b081b34cacaec2d",
+    "base_reference_files": {
+      "base/FAMILY66P_c22518d8f2f4b052.tar.gz": {
+        "bytes": 4870147,
+        "sha256": "c22518d8f2f4b052e729caa9f2618a6e341820dc83304d3319a56f893463de47"
+      },
+      "base/PROOF.md": {
+        "bytes": 34891,
+        "sha256": "f90994a1c6687d817f8e5216b93b540f68fe6a8a971d057bd893b957e90de250"
+      },
+      "base/REPLAY.md": {
+        "bytes": 3901,
+        "sha256": "6b02efeef3326d5f9423d6d3eec82fbb74cdb249104e21c82be330e0ea81f8a8"
+      },
+      "base/incumbent.board.json": {
+        "bytes": 112724,
+        "sha256": "923dac7316257cad3248797fb6646a9b252202c57d8a1011e7e0d46c343fc3e8"
+      }
+    },
+    "parity_with_issue_1331_T443_custody": {
+      "FAMILY66P_c22518d8f2f4b052.tar.gz": true,
+      "incumbent.board.json": true,
+      "PROOF.md": true,
+      "REPLAY.md": true
+    },
+    "witness_manifest_n325_1024_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5"
+  }
+}

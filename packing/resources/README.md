@@ -2693,14 +2693,12 @@ review.
   428-terminal rational domain-coverage audit (`check_domains.py`), independent
   $\mathbb{Z}[\sqrt{7}]$ eight-tilt upper-bound check (`upper18.py`), and independent
   185/187-orbit UBSan alternate-chart exclusion (`alternate/verify.py`, 464 terminals)
-  verifying Mira Cult’s `T-383` optimality theorem $s(18) = (7 + \sqrt{7})/2$
-  (`T-383` promoted to `V3/C3`, `S5`, closing `n = 18`; companion audit `T-455`,
-  `V3/C3`, `S3`),
-  [jlevy/squares#1348](https://github.com/jlevy/squares/issues/1348)
-  (`s18-exact.zip` SHA-256 `e4716a53…8bdb863`, unlicensed; upstream
-  `Mira-Cult/math@78bec6aa`, unlicensed; zero third-party bytes retained under OR-18),
-  with Stage 4 three-way 10/10 ordered verdict SHA-256 parity and 21/21 controls and
-  mutants receipts in
+  verifying Mira Cult’s `T-383` optimality theorem $s(18) = (7 + \sqrt{7})/2$ (`T-383`
+  promoted to `V3/C3`, `S5`, closing `n = 18`; companion audit `T-455`, `V3/C3`, `S3`),
+  [jlevy/squares#1348](https://github.com/jlevy/squares/issues/1348) (`s18-exact.zip`
+  SHA-256 `e4716a53…8bdb863`, unlicensed; upstream `Mira-Cult/math@78bec6aa`,
+  unlicensed; zero third-party bytes retained under OR-18), with Stage 4 three-way 10/10
+  ordered verdict SHA-256 parity and 21/21 controls and mutants receipts in
   [web/gold14526-1348-review-2026-12-20/](web/gold14526-1348-review-2026-12-20/README.md).
 
 - **[de Winter T-180 fast verification 2026-12-20]** pins Joost de Winter’s fast
@@ -2711,14 +2709,40 @@ review.
   theorem credit; companion audit `T-456`, `V3/C3`, `S3`),
   [jlevy/squares#1350](https://github.com/jlevy/squares/issues/1350) /
   [wand125/square-packing#23](https://github.com/wand125/square-packing/issues/23)
-  (`T180-alternative-verification.zip`, 1,732,837 bytes, SHA-256 `d9d0a170…91cdea4`,
-  173 extracted files, all three `SHA256SUMS` manifests verified, MIT licence; zero
+  (`T180-alternative-verification.zip`, 1,732,837 bytes, SHA-256 `d9d0a170…91cdea4`, 173
+  extracted files, all three `SHA256SUMS` manifests verified, MIT licence; zero
   third-party bytes retained under OR-18), with Stage 4 full local replay (`fast`
   138.958 s wall / 0.1085 CPU-h, `review` UBSan 920.015 s wall / 1.5134 CPU-h with 0
   UBSan trips, 47/47 exact parity vs Linux/GCC 14.2, 5,218,494-candidate byte-identical
   `vertices.csv`, 19/19 built-in controls plus 9/9 independent reviewer controls and
   mutants) receipts in
   [web/de-winter-1350-review-2026-12-20/](web/de-winter-1350-review-2026-12-20/README.md).
+
+- **[de Winter nine lower bounds 2026-12-20]** pins Joost de Winter’s nine raised strict
+  frontier lower bounds at $n = 112, 113, 135, 136, 160, 161, 187, 188$ (eight direct
+  rule-0 area-density certificates crossing empty-area milestones $25/4$ at $n = 112$
+  and $20/3$ at $n = 188$) and $n = 316$ ($s(316) > 719/40 = 17.975$ via weighted
+  incompatible-cell clique cover and Karakuş’s nonintegral-board perturbation, gap
+  $0.025$ to $18$; `T-457`, `V3/C3`, `S3`),
+  [jlevy/squares#1351](https://github.com/jlevy/squares/issues/1351)
+  (`JoostdeWinter/square-packing@f3e1105391d6`, `eight_deletions_dec20/`, MIT licence,
+  zero third-party bytes retained under OR-18), with Stage 4 full local optimized and
+  fatal UBSan replays across all 8 area boards and both `n = 316` C++17 line checkers,
+  clean-room exact `Fraction` audit, and 8/8 UBSan mutant receipts in
+  [web/de-winter-1351-review-2026-12-20/](web/de-winter-1351-review-2026-12-20/README.md).
+
+- **[de Winter k2m8 family 2026-12-20]** pins Joost de Winter’s uniform eight-deletion
+  shrinkage family $k - s(k^2 - 8) < 0.95/k$ for every integer $k \ge 10$ (with
+  $s(k^2 - 8) > k - 0.875/k$ and $s(k^2 - 9) > k - 1.75/k$ for all $k \ge 32$) and five
+  raised strict beyond-horizon lower bounds at $n = 833, 891, 892, 952, 953$ building on
+  Poojan Vachharajani’s `T-443` side-23 periodic measure (`T-458`, `V3/C2`, `S4`),
+  [jlevy/squares#1352](https://github.com/jlevy/squares/issues/1352)
+  (`JoostdeWinter/square-packing@f3e1105391d6`, `eight_deletions_dec20/`, MIT licence,
+  zero third-party bytes retained under OR-18), with Stage 4 side-23 UBSan replay (100%
+  SHA-256 parity with `T-443`), fast contraction/literal replay, clean-room exact
+  `Fraction` audit, first-principles prose proof audit of Sections 2–8, and 8/8 negative
+  mutant receipts in
+  [web/de-winter-1352-review-2026-12-20/](web/de-winter-1352-review-2026-12-20/README.md).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

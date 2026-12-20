@@ -1,0 +1,143 @@
+{
+  "issue": 1352,
+  "date_utc": "2026-12-20",
+  "host": "Apple M1 Pro (10-core arm64, macOS, Apple clang 21.0.0, Python 3.14.7, NumPy 2.5.2)",
+  "cpp_wall_wextra_ubsan_warnings": {
+    "reference/filter.cpp": 0,
+    "reference/positive.cpp": 0
+  },
+  "fast_contraction_replay": {
+    "command": "python3 -B verify.py --n 833 891 892 952 953",
+    "status": "PASS",
+    "exit_code": 0,
+    "wall_seconds": 3.22,
+    "sha256sums_passed": "89/89",
+    "finite_margins_contraction_py": {
+      "833": {
+        "k": 29,
+        "d": 8,
+        "L": "28.96767",
+        "e": "3233/473596",
+        "margin": 0.0001474932,
+        "endpoint_waste": 6.1259052289
+      },
+      "892": {
+        "k": 30,
+        "d": 8,
+        "L": "29.96988",
+        "e": "502/88465",
+        "margin": 0.0001243613,
+        "endpoint_waste": 6.1937072144
+      },
+      "953": {
+        "k": 31,
+        "d": 8,
+        "L": "30.97177",
+        "e": "941/196176",
+        "margin": 7.0846e-05,
+        "endpoint_waste": 6.2505369329
+      },
+      "891": {
+        "k": 30,
+        "d": 9,
+        "L": "29.93855",
+        "e": "1229/113088",
+        "margin": 0.0002926666,
+        "endpoint_waste": 5.3167761025
+      },
+      "952": {
+        "k": 31,
+        "d": 9,
+        "L": "30.94244",
+        "e": "5756/611845",
+        "margin": 0.0001775007,
+        "endpoint_waste": 5.4345931536
+      }
+    },
+    "finite_unused_budget_from_literal_py": {
+      "833": 0.0001575845,
+      "892": 0.0001317721,
+      "953": 7.6448e-05,
+      "891": 0.0003090748,
+      "952": 0.0001898116
+    },
+    "uniform_forward_differences_k32": {
+      "P32": "237403929730755176979405987/1953125000000000000000000",
+      "d1": "379184646127290682423143/3906250000000000000000",
+      "d2": "396150796565207/19531250000000"
+    }
+  },
+  "diagnostic_controls_py": {
+    "command": "python3 -B controls.py",
+    "status": "PASS",
+    "projected_points": 576000,
+    "max_doubled_projection": 0.9999989596,
+    "shortened_chords": 14626,
+    "inactive_centers_reaching_active_strip": 2390,
+    "note": "Diagnostic sampling only; no role in proof deductions."
+  },
+  "reference_side23_ubsan_replay": {
+    "command": "python3 -B verify.py --reference --sanitize --jobs 8",
+    "status": "PASS",
+    "exit_code": 0,
+    "wall_seconds": 298.15,
+    "reference_run_seconds": 297.74,
+    "user_cpu_seconds": 651.91,
+    "sys_cpu_seconds": 14.35,
+    "total_cpu_seconds": 666.26,
+    "total_cpu_minutes": 11.1,
+    "ubsan_flags": [
+      "-fsanitize=undefined",
+      "-fno-sanitize-recover=all",
+      "-D_GLIBCXX_ASSERTIONS"
+    ],
+    "ubsan_violations": 0,
+    "archive_sources_verified": "83/83",
+    "seed_prices_sha256": "b37e4d478391ff14d541af61e7b5c3dd676e26b5d420131a6ca77a0d2e5ddcb6",
+    "near_external_sha256": "0129c26f5e2b59ccdbf811d4c1d67a298122844e768e52525feed9eed3964f67",
+    "sweep_range_sha256s": {
+      "0_807": "f00412fb59bf4945e7e5e413615800c38a8d871804e27ae58e05258b38076a1f",
+      "807_1614": "c0ea9047ec4321a2ebc167c8da90f3fb0f806380710c2ff96459dbf5fad7d11f",
+      "1614_2421": "312b19c7ee00019448366ae588993f71e3de253cb9b78ea684662f942f45ce7e",
+      "2421_3228": "ab412ead40b3c7ed7e43fda14ced911bf3028257504f03daf41d08d3e5653bff",
+      "3228_4035": "33d17908299723b7582515ecf536411e1590ce38a8701ffa9348935e55aaeb05",
+      "4035_4842": "f93142894e219a54c0a23789427c5f936eeca80454c8ec1fe6faf0a263711b4e",
+      "4842_5649": "d97bcc1ba40396cbce806ccd7ac4525691b316d6333c4838ee8a597054445fc2"
+    },
+    "collar_meshes": {
+      "cap_inc_narrow": {
+        "sha256": "5d057744073d3d48770d04ed500104364dbf40e905cb064762223f0b8733714a",
+        "bands": 824,
+        "vertices": 17464490
+      },
+      "widecap_low": {
+        "sha256": "4a89420af6e68f82356ddd1eb1b7aadd5ae0a1e2d47e2e4b5a9e3d207c9f676c",
+        "bands": 192,
+        "vertices": 1430830
+      },
+      "widecap_high": {
+        "sha256": "2d25cb5cfde8e8f01396b6205c20a87c6b551b9c5392c60b4438c7247c63227e",
+        "bands": 181,
+        "vertices": 2204210
+      }
+    },
+    "positive_angle_repricing": {
+      "wide_low_final_origins": 380618,
+      "direct_sharp_final_origins": 627281,
+      "wide_high_final_origins": 281509,
+      "total_final_origins": 1289408,
+      "total_boxes_visited": 53955892,
+      "holes": 0
+    },
+    "small_angle_sweep": {
+      "physical_controls": 5649,
+      "fitted_addresses": 67540255,
+      "bernstein_ranks": 1688506375,
+      "exact_restorations": 2152642,
+      "upright_corner_prices": 48400,
+      "upright_ties": 820
+    },
+    "built_in_bad_control_refused": true,
+    "parity_with_issue_1331_T443_receipts": "100% byte-identical on SEED_PRICES.json, NEAR_EXTERNAL.json, all 7 sweep ranges, all 3 collar meshes, and all 3 schedule digests"
+  }
+}

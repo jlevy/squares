@@ -1,0 +1,141 @@
+{
+  "issue": 1352,
+  "date_utc": "2026-12-20",
+  "author": "Joost de Winter (@JoostdeWinter)",
+  "reviewer_model_family": "Gemini (Antigravity, distinct AI system family from both OpenAI GPT-6.3 Astra and Anthropic Claude Opus 5.5)",
+  "reviewed_at_main_commit": "4f4819354ee1e03fd9ff04993d6ac1384550f954",
+  "pinned_upstream": {
+    "repo": "JoostdeWinter/square-packing",
+    "commit": "f3e1105391d6889626bdf975f6d111bbdcd1a269",
+    "folder": "eight_deletions_dec20",
+    "subtree_git_tree": "498d1d1dcac6bb8ab25b738f248a2d81a6c823b4",
+    "license": "MIT",
+    "license_sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+    "sha256sums_verified": "89/89",
+    "base_reference_commit": "e544dcb0c1961ddb24a6e4e19b081b34cacaec2d",
+    "base_reference_parity_with_T443": "4/4 byte-identical"
+  },
+  "producer_ai_disclosure": {
+    "issue_readme_tex": "GPT-6.3 Astra",
+    "commit_trailer": "Co-Authored-By: Claude Opus 5.5",
+    "mismatch_noted": true
+  },
+  "verdict": {
+    "overall_rung": "V3/C2",
+    "significance": "S4",
+    "rationale": "All mathematical deductions in Sections 2-8 were re-derived line-by-line from first principles and hold rigorously (with one non-blocking prose slip in Section 4 line 163 whose numerical bound |X_i - j| < 0.708 still holds). All machine-checkable premises (Vachharajani side-23 FAMILY66P cover under UBSan, exact Fraction board reconstruction from both JSON and R50Board.lean, all 5 finite margins, degree-2 forward differences for k >= 32, and all 22 rows of eight.csv against standing main with 0 contradictions) are independently confirmed at V3/C3. Because the core geometric reduction in Sections 2-8 (non-uniform contraction, rotated inscribed square Q, step crossings, turning flux, midpoint hinge lemma, chord shortening, and unused line-mass slice accounting) is a written prose proof (proof-audited) without a proof-assistant formalization or direct shrunk-board geometric certificates, epistemics.md Scope & Composition (minimum rung of inputs and derivation) assigns the derived theorem V3/C2.",
+    "component_rungs": {
+      "side23_FAMILY66P_and_periodic_base_T443": "V3/C3",
+      "finite_premises_k_10_to_29_on_standing_main": "V3/C3",
+      "exact_scalar_contraction_arithmetic": "V3/C3",
+      "sections_2_to_8_analytic_reduction": "V3/C2 (proof-audited)"
+    }
+  },
+  "claims_audited": {
+    "family_k_ge_10_eight_deletions": "k - s(k^2 - 8) < 0.95/k for every k >= 10 (empty area > 6.1 for k >= 10, > 49/8 for k >= 29, > 25/4 for k >= 31)",
+    "uniform_family_k_ge_32": "s(k^2 - d) > k - (d - sigma)/(2(k - 14)) for every k >= 32 and 8 <= d <= 7 + floor((k-14)/6); specializes to s(k^2 - 8) > k - 0.875/k and s(k^2 - 9) > k - 1.75/k (empty area > 11/2)",
+    "five_raised_strict_lower_bounds": [
+      {
+        "n": 833,
+        "k": 29,
+        "d": 8,
+        "new_lb": "2896767/100000",
+        "prev_lb": "144837/5000",
+        "prev_source": "T-441 (#1330)",
+        "gain": "27/100000",
+        "main_ub": "29",
+        "gap_to_ub": "3233/100000",
+        "area_minus_n": "61259052289/10000000000",
+        "strictly_beats_prev": true,
+        "strictly_below_main_ub": true
+      },
+      {
+        "n": 891,
+        "k": 30,
+        "d": 9,
+        "new_lb": "598771/20000",
+        "prev_lb": "14967479927/500000000",
+        "prev_source": "#1290",
+        "gain": "1795073/500000000",
+        "main_ub": "30",
+        "gap_to_ub": "1229/20000",
+        "area_minus_n": "2126710441/400000000",
+        "strictly_beats_prev": true,
+        "strictly_below_main_ub": true
+      },
+      {
+        "n": 892,
+        "k": 30,
+        "d": 8,
+        "new_lb": "749247/25000",
+        "prev_lb": "29958600909/1000000000",
+        "prev_source": "#1290",
+        "gain": "11279091/1000000000",
+        "main_ub": "30",
+        "gap_to_ub": "753/25000",
+        "area_minus_n": "3871067009/625000000",
+        "strictly_beats_prev": true,
+        "strictly_below_main_ub": true
+      },
+      {
+        "n": 952,
+        "k": 31,
+        "d": 9,
+        "new_lb": "773561/25000",
+        "prev_lb": "1546893901/50000000",
+        "prev_source": "#1290",
+        "gain": "228099/50000000",
+        "main_ub": "31",
+        "gap_to_ub": "1439/25000",
+        "area_minus_n": "3396620721/625000000",
+        "strictly_beats_prev": true,
+        "strictly_below_main_ub": true
+      },
+      {
+        "n": 953,
+        "k": 31,
+        "d": 8,
+        "new_lb": "3097177/100000",
+        "prev_lb": "30960449313/1000000000",
+        "prev_source": "#1290",
+        "gain": "11320687/1000000000",
+        "main_ub": "31",
+        "gap_to_ub": "2823/100000",
+        "area_minus_n": "62505369329/10000000000",
+        "strictly_beats_prev": true,
+        "strictly_below_main_ub": true
+      }
+    ],
+    "standing_main_independence_from_1351": "Confirmed: 10 <= k <= 29 already satisfies k(k - L) <= 0.946 < 0.95 using standing main (T-440 #1325 and T-441 #1330 / T-454 #1344) without any #1351 bound.",
+    "upper_bound_contradictions_vs_main_manifest": 0
+  },
+  "findings": [
+    "F1 (Minor prose slip in Section 4, line 163 \u2014 non-blocking, proof intact): The manuscript states \"In a crossing X_i and r_i must be on opposite sides, so |X_i - j| <= 0.708.\" Because F'(t) <= 1 - b < 1 everywhere, r_i - X_i and v_i - X_i share the same sign with |r_i - X_i| < |v_i - X_i|; thus when v_i and r_i straddle j, X_i and r_i lie on the SAME side of j while X_i and v_i lie on OPPOSITE sides of j. The stated inequality |X_i - j| < 0.708 and |u_i - F(j)| <= 0.708 b = rho remain strictly valid: since j lies between X_i and v_i with |v_i - X_i| < 0.72 and j <= 10 (or >= k - 10), h = 0 on the closed segment between X_i and j, giving |X_i - j| = |F(j) - F(X_i)|/(1-b) <= (1/sqrt(2))/(1 - b) < 0.70726 < 0.708 for all b <= 0.015 * 0.014 = 0.00021.",
+    "F2 (AI-authorship disclosure mismatch \u2014 non-blocking): Issue #1352, README.md, and SquareMath-Eight-Deletions.tex credit GPT-6.3 Astra, while upstream commit f3e1105391d6 carries Co-Authored-By: Claude Opus 5.5 (same pattern noted in #1325, #1330, #1344). Reviewer is Gemini (distinct AI system family from both).",
+    "F3 (Scope split between package and issue #1352 \u2014 informational): eight_deletions_dec20/ also contains 9 smaller direct bounds (112, 113, 135, 136, 160, 161, 187, 188, 316; Sections 1 and 9, tracked separately). The #1352 family theorem k - s(k^2 - 8) < 0.95/k for all k >= 10 does NOT depend on those 9 bounds because standing main (T-440 #1325 and T-441 #1330) already gives max k(k - L) = 0.946 < 0.95 across 10 <= k <= 29."
+  ],
+  "replay_summary": {
+    "fast_verify_wall_s": 3.22,
+    "reference_ubsan_wall_s": 298.15,
+    "reference_ubsan_cpu_s": 666.26,
+    "reference_ubsan_cpu_min": 11.1,
+    "ubsan_warnings": 0,
+    "ubsan_violations": 0,
+    "subcase_2b_stress_slices_checked": 714
+  },
+  "negative_mutants": {
+    "all_rejected": true,
+    "count": 8,
+    "ids": [
+      "1352-M1_perturbed_sigma",
+      "1352-M2_perturbed_side_L",
+      "1352-M2b_literal_perturbed_side_L",
+      "1352-M3_perturbed_k32_threshold",
+      "1352-M4_corrupted_base_digest",
+      "1352-M5a_attenuated_line_weight_G0",
+      "1352-M5b_guard_violation_beta",
+      "1352-M6_ubsan_positive_cpp_attenuated_rails"
+    ]
+  },
+  "report_path": "docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md"
+}

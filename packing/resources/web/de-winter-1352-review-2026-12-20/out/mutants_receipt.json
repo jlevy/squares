@@ -1,0 +1,85 @@
+{
+  "issue": 1352,
+  "all_rejected": true,
+  "count": 8,
+  "mutants": {
+    "1352-M1_perturbed_sigma": {
+      "returncode": 1,
+      "rejected": true,
+      "stdout_tail": [
+        "rejected_counts [833, 892, 953, 891, 952]"
+      ],
+      "stderr_tail": [
+        "    assert len(failed) == 0, f'REJECTED {len(failed)}/5 counts: {failed}'",
+        "           ^^^^^^^^^^^^^^^^",
+        "AssertionError: REJECTED 5/5 counts: [833, 892, 953, 891, 952]"
+      ]
+    },
+    "1352-M2_perturbed_side_L": {
+      "returncode": 1,
+      "rejected": true,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "    assert L>previous and margin>0,(k,d,float(margin))",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: (31, 8, -0.0016406190831361567)"
+      ]
+    },
+    "1352-M2b_literal_perturbed_side_L": {
+      "returncode": 1,
+      "rejected": true,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "    assert area+2*rem<n*u",
+        "           ^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    "1352-M3_perturbed_k32_threshold": {
+      "returncode": 1,
+      "rejected": true,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "    assert 31 * (9 - contraction.SIG) < 2 * Q(7, 4) * (31 - 14), 'REJECTED k=31 fails d=9 threshold 7/4'",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: REJECTED k=31 fails d=9 threshold 7/4"
+      ]
+    },
+    "1352-M4_corrupted_base_digest": {
+      "returncode": 1,
+      "rejected": true,
+      "stderr_tail": [
+        "    assert hashlib.sha256(data).hexdigest()=='923dac7316257cad3248797fb6646a9b252202c57d8a1011e7e0d46c343fc3e8'",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    "1352-M5a_attenuated_line_weight_G0": {
+      "returncode": 1,
+      "rejected": true,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "    assert L>previous and margin>0,(k,d,float(margin))",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: (31, 8, -0.0027602121930975433)"
+      ]
+    },
+    "1352-M5b_guard_violation_beta": {
+      "returncode": 1,
+      "rejected": true,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "    assert b>Q('.0325')/w+e*(Q('.13')+Q('.208')*b)",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    "1352-M6_ubsan_positive_cpp_attenuated_rails": {
+      "rejected": true,
+      "control_open_holes": 0,
+      "mutant_open_holes": 9295,
+      "end_line_control": "END 0 11881 0 191657",
+      "end_line_mutant": "END 0 11881 9295 119787"
+    }
+  }
+}

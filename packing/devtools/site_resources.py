@@ -521,7 +521,11 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "optimality s(k^2 - 7) = k for 15 <= k <= 33 (T-439, T-442; #1325, #1330), "
             "205 and 25 lower bounds (T-440, T-441), and 94 raised strict beyond-horizon "
             "lower bounds across 325 to 733 with 6 strictness upgrades and s(n)^2 > n + "
-            "49/8 through k = 20 (T-454, #1344) are confirmed at V3/C3."
+            "49/8 through k = 20 (T-454, #1344) are confirmed at V3/C3. Nine further "
+            "strict frontier lower bounds at 112 to 188 and 316 (T-457, #1351) are "
+            "confirmed at V3/C3, and the uniform eight-deletion family k - s(k^2 - 8) < "
+            "0.95/k for all k >= 10 with five beyond-horizon bounds at 833 to 953 "
+            "(T-458, #1352) is confirmed at V3/C2."
         ),
     ),
     (
@@ -1089,6 +1093,18 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             " records / 187,183,108 original leaves in 0.11 CPU-h fast / 1.51 CPU-h UBSan,"
             " promoting T-180 to V3/C3 alongside companion audit T-456, MIT licence)."
         ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1351",
+        "Issue #1351: nine strict lower bounds",
+        "Joost de Winter",
+        "Area bounds at 112 to 188 and s(316) > 17.975 (T-457, V3/C3).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1352",
+        "Issue #1352: eight-deletion shrinkage family",
+        "Joost de Winter",
+        "s(k^2 - 8) > k - 0.95/k for k >= 10 and 833 to 953 (T-458, V3/C2).",
     ),
 )
 
