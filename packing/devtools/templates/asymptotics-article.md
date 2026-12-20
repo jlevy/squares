@@ -77,13 +77,12 @@ remains the sharpest **effective** lower bound.
 
 For small fixed deficits $c$, exact periodic covers and certificate chains establish
 $s(k^2 - c) = k$ for every $k$ above a threshold—the finite face of Friedman’s
-Conjecture 1. Deficits $c = 0\ldots 6$ are now verified at `V3/C3` above threshold
-(`T-421` and `T-424`–`T-427` settle $c = 6$ for every $k \ge 9$, closing the $k \ge 9$
+Conjecture 1. Deficits $c = 0\ldots 7$ are now verified at `V3/C3` above threshold:
+`T-421` and `T-424`–`T-427` settle $c = 6$ for every $k \ge 9$ (closing the $k \ge 9$
 tails of $c = 4$ and $c = 5$ by monotonicity alongside earlier small-$k$ `V3/C3`
-covers), and four December 19 Stage 4 reviews cover $c = 7$ for every $k \ge 11$
-awaiting Stage 5 registration (`#1333`, `#1325`, `#1330`, and `#1331` uniform $k \ge 22$
-at `V3/C3`, with `#1331` Lean cells $k = 19\ldots 21$ at `V0/C1`, values cross-confirmed
-via `#1330`).
+covers), and `T-437`, `T-439`, `T-442`, and `T-443` settle $c = 7$ for every $k \ge 11$
+at `V3/C3` (with Vachharajani’s Lean cells $k = 19\ldots 21$ registered as `T-444` at
+`V0/C1`, values cross-confirmed via `T-442`).
 
 {{FIXED_DEFICIT_TABLE}}
 
@@ -153,11 +152,13 @@ orders—$W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$�
 Lean-checked ineffective lower bounds (`V3/C3`) with unrefereed upper bounds (neither
 standing upper bound is formalized in a proof assistant).
 Short-wall local Lean replays can promote Daniel `#1245`, Bian `#1143`, Karakuş `T-386`,
-and `T-395` Lean (`think-iie2`). Although `T-424`–`T-427` closed the $k \ge 9$ tails of
-$c = 4, 5, 6$ at `V3/C3` (joining earlier small-$k$ `V3/C3` covers), heavy independent
-replays remain pending for direct covers `T-081` and `T-298`, Hosono `T-180`,
-Vachharajani `T-428` (`#1306` Lean $c = 6$), Lee `T-385` (`#1142` HOL Light
-$s(12) = 4$), Bystrov `#1293`, and Hosono `#1297`.
+and `T-395` Lean (`think-iie2`). Although `T-424`–`T-427` and Wave 2B (`T-437`, `T-439`,
+`T-442`, `T-443`) closed $c = 4\ldots 7$ at `V3/C3` above threshold and `T-383`/`T-455`
+closed $n = 18$ at `V3/C3`, heavy independent replays remain pending for direct covers
+`T-081` and `T-298`, Hosono `T-180`, Vachharajani `T-428` (`#1306` Lean $c = 6$) and
+`T-444` (`#1331` Lean $c = 7$ cells), Lee `T-385` (`#1142` HOL Light $s(12) = 4$),
+Bystrov `T-451` (`#1293` Lean $s(18)$), and Hosono `T-452` (`#1297` Lean $n = 11$ eight
+layouts).
 
 ### Retracted Proofs and Historical Errata
 

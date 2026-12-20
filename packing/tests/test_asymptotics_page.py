@@ -79,9 +79,12 @@ def test_live_staircase_respects_monotonicity_exact_decimal_and_empty_input() ->
     assert by_k[5]["proved_ge"] == 5
     assert by_k[5]["exact"] is True
     assert by_k[10]["packing_le"] <= 9
-    # A1: T-424..T-427 + T-421 prove s(k^2 - 6) = k for every k = 9..18 in the corpus.
+    # A1: T-424..T-427 + T-421 prove c*(k) >= 6 for k = 9..18; Wave 2B (T-437, T-439)
+    # lifts k = 11..18 to c*(k) >= 7 in the live corpus.
     for k in range(9, 19):
         assert by_k[k]["proved_ge"] >= 6
+    for k in range(11, 19):
+        assert by_k[k]["proved_ge"] >= 7
 
     # B3: Empty corpus returns [] without crashing.
     assert render_asymptotics.compute_cstar_staircase([]) == []
