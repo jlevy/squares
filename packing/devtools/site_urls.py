@@ -46,13 +46,13 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "live small-k c*(k) staircase tables, and prepared KaTeX formulas across eight "
             "structured register tables (W(x), c*(k), s(n), general theorems, 27 open "
             "questions with live metrics, pending intake, and errata); prepared HTML "
-            "measures 779,511 bytes on 20 December 2026 after integrating Waves 2B-2E "
+            "measures 779,488 bytes on 20 December 2026 after integrating Waves 2B-2E "
             "(T-383, T-436..T-455, registered c = 7 for k >= 11, G-024/G-025), pending "
-            "intake watches, and Round 2-3 TOC/figure updates (think-7nv2), past the "
-            "600,000 page ceiling and leaving 20,489 bytes under the earlier 800,000 draft "
-            "ceiling. The ceiling moves to 850,000 as a measured choice well inside the "
-            "hard two-megabyte limit, leaving 70,489 bytes of headroom; byte measurement "
-            "only, timing was not re-measured."
+            "intake watches, and Round 2-3 TOC/figure/layout updates (think-7nv2), past "
+            "the 600,000 page ceiling and leaving 20,512 bytes under the earlier 800,000 "
+            "draft ceiling. The ceiling moves to 850,000 as a measured choice well inside "
+            "the hard two-megabyte limit, leaving 70,512 bytes of headroom; byte "
+            "measurement only, timing was not re-measured."
         ),
     ),
     "news.html": (
