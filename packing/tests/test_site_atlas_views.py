@@ -758,7 +758,7 @@ def seen(atlas_files: Path, row_browser: Any) -> Readings:
     from devtools import result_overview  # noqa: PLC0415
 
     facts = result_overview.film_facts()
-    for n in (1, 11, 18, 211):
+    for n in (1, 11, 26, 211):
         fragment = (
             result_overview.film_bound(facts[n])
             + result_overview.gap_bar(facts[n])
@@ -1824,11 +1824,11 @@ def test_wide_triangle_uses_grid_capacity_without_a_row_length_cap(seen: Reading
 def test_only_changed_numerical_bounds_are_red_and_numbers_and_badges_stay_neutral(
     seen: Readings,
 ) -> None:
-    eighteen = seen["contributions, 18"]
-    assert eighteen["lower_gap_label"] == "4.81"
-    assert eighteen["lower_bound_label"] == "4.81500"
-    assert eighteen["lower_value"] == eighteen["colors"]["recent"]
-    for n in (1, 11, 18, 211):
+    twenty_six = seen["contributions, 26"]
+    assert twenty_six["lower_gap_label"] == "5.56"
+    assert twenty_six["lower_bound_label"] == "5.56500"
+    assert twenty_six["lower_value"] == twenty_six["colors"]["recent"]
+    for n in (1, 11, 26, 211):
         reading = seen[f"contributions, {n}"]
         assert reading["number_colors"] == [reading["colors"]["dark"]]
         assert reading["bound_prefix"] == reading["colors"]["neutral"]
