@@ -1,0 +1,97 @@
+{
+  "issue": 1286,
+  "result_ids": ["T-449", "T-450"],
+  "date_utc": "2026-12-19",
+  "review_doc": "docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md",
+  "host": "arm64-apple-darwin (Apple Silicon, 10 physical cores, CPython 3.14.7, Apple Clang g++ -std=c++17)",
+  "license_boundary": "Neither squares38-verification.zip nor squares38.1.pdf carries an open-source licence; zero bytes of third-party source or data retained in Git (OR-18); frozen/ untouched.",
+  "custody": {
+    "squares38_verification_zip": {
+      "bytes": 37315,
+      "sha256": "10a643d340a165fa1610b7c7c9688bcf1367c6e7d1beb04ac54efe23a46cec74",
+      "matches_issue_statement": true,
+      "manifest_sha256sums_passed": 16,
+      "manifest_sha256sums_total": 16
+    },
+    "squares38_1_pdf": {
+      "bytes": 988778,
+      "sha256": "c11468239efd4a2f8258408946ad36f883a1095d8b64504aa607566d3adafb7f"
+    },
+    "upstream_SquarePacking_LowerBounds_zip": {
+      "bytes": 6086138,
+      "sha256": "33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00",
+      "matches_1246_pin": true
+    }
+  },
+  "claims_c1_c2_lower_bound": {
+    "bound_c1": "s(38) > 6.58000202",
+    "bound_c2": "s(38) > 6580002039/1000000000 = 6.580002039",
+    "audit_headers_py": {
+      "headers": 35645,
+      "roots": 84,
+      "builtin_negative_controls_passed": 2,
+      "wall_s": 2.26,
+      "user_s": 1.49
+    },
+    "quick_cpp_ubsan_replay": {
+      "command": "python3 -B verify_extension38.py ../../SquarePacking-LowerBounds.zip --sanitize -j 4",
+      "wall_s": 20.28,
+      "user_s": 43.16,
+      "sys_s": 2.16,
+      "roots_passed": 84,
+      "roots_total": 84,
+      "nodes": 3502670,
+      "leaves": 1876687,
+      "least": 281474976781042,
+      "threshold": 281474976710656,
+      "exact_root_matches_vs_log": 84,
+      "ubsan_findings": 0
+    },
+    "tight_reference_coverage_cpp_ubsan_replay": {
+      "command": "python3 -B verify_extension38.py ../../SquarePacking-LowerBounds.zip --tight-reference --sanitize -j 4",
+      "patched_coverage_cpp_sha256": "b7a1cd3bf205dfd0b8fdf53b70bf9c14b486ffacf50af0f58e8b8a59fa6a3c81",
+      "wall_s": 70.88,
+      "user_s": 142.92,
+      "sys_s": 4.61,
+      "roots_passed": 84,
+      "roots_total": 84,
+      "nodes": 2754450,
+      "leaves": 1492881,
+      "least": 281474976916303,
+      "threshold": 281474976710656,
+      "exact_root_matches_vs_log": 84,
+      "ubsan_findings": 0
+    },
+    "shrink_md_f5_closed": true,
+    "whole_board_independence_f7_closed": true,
+    "verdict": "V3/C3 (shared-components)"
+  },
+  "claim_c3_restricted_staircase": {
+    "statement": "With 10 rim staircase cells fixed, at most 36 unit squares fit below L = 6 + 1/sqrt(2); freeing 1 rim cell and fixing the remaining 9 plus its 1-2 same-staircase neighbors allows at most 37; exact threshold with 29 fixed staircase cells is 6 + 1/sqrt(2).",
+    "producer_replay": {
+      "command": "python3 -B verify_staircase38.py",
+      "wall_s": 0.42,
+      "user_s": 0.33,
+      "pairs_checked": 703,
+      "merged_region_5_centre_counts": [1, 56, 53, 434, 2298, 4042, 540, 0]
+    },
+    "cleanroom_independent_solver": {
+      "arithmetic": "exact Python Fraction",
+      "scale": 100000,
+      "angle_bins": 24,
+      "T_UP": "70711/100000",
+      "five_centres_counts": [1, 56, 53, 434, 2390, 4042, 1980, 0],
+      "five_centres_excluded_at_depth_7": true,
+      "negative_control_four_centres_counts": [1, 35, 120, 2423, 55982],
+      "negative_control_four_centres_not_excluded": true
+    },
+    "verdict": "V3/C3 (independent-implementation)"
+  },
+  "claim_c4_pdf_note_not_registered": {
+    "command": "python3 -B verify_lower38.py",
+    "wall_s": 0.83,
+    "user_s": 0.64,
+    "retained_states": 1538,
+    "status": "PASS finite arithmetic; 6.58000000025 is strictly below T-403 and T-449 and not registered"
+  }
+}

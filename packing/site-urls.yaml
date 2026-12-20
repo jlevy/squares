@@ -5627,7 +5627,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-07'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/110.html
   canonical: cases/110.html
@@ -6243,7 +6243,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-19'
   status: live
 - path: cases/180.html
   canonical: cases/180.html
@@ -14888,6 +14888,14 @@ urls:
   status: live
 - path: profiles/trevor-green.html
   canonical: profiles/trevor-green.html
+  kind: page
+  generator: devtools.render_contributors:contributor_pages
+  producer: overview
+  first_published: '2026-10-13'
+  lastmod: '2026-10-22'
+  status: live
+- path: profiles/viktor-bystrov.html
+  canonical: profiles/viktor-bystrov.html
   kind: page
   generator: devtools.render_contributors:contributor_pages
   producer: overview
@@ -34094,7 +34102,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-10'
-  lastmod: '2026-12-12'
+  lastmod: '2026-12-19'
   status: live
   identity:
     kind: optimality
@@ -34124,6 +34132,8 @@ urls:
     - packing/resources/web/li-1114-response-review-2026-12-11/out/lean-log.json
     - packing/resources/web/li-1114-response-review-2026-12-11/out/grids.json
     - packing/resources/web/li-1114-response-review-2026-12-11/out/leaves-all.json
+    - docs/project/reviews/review-2026-12-16-li-1114-second-response.md
+    - packing/resources/web/li-1114-second-response-read-2026-12-16/README.md
   amendments:
   - date: '2026-12-12'
     reason: Adds the 11 December 2026 response source ([Li n26 response 2026-12-11]), Stage 4 re-review
@@ -34150,6 +34160,38 @@ urls:
       - packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
       - packing/resources/web/li-n26-1114-review-2026-12-02/out/cover.json
       - packing/resources/web/li-n26-1114-review-2026-12-02/out/lean-axioms.txt
+  - date: '2026-12-19'
+    reason: Appends the 16 December 2026 second-response read (review-2026-12-16-li-1114-second-response.md)
+      and packet README as T-384 artifacts, recording Q1-Q4 checks at c0386a19 and the summed-wall-time
+      clarification; T-384 stays at V0/C1.
+    previous:
+      kind: optimality
+      scope:
+        n_values:
+        - 26
+      established: null
+      attribution:
+        source_keys:
+        - '[Li n26 exact proof 2026-11-27]'
+        - '[Li n26 response 2026-12-11]'
+        published: '2026-11-27'
+      builds_on: null
+      evidence:
+      - E-n026-li-1114-report
+      - E-n026-li-1114-review-audit
+      - E-n026-li-1114-response-review-audit
+      artifacts:
+      - docs/project/reviews/review-2026-12-02-li-1114-n26.md
+      - packing/resources/web/li-n26-1114-review-2026-12-02/README.md
+      - packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
+      - packing/resources/web/li-n26-1114-review-2026-12-02/out/cover.json
+      - packing/resources/web/li-n26-1114-review-2026-12-02/out/lean-axioms.txt
+      - docs/project/reviews/review-2026-12-11-li-1114-response.md
+      - packing/resources/web/li-1114-response-review-2026-12-11/README.md
+      - packing/resources/web/li-1114-response-review-2026-12-11/out/tables.json
+      - packing/resources/web/li-1114-response-review-2026-12-11/out/lean-log.json
+      - packing/resources/web/li-1114-response-review-2026-12-11/out/grids.json
+      - packing/resources/web/li-1114-response-review-2026-12-11/out/leaves-all.json
 - path: result/t-385.html
   canonical: result/t-385.html
   kind: result
@@ -36694,6 +36736,246 @@ urls:
     - packing/resources/web/vachharajani-1331-review-2026-12-19/README.md
     - packing/resources/web/vachharajani-1331-review-2026-12-19/out/SUMMARY.json
     - packing/resources/web/vachharajani-1331-review-2026-12-19/out/custody.json
+- path: result/t-445.html
+  canonical: result/t-445.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 18
+      - 19
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n18 n19 lower 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-gold14526-1287-lower-report
+    - E-gold14526-1287-lower-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+    - packing/resources/web/gold14526-1287-review-2026-12-16/README.md
+    - packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json
+- path: result/t-446.html
+  canonical: result/t-446.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 28
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n28 lower stability parallel 2026-12-17]'
+      published: '2026-12-17'
+    builds_on: null
+    evidence:
+    - E-n028-gold14526-1314-lower-report
+    - E-n028-gold14526-1314-lower-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+    - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+- path: result/t-447.html
+  canonical: result/t-447.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: rigidity
+    scope:
+      n_values:
+      - 28
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n28 lower stability parallel 2026-12-17]'
+      published: '2026-12-17'
+    builds_on: null
+    evidence:
+    - E-n028-gold14526-1314-stability-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+    - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+- path: result/t-448.html
+  canonical: result/t-448.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: case-exclusion
+    scope:
+      n_values:
+      - 28
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n28 lower stability parallel 2026-12-17]'
+      published: '2026-12-17'
+    builds_on: null
+    evidence:
+    - E-n028-gold14526-1314-parallel-proof
+    artifacts:
+    - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+    - packing/resources/web/gold14526-1314-review-2026-12-17/programs/r1314_text.py
+- path: result/t-449.html
+  canonical: result/t-449.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 38
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n38 lower and staircase 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-n038-gold14526-1286-lower-report
+    - E-n038-gold14526-1286-lower-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    - packing/resources/web/gold14526-1286-review-2026-12-16/README.md
+    - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+- path: result/t-450.html
+  canonical: result/t-450.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: restricted-optimality
+    scope:
+      n_values:
+      - 38
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n38 lower and staircase 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-n038-gold14526-1286-staircase-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    - packing/resources/web/gold14526-1286-review-2026-12-16/README.md
+    - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+- path: result/t-451.html
+  canonical: result/t-451.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 18
+    established: null
+    attribution:
+      source_keys:
+      - '[Bystrov s18 Lean 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-n018-bystrov-1293-lean-report
+    - E-n018-bystrov-1293-lean-partial-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+    - packing/resources/web/bystrov-1293-review-2026-12-16/README.md
+    - packing/resources/web/bystrov-1293-review-2026-12-16/out/replay/replay-summary.json
+    - packing/resources/web/bystrov-1293-review-2026-12-16/out/after-freeze/lean-audit-closure.json
+- path: result/t-452.html
+  canonical: result/t-452.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 11
+    established: null
+    attribution:
+      source_keys:
+      - '[wand125 n11 Lean eight layouts 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-n011-wand125-1297-lean-report
+    - E-n011-wand125-1297-lean-partial-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+    - packing/resources/web/wand125-1297-review-2026-12-16/README.md
+    - packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/replay-chain.json
+    - packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/replay-leanchecker.json
+    - packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/lean-closure-trifinal.json
+- path: result/t-453.html
+  canonical: result/t-453.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-19'
+  lastmod: '2026-12-19'
+  status: live
+  identity:
+    kind: case-exclusion
+    scope:
+      n_values:
+      - 30
+    established: null
+    attribution:
+      source_keys:
+      - '[Park de Winter n30 13 centers 2026-12-18]'
+      published: '2026-12-18'
+    builds_on: null
+    evidence:
+    - E-n030-park-1328-13-centers-report
+    - E-n030-park-1328-13-centers-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+    - packing/resources/web/park-1328-review-2026-12-19/README.md
+    - packing/resources/web/park-1328-review-2026-12-19/out/SUMMARY.json
+    - packing/resources/web/park-1328-review-2026-12-19/out/custody.json
+    - packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-audit.json
+    - packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-spotcheck.json
+    - packing/resources/web/park-1328-review-2026-12-19/out/mutants-only.json
+    - packing/resources/web/park-1328-review-2026-12-19/out/replay-non-k4.json
 - path: results.html
   canonical: results.html
   kind: page

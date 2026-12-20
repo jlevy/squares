@@ -526,10 +526,12 @@ poster_credits:
       credits:
         - category: "lower_bounds"
           first_date: "2026-12-15"
-          horizon_min_n: 28
+          horizon_min_n: 18
           sources:
             - "[Gold14526 n28 lower and isolation 2026-12-15]"
+            - "[Gold14526 n18 n19 lower bounds 2026-12-16]"
             - "T-422"
+            - "T-445"
 
     - label: "Green"
       contributor_id: "trevor-green"

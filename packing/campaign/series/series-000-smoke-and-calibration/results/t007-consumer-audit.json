@@ -630,7 +630,8 @@
           {"confirmation":"C3","id":"T-060","kind":"optimality","verification":"V3"},
           {"confirmation":"C3","id":"T-061","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-083","kind":"lower-bound","verification":"V3"},
-          {"confirmation":"C3","id":"T-085","kind":"correction","verification":"V3"}
+          {"confirmation":"C3","id":"T-085","kind":"correction","verification":"V3"},
+          {"confirmation":"C1","id":"T-452","kind":"formalization","verification":"V0"}
         ],
         "registered_reported": {"basis":"display-decimal-as-printed","decimal":"3.877083590022","exact":"387708359002281/100000000000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.427593847240","sources":[{"evidence":["E-n011-global-optimality-report"],"n":11,"proved_by":["Ahmed"],"results":["T-060"],"via":"direct"}]},
         "registered_verified": {"basis":"display-decimal","decimal":"3.877083590022","exact":"24231772437642588608174356625631/6250000000000000000000000000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.427593847240","sources":[{"evidence":["E-n011-global-optimality-independent"],"n":11,"results":["T-060"],"via":"direct"}]}
@@ -855,7 +856,7 @@
       "family": null,
       "n": 18,
       "nagamochi": {"basis":"nagamochi-theorem-2","decimal":"4.316624790355","exact":"1 + sqrt(11)","exact_case":false},
-      "operative_lower_bound": {"cites_t007":false,"evidence":["E-de-winter-1222-derived-verify"],"exact_form":"4 + (1/2)sqrt(2)","results":["T-396"],"t007_scope_covers_n":true,"value":"4.70710678118654752440084436210485"},
+      "operative_lower_bound": {"cites_t007":false,"evidence":["E-gold14526-1287-lower-replay"],"exact_form":"963/200","results":["T-445"],"t007_scope_covers_n":true,"value":"4.815"},
       "reported_lower_bound": {"cites_t007":false,"evidence":["E-n018-mira-cult-1050-report"],"value":"4.82287565553229"},
       "reported_status": "proved",
       "status": "open",
@@ -882,10 +883,12 @@
           {"confirmation":"C3","id":"T-102","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-374","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C1","id":"T-383","kind":"optimality","verification":"V0"},
-          {"confirmation":"C3","id":"T-396","kind":"lower-bound","verification":"V3"}
+          {"confirmation":"C3","id":"T-396","kind":"lower-bound","verification":"V3"},
+          {"confirmation":"C3","id":"T-445","kind":"lower-bound","verification":"V3"},
+          {"confirmation":"C1","id":"T-451","kind":"formalization","verification":"V0"}
         ],
         "registered_reported": {"basis":"exact-form","decimal":"4.822875655532","exact":"7/2 + (1/2)*sqrt(7)","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.506250865177","sources":[{"evidence":["E-n018-mira-cult-1050-report"],"n":18,"proved_by":["Mira Cult"],"results":["T-383"],"via":"direct"}]},
-        "registered_verified": {"basis":"exact-form","decimal":"4.707106781186","exact":"4 + (1/2)*sqrt(2)","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.390481990832","sources":[{"evidence":["E-de-winter-1222-derived-verify"],"n":18,"results":["T-396"],"via":"direct"}]}
+        "registered_verified": {"basis":"exact-form","decimal":"4.815000000000","exact":"963/200","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.498375209645","sources":[{"evidence":["E-gold14526-1287-lower-replay"],"n":18,"results":["T-445"],"via":"direct"}]}
       },
       "weakened_to": null,
       "weakened_to_without_karakus": null
@@ -926,7 +929,8 @@
           {"confirmation":"C3","id":"T-233","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-372","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-403","kind":"lower-bound","verification":"V3"},
-          {"confirmation":"C3","id":"T-436","kind":"optimality","verification":"V3"}
+          {"confirmation":"C3","id":"T-436","kind":"optimality","verification":"V3"},
+          {"confirmation":"C3","id":"T-445","kind":"lower-bound","verification":"V3"}
         ],
         "registered_reported": {"basis":"exact-form","decimal":"4.885618083164","exact":"3 + (4/3)*sqrt(2)","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.421516468027","sources":[{"evidence":["E-n019-fitzharding-lean-report"],"n":19,"proved_by":["Fitzharding"],"results":["T-194"],"via":"direct"}]},
         "registered_verified": {"basis":"exact-form","decimal":"4.885618083164","exact":"3 + (4/3)*sqrt(2)","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.421516468027","sources":[{"evidence":["E-n019-strydom-1329-optimality-replay"],"n":19,"results":["T-436"],"via":"direct"}]}
@@ -1250,7 +1254,8 @@
           {"confirmation":"C1","id":"T-388","kind":"lower-bound","verification":"V0"},
           {"confirmation":"C3","id":"T-403","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-422","kind":"lower-bound","verification":"V3"},
-          {"confirmation":"C3","id":"T-440","kind":"lower-bound","verification":"V3"}
+          {"confirmation":"C3","id":"T-440","kind":"lower-bound","verification":"V3"},
+          {"confirmation":"C3","id":"T-446","kind":"lower-bound","verification":"V3"}
         ],
         "registered_reported": {"basis":"exact-form","decimal":"5.746789338930","exact":"574678933893/100000000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.387890395390","sources":[{"evidence":["E-de-winter-1325-lower-report"],"n":28,"proved_by":["de Winter"],"results":["T-440"],"via":"direct"}]},
         "registered_verified": {"basis":"exact-form","decimal":"5.746789338930","exact":"574678933893/100000000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.387890395390","sources":[{"evidence":["E-de-winter-1325-lower-replay"],"n":28,"results":["T-440"],"via":"direct"}]}
@@ -1628,7 +1633,8 @@
           {"confirmation":"C3","id":"T-392","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-403","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-440","kind":"lower-bound","verification":"V3"},
-          {"confirmation":"C3","id":"T-441","kind":"lower-bound","verification":"V3"}
+          {"confirmation":"C3","id":"T-441","kind":"lower-bound","verification":"V3"},
+          {"confirmation":"C3","id":"T-449","kind":"lower-bound","verification":"V3"}
         ],
         "registered_reported": {"basis":"exact-form","decimal":"6.580066127955","exact":"1316013225591/200000000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.383913705249","sources":[{"evidence":["E-de-winter-1330-lower-report"],"n":38,"proved_by":["de Winter"],"results":["T-441"],"via":"direct"}]},
         "registered_verified": {"basis":"exact-form","decimal":"6.580066127955","exact":"1316013225591/200000000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.383913705249","sources":[{"evidence":["E-de-winter-1330-lower-replay"],"n":38,"results":["T-441"],"via":"direct"}]}

@@ -1098,9 +1098,9 @@ def test_compact_lower_labels_keep_recorded_facts_and_gap_positions() -> None:
     original = dict(fact)
     bar = result_overview.gap_bar(fact)
     bound = result_overview.film_bound(fact)
-    assert ">4.70</span>" in bar
-    assert "4.70710" in bound
-    assert "4.707106" not in bound
+    assert ">4.81</span>" in bar
+    assert "4.81500" in bound
+    assert "4.815000" not in bound
     at = result_overview.bar_at(float(str(fact["lower"])), result_overview.grid_floor(18))
     assert f"left: {at:.3f}%" in bar
     assert fact == original

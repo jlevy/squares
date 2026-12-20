@@ -14963,3 +14963,442 @@ verifiers:
           GPT-6.2 Astra); shares no producer code.
     note: Receipts in packing/resources/web/vachharajani-1331-review-2026-12-19/out/cleanroom_1331_receipt.json.
 
+  - id: V-gold14526-1287-source-exclude
+    program: verify.py, exclude.cpp, marks/verify_rack.py, marks/geometric.py
+    author: Gold14526
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python 21-mark exclusion and rational hitting verifiers in
+      squares18-19-verification.zip (jlevy/squares#1287, unlicensed): all 386 lines of
+      exclude.cpp plus marks/verify_rack.py (76 lines) and marks/geometric.py (70 lines)
+      audited line-by-line with zero soundness defects, replayed in full under
+      -fsanitize=signed-integer-overflow (222/222 exact row matches, 425/68 leaves,
+      244.26 s wall) plus full UBSan on limiting masks 1f7bdf and 1ffbef and K5 OPEN
+      controls at feasible sides 4.823 and 4.886.
+    source:
+      - packing/resources/web/gold14526-1287-review-2026-12-16/README.md
+      - packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json
+    versions:
+      - sha256: 8360aef7cfd49c69493d613766d05ba8231d85812b2c0da52388101761829908
+        note: >-
+          squares18-19-verification.zip (186,181 bytes, 34/34 SHA256SUMS OK, unlicensed),
+          kept external under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Gold14526
+        - kind: ai
+          system: ChatGPT/Codex (OpenAI)
+          setting: Issue 1287 discloses OpenAI ChatGPT/Codex developed marks, solver, and plans
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer's own C++17 and Python verifiers audited in full and replayed under sanitizers.
+    note: Receipts in packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json.
+
+  - id: V-gold14526-1287-review-orbits
+    program: r1287_orbits.py, r1287_hitting.py, r1287_selftest.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party clean-room Python exact orbit-transversal and hitting checkers frozen
+      before opening squares18-19-verification.zip: confirms 187 D4 triple classes (1,330
+      triples) for n = 18 and 35 D4 pair classes (210 pairs) for n = 19 are exact
+      transversals (0 missing, 0 duplicate), verifies scaling-lemma self-tests (199 exact
+      packings), and refuses negative hitting controls in 0.04 s.
+    source:
+      - packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_orbits.py
+      - packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_hitting.py
+      - packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_selftest.py
+    independence_record: docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 review lane lane-r1287 (think-7l26)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Distinct AI system family (Claude vs OpenAI ChatGPT/Codex); frozen before reading archive.
+    note: Receipts in packing/resources/web/gold14526-1287-review-2026-12-16/out/.
+
+  - id: V-gold14526-1314-source-lower
+    program: lower/verify.py, lower/cover.cpp, lower/cross.py, lower/cross.cpp
+    author: Gold14526
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python integer rectangle-measure lower-bound verifiers in
+      squares28-574670.zip (jlevy/squares#1314, unlicensed beyond Hosono notice): cover.cpp
+      and cross.cpp are byte-identical to audited #1260 kernels; full UBSan primary replay
+      (101 slabs, 381,773,435 nodes, 190,886,768 mass leaves) and secondary replay
+      (399,258,324 nodes, 199,627,002 leaves) both match archive logs with 0-byte diff.
+    source:
+      - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    versions:
+      - sha256: 02bf12510e78f57dc7f6cc74910b82fe274e68b2833615809c97be3d125986ad
+        note: >-
+          squares28-574670.zip (251,195 bytes, 39/39 SHA256SUMS OK); lower/cover.cpp
+          (ae1f3834...7fb2b7a) and lower/cross.cpp (acee7856...d882cd) byte-identical to
+          #1260, kept external under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Gold14526
+        - kind: ai
+          system: ChatGPT/Codex (OpenAI)
+          setting: Issue 1314 discloses OpenAI ChatGPT/Codex developed refinements and proofs
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer's own C++17 and Python verifiers replayed under UBSan with 0-byte log diff.
+    note: Receipts in packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json.
+
+  - id: V-gold14526-1314-source-stability
+    program: stability/verify.py, stability/rigid.cpp, stability/local.py, stability/exact28.py
+    author: Gold14526
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python centre-only 7/16 stability verifier in squares28-574670.zip
+      (jlevy/squares#1314): audited line-by-line (dual.json, exact28.py, local.py
+      byte-identical to #1260; 211 exact CCW angle bins in rigid.cpp), replayed under UBSan
+      in 14.83 s wall with 0 findings (yielding exact 16.48960737 <= 17 and 21.40859141 <=
+      22 coefficients at h <= 1e-4) and 4/4 mutant controls (S1-S3b) refused.
+    source:
+      - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    versions:
+      - sha256: 02bf12510e78f57dc7f6cc74910b82fe274e68b2833615809c97be3d125986ad
+        note: >-
+          squares28-574670.zip stability/ module (dual.json 1e1bb0ff...5914ec, exact28.py
+          a8f5796d...fadf20, local.py d27d0750...bcf4b8 byte-identical to #1260), kept
+          external under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Gold14526
+        - kind: ai
+          system: ChatGPT/Codex (OpenAI)
+          setting: Issue 1314 discloses OpenAI ChatGPT/Codex developed refinements and proofs
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer's own C++17 and Python stability verifier audited line-by-line and replayed under UBSan.
+    note: Receipts in packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json.
+
+  - id: V-gold14526-1314-review-premises
+    program: r1314_text.py, r1260_premises.py, r1260_cover.cpp
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python, C++]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party clean-room exact Fraction premises, arithmetic, and negative-control
+      checkers for jlevy/squares#1314: r1314_text.py verifies the exact 73/5000 near-axis
+      corollary (74 fails) and board arithmetic; r1260_premises.py confirms all 7,068
+      D4-completed rectangles (exact mass 34999969507101/1250000000000, 238/238 exact
+      probes >= 1); r1260_cover.cpp rejects K1 and K2 mutants.
+    source:
+      - packing/resources/web/gold14526-1314-review-2026-12-17/programs/r1314_text.py
+      - packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_premises.py
+      - packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_cover.cpp
+    independence_record: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 review lane lane-r1314 (think-p926) reusing frozen #1260 checkers
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Distinct AI system family (Claude vs OpenAI ChatGPT/Codex); frozen before reading archive.
+    note: Receipts in packing/resources/web/gold14526-1314-review-2026-12-17/out/.
+
+  - id: V-gold14526-1286-source-extension
+    program: verify_extension38.py, audit_headers.py, tightened upstream coverage.cpp, quick.cpp
+    author: Gold14526
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python near-axis refinement and shrinking verifiers in
+      squares38-verification.zip (jlevy/squares#1286, unlicensed) over upstream
+      SquarePacking-LowerBounds.zip: audit_headers.py verifies all 35,645 headers across
+      84 roots plus 2 built-in negative controls; quick.cpp (20.28 s wall, 3,502,670 nodes)
+      and tightened coverage.cpp (70.88 s wall, 2,754,450 nodes) both pass 84/84 roots
+      under UBSan with exact log matches.
+    source:
+      - packing/resources/web/gold14526-1286-review-2026-12-16/README.md
+      - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+    versions:
+      - sha256: 10a643d340a165fa1610b7c7c9688bcf1367c6e7d1beb04ac54efe23a46cec74
+        note: >-
+          squares38-verification.zip (37,315 bytes, 16/16 SHA256SUMS OK, unlicensed) over
+          upstream SquarePacking-LowerBounds.zip (33bee8cb...9291b00), kept external under
+          OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Gold14526
+        - kind: ai
+          system: ChatGPT/Codex (OpenAI)
+          setting: Issue 1286 discloses OpenAI ChatGPT/Codex developed refinement and package
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer's own driver and upstream C++ kernels audited and replayed under UBSan.
+    note: Receipts in packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json.
+
+  - id: V-gold14526-1286-review-axis-shrink
+    program: r1286_field.py, r1286_axis.py, r1286_shrink.py, r1286_probe.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party clean-room exact Fraction checkers frozen before any download for
+      jlevy/squares#1286: r1286_field.py re-decides all 5,288 D4-completed rectangles
+      (total mass 38 - 10^-9); r1286_axis.py exhaustively decides the near-axis band
+      t in [0, 4e-7] over 17.8M arrangement vertices for both unit and shrunk squares;
+      r1286_shrink.py verifies the exact shrinking bound > 6.58000203924; r1286_probe.py
+      checks 258 exact poses.
+    source:
+      - packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_field.py
+      - packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_axis.py
+      - packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_shrink.py
+      - packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_probe.py
+    independence_record: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 review lane lane-r1286 (think-8ew7)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Distinct AI system family (Claude vs OpenAI ChatGPT/Codex); frozen before downloading anything.
+    note: Receipts in packing/resources/web/gold14526-1286-review-2026-12-16/out/.
+
+  - id: V-gold14526-1286-review-staircase
+    program: Independent Python Fraction merged-region solver (SCALE=100,000, N=24) and verify_staircase38.py replay
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      First-party independent clean-room Python Fraction solver (SCALE = 100,000, N = 24
+      angle bins, T_UP = 70,711/100,000) for #1286 Claim C3's restricted Göbel staircase
+      merged region: independently excludes 5 centres at depth 7 ([1, 56, 53, 434, 2390,
+      4042, 1980, 0]) while confirming the 4-centre negative control survives through depth
+      4 ([1, 35, 120, 2423, 55982]), alongside exact Z[sqrt(2)] replay of verify_staircase38.py.
+    source:
+      - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+      - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    independence_record: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: 2026-12-19 local unblock Stage 4 addendum for #1286 Claim C3
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Distinct AI system family (Claude vs OpenAI ChatGPT/Codex) and independent grid/angle discretization.
+    note: Receipt in packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json.
+
+  - id: V-bystrov-1293-review-lean-partial
+    program: R1293Conditional.lean, R1293Reject.lean, r1293_lean_audit.py, r1293_upper.py, r1287_hitting.py, r1287_orbits.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Lean, Python]
+    methods: [proof-assistant-checked, exact-algebraic]
+    role: premises
+    summary: >-
+      First-party Lean 4.36.0 + nanoda_bin partial replay and clean-room premise suite for
+      jlevy/squares#1293: audits all 390 closure modules (0 escape tokens, 0 native_decide),
+      replays the upper bound and full conditional reduction in both Lean 4.36.0 and nanoda,
+      independently confirms the Q(sqrt(7)) packing, 21-mark cover, and 187-orbit transversal,
+      verifies negative decoder rejection, and builds 27/45 obstruction modules (149/187
+      classes, 118 in both kernels) plus 14/223 leaf modules.
+    source:
+      - packing/resources/web/bystrov-1293-review-2026-12-16/programs/R1293Conditional.lean
+      - packing/resources/web/bystrov-1293-review-2026-12-16/programs/R1293Reject.lean
+      - packing/resources/web/bystrov-1293-review-2026-12-16/programs/r1293_lean_audit.py
+      - packing/resources/web/bystrov-1293-review-2026-12-16/programs/r1293_upper.py
+    independence_record: docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 review lane lane-r1293 (think-hema)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Distinct AI system family (Claude vs OpenAI Codex agents); checks statement, trust base, and partial two-kernel build.
+    note: Receipts in packing/resources/web/bystrov-1293-review-2026-12-16/out/.
+
+  - id: V-wand125-1297-review-lean-partial
+    program: r1297_lean_scan.py, r1297_endpoint.py, r1297_layouts.py, r1297_build.py, r1297_replay.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python, Lean]
+    methods: [proof-assistant-checked, exact-algebraic]
+    role: premises
+    summary: >-
+      First-party Lean 4.29.0-rc8 + leanchecker partial replay and clean-room premise suite
+      for jlevy/squares#1297: audits all 114 modules (6,819 lines, 0 escape tokens, 0
+      native_decide, 205 decide +kernel checks), independently confirms T and all eight
+      Trump layouts over Q(u), rebuilds 72/114 modules byte-for-byte with author build
+      digests (71/72 also passing leanchecker), and checks 22/32 axiom queries (standard
+      axioms only).
+    source:
+      - packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_lean_scan.py
+      - packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_endpoint.py
+      - packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_layouts.py
+      - packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_build.py
+      - packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_replay.py
+    independence_record: docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 review lane lane-r1297 (think-ngva)
+      overlaps_producer:
+        extent: unknown
+        separate_prompt: true
+        separate_code: true
+        note: Issue 1297 discloses unnamed AI tools, so system-family distinctness is unknown.
+    note: Receipts in packing/resources/web/wand125-1297-review-2026-12-16/out/.
+
+  - id: V-park-1328-source-boxes
+    program: boxes.cpp, enumerate.cpp, verify.py, controls.cpp
+    author: David Park and Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python exact integer boundary-condition verifiers in
+      Boundary-check.zip (davidpark7500-code/frontier-square-packing@2dea559cbaa7,
+      jlevy/squares#1328, MIT licence): audited line-by-line, 0 warnings under
+      -Wall -Wextra -fsanitize=undefined, controls.sh 8/8 profiles PASS under UBSan,
+      and full 26,680/26,680 local replay closed (831/831 non-K=4 exact node-for-node
+      match, 25,848 K=4 at K=4 plus 1 libc++ tie-break cutoff case 24862271 closed at K=8).
+    source:
+      - packing/resources/web/park-1328-review-2026-12-19/README.md
+      - packing/resources/web/park-1328-review-2026-12-19/out/custody.json
+    versions:
+      - sha256: e0fa272d83d1dd25c5c4410e825ca2b09dad152afe97a9f8fbc91f5e0c5f0b67
+        revision: 2dea559cbaa76d16ba3336eeaac6ba12b91429b7
+        note: >-
+          s30/13-centers/Boundary-check.zip (414,868 bytes, 10/10 SHA256SUMS OK, MIT
+          licence); boxes.cpp (77652f15...5a53aa) and enumerate.cpp (eaf5ad91...7ab9ad),
+          kept external under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: David Park
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: ChatGPT/Codex (OpenAI)
+          setting: Issue 1328 discloses ChatGPT/Codex assisted both contributors
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer's own C++17 and Python verifiers audited line-by-line and replayed in full.
+    note: Receipts in packing/resources/web/park-1328-review-2026-12-19/out/.
+
+  - id: V-park-1328-review-audit
+    program: 50-digit Decimal ff table audit, 100,000 continuous Minkowski contacts, pure-Python orbit and 15-mask spot-checker, M1-M5d mutant harness
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party clean-room audit suite for jlevy/squares#1328: checks all 5,137,712 ff
+      lookup-table entries across 7 ray grids against 50-digit Decimal continuous infima
+      (4,911,385 tight Decimal checks, 0 inward violations), tests 100,000 continuous
+      Minkowski contacts (0 failures), agrees on 2,025/2,025 disk-exclusion orbits,
+      independently closes 15 Exclusion A masks in pure Python (leaving Pattern P open),
+      and validates 8/8 negative and mutant controls (M1-M5d).
+    source:
+      - packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-audit.json
+      - packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-spotcheck.json
+      - packing/resources/web/park-1328-review-2026-12-19/out/mutants-only.json
+    independence_record: docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: blind Stage 4 mathematical review lane J
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Distinct AI system family (Gemini vs OpenAI ChatGPT/Codex); shares no producer code.
+    note: Receipts in packing/resources/web/park-1328-review-2026-12-19/out/.
+

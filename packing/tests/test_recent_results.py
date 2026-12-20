@@ -183,7 +183,14 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     assert without["T-419"] == "rigidity"
     assert without["T-420"] == "exact-side"
     assert without["T-423"] == "rigidity"
-    assert len(without) == 41
+    # T-447, T-448, T-450, and T-453, from 2026-12-19: Wave 2C structure/rigidity/
+    # restricted-optimality entries (#1314 Claims B/C at n = 28, #1286 Claim C3 at n = 38,
+    # #1328 at n = 30) claiming no new unrestricted bound on s(n).
+    assert without["T-447"] == "rigidity"
+    assert without["T-448"] == "case-exclusion"
+    assert without["T-450"] == "restricted-optimality"
+    assert without["T-453"] == "case-exclusion"
+    assert len(without) == 45
 
 
 def test_standing_agrees_with_the_recent_rows(

@@ -656,12 +656,15 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-188",
         "T-340",
         "T-341",
+        "T-396",
         "T-403",
         "T-406",
         "T-408",
         "T-409",
         "T-422",
         "T-429",
+        "T-446",
+        "T-449",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets
@@ -785,13 +788,13 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
     assert view.superseding(records.results["T-037"], records) == ("T-060",)
     # T-019's counts are held now by Overbeck's candidate equality (T-153, a report at C1)
     # on n = 17's reported lane, Fitzharding's reported optimality at n = 19 (T-194, V0/C1),
-    # Mira Cult's reported exact optimality claim at n = 18 (T-383, V0/C1), de Winter's
-    # issue-1222 border derivation at n = 18 (T-396), DrTorkal's exact optimality proof at
-    # n = 17 (T-417), and Strydom's exact optimality proof at n = 19 (T-436, 19 Dec 2026).
+    # Mira Cult's reported exact optimality claim at n = 18 (T-383, V0/C1), DrTorkal's
+    # exact optimality proof at n = 17 (T-417), Strydom's exact optimality proof at n = 19
+    # (T-436, 19 Dec 2026), and Gold14526's 21-mark lower bound at n = 18 (T-445).
     assert view.position_marks(records.results["T-019"], view.SUPERSEDED, records) == [
         (
             "superseded by T-153 (reported), T-194 (reported), T-383 (reported), "
-            "T-396, T-417 and T-436"
+            "T-417, T-436 and T-445"
         )
     ]
     # Only a bound supersedes: at n = 13 and 46 a correction and an audit carry the

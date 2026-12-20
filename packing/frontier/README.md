@@ -680,12 +680,12 @@ Ranked by gap—the best-known packing minus the verified lower bound, which is 
 
 | $n$ | gap | record | note |
 | --- | --- | --- | --- |
+| 18 | 0.0079 | Hämäläinen | $(7 + \sqrt{7})/2$, carried to $\frac{963}{200}$ by Gold14526 (T-445) |
 | 58 | 0.0196 | grid | $8^2 - 6$, carried to $\frac{159607}{20000}$ by de Winter after Karakuş and Hosono (T-441) |
 | 31 | 0.0218 | grid | $6^2 - 5$, carried to $\frac{11956481}{2000000}$ by de Winter after wlo2, Hosono, Tokoharu, Özden and Levy (T-379) |
 | 93 | 0.0250 | grid | $10^2 - 7$, carried to $\frac{399}{40}$ by Karakuş after de Winter (T-438) |
 | 12 | 0.0284 | grid | $4^2 - 4$, carried to $\frac{9929}{2500}$ by unnir after Daniel, Ryu and Levy (T-274) |
 | 74 | 0.0535 | grid | $9^2 - 7$, carried to $\frac{17893}{2000}$ by Karakuş after de Winter (T-438) |
-| 26 | 0.0563 | Friedman | $(7 + 3\sqrt{2})/2$, carried to $\frac{1113}{200}$ by de Winter after Hosono and Levy (T-375) |
 
 The $n = 17$ bound is Guzhou0806 / N17 project’s R071, continuing Overbeck’s charge
 (Overbeck building on Squares Project (Joshua Levy), Mira and Guzhou0806): an exact

@@ -16703,6 +16703,168 @@ sources:
     periodic measure, V3/C3, S5, full UBSan replay + clean-room verification) and T-444
     (Lean 4 cells for k = 19, 20, 21, V0/C1, S4, formalizing T-442), tag v1.3.0,
     Apache-2.0. Zero third-party files in Git under OR-18.
+- id: gold14526-1287-n18-n19-lower-2026-12-16
+  title: >-
+    Gold14526’s strict lower bounds s(18) > 963/200 and s(19) > 4883/1000 by 21-mark
+    exclusion (issue 1287)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1287
+  local: resources/web/gold14526-1287-review-2026-12-16/
+  source_key: '[Gold14526 n18 n19 lower 2026-12-16]'
+  scope:
+    n_values: [18, 19]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-018.md
+    - frontier/n-019.md
+    - resources/web/gold14526-1287-review-2026-12-16/README.md
+    - docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+  evidence:
+    - E-gold14526-1287-lower-report
+    - E-gold14526-1287-lower-replay
+  notes: >-
+    T-445 (V3/C3, S4, same-implementation): s(18) > 963/200 = 4.815 (current verified
+    best at n = 18, closing 93.2% of the verified gap to T-383) and s(19) > 4883/1000 =
+    4.883 (superseded by T-436). Unlicensed attachment; zero third-party bytes in Git
+    under OR-18.
+- id: gold14526-1314-n28-lower-stability-parallel-2026-12-17
+  title: >-
+    Gold14526’s n = 28 lower bound, centre-only stability, and near-axis restriction
+    (issue 1314)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1314
+  local: resources/web/gold14526-1314-review-2026-12-17/
+  source_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+  scope:
+    n_values: [28]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-17'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-028.md
+    - resources/web/gold14526-1314-review-2026-12-17/README.md
+    - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+  evidence:
+    - E-n028-gold14526-1314-lower-report
+    - E-n028-gold14526-1314-lower-replay
+    - E-n028-gold14526-1314-stability-replay
+    - E-n028-gold14526-1314-parallel-proof
+  notes: >-
+    T-446 (s(28) > 57467/10000 = 5.74670, V3/C3, S2, superseded by T-440), T-447
+    (centre-only 7/16 stability and escape barrier past L* + 0.0002, V3/C3, S3), and
+    T-448 (25 parallel tiles force L >= 5 + 2/sqrt(5), V3/C2, S2). Unlicensed attachment;
+    zero third-party bytes in Git under OR-18.
+- id: gold14526-1286-n38-lower-and-staircase-2026-12-16
+  title: >-
+    Gold14526’s n = 38 lower bound and restricted Göbel staircase theorem (issue 1286)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1286
+  local: resources/web/gold14526-1286-review-2026-12-16/
+  source_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+  scope:
+    n_values: [38]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-038.md
+    - resources/web/gold14526-1286-review-2026-12-16/README.md
+    - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+  evidence:
+    - E-n038-gold14526-1286-lower-report
+    - E-n038-gold14526-1286-lower-replay
+    - E-n038-gold14526-1286-staircase-cleanroom
+  notes: >-
+    T-449 (s(38) > 6580002039/1000000000, V3/C3, S2, shared-components, superseded by
+    T-441) and T-450 (restricted Göbel staircase theorem with exact threshold 6 +
+    1/sqrt(2), V3/C3, S2, clean-room independent-implementation). Unlicensed attachments;
+    zero third-party bytes in Git under OR-18.
+- id: bystrov-1293-s18-lean-2026-12-16
+  title: >-
+    Viktor Bystrov’s Lean 4.36.0 formalization of s(18) = (7 + sqrt(7))/2 (issue 1293)
+  role: source-repository
+  url: https://github.com/ViktorBystrov72/math/tree/b8287deda6c948f3b35261734ecb865404a672c3/research/pack-18-squares/formal
+  local: resources/web/bystrov-1293-review-2026-12-16/
+  source_key: '[Bystrov s18 Lean 2026-12-16]'
+  scope:
+    n_values: [18]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-018.md
+    - resources/web/bystrov-1293-review-2026-12-16/README.md
+    - docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+  evidence:
+    - E-n018-bystrov-1293-lean-report
+    - E-n018-bystrov-1293-lean-partial-replay
+  notes: >-
+    T-451 (V0/C1, S5, formalizing T-383, MIT licence, pending full replay under
+    think-x6d4). Upper bound, reduction, and 149/187 classes replayed locally (118 in
+    both Lean 4.36.0 and nanoda_bin). Zero third-party files in Git under OR-18.
+- id: wand125-1297-n11-lean-eight-layouts-2026-12-16
+  title: >-
+    Hiroaki Hosono’s (wand125) Lean 4.29.0-rc8 formalization of s(11) and eight optimal
+    layouts (issue 1297)
+  role: source-repository
+  url: https://github.com/wand125/square-packing/tree/e2c24cabb4c599878e75315a4e96ab9d556e2cb8/lean/n11-four-sections
+  local: resources/web/wand125-1297-review-2026-12-16/
+  source_key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+  scope:
+    n_values: [11]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-011.md
+    - resources/web/wand125-1297-review-2026-12-16/README.md
+    - docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+  evidence:
+    - E-n011-wand125-1297-lean-report
+    - E-n011-wand125-1297-lean-partial-replay
+  notes: >-
+    T-452 (V0/C1, S3, formalizing T-060 and T-112, pending witness-chain replay under
+    think-r88c). 72/114 modules rebuilt byte-for-byte and 71/72 checked with leanchecker;
+    new files unlicensed per F5. Zero third-party files in Git under OR-18.
+- id: park-1328-n30-13-centers-2026-12-18
+  title: >-
+    David Park and Joost de Winter’s necessary boundary condition for s(30) < 6 (issue
+    1328)
+  role: source-repository
+  url: https://github.com/davidpark7500-code/frontier-square-packing/tree/2dea559cbaa76d16ba3336eeaac6ba12b91429b7/s30/13-centers
+  local: resources/web/park-1328-review-2026-12-19/
+  source_key: '[Park de Winter n30 13 centers 2026-12-18]'
+  scope:
+    n_values: [30]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-18'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-030.md
+    - resources/web/park-1328-review-2026-12-19/README.md
+    - docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+  evidence:
+    - E-n030-park-1328-13-centers-report
+    - E-n030-park-1328-13-centers-replay
+  notes: >-
+    T-453 (V3/C3, S2, same-implementation): side < 6 for 30 unit squares requires at
+    least 13 centers within distance < 497/400 of a wall; full 26,680/26,680 local replay
+    and 5,137,712-entry Decimal audit, MIT licence. Zero third-party bytes in Git under
+    OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

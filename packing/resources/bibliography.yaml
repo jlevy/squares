@@ -7926,6 +7926,152 @@ sources:
       in docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md;
       first-party receipts in web/vachharajani-1331-review-2026-12-19/ (zero third-party
       files in Git under OR-18).
+  - key: '[Gold14526 n18 n19 lower 2026-12-16]'
+    authors: [Gold14526]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: Gold14526 after Mira Cult
+    ai_assistance:
+      sentence: >-
+        Issue 1287 discloses that OpenAI ChatGPT/Codex developed the 21-mark sets, solver,
+        and exclusion plans at Gold14526's request.
+      marker: ChatGPT/Codex
+      anchor: T-445
+    note: >-
+      jlevy/squares#1287 attachment squares18-19-verification.zip (186,181 bytes, SHA-256
+      8360aef7cfd49c69493d613766d05ba8231d85812b2c0da52388101761829908, 34/34 SHA256SUMS
+      verified, no open-source licence): strict lower bounds s(18) > 963/200 = 4.815 and
+      s(19) > 4883/1000 = 4.883 by 21-mark exclusion (T-445, V3/C3, S4, standing at n = 18
+      and superseded by T-436 at n = 19). Stage 4 review and 2026-12-19 local unblock
+      addendum in docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md;
+      first-party checkers and receipts in web/gold14526-1287-review-2026-12-16/ (zero
+      third-party bytes in Git under OR-18).
+  - key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    authors: [Gold14526]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-17'
+    lineage: independent
+    credit: Gold14526 after Hosono, de Winter, Ellsworth
+    ai_assistance:
+      sentence: >-
+        Issue 1314 discloses that OpenAI ChatGPT/Codex developed the refinements, proof
+        arguments, computations, and submission at Gold14526's request.
+      marker: ChatGPT/Codex
+      anchor: T-446|T-447|T-448
+    note: >-
+      jlevy/squares#1314 attachment squares28-574670.zip (251,195 bytes, SHA-256
+      02bf12510e78f57dc7f6cc74910b82fe274e68b2833615809c97be3d125986ad, 39/39 SHA256SUMS
+      verified, no open-source licence beyond Hosono's retained notice): Claim A strict
+      lower bound s(28) > 57467/10000 = 5.74670 (T-446, V3/C3, S2, superseded by T-440),
+      Claim B centre-only 7/16 stability (17h/22h) and escape barrier past L* + 0.0002
+      (T-447, V3/C3, S3), and Claim C near-axis restriction that 25 parallel tiles force
+      L >= 5 + 2/sqrt(5) (T-448, V3/C2, S2). Stage 4 review and 2026-12-19 local unblock
+      addendum in docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md;
+      first-party checkers and receipts in web/gold14526-1314-review-2026-12-17/ (zero
+      third-party bytes in Git under OR-18).
+  - key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    authors: [Gold14526]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: Gold14526 after de Winter, Hosono, Karakus, Gobel
+    ai_assistance:
+      sentence: >-
+        Issue 1286 discloses that OpenAI ChatGPT/Codex developed the near-axis refinement,
+        scaling argument, and verification package at Gold14526's request.
+      marker: ChatGPT/Codex
+      anchor: T-449|T-450
+    note: >-
+      jlevy/squares#1286 attachments squares38-verification.zip (37,315 bytes, SHA-256
+      10a643d340a165fa1610b7c7c9688bcf1367c6e7d1beb04ac54efe23a46cec74, 16/16 SHA256SUMS
+      verified) and squares38.1.pdf (988,778 bytes, SHA-256
+      c11468239efd4a2f8258408946ad36f883a1095d8b64504aa607566d3adafb7f, no open-source
+      licence), building on JoostdeWinter/square-packing@284c9ff0: Claims C1/C2 strict
+      lower bound s(38) > 6580002039/1000000000 = 6.580002039 (T-449, V3/C3, S2,
+      superseded by T-441) and Claim C3 restricted Göbel staircase theorem with exact
+      threshold 6 + 1/sqrt(2) (T-450, V3/C3, S2, clean-room independent-implementation).
+      Stage 4 review and 2026-12-19 local unblock addendum in
+      docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md; first-party
+      checkers and receipts in web/gold14526-1286-review-2026-12-16/ (zero third-party
+      bytes in Git under OR-18).
+  - key: '[Bystrov s18 Lean 2026-12-16]'
+    authors: [Bystrov]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: Bystrov after Mira Cult, Hamalainen, Daniel
+    ai_assistance:
+      sentence: >-
+        Issue 1293 discloses that OpenAI Codex agents developed the Lean proofs and
+        verification tools under Viktor Bystrov's direction.
+      marker: OpenAI Codex
+      anchor: T-451
+    note: >-
+      ViktorBystrov72/math at commit b8287deda6c948f3b35261734ecb865404a672c3
+      (research/pack-18-squares/formal/, MIT licence, release asset packing18-lean.tar.xz
+      313,511,944 bytes, SHA-256
+      75d8c52a9f6608ab5080ed9b66fa84eef82dde27687dcec7ac9acd1ab76db045, companion paper
+      aiXiv:2612.04117v1 CC BY 4.0), reported in jlevy/squares#1293: kernel-only Lean
+      4.36.0 formalization of s(18) = (7 + sqrt(7))/2 (ConjectureLab.Pack18.exact_side,
+      formalizing T-383; registered as T-451, V0/C1, S5, pending full replay under
+      think-x6d4). Stage 4 review in
+      docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md; first-party
+      checkers and receipts in web/bystrov-1293-review-2026-12-16/ (zero third-party
+      files in Git under OR-18).
+  - key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+    authors: [Hosono]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-16'
+    lineage: independent
+    credit: Hosono after Ahmed, Trump
+    ai_assistance:
+      sentence: >-
+        Issue 1297 states "AI tools assisted the work and this report" without naming
+        specific tools or models.
+      marker: AI tools
+      anchor: T-452
+    note: >-
+      wand125/square-packing at commit e2c24cabb4c599878e75315a4e96ab9d556e2cb8
+      (lean/n11-four-sections/, tree 053a2ce051e101eddbfee5b52eb488b3aeac78aa; reused
+      Steps modules under MIT, new files unlicensed per finding F5), reported in
+      jlevy/squares#1297: kernel-only Lean 4.29.0-rc8 formalization ("P1 Clip r9", 114
+      modules, 0 native_decide, 205 decide +kernel checks) of T-060 optimality and T-112
+      eight optimal layouts (S11.Single.completed; registered as T-452, V0/C1, S3, pending
+      witness-chain replay under think-r88c). Stage 4 review in
+      docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md;
+      first-party checkers and receipts in web/wand125-1297-review-2026-12-16/ (zero
+      third-party files in Git under OR-18).
+  - key: '[Park de Winter n30 13 centers 2026-12-18]'
+    authors: [Park, de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-18'
+    lineage: independent
+    credit: Park and de Winter
+    ai_assistance:
+      sentence: >-
+        Issue 1328 discloses that ChatGPT/Codex assisted both David Park and Joost de
+        Winter.
+      marker: ChatGPT/Codex
+      anchor: T-453
+    note: >-
+      davidpark7500-code/frontier-square-packing at commit
+      2dea559cbaa76d16ba3336eeaac6ba12b91429b7 (s30/13-centers/Boundary-check.zip,
+      414,868 bytes, SHA-256
+      e0fa272d83d1dd25c5c4410e825ca2b09dad152afe97a9f8fbc91f5e0c5f0b67, repository root
+      LICENSE MIT), reported in jlevy/squares#1328: structural necessary condition that
+      any packing of 30 unit squares in side < 6 has at least 13 centers within distance
+      < 497/400 of a wall (T-453, V3/C3, S2, full 26,680/26,680 local replay plus
+      5,137,712-entry Decimal audit). Stage 4 review in
+      docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md; first-party
+      receipts in web/park-1328-review-2026-12-19/ (zero third-party bytes in Git under
+      OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -8004,3 +8150,4 @@ credited_names:
   Poojan Vachharajani: Vachharajani
   Gold14526: Gold14526
   Migael Strydom: Strydom
+  Viktor Bystrov: Bystrov

@@ -59503,6 +59503,24 @@ results:
       covers:
       - T-384
       - T-391
+    - path: docs/project/reviews/review-2026-12-16-li-1114-second-response.md
+      kind: confirming
+      reviewer: Claude (Anthropic), response-read lane r1114b (think-h94p), same model
+        family as the source and earlier reviews (finding F8)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Read and digest check of MichaelLLi/packing-26-unit-squares at c0386a19 answering
+        questions 1 to 4 of 11 December: settled source commit 24beace by digest, counted
+        the 12-14 December two-machine Lean build tables (14,148/14,149 matching .olean
+        digests on Linux cluster node plus Windows PC final assembly), regenerated 6 more
+        h1 trees byte-for-byte (19/177 total), and clarified the ~82-hour replay cost figure
+        as summed wall time of single-threaded processes rather than CPU-hours. Built no
+        Lean file and changed no rung.
+      verdict: accepted
+      covers:
+      - T-384
     evidence:
     - E-n026-li-1114-report
     - E-n026-li-1114-review-audit
@@ -59519,26 +59537,35 @@ results:
     - packing/resources/web/li-1114-response-review-2026-12-11/out/lean-log.json
     - packing/resources/web/li-1114-response-review-2026-12-11/out/grids.json
     - packing/resources/web/li-1114-response-review-2026-12-11/out/leaves-all.json
+    - docs/project/reviews/review-2026-12-16-li-1114-second-response.md
+    - packing/resources/web/li-1114-second-response-read-2026-12-16/README.md
     next_rung: |-
-      Public recoverability (F1/F2) is now satisfied at tag h1-trees-2026-12-11. Moving T-384 to V3 requires either owner admission of a clean single-machine Lean build of Final/S26.lean (the retained log is a two-stage build across two machines) or a complete replay of the main board 28107/5000 and all 51 side cases here (~82 CPU-hours in the source's records, ~47 CPU-hours projected on the review host, above the remaining compute cap); C3 requires a complete confirming replay of the main board here.
+      Public recoverability (F1/F2) is satisfied at tag `h1-trees-2026-12-11`, and the 16 December response read settles the Lean source revision by digest and adds 6 more locally regenerated `h1` trees (19/177 total: 13 by the author, 6 here).
 
-      V4 and C4 additionally require a second accepted adversarial review by a distinct model family (closing F8) and a retained human oversight record.
+      Moving `T-384` to `V3` requires either an owner decision on whether the second build of 12–14 December qualifies for `V3` (all 14,149 fact modules and 138 index pieces compiled on one Linux cluster node from a fresh clone at tag `h1-trees-2026-12-11` with 14,148/14,149 matching digests, while `L0Index.L0ex` and `Final/S26.lean` were still compiled on a second Windows PC because of Linux's 65,530 `vm.max_map_count` limit) or a complete replay of the main board `28107/5000` and all 51 side cases here (~82 hours of summed wall time of single-threaded processes in the source's records, not CPU-hours, so the earlier 57% / ~47 CPU-hour projection has no basis; true local CPU cost requires a measured pilot).
+
+      `C3` requires a complete confirming replay of the main board here (reproduced with the producer's code or independently re-implemented). `V4` and `C4` additionally require a second accepted adversarial review by a distinct model family (closing F8) and a retained human oversight record.
     unfinished_confirmations:
     - what: >-
         complete confirming replay of the main board 28107/5000 (13,704 exclusions + 51
-        side cases) or owner decision on clean single-machine Lean build admission for V3
-        (above remaining compute cap)
+        side cases) or owner decision on whether the two-machine 12-14 December Lean build
+        qualifies for V3
       rung: C3
       link: think-ie0h
       estimated_cost:
-        cpu_hours: 47
-        cpu_hours_high: 82
-        basis: Main board 28107/5000 alone (~82 CPU-h in source records; ~47 CPU-h projected at the review host's 57% ratio from board 1113/200)
-        priced: '2026-12-11'
+        cpu_hours: 82
+        basis: >-
+          ~82 hours in the source's records is summed wall time of single-threaded processes
+          (not CPU-hours, per docs/project/reviews/review-2026-12-16-li-1114-second-response.md
+          Answer 4), so the earlier 57% / ~47 CPU-hour projection from 8.7 / 15.1 has no
+          basis and true local CPU cost requires a measured pilot.
+        priced: '2026-12-16'
     notes: |-
       Registered on 10 December 2026 under think-ie0h for jlevy/squares#1114 (covering Claim 1 `s(26) = (7 + 3√2)/2` and nested strict lower-bound Claims 2–4 `> 28/5`, `> 279/50`, `> 1113/200`). Updated on 12 December 2026 (think-qc5k) after Li's 11 December response (tag `h1-trees-2026-12-11`): Claim 4 (`s(26) > 1113/200 = 5.565`) is now confirmed separately as `T-391` (`V3/C3`), raising `n-026.md`'s `verified_lower_bound` from `555540001/100000000` (`T-375`) to `1113/200 = 5.565`, while `n-026.md` keeps `reported_status: proved`, `reported_lower_bound: (7/2) + (3/2)sqrt(2)`, and `status: open`.
 
       Licensed MIT; source discloses Claude models (Fable 5.2, Opus 5.5) under Michael Lingzhi Li's direction and a GPT-6.2 Astra review, with no human proof audit. Note that both Stage 4 reviews (2 December and 11 December) are Claude models from the same model family as the source's authors (review finding F8).
+
+      Bookkeeping update 2026-12-19: recorded the 16 December response read (`docs/project/reviews/review-2026-12-16-li-1114-second-response.md`, `think-h94p`): Q1–Q4 checked (Lean source revision settled by digest; 12–14 December two-machine build tables verified; 6 more `h1` trees regenerated byte-for-byte here for 19/177 total; ~82-hour figure corrected to summed wall time of single-threaded processes, removing the invalidated 57% / ~47 CPU-h projection). Owner decision on whether the two-machine December build qualifies for `V3` remains open; `T-384` remains `V0/C1`.
   - id: T-385
     kind: formalization
     proves_kind: optimality
@@ -66079,6 +66106,644 @@ results:
       Cold independent Lean 4.36.0 kernel replay of k2minus7-cells/ with retained build and
       axiom receipts would promote T-444 to V3/C3; a second adversarial review and human
       formalization reviews would reach V4/C4 and V5/C5.
+
+  - id: T-445
+    kind: lower-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: '`s(18) > 963/200 = 4.815` and `s(19) > 4883/1000 = 4.883` by 21-mark exclusion (Gold14526)'
+    claim: |-
+      Gold14526 proves two strict lower bounds for unrestricted unit-square packing by 21-mark exclusion: `s(18) > 963/200 = 4.815` and `s(19) > 4883/1000 = 4.883` (16 December 2026, `jlevy/squares#1287`, archive `squares18-19-verification.zip`, OpenAI ChatGPT/Codex assistance disclosed).
+
+      At `n = 18`, `s(18) > 963/200 = 4.815` beats the previous verified lower bound `T-396` (`4 + √2/2`, about `4.70710678`) by `+0.10789322`, closing 93.2% of the verified gap to Hämäläinen's packing and `T-383`'s reported optimality `(7 + √7)/2` (about `4.82287566`). At `n = 19`, `s(19) > 4883/1000 = 4.883` is superseded by Wave 2B's verified optimality `T-436` (`s(19) = 3 + 4√2/3`).
+
+      Each count uses a `D_4`-symmetric 21-mark set (`L_cap = 4.822876`, contraction `w = 0.98032` for `n = 18`; `L_cap = 4.885618084`, `w = 0.9983` for `n = 19`) checked by two exact rational hitting checkers (`marks/verify_rack.py`, `marks/geometric.py`) and an exact 128-bit exclusion solver (`exclude.cpp`) across 187 `D_4` triple classes (425 leaves) for `n = 18` and 35 `D_4` pair classes (68 leaves) for `n = 19`.
+
+      The Stage 4 review and 2026-12-19 local unblock addendum (Claude, distinct AI system family) checked `34/34` manifest digests, verified both `187`-class and `35`-class orbit transversals clean-room, audited every line of `exclude.cpp`, `verify_rack.py`, and `geometric.py`, replayed all `222/222` classes under `-fsanitize=signed-integer-overflow` (exact row-for-row match in `244.26 s` wall), ran full UBSan on limiting masks `1f7bdf` and `1ffbef`, and verified `K5` `OPEN` controls at feasible sides `4.823` and `4.886`.
+    scope:
+      n_values: [18, 19]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 4
+      rationale: >-
+        Advances the verified lower bound on the classic open case n = 18 by +0.10789322
+        (from 4 + √2/2, about 4.70710678, to 963/200 = 4.815), closing 93.2% of the verified
+        gap to Hämäläinen's packing and T-383's reported exact value (7 + √7)/2, alongside
+        s(19) > 4883/1000 (superseded by T-436).
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S4 from docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Gold14526 n18 n19 lower 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      One reported submission (`E-gold14526-1287-lower-report`) paired with the complete
+      local sanitizer replay and clean-room orbit/scaling audit
+      (`E-gold14526-1287-lower-replay`, `exact-algebraic`, `same-implementation`, `222/222`
+      classes). Both bounds are confirmed, reproduced with the producer's code at `V3/C3`;
+      `T-445` stands on `n-018.md`'s `verified_lower_bound` (leaving `T-383` on
+      `reported_lower_bound`) while `n = 19` is superseded by `T-436`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 review lane lane-r1287 (think-7l26) plus 2026-12-19 local unblock addendum (distinct AI system family from OpenAI ChatGPT/Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Archive custody (34/34 SHA256SUMS), hand proofs of scaling conditions (a)-(c),
+          line-by-line audit of exclude.cpp, marks/verify_rack.py, and marks/geometric.py,
+          clean-room 187/35 orbit transversals, full 222/222 sanitizer replay (244.26 s
+          wall), full UBSan on limiting masks 1f7bdf and 1ffbef, and K5 OPEN controls at
+          4.823 and 4.886.
+        verdict: accepted
+        covers: [T-445]
+    evidence:
+      - E-gold14526-1287-lower-report
+      - E-gold14526-1287-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+      - packing/resources/web/gold14526-1287-review-2026-12-16/README.md
+      - packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json
+    controls:
+      - packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1287 (Gold14526) at V3/C3 (S4).
+      Stands as the current verified lower bound at n = 18 (replacing T-396, which
+      transitions to superseded; T-383 remains on reported_lower_bound), while n = 19 is
+      superseded by T-436. Unlicensed archive; zero third-party bytes retained in Git
+      under OR-18.
+    next_rung: >-
+      An independent clean-room re-implementation of the 222 exclusion classes and hitting
+      checks (clearing finding F4), plus a second adversarial review and retained human
+      oversight record, would raise T-445 to V4/C4; a replayed proof-assistant
+      formalization would reach V5/C5.
+
+  - id: T-446
+    kind: lower-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: '`s(28) > 57467/10000 = 5.74670` by a refined integer rectangle measure (Gold14526)'
+    claim: |-
+      Gold14526 proves the strict lower bound `s(28) > 57467/10000 = 5.74670` for unrestricted unit-square packing via a refined `D_4`-symmetric integer rectangle measure of 7,068 distinct rectangles and exact total mass `34999969507101/1250000000000 = 27.9999756056808 < 28` (17 December 2026, `jlevy/squares#1314` Claim A, archive `squares28-574670.zip`, OpenAI ChatGPT/Codex assistance disclosed).
+
+      At filing, `57467/10000 = 5.74670` raised Gold14526's earlier `T-422` (`5.74608`) by `+0.00062`; it is now superseded at `n = 28` by Wave 2B's `T-440` (`574678933893/100000000000 = 5.74678933893`).
+
+      The Stage 4 review and 2026-12-19 local unblock addendum (Claude, distinct AI system family) checked `39/39` manifest digests, independently checked all 7,068 `D_4`-completed rectangles and 238 exact rotated probes clean-room via `r1260_premises.py`, verified that both integer kernels (`cover.cpp` and `cross.cpp`) are byte-identical to audited `#1260`, replayed primary `cover.cpp` under UBSan (`101` slabs, `381,773,435` nodes, `0`-byte log diff) and secondary `cross.cpp` (`399,258,324` nodes, `0`-byte log diff), and verified negative controls `K1`/`K2` and `lower/controls.py`.
+    scope:
+      n_values: [28]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Historical verified lower bound s(28) > 57467/10000 = 5.74670 (+0.00062 above
+        T-422 at filing on 17 December 2026), confirmed by full UBSan replay of audited
+        kernels and clean-room premises checks, now superseded by T-440 (5.74678933893).
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S2 from docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Gold14526 n28 lower stability parallel 2026-12-17]'
+      published: '2026-12-17'
+    composition: >-
+      One reported lower-bound claim (`E-n028-gold14526-1314-lower-report`) paired with the
+      full local replay of both audited integer kernels and clean-room premises verification
+      (`E-n028-gold14526-1314-lower-replay`, `exact-algebraic`, `same-implementation`).
+      Confirmed, reproduced with the producer's code at `V3/C3`; strictly superseded at
+      `n = 28` by `T-440`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 review lane lane-r1314 (think-p926) plus 2026-12-19 local unblock addendum (distinct AI system family from OpenAI ChatGPT/Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Archive custody (39/39 SHA256SUMS), clean-room premises and 238 probes on 7,068 D4
+          rectangles, full UBSan cover.cpp replay (101 slabs, 381,773,435 nodes, 0-byte
+          diff) and cross.cpp replay (399,258,324 nodes, 0-byte diff), and negative controls.
+        verdict: accepted
+        covers: [T-446, T-447, T-448]
+    evidence:
+      - E-n028-gold14526-1314-lower-report
+      - E-n028-gold14526-1314-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    controls:
+      - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1314 Claim A (Gold14526) at V3/C3
+      (S2). Superseded by Wave 2B's T-440 (5.74678933893), so n-028.md's lower-bound lanes
+      stay on T-440. Unlicensed beyond Hosono's retained notice; zero third-party bytes in
+      Git under OR-18.
+    next_rung: >-
+      Completing the clean-room whole-board cover (r1260_cover.py, stopped at the 30 CPU-min
+      cap) would upgrade confirmation to independent-implementation; a second adversarial
+      review and human oversight record would reach V4/C4.
+
+  - id: T-447
+    kind: rigidity
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: '`n = 28` centre-only `7/16` stability and escape barrier past `L* + 0.0002` (Gold14526)'
+    claim: |-
+      Gold14526 proves quantitative centre-only stability and a continuous-motion escape barrier for David Ellsworth's 2025 `n = 28` packing at exact algebraic side `L*` (root of `s^6 - 24s^5 + 212s^4 - 812s^3 + 1025s^2 + 882s - 1615 = 0`): for every `0 <= h <= 10^-4`, any feasible packing of 28 unit squares in the enlarged centred board `[-h, L* + h]^2` whose centres stay within `7/16` of Ellsworth's reference centres in each coordinate — with no angle hypothesis — satisfies centre displacements at most `17h` (exact computed bound `16.48960737h`) and tangent displacements at most `22h` (exact `21.40859141h`), tightening to `16h` and `21h` for `h <= 5e-5` (17 December 2026, `jlevy/squares#1314` Claim B, OpenAI ChatGPT/Codex assistance disclosed).
+
+      Consequently, at `h = 0` Ellsworth's reference packing is uniquely isolated across the entire `7/16` centre box (containing all five narrower fixed-side neighbourhoods of `T-423`), and any continuous motion of 28 labelled tiles from Ellsworth's packing to any distinct configuration of side `<= L*` must pass through a board side strictly greater than `L* + 0.0002`. The Stage 4 blind review and 2026-12-19 local unblock addendum (Claude, distinct AI system family) proved the barrier deduction by hand, audited `rigid.cpp`, `stability/verify.py`, and byte-identical `#1260` files (`dual.json`, `exact28.py`, `local.py`), replayed `stability/verify.py --sanitize` in `14.83 s` wall with `0` UBSan findings across all `211` closed quarter-turn angle bins and `21` contraction rounds, and verified `4/4` negative mutant controls (`S1`–`S3b`) were refused.
+    scope:
+      n_values: [28]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Substantive rigidity and energy-barrier result at n = 28: removes all angular
+        hypotheses, widens the local isolation radius around Ellsworth's packing by roughly
+        11x (to 7/16), establishes linear quantitative stability (17h/22h), and proves any
+        continuous escape path to a distinct configuration must exceed side L* + 0.0002.
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S3 from docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Gold14526 n28 lower stability parallel 2026-12-17]'
+      published: '2026-12-17'
+    composition: >-
+      One verified replay (`E-n028-gold14526-1314-stability-replay`, `derived-structure`,
+      `exact-algebraic`, `same-implementation`) covering all 211 angle bins under UBSan,
+      moving-wall contraction, and 4/4 refused mutants, paired with the hand proof of the
+      `L* + 0.0002` escape barrier. Confirmed, reproduced with the producer's code at
+      `V3/C3`; `T-423` is intentionally kept unsuperseded to preserve its clean-room
+      `independent-implementation` certificate on the five fixed-side neighbourhoods.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 review lane lane-r1314 (think-p926) plus 2026-12-19 local unblock addendum (distinct AI system family from OpenAI ChatGPT/Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Line-by-line audit of rigid.cpp, stability/verify.py, dual.json, exact28.py, and
+          local.py; UBSan replay (14.83 s wall, 211 bins, 21 contraction rounds); 4/4 mutant
+          refusals (S1-S3b); and hand proof of the continuous escape barrier > L* + 0.0002.
+        verdict: accepted
+        covers: [T-446, T-447, T-448]
+    evidence:
+      - E-n028-gold14526-1314-stability-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    controls:
+      - packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1314 Claim B (Gold14526) at V3/C3
+      (S3). T-423 is left unsuperseded because T-423 carries clean-room
+      independent-implementation confirmation on its five fixed-side boxes whereas T-447 is
+      reproduced with the producer's code (same-implementation). Zero third-party bytes in
+      Git under OR-18.
+    next_rung: >-
+      An independent clean-room re-implementation of rigid.cpp's 211-bin angular confinement
+      would elevate confirmation to independent-implementation; a second adversarial review
+      and human oversight record would reach V4/C4.
+
+  - id: T-448
+    kind: case-exclusion
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: 'At `n = 28`, 25 parallel tiles force `L ≥ 5 + 2/√5` (4 tilts `> arctan(73/5000)` at `5.82445`)'
+    claim: |-
+      Gold14526 proves a near-axis structural exclusion for `n = 28`: if 28 closed unit squares with pairwise disjoint interiors lie in a square of side `L` and at least 25 tiles are parallel to the container, then `L >= 5 + 2/√5 = 5.894427…` (17 December 2026, `jlevy/squares#1314` Claim C, OpenAI ChatGPT/Codex assistance disclosed).
+
+      By centre-scaling (`r = 2000/2029`), as a corollary every packing of 28 unit squares in a square of side at most `5.82445` (which includes Ellsworth's packing at `5.8244446…`) has at least 4 tiles tilted by more than `arctan(73/5000)`. The Stage 4 blind review (Claude, distinct AI system family) independently proved the 25-parallel theorem by hand from the statement alone before seeing the archive (5-step loose-grid, strip-lemma, and corner-jump proof), verified in exact `Fraction` arithmetic (`r1314_text.py`) that `73` is the largest numerator over `5000` permitted by the scaling route (`74` fails), and audited `parallel.md` in the 2026-12-19 addendum confirming matching proof structure. This restricts near-parallel packings and imposes no bound on unrestricted `s(28)`.
+    scope:
+      n_values: [28]
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 2
+      rationale: >-
+        Clean structural case exclusion at n = 28 ruling out near-axis packings with at
+        least 25 nearly parallel tiles below 5.82445; independently proved in prose and
+        audited (V3/C2) without altering the unrestricted s(28) bounds.
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S2 from docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Gold14526 n28 lower stability parallel 2026-12-17]'
+      published: '2026-12-17'
+    composition: >-
+      One proof-audited entry (`E-n028-gold14526-1314-parallel-proof`, `derived-structure`,
+      `method: proof-audited`, `origin: audited-here`) with a full `proof:` block and exact
+      `Fraction` check (`r1314_text.py`) of the `73/5000` corollary. Because the main
+      25-parallel theorem is a prose geometric proof rather than a machine-decided or
+      proof-assistant-checked certificate, confirmation stands at `C2` (`V3/C2`), matching
+      the precedent of `T-112` and `T-036`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 review lane lane-r1314 (think-p926) plus 2026-12-19 local unblock addendum (distinct AI system family from OpenAI ChatGPT/Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Independent hand proof of the 25-parallel theorem, exact Fraction check of the
+          73/5000 corollary (r1314_text.py), and 2026-12-19 comparison with parallel.md.
+        verdict: accepted
+        covers: [T-446, T-447, T-448]
+    evidence:
+      - E-n028-gold14526-1314-parallel-proof
+    artifacts:
+      - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/README.md
+      - packing/resources/web/gold14526-1314-review-2026-12-17/programs/r1314_text.py
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1314 Claim C (Gold14526) at V3/C2
+      (S2). Stands at C2 because the 25-parallel geometric theorem is an audited prose
+      proof (exact-arithmetic check covers only the 73/5000 scaling corollary). Zero
+      third-party bytes in Git under OR-18.
+    next_rung: >-
+      Formalizing the 5-step loose-grid/strip/corner-jump geometric theorem in a proof
+      assistant (and replaying the formal proof) would promote T-448 from C2 to C3/V5.
+
+  - id: T-449
+    kind: lower-bound
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: '`s(38) > 6580002039/1000000000 = 6.580002039` by near-axis refinement and shrinking (Gold14526)'
+    claim: |-
+      Gold14526 proves the strict lower bound `s(38) > 6580002039/1000000000 = 6.580002039` (improving via shrinking from the intermediate bound `s(38) > 6.58000202`) for unrestricted unit-square packing by refining the near-axis angular band `t in [0, 4e-7]` and applying a concentric shrinking lemma (`r = 1 - 2^-28`, proving `L + (L - √2)/(2^28 - 1) > 6.58000203924`) to Joost de Winter's `5,288`-rectangle `n = 38` measure of mass `38 - 10^-9` (16 December 2026, `jlevy/squares#1286` first two claims, archive `squares38-verification.zip`, OpenAI ChatGPT/Codex assistance disclosed).
+
+      At filing, `6.580002039` raised `T-403` (`6.5800012`); it is now superseded at `n = 38` by Wave 2B's `T-441` (`1316013225591/200000000000 = 6.580066127955`).
+
+      The Stage 4 review and 2026-12-19 local unblock addendum (Claude, distinct AI system family) independently re-implemented the `5,288`-rectangle premises (`r1286_field.py`), the `17.8M`-vertex exact near-axis band `[0, 4e-7]` for both unit and shrunk squares (`r1286_axis.py`), and the shrinking lemma arithmetic (`r1286_shrink.py`); checked `16/16` manifest digests and `35,645` headers (`audit_headers.py`); audited `shrink.md` against `quick.cpp`; and replayed both `quick.cpp` (`3,502,670` nodes) and tightened `coverage.cpp` (`2,754,450` nodes) across all `84/84` roots under UBSan with exact log matches.
+    scope:
+      n_values: [38]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Historical verified lower bound s(38) > 6580002039/1000000000 = 6.580002039
+        (raising T-403 at filing on 16 December 2026 via clean near-axis bisection and a
+        general concentric shrinking lemma), now superseded by T-441 (6.580066127955).
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S2 from docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Gold14526 n38 lower and staircase 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      One reported lower-bound claim (`E-n038-gold14526-1286-lower-report`) paired with the
+      local verification (`E-n038-gold14526-1286-lower-replay`, `exact-algebraic`,
+      `shared-components`: clean-room exact re-implementation of field premises, near-axis
+      band `[0, 4e-7]`, and shrinking lemma, sharing audited upstream `coverage.cpp` and
+      `quick.cpp` across all 84 roots under UBSan). Confirmed, re-implemented sharing named
+      components at `V3/C3`; strictly superseded at `n = 38` by `T-441`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 review lane lane-r1286 (think-8ew7) plus 2026-12-19 local unblock addendum (distinct AI system family from OpenAI ChatGPT/Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Clean-room field premises, 17.8M-vertex near-axis band [0, 4e-7], and shrinking
+          lemma; custody (16/16 SHA256SUMS), 35,645 header audit, shrink.md audit, and full
+          UBSan replays of quick.cpp and tightened coverage.cpp across all 84 roots.
+        verdict: accepted
+        covers: [T-449, T-450]
+    evidence:
+      - E-n038-gold14526-1286-lower-report
+      - E-n038-gold14526-1286-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+      - packing/resources/web/gold14526-1286-review-2026-12-16/README.md
+      - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+    controls:
+      - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1286 Claims C1/C2 (Gold14526) at
+      V3/C3 (S2). Superseded by Wave 2B's T-441 (6.580066127955), so n-038.md's lower-bound
+      lanes stay on T-441. Unlicensed archive; zero third-party bytes in Git under OR-18.
+    next_rung: >-
+      An independent clean-room whole-board decider above t = 4e-7 (closing finding F6)
+      would upgrade confirmation to independent-implementation; a second adversarial review
+      and human oversight record would reach V4/C4.
+
+  - id: T-450
+    kind: restricted-optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: 'At `n = 38`, fixing 29 Göbel staircase cells sets exact threshold `6 + 1/√2` (Gold14526)'
+    claim: |-
+      Gold14526 proves a restricted Göbel staircase optimality theorem for `n = 38`: for any container side `L = 6 + t` with `0 <= t < 1/√2`, let `S_SW` be the 15 axis-parallel unit cells `[a, a+1] x [b, b+1]` (`a, b >= 0`, `a + b <= 4`) and `S_NE` its 180-degree rotation about `(L/2, L/2)`. Fixing all 10 rim cells (`a + b = 4` on each staircase) permits at most `36` unit squares in total, and freeing any single rim cell while fixing the remaining 9 rim cells plus its 1 or 2 same-staircase edge neighbors (29 specified staircase cells in all) permits at most `37` unit squares with all remaining squares moving and rotating freely, making `6 + 1/√2` the exact restricted threshold for 38 squares (16 December 2026, `jlevy/squares#1286` Claim C3, `squares38-verification.zip` and `squares38.1.pdf`, OpenAI ChatGPT/Codex assistance disclosed).
+
+      In the 2026-12-19 Stage 4 local unblock addendum (Claude, distinct AI system family), the analytic reduction was audited in exact arithmetic, `verify_staircase38.py` replayed cleanly (`703` exact `Z[√2]` pairs, 5-centre merged-region exclusion at depth 7), and a standalone clean-room Python `Fraction` solver on an independent grid (`SCALE = 100,000`, `N = 24` angle bins, `T_UP = 70,711/100,000`) independently excluded 5 centres in the merged region at depth 7 (`[1, 56, 53, 434, 2390, 4042, 1980, 0]`) while confirming the 4-centre negative control survived through depth 4. This is a restricted theorem and bounds no unrestricted `s(38)`.
+    scope:
+      n_values: [38]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Clean-room confirmed (V3/C3, independent-implementation) restricted optimality
+        theorem at n = 38 establishing 6 + 1/√2 as the exact threshold whenever 29 Göbel
+        staircase cells are fixed; does not bound unrestricted s(38).
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S2 from docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Gold14526 n38 lower and staircase 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      One clean-room verified entry (`E-n038-gold14526-1286-staircase-cleanroom`,
+      `derived-structure`, `exact-algebraic`, `independent-implementation`) combining the
+      audited analytic reduction, `Z[√2]` upper check, and independent Python `Fraction`
+      merged-region solver with 4-centre negative control. Confirmed, independently
+      re-implemented at `V3/C3`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), 2026-12-19 local unblock Stage 4 addendum (distinct AI system family from OpenAI ChatGPT/Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Analytic reduction audit, verify_staircase38.py Z[sqrt(2)] replay, and standalone
+          clean-room Python Fraction solver (SCALE = 100,000, N = 24) excluding 5 centres at
+          depth 7 while keeping the 4-centre negative control open.
+        verdict: accepted
+        covers: [T-449, T-450]
+    evidence:
+      - E-n038-gold14526-1286-staircase-cleanroom
+    artifacts:
+      - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+      - packing/resources/web/gold14526-1286-review-2026-12-16/README.md
+      - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+    controls:
+      - packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1286 Claim C3 (Gold14526) at V3/C3
+      (S2, independent-implementation). Restricted theorem only; does not bound unrestricted
+      s(38). Unlicensed attachments; zero third-party bytes in Git under OR-18.
+    next_rung: >-
+      A second adversarial review and retained human oversight record would reach V4/C4; a
+      replayed proof-assistant formalization would reach V5/C5.
+
+  - id: T-451
+    kind: formalization
+    proves_kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: 'Bystrov reports a Lean 4 proof of `s(18) = (7 + √7)/2` (formalizing `T-383`)'
+    claim: |-
+      Viktor Bystrov reports a kernel-only Lean 4.36.0 / Mathlib formalization (`ConjectureLab.Pack18.exact_side`, `390` closure modules, `0` `native_decide`, axioms `propext`, `Classical.choice`, `Quot.sound` only, `276` `.p18` hint traces in `packing18-lean.tar.xz`) proving `s(18) = (7 + √7)/2 = 4.82287565553229…` for unrestricted unit-square packing, formalizing `T-383` (16 December 2026, `ViktorBystrov72/math`, MIT licence, `aiXiv:2612.04117v1` CC BY 4.0, `jlevy/squares#1293`, OpenAI Codex agents under Viktor Bystrov's direction disclosed).
+
+      The blind Stage 4 review (Claude, distinct AI system family from OpenAI Codex) found zero soundness gaps: verified faithful unrestricted packing semantics in `Admissible` and `exact_side`, scanned all 390 closure modules for zero escape tokens, and replayed the `Q(√7)` Hämäläinen eight-tilt upper bound and full conditional reduction `(forall i, Excluded i) -> exact_side` in two independent kernels (`Lean 4.36.0` and `nanoda_bin`).
+
+      The review also independently checked the 21-mark cover and 187-orbit transversal clean-room, verified negative decoder rejection, and built `27/45` obstruction modules (`149/187` classes, `118` in both kernels) plus `14/223` leaf modules. Because the remaining 38 classes (including all 18 leaf classes) and final assembly have not yet been built locally (`think-x6d4`), `T-451` stands at `V0/C1`.
+    scope:
+      n_values: [18]
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        Reports a kernel-only, zero-native_decide Lean 4.36.0 formalization of the classic
+        open case s(18) = (7 + √7)/2 (formalizing T-383, MIT licence), with the upper bound,
+        full conditional reduction, and 149/187 classes already replayed in two independent
+        kernels while awaiting full local replay under think-x6d4.
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S5 from docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Bystrov s18 Lean 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      One reported kernel-only Lean 4.36.0 formalization (`E-n018-bystrov-1293-lean-report`,
+      `reported_method: proof-assistant-checked`) carrying the blind Stage 4 review as its
+      `external_review` (`informally-verified`), paired with the two-kernel partial replay
+      and 390-module trust-base audit (`E-n018-bystrov-1293-lean-partial-replay`, `claim:
+      derived-structure`). Stands at `V0/C1` because 38 of 187 classes (including all 18
+      leaf classes) remain unbuilt locally (`think-x6d4`); does not displace `T-383` on
+      `n-018.md`'s `reported_lower_bound`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 review lane lane-r1293 (think-hema, distinct AI system family from OpenAI Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-16'
+        scope: >-
+          390-module escape-token scan, statement audit, two-kernel (Lean 4.36.0 + nanoda)
+          replay of upper bound and full conditional reduction, clean-room 21-mark cover and
+          187-orbit transversal checks, negative decoder test, and partial build of 149/187
+          classes (118 in both kernels). Remaining 38 classes deferred to think-x6d4.
+        verdict: accepted
+        covers: [T-451]
+    evidence:
+      - E-n018-bystrov-1293-lean-report
+      - E-n018-bystrov-1293-lean-partial-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+      - packing/resources/web/bystrov-1293-review-2026-12-16/README.md
+      - packing/resources/web/bystrov-1293-review-2026-12-16/out/replay/replay-summary.json
+      - packing/resources/web/bystrov-1293-review-2026-12-16/out/after-freeze/lean-audit-closure.json
+    unfinished_confirmations:
+      - what: >-
+          Full independent Lean 4.36.0 + leanchecker/nanoda replay of all 390 closure
+          modules (remaining 18 obstruction modules, 209 leaf modules, and final assembly) at
+          ViktorBystrov72/math@b8287ded confirming #print axioms ConjectureLab.Pack18.exact_side
+          for V3/C3 promotion
+        rung: C3
+        link: think-x6d4
+        estimated_cost:
+          cpu_hours: 14
+          cpu_hours_high: 25
+          basis: >-
+            Author's recorded 13.6 CPU-h of leanchecker over 390 modules plus local Lean
+            4.36.0 elaboration time for the remaining 38 classes in
+            docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md.
+          priced: '2026-12-16'
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1293 (Viktor Bystrov, MIT licence)
+      at V0/C1 (S5, second certificate formalizing T-383). Full local replay is inside the
+      project compute cap and tracked under think-x6d4. Zero third-party Lean files
+      retained in Git under OR-18.
+    next_rung: >-
+      Completing the local Lean 4.36.0 + leanchecker/nanoda replay of the remaining 38
+      classes and final assembly (think-x6d4) with retained axiom receipts would promote
+      T-451 to V3/C3 (and, as a kernel-checked optimality proof, settle n = 18 in the
+      verified lane); a second adversarial review and human formalization reviews would
+      reach V4/C4 and V5/C5.
+
+  - id: T-452
+    kind: formalization
+    proves_kind: optimality
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: 'Hosono reports kernel-only Lean 4 proof of `s(11) = 3.87708359…` (`T-060`) and 8 layouts (`T-112`)'
+    claim: |-
+      Hiroaki Hosono (`wand125`) reports a self-contained, kernel-only Lean 4.29.0-rc8 formalization ("P1 Clip r9", `114` modules, `6,819` lines, `0` `native_decide`, `205` `decide +kernel` checks, axioms `propext`, `Classical.choice`, `Quot.sound` only) proving `S11.Single.completed`: `s(11) = 3.87708359002281…` (formalizing `T-060`) and that at side `aT` there are exactly 8 optimal unlabelled layouts in a fixed box, the `D_4` images of Trump's packing (formalizing `T-112`) (16 December 2026, `wand125/square-packing`, `lean/n11-four-sections/`, `jlevy/squares#1297`, unnamed AI tools disclosed).
+
+      The blind Stage 4 review (Claude, `think-ngva`) verified faithful unrestricted packing semantics in `S11.Single.completed`, found `0` escape tokens across all 114 modules, independently checked the degree-8 algebraic endpoint `T` and all 8 Trump layouts over `Q(u)`, rebuilt `72/114` modules byte-for-byte against both of the author's recorded builds (`71/72` also passing `leanchecker`), and verified all geometry and conditional theorems given `Resolved Fits` on the three standard axioms (`22/32` axiom queries). Because the remaining 42 witness-chain modules proving `Resolved Fits` hit host memory limits (`> 10 GiB` per `Run` module, tracked under `think-r88c`) and new files carry no open-source licence (F5), `T-452` stands at `V0/C1`.
+    scope:
+      n_values: [11]
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: >-
+        Substantive kernel-only, zero-native_decide Lean 4 formalization unifying both
+        T-060 optimality and T-112 eight-layout classification at n = 11 in 114 modules
+        (down from 4,257 modules in the earlier collaborative formalization), with 72/114
+        modules already reproduced byte-for-byte while awaiting high-RAM witness-chain
+        replay under think-r88c.
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S3 from docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[wand125 n11 Lean eight layouts 2026-12-16]'
+      published: '2026-12-16'
+    composition: >-
+      One reported kernel-only Lean 4.29.0-rc8 formalization (`E-n011-wand125-1297-lean-report`,
+      `reported_method: proof-assistant-checked`) carrying the blind Stage 4 review as its
+      `external_review` (`informally-verified`), paired with the 72-module byte-for-byte
+      partial replay and 114-module trust-base audit (`E-n011-wand125-1297-lean-partial-replay`,
+      `claim: derived-structure`). Stands at `V0/C1` because the 42 witness-chain modules
+      proving `Resolved Fits` remain unbuilt locally (`think-r88c`).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 review lane lane-r1297 (think-ngva; producer AI tools unnamed)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-16'
+        scope: >-
+          114-module escape-token scan, statement audit of S11.Single.completed, exact Q(u)
+          verification of T and eight Trump layouts, byte-for-byte local rebuild of 72/114
+          modules (71/72 with leanchecker), and 22/32 axiom queries. 42 witness-chain
+          modules deferred to think-r88c due to > 10 GiB per-module RAM.
+        verdict: accepted
+        covers: [T-452]
+    evidence:
+      - E-n011-wand125-1297-lean-report
+      - E-n011-wand125-1297-lean-partial-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+      - packing/resources/web/wand125-1297-review-2026-12-16/README.md
+      - packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/replay-chain.json
+      - packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/replay-leanchecker.json
+      - packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/lean-closure-trifinal.json
+    unfinished_confirmations:
+      - what: >-
+          Full independent Lean 4.29.0-rc8 + leanchecker replay of the remaining 42
+          witness-chain modules proving Resolved Fits (requiring > 10 GiB RAM per Run
+          module) at wand125/square-packing@e2c24cab confirming #print axioms for
+          S11.Single.completed for V3/C3 promotion
+        rung: C3
+        link: think-r88c
+        estimated_cost:
+          cpu_hours: 8
+          cpu_hours_high: 20
+          basis: >-
+            Extrapolated from Run0's ~10 min and ~10 GiB peak RAM across the remaining 42
+            witness-chain modules in
+            docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md.
+          priced: '2026-12-16'
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1297 (Hiroaki Hosono / wand125) at
+      V0/C1 (S3, unified second certificate formalizing both T-060 optimality and T-112 eight
+      optimal layouts). Reused Steps modules carry MIT; new files carry no open-source
+      licence (F5), and zero third-party Lean files are retained in Git under OR-18.
+    next_rung: >-
+      Completing the high-RAM Lean 4.29.0-rc8 + leanchecker replay of the remaining 42
+      witness-chain modules (think-r88c) with retained axiom receipts would promote T-452
+      to V3/C3; clarifying licence and AI-tool provenance plus a second adversarial review
+      and human formalization reviews would reach V4/C4 and V5/C5.
+
+  - id: T-453
+    kind: case-exclusion
+    registered: '2026-12-19'
+    landed: '2026-12-19'
+    headline: 'At `n = 30`, side `< 6` requires `≥ 13` centers within `497/400` of a wall (Park, de Winter)'
+    claim: |-
+      David Park and Joost de Winter prove a structural necessary condition for `n = 30`: any packing of 30 unit squares in a square of side `< 6` must have at least `13` tile centers within distance `< 497/400 = 1.2425` of a container wall (equivalently, at most `17` deep centers inside `(497/400, 6 - 497/400)^2`; 18 December 2026, `jlevy/squares#1328`, `davidpark7500-code/frontier-square-packing`, `Boundary-check.zip`, MIT licence, ChatGPT/Codex assistance disclosed).
+
+      Assuming at least 18 deep centers partitions `(497/400, 6 - 497/400)^2` into 25 cells of side `703/1000` (each holding at most one center), yielding `60,645` `D_4` orbits of 18-cell patterns (`34,011` disk-excluded, `26,634` surviving including Pattern P). Exclusions A (`26,633` non-P masks), B (`40` side-strip triples), and C (`7` four-corner intervals) eliminate every case via continuous-angle separating-axis integer bounds and the wall inequality `(U - 1/2)^2 + (V - 1/2)^2 >= 1/4`.
+
+      The blind Stage 4 review (Gemini, distinct AI system family) audited the reduction line-by-line, checked all `5,137,712` `ff` table entries against 50-digit `Decimal` infima (`0` inward violations) and `100,000` continuous contacts (`0` failures), replayed all `26,680/26,680` cases locally on unmodified `boxes.cpp` (`831/831` non-`K=4` exact node-for-node match; `25,848` `K=4` plus `1` `libc++` tie-break case closed at `K=8`), passed UBSan and `controls.sh` (`8/8` profiles), spot-checked `2,025` orbits and `15` masks in clean-room Python, and verified `8/8` mutant controls (`M1`–`M5d`). Proves no numerical lower bound on `s(30)`.
+    scope:
+      n_values: [30]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Cleanly verified (V3/C3) structural necessary condition for n = 30 ruling out any
+        packing below side 6 with 18 or more deep centers (forcing at least 13 centers
+        within 497/400 of a wall), without advancing the numerical lower bound on s(30).
+      scored: '2026-12-19'
+      by: Stage 5 registration, confirming S2 from docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[Park de Winter n30 13 centers 2026-12-18]'
+      published: '2026-12-18'
+    composition: >-
+      One reported structural claim (`E-n030-park-1328-13-centers-report`) paired with the
+      full local replay and clean-room lookup-table audit (`E-n030-park-1328-13-centers-replay`,
+      `derived-structure`, `exact-algebraic`, `same-implementation`, `26,680/26,680` cases
+      closed). Confirmed, reproduced with the producer's code at `V3/C3`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+        kind: adversarial
+        reviewer: Gemini (Google), blind Stage 4 mathematical review lane J (distinct AI system family from OpenAI ChatGPT/Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-19'
+        scope: >-
+          Line-by-line audit of Boundary-check.pdf, boxes.cpp, enumerate.cpp, controls.cpp,
+          and verify.py; 50-digit Decimal audit of all 5,137,712 ff entries and 100,000
+          continuous contacts; full 26,680/26,680 local replay (~25.8 CPU-min); UBSan checks;
+          clean-room Python spot-checks; and 8/8 negative/mutant controls (M1-M5d).
+        verdict: accepted
+        covers: [T-453]
+    evidence:
+      - E-n030-park-1328-13-centers-report
+      - E-n030-park-1328-13-centers-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+      - packing/resources/web/park-1328-review-2026-12-19/README.md
+      - packing/resources/web/park-1328-review-2026-12-19/out/SUMMARY.json
+      - packing/resources/web/park-1328-review-2026-12-19/out/custody.json
+      - packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-audit.json
+      - packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-spotcheck.json
+      - packing/resources/web/park-1328-review-2026-12-19/out/mutants-only.json
+      - packing/resources/web/park-1328-review-2026-12-19/out/replay-non-k4.json
+    controls:
+      - packing/resources/web/park-1328-review-2026-12-19/out/mutants-only.json
+    notes: >-
+      Registered on 19 December 2026 for jlevy/squares#1328 (David Park and Joost de Winter,
+      MIT licence) at V3/C3 (S2). Proves a structural necessary condition only (no numerical
+      lower bound on s(30)). Non-blocking finding F1 notes missing std::sort tie-breaker in
+      boxes.cpp:265 under macOS libc++ on K=4. Zero third-party bytes in Git under OR-18.
+    next_rung: >-
+      An independent clean-room re-implementation of all 26,680 cases would elevate
+      confirmation to independent-implementation; a second adversarial review and retained
+      human oversight record would reach V4/C4.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

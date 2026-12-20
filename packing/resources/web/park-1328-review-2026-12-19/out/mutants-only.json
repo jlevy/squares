@@ -1,0 +1,38 @@
+{
+  "M1_pattern_P_not_excluded": {
+    "stdout": "29028027 2 20001",
+    "flag": 2,
+    "pass": true
+  },
+  "M2_feasible_D10000_not_excluded": {
+    "stdout": "1568703 1 260",
+    "flag": 1,
+    "pass": true
+  },
+  "M3_relaxed_C_vacuous_corner_not_excluded": {
+    "stdout": "-1 2 20001",
+    "flag": 2,
+    "pass": true
+  },
+  "M4_relaxed_B_wide_strip_not_excluded": {
+    "stdout": "7 2 20001",
+    "flag": 2,
+    "pass": true
+  },
+  "M5a_dropped_row_rejected": {
+    "returncode": 1,
+    "rejected": true
+  },
+  "M5b_duplicate_row_rejected": {
+    "returncode": 1,
+    "rejected": true
+  },
+  "M5c_wrong_symmetry_run_mask_rejected": {
+    "returncode": 1,
+    "rejected": true
+  },
+  "M5d_tampered_node_count_rejected": {
+    "returncode": 1,
+    "rejected": true
+  }
+}
