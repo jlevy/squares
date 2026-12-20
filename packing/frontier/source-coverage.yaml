@@ -16900,7 +16900,7 @@ sources:
   title: >-
     Gold14526’s full replay, 428-terminal coverage audit, and 185-orbit UBSan check for
     s(18) = (7 + √7)/2 (issue 1348)
-  role: source-repository
+  role: first-party-release
   url: https://github.com/jlevy/squares/issues/1348
   local: resources/web/gold14526-1348-review-2026-12-20/
   source_key: '[Gold14526 n18 verification 2026-12-20]'

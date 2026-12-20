@@ -52,10 +52,10 @@ from tests import site_browser
 #: Wave 2B (2026-12-19: T-436..T-444) closes 9 more open cases (n = 19, 114, 137, 162, 189,
 #: 218, 249, 282, 317): +1 in 1..100, +5 in 1..200, +9 in 1..324 and 1..1024.
 FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (55, 45),
-    "n=1..200": (87, 113),
-    "n=1..324": (119, 205),
-    "n=1..1024": (175, 849),
+    "n=1..100": (56, 44),
+    "n=1..200": (88, 112),
+    "n=1..324": (120, 204),
+    "n=1..1024": (176, 848),
 }
 
 # Source-reported closures from T-062 to T-064, and T-066 and T-067 at n = 59 and 77,

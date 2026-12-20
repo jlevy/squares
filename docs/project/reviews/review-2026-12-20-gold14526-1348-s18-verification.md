@@ -402,7 +402,7 @@ Applying `epistemics.md` and `packing/devtools/check_results.py` literally:
 2. **Recommended registration structure (for the Stage 5 records lane):**
    - **Promote `T-383` from `V0/C1` to `V3/C3` (`S5`) and close `packing/frontier/n-018.md`**
      (`status: proved`, `verified_lower_bound: (7/2) + (1/2)sqrt(7)`, superseding `T-445`
-     at `n = 18` while leaving `E-lifted-q7-upper` on `verified_upper_bound`). Cite:
+     at `n = 18` while leaving `E-lifted-q7-upper` on the verified upper-bound lane). Cite:
      - `E-n018-mira-cult-1050-full-replay` (`origin: replayed-here`, `claim: exact-value`,
        `method: exact-algebraic`, `relationship_to_generator: same-implementation`,
        `coverage: full`, pointing to the OR-18 receipt packet
