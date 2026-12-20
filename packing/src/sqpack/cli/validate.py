@@ -162,15 +162,19 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # third-party replayed and audited by Gold14526 in #1348, companion T-455) from V0/C1
     # to V3/C3, closing n = 18 in the verified lane (already reported-proved on T-383):
     # formal-open falls by 1 in every corpus, while reported-open is unchanged.
-    "n=1..100": (44, 41, 0),
-    "n=1..200": (112, 109, 0),
-    "n=1..324": (204, 201, 0),
-    # Readiness tripwire for n = 1..1024: n = 1..324 (204, 201, 0) plus the 700
+    # 2026-12-20: Wave 4 promotes wlo2's T-382 (s(31) = 6, #1132, verified via Joost de
+    # Winter's fast MIT-licensed chord-branching verifier in #1355, companion T-459) from
+    # V0/C1 to V3/C3, closing n = 31 in the verified lane (already reported-proved on
+    # T-382): formal-open falls by 1 in every corpus, while reported-open is unchanged.
+    "n=1..100": (43, 41, 0),
+    "n=1..200": (111, 109, 0),
+    "n=1..324": (203, 201, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (203, 201, 0) plus the 700
     # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
     # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
     # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
     # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (848, 817, 0),
+    "n=1..1024": (847, 817, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the

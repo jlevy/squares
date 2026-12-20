@@ -324,18 +324,17 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The two 20 December S5 s(18) items (Viktor Bystrov's Lean 4 formalization report
-    # T-451 and Mira Cult / Gold14526's confirmed s(18) = (7 + sqrt(7))/2 optimality T-383
-    # with companion audit T-455) plus Wave 2B's 19 December S5 family landmark
-    # (s(k^2 - 7) = k for k >= 11 + 201 lower bounds T-437..T-444) lead the box.
-    # Earlier S5 items stay in the archive.
+    # The three 20 December S5 items (Viktor Bystrov's Lean 4 formalization report T-451,
+    # Mira Cult / Gold14526's confirmed s(18) = (7 + sqrt(7))/2 optimality T-383 with
+    # companion audit T-455, and wlo2 / Joost de Winter's confirmed s(31) = 6 optimality
+    # T-382 with companion audit T-459) lead the box. Earlier S5 items stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
         "bystrov-s18-lean4-formalization-t451",
         "mira-cult-gold14526-s18-optimality-confirmed",
-        "k2-minus-7-family-breakthrough-and-201-lower-bounds",
+        "wlo2-de-winter-t382-s31-proved",
     ]
     bystrov = cards["bystrov-s18-lean4-formalization-t451"]
     assert 'datetime="2026-12-20"' in bystrov
@@ -346,7 +345,12 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     assert "T-383" in s18
     assert "T-455" in s18
     assert "V3/C3" in s18
-    k2m7 = cards["k2-minus-7-family-breakthrough-and-201-lower-bounds"]
+    s31 = cards["wlo2-de-winter-t382-s31-proved"]
+    assert 'datetime="2026-12-20"' in s31
+    assert "T-382" in s31
+    assert "T-459" in s31
+    assert "V3/C3" in s31
+    k2m7 = archive_cards["k2-minus-7-family-breakthrough-and-201-lower-bounds"]
     assert 'datetime="2026-12-19"' in k2m7
     assert "T-437" in k2m7
     assert "V3/C3" in k2m7
@@ -421,6 +425,7 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             ("Joost de Winter", "joost-de-winter"),
             ("Poojan Vachharajani", "poojan-vachharajani"),
         ),
+        "wlo2-de-winter-t382-s31-proved": (("Joost de Winter", "joost-de-winter"),),
         "k2-minus-6-family-breakthrough-25-cases-closed": (
             ("Poojan Vachharajani", "poojan-vachharajani"),
             ("Joost de Winter", "joost-de-winter"),
@@ -473,7 +478,7 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
         )
         cards = _cards(rendered)
         assert "bystrov-s18-lean4-formalization-t451" in cards
-        assert "k2-minus-7-family-breakthrough-and-201-lower-bounds" in cards
+        assert "wlo2-de-winter-t382-s31-proved" in cards
         if every:
             assert "wlo2-s27-exact-optimality" in cards
             assert "fitzharding-n19-reported-proof" in cards

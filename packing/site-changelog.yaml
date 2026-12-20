@@ -6,6 +6,62 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: wlo2-de-winter-t382-s31-proved
+  date: '2026-12-20'
+  title: 'Exact Optimality Confirmed for Thirty-One Squares, s(31) = 6 (T-382, T-459)'
+  significance:
+    score: 5
+    rationale: >-
+      Closes the central open integer-optimum case n = 31 at the trivial 6 by 6 grid side
+      s(31) = 6 and settles the k = 6 case of s(k squared minus 5) = k by promoting wlo2’s
+      T-382 from V0/C1 to V3/C3 (bringing proved cases to 121 of 324) following Joost de
+      Winter’s fast MIT-licensed chord-branching and arc-pair alternative verification
+      package (issue 1355, companion audit T-459), which cuts full UBSan verification from
+      230 CPU-hours to 0.21 CPU-hours with zero unlicensed dependency and 10/10
+      cross-platform canonical table parity.
+  topics:
+  - optimality
+  - verification
+  categories:
+  - records
+  pull_requests:
+  - 1354
+  issues:
+  - 1132
+  - 1355
+  result_ids:
+  - T-382
+  - T-459
+  summary: >-
+    `wlo2`’s exact proof of **s(31) = 6** (`T-382`, issue 1132) is promoted from `V0/C1`
+    to **`V3/C3`** — closing open case n = 31 at the trivial 6 × 6 grid (`121` proved out
+    of `324`) and settling `k = 6` of `s(k² − 5) = k` — following
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s fast MIT-licensed
+    chord-branching and fresh arc-pair alternative verification (`T-459`, issue 1355),
+    which removes both the 230 CPU-hour compute blocker and all unlicensed upstream code.
+  details: >-
+    **Full three-mode local replay under UBSan and 10/10 cross-platform parity (`V3/C3`,
+    `shared-components`, `third_party_replayed`).** Sharing only `wlo2`’s four
+    MIT-licensed inputs (`cover6.py`, `initial-64`, `cert-64`, `classes.csv` at
+    `c9e65f42`) with zero dependency on unlicensed `Mira-Cult/math`, Joost de Winter’s
+    `s31_chords_dec20` package (`T-459`, `V3/C3`, `S3`, MIT licence) checks all 2,112
+    starting outer polygons in exact arbitrary-precision Farkas arithmetic (`start.py`,
+    221,738 implications) and closes all 273 mirror orbits in 127,123 end states (17,067
+    line branchings, 694 coordinate splits, max depth 18) with a 619-line integer C++17
+    verifier (`check.cc`). In our blind Stage 4 review (Gemini), local replays on macOS
+    arm64 / Apple clang 21.0.0 passed in optimized (72.613 s wall / 0.1095 CPU-h),
+    `--plain` (98.510 s / 0.1552 CPU-h), and strict fatal UBSan (130.517 s / 0.2097
+    CPU-h, 0 UBSan trips) modes with **10/10 exact canonical non-resource table SHA-256
+    parity** across Linux GCC 13.3, GCC 14.2, Clang 18.1, and macOS Apple clang 21.0.0,
+    alongside `audit.py`, 2,989 random packings (786,618 tile checks, 0 violations), and
+    16/16 independent reviewer controls and negative mutants rejected. Theorem credit
+    stays with `wlo2` (`T-382`), and zero third-party source bytes are committed in Git
+    under OR-18.
+  references:
+  - label: 'Blind stage 4 review of issue 1355 (de Winter short second computation for s(31) = 6)'
+    target: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+  - label: 'Blind stage 4 review of issue 1132 (wlo2 s(31) = 6 optimality proof)'
+    target: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
 - id: de-winter-t458-k2-minus-8-family
   date: '2026-12-20'
   title: 'Eight-Deletion Shrinkage Family k − s(k² − 8) < 0.95/k for All k ≥ 10 Confirmed at V3/C2 (T-458)'
@@ -4203,6 +4259,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1354
+  title: 'Intake Wave 3B: register T-457 (#1351 nine LBs) & T-458 (#1352 k²−8 family), reconcile Wave 3 closes'
+  merged_at: '2026-12-20T21:54:06Z'
+  base_ref: main
+  merge_commit: fdcc7b045173dffbbe23d4d90b982fef694d23ca
 - number: 1353
   title: 'intake: Wave 3 — confirm T-180 closed-form bound (#1350) + T-456, promote T-359..T-361 (#1128), #1113 disposition, S4 News, 0-diff sync'
   merged_at: '2026-12-20T20:22:53Z'
@@ -5151,6 +5212,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1354
   - 1353
   - 1349
   - 1347

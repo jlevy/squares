@@ -618,7 +618,7 @@ lower-bound side has underused methods.
 
 Counts below are computed from the artifacts, not asserted.
 
-Of the 204 open cases, **0** have Nagamochi’s formula as their verified lower bound, and
+Of the 203 open cases, **0** have Nagamochi’s formula as their verified lower bound, and
 **187** have Karakuş’s weaker general bound in its place (T-083). Until 2 October 2026
 those 187 rested on Nagamochi’s formula; that day his Lemma 1 was found false
 ([review](../../docs/project/reviews/review-2026-10-02-nagamochi-lemma1-karakus.md),
@@ -662,7 +662,7 @@ until 2 October 2026. The count is checked against the case records by
 `devtools.check_nagamochi_bounds` (`D-430`), because earlier hand-maintained counts
 outlived their case promotions.
 
-Of the 204 open cases, 59 are still held by the trivial grid.
+Of the 203 open cases, 58 are still held by the trivial grid.
 The other 145 carry non-grid constructions.
 Within $n \le 100$, the 32 non-grid open cases comprise 12 hand-built, 11 from simulated
 annealing (ten of the eleven dated 2024–2026; $n = 53$ is Cantrell’s from 2002), 5
@@ -681,11 +681,11 @@ Ranked by gap—the best-known packing minus the verified lower bound, which is 
 | $n$ | gap | record | note |
 | --- | --- | --- | --- |
 | 58 | 0.0196 | grid | $8^2 - 6$, carried to $\frac{159607}{20000}$ by de Winter after Karakuş and Hosono (T-441) |
-| 31 | 0.0218 | grid | $6^2 - 5$, carried to $\frac{11956481}{2000000}$ by de Winter after wlo2, Hosono, Tokoharu, Özden and Levy (T-379) |
 | 93 | 0.0250 | grid | $10^2 - 7$, carried to $\frac{399}{40}$ by Karakuş after de Winter (T-438) |
 | 12 | 0.0284 | grid | $4^2 - 4$, carried to $\frac{9929}{2500}$ by unnir after Daniel, Ryu and Levy (T-274) |
 | 74 | 0.0535 | grid | $9^2 - 7$, carried to $\frac{17893}{2000}$ by Karakuş after de Winter (T-438) |
 | 26 | 0.0563 | Friedman | $(7 + 3\sqrt{2})/2$, carried to $\frac{1113}{200}$ by Michael Lingzhi Li (T-391) |
+| 43 | 0.0564 | grid | $7^2 - 6$, carried to $\frac{694363044577}{100000000000}$ by de Winter after Karakuş and Hosono (T-441) |
 
 The $n = 17$ bound is Guzhou0806 / N17 project’s R071, continuing Overbeck’s charge
 (Overbeck building on Squares Project (Joshua Levy), Mira and Guzhou0806): an exact

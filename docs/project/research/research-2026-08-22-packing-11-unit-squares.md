@@ -1152,7 +1152,7 @@ Use the structured form to query or plot; use these tables to read.
 | 25 | `5` | perfect square | classical | proved |
 | 26 | `(7/2) + (3/2)√2` | unavoidable points | Michael Lingzhi Li (2026) | proof audit pending |
 | 27 | `5 + (1/2)√2` | unavoidable points | wlo2 (2026) | proved |
-| 31 | `6` | unavoidable points | wlo2 (2026) | proof audit pending |
+| 31 | `6` | unavoidable points | wlo2 (2026) | proved |
 | 32 | `6` | counting | Evan Daniel (2026) | proved |
 | 33 | `6` | unavoidable points | Wolfram Bentz (2016) | proved |
 | 34 | `6` | Nagamochi | Hiroshi Nagamochi (2005) | proved |

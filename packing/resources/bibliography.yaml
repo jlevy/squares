@@ -6909,6 +6909,7 @@ sources:
     dated: '2026-12-03'
     lineage: independent
     credit: wlo2 after Bentz, Mira Cult, de Winter, chelokot
+    short_credit: wlo2 after Bentz et al.
     ai_assistance:
       sentence: >-
         docs/AI_ASSISTANCE.md states that Claude (Anthropic) agents in Claude Code devised
@@ -8205,6 +8206,39 @@ sources:
       952, and 953 (T-458, V3/C2, S4). Stage 4 review in
       docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md;
       first-party receipts in web/de-winter-1352-review-2026-12-20/ (zero third-party
+      bytes in Git under OR-18).
+  - key: '[de Winter s31 chords verification 2026-12-20]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-20'
+    lineage: independent
+    credit: de Winter after wlo2
+    ai_assistance:
+      sentence: >-
+        README.md and SOURCES.md state that GPT-6.3 Astra did the work under Joost de
+        Winter’s direction, while the 20 December 2026 submission commit carries a
+        Co-Authored-By: Claude Opus 5.5 trailer and Claude-Session header (finding F1).
+      marker: GPT-6.3 Astra
+      anchor: T-459
+    note: >-
+      JoostdeWinter/square-packing at a51d037df0225d20bf66aacc366a699c66cc72d4
+      (s31_chords_dec20/, tree 9d0a5da69b43157c286af47e4e0f1c0c4335eac7, 26 files, 24/24
+      SHA256SUMS verified, MIT licence), reported in jlevy/squares#1355: fast alternative
+      verification of wlo2’s s(31) = 6 optimality theorem (T-382, #1132) via a fresh
+      619-line C++17 integer chord-branching and arc-pair verifier (check.cc) plus exact
+      arbitrary-precision Farkas starting-table verifier (start.py, 145 lines) with zero
+      dependency on unlicensed Mira-Cult/math, sharing wlo2’s four MIT-licensed inputs
+      (cover6.py, initial-64, cert-64, classes.csv at c9e65f42). Closes all 273 mirror
+      orbits in 127,123 end states (17,067 line branchings, 694 coordinate splits, max
+      depth 18) in 72.6 s wall / 0.11 CPU-h optimized, 98.5 s / 0.16 CPU-h --plain, and
+      130.5 s / 0.21 CPU-h strict fatal UBSan (0 trips) with 10/10 cross-platform
+      canonical table parity across Linux GCC 13.3, GCC 14.2, Clang 18.1, and macOS arm64
+      Apple clang 21.0.0 and 16/16 independent controls and mutants rejected. Promotes
+      T-382 to V3/C3 (S5, closing n = 31) alongside companion audit T-459 (V3/C3, S3).
+      Stage 4 review in
+      docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md;
+      first-party receipts in web/de-winter-1355-review-2026-12-20/ (zero third-party
       bytes in Git under OR-18).
 credited_names:
   Joshua Levy: Levy

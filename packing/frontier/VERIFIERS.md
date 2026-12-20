@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **435** programs: **90** external and **345** first-party; **309** decide claims and **126** check premises.
-- **963** of **1296** evidence entries name the programs that verified them: 493 independently re-implemented, 375 reproduced with the producer’s code, 66 re-implemented, sharing the producer’s components, 29 no relation: a proof, a derivation or a report.
+- **437** programs: **91** external and **346** first-party; **310** decide claims and **127** check premises.
+- **966** of **1300** evidence entries name the programs that verified them: 493 independently re-implemented, 376 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 29 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -467,6 +467,8 @@ second implementation agrees.
 | [`V-de-winter-1351-review-exact`](#v-de-winter-1351-review-exact) | Stage 4 clean-room exact Fraction audit and 8-mutant UBSan harness for issue 1351 | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-de-winter-1352-source-contraction`](#v-de-winter-1352-source-contraction) | verify.py | Joost de Winter | external | decides | 1 | 1 |
 | [`V-de-winter-1352-review-exact`](#v-de-winter-1352-review-exact) | Stage 4 clean-room exact Fraction audit | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-de-winter-1355-chords-verify`](#v-de-winter-1355-chords-verify) | verify.py | Joost de Winter | external | decides | 3 | 2 |
+| [`V-de-winter-1355-review-cleanroom`](#v-de-winter-1355-review-cleanroom) | Stage 4 custody parity audit | Squares Project (Levy) | first-party | premises | 2 | 2 |
 
 ## By Program
 
@@ -8392,6 +8394,40 @@ First-party clean-room exact Fraction audit, boundary stress test, and 8-mutant 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1352-k2m8-family-proof` | audited here | not applicable | full, 5 of 5: Complete local UBSan replay of the side-23 FAMILY66P reference cover (100% SHA-256 parity with T-443), complete clean-room exact Fraction verification of all 5 finite margins, uniform k >= 32 quadratic forward differences, all 22 rows of eight.csv, independence from #1351 across 10 <= k <= 29, 714 boundary slices, and 8/8 negative mutant rejections, paired with complete line-by-line first-principles audit of the Sections 2 to 8 analytic contraction proof. | T-458 |
+
+### `V-de-winter-1355-chords-verify`
+
+**verify.py, start.py, check.cc, controls.cc, compare.py, audit.py, tests/{run_tests.py,random_packings.cc}, sharing wlo2’s data/cover6.py** · Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python chord-branching and fresh arc-pair alternative verification package in JoostdeWinter/square-packing@a51d037df022 (s31_chords_dec20/, tree 9d0a5da69b43157c286af47e4e0f1c0c4335eac7, 26 files, 24/24 SHA256SUMS verified, MIT licence, jlevy/squares#1355): verifies all 2,112 starting outer polygons in exact arbitrary-precision Python integers (start.py, 145 lines, 221,738 Farkas implications) and closes all 273 mirror orbits of wlo2’s s(31) = 6 theorem (T-382) in 127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18) with a 619-line integer C++17 verifier (check.cc) and zero dependency on unlicensed Mira-Cult/math, sharing wlo2’s four MIT-licensed inputs (cover6.py, initial-64, cert-64, classes.csv at c9e65f42). Audited line-by-line and replayed locally on macOS arm64 / Apple clang 21.0.0 in optimized (72.613 s wall / 0.1095 CPU-h), --plain (98.510 s / 0.1552 CPU-h), and strict fatal UBSan (130.517 s / 0.2097 CPU-h, 0 UBSan trips) modes with 10/10 cross-platform canonical table parity across Linux GCC 13.3, GCC 14.2, Clang 18.1, and macOS Apple clang 21.0.0, plus audit.py and 2,989 random near-contact packing tests.
+
+- Source: [`packing/resources/web/de-winter-1355-review-2026-12-20/README.md`](../../packing/resources/web/de-winter-1355-review-2026-12-20/README.md), [`packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json`](../../packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json)
+- Versions run: SHA-256 `d13544ecfe59…`, revision `a51d037df022` (check.cc (619 lines, MIT) alongside start.py (3d96c8c7c24c4cbd6d5d7da3a7a759a81339ed7cc1ae58da314bdb03540c29fd), verify.py (6f3587838544373aedc52827b9ac2e82729d701954fb2cddb20a5ebe55f37f20), controls.cc (3b4c7ca49240c674847fe55da3eec7f8f20c1a7fae04880329141ec93338187e), and shared wlo2@c9e65f42 inputs cover6.py, initial-64, cert-64, classes.csv, kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares cover6.py, initial-64, cert-64, classes.csv; written by Joost de Winter; GPT-6.3 Astra (OpenAI) / Claude Opus 5.5 (Anthropic) (README.md and SOURCES.md credit GPT-6.3 Astra under Joost de Winter’s direction while commit a51d037df022 carries a Co-Authored-By: Claude Opus 5.5 trailer (finding F1)), with its own prompt; authorship in common with the producer’s: system-family, Separate author and fresh chord-branching + arc-pair C++17/Python verifier replacing Mira-Cult/math, sharing wlo2’s four MIT-licensed inputs (cover6.py, initial-64, cert-64, classes.csv) and sharing the Anthropic Claude trailer lineage with wlo2’s #1132 submission (finding F1).
+- Note: Receipts in packing/resources/web/de-winter-1355-review-2026-12-20/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1355-s31-replay` | replayed here | re-implemented, sharing named components | full, 273 of 273: All 273 mirror-orbit vacancy classes of wlo2’s s(31) = 6 theorem (T-382) closed locally on macOS arm64 / Apple clang 21.0.0 in 127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18) across optimized (0.1095 CPU-h), --plain (0.1552 CPU-h), and strict fatal UBSan (0.2097 CPU-h, 0 trips), together with exact rational 33-mark cover (cover6.py), exact arbitrary-precision Farkas verification of all 2,112 starting polygons (start.py, 221,738 implications), 10/10 cross-platform canonical table parity, audit.py + 2,989 random packing tests, and 16/16 independent reviewer controls and mutants rejected. | T-382 |
+| `E-de-winter-1355-s31-third-party-replay` | replayed by a third party | re-implemented, sharing named components | full, 273 of 273: Joost de Winter’s complete third-party verification of all 273 mirror orbits (127,123 end states) across 7 Linux runs (GCC 13.3, GCC 14.2, Clang 18.1, --plain, and UBSan), matching our 3 local macOS arm64 / Apple clang 21.0.0 runs (10/10 bit-identical canonical table SHA-256). | T-382 |
+| `E-de-winter-1355-s31-audit` | replayed here | reproduced with the producer’s code | full, 273 of 273: Complete local replay and line-by-line audit of Joost de Winter’s s31_chords_dec20 verification package across all 273 classes (127,123 end states, optimized / --plain / strict fatal UBSan with 0 trips, 10/10 cross-platform canonical table parity), start.py exact Farkas check (2,112 polygons, 221,738 implications), audit.py (16,384 supports, 128 midpoints, 64 chord depths), 2,989 random packings (0 violations), and 16/16 independent controls and mutants rejected. | T-459 |
+
+### `V-de-winter-1355-review-cleanroom`
+
+**Stage 4 custody parity audit, clean-room chord-depth and mirror-cut probe, and 16-control/mutant harness (R-C1, R-C2, R-M1a through R-M8c)** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party Stage 4 custody verifier, clean-room chord-depth and root mirror-cut probe, and 16-control/mutant harness for jlevy/squares#1355: verifies 24/24 submission SHA256SUMS and 5/5 byte parity of wlo2@c9e65f42 inputs (cover6.py, initial-64, cert-64, classes.csv, LICENSE), confirms min_k radiusMin[k] = 500,000 > 492,066 = max_k h[k] (strictly positive cap5 coordinates) and 64/64 live bins on central marks 15, 16, 17, runs live UBSan overflow trap (R-C1) and ASan+UBSan on 8 hardest/boundary classes (R-C2, 0 trips), and confirms strict rejection of 14/14 independent reviewer mutants (R-M1a through R-M8c) alongside 4/4 built-in controls.
+
+- Source: [`packing/resources/web/de-winter-1355-review-2026-12-20/README.md`](../../packing/resources/web/de-winter-1355-review-2026-12-20/README.md), [`packing/resources/web/de-winter-1355-review-2026-12-20/out/mutants_receipt.json`](../../packing/resources/web/de-winter-1355-review-2026-12-20/out/mutants_receipt.json), [`packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json`](../../packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md`](../../docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs Anthropic Claude and OpenAI GPT-6.3 Astra); shares no producer code.
+- Note: Receipts in packing/resources/web/de-winter-1355-review-2026-12-20/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1355-s31-replay` | replayed here | re-implemented, sharing named components | full, 273 of 273: All 273 mirror-orbit vacancy classes of wlo2’s s(31) = 6 theorem (T-382) closed locally on macOS arm64 / Apple clang 21.0.0 in 127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18) across optimized (0.1095 CPU-h), --plain (0.1552 CPU-h), and strict fatal UBSan (0.2097 CPU-h, 0 trips), together with exact rational 33-mark cover (cover6.py), exact arbitrary-precision Farkas verification of all 2,112 starting polygons (start.py, 221,738 implications), 10/10 cross-platform canonical table parity, audit.py + 2,989 random packing tests, and 16/16 independent reviewer controls and mutants rejected. | T-382 |
+| `E-de-winter-1355-s31-audit` | replayed here | reproduced with the producer’s code | full, 273 of 273: Complete local replay and line-by-line audit of Joost de Winter’s s31_chords_dec20 verification package across all 273 classes (127,123 end states, optimized / --plain / strict fatal UBSan with 0 trips, 10/10 cross-platform canonical table parity), start.py exact Farkas check (2,112 polygons, 221,738 implications), audit.py (16,384 supports, 128 midpoints, 64 chord depths), 2,989 random packings (0 violations), and 16/16 independent controls and mutants rejected. | T-459 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

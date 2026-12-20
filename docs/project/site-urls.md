@@ -931,7 +931,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/307.html | cases/307.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/308.html | cases/308.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/309.html | cases/309.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/31.html | cases/31.html | record | overview | 2026-10-03 | 2026-12-10 | live |
+| cases/31.html | cases/31.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/310.html | cases/310.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/311.html | cases/311.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/312.html | cases/312.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -2234,7 +2234,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-379.html | result/t-379.html | result | overview | 2026-12-10 | 2026-12-13 | live |
 | result/t-380.html | result/t-380.html | result | overview | 2026-12-10 | 2026-12-10 | live |
 | result/t-381.html | result/t-381.html | result | overview | 2026-12-10 | 2026-12-10 | live |
-| result/t-382.html | result/t-382.html | result | overview | 2026-12-10 | 2026-12-10 | live |
+| result/t-382.html | result/t-382.html | result | overview | 2026-12-10 | 2026-12-20 | live |
 | result/t-383.html | result/t-383.html | result | overview | 2026-12-10 | 2026-12-20 | live |
 | result/t-384.html | result/t-384.html | result | overview | 2026-12-10 | 2026-12-19 | live |
 | result/t-385.html | result/t-385.html | result | overview | 2026-12-10 | 2026-12-10 | live |
@@ -2311,6 +2311,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-456.html | result/t-456.html | result | overview | 2026-12-20 | 2026-12-20 | live |
 | result/t-457.html | result/t-457.html | result | overview | 2026-12-20 | 2026-12-20 | live |
 | result/t-458.html | result/t-458.html | result | overview | 2026-12-20 | 2026-12-20 | live |
+| result/t-459.html | result/t-459.html | result | overview | 2026-12-20 | 2026-12-20 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |

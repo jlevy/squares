@@ -2744,6 +2744,19 @@ review.
   mutant receipts in
   [web/de-winter-1352-review-2026-12-20/](web/de-winter-1352-review-2026-12-20/README.md).
 
+- **[de Winter s31 chords verification 2026-12-20]** pins Joost de Winter’s short second
+  computation for `wlo2`’s optimality theorem $s(31) = 6$ (`T-382` promoted from `V0/C1`
+  to `V3/C3`, `S5`, closing open case `n = 31`; companion audit `T-459`, `V3/C3`, `S3`),
+  [jlevy/squares#1355](https://github.com/jlevy/squares/issues/1355)
+  (`JoostdeWinter/square-packing@a51d037df022`, `s31_chords_dec20/`, 26 files, 24/24
+  `SHA256SUMS` verified, MIT licence, sharing `wlo2`’s MIT-licensed `cover6.py`,
+  `initial-64`, `cert-64`, and `classes.csv` at `c9e65f42`, zero dependency on
+  unlicensed `Mira-Cult/math`, zero third-party bytes retained under OR-18), with Stage
+  4 optimized, `--plain`, and strict fatal UBSan replays (0.11 / 0.16 / 0.21 CPU-h, 0
+  trips, 127,123 end states), 10/10 cross-platform canonical table parity, and 16/16
+  independent controls and mutants receipts in
+  [web/de-winter-1355-review-2026-12-20/](web/de-winter-1355-review-2026-12-20/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

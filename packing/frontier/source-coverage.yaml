@@ -15295,7 +15295,7 @@ sources:
     Unrestricted #1055 lower bounds (4.95, 4.99755) and [1/24, 23/25] large-angle claims
     remain blocked on unlicensed Mira-Cult/math files and are excluded.
 - id: wlo2-n31-1132-exact-2026-12-03
-  title: wlo2’s reported computer-assisted optimality proof s(31) = 6
+  title: wlo2’s computer-assisted optimality proof s(31) = 6
   role: source-repository
   url: https://github.com/wlo2/s31-exact-proof/tree/c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9
   local: resources/web/wlo2-n31-1132-review-2026-12-06/
@@ -15303,7 +15303,7 @@ sources:
   scope:
     n_values:
     - 31
-  reviewed: '2026-12-10'
+  reviewed: '2026-12-20'
   source_date: '2026-12-03'
   disposition: current-report
   replay_disposition: case-specific
@@ -15311,19 +15311,24 @@ sources:
   - frontier/results.yaml
   - frontier/n-031.md
   - resources/web/wlo2-n31-1132-review-2026-12-06/README.md
+  - resources/web/de-winter-1355-review-2026-12-20/README.md
   - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+  - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
   evidence:
   - E-n031-wlo2-1132-exact-report
   - E-n031-wlo2-1132-review-audit
+  - E-de-winter-1355-s31-replay
   notes: >-
-    T-382 (optimality, V0/C1, S5, issue #1132, think-t2ex) registers wlo2’s reported
-    s(31) = 6 claim on the reported lane of n-031.md while keeping verified_lower_bound
-    at 11956481/2000000 = 5.9782405 (T-379, V3/C3) and status open. Stage 4 verified
-    Bentz’s 33-mark cover, 64/128-bin tables, 8,979,920-leaf recount and digest
-    bijection, guards, Lean definitions, and 223 pigeonhole leaves; the ~230 CPU-h C++
-    replay is above compute policy, Lean 4.36.0 was not built locally, and the C++
-    kernel depends on unlicensed Mira-Cult/math (pinned by digest only; zero unlicensed
-    code copied).
+    T-382 (optimality, promoted from V0/C1 to V3/C3 on 2026-12-20, S5, issue #1132 with
+    fast alternative verification and audit #1355): closes n-031.md at s(31) = 6,
+    superseding T-379 (11956481/2000000 = 5.9782405) on verified_lower_bound and settling
+    the k = 6 case of s(k^2 - 5) = k. Confirmed via Joost de Winter’s MIT-licensed
+    s31_chords_dec20 verifier (check.cc + start.py, sharing wlo2’s MIT-licensed cover6.py,
+    initial-64, cert-64, and classes.csv at c9e65f42 with zero Mira-Cult dependency): all
+    273 mirror orbits closed in 127,123 end states in 0.11 CPU-h optimized / 0.16 CPU-h
+    --plain / 0.21 CPU-h strict fatal UBSan (0 trips) with 10/10 cross-platform canonical
+    table parity and 16/16 independent controls and mutants rejected. Zero third-party
+    source bytes retained in Git under OR-18.
 - id: mira-cult-n18-1050-exact-2026-11-20
   title: Mira Cult’s computer-assisted optimality proof s(18) = (7 + √7)/2
   role: source-repository
@@ -17052,6 +17057,40 @@ sources:
     clean-room exact Fraction audits, first-principles prose audit of Sections 2 to 8, and
     8/8 negative mutants. MIT licence; zero third-party source bytes retained in Git under
     OR-18.
+- id: de-winter-1355-s31-chords-2026-12-20
+  title: >-
+    Joost de Winter’s short chord-branching second computation for wlo2’s s(31) = 6
+    (issue 1355)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1355
+  local: resources/web/de-winter-1355-review-2026-12-20/
+  source_key: '[de Winter s31 chords verification 2026-12-20]'
+  scope:
+    n_values: [31]
+  reviewed: '2026-12-20'
+  source_date: '2026-12-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-031.md
+    - resources/web/de-winter-1355-review-2026-12-20/README.md
+    - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+  evidence:
+    - E-de-winter-1355-s31-third-party-replay
+    - E-de-winter-1355-s31-report
+    - E-de-winter-1355-s31-audit
+  notes: >-
+    Companion audit T-459 (V3/C3, S3) and third-party replay on T-382 (V3/C3, S5,
+    shared-components, third_party_replayed): JoostdeWinter/square-packing@a51d037df022
+    s31_chords_dec20/ (MIT licence, zero Mira-Cult dependency), sharing wlo2’s four
+    MIT-licensed inputs (cover6.py, initial-64, cert-64, classes.csv at c9e65f42). Closes
+    all 273 mirror orbits in 127,123 end states (17,067 line branchings, 694 coordinate
+    splits, max depth 18) in 72.6 s wall / 0.11 CPU-h optimized, 98.5 s / 0.16 CPU-h
+    --plain, and 130.5 s / 0.21 CPU-h strict fatal UBSan (0 trips) with 10/10
+    cross-platform canonical table parity across Linux GCC 13.3, GCC 14.2, Clang 18.1,
+    and macOS arm64 Apple clang 21.0.0 and 16/16 independent controls and mutants
+    rejected. Zero third-party source bytes retained in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

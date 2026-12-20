@@ -61,6 +61,18 @@ Mira Cult’s exact proof of **s(18) = (7 + √7)/2** (`T-383`, issue 1050) is p
 
 Issues, PRs and supporting records: [Issue \#1050](https://github.com/jlevy/squares/issues/1050) · [Issue \#1348](https://github.com/jlevy/squares/issues/1348) · [PR \#1347](https://github.com/jlevy/squares/pull/1347) · [Blind stage 4 review of issue 1348 (Gold14526 verification of s(18) = (7 + √7)/2)](docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md) · [Blind stage 4 review of issue 1050 (Mira Cult s(18) = (7 + √7)/2)](docs/project/reviews/review-2026-11-20-mira-1050-n18.md).
 
+<a id="changelog-entry-wlo2-de-winter-t382-s31-proved"></a>
+
+#### Exact Optimality Confirmed for Thirty-One Squares, s(31) = 6 (T-382, T-459)
+
+Significance S5: Closes the central open integer-optimum case n = 31 at the trivial 6 by 6 grid side s(31) = 6 and settles the k = 6 case of s(k squared minus 5) = k by promoting wlo2’s T-382 from V0/C1 to V3/C3 (bringing proved cases to 121 of 324) following Joost de Winter’s fast MIT-licensed chord-branching and arc-pair alternative verification package (issue 1355, companion audit T-459), which cuts full UBSan verification from 230 CPU-hours to 0.21 CPU-hours with zero unlicensed dependency and 10/10 cross-platform canonical table parity.
+
+`wlo2`’s exact proof of **s(31) = 6** (`T-382`, issue 1132) is promoted from `V0/C1` to **`V3/C3`** — closing open case n = 31 at the trivial 6 × 6 grid (`121` proved out of `324`) and settling `k = 6` of `s(k² − 5) = k` — following [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s fast MIT-licensed chord-branching and fresh arc-pair alternative verification (`T-459`, issue 1355), which removes both the 230 CPU-hour compute blocker and all unlicensed upstream code.
+
+**Full three-mode local replay under UBSan and 10/10 cross-platform parity (`V3/C3`, `shared-components`, `third_party_replayed`).** Sharing only `wlo2`’s four MIT-licensed inputs (`cover6.py`, `initial-64`, `cert-64`, `classes.csv` at `c9e65f42`) with zero dependency on unlicensed `Mira-Cult/math`, Joost de Winter’s `s31_chords_dec20` package (`T-459`, `V3/C3`, `S3`, MIT licence) checks all 2,112 starting outer polygons in exact arbitrary-precision Farkas arithmetic (`start.py`, 221,738 implications) and closes all 273 mirror orbits in 127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18) with a 619-line integer C++17 verifier (`check.cc`). In our blind Stage 4 review (Gemini), local replays on macOS arm64 / Apple clang 21.0.0 passed in optimized (72.613 s wall / 0.1095 CPU-h), `--plain` (98.510 s / 0.1552 CPU-h), and strict fatal UBSan (130.517 s / 0.2097 CPU-h, 0 UBSan trips) modes with **10/10 exact canonical non-resource table SHA-256 parity** across Linux GCC 13.3, GCC 14.2, Clang 18.1, and macOS Apple clang 21.0.0, alongside `audit.py`, 2,989 random packings (786,618 tile checks, 0 violations), and 16/16 independent reviewer controls and negative mutants rejected. Theorem credit stays with `wlo2` (`T-382`), and zero third-party source bytes are committed in Git under OR-18.
+
+Issues, PRs and supporting records: [Issue \#1132](https://github.com/jlevy/squares/issues/1132) · [Issue \#1355](https://github.com/jlevy/squares/issues/1355) · [PR \#1354](https://github.com/jlevy/squares/pull/1354) · [Blind stage 4 review of issue 1355 (de Winter short second computation for s(31) = 6)](docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md) · [Blind stage 4 review of issue 1132 (wlo2 s(31) = 6 optimality proof)](docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md).
+
 <a id="changelog-date-2026-12-19"></a>
 
 ### 2026-12-19

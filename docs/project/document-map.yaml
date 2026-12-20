@@ -1869,6 +1869,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+    role: review
+    authority: record
+    lifecycle: retained
 collections:
   - pattern: packing/contributors/people/*.md
     role: registry

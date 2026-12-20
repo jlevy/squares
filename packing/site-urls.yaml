@@ -7403,7 +7403,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-20'
   status: live
 - path: cases/310.html
   canonical: cases/310.html
@@ -34418,7 +34418,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-10'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-20'
   status: live
   identity:
     kind: optimality
@@ -34434,13 +34434,45 @@ urls:
     evidence:
     - E-n031-wlo2-1132-exact-report
     - E-n031-wlo2-1132-review-audit
+    - E-de-winter-1355-s31-replay
+    - E-de-winter-1355-s31-third-party-replay
     artifacts:
     - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/README.md
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/cover_receipt.json
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/table_and_fine_receipt.json
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/recount_receipt.json
     - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/guards_receipt.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/README.md
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json
+  amendments:
+  - date: '2026-12-20'
+    reason: Promoted T-382 from V0/C1 to V3/C3 (closing n = 31) with full local replay, Joost de Winter
+      third-party chord-branching replay (#1355), and second blind Stage 4 review receipts.
+    previous:
+      kind: optimality
+      scope:
+        n_values:
+        - 31
+      established: null
+      attribution:
+        source_keys:
+        - '[wlo2 s31 exact proof 2026-12-03]'
+        published: '2026-12-03'
+      builds_on: null
+      evidence:
+      - E-n031-wlo2-1132-exact-report
+      - E-n031-wlo2-1132-review-audit
+      artifacts:
+      - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+      - packing/resources/web/wlo2-n31-1132-review-2026-12-06/README.md
+      - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/cover_receipt.json
+      - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/table_and_fine_receipt.json
+      - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/recount_receipt.json
+      - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/guards_receipt.json
 - path: result/t-383.html
   canonical: result/t-383.html
   kind: result
@@ -37897,6 +37929,34 @@ urls:
     - packing/resources/web/de-winter-1352-review-2026-12-20/out/custody.json
     - packing/resources/web/de-winter-1352-review-2026-12-20/out/cleanroom_audit.json
     - packing/resources/web/de-winter-1352-review-2026-12-20/out/replay_receipts.json
+- path: result/t-459.html
+  canonical: result/t-459.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-20'
+  lastmod: '2026-12-20'
+  status: live
+  identity:
+    kind: audit
+    scope:
+      n_values:
+      - 31
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter s31 chords verification 2026-12-20]'
+      published: '2026-12-20'
+    builds_on: null
+    evidence:
+    - E-de-winter-1355-s31-report
+    - E-de-winter-1355-s31-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+    - packing/resources/web/de-winter-1355-review-2026-12-20/README.md
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json
+    - packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json
 - path: results.html
   canonical: results.html
   kind: page

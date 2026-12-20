@@ -1451,7 +1451,10 @@ poster_credits:
           horizon_min_n: 27
           sources:
             - "[wlo2 s27 exact proof 2026-12-02]"
+            - "[wlo2 s31 exact proof 2026-12-03]"
             - "T-367"
+            - "T-382"
+          note: "s(31) = 6 (T-382) confirmed at V3/C3 on 2026-12-20 via Joost de Winter's fast chord-branching verifier (T-459, #1355)."
 
     - label: "Xu"
       contributor_id: "ryan-xu"

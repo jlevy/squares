@@ -220,11 +220,12 @@ def _entry(records: view.Records, entry: str, **changed: Any) -> Mapping[str, An
 def test_a_superseded_entry_whose_bound_still_stands_is_refused(records: view.Records) -> None:
     """The mismatch one way: marked superseded, and still the best on record. T-438
     holds verified lower bounds including n = 93 (T-422 at n = 28 stood here until
-    2026-12-19, when T-440 superseded it), and T-379 holds the verified bound at n = 31.
+    2026-12-19, when T-440 superseded it), and T-382 holds the verified bound at n = 31
+    (T-379 at n = 31 stood here until 2026-12-20, when T-382 superseded it).
     The reported lane is held too: n = 11's record reports the proved value as the source
     rounds it, below the verified one."""
     assert view.standing(records.results["T-438"], records) == view.HOLDS
-    for entry, n in (("T-438", 93), ("T-379", 31)):
+    for entry, n in (("T-438", 93), ("T-382", 31)):
         (verified,) = check_standing.problems(records.results[entry], view.SUPERSEDED, records)
         assert f"{entry} is superseded, yet at n = {n}" in verified
         assert "no worse than the verified one" in verified

@@ -79800,4 +79800,187 @@ evidence:
       record). Zero third-party source bytes retained in Git under OR-18.
     source_reviewed: '2026-12-20'
 
+  - id: E-de-winter-1355-s31-replay
+    claim: exact-value
+    scope:
+      n_values: [31]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+      - 'cover6.py (wlo2@c9e65f42 tools/cover6.py, SHA-256 ce83884ff3a49c97eaaa1a8cad69cddbe841898ceb2527a340e9f051a4dcdd8c)'
+      - 'initial-64 (wlo2@c9e65f42 lean_cover/part2/initial-64, SHA-256 55f320de1f4df00e8f85deaaad067c9ef65cccc5b9d520ad743a3bac59a01526)'
+      - 'cert-64 (wlo2@c9e65f42 lean_cover/part2/cert-64, SHA-256 7d0d3eed29947bcf3590333b8ecfffd2680e5455007fefa5556f3603c2d94176)'
+      - 'classes.csv (wlo2@c9e65f42 data/classes.csv, SHA-256 ad47ca604ff56c9da7d566150ea797940f7ed854e7c84bdc8362c59ecbc74028)'
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[wlo2 s31 exact proof 2026-12-03]'
+    certificate: packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json
+    replay: >-
+      With JoostdeWinter/square-packing@a51d037df0225d20bf66aacc366a699c66cc72d4
+      (s31_chords_dec20/, tree 9d0a5da69b43157c286af47e4e0f1c0c4335eac7, MIT) and wlo2’s
+      four MIT-licensed inputs from wlo2/s31-exact-proof@c9e65f42 staged outside the
+      repository, verify 24/24 SHA256SUMS and 5/5 wlo2 SHA-256 parity, run
+      python3 -IB verify.py --jobs 6 (72.613 s wall, 394.172 s / 0.1095 CPU-h, 273/273
+      classes, 127,123 end states, 0 stalled, 0 failed), python3 -IB verify.py --plain
+      --jobs 6 (98.510 s wall, 0.1552 CPU-h, bypassing Arcs::coarse()), and strict fatal
+      UBSan build (-O2 -ffp-contract=off -fsanitize=undefined -fno-sanitize-recover=undefined
+      -Wall -Wextra, 130.517 s wall, 0.2097 CPU-h, 0 UBSan trips), confirm 10/10
+      cross-platform canonical table parity (SHA-256
+      c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407) via compare.py,
+      run audit.py + tests/run_tests.py (2,989 random packings, 0 violations), and run
+      16/16 independent reviewer controls and negative mutants (R-C1, R-C2 ASan+UBSan on
+      8 classes, R-M1a through R-M8c) as recorded in
+      packing/resources/web/de-winter-1355-review-2026-12-20/out/.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1355-chords-verify
+      - V-de-winter-1355-review-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 273 mirror-orbit vacancy classes of wlo2’s s(31) = 6 theorem (T-382) closed
+          locally on macOS arm64 / Apple clang 21.0.0 in 127,123 end states (17,067 line
+          branchings, 694 coordinate splits, max depth 18) across optimized (0.1095 CPU-h),
+          --plain (0.1552 CPU-h), and strict fatal UBSan (0.2097 CPU-h, 0 trips), together
+          with exact rational 33-mark cover (cover6.py), exact arbitrary-precision Farkas
+          verification of all 2,112 starting polygons (start.py, 221,738 implications),
+          10/10 cross-platform canonical table parity, audit.py + 2,989 random packing
+          tests, and 16/16 independent reviewer controls and mutants rejected.
+        checked: 273
+        of: 273
+    limitations: >-
+      Re-implemented C++17/Python chord-branching and arc-pair verifier replacing
+      Mira-Cult/math, sharing wlo2’s four MIT-licensed inputs (cover6.py, initial-64,
+      cert-64, classes.csv) verbatim (shared-components); note cover6.py’s premise was
+      also proved clean-room by r1132_cover.py in #1132 and initial-64/cert-64 are
+      independently checked by start.py. Both Stage 4 blind reviews on T-382 (2026-12-06
+      and 2026-12-20) used Gemini (not two distinct AI families and not a human oversight
+      record). MIT licence; zero third-party source bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-20'
+
+  - id: E-de-winter-1355-s31-third-party-replay
+    claim: exact-value
+    scope:
+      n_values: [31]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: independent-external
+    relationship_to_generator: shared-components
+    shared_components:
+      - 'cover6.py (wlo2@c9e65f42 tools/cover6.py, SHA-256 ce83884ff3a49c97eaaa1a8cad69cddbe841898ceb2527a340e9f051a4dcdd8c)'
+      - 'initial-64 (wlo2@c9e65f42 lean_cover/part2/initial-64, SHA-256 55f320de1f4df00e8f85deaaad067c9ef65cccc5b9d520ad743a3bac59a01526)'
+      - 'cert-64 (wlo2@c9e65f42 lean_cover/part2/cert-64, SHA-256 7d0d3eed29947bcf3590333b8ecfffd2680e5455007fefa5556f3603c2d94176)'
+      - 'classes.csv (wlo2@c9e65f42 data/classes.csv, SHA-256 ad47ca604ff56c9da7d566150ea797940f7ed854e7c84bdc8362c59ecbc74028)'
+    origin: independently-external
+    novelty: previously-published
+    source_key: '[de Winter s31 chords verification 2026-12-20]'
+    certificate: packing/resources/web/de-winter-1355-review-2026-12-20/out/SUMMARY.json
+    replay: >-
+      Joost de Winter’s seven full third-party Linux verification runs of wlo2’s s(31) = 6
+      theorem (GCC 13.3 reference, Clang 18.1, GCC 13.3 --plain, GCC 13.3 UBSan, and
+      GCC 14.2 4-worker, 6-worker, and repeat runs) archived in
+      JoostdeWinter/square-packing@a51d037df022 s31_chords_dec20/evidence/ (jlevy/squares#1355,
+      MIT licence), verified for 10/10 exact canonical non-resource table SHA-256 parity
+      (c37ae67cb857692c084f13b7f3a360f28376d55e4708e061774e320cf52f7407) against all three
+      local macOS arm64 / Apple clang 21.0.0 replays in
+      docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1355-chords-verify
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Joost de Winter’s complete third-party verification of all 273 mirror orbits
+          (127,123 end states) across 7 Linux runs (GCC 13.3, GCC 14.2, Clang 18.1,
+          --plain, and UBSan), matching our 3 local macOS arm64 / Apple clang 21.0.0 runs
+          (10/10 bit-identical canonical table SHA-256).
+        checked: 273
+        of: 273
+    limitations: >-
+      Third-party alternative verification by Joost de Winter on Linux sharing wlo2’s four
+      MIT-licensed inputs (cover6.py, initial-64, cert-64, classes.csv; shared-components)
+      and carrying a Claude Opus 5.5 commit trailer beside README/SOURCES GPT-6.3 Astra
+      attribution (finding F1); independently audited and reproduced locally by Gemini in
+      E-de-winter-1355-s31-replay. MIT licence; zero third-party source bytes retained in
+      Git under OR-18.
+    source_reviewed: '2026-12-20'
+
+  - id: E-de-winter-1355-s31-report
+    claim: derived-structure
+    scope:
+      n_values: [31]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s31 chords verification 2026-12-20]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s submission on jlevy/squares#1355 pointing to
+      JoostdeWinter/square-packing@a51d037df022 s31_chords_dec20/ (MIT licence; GPT-6.3
+      Astra stated in README.md/SOURCES.md with Co-Authored-By: Claude Opus 5.5 commit
+      trailer per finding F1): fast 619-line C++17 chord-branching + fresh arc-pair
+      verifier (check.cc) and 145-line exact Farkas starting-table verifier (start.py)
+      closing all 273 classes of wlo2’s s(31) = 6 theorem in 127,123 end states with zero
+      dependency on unlicensed Mira-Cult/math. Local replay and audit are recorded in
+      E-de-winter-1355-s31-audit and E-de-winter-1355-s31-replay.
+    source_reviewed: '2026-12-20'
+
+  - id: E-de-winter-1355-s31-audit
+    claim: derived-structure
+    scope:
+      n_values: [31]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter s31 chords verification 2026-12-20]'
+    certificate: packing/resources/web/de-winter-1355-review-2026-12-20/out/mutants_receipt.json
+    replay: >-
+      With JoostdeWinter/square-packing@a51d037df022 s31_chords_dec20/ and wlo2@c9e65f42
+      inputs staged outside the repository, audit PROOF.md, start.py, check.cc,
+      controls.cc, verify.py, compare.py, audit.py, and tests/ line-by-line, replay
+      optimized (72.613 s / 0.1095 CPU-h), --plain (98.510 s / 0.1552 CPU-h), and strict
+      fatal UBSan (130.517 s / 0.2097 CPU-h, 0 trips) across all 273 classes with 10/10
+      canonical table parity, run audit.py + tests/run_tests.py (2,989 random packings,
+      786,618 tile checks, 0 violations), and pass 16/16 independent reviewer controls and
+      negative mutants (R-C1, R-C2 ASan+UBSan on 8 classes, R-M1a through R-M8c).
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1355-chords-verify
+      - V-de-winter-1355-review-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete local replay and line-by-line audit of Joost de Winter’s
+          s31_chords_dec20 verification package across all 273 classes (127,123 end states,
+          optimized / --plain / strict fatal UBSan with 0 trips, 10/10 cross-platform
+          canonical table parity), start.py exact Farkas check (2,112 polygons, 221,738
+          implications), audit.py (16,384 supports, 128 midpoints, 64 chord depths), 2,989
+          random packings (0 violations), and 16/16 independent controls and mutants
+          rejected.
+        checked: 273
+        of: 273
+    limitations: >-
+      Audit and fast alternative verification of wlo2’s s(31) = 6 theorem (T-382),
+      crediting Joost de Winter for the chord-branching + fresh arc-pair verifier and
+      exact Farkas starting-table check without disturbing wlo2’s priority on T-382.
+      MIT licence; zero third-party source bytes retained in Git under OR-18. Cross-family
+      Gemini review (not a human oversight record).
+    source_reviewed: '2026-12-20'
+
+
 

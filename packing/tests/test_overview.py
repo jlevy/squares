@@ -4254,6 +4254,7 @@ def test_only_t060_of_the_s5_results_still_holds(overview: overview_data.Overvie
     assert holding == {
         "T-060",
         "T-367",
+        "T-382",
         "T-383",
         "T-397",
         "T-417",
