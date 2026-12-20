@@ -3,9 +3,9 @@ type: is
 id: is-01m9zca2svr58ka7nw5xn0kgez
 title: "Import Viktor Bystrov: Lean formalization of s(18) = (7 + sqrt 7)/2 for arbitrary rotations, ViktorBystrov72/math b8287ded with release asset packing18-lean.tar.xz; credit against T-383, evidence class, case-page effect, licence and retention for the owner (#1293)"
 kind: task
-status: closed
+status: open
 priority: 2
-version: 3
+version: 4
 labels:
   - result-import
   - intake
@@ -13,9 +13,9 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 review: null
 created_at: 2026-12-16T12:12:52.411Z
-updated_at: 2026-12-20T21:18:14.835Z
-closed_at: 2026-12-20T21:18:14.835Z
-close_reason: "Imported and registered as T-451 (V0/C1, S5) in Wave 2C (PR #1346) + S5 News in PR #1347; deferred Lean replay (~14-31 CPU-h) tracked in think-x6d4."
+updated_at: 2026-12-20T21:35:54.450Z
+closed_at: null
+close_reason: null
 resolution: null
 duplicate_of: null
 ---

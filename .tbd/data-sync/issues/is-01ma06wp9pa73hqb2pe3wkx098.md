@@ -3,9 +3,9 @@ type: is
 id: is-01ma06wp9pa73hqb2pe3wkx098
 title: "Import Hakan Karakuş: s(75) = 9 by a side-nine certificate, a uniform rectangle bound for a, b >= 14 and s(k^2 - 6) = k for every k >= 9, computer-assisted with Lean deductions (Hakkush-07/square-packing a0a6adb, six-deletions); overlap with issues 1290 and 1306, credit, evidence class and what is recorded for the owner (#1309)"
 kind: task
-status: closed
+status: open
 priority: 2
-version: 4
+version: 5
 labels:
   - intake
   - result-import
@@ -13,9 +13,9 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 review: null
 created_at: 2026-12-16T19:57:25.174Z
-updated_at: 2026-12-20T21:18:13.761Z
-closed_at: 2026-12-20T21:18:13.761Z
-close_reason: "Completed in PR #1340: registered as T-424 (V3/C3), deployed live, issue #1309 closed."
+updated_at: 2026-12-20T21:36:11.824Z
+closed_at: null
+close_reason: null
 resolution: null
 duplicate_of: null
 ---

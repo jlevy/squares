@@ -3,9 +3,9 @@ type: is
 id: is-01ma0z0vhzcb33gtzq22768vf6
 title: "Import Gold14526: s(28) > 57467/10000 = 5.74670, centre-only stability of Ellsworth's packing with radius 7/16 and an escape barrier, and a near-axis restriction, squares28-574670.zip (#1314)"
 kind: task
-status: closed
+status: open
 priority: 2
-version: 3
+version: 4
 labels:
   - intake
   - result-import
@@ -13,9 +13,9 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 review: null
 created_at: 2026-12-17T02:59:07.454Z
-updated_at: 2026-12-20T21:18:14.099Z
-closed_at: 2026-12-20T21:18:14.099Z
-close_reason: "Completed in Wave 2C (PR #1346, 51ab45e72a): registered as T-447 (V3/C3) and T-448 (V3/C2), deployed live, issue #1314 closed."
+updated_at: 2026-12-20T21:36:05.150Z
+closed_at: null
+close_reason: null
 resolution: null
 duplicate_of: null
 ---

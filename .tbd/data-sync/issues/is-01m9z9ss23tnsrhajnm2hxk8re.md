@@ -3,9 +3,9 @@ type: is
 id: is-01m9z9ss23tnsrhajnm2hxk8re
 title: "Import Joost de Winter: s(k^2 - 6) = k for 10 <= k <= 31 (21 new exact values) and 796 raised lower bounds for the other open counts up to 1000, folder lower_bounds_dec16; recording at scale, credit, evidence class and licence for the owner (#1290)"
 kind: task
-status: closed
+status: open
 priority: 2
-version: 4
+version: 5
 labels:
   - result-import
   - intake
@@ -13,9 +13,9 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 review: null
 created_at: 2026-12-16T11:29:00.995Z
-updated_at: 2026-12-20T21:18:13.419Z
-closed_at: 2026-12-20T21:18:13.419Z
-close_reason: "Completed in PR #1340: registered as T-425 (V3/C3), deployed live, issue #1290 closed."
+updated_at: 2026-12-20T21:36:07.491Z
+closed_at: null
+close_reason: null
 resolution: null
 duplicate_of: null
 ---

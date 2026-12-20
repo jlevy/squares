@@ -3,9 +3,9 @@ type: is
 id: is-01ma03paz6vek8nnbwg6sjk22k
 title: "Import Poojan Vachharajani: Lean 4 proof of s(k^2 - 6) = k for every k >= 11, pj-mathematician/square-packing-proofs 55900d3 (v1.1.0), folder k2minus6; overlap with issue 1290 and T-421, credit, how it is recorded, evidence class and retention for the owner (#1306)"
 kind: task
-status: closed
+status: open
 priority: 2
-version: 4
+version: 5
 labels:
   - intake
   - result-import
@@ -13,9 +13,9 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 review: null
 created_at: 2026-12-16T19:01:31.238Z
-updated_at: 2026-12-20T21:18:15.498Z
-closed_at: 2026-12-20T21:18:15.498Z
-close_reason: "Imported and registered as T-428 (V0/C1) in PR #1340; deferred Lean replay (~1,700 CPU-h) tracked in think-gyoy."
+updated_at: 2026-12-20T21:36:02.464Z
+closed_at: null
+close_reason: null
 resolution: null
 duplicate_of: null
 ---
