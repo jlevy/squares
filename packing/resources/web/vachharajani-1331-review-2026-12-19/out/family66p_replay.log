@@ -1,0 +1,185 @@
+SOURCES.sha256: OK
+lean/SqPack/SqPack/Draft/R42PaintedBudget.lean: OK
+lean/SqPack/SqPack/Draft/R42PaintedFamily.lean: OK
+lean/SqPack/SqPack/Draft/R50Board.lean: OK
+lean/SqPack/SqPack/Draft/R50Physical.lean: OK
+lean/SqPack/SqPack/Draft/R50Price.lean: OK
+lean/SqPack/SqPack/Draft/R51Fold.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshChain.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG0.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG1.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG2.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG3.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG4.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG5.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG6.lean: OK
+lean/SqPack/SqPack/Draft/R56MeshG7.lean: OK
+lean/SqPack/SqPack/Draft/R56MovingMesh.lean: OK
+work/r48_astra/m10/whole/wall.json: OK
+work/r49_astra/cap_inc_narrow.json: OK
+work/r49_astra/cap_mesh.py: OK
+work/r49_astra/cap_verify.cpp: OK
+work/r49_astra/cap_verify.py: OK
+work/r49_astra/chords.cpp: OK
+work/r49_astra/direct_sharp.board: OK
+work/r49_astra/direct_sharp.json: OK
+work/r49_astra/direct_sharp_0.out: OK
+work/r49_astra/direct_sharp_0.tasks: OK
+work/r49_astra/direct_sharp_1.out: OK
+work/r49_astra/direct_sharp_1.tasks: OK
+work/r49_astra/direct_sharp_2.out: OK
+work/r49_astra/direct_sharp_2.tasks: OK
+work/r49_astra/direct_sharp_3.out: OK
+work/r49_astra/direct_sharp_3.tasks: OK
+work/r49_astra/direct_sharp_4.out: OK
+work/r49_astra/direct_sharp_4.tasks: OK
+work/r49_astra/direct_verify.py: OK
+work/r49_astra/incumbent.board.json: OK
+work/r49_astra/outer_chords.cpp: OK
+work/r49_astra/paid63.py: OK
+work/r49_astra/seed_prices.py: OK
+work/r49_astra/wide_high.board: OK
+work/r49_astra/wide_high.json: OK
+work/r49_astra/wide_high_0.out: OK
+work/r49_astra/wide_high_0.tasks: OK
+work/r49_astra/wide_high_1.out: OK
+work/r49_astra/wide_high_1.tasks: OK
+work/r49_astra/wide_high_2.out: OK
+work/r49_astra/wide_high_2.tasks: OK
+work/r49_astra/wide_high_3.out: OK
+work/r49_astra/wide_high_3.tasks: OK
+work/r49_astra/wide_high_4.out: OK
+work/r49_astra/wide_high_4.tasks: OK
+work/r49_astra/wide_high_5.out: OK
+work/r49_astra/wide_high_5.tasks: OK
+work/r49_astra/wide_high_6.out: OK
+work/r49_astra/wide_high_6.tasks: OK
+work/r49_astra/wide_high_7.out: OK
+work/r49_astra/wide_high_7.tasks: OK
+work/r49_astra/wide_low.board: OK
+work/r49_astra/wide_low.json: OK
+work/r49_astra/wide_low_0.out: OK
+work/r49_astra/wide_low_0.tasks: OK
+work/r49_astra/wide_low_1.out: OK
+work/r49_astra/wide_low_1.tasks: OK
+work/r49_astra/wide_low_2.out: OK
+work/r49_astra/wide_low_2.tasks: OK
+work/r49_astra/wide_low_3.out: OK
+work/r49_astra/wide_low_3.tasks: OK
+work/r49_astra/wide_low_4.out: OK
+work/r49_astra/wide_low_4.tasks: OK
+work/r49_astra/wide_low_5.out: OK
+work/r49_astra/wide_low_5.tasks: OK
+work/r49_astra/widecap_high.json: OK
+work/r49_astra/widecap_low.json: OK
+work/r49_astra/zero_0.json: OK
+work/r63_astra/all_replay.sh: OK
+work/r63_astra/finish.py: OK
+work/r63_astra/geometry.py: OK
+work/r63_astra/lower.cpp: OK
+work/r63_astra/positive.py: OK
+work/r63_astra/price.py: OK
+work/r63_astra/replay.sh: OK
+work/r63_astra/sweep.py: OK
+PASS: directed chain is the frame, 152 flat fillers; 2746 strictly oriented triangles, all 1452 vertices in the phase square; 1152 independent geometric events per face keep one strict sign on its relative interior for every 0<t<=1/32. No sampling as a sign test.
+PASS: decoded all 53,130 horizontal + 53,130 transposed vertical segment rates and 529 pixels against R50Board, including the outer rails.
+PASS: face 84, origin (45,65), all three vertex and three polarized edge inequalities over the full turn interval; 041d5c801501b6e5fdc68fa1b04348b3359d29fda05b0c2d185811c257f033a2
+REFUSED bad literal at vertex 109, (45,65), t=1/1024. Independently integrated price 81985274740414119235595654744037108271/81985294654230000000000000000000000000
+sweep 2421 2521 / 3228 15.9 s
+sweep 1614 1714 / 2421 16.3 s
+sweep 0 100 / 807 17.6 s
+sweep 4842 4942 / 5649 23.3 s
+sweep 807 907 / 1614 24.3 s
+sweep 3228 3328 / 4035 24.6 s
+sweep 4035 4135 / 4842 25.6 s
+sweep 1614 1814 / 2421 27.6 s
+sweep 2421 2621 / 3228 32.6 s
+sweep 0 200 / 807 35.6 s
+sweep 807 1007 / 1614 43.2 s
+sweep 3228 3428 / 4035 43.3 s
+sweep 4842 5042 / 5649 45.3 s
+sweep 1614 1914 / 2421 46.7 s
+sweep 4035 4235 / 4842 49.2 s
+sweep 2421 2721 / 3228 54.2 s
+sweep 0 300 / 807 54.4 s
+sweep 807 1107 / 1614 60.6 s
+sweep 3228 3528 / 4035 64.6 s
+sweep 1614 2014 / 2421 65.0 s
+sweep 4842 5142 / 5649 65.6 s
+sweep 0 400 / 807 68.3 s
+sweep 4035 4335 / 4842 70.7 s
+sweep 2421 2821 / 3228 75.9 s
+sweep 807 1207 / 1614 76.3 s
+sweep 4842 5242 / 5649 83.0 s
+sweep 1614 2114 / 2421 84.0 s
+sweep 3228 3628 / 4035 84.4 s
+sweep 0 500 / 807 85.3 s
+sweep 4035 4435 / 4842 88.7 s
+sweep 807 1307 / 1614 91.5 s
+sweep 2421 2921 / 3228 94.5 s
+sweep 3228 3728 / 4035 97.2 s
+sweep 4842 5342 / 5649 97.4 s
+sweep 1614 2214 / 2421 98.0 s
+sweep 0 600 / 807 104.7 s
+sweep 4035 4535 / 4842 108.0 s
+sweep 807 1407 / 1614 109.1 s
+sweep 4842 5442 / 5649 111.0 s
+sweep 1614 2314 / 2421 112.8 s
+sweep 2421 3021 / 3228 113.5 s
+sweep 3228 3828 / 4035 115.1 s
+sweep 0 700 / 807 121.3 s
+sweep 4035 4635 / 4842 124.0 s
+sweep 807 1507 / 1614 124.1 s
+sweep 1614 2414 / 2421 126.3 s
+PASS range 1614 2421 controls 807 fitted 9587673 exact restored 150622 sha256 312b19c7ee00019448366ae588993f71e3de253cb9b78ea684662f942f45ce7e
+sweep 3228 3928 / 4035 129.2 s
+sweep 2421 3121 / 3228 129.9 s
+sweep 4842 5542 / 5649 130.4 s
+sweep 0 800 / 807 134.7 s
+PASS range 0 807 controls 807 fitted 9628714 exact restored 278143 sha256 f00412fb59bf4945e7e5e413615800c38a8d871804e27ae58e05258b38076a1f
+sweep 807 1607 / 1614 137.7 s
+PASS range 807 1614 controls 807 fitted 9656702 exact restored 308434 sha256 c0ea9047ec4321a2ebc167c8da90f3fb0f806380710c2ff96459dbf5fad7d11f
+sweep 4035 4735 / 4842 144.7 s
+sweep 4842 5642 / 5649 145.4 s
+PASS range 4842 5649 controls 807 fitted 9672383 exact restored 345426 sha256 d97bcc1ba40396cbce806ccd7ac4525691b316d6333c4838ee8a597054445fc2
+sweep 3228 4028 / 4035 146.7 s
+PASS range 3228 4035 controls 807 fitted 9672163 exact restored 372644 sha256 33d17908299723b7582515ecf536411e1590ce38a8701ffa9348935e55aaeb05
+sweep 2421 3221 / 3228 149.9 s
+PASS range 2421 3228 controls 807 fitted 9645947 exact restored 344812 sha256 ab412ead40b3c7ed7e43fda14ced911bf3028257504f03daf41d08d3e5653bff
+sweep 4035 4835 / 4842 160.8 s
+PASS range 4035 4842 controls 807 fitted 9676673 exact restored 352561 sha256 f93142894e219a54c0a23789427c5f936eeca80454c8ec1fe6faf0a263711b4e
+Upright: 48,400 one-sided corner prices of 12,100 phase rectangles; min 5000000000000000000 over unit 5000000000000000000 ties 820
+PASS: all 5649 physical controls; 67540255 fitted addresses, 1688506375 Bernstein ranks; 2152642 exact recomputations; SHA256 0129c26f5e2b59ccdbf811d4c1d67a298122844e768e52525feed9eed3964f67
+work/r63_astra/NEAR_EXTERNAL.json: OK
+cap_inc_narrow 5d057744073d3d48770d04ed500104364dbf40e905cb064762223f0b8733714a 824 closed angular bands, 17464490 exact arrangement vertices; zero negative prices
+widecap_low 4a89420af6e68f82356ddd1eb1b7aadd5ae0a1e2d47e2e4b5a9e3d207c9f676c 192 closed angular bands, 1430830 exact arrangement vertices; zero negative prices
+widecap_high 2d25cb5cfde8e8f01396b6205c20a87c6b551b9c5392c60b4438c7247c63227e 181 closed angular bands, 2204210 exact arrangement vertices; zero negative prices
+wide_low checked stage 0 remaining origin-intervals 96192
+wide_high checked stage 0 remaining origin-intervals 580
+wide_high checked stage 1 remaining origin-intervals 172
+wide_high checked stage 2 remaining origin-intervals 236
+wide_high checked stage 3 remaining origin-intervals 280
+wide_high checked stage 4 remaining origin-intervals 136
+wide_high checked stage 5 remaining origin-intervals 272
+wide_high checked stage 6 remaining origin-intervals 168
+wide_high checked stage 7 remaining origin-intervals 0
+DIRECT VERIFIED wide_high 167/512 207106781187/500000000000 308cb25210078dc619d09bb1e82ac97bd352a9fc481b9001067b027e127a6ec3 {'cap': 31899, 'charts': 546, 'origins': 282431, 'boxes': 6063865, 'failed': 922} UBSAN rerun True
+wide_low checked stage 1 remaining origin-intervals 46896
+direct_sharp checked stage 0 remaining origin-intervals 12190
+direct_sharp checked stage 1 remaining origin-intervals 4564
+direct_sharp checked stage 2 remaining origin-intervals 2096
+direct_sharp checked stage 3 remaining origin-intervals 88
+direct_sharp checked stage 4 remaining origin-intervals 0
+DIRECT VERIFIED direct_sharp 1/8 167/512 88eb953ad8f2839e1b59411ddc620b2ed5e73154f4a148d4d6195651b6dac165 {'cap': 6804, 'charts': 568, 'origins': 636750, 'boxes': 14559011, 'failed': 9469} UBSAN rerun True
+wide_low checked stage 2 remaining origin-intervals 23416
+wide_low checked stage 3 remaining origin-intervals 13604
+wide_low checked stage 4 remaining origin-intervals 1204
+wide_low checked stage 5 remaining origin-intervals 0
+DIRECT VERIFIED wide_low 1/32 1/8 5733a423b3190f83772e4c36de079f1886c9a4ef2475f72009cc5c57a9d3d8ee {'cap': 2511, 'charts': 1072, 'origins': 471274, 'boxes': 41243783, 'failed': 90656} UBSAN rerun True
+All three original positive-range decision transcripts and physical collar meshes replayed. Same decision implementation; not an independent proof of its leaves.
+nine direct seed integrals incl. top and right boundary panels; outside / unit 149052182830911354921/312500000000000000 walls / unit 44 core / unit 1 b37e4d478391ff14d541af61e7b5c3dd676e26b5d420131a6ca77a0d2e5ddcb6
+work/r49_astra/SEED_PRICES.json: OK
+Reference floor on [0,sqrt(2)-1] and exact budget PASS; family transfer is the written argument, not a kernel all-turn build.
+real 807.68
+user 1111.24
+sys 15.83

@@ -9,6 +9,35 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-19"></a>
+
+### 2026-12-19
+
+<a id="changelog-entry-k2-minus-7-family-breakthrough-and-201-lower-bounds"></a>
+
+#### Exact Optimality Proved for s(k² − 7) = k for Every k ≥ 11, Plus 201 Raised Lower Bounds (T-437–T-444)
+
+Significance S5: Completes exact optimality s(k² − 7) = k for every integer k ≥ 11 at V3/C3 across four coordinated submissions (issues 1325, 1330, 1331, and 1333) while raising every remaining open lower bound below 325 (201 counts): closing 8 more open cases in n = 1..324 (together with T-436 at n = 19, moving the verified frontier from 110 to 119 proved of 324, and from 166 to 175 of 1,024) plus every k ≥ 19 beyond the horizon via de Winter’s 19 ≤ k ≤ 33 certificates (T-442) and Vachharajani’s uniform side-23 periodic measure for every k ≥ 22 (T-443) alongside Lean 4 cells for k = 19..21 (T-444, V0/C1).
+
+Four coordinated submissions by [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (#1333), [Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1325, #1330), and [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) (#1331) settle **s(k² − 7) = k for every integer k ≥ 11** at `V3/C3` (`T-437`, `T-439`, `T-442`, `T-443`) and raise **all 201 remaining open lower bounds below 325** (`T-438`, `T-440`, `T-441`) — together with `T-436` (n = 19), closing **9 open cases** in n = 1..324 (110 to 119 proved of 324; 166 to 175 of 1,024).
+
+**Complete family s(k² − 7) = k for every k ≥ 11 (`V3/C3`).** [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved 11 ≤ k ≤ 14 (n = 114, 137, 162, 189; `T-437`, #1333), closing n = 114 via a clean-room-verified 96-vertex / 108-edge triangle-free local-compensation graph and 36 residual groups. [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved 15 ≤ k ≤ 18 (n = 218, 249, 282, 317; `T-439`, #1325, dual-checker UBSan replay) and 19 ≤ k ≤ 33 (n = 354 to 1082; `T-442`, #1330, 15/15 offline replay). [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) proved every k ≥ 22 uniformly (`T-443`, #1331, `v1.3.0`) via the `FAMILY66P` side-23 periodic measure (full UBSan replay, 10/10 byte-identical digests, clean-room board parity and transfer poses) plus reported Lean 4 cells for k = 19, 20, 21 (`T-444`, `V0/C1`, formalizing `T-442`).
+**Every open lower bound below 325 raised (`V3/C3`).** Across #1333 (`T-438`, 4 strict bounds up to s(93) > 399/40), #1325 (`T-440`, 205 bounds below 325, 189 standing, plus s(n)² > n + 6.125 across 180 counts), and #1330 (`T-441`, 25 bounds across n = 30 to 833, 8 standing below 325 and 14 beyond-horizon), all 201 remaining non-reported-proved open lower bounds below 325 advance at `V3/C3`, superseding `T-403`, `T-422`, `T-429`, and #1290 Class B below 325.
+
+Issues, PRs and supporting records: [Issue \#1325](https://github.com/jlevy/squares/issues/1325) · [Issue \#1330](https://github.com/jlevy/squares/issues/1330) · [Issue \#1331](https://github.com/jlevy/squares/issues/1331) · [Issue \#1333](https://github.com/jlevy/squares/issues/1333) · [PR \#1341](https://github.com/jlevy/squares/pull/1341) · [PR \#1342](https://github.com/jlevy/squares/pull/1342) · [Blind stage 4 review of \#1333 (Karakuş s(k² − 7) = k for 11 ≤ k ≤ 14 and lower bounds)](docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md) · [Blind stage 4 review of \#1325 (de Winter s(k² − 7) = k for 15 ≤ k ≤ 18 and 205 lower bounds)](docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md) · [Blind stage 4 review of \#1330 (de Winter s(k² − 7) = k for 19 ≤ k ≤ 33 and 25 lower bounds)](docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md) · [Blind stage 4 review of \#1331 (Vachharajani uniform family k ≥ 22 and Lean 4 cells)](docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md).
+
+<a id="changelog-entry-strydom-1329-s19-optimality-confirmed"></a>
+
+#### Exact Optimality Confirmed for Nineteen Squares, s(19) = 3 + 4√2/3 (T-436)
+
+Significance S5: Closes the classic open optimal-packing case n = 19 in the verified lane at Robert Wainwright’s 1979 side s(19) = 3 + 4√2/3 (T-436, V3/C3, issue 1329, Migael Strydom) with a 2.3-CPU-hour full local replay of all 22,602 certificates and independent 150-bit interval verification of all 39 captured leaves, while preserving Oscar Fitzharding’s T-194 first-report priority on the reported lane.
+
+[Migael Strydom](packing/contributors/people/migael-strydom.md) (#1329, `v1.1`) confirms Robert Wainwright’s 1979 packing is optimal, **s(19) = 3 + 4√2/3** (`T-436`, `V3/C3`), closing open case n = 19 in 2.3 CPU-hours of full local replay while preserving [Oscar Fitzharding](packing/contributors/people/oscar-fitzharding.md)’s `T-194` first-report priority on the reported lane.
+
+**Full 22,602-certificate replay and independent endgame (`V3/C3`).** Partitioning the container into 25 convex cells of capacity at most 1 reduces all 19-square configurations to 22,475 symmetry orbits. In the blind Stage 4 review, all 22,602 integer trace certificates (284,622,617 records, 4.50 GB) were replayed locally from scratch on audited, UBSan/ASan-tested `check/sqcheck.c` with 100% byte-identical certificate outputs, while independent first-party code verified the exact upper bounds, 25-cell tiling, Burnside orbit census, angle partitions, 4 differential traces, and the 3-chain local endgame inequality in 150-bit interval arithmetic on all 39 captured leaves (3/3 mutants rejected).
+
+Issues, PRs and supporting records: [Issue \#1329](https://github.com/jlevy/squares/issues/1329) · [PR \#1341](https://github.com/jlevy/squares/pull/1341) · [Blind stage 4 review of \#1329 (Strydom s(19) = 3 + 4√2/3)](docs/project/reviews/review-2026-12-19-strydom-1329-s19.md).
+
 <a id="changelog-date-2026-12-16"></a>
 
 ### 2026-12-16

@@ -81,6 +81,7 @@ from typing import Any, NamedTuple
 from devtools import exact_sides
 from devtools.build_bound_citations import (
     BIBLIOGRAPHY,
+    FRONTIER,
     PROJECT_NAME,
     RECENT_SINCE,
     LowerOrigin,
@@ -91,6 +92,7 @@ from devtools.build_bound_citations import (
     lower_origin,
     own_evidence,
     project_result,
+    record_name,
     results_carrying,
 )
 from devtools.check_results import (
@@ -398,7 +400,11 @@ def load_records() -> Records:
         register=register,
         results={str(record["id"]): record for record in register.results},
         sources={str(source["key"]): source for source in bibliography["sources"]},
-        cases={n: load_case(n) for n in sorted(wanted)},
+        cases={
+            n: load_case(n)
+            for n in sorted(wanted)
+            if (FRONTIER / f"{record_name(n)}.md").exists()
+        },
     )
 
 
@@ -595,6 +601,14 @@ def standing(record: Mapping[str, Any], records: Records) -> str:
     claims = {records.register.evidence[item].get("claim") for item in cited}
     if not claims & BOUND_CLAIMS:
         return NO_STANDING
+    if not cases:
+        reported = str(record["confirmation"]) in UNREPLAYED
+        second_kind = str(record.get("kind")) in SECOND_PROOF_KINDS
+        return (
+            (SECOND_CERTIFICATE_REPORTED if reported else SECOND_CERTIFICATE)
+            if second_kind
+            else (HOLDS_REPORTED if reported else HOLDS)
+        )
     # `check_standing` reads this module, so its reader of stated bounds is imported here.
     from devtools.check_standing import improvements, restates  # noqa: PLC0415
 

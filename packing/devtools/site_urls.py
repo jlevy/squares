@@ -256,15 +256,15 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/270.html": (
-        355_000,
+        385_000,
         (
             "A section for each packing that has been the house, each listing every other "
             "side; prepared HTML measures 316,138 bytes locally on 7 December 2026 after "
-            "T-369's adoption (#1063, think-3iqa), past the 300,000 record ceiling. An "
-            "adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so "
-            "the ceiling moves to 355,000 as a measured choice, 38,862 above the page, for "
-            "one more adoption. Its timing was not re-measured; how a page that grows with "
-            "every adoption scales is think-rp0d's question."
+            "T-369's adoption (#1063, think-3iqa), moving to 355,000, and 354,527 bytes "
+            "locally on 19 December 2026 after Wave 2B (T-440), so the ceiling moves to "
+            "385,000 as a measured choice leaving 30,473 bytes of headroom. Its timing was "
+            "not re-measured; how a page that grows with every adoption scales is "
+            "think-rp0d's question."
         ),
     ),
     "cases/299.html": (
@@ -298,7 +298,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/204.html": (
-        475_000,
+        505_000,
         (
             "Twelve verified certificates and a section for each of the eight that have "
             "been the house, each listing every other side; prepared HTML measures "
@@ -316,13 +316,13 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "re-measured. How a page that grows with every adoption scales is the question "
             "think-rp0d asks of result/t-046.html and of these case pages. The adoption of "
             "T-306 (#1001, think-0y9m) on 16 November 2026 took it to 437,813 bytes in the "
-            "hosted published build (run 43829225469), 27,429 bytes more, past 430,000, so "
-            "the ceiling moves to 475,000 as a measured choice for one more adoption at that "
-            "growth; its timing was not re-measured."
+            "hosted published build (run 43829225469), moving to 475,000; Wave 2B (T-440) "
+            "on 19 December 2026 measures 474,191 bytes locally, so the ceiling moves to "
+            "505,000 as a measured choice leaving 30,809 bytes of headroom."
         ),
     ),
     "result/t-007.html": (
-        1_050_000,
+        1_100_000,
         (
             "Complete broad scope history and prepared exact bounds measure 711,115 bytes. "
             "Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run "
@@ -340,19 +340,20 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "past 950,000, so the ceiling moved to 1,000,000 as a measured choice, "
             "leaving 44,211 bytes of headroom. On 19 December 2026, once T-424..T-429 "
             "(s(k^2 - 6) = k family and n = 106) join the register, hosted CI on PR #1340 "
-            "measures 1,017,626 bytes, past 1,000,000, so the ceiling moves to 1,050,000 "
-            "as a measured choice, leaving 32,374 bytes of headroom. Those are byte "
-            "measurements only; the timing is owed under think-v4me."
+            "measures 1,017,626 bytes (ceiling 1,050,000); Wave 2B (T-436..T-444) measures "
+            "1,044,875 bytes locally, so the ceiling moves to 1,100,000 as a measured "
+            "choice leaving 55,125 bytes of headroom. Those are byte measurements only; "
+            "the timing is owed under think-v4me."
         ),
     ),
     "result/t-372.html": (
-        400_000,
+        440_000,
         (
             "Broad 56-count lower-bound scope history and prepared exact bounds measure "
-            "351,510 bytes in hosted run 47907146488 on 7 December 2026, past the 300,000 "
-            "default result ceiling; the ceiling moves to 400,000 as a measured choice, "
-            "leaving 48,490 bytes of headroom. Byte measurement only; timing is owed "
-            "under think-v4me."
+            "351,510 bytes in hosted run 47907146488 on 7 December 2026 (ceiling 400,000) "
+            "and 399,181 bytes locally on 19 December 2026 after Wave 2B (T-436..T-444), "
+            "so the ceiling moves to 440,000 as a measured choice leaving 40,819 bytes of "
+            "headroom. Byte measurement only; timing is owed under think-v4me."
         ),
     ),
     "result/t-374.html": (
@@ -384,6 +385,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "bytes locally on 15 December 2026 once T-403 (#1246) joins its counts, past "
             "the 300,000 default result ceiling; the ceiling moves to 350,000 as a "
             "measured choice, leaving 48,955 bytes of headroom. Byte measurement only; "
+            "timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-440.html": (
+        730_000,
+        (
+            "Broad 205-count lower-bound scope history and prepared exact bounds measure "
+            "678,321 bytes locally on 19 December 2026 at Wave 2B registration (#1325), "
+            "past the 300,000 default result ceiling; the ceiling moves to 730,000 as a "
+            "measured choice leaving 51,679 bytes of headroom. Byte measurement only; "
             "timing is owed under think-v4me."
         ),
     ),
@@ -497,7 +508,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-046.html": (
-        500_000,
+        540_000,
         (
             "Complete broad scope history and prepared exact bounds measure 355,078 bytes. "
             "On 31 October 2026 the page measures 401,561 bytes, past the 400,000 ceiling "

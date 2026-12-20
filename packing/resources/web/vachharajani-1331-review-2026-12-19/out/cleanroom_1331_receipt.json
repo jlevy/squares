@@ -1,0 +1,48 @@
+{
+  "board_parity_pass": true,
+  "nine_integrals": [
+    [
+      605362755652645419684,
+      55000000000000000000,
+      596208731323645419684
+    ],
+    [
+      55000000000000000000,
+      5000000000000000000,
+      55000000000000000000
+    ],
+    [
+      596208731323645419684,
+      55000000000000000000,
+      587054706994645419684
+    ]
+  ],
+  "outside": 2384834925294581678736,
+  "walls": 220000000000000000000,
+  "core": 5000000000000000000,
+  "sigma_exact": "2197817169088645079/312500000000000000",
+  "sigma_float": 7.033014941083664,
+  "bad_witness_exact": "81985274740414119235595654744037108271/81985294654230000000000000000000000000",
+  "pose_spot_checks": 600,
+  "min_observed_mass": 1.0,
+  "min_observed_pose": [
+    "539/50",
+    "53/5",
+    "0"
+  ],
+  "transfer_invariance_checks": 180,
+  "mutants": {
+    "mutant_1_zeroed_rails_chords": {
+      "rejected": true,
+      "open_boxes_reported": 11370
+    },
+    "mutant_2_inflated_deficit_cap_verify": {
+      "rejected": true,
+      "returncode": -6
+    },
+    "mutant_3_halved_pixels_outer_chords": {
+      "rejected": true,
+      "open_boxes_reported": 6879
+    }
+  }
+}

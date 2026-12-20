@@ -218,15 +218,13 @@ def _entry(records: view.Records, entry: str, **changed: Any) -> Mapping[str, An
 
 
 def test_a_superseded_entry_whose_bound_still_stands_is_refused(records: view.Records) -> None:
-    """The mismatch one way: marked superseded, and still the best on record. T-422
-    holds the verified bound at n = 28 (T-093 at n = 17 stood here until 2026-12-15, when
-    T-417 closed n = 17), and T-379 holds the verified bound at n = 31. The reported lane
-    is held too: n = 11's record reports the proved value as the source rounds it, below
-    the verified one."""
-    assert view.standing(records.results["T-422"], records) == view.HOLDS
-    # T-093 at n = 17 stood here until 15 December 2026, when T-417 (#1253) proved s(17);
-    # T-422 at n = 28 and T-379 at n = 31 each hold a single verified lower bound.
-    for entry, n in (("T-422", 28), ("T-379", 31)):
+    """The mismatch one way: marked superseded, and still the best on record. T-438
+    holds verified lower bounds including n = 93 (T-422 at n = 28 stood here until
+    2026-12-19, when T-440 superseded it), and T-379 holds the verified bound at n = 31.
+    The reported lane is held too: n = 11's record reports the proved value as the source
+    rounds it, below the verified one."""
+    assert view.standing(records.results["T-438"], records) == view.HOLDS
+    for entry, n in (("T-438", 93), ("T-379", 31)):
         (verified,) = check_standing.problems(records.results[entry], view.SUPERSEDED, records)
         assert f"{entry} is superseded, yet at n = {n}" in verified
         assert "no worse than the verified one" in verified
@@ -235,7 +233,7 @@ def test_a_superseded_entry_whose_bound_still_stands_is_refused(records: view.Re
     assert "T-018 is superseded, yet at n = 11" in reported
     assert "no worse than the reported one" in reported
     # A tie is not superseded either: the same value under another entry's citation.
-    tied = _entry(records, "T-001", headline="`s(28) ≥ 35913/6250`", scope={"n_values": [28]})
+    tied = _entry(records, "T-001", headline="`s(93) ≥ 399/40`", scope={"n_values": [93]})
     assert check_standing.problems(tied, view.SUPERSEDED, records)
 
 
@@ -549,8 +547,8 @@ def test_the_command_fails_on_a_mismatch(
     monkeypatch.setattr(view, "standing", lambda *_: view.SUPERSEDED)
     assert check_standing.main(["--cases"]) == 1
     printed = capsys.readouterr()
-    assert "FAIL  T-422 is superseded, yet at n = 28" in printed.err
-    assert "n = 28 lower 35913/6250: verified equal, reported equal" in printed.out
+    assert "FAIL  T-438 is superseded, yet at n = 93" in printed.err
+    assert "n = 93 lower 399/40: verified equal, reported equal" in printed.out
     assert "n = 17 lower 116511/25000: verified beaten, reported beaten" in printed.out
 
 

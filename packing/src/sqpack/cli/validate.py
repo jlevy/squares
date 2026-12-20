@@ -153,15 +153,20 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # and k^2 - 4 (k = 11..18, already reported-proved on T-298/T-081, now verified proved).
     # Formal-open falls by 2 in 1..100, 13 in 1..200, and 25 in 1..324/1024; reported-open
     # falls by 2 in 1..100, 5 in 1..200, and 9 in 1..324/1024.
-    "n=1..100": (46, 42, 0),
-    "n=1..200": (118, 114, 0),
-    "n=1..324": (214, 210, 0),
-    # Readiness tripwire for n = 1..1024: n = 1..324 (214, 210, 0) plus the 700
+    # 2026-12-19: Wave 2B (T-436..T-444) closes 9 more open cases in both lanes:
+    # n = 19 (Strydom #1329 T-436, preserving Fitzharding T-194 priority on reported lane),
+    # n = 114, 137, 162, 189 (Karakuş #1333 T-437), and n = 218, 249, 282, 317 (de Winter
+    # #1325 T-439), completing s(k^2 - 7) = k for every k >= 11 alongside T-442 and T-443.
+    # Formal-open and reported-open each fall by 1 in 1..100, 5 in 1..200, and 9 in 1..324/1024.
+    "n=1..100": (45, 41, 0),
+    "n=1..200": (113, 109, 0),
+    "n=1..324": (205, 201, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (205, 201, 0) plus the 700
     # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
     # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
     # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
     # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (858, 826, 0),
+    "n=1..1024": (849, 817, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the

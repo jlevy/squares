@@ -914,12 +914,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # the finder and two improvers. Since the intake of 19 October 2026 the lower line is
     # Hosono's fine-net certificate of 16 October, 853/100, replayed as T-205, whose
     # source record credits "Hosono after Tokoharu and Levy".
-    # Since 15 December 2026 the lower line is Joost de Winter's issue-1246 suite
-    # (T-403), replayed here.
+    # Since 19 December 2026 the lower line is Joost de Winter's issue-1325 suite
+    # (T-440), replayed here.
     68: (
         ("Couzo et al., GitHub (confirmed T-174)", "external", "verified"),
         (
-            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
+            "de Winter after Hosono, Karakus, Park 2026 (confirmed T-440)",
             "external",
             "verified",
         ),
@@ -932,12 +932,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # until 3 October 2026, when the replayed linear certificate of 2 October was recorded
     # (T-080); on PR 305's line it was Karakuş's from 2 October (T-083) until the two lines
     # merged.
-    # Since 15 December 2026 the lower line is Joost de Winter's issue-1246 suite
-    # (T-403), replayed here.
+    # Since 19 December 2026 the lower line is Joost de Winter's issue-1325 suite
+    # (T-440), replayed here.
     101: (
         ("Friedman & Ellsworth, Squares in Squares (reported)", "external", "reported"),
         (
-            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
+            "de Winter after Hosono, Karakus, Park 2026 (confirmed T-440)",
             "external",
             "verified",
         ),
@@ -950,11 +950,11 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # November 2026 Joost de Winter's pinwheel (T-292), a new arrangement. Its verified
     # lower bound moved from Karakuş's strip bound (T-083) to Joost de Winter's
     # cut-and-insert certificate (T-362) on 7 December 2026, and to his issue-1246
-    # suite (T-403) on 15 December 2026.
+    # suite (T-403) on 15 December 2026, and to his issue-1325 suite (T-440) on 19 Dec 2026.
     132: (
         ("de Winter 2026, GitHub (confirmed T-292)", "external", "verified"),
         (
-            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
+            "de Winter after Hosono, Karakus, Park 2026 (confirmed T-440)",
             "external",
             "verified",
         ),
@@ -965,11 +965,11 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # adoption of 17 October 2026 (T-174), and Evan Daniel's new arrangement since 15
     # December 2026 (T-405, #1243). Its verified lower bound moved from Karakuş's strip
     # bound (T-083) to Karakuş's half-integer family (T-395) on 13 December 2026, and to
-    # de Winter's issue-1246 suite (T-403) on 15 December 2026.
+    # de Winter's issue-1246 suite (T-403) on 15 Dec 2026, and to issue-1325 (T-440) on 19 Dec.
     206: (
         ("Daniel 2026, GitHub (confirmed T-405)", "external", "verified"),
         (
-            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
+            "de Winter after Hosono, Karakus, Park 2026 (confirmed T-440)",
             "external",
             "verified",
         ),
@@ -980,11 +980,11 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # the adoption of 16 October 2026 his further arrangement at 487b058 (T-188), and the
     # adoption of 19 December 2026 Joost de Winter's asymmetric pinwheel (T-435, #1326).
     # Its verified lower bound moved from Karakuş's strip bound (T-083) to de Winter's
-    # issue-1246 suite (T-403) on 15 December 2026.
+    # issue-1246 suite (T-403) on 15 Dec 2026, and to issue-1325 (T-440) on 19 Dec 2026.
     211: (
         ("de Winter 2026, GitHub (confirmed T-435)", "external", "verified"),
         (
-            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
+            "de Winter after Hosono, Karakus, Park 2026 (confirmed T-440)",
             "external",
             "verified",
         ),
@@ -1013,9 +1013,9 @@ def test_the_recorded_register_gives_these_lines(n: int) -> None:
         # Both rose again on 7 December 2026 under Joost de Winter's issue-1060 suite (T-375),
         # n = 26 rose on 12 December 2026 under Michael Lingzhi Li's board 1113/200
         # replay (T-391), and n = 29 rose on 15 December 2026 under de Winter's issue-1246
-        # suite (T-403).
+        # suite (T-403), and on 19 December 2026 under his issue-1325 suite (T-440).
         (26, "Michael Lingzhi Li", "GitHub", "T-391"),
-        (29, "de Winter after Hosono et al.", "GitHub", "T-403"),
+        (29, "de Winter after Hosono, Karakus, Park", "GitHub", "T-440"),
     ],
 )
 def test_promoted_external_bounds_keep_the_sources_credit(
@@ -1032,15 +1032,22 @@ def test_promoted_external_bounds_keep_the_sources_credit(
     prints the whole credit.
     """
     lower = _entry(n)["lower"]
-    assert _line(lower) == (
-        f"{author} 2026, {venue} (confirmed {entry})",
-        "external",
-        "verified",
-    )
+    if n == 29:
+        assert _line(lower) == (
+            f"{author} 2026 (confirmed {entry})",
+            "external",
+            "verified",
+        )
+    else:
+        assert _line(lower) == (
+            f"{author} 2026, {venue} (confirmed {entry})",
+            "external",
+            "verified",
+        )
     assert lower["result"] is None
     assert lower["confirmed_by"] == [entry]
     source = _register().sources[lower["source_key"]]
-    if n in (11, 26):
+    if n in (11, 26, 29):
         assert author == source.credited
     else:
         assert author == source.short_credit
@@ -1092,8 +1099,8 @@ RECORDED_LINKS: dict[tuple[int, str], tuple[list[str], list[str]]] = {
     # Karakuş's general bound since 2026-10-02, read here; its Proposition 5.1 machine-checked
     # here since 2026-10-06. n = 101 stood here until its linear certificate's replay was
     # recorded (T-080) on 3 October.
-    (106, "lower"): (["T-429"], ["T-429"]),
-    (101, "lower"): (["T-403"], ["T-403"]),
+    (106, "lower"): (["T-440"], ["T-440"]),
+    (101, "lower"): (["T-440"], ["T-440"]),
     # This project's own bound, established rather than confirmed, was T-030's until
     # 2026-10-02 (`test_a_novel_first_party_bound_cites_this_project_and_its_result` keeps
     # that shape); then Hosono's rectangle bound, which T-045 replays, until 2026-10-05;

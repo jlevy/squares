@@ -4248,8 +4248,24 @@ def test_only_t060_of_the_s5_results_still_holds(overview: overview_data.Overvie
     # The audit's reading of the record; update it when the record moves on. T-060's
     # exact n = 11 value superseded T-037's 31/8, T-367 proved s(27) = 5 + sqrt(2)/2
     # on 2026-12-07, Wave 4 (2026-12-15) proved n = 17 (T-417), n = 20 (T-397), and
-    # n = 190 (T-421), and 2026-12-19 proved s(k^2 - 6) = k for k >= 9 (T-424..T-426).
-    assert holding == {"T-060", "T-367", "T-397", "T-417", "T-421", "T-424", "T-425", "T-426"}
+    # n = 190 (T-421), and 2026-12-19 proved s(k^2 - 6) = k for k >= 9 (T-424..T-426),
+    # s(19) = 3 + 4*sqrt(2)/3 (T-436), and s(k^2 - 7) = k for k >= 11
+    # (T-437, T-439, T-442, T-443).
+    assert holding == {
+        "T-060",
+        "T-367",
+        "T-397",
+        "T-417",
+        "T-421",
+        "T-424",
+        "T-425",
+        "T-426",
+        "T-436",
+        "T-437",
+        "T-439",
+        "T-442",
+        "T-443",
+    }
 
 
 def test_recent_results_has_no_lead_line(page: str) -> None:
@@ -4366,7 +4382,7 @@ PROBLEM_STATEMENT = (
         "only to lie between an upper bound "
         "(the size of the enclosing square for the tightest packing ever discovered, such "
         "as $s(29) \\le 5.934$) and a lower bound (a size below which it is proved that no "
-        "packing can exist, such as the reported $s(29) \\ge 5.820665$)."
+        "packing can exist, such as the reported $s(29) \\ge 5.82124430693$)."
     ),
 )
 
@@ -6445,9 +6461,9 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
                 evidence = result.record["evidence"][int(match.group(1)) - 1]
                 label = f"<code>{html.escape(evidence)}</code>"
             assert f">{label}</a>" in full, result.id
-        assert [int(n) for n in re.findall(r'data-overview-case="(\d+)"', full)] == (
-            result_overview.scope(result)
-        ), result.id
+        assert [int(n) for n in re.findall(r'data-overview-case="(\d+)"', full)] == [
+            n for n in result_overview.scope(result) if n in overview.cases
+        ], result.id
         assert f'data-novelty="{result.novelty}"' in full, result.id
         for key, label in (("composition", "Composition"), ("next_rung", "Next rung")):
             if result.record.get(key):

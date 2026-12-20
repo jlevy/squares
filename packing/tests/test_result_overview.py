@@ -791,23 +791,37 @@ def test_the_chain_on_eleven_squares_says_how_each_result_stands_there(
 def test_a_chain_step_says_both_standings_of_a_result_that_holds_elsewhere(
     overview: overview_data.Overview, bodies: dict[str, str]
 ) -> None:
-    """T-083 is the current best on k^2 - 1 optimal counts and superseded on T-403's 220
-    open counts below 325, and its step in T-403's chain says both. T-362 on T-393 was
-    this test's case until 2026-12-15, when Wave 3B (T-403, #1246) superseded both."""
-    steps = dict(STEP.findall(bodies["T-403"]))
-    assert steps["t-403"] == overview_sections.standing_key(HOLDS)
+    """T-083 is the current best on k^2 - 1 optimal counts and superseded on T-440's 205
+    open counts below 325, and its step in T-440's chain says both. T-403 was this test's
+    case until 2026-12-19, when Wave 2B (T-440, #1325) superseded it."""
+    steps = dict(STEP.findall(bodies["T-440"]))
+    assert steps["t-440"] == overview_sections.standing_key(HOLDS)
     wide = _result(overview, "T-083")
     assert wide.standing == HOLDS
-    assert result_overview.standing_on(wide, [19]) == SUPERSEDED
-    step = bodies["T-403"].split('data-step="t-083"', 1)[1].split("</li>", 1)[0]
+    assert result_overview.standing_on(wide, [28]) == SUPERSEDED
+    step = bodies["T-440"].split('data-step="t-083"', 1)[1].split("</li>", 1)[0]
     # A result that still stands draws no chip, so the step has none for its standing
     # elsewhere and says in words how it stands on this case.
     assert not overview_sections.is_superseded(wide)
     assert ">current best<" not in step
     assert ">superseded<" not in step
-    # T-403's chain spans several cases, so the words are for all of them.
+    # T-440's chain spans several cases, so the words are for all of them.
     assert "on these cases, superseded by <a href=" in step
     assert steps["t-083"] == overview_sections.standing_key(SUPERSEDED)
+
+
+def test_beyond_horizon_results_render_without_dead_case_links(
+    overview: overview_data.Overview, bodies: dict[str, str]
+) -> None:
+    """Beyond-horizon results (T-442..T-444) render a clean summary note and zero dead
+    cases/<n>.html links for counts above the 324-case materialized corpus."""
+    for result_id in ("T-442", "T-443", "T-444"):
+        body = bodies[result_id]
+        assert "not yet materialized" in body
+        assert "cases/354.html" not in body
+        assert "cases/477.html" not in body
+        assert 'href="frontier.html"' in body
+        result_overview.check_links(result_id, body, overview)
 
 
 def test_a_result_superseded_in_part_stays_current_in_its_chain(

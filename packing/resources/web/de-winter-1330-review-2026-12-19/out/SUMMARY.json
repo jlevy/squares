@@ -1,0 +1,667 @@
+{
+  "date_utc": "2026-12-19",
+  "lane": "Lane G (Blind Stage 4 Mathematical Review & Full Local Replay)",
+  "reviewer": "Gemini / Antigravity (distinct model family from both producers)",
+  "reviewed_at_main": "d20bb6ff6ac50465e5254005d04acd56bcd63550",
+  "host": "Apple M1 Pro (10-core arm64, 32 GiB RAM, macOS 26.5.2, Apple Clang 21.0.0, Python 3.14.7)",
+  "issues": {
+    "1331": {
+      "author": "Poojan Vachharajani (@pj-mathematician)",
+      "repo": "pj-mathematician/square-packing-proofs",
+      "pinned_commit": "e544dcb0c1961ddb24a6e4e19b081b34cacaec2d",
+      "tag_v1_3_0": "693cb73224f5301ee54f4c76be55e25c4af4de86",
+      "later_readme_doi_commit": "73854e69e6e9d2e7784ed4a92890548ac06ecb8d",
+      "license": "Apache-2.0",
+      "license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "k2minus7_family_tree": "6110cb5cbfe3a4805ba54dfff64609b4de09db5b",
+      "k2minus7_cells_tree": "cb5eee5effebb4b8f3863c12a3c907193edc12ef",
+      "certificate_tarball_sha256": "c22518d8f2f4b052e729caa9f2618a6e341820dc83304d3319a56f893463de47",
+      "board_json_sha256": "923dac7316257cad3248797fb6646a9b252202c57d8a1011e7e0d46c343fc3e8",
+      "basic_lean_sha256": "57f3d1491db7ec8d483fce0d0ae1d911e6c5de980a2dde15b02dc64d4dac8a0a",
+      "verdicts": {
+        "k2minus7_family_k_ge_22": "V3/C3",
+        "k2minus7_cells_k_19_20_21_lean_alone": "V0/C1",
+        "k2minus7_cells_k_19_20_21_cross_confirmed_with_1330": "V3/C3"
+      },
+      "mechanisms": {
+        "family": "Periodic painted measure (depth 10, side-23 reference cover via FAMILY66P exact integer/rational computation + UBSan positive-angle & collar verifiers) + Lean 4 transfer theorem SqPack.Board49.deficit_of_cover",
+        "cells": "Lean 4 kernel-checked tenth-lattice line boards (283,807 modules, 51,149,463 decide+kernel checks); core spec/folding/assembly audited, build not replayed locally"
+      },
+      "lean_trust_base_scan": {
+        "files_audited_family": 20,
+        "files_audited_cells_core": 20,
+        "escape_token_hits": 0,
+        "minor_findings": [
+          "F1: Unused `import Lean` in R50Board.lean:1 (zero metaprogramming; axioms strictly [propext]).",
+          "F2: k2minus7-cells release job joined separately compiled part .oleans rather than one cold build from source (not locally replayed here; lake not installed)."
+        ]
+      },
+      "replay_family66p": {
+        "status": "PASS",
+        "exit_code": 0,
+        "wall_s": 807.68,
+        "user_cpu_s": 1111.24,
+        "sys_cpu_s": 15.83,
+        "total_cpu_min": 18.78,
+        "output_json_sha256_matches": "10/10",
+        "cpp_wall_wextra_ubsan_warnings": 0,
+        "built_in_bad_table_refusal": true
+      },
+      "cleanroom_verification": {
+        "board_parity_pass": true,
+        "nine_integrals": [
+          [
+            605362755652645419684,
+            55000000000000000000,
+            596208731323645419684
+          ],
+          [
+            55000000000000000000,
+            5000000000000000000,
+            55000000000000000000
+          ],
+          [
+            596208731323645419684,
+            55000000000000000000,
+            587054706994645419684
+          ]
+        ],
+        "outside": 2384834925294581678736,
+        "walls": 220000000000000000000,
+        "core": 5000000000000000000,
+        "sigma_exact": "2197817169088645079/312500000000000000",
+        "sigma_float": 7.033014941083664,
+        "bad_witness_exact": "81985274740414119235595654744037108271/81985294654230000000000000000000000000",
+        "pose_spot_checks": 600,
+        "min_observed_mass": 1.0,
+        "min_observed_pose": [
+          "539/50",
+          "53/5",
+          "0"
+        ],
+        "transfer_invariance_checks": 180,
+        "mutants": {
+          "mutant_1_zeroed_rails_chords": {
+            "rejected": true,
+            "open_boxes_reported": 11370
+          },
+          "mutant_2_inflated_deficit_cap_verify": {
+            "rejected": true,
+            "returncode": -6
+          },
+          "mutant_3_halved_pixels_outer_chords": {
+            "rejected": true,
+            "open_boxes_reported": 6879
+          }
+        }
+      },
+      "review_doc": "review-2026-12-19-vachharajani-1331-k2-minus-7-family.md"
+    },
+    "1330": {
+      "author": "Joost de Winter (@JoostdeWinter)",
+      "repo": "JoostdeWinter/square-packing",
+      "pinned_commit": "8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673",
+      "license": "MIT (replay.cpp Apache-2.0)",
+      "license_sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+      "lower_bounds_dec19_tree": "c774379a319d5af8d1f62cdbaa215ee6c3a3b103",
+      "check40_sha256": "09456d2a9c4781e86d93c1cdf57f3f75a457884f4e5d0e01bc2ad5d32151d89c",
+      "lower_bounds_csv_sha256": "6ba8f9ba109c14efa20f08a496c46c7042bd39e4c27813cae7ffa4b355fd9eac",
+      "verdicts": {
+        "exact_15_k_19_to_33": "V3/C3",
+        "lower_bounds_11_n_le_324": "V3/C3",
+        "lower_bounds_14_n_gt_324": "V3/C3"
+      },
+      "mechanisms": {
+        "exact_15": "Per-side line-charge certificates (checkers/line.cpp, exact 128-bit outward-rounded integer arithmetic)",
+        "lower_bounds_25": "2 strict area certificates (n=38, 43), 2 directional-selector line certificates (n=30, 58), 12 repeating-grid line certificates (repeat.cpp), 9 shortened-grid line certificates (line.cpp)"
+      },
+      "replay_all_40": {
+        "status": "PASS",
+        "passed_counts": 40,
+        "failed_counts": 0,
+        "exact_root_matches": "40/40",
+        "exact_depth_matches": "40/40",
+        "exact_visit_matches_vs_gcc": "5/40",
+        "wall_s": 1413.8,
+        "user_cpu_s": 3147.3,
+        "sys_cpu_s": 20.81,
+        "total_cpu_min": 52.8,
+        "unit_tests_ubsan": "40000/40000 PASS (check_primary + check_second)",
+        "compare_archived_accounting": "PASS (36/36 grid budgets + 2/2 area inputs byte-identical)"
+      },
+      "mutant_controls": {
+        "mutant_1_line_scaled95_n354": {
+          "rejected": true,
+          "returncode": 1,
+          "stderr_head": "UNDECIDED 0 0 0"
+        },
+        "mutant_2_line_raisedT_n354": {
+          "rejected": true,
+          "returncode": 1,
+          "stderr_head": "UNDECIDED 0 0 0"
+        },
+        "mutant_3_repeat_scaled95_n137": {
+          "rejected": true,
+          "returncode": 1,
+          "stderr_head": "UNDECIDED 0 0 0"
+        },
+        "mutant_4_replay_scaled95_n354": {
+          "rejected": true,
+          "returncode": 1,
+          "stderr_head": "undecided 5 5 0"
+        },
+        "mutant_5_line_broken_symmetry_n354": {
+          "rejected": true,
+          "returncode": -6
+        }
+      },
+      "findings": [
+        "F1 (non-soundness portability bug): line.cpp:519 and repeat.cpp:521 sort row segments with non-stable std::sort(a.l < b.l) without tie-breaking on a.r (unlike replay.cpp:319). Under macOS libc++ this shifts greedy subset selection visit counts by -42..+46 visits on 35/40 counts (0 failures, exact roots & depths), causing check40.py:448's exact visit assertion to abort on n=1082. Proved on n=1082 part 0/64 (639,200 with a.r<b.r vs 639,210 with a.r>b.r).",
+        "F2 (minor AI disclosure mismatch): issue/README credit GPT-6.3 Astra while commit 8a1b4c47b2d8 carries Co-Authored-By: Claude Opus 5.5.",
+        "F3 (minor compiler warning): replay.cpp:169 unused parameter `total` on non-AVX512 builds."
+      ],
+      "n_le_324_frontier_comparison": [
+        {
+          "n": 30,
+          "relation": ">=",
+          "exact_endpoint": "21011063/3564000",
+          "decimal_floor_12": "5.895359988776",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "5.89534254066",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "23581/4000",
+          "main_verified_ub": "6",
+          "gain_over_main_lb": 0.00010998877665544332,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 38,
+          "relation": ">",
+          "exact_endpoint": "6.580066127955",
+          "decimal_floor_12": "6.580066127955",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "6.58003710758",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "16450003/2500000",
+          "main_verified_ub": "134142135623730950488016887242097/20000000000000000000000000000000",
+          "gain_over_main_lb": 6.4927955e-05,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 43,
+          "relation": ">",
+          "exact_endpoint": "6.943630445770",
+          "decimal_floor_12": "6.94363044577",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "6.94337623777",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "6942903/1000000",
+          "main_verified_ub": "7",
+          "gain_over_main_lb": 0.00072744577,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 58,
+          "relation": ">=",
+          "exact_endpoint": "7.98035",
+          "decimal_floor_12": "7.98035",
+          "author_prev_rel": ">=",
+          "author_prev_endpoint": "7.975",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "318073/40000",
+          "main_verified_ub": "8",
+          "gain_over_main_lb": 0.028525,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 137,
+          "relation": ">=",
+          "exact_endpoint": "2993/250",
+          "decimal_floor_12": "11.972",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "11.97052432",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "5962223/500000",
+          "main_verified_ub": "12",
+          "gain_over_main_lb": 0.047554,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 162,
+          "relation": ">=",
+          "exact_endpoint": "25961/2000",
+          "decimal_floor_12": "12.9805",
+          "author_prev_rel": ">=",
+          "author_prev_endpoint": "12.975",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "12933693/1000000",
+          "main_verified_ub": "13",
+          "gain_over_main_lb": 0.046807,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 189,
+          "relation": ">=",
+          "exact_endpoint": "13993/1000",
+          "decimal_floor_12": "13.993",
+          "author_prev_rel": ">=",
+          "author_prev_endpoint": "13.992",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "2786539/200000",
+          "main_verified_ub": "14",
+          "gain_over_main_lb": 0.060305,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 217,
+          "relation": ">=",
+          "exact_endpoint": "374/25",
+          "decimal_floor_12": "14.96",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "14.95773859",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "14903691/1000000",
+          "main_verified_ub": "15",
+          "gain_over_main_lb": 0.056309,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 248,
+          "relation": ">=",
+          "exact_endpoint": "31929/2000",
+          "decimal_floor_12": "15.9645",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "15.96123714",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "3181949/200000",
+          "main_verified_ub": "16",
+          "gain_over_main_lb": 0.054755,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 281,
+          "relation": ">=",
+          "exact_endpoint": "1697/100",
+          "decimal_floor_12": "16.97",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "16.96650795",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "8457541/500000",
+          "main_verified_ub": "17",
+          "gain_over_main_lb": 0.054918,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        },
+        {
+          "n": 316,
+          "relation": ">=",
+          "exact_endpoint": "8987/500",
+          "decimal_floor_12": "17.974",
+          "author_prev_rel": ">",
+          "author_prev_endpoint": "17.96924863",
+          "in_main_frontier": true,
+          "main_status": "open",
+          "main_verified_lb": "17919821/1000000",
+          "main_verified_ub": "18",
+          "gain_over_main_lb": 0.054179,
+          "strictly_exceeds_main_lb": true,
+          "within_main_ub": true
+        }
+      ],
+      "review_doc": "review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md"
+    }
+  },
+  "cross_confirmation_k2_minus_7": [
+    {
+      "k": 19,
+      "n": 354,
+      "claim": "s(354) = 19",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 56700,
+        "visits": 5672879,
+        "depth": 29,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "Lean 4 kernel-checked tenth-lattice line board (k2minus7-cells/)",
+        "verdict": "V0/C1",
+        "replayed_locally": false,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 via #1330 + audited Lean core in #1331"
+    },
+    {
+      "k": 20,
+      "n": 393,
+      "claim": "s(393) = 20",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 63175,
+        "visits": 6090705,
+        "depth": 31,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "Lean 4 kernel-checked tenth-lattice line board (k2minus7-cells/)",
+        "verdict": "V0/C1",
+        "replayed_locally": false,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 via #1330 + audited Lean core in #1331"
+    },
+    {
+      "k": 21,
+      "n": 434,
+      "claim": "s(434) = 21",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 70000,
+        "visits": 7023122,
+        "depth": 30,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "Lean 4 kernel-checked tenth-lattice line board (k2minus7-cells/)",
+        "verdict": "V0/C1",
+        "replayed_locally": false,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 via #1330 + audited Lean core in #1331"
+    },
+    {
+      "k": 22,
+      "n": 477,
+      "claim": "s(477) = 22",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 77175,
+        "visits": 7931683,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 23,
+      "n": 522,
+      "claim": "s(522) = 23",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 84700,
+        "visits": 9027022,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 24,
+      "n": 569,
+      "claim": "s(569) = 24",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 92575,
+        "visits": 10345671,
+        "depth": 41,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 25,
+      "n": 618,
+      "claim": "s(618) = 25",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 100800,
+        "visits": 10011907,
+        "depth": 29,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 26,
+      "n": 669,
+      "claim": "s(669) = 26",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 109375,
+        "visits": 11775508,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 27,
+      "n": 722,
+      "claim": "s(722) = 27",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 118300,
+        "visits": 13202727,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 28,
+      "n": 777,
+      "claim": "s(777) = 28",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 127575,
+        "visits": 14656153,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 29,
+      "n": 834,
+      "claim": "s(834) = 29",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 137200,
+        "visits": 16564488,
+        "depth": 35,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 30,
+      "n": 893,
+      "claim": "s(893) = 30",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 211932,
+        "visits": 15795553,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 31,
+      "n": 954,
+      "claim": "s(954) = 31",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 226800,
+        "visits": 17946121,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 32,
+      "n": 1017,
+      "claim": "s(1017) = 32",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 242172,
+        "visits": 20512731,
+        "depth": 32,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": 33,
+      "n": 1082,
+      "claim": "s(1082) = 33",
+      "issue_1330": {
+        "mechanism": "per-side line-charge certificate (line.cpp)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "roots": 258048,
+        "visits": 23813209,
+        "depth": 35,
+        "failures": 0
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 (two-method independent replay)"
+    },
+    {
+      "k": ">=34",
+      "n": "k^2 - 7 (infinitely many)",
+      "claim": "s(k^2 - 7) = k for all k >= 34",
+      "issue_1330": {
+        "mechanism": null,
+        "verdict": null,
+        "replayed_locally": false
+      },
+      "issue_1331": {
+        "mechanism": "periodic side-23 measure (FAMILY66P) + Lean 4 transfer Board49.deficit_of_cover (k2minus7-family/)",
+        "verdict": "V3/C3",
+        "replayed_locally": true,
+        "lean_built_locally": false
+      },
+      "combined_status": "V3/C3 via #1331 uniform family"
+    }
+  ]
+}

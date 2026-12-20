@@ -1,0 +1,47 @@
+{
+  "cleanroom_trace_differential": {
+    "cap_0": {
+      "verdict": "INFEASIBLE",
+      "records": 955,
+      "ubsan_clean": true
+    },
+    "cap_1": {
+      "verdict": "INFEASIBLE",
+      "records": 639,
+      "ubsan_clean": true
+    },
+    "cap_2": {
+      "verdict": "INFEASIBLE",
+      "records": 725,
+      "ubsan_clean": true
+    },
+    "W_at_45deg_positive": {
+      "verdict": "OPEN",
+      "records_fast_cleanroom": 142722,
+      "leaf_byte_identical_to_cleanroom": true,
+      "cap_trace_bytes": 4392821,
+      "cap_ubsan_verdict": "ACCEPT OPEN leaves=1",
+      "ubsan_clean": true
+    }
+  },
+  "sensitivity_W_at_L_4_88": {
+    "verdict": "INFEASIBLE",
+    "ubsan_clean": true
+  },
+  "edge_case_rejections_ubsan": {
+    "non_canonical_varint": "REJECT header/input: non-canonical varint [trace byte 6]",
+    "11_byte_varint": "REJECT header/input: varint overflows 64 bits or is longer than 10 bytes [trace byte 14]",
+    "trailing_comma_restrict": "REJECT header/input: bad -r token",
+    "owner_oob_restrict": "REJECT header/input: -r: window out of range",
+    "instance_coeff_oob": "REJECT header/input: instance: bad or out-of-range a",
+    "instance_zero_normal": "REJECT header/input: instance: (a,b) = (0,0)"
+  },
+  "python_dash_O_refusal_guards": {
+    "proof/cells.py": true,
+    "proof/endgame.py": true,
+    "proof/verify_upper.py": true,
+    "proof/run_all.py": true,
+    "proof/controls.py": true,
+    "proof/fuzz.py": true
+  }
+}

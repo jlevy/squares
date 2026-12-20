@@ -77887,4 +77887,526 @@ evidence:
       routes; decides finite packing feasibility at the exact rational side only and
       establishes no local minimality or global optimality (not a human oversight record).
     source_reviewed: '2026-12-19'
+  - id: E-n019-strydom-1329-optimality-report
+    claim: exact-value
+    scope:
+      n_values: [19]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Strydom s19 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Migael Strydom’s publication on jlevy/squares#1329 of
+      migaelstrydom/s19-square-packing tag v1.1 (88d92ec9133c, Apache-2.0 licence),
+      proving s(19) = 3 + 4√2/3 (Wainwright’s 1979 packing side) with Anthropic Claude
+      assistance in Claude Code under Migael Strydom’s direction; claims no priority over
+      Oscar Fitzharding’s T-194. Independent review and full local replay are recorded in
+      E-n019-strydom-1329-optimality-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-n019-strydom-1329-optimality-replay
+    claim: exact-value
+    scope:
+      n_values: [19]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Strydom s19 2026-12-19]'
+    certificate: packing/resources/web/strydom-1329-review-2026-12-19/out/replay_receipt.json
+    replay: >-
+      With migaelstrydom/s19-square-packing tag v1.1
+      (88d92ec9133c3b3f88bc5e5b2d83cf868d918fc1) cloned outside the repository, verify
+      MANIFEST.sha256 (304/304 OK), build check/sqcheck.c and src/sqx.c from scratch,
+      run proof/run_all.py for full 22,602-run certificate replay (284,622,617 records,
+      4.50 GB, 2.303 CPU-h total, 100% byte-identical SHA-256 digests), and run
+      programs/cleanroom_verify.py and programs/extra_controls.py in
+      packing/resources/web/strydom-1329-review-2026-12-19/.
+    replay_status: passed
+    verifiers:
+      - V-strydom-1329-source-sqcheck
+      - V-strydom-1329-review-endgame
+    independence_record: docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 22,602 bulk runs (284,622,617 records, 121 leaf dumps) replayed locally with
+          the audited zero-warning UBSan/ASan-tested check/sqcheck.c, plus independent
+          verification of the Q(sqrt(2)) upper bound, 25-cell tiling, 22,475-orbit Burnside
+          census, angle partitions, all 39 captured leaves in 150-bit interval arithmetic,
+          all 3 capacity proofs, and a 142,722-record positive W trace.
+        checked: 22602
+        of: 22602
+    limitations: >-
+      Reproduced with the producer’s audited code on the bulk 22,602-certificate trace
+      replay (finding F1: a compiled clean-room C/Rust re-implementation of CERTIFICATE.md
+      would elevate bulk trace checking to independent-implementation); upper bound,
+      25-cell tiling, orbit census, angle cover, all 39 endgame leaves (150-bit interval
+      arithmetic, 3/3 mutant rejections), and 4 differential traces are verified by
+      independent first-party programs written by Gemini (distinct AI system family from
+      producer’s Anthropic Claude; not a human oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-karakus-1333-k2m7-optimality-report
+    claim: exact-value
+    scope:
+      n_values: [114, 137, 162, 189]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Hakan Karakuş’s publication on jlevy/squares#1333 Claim A at
+      Hakkush-07/square-packing@27aca0cc4a75 (Apache-2.0 with MIT notice), proving
+      s(k^2 - 7) = k for 11 <= k <= 14 (n = 114, 137, 162, 189) with disclosed OpenAI
+      ChatGPT and Codex assistance. Local replay and clean-room verification are recorded
+      in E-karakus-1333-k2m7-optimality-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-karakus-1333-k2m7-optimality-replay
+    claim: exact-value
+    scope:
+      n_values: [114, 137, 162, 189]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+    certificate: packing/resources/web/karakus-1333-review-2026-12-19/out/cleanroom_1333.json
+    replay: >-
+      With Hakkush-07/square-packing@27aca0cc4a750ae5af757594885c0ef335f905af cloned
+      outside the repository, replay verification/external/seven-deletions/verify.sh and
+      check.py on n = 114, 137, 162, 189 with signed-integer-overflow sanitization (plus
+      full UBSan on 114/local.cpp and 137/direct.cpp) and run programs/cleanroom_1333.py
+      in packing/resources/web/karakus-1333-review-2026-12-19/.
+    replay_status: passed
+    verifiers:
+      - V-karakus-1333-source-verify
+      - V-karakus-1333-review-exact
+    independence_record: docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 4 exact boards (n = 114, 137, 162, 189) replayed locally under signed-overflow
+          sanitization (plus full UBSan on 114/local.cpp and 137/direct.cpp) matching every
+          margin to the tick, plus clean-room verification of all budgets and the complete
+          n = 114 96-vertex / 108-edge triangle-free compensation graph and 36 residual
+          groups, with 3/3 negative mutants rejected.
+        checked: 4
+        of: 4
+    limitations: >-
+      Reproduced with the producer’s audited C++17 code for geometric box coverage alongside
+      clean-room exact Python verification of all budgets, disk coverages, and the n = 114
+      compensation graph and residual grouping. Lean modules were audited statically (zero
+      sorry/custom axioms) without local lake build. Cross-family Gemini review (distinct
+      from disclosed OpenAI ChatGPT and Codex; not a human oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-karakus-1333-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [42, 57, 74, 93]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Hakan Karakuş’s publication on jlevy/squares#1333 Claim B at
+      Hakkush-07/square-packing@27aca0cc4a75 (Apache-2.0 with MIT notice), proving strict
+      lower bounds s(42) > 55/8, s(57) > 3957/500, s(74) > 17893/2000, and s(93) > 399/40
+      with disclosed OpenAI ChatGPT and Codex assistance. Local replay and clean-room
+      budget verification are recorded in E-karakus-1333-lower-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-karakus-1333-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [42, 57, 74, 93]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+    certificate: packing/resources/web/karakus-1333-review-2026-12-19/out/cleanroom_1333.json
+    replay: >-
+      With Hakkush-07/square-packing@27aca0cc4a750ae5af757594885c0ef335f905af cloned
+      outside the repository, run bash verify.sh on n = 42, 57, 74, 93 with GCC 14.2.0 and
+      signed-integer-overflow sanitization (diff-0 against reference logs) and run
+      programs/cleanroom_1333.py in packing/resources/web/karakus-1333-review-2026-12-19/.
+    replay_status: passed
+    verifiers:
+      - V-karakus-1333-source-verify
+      - V-karakus-1333-review-exact
+    independence_record: docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 4 strict lower-bound boards (n = 42, 57, 74, 93) replayed locally under GCC
+          14.2.0 with signed-overflow sanitization (diff-0 against reference/), exact
+          clean-room budget recomputation, full mathematical audit of the n = 93 strict
+          perturbation proof (0 disks/point masses), and mutant control rejection.
+        checked: 4
+        of: 4
+    limitations: >-
+      Reproduced with the producer’s audited C++17 code alongside clean-room exact rational
+      budget verification and line-by-line audit of the strict-inequality perturbation
+      reduction for n = 93. Cross-family Gemini review (distinct from OpenAI ChatGPT and
+      Codex; not a human oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1325-k2m7-optimality-report
+    claim: exact-value
+    scope:
+      n_values: [218, 249, 282, 317]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on jlevy/squares#1325 Claim A at
+      JoostdeWinter/square-packing@294c1eb0da3b (lower_bounds_dec18/, MIT licence), proving
+      s(k^2 - 7) = k for 15 <= k <= 18 (n = 218, 249, 282, 317); discloses GPT-6.3 Astra /
+      ChatGPT and Codex (with Claude Opus 5.5 commit trailer). Local dual-checker UBSan
+      replay is recorded in E-de-winter-1325-k2m7-optimality-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1325-k2m7-optimality-replay
+    claim: exact-value
+    scope:
+      n_values: [218, 249, 282, 317]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    certificate: packing/resources/web/de-winter-1325-review-2026-12-18/out/cleanroom_1325_and_main.json
+    replay: >-
+      With JoostdeWinter/square-packing@294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5 cloned
+      outside the repository, replay lower_bounds_dec18/ on n = 218, 249, 282, 317 through
+      both src/charges.cpp (357.54 s) and src/replay.cpp --cross (637.21 s) under full
+      -fsanitize=undefined, and run programs/cleanroom_1325_and_main.py in
+      packing/resources/web/de-winter-1325-review-2026-12-18/.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1325-source-verify
+      - V-de-winter-1325-review-exact
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 4 exact counts (n = 218, 249, 282, 317) passed both audited C++17 checkers
+          (charges.cpp and replay.cpp --cross) under full UBSan, clean-room recomputation
+          of all 724 SHA256SUMS digests and exact integer charge budgets, and 2/2 charge
+          mutant rejections.
+        checked: 4
+        of: 4
+    limitations: >-
+      Reproduced with the producer’s two distinct audited C++17 checkers under full UBSan
+      alongside clean-room arbitrary-precision budget and manifest verification. Cross-family
+      Gemini review (distinct from OpenAI GPT-6.3 Astra and Claude Opus 5.5; not a human
+      oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1325-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [28, 29, 30, 37, 38, 39, 40, 41, 42, 43, 50, 51, 52, 53, 54, 55, 56, 57, 58, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on jlevy/squares#1325 Claim B at
+      JoostdeWinter/square-packing@294c1eb0da3b (lower_bounds_dec18/, MIT licence),
+      reporting 205 raised lower bounds below 325 (202 strict area-density proofs and 3
+      weak charge proofs; 189 stand as current best after #1333 and #1330). Full local
+      replay is recorded in E-de-winter-1325-lower-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1325-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [28, 29, 30, 37, 38, 39, 40, 41, 42, 43, 50, 51, 52, 53, 54, 55, 56, 57, 58, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    certificate: packing/resources/web/de-winter-1325-review-2026-12-18/out/verify_full_209.log
+    replay: >-
+      With JoostdeWinter/square-packing@294c1eb0da3b7df7a60ff53f1901b71c7c57aeb5 cloned
+      outside the repository, run python3 verify.py --cxx clang++ --jobs 4 across all 209
+      direct claims (1,431.88 s wall, 534,005,566 area leaves), UBSan spot checks on
+      n = 58 and n = 271, and programs/cleanroom_1325_and_main.py in
+      packing/resources/web/de-winter-1325-review-2026-12-18/.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1325-source-verify
+      - V-de-winter-1325-review-exact
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 205 lower-bound claims (202 strict area proofs visiting 534,005,566 leaves and
+          3 weak charge proofs) plus both unused-area corollaries replayed locally in full
+          from audited source, with UBSan spot checks on n = 58 and n = 271, clean-room
+          724-file manifest and budget verification, and 3/3 mutant rejections.
+        checked: 205
+        of: 205
+    limitations: >-
+      Reproduced with the producer’s audited C++17 and Python verifiers alongside
+      clean-room manifest, charge-budget, and frontier comparisons. Cross-family Gemini
+      review (distinct from OpenAI GPT-6.3 Astra and Claude Opus 5.5; not a human oversight
+      record).
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1330-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [30, 38, 43, 58, 137, 162, 189, 217, 248, 281, 316, 352, 353, 391, 392, 432, 433, 476, 521, 568, 617, 668, 721, 776, 833]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on jlevy/squares#1330 Claim B at
+      JoostdeWinter/square-packing@8a1b4c47b2d8 (lower_bounds_dec19/, MIT licence),
+      reporting 25 raised lower bounds across n = 30..833 (11 below 325 of which 8 stand
+      after #1333, plus 14 beyond-horizon). Full offline replay is recorded in
+      E-de-winter-1330-lower-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1330-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [30, 38, 43, 58, 137, 162, 189, 217, 248, 281, 316, 352, 353, 391, 392, 432, 433, 476, 521, 568, 617, 668, 721, 776, 833]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    certificate: packing/resources/web/de-winter-1330-review-2026-12-19/out/replay_40_1330_receipt.json
+    replay: >-
+      With JoostdeWinter/square-packing@8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673 cloned
+      outside the repository, run check40.py --compare and programs/replay_all40_1330.py
+      plus programs/mutants_1330.py in
+      packing/resources/web/de-winter-1330-review-2026-12-19/ (25/25 lower-bound
+      certificates PASS, 0 failures, exact roots and depths, 40,000 UBSan unit tests, 5/5
+      mutants rejected).
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1330-source-check40
+      - V-de-winter-1330-review-replay
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 25 lower-bound certificates (2 strict area, 2 non-strict selector, 12
+          repeating-grid, 9 shortened-grid) replayed offline from audited source (0
+          failures, exact roots and max depths), with accounting cross-checks, 40,000 UBSan
+          unit tests, and 5/5 UBSan negative mutants rejected.
+        checked: 25
+        of: 25
+    limitations: >-
+      Reproduced with the producer’s audited C++17 verifiers (finding F1 notes harmless
+      libc++/libstdc++ std::sort tie-breaking delta < 0.0005% in visit counts with 0
+      failures and exact roots/depths). Cross-family Gemini review (distinct from OpenAI
+      GPT-6.3 Astra and Claude Opus 5.5; not a human oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1330-k2m7-optimality-report
+    claim: exact-value
+    scope:
+      n_values: [354, 393, 434, 477, 522, 569, 618, 669, 722, 777, 834, 893, 954, 1017, 1082]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on jlevy/squares#1330 Claim A at
+      JoostdeWinter/square-packing@8a1b4c47b2d8 (lower_bounds_dec19/, MIT licence), proving
+      s(k^2 - 7) = k for 19 <= k <= 33 (n = 354..1082). Full offline replay is recorded in
+      E-de-winter-1330-k2m7-optimality-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1330-k2m7-optimality-replay
+    claim: exact-value
+    scope:
+      n_values: [354, 393, 434, 477, 522, 569, 618, 669, 722, 777, 834, 893, 954, 1017, 1082]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    certificate: packing/resources/web/de-winter-1330-review-2026-12-19/out/replay_40_1330_receipt.json
+    replay: >-
+      With JoostdeWinter/square-packing@8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673 cloned
+      outside the repository, run check40.py --compare and programs/replay_all40_1330.py
+      plus programs/mutants_1330.py in
+      packing/resources/web/de-winter-1330-review-2026-12-19/ (15/15 exact certificates
+      PASS, 0 failures, exact roots and depths, 40,000 UBSan unit tests, 5/5 mutants
+      rejected).
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1330-source-check40
+      - V-de-winter-1330-review-replay
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 15 exact-value line-charge certificates (19 <= k <= 33, n = 354..1082)
+          replayed offline from audited source (0 failures, exact roots and max depths,
+          strict integer margin > 0), with 40,000 UBSan unit tests and 5/5 UBSan mutants
+          rejected.
+        checked: 15
+        of: 15
+    limitations: >-
+      Reproduced with the producer’s audited C++17 verifier line.cpp (finding F1 notes
+      harmless std::sort tie-breaking delta < 0.0005% on libc++ vs libstdc++). Independently
+      cross-confirmed on 22 <= k <= 33 by Vachharajani’s T-443 (FAMILY66P). Cross-family
+      Gemini review (distinct from OpenAI GPT-6.3 Astra and Claude Opus 5.5; not a human
+      oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-vachharajani-1331-k2m7-family-report
+    claim: exact-value
+    scope:
+      n_values: [477, 522, 569, 618, 669, 722, 777, 834, 893, 954, 1017, 1082]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani k2m7 family 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Poojan Vachharajani’s publication on jlevy/squares#1331 Component A at
+      pj-mathematician/square-packing-proofs@e544dcb0c196 (tag v1.3.0, Apache-2.0 licence),
+      proving s(k^2 - 7) = k for every integer k >= 22 via the FAMILY66P side-23 periodic
+      measure and Lean transfer (Claude Fable 5.2 and GPT-6.2 Astra assistance disclosed).
+      Full local UBSan replay and clean-room board/transfer/pose verification are recorded
+      in E-vachharajani-1331-k2m7-family-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-vachharajani-1331-k2m7-family-replay
+    claim: exact-value
+    scope:
+      n_values: [477, 522, 569, 618, 669, 722, 777, 834, 893, 954, 1017, 1082]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Vachharajani k2m7 family 2026-12-19]'
+    certificate: packing/resources/web/vachharajani-1331-review-2026-12-19/out/cleanroom_1331_receipt.json
+    replay: >-
+      With pj-mathematician/square-packing-proofs@e544dcb0c1961ddb24a6e4e19b081b34cacaec2d
+      (tag v1.3.0) cloned outside the repository, verify MANIFEST.sha256 (50/50) and
+      ALL_SOURCES.sha256 (83/83), execute unmodified bash work/r63_astra/all_replay.sh
+      under UBSan (807.68 s wall, 18.78 CPU-min, 10/10 JSON SHA-256 digests identical to
+      receipts/replay/results.sha256), and run programs/cleanroom_1331.py in
+      packing/resources/web/vachharajani-1331-review-2026-12-19/.
+    replay_status: passed
+    verifiers:
+      - V-vachharajani-1331-source-family66p
+      - V-vachharajani-1331-review-exact
+    independence_record: docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete offline UBSan replay of the FAMILY66P side-23 reference certificate
+          (10/10 output JSON digests byte-identical, 61,866,659 boxes and 21,099,530 collar
+          vertices, 0 warnings, 3/3 negative mutants rejected) plus clean-room verification
+          of R50Board.lean parity, all 9 rectangle integrals (sigma = 7.033014941... > 7),
+          38-digit bad-table witness, 600 exact rational side-23 poses, and 180 transfer
+          poses across k in {22, 23, 24, 30, 50, 100}.
+        checked: 12
+        of: 12
+    limitations: >-
+      Reproduced with the producer’s audited C++17 and Python FAMILY66P verifiers under
+      UBSan alongside clean-room verification of board parity, 9-rectangle mass budget,
+      bad-table witness, and transfer poses. The Lean transfer reduction
+      Board49.deficit_of_cover was audited line-by-line (zero escape constructs, standard
+      axioms only per receipt) without local lake compilation. Cross-family Gemini review
+      (distinct from Claude Fable 5.2 and GPT-6.2 Astra; not a human oversight record).
+    source_reviewed: '2026-12-19'
+  - id: E-vachharajani-1331-k2m7-cells-lean-report
+    claim: exact-value
+    scope:
+      n_values: [354, 393, 434]
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani k2m7 family 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-19'
+      reviewed_by: >-
+        Gemini (Google), blind Stage 4 mathematical review lane G (distinct AI system
+        family from Claude Fable 5.2 and GPT-6.2 Astra)
+      note: >-
+        docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+        audited the 35 core spec, measure, folding, assembly, and receipt files of
+        k2minus7-cells/ at pj-mathematician/square-packing-proofs@e544dcb0c196 (tag v1.3.0,
+        Apache-2.0) with zero escape constructs found. The 283,807-file / 51.1M
+        decide +kernel build exceeds local toolchain and compute policy and was not
+        replayed (finding F2 notes part-level release assembly); all three values
+        s(354) = 19, s(393) = 20, s(434) = 21 are independently confirmed at V3/C3 in T-442.
+    limitations: >-
+      pj-mathematician/square-packing-proofs@e544dcb0c196 (tag v1.3.0, jlevy/squares#1331
+      Component B, Apache-2.0) reports Lean 4.36.0 kernel-checked proofs of isOptimal_354,
+      isOptimal_393, and isOptimal_434 across 283,807 modules (51.1M decide +kernel
+      decisions). Held at V0/C1 because lake is absent locally and the 283,807-file build
+      was not replayed; mathematically cross-confirmed at V3/C3 by T-442.
+    source_reviewed: '2026-12-19'
 

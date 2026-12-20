@@ -1,0 +1,8 @@
+Checking 42 unit squares with 4 threads
+clang: warning: overriding deployment version from '16.0' to '26.0' [-Woverriding-deployment-version]
+integer slack 2311723
+TABLE 24 side 6860700000 scale 997920000 cost 41908648277
+PAY 22 20 4 56007 1388613228 1320569903 9501505
+DONE 71 roots 30246 nodes 1805354 depth 60 target 997880000 loose 56007
+PASS 42 55 8 997880000 41908648277 448064 0
+PASS seven deletions (42)

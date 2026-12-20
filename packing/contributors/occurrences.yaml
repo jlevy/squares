@@ -16749,10 +16749,10 @@ occurrences:
     path: packing/frontier/n-019.md
     record_key: '19'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Fitzharding
   start: 0
-  end: 9
-  label: de Winter
+  end: 11
+  label: Fitzharding
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -16919,10 +16919,10 @@ occurrences:
     path: packing/frontier/n-028.md
     record_key: '28'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Gold14526
+  expected_text: de Winter
   start: 0
   end: 9
-  label: Gold14526
+  label: de Winter
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17242,10 +17242,10 @@ occurrences:
     path: packing/frontier/n-042.md
     record_key: '42'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17596,10 +17596,10 @@ occurrences:
     path: packing/frontier/n-057.md
     record_key: '57'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18014,10 +18014,10 @@ occurrences:
     path: packing/frontier/n-074.md
     record_key: '74'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18560,10 +18560,10 @@ occurrences:
     path: packing/frontier/n-093.md
     record_key: '93'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -19116,10 +19116,10 @@ occurrences:
     path: packing/frontier/n-114.md
     record_key: '114'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -19660,10 +19660,10 @@ occurrences:
     path: packing/frontier/n-137.md
     record_key: '137'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -20180,10 +20180,10 @@ occurrences:
     path: packing/frontier/n-162.md
     record_key: '162'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -20775,10 +20775,10 @@ occurrences:
     path: packing/frontier/n-189.md
     record_key: '189'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -37537,6 +37537,246 @@ occurrences:
   - bibliography
   contributor_id: joost-de-winter
   note: Reviewed against retained acquisition metadata and bibliography (joost-de-winter).
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Strydom s19 2026-12-19]'
+    field: /authors/0
+  expected_text: Strydom
+  start: 0
+  end: 7
+  label: Strydom
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Strydom s19 2026-12-19]'
+    field: /credit
+  expected_text: Strydom after Wainwright, Fitzharding
+  start: 0
+  end: 7
+  label: Strydom
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Strydom s19 2026-12-19]'
+    field: /credit
+  expected_text: Strydom after Wainwright, Fitzharding
+  start: 14
+  end: 24
+  label: Wainwright
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Strydom s19 2026-12-19]'
+    field: /credit
+  expected_text: Strydom after Wainwright, Fitzharding
+  start: 26
+  end: 37
+  label: Fitzharding
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+    field: /credit
+  expected_text: Karakus after de Winter
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m7 11-14 and lower bounds 2026-12-19]'
+    field: /credit
+  expected_text: Karakus after de Winter
+  start: 14
+  end: 23
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    field: /credit
+  expected_text: de Winter after Hosono, Karakus, Park
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    field: /credit
+  expected_text: de Winter after Hosono, Karakus, Park
+  start: 16
+  end: 22
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    field: /credit
+  expected_text: de Winter after Hosono, Karakus, Park
+  start: 24
+  end: 31
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 15-18 and lower bounds 2026-12-18]'
+    field: /credit
+  expected_text: de Winter after Hosono, Karakus, Park
+  start: 33
+  end: 37
+  label: Park
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    field: /credit
+  expected_text: de Winter after Karakus, Hosono
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    field: /credit
+  expected_text: de Winter after Karakus, Hosono
+  start: 16
+  end: 23
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter k2m7 19-33 and lower bounds 2026-12-19]'
+    field: /credit
+  expected_text: de Winter after Karakus, Hosono
+  start: 25
+  end: 31
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m7 family 2026-12-19]'
+    field: /authors/0
+  expected_text: Vachharajani
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m7 family 2026-12-19]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m7 family 2026-12-19]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 19
+  end: 26
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani k2m7 family 2026-12-19]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 28
+  end: 36
+  label: chelokot
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

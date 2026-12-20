@@ -742,21 +742,24 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         "https://github.com/Hakkush-07/square-packing",
         "Hakan Karaku\u015f",
         (
-            "Lean 4.36.0 / Mathlib formalization of the strip-measure lower bound (T-083)"
-            " and s(k\u00b2 \u2212 1) = k (T-084; V0/C1, T-386); half-integer family"
-            " s(k\u00b2 + k \u2212 5) > k + 1/2 (k \u2265 6) and L + 1/(84L) raising 39"
-            " lower bounds (T-395, #1228); and s(75) = 9 clean-room (T-424) plus"
-            " uniform rectangle bound for a, b \u2265 14 and s(k\u00b2 \u2212 6) = k"
-            " for all k \u2265 14 completing k \u2265 9 (T-427, #1309)."
+            "Lean 4 formalization of T-083/T-084 (T-386); half-integer lower bounds"
+            " (T-395); s(75) = 9 (T-424), uniform rectangle bound (T-427); and"
+            " s(k\u00b2 \u2212 7) = k for 11 \u2264 k \u2264 14 (T-437) plus four"
+            " lower bounds (T-438)."
         ),
     ),
     (
         "https://github.com/pj-mathematician/square-packing-proofs",
         "Poojan Vachharajani",
         (
-            "s(190) = 14 (T-421) and reported Lean 4 s(k\u00b2 \u2212 6) = k"
-            " for k \u2265 11 (T-428, V0/C1)."
+            "s(190) = 14 (T-421); s(k\u00b2 \u2212 6) = k (T-428);"
+            " s(k\u00b2 \u2212 7) = k for k \u2265 22 (T-443, T-444)."
         ),
+    ),
+    (
+        "https://github.com/migaelstrydom/s19-square-packing",
+        "Migael Strydom",
+        "Optimality proof s(19) = 3 + 4\u221a2/3 (T-436, V3/C3, #1329).",
     ),
 )
 

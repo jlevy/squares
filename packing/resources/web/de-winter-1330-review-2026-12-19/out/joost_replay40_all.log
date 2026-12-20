@@ -1,0 +1,58 @@
+SHA-256 OK for 36 package files.
+Budget OK  n=30  C=29921599420  T=997386648  nT-C=20
+Budget OK  n=58  C=57999999764  T=999999996  nT-C=4
+All 49 v2 records match. Primary checks at 137, 189, 354 and both splits of the second check at 354.
+The 168 additional receipts for 21 counts agree with the original roots, visits and maximum depths.
+AUDIT OK. All 40 selected endpoints, exact budgets, source hashes and stored counts agree.
+15 equalities, 23 non-strict inequalities, 2 strict inequalities. Second traversals recorded for 17 counts.
+Reference comparison OK. All 36 grid budgets agree. Both area inputs match byte for byte.
+Compiler: Apple clang version 21.0.0 (clang-2100.1.1.101) Flags: ['-std=c++17', '-O3', '-UNDEBUG', '-march=native'] Jobs: 6
+Compile cover.cpp -DBOARD=6 -DTILES=30 -DRESOLUTION=14 -DSHORTEN=104422360
+Compile cover.cpp
+Compile cover.cpp -DBOARD=8 -DTILES=58 -DRESOLUTION=10 -DSHORTEN=19650000
+Compile repeat.cpp
+Compile line.cpp
+OK  1/40  n=1082  line       roots=258048  visits=23813209 (exp 23813179)  depth=35  [PASS_DELTA(+30 visits)]  elapsed=206.0s
+OK  2/40  n= 433  repeat     roots= 84700  visits=23002605 (exp 23002599)  depth=50  [PASS_DELTA(+6 visits)]  elapsed=227.8s
+OK  3/40  n= 392  repeat     roots= 75712  visits=21481434 (exp 21481414)  depth=37  [PASS_DELTA(+20 visits)]  elapsed=263.0s
+OK  4/40  n=1017  line       roots=242172  visits=20512731 (exp 20512685)  depth=32  [PASS_DELTA(+46 visits)]  elapsed=372.1s
+OK  5/40  n= 833  line       roots=149212  visits=19531532 (exp 19531530)  depth=42  [PASS_DELTA(+2 visits)]  elapsed=404.5s
+OK  6/40  n= 316  repeat     roots= 60543  visits=19484426 (exp 19484436)  depth=32  [PASS_DELTA(-10 visits)]  elapsed=435.4s
+OK  7/40  n= 954  line       roots=226800  visits=17946121 (exp 17946113)  depth=32  [PASS_DELTA(+8 visits)]  elapsed=559.6s
+OK  8/40  n= 776  line       roots=139167  visits=17666086 (exp 17666100)  depth=43  [PASS_DELTA(-14 visits)]  elapsed=574.6s
+OK  9/40  n= 353  repeat     roots= 68607  visits=17384369 (exp 17384383)  depth=37  [PASS_DELTA(-14 visits)]  elapsed=611.4s
+OK 10/40  n= 834  line       roots=137200  visits=16564488 (exp 16564486)  depth=35  [PASS_DELTA(+2 visits)]  elapsed=672.6s
+OK 11/40  n= 893  line       roots=211932  visits=15795553 (exp 15795531)  depth=32  [PASS_DELTA(+22 visits)]  elapsed=759.3s
+OK 12/40  n= 721  line       roots=129472  visits=15313517 (exp 15313511)  depth=34  [PASS_DELTA(+6 visits)]  elapsed=791.8s
+OK 13/40  n= 281  repeat     roots= 54208  visits=15174518 (exp 15174514)  depth=41  [PASS_DELTA(+4 visits)]  elapsed=828.5s
+OK 14/40  n= 777  line       roots=127575  visits=14656153 (exp 14656157)  depth=32  [PASS_DELTA(-4 visits)]  elapsed=878.4s
+OK 15/40  n= 668  line       roots=120127  visits=13709328 (exp 13709330)  depth=34  [PASS_DELTA(-2 visits)]  elapsed=903.3s
+OK 16/40  n= 722  line       roots=118300  visits=13202727 (exp 13202723)  depth=32  [PASS_DELTA(+4 visits)]  elapsed=938.4s
+OK 17/40  n= 617  line       roots=111132  visits=11927305 (exp 11927319)  depth=34  [PASS_DELTA(-14 visits)]  elapsed=966.1s
+OK 18/40  n= 669  line       roots=109375  visits=11775508 (exp 11775496)  depth=32  [PASS_DELTA(+12 visits)]  elapsed=991.3s
+OK 19/40  n= 568  line       roots=102487  visits=10483346 (exp 10483330)  depth=31  [PASS_DELTA(+16 visits)]  elapsed=1009.6s
+OK 20/40  n= 569  line       roots= 92575  visits=10345671 (exp 10345665)  depth=41  [PASS_DELTA(+6 visits)]  elapsed=1032.3s
+OK 21/40  n= 618  line       roots=100800  visits=10011907 (exp 10011949)  depth=29  [PASS_DELTA(-42 visits)]  elapsed=1052.1s
+OK 22/40  n= 162  repeat     roots= 42588  visits= 9993808 (exp  9993802)  depth=30  [PASS_DELTA(+6 visits)]  elapsed=1064.8s
+OK 23/40  n= 189  line       roots= 68607  visits= 9415862 (exp  9415882)  depth=38  [PASS_DELTA(-20 visits)]  elapsed=1085.6s
+OK 24/40  n= 521  line       roots= 94192  visits= 9155167 (exp  9155171)  depth=37  [PASS_DELTA(-4 visits)]  elapsed=1097.3s
+OK 25/40  n= 522  line       roots= 84700  visits= 9027022 (exp  9027014)  depth=32  [PASS_DELTA(+8 visits)]  elapsed=1112.0s
+OK 26/40  n= 476  line       roots= 86247  visits= 8185765 (exp  8185757)  depth=31  [PASS_DELTA(+8 visits)]  elapsed=1122.9s
+OK 27/40  n= 477  line       roots= 77175  visits= 7931683 (exp  7931691)  depth=32  [PASS_DELTA(-8 visits)]  elapsed=1137.0s
+OK 28/40  n=  58  selectors  roots= 11767  visits= 7829366 (exp  7829366)  depth=51  [EXACT]  elapsed=1162.2s
+OK 29/40  n= 432  repeat     roots= 84700  visits= 7170456 (exp  7170470)  depth=28  [PASS_DELTA(-14 visits)]  elapsed=1176.8s
+OK 30/40  n= 434  line       roots= 70000  visits= 7023122 (exp  7023132)  depth=30  [PASS_DELTA(-10 visits)]  elapsed=1188.7s
+OK 31/40  n= 217  repeat     roots= 77175  visits= 6565440 (exp  6565430)  depth=38  [PASS_DELTA(+10 visits)]  elapsed=1236.3s
+OK 32/40  n= 393  line       roots= 63175  visits= 6090705 (exp  6090725)  depth=31  [PASS_DELTA(-20 visits)]  elapsed=1251.6s
+OK 33/40  n= 354  line       roots= 56700  visits= 5672879 (exp  5672885)  depth=29  [PASS_DELTA(-6 visits)]  elapsed=1270.3s
+OK 34/40  n= 248  repeat     roots= 65863  visits= 5576699 (exp  5576683)  depth=28  [PASS_DELTA(+16 visits)]  elapsed=1297.9s
+OK 35/40  n= 391  repeat     roots= 75712  visits= 5107287 (exp  5107293)  depth=30  [PASS_DELTA(-6 visits)]  elapsed=1309.9s
+OK 36/40  n= 352  repeat     roots= 68607  visits= 4621499 (exp  4621495)  depth=31  [PASS_DELTA(+4 visits)]  elapsed=1320.5s
+OK 37/40  n= 137  repeat     roots= 35287  visits= 4104326 (exp  4104326)  depth=32  [EXACT]  elapsed=1341.1s
+OK 38/40  n=  30  selectors  roots= 12943  visits= 3228808 (exp  3228808)  depth=40  [EXACT]  elapsed=1369.6s
+OK 39/40  n=  38  area       roots=    84  visits=       0 (exp        0)  depth= 0  [EXACT]  elapsed=1391.4s
+OK 40/40  n=  43  area       roots=    84  visits=       0 (exp        0)  depth= 0  [EXACT]  elapsed=1413.7s
+COMPLETE 40/40 counts PASS (0 failures). Exact visit matches: 5/40. Wall: 1413.74s. Wrote /Users/levy/wrk/github/squares-tmp/review-k2m7-1330-1331/replay_40_1330_receipt.json
+real 1413.80
+user 3147.30
+sys 20.81

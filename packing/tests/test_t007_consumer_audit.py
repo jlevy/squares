@@ -176,8 +176,10 @@ def test_the_register_counts_match_the_frontier_readme() -> None:
     # when wlo2's exact 32-mark proof-tree replay (T-367) proved n = 27; 239 since
     # 2026-12-15, when Wave 4 clean-room replays proved n = 17 (T-417), n = 20 (T-397),
     # and n = 190 (T-421); 214 since 2026-12-19, when the s(k^2 - 6) = k (k >= 9) family
-    # (T-424..T-427) closed 25 open cases (9 direct + 16 monotonicity).
-    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 214)
+    # (T-424..T-427) closed 25 open cases (9 direct + 16 monotonicity); 205 since
+    # 2026-12-19 Wave 2B (T-436, T-437, T-439), closing 9 more open cases (n = 19, 114,
+    # 137, 162, 189, 218, 249, 282, 317).
+    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 205)
     assert operative["outside_t007_registered_scope_n"] == ""
     assert summary["classes"] == {
         audit.UNAFFECTED: 324,
@@ -236,9 +238,10 @@ def test_case_rows_carry_each_kind_of_support_separately() -> None:
     # certificate (T-070), carried by monotonicity, until 5 October; Hosono's own n = 73
     # mixed certificate (T-091) until 7 December 2026; Joost de Winter's issue-1060
     # certificate (T-375) until 15 December 2026; since, Joost de Winter's issue-1246
-    # lower-bound suite (T-403), replayed here.
-    assert by_n[73]["operative_lower_bound"]["exact_form"] == "8863921/1000000"
-    assert by_n[73]["operative_lower_bound"]["results"] == ["T-403"]
+    # lower-bound suite (T-403) until 19 December 2026; since, Joost de Winter's
+    # issue-1325 lower-bound suite (T-440), replayed here.
+    assert by_n[73]["operative_lower_bound"]["exact_form"] == "888943193/100000000"
+    assert by_n[73]["operative_lower_bound"]["results"] == ["T-440"]
     # T-007 was scoped 4 to 100 until 2026-10-06, when it took the scope of its evidence,
     # E-nagamochi-lower, 4 to 324.
     assert by_n[150]["operative_lower_bound"]["t007_scope_covers_n"] is True

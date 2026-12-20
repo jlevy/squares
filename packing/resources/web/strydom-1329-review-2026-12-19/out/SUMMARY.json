@@ -1,0 +1,139 @@
+{
+  "issue": 1329,
+  "review_date": "2026-12-19",
+  "reviewer": "Gemini (Stage 4 blind review, Lane F; distinct AI system family from producer's Claude)",
+  "subject": {
+    "repo": "migaelstrydom/s19-square-packing",
+    "tag": "v1.1",
+    "tag_object": "ef50fc4fbaa96f3f493d98cebcac9d363bf46efa",
+    "commit": "88d92ec9133c3b3f88bc5e5b2d83cf868d918fc1",
+    "tree": "8810f0b7376e697786ae529751bd7164bfcf3f46",
+    "license": "Apache-2.0",
+    "author_credit": "Migael Strydom (@migaelstrydom)",
+    "ai_disclosure": "All math, code, certificate format, checker, controls, and prose produced by Anthropic Claude in Claude Code under Migael Strydom's direction; no human audit; two external v1.0 AI reviews (GPT Astra 6.3, Gemini Neon) in reviews/ with fixes applied in v1.1.",
+    "claim": "s(19) = 3 + 4*sqrt(2)/3 = 4.88561808316412673173558496561293... (Wainwright 1979 packing optimal; no priority claimed over T-194 Fitzharding Lean report)"
+  },
+  "main_repo_commit_at_review": "0a2d2b7794534aca7a86867c846fd43a69ad619b",
+  "verdict": {
+    "status": "accepted",
+    "recommended_verification": "V3",
+    "recommended_confirmation": "C3",
+    "mechanism_bulk_trace_replay": "same-implementation",
+    "mechanism_upper_tiling_census_endgame": "independent-implementation",
+    "clean_room_endgame": false,
+    "blocking_findings": 0,
+    "major_findings": 0,
+    "non_blocking_findings": [
+      {
+        "id": "F1",
+        "summary": "Bulk replay of 22,602 certificates (284.6M records) ran on audited producer C checker check/sqcheck.c (same-implementation), with 4-trace / 145,041-record clean-room Python differential cross-check; a compiled clean-room C/Rust re-implementation of CERTIFICATE.md (~13 CPU-min) would upgrade the bulk trace replay itself to independent-implementation."
+      }
+    ]
+  },
+  "custody": {
+    "manifest_entries": 304,
+    "manifest_sha256_all_ok": true,
+    "core_sha256": {
+      "PROOF.md": "c81e497040bc754a9eb8368e1e7598c9ad2643de8026df8baff055e36e0049a7",
+      "proof/CERTIFICATE.md": "0a615b844d8e8075044358d559f89cffee68fb962f1875c4fdea029c843384be",
+      "check/sqcheck.c": "a854b752c66037539b77df7b17a840613dff78bb06142226b53d44b22677ab4a",
+      "src/sqx.c": "57f0cbfb18cafcd2b5b4d8b9036577c7a2472b4fb4ebb28546114ec9368ae678",
+      "proof/cells.py": "d558386f68ee60d230167761cb8e94969356de99ab4d5fe4744c8aa771ffa0a8",
+      "proof/endgame.py": "1b5bccb5a3e44be3e43ee5e77c1bb15a66553a36b5041f7d5ae9f9a123967b1f",
+      "proof/verify_upper.py": "bd51ec6c653fba597b7a2d1eab28c668a5b3437a53e0ad7b8a209bf4d6ceffde",
+      "proof/run_all.py": "1214455b3590f4a01972c227289f732e27098ba418c12843d00d9b8df5c0c6e7",
+      "proof/controls.py": "d1e8b4bf4c4c44e3fc4a2f2be437b4a9b94a997f2a37717d2f0b62170de3d506",
+      "data/wainwright19.json": "b32713d05f0499b730b8b4336e0f625204cbd56df5fbaf29c830a18564eeb3e6",
+      "data/class_A_example.json": "49927655eb3abb340bc76d92cb5c42827a51cc2d7a4ac8eacff70e4f82349248",
+      "results/MANIFEST.sha256": "34e606a7512e32faec42dc696dd0b19047abd39eb166d9242691d4419e0b3725",
+      "results/certificates.json": "92ff3e409cc97bbb61f5ac4f8c5ea6984008a1789b932d7c8e20f54b6af25abd"
+    }
+  },
+  "full_local_replay": {
+    "host": "macOS arm64 (Apple M1 Pro, Apple clang 21.0.0, CPython 3.14.7)",
+    "workers": 6,
+    "all_steps_passed": true,
+    "total_runs": 22602,
+    "total_records": 284622617,
+    "total_bytes": 4499641745,
+    "all_22602_certificates_byte_identical_to_v1_1": true,
+    "leaf_files_byte_identical_to_v1_1": 121,
+    "checker_vs_engine_leaves_byte_identical": 121,
+    "cpu_engine_seconds": 6300.1,
+    "cpu_check_seconds": 796.8,
+    "cpu_hours_engine_plus_check": 1.971,
+    "wall_seconds": 3622.09,
+    "time_user_seconds": 7969.44,
+    "time_sys_seconds": 320.73,
+    "time_total_cpu_hours": 2.303,
+    "sorted_run_hash_sha256_by_step": {
+      "capacity": "9de1adaf5738ad1d975b02bc1a0e6476465f8cafedaa7283a6478de3eafa6ad3",
+      "census": "c3109e8f4dc5e4ab63693739a6949b98e102b61ac5fce2066adb3a16b39cbaa4",
+      "hard": "09a171c217f54e09fa7146b069448309763d40b820e329eb63ecc82baf49a301",
+      "capture_W": "b0929b5cdad520ab724ad4dc8aaf3bc07997042f91acdf7ee4f7df917d77fd8b",
+      "capture_A": "33e031fa853de83fe33a922b7cc12527e7ec26b76043fb7ceacc236d34e2e5ea",
+      "capture_B": "33d19a8091cce79c91c6802046b95b120e537106c9a11f82443f1aeb3aa0f7cb"
+    }
+  },
+  "independent_verification": {
+    "upper_bound_Q_sqrt2": {
+      "wainwright19_valid": true,
+      "wainwright19_wall_contacts": 14,
+      "wainwright19_pair_contacts": 31,
+      "class_A_example_valid": true,
+      "shrunk_Lstar_minus_1e-9_rejected": true
+    },
+    "cells_and_census": {
+      "LG": 20983569888,
+      "Lc_gt_Lstar_exact_integer": true,
+      "interior_diameter_lt_1_exact_integer": true,
+      "tiling_exact_area_and_separation": true,
+      "d4_symmetry_order": 8,
+      "burnside_orbits": 22475,
+      "full_177100_enumeration_orbits": 22475,
+      "census_accounting_exact_match": true,
+      "verdict_breakdown": {
+        "census_infeasible": 22466,
+        "hard_infeasible": 6,
+        "deferred_capture": 3
+      }
+    },
+    "endgame_150bit_cleanroom": {
+      "precision_bits": 150,
+      "vector_combination_symbolic_zero": true,
+      "zero_face_identity_symbolic_zero": true,
+      "wainwright_sharp_G_zero": true,
+      "angle_partition_gap_free_cover_W_A_B": true,
+      "captured_leaves_verified": 39,
+      "by_class": {
+        "W": {"captured": 25, "infeasible": 44, "split": 4, "min_slope": 0.023196, "max_diff_vs_producer": 2.503e-13},
+        "A": {"captured": 5, "infeasible": 12, "split": 0, "min_slope": 0.023341, "max_diff_vs_producer": 2.503e-13},
+        "B": {"captured": 9, "infeasible": 21, "split": 1, "min_slope": 0.026747, "max_diff_vs_producer": 0.0001895}
+      },
+      "mutant_controls_all_rejected": true
+    },
+    "trace_checker_differential_and_ubsan": {
+      "sqcheck_build_flags": "-O2 -Wall -Wextra -Werror -fsanitize=undefined,address",
+      "compiler_warnings": 0,
+      "ubsan_asan_errors": 0,
+      "controls_py_all_passed_under_ubsan": true,
+      "cleanroom_python_trace_checker_capacity_3_of_3_match": true,
+      "cleanroom_python_trace_checker_W45_142722_records_leaf_byte_identical": true,
+      "sensitivity_W_at_L_4_88_infeasible": true,
+      "edge_case_parser_rejections_6_of_6": true,
+      "python_dash_O_refusal_guards_6_of_6": true
+    }
+  },
+  "artifacts": {
+    "review_report": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/review-2026-12-19-strydom-1329-s19.md",
+    "summary_json": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/SUMMARY.json",
+    "custody_json": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/custody.json",
+    "replay_receipt": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/replay_receipt.json",
+    "replay_log": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/replay.log",
+    "cleanroom_script": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/cleanroom_verify.py",
+    "cleanroom_receipt": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/cleanroom_receipt.json",
+    "extra_controls_script": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/extra_controls.py",
+    "extra_controls_receipt": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/extra_controls_receipt.json",
+    "ubsan_controls_receipt": "/Users/levy/wrk/github/squares-tmp/review-1329-s19/ubsan_controls.json"
+  }
+}

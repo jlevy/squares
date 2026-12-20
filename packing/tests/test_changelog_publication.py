@@ -240,17 +240,18 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds twelve S5 articles, so the box opens on S5 and shows the 16 December
-    # s(k^2 - 6) = k (k >= 9) family breakthrough (T-424..T-428, closing 25 open cases) plus
-    # the top two 15 December Wave 4 closures (de Winter's T-397 and DrTorkal's T-417..T-420).
+    # Today News holds fourteen S5 articles, so the box opens on S5 and shows the two
+    # 19 December Wave 2B landmarks (Strydom's T-436 s(19) = 3 + 4*sqrt(2)/3 and the
+    # s(k^2 - 7) = k for k >= 11 family + 201 lower bounds T-437..T-444) plus the
+    # 16 December s(k^2 - 6) = k family.
     assert levels == (5,)
-    assert selected[0]["id"] == "k2-minus-6-family-breakthrough-25-cases-closed"
-    assert selected[1]["id"] == "de-winter-1227-s20-optimality-verified"
-    assert selected[2]["id"] == "drtorkal-1253-s17-optimality-and-six-ball"
+    assert selected[0]["id"] == "k2-minus-7-family-breakthrough-and-201-lower-bounds"
+    assert selected[1]["id"] == "strydom-1329-s19-optimality-confirmed"
+    assert selected[2]["id"] == "k2-minus-6-family-breakthrough-25-cases-closed"
     assert [entry.get("result_ids") for entry in selected] == [
+        ["T-437", "T-438", "T-439", "T-440", "T-441", "T-442", "T-443", "T-444"],
+        ["T-436"],
         ["T-424", "T-425", "T-426", "T-427", "T-428"],
-        ["T-397"],
-        ["T-417", "T-418", "T-419", "T-420"],
     ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])

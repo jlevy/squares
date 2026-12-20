@@ -1,0 +1,66 @@
+Checking 137 unit squares with 4 threads
+clang: warning: overriding deployment version from '16.0' to '26.0' [-Woverriding-deployment-version]
+denominator 16777216 tilt bands 5 x-cells 0 176
+integer slack 5035148
+TABLE 32 side 11975040000 scale 997920000 cost 136688084852
+completed 3000 / 154880 [3 75 0 @ 1]
+completed 6000 / 154880 [6 147 1 @ 1]
+completed 9000 / 154880 [10 43 1 @ 1]
+completed 12000 / 154880 [13 115 1 @ 1]
+completed 15000 / 154880 [17 8 4 @ 1]
+completed 18000 / 154880 [20 81 1 @ 1]
+completed 21000 / 154880 [23 153 4 @ 3]
+PAY 26 99 4 34963 1309967891 3597594109 10243772
+completed 24000 / 154880 [27 52 2 @ 1]
+completed 27000 / 154880 [30 123 4 @ 3]
+completed 30000 / 154880 [34 18 4 @ 3]
+completed 33000 / 154880 [37 90 0 @ 1]
+completed 36000 / 154880 [40 162 4 @ 3]
+completed 39000 / 154880 [44 37 1 @ 1]
+completed 42000 / 154880 [47 130 4 @ 3]
+completed 45000 / 154880 [51 26 1 @ 1]
+completed 48000 / 154880 [54 97 4 @ 91]
+completed 51000 / 154880 [57 159 0 @ 28]
+completed 54000 / 154880 [61 66 3 @ 91]
+completed 57000 / 154880 [64 133 2 @ 79]
+completed 60000 / 154880 [68 33 3 @ 29]
+completed 63000 / 154880 [71 107 0 @ 1]
+completed 66000 / 154880 [75 3 0 @ 1]
+completed 69000 / 154880 [78 74 2 @ 1]
+completed 72000 / 154880 [81 146 2 @ 1]
+completed 75000 / 154880 [85 43 2 @ 1]
+completed 78000 / 154880 [88 112 4 @ 7]
+completed 81000 / 154880 [92 9 3 @ 1]
+completed 84000 / 154880 [95 83 2 @ 83]
+completed 87000 / 154880 [98 151 3 @ 5]
+completed 90000 / 154880 [102 51 2 @ 1]
+completed 93000 / 154880 [105 115 2 @ 1]
+completed 96000 / 154880 [109 18 3 @ 1]
+completed 99000 / 154880 [112 68 0 @ 1]
+completed 102000 / 154880 [115 159 0 @ 30]
+completed 105000 / 154880 [119 59 0 @ 1]
+completed 108000 / 154880 [122 122 2 @ 1]
+PAY 125 61 2 82051 4426914731 2419578189 2795455
+completed 111000 / 154880 [126 2 3 @ 0]
+completed 114000 / 154880 [129 98 0 @ 1]
+completed 117000 / 154880 [132 170 4 @ 13]
+completed 120000 / 154880 [136 66 1 @ 5]
+completed 123000 / 154880 [139 137 3 @ 1]
+completed 126000 / 154880 [143 3 0 @ 1]
+completed 129000 / 154880 [146 107 4 @ 3]
+completed 132000 / 154880 [150 0 0 @ 10]
+completed 135000 / 154880 [153 1 3 @ 0]
+completed 138000 / 154880 [156 145 2 @ 5]
+completed 141000 / 154880 [160 32 1 @ 25225]
+completed 144000 / 154880 [163 114 1 @ 5]
+completed 147000 / 154880 [167 11 4 @ 1]
+completed 150000 / 154880 [170 80 0 @ 1]
+completed 153000 / 154880 [173 153 1 @ 5]
+DONE 176 roots 154880 nodes 32413634 depth 59 target 997760000 loose 117014
+clang: warning: overriding deployment version from '16.0' to '26.0' [-Woverriding-deployment-version]
+integer slack 5035148
+TABLE 32 side 11975040000 scale 997920000 cost 136688084852
+checked 26 99 4 direct shortfall 32433 earlier 34963 nodes 3277 depth 59
+checked 125 61 2 direct shortfall 62498 earlier 82051 nodes 18239 depth 55
+PASS 137 12 1 997760000 136688084852 936112 0
+PASS seven deletions (137)
