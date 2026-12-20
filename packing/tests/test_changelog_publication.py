@@ -240,18 +240,18 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds fourteen S5 articles, so the box opens on S5 and shows the two
-    # 19 December Wave 2B landmarks (Strydom's T-436 s(19) = 3 + 4*sqrt(2)/3 and the
-    # s(k^2 - 7) = k for k >= 11 family + 201 lower bounds T-437..T-444) plus the
-    # 16 December s(k^2 - 6) = k family.
+    # Today News holds fifteen S5 articles, so the box opens on S5 and shows the
+    # 20 December Bystrov s(18) Lean 4 formalization report (T-451) plus Wave 2B's two
+    # 19 December landmarks (s(k^2 - 7) = k for k >= 11 + 201 lower bounds T-437..T-444
+    # and Strydom's T-436 s(19) = 3 + 4*sqrt(2)/3).
     assert levels == (5,)
-    assert selected[0]["id"] == "k2-minus-7-family-breakthrough-and-201-lower-bounds"
-    assert selected[1]["id"] == "strydom-1329-s19-optimality-confirmed"
-    assert selected[2]["id"] == "k2-minus-6-family-breakthrough-25-cases-closed"
+    assert selected[0]["id"] == "bystrov-s18-lean4-formalization-t451"
+    assert selected[1]["id"] == "k2-minus-7-family-breakthrough-and-201-lower-bounds"
+    assert selected[2]["id"] == "strydom-1329-s19-optimality-confirmed"
     assert [entry.get("result_ids") for entry in selected] == [
+        ["T-451"],
         ["T-437", "T-438", "T-439", "T-440", "T-441", "T-442", "T-443", "T-444"],
         ["T-436"],
-        ["T-424", "T-425", "T-426", "T-427", "T-428"],
     ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])

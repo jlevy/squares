@@ -2678,6 +2678,17 @@ review.
   Stage 4 26,680/26,680 replay and 5,137,712-entry Decimal audit receipts in
   [web/park-1328-review-2026-12-19/](web/park-1328-review-2026-12-19/README.md).
 
+- **[de Winter n325-733 lower bounds 2026-12-19]** pins Joost de Winter’s beyond-horizon
+  corpus advance raising 94 strict lower bounds across $n = 325$ to $733$ (89 area, 1
+  new line at $n = 351$, 4 by deletion), upgrading 6 `#1330` line bounds at
+  $352, 353, 391, 392, 432, 433$ from `>=` to `>`, and extending $s(n)^2 > n + 49/8$
+  through $k = 20$ (`T-454`, `V3/C3`, `S4`),
+  [jlevy/squares#1344](https://github.com/jlevy/squares/issues/1344)
+  (`JoostdeWinter/square-packing@370c42de4507`, `lower_bounds_dec19_area/`, MIT licence,
+  zero third-party bytes retained under OR-18), with Stage 4 96/96 offline replay,
+  clean-room audit, and 8/8 UBSan negative-mutant receipts in
+  [web/de-winter-1344-review-2026-12-19/](web/de-winter-1344-review-2026-12-19/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

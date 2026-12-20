@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **423** programs: **83** external and **340** first-party; **302** decide claims and **121** check premises.
-- **951** of **1279** evidence entries name the programs that verified them: 493 independently re-implemented, 366 reproduced with the producer’s code, 64 re-implemented, sharing the producer’s components, 28 no relation: a proof, a derivation or a report.
+- **425** programs: **84** external and **341** first-party; **303** decide claims and **122** check premises.
+- **952** of **1281** evidence entries name the programs that verified them: 493 independently re-implemented, 367 reproduced with the producer’s code, 64 re-implemented, sharing the producer’s components, 28 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -455,6 +455,8 @@ second implementation agrees.
 | [`V-wand125-1297-review-lean-partial`](#v-wand125-1297-review-lean-partial) | r1297_lean_scan.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-park-1328-source-boxes`](#v-park-1328-source-boxes) | boxes.cpp | David Park and Joost de Winter | external | decides | 1 | 1 |
 | [`V-park-1328-review-audit`](#v-park-1328-review-audit) | 50-digit Decimal ff table audit | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-de-winter-1344-source-verify`](#v-de-winter-1344-source-verify) | replay.py | Joost de Winter | external | decides | 1 | 1 |
+| [`V-de-winter-1344-review-exact`](#v-de-winter-1344-review-exact) | cleanroom_1344_audit.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -8173,6 +8175,37 @@ First-party clean-room audit suite for jlevy/squares#1328: checks all 5,137,712 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n030-park-1328-13-centers-replay` | replayed here | reproduced with the producer’s code | full, 26,680 of 26,680: All 26,680 cases across Exclusions A (26,633), B (40), and C (7) closed locally on unmodified audited boxes.cpp (831/831 non-K=4 exact node-for-node match, 25,848 K=4 closed at K=4 plus 1 libc++ tie-break cutoff case 24862271 closed at K=8), 50-digit Decimal audit of all 5,137,712 ff table entries (0 inward violations), 100,000 continuous contacts (0 failures), 2,025/2,025 clean-room orbit checks, 15 clean-room Exclusion A closures, UBSan checks, and 8/8 mutants (M1-M5d). | T-453 |
+
+### `V-de-winter-1344-source-verify`
+
+**replay.py, v2src/cover.cpp, lines/verify.py, lines/check.cpp, lines/original.cpp** · Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python version-2 area-density and strict line-measure verifiers in JoostdeWinter/square-packing@370c42de4507 (lower_bounds_dec19_area/, MIT licence): audited line-by-line, compiled with zero warnings under -Wall -Wextra -fsanitize=undefined -O2, and replayed offline across all 89 area certificates (7,476 angular roots, 461,526,141 nodes, 257,498,205 leaves, 89/89 byte-identical Linux/GCC receipts) and all 7 supporting line certificates (538,176 roots, 87,530,547 visits; dual-checker UBSan on n = 351), plus 55,295 v2 and 26,475 v1 rational polygon clips under UBSan (697.55 s wall, 0.75339 CPU-hours).
+
+- Source: [`packing/resources/web/de-winter-1344-review-2026-12-19/README.md`](../../packing/resources/web/de-winter-1344-review-2026-12-19/README.md), [`packing/resources/web/de-winter-1344-review-2026-12-19/out/custody.json`](../../packing/resources/web/de-winter-1344-review-2026-12-19/out/custody.json)
+- Versions run: SHA-256 `376c771863ad…`, revision `370c42de4507` (lower_bounds_dec19_area/replay.py alongside v2src/cover.cpp (7732b4c7fa921879ea1ca5f7a524090bdd80d4b61681d7faf9f6468112b496ed), lines/verify.py (959e3e5feb4527c25bbd486712d8cf9d65da95cd9bd7fb40037d7e40cb55cbfa), lines/check.cpp (1847e6c8b8ce04398726299a39d8542af88c844a5425f807171bf547925ac8a1), and lines/original.cpp (c5cc6cb6c318f8d8d691a807086e3cc9cf0bf894818558ca5809d79528d7434d), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) (Issue 1344 credits GPT-6.3 Astra (commit carries Co-Authored-By Claude Opus 5.5, finding F1)); authorship in common with the producer’s: people, Producer’s own C++17 and Python verifiers audited line-by-line and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/de-winter-1344-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1344-lower-replay` | replayed here | reproduced with the producer’s code | full, 96 of 96: All 96 direct certificates (89 v2 area proofs matching archived Linux/GCC receipts byte-for-byte, 1 new strict line proof at n = 351 under dual UBSan checkers, and 6 strict line proofs upgrading #1330 at 352, 353, 391, 392, 432, 433) replayed offline from audited source, plus 4 monotonicity-by-deletion consequences, clean-room exact Fraction audit of all 89 density integrals, 89 prepaid allowances, 7 line budgets, 100 comparison rows, and 276 unused-area intervals, and 8/8 UBSan negative mutants rejected. | T-454 |
+
+### `V-de-winter-1344-review-exact`
+
+**cleanroom_1344_audit.py, mutants_1344.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room exact Fraction audit and UBSan mutant harness for jlevy/squares#1344: independently recomputes all 89 area density integrals, all 89 prepaid symmetric allowance schedules, all 7 line budgets, all 100 rows of Public-comparison.csv, all 276 rows of intervals.csv (s(n)^2 > n + 49/8 for 9 <= k <= 20), checks 0/100 contradictions against standing main corpus upper bounds and universal lower bounds, and validates rejection of 8/8 UBSan negative mutants (1344-M1 to 1344-M6).
+
+- Source: [`packing/resources/web/de-winter-1344-review-2026-12-19/programs/cleanroom_1344_audit.py`](../../packing/resources/web/de-winter-1344-review-2026-12-19/programs/cleanroom_1344_audit.py), [`packing/resources/web/de-winter-1344-review-2026-12-19/programs/mutants_1344.py`](../../packing/resources/web/de-winter-1344-review-2026-12-19/programs/mutants_1344.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md`](../../docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane L), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra and Claude Opus 5.5); shares no producer code.
+- Note: Receipts in packing/resources/web/de-winter-1344-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1344-lower-replay` | replayed here | reproduced with the producer’s code | full, 96 of 96: All 96 direct certificates (89 v2 area proofs matching archived Linux/GCC receipts byte-for-byte, 1 new strict line proof at n = 351 under dual UBSan checkers, and 6 strict line proofs upgrading #1330 at 352, 353, 391, 392, 432, 433) replayed offline from audited source, plus 4 monotonicity-by-deletion consequences, clean-room exact Fraction audit of all 89 density integrals, 89 prepaid allowances, 7 line budgets, 100 comparison rows, and 276 unused-area intervals, and 8/8 UBSan negative mutants rejected. | T-454 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

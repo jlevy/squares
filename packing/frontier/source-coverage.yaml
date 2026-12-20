@@ -16865,6 +16865,33 @@ sources:
     least 13 centers within distance < 497/400 of a wall; full 26,680/26,680 local replay
     and 5,137,712-entry Decimal audit, MIT licence. Zero third-party bytes in Git under
     OR-18.
+- id: de-winter-1344-n325-733-lower-bounds-2026-12-19
+  title: >-
+    Joost de Winter’s strict lower bounds for 94 counts between 325 and 733 and
+    s(n)^2 > n + 49/8 up to k = 20 (issue 1344)
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/370c42de4507152cd9ab2bd7be0e33b1059e0042/lower_bounds_dec19_area
+  local: resources/web/de-winter-1344-review-2026-12-19/
+  source_key: '[de Winter n325-733 lower bounds 2026-12-19]'
+  scope:
+    n_values: [325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 455, 456, 628, 629, 731, 732, 733]
+  reviewed: '2026-12-19'
+  source_date: '2026-12-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - resources/web/de-winter-1344-review-2026-12-19/README.md
+    - docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md
+  evidence:
+    - E-de-winter-1344-lower-report
+    - E-de-winter-1344-lower-replay
+  notes: >-
+    T-454 (V3/C3, S4, same-implementation): 94 raised strict lower bounds across
+    n = 325..733 (89 area, 1 new line at n = 351, 4 by deletion), 6 strictness upgrades of
+    #1330 line bounds at 352, 353, 391, 392, 432, 433, and s(n)^2 > n + 49/8 through
+    k = 20; full 96/96 offline replay, clean-room Fraction audit, and 8/8 UBSan mutants,
+    MIT licence. Zero third-party bytes in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

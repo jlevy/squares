@@ -78990,4 +78990,74 @@ evidence:
       only; proves no new numerical bound on s(30). Zero third-party bytes retained in Git
       under OR-18.
     source_reviewed: '2026-12-19'
+  - id: E-de-winter-1344-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 455, 456, 628, 629, 731, 732, 733]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n325-733 lower bounds 2026-12-19]'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on jlevy/squares#1344 at
+      JoostdeWinter/square-packing@370c42de4507 (lower_bounds_dec19_area/, MIT licence),
+      reporting 94 raised strict lower bounds across n = 325..733 (89 area, 1 new line at
+      n = 351, 4 by deletion), 6 strictness upgrades of #1330 line bounds at 352, 353, 391,
+      392, 432, 433 from >= to >, and the unused-area corollary s(n)^2 > n + 49/8 through
+      k = 20. Full offline replay and clean-room audit are recorded in
+      E-de-winter-1344-lower-replay.
+    source_reviewed: '2026-12-19'
+  - id: E-de-winter-1344-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 455, 456, 628, 629, 731, 732, 733]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n325-733 lower bounds 2026-12-19]'
+    certificate: packing/resources/web/de-winter-1344-review-2026-12-19/out/SUMMARY.json
+    replay: >-
+      With JoostdeWinter/square-packing@370c42de4507152cd9ab2bd7be0e33b1059e0042 cloned
+      outside the repository, verify 547/547 SHA256SUMS, run replay.py --cxx clang++
+      --jobs 4 (89/89 area proofs PASS with 89/89 byte-identical receipts and 7/7 supporting
+      line proofs PASS in 697.55 s wall / 0.75339 CPU-hours), run dual-checker UBSan on
+      n = 351 (lines/check.cpp and lines/original.cpp), run check_v2.py --sanitize (55,295
+      clips) and selftest.py --sanitize (26,475 clips), and run
+      programs/cleanroom_1344_audit.py and programs/mutants_1344.py (8/8 UBSan mutants
+      rejected) in packing/resources/web/de-winter-1344-review-2026-12-19/.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1344-source-verify
+      - V-de-winter-1344-review-exact
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 96 direct certificates (89 v2 area proofs matching archived Linux/GCC receipts
+          byte-for-byte, 1 new strict line proof at n = 351 under dual UBSan checkers, and
+          6 strict line proofs upgrading #1330 at 352, 353, 391, 392, 432, 433) replayed
+          offline from audited source, plus 4 monotonicity-by-deletion consequences,
+          clean-room exact Fraction audit of all 89 density integrals, 89 prepaid allowances,
+          7 line budgets, 100 comparison rows, and 276 unused-area intervals, and 8/8 UBSan
+          negative mutants rejected.
+        checked: 96
+        of: 96
+    limitations: >-
+      Reproduced with the producer’s audited C++17 verifiers (finding F2 notes harmless
+      macOS libc++ vs Linux libstdc++ std::sort tie-breaking deltas of -14 to +42 visits
+      out of 4.6M to 23.0M on the 7 line proofs, with identical roots, identical depths,
+      and zero soundness impact; finding F3 notes replay.py stdout omits the n = 456
+      deletion line whose source n = 455 passes full replay). Cross-family Gemini review
+      (distinct from OpenAI GPT-6.3 Astra and Claude Opus 5.5; not a human oversight
+      record).
+    source_reviewed: '2026-12-19'
 

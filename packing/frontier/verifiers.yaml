@@ -15402,3 +15402,89 @@ verifiers:
         note: Distinct AI system family (Gemini vs OpenAI ChatGPT/Codex); shares no producer code.
     note: Receipts in packing/resources/web/park-1328-review-2026-12-19/out/.
 
+  - id: V-de-winter-1344-source-verify
+    program: replay.py, v2src/cover.cpp, lines/verify.py, lines/check.cpp, lines/original.cpp
+    author: Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python version-2 area-density and strict line-measure verifiers in
+      JoostdeWinter/square-packing@370c42de4507 (lower_bounds_dec19_area/, MIT licence):
+      audited line-by-line, compiled with zero warnings under -Wall -Wextra
+      -fsanitize=undefined -O2, and replayed offline across all 89 area certificates
+      (7,476 angular roots, 461,526,141 nodes, 257,498,205 leaves, 89/89 byte-identical
+      Linux/GCC receipts) and all 7 supporting line certificates (538,176 roots,
+      87,530,547 visits; dual-checker UBSan on n = 351), plus 55,295 v2 and 26,475 v1
+      rational polygon clips under UBSan (697.55 s wall, 0.75339 CPU-hours).
+    source:
+      - packing/resources/web/de-winter-1344-review-2026-12-19/README.md
+      - packing/resources/web/de-winter-1344-review-2026-12-19/out/custody.json
+    versions:
+      - sha256: 376c771863ad5c3ab080d14b3a651f61aa8f229eddf76ac1c1e9095735e82ed0
+        revision: 370c42de4507152cd9ab2bd7be0e33b1059e0042
+        note: >-
+          lower_bounds_dec19_area/replay.py alongside v2src/cover.cpp
+          (7732b4c7fa921879ea1ca5f7a524090bdd80d4b61681d7faf9f6468112b496ed),
+          lines/verify.py
+          (959e3e5feb4527c25bbd486712d8cf9d65da95cd9bd7fb40037d7e40cb55cbfa),
+          lines/check.cpp
+          (1847e6c8b8ce04398726299a39d8542af88c844a5425f807171bf547925ac8a1), and
+          lines/original.cpp
+          (c5cc6cb6c318f8d8d691a807086e3cc9cf0bf894818558ca5809d79528d7434d), kept external
+          under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: GPT-6.3 Astra (OpenAI)
+          setting: Issue 1344 credits GPT-6.3 Astra (commit carries Co-Authored-By Claude Opus 5.5, finding F1)
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer’s own C++17 and Python verifiers audited line-by-line and replayed offline unchanged.
+    note: Receipts in packing/resources/web/de-winter-1344-review-2026-12-19/out/.
+
+  - id: V-de-winter-1344-review-exact
+    program: cleanroom_1344_audit.py, mutants_1344.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party clean-room exact Fraction audit and UBSan mutant harness for
+      jlevy/squares#1344: independently recomputes all 89 area density integrals, all 89
+      prepaid symmetric allowance schedules, all 7 line budgets, all 100 rows of
+      Public-comparison.csv, all 276 rows of intervals.csv (s(n)^2 > n + 49/8 for
+      9 <= k <= 20), checks 0/100 contradictions against standing main corpus upper bounds
+      and universal lower bounds, and validates rejection of 8/8 UBSan negative mutants
+      (1344-M1 to 1344-M6).
+    source:
+      - packing/resources/web/de-winter-1344-review-2026-12-19/programs/cleanroom_1344_audit.py
+      - packing/resources/web/de-winter-1344-review-2026-12-19/programs/mutants_1344.py
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: blind Stage 4 mathematical review lane L
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra and Claude Opus 5.5);
+          shares no producer code.
+    note: Receipts in packing/resources/web/de-winter-1344-review-2026-12-19/out/.
+
+

@@ -9,9 +9,37 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-20"></a>
+
+### 2026-12-20
+
+<a id="changelog-entry-bystrov-s18-lean4-formalization-t451"></a>
+
+#### Viktor Bystrov Reports Kernel-Only Lean 4 Formalization of s(18) = (7 + √7)/2 (T-451)
+
+Significance S5: Reports a kernel-only Lean 4.36.0 formalization of the classic open case s(18) = (7 + √7)/2 (formalizing T-383, MIT licence, 390 closure modules, standard axioms only), with the upper bound, full conditional reduction, and 149/187 classes already locally replayed and 38 classes queued under think-x6d4.
+
+[Viktor Bystrov](packing/contributors/people/viktor-bystrov.md) (#1293) reports a kernel-only Lean 4.36.0 formalization of **s(18) = (7 + √7)/2** (`T-451`, `V0/C1`, formalizing `T-383`, MIT licence, zero `native_decide`).
+
+**Audited specification and partial local replay (`V0/C1`).** Our blind Stage 4 review audited `ConjectureLab.Pack18.exact_side` and the full conditional reduction (standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` only) and locally replayed 149 of 187 symmetry classes in Lean 4.36.0 and `nanoda_bin`. The remaining 38 closure classes are queued under `think-x6d4` for full cold replay to `V3/C3`.
+
+Issues, PRs and supporting records: [Issue \#1293](https://github.com/jlevy/squares/issues/1293) · [PR \#1346](https://github.com/jlevy/squares/pull/1346) · [Stage 4 review of \#1293 (Viktor Bystrov Lean 4 formalization of s(18))](docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md).
+
 <a id="changelog-date-2026-12-19"></a>
 
 ### 2026-12-19
+
+<a id="changelog-entry-de-winter-1344-n325-733-lower-bounds"></a>
+
+#### 94 Beyond-Horizon Strict Lower Bounds Across n = 325–733 and s(n)² &gt; n + 49/8 Through k = 20 (T-454)
+
+Significance S4: Broad beyond-horizon lower-bound advance raising 94 strict bounds across n = 325 to 733 (89 v2 area certificates, 1 new line bound at n = 351, and 4 deletion bounds), upgrading 6 non-strict \#1330 line bounds at 352, 353, 391, 392, 432, and 433 to strict inequalities, and extending the unused-area corollary s(n)² exceeding n + 49/8 through k = 20 (all 276 counts for 9 ≤ k ≤ 20 combined with T-440, T-442, and T-443), confirmed at V3/C3.
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1344) raises **94 strict lower bounds** across n = 325 to 733 (`T-454`, `V3/C3`, direct gains 0.016358 to 0.050999, median 0.027311), upgrades six `#1330` line bounds from non-strict to strict, and extends the unused-area corollary **s(n)² > n + 49/8** through k = 20 (all 276 counts for 9 ≤ k ≤ 20 alongside `T-440`, `T-442`, and `T-443`).
+
+**Full 96-certificate offline replay and clean-room audit (`V3/C3`).** Across 89 version-2 area-density proofs with prepaid symmetric shortfall allowances (325 to 350, 362 to 390, 401 to 431, 455, 628, 731), one new strict line-measure bound s(351) > 18.898, six strictness upgrades at 352, 353, 391, 392, 432, and 433 via [Hakan Karakuş](packing/contributors/people/hakan-karakus.md)’s nonintegral-board aligned-tile perturbation, and four square-deletion bounds at 456, 629, 732, and 733 (bracketing 27.145 < s(731) ≤ 27.523850947699 with #1332), the blind Stage 4 review replayed all 96 proofs locally in 697.55 s wall (0.75339 CPU-hours) with 89/89 byte-identical area receipts, dual-checker UBSan on n = 351, 81,770 UBSan rational clips, exact `Fraction` accounting over all 100 comparison rows and 276 intervals (0/100 contradictions against `main`), and 8/8 UBSan negative mutants rejected.
+
+Issues, PRs and supporting records: [Issue \#1344](https://github.com/jlevy/squares/issues/1344) · [PR \#1342](https://github.com/jlevy/squares/pull/1342) · [Stage 4 review of \#1344 (de Winter 94 strict lower bounds across n = 325 to 733 and s(n)^2 &gt; n + 49/8 through k = 20)](docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md).
 
 <a id="changelog-entry-gold14526-s18-lower-bound-formalizations-and-structural-wave"></a>
 
