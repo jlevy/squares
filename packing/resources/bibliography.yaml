@@ -8097,6 +8097,35 @@ sources:
       docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md;
       first-party receipts in web/de-winter-1344-review-2026-12-19/ (zero third-party bytes
       in Git under OR-18).
+  - key: '[Gold14526 n18 verification 2026-12-20]'
+    authors: [Gold14526]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-20'
+    lineage: independent
+    credit: Gold14526 after Mira Cult
+    ai_assistance:
+      sentence: >-
+        Issue 1348 and README.md disclose that OpenAI ChatGPT/Codex assisted in
+        mathematics, programming, computation, testing, review, and report preparation at
+        Gold14526’s request.
+      marker: ChatGPT/Codex
+      anchor: T-455
+    note: >-
+      jlevy/squares#1348 attachment s18-exact.zip (48,067 bytes, 25 extracted files,
+      103,386 bytes, SHA-256
+      e4716a535abce48c74c082392fa5a63b9951b761df92a58d3134d9fcd8bdb863, 24/24 SHA256SUMS
+      verified, unlicensed): full third-party Linux/GCC 14.2 replay of Mira Cult’s pinned
+      T-383 exact proof (Mira-Cult/math@78bec6aa, 10/10 ordered verdict SHA-256 digests
+      matching Claude 2026-11-20 and Gemini 2026-12-20), independent 428-terminal rational
+      domain-coverage audit (replay/check_domains.py), independent Z[sqrt(7)] eight-tilt
+      upper-bound verification (alternate/upper/upper18.py), and independent 185/187-orbit
+      UBSan alternate-chart refutation (alternate/verify.py, 464 terminals, 185/185 exact
+      count parity; companion audit T-455, V3/C3, S3, alongside T-383 promotion to V3/C3).
+      Stage 4 review in
+      docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md;
+      first-party receipts in web/gold14526-1348-review-2026-12-20/ (zero third-party
+      bytes in Git under OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

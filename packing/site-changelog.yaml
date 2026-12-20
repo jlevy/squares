@@ -6,6 +6,57 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: mira-cult-gold14526-s18-optimality-confirmed
+  date: '2026-12-20'
+  title: 'Exact Optimality Confirmed for Eighteen Squares, s(18) = (7 + √7)/2 (T-383, T-455)'
+  significance:
+    score: 5
+    rationale: >-
+      Closes the classic open optimal-packing case n = 18 at Pertti Hämäläinen’s 1980
+      packing side s(18) = (7 + √7)/2 by promoting Mira Cult’s T-383 from V0/C1 to V3/C3
+      (third-party replayed by Gold14526 in issue 1348 alongside companion audit T-455)
+      with 10/10 bit-identical ordered verdict SHA-256 parity across three platforms, an
+      independent 428-terminal rational domain-coverage audit, and an independent
+      185/187-orbit UBSan alternate-chart exclusion.
+  topics:
+  - optimality
+  - verification
+  categories:
+  - records
+  pull_requests:
+  - 1347
+  issues:
+  - 1050
+  - 1348
+  result_ids:
+  - T-383
+  - T-455
+  summary: >-
+    Mira Cult’s exact proof of **s(18) = (7 + √7)/2** (`T-383`, issue 1050) is promoted
+    from `V0/C1` to **`V3/C3`** — closing open case n = 18 at Pertti Hämäläinen’s 1980
+    side — following [Gold14526](packing/contributors/people/gold14526.md)’s full
+    third-party replay, 428-terminal domain-coverage audit, and 185/187-orbit UBSan
+    alternate-chart check (`T-455`, issue 1348).
+  details: >-
+    **Three-way 428-terminal replay parity and companion audit (`V3/C3`).** In our second
+    blind Stage 4 review (Gemini, after Claude’s 20 November 2026 review), replaying Mira
+    Cult’s pinned `verify_exact_18.py` across all 187 symmetry orbits and 428 terminals
+    (`324 empty`, `46 chord`, `58 two-face`) on macOS arm64 / Apple clang 21.0.0 finished
+    in 327.134 s wall (0.329 CPU-h) with **10/10 bit-identical ordered verdict SHA-256
+    digests** matching both Claude’s Linux/GCC 13.3 replay and Gold14526’s Linux/GCC 14.2
+    replay. Gold14526’s companion audit (`T-455`, `V3/C3`, `S3`) independently verified
+    exact rational coverage of all 428/428 terminal domains (`check_domains.py`),
+    Hämäläinen’s eight-tilt packing in `Z[√7]` (`upper18.py`), and 185 of 187 orbits (464
+    terminals, 1,320/1,330 selections, 185/185 exact count parity) on a separate 21-mark
+    chart under UBSan, with 21/21 built-in controls and independent mutants rejected. With
+    two distinct adversarial AI reviews in place, `T-383` needs only a retained human
+    oversight record for `V4/C4`; zero unlicensed third-party bytes are committed in Git
+    under OR-18.
+  references:
+  - label: 'Blind stage 4 review of issue 1348 (Gold14526 verification of s(18) = (7 + √7)/2)'
+    target: docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
+  - label: 'Blind stage 4 review of issue 1050 (Mira Cult s(18) = (7 + √7)/2)'
+    target: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
 - id: bystrov-s18-lean4-formalization-t451
   date: '2026-12-20'
   title: Viktor Bystrov Reports Kernel-Only Lean 4 Formalization of s(18) = (7 + √7)/2 (T-451)
@@ -4045,6 +4096,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1347
+  title: 'intake: register Wave 2D (T-454, #1344), #1281 Pass 2 addendum, T-451 S5 News, and 0-diff request sync'
+  merged_at: '2026-12-20T02:57:38Z'
+  base_ref: main
+  merge_commit: e5aac2b8498727f16a8c9dac95c5241c42b8f43a
 - number: 1346
   title: 'intake: register Wave 2C (T-445..T-453) and T-384 bookkeeping — s(18) > 4.815, Lean 4 formalizations,
     structural proofs'
@@ -4978,6 +5034,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1347
   - 1346
   - 1342
   - 1341

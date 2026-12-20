@@ -1,0 +1,263 @@
+{
+  "review_date_utc": "2026-12-20",
+  "host": {
+    "os": "macOS Darwin 25.5.0 (arm64)",
+    "cpu": "Apple M1 Pro (10 logical cores: 8 performance, 2 efficiency)",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "python": "CPython 3.14.7 (/Users/levy/wrk/github/squares/packing/.venv/bin/python3)"
+  },
+  "checks": {
+    "check_domains": {
+      "command": "python3 -B replay/check_domains.py upstream-replay",
+      "exit_code": 0,
+      "wall_s": 0.21,
+      "user_s": 0.2,
+      "sys_s": 0.0,
+      "output_sha256": "6c9e988824ef0166c7e5e9affab4334153bb7175af85861544669f520d020202",
+      "matches_archived_log_byte_for_byte": true,
+      "masks": 1330,
+      "orbits": 187,
+      "orbit_sizes": {
+        "2": 3,
+        "4": 37,
+        "8": 147
+      },
+      "terminals": {
+        "total": 428,
+        "empty": 324,
+        "chord": 46,
+        "faces": 58
+      },
+      "builtin_negative_controls_rejected": 6
+    },
+    "upper18": {
+      "command": "python3 -B alternate/upper/upper18.py",
+      "exit_code": 0,
+      "wall_s": 0.02,
+      "user_s": 0.01,
+      "sys_s": 0.0,
+      "output_sha256": "ce38e81acf13d4475452edaf8409b2072b402b84e1803d333fe1b1aced678f21",
+      "matches_archived_log_byte_for_byte": true,
+      "tiles": 18,
+      "vertices": 72,
+      "vertical_strips": 29,
+      "common_strip_pair_checks": 269,
+      "pairs_with_common_strips": 55,
+      "pairs_disjoint_horizontal": 98,
+      "builtin_damaged_witness_controls_rejected": 3
+    },
+    "alternate_controls": {
+      "command": "python3 -B alternate/controls.py",
+      "exit_code": 0,
+      "wall_s": 2.83,
+      "user_s": 1.73,
+      "sys_s": 0.41,
+      "output_sha256": "d2ac9da0bacd9174f17a2f5794c7f195c901815480b8ed1e48440f1faa2b3fa0",
+      "matches_archived_log_byte_for_byte": true,
+      "builtin_controls_rejected": 5
+    },
+    "alternate_verify_ubsan": {
+      "command": "python3 -B alternate/verify.py -j 6 --sanitize",
+      "compiler_flags": "-std=c++17 -O3 -fsanitize=signed-integer-overflow -fno-sanitize-recover=all",
+      "exit_code": 0,
+      "reported_wall_s": 94.12,
+      "wall_s": 94.17,
+      "user_s": 355.55,
+      "sys_s": 1.61,
+      "cpu_s": 357.16,
+      "ubsan_errors": 0,
+      "orbits_checked": 185,
+      "orbits_unclaimed": [
+        "1f7bdf",
+        "1febdf"
+      ],
+      "selections_covered": 1320,
+      "selections_unclaimed": 10,
+      "terminals": {
+        "total": 464,
+        "empty": 378,
+        "two_face": 82,
+        "chord": 4
+      },
+      "total_visits": 794,
+      "total_refinements": 51,
+      "accounting_identity_verified_all_185": true,
+      "per_orbit_counts_match_gold14526_linux_gcc": "185/185",
+      "guard_orbits": {
+        "1fbddf": {
+          "mira_counterpart": 82,
+          "orbit_size": 4,
+          "visits": 205,
+          "refinements": 14,
+          "peak_bins": 208,
+          "empty": 23,
+          "two_face": 69,
+          "chord": 4,
+          "leaves": 96
+        },
+        "1fbfcf": {
+          "mira_counterpart": 92,
+          "orbit_size": 4,
+          "visits": 23,
+          "refinements": 0,
+          "peak_bins": 145,
+          "empty": 8,
+          "two_face": 4,
+          "chord": 0,
+          "leaves": 12
+        },
+        "1ff9df": {
+          "mira_counterpart": 115,
+          "orbit_size": 8,
+          "visits": 11,
+          "refinements": 0,
+          "peak_bins": 145,
+          "empty": 5,
+          "two_face": 1,
+          "chord": 0,
+          "leaves": 6
+        },
+        "1ffbcf": {
+          "mira_counterpart": 137,
+          "orbit_size": 4,
+          "visits": 51,
+          "refinements": 0,
+          "peak_bins": 145,
+          "empty": 18,
+          "two_face": 8,
+          "chord": 0,
+          "leaves": 26
+        }
+      }
+    },
+    "alternate_verify_plain_parity": {
+      "command": "python3 -B alternate/verify.py -j 6",
+      "exit_code": 0,
+      "reported_wall_s": 68.56,
+      "wall_s": 68.62,
+      "user_s": 258.09,
+      "sys_s": 1.27,
+      "cpu_s": 259.36,
+      "per_orbit_counts_match_ubsan": "185/185"
+    },
+    "upstream_verify_exact_18": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 python3 -S verify_exact_18.py --workers 6",
+      "pinned_commit": "78bec6aacebf304d942a9225e16c2f18165778ff",
+      "exit_code": 0,
+      "reported_wall_s": 327.134,
+      "wall_s": 327.18,
+      "user_s": 1166.17,
+      "sys_s": 18.24,
+      "cpu_s": 1184.41,
+      "cpu_hours": 0.329,
+      "pre_run_45_sha256sums_ok": true,
+      "post_run_45_sha256sums_ok": true,
+      "pre_equals_post_hashes": true,
+      "terminals": {
+        "total": 428,
+        "empty": 324,
+        "chord": 46,
+        "faces": 58
+      },
+      "phases": [
+        {
+          "script": "six_tilt18.py",
+          "summary": "18 tiles, 6 tilted, 72 walls, 153 pairs"
+        },
+        {
+          "script": "verify_six_endpoint_classes.py",
+          "wall_s": 62.677,
+          "terminals": 235,
+          "digests": [
+            "12e4dee3c60a50e0d852e52fc77f94d5b80d10e674ac615ef471680a168e6c44",
+            "86e0b7ea5ef5201c2fffd9dc2bcd9131fc09c53016735313f593d7ad68b7669e",
+            "6cfee18bd46e932cc2b47e1400cb9796bb4d629c1d725049992130737d340970",
+            "e00a3441b396053916f0d7a027c297c5e92e1acf2f9378ea24ab2de17defcbd1"
+          ]
+        },
+        {
+          "script": "verify_full_endpoint_mask.py",
+          "case": 53,
+          "wall_s": 86.36,
+          "terminals": 114,
+          "breakdown": {
+            "empty": 43,
+            "chord": 42,
+            "faces": 29
+          },
+          "digest": "c311c388630d7fd370a5728a471bcf110a3b21ac25c5530ae0fc405385bcdcbb"
+        },
+        {
+          "script": "verify_second_endpoint_mask.py",
+          "case": 55,
+          "wall_s": 36.86,
+          "terminals": 15,
+          "breakdown": {
+            "empty": 8,
+            "chord": 4,
+            "faces": 3
+          },
+          "digest": "e587ae8a2011431f18aae77b42c562e8fd322a5c4ae42246a1b6e127228c9a34"
+        },
+        {
+          "script": "verify_fork_mask.py",
+          "case": 137,
+          "wall_s": 34.983,
+          "terminals": 6,
+          "breakdown": {
+            "faces": 6
+          },
+          "digest": "a79288e709fd82664ea44d7a134e4e3e1e3b527ee92eb3467706bd4dc393c49d"
+        },
+        {
+          "script": "verify_residual_masks.py 92",
+          "case": 92,
+          "wall_s": 43.308,
+          "terminals": 19,
+          "breakdown": {
+            "empty": 10,
+            "faces": 9
+          },
+          "digest": "8fd18406d11ed3fa626056090572311eaf786e7d8083a9a00329b66255219df8"
+        },
+        {
+          "script": "verify_residual_masks.py 82",
+          "case": 82,
+          "wall_s": 32.781,
+          "terminals": 20,
+          "breakdown": {
+            "empty": 14,
+            "faces": 6
+          },
+          "digest": "c364e49a89d28afc97a06c7602b18788957ff1b6d1784b3e00cad3ff763aa5cb"
+        },
+        {
+          "script": "verify_residual_masks.py 115",
+          "case": 115,
+          "wall_s": 29.449,
+          "terminals": 19,
+          "breakdown": {
+            "empty": 14,
+            "faces": 5
+          },
+          "digest": "8fdb3c47841893079f872c620fd8151b847411ed73161f579861c820e79918f2"
+        }
+      ],
+      "ordered_verdict_digests_count": 10,
+      "ordered_verdict_digests": [
+        "12e4dee3c60a50e0d852e52fc77f94d5b80d10e674ac615ef471680a168e6c44",
+        "86e0b7ea5ef5201c2fffd9dc2bcd9131fc09c53016735313f593d7ad68b7669e",
+        "6cfee18bd46e932cc2b47e1400cb9796bb4d629c1d725049992130737d340970",
+        "e00a3441b396053916f0d7a027c297c5e92e1acf2f9378ea24ab2de17defcbd1",
+        "c311c388630d7fd370a5728a471bcf110a3b21ac25c5530ae0fc405385bcdcbb",
+        "e587ae8a2011431f18aae77b42c562e8fd322a5c4ae42246a1b6e127228c9a34",
+        "a79288e709fd82664ea44d7a134e4e3e1e3b527ee92eb3467706bd4dc393c49d",
+        "8fd18406d11ed3fa626056090572311eaf786e7d8083a9a00329b66255219df8",
+        "c364e49a89d28afc97a06c7602b18788957ff1b6d1784b3e00cad3ff763aa5cb",
+        "8fdb3c47841893079f872c620fd8151b847411ed73161f579861c820e79918f2"
+      ],
+      "matches_gold14526_linux_gcc14": "10/10",
+      "matches_claude_2026_11_20_linux_gcc13": "10/10"
+    }
+  }
+}

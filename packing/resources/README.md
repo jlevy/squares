@@ -2689,6 +2689,20 @@ review.
   clean-room audit, and 8/8 UBSan negative-mutant receipts in
   [web/de-winter-1344-review-2026-12-19/](web/de-winter-1344-review-2026-12-19/README.md).
 
+- **[Gold14526 n18 verification 2026-12-20]** pins Gold14526’s full third-party replay,
+  428-terminal rational domain-coverage audit (`check_domains.py`), independent
+  $\mathbb{Z}[\sqrt{7}]$ eight-tilt upper-bound check (`upper18.py`), and independent
+  185/187-orbit UBSan alternate-chart exclusion (`alternate/verify.py`, 464 terminals)
+  verifying Mira Cult’s `T-383` optimality theorem $s(18) = (7 + \sqrt{7})/2$
+  (`T-383` promoted to `V3/C3`, `S5`, closing `n = 18`; companion audit `T-455`,
+  `V3/C3`, `S3`),
+  [jlevy/squares#1348](https://github.com/jlevy/squares/issues/1348)
+  (`s18-exact.zip` SHA-256 `e4716a53…8bdb863`, unlicensed; upstream
+  `Mira-Cult/math@78bec6aa`, unlicensed; zero third-party bytes retained under OR-18),
+  with Stage 4 three-way 10/10 ordered verdict SHA-256 parity and 21/21 controls and
+  mutants receipts in
+  [web/gold14526-1348-review-2026-12-20/](web/gold14526-1348-review-2026-12-20/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

@@ -1094,14 +1094,14 @@ def test_the_gap_bar_keeps_the_films_scale() -> None:
 
 
 def test_compact_lower_labels_keep_recorded_facts_and_gap_positions() -> None:
-    fact = dict(overview_sections.atlas_film_facts()[17])
+    fact = dict(overview_sections.atlas_film_facts()[25])
     original = dict(fact)
     bar = result_overview.gap_bar(fact)
     bound = result_overview.film_bound(fact)
-    assert ">4.81</span>" in bar
-    assert "4.81500" in bound
-    assert "4.815000" not in bound
-    at = result_overview.bar_at(float(str(fact["lower"])), result_overview.grid_floor(18))
+    assert ">5.56</span>" in bar
+    assert "5.56500" in bound
+    assert "5.565000" not in bound
+    at = result_overview.bar_at(float(str(fact["lower"])), result_overview.grid_floor(26))
     assert f"left: {at:.3f}%" in bar
     assert fact == original
 

@@ -882,8 +882,9 @@ RETAINED_EQUALITIES = frozenset(
 )
 #: What a rebuild from the current records prints: those 50 cases plus n = 17 (T-417)
 #: and n = 20 (T-397 promoted to V3/C3), closed in Wave 4 on 2026-12-15, plus n = 75
-#: (T-424), n = 94 (T-425), and n = 19 (T-436), closed on 2026-12-19.
-REBUILT_EQUALITIES = RETAINED_EQUALITIES | {17, 19, 20, 75, 94}
+#: (T-424), n = 94 (T-425), and n = 19 (T-436), closed on 2026-12-19, plus n = 18
+#: (T-383 promoted to V3/C3), closed on 2026-12-20.
+REBUILT_EQUALITIES = RETAINED_EQUALITIES | {17, 18, 19, 20, 75, 94}
 
 
 def _assert_current_composite_equalities(bounds: list[str], expected: frozenset[int]) -> None:
@@ -1183,14 +1184,14 @@ def test_the_poster_canvas_is_what_its_specification_computes() -> None:
     assert float(canvas.legend_baseline) == pytest.approx(778.7511853125)
     assert canvas.explainer_baseline is not None
     assert float(canvas.explainer_baseline) == pytest.approx(484.16015625)
-    # Four packing, four lower-bound, and eight optimality/formalization credit lines
+    # Four packing, four lower-bound, and ten optimality/formalization credit lines
     # tapered along the triangle diagonal from PosterCredits/v1, then the four tapered
     # lines of the regularization credit, precede the closing anchors and three-line
     # project credit. The default canvas reserves the deepest possible date descender.
-    assert float(canvas.citations_baseline) == pytest.approx(3352.2589978125)
-    assert float(canvas.credit_baseline) == pytest.approx(3091.3058728125)
-    assert float(canvas.stamp_baseline) == pytest.approx(3163.3058728125)
-    assert float(canvas.website_baseline) == pytest.approx(3496.2589978125)
+    assert float(canvas.citations_baseline) == pytest.approx(3496.0480603125)
+    assert float(canvas.credit_baseline) == pytest.approx(3235.0949353125)
+    assert float(canvas.stamp_baseline) == pytest.approx(3307.0949353125)
+    assert float(canvas.website_baseline) == pytest.approx(3640.0480603125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-324.svg",
         "square-packings-324-2026-12-14-7477d6.pdf",
@@ -1590,7 +1591,7 @@ def test_print_cards_color_recent_numbers_and_keep_independent_accents(index: in
     flags = {
         9: RecentContributions(upper=False, lower=False, optimal=False),
         11: RecentContributions(upper=False, lower=True, optimal=True),
-        18: RecentContributions(upper=True, lower=True, optimal=False),
+        26: RecentContributions(upper=True, lower=True, optimal=False),
     }
     for case in known_best_builder.retained_cases(tuple(flags)):
         append(
@@ -1614,7 +1615,7 @@ def test_print_cards_color_recent_numbers_and_keep_independent_accents(index: in
         assert label is not None
         assert label.attrib["fill"] == known_best_builder.LABEL_MUTED_COLOR
     for feature in ("side-bound", "lower-bound"):
-        line = cards[18].find(f"svg:text[@data-feature='{feature}']", SVG)
+        line = cards[26].find(f"svg:text[@data-feature='{feature}']", SVG)
         assert line is not None
         assert (
             len([span for span in line if span.attrib.get("fill") == FIRST_PARTY_ACCENT_COLOR])
@@ -5400,9 +5401,9 @@ def test_shared_print_attributions_preserve_full_roles_sources_and_corpus_scope(
     assert sorted(
         n for group in metadata["lower_bounds"]["case_groups"] for n in group["cases"]
     ) == list(range(1, 325))
-    assert len(metadata["optimality"]["sources"]) == 43
-    assert len(metadata["optimality"]["cases"]) == 119
-    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 55
+    assert len(metadata["optimality"]["sources"]) == 44
+    assert len(metadata["optimality"]["cases"]) == 120
+    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 56
     assert [case["n"] for case in metadata["construction"]["cases"]] == list(range(1, 325))
     method = next(
         person
@@ -5542,7 +5543,7 @@ def test_print_attribution_paragraphs_share_the_balanced_packing_measure() -> No
     width = known_best_builder._text_width  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     measure = max(width(line, known_best_builder.POSTER_BODY_SIZE) for line in packing)
     assert len(packing) == 4
-    assert [len(lines) for lines in attributed] == [4, 8]
+    assert [len(lines) for lines in attributed] == [4, 10]
     for paragraph, lines in zip(paragraphs, attributed, strict=True):
         assert " ".join(lines) == " ".join(paragraph.atoms)
         assert (

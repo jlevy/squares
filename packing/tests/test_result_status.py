@@ -663,6 +663,7 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-409",
         "T-422",
         "T-429",
+        "T-445",
         "T-446",
         "T-449",
     }  # fmt: skip
@@ -857,10 +858,10 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert all("(reported)" not in words for words in marks)
     other = records.results["T-019"]
     (mark,) = view.supersessions(other, view.standing(other, records), records)
-    assert mark.reported == {"T-153", "T-194", "T-383"}
+    assert mark.reported == {"T-153", "T-194"}
     assert "T-153 (reported)" in mark.words()
     assert "T-194 (reported)" in mark.words()
-    assert "T-383 (reported)" in mark.words()
+    assert "T-383 (reported)" not in mark.words()
     assert "T-093 (reported)" not in mark.words()
 
 

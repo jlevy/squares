@@ -59344,39 +59344,42 @@ results:
   - id: T-383
     kind: optimality
     registered: '2026-12-10'
-    landed: '2026-12-11'
-    headline: "Mira Cult reports a computer-assisted optimality proof for 18 squares (side (7 + √7)/2)"
+    landed: '2026-12-20'
+    headline: '`s(18) = (7 + √7)/2` (Mira Cult, third-party replayed by Gold14526)'
     claim: |-
-      Mira Cult reports a computer-assisted proof that `s(18) = (7 + √7)/2 = 4.82287565553229…` for unrestricted rotations and pairwise disjoint interiors, matching Hämäläinen's 1980 eight-tilt packing and a new six-tilt exact packing over `Q(√7)` (20 November 2026, issue 1050).
+      Mira Cult proves `s(18) = (7 + √7)/2 = 4.82287565553229529525080787681963…` for unrestricted packing of 18 unit squares in a square container with independent rotations, pairwise disjoint open interiors, and boundary contact permitted, closing open case `n = 18` at Pertti Hämäläinen's 1980 eight-tilt packing side alongside a new exact six-tilt packing over `Q(√7)` (20 November 2026, `jlevy/squares#1050`, GPT-6.2 Astra under Mira Cult's direction; independently replayed and audited on 20 December 2026 by Gold14526 in `jlevy/squares#1348`, OpenAI ChatGPT/Codex disclosed).
 
-      The lower-bound proof places 21 marks in the test box `[0, 4.822876]^2`, partitions the 1,330 unoccupied mark triples into 187 symmetry orbits, refutes 181 orbits across 235 terminal regions using a patch-generated C++17 integer-lattice geometry kernel, and shows that the remaining 6 orbits (cases 53, 55, 82, 92, 115, 137) force side at least `(7 + √7)/2` across 193 chord, two-face, and perpendicular-probe guard terminals.
+      The lower-bound proof places 21 marks in the test box `[0, 4.822876]^2`, partitions the 1,330 unoccupied mark triples into 187 `D_4` symmetry orbits, refutes 181 orbits across 235 terminal regions using a patch-generated C++17 integer-lattice geometry kernel, and closes the remaining 6 orbits (cases 53, 55, 82, 92, 115, 137) at side `(7 + √7)/2` across 193 chord, two-face, and perpendicular-probe guard terminals (428 terminals total: 324 empty, 46 chord, 58 two-face).
 
-      The blind Stage 4 review of 20 November 2026 found no mathematical gap: independent exact programs verified both six-tilt and eight-tilt packings in `Q(√7)`, the 21-mark covering lemma, all 187 orbits, and placement of both optimal packings in case 53 chord terminals, and a full 428-terminal replay using the producer's code passed in 48 minutes with 5/5 pre-stated mutations refused. The claim stays on the `V0/C1` reported lane because the review's clean-room refuter decided 0/6 sampled cases (leaving the 428 terminals on one implementation), `Mira-Cult/math` has no open-source licence (pinned by revision and digest only; only factual `six-tilt18.json` is retained), and the source README prints a wrong decimal from the tenth place.
+      Two distinct blind Stage 4 reviews — Claude (Anthropic) on 20 November 2026 and Gemini (Google) on 20 December 2026 — found zero mathematical or soundness defects, independently verified both exact `Q(√7)` optimal packings, the 21-mark cover, all 187 orbits, and placement of both optimal packings inside Case 53 chord-guard terminals.
 
-      Mira Cult, [Mira-Cult/math](https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18), 20 November 2026.
+      Both reviews and Gold14526 replayed the unmodified 428-terminal `verify_exact_18.py` suite in full across three independent platforms (Claude Linux/GCC 13.3 in 2,860 s, Gold14526 Linux/GCC 14.2 in 916.08 s, and Gemini macOS arm64/Apple clang 21.0.0 in 327.134 s wall / 0.329 CPU-h) with 10/10 bit-identical ordered verdict parity, independent exact rational domain-coverage checks of all 428/428 terminals (`check_domains.py`), and 21/21 built-in controls and independent mutants rejected. Gold14526's companion audit (`T-455`) additionally checks 185 of 187 orbits under UBSan on an independent 21-mark chart.
+
+      Mira Cult, [Mira-Cult/math](https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18), 20 November 2026; third-party replay and audit by Gold14526, [issue #1348](https://github.com/jlevy/squares/issues/1348), 20 December 2026.
     scope:
       n_values:
       - 18
-    verification: V0
-    confirmation: C1
+    verification: V3
+    confirmation: C3
     significance:
       score: 5
       rationale: >-
-        S5, movement on a central open case: if independently confirmed, settles `s(18)`,
-        open since Hämäläinen's 1980 packing, closing the 0.1175 gap above T-374's
-        4.70533308. Matches the S5 assessment of the Stage 4 review of 20 November 2026;
-        significance scores the claim independent of its V0/C1 rung.
-      scored: '2026-12-10'
-      by: status-2026-12-10 records pass, confirming docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+        S5, settles the classic open optimal-packing case `s(18) = (7 + √7)/2`, open since
+        Pertti Hämäläinen's 1980 packing, closing the verified gap above T-445's 4.815 (and
+        earlier T-396's 4 + √2/2 and T-374's 4.70533308) and moving `n = 18` to `proved` at
+        V3/C3 with three-way cross-platform 10/10 digest parity and Gold14526's third-party
+        replay and companion audit (`T-455`).
+      scored: '2026-12-20'
+      by: Stage 5 Wave 2E promotion, confirming docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md and docs/project/reviews/review-2026-11-20-mira-1050-n18.md
     novelty: previously-published
     attribution:
       source_keys:
       - '[Mira Cult n18 exact proof 2026-11-20]'
       published: '2026-11-20'
     composition: |-
-      One reported optimality claim (`E-n018-mira-cult-1050-report`), carrying the blind Stage 4 review of 20 November 2026 as its `external_review` (`informally-verified`) and setting `V0/C1`. The upper half is already verified independently in `Q(√7)` (`E-lifted-q7-upper`), omitted here so this reported entry does not displace the verified upper-bound citation.
+      Confirmed, reproduced with the producer's code (`V3/C3`, `same-implementation`, `third_party_replayed`), by `E-n018-mira-cult-1050-full-replay` (complete 428-terminal local replay on macOS arm64/Apple clang 21.0.0 matching both Claude's 2026-11-20 Linux/GCC 13.3 replay and Gold14526's 2026-12-20 Linux/GCC 14.2 replay on 10/10 ordered verdict parity, paired with independent exact rational 428/428 domain-coverage audit `check_domains.py`, clean-room `Q(√7)` SAT checks of both packings, and 21/21 controls and mutants) and `E-n018-gold14526-1348-third-party-replay` (`origin: independently-external`, `performed_by: independent-external`, enabling `third_party_replayed`), alongside the original report (`E-n018-mira-cult-1050-report`) and the 2026-11-20 Stage 4 premise audit (`E-n018-mira-cult-1050-review-audit`).
 
-      `E-n018-mira-cult-1050-review-audit` (`claim: derived-structure`) records what the Stage 4 review verified (six-tilt and eight-tilt packings, 21-mark cover, 187 orbits, case 53 location, and the 48-minute 428-terminal replay with the producer's code plus 5/5 mutation refusals). Because `Mira-Cult/math` has no open-source licence and the clean-room refuter decided 0/6 sampled cases, the result remains on the `V0/C1` reported lane.
+      The upper half is independently verified over `Q(√7)` by `E-lifted-q7-upper` (kept on `n-018.md`'s `verified_upper_bound`), Gold14526's `upper18.py`, and both blind reviews. Gold14526's independent domain audit, `Z[√7]` upper check, and 185/187-orbit UBSan alternate-chart exclusion are registered beside `T-383` as companion audit `T-455`.
     reviews:
     - path: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
       kind: adversarial
@@ -59396,29 +59399,54 @@ results:
       verdict: accepted
       covers:
       - T-383
+    - path: docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google), blind Stage 4 mathematical review lane (distinct AI system family
+        from OpenAI GPT-6.2 Astra, OpenAI ChatGPT/Codex, and Anthropic Claude)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-20'
+      scope: >-
+        Custody audit of s18-exact.zip (24/24 SHA256SUMS) and Mira-Cult/math@78bec6aa
+        (45/45 SHA256SUMS pre/post); line-by-line audit of check_domains.py, upper18.py,
+        alternate/{decide.cpp,guard.h,verify.py,controls.py}, and upstream verify_exact_18
+        scripts; full 428-terminal upstream replay (327.134 s wall, 10/10 cross-platform
+        verdict SHA-256 parity with Claude 2026-11-20 and Gold14526 2026-12-20);
+        428/428 domain-coverage audit; 185/187-orbit UBSan alternate-chart replay (185/185
+        count parity); clean-room Q(sqrt 7) SAT and witness classification; and 21/21
+        built-in controls and independent mutants rejected.
+      verdict: accepted
+      covers:
+      - T-383
+      - T-455
     evidence:
     - E-n018-mira-cult-1050-report
     - E-n018-mira-cult-1050-review-audit
+    - E-n018-mira-cult-1050-full-replay
+    - E-n018-gold14526-1348-third-party-replay
     artifacts:
     - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    - docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
     - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
     - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/orbits.json
     - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/mutations.json
     - packing/resources/web/mira-cult-n18-construction-2026-11-20/README.md
+    - packing/resources/web/gold14526-1348-review-2026-12-20/README.md
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/replay_receipts.json
+    controls:
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/mutants_receipt.json
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/mutations.json
     next_rung: |-
-      V3 and C3 require an open-source licence on Mira-Cult/math so the deciding C++ sources can be retained and archived (or an independent re-implementation / proof-assistant formalization deciding all 428 terminals, which would also move beyond single-implementation reproduction with the producer's code).
+      `T-383` now has two accepted adversarial AI reviews by distinct reviewers (Claude 2026-11-20 and Gemini 2026-12-20), so `V4` and `C4` require only a retained human oversight record checking `trust-boundary`, `certificate-meaning`, and `ai-findings`.
 
-      V4 and C4 additionally require a second accepted adversarial review by a distinct reviewer and a retained human oversight record.
-    unfinished_confirmations:
-    - what: >-
-        open-source licensing of Mira-Cult/math and an independent re-implementation or
-        formalization deciding all 428 lower-bound terminals
-      rung: C3
-      link: think-8x11
+      An independent re-implementation deciding Cases 53 and 55 alongside Gold14526's 185/187-orbit alternate-chart refuter would elevate confirmation from `same-implementation` to `independent-implementation`. Rung 5 requires a replayed proof-assistant formalization (such as Viktor Bystrov's MIT-licensed kernel-only Lean 4 proof in `#1293`, tracked in `think-x6d4`) with independent human formalization reviews.
     notes: |-
-      Registered on 10 December 2026 under think-8x11 for jlevy/squares#1050. Moves `n-018.md`'s `reported_status` to `proved` and `reported_lower_bound` to `(7/2) + (1/2)sqrt(7)` while keeping `verified_lower_bound` at `117633327/25000000 = 4.70533308` (`T-374`) and `status: open`.
+      Originally registered on the reported lane on 10 December 2026 under `think-8x11` for `jlevy/squares#1050`; promoted to `V3/C3` on 20 December 2026 in Wave 2E following Gold14526's third-party replay, 428-terminal domain-coverage audit, and 185/187-orbit UBSan alternate-chart cross-check (`jlevy/squares#1348`, companion `T-455`) and Gemini's blind Stage 4 review. Closes `packing/frontier/n-018.md` (`status: proved`, `verified_lower_bound: (7/2) + (1/2)sqrt(7)`, superseding `T-445` at `n = 18` while leaving `E-lifted-q7-upper` on `verified_upper_bound`).
 
-      `Mira-Cult/math` has no open-source licence: zero unlicensed source code is copied into this repository (pinned by revision and digest only; only factual `six-tilt18.json` is retained in `mira-cult-n18-construction-2026-11-20`). The source README prints a wrong decimal from the tenth place (`4.822875655286…` instead of `4.82287565553229…`); the exact expression is unaffected. Source discloses GPT-6.2 Astra under Mira Cult's direction and an OpenAI model replay.
+      Neither `Mira-Cult/math` (`notes/geometry/unit-square-packing-18/`) nor `s18-exact.zip` carries an open-source software licence: under OR-18, zero third-party source bytes are committed in Git (pinned by revision and manifest only; only factual `six-tilt18.json` is retained in `mira-cult-n18-construction-2026-11-20`). The pinned source README prints a wrong decimal from the tenth place (`4.822875655286…` instead of `4.82287565553229…`; fixed upstream the next day, exact expression unaffected). Source `#1050` discloses GPT-6.2 Astra under Mira Cult's direction; `#1348` discloses OpenAI ChatGPT/Codex under Gold14526's direction.
   - id: T-384
     kind: optimality
     registered: '2026-12-10'
@@ -66143,8 +66171,8 @@ results:
       local sanitizer replay and clean-room orbit/scaling audit
       (`E-gold14526-1287-lower-replay`, `exact-algebraic`, `same-implementation`, `222/222`
       classes). Both bounds are confirmed, reproduced with the producer's code at `V3/C3`;
-      `T-445` stands on `n-018.md`'s `verified_lower_bound` (leaving `T-383` on
-      `reported_lower_bound`) while `n = 19` is superseded by `T-436`.
+      `n = 18` was superseded on 20 December 2026 by `T-383`'s promotion to `V3/C3`, and
+      `n = 19` is superseded by `T-436`.
     reviews:
       - path: docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
         kind: adversarial
@@ -66171,10 +66199,9 @@ results:
       - packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json
     notes: >-
       Registered on 19 December 2026 for jlevy/squares#1287 (Gold14526) at V3/C3 (S4).
-      Stands as the current verified lower bound at n = 18 (replacing T-396, which
-      transitions to superseded; T-383 remains on reported_lower_bound), while n = 19 is
-      superseded by T-436. Unlicensed archive; zero third-party bytes retained in Git
-      under OR-18.
+      Held the verified lower bound at n = 18 (replacing T-396) until 20 December 2026,
+      when T-383 moved to V3/C3 closing n = 18; n = 19 is superseded by T-436. Unlicensed
+      archive; zero third-party bytes retained in Git under OR-18.
     next_rung: >-
       An independent clean-room re-implementation of the 222 exclusion classes and hitting
       checks (clearing finding F4), plus a second adversarial review and retained human
@@ -66841,6 +66868,114 @@ results:
       An independent clean-room re-implementation of the v2 area-density and strict
       line-measure verifiers would elevate confirmation to independent-implementation; a
       second adversarial review and retained human oversight record would reach V4/C4.
+
+  - id: T-455
+    kind: audit
+    registered: '2026-12-20'
+    landed: '2026-12-20'
+    headline: 'Gold14526 audits `T-383` (`s(18)`): 428-terminal cover, `Z[√7]` upper, 185-orbit UBSan'
+    claim: >-
+      Gold14526 provides an independent verification and audit package for Mira Cult’s
+      exact optimality theorem `s(18) = (7 + √7)/2` (`T-383`, 20 December 2026,
+      `jlevy/squares#1348`, attachment `s18-exact.zip`, OpenAI ChatGPT/Codex assistance
+      disclosed), without claiming priority for the proof or for Pertti Hämäläinen’s 1980
+      construction. Alongside a complete Linux/GCC 14.2 third-party replay of Mira Cult’s
+      pinned 428-terminal `verify_exact_18.py` suite (10/10 ordered verdict parity matching
+      both repository replays, recorded on `T-383`), the package contributes three
+      independent verification components.
+
+      Those three components are: (1) an exact rational domain-coverage audit
+      (`replay/check_domains.py`) verifying that all 428 closed terminal boxes across the
+      187 D4 orbits cover `[0, 1]^54` modulo each orbit stabilizer without trusting
+      upstream cut trees; (2) an exact `Z[√7]` vertical-strip upper-bound verifier
+      (`alternate/upper/upper18.py`) checking Hämäläinen’s 1980 eight-tilt packing across
+      29 strips and 269 pair checks; and (3) a fresh C++17 integer-enclosure refuter and
+      dual exact mark-cover suite (`alternate/verify.py`, `decide.cpp`, `guard.h`,
+      `controls.py`, `marks/{geometric.py,verify_rack.py}`) closing 185 of 187 D4 orbits
+      (1,320 of 1,330 selections, 99.25%, 464 terminals: 378 empty, 82 two-face, 4 chord)
+      under `-fsanitize=signed-integer-overflow` on a separate 21-mark chart while
+      explicitly leaving orbits `1f7bdf` and `1febdf` unclaimed.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.2
+      Astra, OpenAI ChatGPT/Codex, and Anthropic Claude) audited every file line-by-line,
+      verified 24/24 archive entries and 45/45 upstream entries, replayed `check_domains.py`
+      (0.21 s, byte-identical), `upper18.py` (0.02 s, byte-identical), `controls.py`
+      (2.83 s, byte-identical), and `alternate/verify.py` under both UBSan (94.12 s wall,
+      0 sanitizer trips) and uninstrumented clang (68.56 s wall) with 185/185 exact
+      per-orbit count parity against archived Linux/GCC 14.2 logs, verified clean-room
+      that both optimal packings land exclusively in unclaimed orbit `1f7bdf`, and
+      verified 21/21 built-in controls and independent reviewer mutants.
+    scope:
+      n_values: [18]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Substantive third-party audit and alternate-chart verification package that
+        independently verifies all 428/428 terminal domains of `T-383`, independently
+        checks Hämäläinen’s eight-tilt packing in `Z[√7]`, and closes 185/187 orbits
+        (including 4/6 guard orbits) on a fresh 21-mark chart under UBSan alongside a
+        bit-identical third-party replay enabling `T-383`’s promotion to `V3/C3`; the
+        optimality theorem remains Mira Cult’s (`T-383`), and the audit is the contribution.
+      scored: '2026-12-20'
+      by: >-
+        Stage 5 registration, confirming S3 from
+        docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Gold14526 n18 verification 2026-12-20]']
+      published: '2026-12-20'
+    composition: >-
+      One reported audit package (`E-n018-gold14526-1348-report`) paired with full local
+      replay of all three independent components under UBSan plus clean-room exact
+      `Q(√7)` SAT checks, witness classification, and 21/21 controls and mutants
+      (`E-n018-gold14526-1348-alt-185-check`, `V-gold14526-1348-source-audit`,
+      `V-gold14526-1348-review-cleanroom`). Gold14526’s full third-party replay of Mira
+      Cult’s pinned verifier (`E-n018-gold14526-1348-third-party-replay`) is recorded
+      directly on `T-383`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane (distinct AI system
+          family from OpenAI GPT-6.2 Astra, OpenAI ChatGPT/Codex, and Anthropic Claude)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-20'
+        scope: >-
+          Custody audit of s18-exact.zip (24/24 SHA256SUMS); line-by-line audit and local
+          replay of check_domains.py (428/428 domains, byte-identical), upper18.py (29
+          strips, 269 pair checks, byte-identical), alternate/controls.py (5/5), and
+          alternate/verify.py under UBSan and plain Apple clang 21.0.0 (185/185 exact
+          per-orbit count parity); clean-room Q(sqrt 7) SAT checks and witness
+          classification into unclaimed orbit 1f7bdf; and 21/21 built-in controls and
+          independent mutants rejected.
+        verdict: accepted
+        covers: [T-383, T-455]
+    evidence:
+      - E-n018-gold14526-1348-report
+      - E-n018-gold14526-1348-alt-185-check
+    artifacts:
+      - docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
+      - packing/resources/web/gold14526-1348-review-2026-12-20/README.md
+      - packing/resources/web/gold14526-1348-review-2026-12-20/out/SUMMARY.json
+      - packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json
+      - packing/resources/web/gold14526-1348-review-2026-12-20/out/replay_receipts.json
+    controls:
+      - packing/resources/web/gold14526-1348-review-2026-12-20/out/mutants_receipt.json
+    notes: >-
+      Registered on 20 December 2026 as companion audit to T-383 for jlevy/squares#1348
+      (Gold14526) at V3/C3 (S3). Credits Gold14526’s independent domain-coverage audit,
+      Z[sqrt(7)] upper check, and 185/187-orbit UBSan alternate-chart exclusion without
+      disturbing Mira Cult’s optimality credit on T-383 or Pertti Hämäläinen’s 1980
+      upper-bound credit. Unlicensed archive; zero third-party bytes retained in Git under
+      OR-18.
+    next_rung: >-
+      Extending the alternate-chart refuter to decide the remaining two orbits (`1f7bdf`
+      and `1febdf`) would turn the 185-orbit audit into a second complete independent proof
+      of `s(18) = (7 + √7)/2`; a second adversarial review and retained human oversight
+      record would reach `V4/C4`.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

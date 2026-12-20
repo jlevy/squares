@@ -143,11 +143,11 @@ their own site sets only. 90 heterogeneous reports across a side band
 this register has ever been claimed from one. Rank on `prize` to choose where to
 look; measure and retain the run before believing any extrapolation.
 
-Of 324 registered cases, 120 are foreclosed and 204 are
+Of 324 registered cases, 121 are foreclosed and 203 are
 not. 116 of the foreclosed sit at the grid bound `ceil(sqrt(n))`,
 which is where the refuting grid fits — so that foreclosure costs nothing except
 where the case is open and its conjectured value is that bound.
-The other 4 — n = 5, 10, 11, 17 — are foreclosed by their own packing:
+The other 5 — n = 5, 10, 11, 17, 18 — are foreclosed by their own packing:
 the cap sits strictly below the best known packing, and here at or below the
 lower bound, so nothing was on offer.
 
@@ -353,7 +353,6 @@ lower bound, so nothing was on offer.
 | 12 | 4 | 3.9716 | 4.0000 | 3.9908 | 3.9908 | 3.9908 | ceiling | +0.0192 |
 | 188 | 14 | 13.9518 | 14.0000 | 13.9679 | 13.9679 | 13.9679 | ceiling | +0.0161 |
 | 31 | 6 | 5.9782 | 6.0000 | 5.9862 | 5.9862 | 5.9862 | ceiling | +0.0080 |
-| 18 | 5 | 4.8150 | 4.8229 | 4.9885 | 4.8216 | 4.8216 | cap | +0.0066 |
 | 217 | 15 | 14.9600 | 15.0000 | 14.9656 | 14.9656 | 14.9656 | ceiling | +0.0056 |
 | 93 | 10 | 9.9750 | 10.0000 | 9.9770 | 9.9770 | 9.9770 | ceiling | +0.0020 |
 | 58 | 8 | 7.9803 | 8.0000 | 7.9816 | 7.9816 | 7.9816 | ceiling | +0.0013 |
@@ -415,7 +414,6 @@ reaches, not this extrapolation.
 | 127 | 12 | 11.5405 | 11.7982 | 11.9724 | — | 11.9724 | packing | +0.2577 | 11.5409 | +0.0004 |
 | 53 | 8 | 7.6519 | 7.8229 | 7.9816 | — | 7.9816 | packing | +0.1709 | 7.6523 | +0.0003 |
 | 12 | 4 | 3.9716 | 4.0000 | 3.9908 | 3.9908 | 3.9908 | ceiling | +0.0192 | 3.9128 | +0.0000 |
-| 18 | 5 | 4.8150 | 4.8229 | 4.9885 | 4.8216 | 4.8216 | cap | +0.0066 | 4.7177 | +0.0000 |
 | 19 | 5 | 4.8856 | 4.8856 | 4.9885 | — | 4.9885 | packing | +0.0000 | 4.7791 | +0.0000 |
 | 26 | 6 | 5.5650 | 5.6213 | 5.9862 | — | 5.9862 | packing | +0.0563 | 5.4987 | +0.0000 |
 | 27 | 6 | 5.7071 | 5.7071 | 5.9862 | — | 5.9862 | packing | +0.0000 | 5.5826 | +0.0000 |
@@ -635,6 +633,7 @@ reaches, not this extrapolation.
 | 15 | 4 | 4.0000 | 3.9908 | 3.9908 | ceiling |
 | 16 | 4 | 4.0000 | 3.9908 | 3.9908 | ceiling |
 | 17 | 5 | 4.6755 | 4.9885 | 4.6710 | cap |
+| 18 | 5 | 4.8229 | 4.9885 | 4.8216 | cap |
 | 20 | 5 | 5.0000 | 4.9885 | 4.9885 | ceiling |
 | 21 | 5 | 5.0000 | 4.9885 | 4.9885 | ceiling |
 | 22 | 5 | 5.0000 | 4.9885 | — | ceiling |

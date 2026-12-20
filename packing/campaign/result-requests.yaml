@@ -47849,7 +47849,7 @@ issues:
     title repeats that of #1279; the body covers these three counts only. It says
     Kaggle teams report shorter sides at 805 and 911 without public coordinates and
     that 980 ties the best Kaggle score.
-  read_through: '2026-12-19T17:10:28Z'
+  read_through: '2026-12-20T03:11:54Z'
   results:
   - key: n805-upper
     claim: >-
@@ -47903,6 +47903,14 @@ issues:
     - result: n980-upper
   - url: https://github.com/jlevy/squares/issues/1281#issuecomment-7870016972
     date: '2026-12-19'
+    by: jlevy
+    kind: confirmation
+    reported:
+    - result: n805-upper
+    - result: n911-upper
+    - result: n980-upper
+  - url: https://github.com/jlevy/squares/issues/1281#issuecomment-7879538225
+    date: '2026-12-20'
     by: jlevy
     kind: confirmation
     reported:
@@ -49950,7 +49958,8 @@ issues:
     20
   author: JoostdeWinter
   opened: '2026-12-19'
-  state: open
+  state: closed
+  closed: '2026-12-20'
   kind: result-report
   triage: done
   summary: 'Joost de Winter proves 94 raised strict lower bounds across n = 325..733 (89 area-density
@@ -49958,7 +49967,7 @@ issues:
     (352, 353, 391, 392, 432, 433), and s(n)^2 > n + 49/8 through k = 20 in lower_bounds_dec19_area/
     at JoostdeWinter/square-packing@370c42de4507 (MIT). Confirmed V3/C3 by full 96-proof local replay
     (89/89 byte-identical area receipts) and registered as T-454 (S4).'
-  read_through: '2026-12-19T20:27:57Z'
+  read_through: '2026-12-20T03:11:51Z'
   results:
   - key: lower-bounds-94-counts-325-to-733
     claim: '94 raised strict lower bounds across n = 325..733, 6 strictness upgrades of #1330 line
@@ -49969,10 +49978,77 @@ issues:
   beads:
   - think-0dwa
   answer_bead: think-0dwa
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1344#issuecomment-7879537586
+    date: '2026-12-20'
+    by: jlevy
+    kind: import
+    reported:
+    - result: lower-bounds-94-counts-325-to-733
+      id: T-454
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
   close_when: T-454 (V3/C3, S4) merges to main, deploys, and the closing Stage 7 reply is posted
     on GitHub.
   notes: Stage 4 blind review and OR-18 receipts landed with T-454 in Wave 2D 
     (docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md; 
     packing/resources/web/de-winter-1344-review-2026-12-19/). Zero third-party bytes retained in
-    Git under OR-18.
+    Git under OR-18. Closing reply posted and issue closed on 2026-12-20.
+- number: 1348
+  title: Verifying s(18) = (7 + √7)/2 with a full replay, a coverage audit and a separate 185-orbit
+    check
+  author: Gold14526
+  opened: '2026-12-20'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Gold14526 submits s18-exact.zip verifying Mira Cult’s exact optimality proof s(18) =
+    (7 + sqrt(7))/2 (T-383, #1050) without claiming priority for the proof or for Pertti
+    Hämäläinen’s 1980 construction: a full Linux/GCC 14.2 third-party replay of pinned
+    Mira-Cult/math@78bec6aa (10/10 ordered verdict SHA-256 digests), an independent
+    428-terminal rational domain-coverage audit (replay/check_domains.py), an exact
+    Z[sqrt(7)] eight-tilt upper-bound check (alternate/upper/upper18.py), and an
+    independent 185/187-orbit UBSan alternate-chart exclusion (alternate/verify.py, 464
+    terminals, leaving orbits 1f7bdf and 1febdf unclaimed). Confirmed in our second blind
+    Stage 4 review (Gemini, 10/10 three-way digest parity, 185/185 exact count parity,
+    21/21 controls and mutants), promoting T-383 to V3/C3 (closing n = 18) and registering
+    companion audit T-455 (V3/C3, S3).
+  read_through: '2026-12-20T03:12:40Z'
+  results:
+  - key: n18-t383-third-party-replay
+    claim: >-
+      Full third-party Linux/GCC 14.2 replay of Mira Cult’s pinned 428-terminal exact
+      proof of s(18) = (7 + sqrt(7))/2 (T-383), with 10/10 ordered verdict SHA-256 digests.
+    source: body
+    register:
+    - T-383
+  - key: n18-coverage-audit-and-185-orbit-check
+    claim: >-
+      Independent 428-terminal rational domain-coverage audit (check_domains.py), exact
+      Z[sqrt(7)] eight-tilt upper-bound check (upper18.py), and independent 185/187-orbit
+      UBSan alternate-chart exclusion (464 terminals, 1,320/1,330 selections).
+    source: body
+    register:
+    - T-455
+  beads:
+  - think-0dwa
+  answer_bead: think-0dwa
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1348#issuecomment-7879547072
+    date: '2026-12-20'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n18-t383-third-party-replay
+    - result: n18-coverage-audit-and-185-orbit-check
+  close_when: Wave 2E (T-383 promoted to V3/C3 closing n = 18, companion audit T-455 at V3/C3)
+    merges to main, deploys, and the closing Stage 7 reply is posted on GitHub.
+  notes: >-
+    Stage 4 blind review (Gemini) and OR-18 receipt packet landed in Wave 2E
+    (docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md;
+    packing/resources/web/gold14526-1348-review-2026-12-20/). Both s18-exact.zip and
+    Mira-Cult/math@78bec6aa are unlicensed; zero third-party bytes retained in Git under
+    OR-18.

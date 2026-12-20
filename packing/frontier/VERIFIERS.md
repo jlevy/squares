@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **425** programs: **84** external and **341** first-party; **303** decide claims and **122** check premises.
-- **952** of **1281** evidence entries name the programs that verified them: 493 independently re-implemented, 367 reproduced with the producer’s code, 64 re-implemented, sharing the producer’s components, 28 no relation: a proof, a derivation or a report.
+- **428** programs: **86** external and **342** first-party; **305** decide claims and **123** check premises.
+- **955** of **1285** evidence entries name the programs that verified them: 493 independently re-implemented, 370 reproduced with the producer’s code, 64 re-implemented, sharing the producer’s components, 28 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -457,6 +457,9 @@ second implementation agrees.
 | [`V-park-1328-review-audit`](#v-park-1328-review-audit) | 50-digit Decimal ff table audit | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-de-winter-1344-source-verify`](#v-de-winter-1344-source-verify) | replay.py | Joost de Winter | external | decides | 1 | 1 |
 | [`V-de-winter-1344-review-exact`](#v-de-winter-1344-review-exact) | cleanroom_1344_audit.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-mira-cult-1050-source-verify`](#v-mira-cult-1050-source-verify) | verify_exact_18.py | Mira Cult | external | decides | 2 | 1 |
+| [`V-gold14526-1348-source-audit`](#v-gold14526-1348-source-audit) | replay/check_domains.py | Gold14526 | external | decides | 3 | 2 |
+| [`V-gold14526-1348-review-cleanroom`](#v-gold14526-1348-review-cleanroom) | run_cleanroom_and_mutants.py (Stage 4 clean-room Q(sqrt 7) SAT check, Burnside classifier, and 7-mutant harness) | Squares Project (Levy) | first-party | premises | 2 | 2 |
 
 ## By Program
 
@@ -8206,6 +8209,56 @@ First-party clean-room exact Fraction audit and UBSan mutant harness for jlevy/s
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1344-lower-replay` | replayed here | reproduced with the producer’s code | full, 96 of 96: All 96 direct certificates (89 v2 area proofs matching archived Linux/GCC receipts byte-for-byte, 1 new strict line proof at n = 351 under dual UBSan checkers, and 6 strict line proofs upgrading #1330 at 352, 353, 391, 392, 432, 433) replayed offline from audited source, plus 4 monotonicity-by-deletion consequences, clean-room exact Fraction audit of all 89 density integrals, 89 prepaid allowances, 7 line budgets, 100 comparison rows, and 276 unused-area intervals, and 8/8 UBSan negative mutants rejected. | T-454 |
+
+### `V-mira-cult-1050-source-verify`
+
+**verify_exact_18.py, lattice_kernel.cpp, verify_six_endpoint_classes.py, verify_full_endpoint_mask.py, verify_second_endpoint_mask.py, verify_fork_mask.py, verify_residual_masks.py, six_tilt18.py** · Mira Cult · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python exact-optimality verifier suite in Mira-Cult/math@78bec6aacebf (notes/geometry/unit-square-packing-18/, unlicensed): audited line-by-line in two distinct blind Stage 4 reviews (Claude 2026-11-20 and Gemini 2026-12-20) and replayed in full across the six-tilt Q(sqrt 7) packing and all 187 symmetry orbits (428 terminals: 324 empty, 46 chord, 58 two-face) on three independent platforms (Linux/GCC 13.3, Linux/GCC 14.2 by Gold14526, and macOS arm64/Apple clang 21.0.0 in 327.134 s wall, 0.329 CPU-h) with 10/10 bit-identical ordered verdict SHA-256 digests and 45/45 pre/post file digests verified.
+
+- Source: [`packing/resources/web/gold14526-1348-review-2026-12-20/README.md`](../../packing/resources/web/gold14526-1348-review-2026-12-20/README.md), [`packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json`](../../packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json)
+- Versions run: SHA-256 `a19b698f2ca6…`, revision `78bec6aacebf` (replay/verify_exact_18.py alongside lattice_kernel.cpp (3ec9febae162b4d2b4741c950effd22f7a942c46438568f0ee365c2702d64691), verify_six_endpoint_classes.py (4735f1fe7272835fd96013206a64df508ad769b2208cb9004026984956fe277a), verify_full_endpoint_mask.py (65ec9181f54cf9349fbba23a1a071448dd4268f1262ecc3495ea69b9defc5ee5), and six_tilt18.py (166d1642bda4ccad6812a6f468605867285a0a1b8168f0547d0adc119fab36f0), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Mira Cult; GPT-6.2 Astra (OpenAI) (Issue 1050 discloses GPT-6.2 Astra under Mira Cult’s direction); authorship in common with the producer’s: people, Producer’s own C++17 and Python verifier suite audited and replayed unchanged.
+- Note: Receipts in packing/resources/web/gold14526-1348-review-2026-12-20/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-mira-cult-1050-full-replay` | replayed here | reproduced with the producer’s code | full, 428 of 428: Complete 428-terminal replay of Mira Cult’s exact optimality proof for s(18) = (7 + sqrt(7))/2 (six-tilt Q(sqrt 7) witness plus 187 D4 orbits across 324 empty, 46 chord, and 58 two-face terminals; 10/10 bit-identical ordered verdict SHA-256 digests across Claude 2026-11-20 Linux/GCC 13.3, Gold14526 2026-12-20 Linux/GCC 14.2, and Gemini 2026-12-20 macOS arm64/Apple clang 21.0.0), paired with independent exact rational domain-coverage audit of all 428/428 terminals, clean-room exact Q(sqrt 7) SAT checks of both optimal packings, and 21/21 built-in controls and reviewer mutants rejected. | T-383 |
+| `E-n018-gold14526-1348-third-party-replay` | replayed by a third party | reproduced with the producer’s code | full, 428 of 428: Gold14526’s complete third-party replay of all 428 terminals of Mira Cult’s pinned s(18) = (7 + sqrt(7))/2 proof on Linux/GCC 14.2 (10/10 ordered verdict SHA-256 digests bit-identical to both repository replays) paired with independent exact rational domain-coverage verification of all 428/428 terminals. | T-383 |
+
+### `V-gold14526-1348-source-audit`
+
+**replay/check_domains.py, alternate/upper/upper18.py, alternate/verify.py, alternate/decide.cpp, alternate/guard.h, alternate/controls.py, alternate/marks/{geometric.py,verify_rack.py}** · Gold14526 · external · decides · C++, Python · exact-algebraic
+
+External Python and C++17 audit and alternate-chart verification suite in jlevy/squares#1348 attachment s18-exact.zip (unlicensed, SHA-256 e4716a535abce48c74c082392fa5a63b9951b761df92a58d3134d9fcd8bdb863): audited line-by-line and replayed locally across all 428 upstream terminal domains (check_domains.py, 0.21 s, byte-identical), Hämäläinen’s eight-tilt Z[sqrt(7)] packing (upper18.py, 0.02 s, byte-identical), 14 built-in negative controls (controls.py, 2.83 s, byte-identical), and 185/187 D4 orbits on an independent 21-mark chart under -fsanitize=signed-integer-overflow (464 terminals, 794 visits, 51 refinements, 94.12 s wall UBSan / 68.56 s plain, 185/185 exact count parity with archived Linux/GCC 14.2 logs).
+
+- Source: [`packing/resources/web/gold14526-1348-review-2026-12-20/README.md`](../../packing/resources/web/gold14526-1348-review-2026-12-20/README.md), [`packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json`](../../packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json)
+- Versions run: SHA-256 `e4716a535abc…` (s18-exact.zip pinning replay/check_domains.py (3dcc59735251c41ab71ef8f6b6e51feb1f9d1645d0a41461ca42ce37c761d4fb), alternate/upper/upper18.py (2cb81b460d77561455eaa4df85cd70ee1d44be04297685f0d6e98ebb2a5c778f), alternate/verify.py (c200301f6e94eb025fd5f211c73b86e75e646c42c29b6dad9c2c044835f7d29c), alternate/decide.cpp (2c9d773b5e1f7bdc09edd2610b575263d99ddcebeea1beb17b33f65fd6bf85a0), and alternate/guard.h (69606a42e44157ad5311d66820a9f7d815646342a3ea469d5ff0aa0513077323), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gold14526; ChatGPT/Codex (OpenAI) (Issue 1348 discloses OpenAI ChatGPT/Codex assistance at Gold14526’s request), with its own prompt and code; authorship in common with the producer’s: system-family, Separate author and code from Mira Cult’s #1050 proof, sharing the OpenAI model family lineage (finding F5).
+- Note: Receipts in packing/resources/web/gold14526-1348-review-2026-12-20/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-mira-cult-1050-full-replay` | replayed here | reproduced with the producer’s code | full, 428 of 428: Complete 428-terminal replay of Mira Cult’s exact optimality proof for s(18) = (7 + sqrt(7))/2 (six-tilt Q(sqrt 7) witness plus 187 D4 orbits across 324 empty, 46 chord, and 58 two-face terminals; 10/10 bit-identical ordered verdict SHA-256 digests across Claude 2026-11-20 Linux/GCC 13.3, Gold14526 2026-12-20 Linux/GCC 14.2, and Gemini 2026-12-20 macOS arm64/Apple clang 21.0.0), paired with independent exact rational domain-coverage audit of all 428/428 terminals, clean-room exact Q(sqrt 7) SAT checks of both optimal packings, and 21/21 built-in controls and reviewer mutants rejected. | T-383 |
+| `E-n018-gold14526-1348-third-party-replay` | replayed by a third party | reproduced with the producer’s code | full, 428 of 428: Gold14526’s complete third-party replay of all 428 terminals of Mira Cult’s pinned s(18) = (7 + sqrt(7))/2 proof on Linux/GCC 14.2 (10/10 ordered verdict SHA-256 digests bit-identical to both repository replays) paired with independent exact rational domain-coverage verification of all 428/428 terminals. | T-383 |
+| `E-n018-gold14526-1348-alt-185-check` | replayed here | reproduced with the producer’s code | full, 185 of 185: Complete local replay of Gold14526’s three independent verification components in s18-exact.zip: 428/428 terminal rational domain-coverage audit (check_domains.py, byte-identical), Z[sqrt(7)] eight-tilt upper-bound check (upper18.py, byte-identical), and 185/185 claimed alternate-chart orbits under UBSan (464 terminals, 794 visits, 51 refinements, 1,320/1,330 selections, 185/185 count parity across Linux/GCC 14.2 UBSan, macOS/Apple clang 21.0.0 UBSan, and plain runs), plus clean-room witness classification into unclaimed orbit 1f7bdf and 21/21 built-in controls and independent mutants rejected. | T-455 |
+
+### `V-gold14526-1348-review-cleanroom`
+
+**run_cleanroom_and_mutants.py (Stage 4 clean-room Q(sqrt 7) SAT check, Burnside classifier, and 7-mutant harness)** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room exact Q(sqrt 7) SAT verifier, Burnside 187-orbit and alternate-chart witness classifier, and 7-mutant negative-control harness for jlevy/squares#1348: independently verifies both Hämäläinen’s eight-tilt packing (26 touching pairs, 28 wall contacts) and Mira Cult’s six-tilt18.json (24 touching pairs, 24 wall contacts), confirms both packings land exclusively in unclaimed orbit 1f7bdf under Gold14526’s alternate 21-mark chart, and verifies rejection of 7/7 independent reviewer mutants (R-M1a, R-M1b, R-M2, R-M3, R-M4a, R-M4b, R-M5) alongside 14/14 built-in controls (21/21 total).
+
+- Source: [`packing/resources/web/gold14526-1348-review-2026-12-20/README.md`](../../packing/resources/web/gold14526-1348-review-2026-12-20/README.md), [`packing/resources/web/gold14526-1348-review-2026-12-20/out/mutants_receipt.json`](../../packing/resources/web/gold14526-1348-review-2026-12-20/out/mutants_receipt.json), [`packing/resources/web/gold14526-1348-review-2026-12-20/out/replay_receipts.json`](../../packing/resources/web/gold14526-1348-review-2026-12-20/out/replay_receipts.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md`](../../docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs OpenAI GPT-6.2 Astra, OpenAI ChatGPT/Codex, and Anthropic Claude); shares no producer code.
+- Note: Receipts in packing/resources/web/gold14526-1348-review-2026-12-20/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-mira-cult-1050-full-replay` | replayed here | reproduced with the producer’s code | full, 428 of 428: Complete 428-terminal replay of Mira Cult’s exact optimality proof for s(18) = (7 + sqrt(7))/2 (six-tilt Q(sqrt 7) witness plus 187 D4 orbits across 324 empty, 46 chord, and 58 two-face terminals; 10/10 bit-identical ordered verdict SHA-256 digests across Claude 2026-11-20 Linux/GCC 13.3, Gold14526 2026-12-20 Linux/GCC 14.2, and Gemini 2026-12-20 macOS arm64/Apple clang 21.0.0), paired with independent exact rational domain-coverage audit of all 428/428 terminals, clean-room exact Q(sqrt 7) SAT checks of both optimal packings, and 21/21 built-in controls and reviewer mutants rejected. | T-383 |
+| `E-n018-gold14526-1348-alt-185-check` | replayed here | reproduced with the producer’s code | full, 185 of 185: Complete local replay of Gold14526’s three independent verification components in s18-exact.zip: 428/428 terminal rational domain-coverage audit (check_domains.py, byte-identical), Z[sqrt(7)] eight-tilt upper-bound check (upper18.py, byte-identical), and 185/185 claimed alternate-chart orbits under UBSan (464 terminals, 794 visits, 51 refinements, 1,320/1,330 selections, 185/185 count parity across Linux/GCC 14.2 UBSan, macOS/Apple clang 21.0.0 UBSan, and plain runs), plus clean-room witness classification into unclaimed orbit 1f7bdf and 21/21 built-in controls and independent mutants rejected. | T-455 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

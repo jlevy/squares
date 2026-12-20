@@ -220,9 +220,9 @@ def test_credits_for_horizon_counts_chronology_and_dynamic_provers() -> None:
     for ack_name in ("Burns", "Mira", "Massaccesi", "Tokoharu", "Levy"):
         assert ack_name in g1024_all["lower_bounds"].names
     assert "Levy" in g1024["optimality"].names
-    assert len(g100["optimality"].names) == 23
-    assert len(g324["optimality"].names) == 24
-    assert len(g1024["optimality"].names) == 24
+    assert len(g100["optimality"].names) == 24
+    assert len(g324["optimality"].names) == 25
+    assert len(g1024["optimality"].names) == 25
     assert len(g100["formalizations"].names) == 13
     assert len(g324["formalizations"].names) == 13
     assert len(g1024["formalizations"].names) == 13

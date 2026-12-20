@@ -324,26 +324,28 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The 20 December S5 Lean 4 formalization report (Viktor Bystrov's T-451 for s(18))
-    # and Wave 2B's two 19 December S5 landmarks (the s(k^2 - 7) = k for k >= 11 family +
-    # 201 lower bounds T-437..T-444 and Strydom's s(19) = 3 + 4*sqrt(2)/3 T-436) lead the
-    # box. Earlier S5 items stay in the archive.
+    # The two 20 December S5 s(18) items (Viktor Bystrov's Lean 4 formalization report
+    # T-451 and Mira Cult / Gold14526's confirmed s(18) = (7 + sqrt(7))/2 optimality T-383
+    # with companion audit T-455) plus Wave 2B's 19 December S5 family landmark
+    # (s(k^2 - 7) = k for k >= 11 + 201 lower bounds T-437..T-444) lead the box.
+    # Earlier S5 items stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
         "bystrov-s18-lean4-formalization-t451",
+        "mira-cult-gold14526-s18-optimality-confirmed",
         "k2-minus-7-family-breakthrough-and-201-lower-bounds",
-        "strydom-1329-s19-optimality-confirmed",
     ]
     bystrov = cards["bystrov-s18-lean4-formalization-t451"]
     assert 'datetime="2026-12-20"' in bystrov
     assert "T-451" in bystrov
     assert "V0/C1" in bystrov
-    s19 = cards["strydom-1329-s19-optimality-confirmed"]
-    assert 'datetime="2026-12-19"' in s19
-    assert "T-436" in s19
-    assert "V3/C3" in s19
+    s18 = cards["mira-cult-gold14526-s18-optimality-confirmed"]
+    assert 'datetime="2026-12-20"' in s18
+    assert "T-383" in s18
+    assert "T-455" in s18
+    assert "V3/C3" in s18
     k2m7 = cards["k2-minus-7-family-breakthrough-and-201-lower-bounds"]
     assert 'datetime="2026-12-19"' in k2m7
     assert "T-437" in k2m7

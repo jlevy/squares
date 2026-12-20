@@ -1,0 +1,417 @@
+{
+  "review_date_utc": "2026-12-20",
+  "issue": "https://github.com/jlevy/squares/issues/1348",
+  "submitter": "Gold14526",
+  "repo_head_commit": "e5aac2b8498727f16a8c9dac95c5241c42b8f43a",
+  "submission_archive": {
+    "url": "https://github.com/user-attachments/files/36602553/s18-exact.zip",
+    "bytes": 48067,
+    "sha256": "e4716a535abce48c74c082392fa5a63b9951b761df92a58d3134d9fcd8bdb863",
+    "expected_sha256": "e4716a535abce48c74c082392fa5a63b9951b761df92a58d3134d9fcd8bdb863",
+    "sha256_match": true,
+    "license_file_present": false,
+    "license_status": "unlicensed (no LICENSE file or SPDX notice in archive or issue #1348)",
+    "ai_assistance_disclosure": "OpenAI ChatGPT/Codex assisted in mathematics, programming, computation, testing, review, and preparation of the report (disclosed in README.md and issue #1348).",
+    "sha256sums_entries_verified": 24,
+    "total_extracted_files": 25,
+    "total_extracted_bytes": 103386,
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 6160,
+        "sha256": "074660c93cfa7d2ead56951282b56e35d05347d5424ed23441a3c723b740a2f7"
+      },
+      {
+        "path": "SHA256SUMS",
+        "bytes": 2118,
+        "sha256": "214744b55c468d9e356fcd9f9a6b56eb8cb2860a820289bf7a6c3c13fff77c07"
+      },
+      {
+        "path": "alternate/GUARDS.md",
+        "bytes": 8940,
+        "sha256": "8dc763648a80a59d444b031e69951a4970e4573d30cae3007ac1c533b48cc8a4"
+      },
+      {
+        "path": "alternate/PROOF.md",
+        "bytes": 10873,
+        "sha256": "38a15b13f74e3f79ca26e53109f12756624c50d5395a565379719e880363cd27"
+      },
+      {
+        "path": "alternate/controls.log",
+        "bytes": 215,
+        "sha256": "d2ac9da0bacd9174f17a2f5794c7f195c901815480b8ed1e48440f1faa2b3fa0"
+      },
+      {
+        "path": "alternate/controls.py",
+        "bytes": 1899,
+        "sha256": "eed14055ce23629ddaf796121a4e18bb96b2c09aa06b4af95717abc9f82fe88c"
+      },
+      {
+        "path": "alternate/decide.cpp",
+        "bytes": 13209,
+        "sha256": "2c9d773b5e1f7bdc09edd2610b575263d99ddcebeea1beb17b33f65fd6bf85a0"
+      },
+      {
+        "path": "alternate/guard.h",
+        "bytes": 6291,
+        "sha256": "69606a42e44157ad5311d66820a9f7d815646342a3ea469d5ff0aa0513077323"
+      },
+      {
+        "path": "alternate/lower.log",
+        "bytes": 6802,
+        "sha256": "f222700af6792a8e9b8da1f3223af3ecf63606160ff1ed487f70f993a60ef350"
+      },
+      {
+        "path": "alternate/marks/18.json",
+        "bytes": 187,
+        "sha256": "f9d2387a9a378687cd762ed5851d3446566bb256f67aeed0f3418698f67634a6"
+      },
+      {
+        "path": "alternate/marks/cover.md",
+        "bytes": 6047,
+        "sha256": "05c9d85a0013a49cdaed164d32b01facba77aa0d82920185b60c73790667fdd1"
+      },
+      {
+        "path": "alternate/marks/geometric.py",
+        "bytes": 3198,
+        "sha256": "1ad2220bcbe2f539b34cfe8a0bacc4096173cd778e05df0eaf6c76574018f959"
+      },
+      {
+        "path": "alternate/marks/verify_rack.py",
+        "bytes": 2817,
+        "sha256": "024b9ab07cdd0a8d4e21620162e5949c2656ed860fc8ce15552b9093d3eeb719"
+      },
+      {
+        "path": "alternate/plan.txt",
+        "bytes": 3196,
+        "sha256": "df22055ee1ab6f59daef6dc70548810787bd6b5c8d51fdb008bd72b37661690d"
+      },
+      {
+        "path": "alternate/upper/UPPER.md",
+        "bytes": 2442,
+        "sha256": "698ea3cb556c4a1e3652233171cf95f9a7e630d876c699b4820b04f1c87effa8"
+      },
+      {
+        "path": "alternate/upper/upper18.log",
+        "bytes": 319,
+        "sha256": "ce38e81acf13d4475452edaf8409b2072b402b84e1803d333fe1b1aced678f21"
+      },
+      {
+        "path": "alternate/upper/upper18.py",
+        "bytes": 4430,
+        "sha256": "2cb81b460d77561455eaa4df85cd70ee1d44be04297685f0d6e98ebb2a5c778f"
+      },
+      {
+        "path": "alternate/verify.py",
+        "bytes": 4999,
+        "sha256": "c200301f6e94eb025fd5f211c73b86e75e646c42c29b6dad9c2c044835f7d29c"
+      },
+      {
+        "path": "replay/REPLAY.md",
+        "bytes": 7112,
+        "sha256": "80b966be2330c7d3ca873420201a85160c3ffd104f4f82902b36995e74739205"
+      },
+      {
+        "path": "replay/check_domains.py",
+        "bytes": 6603,
+        "sha256": "3dcc59735251c41ab71ef8f6b6e51feb1f9d1645d0a41461ca42ce37c761d4fb"
+      },
+      {
+        "path": "replay/domains.log",
+        "bytes": 785,
+        "sha256": "6c9e988824ef0166c7e5e9affab4334153bb7175af85861544669f520d020202"
+      },
+      {
+        "path": "replay/duration.log",
+        "bytes": 111,
+        "sha256": "6723b92b08c6ae5c2d67348a0785f40736f6bda8743a689df6d7915258257a0c"
+      },
+      {
+        "path": "replay/file-check.log",
+        "bytes": 1152,
+        "sha256": "def3fa0132bdc108bf8a0db046c82af58f0d71c6193d2a171b31d7e152f5fbb7"
+      },
+      {
+        "path": "replay/verdict-digests.txt",
+        "bytes": 650,
+        "sha256": "0d475d27093698ead25c6ffcc5820a37bd519340bf3c592896310a0a6fdebc7b"
+      },
+      {
+        "path": "replay/verification.log",
+        "bytes": 2831,
+        "sha256": "73ecaf6458ad44ed0933c9eb1c25f086122a362e8420528f3115d2dcdd5244ec"
+      }
+    ]
+  },
+  "upstream_pinned": {
+    "repo": "https://github.com/Mira-Cult/math",
+    "pinned_commit": "78bec6aacebf304d942a9225e16c2f18165778ff",
+    "head_commit_observed": "85b63806bb4c38a7615f8bb7b33cc95835236d92",
+    "subfolder": "notes/geometry/unit-square-packing-18",
+    "replay_manifest_sha256": "13cd2c9363f0fc9647e66576dcc0cb8624d7de4efa75642e1a6090893f519fc3",
+    "replay_manifest_expected_sha256": "13cd2c9363f0fc9647e66576dcc0cb8624d7de4efa75642e1a6090893f519fc3",
+    "replay_manifest_entries_verified": 45,
+    "total_folder_files_at_pin": 51,
+    "total_folder_bytes_at_pin": 142440,
+    "license_at_pin_78bec6aa": "none (no LICENSE or LICENSE.md in repo at 78bec6aa)",
+    "license_at_head_85b63806": "LICENSE.md added at repo root (MIT for original .lean files; CC BY 4.0 for original writing/figures); explicitly states: 'Files outside these categories, such as other software and machine tables, are not covered unless they have a specific license.' No specific license exists inside notes/geometry/unit-square-packing-18/, so the Python/C++ replay code and JSON machine tables remain unlicensed.",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 2488,
+        "sha256": "7028665c3e707d2f3a86bc8eb647db5b3e67cd51c6005724c828564d56facc99"
+      },
+      {
+        "path": "packing.svg",
+        "bytes": 3215,
+        "sha256": "5a371d6f39b294b7e6d40f7c7fe510408856f6702c13feb174ea22931f3ef2c5"
+      },
+      {
+        "path": "proof.md",
+        "bytes": 9867,
+        "sha256": "fbcfb5b879ee15637239b621bed216409d3af6f661c9282d3e6bbaed16551549"
+      },
+      {
+        "path": "replay/README.md",
+        "bytes": 1803,
+        "sha256": "4a967af3078e4d17900c8f8ef4583e717bc7d44cc009eb5adbe279451721865f"
+      },
+      {
+        "path": "replay/SHA256SUMS",
+        "bytes": 3942,
+        "sha256": "13cd2c9363f0fc9647e66576dcc0cb8624d7de4efa75642e1a6090893f519fc3"
+      },
+      {
+        "path": "replay/adaptive_angles.py",
+        "bytes": 2792,
+        "sha256": "c1f1ce16031d16bbb3a13a78a0651b7f36428ab632d2f2cd00f9667edd35eba2"
+      },
+      {
+        "path": "replay/angle_split_variant.py",
+        "bytes": 549,
+        "sha256": "67190ebbc340961a2e39ce4e0fe388497c418c7deffd7ab2f7cc6ae72cfa69ac"
+      },
+      {
+        "path": "replay/arc_pair_variant.py",
+        "bytes": 3291,
+        "sha256": "db6ee33918ea9c9cd82ec57241e21c461190b3eca826314721baec17e03c8d3e"
+      },
+      {
+        "path": "replay/check_stabs.py",
+        "bytes": 2101,
+        "sha256": "c3484c3e08b918ccacef479881e6b0bf09a58f1b74b7f20a28d9ca0b2d827819"
+      },
+      {
+        "path": "replay/check_wall.py",
+        "bytes": 2676,
+        "sha256": "9f1b44704da95693839b13bbbfbc857e9963b24a6a756afc10e69c20b819ea8a"
+      },
+      {
+        "path": "replay/double_probe_bridge.py",
+        "bytes": 3541,
+        "sha256": "21fdba15a1daf0ead142b6348b32dde09ca4da466bf02c29b426fc2ccfce51b4"
+      },
+      {
+        "path": "replay/edgeclip.py",
+        "bytes": 1348,
+        "sha256": "f3f90d92cf005dd96eb1bf6c9944fb123c016cb220320518d4d44471d685dd33"
+      },
+      {
+        "path": "replay/endpoint_rack_gap.py",
+        "bytes": 3468,
+        "sha256": "8abfe513d0c6ae6514995418bd1941b9c399f3b8c63394ab49a5a77617c86860"
+      },
+      {
+        "path": "replay/export_lattice.py",
+        "bytes": 1920,
+        "sha256": "59dda7b94cc4d99e4ffa9c34ee0d366c478692329877d10885f50e28c2427ea3"
+      },
+      {
+        "path": "replay/export_native.py",
+        "bytes": 2837,
+        "sha256": "f731b7509defd57b9cac0b8472dfdf43508c9c0ab07489733c818bd9cfc8c3bd"
+      },
+      {
+        "path": "replay/faithful_endpoint_mask_482.py",
+        "bytes": 2132,
+        "sha256": "1b20984f3fad113af0b21379d1e63ef03c941c340c0630359f5247a4d15f0bc0"
+      },
+      {
+        "path": "replay/full-endpoint-mask-cases.json",
+        "bytes": 9412,
+        "sha256": "15c97c04853fdd5a851c17d1929dd866ebe9bf12519c0a07dc461db1d6796d3d"
+      },
+      {
+        "path": "replay/genuine_facing_bridge.py",
+        "bytes": 2683,
+        "sha256": "97bdc62afb6b356a70e5d4015f5b4e09a3fc1ea7173bae5120e8ab0f1e6d18e5"
+      },
+      {
+        "path": "replay/inhabited_endpoint.py",
+        "bytes": 3499,
+        "sha256": "9fc6c667983bbaf77868d2840dfc41255846f4281e70a0cd5eadb6a6238ff999"
+      },
+      {
+        "path": "replay/lattice_kernel.cpp",
+        "bytes": 6474,
+        "sha256": "3ec9febae162b4d2b4741c950effd22f7a942c46438568f0ee365c2702d64691"
+      },
+      {
+        "path": "replay/n18-482-base.json",
+        "bytes": 12453,
+        "sha256": "d6fa37860cde0d0e8f8ddedc25508f478fe30112be16e79697cb9ab59c54f086"
+      },
+      {
+        "path": "replay/nearest_init.py",
+        "bytes": 1545,
+        "sha256": "c0b7e523102d197fd29edda735df1347d9a9036241a95a4a04eb44aea5aea7cd"
+      },
+      {
+        "path": "replay/nearest_rack.py",
+        "bytes": 1073,
+        "sha256": "77277ab71397d865afff95009f48f19f3bff9ac5869bdc3ef571f3af63e91841"
+      },
+      {
+        "path": "replay/pair_variant.py",
+        "bytes": 1734,
+        "sha256": "c0f40f9189a26bb6195b6b7703242a993d760f778b55ff0dff65e79c5b14e618"
+      },
+      {
+        "path": "replay/rack_lattice_input.py",
+        "bytes": 1307,
+        "sha256": "57b4912d4ded27107b016ffc32d50314b6121b72316350037e9d7a303c5cf744"
+      },
+      {
+        "path": "replay/ragged_half_angles.inc",
+        "bytes": 1618,
+        "sha256": "e760eceb5cf4aea2c56615d7b6e374fd37c65bc8b17f0800ddaa759e1f24d928"
+      },
+      {
+        "path": "replay/residual-115-cases.json",
+        "bytes": 1621,
+        "sha256": "91a6687e4b48f52a9892b036646b65250e0f52d3da006002cab1070c90041188"
+      },
+      {
+        "path": "replay/residual-82-cases.json",
+        "bytes": 1755,
+        "sha256": "c1657ecc5aae295b415fdff0b4875436f770439c6d9336050f8d37acbef0e05f"
+      },
+      {
+        "path": "replay/residual-92-cases.json",
+        "bytes": 1576,
+        "sha256": "a63c93ebda866877314e0703a25363480254ae53dd88b8d217e557d290f42ec0"
+      },
+      {
+        "path": "replay/second-endpoint-mask-cases.json",
+        "bytes": 938,
+        "sha256": "95e012935bffde956d0be815cc41c2ca70075a562c69820e6c1f0b4261dc7e44"
+      },
+      {
+        "path": "replay/short_facets.py",
+        "bytes": 1361,
+        "sha256": "979cbacde3750064f2769ad7e6a96874586a2d469a99db34ab3dd15e3f56932c"
+      },
+      {
+        "path": "replay/six-tilt18.json",
+        "bytes": 775,
+        "sha256": "bda21ee2ed4382bf4b33201f546449eee37d6ce66c3d87205c80a7b37f780ba0"
+      },
+      {
+        "path": "replay/six_tilt18.py",
+        "bytes": 1629,
+        "sha256": "166d1642bda4ccad6812a6f468605867285a0a1b8168f0547d0adc119fab36f0"
+      },
+      {
+        "path": "replay/six_tilt_guard.py",
+        "bytes": 2088,
+        "sha256": "329b758e0e7c37d4ffd9ff3729ac11da6116ba1546d6cc43e33d5ccff684e3e6"
+      },
+      {
+        "path": "replay/split_variant.py",
+        "bytes": 1058,
+        "sha256": "d6a61f8d2ebe5b1ad0ef463bd554b2886f796ddb6248e180e2052004bb5df777"
+      },
+      {
+        "path": "replay/stabs18-endpoint-window.json",
+        "bytes": 159,
+        "sha256": "78a24ce2869910ef86824cdab5e3fa00811e1b78594ba6e2a16dd75cdf7b8d45"
+      },
+      {
+        "path": "replay/verify_arc_lower.py",
+        "bytes": 3036,
+        "sha256": "1589376303cade9438d925434a0bff0024765bab005ae01ac210f7a159128a48"
+      },
+      {
+        "path": "replay/verify_endpoint_orbit_window.py",
+        "bytes": 3247,
+        "sha256": "cba6b4657ad3fe41ea3dd01df3636a3b7641b1b44baf97967ff73e2fcd25d2f4"
+      },
+      {
+        "path": "replay/verify_exact_18.py",
+        "bytes": 1090,
+        "sha256": "a19b698f2ca6c7cb52a03eb8efd60916822a32a961e8bdc6d10cff76c3460c84"
+      },
+      {
+        "path": "replay/verify_exit_lower.py",
+        "bytes": 658,
+        "sha256": "32b056c358dc84a94fb9a7210679d83d01ec6031ec532e66350c79774f476e09"
+      },
+      {
+        "path": "replay/verify_fork_mask.py",
+        "bytes": 2129,
+        "sha256": "4bd6f824497e033530dca69974f9227058272630f1f2344bee23501abba35806"
+      },
+      {
+        "path": "replay/verify_full_endpoint_mask.py",
+        "bytes": 3866,
+        "sha256": "65ec9181f54cf9349fbba23a1a071448dd4268f1262ecc3495ea69b9defc5ee5"
+      },
+      {
+        "path": "replay/verify_nearest_lower.py",
+        "bytes": 1180,
+        "sha256": "93ae9f470bb43497a2886c4c25e1776d0f56bc70a55af670e4557c79510a150e"
+      },
+      {
+        "path": "replay/verify_orbit_lower_482.py",
+        "bytes": 5065,
+        "sha256": "10017d2191dceb7929b5be325ae9430917b4b7a5f77b2fab12cbfc35431d5f5e"
+      },
+      {
+        "path": "replay/verify_rack_angle.py",
+        "bytes": 3795,
+        "sha256": "fc08c0136615b99937174cb6377140af485566f148a208e281ab329bdde9d88e"
+      },
+      {
+        "path": "replay/verify_residual_masks.py",
+        "bytes": 3638,
+        "sha256": "f2ae030602b743c55ef4b841f8074409542e7e7d308a373b3de0bec41fe9a5bf"
+      },
+      {
+        "path": "replay/verify_second_endpoint_mask.py",
+        "bytes": 2781,
+        "sha256": "211f296952b8db2944654158c68e3788e6657cca162f4715d153c7b4e95de1f6"
+      },
+      {
+        "path": "replay/verify_six_endpoint_classes.py",
+        "bytes": 2689,
+        "sha256": "4735f1fe7272835fd96013206a64df508ad769b2208cb9004026984956fe277a"
+      },
+      {
+        "path": "replay/wall_chord_guard.py",
+        "bytes": 3232,
+        "sha256": "d5e895bdbd5071538e197411576265021b92d0ea54d408703e2d6f540a8ec04b"
+      },
+      {
+        "path": "replay/wall_pair_terminal.py",
+        "bytes": 1851,
+        "sha256": "ae0d745f4a595bcaa56469f3d4ac8e20a77cf18146f26b855260e120c5d3df62"
+      },
+      {
+        "path": "verification.md",
+        "bytes": 1455,
+        "sha256": "d2b593cb72372a7c33ab90443bb99dbb42ffa841f0cd8d77ea12bc00237fceab"
+      }
+    ]
+  },
+  "or18_compliance": "Zero third-party source bytes staged or committed in /Users/levy/wrk/github/squares; custody digests and independent receipts only."
+}

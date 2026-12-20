@@ -1,8 +1,8 @@
 {
   "figure": {
     "composites": [
-      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":55,"rigidity_catalogue_annotated":1,"rigidity_established":13,"rigidity_known":14}},
-      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":119,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}}
+      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":56,"rigidity_catalogue_annotated":1,"rigidity_established":13,"rigidity_known":14}},
+      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":120,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}}
     ],
     "entries": [
       {
@@ -454,11 +454,11 @@
         "side": {"display":"s(17) = 4.675530","provenance":"frontier","relation":"equality","value":"4.67553009360455"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":2,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"(7/2) + (1/2)sqrt(7)","minimal_polynomial":"2*s**2 - 14*s + 21 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(18) ≥ 4.815000","evidence":["E-gold14526-1287-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"4.815"},
+        "lower": {"correction":false,"display":"s(18) ≥ 4.822875","evidence":["E-n018-mira-cult-1050-full-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"4.82287565553229529525080787681963"},
         "n": 18,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"4.82287565553229","source_url":"https://kingbird.myphotos.cc/packing/square-18.svg","witness_id":"W-known-best-n018","witness_path":"packing/witnesses/known-best/n-018.yaml"},
           "assessments": [
@@ -477,7 +477,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(18) ≤ 4.822876","provenance":"frontier","relation":"upper-bound","value":"4.82287565553229"}
+        "side": {"display":"s(18) = 4.822876","provenance":"frontier","relation":"equality","value":"4.82287565553229"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8591,7 +8591,7 @@
     "generated_by": "python -m devtools.build_composite_figure_data",
     "provenance_vocabulary": {"absent":"No source on hand supplies it. Not a claim that the fact is unknown to mathematics.","catalogue":"Transcribed here from the retained catalogue, not carried by the frontier record.","derived":"Computed by this repository from a fact it already holds.","frontier":"Read from the case's frontier record, which transcribes a retained source."},
     "range": {"count":324,"first_n":1,"last_n":324},
-    "totals": {"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":119,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}
+    "totals": {"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":120,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}
   },
   "softschema": {"contract":"packing.squares:CompositeFigure/v1","envelope":"figure","schema":"composite-figure.schema.yaml","status":"enforced"}
 }
