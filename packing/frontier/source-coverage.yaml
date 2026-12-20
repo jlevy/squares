@@ -15317,7 +15317,7 @@ sources:
     kernel depends on unlicensed Mira-Cult/math (pinned by digest only; zero unlicensed
     code copied).
 - id: mira-cult-n18-1050-exact-2026-11-20
-  title: Mira Cult’s reported computer-assisted optimality proof s(18) = (7 + √7)/2
+  title: Mira Cult’s computer-assisted optimality proof s(18) = (7 + √7)/2
   role: source-repository
   url: https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18
   local: resources/web/mira-cult-n18-1050-review-2026-11-20/
@@ -15325,7 +15325,7 @@ sources:
   scope:
     n_values:
     - 18
-  reviewed: '2026-12-10'
+  reviewed: '2026-12-20'
   source_date: '2026-11-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -15334,18 +15334,22 @@ sources:
   - frontier/n-018.md
   - resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
   - resources/web/mira-cult-n18-construction-2026-11-20/README.md
+  - resources/web/gold14526-1348-review-2026-12-20/README.md
   - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+  - docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
   evidence:
   - E-n018-mira-cult-1050-report
   - E-n018-mira-cult-1050-review-audit
+  - E-n018-mira-cult-1050-full-replay
   notes: >-
-    T-383 (optimality, V0/C1, S5, issue #1050, think-8x11) registers Mira Cult’s reported
-    s(18) = (7 + sqrt(7))/2 claim on the reported lane of n-018.md while keeping
-    verified_lower_bound at 117633327/25000000 = 4.70533308 (T-374, V3/C3) and status
-    open. Stage 4 verified both Q(sqrt 7) packings, the 21-mark cover, 187 orbits, and a
-    48-min 428-terminal producer-code replay (5/5 mutants refused), but the clean-room
-    refuter decided 0/6 sampled cases and Mira-Cult/math carries no open-source licence
-    (pinned by digest only; only factual six-tilt18.json is retained).
+    T-383 (optimality, promoted from V0/C1 to V3/C3 on 2026-12-20, S5, issue #1050 with
+    third-party replay and audit #1348): closes n-018.md at s(18) = (7 + sqrt(7))/2,
+    superseding T-445 (4.815) on verified_lower_bound. Confirmed across three independent
+    platforms (Claude Linux/GCC 13.3, Gold14526 Linux/GCC 14.2, Gemini macOS arm64/Apple
+    clang 21.0.0) with 10/10 bit-identical ordered verdict SHA-256 parity across all 428
+    terminals plus independent 428/428 rational domain-coverage audit and 21/21 controls
+    and mutants. Mira-Cult/math carries no open-source licence (pinned by digest only;
+    zero unlicensed code copied under OR-18; only factual six-tilt18.json is retained).
 - id: li-n26-1114-exact-2026-11-27
   title: Michael Lingzhi Li’s reported computer-assisted optimality proof s(26) = (7 + 3√2)/2
   role: source-repository
@@ -16892,6 +16896,38 @@ sources:
     #1330 line bounds at 352, 353, 391, 392, 432, 433, and s(n)^2 > n + 49/8 through
     k = 20; full 96/96 offline replay, clean-room Fraction audit, and 8/8 UBSan mutants,
     MIT licence. Zero third-party bytes in Git under OR-18.
+- id: gold14526-1348-n18-verification-2026-12-20
+  title: >-
+    Gold14526’s full replay, 428-terminal coverage audit, and 185-orbit UBSan check for
+    s(18) = (7 + √7)/2 (issue 1348)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1348
+  local: resources/web/gold14526-1348-review-2026-12-20/
+  source_key: '[Gold14526 n18 verification 2026-12-20]'
+  scope:
+    n_values: [18]
+  reviewed: '2026-12-20'
+  source_date: '2026-12-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+    - frontier/results.yaml
+    - frontier/n-018.md
+    - resources/web/gold14526-1348-review-2026-12-20/README.md
+    - docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
+  evidence:
+    - E-n018-gold14526-1348-third-party-replay
+    - E-n018-gold14526-1348-report
+    - E-n018-gold14526-1348-alt-185-check
+  notes: >-
+    Companion audit T-455 (V3/C3, S3) and third-party replay on T-383 (V3/C3, S5,
+    third_party_replayed): full Linux/GCC 14.2 replay of Mira Cult’s pinned 428-terminal
+    suite (10/10 ordered verdict SHA-256 parity across Claude 2026-11-20, Gold14526
+    2026-12-20, and Gemini 2026-12-20), exact rational 428-terminal domain-coverage audit
+    (check_domains.py), independent Z[sqrt(7)] eight-tilt upper check (upper18.py), and
+    185/187-orbit UBSan alternate-chart exclusion (alternate/verify.py, 464 terminals,
+    185/185 exact count parity, 21/21 controls and mutants). Unlicensed archive; zero
+    third-party bytes in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

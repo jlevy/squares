@@ -663,6 +663,7 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-409",
         "T-422",
         "T-429",
+        "T-445",
         "T-446",
         "T-449",
     }  # fmt: skip
@@ -788,14 +789,11 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
     assert view.superseding(records.results["T-037"], records) == ("T-060",)
     # T-019's counts are held now by Overbeck's candidate equality (T-153, a report at C1)
     # on n = 17's reported lane, Fitzharding's reported optimality at n = 19 (T-194, V0/C1),
-    # Mira Cult's reported exact optimality claim at n = 18 (T-383, V0/C1), DrTorkal's
-    # exact optimality proof at n = 17 (T-417), Strydom's exact optimality proof at n = 19
-    # (T-436, 19 Dec 2026), and Gold14526's 21-mark lower bound at n = 18 (T-445).
+    # Mira Cult's confirmed exact optimality proof at n = 18 (T-383, V3/C3, 20 Dec 2026),
+    # DrTorkal's exact optimality proof at n = 17 (T-417), and Strydom's exact optimality
+    # proof at n = 19 (T-436, 19 Dec 2026).
     assert view.position_marks(records.results["T-019"], view.SUPERSEDED, records) == [
-        (
-            "superseded by T-153 (reported), T-194 (reported), T-383 (reported), "
-            "T-417, T-436 and T-445"
-        )
+        ("superseded by T-153 (reported), T-194 (reported), T-383, T-417 and T-436")
     ]
     # Only a bound supersedes: at n = 13 and 46 a correction and an audit carry the
     # lower bound's evidence beside the optimality results that hold it, at n = 46 since
@@ -857,10 +855,10 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert all("(reported)" not in words for words in marks)
     other = records.results["T-019"]
     (mark,) = view.supersessions(other, view.standing(other, records), records)
-    assert mark.reported == {"T-153", "T-194", "T-383"}
+    assert mark.reported == {"T-153", "T-194"}
     assert "T-153 (reported)" in mark.words()
     assert "T-194 (reported)" in mark.words()
-    assert "T-383 (reported)" in mark.words()
+    assert "T-383 (reported)" not in mark.words()
     assert "T-093 (reported)" not in mark.words()
 
 

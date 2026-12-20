@@ -716,9 +716,11 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         "https://github.com/Mira-Cult/math",
         "Mira Cult",
         (
-            "Reported computer-assisted optimality proof s(18) = (7 + \u221a7)/2 via a"
+            "Confirmed computer-assisted optimality proof s(18) = (7 + \u221a7)/2 via a"
             " 21-mark cover, 187 orbits, 428 terminal regions, and an exact six-tilt"
-            " Q(\u221a7) packing; unlicensed, pinned by digest only at V0/C1 (T-383)."
+            " Q(\u221a7) packing; unlicensed, pinned by digest and confirmed at V3/C3"
+            " closing n = 18 (T-383), with third-party replay and audit by Gold14526"
+            " (T-455, #1348)."
         ),
     ),
     (
@@ -1054,8 +1056,8 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Issue #1287: s(18) > 963/200 and s(19) > 4883/1000",
         "Gold14526",
         (
-            "21-mark exclusion lower bounds at n = 18 (standing, 4.815) and"
-            " n = 19 (T-445, V3/C3)."
+            "21-mark exclusion lower bounds at n = 18 (4.815, superseded by T-383)"
+            " and n = 19 (4.883, superseded by T-436; T-445, V3/C3)."
         ),
     ),
     (
@@ -1065,6 +1067,16 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         (
             "s(28) > 5.74670 (T-446), 7/16 centre stability (T-447), and"
             " 25-parallel exclusion (T-448)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1348",
+        "Issue #1348: s(18) = (7 + \u221a7)/2 third-party replay and audit",
+        "Gold14526",
+        (
+            "Full third-party replay of T-383 (10/10 ordered verdict SHA-256 parity),"
+            " 428-terminal rational domain-coverage audit, Z[\u221a7] eight-tilt check,"
+            " and 185/187-orbit UBSan alternate-chart exclusion (T-455, V3/C3)."
         ),
     ),
 )

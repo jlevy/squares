@@ -18,7 +18,7 @@
     {"n":15,"bound":"4","decimal":"4","verified_lower":"4","holds":true,"improves":false},
     {"n":16,"bound":"4","decimal":"4","verified_lower":"4","holds":true,"improves":false},
     {"n":17,"bound":"-1 + 3*sqrt(3)/2 + 2*sqrt(2)","decimal":"4.42650333609","verified_lower":"4.6755300936045509516341112704831466487672","holds":false,"improves":false},
-    {"n":18,"bound":"-1 + 3*sqrt(3)/2 + 2*sqrt(2)","decimal":"4.42650333609","verified_lower":"4.815","holds":false,"improves":false},
+    {"n":18,"bound":"-1 + 3*sqrt(3)/2 + 2*sqrt(2)","decimal":"4.42650333609","verified_lower":"4.82287565553229529525080787681963","holds":false,"improves":false},
     {"n":19,"bound":"-1 + 3*sqrt(3)/2 + 2*sqrt(2)","decimal":"4.42650333609","verified_lower":"4.88561808316412673173558496561293","holds":false,"improves":false},
     {"n":20,"bound":"-1 + 3*sqrt(3)/2 + 2*sqrt(2)","decimal":"4.42650333609","verified_lower":"5","holds":false,"improves":false},
     {"n":21,"bound":"9/2","decimal":"4.5","verified_lower":"5","holds":false,"improves":false},

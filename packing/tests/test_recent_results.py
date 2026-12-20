@@ -190,7 +190,9 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     assert without["T-448"] == "case-exclusion"
     assert without["T-450"] == "restricted-optimality"
     assert without["T-453"] == "case-exclusion"
-    assert len(without) == 45
+    # T-455, from 2026-12-20: Wave 2E companion audit (#1348, Gold14526) for T-383.
+    assert without["T-455"] == "audit"
+    assert len(without) == 46
 
 
 def test_standing_agrees_with_the_recent_rows(

@@ -1,0 +1,54 @@
+{
+  "review_date_utc": "2026-12-20",
+  "issue": 1348,
+  "submitter": "Gold14526",
+  "target_result": "T-383",
+  "theorem": "s(18) = (7 + sqrt(7))/2 = 4.82287565553229529525080787681963...",
+  "reviewer": "Gemini, blind Stage 4 mathematical review lane (distinct AI system family from OpenAI GPT-6.2 Astra, OpenAI ChatGPT/Codex, and Anthropic Claude)",
+  "verdict": "accepted",
+  "recommended_rungs": {
+    "T-383": {
+      "current": "V0/C1",
+      "recommended": "V3/C3",
+      "confirmation_level": "same-implementation (reproduced with the producer's audited code on full 428 terminals across 3 independent platforms, with independent domain-coverage audit of 428/428 terminals, independent Q(sqrt 7) upper-bound verifications, and independent UBSan alternate-chart exclusion of 185/187 orbits stated beside it)",
+      "third_party_replayed": true,
+      "closes_case": "packing/frontier/n-018.md (open to proved, superseding T-445 at n = 18)",
+      "adversarial_ai_reviews_count": 2,
+      "next_rung_requirement": "V4/C4 requires a retained human oversight record checking trust-boundary, certificate-meaning, and ai-findings (2 distinct adversarial AI reviews are already satisfied by Claude 2026-11-20 and Gemini 2026-12-20)."
+    },
+    "T-455_optional_companion": {
+      "kind": "audit",
+      "recommended": "V3/C3",
+      "credit": "Gold14526",
+      "scope": "Independent domain-coverage audit (428/428 terminals), independent Z[sqrt(7)] eight-tilt verification, and independent 185/187-orbit alternate-chart UBSan exclusion (464 terminals, 1,320/1,330 selections) for T-383."
+    }
+  },
+  "custody": {
+    "s18_exact_zip_sha256": "e4716a535abce48c74c082392fa5a63b9951b761df92a58d3134d9fcd8bdb863",
+    "s18_exact_files_verified": 24,
+    "mira_math_pinned_commit": "78bec6aacebf304d942a9225e16c2f18165778ff",
+    "mira_math_replay_files_verified": 45,
+    "license_s18_exact": "unlicensed (no LICENSE file)",
+    "license_mira_math_n18_code": "unlicensed (root LICENSE.md added by HEAD 85b63806 covers .lean under MIT and prose/figures under CC BY 4.0, explicitly excluding other software and machine tables without a specific license)",
+    "or18_zero_third_party_bytes_in_git": true
+  },
+  "timings_wall_s": {
+    "check_domains": 0.21,
+    "upper18": 0.02,
+    "alternate_controls": 2.83,
+    "alternate_verify_ubsan_j6": 94.12,
+    "alternate_verify_plain_j6": 68.56,
+    "upstream_verify_exact_18_w6": 327.134
+  },
+  "controls_and_mutants": {
+    "builtin_controls_passed": 14,
+    "independent_reviewer_mutants_passed": 7,
+    "total_passed": 21
+  },
+  "findings": {
+    "blocking": 0,
+    "major": 0,
+    "minor": 1,
+    "notes": 4
+  }
+}

@@ -38149,6 +38149,42 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n18 verification 2026-12-20]'
+    field: /authors/0
+  expected_text: Gold14526
+  start: 0
+  end: 9
+  label: Gold14526
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n18 verification 2026-12-20]'
+    field: /credit
+  expected_text: Gold14526 after Mira Cult
+  start: 0
+  end: 9
+  label: Gold14526
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n18 verification 2026-12-20]'
+    field: /credit
+  expected_text: Gold14526 after Mira Cult
+  start: 16
+  end: 25
+  label: Mira Cult
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

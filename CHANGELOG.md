@@ -25,6 +25,18 @@ Significance S5: Reports a kernel-only Lean 4.36.0 formalization of the classic 
 
 Issues, PRs and supporting records: [Issue \#1293](https://github.com/jlevy/squares/issues/1293) · [PR \#1346](https://github.com/jlevy/squares/pull/1346) · [Stage 4 review of \#1293 (Viktor Bystrov Lean 4 formalization of s(18))](docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md).
 
+<a id="changelog-entry-mira-cult-gold14526-s18-optimality-confirmed"></a>
+
+#### Exact Optimality Confirmed for Eighteen Squares, s(18) = (7 + √7)/2 (T-383, T-455)
+
+Significance S5: Closes the classic open optimal-packing case n = 18 at Pertti Hämäläinen’s 1980 packing side s(18) = (7 + √7)/2 by promoting Mira Cult’s T-383 from V0/C1 to V3/C3 (third-party replayed by Gold14526 in issue 1348 alongside companion audit T-455) with 10/10 bit-identical ordered verdict SHA-256 parity across three platforms, an independent 428-terminal rational domain-coverage audit, and an independent 185/187-orbit UBSan alternate-chart exclusion.
+
+Mira Cult’s exact proof of **s(18) = (7 + √7)/2** (`T-383`, issue 1050) is promoted from `V0/C1` to **`V3/C3`** — closing open case n = 18 at Pertti Hämäläinen’s 1980 side — following [Gold14526](packing/contributors/people/gold14526.md)’s full third-party replay, 428-terminal domain-coverage audit, and 185/187-orbit UBSan alternate-chart check (`T-455`, issue 1348).
+
+**Three-way 428-terminal replay parity and companion audit (`V3/C3`).** In our second blind Stage 4 review (Gemini, after Claude’s 20 November 2026 review), replaying Mira Cult’s pinned `verify_exact_18.py` across all 187 symmetry orbits and 428 terminals (`324 empty`, `46 chord`, `58 two-face`) on macOS arm64 / Apple clang 21.0.0 finished in 327.134 s wall (0.329 CPU-h) with **10/10 bit-identical ordered verdict SHA-256 digests** matching both Claude’s Linux/GCC 13.3 replay and Gold14526’s Linux/GCC 14.2 replay. Gold14526’s companion audit (`T-455`, `V3/C3`, `S3`) independently verified exact rational coverage of all 428/428 terminal domains (`check_domains.py`), Hämäläinen’s eight-tilt packing in `Z[√7]` (`upper18.py`), and 185 of 187 orbits (464 terminals, 1,320/1,330 selections, 185/185 exact count parity) on a separate 21-mark chart under UBSan, with 21/21 built-in controls and independent mutants rejected. With two distinct adversarial AI reviews in place, `T-383` needs only a retained human oversight record for `V4/C4`; zero unlicensed third-party bytes are committed in Git under OR-18.
+
+Issues, PRs and supporting records: [Issue \#1050](https://github.com/jlevy/squares/issues/1050) · [Issue \#1348](https://github.com/jlevy/squares/issues/1348) · [PR \#1347](https://github.com/jlevy/squares/pull/1347) · [Blind stage 4 review of issue 1348 (Gold14526 verification of s(18) = (7 + √7)/2)](docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md) · [Blind stage 4 review of issue 1050 (Mira Cult s(18) = (7 + √7)/2)](docs/project/reviews/review-2026-11-20-mira-1050-n18.md).
+
 <a id="changelog-date-2026-12-19"></a>
 
 ### 2026-12-19

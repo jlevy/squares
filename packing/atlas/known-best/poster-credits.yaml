@@ -1003,6 +1003,13 @@ poster_credits:
             - "[Mira Cult n18 exact proof 2026-11-20]"
             - "T-383"
           note: "Mira-Cult/math (distinct from contributor profile mira / Mira-acc)."
+        - category: "optimality"
+          first_date: "2026-11-20"
+          horizon_min_n: 18
+          sources:
+            - "[Mira Cult n18 exact proof 2026-11-20]"
+            - "T-383"
+          note: "Confirmed at V3/C3 on 2026-12-20 with third-party replay and audit by Gold14526 (T-455, #1348)."
 
     - label: "Morandi"
       contributor_id: "maurizio-morandi"

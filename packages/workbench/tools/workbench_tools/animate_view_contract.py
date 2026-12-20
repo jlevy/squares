@@ -447,7 +447,7 @@ def gap_bar(session: Session) -> str:
         ("setStyle", "tween"),
         ("setSnap", True),
         ("setBlind", False),
-        ("setStepN", 18),
+        ("setStepN", 26),
         ("seek", 0),
     )
     dwell, shown = session.api(("gapBar",)), session.api(("progress",))["n"]
@@ -456,14 +456,14 @@ def gap_bar(session: Session) -> str:
         f"through the dwell the bar is on {dwell['n']}, the panel on {shown}",
     )
     session.look("page/seek-to-end", calls=[])
-    bar, facts = session.api(("gapBar",)), session.look("atlas/facts", n=18)
+    bar, facts = session.api(("gapBar",)), session.look("atlas/facts", n=26)
     session.require(
-        bar["n"] == session.api(("progress",))["n"] == 18
+        bar["n"] == session.api(("progress",))["n"] == 26
         and abs(bar["record"] - float(facts["side"])) < 1e-9
         and abs(bar["lower"] - float(facts["lower"])) < 1e-9
         and bar["lo"] <= bar["lower"] + 1e-9
         and bar["hi"] > bar["record"],
-        f"at rest the bar does not read the panel's own bounds for 18: {bar} against {facts}",
+        f"at rest the bar does not read the panel's own bounds for 26: {bar} against {facts}",
     )
     session.require(
         bar["met"] and abs(bar["excess"]) < 0.05,
@@ -524,7 +524,7 @@ def gap_bar(session: Session) -> str:
         blind["side"] > 0 and 0 <= blind["x"] <= 1, f"blind mode loses the hand: {blind}"
     )
 
-    for size, marks in ((18, 5), (16, 3)):
+    for size, marks in ((26, 5), (16, 3)):
         session.look(
             "page/seek-to-end",
             calls=[
@@ -541,7 +541,7 @@ def gap_bar(session: Session) -> str:
             f"n = {size}: {parts['refTicks']} marks labelled {parts['refNums']}, expected "
             f"{marks} with three integers",
         )
-    session.look("page/seek-to-end", calls=[["setStepN", 18]])
+    session.look("page/seek-to-end", calls=[["setStepN", 26]])
     parts = session.look("gapbar/parts")
     low_mid = (parts["low"]["l"] + parts["low"]["r"]) / 2
     rec_mid = (parts["rec"]["l"] + parts["rec"]["r"]) / 2

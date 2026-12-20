@@ -6243,7 +6243,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-19'
+  lastmod: '2026-12-20'
   status: live
 - path: cases/180.html
   canonical: cases/180.html
@@ -34074,7 +34074,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-10'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-20'
   status: live
   identity:
     kind: optimality
@@ -34090,12 +34090,43 @@ urls:
     evidence:
     - E-n018-mira-cult-1050-report
     - E-n018-mira-cult-1050-review-audit
+    - E-n018-mira-cult-1050-full-replay
+    - E-n018-gold14526-1348-third-party-replay
     artifacts:
     - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    - docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
     - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
     - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/orbits.json
     - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/mutations.json
     - packing/resources/web/mira-cult-n18-construction-2026-11-20/README.md
+    - packing/resources/web/gold14526-1348-review-2026-12-20/README.md
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/replay_receipts.json
+  amendments:
+  - date: '2026-12-20'
+    reason: Promoted T-383 from V0/C1 to V3/C3 (closing n = 18) with full local replay, Gold14526
+      third-party replay (#1348), and second blind Stage 4 review receipts.
+    previous:
+      kind: optimality
+      scope:
+        n_values:
+        - 18
+      established: null
+      attribution:
+        source_keys:
+        - '[Mira Cult n18 exact proof 2026-11-20]'
+        published: '2026-11-20'
+      builds_on: null
+      evidence:
+      - E-n018-mira-cult-1050-report
+      - E-n018-mira-cult-1050-review-audit
+      artifacts:
+      - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+      - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
+      - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/orbits.json
+      - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/mutations.json
+      - packing/resources/web/mira-cult-n18-construction-2026-11-20/README.md
 - path: result/t-384.html
   canonical: result/t-384.html
   kind: result
@@ -37104,6 +37135,34 @@ urls:
     - packing/resources/web/de-winter-1344-review-2026-12-19/out/custody.json
     - packing/resources/web/de-winter-1344-review-2026-12-19/out/cleanroom_audit_receipt.json
     - packing/resources/web/de-winter-1344-review-2026-12-19/out/replay_comparison_receipt.json
+- path: result/t-455.html
+  canonical: result/t-455.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-20'
+  lastmod: '2026-12-20'
+  status: live
+  identity:
+    kind: audit
+    scope:
+      n_values:
+      - 18
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n18 verification 2026-12-20]'
+      published: '2026-12-20'
+    builds_on: null
+    evidence:
+    - E-n018-gold14526-1348-report
+    - E-n018-gold14526-1348-alt-185-check
+    artifacts:
+    - docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
+    - packing/resources/web/gold14526-1348-review-2026-12-20/README.md
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/SUMMARY.json
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/custody.json
+    - packing/resources/web/gold14526-1348-review-2026-12-20/out/replay_receipts.json
 - path: results.html
   canonical: results.html
   kind: page

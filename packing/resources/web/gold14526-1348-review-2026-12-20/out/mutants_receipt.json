@@ -1,0 +1,134 @@
+{
+  "cleanroom": {
+    "six_tilt_q7_sat": {
+      "squares": 18,
+      "vertices": 72,
+      "pairs": 153,
+      "touching_pairs": 24,
+      "wall_contacts": 24
+    },
+    "eight_tilt_q7_sat": {
+      "squares": 18,
+      "vertices": 72,
+      "pairs": 153,
+      "touching_pairs": 26,
+      "wall_contacts": 28
+    },
+    "burnside_orbits": 187,
+    "witness_classification_alternate_marks": {
+      "six-tilt": {
+        "holes": [
+          4,
+          10,
+          16
+        ],
+        "canonical_mask": "1f7bdf",
+        "in_unclaimed": true
+      },
+      "eight-tilt": {
+        "holes": [
+          4,
+          10,
+          16
+        ],
+        "canonical_mask": "1f7bdf",
+        "in_unclaimed": true
+      }
+    }
+  },
+  "independent_mutants": [
+    {
+      "id": "R-M1a",
+      "target": "check_domains.py manifest check",
+      "mutation": "Case 53 slab 1 lower edge +1 (1/4822876) without updating manifest",
+      "expected": "rejected",
+      "actual": "rejected (ValueError: full-endpoint-mask-cases.json)",
+      "passed": true
+    },
+    {
+      "id": "R-M1b",
+      "target": "check_domains.py covers() union",
+      "mutation": "Case 53 slab 1 lower edge +1 (1/4822876) with re-signed manifest",
+      "expected": "rejected",
+      "actual": "rejected (ValueError: ('uncovered domain', 53))",
+      "passed": true
+    },
+    {
+      "id": "R-M2",
+      "target": "alternate/marks/{geometric.py,verify_rack.py}",
+      "mutation": "tighten erosion from 0.019 to 0.030",
+      "expected": "both reject",
+      "actual": "geometric ValueError('triangle diameter'); verify_rack returned False (0, 17)",
+      "passed": true
+    },
+    {
+      "id": "R-M3",
+      "target": "alternate/decide.cpp (UBSan, guard disabled)",
+      "mutation": "run empty-only refuter on witness orbit 1f7bdf (which holds exact optimal packings)",
+      "expected": "OPEN (cannot refute feasible orbit)",
+      "actual": "stdout=0 0 1f7bdf OPEN 4 0 0 43 0.811234",
+      "passed": true
+    },
+    {
+      "id": "R-M4a",
+      "target": "alternate/upper/upper18.py",
+      "mutation": "shrink container side L by 1/16 to (55, 8)",
+      "expected": "rejected (outside or overlap)",
+      "actual": "rejected (ArithmeticError: ('overlap', 2, 14, (18, -3), (16, 0)))",
+      "passed": true
+    },
+    {
+      "id": "R-M4b",
+      "target": "alternate/upper/upper18.py",
+      "mutation": "shift tilted pair anchor (33,7) to (32,7)",
+      "expected": "rejected (overlap)",
+      "actual": "rejected (ArithmeticError: overlap)",
+      "passed": true
+    },
+    {
+      "id": "R-M5",
+      "target": "alternate/decide.cpp + guard.h (UBSan)",
+      "mutation": "disable proof::close() on guard-dependent orbit 1fbfcf at plan.txt params",
+      "expected": "OPEN (proving two-face guard is load-bearing)",
+      "actual": "stdout=0 0 1fbfcf OPEN 19 0 4 202 10.5807",
+      "passed": true
+    }
+  ],
+  "builtin_controls_verified": {
+    "check_domains_incomplete_covers": {
+      "count": 6,
+      "rejected": 6,
+      "cases": [
+        53,
+        55,
+        82,
+        92,
+        115,
+        137
+      ]
+    },
+    "upper18_damaged_witnesses": {
+      "count": 3,
+      "rejected": 3,
+      "labels": [
+        "length",
+        "outside",
+        "overlap"
+      ]
+    },
+    "alternate_controls_py": {
+      "count": 5,
+      "rejected": 5,
+      "reasons": [
+        "wrong parameters",
+        "incomplete orbit list",
+        "invalid or repeated orbit",
+        "C++ marks differ",
+        "insufficient search depth returned OPEN"
+      ]
+    },
+    "total_builtin_controls_passed": 14
+  },
+  "total_independent_mutants_passed": 7,
+  "total_controls_and_mutants_passed": 21
+}

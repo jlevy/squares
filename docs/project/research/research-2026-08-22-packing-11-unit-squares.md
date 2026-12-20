@@ -1142,7 +1142,7 @@ Use the structured form to query or plot; use these tables to read.
 | 15 | `4` | counting | Said El Moumni (1999) | proved |
 | 16 | `4` | perfect square | classical | proved |
 | 17 | `4.67553009` | counting | Overbeck (2026) | proved |
-| 18 | `(7/2) + (1/2)√7` | unavoidable points | Mira Cult (2026) | proof audit pending |
+| 18 | `(7/2) + (1/2)√7` | unavoidable points | Mira Cult (2026) | proved |
 | 19 | `3 + (4/3)√2` | counting | Fitzharding (2026) | proved |
 | 20 | `5` | unavoidable points | de Winter (2026) | proved |
 | 21 | `5` | counting | Evan Daniel (2026) | proved |
