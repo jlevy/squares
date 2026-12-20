@@ -551,6 +551,7 @@ def row_detail(
     deferred: bool = False,
     fallback: str = "",
     source: str = "",
+    sprite: bool = True,
 ) -> RowDetail:
     """A table row's popover and the markup that ties its row to it.
 
@@ -581,7 +582,7 @@ def row_detail(
             f"<noscript>{fallback}</noscript>" if fallback else ""
         )
     fetched = f' data-row-pop-src="{_esc(source)}"' if source else ""
-    controls = popover_controls(target, destination=action, sprite=True)
+    controls = popover_controls(target, destination=action, sprite=sprite)
     target = _esc(target)
     attributes = f'data-row-popover="{target}" aria-label="{_esc(name)}"'
     button = (

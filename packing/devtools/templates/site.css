@@ -1745,7 +1745,7 @@ body {
    after a formula, where with the last piece a box 148 of 214 widths had one. A News
    item's prose takes the same rule: at 390 pixels the 19-square entry's formula had sent
    its period to a line of its own. */
-:is(.site-results .site-col-result, .site-news-prose)
+:is(.site-results .site-col-result, .site-news-prose, .site-asym-formula)
 :is(.kpress-math-inline, .katex-html > .base:last-child) {
   display: inline;
 } /* A result's records, its case link, the register, its evidence, source and reviews,
@@ -4413,6 +4413,31 @@ html[data-site-nav-enhanced="true"]
   font-weight: var(--site-font-weight-sans-medium);
   margin-block-end: 0.2rem;
 }
+.kpress .site-asym-table :is(th, td) {
+  min-width: 0;
+  padding-inline: 0.4rem;
+}
+.kpress .site-asym-table .site-asym-chip {
+  text-align: left;
+  white-space: normal;
+}
+.kpress .site-table td.site-asym-authors {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.kpress .site-asym-staircase :is(th, td) {
+  min-width: 0;
+  padding-inline: 0.45rem;
+}
+.kpress .site-asym-staircase th[scope="row"] {
+  white-space: nowrap;
+}
+.site-popover .site-detail .kpress-math-display {
+  margin-block: 0.45rem;
+}
+.site-asym-overline {
+  text-decoration: overline;
+}
 .site-asym-state {
   margin-block: 0.25rem 0.35rem;
 }
@@ -4462,8 +4487,21 @@ html[data-site-nav-enhanced="true"]
   );
   color: var(--kpress-doc-text);
 }
-.site-asym-details {
+.site-asym-notes-row {
   margin-block-start: 0.35rem;
+}
+.site-asym-notes-trigger {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-font-size-control);
+  font-weight: var(--site-font-weight-sans-medium);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+  transition: var(--site-hover-transition);
+}
+.kpress .site-table tbody tr[data-row-popover]:is(:hover, :focus-visible) .site-asym-notes-trigger,
+.site-row-open:is(:hover, :focus-visible) .site-asym-notes-trigger {
+  color: var(--kpress-doc-accent);
 }
 .site-asym-callout {
   background: var(--kpress-doc-surface-bg);
