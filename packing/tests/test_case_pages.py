@@ -182,9 +182,10 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
     exceptions = {
         "cases/11.html": 500_000,
         "cases/17.html": 575_000,
-        "cases/18.html": 450_000,
-        "cases/19.html": 355_000,
+        "cases/18.html": 520_000,
+        "cases/19.html": 410_000,
         "cases/20.html": 350_000,
+        "cases/28.html": 360_000,
         "cases/127.html": 340_000,
         "cases/204.html": 505_000,
         "cases/211.html": 345_000,

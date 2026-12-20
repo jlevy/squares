@@ -1,0 +1,97 @@
+{
+  "issue": 1314,
+  "result_ids": ["T-446", "T-447", "T-448"],
+  "date_utc": "2026-12-19",
+  "review_doc": "docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md",
+  "host": "arm64-apple-darwin (Apple Silicon, 10 physical cores, CPython 3.14.7, Apple Clang g++ -std=c++17)",
+  "license_boundary": "squares28-574670.zip carries no open-source licence beyond lower/LICENSE-Hosono.txt; zero bytes of third-party source or data retained in Git (OR-18); frozen/ untouched.",
+  "custody": {
+    "archive": "squares28-574670.zip",
+    "bytes": 251195,
+    "sha256": "02bf12510e78f57dc7f6cc74910b82fe274e68b2833615809c97be3d125986ad",
+    "matches_issue_statement": true,
+    "manifest_sha256sums_passed": 39,
+    "manifest_sha256sums_total": 39,
+    "lower_rectangles_txt_sha256": "8ea26dbc5911348e3f59a800dc718eb7fb7c1d56ff4c7f7e9c5c4f707482ba8c",
+    "byte_identical_to_1260": {
+      "lower/cover.cpp": "ae1f3834b4f6c8d7427a9a349f89360311e315e41987f719f285ba6ed7fb2b7a",
+      "lower/cross.cpp": "acee7856c5578cb1af6164608c20de9a48cfdac714f0c31f86bfb03ecfd882cd",
+      "stability/dual.json": "1e1bb0ff488d55ae617138ebc00908b07ba7a316fbe5bca585c7e878d95914ec",
+      "stability/exact28.py": "a8f5796d465697b91cb60363c9c53ed4795f6d1b922f6469fae67461f2fadf20",
+      "stability/local.py": "d27d07504f12135302531c47da25d90a2f536d3257078d5de25d78bb8dbcf4b8",
+      "stability/local-proof.md": "26d3253a63c54a11b2b0017c7f81a380287c9e5a66c15172a566d9fb13097e3b"
+    }
+  },
+  "claim_a_lower_bound": {
+    "bound": "s(28) > 57467/10000 = 5.74670",
+    "cleanroom_premises": {
+      "program": "r1260_premises.py",
+      "ok": true,
+      "input_rows": 3074,
+      "d4_distinct_rectangles": 7068,
+      "collision_same_mass": 17516,
+      "collision_diff_mass": 0,
+      "d4_invariant": true,
+      "exact_total_mass": "34999969507101/1250000000000",
+      "min_support_width": "398689/500000000",
+      "probes_checked": 238,
+      "probes_below_1": 0,
+      "min_probe_capture": "50050444385851/50000000000000",
+      "wall_s": 14.0
+    },
+    "rebuild_and_controls": {
+      "rebuild_changed_rows": 2938,
+      "lower_controls_passed": 3
+    },
+    "primary_ubsan_replay": {
+      "command": "lower/verify.py --sanitize",
+      "slabs": 101,
+      "nodes": 381773435,
+      "mass_leaves": 190886768,
+      "empty_leaves": 0,
+      "max_depth": 50,
+      "diff_bytes_vs_archive_log": 0,
+      "ubsan_findings": 0
+    },
+    "secondary_replay": {
+      "command": "lower/cross.py lower/rectangles.txt 850000",
+      "nodes": 399258324,
+      "leaves": 199627002,
+      "diff_bytes_vs_archive_log": 0
+    },
+    "cleanroom_cover_controls": {
+      "K1_mass_factor_99_100": {"status": "FAIL", "wall_s": 0.012, "cpu_s": 0.011},
+      "K2_side_delta_1_100": {"status": "FAIL", "wall_s": 0.379, "cpu_s": 1.359},
+      "whole_board_note": "r1260_cover.py cancelled at 30.7 CPU-min / 9.6 min wall to respect 30 CPU-min cap; whole-board capture rests on audited cover.cpp and cross.cpp (same-implementation)."
+    },
+    "verdict": "V3/C3 (same-implementation)"
+  },
+  "claim_b_stability": {
+    "command": "python3 -B stability/verify.py --sanitize",
+    "wall_s": 14.83,
+    "user_s": 13.81,
+    "sys_s": 0.26,
+    "ubsan_findings": 0,
+    "matches_run_log": true,
+    "centre_radius": "7/16",
+    "grid_bins": 211,
+    "largest_coordinate_enclosure": "19002530/2000000000",
+    "contraction_rounds": 21,
+    "h_le_1e_4_coeffs": {"centre": "1648960737/100000000", "tangent": "2140859141/100000000"},
+    "h_le_5e_5_coeffs": {"centre": "790887010/50000000", "tangent": "1030859698/50000000"},
+    "escape_barrier": "> L* + 0.0002",
+    "mutants_refused": {
+      "S1_zero_dual_col0": "ArithmeticError",
+      "S2_widen_g_to_1e_2": "contracted = False",
+      "S3_widen_radius_to_0_55": "exit 2",
+      "S3b_widen_radius_to_0_45": "exit 2"
+    },
+    "verdict": "V3/C3 (same-implementation)"
+  },
+  "claim_c_parallel_restriction": {
+    "parallel_md_audited": true,
+    "matches_independent_proof": true,
+    "scale_ratio_r": "2000/2029",
+    "verdict": "V3/C2 (proof-audited prose theorem plus exact arithmetic check of 73/5000 corollary)"
+  }
+}

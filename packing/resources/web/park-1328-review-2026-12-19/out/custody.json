@@ -1,0 +1,67 @@
+{
+  "issue": "https://github.com/jlevy/squares/issues/1328",
+  "repository": "https://github.com/davidpark7500-code/frontier-square-packing",
+  "commit_sha": "2dea559cbaa76d16ba3336eeaac6ba12b91429b7",
+  "tree_sha": "778507ffbeb491960460a81db68d2843e881e2e2",
+  "zip_blob_sha": "e960a9c2565e0483ce333bb16d86a3246a7f2bfc",
+  "commit_date_utc": "2026-12-18T23:33:52Z",
+  "reviewed_at_squares_main": "b9c1073717ae2587b02acd450272ea1a2fff9ba9",
+  "archive": {
+    "path": "s30/13-centers/Boundary-check.zip",
+    "sha256": "e0fa272d83d1dd25c5c4410e825ca2b09dad152afe97a9f8fbc91f5e0c5f0b67",
+    "bytes": 414868,
+    "matches_issue_claimed_sha256": true
+  },
+  "license": {
+    "spdx": "MIT",
+    "sha256": "c66076021da9de5a77c8281521394b3c9f2ccbee644da7c711b012ff2dc6a842",
+    "bytes": 1067
+  },
+  "extracted_files": {
+    "Boundary-check.pdf": {
+      "sha256": "223b866850373dae901913afa7a08526773ae638397ee0ddd0fec90235001eaf",
+      "bytes": 274724
+    },
+    "README.md": {
+      "sha256": "18e9d8c50d686eacfc961a2610281446fe60c3ac9aabb90f9e2ca1dfc8eed59f",
+      "bytes": 4340
+    },
+    "SHA256SUMS": {
+      "sha256": "f03dcceeb0f3ec703ac7e7f8adc72934dab3ff41dcaccf4e607057f56687a813",
+      "bytes": 783
+    },
+    "boxes.cpp": {
+      "sha256": "77652f15c93ca3133e8612bdc6087128ada6827e7f32babda827b2d1b05a53aa",
+      "bytes": 12102
+    },
+    "cases.csv": {
+      "sha256": "f55678f21427aeb7bddcb7a20f384896171cdcba81a6fe4bfecb4d9ed4d37acb",
+      "bytes": 623962
+    },
+    "controls.cpp": {
+      "sha256": "65103fe65aab2698d65f31734ff4c9833e73bcb00f88ee7eaa4010f2bd9732a9",
+      "bytes": 2086
+    },
+    "controls.log": {
+      "sha256": "db86d43b98c139859b81e31f375a0ca7c9403323b0d17d5eb4b8618e1e1c5e35",
+      "bytes": 613
+    },
+    "controls.sh": {
+      "sha256": "7bc5923eec49e09b661ed3b4af2ca70b45ffbf5b73f456d8ec2e1dec00f2426a",
+      "bytes": 301
+    },
+    "enumerate.cpp": {
+      "sha256": "eaf5ad913abd3bc5aebf36a2bec6a08e97d4144a890b83bf668461d8127ab9ad",
+      "bytes": 2554
+    },
+    "results.txt": {
+      "sha256": "6261c79cc9f2ad0e26f56bd4c82b936856f64e35d893f3a0da6ba0f1c4b10f6f",
+      "bytes": 1347
+    },
+    "verify.py": {
+      "sha256": "5be97d89355933d0cab124182e8c794154a59164411936e5bdf7f779dfd4af9a",
+      "bytes": 6472
+    }
+  },
+  "sha256sums_manifest_ok": true
+}

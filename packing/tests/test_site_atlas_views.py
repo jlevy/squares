@@ -1825,8 +1825,8 @@ def test_only_changed_numerical_bounds_are_red_and_numbers_and_badges_stay_neutr
     seen: Readings,
 ) -> None:
     eighteen = seen["contributions, 18"]
-    assert eighteen["lower_gap_label"] == "4.70"
-    assert eighteen["lower_bound_label"] == "4.70710"
+    assert eighteen["lower_gap_label"] == "4.81"
+    assert eighteen["lower_bound_label"] == "4.81500"
     assert eighteen["lower_value"] == eighteen["colors"]["recent"]
     for n in (1, 11, 18, 211):
         reading = seen[f"contributions, {n}"]

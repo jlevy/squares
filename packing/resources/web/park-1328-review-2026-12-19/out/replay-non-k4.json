@@ -1,0 +1,30 @@
+{
+  "total_non_k4_cases": 831,
+  "total_non_k4_nodes": 4741433,
+  "exact_node_match_100pct": true,
+  "wall_s": 428.14,
+  "child_user_s": 1214.84,
+  "child_sys_s": 6.35,
+  "per_profile": {
+    "80": {
+      "cases": 716,
+      "nodes": 2451884
+    },
+    "85": {
+      "cases": 24,
+      "nodes": 119044
+    },
+    "120": {
+      "cases": 53,
+      "nodes": 690289
+    },
+    "161": {
+      "cases": 34,
+      "nodes": 1077380
+    },
+    "202": {
+      "cases": 4,
+      "nodes": 402836
+    }
+  }
+}

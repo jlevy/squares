@@ -2622,6 +2622,62 @@ review.
   checks and full UBSan replay receipts in
   [web/vachharajani-1331-review-2026-12-19/](web/vachharajani-1331-review-2026-12-19/README.md).
 
+- **[Gold14526 n18 n19 lower 2026-12-16]** pins Gold14526’s strict lower bounds
+  $s(18) > 963/200 = 4.815$ and $s(19) > 4883/1000 = 4.883$ by 21-mark exclusion
+  (`T-445`, `V3/C3`, `S4`, standing at $n = 18$ and superseded by `T-436` at $n = 19$),
+  [jlevy/squares#1287](https://github.com/jlevy/squares/issues/1287)
+  (`squares18-19-verification.zip`, SHA-256 `8360aef7…1829908`, unlicensed, zero
+  third-party bytes retained under OR-18), with Stage 4 clean-room orbit/hitting
+  checkers and 2026-12-19 sanitizer replay receipts in
+  [web/gold14526-1287-review-2026-12-16/](web/gold14526-1287-review-2026-12-16/README.md).
+
+- **[Gold14526 n28 lower stability parallel 2026-12-17]** pins Gold14526’s three
+  $n = 28$ results: strict lower bound $s(28) > 57467/10000 = 5.74670$ (`T-446`,
+  `V3/C3`, `S2`, superseded by `T-440`), centre-only $7/16$ stability ($17h$/$22h$) and
+  escape barrier past $L_\star + 0.0002$ (`T-447`, `V3/C3`, `S3`), and near-axis
+  restriction ($\ge 25$ parallel tiles force $L \ge 5 + 2/\sqrt{5}$; `T-448`, `V3/C2`,
+  `S2`), [jlevy/squares#1314](https://github.com/jlevy/squares/issues/1314)
+  (`squares28-574670.zip`, SHA-256 `02bf1251…125986ad`, unlicensed, zero third-party
+  bytes retained under OR-18), with Stage 4 checkers and 2026-12-19 replay receipts in
+  [web/gold14526-1314-review-2026-12-17/](web/gold14526-1314-review-2026-12-17/README.md).
+
+- **[Gold14526 n38 lower and staircase 2026-12-16]** pins Gold14526’s $n = 38$ strict
+  lower bound $s(38) > 6580002039/1000000000 = 6.580002039$ (`T-449`, `V3/C3`, `S2`,
+  superseded by `T-441`) and restricted Göbel staircase theorem with exact threshold
+  $6 + 1/\sqrt{2}$ (`T-450`, `V3/C3`, `S2`, clean-room independent re-implementation),
+  [jlevy/squares#1286](https://github.com/jlevy/squares/issues/1286)
+  (`squares38-verification.zip`, SHA-256 `10a643d3…a46cec74`, unlicensed, zero
+  third-party bytes retained under OR-18), with Stage 4 checkers and 2026-12-19 replay
+  receipts in
+  [web/gold14526-1286-review-2026-12-16/](web/gold14526-1286-review-2026-12-16/README.md).
+
+- **[Bystrov s18 Lean 2026-12-16]** pins Viktor Bystrov’s reported kernel-only Lean
+  4.36.0 formalization of $s(18) = (7 + \sqrt{7})/2$ (`T-451`, `V0/C1`, `S5`,
+  formalizing `T-383`, full replay tracked under `think-x6d4`),
+  [jlevy/squares#1293](https://github.com/jlevy/squares/issues/1293)
+  (`ViktorBystrov72/math@b8287ded`, MIT licence, `packing18-lean.tar.xz` SHA-256
+  `75d8c52a…1ab76db045`, zero third-party bytes retained under OR-18), with Stage 4
+  two-kernel partial replay and receipts in
+  [web/bystrov-1293-review-2026-12-16/](web/bystrov-1293-review-2026-12-16/README.md).
+
+- **[wand125 n11 Lean eight layouts 2026-12-16]** pins Hiroaki Hosono’s (`wand125`)
+  reported kernel-only Lean 4.29.0-rc8 formalization (`P1 Clip r9`, 114 modules, 0
+  `native_decide`) of `T-060` optimality and `T-112` eight optimal layouts (`T-452`,
+  `V0/C1`, `S3`, witness-chain replay tracked under `think-r88c`),
+  [jlevy/squares#1297](https://github.com/jlevy/squares/issues/1297)
+  (`wand125/square-packing@e2c24cab`, new files unlicensed per F5, zero third-party
+  bytes retained under OR-18), with Stage 4 partial replay and `leanchecker` receipts in
+  [web/wand125-1297-review-2026-12-16/](web/wand125-1297-review-2026-12-16/README.md).
+
+- **[Park de Winter n30 13 centers 2026-12-18]** pins David Park and Joost de Winter’s
+  structural necessary condition that any packing of 30 unit squares in side $< 6$ has
+  at least 13 centers within distance $< 497/400$ of a wall (`T-453`, `V3/C3`, `S2`),
+  [jlevy/squares#1328](https://github.com/jlevy/squares/issues/1328)
+  (`davidpark7500-code/frontier-square-packing@2dea559c`, `Boundary-check.zip` SHA-256
+  `e0fa272d…0c5f0b67`, MIT licence, zero third-party bytes retained under OR-18), with
+  Stage 4 26,680/26,680 replay and 5,137,712-entry Decimal audit receipts in
+  [web/park-1328-review-2026-12-19/](web/park-1328-review-2026-12-19/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

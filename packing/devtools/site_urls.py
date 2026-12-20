@@ -93,24 +93,35 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/18.html": (
-        450_000,
+        520_000,
         (
             "Complete n=18 certificate record; prepared HTML measured 326,548 bytes before "
             "T-356 and T-358 were registered, 360,136 bytes in hosted run 47785501977 on 7 "
-            "December 2026 once both exclusions joined the case page, and 413,293 bytes "
-            "locally on 13 December 2026 once T-396 (#1222) joined the verified lower lane, "
-            "past 400,000. The ceiling moves to 450,000 as a measured choice, leaving "
-            "36,707 bytes of headroom; its timing was not re-measured."
+            "December 2026 once both exclusions joined the case page, 413,293 bytes locally "
+            "on 13 December 2026 once T-396 (#1222) joined the verified lower lane, and "
+            "472,718 bytes locally on 19 December 2026 once T-445 (#1287) and T-451 (#1293) "
+            "joined n = 18. The ceiling moves to 520,000 as a measured choice, leaving "
+            "47,282 bytes of headroom; its timing was not re-measured."
         ),
     ),
     "cases/19.html": (
-        355_000,
+        410_000,
         (
             "Complete n=19 certificate and lower-bound history; prepared HTML measures "
             "312,999 bytes locally on 15 December 2026 once T-403 (#1246) joins the lower "
-            "lane, past the 300,000 record ceiling. The ceiling moves to 355,000 as a "
-            "measured choice, leaving 42,001 bytes of headroom; its timing was not "
-            "re-measured."
+            "lane, and 370,039 bytes locally on 19 December 2026 once T-436 (#1329) and "
+            "T-445 (#1287) join n = 19. The ceiling moves to 410,000 as a measured choice, "
+            "leaving 39,961 bytes of headroom; its timing was not re-measured."
+        ),
+    ),
+    "cases/28.html": (
+        360_000,
+        (
+            "Complete n=28 lower-bound, rigidity, and near-axis history; prepared HTML "
+            "measures 327,066 bytes locally on 19 December 2026 once T-440 (#1325) and "
+            "T-446..T-448 (#1314) join n = 28, past the 300,000 record ceiling. The ceiling "
+            "moves to 360,000 as a measured choice, leaving 32,934 bytes of headroom; its "
+            "timing was not re-measured."
         ),
     ),
     "cases/20.html": (
@@ -399,14 +410,15 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-403.html": (
-        760_000,
+        815_000,
         (
             "Broad 220-count lower-bound scope history and prepared exact bounds measure "
             "666,102 bytes locally on 15 December 2026 at registration (#1246), moving the "
             "ceiling to 720,000. On 19 December 2026, once T-424..T-429 join its counts, "
-            "the page measures 719,015 bytes (only 985 bytes under 720,000), so the ceiling "
-            "moves to 760,000 as a measured choice leaving 40,985 bytes of headroom. Byte "
-            "measurement only; timing is owed under think-v4me."
+            "the page measures 719,015 bytes (moving to 760,000), and once Wave 2C "
+            "(T-445..T-453) joins its counts, it measures 773,014 bytes locally, so the "
+            "ceiling moves to 815,000 as a measured choice leaving 41,986 bytes of headroom. "
+            "Byte measurement only; timing is owed under think-v4me."
         ),
     ),
     "result/t-056.html": (
@@ -419,7 +431,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-085.html": (
-        1_050_000,
+        1_100_000,
         (
             "Complete broad scope history and prepared exact bounds measure 694,374 bytes. "
             "Hosted run 44700685021 measures 796,607 bytes on main 935e79c36 on 20 November "
@@ -443,7 +455,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-083.html": (
-        1_050_000,
+        1_100_000,
         (
             "Complete broad scope history and prepared exact bounds measure 688,505 bytes. "
             "Hosted run 44700685021 measures 794,733 bytes on main 935e79c36 on 20 November "
@@ -498,13 +510,14 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-058.html": (
-        650_000,
+        695_000,
         (
             "Complete broad scope history and prepared exact bounds measure 509,332 bytes; "
             "hosted CI on 15 December 2026 (PR #1268) measures 602,854 bytes once Wave 4 "
-            "joins its counts, past 600,000, so the ceiling moves to 650,000 as a measured "
-            "choice, leaving 47,146 bytes of headroom. Byte measurement only; timing is owed "
-            "under think-v4me."
+            "joins its counts (moving to 650,000), and on 19 December 2026 once Wave 2C "
+            "(T-445..T-453) joins its counts, it measures 651,052 bytes locally, so the "
+            "ceiling moves to 695,000 as a measured choice leaving 43,948 bytes of headroom. "
+            "Byte measurement only; timing is owed under think-v4me."
         ),
     ),
     "result/t-046.html": (
@@ -548,10 +561,12 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-155.html": (
-        400_000,
+        450_000,
         (
             "Fifty-nine counts' exact regularized sides, their regularizations and "
-            "prepared math measure 303,829 bytes."
+            "prepared math measure 303,829 bytes initially and 405,633 bytes locally on 19 "
+            "December 2026 after Wave 2C (T-445..T-453); ceiling moves to 450,000 leaving "
+            "44,367 bytes of headroom."
         ),
     ),
     "atlas.html": (
@@ -734,7 +749,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-068.html": (
-        400_000,
+        455_000,
         (
             "The rectangle-density result's 34 counts, each with every register result on "
             "it, and prepared math measure 300,689 bytes on 2 November 2026, after T-184 and "
@@ -747,12 +762,13 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-074.html": (
-        350_000,
+        405_000,
         (
             "Broad lower-bound scope history and prepared exact bounds measure 302,527 bytes "
-            "locally on 12 December 2026 once T-391 joins the register at n = 26, past the "
-            "300,000 default result ceiling; the ceiling moves to 350,000 as a measured "
-            "choice, leaving 47,473 bytes of headroom. Byte measurement only; timing is owed "
+            "locally on 12 December 2026 once T-391 joins the register at n = 26 (moving to "
+            "350,000), and 363,746 bytes locally on 19 December 2026 once Wave 2C "
+            "(T-445..T-453) joins its counts; the ceiling moves to 405,000 as a measured "
+            "choice, leaving 41,254 bytes of headroom. Byte measurement only; timing is owed "
             "under think-v4me."
         ),
     ),

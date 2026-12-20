@@ -78410,3 +78410,584 @@ evidence:
       was not replayed; mathematically cross-confirmed at V3/C3 by T-442.
     source_reviewed: '2026-12-19'
 
+  - id: E-gold14526-1287-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [18, 19]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Gold14526 n18 n19 lower 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-19'
+      reviewed_by: Claude (Anthropic), blind Stage 4 review lane lane-r1287 plus 2026-12-19 local unblock addendum
+      note: >-
+        docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md verified
+        squares18-19-verification.zip (SHA-256 8360aef7...1829908, 34/34 SHA256SUMS OK),
+        audited exclude.cpp, marks/verify_rack.py, and marks/geometric.py line-by-line,
+        and replayed all 187 + 35 = 222 exclusion classes under sanitizers with K5 controls.
+    limitations: >-
+      Author's reported strict lower bounds s(18) > 963/200 = 4.815 and s(19) > 4883/1000 =
+      4.883 from jlevy/squares#1287 (unlicensed attachment; zero third-party bytes retained
+      in Git under OR-18). Confirmed by E-gold14526-1287-lower-replay (reproduced with the
+      producer's code).
+    source_reviewed: '2026-12-19'
+
+  - id: E-gold14526-1287-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [18, 19]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Gold14526 n18 n19 lower 2026-12-16]'
+    certificate: packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json
+    replay: >-
+      With squares18-19-verification.zip (SHA-256 8360aef7...1829908) staged outside the
+      repository, verify 34/34 SHA256SUMS, run python3 -B verify.py -j 4 --sanitize
+      (244.26 s wall, 222/222 exact log row matches, 425/68 leaves), run full UBSan on
+      limiting masks 1f7bdf and 1ffbef plus K5 OPEN controls at 4.823 and 4.886, and run
+      r1287_orbits.py and r1287_hitting.py in packing/resources/web/gold14526-1287-review-2026-12-16/programs/.
+    replay_status: passed
+    verifiers:
+      - V-gold14526-1287-source-exclude
+      - V-gold14526-1287-review-orbits
+    independence_record: docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 187 D4 triple classes (425 leaves, n = 18) and 35 D4 pair classes (68 leaves,
+          n = 19) replayed under -fsanitize=signed-integer-overflow (222/222 exact log row
+          matches), full UBSan on both limiting masks (1f7bdf at 4.815, 1ffbef at 4.883),
+          K5 OPEN controls at feasible sides 4.823 and 4.886, audited hitting checkers
+          (marks/verify_rack.py and marks/geometric.py) with mutants refused, and clean-room
+          orbit transversals (187 and 35 classes).
+        checked: 222
+        of: 222
+    limitations: >-
+      Reproduced with the producer's audited code on all 222 exclusion classes and both
+      rational hitting checkers (finding F4: single C++ implementation for all 493 terminal
+      branches; clean-room r1287_hitting.py positive runs hit the 30 CPU-min per-issue cap
+      on the 13-digit mark sets while refusing both negative controls in 0.04 s). Archive
+      carries no open-source licence; zero third-party bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-19'
+
+  - id: E-n028-gold14526-1314-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [28]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-19'
+      reviewed_by: Claude (Anthropic), blind Stage 4 review lane lane-r1314 plus 2026-12-19 local unblock addendum
+      note: >-
+        docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+        verified squares28-574670.zip (SHA-256 02bf1251...125986ad, 39/39 SHA256SUMS OK),
+        checked all 7,068 D4-completed rectangles clean-room via r1260_premises.py, and
+        replayed both byte-identical #1260 kernels (cover.cpp UBSan and cross.cpp) with
+        0-byte log diff.
+    limitations: >-
+      Author's reported strict lower bound s(28) > 57467/10000 = 5.74670 from
+      jlevy/squares#1314 Claim A (unlicensed beyond Hosono notice; zero third-party bytes
+      retained in Git under OR-18). Confirmed by E-n028-gold14526-1314-lower-replay
+      (reproduced with the producer's code); superseded by T-440 (5.74678933893).
+    source_reviewed: '2026-12-19'
+
+  - id: E-n028-gold14526-1314-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [28]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    certificate: packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    replay: >-
+      With squares28-574670.zip (SHA-256 02bf1251...125986ad) staged outside the repository,
+      verify 39/39 SHA256SUMS, run r1260_premises.py on header-stripped lower/rectangles.txt
+      (7,068 D4 rectangles, exact mass 34999969507101/1250000000000, 238/238 exact probes),
+      run lower/verify.py --sanitize (101 slabs, 381,773,435 nodes, 0-byte diff) and
+      lower/cross.py lower/rectangles.txt 850000 (399,258,324 nodes, 0-byte diff), plus
+      lower/controls.py and r1260_cover.cpp K1/K2 negative controls.
+    replay_status: passed
+    verifiers:
+      - V-gold14526-1314-source-lower
+      - V-gold14526-1314-review-premises
+    independence_record: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 101 slabs of primary UBSan cover.cpp (381,773,435 nodes, 190,886,768 mass
+          leaves, 0-byte diff) and secondary cross.cpp (399,258,324 nodes, 199,627,002
+          leaves, 0-byte diff), clean-room exact premises and 238 rotated probes on all
+          7,068 D4-completed rectangles, and K1/K2 plus 3 author negative controls refused.
+        checked: 101
+        of: 101
+    limitations: >-
+      Reproduced with the producer's audited kernels (cover.cpp and cross.cpp, byte-identical
+      to #1260); whole-board clean-room r1260_cover.py was cancelled at the 30 CPU-min
+      per-issue cap (30.7 CPU-min). Superseded at n = 28 by Wave 2B's T-440 (5.74678933893).
+      Zero third-party bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-19'
+
+  - id: E-n028-gold14526-1314-stability-replay
+    claim: derived-structure
+    scope:
+      n_values: [28]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    certificate: packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json
+    replay: >-
+      With squares28-574670.zip (SHA-256 02bf1251...125986ad) staged outside the repository,
+      run python3 -B stability/verify.py --sanitize (14.83 s wall, 0 UBSan findings,
+      211 angle bins, 21 contraction rounds yielding exact 1648960737/100000000 <= 17 and
+      2140859141/100000000 <= 22 at h <= 1e-4) plus mutant controls S1-S3b.
+    replay_status: passed
+    verifiers:
+      - V-gold14526-1314-source-stability
+    independence_record: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 211 closed quarter-turn angle bins in audited rigid.cpp plus moving-wall
+          exact contraction in stability/verify.py (reusing #1260 byte-identical dual.json,
+          exact28.py, local.py) under UBSan, 4/4 mutant controls S1-S3b refused, and hand
+          proof of the escape barrier > L* + 0.0002 in the Stage 4 review.
+        checked: 211
+        of: 211
+    limitations: >-
+      Reproduced with the producer's audited code (same-implementation); T-423 retains
+      clean-room independent-implementation confirmation on the five narrower fixed-side
+      neighbourhoods. Establishes local centre-only stability and an escape barrier past
+      L* + 0.0002 without settling global optimality of n = 28. Zero third-party bytes
+      retained in Git under OR-18.
+    source_reviewed: '2026-12-19'
+
+  - id: E-n028-gold14526-1314-parallel-proof
+    claim: derived-structure
+    scope:
+      n_values: [28]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    replay: >-
+      Run packing/.venv/bin/python3 -I packing/resources/web/gold14526-1314-review-2026-12-17/programs/r1314_text.py
+      to verify in exact Fraction arithmetic that 73 is the maximum numerator over 5000 for
+      the centre-scaling corollary at side 5.82445 (74 fails), accompanying the audited
+      prose geometric proof.
+    replay_status: passed
+    verifiers:
+      - V-gold14526-1314-review-premises
+    independence_record: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete exact Fraction arithmetic check (r1314_text.py) of the 73/5000 near-axis
+          scaling corollary at side 5.82445 (74 fails) alongside the complete audited prose
+          proof of the 25-parallel geometric theorem (independently derived and compared
+          against parallel.md).
+    proof:
+      source: >-
+        docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+        (Claim C: The Near-Axis Restriction and Local Unblock Addendum comparing parallel.md).
+      theorem: >-
+        If 28 closed unit squares with pairwise disjoint interiors lie in a square of side L
+        and at least 25 are parallel to the container, then L >= 5 + 2/sqrt(5) = 5.894427...;
+        consequently, at side <= 5.82445, at least four tiles tilt by more than
+        arctan(73/5000).
+      scope: >-
+        Unrestricted unit-square packings of n = 28 with at least 25 axis-parallel tiles
+        (and its near-axis corollary at L <= 5.82445); rules out a near-parallel regime
+        without bounding unrestricted s(28).
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+        (5-step loose-grid, strip-lemma, and corner-jump proof independently derived before
+        seeing parallel.md, plus 2026-12-19 audit confirming parallel.md uses the same
+        structure and r = 2000/2029); exact corollary check in
+        packing/resources/web/gold14526-1314-review-2026-12-17/programs/r1314_text.py.
+      assumptions:
+        - Standard Euclidean plane geometry for closed unit squares with disjoint interiors.
+        - The main 25-parallel theorem is a human/AI-audited prose geometric proof, not formalized in a proof assistant.
+      audit_record: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+    limitations: >-
+      Prose geometric proof independently re-derived in the Stage 4 review and checked
+      against parallel.md (C2, not machine-formalized); r1314_text.py checks the exact
+      rational 73/5000 corollary arithmetic only. The lower bound 5 + 2/sqrt(5) is not
+      claimed to be sharp (numerical search found nothing below 5 + 2*sqrt(2)/3).
+    source_reviewed: '2026-12-19'
+
+  - id: E-n038-gold14526-1286-lower-report
+    claim: lower-bound
+    scope:
+      n_values: [38]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-19'
+      reviewed_by: Claude (Anthropic), blind Stage 4 review lane lane-r1286 plus 2026-12-19 local unblock addendum
+      note: >-
+        docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md verified
+        squares38-verification.zip (SHA-256 10a643d3...a46cec74, 16/16 SHA256SUMS OK),
+        independently re-implemented the field premises, near-axis band [0, 4e-7], and
+        shrinking lemma, audited shrink.md, and replayed both quick.cpp and tightened
+        coverage.cpp across all 84 roots under UBSan.
+    limitations: >-
+      Author's reported strict lower bounds s(38) > 6.58000202 (C1) and s(38) >
+      6580002039/1000000000 = 6.580002039 (C2) from jlevy/squares#1286 (unlicensed
+      attachment; zero third-party bytes retained in Git under OR-18). Confirmed by
+      E-n038-gold14526-1286-lower-replay (sharing named components); superseded by T-441
+      (6.580066127955).
+    source_reviewed: '2026-12-19'
+
+  - id: E-n038-gold14526-1286-lower-replay
+    claim: lower-bound
+    scope:
+      n_values: [38]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+      - Upstream JoostdeWinter/square-packing@284c9ff0 coverage.cpp (audited line-by-line and run under UBSan) and quick.cpp above the independently re-implemented near-axis band t in [0, 4e-7].
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    certificate: packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+    replay: >-
+      With squares38-verification.zip (SHA-256 10a643d3...a46cec74) and upstream
+      SquarePacking-LowerBounds.zip (33bee8cb...9291b00) staged outside the repository, run
+      r1286_field.py, r1286_axis.py, r1286_shrink.py, and r1286_probe.py from
+      packing/resources/web/gold14526-1286-review-2026-12-16/programs/, plus audit_headers.py
+      and verify_extension38.py (--sanitize and --tight-reference --sanitize, 84/84 roots
+      exact log matches).
+    replay_status: passed
+    verifiers:
+      - V-gold14526-1286-source-extension
+      - V-gold14526-1286-review-axis-shrink
+    independence_record: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Clean-room exact re-decision of all 5,288 D4-completed rectangles (mass 38 - 10^-9),
+          exhaustive 17.8M-vertex near-axis band [0, 4e-7] for unit and shrunk squares,
+          exact shrinking lemma (> 6.58000203924), audit_headers.py on all 35,645 headers,
+          and full UBSan replays of quick.cpp (3,502,670 nodes) and tightened coverage.cpp
+          (2,754,450 nodes) matching all 84/84 roots.
+        checked: 84
+        of: 84
+    limitations: >-
+      Re-implemented sharing named components (upstream coverage.cpp / quick.cpp above the
+      independently decided near-axis band; finding F6 notes the clean-room whole-board
+      decider timed out at cap). Superseded at n = 38 by Wave 2B's T-441 (6.580066127955).
+      Zero third-party bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-19'
+
+  - id: E-n038-gold14526-1286-staircase-cleanroom
+    claim: derived-structure
+    scope:
+      n_values: [38]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    certificate: packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json
+    replay: >-
+      With squares38-verification.zip staged outside the repository, run python3 -B
+      verify_staircase38.py (0.42 s wall, 703 exact Z[sqrt(2)] pairs, 5-centre depth-7
+      closure) and the independent Python Fraction merged-region solver (SCALE = 100,000,
+      N = 24 angle bins, T_UP = 70,711/100,000) closing 5 centres at depth 7 while
+      confirming the 4-centre negative control survives.
+    replay_status: passed
+    verifiers:
+      - V-gold14526-1286-review-staircase
+    independence_record: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Audited analytic reduction for all fixed-rim and single-freed-rim Göbel staircase
+          cases, exact Z[sqrt(2)] check of 703 pairs at L = 6 + 1/sqrt(2), and independent
+          clean-room Python Fraction depth-7 exclusion of 5 merged-region centres
+          ([1, 56, 53, 434, 2390, 4042, 1980, 0]) with 4-centre negative control surviving.
+        checked: 7
+        of: 7
+    limitations: >-
+      Restricted theorem holding 29 specified Göbel staircase cells fixed (at most 36 with
+      all 10 rim cells fixed; at most 37 with 1 rim cell freed and its 1-2 neighbors fixed;
+      exact threshold 6 + 1/sqrt(2)); imposes no bound on unrestricted s(38). Archive
+      carries no open-source licence; zero third-party bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-19'
+
+  - id: E-n018-bystrov-1293-lean-report
+    claim: exact-value
+    scope:
+      n_values: [18]
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Bystrov s18 Lean 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: Claude (Anthropic), blind Stage 4 review lane lane-r1293 (think-hema, distinct AI system family from OpenAI Codex)
+      note: >-
+        docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md audited
+        ViktorBystrov72/math@b8287ded (MIT licence, 390 closure modules, 276 .p18 traces
+        in packing18-lean.tar.xz SHA-256 75d8c52a...1ab76db045) with zero soundness gaps:
+        0 escape tokens, 0 native_decide, upper bound and full conditional reduction replayed
+        in Lean 4.36.0 and nanoda_bin, plus 149/187 exclusion classes built locally (118 in
+        both kernels). Remaining 38 classes (including 18 leaf classes) await full replay
+        under think-x6d4.
+    limitations: >-
+      ViktorBystrov72/math@b8287ded (jlevy/squares#1293, MIT licence) reports a kernel-only
+      Lean 4.36.0 proof of ConjectureLab.Pack18.exact_side : s(18) = (7 + sqrt(7))/2
+      formalizing T-383. Held at V0/C1 because 38 of 187 exclusion classes (including all
+      18 leaf classes) and final assembly have not yet been built locally (think-x6d4).
+    source_reviewed: '2026-12-19'
+
+  - id: E-n018-bystrov-1293-lean-partial-replay
+    claim: derived-structure
+    scope:
+      n_values: [18]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Bystrov s18 Lean 2026-12-16]'
+    replay_status: not-attempted
+    verifiers:
+      - V-bystrov-1293-review-lean-partial
+    proof:
+      source: docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+      theorem: >-
+        Two-kernel (Lean 4.36.0 and nanoda_bin) replay of the upper bound (Q(sqrt(7))
+        Hämäläinen eight-tilt packing) and full conditional reduction
+        (forall i, Excluded i) -> forall L, (exists x y theta, Admissible L x y theta) <->
+        (7 + sqrt(7))/2 <= L, plus 0-escape-token scan across all 390 closure modules,
+        clean-room 21-mark cover and 187-orbit transversal checks, negative decoder control,
+        and local builds of 27/45 obstruction modules (149/187 classes, 118 in both kernels)
+        and 14/223 leaf modules.
+      scope: >-
+        Statement fidelity, trust base (propext, Classical.choice, Quot.sound only; 0
+        native_decide), upper bound, reduction, and 149/187 classes; does not complete the
+        remaining 38 classes (including 18 leaf classes) or final assembly.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md;
+        packing/resources/web/bystrov-1293-review-2026-12-16/out/replay/replay-summary.json;
+        packing/resources/web/bystrov-1293-review-2026-12-16/out/after-freeze/lean-audit-closure.json;
+        upstream ViktorBystrov72/math@b8287deda6c948f3b35261734ecb865404a672c3.
+      assumptions:
+        - Full Lean 4.36.0 build and leanchecker/nanoda verification of the remaining 38 classes (18 obstruction modules and 209 leaf modules) and final assembly are deferred under think-x6d4.
+      audit_record: docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+    limitations: >-
+      Scoped strictly to the Stage 4 blind audit and partial two-kernel replay of 16
+      December 2026 at b8287ded; 38 of 187 classes (including all 18 leaf classes) remain
+      unbuilt locally (think-x6d4).
+    source_reviewed: '2026-12-19'
+
+  - id: E-n011-wand125-1297-lean-report
+    claim: exact-value
+    scope:
+      n_values: [11]
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-16'
+      reviewed_by: Claude (Anthropic), blind Stage 4 review lane lane-r1297 (think-ngva; producer AI tools unnamed)
+      note: >-
+        docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md audited
+        wand125/square-packing@e2c24cab (lean/n11-four-sections/, P1 Clip r9, 114 modules,
+        6,819 lines, 0 escape tokens, 0 native_decide, 205 decide +kernel checks): rebuilt
+        72/114 modules byte-for-byte with author build digests (71/72 also passing
+        leanchecker), checked all geometry/reduction given Resolved Fits, and verified T and
+        all eight Trump layouts over Q(u). Remaining 42 witness-chain modules hit host RAM
+        limits and await replay under think-r88c.
+    limitations: >-
+      wand125/square-packing@e2c24cab (jlevy/squares#1297; reused Steps MIT, new files
+      unlicensed per F5) reports a kernel-only Lean 4.29.0-rc8 proof of S11.Single.completed
+      formalizing T-060 optimality and T-112 eight optimal layouts. Held at V0/C1 because
+      42 witness-chain modules proving Resolved Fits hit host memory limits and have not
+      been replayed locally (think-r88c).
+    source_reviewed: '2026-12-19'
+
+  - id: E-n011-wand125-1297-lean-partial-replay
+    claim: derived-structure
+    scope:
+      n_values: [11]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+    replay_status: not-attempted
+    verifiers:
+      - V-wand125-1297-review-lean-partial
+    proof:
+      source: docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+      theorem: >-
+        Lean 4.29.0-rc8 + leanchecker partial replay of 72 of 114 closure modules
+        (byte-for-byte .olean SHA-256 match to author's two recorded builds; 71/72 also
+        checked by leanchecker) covering all geometry and conditional theorems
+        (S11.Tri.exact_eleven, no_diagonal, which, eleven_count, near_pose) given
+        Resolved Fits on standard axioms only, plus 0-escape-token scan across all 114
+        modules and exact Q(u) verification of T and all eight Trump layouts.
+      scope: >-
+        Statement fidelity, trust base (0 native_decide, 205 decide +kernel checks),
+        algebraic endpoint T, eight-layout identification, and 72/114 modules; does not
+        rebuild the 42 witness-chain modules proving Resolved Fits (Run1+ killed by host RAM).
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md;
+        packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/replay-chain.json;
+        packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/replay-leanchecker.json;
+        packing/resources/web/wand125-1297-review-2026-12-16/out/after-freeze/lean-closure-trifinal.json;
+        upstream wand125/square-packing@e2c24cabb4c599878e75315a4e96ab9d556e2cb8.
+      assumptions:
+        - Full Lean 4.29.0-rc8 + leanchecker replay of the remaining 42 witness-chain modules (requiring > 10 GiB RAM per Run module) is deferred under think-r88c.
+      audit_record: docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+    limitations: >-
+      Scoped strictly to the Stage 4 blind audit and partial replay of 16 December 2026 at
+      e2c24cab; 42 witness-chain modules proving Resolved Fits remain unbuilt locally
+      (think-r88c), and new files carry no licence (F5).
+    source_reviewed: '2026-12-19'
+
+  - id: E-n030-park-1328-13-centers-report
+    claim: derived-structure
+    scope:
+      n_values: [30]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Park de Winter n30 13 centers 2026-12-18]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-19'
+      reviewed_by: Gemini (Google), blind Stage 4 mathematical review lane J
+      note: >-
+        docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md audited
+        Boundary-check.zip (davidpark7500-code/frontier-square-packing@2dea559cbaa7,
+        SHA-256 e0fa272d...0c5f0b67, MIT licence) with zero soundness defects: verified all
+        5,137,712 ff table entries against 50-digit Decimal infima, tested 100,000
+        continuous contacts, replayed all 26,680/26,680 cases locally, and verified 8/8
+        negative/mutant controls.
+    limitations: >-
+      Authors' reported structural necessary condition from jlevy/squares#1328 (no numerical
+      bound on s(30) is claimed). Confirmed by E-n030-park-1328-13-centers-replay
+      (reproduced with the producer's code); zero third-party bytes retained in Git under
+      OR-18.
+    source_reviewed: '2026-12-19'
+
+  - id: E-n030-park-1328-13-centers-replay
+    claim: derived-structure
+    scope:
+      n_values: [30]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Park de Winter n30 13 centers 2026-12-18]'
+    certificate: packing/resources/web/park-1328-review-2026-12-19/out/SUMMARY.json
+    replay: >-
+      With Boundary-check.zip (SHA-256 e0fa272d...0c5f0b67) from
+      davidpark7500-code/frontier-square-packing@2dea559cbaa7 staged outside the repository,
+      verify 10/10 SHA256SUMS, run controls.sh (8/8 profiles PASS under UBSan), enumerate.cpp
+      under UBSan (26,634 surviving D4 orbits), verify.py --section B/C --native verbatim,
+      and full 26,680/26,680 local replay on unmodified boxes.cpp (closing libc++ K=4
+      tie-break case 24862271 at K=8 in 223 nodes), alongside the 50-digit Decimal ff audit
+      and M1-M5d mutants.
+    replay_status: passed
+    verifiers:
+      - V-park-1328-source-boxes
+      - V-park-1328-review-audit
+    independence_record: docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 26,680 cases across Exclusions A (26,633), B (40), and C (7) closed locally on
+          unmodified audited boxes.cpp (831/831 non-K=4 exact node-for-node match, 25,848
+          K=4 closed at K=4 plus 1 libc++ tie-break cutoff case 24862271 closed at K=8),
+          50-digit Decimal audit of all 5,137,712 ff table entries (0 inward violations),
+          100,000 continuous contacts (0 failures), 2,025/2,025 clean-room orbit checks,
+          15 clean-room Exclusion A closures, UBSan checks, and 8/8 mutants (M1-M5d).
+        checked: 26680
+        of: 26680
+    limitations: >-
+      Reproduced with the producer's audited code on the bulk 26,680-case tree search
+      (same-implementation; clean-room pure-Python solver spot-checked 15 Exclusion A masks
+      and 2,025 orbits, while all 5,137,712 ff table entries were checked clean-room in
+      50-digit Decimal). Non-blocking portability finding F1 notes missing std::sort
+      tie-breaker in boxes.cpp:265 under macOS libc++ on K=4. Structural necessary condition
+      only; proves no new numerical bound on s(30). Zero third-party bytes retained in Git
+      under OR-18.
+    source_reviewed: '2026-12-19'
+

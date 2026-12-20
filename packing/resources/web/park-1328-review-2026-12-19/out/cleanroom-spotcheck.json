@@ -1,0 +1,51 @@
+{
+  "disk_crosscheck": {
+    "cpp_survivors": 26634,
+    "cleanroom_surviving_checked": 1025,
+    "cleanroom_excluded_checked": 1000,
+    "disagreements": 0
+  },
+  "angular_spotcheck": {
+    "a_masks_closed_independently": 15,
+    "pattern_P_not_closed": true,
+    "sample_details": [
+      {
+        "case": 1568703,
+        "cpp_profile": 40,
+        "cpp_nodes": 1,
+        "cleanroom_py_nodes": 1
+      },
+      {
+        "case": 1570559,
+        "cpp_profile": 40,
+        "cpp_nodes": 9,
+        "cleanroom_py_nodes": 1
+      },
+      {
+        "case": 1570687,
+        "cpp_profile": 40,
+        "cpp_nodes": 3,
+        "cleanroom_py_nodes": 1
+      },
+      {
+        "case": 1830847,
+        "cpp_profile": 40,
+        "cpp_nodes": 1,
+        "cleanroom_py_nodes": 1
+      },
+      {
+        "case": 1832831,
+        "cpp_profile": 40,
+        "cpp_nodes": 9,
+        "cleanroom_py_nodes": 3
+      },
+      {
+        "case": 1833855,
+        "cpp_profile": 40,
+        "cpp_nodes": 7,
+        "cleanroom_py_nodes": 1
+      }
+    ]
+  },
+  "elapsed_s": 7.75
+}

@@ -37777,6 +37777,330 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n18 n19 lower 2026-12-16]'
+    field: /authors/0
+  expected_text: Gold14526
+  start: 0
+  end: 9
+  label: Gold14526
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n18 n19 lower 2026-12-16]'
+    field: /credit
+  expected_text: Gold14526 after Mira Cult
+  start: 0
+  end: 9
+  label: Gold14526
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n18 n19 lower 2026-12-16]'
+    field: /credit
+  expected_text: Gold14526 after Mira Cult
+  start: 16
+  end: 25
+  label: Mira Cult
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    field: /authors/0
+  expected_text: Gold14526
+  start: 0
+  end: 9
+  label: Gold14526
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 0
+  end: 9
+  label: Gold14526
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 16
+  end: 22
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 24
+  end: 33
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 35
+  end: 44
+  label: Ellsworth
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    field: /authors/0
+  expected_text: Gold14526
+  start: 0
+  end: 9
+  label: Gold14526
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    field: /credit
+  expected_text: Gold14526 after de Winter, Hosono, Karakus, Gobel
+  start: 0
+  end: 9
+  label: Gold14526
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    field: /credit
+  expected_text: Gold14526 after de Winter, Hosono, Karakus, Gobel
+  start: 16
+  end: 25
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    field: /credit
+  expected_text: Gold14526 after de Winter, Hosono, Karakus, Gobel
+  start: 27
+  end: 33
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    field: /credit
+  expected_text: Gold14526 after de Winter, Hosono, Karakus, Gobel
+  start: 35
+  end: 42
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
+    field: /credit
+  expected_text: Gold14526 after de Winter, Hosono, Karakus, Gobel
+  start: 44
+  end: 49
+  label: Gobel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bystrov s18 Lean 2026-12-16]'
+    field: /authors/0
+  expected_text: Bystrov
+  start: 0
+  end: 7
+  label: Bystrov
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bystrov s18 Lean 2026-12-16]'
+    field: /credit
+  expected_text: Bystrov after Mira Cult, Hamalainen, Daniel
+  start: 0
+  end: 7
+  label: Bystrov
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bystrov s18 Lean 2026-12-16]'
+    field: /credit
+  expected_text: Bystrov after Mira Cult, Hamalainen, Daniel
+  start: 14
+  end: 23
+  label: Mira Cult
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bystrov s18 Lean 2026-12-16]'
+    field: /credit
+  expected_text: Bystrov after Mira Cult, Hamalainen, Daniel
+  start: 25
+  end: 35
+  label: Hamalainen
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bystrov s18 Lean 2026-12-16]'
+    field: /credit
+  expected_text: Bystrov after Mira Cult, Hamalainen, Daniel
+  start: 37
+  end: 43
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+    field: /authors/0
+  expected_text: Hosono
+  start: 0
+  end: 6
+  label: Hosono
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+    field: /credit
+  expected_text: Hosono after Ahmed, Trump
+  start: 0
+  end: 6
+  label: Hosono
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+    field: /credit
+  expected_text: Hosono after Ahmed, Trump
+  start: 13
+  end: 18
+  label: Ahmed
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wand125 n11 Lean eight layouts 2026-12-16]'
+    field: /credit
+  expected_text: Hosono after Ahmed, Trump
+  start: 20
+  end: 25
+  label: Trump
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park de Winter n30 13 centers 2026-12-18]'
+    field: /authors/0
+  expected_text: Park
+  start: 0
+  end: 4
+  label: Park
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park de Winter n30 13 centers 2026-12-18]'
+    field: /authors/1
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park de Winter n30 13 centers 2026-12-18]'
+    field: /credit
+  expected_text: Park and de Winter
+  start: 0
+  end: 4
+  label: Park
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park de Winter n30 13 centers 2026-12-18]'
+    field: /credit
+  expected_text: Park and de Winter
+  start: 9
+  end: 18
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

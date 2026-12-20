@@ -6,6 +6,72 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: gold14526-s18-lower-bound-formalizations-and-structural-wave
+    date: '2026-12-19'
+    title: 'Verified s(18) > 4.815 Closes 93.2% of the Gap, Plus Lean 4 Formalizations and Structural Proofs (T-445–T-453)'
+    significance:
+      score: 4
+      rationale: >-
+        Advances the verified lower bound on open case n = 18 by +0.10789 to
+        963/200 = 4.815 (T-445, V3/C3, Gold14526), closing 93.2% of the verified gap to
+        Hämäläinen’s packing and T-383’s reported optimality, while registering two
+        kernel-only Lean 4 formalizations (T-451 at n = 18 by Viktor Bystrov and T-452 at
+        n = 11 by Hiroaki Hosono, both V0/C1 pending full replay) and six structural,
+        stability, and historical lower-bound results at n = 28, 30, and 38 (T-446–T-450,
+        T-453).
+    topics: [lower-bound, formalization, verification]
+    categories: [records]
+    pull_requests: [1334]
+    issues: [1286, 1287, 1293, 1297, 1314, 1328]
+    result_ids: [T-445, T-446, T-447, T-448, T-449, T-450, T-451, T-452, T-453]
+    summary: >-
+      [Gold14526](packing/contributors/people/gold14526.md) (#1287) raises the verified
+      lower bound for eighteen squares to **s(18) > 963/200 = 4.815** (`T-445`, `V3/C3`),
+      closing 93.2% of the verified gap to `(7 + √7)/2`, alongside kernel-only Lean 4
+      formalizations by [Viktor Bystrov](packing/contributors/people/viktor-bystrov.md)
+      (`T-451`, n = 18, `V0/C1`) and [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md)
+      (`T-452`, n = 11, `V0/C1`), plus verified structural and stability results at n = 28,
+      30, and 38 (`T-446`–`T-450`, `T-453`).
+    details: >-
+      **Verified lower bound s(18) > 4.815 (`T-445`, `V3/C3`).**
+      By 21-mark exclusion across 187 symmetry classes (425 leaves, reproduced with the
+      producer’s audited C++17 solver under sanitizers plus clean-room orbit transversals
+      and feasible-side negative controls), [Gold14526](packing/contributors/people/gold14526.md)
+      beats `T-396` by +0.10789 at n = 18 (while `T-445`’s s(19) > 4.883 is superseded by
+      `T-436`).
+
+      **Reported kernel-only Lean 4 formalizations (`T-451`, `T-452`, `V0/C1`).**
+      [Viktor Bystrov](packing/contributors/people/viktor-bystrov.md) (#1293, MIT, 390
+      modules, 0 `native_decide`) formalizes `T-383` at n = 18 (149/187 classes replayed
+      locally in Lean 4.36.0 and `nanoda_bin`; full replay in `think-x6d4`), and
+      [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md) (#1297, 114 modules,
+      0 `native_decide`) unifies `T-060` optimality and `T-112`’s eight optimal layouts at
+      n = 11 (72/114 modules rebuilt byte-for-byte; witness-chain replay in `think-r88c`).
+
+      **Structural, rigidity, and historical bounds (`T-446`–`T-450`, `T-453`).**
+      At n = 28 (#1314), Gold14526 proves centre-only 7/16 stability and an escape barrier
+      past L* + 0.0002 around Ellsworth’s packing (`T-447`, `V3/C3`), a near-axis exclusion
+      for 25 parallel tiles (`T-448`, `V3/C2`), and historical bound s(28) > 5.74670
+      (`T-446`, `V3/C3`, superseded by `T-440`). At n = 38 (#1286), Gold14526 proves a
+      clean-room-confirmed restricted Göbel staircase threshold 6 + 1/√2 (`T-450`, `V3/C3`)
+      and historical bound s(38) > 6.580002039 (`T-449`, `V3/C3`, superseded by `T-441`).
+      At n = 30 (#1328), [David Park](packing/contributors/people/david-park.md) and
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md) prove that side < 6
+      requires at least 13 centers within 497/400 of a wall (`T-453`, `V3/C3`, full
+      26,680/26,680 local replay and 5,137,712-entry Decimal audit).
+    references:
+      - label: 'Stage 4 review of #1287 (Gold14526 s(18) > 963/200 and s(19) > 4883/1000)'
+        target: docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
+      - label: 'Stage 4 review of #1314 (Gold14526 n = 28 lower bound, stability, and near-axis restriction)'
+        target: docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+      - label: 'Stage 4 review of #1286 (Gold14526 n = 38 lower bound and restricted staircase)'
+        target: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+      - label: 'Stage 4 review of #1293 (Bystrov Lean 4 formalization of s(18))'
+        target: docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+      - label: 'Stage 4 review of #1297 (Hosono Lean 4 formalization of s(11) and eight layouts)'
+        target: docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+      - label: 'Stage 4 review of #1328 (Park and de Winter n = 30 13-centers necessary condition)'
+        target: docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
   - id: strydom-1329-s19-optimality-confirmed
     date: '2026-12-19'
     title: 'Exact Optimality Confirmed for Nineteen Squares, s(19) = 3 + 4√2/3 (T-436)'
@@ -3869,6 +3935,11 @@ deliveries:
   merged_at: '2026-12-19T15:51:08Z'
   base_ref: main
   merge_commit: b9c1073717ae2587b02acd450272ea1a2fff9ba9
+- number: 1334
+  title: 'review: add 2026-12-19 local unblock addenda for Gold14526 #1286, #1287, #1314'
+  merged_at: '2026-12-19T14:51:18Z'
+  base_ref: main
+  merge_commit: 0a2d2b7794534aca7a86867c846fd43a69ad619b
 - number: 1312
   title: 'Stage 4 review of issue 1309: s(75) = 9, a rectangle bound, and s(k^2 - 6) = k for every k >= 9'
   merged_at: '2026-12-16T23:05:06Z'
@@ -4756,6 +4827,7 @@ coverage:
   pull_requests:
   - 1342
   - 1341
+  - 1334
   - 1312
   - 1311
   - 1296

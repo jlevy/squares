@@ -1,0 +1,67 @@
+{
+  "issue": 1287,
+  "result_id": "T-445",
+  "date_utc": "2026-12-19",
+  "review_doc": "docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md",
+  "host": "arm64-apple-darwin (Apple Silicon, 10 physical cores, CPython 3.14.7, Apple Clang g++ -std=c++17)",
+  "license_boundary": "squares18-19-verification.zip carries no open-source licence; zero bytes of third-party source or data are retained in Git (OR-18); frozen/ untouched.",
+  "custody": {
+    "archive": "squares18-19-verification.zip",
+    "bytes": 186181,
+    "sha256": "8360aef7cfd49c69493d613766d05ba8231d85812b2c0da52388101761829908",
+    "matches_issue_statement": true,
+    "manifest_sha256sums_passed": 34,
+    "manifest_sha256sums_total": 34
+  },
+  "scaling_conditions": {
+    "n18": {"L_cap": "4.822876", "max_test_side": "4.820", "erosion": "0.01968", "w": "0.98032"},
+    "n19": {"L_cap": "4.885618084", "max_test_side": "4.885", "erosion": "0.0017", "w": "0.9983"},
+    "condition_a_cap_ge_max_test_side": true,
+    "condition_b_outward_rounded_int128_rho": true,
+    "condition_c_no_omitted_mark_exclusion_assumption": true
+  },
+  "source_audit": {
+    "exclude_cpp_lines": 386,
+    "geometric_py_lines": 70,
+    "verify_rack_py_lines": 76,
+    "soundness_defects": 0
+  },
+  "cleanroom_checks": {
+    "orbits_n18": {"classes_enum": 187, "classes_burnside": 187, "triples": 1330, "is_transversal": true},
+    "orbits_n19": {"classes_enum": 35, "classes_burnside": 35, "pairs": 210, "is_transversal": true},
+    "hitting_negative_controls": [
+      {"name": "marks18_nocentre.json", "side": "4.822876", "w": "0.98032", "result": "refused", "wall_s": 0.04},
+      {"name": "marks19.json_enlarged", "side": "4.895", "w": "0.9983", "result": "refused", "wall_s": 0.04}
+    ],
+    "hitting_positive_note": "r1287_hitting.py cancelled under 30 CPU-min per-issue cap (9.5 CPU-min n=18, 3.1 CPU-min n=19); hitting rests on audited marks/verify_rack.py (2,476 / 2,442 leaves) and marks/geometric.py."
+  },
+  "producer_replay": {
+    "command": "python3 -B verify.py -j 4 --sanitize",
+    "flags": "-std=c++17 -O3 -fsanitize=signed-integer-overflow -fno-sanitize-recover=all",
+    "wall_s": 244.26,
+    "user_s": 465.93,
+    "sys_s": 8.05,
+    "sanitizer_findings": 0,
+    "n18": {"masks": 187, "leaves": 425, "side_counts": {"4815000": 1, "4818000": 1, "4820000": 185}, "bound": "s(18) > 963/200"},
+    "n19": {"masks": 35, "leaves": 68, "side_counts": {"4883000": 1, "4885000": 34}, "bound": "s(19) > 4883/1000"},
+    "replay_log_row_matches": {"matched": 222, "total": 222}
+  },
+  "full_ubsan_limiting_masks": {
+    "flags": "-fsanitize=undefined -O2 -fno-sanitize-recover=all",
+    "1f7bdf_n18_4815000": {"status": "PASS", "visits": 71, "leaves": 36, "refinements": 0, "peak_bins": 163, "wall_s": 208.85, "cpu_s": 118.46, "ubsan_findings": 0},
+    "1ffbef_n19_4883000": {"status": "PASS", "visits": 20, "leaves": 9, "refinements": 3, "peak_bins": 293, "wall_s": 69.44, "cpu_s": 55.18, "ubsan_findings": 0}
+  },
+  "negative_and_mutant_controls": {
+    "K5_unmodified_1f7bdf_4822000": {"status": "OPEN", "visits": 8, "leaves": 1, "cpu_s": 17.9},
+    "K5_unmodified_1ffbef_4885000": {"status": "OPEN", "visits": 21, "leaves": 10, "cpu_s": 42.0},
+    "K5_feasible_lifted_cap_1f7bdf_4823000_ubsan": {"status": "OPEN", "visits": 10, "leaves": 1, "wall_s": 47.4, "cpu_s": 33.0},
+    "K5_feasible_lifted_cap_1ffbef_4886000_ubsan": {"status": "OPEN", "visits": 18, "leaves": 7, "wall_s": 71.7, "cpu_s": 55.3},
+    "hitting_mutants_tighter_erosion_and_enlarged_cap": "both verify_rack.py and geometric.py refused"
+  },
+  "verdict": {
+    "n18": "V3/C3 (same-implementation)",
+    "n19": "V3/C3 (same-implementation)",
+    "closed_findings": ["F1", "F2"],
+    "remaining_open": ["F4 (single C++ implementation for 493 terminal branches)", "missing open-source licence"]
+  }
+}

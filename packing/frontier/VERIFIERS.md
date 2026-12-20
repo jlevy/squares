@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **411** programs: **78** external and **333** first-party; **296** decide claims and **115** check premises.
-- **942** of **1264** evidence entries name the programs that verified them: 492 independently re-implemented, 362 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **423** programs: **83** external and **340** first-party; **302** decide claims and **121** check premises.
+- **951** of **1279** evidence entries name the programs that verified them: 493 independently re-implemented, 366 reproduced with the producer’s code, 64 re-implemented, sharing the producer’s components, 28 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -443,6 +443,18 @@ second implementation agrees.
 | [`V-de-winter-1330-review-replay`](#v-de-winter-1330-review-replay) | replay_all40_1330.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
 | [`V-vachharajani-1331-source-family66p`](#v-vachharajani-1331-source-family66p) | work/r63_astra/all_replay.sh | Poojan Vachharajani | external | decides | 1 | 1 |
 | [`V-vachharajani-1331-review-exact`](#v-vachharajani-1331-review-exact) | cleanroom_1331.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-gold14526-1287-source-exclude`](#v-gold14526-1287-source-exclude) | verify.py | Gold14526 | external | decides | 1 | 1 |
+| [`V-gold14526-1287-review-orbits`](#v-gold14526-1287-review-orbits) | r1287_orbits.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-gold14526-1314-source-lower`](#v-gold14526-1314-source-lower) | lower/verify.py | Gold14526 | external | decides | 1 | 1 |
+| [`V-gold14526-1314-source-stability`](#v-gold14526-1314-source-stability) | stability/verify.py | Gold14526 | external | decides | 1 | 1 |
+| [`V-gold14526-1314-review-premises`](#v-gold14526-1314-review-premises) | r1314_text.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-gold14526-1286-source-extension`](#v-gold14526-1286-source-extension) | verify_extension38.py | Gold14526 | external | decides | 1 | 1 |
+| [`V-gold14526-1286-review-axis-shrink`](#v-gold14526-1286-review-axis-shrink) | r1286_field.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-gold14526-1286-review-staircase`](#v-gold14526-1286-review-staircase) | Independent Python Fraction merged-region solver (SCALE=100,000, N=24) and verify_staircase38.py replay | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-bystrov-1293-review-lean-partial`](#v-bystrov-1293-review-lean-partial) | R1293Conditional.lean | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-wand125-1297-review-lean-partial`](#v-wand125-1297-review-lean-partial) | r1297_lean_scan.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-park-1328-source-boxes`](#v-park-1328-source-boxes) | boxes.cpp | David Park and Joost de Winter | external | decides | 1 | 1 |
+| [`V-park-1328-review-audit`](#v-park-1328-review-audit) | 50-digit Decimal ff table audit | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -7973,6 +7985,194 @@ First-party clean-room board, budget, witness, and transfer verifier for jlevy/s
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-vachharajani-1331-k2m7-family-replay` | replayed here | reproduced with the producer’s code | full, 12 of 12: Complete offline UBSan replay of the FAMILY66P side-23 reference certificate (10/10 output JSON digests byte-identical, 61,866,659 boxes and 21,099,530 collar vertices, 0 warnings, 3/3 negative mutants rejected) plus clean-room verification of R50Board.lean parity, all 9 rectangle integrals (sigma = 7.033014941... > 7), 38-digit bad-table witness, 600 exact rational side-23 poses, and 180 transfer poses across k in {22, 23, 24, 30, 50, 100}. | T-443 |
+
+### `V-gold14526-1287-source-exclude`
+
+**verify.py, exclude.cpp, marks/verify_rack.py, marks/geometric.py** · Gold14526 · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python 21-mark exclusion and rational hitting verifiers in squares18-19-verification.zip (jlevy/squares#1287, unlicensed): all 386 lines of exclude.cpp plus marks/verify_rack.py (76 lines) and marks/geometric.py (70 lines) audited line-by-line with zero soundness defects, replayed in full under -fsanitize=signed-integer-overflow (222/222 exact row matches, 425/68 leaves, 244.26 s wall) plus full UBSan on limiting masks 1f7bdf and 1ffbef and K5 OPEN controls at feasible sides 4.823 and 4.886.
+
+- Source: [`packing/resources/web/gold14526-1287-review-2026-12-16/README.md`](../../packing/resources/web/gold14526-1287-review-2026-12-16/README.md), [`packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json`](../../packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json)
+- Versions run: SHA-256 `8360aef7cfd4…` (squares18-19-verification.zip (186,181 bytes, 34/34 SHA256SUMS OK, unlicensed), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Gold14526; ChatGPT/Codex (OpenAI) (Issue 1287 discloses OpenAI ChatGPT/Codex developed marks, solver, and plans); authorship in common with the producer’s: people, Producer's own C++17 and Python verifiers audited in full and replayed under sanitizers.
+- Note: Receipts in packing/resources/web/gold14526-1287-review-2026-12-16/out/after-freeze/local-unblock-2026-12-19.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-gold14526-1287-lower-replay` | replayed here | reproduced with the producer’s code | full, 222 of 222: All 187 D4 triple classes (425 leaves, n = 18) and 35 D4 pair classes (68 leaves, n = 19) replayed under -fsanitize=signed-integer-overflow (222/222 exact log row matches), full UBSan on both limiting masks (1f7bdf at 4.815, 1ffbef at 4.883), K5 OPEN controls at feasible sides 4.823 and 4.886, audited hitting checkers (marks/verify_rack.py and marks/geometric.py) with mutants refused, and clean-room orbit transversals (187 and 35 classes). | T-445 |
+
+### `V-gold14526-1287-review-orbits`
+
+**r1287_orbits.py, r1287_hitting.py, r1287_selftest.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room Python exact orbit-transversal and hitting checkers frozen before opening squares18-19-verification.zip: confirms 187 D4 triple classes (1,330 triples) for n = 18 and 35 D4 pair classes (210 pairs) for n = 19 are exact transversals (0 missing, 0 duplicate), verifies scaling-lemma self-tests (199 exact packings), and refuses negative hitting controls in 0.04 s.
+
+- Source: [`packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_orbits.py`](../../packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_orbits.py), [`packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_hitting.py`](../../packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_hitting.py), [`packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_selftest.py`](../../packing/resources/web/gold14526-1287-review-2026-12-16/programs/r1287_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md`](../../docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 review lane lane-r1287 (think-7l26)), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Claude vs OpenAI ChatGPT/Codex); frozen before reading archive.
+- Note: Receipts in packing/resources/web/gold14526-1287-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-gold14526-1287-lower-replay` | replayed here | reproduced with the producer’s code | full, 222 of 222: All 187 D4 triple classes (425 leaves, n = 18) and 35 D4 pair classes (68 leaves, n = 19) replayed under -fsanitize=signed-integer-overflow (222/222 exact log row matches), full UBSan on both limiting masks (1f7bdf at 4.815, 1ffbef at 4.883), K5 OPEN controls at feasible sides 4.823 and 4.886, audited hitting checkers (marks/verify_rack.py and marks/geometric.py) with mutants refused, and clean-room orbit transversals (187 and 35 classes). | T-445 |
+
+### `V-gold14526-1314-source-lower`
+
+**lower/verify.py, lower/cover.cpp, lower/cross.py, lower/cross.cpp** · Gold14526 · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python integer rectangle-measure lower-bound verifiers in squares28-574670.zip (jlevy/squares#1314, unlicensed beyond Hosono notice): cover.cpp and cross.cpp are byte-identical to audited #1260 kernels; full UBSan primary replay (101 slabs, 381,773,435 nodes, 190,886,768 mass leaves) and secondary replay (399,258,324 nodes, 199,627,002 leaves) both match archive logs with 0-byte diff.
+
+- Source: [`packing/resources/web/gold14526-1314-review-2026-12-17/README.md`](../../packing/resources/web/gold14526-1314-review-2026-12-17/README.md), [`packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json`](../../packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json)
+- Versions run: SHA-256 `02bf12510e78…` (squares28-574670.zip (251,195 bytes, 39/39 SHA256SUMS OK); lower/cover.cpp (ae1f3834...7fb2b7a) and lower/cross.cpp (acee7856...d882cd) byte-identical to #1260, kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Gold14526; ChatGPT/Codex (OpenAI) (Issue 1314 discloses OpenAI ChatGPT/Codex developed refinements and proofs); authorship in common with the producer’s: people, Producer's own C++17 and Python verifiers replayed under UBSan with 0-byte log diff.
+- Note: Receipts in packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n028-gold14526-1314-lower-replay` | replayed here | reproduced with the producer’s code | full, 101 of 101: All 101 slabs of primary UBSan cover.cpp (381,773,435 nodes, 190,886,768 mass leaves, 0-byte diff) and secondary cross.cpp (399,258,324 nodes, 199,627,002 leaves, 0-byte diff), clean-room exact premises and 238 rotated probes on all 7,068 D4-completed rectangles, and K1/K2 plus 3 author negative controls refused. | T-446 |
+
+### `V-gold14526-1314-source-stability`
+
+**stability/verify.py, stability/rigid.cpp, stability/local.py, stability/exact28.py** · Gold14526 · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python centre-only 7/16 stability verifier in squares28-574670.zip (jlevy/squares#1314): audited line-by-line (dual.json, exact28.py, local.py byte-identical to #1260; 211 exact CCW angle bins in rigid.cpp), replayed under UBSan in 14.83 s wall with 0 findings (yielding exact 16.48960737 <= 17 and 21.40859141 <= 22 coefficients at h <= 1e-4) and 4/4 mutant controls (S1-S3b) refused.
+
+- Source: [`packing/resources/web/gold14526-1314-review-2026-12-17/README.md`](../../packing/resources/web/gold14526-1314-review-2026-12-17/README.md), [`packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json`](../../packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json)
+- Versions run: SHA-256 `02bf12510e78…` (squares28-574670.zip stability/ module (dual.json 1e1bb0ff...5914ec, exact28.py a8f5796d...fadf20, local.py d27d0750...bcf4b8 byte-identical to #1260), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Gold14526; ChatGPT/Codex (OpenAI) (Issue 1314 discloses OpenAI ChatGPT/Codex developed refinements and proofs); authorship in common with the producer’s: people, Producer's own C++17 and Python stability verifier audited line-by-line and replayed under UBSan.
+- Note: Receipts in packing/resources/web/gold14526-1314-review-2026-12-17/out/local-unblock-2026-12-19.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n028-gold14526-1314-stability-replay` | replayed here | reproduced with the producer’s code | full, 211 of 211: All 211 closed quarter-turn angle bins in audited rigid.cpp plus moving-wall exact contraction in stability/verify.py (reusing #1260 byte-identical dual.json, exact28.py, local.py) under UBSan, 4/4 mutant controls S1-S3b refused, and hand proof of the escape barrier > L* + 0.0002 in the Stage 4 review. | T-447 |
+
+### `V-gold14526-1314-review-premises`
+
+**r1314_text.py, r1260_premises.py, r1260_cover.cpp** · Squares Project (Levy) · first-party · checks premises · Python, C++ · exact-algebraic
+
+First-party clean-room exact Fraction premises, arithmetic, and negative-control checkers for jlevy/squares#1314: r1314_text.py verifies the exact 73/5000 near-axis corollary (74 fails) and board arithmetic; r1260_premises.py confirms all 7,068 D4-completed rectangles (exact mass 34999969507101/1250000000000, 238/238 exact probes >= 1); r1260_cover.cpp rejects K1 and K2 mutants.
+
+- Source: [`packing/resources/web/gold14526-1314-review-2026-12-17/programs/r1314_text.py`](../../packing/resources/web/gold14526-1314-review-2026-12-17/programs/r1314_text.py), [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_premises.py`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_premises.py), [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_cover.cpp`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_cover.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md`](../../docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 review lane lane-r1314 (think-p926) reusing frozen), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Claude vs OpenAI ChatGPT/Codex); frozen before reading archive.
+- Note: Receipts in packing/resources/web/gold14526-1314-review-2026-12-17/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n028-gold14526-1314-lower-replay` | replayed here | reproduced with the producer’s code | full, 101 of 101: All 101 slabs of primary UBSan cover.cpp (381,773,435 nodes, 190,886,768 mass leaves, 0-byte diff) and secondary cross.cpp (399,258,324 nodes, 199,627,002 leaves, 0-byte diff), clean-room exact premises and 238 rotated probes on all 7,068 D4-completed rectangles, and K1/K2 plus 3 author negative controls refused. | T-446 |
+| `E-n028-gold14526-1314-parallel-proof` | audited here | not applicable | full: Complete exact Fraction arithmetic check (r1314_text.py) of the 73/5000 near-axis scaling corollary at side 5.82445 (74 fails) alongside the complete audited prose proof of the 25-parallel geometric theorem (independently derived and compared against parallel.md). | T-448 |
+
+### `V-gold14526-1286-source-extension`
+
+**verify_extension38.py, audit_headers.py, tightened upstream coverage.cpp, quick.cpp** · Gold14526 · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python near-axis refinement and shrinking verifiers in squares38-verification.zip (jlevy/squares#1286, unlicensed) over upstream SquarePacking-LowerBounds.zip: audit_headers.py verifies all 35,645 headers across 84 roots plus 2 built-in negative controls; quick.cpp (20.28 s wall, 3,502,670 nodes) and tightened coverage.cpp (70.88 s wall, 2,754,450 nodes) both pass 84/84 roots under UBSan with exact log matches.
+
+- Source: [`packing/resources/web/gold14526-1286-review-2026-12-16/README.md`](../../packing/resources/web/gold14526-1286-review-2026-12-16/README.md), [`packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json`](../../packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json)
+- Versions run: SHA-256 `10a643d340a1…` (squares38-verification.zip (37,315 bytes, 16/16 SHA256SUMS OK, unlicensed) over upstream SquarePacking-LowerBounds.zip (33bee8cb...9291b00), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Gold14526; ChatGPT/Codex (OpenAI) (Issue 1286 discloses OpenAI ChatGPT/Codex developed refinement and package); authorship in common with the producer’s: people, Producer's own driver and upstream C++ kernels audited and replayed under UBSan.
+- Note: Receipts in packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n038-gold14526-1286-lower-replay` | replayed here | re-implemented, sharing named components | full, 84 of 84: Clean-room exact re-decision of all 5,288 D4-completed rectangles (mass 38 - 10^-9), exhaustive 17.8M-vertex near-axis band [0, 4e-7] for unit and shrunk squares, exact shrinking lemma (> 6.58000203924), audit_headers.py on all 35,645 headers, and full UBSan replays of quick.cpp (3,502,670 nodes) and tightened coverage.cpp (2,754,450 nodes) matching all 84/84 roots. | T-449 |
+
+### `V-gold14526-1286-review-axis-shrink`
+
+**r1286_field.py, r1286_axis.py, r1286_shrink.py, r1286_probe.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room exact Fraction checkers frozen before any download for jlevy/squares#1286: r1286_field.py re-decides all 5,288 D4-completed rectangles (total mass 38 - 10^-9); r1286_axis.py exhaustively decides the near-axis band t in [0, 4e-7] over 17.8M arrangement vertices for both unit and shrunk squares; r1286_shrink.py verifies the exact shrinking bound > 6.58000203924; r1286_probe.py checks 258 exact poses.
+
+- Source: [`packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_field.py`](../../packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_field.py), [`packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_axis.py`](../../packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_axis.py), [`packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_shrink.py`](../../packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_shrink.py), [`packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_probe.py`](../../packing/resources/web/gold14526-1286-review-2026-12-16/programs/r1286_probe.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md`](../../docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 review lane lane-r1286 (think-8ew7)), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Claude vs OpenAI ChatGPT/Codex); frozen before downloading anything.
+- Note: Receipts in packing/resources/web/gold14526-1286-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n038-gold14526-1286-lower-replay` | replayed here | re-implemented, sharing named components | full, 84 of 84: Clean-room exact re-decision of all 5,288 D4-completed rectangles (mass 38 - 10^-9), exhaustive 17.8M-vertex near-axis band [0, 4e-7] for unit and shrunk squares, exact shrinking lemma (> 6.58000203924), audit_headers.py on all 35,645 headers, and full UBSan replays of quick.cpp (3,502,670 nodes) and tightened coverage.cpp (2,754,450 nodes) matching all 84/84 roots. | T-449 |
+
+### `V-gold14526-1286-review-staircase`
+
+**Independent Python Fraction merged-region solver (SCALE=100,000, N=24) and verify_staircase38.py replay** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+First-party independent clean-room Python Fraction solver (SCALE = 100,000, N = 24 angle bins, T_UP = 70,711/100,000) for #1286 Claim C3's restricted Göbel staircase merged region: independently excludes 5 centres at depth 7 ([1, 56, 53, 434, 2390, 4042, 1980, 0]) while confirming the 4-centre negative control survives through depth 4 ([1, 35, 120, 2423, 55982]), alongside exact Z[sqrt(2)] replay of verify_staircase38.py.
+
+- Source: [`packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json`](../../packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json), [`docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md`](../../docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md`](../../docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Claude (Anthropic) (2026-12-19 local unblock Stage 4 addendum for), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Claude vs OpenAI ChatGPT/Codex) and independent grid/angle discretization.
+- Note: Receipt in packing/resources/web/gold14526-1286-review-2026-12-16/out/local-unblock-2026-12-19.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n038-gold14526-1286-staircase-cleanroom` | replayed here | independently re-implemented, clean-room | full, 7 of 7: Audited analytic reduction for all fixed-rim and single-freed-rim Göbel staircase cases, exact Z[sqrt(2)] check of 703 pairs at L = 6 + 1/sqrt(2), and independent clean-room Python Fraction depth-7 exclusion of 5 merged-region centres ([1, 56, 53, 434, 2390, 4042, 1980, 0]) with 4-centre negative control surviving. | T-450 |
+
+### `V-bystrov-1293-review-lean-partial`
+
+**R1293Conditional.lean, R1293Reject.lean, r1293_lean_audit.py, r1293_upper.py, r1287_hitting.py, r1287_orbits.py** · Squares Project (Levy) · first-party · checks premises · Lean, Python · proof-assistant-checked, exact-algebraic
+
+First-party Lean 4.36.0 + nanoda_bin partial replay and clean-room premise suite for jlevy/squares#1293: audits all 390 closure modules (0 escape tokens, 0 native_decide), replays the upper bound and full conditional reduction in both Lean 4.36.0 and nanoda, independently confirms the Q(sqrt(7)) packing, 21-mark cover, and 187-orbit transversal, verifies negative decoder rejection, and builds 27/45 obstruction modules (149/187 classes, 118 in both kernels) plus 14/223 leaf modules.
+
+- Source: [`packing/resources/web/bystrov-1293-review-2026-12-16/programs/R1293Conditional.lean`](../../packing/resources/web/bystrov-1293-review-2026-12-16/programs/R1293Conditional.lean), [`packing/resources/web/bystrov-1293-review-2026-12-16/programs/R1293Reject.lean`](../../packing/resources/web/bystrov-1293-review-2026-12-16/programs/R1293Reject.lean), [`packing/resources/web/bystrov-1293-review-2026-12-16/programs/r1293_lean_audit.py`](../../packing/resources/web/bystrov-1293-review-2026-12-16/programs/r1293_lean_audit.py), [`packing/resources/web/bystrov-1293-review-2026-12-16/programs/r1293_upper.py`](../../packing/resources/web/bystrov-1293-review-2026-12-16/programs/r1293_upper.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md`](../../docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 review lane lane-r1293 (think-hema)), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Claude vs OpenAI Codex agents); checks statement, trust base, and partial two-kernel build.
+- Note: Receipts in packing/resources/web/bystrov-1293-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-bystrov-1293-lean-partial-replay` | audited here | no code | not recorded | T-451 |
+
+### `V-wand125-1297-review-lean-partial`
+
+**r1297_lean_scan.py, r1297_endpoint.py, r1297_layouts.py, r1297_build.py, r1297_replay.py** · Squares Project (Levy) · first-party · checks premises · Python, Lean · proof-assistant-checked, exact-algebraic
+
+First-party Lean 4.29.0-rc8 + leanchecker partial replay and clean-room premise suite for jlevy/squares#1297: audits all 114 modules (6,819 lines, 0 escape tokens, 0 native_decide, 205 decide +kernel checks), independently confirms T and all eight Trump layouts over Q(u), rebuilds 72/114 modules byte-for-byte with author build digests (71/72 also passing leanchecker), and checks 22/32 axiom queries (standard axioms only).
+
+- Source: [`packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_lean_scan.py`](../../packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_lean_scan.py), [`packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_endpoint.py`](../../packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_endpoint.py), [`packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_layouts.py`](../../packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_layouts.py), [`packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_build.py`](../../packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_build.py), [`packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_replay.py`](../../packing/resources/web/wand125-1297-review-2026-12-16/programs/r1297_replay.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md`](../../docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 review lane lane-r1297 (think-ngva)), with its own prompt and code; authorship in common with the producer’s: unknown, Issue 1297 discloses unnamed AI tools, so system-family distinctness is unknown.
+- Note: Receipts in packing/resources/web/wand125-1297-review-2026-12-16/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n011-wand125-1297-lean-partial-replay` | audited here | no code | not recorded | T-452 |
+
+### `V-park-1328-source-boxes`
+
+**boxes.cpp, enumerate.cpp, verify.py, controls.cpp** · David Park and Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External C++17 and Python exact integer boundary-condition verifiers in Boundary-check.zip (davidpark7500-code/frontier-square-packing@2dea559cbaa7, jlevy/squares#1328, MIT licence): audited line-by-line, 0 warnings under -Wall -Wextra -fsanitize=undefined, controls.sh 8/8 profiles PASS under UBSan, and full 26,680/26,680 local replay closed (831/831 non-K=4 exact node-for-node match, 25,848 K=4 at K=4 plus 1 libc++ tie-break cutoff case 24862271 closed at K=8).
+
+- Source: [`packing/resources/web/park-1328-review-2026-12-19/README.md`](../../packing/resources/web/park-1328-review-2026-12-19/README.md), [`packing/resources/web/park-1328-review-2026-12-19/out/custody.json`](../../packing/resources/web/park-1328-review-2026-12-19/out/custody.json)
+- Versions run: SHA-256 `e0fa272d83d1…`, revision `2dea559cbaa7` (s30/13-centers/Boundary-check.zip (414,868 bytes, 10/10 SHA256SUMS OK, MIT licence); boxes.cpp (77652f15...5a53aa) and enumerate.cpp (eaf5ad91...7ab9ad), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by David Park; Joost de Winter; ChatGPT/Codex (OpenAI) (Issue 1328 discloses ChatGPT/Codex assisted both contributors); authorship in common with the producer’s: people, Producer's own C++17 and Python verifiers audited line-by-line and replayed in full.
+- Note: Receipts in packing/resources/web/park-1328-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n030-park-1328-13-centers-replay` | replayed here | reproduced with the producer’s code | full, 26,680 of 26,680: All 26,680 cases across Exclusions A (26,633), B (40), and C (7) closed locally on unmodified audited boxes.cpp (831/831 non-K=4 exact node-for-node match, 25,848 K=4 closed at K=4 plus 1 libc++ tie-break cutoff case 24862271 closed at K=8), 50-digit Decimal audit of all 5,137,712 ff table entries (0 inward violations), 100,000 continuous contacts (0 failures), 2,025/2,025 clean-room orbit checks, 15 clean-room Exclusion A closures, UBSan checks, and 8/8 mutants (M1-M5d). | T-453 |
+
+### `V-park-1328-review-audit`
+
+**50-digit Decimal ff table audit, 100,000 continuous Minkowski contacts, pure-Python orbit and 15-mask spot-checker, M1-M5d mutant harness** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+First-party clean-room audit suite for jlevy/squares#1328: checks all 5,137,712 ff lookup-table entries across 7 ray grids against 50-digit Decimal continuous infima (4,911,385 tight Decimal checks, 0 inward violations), tests 100,000 continuous Minkowski contacts (0 failures), agrees on 2,025/2,025 disk-exclusion orbits, independently closes 15 Exclusion A masks in pure Python (leaving Pattern P open), and validates 8/8 negative and mutant controls (M1-M5d).
+
+- Source: [`packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-audit.json`](../../packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-audit.json), [`packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-spotcheck.json`](../../packing/resources/web/park-1328-review-2026-12-19/out/cleanroom-spotcheck.json), [`packing/resources/web/park-1328-review-2026-12-19/out/mutants-only.json`](../../packing/resources/web/park-1328-review-2026-12-19/out/mutants-only.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md`](../../docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane J), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Gemini vs OpenAI ChatGPT/Codex); shares no producer code.
+- Note: Receipts in packing/resources/web/park-1328-review-2026-12-19/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n030-park-1328-13-centers-replay` | replayed here | reproduced with the producer’s code | full, 26,680 of 26,680: All 26,680 cases across Exclusions A (26,633), B (40), and C (7) closed locally on unmodified audited boxes.cpp (831/831 non-K=4 exact node-for-node match, 25,848 K=4 closed at K=4 plus 1 libc++ tie-break cutoff case 24862271 closed at K=8), 50-digit Decimal audit of all 5,137,712 ff table entries (0 inward violations), 100,000 continuous contacts (0 failures), 2,025/2,025 clean-room orbit checks, 15 clean-room Exclusion A closures, UBSan checks, and 8/8 mutants (M1-M5d). | T-453 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

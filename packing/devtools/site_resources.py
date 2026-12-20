@@ -761,6 +761,22 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         "Migael Strydom",
         "Optimality proof s(19) = 3 + 4\u221a2/3 (T-436, V3/C3, #1329).",
     ),
+    (
+        "https://github.com/ViktorBystrov72/math",
+        "Viktor Bystrov",
+        (
+            "Reported kernel-only Lean 4.36.0 proof of s(18) = (7 + \u221a7)/2"
+            " (T-451, V0/C1, #1293)."
+        ),
+    ),
+    (
+        "https://github.com/davidpark7500-code/frontier-square-packing",
+        "David Park, Joost de Winter",
+        (
+            "Necessary condition for s(30) < 6 requiring at least 13 near-wall centers"
+            " (T-453, V3/C3, #1328)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.
@@ -1018,6 +1034,36 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             " measure (T-422) and simultaneous-motion local isolation of Ellsworth\u2019s"
             " n = 28 packing across five neighbourhoods (T-423), both independently"
             " confirmed clean-room (V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1286",
+        "Issue #1286: s(38) > 6.580002039 and restricted G\u00f6bel staircase theorem",
+        "Gold14526",
+        (
+            "Strict lower bound s(38) > 6580002039/1000000000 by near-axis refinement and"
+            " shrinking (T-449, V3/C3, superseded by T-441) and clean-room-confirmed"
+            " restricted G\u00f6bel staircase threshold 6 + 1/\u221a2 (T-450, V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1287",
+        "Issue #1287: s(18) > 963/200 and s(19) > 4883/1000 by 21-mark exclusion",
+        "Gold14526",
+        (
+            "Strict lower bounds s(18) > 963/200 = 4.815 (standing at n = 18, closing"
+            " 93.2% of the verified gap to T-383) and s(19) > 4883/1000 = 4.883"
+            " (superseded by T-436), confirmed at V3/C3 (T-445)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1314",
+        "Issue #1314: n = 28 lower bound, centre-only 7/16 stability, near-axis exclusion",
+        "Gold14526",
+        (
+            "Historical bound s(28) > 57467/10000 (T-446, V3/C3, superseded by T-440),"
+            " centre-only 7/16 stability and escape barrier past L* + 0.0002 (T-447,"
+            " V3/C3), and 25-parallel near-axis exclusion (T-448, V3/C2)."
         ),
     ),
 )

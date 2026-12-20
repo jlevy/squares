@@ -1,0 +1,97 @@
+{
+  "issue": 1328,
+  "title": "s(30) below six would require at least 13 centers near a wall — request for independent review",
+  "author": "davidpark7500-code",
+  "contributors": ["David William Park", "Joost de Winter"],
+  "review_date_utc": "2026-12-19",
+  "reviewer": "Gemini / Antigravity (Lane J)",
+  "reviewed_at_squares_main": "b9c1073717ae2587b02acd450272ea1a2fff9ba9",
+  "source_repo": "davidpark7500-code/frontier-square-packing",
+  "source_commit": "2dea559cbaa76d16ba3336eeaac6ba12b91429b7",
+  "archive_path": "s30/13-centers/Boundary-check.zip",
+  "archive_sha256": "e0fa272d83d1dd25c5c4410e825ca2b09dad152afe97a9f8fbc91f5e0c5f0b67",
+  "license_spdx": "MIT",
+  "license_sha256": "c66076021da9de5a77c8281521394b3c9f2ccbee644da7c711b012ff2dc6a842",
+  "claim_type": "structural-necessary-condition",
+  "numerical_bound_claimed": false,
+  "verdict": "V3/C3",
+  "soundness_defects": 0,
+  "cases_total": 26680,
+  "cases_closed_local": 26680,
+  "cases_by_section": {"A": 26633, "B": 40, "C": 7},
+  "nodes_expected": 11398050,
+  "nodes_local": 11342574,
+  "non_k4_cases_exact_node_match": {"matched": 831, "total": 831, "nodes": 4741433},
+  "k4_libc_replay": {
+    "total": 25849,
+    "closed_at_k4": 25848,
+    "leaf_cutoff_at_k4": [24862271],
+    "leaf_cutoff_closed_at_k8": {"case": 24862271, "flag": 0, "nodes": 223},
+    "exact_node_matches_at_k4": 11077
+  },
+  "verbatim_verify_py": {
+    "inventory": "PASS",
+    "section_B": {"status": "COMPLETE", "cases": 40, "nodes": 468200, "wall_s": 179.62, "user_s": 172.15},
+    "section_C": {"status": "COMPLETE", "cases": 7, "nodes": 255591, "wall_s": 140.28, "user_s": 134.83},
+    "all_on_macos_libcxx": "ABORTED_ON_K4_SORT_TIE_BREAKING (F1)"
+  },
+  "timing": {
+    "non_k4_3_cores_wall_s": 428.14,
+    "non_k4_user_s": 1214.84,
+    "non_k4_sys_s": 6.35,
+    "k4_1_core_wall_s": 334.37,
+    "combined_cpu_s_approx": 1549.21
+  },
+  "cleanroom_checks": {
+    "exact_rational_premises": true,
+    "burnside_orbits": 60645,
+    "ff_entries_checked": 5137712,
+    "ff_tight_decimal_checks": 4911385,
+    "ff_inward_violations": 0,
+    "strip_shift_violations": 0,
+    "continuous_contacts_tested": 100000,
+    "continuous_contact_failures": 0,
+    "disk_exclusion_cleanroom_checked": 2025,
+    "disk_exclusion_disagreements": 0,
+    "angular_cleanroom_masks_closed": 15,
+    "pattern_P_not_closed_cleanroom": true
+  },
+  "compiler_and_ubsan": {
+    "compiler": "Apple clang version 21.0.0 (arm64-apple-darwin25.5.0)",
+    "wall_wextra_warnings": 0,
+    "controls_sh_ubsan": "8/8 PASS (188,180 rational contacts each)",
+    "enumerate_ubsan": "PASS (26,634 survivors, 0 UB)",
+    "boxes_ubsan_slice": "39 cases across all 6 active profiles (incl. all 7 of C), 0 UB"
+  },
+  "mutants": {
+    "total": 8,
+    "passed": 8,
+    "details": {
+      "M1_pattern_P_not_excluded": true,
+      "M2_feasible_D10000_not_excluded": true,
+      "M3_relaxed_C_vacuous_corner_not_excluded": true,
+      "M4_relaxed_B_wide_strip_not_excluded": true,
+      "M5a_dropped_row_rejected": true,
+      "M5b_duplicate_row_rejected": true,
+      "M5c_wrong_symmetry_run_mask_rejected": true,
+      "M5d_tampered_node_count_rejected": true
+    }
+  },
+  "non_blocking_findings": [
+    {
+      "id": "F1",
+      "severity": "non-blocking portability",
+      "summary": "std::sort in boxes.cpp:265 lacks a tie-breaker; on macOS libc++ this changes K=4 edge order, causing bucket cap exhaustion (e.g. 24983415: 11,373 vs 10,947) and one flag=1 80-tick leaf cutoff (24862271: 1,938 nodes at K=4, closes in 223 nodes at K=8). All 831 non-K=4 cases are unaffected (100% exact node match)."
+    },
+    {
+      "id": "F2",
+      "severity": "non-blocking packaging",
+      "summary": "Internal README.md and Boundary-check.pdf retain private-review headers while root LICENSE is MIT naming only David Park; adding explicit co-author MIT attribution for Joost de Winter's reconstructed files in any future release would keep provenance unambiguous."
+    },
+    {
+      "id": "F3",
+      "severity": "non-blocking housekeeping",
+      "summary": "Profiles 160 and 243 are declared in verify.py and tested in controls.sh but have 0 rows in cases.csv."
+    }
+  ]
+}

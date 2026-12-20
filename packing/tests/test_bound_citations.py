@@ -1107,9 +1107,10 @@ RECORDED_LINKS: dict[tuple[int, str], tuple[list[str], list[str]]] = {
     # then its mixed bound on a declared net, which T-096 replays, until 2026-10-06; then
     # its bound on a finer declared net, which sqverify-fast decides (T-099), then later
     # that day its check2 bound on the finest net yet (T-102), since 7 December 2026
-    # Joost de Winter's issue-1042 lower bound (T-374), and since 13 December 2026 his
-    # issue-1222 border derivation from T-367 at n = 27 (T-396).
-    (18, "lower"): (["T-396"], ["T-396"]),
+    # Joost de Winter's issue-1042 lower bound (T-374), since 13 December 2026 his
+    # issue-1222 border derivation from T-367 at n = 27 (T-396), and since 19 December
+    # 2026 Gold14526's 21-mark exclusion bound s(18) > 963/200 = 4.815 (T-445).
+    (18, "lower"): (["T-445"], ["T-445"]),
 }
 
 
@@ -1297,7 +1298,7 @@ def test_the_star_marks_recent_results_whoever_proved_them() -> None:
     # (T-079); the credit names the lineage the source names.
     assert lines[12]["text"] == "unnir after Daniel, Ryu, Levy 2026, GitHub"
     assert lines[18]["recent"]
-    assert lines[18]["text"] == "de Winter after wlo2, Li et al. 2026, GitHub"
+    assert lines[18]["text"] == "Gold14526 after Mira Cult 2026, GitHub"
     assert all(line["recent"] for line in lines.values() if line and line["basis"] == "project")
     assert not lines[6]["recent"]  # Kearney and Shiu 2002
 
