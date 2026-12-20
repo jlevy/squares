@@ -1596,7 +1596,7 @@ fixed_deficit_families:
   - id: A-041
     deficit: 6
     theorem_range: "All k >= 9 registered V3/C3 (T-424 k = 9; T-425 k = 10; T-426 11 <= k <= 31; T-421 k = 14; T-427 uniform a, b >= 14 giving all k >= 14)"
-    small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 4 (s(10) = 3 + sqrt(2)/2 < 4) and k = 5 (s(19) < 5 already proved by packing witness; exact s(19) = 3 + 4 sqrt(2)/3 reviewed V3/C3 in #1329 awaiting registration) false; k = 6, 7, 8 (n = 30, 43, 58) open"
+    small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 4 (s(10) = 3 + sqrt(2)/2 < 4) and k = 5 (s(19) = 3 + 4 sqrt(2)/3 < 5, T-436 V3/C3) false; k = 6, 7, 8 (n = 30, 43, 58) open"
     standing: verified
     rungs: {V: 3, C: 3, S: 5}
     proof_route: "Karakuş s(75) = 9 (T-424, V3/C3) and uniform rectangle bound a, b >= 14 giving all k >= 14 (T-427, V3/C3); de Winter s(94) = 10 and 11 <= k <= 31 (T-425, T-426, V3/C3); Vachharajani s(190) = 14 (T-421, V3/C3) and Lean 4.36.0 k >= 11 formalization (T-428, V0/C1, replay deferred under think-gyoy)."
@@ -1611,18 +1611,19 @@ fixed_deficit_families:
 
   - id: A-042
     deficit: 7
-    theorem_range: "All k >= 11 Stage 4 reviewed V3/C3 (Dec 19 reviews #1333, #1325, #1330, #1331 awaiting Stage 5 registration)"
-    small_k_status: "11 <= k <= 14 (#1333), 15 <= k <= 18 (#1325), 19 <= k <= 33 (#1330), and uniform k >= 22 (#1331, Lean cells k = 19..21 V0/C1) all V3/C3 reviewed awaiting registration; k = 5, 6 false (s(18), s(29) < k); k = 7..10 open (strict lower bounds in #1333)"
-    standing: partial
-    rungs: {V: 3, C: 3}
-    proof_route: "Karakuş local-compensation and charge certificates for 11 <= k <= 14 (#1333, V3/C3); de Winter pure line-charge certificates for 15 <= k <= 18 (#1325, V3/C3) and 19 <= k <= 33 (#1330 line.cpp, V3/C3; directional selectors used only on lower bounds n = 30, 58); Vachharajani uniform k >= 22 periodic-measure proof (#1331, V3/C3)."
+    theorem_range: "All k >= 11 registered V3/C3 (T-437 11 <= k <= 14; T-439 15 <= k <= 18; T-442 19 <= k <= 33; T-443 uniform k >= 22)"
+    small_k_status: "k >= 11 all V3/C3 (T-437, T-439, T-442, T-443; Lean cells k = 19..21 in T-444 stay V0/C1); k = 5 (s(18) = (7 + sqrt(7))/2 < 5, T-383 V3/C3) and k = 6 (s(29) < 6) false; k = 7..10 open (strict lower bounds in T-438)"
+    standing: verified
+    rungs: {V: 3, C: 3, S: 5}
+    proof_route: "Karakuş local-compensation and charge certificates for 11 <= k <= 14 (T-437 / #1333, V3/C3); de Winter pure line-charge certificates for 15 <= k <= 18 (T-439 / #1325, V3/C3) and 19 <= k <= 33 (T-442 / #1330 line.cpp, V3/C3; directional selectors used only on lower bounds n = 30, 58 in T-441); Vachharajani uniform k >= 22 periodic-measure proof (T-443 / #1331, V3/C3; Lean 4.36.0 cells k = 19..21 registered as T-444, V0/C1)."
+    result_ids: [T-437, T-439, T-442, T-443, T-444]
     review_artifacts:
       - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
       - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
       - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
     contributors: [poojan-vachharajani, joost-de-winter, hakan-karakus]
-    note: "All four December 19 Stage 4 reviews reached V3/C3 covering every integer k >= 11 (with k = 19..21 cross-confirmed via #1330 while #1331 Lean cells stand at V0/C1) and await Stage 5 registration into results.yaml; #1325 also verifies unused-area corollaries s(n)^2 > n + 6.125 across 180 counts k^2 < n <= (k+1)^2 - 7 (9 <= k <= 17) and s(n)^2 > n + 6 on 66..74. Only k = 7..10 remain open."
+    note: "Registered at V3/C3 across every integer k >= 11 on 19 December 2026 (Wave 2B: T-437, T-439, T-442, T-443, with k = 19..21 cross-confirmed via T-442 while T-444 Lean cells stay V0/C1). Companion registrations T-440 (#1325) and T-454 (#1344) also prove the unused-area corollary s(n)^2 > n + 49/8 across all 276 counts for 9 <= k <= 20 (with s(n)^2 > n + 6 on 66..74). Only k = 7..10 remain open."
 
 pending_intake:
   - id: A-032
