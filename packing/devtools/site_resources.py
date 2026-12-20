@@ -1038,32 +1038,29 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
     ),
     (
         "https://github.com/jlevy/squares/issues/1286",
-        "Issue #1286: s(38) > 6.580002039 and restricted G\u00f6bel staircase theorem",
+        "Issue #1286: s(38) bound and G\u00f6bel staircase",
         "Gold14526",
         (
-            "Strict lower bound s(38) > 6580002039/1000000000 by near-axis refinement and"
-            " shrinking (T-449, V3/C3, superseded by T-441) and clean-room-confirmed"
-            " restricted G\u00f6bel staircase threshold 6 + 1/\u221a2 (T-450, V3/C3)."
+            "s(38) > 6.580002039 (T-449) and restricted staircase threshold"
+            " 6 + 1/\u221a2 (T-450, V3/C3)."
         ),
     ),
     (
         "https://github.com/jlevy/squares/issues/1287",
-        "Issue #1287: s(18) > 963/200 and s(19) > 4883/1000 by 21-mark exclusion",
+        "Issue #1287: s(18) > 963/200 and s(19) > 4883/1000",
         "Gold14526",
         (
-            "Strict lower bounds s(18) > 963/200 = 4.815 (standing at n = 18, closing"
-            " 93.2% of the verified gap to T-383) and s(19) > 4883/1000 = 4.883"
-            " (superseded by T-436), confirmed at V3/C3 (T-445)."
+            "21-mark exclusion lower bounds at n = 18 (standing, 4.815) and"
+            " n = 19 (T-445, V3/C3)."
         ),
     ),
     (
         "https://github.com/jlevy/squares/issues/1314",
-        "Issue #1314: n = 28 lower bound, centre-only 7/16 stability, near-axis exclusion",
+        "Issue #1314: n = 28 bound, stability, exclusion",
         "Gold14526",
         (
-            "Historical bound s(28) > 57467/10000 (T-446, V3/C3, superseded by T-440),"
-            " centre-only 7/16 stability and escape barrier past L* + 0.0002 (T-447,"
-            " V3/C3), and 25-parallel near-axis exclusion (T-448, V3/C2)."
+            "s(28) > 5.74670 (T-446), 7/16 centre stability (T-447), and"
+            " 25-parallel exclusion (T-448)."
         ),
     ),
 )
