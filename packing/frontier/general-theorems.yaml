@@ -183,7 +183,7 @@ theorems:
       - packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md
       - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
       - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
-    note: "Every fixed-shape 45-degree family wastes linear area ~ s and is provably beaten by O(x^{3/5}) constructions for large n (X-049): Joost de Winter (#1270, V3/C3, awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), far below Ellsworth's win over the a = 44 diagonal strip at n = 2043. Separately, Gold14526 (#1286 Claim C3, V3/C3) proved that fixing two opposing Göbel staircase rims at n = 38 forces the restricted threshold 6 + 1/sqrt(2)."
+    note: "Every fixed-shape 45-degree family wastes linear area ~ s and is provably beaten by O(x^{3/5}) constructions for large n (X-049): Joost de Winter (#1270, V3/C3, awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), far below Ellsworth's win over the a = 44 diagonal strip at n = 2043. Separately, Gold14526 (T-450 / #1286 Claim C3, V3/C3, S2) proved that fixing 29 Göbel staircase cells at n = 38 forces the restricted threshold 6 + 1/sqrt(2)."
 
   - id: G-011
     theme: construction_families
@@ -245,17 +245,17 @@ theorems:
     year: 2026
     status: verified
     rungs: {V: 3, C: 1, S: 3}
-    result_ids: [T-012, T-013, T-014, T-261, T-402, T-423]
+    result_ids: [T-012, T-013, T-014, T-261, T-402, T-423, T-447, T-448]
     review_artifact: docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
     repo_refs:
       - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
-    note: "Shows first-order rigidity is too strong for square packing; Connelly-Whiteley second-order stress tests and interval-exact local certificates resolve isolation (T-012..T-014, T-402, T-423 are V3/C3; T-261 is V3/C1, setting the aggregate C rung). Gold14526's #1314 (V3/C3, Dec 19 addendum awaiting registration) further proves centre-only stability at n = 28 with radius 7/16 (zero initial angular assumption, 11x wider than T-423), a reconfiguration escape barrier strictly above L_* + 0.0002, and that >= 25 axis-parallel tiles force L >= 5 + 2/sqrt(5)."
+    note: "Shows first-order rigidity is too strong for square packing; Connelly-Whiteley second-order stress tests and interval-exact local certificates resolve isolation (T-012..T-014, T-402, T-423, T-447 are V3/C3; T-448 is V3/C2; T-261 is V3/C1, setting the aggregate C rung). Gold14526's T-447 (#1314, V3/C3, S3) proves centre-only stability at n = 28 with radius 7/16 (zero initial angular assumption, 11x wider than T-423) and a reconfiguration escape barrier strictly above L_* + 0.0002, while T-448 (V3/C2, S2) excludes near-axis packings with >= 25 nearly parallel tiles below 5.82445."
 
   - id: G-016
     theme: rigidity_and_moduli
     title: Global uniqueness at n = 11 and closed six-ball moduli space at n = 17
     statement: "\\mathcal{M}_{11} / (D_4 \\times S_{11}) \\cong \\{\\mathrm{pt}\\}; \\quad \\mathcal{M}_{17} / (D_4 \\times S_{17}) \\cong D^6 \\text{ with tilt stability } 560(S - L)."
-    scope: "Exact optimal moduli classifications for n = 11 (T-060 V3/C3, T-112 V3/C2, partial Lean #1297) and n = 17 (T-417..T-419 V3/C3)"
+    scope: "Exact optimal moduli classifications for n = 11 (T-060 V3/C3, T-112 V3/C2, partial Lean T-452 V0/C1) and n = 17 (T-417..T-419 V3/C3)"
     authors: [Walter Trump, Manasseh Ahmed, Joshua Levy, DrTorkal, Hiroaki Hosono]
     contributors: [walter-trump, manasseh-ahmed, joshua-levy, drtorkal, hiroaki-hosono]
     year: 2026
@@ -264,7 +264,7 @@ theorems:
     result_ids: [T-060, T-112, T-417, T-418, T-419]
     review_artifact: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
     repo_refs: [docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md]
-    note: "Contrasts point uniqueness at n = 11 (T-060 V3/C3, T-112 V3/C2 setting the aggregate C rung, plus partial Lean replay by wand125 in #1297) with a positive-dimensional optimal moduli space D^6 at n = 17 (T-417..T-419 V3/C3); Joost de Winter's unreviewed ten_squares/ watch (think-lffy) investigates a 5-parameter component at n = 10."
+    note: "Contrasts point uniqueness at n = 11 (T-060 V3/C3, T-112 V3/C2 setting the aggregate C rung, plus Hosono's Lean 4 eight-layouts formalization T-452 / #1297 at V0/C1) with a positive-dimensional optimal moduli space D^6 at n = 17 (T-417..T-419 V3/C3); Joost de Winter's unreviewed ten_squares/ watch (think-lffy) investigates a 5-parameter component at n = 10."
 
   - id: G-017
     theme: rigidity_and_moduli
@@ -313,14 +313,15 @@ theorems:
     theme: duality_and_obstructions
     title: Park-de Winter necessary wall-centre condition for s(30) < 6
     statement: "s(30) < 6 \\implies \\ge 13 \\text{ unit-square centres lie within } < \\tfrac{497}{400} \\text{ of a container wall}"
-    scope: "Single-count structural necessary condition at n = 30 via the rotated-square l_1 wall bound (U - 1/2)^2 + (V - 1/2)^2 >= 1/4 (#1328, awaiting registration; claims no numerical bound on s(30))"
+    scope: "Single-count structural necessary condition at n = 30 via the rotated-square l_1 wall bound (U - 1/2)^2 + (V - 1/2)^2 >= 1/4 (T-453 / #1328, V3/C3, S2; claims no numerical bound on s(30))"
     authors: [David William Park, Joost de Winter]
     contributors: [david-park, joost-de-winter]
     year: 2026
     status: verified
-    rungs: {V: 3, C: 3}
+    rungs: {V: 3, C: 3, S: 2}
+    result_ids: [T-453]
     review_artifact: docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
-    note: "Blind Stage 4 review (#1328, Dec 19 2026) verified the reduction, wall inequality (1), all 5,137,712 lookup-table entries against 50-digit Decimal infima, and full 26,680/26,680 case replay at V3/C3 (awaiting registration; S rung unassigned)."
+    note: "Registered as T-453 (V3/C3, S2, Wave 2C): blind Stage 4 review (#1328, Dec 19 2026) verified the reduction, wall inequality (1), all 5,137,712 lookup-table entries against 50-digit Decimal infima, and full 26,680/26,680 case replay."
 
   - id: G-020
     theme: duality_and_obstructions

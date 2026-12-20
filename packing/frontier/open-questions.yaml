@@ -207,15 +207,16 @@ questions:
     attributed_to: Erich Friedman (DS7 Conjecture 1, 1998)
     current_state: >
       True for all best-known packings through k = 18 and now proved at V3/C3 for every fixed
-      deficit c <= 6 above threshold (c = 0..3 direct; c = 6 for all k >= 9 via T-421 and
-      T-424..T-427, which also close c = 4 for k >= 5 and c = 5 for k >= 7 by monotonicity),
-      plus c = 7 Stage 4 reviewed at V3/C3 for all k >= 11 (#1333, #1325, #1330, #1331,
-      awaiting registration). Does not follow from c*(k) -> infinity.
+      deficit c <= 7 above threshold (c = 0..3 direct; c = 6 for all k >= 9 via T-421 and
+      T-424..T-427, which also close the k >= 9 tails of c = 4 and c = 5 by monotonicity
+      alongside earlier small-k covers; and c = 7 for all k >= 11 via Wave 2B registrations
+      T-437, T-439, T-442, T-443, with T-444 Lean cells at V0/C1). Does not follow from
+      c*(k) -> infinity.
     lean_conjecture:
       symbol: FriedmanMonotone
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
     dynamic_metric: c_star_staircase
-    related_ids: [T-064, T-081, T-298, T-424, T-425, T-426, T-427, A-039, A-040, A-041, A-042]
+    related_ids: [T-064, T-081, T-298, T-424, T-425, T-426, T-427, T-437, T-439, T-442, T-443, A-039, A-040, A-041, A-042]
 
   - id: Q-012
     actor: c_star
@@ -253,22 +254,23 @@ questions:
 
   - id: Q-014
     actor: c_star
-    title: Fixed-deficit frontier and replay backlog (c = 4, 5, 6, 7, 8+)
-    statement: "\\text{Register } c = 7 \\ (k \\ge 11); \\text{ decide small } k \\ (s(12), s(31), c = 6 \\text{ at } k = 6..8, c = 7 \\text{ at } k = 7..10); \\text{ attack } c = 8; \\text{ replay direct covers T-081, T-298, and Lean T-428.}"
+    title: Fixed-deficit frontier and replay backlog (c = 4..7 small k, c = 8+)
+    statement: "\\text{Decide small } k \\ (s(12), s(31), c = 6 \\text{ at } k = 6..8, c = 7 \\text{ at } k = 7..10); \\text{ attack } c = 8; \\text{ replay direct covers T-081, T-298 and Lean T-428, T-444.}"
     status: open_question
     scope: family
     attributed_to: Squares Project (2026)
     current_state: >
-      c = 0..6 are now verified V3/C3 above threshold (19 Dec 2026 registrations T-424..T-427
-      completed c = 6 for all k >= 9 and closed c = 4 for k >= 5 and c = 5 for k >= 7 by
-      monotonicity); direct periodic covers T-081 (c = 4, 226 CPU-h), T-298 (c = 5, 145-180
-      CPU-h), and Vachharajani's Lean formalization T-428 (c = 6, k >= 11, ~1,700 CPU-h,
-      think-gyoy) remain V0/C1 as independent-route replays. c = 7 reached V3/C3 across all
-      k >= 11 in four Dec 19 Stage 4 reviews (#1333 11 <= k <= 14, #1325 15 <= k <= 18, #1330
-      19 <= k <= 33, #1331 uniform k >= 22 + Lean cells k = 19..21) awaiting Stage 5
-      registration; small cases s(12) = 4, s(31) = 6, c = 6 at k = 6..8, and c = 7 at
-      k = 7..10 remain open in the verified lane, and c = 8 is the next family frontier.
-    related_ids: [T-064, T-081, T-298, T-397, T-421, T-424, T-425, T-426, T-427, T-428, A-039, A-040, A-041, A-042]
+      c = 0..7 are now verified V3/C3 above threshold: 19 Dec 2026 registrations T-424..T-427
+      completed c = 6 for all k >= 9 (closing the k >= 9 tails of c = 4 and c = 5 by
+      monotonicity alongside earlier small-k covers), and Wave 2B registrations T-437 (11 <= k
+      <= 14), T-439 (15 <= k <= 18), T-442 (19 <= k <= 33), and T-443 (uniform k >= 22) closed
+      c = 7 for every k >= 11 at V3/C3. Direct periodic covers T-081 (c = 4, 226 CPU-h), T-298
+      (c = 5, 145-180 CPU-h), and Vachharajani's Lean formalizations T-428 (c = 6, k >= 11,
+      ~1,700 CPU-h, think-gyoy) and T-444 (c = 7 Lean cells k = 19..21) remain V0/C1 as
+      independent-route replays; small cases s(12) = 4, s(31) = 6, c = 6 at k = 6..8, and
+      c = 7 at k = 7..10 remain open in the verified lane, and c = 8 is the next family
+      frontier.
+    related_ids: [T-064, T-081, T-298, T-397, T-421, T-424, T-425, T-426, T-427, T-428, T-437, T-439, T-442, T-443, T-444, A-039, A-040, A-041, A-042]
     review_artifacts:
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
@@ -427,16 +429,17 @@ questions:
     current_state: >
       Semialgebraic curve selection makes plateau-optimality a connected-component property.
       Optimal moduli can be a single point (n = 11, G-016) or a closed 6-ball D^6 (n = 17,
-      T-418), while at n = 19 Migael Strydom (#1329, V3/C3 awaiting registration) certifies
-      optimal packings in at least two distinct cell occupancy classes (W and A) without
-      classifying full M_19; at n = 28, Gold14526 (#1314, V3/C3 awaiting registration) proved
-      centre-only stability radius 7/16 and a reconfiguration escape barrier strictly above
-      L_* + 0.0002; at n = 149 Daniel's exact IP model finds >470 mutually unreachable
-      alternatives sharing the Göbel strip side. Unreviewed watches include de Winter's
-      ten_squares/ (5-parameter n = 10 component, think-lffy) and Mira's third n = 18 optimal
-      layout (think-x05n). Quantitative grid-escape distance for c > c*(k) and general
+      T-418), while at n = 18 Mira Cult (T-383, promoted V3/C3 with Gold14526 T-455) establishes
+      both Hämäläinen's 8-tilt and a 6-tilt optimal packing over Q(sqrt(7)), and at n = 19
+      Migael Strydom (T-436, V3/C3) certifies optimal packings in at least two distinct cell
+      occupancy classes (W and A) without classifying full M_19; at n = 28, Gold14526 (T-447,
+      V3/C3) proved centre-only stability radius 7/16 and a reconfiguration escape barrier
+      strictly above L_* + 0.0002; at n = 149 Daniel's exact IP model finds >470 mutually
+      unreachable alternatives sharing the Göbel strip side. Unreviewed watches include de
+      Winter's ten_squares/ (5-parameter n = 10 component, think-lffy) and Mira's third n = 18
+      optimal layout (think-x05n). Quantitative grid-escape distance for c > c*(k) and general
       stability remain open.
-    related_ids: [G-015, G-016, T-418, T-419, T-423]
+    related_ids: [G-015, G-016, T-383, T-418, T-419, T-423, T-436, T-447]
     review_artifacts:
       - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
       - docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
@@ -450,15 +453,16 @@ questions:
     attributed_to: Squares Project (epistemics.md)
     current_state: >
       Short-wall local Lean replays (~2-5 min each) can immediately promote Daniel #1245, Bian
-      #1143, Karakuş T-386, and T-395 Lean (think-iie2). Heavy replays remain pending for
-      direct-cover independent checks T-081 (226 CPU-h) and T-298 (145-180 CPU-h, though c = 4
-      and c = 5 are now closed at V3/C3 by monotonicity from T-424..T-427), Hosono T-180
-      (~4,294 CPU-h), Vachharajani T-428 (#1306 Lean c = 6, ~1,700 CPU-h, think-gyoy), Lee
-      T-385 (#1142 HOL Light s(12) = 4), Bystrov #1293 (Lean s(18), ~13.6 CPU-h), and Hosono
-      #1297 (Lean n = 11 eight layouts, 42 witness modules). Human mathematical refereeing is
-      absent across the entire 2025-2026 asymptotic wave.
+      #1143, Karakuş T-386, and T-395 Lean (think-iie2). Heavy independent-route replays remain
+      pending for direct covers T-081 (226 CPU-h) and T-298 (145-180 CPU-h, though c = 4..7 are
+      now closed at V3/C3 above threshold), Hosono T-180 (~4,294 CPU-h), Vachharajani Lean
+      T-428 (c = 6, ~1,700 CPU-h, think-gyoy) and T-444 (c = 7 Lean cells k = 19..21), Lee
+      T-385 (#1142 HOL Light s(12) = 4), Bystrov T-451 (#1293 Lean s(18), ~13.6 CPU-h, though
+      n = 18 is now proved V3/C3 via T-383/T-455), and Hosono T-452 (#1297 Lean n = 11 eight
+      layouts, 42 witness modules). Human mathematical refereeing is absent across the entire
+      2025-2026 asymptotic wave.
     dynamic_metric: v4_c4_gap
-    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, T-081, T-180, T-298, T-385, T-428]
+    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, T-081, T-180, T-298, T-383, T-385, T-428, T-444, T-451, T-452]
     review_artifacts:
       - docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
       - docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
