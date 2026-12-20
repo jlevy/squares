@@ -231,6 +231,32 @@ body {
   --site-table-bleed-from: 74rem;
   --site-table-max: var(--site-results-table-max);
 }
+/* When a site page carries KPress's sticky left TOC rail (`min-width: 75rem`), the
+   reading column is left-aligned in grid column 2 after the 15rem rail and 3rem gap.
+   Symmetric negative `margin-inline` would pull `.site-wide` figures and tables left
+   across the TOC; anchor them flush with the reading column and bleed rightward only,
+   capped at KPress's own trailing-edge budget (`100cqw - 23rem`). */
+@container kpress-doc (min-width: 75rem) {
+  .kpress-content-with-toc:has(.kpress-toc) .site-page .site-wide:not(.site-cards-frame) {
+    --site-wide-room: max(100%, calc(100cqw - 23rem));
+    inline-size: min(var(--site-wide), var(--site-wide-room));
+    margin-inline: 0;
+    max-width: min(var(--site-wide), var(--site-wide-room));
+  }
+  .kpress-content-with-toc:has(.kpress-toc)
+    .site-page
+    .site-wide:is(.site-table-wrap, :has(> .site-table-wrap)) {
+    --site-table-grow: max(0px, 100vw - var(--site-table-bleed-from));
+    --site-table-wide: min(
+      var(--site-table-max),
+      var(--site-wide-room),
+      calc(var(--site-wide) + var(--site-table-grow))
+    );
+    inline-size: var(--site-table-wide);
+    margin-inline: 0;
+    max-width: var(--site-table-wide);
+  }
+}
 .site-hero {
   text-align: center;
 }

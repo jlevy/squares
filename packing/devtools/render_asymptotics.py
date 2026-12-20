@@ -757,16 +757,18 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
                 low_step_pts.append(f"{sx(yr):.1f},{sy(best_low):.1f}")
 
     elems: list[str] = []
-    for exp_tick, lbl in (
-        (0.50, "1/2 = 0.500"),
-        (5 / 9, "5/9 = 0.556"),
-        (0.60, "3/5 = 0.600"),
-        (0.625, "5/8 = 0.625"),
-        (7 / 11, "7/11 = 0.636"),
+    for exp_tick, lbl, label_dy in (
+        (0.50, "1/2 = 0.500", 0.0),
+        (5 / 9, "5/9 = 0.556", 0.0),
+        (0.60, "3/5 = 0.600", 0.0),
+        (0.625, "5/8 = 0.625", 2.0),
+        (7 / 11, "7/11 = 0.636", -2.0),
     ):
         yy = sy(exp_tick)
         elems.append(_svg_line("asym-grid", x0, yy, x1, yy))
-        elems.append(_svg_text("asym-label-muted", x0 - 8, yy + 4, lbl, anchor="end"))
+        elems.append(
+            _svg_text("asym-label-muted", x0 - 8, yy + 4 + label_dy, lbl, anchor="end")
+        )
 
     elems.extend(
         [
@@ -1277,7 +1279,7 @@ def executive_frontier_cards() -> str:
         ),
     )
     items = "".join(
-        f'<a class="site-card" href="{href}" data-go="scroll" data-card-size="medium">'
+        f'<a class="site-card" href="{href}" data-go="scroll" data-card-size="small">'
         f'<span class="site-card-label">{_esc(label)}</span>'
         f'<span class="site-card-value">{value}</span>'
         f'<span class="site-card-note">{note_html}</span>'
@@ -1285,9 +1287,7 @@ def executive_frontier_cards() -> str:
         for label, value, note_html, href in cards
     )
     return (
-        '<div class="site-cards-frame site-wide">'
-        f'<div class="site-cards" data-cards-most="3">{items}</div>'
-        "</div>"
+        f'<div class="site-cards-frame site-wide"><div class="site-cards">{items}</div></div>'
     )
 
 
