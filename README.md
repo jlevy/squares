@@ -82,39 +82,44 @@ The most significant since August 2026:
   The [case record](packing/frontier/n-011.md) and
   [review](docs/project/reviews/review-2026-09-29-n11-optimality.md) state what the
   confirmation depends on.
-- **Infinite fixed-deficit families through $c = 6$ (and $c = 7$ in review):** Evan
-  Daniel proved $s(k^2 - 3) = k$ for every $k \ge 6$
-  ([T-064](packing/frontier/RESULTS.md)) and $s(21) = 5$, $s(32) = 6$, $s(45) = 7$, and
-  $s(60) = 8$ ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)). Direct
-  periodic covers for $c = 4$ (Evan Daniel,
-  [T-081](https://squaremath.org/result/t-081.html)) and $c = 5$ (Mohsen Khalili and
-  Sara Gharabaghi, [T-298](https://squaremath.org/result/t-298.html)) remain `V0/C1`
-  pending full independent replay, alongside Benjamin Greff’s verified
-  $s(95) = s(96) = 10$ ([T-191](https://squaremath.org/result/t-191.html)). On 19
-  December 2026, Poojan Vachharajani’s $s(190) = 14$
-  ([T-421](packing/frontier/RESULTS.md)), Hakan Karakuş’s $s(75) = 9$ and uniform
-  $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all $k \ge 14$
-  ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s $s(94) = 10$ and
-  $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md)) verified
-  $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—closing the $k \ge 9$ tails of $c = 4$
-  and $c = 5$ at `V3/C3` by monotonicity alongside earlier small-`k` `V3/C3` covers
-  ($c = 4$ for $k \ge 5$, $c = 5$ for $k \ge 7$), while Vachharajani’s Lean 4.36.0
-  formalization [T-428](packing/frontier/RESULTS.md) stays `V0/C1`. Four December 19
-  Stage 4 `V3/C3` reviews (`#1333`, `#1325`, `#1330`, and `#1331`’s uniform $k \ge 22$
-  proof, with its unbuilt Lean cells $k = 19\ldots 21$ at `V0/C1`) also cover $c = 7$
-  for all $k \ge 11$ awaiting registration.
-- **Seventeen squares settled:** on 15 December 2026 DrTorkal proved that John Bidwell’s
-  1998 packing is optimal, establishing $s(17) = 4.67553009360455\ldots$ at `V3/C3`
-  ([T-417](packing/frontier/RESULTS.md)), together with the exact optimal moduli space
-  $D^6$ and non-solvable Galois group $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$
+- **Infinite fixed-deficit families through $c = 7$:** Evan Daniel proved
+  $s(k^2 - 3) = k$ for every $k \ge 6$ ([T-064](packing/frontier/RESULTS.md)) and
+  $s(21) = 5$, $s(32) = 6$, $s(45) = 7$, and $s(60) = 8$
+  ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)). Direct periodic covers
+  for $c = 4$ (Evan Daniel, [T-081](https://squaremath.org/result/t-081.html)) and
+  $c = 5$ (Mohsen Khalili and Sara Gharabaghi,
+  [T-298](https://squaremath.org/result/t-298.html)) remain `V0/C1` pending full
+  independent replay, alongside Benjamin Greff’s verified $s(95) = s(96) = 10$
+  ([T-191](https://squaremath.org/result/t-191.html)). On 19 December 2026, Poojan
+  Vachharajani’s $s(190) = 14$ ([T-421](packing/frontier/RESULTS.md)), Hakan Karakuş’s
+  $s(75) = 9$ and uniform $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all
+  $k \ge 14$ ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s
+  $s(94) = 10$ and $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md))
+  verified $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—closing the $k \ge 9$ tails
+  of $c = 4$ and $c = 5$ at `V3/C3` by monotonicity alongside earlier small-`k` `V3/C3`
+  covers ($c = 4$ for $k \ge 5$, $c = 5$ for $k \ge 7$), while Vachharajani’s Lean
+  4.36.0 formalization [T-428](packing/frontier/RESULTS.md) stays `V0/C1`. Wave 2B also
+  registered $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$
+  ([T-437, T-439, T-442, T-443](packing/frontier/RESULTS.md), with Vachharajani’s
+  unbuilt Lean cells $k = 19\ldots 21$ registered as
+  [T-444](packing/frontier/RESULTS.md) at `V0/C1`).
+- **Seventeen, eighteen, and nineteen squares settled:** on 15 December 2026 DrTorkal
+  proved that John Bidwell’s 1998 packing is optimal, establishing
+  $s(17) = 4.67553009360455\ldots$ at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
+  together with the exact optimal moduli space $D^6$ and non-solvable Galois group
+  $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$
   ([T-418–T-420](packing/frontier/RESULTS.md)). Earlier on 12 October 2026, two separate
   routes had reported the same value: Marc Leonard Overbeck’s conditional candidate
   proof ([T-153](packing/frontier/RESULTS.md),
   [#557](https://github.com/jlevy/squares/issues/557), remaining at `V0/C1`) and Oscar
   Fitzharding’s Lean 4 proof ([T-154](packing/frontier/RESULTS.md),
   [#565](https://github.com/jlevy/squares/issues/565), at `V3/C1` pending an independent
-  full build). The [case record](packing/frontier/n-017.md) holds the proved value and
-  evidence chain.
+  full build). On 19–20 December 2026, Migael Strydom settled $s(19) = 3 + 4\sqrt{2}/3$
+  at `V3/C3` ([T-436](packing/frontier/RESULTS.md)), and Mira Cult’s
+  $s(18) = (7 + \sqrt{7})/2$ reached `V3/C3` via Gold14526’s independent replay and
+  audit ([T-383, T-455](packing/frontier/RESULTS.md), alongside Viktor Bystrov’s Lean 4
+  formalization [T-451](packing/frontier/RESULTS.md) at `V0/C1`). The
+  [case records](packing/frontier/STATUS.md) hold the proved values and evidence chains.
 
 ## Papers
 
