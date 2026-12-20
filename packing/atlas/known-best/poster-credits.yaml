@@ -425,6 +425,18 @@ poster_credits:
         - "ofitzharding"
         - "@ofitzharding"
       credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-16"
+          horizon_min_n: 19
+          sources:
+            - "[Fitzharding n19 Lean 2026]"
+            - "T-194"
+        - category: "optimality"
+          first_date: "2026-10-16"
+          horizon_min_n: 19
+          sources:
+            - "[Fitzharding n19 Lean 2026]"
+            - "T-194"
         - category: "formalizations"
           first_date: "2026-10-12"
           horizon_min_n: 17
@@ -1273,6 +1285,26 @@ poster_credits:
             - "[Stromquist Memo I]"
             - "[Stromquist Memo II]"
             - "[Stromquist 2003]"
+
+    - label: "Strydom"
+      contributor_id: "migael-strydom"
+      entity_kind: "person"
+      aliases:
+        - "Migael Strydom"
+        - "migaelstrydom"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-19"
+          horizon_min_n: 19
+          sources:
+            - "[Strydom s19 2026-12-19]"
+            - "T-436"
+        - category: "optimality"
+          first_date: "2026-12-19"
+          horizon_min_n: 19
+          sources:
+            - "[Strydom s19 2026-12-19]"
+            - "T-436"
 
     - label: "Tokoharu"
       contributor_id: "tokoharu"
