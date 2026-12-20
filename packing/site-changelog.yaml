@@ -6,6 +6,59 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: de-winter-t458-k2-minus-8-family
+  date: '2026-12-20'
+  title: 'Eight-Deletion Shrinkage Family k − s(k² − 8) < 0.95/k for All k ≥ 10 Confirmed at V3/C2 (T-458)'
+  significance:
+    score: 4
+    rationale: >-
+      Establishes the first uniform infinite eight-deletion shrinkage family bounding
+      k minus s(k squared minus 8) strictly below 0.95 over k for every integer k at least
+      10, sharpening to 0.875 over k and bounding nine deletions below 1.75 over k for all
+      k at least 32, alongside five raised strict beyond-horizon lower bounds at 833, 891,
+      892, 952, and 953 by non-uniform contraction of Vachharajani’s periodic measure
+      (T-443), confirmed at V3/C2 after full side-23 UBSan replay and first-principles
+      proof audit.
+  topics:
+  - lower-bound
+  categories:
+  - records
+  pull_requests:
+  - 1353
+  issues:
+  - 1352
+  result_ids:
+  - T-458
+  summary: >-
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) proves the uniform
+    infinite eight-deletion shrinkage family **k − s(k² − 8) < 0.95/k** for every integer
+    k ≥ 10 (`T-458`, `V3/C2`, `S4`, issue 1352, MIT), sharpening to **s(k² − 8) >
+    k − 0.875/k** and **s(k² − 9) > k − 1.75/k** for all k ≥ 32 and raising five strict
+    beyond-horizon lower bounds (`833, 891, 892, 952, 953`), building by non-uniform C¹
+    contraction on [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s
+    side-23 periodic measure (`T-443`).
+  details: >-
+    **Side-23 UBSan replay, clean-room exact audit, and line-by-line proof audit (`V3/C2`).**
+    In our blind Stage 4 review (Gemini), we replayed the pinned `FAMILY66P` side-23
+    reference cover under strict fatal UBSan (298.15 s wall / 11.10 CPU-min, 0 violations,
+    100% SHA-256 parity with `T-443`), verified all 5 finite contraction margins (`833`
+    above `28.96767`, `891` above `29.93855`, `892` above `29.96988`, `952` above
+    `30.94244`, `953` above `30.97177`), degree-2 forward differences for all k ≥ 32,
+    all 22 rows of `eight.csv` (0 upper-bound contradictions; complete independence from
+    issue 1351 confirmed across 10 ≤ k ≤ 29), and 714 boundary-straddling slices in exact
+    `Fraction` arithmetic, rejected 8/8 negative mutants, and re-derived Sections 2 to 8
+    line by line from first principles (noting one non-blocking prose slip F1 at Section 4
+    line 163 whose numerical bound remains strictly valid). Because the analytic
+    contraction reduction is an audited prose proof without a proof-assistant formalization
+    or direct shrunk-board certificates, the derived theorem stands at `V3/C2` while its
+    machine-checkable premises stand at `V3/C3`. Companion registration `T-457` (`V3/C3`,
+    `S3`, issue 1351) independently raises nine open frontier lower bounds (`112..188` and
+    `316` above `17.975`, gap `0.025` to `18`).
+  references:
+  - label: 'Stage 4 review of issue 1352 (de Winter eight-deletion shrinkage family and five bounds)'
+    target: docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+  - label: 'Stage 4 review of issue 1351 (de Winter nine frontier lower bounds)'
+    target: docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
 - id: hosono-de-winter-t180-closed-form-verified
   date: '2026-12-20'
   title: 'Closed-Form Lower Bound for All Non-Squares N ≥ 49 Confirmed at V3/C3 (T-180, T-456)'
@@ -4150,6 +4203,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1353
+  title: 'intake: Wave 3 — confirm T-180 closed-form bound (#1350) + T-456, promote T-359..T-361 (#1128), #1113 disposition, S4 News, 0-diff sync'
+  merged_at: '2026-12-20T20:22:53Z'
+  base_ref: main
+  merge_commit: c8098d062718b7b66ddece938f5f503adaf47584
 - number: 1349
   title: 'intake: confirm s(18) = (7 + √7)/2 at V3/C3 closing n = 18 (T-383), register audit T-455 (#1348), S5 News, and 0-diff sync'
   merged_at: '2026-12-20T05:24:33Z'
@@ -5093,6 +5151,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1353
   - 1349
   - 1347
   - 1346

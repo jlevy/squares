@@ -8155,6 +8155,57 @@ sources:
       docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md;
       first-party receipts in web/de-winter-1350-review-2026-12-20/ (zero third-party
       bytes in Git under OR-18).
+  - key: '[de Winter nine lower bounds 2026-12-20]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-20'
+    lineage: independent
+    credit: de Winter after Karakus, Hosono
+    ai_assistance:
+      sentence: >-
+        Issue 1351, README.md, Issue.md, and SquareMath-Eight-Deletions.tex state that
+        GPT-6.3 Astra did the work and C++ headers credit OpenAI ChatGPT and Codex, while
+        the source commit carries a Co-Authored-By: Claude Opus 5.5 trailer (finding F1).
+      marker: GPT-6.3 Astra
+      anchor: T-457
+    note: >-
+      JoostdeWinter/square-packing at commit f3e1105391d6889626bdf975f6d111bbdcd1a269
+      (eight_deletions_dec20/, MIT licence), reported in jlevy/squares#1351: nine raised
+      strict lower bounds at n = 112, 113, 135, 136, 160, 161, 187, 188 (eight direct
+      rule-0 area-density certificates crossing empty-area milestones 25/4 at n = 112 and
+      20/3 at n = 188) and n = 316 (strict line-measure upgrade s(316) > 719/40 = 17.975
+      via weighted incompatible-cell clique cover and Karakuş’s nonintegral-board
+      perturbation, gap 0.025 to 18; T-457, V3/C3, S3). Stage 4 review in
+      docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md;
+      first-party receipts in web/de-winter-1351-review-2026-12-20/ (zero third-party
+      bytes in Git under OR-18).
+  - key: '[de Winter k2m8 family 2026-12-20]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-20'
+    lineage: independent
+    credit: de Winter after Vachharajani
+    ai_assistance:
+      sentence: >-
+        Issue 1352, README.md, and SquareMath-Eight-Deletions.tex state that GPT-6.3 Astra
+        did the work, while the source commit carries a Co-Authored-By: Claude Opus 5.5
+        trailer (finding F2).
+      marker: GPT-6.3 Astra
+      anchor: T-458
+    note: >-
+      JoostdeWinter/square-packing at commit f3e1105391d6889626bdf975f6d111bbdcd1a269
+      (eight_deletions_dec20/, MIT licence), building on Poojan Vachharajani’s pinned
+      side-23 FAMILY66P periodic measure (T-443, #1331), reported in jlevy/squares#1352:
+      uniform eight-deletion shrinkage family k - s(k^2 - 8) < 0.95/k for every integer
+      k >= 10 (empty area > 6.1 for k >= 10, > 49/8 for k >= 29, > 25/4 for k >= 31),
+      uniform contraction range s(k^2 - 8) > k - 0.875/k and s(k^2 - 9) > k - 1.75/k for
+      all k >= 32, and five raised strict beyond-horizon lower bounds at 833, 891, 892,
+      952, and 953 (T-458, V3/C2, S4). Stage 4 review in
+      docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md;
+      first-party receipts in web/de-winter-1352-review-2026-12-20/ (zero third-party
+      bytes in Git under OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

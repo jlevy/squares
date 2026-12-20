@@ -67137,6 +67137,215 @@ results:
       A clean-room re-implementation of validate_family.py and a second adversarial review
       with a retained human oversight record would reach V4/C4.
 
+  - id: T-457
+    kind: lower-bound
+    registered: '2026-12-20'
+    landed: '2026-12-20'
+    headline: 'de Winter raises nine open frontier lower bounds (`n = 112..188` and `316`)'
+    claim: >-
+      Joost de Winter proves nine raised strict unrestricted lower bounds on the `n <= 324`
+      frontier (20 December 2026, `JoostdeWinter/square-packing`, `eight_deletions_dec20/`,
+      MIT licence, `jlevy/squares#1351`, GPT-6.3 Astra / ChatGPT and Codex disclosed with
+      Claude Opus 5.5 commit trailer per finding F1): eight direct rule-0 area-density
+      certificates at `n = 112` (`s(112) > 108743/10000 = 10.8743`, crossing empty area
+      `25/4`), `113` (`> 2183/200 = 10.915`), `135` (`> 23793/2000 = 11.8965`), `136`
+      (`> 11933/1000 = 11.933`), `160` (`> 25819/2000 = 12.9095`), `161`
+      (`> 64717/5000 = 12.9434`), `187` (`> 13907/1000 = 13.907`), and `188`
+      (`> 139523/10000 = 13.9523`, crossing empty area `20/3`), raising T-440’s endpoints
+      by `+0.00017659` to `+0.00120764`; plus one strict pure-1D line-measure bound at
+      `n = 316` (`s(316) > 719/40 = 17.975`, raising T-441’s weak `17.974` by `+0.001` and
+      leaving gap `0.025` to `18`), introducing a 183-group weighted incompatible-cell
+      clique cover over 469 cells (`max_g D_g = sqrt(0.999025)`, strict gap `4.876e-4`,
+      margin `54,966/5` ticks) paired with Hakan Karakuş’s nonintegral-board perturbation.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.3 Astra
+      and Claude Opus 5.5) audited all Python and C++17 sources line-by-line, verified
+      89/89 `SHA256SUMS`, reproduced with the producer’s code all 8 area boards (`672`
+      roots, `20,374,493` leaves, `0` debit ticks) and both independent `n = 316` C++17
+      line verifiers (`line/main.cpp`: `60,543` roots, `19,935,080` nodes; `line/other.cpp`
+      + `line/other.z`: `337,242` roots, `22,949,404` fresh leaf checks) under both
+      optimized (`102.20 s` wall / `381.26 s` CPU) and strict fatal UBSan (`171.78 s` wall
+      / `648.29 s` CPU, `0` findings) builds, independently recomputed every area integral,
+      exact line integral, weighted clique cover, and frontier comparison in exact
+      `Fraction` arithmetic (`0/9` upper-bound contradictions), and rejected `8/8` UBSan
+      negative mutants (`1351-M1` through `1351-M8`).
+    scope:
+      n_values: [112, 113, 135, 136, 160, 161, 187, 188, 316]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises nine open frontier lower bounds simultaneously (eight rule-0 area
+        certificates across n = 112..188 crossing empty-area milestones 25/4 at n = 112 and
+        20/3 at n = 188, plus strict line-measure upgrade at n = 316 to > 17.975 leaving
+        gap 0.025 to 18) and introduces a weighted incompatible-cell clique-cover budget
+        verified by two distinct C++17 implementations at V3/C3.
+      scored: '2026-12-20'
+      by: >-
+        Stage 5 registration, confirming S3 from
+        docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter nine lower bounds 2026-12-20]']
+      published: '2026-12-20'
+    composition: >-
+      All nine strict lower bounds are confirmed, reproduced with the producer’s code
+      across the audited C++17 and Python area and dual line verifiers under optimized and
+      strict fatal UBSan builds alongside clean-room exact Fraction premise, integral, and
+      weighted clique-cover checks and 8/8 UBSan mutant rejections
+      (`E-de-winter-1351-lower-replay`, `V-de-winter-1351-source-verify`,
+      `V-de-winter-1351-review-exact`) paired with the author’s report
+      (`E-de-winter-1351-lower-report`).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane (distinct AI system
+          family from OpenAI GPT-6.3 Astra and Claude Opus 5.5)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-20'
+        scope: >-
+          Line-by-line audit of all Python and C++17 area and line verifiers, 89/89
+          SHA256SUMS custody verification, full local optimized and fatal UBSan replay of
+          all 8 area boards and both n = 316 line verifiers (line/main.cpp and
+          line/other.cpp + line/other.z), clean-room exact Fraction integral and weighted
+          183-group clique-cover verification, 0/9 main upper-bound contradictions, and
+          8/8 UBSan negative mutants rejected.
+        verdict: accepted
+        covers: [T-457]
+    evidence:
+      - E-de-winter-1351-lower-report
+      - E-de-winter-1351-lower-replay
+    artifacts:
+      - docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
+      - packing/resources/web/de-winter-1351-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/SUMMARY.json
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/custody.json
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/exact_audit.json
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/replay_receipts.json
+    controls:
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/mutants_receipt.json
+    notes: >-
+      Registered on 20 December 2026 for jlevy/squares#1351 (Joost de Winter, MIT licence)
+      at V3/C3 (S3). Updates both verified and reported lower lanes on frontier case files
+      n = 112, 113, 135, 136, 160, 161, 187, 188, and 316. Non-blocking finding F2 records
+      that line/fast.cpp:531 omits a secondary a.r tie-breaker on macOS libc++; hint-free
+      line/main.cpp and secondary line/other.cpp both pass 100% under UBSan. Zero
+      third-party source bytes retained in Git under OR-18.
+    next_rung: >-
+      An independent clean-room re-implementation of the area and line verifiers plus a
+      second adversarial review with a retained human oversight record would reach V4/C4.
+
+  - id: T-458
+    kind: lower-bound
+    registered: '2026-12-20'
+    landed: '2026-12-20'
+    headline: 'de Winter proves `s(k² − 8) > k − 0.95/k` for every `k ≥ 10` and raises 5 bounds (`833..953`)'
+    claim: >-
+      Joost de Winter proves the uniform infinite eight-deletion shrinkage family
+      `s(k^2 - 8) > k - 0.95/k` for every integer `k >= 10` (forcing empty area `> 6.1`
+      for every `k >= 10`, `> 49/8` for `k >= 29`, and `> 25/4` for `k >= 31`), building
+      by non-uniform `C^1` contraction on Poojan Vachharajani’s pinned side-23 `FAMILY66P`
+      periodic measure (`T-443`, `#1331`; 20 December 2026, `JoostdeWinter/square-packing`,
+      `eight_deletions_dec20/`, MIT licence, `jlevy/squares#1352`, GPT-6.3 Astra disclosed
+      with Claude Opus 5.5 commit trailer per finding F2).
+
+      For every `k >= 32` and `8 <= d <= 7 + floor((k - 14)/6)`, the contraction gives
+      `s(k^2 - d) > k - (d - sigma)/(2(k - 14))` with
+      `sigma = 2197817169088645079/312500000000000000`, specializing to
+      `s(k^2 - 8) > k - 0.875/k` and `s(k^2 - 9) > k - 1.75/k`. It also raises five strict
+      beyond-horizon lower bounds: `s(833) > 2896767/100000 = 28.96767`,
+      `s(891) > 598771/20000 = 29.93855`, `s(892) > 749247/25000 = 29.96988`,
+      `s(952) > 773561/25000 = 30.94244`, and `s(953) > 3097177/100000 = 30.97177`.
+
+      The blind Stage 4 review (Gemini, distinct AI system family from OpenAI GPT-6.3 Astra
+      and Claude Opus 5.5) verified custody and 4/4 byte parity against retained `T-443`
+      files, replayed `verify.py --n 833 891 892 952 953` (`3.22 s`) and the full side-23
+      `FAMILY66P` cover under UBSan (`298.15 s` wall / `11.10 CPU-min`, `0` violations,
+      byte-for-byte receipt parity with `T-443`), independently checked board parity, all 5
+      finite margins, degree-2 forward differences for `k >= 32`, all 22 rows of `eight.csv`
+      (0 upper-bound contradictions; independence from `#1351` across `10 <= k <= 29`), and
+      714 boundary slices in exact `Fraction` arithmetic, rejected `8/8` mutants, and
+      audited Sections 2 to 8 line by line (`proof-audited`, non-blocking prose slip F1).
+    scope:
+      n_values: [833, 891, 892, 952, 953]
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 4
+      rationale: >-
+        Establishes the first uniform infinite eight-deletion shrinkage family
+        s(k^2 - 8) > k - 0.95/k for every integer k >= 10 (sharpening to 0.875/k for
+        k >= 32 and s(k^2 - 9) > k - 1.75/k for k >= 32) by non-uniform C^1 contraction of
+        Vachharajani’s T-443 periodic measure, alongside five raised strict beyond-horizon
+        lower bounds at n = 833, 891, 892, 952, and 953; machine-checkable premises are
+        replayed locally and the written analytic reduction is audited line by line at
+        V3/C2.
+      scored: '2026-12-20'
+      by: >-
+        Stage 5 registration, confirming S4 from
+        docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter k2m8 family 2026-12-20]']
+      published: '2026-12-20'
+    composition: >-
+      One proof-audited entry (`E-de-winter-1352-k2m8-family-proof`, `lower-bound`,
+      `method: proof-audited`, `origin: audited-here`, with full `proof:` block) backed by
+      local UBSan replay of the side-23 `FAMILY66P` reference cover and clean-room exact
+      `Fraction` checks (`V-de-winter-1352-source-contraction`,
+      `V-de-winter-1352-review-exact`), paired with the author’s report
+      (`E-de-winter-1352-k2m8-family-report`).
+
+      Under `epistemics.md` Scope and Composition, the derived theorem takes `V3/C2`
+      because the core non-uniform `C^1` contraction reduction in Sections 2 to 8 is an
+      audited prose proof without a proof-assistant formalization or direct shrunk-board
+      geometric certificates. The scope lists the five concrete beyond-horizon counts
+      (`833, 891, 892, 952, 953`); the family theorem proves every integer `k >= 10` (and
+      `k >= 32` uniformly for `8 <= d <= 7 + floor((k - 14)/6)`).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane (distinct AI system
+          family from OpenAI GPT-6.3 Astra and Claude Opus 5.5)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-20'
+        scope: >-
+          Line-by-line first-principles mathematical audit of Sections 2 to 8 (including
+          finding F1 on Section 4 line 163), 89/89 SHA256SUMS and 4/4 T-443 base custody
+          parity, full local UBSan replay of the side-23 FAMILY66P cover (298.15 s wall /
+          11.10 CPU-min, 100% T-443 SHA-256 parity), fast contraction/literal replay,
+          clean-room exact Fraction audits of all 5 finite margins, k >= 32 forward
+          differences, all 22 rows of eight.csv (independence from #1351), 714 boundary
+          slices, 0 upper-bound contradictions, and 8/8 negative mutants rejected.
+        verdict: accepted
+        covers: [T-458]
+    evidence:
+      - E-de-winter-1352-k2m8-family-report
+      - E-de-winter-1352-k2m8-family-proof
+    artifacts:
+      - docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+      - packing/resources/web/de-winter-1352-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/SUMMARY.json
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/custody.json
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/cleanroom_audit.json
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/replay_receipts.json
+    controls:
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/mutants_receipt.json
+    notes: >-
+      Registered on 20 December 2026 for jlevy/squares#1352 (Joost de Winter after Poojan
+      Vachharajani, MIT licence) at V3/C2 (S4). Confirmed independent of #1351 because
+      standing main (T-440, T-441, T-454) already gives max k(k - L) = 0.946 < 0.95 across
+      10 <= k <= 29. Zero third-party source bytes retained in Git under OR-18.
+    next_rung: >-
+      A locally built proof-assistant formalization of Sections 2 to 7 or direct geometric
+      certificates on the shrunk boards would reach V3/C3; a second adversarial review with
+      a retained human oversight record would reach V4/C4.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:

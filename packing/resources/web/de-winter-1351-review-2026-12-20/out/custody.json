@@ -1,0 +1,120 @@
+{
+  "repo_url": "https://github.com/JoostdeWinter/square-packing",
+  "commit_sha": "f3e1105391d6889626bdf975f6d111bbdcd1a269",
+  "subtree_path": "eight_deletions_dec20",
+  "subtree_tree_sha": "498d1d1dcac6bb8ab25b738f248a2d81a6c823b4",
+  "reviewed_at_main_sha": "4f4819354ee1e03fd9ff04993d6ac1384550f954",
+  "commit_fuller": "commit f3e1105391d6889626bdf975f6d111bbdcd1a269\nAuthor:     Joost de Winter <31475448+JoostdeWinter@users.noreply.github.com>\nAuthorDate: Sun Dec 20 17:27:42 2026 +0100\nCommit:     Joost de Winter <31475448+JoostdeWinter@users.noreply.github.com>\nCommitDate: Sun Dec 20 17:27:42 2026 +0100\n\n    Add a fast replay of all 14 bounds to eight_deletions_dec20\n    \n    verify.py checks the 14 bounds with faster programs, and with --all --cross also the second 316 geometry program and a fresh side-23 computation. FAST.md describes what the faster programs change. Receipts of two runs are in receipts/.\n    \n    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n    Claude-Session: https://claude.ai/code/session_01STkyfRy3TJsNpb62UwXydy\n",
+  "license_file": "LICENSE",
+  "license_type": "MIT",
+  "license_sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+  "license_bytes": 1072,
+  "subtree_file_count": 91,
+  "total_file_count_with_license": 92,
+  "total_bytes_with_license": 6898441,
+  "sha256sums_verified": 89,
+  "sha256sums_total": 89,
+  "sha256sums_unlisted": [
+    ".gitignore",
+    "SHA256SUMS"
+  ],
+  "ai_disclosure_mentions": {
+    "README.md": [
+      "mkdir fresh && tar -xzf FAMILY66P_c22518d8f2f4b052.tar.gz -C fresh && bash fresh/work/r63_astra/all_replay.sh",
+      "GPT-6.3 Astra did the work."
+    ],
+    "Issue.md": [
+      "GPT-6.3 Astra did the work."
+    ],
+    "SquareMath-Eight-Deletions.tex": [
+      "{\\small Joost de Winter. GPT-6.3 Astra did the work. The results await independent review.}"
+    ],
+    "area/src/batch.hpp": [
+      "// Changes for this release by OpenAI ChatGPT and Codex are listed in SOURCES.md."
+    ],
+    "area/src/geometry.hpp": [
+      "// Changes for this release by OpenAI ChatGPT and Codex are listed in SOURCES.md.",
+      "// Changes by OpenAI ChatGPT/Codex: dyadic shortcut for one active cut,"
+    ],
+    "area/src/spatial.hpp": [
+      "// Changes for this release by OpenAI ChatGPT and Codex are listed in SOURCES.md.",
+      "// Adapted from ../smallhigh/speedup/split.cpp by OpenAI ChatGPT and Codex."
+    ],
+    "area/src/translations.hpp": [
+      "// Changes for this release by OpenAI ChatGPT and Codex are listed in SOURCES.md."
+    ],
+    "line/other.cpp": [
+      "// Changes for this proof in December 2026 by OpenAI Codex.",
+      "// Modified for this package by OpenAI ChatGPT under the direction of Joost de Winter.",
+      "// Changes for this release by OpenAI ChatGPT and Codex"
+    ],
+    "line/cross.cpp": [
+      "// Changes for this proof in December 2026 by OpenAI Codex.",
+      "// Modified for this package by OpenAI ChatGPT under the direction of Joost de Winter.",
+      "// Changes for this release by OpenAI ChatGPT and Codex"
+    ]
+  },
+  "key_digests": {
+    ".gitignore": "4c3b699d62eb86ff7cb4411cced60d8ed0fd88ca200bb1d1f62818efe931bb6a",
+    "FAST.md": "87577907c47a24456993f1c2b7aa59fffdcdaa6d11ffca47fcf35831f76170c8",
+    "Issue.md": "60b8253298b166eb5f37aff6fe0bfc8dfc0c22fdcf8a8350663d841f67fb3b51",
+    "README.md": "0346174d81790334663c50c21f1f4795465a0ddf69a5c81d9c08eda20186b1e1",
+    "SHA256SUMS": "b655c70694865def4351a7a26f3c1955a46ae9408fd62c88d447ac0d8cb1c4af",
+    "SquareMath-Eight-Deletions.pdf": "55209d5c8a6d8c34daa2e45fd71e7f2162d0d86377271c31c80b35405090cd33",
+    "SquareMath-Eight-Deletions.tex": "ee5673298a370d37a50c21318c471f1757e743cf6e8b7319972a4c8829d0fc41",
+    "area/PROOF.md": "8e19713ee364c13f52f59b80aaf28098a9dd8599f0137d4c3d746ea1b09f1fa2",
+    "area/SOURCES.md": "2aed460e85863fe31becce86717a544dd3f3979cc11642bf85e4516f7d634e77",
+    "area/area.py": "2f8554e0e15cb7268f7d0f2b8677d94857313d6a9d406f4406eab1139fa2b01e",
+    "area/bounds.csv": "d3c60665d29001ae1b6ea23ae5eeb05e6de37d64baed048c3d4528efc631c450",
+    "area/data/112.txt": "a893e5ed50f8653b74494cf3d608a1ef450db0acdeb4a6e0d537b55ce99d3667",
+    "area/data/113.txt": "1411e09226483aa9bab9dccddae34b0223d7dda044f1c10295863d1c0f8aa33f",
+    "area/data/135.txt": "c4fa7f3032c8d9dae6f59e6473ee97ccc984c35b9e4c562ee7dfbe641250ba16",
+    "area/data/136.txt": "acf04666a4560318a0614d958861a42756e3ce71307bc0e3ee4f6db47ee52f21",
+    "area/data/160.txt": "0f4ea1597c7f69667ff095a123581b626e67595a8d4e57c0179ff09c9b727b22",
+    "area/data/161.txt": "2f99f32844f48d2011887949426644a28c5469f0b4a79aa4ca7471f05c2c7e71",
+    "area/data/187.txt": "cb2cac1d7abe05237a0405da4d02004bfbbe82433d40a4eaebe57a59915a515f",
+    "area/data/188.txt": "257c416d91f8be26d9ddfc7c7afac354683d11d29d578928d1a2bffac11d11e7",
+    "area/rebuild.py": "86e58c9f4baf55adbe70f14ff2231d480bdaf60f6acfaf5a9cdb4ed88c9bfd20",
+    "area/replay.py": "eddc32d66762b90076e352ea73b88d9d7e2501c0b02507be9957376d6fd08059",
+    "area/src/batch.hpp": "54eea30a5ebe494e93970022e727fb750450fa548ee05b70695847527f9393dc",
+    "area/src/cover.cpp": "25a133fabed158f5dee0c0462c8ba9844d9d42735f87b2a16f456daaa2883e8a",
+    "area/src/geometry.hpp": "b72e729a88e84a43a8fb59b644625359a9ecbeb288d7fc795f086d76ffed1196",
+    "area/src/spatial.hpp": "516224eba73b974fdd68b6e2e45e538beecb2af57aa2f50065f4f53695f17360",
+    "area/src/translations.hpp": "4d841bca7cf4053ea20f70ac8972d1bee5218449921fef26e2f9bde4984c38d4",
+    "bounds.csv": "377319dc4ac692aa4173c489c4a5e4592bb07342e184ca62e1fee7ef08af93ab",
+    "check316.py": "b45c6ab65df59126e942841014b86917ed8cb0c1b08a15faa7085c0c0394460f",
+    "contraction.py": "25480281a8a4f58c247a680acfc643acf18978541de4287c0254e672e833d6be",
+    "controls.py": "3a4e3601daa401f8e5a5ec5fdaa48f68c6097aead2a1508c072259ab1388a298",
+    "credits/Joost-de-Winter-MIT.txt": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+    "credits/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "credits/LICENSE-CC-BY-4.0": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec",
+    "credits/PROVENANCE.md": "95100fda6dc8236556c33a128b722a30ba253b6b701d97062c25342a04ee9f64",
+    "credits/licenses/HOSONO_LICENSE.txt": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904",
+    "credits/licenses/LICENSE-de-Winter.txt": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+    "credits/licenses/SQUARES_PROJECT_LICENSE.txt": "37e843e6f72de34505f3d361b4c74f2556dcf634610672ec270b0cff77ebeb21",
+    "credits/notices/Park-LICENSE.txt": "c66076021da9de5a77c8281521394b3c9f2ccbee644da7c711b012ff2dc6a842",
+    "eight.csv": "72c526d67b285cfc08b0320504be9d95313d19d207cc8110e653568c882c5395",
+    "from_literal.py": "8c2f48d10d2d9315991d4594900f4d69dd0a1e7098dd26ceeb227b9809cfdf38",
+    "get_base.py": "9284f36b1c40ed2d2e24b18650e94cd977835d4b086ebf541344bedabba9e3b1",
+    "line/Lines.md": "57f86ef7ea77b074902434e06b652526f325e811c7eee7aed3cfd565b995303e",
+    "line/branches.z": "2ee55feb565941566d7a6a80e0ebe63e2286b191f5b17f5c23f4e68b28c4901e",
+    "line/cross.cpp": "1142a865f1884ce307e8971e98a93b8e3f25348e81979e1266b1c9c3829f249e",
+    "line/fast.cpp": "a8f3778b4aa9e8db5d6b934c5a54a4aeb58d682e9a79a6191ddc5835142dc236",
+    "line/fine": "cafbf407a300b866cd017007731cfbe68b8b3e74c1cb226330c22089699c4599",
+    "line/groups": "60acf1e31c08021480e5c9a8d7bd981e41881595d2ac16271e94b33eb49cd443",
+    "line/lines.txt": "86852ad649ec84dba7f79702e3f0e07734f411915c48a7442df7eefbd2f51845",
+    "line/main.cpp": "101e66a5812f7f47b8337b0627aa52bc75e72ab24bdb6f188daf97aebf07a651",
+    "line/other.cpp": "3860e92a312d971be983cdbf5c96f7a74258d4df5b926c747541e5ba237a37f7",
+    "line/other.z": "127b7e58e26d1ad5943dc1209891306e9fd7f93541afc511133ab242a6cf96e3",
+    "reference/filter.cpp": "bcb4c7551b215308d1285bde813610607dc1683e61ecbb47c9d0584e9317afba",
+    "reference/geometry.py": "6a51350816f599d20cb5c65628dd4ae4367944d4ecd093e8b245a52632c9ac8f",
+    "reference/positive.cpp": "3cb943ca13cae7fcdafb479e3d1ace7df084029a36aeae3d705e1d9533db18e0",
+    "reference/run.py": "c86957a9a3d8ce17e86e03b2d040b3eae252e38b65814fd8cf8ec22f6cc4726e",
+    "reference/sweep.py": "d07db1cf843f9f3ec82b769948735bf0175a9f9ad5b02aec3ab6856dd0a07ff6",
+    "rerun/cross_fast.py": "ca560c6891b200fa07367d0fee05184c287fdd69bdab848a4a2aed959509ae1a",
+    "rerun/reference_fast.sh": "819f90fb4fcea1c59a705215faa03d37683fa6b5da0ac16d7cda837414ed8a95",
+    "tables.py": "9ef0435e9eaa76afc4313362c9f0c1b2646eae49d949e03d1f69b4fb2f6f7352",
+    "verify.py": "98fc7fa24c0a5e48fdcf4d5ac643408bd1c7b17717448b66fc416dcd51df787f",
+    "verify_files.py": "8b337d693b90fa8425221854b7516883b0485ec81b66d058bcb914a5cc245356"
+  }
+}

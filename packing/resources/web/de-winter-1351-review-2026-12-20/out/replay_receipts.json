@@ -1,0 +1,133 @@
+{
+  "host": {
+    "os": "macOS 26 (Darwin 25.5.0 arm64)",
+    "cpu": "Apple M1 Pro (10 logical CPUs)",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "workers": 4
+  },
+  "build_checks": {
+    "flags": "-std=c++17 -O2 -Wall -Wextra -fsanitize=undefined -fno-sanitize-recover=all -UNDEBUG",
+    "sources": [
+      "area/src/cover.cpp",
+      "line/fast.cpp",
+      "line/main.cpp",
+      "line/other.cpp",
+      "line/cross.cpp"
+    ],
+    "warnings": 0,
+    "all_succeeded": true
+  },
+  "quick_checks": {
+    "verify_files_py": "PASS 89 file digests",
+    "tables_py": "PASS 14 endpoints, gains and empty areas; PASS 10 <= k <= 31",
+    "area_rebuild_py": "PASS rebuilt 112, 113, 135, 136, 160, 161, 187, 188 (8/8 exact match)",
+    "area_replay_audit": "AUDIT PASS 8 area certificates",
+    "check316_budget": "PASS 316 budget. 264 exceptions, 469 cells, 183 groups. T=1000000800 exact=1579997153574/5 deduct=811092 margin=54966/5"
+  },
+  "optimized_replays": {
+    "flags": "-std=c++17 -O3 -march=native -UNDEBUG",
+    "area_8_counts_verify_py": {
+      "command": "python3 -B verify.py --n 112 113 135 136 160 161 187 188 --jobs 4",
+      "status": "PASS",
+      "wall_s": 43.43,
+      "user_s": 162.92,
+      "sys_s": 1.38,
+      "cpu_s": 164.3,
+      "roots_total": 672,
+      "leaves_total": 20374493,
+      "per_count_leaves": {
+        "112": 1815014,
+        "113": 1597412,
+        "135": 3370246,
+        "136": 2871127,
+        "160": 2845419,
+        "161": 3046150,
+        "187": 1223736,
+        "188": 3605389
+      },
+      "bins_charged": 0,
+      "debit_ticks": 0
+    },
+    "n316_primary_hint_free_main_cpp": {
+      "command": "python3 -B check316.py --jobs 4",
+      "status": "PASS",
+      "wall_s": 28.15,
+      "user_s": 100.86,
+      "sys_s": 0.53,
+      "cpu_s": 101.39,
+      "roots": 60543,
+      "nodes": 19935080,
+      "archived_linux_nodes": 19935078,
+      "max_depth": 50,
+      "adjusted_regions": 264,
+      "failures": 0
+    },
+    "n316_secondary_other_cpp": {
+      "command": "verify.crosscheck(jobs=4, sanitize=False) [line/other.cpp + line/other.z]",
+      "status": "PASS",
+      "wall_s": 30.62,
+      "user_s": 114.44,
+      "sys_s": 1.13,
+      "cpu_s": 115.57,
+      "roots": 337242,
+      "nodes": 45564396,
+      "leaves": 22949404,
+      "empty_boxes": 1415,
+      "failures": 0
+    },
+    "combined_wall_s": 102.2,
+    "combined_cpu_s": 381.26
+  },
+  "ubsan_replays": {
+    "flags": "-std=c++17 -O3 -march=native -UNDEBUG -fsanitize=undefined -fno-sanitize-recover=all",
+    "area_8_counts_verify_py": {
+      "command": "python3 -B verify.py --n 112 113 135 136 160 161 187 188 --jobs 4 --sanitize",
+      "status": "PASS",
+      "wall_s": 68.21,
+      "user_s": 260.51,
+      "sys_s": 1.6,
+      "cpu_s": 262.11,
+      "roots_total": 672,
+      "leaves_total": 20374493,
+      "sanitizer_findings": 0
+    },
+    "n316_primary_hint_free_main_cpp": {
+      "command": "line/main.cpp (24 parts, 4 workers, UBSan)",
+      "status": "PASS",
+      "wall_s": 50.69,
+      "user_s": 183.39,
+      "sys_s": 0.84,
+      "cpu_s": 184.23,
+      "roots": 60543,
+      "nodes": 19935080,
+      "max_depth": 50,
+      "adjusted_regions": 264,
+      "sanitizer_findings": 0
+    },
+    "n316_secondary_other_cpp": {
+      "command": "verify.crosscheck(jobs=4, sanitize=True) [line/other.cpp + line/other.z]",
+      "status": "PASS",
+      "wall_s": 52.88,
+      "user_s": 200.53,
+      "sys_s": 1.42,
+      "cpu_s": 201.95,
+      "roots": 337242,
+      "nodes": 45564396,
+      "leaves": 22949404,
+      "empty_boxes": 1415,
+      "sanitizer_findings": 0
+    },
+    "combined_wall_s": 171.78,
+    "combined_cpu_s": 648.29
+  },
+  "portability_finding_f2": {
+    "command": "python3 -B verify.py --n 112 113 135 136 160 161 187 188 316 --cross --jobs 4 (Apple clang libc++)",
+    "observed": "line/fast.cpp fails with exit 1 on 12/24 parts (parts 2,3,6,7,9,10,11,12,14,16,18,19) when replaying Linux libstdc++-recorded line/branches.z hints under macOS libc++",
+    "root_cause": "line/fast.cpp:531 sorts row segments by a.l < b.l without a secondary tie-breaker on a.r, unlike line/other.cpp:330 (a.l != b.l ? a.l < b.l : a.r < b.r). Different equal-l tie-breaking in std::sort shifts greedy mixed-sign subset selection in ShortList::lower, causing hint-free line/main.cpp to visit 19,935,080 nodes on libc++ vs 19,935,078 on libstdc++ (+2 net) and causing fast.cpp to reject at leaves where branches.z forbids splitting.",
+    "soundness_impact": "None; both hint-free line/main.cpp (60,543 roots) and secondary line/other.cpp + other.z (337,242 roots) pass 100% under Apple clang optimized and strict fatal UBSan."
+  },
+  "byte_for_byte_area_sample": {
+    "113": true,
+    "187": true
+  }
+}

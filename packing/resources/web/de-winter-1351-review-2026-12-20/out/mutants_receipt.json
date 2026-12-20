@@ -1,0 +1,97 @@
+{
+  "area_byte_for_byte_sample": {
+    "113": true,
+    "187": true
+  },
+  "mutants_total": 8,
+  "mutants_rejected": 8,
+  "mutants": [
+    {
+      "id": "1351-M1",
+      "target": "area/data/188.txt",
+      "mutation": "all densities * 99/100",
+      "verifier": "cover.cpp (UBSan)",
+      "exit_code": 1,
+      "stderr": "unresolved angle 1644 6442471415 2682092538 bound 204606017909502\nRetrying a full root with the original traversal.\nunresolved angle 1644 536870912 536870912 bound 271241395718\nUndecided root 0",
+      "rejected": true
+    },
+    {
+      "id": "1351-M2",
+      "target": "area/data/112.txt",
+      "mutation": "side L * 1.005 (symmetric knots, unchanged densities)",
+      "verifier": "cover.cpp (UBSan)",
+      "exit_code": 1,
+      "stderr": "unresolved angle 1644 536870912 536870912 bound 0\nRetrying a full root with the original traversal.\nunresolved angle 1644 536870912 536870912 bound 0\nUndecided root 0",
+      "rejected": true
+    },
+    {
+      "id": "1351-M3",
+      "target": "area/data/113.txt",
+      "mutation": "knot[1]+1 (asymmetry) & density+5e6 (mass >= n)",
+      "verifier": "area.py:grid & replay budget",
+      "error": "asymmetric cuts; boosted_mass=113.005837 >= 113",
+      "rejected": true
+    },
+    {
+      "id": "1351-M4",
+      "target": "line/lines.txt",
+      "mutation": "all line weights * 99/100",
+      "verifier": "main.cpp & other.cpp (both UBSan)",
+      "exit_codes": [
+        1,
+        1
+      ],
+      "stderrs": [
+        "UNDECIDED 0 0 0",
+        "undecided 0 0 0"
+      ],
+      "rejected": true
+    },
+    {
+      "id": "1351-M5",
+      "target": "316 threshold T",
+      "mutation": "T + 500,000 (1,000,500,800)",
+      "verifier": "main.cpp (UBSan)",
+      "exit_code": 1,
+      "stderr": "UNDECIDED 0 0 0",
+      "rejected": true
+    },
+    {
+      "id": "1351-M6",
+      "target": "line/lines.txt",
+      "mutation": "entry [0][0] + 1 (breaks reflection symmetry)",
+      "verifier": "main.cpp & other.cpp (both UBSan)",
+      "exit_codes": [
+        -6,
+        -6
+      ],
+      "stderrs": [
+        "Assertion failed: (base[i][j]==base[steps-i][j]&&base[i][j]==base[i][steps-1-j]), function loadbase, file main.cpp, line 537.",
+        "Assertion failed: (raw[i][j]==raw[steps-i][j] && raw[i][j]==raw[i][steps-1-j]), function main, file other.cpp, line 347."
+      ],
+      "rejected": true
+    },
+    {
+      "id": "1351-M7",
+      "target": "line/other.z & line/branches.z (part 0)",
+      "mutation": "flip first split byte 0->1 (offsets 0, 0)",
+      "verifier": "other.cpp & fast.cpp (both UBSan)",
+      "exit_codes": [
+        1,
+        1
+      ],
+      "stderrs": [
+        "undecided 0 0 0",
+        "UNDECIDED 0 0 0"
+      ],
+      "rejected": true
+    },
+    {
+      "id": "1351-M8",
+      "target": "line/groups",
+      "mutation": "add distant cell 8090 to group 0 (d2=135638281250000000000 >= 10^18); decrement group 0 weight by 1 (1 underpaid cells)",
+      "verifier": "clean-room group cover checker",
+      "rejected": true
+    }
+  ]
+}

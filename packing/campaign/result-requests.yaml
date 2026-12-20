@@ -41119,7 +41119,8 @@ issues:
   title: 'A smaller packing for 6,257 unit squares: registration request'
   author: alurim
   opened: '2026-11-26'
-  state: open
+  state: closed
+  closed: '2026-12-20'
   kind: result-report
   triage: done
   summary: >-
@@ -41131,7 +41132,7 @@ issues:
     registered because Joost de Winter's earlier verified report #1019 (17 November 2026,
     nine days earlier) is strictly smaller by 9.117270e-10 and beyond-horizon upper bounds
     (n > 1024) are tracked under think-llit rather than as T-NNN entries.
-  read_through: '2026-12-02T23:41:30Z'
+  read_through: '2026-12-20T20:47:24Z'
   results:
   - key: n6257-rational-packing
     claim: >-
@@ -41157,6 +41158,12 @@ issues:
     reported:
     - result: n6257-rational-packing
     beads: [think-3v0d]
+  - url: https://github.com/jlevy/squares/issues/1113#issuecomment-7894264896
+    date: '2026-12-20'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n6257-rational-packing
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     The source is the issue body, which the issue names as the revision to pin: it
@@ -41959,7 +41966,8 @@ issues:
   title: 'Exact side polynomials for 83, 84 and 86'
   author: JoostdeWinter
   opened: '2026-12-02'
-  state: open
+  state: closed
+  closed: '2026-12-20'
   kind: result-report
   triage: done
   summary: >-
@@ -41971,7 +41979,7 @@ issues:
     2026, deterministic python-flint 0.9.0 replay of all 22 steps (6.89 CPU-min, 503-prime
     discriminant bridge, full resultant recomputations, fresh Galois primes >= 3001, and
     7/7 negative mutants rejected) closed finding F-1.
-  read_through: '2026-12-02T20:14:51Z'
+  read_through: '2026-12-20T20:47:20Z'
   results:
   - key: exact-side-polynomials-83-84-86
     claim: >-
@@ -42013,6 +42021,26 @@ issues:
       verification: V3
       confirmation: C1
       status: reviewed
+  - url: https://github.com/jlevy/squares/issues/1128#issuecomment-7894263993
+    date: '2026-12-20'
+    by: jlevy
+    kind: import
+    reported:
+    - result: exact-side-polynomials-83-84-86
+      id: T-359
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: exact-side-polynomials-83-84-86
+      id: T-360
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: exact-side-polynomials-83-84-86
+      id: T-361
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin by the issue: JoostdeWinter/square-packing at
@@ -50094,7 +50122,8 @@ issues:
   title: 'Pointer: a fast alternative verification of Hosono''s closed-form lower bound (T-180)'
   author: JoostdeWinter
   opened: '2026-12-20'
-  state: open
+  state: closed
+  closed: '2026-12-20'
   kind: result-report
   triage: done
   summary: >-
@@ -50107,7 +50136,7 @@ issues:
     4 review (Gemini, 47/47 cross-platform parity, byte-identical 5,218,494-candidate
     vertices.csv, 19/19 built-in + 9/9 independent controls and mutants), promoting T-180
     from V0/C1 to V3/C3 (S4) and registering companion audit T-456 (V3/C3, S3).
-  read_through: '2026-12-20T09:36:18Z'
+  read_through: '2026-12-20T20:47:16Z'
   results:
   - key: t180-fast-alternative-verification
     claim: >-
@@ -50128,6 +50157,21 @@ issues:
     kind: acknowledgement
     reported:
     - result: t180-fast-alternative-verification
+  - url: https://github.com/jlevy/squares/issues/1350#issuecomment-7894263069
+    date: '2026-12-20'
+    by: jlevy
+    kind: import
+    reported:
+    - result: t180-fast-alternative-verification
+      id: T-180
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: t180-fast-alternative-verification
+      id: T-456
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: Wave 3 (T-180 promoted to V3/C3, companion audit T-456 at V3/C3) merges to
     main, deploys, and the closing Stage 7 reply is posted on GitHub.
   notes: >-
@@ -50144,10 +50188,14 @@ issues:
   kind: result-report
   triage: done
   summary: >-
-    Joost de Winter (GPT-6.3 Astra disclosed) reports nine strict raised lower bounds for
-    eight- or nine-deletion counts (112, 113, 135, 136, 160, 161, 187, 188, and 316) in
-    JoostdeWinter/square-packing (eight_deletions_dec20/, MIT licence). Queued for Stage 5
-    registration in Wave 3B following Stage 4 review.
+    Joost de Winter (GPT-6.3 Astra disclosed, Claude Opus 5.5 commit trailer) reports nine
+    strict raised lower bounds at counts 112, 113, 135, 136, 160, 161, 187, 188 (rule-0
+    area certificates crossing empty-area milestones 25/4 at 112 and 20/3 at 188) and 316
+    (> 719/40 = 17.975 via weighted incompatible-cell clique cover and Karakuş’s
+    perturbation, gap 0.025 to 18) in JoostdeWinter/square-packing (eight_deletions_dec20/,
+    MIT licence). Confirmed in our blind Stage 4 review (Gemini, full optimized and fatal
+    UBSan replays across all 8 area boards and both n = 316 C++17 line checkers, clean-room
+    exact Fraction audit, 8/8 UBSan mutants rejected) and registered at V3/C3 (S3) as T-457.
   read_through: '2026-12-20T17:54:46Z'
   results:
   - key: nine-raised-lower-bounds-eight-deletions
@@ -50156,9 +50204,8 @@ issues:
       11.8965, s(136) > 11.933, s(160) > 12.9095, s(161) > 12.9434, s(187) > 13.907,
       s(188) > 13.9523, and s(316) > 17.975.
     source: body
-    not_registered: Queued for Wave 3B Stage 5 registration following Stage 4 review.
-    queued: true
-    bead: think-0dwa
+    register:
+    - T-457
   beads:
   - think-0dwa
   answer_bead: think-0dwa
@@ -50172,8 +50219,11 @@ issues:
   close_when: Wave 3B registration merges to main, deploys, and the closing Stage 7 reply
     is posted on GitHub.
   notes: >-
-    Queued for Wave 3B registration right after Wave 3 merges (think-0dwa). Source:
-    JoostdeWinter/square-packing eight_deletions_dec20/ (MIT licence).
+    Registered as T-457 (V3/C3, S3) in Wave 3B (think-0dwa); Stage 4 review in
+    docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md, receipts in
+    packing/resources/web/de-winter-1351-review-2026-12-20/. Source:
+    JoostdeWinter/square-packing@f3e1105391d6 eight_deletions_dec20/ (MIT licence; zero
+    third-party source bytes retained in Git under OR-18).
 - number: 1352
   title: 'k − s(k² − 8) < 0.95/k for every k ≥ 10, and raised lower bounds for 833, 891, 892, 952 and 953'
   author: JoostdeWinter
@@ -50182,12 +50232,16 @@ issues:
   kind: result-report
   triage: done
   summary: >-
-    Joost de Winter (GPT-6.3 Astra disclosed) reports the infinite family lower bound
-    s(k^2 - 8) > k - 0.95/k for every k >= 10 (with s(k^2 - 8) > k - 0.875/k and
-    s(k^2 - 9) > k - 1.75/k for k >= 32) plus five strict beyond-horizon raised lower
-    bounds (833, 891, 892, 952, 953) in JoostdeWinter/square-packing
-    (eight_deletions_dec20/, MIT licence), building on Poojan Vachharajani (#1331).
-    Queued for Stage 5 registration in Wave 3B following Stage 4 review.
+    Joost de Winter (GPT-6.3 Astra disclosed, Claude Opus 5.5 commit trailer) reports the
+    infinite family lower bound k - s(k^2 - 8) < 0.95/k for every k >= 10 (with
+    s(k^2 - 8) > k - 0.875/k and s(k^2 - 9) > k - 1.75/k for k >= 32) plus five strict
+    beyond-horizon raised lower bounds (833, 891, 892, 952, 953) in
+    JoostdeWinter/square-packing (eight_deletions_dec20/, MIT licence), building on Poojan
+    Vachharajani (#1331, T-443). Confirmed in our blind Stage 4 review (Gemini, side-23
+    FAMILY66P UBSan replay with 100% T-443 SHA-256 parity, clean-room exact Fraction audit
+    and independence from #1351, first-principles prose proof audit of Sections 2 to 8 with
+    non-blocking finding F1, 8/8 negative mutants rejected) and registered at V3/C2 (S4) as
+    T-458.
   read_through: '2026-12-20T17:54:48Z'
   results:
   - key: k-minus-s-k2-minus-8-family-and-five-counts
@@ -50196,9 +50250,8 @@ issues:
       k - 1.75/k for k >= 32) and strict lower bounds at n = 833 (> 28.96767), 891
       (> 29.93855), 892 (> 29.96988), 952 (> 30.94244), and 953 (> 30.97177).
     source: body
-    not_registered: Queued for Wave 3B Stage 5 registration following Stage 4 review.
-    queued: true
-    bead: think-0dwa
+    register:
+    - T-458
   beads:
   - think-0dwa
   answer_bead: think-0dwa
@@ -50212,5 +50265,8 @@ issues:
   close_when: Wave 3B registration merges to main, deploys, and the closing Stage 7 reply
     is posted on GitHub.
   notes: >-
-    Queued for Wave 3B registration right after Wave 3 merges (think-0dwa). Source:
-    JoostdeWinter/square-packing eight_deletions_dec20/ (MIT licence).
+    Registered as T-458 (V3/C2, S4) in Wave 3B (think-0dwa); Stage 4 review in
+    docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md, receipts in
+    packing/resources/web/de-winter-1352-review-2026-12-20/. Source:
+    JoostdeWinter/square-packing@f3e1105391d6 eight_deletions_dec20/ (MIT licence; zero
+    third-party source bytes retained in Git under OR-18).

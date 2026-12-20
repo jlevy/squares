@@ -15776,5 +15776,194 @@ verifiers:
       Receipts in
       packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/flint-replay-2026-12-20/.
 
+  - id: V-de-winter-1351-source-verify
+    program: >-
+      verify.py, check316.py, area/{area,rebuild,replay}.py, area/src/cover.cpp,
+      line/{main,fast,other,cross}.cpp
+    author: Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python exact rule-0 area-density and pure 1D line-measure
+      verifiers in JoostdeWinter/square-packing@f3e1105391d6 (eight_deletions_dec20/,
+      MIT licence, jlevy/squares#1351): audited line-by-line and replayed locally from
+      source on macOS arm64 / Apple clang 21.0.0 under both optimized (-O3) and strict
+      fatal UBSan (-fsanitize=undefined -fno-sanitize-recover=all, 0 warnings, 0 findings)
+      across all 8 area boards (n = 112, 113, 135, 136, 160, 161, 187, 188; 672 angular
+      roots, 20,374,493 leaves, 0 debit ticks) and both independent C++17 n = 316 line
+      verifiers (hint-free line/main.cpp: 60,543 roots, 19,935,080 nodes; secondary
+      line/other.cpp + line/other.z: 337,242 roots, 22,949,404 fresh leaf checks; 102.20 s
+      wall optimized, 171.78 s wall UBSan).
+    source:
+      - packing/resources/web/de-winter-1351-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/custody.json
+    versions:
+      - sha256: 98fc7fa24c0a5e48fdcf4d5ac643408bd1c7b17717448b66fc416dcd51df787f
+        revision: f3e1105391d6889626bdf975f6d111bbdcd1a269
+        note: >-
+          eight_deletions_dec20/verify.py alongside check316.py
+          (b45c6ab65df59126e942841014b86917ed8cb0c1b08a15faa7085c0c0394460f),
+          area/src/cover.cpp
+          (25a133fabed158f5dee0c0462c8ba9844d9d42735f87b2a16f456daaa2883e8a),
+          line/main.cpp
+          (101e66a5812f7f47b8337b0627aa52bc75e72ab24bdb6f188daf97aebf07a651), and
+          line/other.cpp
+          (3860e92a312d971be983cdbf5c96f7a74258d4df5b926c747541e5ba237a37f7), kept external
+          under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: GPT-6.3 Astra (OpenAI)
+          setting: >-
+            Issue 1351, README.md, Issue.md, and TeX credit GPT-6.3 Astra and C++ headers
+            credit OpenAI ChatGPT/Codex (source commit carries Co-Authored-By Claude Opus
+            5.5 trailer, finding F1)
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer’s own C++17 and Python verifiers audited in full and replayed offline unchanged under optimized and fatal UBSan builds.
+    note: Receipts in packing/resources/web/de-winter-1351-review-2026-12-20/out/.
+
+  - id: V-de-winter-1351-review-exact
+    program: >-
+      Stage 4 clean-room exact Fraction audit and 8-mutant UBSan harness for issue 1351
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      First-party clean-room exact Fraction audit and UBSan mutant harness for
+      jlevy/squares#1351: verifies 89/89 SHA256SUMS digests, recomputes all 8 area density
+      integrals and grid symmetries, verifies exact n = 316 line integral (315,999,430,714.8
+      ticks), weighted incompatible-cell clique cover (183 groups, 469 cells, max group
+      diameter sqrt(0.999025) with strict gap 4.876e-4, margin 54,966/5 ticks), confirms
+      0/9 contradictions against standing main frontier upper bounds and strict gains over
+      standing lower bounds, and validates rejection of 8/8 UBSan negative mutants
+      (1351-M1 through 1351-M8).
+    source:
+      - packing/resources/web/de-winter-1351-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/exact_audit.json
+      - packing/resources/web/de-winter-1351-review-2026-12-20/out/mutants_receipt.json
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: blind Stage 4 mathematical review lane
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra and Claude Opus 5.5);
+          shares no producer code.
+    note: Receipts in packing/resources/web/de-winter-1351-review-2026-12-20/out/.
+
+  - id: V-de-winter-1352-source-contraction
+    program: >-
+      verify.py, contraction.py, from_literal.py, tables.py, controls.py,
+      reference/{run.py,geometry.py,sweep.py,filter.cpp,positive.cpp}
+    author: Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External C++17 and Python exact rational contraction evaluator and accelerated
+      side-23 FAMILY66P reference checker in JoostdeWinter/square-packing@f3e1105391d6
+      (eight_deletions_dec20/, MIT licence, jlevy/squares#1352): audited line-by-line and
+      replayed locally on macOS arm64 / Apple clang 21.0.0 under strict fatal UBSan
+      (verify.py --n 833 891 892 952 953 in 3.22 s; verify.py --reference --sanitize
+      --jobs 8 in 298.15 s wall / 11.10 CPU-min, 0 UBSan findings, 100% SHA-256 parity
+      with retained T-443 side-23 receipts across SEED_PRICES, NEAR_EXTERNAL, all 7 sweep
+      files, and all 3 collar meshes; 1,289,408 positive-angle origins / 53,955,892 boxes).
+    source:
+      - packing/resources/web/de-winter-1352-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/custody.json
+    versions:
+      - sha256: 25480281a8a4f58c247a680acfc643acf18978541de4287c0254e672e833d6be
+        revision: f3e1105391d6889626bdf975f6d111bbdcd1a269
+        note: >-
+          eight_deletions_dec20/contraction.py alongside from_literal.py
+          (8c2f48d10d2d9315991d4594900f4d69dd0a1e7098dd26ceeb227b9809cfdf38),
+          reference/run.py
+          (c86957a9a3d8ce17e86e03b2d040b3eae252e38b65814fd8cf8ec22f6cc4726e),
+          reference/filter.cpp
+          (bcb4c7551b215308d1285bde813610607dc1683e61ecbb47c9d0584e9317afba), and
+          reference/positive.cpp
+          (3cb943ca13cae7fcdafb479e3d1ace7df084029a36aeae3d705e1d9533db18e0), kept external
+          under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: GPT-6.3 Astra (OpenAI)
+          setting: >-
+            Issue 1352, README.md, and TeX credit GPT-6.3 Astra (source commit carries
+            Co-Authored-By Claude Opus 5.5 trailer, finding F2)
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer’s contraction drivers and side-23 reference checker audited in full and replayed offline unchanged under UBSan.
+    note: Receipts in packing/resources/web/de-winter-1352-review-2026-12-20/out/.
+
+  - id: V-de-winter-1352-review-exact
+    program: >-
+      Stage 4 clean-room exact Fraction audit, 714-slice boundary stress test, and
+      8-mutant harness for issue 1352
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic, proof-audited]
+    role: premises
+    summary: >-
+      First-party clean-room exact Fraction audit, boundary stress test, and 8-mutant
+      harness for jlevy/squares#1352: verifies 89/89 SHA256SUMS digests and 4/4 byte
+      parity against retained T-443 base custody, reconstructs the side-23 board from both
+      incumbent.board.json and R50Board.lean, independently checks all 5 finite margins,
+      degree-2 forward differences of P(k) for k >= 32, all 22 rows of eight.csv (0 upper-
+      bound contradictions vs corpus manifest; independence from #1351 confirmed across
+      10 <= k <= 29), stress-tests 714 straddling slices for Section 6 Subcase 2b, and
+      validates rejection of 8/8 negative mutants (1352-M1 through 1352-M6 including UBSan
+      positive.cpp rail attenuation).
+    source:
+      - packing/resources/web/de-winter-1352-review-2026-12-20/README.md
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/cleanroom_audit.json
+      - packing/resources/web/de-winter-1352-review-2026-12-20/out/mutants_receipt.json
+    independence_record: docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format, producer-code]
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: blind Stage 4 mathematical review lane
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra and Claude Opus 5.5);
+          shares no producer code.
+    note: Receipts in packing/resources/web/de-winter-1352-review-2026-12-20/out/.
+
 
 
