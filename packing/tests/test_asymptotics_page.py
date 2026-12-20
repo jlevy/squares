@@ -337,3 +337,108 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
     assert syn_gap["v3_c3"] == 1
     assert syn_gap["replay_pending"] == 1
     assert syn_gap["total"] == 3
+
+
+def test_asymptotics_notes_render_as_native_row_popovers() -> None:
+    """Notes render as full-measure native row popovers outside tables, never <details>."""
+    body = render_overview.asymptotics_page().html
+    assert "site-asym-details" not in body
+    row_targets = re.findall(r'<tr\b[^>]*data-row-popover="([^"]+)"', body)
+    assert len(row_targets) >= 85
+    assert len(row_targets) == len(set(row_targets))
+    for expected in (
+        "pop-asym-a-013",
+        "pop-asym-a-025",
+        "pop-asym-a-041",
+        "pop-asym-g-010",
+        "pop-asym-q-011",
+    ):
+        assert expected in row_targets
+    for target in row_targets:
+        assert f'popovertarget="{target}"' in body
+        assert (
+            f'<div class="site-popover site-row-pop" id="{target}" popover '
+            f'role="dialog" aria-labelledby="{target}-title">'
+        ) in body
+        assert f'id="{target}-title"' in body
+    # Popovers sit outside <tbody> so sorting/filtering never detaches them.
+    for tbody in re.findall(r"<tbody\b[^>]*>.*?</tbody>", body, flags=re.DOTALL):
+        assert 'class="site-popover site-row-pop"' not in tbody
+    # popover.js (in-popover anchor closing) and row-popover.js are both wired in.
+    assert "assets/js/popover." in body
+    assert "assets/js/row-popover." in body
+    assert "site-asym-staircase" in body
+    assert "site-asym-authors" in body
+
+
+def test_inline_table_math_parenthesization_and_page_typography_invariants() -> None:
+    """Table cells use inline solidus math (0 .mfrac); display math lives in popovers."""
+    # All five precedence and parenthesization rules of inline_table_math:
+    assert (
+        render_asymptotics.inline_table_math(r"W(k + \tfrac{1}{2}) \ge \tfrac{25}{4}")
+        == r"W(k + 1/2) \ge 25/4"
+    )
+    assert (
+        render_asymptotics.inline_table_math(r"\frac{3 - \sqrt{3}}{2}") == r"(3 - \sqrt{3})/2"
+    )
+    assert (
+        render_asymptotics.inline_table_math(r"\delta_k \ge \frac{1}{2k - 1} - O(k^{-3})")
+        == r"\delta_k \ge 1/(2k - 1) - O(k^{-3})"
+    )
+    assert (
+        render_asymptotics.inline_table_math(r"\frac{m}{2k} + O(k^{-2/5})")
+        == r"m/(2k) + O(k^{-2/5})"
+    )
+    assert (
+        render_asymptotics.inline_table_math(r"\frac{3}{(2k)^{1/3}} + \frac{3}{(2k)^{2/3}}")
+        == r"3/(2k)^{1/3} + 3/(2k)^{2/3}"
+    )
+    assert (
+        render_asymptotics.inline_table_math(r"\frac{n}{\lfloor\sqrt{n}\rfloor}")
+        == r"n/\lfloor\sqrt{n}\rfloor"
+    )
+    assert render_asymptotics.inline_table_math(r"\tfrac{19}{21}k") == r"(19/21)k"
+    assert (
+        render_asymptotics.inline_table_math(r"2 + \tfrac{4}{3}\sqrt{2}")
+        == r"2 + (4/3)\sqrt{2}"
+    )
+    assert (
+        render_asymptotics.inline_table_math(r"\tfrac{2}{\sqrt{3}} n^2") == r"(2/\sqrt{3}) n^2"
+    )
+    assert render_asymptotics.inline_table_math(r"\frac{1}{2}^3") == r"(1/2)^3"
+    assert render_asymptotics.inline_table_math(r"\frac{a}{\frac{b}{c} + d}") == r"a/(b/c + d)"
+
+    body = render_overview.asymptotics_page().html
+    mfrac_re = re.compile(r'class=["\']?[^"\'>]*\bmfrac\b')
+    for tbody in re.findall(r"<tbody\b[^>]*>.*?</tbody>", body, flags=re.DOTALL):
+        assert not mfrac_re.search(tbody), "half-size stacked fraction leaked into <tbody>"
+    for card in re.findall(
+        r'<a\b[^>]*class=["\']?[^"\'>]*site-card[^>]*>.*?</a>', body, flags=re.DOTALL
+    ):
+        assert not mfrac_re.search(card), "stacked fraction leaked into executive card"
+    for figcap in re.findall(r"<figcaption\b[^>]*>.*?</figcaption>", body, flags=re.DOTALL):
+        assert not mfrac_re.search(figcap), "stacked fraction leaked into figure caption"
+
+    # Full-size display equations live inside popovers with zero \tfrac remaining.
+    assert body.count("kpress-math-display") >= 20
+    assert len(mfrac_re.findall(body)) >= 25
+    assert r"\tfrac" not in body
+    assert "katex-error" not in body
+
+    # Zero raw ASCII TeX scripts or leaked backslashes outside annotations / SVG / scripts.
+    no_annot = re.sub(r"<annotation\b[^>]*>.*?</annotation>", "", body, flags=re.DOTALL)
+    assert "^{" not in no_annot
+    assert "_{" not in no_annot
+    visible = re.sub(
+        r"<(?:svg|script|style)\b[^>]*>.*?</(?:svg|script|style)>",
+        "",
+        no_annot,
+        flags=re.DOTALL,
+    )
+    assert "\\" not in visible
+
+    # A-025 renders concise W(x) = Theta(W*(x)) in the table, keeping full prose in its popover.
+    a025_row = re.search(r'<tr id="A-025"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+    assert a025_row is not None
+    assert "In computing the asymptotic growth" not in a025_row.group(0)
+    assert "In computing the asymptotic growth" in body

@@ -1843,6 +1843,7 @@ def results_page() -> Page:
 def asymptotics_page() -> Page:
     """Asymptotics, general theorems, open problems, and historical errata."""
     from devtools import render_asymptotics  # noqa: PLC0415
+    from devtools.render_case_pages import compact_visual_math_classes  # noqa: PLC0415
 
     values = render_asymptotics.template_values()
     markdown = fill(
@@ -1850,7 +1851,7 @@ def asymptotics_page() -> Page:
         values,
         where=ASYMPTOTICS_ARTICLE.name,
     )
-    return kpress_page(
+    page = kpress_page(
         markdown,
         name=ASYMPTOTICS_PAGE,
         current="asymptotics",
@@ -1858,8 +1859,9 @@ def asymptotics_page() -> Page:
         description=ASYMPTOTICS_DESCRIPTION,
         toc=True,
         strict_anchors=True,
-        page_scripts=(TABLE_SCRIPT,),
+        page_scripts=(TABLE_SCRIPT, POPOVER_SCRIPT, ROW_POPOVER_SCRIPT),
     )
+    return page._replace(html=compact_visual_math_classes(page.html, all_html_classes=True))
 
 
 def verification_page() -> Page:

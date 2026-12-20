@@ -7,7 +7,7 @@ Reads strictly from:
 - ``packing/frontier/n-*.md`` (via ``devtools.render_research_tables.load_cases``)
 
 Produces deterministic HTML and theme-aware inline ``<svg>`` figures using declared CSS
-custom properties only, reusing ``table.js``, ``popover.js``, and ``rating-tooltips.js``
+custom properties only, reusing ``table.js``, ``popover.js``, and ``row-popover.js``
 with zero new JavaScript. Exact integer deficiency upper-bound curves plotted in Figure 3
 are evaluated directly without importing ``cases.asymptotic`` (preserving the change-scoped
 import closure boundary) and cross-checked against ``cases.asymptotic.deficiency_family``
@@ -137,6 +137,959 @@ def _safe_external_url(url: object) -> str:
 
 def _math(tex: str, *, display: bool = False) -> str:
     return overview_data.math_html(tex, display=display)
+
+
+_BRACED_SUP_RE = re.compile(r"\^\{([^{}]+)\}")
+_BRACED_SUB_RE = re.compile(r"_\{([^{}]+)\}")
+_SIMPLE_EXP_RE = re.compile(r"([A-Za-z0-9)\]])\^(-?[0-9]+)\b")
+_SIMPLE_SUB_RE = re.compile(r"\b([A-Za-z])_([0-9]+)\b")
+_CMD_RE = re.compile(r"\\([A-Za-z]+)")
+_NUMBER_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?")
+_FRAC_COMMANDS: frozenset[str] = frozenset({"frac", "tfrac", "dfrac"})
+_MULTIPLICATIVE_COMMANDS: frozenset[str] = frozenset(
+    {
+        "sqrt",
+        "lfloor",
+        "lceil",
+        "left",
+        "bigl",
+        "Bigl",
+        "sin",
+        "cos",
+        "tan",
+        "log",
+        "ln",
+        "exp",
+        "min",
+        "max",
+        "sup",
+        "inf",
+        "operatorname",
+        "mathrm",
+        "mathit",
+        "mathbf",
+        "mathcal",
+        "mathbb",
+        "alpha",
+        "beta",
+        "gamma",
+        "delta",
+        "epsilon",
+        "varepsilon",
+        "theta",
+        "kappa",
+        "lambda",
+        "mu",
+        "nu",
+        "pi",
+        "rho",
+        "sigma",
+        "tau",
+        "phi",
+        "chi",
+        "psi",
+        "omega",
+        "Delta",
+        "Theta",
+        "Omega",
+        "Sigma",
+        "Pi",
+    }
+)
+_EDGE_SPACE_PREFIX_RE = re.compile(r"^(?:\s|\\[,:;! ]|\\q?quad\b)+")
+_EDGE_SPACE_SUFFIX_RE = re.compile(r"(?:\s|\\[,:;! ]|\\q?quad\b)+$")
+_SEMANTIC_TOKENS: dict[str, str] = {
+    "le": "\u2264",
+    "leq": "\u2264",
+    "ge": "\u2265",
+    "geq": "\u2265",
+    "ne": "\u2260",
+    "neq": "\u2260",
+    "approx": "\u2248",
+    "sim": "\u223c",
+    "lesssim": "\u2272",
+    "ll": "\u226a",
+    "gg": "\u226b",
+    "to": "\u2192",
+    "rightarrow": "\u2192",
+    "implies": "\u21d2",
+    "iff": "\u21d4",
+    "in": "\u2208",
+    "notin": "\u2209",
+    "exists": "\u2203",
+    "forall": "\u2200",
+    "times": "\u00d7",
+    "cdot": "\u00b7",
+    "pm": "\u00b1",
+    "infty": "\u221e",
+    "alpha": "\u03b1",
+    "beta": "\u03b2",
+    "gamma": "\u03b3",
+    "delta": "\u03b4",
+    "epsilon": "\u03b5",
+    "varepsilon": "\u03b5",
+    "theta": "\u03b8",
+    "kappa": "\u03ba",
+    "lambda": "\u03bb",
+    "mu": "\u03bc",
+    "nu": "\u03bd",
+    "pi": "\u03c0",
+    "rho": "\u03c1",
+    "sigma": "\u03c3",
+    "tau": "\u03c4",
+    "phi": "\u03c6",
+    "chi": "\u03c7",
+    "psi": "\u03c8",
+    "omega": "\u03c9",
+    "Delta": "\u0394",
+    "Theta": "\u0398",
+    "Omega": "\u03a9",
+    "Sigma": "\u03a3",
+    "Pi": "\u03a0",
+    "cong": "\u2245",
+    "circ": "\u2218",
+    "lfloor": "\u230a",
+    "rfloor": "\u230b",
+    "lceil": "\u2308",
+    "rceil": "\u2309",
+    "min": "min",
+    "max": "max",
+    "sup": "sup",
+    "inf": "inf",
+    "deg": "deg",
+    "lim": "lim",
+    "log": "log",
+    "ln": "ln",
+}
+_EXTENDED_SEMANTIC_ONLY: frozenset[str] = frozenset(
+    {
+        "cong",
+        "circ",
+        "lfloor",
+        "rfloor",
+        "lceil",
+        "rceil",
+        "min",
+        "max",
+        "sup",
+        "inf",
+        "deg",
+        "lim",
+        "log",
+        "ln",
+    }
+)
+_CALLIGRAPHIC_LETTERS: dict[str, str] = {
+    "M": "\u2133",
+}
+_BLACKBOARD_LETTERS: dict[str, str] = {
+    "N": "\u2115",
+    "Q": "\u211a",
+    "R": "\u211d",
+    "Z": "\u2124",
+}
+
+
+def _plain_aria_text(text: str) -> str:
+    """Strip TeX braces from plain-text ARIA labels so screen readers hear clean notation."""
+    cleaned = _BRACED_SUP_RE.sub(r"^(\1)", text)
+    return _BRACED_SUB_RE.sub(r"_\1", cleaned)
+
+
+_SHORT_SEMANTIC_ESCAPES: dict[str, str] = {
+    ",": "\u2009",
+    ";": "\u2009",
+    ":": "\u2009",
+    " ": " ",
+    "!": "",
+    "{": "{",
+    "}": "}",
+}
+
+
+def _consume_semantic_command(
+    tex: str, pos: int, *, italic_vars: bool, extended: bool
+) -> tuple[str, int] | None:
+    """Parse one TeX backslash command starting at ``pos`` into semantic HTML, or None."""
+    if pos + 1 >= len(tex):
+        return None
+    if (short := _SHORT_SEMANTIC_ESCAPES.get(tex[pos + 1])) is not None:
+        return short, pos + 2
+    m = _CMD_RE.match(tex, pos)
+    if m is None:
+        return None
+    cmd = m.group(1)
+    if cmd in _SEMANTIC_TOKENS and (extended or cmd not in _EXTENDED_SEMANTIC_ONLY):
+        return _SEMANTIC_TOKENS[cmd], m.end()
+    if cmd in ("quad", "qquad") and extended:
+        return "\u2003", m.end()
+    return _consume_semantic_braced_command(
+        tex, cmd, m.end(), italic_vars=italic_vars, extended=extended
+    )
+
+
+def _consume_semantic_braced_command(
+    tex: str, cmd: str, pos: int, *, italic_vars: bool, extended: bool
+) -> tuple[str, int] | None:
+    """Parse one braced TeX command (``\\mathbb``, ``\\mathrm``, ``\\sqrt``, etc.), or None."""
+    br = _read_braced(tex, pos)
+    if br is None:
+        return None
+    arg, end = br
+    result: str | None = None
+    if cmd == "mathbb":
+        result = _BLACKBOARD_LETTERS.get(arg.strip())
+    elif cmd == "mathrm" or (extended and cmd == "operatorname"):
+        result = _esc(arg)
+    elif extended and cmd == "mathcal":
+        result = _CALLIGRAPHIC_LETTERS.get(arg.strip())
+    elif extended and cmd in ("overline", "sqrt"):
+        inner = _try_semantic_math_html(arg, italic_vars=italic_vars, extended=True)
+        if inner is not None:
+            if cmd == "overline":
+                result = f'<span class="site-asym-overline">{inner}</span>'
+            else:
+                raw_inner = arg.strip()
+                simple = len(raw_inner) == 1 and raw_inner.isalnum()
+                result = f"\u221a{inner}" if simple else f"\u221a({inner})"
+    return (result, end) if result is not None else None
+
+
+def _consume_semantic_script(
+    tex: str, pos: int, *, italic_vars: bool, extended: bool
+) -> tuple[str, int] | None:
+    """Parse one ``^`` or ``_`` script starting at ``pos`` into ``<sup>``/``<sub>`` HTML."""
+    tag = "sup" if tex[pos] == "^" else "sub"
+    arg_pos = pos + 1
+    if arg_pos >= len(tex):
+        return None
+    if tex[arg_pos] == "{":
+        br = _read_braced(tex, arg_pos)
+        if br is None:
+            return None
+        raw_arg, end = br
+    else:
+        raw_arg, end = tex[arg_pos], arg_pos + 1
+    inner = _try_semantic_math_html(raw_arg, italic_vars=italic_vars, extended=extended)
+    if inner is None:
+        return None
+    return f"<{tag}>{inner}</{tag}>", end
+
+
+def _try_semantic_math_html(
+    tex: str, *, italic_vars: bool = True, extended: bool = False
+) -> str | None:
+    """Render a simple inline math fragment as compact semantic HTML, or None to use KaTeX.
+
+    Returns ``None`` whenever ``tex`` contains structural TeX (fractions, alignments, etc.,
+    or roots/floors/operators when ``extended=False``) so KaTeX owns complex table math and
+    all display equations while prose-embedded math and non-fraction popover restatements
+    stay lightweight and wrap naturally.
+    """
+    out: list[str] = []
+    i = 0
+    n = len(tex)
+    while i < n:
+        ch = tex[i]
+        if ch == "\\":
+            parsed = _consume_semantic_command(
+                tex, i, italic_vars=italic_vars, extended=extended
+            )
+            if parsed is None:
+                return None
+            out.append(parsed[0])
+            i = parsed[1]
+            continue
+        if ch in "^_":
+            parsed = _consume_semantic_script(
+                tex, i, italic_vars=italic_vars, extended=extended
+            )
+            if parsed is None:
+                return None
+            out.append(parsed[0])
+            i = parsed[1]
+            continue
+        if ch in "{}":
+            return None
+        if ch == "-":
+            out.append("\u2212")
+            i += 1
+            continue
+        if ch.isalpha():
+            # Multi-letter runs (e.g. "min", "log") stay upright; single letters italicize.
+            j = i + 1
+            while j < n and tex[j].isalpha():
+                j += 1
+            word = tex[i:j]
+            out.append(f"<em>{word}</em>" if italic_vars and len(word) == 1 else _esc(word))
+            i = j
+            continue
+        out.append(_esc(ch))
+        i += 1
+    return "".join(out)
+
+
+def _format_plain_scripts(text: str) -> str:
+    """HTML-escape plain prose and convert ASCII TeX scripts (^{...}, _{...}, x^2, n_2)."""
+    escaped = _esc(text)
+    escaped = _BRACED_SUP_RE.sub(r"<sup>\1</sup>", escaped)
+    escaped = _BRACED_SUB_RE.sub(r"<sub>\1</sub>", escaped)
+    escaped = _SIMPLE_EXP_RE.sub(r"\1<sup>\2</sup>", escaped)
+    return _SIMPLE_SUB_RE.sub(r"\1<sub>\2</sub>", escaped)
+
+
+def _read_braced(text: str, pos: int) -> tuple[str, int] | None:
+    """Read a balanced ``{...}`` group starting at or after ``pos`` (skipping whitespace)."""
+    n = len(text)
+    while pos < n and text[pos].isspace():
+        pos += 1
+    if pos >= n or text[pos] != "{":
+        return None
+    depth = 0
+    i = pos
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n and text[i + 1] in "{}\\":
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[pos + 1 : i], i + 1
+        i += 1
+    return None
+
+
+def _has_top_level_add_sub(expr: str) -> bool:
+    """Return True iff ``expr`` contains a binary ``+`` or ``-`` at delimiter depth 0."""
+    brace = 0
+    paren = 0
+    bracket = 0
+    seen_atom = False
+    prev_nonspace = ""
+    i = 0
+    n = len(expr)
+    while i < n:
+        ch = expr[i]
+        if ch == "\\" and i + 1 < n:
+            m = _CMD_RE.match(expr, i)
+            if m:
+                i = m.end()
+                seen_atom = True
+                prev_nonspace = m.group(0)
+                continue
+            i += 2
+            seen_atom = True
+            prev_nonspace = expr[i - 2 : i]
+            continue
+        if ch == "{":
+            brace += 1
+        elif ch == "}":
+            brace = max(0, brace - 1)
+        elif ch == "(":
+            paren += 1
+        elif ch == ")":
+            paren = max(0, paren - 1)
+        elif ch == "[":
+            bracket += 1
+        elif ch == "]":
+            bracket = max(0, bracket - 1)
+        elif (
+            brace == 0
+            and paren == 0
+            and bracket == 0
+            and ch in "+-"
+            and seen_atom
+            and prev_nonspace not in ("(", "[", "{", ",", "+", "-", "=")
+        ):
+            return True
+        if not ch.isspace():
+            seen_atom = True
+            prev_nonspace = ch
+        i += 1
+    return False
+
+
+def _match_delimited_pair(expr: str, open_tok: str, close_tok: str) -> int | None:
+    """Return end index after a matching ``open_tok`` ... ``close_tok`` pair at index 0."""
+    if not expr.startswith(open_tok):
+        return None
+    depth = 0
+    i = 0
+    n = len(expr)
+    while i < n:
+        if expr.startswith(open_tok, i):
+            depth += 1
+            i += len(open_tok)
+            continue
+        if expr.startswith(close_tok, i):
+            depth -= 1
+            i += len(close_tok)
+            if depth == 0:
+                return i
+            continue
+        if expr[i] == "\\" and i + 1 < n and expr[i + 1] in "{}\\":
+            i += 2
+            continue
+        i += 1
+    return None
+
+
+def _is_tight_denominator_atom(expr: str) -> bool:
+    """Return True iff ``expr`` binds tightly enough as an unparenthesized slash denominator."""
+    s = expr.strip()
+    if not s:
+        return False
+    end: int | None = None
+    if s[0] == "(":
+        end = _match_delimited_pair(s, "(", ")")
+    elif s.startswith(r"\lfloor"):
+        end = _match_delimited_pair(s, r"\lfloor", r"\rfloor")
+    elif s.startswith(r"\lceil"):
+        end = _match_delimited_pair(s, r"\lceil", r"\rceil")
+    elif s.startswith(r"\sqrt"):
+        pos = len(r"\sqrt")
+        if pos < len(s) and s[pos] == "[":
+            close_sq = s.find("]", pos + 1)
+            if close_sq == -1:
+                return False
+            pos = close_sq + 1
+        braced = _read_braced(s, pos)
+        end = braced[1] if braced is not None else None
+    elif (num_m := _NUMBER_RE.match(s)) is not None:
+        end = num_m.end()
+    elif s[0].isalpha():
+        end = 1
+    elif (cmd_m := _CMD_RE.match(s)) is not None and cmd_m.group(1) not in _FRAC_COMMANDS:
+        end = cmd_m.end()
+
+    if end is None:
+        return False
+
+    # Allow tight trailing superscript/subscript attachments like (2k)^{1/3} or k^{3/5}.
+    n = len(s)
+    while end < n and s[end] in "^_":
+        pos = end + 1
+        if pos >= n:
+            return False
+        if s[pos] == "{":
+            braced = _read_braced(s, pos)
+            if braced is None:
+                return False
+            end = braced[1]
+        else:
+            end = pos + 1
+    return end == n
+
+
+def _followed_by_implicit_mult(tex: str, pos: int) -> bool:
+    """Return True iff ``tex[pos:]`` begins with an exponent or implicit factor."""
+    n = len(tex)
+    i = pos
+    while i < n:
+        if tex[i].isspace():
+            i += 1
+            continue
+        if tex[i] == "\\" and i + 1 < n and tex[i + 1] in ",:;! ":
+            i += 2
+            continue
+        break
+    if i >= n:
+        return False
+    ch = tex[i]
+    if ch == "^":
+        return True
+    if ch in "+-=<>.,;:?!)]}&":
+        return False
+    if ch == "\\":
+        m = _CMD_RE.match(tex, i)
+        if m is None:
+            return False
+        return m.group(1) in _MULTIPLICATIVE_COMMANDS
+    return ch.isalnum() or ch in "(["
+
+
+def inline_table_math(tex: str) -> str:
+    """Rewrite stacked ``\\frac``/``\\tfrac``/``\\dfrac`` commands into inline solidus form."""
+    out: list[str] = []
+    i = 0
+    n = len(tex)
+    while i < n:
+        if tex[i] == "\\":
+            m = _CMD_RE.match(tex, i)
+            if m and m.group(1) in _FRAC_COMMANDS:
+                first = _read_braced(tex, m.end())
+                if first is not None:
+                    second = _read_braced(tex, first[1])
+                    if second is not None:
+                        num = inline_table_math(first[0].strip())
+                        den = inline_table_math(second[0].strip())
+                        num_str = f"({num})" if _has_top_level_add_sub(num) else num
+                        den_str = den if _is_tight_denominator_atom(den) else f"({den})"
+                        frag = f"{num_str}/{den_str}"
+                        if _followed_by_implicit_mult(tex, second[1]):
+                            frag = f"({frag})"
+                        out.append(frag)
+                        i = second[1]
+                        continue
+        out.append(tex[i])
+        i += 1
+    return "".join(out)
+
+
+def _split_text_math_html(
+    tex: str, *, inline_fracs: bool = True, extended_semantic: bool = False
+) -> str:
+    """Split top-level ``\\text{...}`` prose into HTML text and render math runs cleanly."""
+    chunks: list[tuple[str, str]] = []
+    buf: list[str] = []
+    depth = 0
+    i = 0
+    n = len(tex)
+    has_text = False
+    while i < n:
+        ch = tex[i]
+        if ch == "\\" and i + 1 < n and tex[i + 1] in "{}\\":
+            buf.append(tex[i : i + 2])
+            i += 2
+            continue
+        if depth == 0 and ch == "\\":
+            m = _CMD_RE.match(tex, i)
+            if m and m.group(1) == "text":
+                braced = _read_braced(tex, m.end())
+                if braced is not None:
+                    if buf:
+                        chunks.append(("math", "".join(buf)))
+                        buf.clear()
+                    chunks.append(("text", braced[0]))
+                    has_text = True
+                    i = braced[1]
+                    continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth = max(0, depth - 1)
+        buf.append(ch)
+        i += 1
+    if buf:
+        chunks.append(("math", "".join(buf)))
+
+    if not has_text:
+        cleaned = inline_table_math(tex) if inline_fracs else tex.replace(r"\tfrac", r"\frac")
+        if extended_semantic:
+            sem = _try_semantic_math_html(cleaned, extended=True)
+            if sem is not None:
+                return sem
+        return _math(cleaned)
+
+    parts: list[str] = []
+    for idx, (kind, content) in enumerate(chunks):
+        if kind == "text":
+            parts.append(_format_plain_scripts(content))
+            continue
+        # Preserve spacing/punctuation adjacent to prose outside KaTeX so lines wrap cleanly.
+        lead_space = ""
+        trail_space = ""
+        seg = content
+        lead_m = _EDGE_SPACE_PREFIX_RE.match(seg)
+        if lead_m:
+            prev_ends_space = bool(parts and parts[-1] and parts[-1][-1].isspace())
+            lead_space = " " if idx > 0 and not prev_ends_space else ""
+            seg = seg[lead_m.end() :]
+        trail_m = _EDGE_SPACE_SUFFIX_RE.search(seg)
+        if trail_m:
+            next_starts_space = (
+                idx + 1 < len(chunks)
+                and chunks[idx + 1][0] == "text"
+                and bool(chunks[idx + 1][1])
+                and chunks[idx + 1][1][0].isspace()
+            )
+            trail_space = " " if idx + 1 < len(chunks) and not next_starts_space else ""
+            seg = seg[: trail_m.start()]
+        trail_punct = ""
+        while seg and seg[-1] in ",;.?:" and not seg.endswith(r"\."):
+            trail_punct = seg[-1] + trail_punct
+            seg = seg[:-1].rstrip()
+        if not seg:
+            if trail_punct:
+                parts.append(f"{lead_space}{_esc(trail_punct)}{trail_space}")
+            elif lead_space or trail_space:
+                parts.append(" ")
+            continue
+        math_tex = inline_table_math(seg) if inline_fracs else seg.replace(r"\tfrac", r"\frac")
+        sem = _try_semantic_math_html(math_tex, extended=extended_semantic)
+        rendered = sem if sem is not None else _math(math_tex)
+        parts.append(f"{lead_space}{rendered}{_esc(trail_punct)}{trail_space}")
+    return "".join(parts)
+
+
+def _display_popover_math(tex: str) -> str:
+    """Render full-size ``\\displaystyle`` math inside a popover, promoting ``\\tfrac``."""
+    return _math(tex.replace(r"\tfrac", r"\frac"), display=True)
+
+
+#: Concise, single-line inline-slash formulas for table cells; full multi-clause and stacked
+#: display-math equations live in each row's native full-measure detail popover.
+_TABLE_FORMULA_OVERRIDES: dict[str, str] = {
+    "A-005": r"W(x) = O(x^{3/5})",
+    "A-013": r"W(k + 1/2) \ge c\,k^{3/5}",
+    "A-017": r"c^*(k) \le k - 1 - F(k) \approx (19/21)k \ (k \ge 15)",
+    "A-023": r"c^*(k) < 40.62\,k^{3/8} + 1.4\times 10^{-5}",
+    "A-024": r"c^*(K) \le \lceil 25 K^{3/8}\rceil - 2 \ (\forall K \ge 2)",
+    "A-025": r"W(x) = \Theta(W^*(x))",
+    "A-028": r"\delta_k < 3/(2k)^{1/3} + 3/(2k)^{2/3} \ (n_2 \le 43)",
+    "A-029": r"\delta_k = O(k^{-2/5})",
+    "A-030": r"\delta_k \ge 1/(2k - 1) - O(k^{-3})",
+    "A-031": r"\delta_k \ge c\,k^{-1/2}",
+    "G-001": r"s(N) \ge 1/2 + \sqrt{N - \lfloor\sqrt{N}\rfloor + 1/4} > \sqrt{N}",
+    "G-002": r"s(N) \ge k + \sup\{\delta \in (0, 1] : (k + \delta)^2 - 4S^*(\delta) < N\}",
+    "G-003": r"W(k + 1/2) \ge 25/4,\; s(k^2 + k - 5) > k + 1/2",
+    "G-004": (
+        r"s(n) \ge \min\bigl(n/\lfloor\sqrt{n}\rfloor,\, "
+        r"2\sqrt{2}\,n/(2n/\lceil\sqrt{n}\rceil + \lfloor\sqrt{n}\rfloor)\bigr)"
+    ),
+    "G-005": r"s(k^2 + \lceil ck\rceil) - k \to c/2; \ s(n) - \sqrt{n} = O(n^{-1/5})",
+    "G-006": r"m \le n \implies s(m) \le s(n); \ s(n) > \sqrt{n}",
+    "G-007": r"s(n + 2\lfloor s(n)\rfloor + 1) \le s(n) + 1",
+    "G-009": r"\delta((R_x + 1, R_y), m + R_y - 1) \ge \delta((R_x, R_y), m)",
+    "G-010": r"s(a^2 + a + 3 + \lfloor(a-1)\sqrt{2}\rfloor) \le a + 1 + 1/\sqrt{2}",
+    "G-011": r"s(2a^2 + 4a + b^2 + 1) \le a + 3/2 + b/\sqrt{2}",
+    "G-012": r"\text{Feasible space closed; } s(n) \text{ attained for all } n \ge 1.",
+    "G-013": r"s(n) \in \overline{\mathbb{Q}}\text{; finitely many local minima at fixed } n.",
+    "G-014": (
+        r"\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}\text{; records reach } "
+        r"S_{26910} \ (n = 304)."
+    ),
+    "G-015": r"\text{Second-order rigidity at } n = 5, 40\text{; local isolation at } n = 28.",
+    "G-016": (
+        r"\mathcal{M}_{11}/(D_4 \times S_{11}) \cong \{\mathrm{pt}\}; \ "
+        r"\mathcal{M}_{17}/(D_4 \times S_{17}) \cong D^6"
+    ),
+    "G-017": (
+        r"\text{Contacts } \le 2n - 2 \text{ (homothetic), } 2n - 1 \text{ (rotated); } "
+        r"H_j[C(n;p,q)] = 0 \text{ above threshold.}"
+    ),
+    "G-018": (
+        r"\nu_\circ(L) = \tau_\circ(L) = \tau_{\mathrm{fin}}(L) "
+        r"= \tau_{\mathrm{ac}}(L) = \nu_{\mathrm{ae}}(L)"
+    ),
+    "G-019": r"L_*(11) \approx 3.8288 < s(11); \ s_{\mathrm{torus}}(11) \le 11/3 < s(11)",
+    "G-020": (
+        r"\text{Fixed angles reduce packing to an LP; } "
+        r"s_{0,45}(11) = 2 + (4/3)\sqrt{2} > s(11)."
+    ),
+    "G-021": r"C(x) \le (16\sqrt{2} + 38)\,x^{5/8}",
+    "G-022": r"\pi(U_n) \lesssim (2/\sqrt{3})\,n^2; \ \tau \le 6\nu, \ \chi \le 6\Delta",
+    "G-023": (
+        r"\text{Rectangles: 64-rectangle counterexample (gap } 5/2\text{); squares: } "
+        r"\tau \le 2\nu - 1 \text{ open.}"
+    ),
+    "G-024": r"\nu(a, b) \le ab - 7 \ (a, b \ge 14)",
+    "G-025": r"s(30) < 6 \implies \ge 13 \text{ centres within } < 497/400 \text{ of a wall}",
+    "Q-001": r"W(x) = O(x^{1/2})",
+    "Q-002": r"W(x) = o(x^{3/5}), \; O(x^{3/5-c}), \; W(N + 1/2) \gg N^{1/2+c}",
+    "Q-003": r"c^*(k) \to \infty \text{ (} s(k^2 - c) = k \text{ for large } k\text{)}",
+    "Q-004": (
+        r"\text{Explicit } c > 0, k_0 \text{ with } W(k + 1/2) \ge c\,k^{3/5} \ (k \ge k_0)"
+    ),
+    "Q-005": r"\text{Explicit, verified } W(x) \le C\,x^{3/5} \ (x \ge x_0)",
+    "Q-006": r"\text{Does } W(k + r)/k^{3/5} \text{ converge for } r \in (0, 1)?",
+    "Q-007": (
+        r"\text{Trapezoid waste } O(x^{1-\gamma/2})\text{, path-waste, tilt } "
+        r"10^{-10} \to o(1)"
+    ),
+    "Q-008": r"C(x) = O(x^{3/5}) \text{ and } C(x) = \Theta(W(x))?",
+    "Q-009": r"\nu(a, b) < ab - \Delta(a) - \Delta(b) \text{ for large } a, b?",
+    "Q-010": (
+        r"\text{Explicit } c^*(k) \ge c\,k^{3/8}\text{; does } "
+        r"c^*(k)/k^{3/8} \text{ converge?}"
+    ),
+    "Q-011": r"c^*(k + 1) \ge c^*(k) \ (\forall k \ge 1)",
+    "Q-012": r"c^*(k + 1) \le c^*(k) + 1 \ (\forall k \ge 1)",
+    "Q-013": r"\text{Which } k \in \{4, 6, 7, 8, 9\} \text{ satisfy } s(k^2 - k) = k?",
+    "Q-014": (
+        r"\text{Decide } s(12), s(31)\text{, small-}k\text{ cases } c = 6, 7"
+        r"\text{; attack } c = 8\text{; replay backlog.}"
+    ),
+    "Q-015": (
+        r"\text{Exponent } \beta \text{ in } \delta_k = \Theta(k^{-\beta}) "
+        r"\text{ and shelf } [k, k + \delta_k)"
+    ),
+    "Q-016": (
+        r"\text{Smallest } k \text{ with } s(k^2 + 1) \le k + 1/2 "
+        r"\text{ (breaking } 5/\sqrt{2} - 3\text{)}"
+    ),
+    "Q-017": r"\exists\, n \ge 1 \text{ with } s(n) = s(n + 1) \notin \mathbb{Z}?",
+    "Q-018": r"\text{Finitely many plateaus, bounded length } L\text{, or finite per } \beta?",
+    "Q-019": (
+        r"\text{Finite template list? Explicit } O(k^\kappa) \ (\kappa < 1) "
+        r"\text{ beating Göbel below } n = 2043?"
+    ),
+    "Q-020": (
+        r"\text{Does } \deg_{\mathbb{Q}}(s(n)) \to \infty?"
+        r"\text{ Any rational non-integer optimum?}"
+    ),
+    "Q-021": r"\text{With } \le m \text{ angles, is } W_m(k + \beta) = \Omega(k)?",
+    "Q-022": r"s(n) \notin \mathbb{Z} \implies s(k^2 n) < k\,s(n) \ (k \ge 2)",
+    "Q-023": r"\text{Free-motion plateau optima, alternative growth, asymmetry/stability?}",
+    "Q-024": (
+        r"\text{Zero 2025"
+        "\u2013"
+        r"2026 asymptotic theorems have V4/C4 review; replays pending.}"
+    ),
+    "Q-025": (
+        r"f(k^2 + 1) = k \text{ (disproved at } n = 17"
+        r"\text{); when does } f(n + 1) = f(n)?"
+    ),
+    "Q-026": (
+        r"\text{Is } c^*(a, b) \text{ monotone in } a, b?"
+        r"\text{ Does } s_3(k^3 - c) = k \text{ for large } k?"
+    ),
+    "Q-027": (
+        r"\pi(U_n) \sim (2/\sqrt{3})\,n^2?"
+        r"\text{ Wegner"
+        "\u2019"
+        r"s } \tau \le 2\nu - 1 \text{ for squares?}"
+    ),
+}
+
+#: Full-size ``\displaystyle`` popover equations for every stacked-fraction row
+#: (all 19 ``\frac``/``\tfrac`` register rows plus ``Q-006``/``Q-010`` limit quotients):
+#: ``(prefix_tex, display_tex, suffix_tex)``.
+_POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
+    "A-013": (
+        "",
+        (
+            r"W\!\left(k + \frac{1}{2}\right) \ge c\,k^{3/5}, \qquad "
+            r"W(x) \ge c\min(p, p^{3/5}) \quad (p = x\lVert x\rVert)"
+        ),
+        "",
+    ),
+    "A-017": (
+        "",
+        r"c^*(k) \le k - 1 - F(k) \approx \frac{19}{21}k \qquad (k \ge 15)",
+        "",
+    ),
+    "A-028": (
+        "",
+        (
+            r"\delta_k < \frac{3}{(2k)^{1/3}} + \frac{3}{(2k)^{2/3}} "
+            r"\quad (\forall k \ge 1), \qquad n_2 \le 43"
+        ),
+        "",
+    ),
+    "A-029": (
+        "",
+        (
+            r"\delta_k = O(k^{-2/5}), \qquad "
+            r"s(k^2 + m) - k \le \frac{m}{2k} + O(k^{-2/5})"
+        ),
+        "",
+    ),
+    "A-030": ("", r"\delta_k \ge \frac{1}{2k - 1} - O(k^{-3})", ""),
+    "G-001": (
+        "",
+        r"s(N) \ge \frac{1}{2} + \sqrt{N - \lfloor\sqrt{N}\rfloor + \frac{1}{4}} > \sqrt{N}",
+        r"\text{For every non-square } N \ge 8.",
+    ),
+    "G-003": (
+        "",
+        (
+            r"W\!\left(k + \frac{1}{2}\right) \ge \frac{25}{4} \quad\text{and}\quad "
+            r"s(k^2 + k - 5) > k + \frac{1}{2} \qquad (k \ge 6)"
+        ),
+        "",
+    ),
+    "G-004": (
+        "",
+        (
+            r"s(n) < \lceil\sqrt{n}\rceil \implies s(n) \ge "
+            r"\min\!\left(\frac{n}{\lfloor\sqrt{n}\rfloor},\; "
+            r"\frac{2\sqrt{2}\,n}{2n/\lceil\sqrt{n}\rceil + \lfloor\sqrt{n}\rfloor}\right)"
+        ),
+        "",
+    ),
+    "G-005": (
+        "",
+        (
+            r"\lim_{k \to \infty}\bigl[s(k^2 + \lceil c k\rceil) - k\bigr] = \frac{c}{2} "
+            r"\ (0 < c < 2), \qquad s(n) - \sqrt{n} = O(n^{-1/5})"
+        ),
+        "",
+    ),
+    "G-010": (
+        "",
+        (
+            r"\begin{aligned} "
+            r"s\bigl(a^2 + a + 3 + \lfloor(a-1)\sqrt{2}\rfloor\bigr) "
+            r"&\le a + 1 + \frac{1}{\sqrt{2}} \quad (a \ge 1), \\ "
+            r"s\bigl(2a(a+1)+b^2\bigr) &\le a + 1 + \frac{b}{\sqrt{2}} "
+            r"\quad \left(a - 1 < \frac{b}{\sqrt{2}} < a + 1\right)."
+            r"\end{aligned}"
+        ),
+        "",
+    ),
+    "G-011": (
+        "",
+        (
+            r"s(2a^2 + 4a + b^2 + 1) \le a + \frac{3}{2} + \frac{b}{\sqrt{2}} \qquad "
+            r"\left(a - \frac{1}{2} \le \frac{b}{\sqrt{2}} \le a + \frac{1}{2}\right)"
+        ),
+        "",
+    ),
+    "G-019": (
+        "",
+        (
+            r"\begin{aligned} "
+            r"L_*(11) &\approx 3.8288 < s(11) \approx 3.8771, \\ "
+            r"s_{\mathrm{torus}}(11) &\le \frac{11}{3} < s(11), \qquad "
+            r"s_{\mathrm{torus}}(17) \le 4.25 < s(17)."
+            r"\end{aligned}"
+        ),
+        "",
+    ),
+    "G-020": (
+        r"\text{Fixed angles + separating axes reduce side minimization to an LP:}",
+        r"s_{0,45}(11) = 2 + \frac{4}{3}\sqrt{2} > s(11).",
+        "",
+    ),
+    "G-022": (
+        "",
+        (
+            r"\begin{aligned} "
+            r"\pi(U_n) &= n^2 \ (n \le 7), \qquad "
+            r"\pi(U_n) \lesssim \frac{2}{\sqrt{3}}\,n^2, \\ "
+            r"\tau &\le 6\nu \ \text{(unit)}, \quad \tau \le 10\nu \ \text{(varying)}, "
+            r"\quad \chi \le 6\Delta."
+            r"\end{aligned}"
+        ),
+        "",
+    ),
+    "G-025": (
+        r"s(30) < 6 \implies \ge 13 \text{ unit-square centres lie within distance}",
+        r"< \frac{497}{400}",
+        r"\text{of a container wall.}",
+    ),
+    "Q-002": (
+        "",
+        (
+            r"\begin{aligned} "
+            r"W(x) &= o(x^{3/5}) \ \text{(Ch. 1)}, \qquad "
+            r"W(x) = O(x^{3/5-c}) \ \text{(Ch. 2)}, \\ "
+            r"W\!\left(N + \frac{1}{2}\right) &\gg N^{1/2+c} \ \text{(Ch. 3)}."
+            r"\end{aligned}"
+        ),
+        "",
+    ),
+    "Q-004": (
+        r"\text{Find an explicit } c > 0 \text{ and threshold } k_0 \text{ with}",
+        r"W\!\left(k + \frac{1}{2}\right) \ge c\,k^{3/5} \qquad (\forall k \ge k_0).",
+        "",
+    ),
+    "Q-006": (
+        r"\text{Does the rescaled waste limit}",
+        r"\lim_{k \to \infty} \frac{W(k + r)}{k^{3/5}}",
+        r"\text{exist for } r \in (0, 1)\text{, and how does it depend on } r?",
+    ),
+    "Q-010": (
+        (
+            r"\text{Find an explicit } c > 0 \text{ with } c^*(k) \ge c\,k^{3/8} \ (k \ge k_0)"
+            r"\text{, and decide whether}"
+        ),
+        r"\lim_{k \to \infty} \frac{c^*(k)}{k^{3/8}}",
+        r"\text{exists.}",
+    ),
+    "Q-016": (
+        r"\text{Determine the smallest } k \text{ with}",
+        r"s(k^2 + 1) \le k + \frac{1}{2}",
+        r"\text{and where tilted strips break the } 5/\sqrt{2} - 3 \text{ plateau.}",
+    ),
+    "Q-027": (
+        r"\text{Does}",
+        r"\pi(U_n) \sim \frac{2}{\sqrt{3}}\,n^2?",
+        (
+            r"\text{Does Wegner"
+            "\u2019"
+            r"s } \tau \le 2\nu - 1 \text{ hold for axis-parallel squares?}"
+        ),
+    ),
+}
+
+#: Crisp one-line plain-HTML headlines for long A-rows so popovers open cleanly without
+#: dumping 300-character raw ASCII paragraphs into `.site-popover-value`.
+_POPOVER_BOUND_TITLES: dict[str, str] = {
+    "A-009": "k<sup>2</sup> \u2212 M(k) \u2265 0.033 ln k",
+    "A-010": "k<sup>2</sup> \u2212 M(k) \u2265 0.1 k<sup>1/4</sup>",
+    "A-011": "k<sup>2</sup> \u2212 M(k) \u2265 0.06285 k<sup>1/3</sup> (piecewise)",
+    "A-012": "k<sup>2</sup> \u2212 M(k) \u2265 0.0353 ln k",
+    "A-013": "W(k + 1/2) \u2265 c k<sup>3/5</sup>",
+    "A-014": "c*(k) \u2265 c k<sup>3/8</sup>",
+    "A-015": "W(L) \u2265 c<sub>\u03b4</sub> L<sup>5/9</sup>",
+    "A-017": "c*(k) \u2264 k \u2212 1 \u2212 F(k) \u2248 (19/21)k",
+    "A-018": "c*(k) \u2264 8\u2308\u221a(k \u2212 4)\u2309 \u2212 1",
+    "A-019": "c*(k) \u2264 4\u2308\u221a(2k \u2212 7)\u2309 \u2212 1",
+    "A-020": "c*(k) \u2264 \u2308\u221a(32k)\u2309",
+    "A-021": "c*(k) < 20.668 k<sup>2/5</sup> + 0.623",
+    "A-022": "c*(k) < 43.06 k<sup>3/8</sup> + 2\u00d710<sup>\u22125</sup>",
+    "A-023": "c*(k) < 40.62 k<sup>3/8</sup> + 1.4\u00d710<sup>\u22125</sup> (tier A5)",
+    "A-024": "c*(K) \u2264 \u230825 K<sup>3/8</sup>\u2309 \u2212 2",
+    "A-025": "Good-squares reduction: W(x) = \u0398(W*(x))",
+    "A-028": (
+        "\u03b4<sub>k</sub> < 3/(2k)<sup>1/3</sup> + 3/(2k)<sup>2/3</sup> "
+        "(n<sub>2</sub> \u2264 43)"
+    ),
+    "A-029": "\u03b4<sub>k</sub> = O(k<sup>\u22122/5</sup>)",
+    "A-030": "\u03b4<sub>k</sub> \u2265 1/(2k \u2212 1) \u2212 O(k<sup>\u22123</sup>)",
+    "A-031": "\u03b4<sub>k</sub> \u2265 c k<sup>\u22121/2</sup>",
+}
+
+
+def _table_formula_html(rid: str, raw_tex: str) -> str:
+    """Render a compact, inline-slash formula (or prose + inline math) for a table cell."""
+    tex = _TABLE_FORMULA_OVERRIDES.get(rid, raw_tex)
+    return _split_text_math_html(tex, inline_fracs=True)
+
+
+def _popover_statement_html(rid: str, raw_tex: str) -> str:
+    """Render a full statement inside a popover using display math for stacked-fraction rows."""
+    override = _POPOVER_DISPLAY_OVERRIDES.get(rid)
+    if override is not None:
+        prefix, display_tex, suffix = override
+        bits: list[str] = []
+        if prefix:
+            pre_html = _split_text_math_html(prefix, inline_fracs=True, extended_semantic=True)
+            bits.append(f"<p>{pre_html}</p>")
+        if display_tex:
+            bits.append(_display_popover_math(display_tex))
+        if suffix:
+            suf_html = _split_text_math_html(suffix, inline_fracs=True, extended_semantic=True)
+            bits.append(f"<p>{suf_html}</p>")
+        return "".join(bits)
+    if (
+        r"\frac" in raw_tex or r"\tfrac" in raw_tex or r"\dfrac" in raw_tex
+    ) and r"\text" not in raw_tex:
+        return _display_popover_math(raw_tex)
+    return _split_text_math_html(raw_tex, inline_fracs=True, extended_semantic=True)
+
+
+def _short_bound_title(rid: str, raw_bound: str) -> str:
+    """Return a clean one-line plain-HTML headline for an A-row popover."""
+    if rid in _POPOVER_BOUND_TITLES:
+        return _POPOVER_BOUND_TITLES[rid]
+    return _format_plain_scripts(raw_bound)
+
+
+def _short_lead_clause(text: str, *, limit: int = 58) -> str:
+    """Return the concise lead clause before a long parenthetical for compact table cells."""
+    stripped = text.strip()
+    if len(stripped) <= limit:
+        return stripped
+    paren = stripped.find(" (")
+    if 0 < paren <= limit + 12:
+        return stripped[:paren]
+    return stripped
 
 
 def load_registers() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
@@ -664,7 +1617,7 @@ def phase_diagram_svg() -> str:
         "Uniform waste lower bounds vanish at both integer endpoints, producing three "
         f"distinct asymptotic regimes: the just-above-integer grid shelf "
         f"{_math('\\delta_k = s(k^2 + 1) - k')} (Actor 3), the interior peak "
-        f"{_math('W(k + \\tfrac{1}{2}) = \\Theta(k^{3/5})')} (Actor 1), and the left-hand "
+        f"{_math('W(k + 1/2) = \\Theta(k^{3/5})')} (Actor 1), and the left-hand "
         f"jump {_math('\\lim_{x \\to (k+1)^-} W(x) = c^*(k+1) + 1 = \\Theta(k^{3/8})')} "
         "(Actor 2)."
     )
@@ -853,7 +1806,7 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
 
     caption = (
         f"<strong>Figure 2 \u2014 51-year exponent squeeze on "
-        f"{_math('W(k + \\tfrac{1}{2})')} (1975\u20132026).</strong> Upper bounds (green) "
+        f"{_math('W(k + 1/2)')} (1975\u20132026).</strong> Upper bounds (green) "
         f"descend from {_math('7/11')} through Montgomery\u2019s unpublished "
         f"{_math('(3-\\sqrt{3})/2')} ({_math('\\le 1978')}) to {_math('3/5')} (hollow "
         f"marker: Chung\u2013Graham 2020 {_math('W_5')} flaw) and meet lower bounds "
@@ -1247,7 +2200,7 @@ def executive_frontier_cards() -> str:
     cards = (
         (
             "Actor 1 \u00b7 Wasted Space",
-            _math("W(k + \\tfrac{1}{2}) = \\Theta(k^{3/5})"),
+            _math("W(k + 1/2) = \\Theta(k^{3/5})"),
             (
                 "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); upper "
                 "O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed. Best explicit "
@@ -1291,12 +2244,40 @@ def executive_frontier_cards() -> str:
     )
 
 
-def _details_block(summary: str, paragraphs: Sequence[str]) -> str:
-    if not paragraphs:
-        return ""
-    body = "".join(paragraphs)
+def _row_note_detail(
+    rid: str,
+    *,
+    trigger_label: str,
+    kicker: str,
+    title_html: str,
+    aria_name: str,
+    detail_rows: Sequence[tuple[str, str]],
+) -> overview_sections.RowDetail | None:
+    """Build a native site row popover matching ``results.html`` so notes read at full width."""
+    if not rid or not detail_rows:
+        return None
+    target = f"pop-asym-{rid.lower()}"
+    dl_body = "".join(f"<dt>{_esc(dt)}</dt><dd>{dd}</dd>" for dt, dd in detail_rows)
+    # Inline the Lucide close glyph (sprite=False) so strict_anchors=True never flags
+    # `#kpress-icon-x` before KPress injects its outer page icon sprite.
+    return overview_sections.row_detail(
+        target,
+        name=_plain_aria_text(aria_name),
+        trigger=f'<span class="site-asym-notes-trigger">{_esc(trigger_label)}</span>',
+        label=kicker,
+        title=title_html,
+        body=f'<dl class="site-detail">{dl_body}</dl>',
+        sprite=False,
+    )
+
+
+def _needs_popover_formula(rid: str, tex: str) -> bool:
+    """Return True iff the row's full formula merits a display-math row inside its popover."""
     return (
-        f'<details class="site-asym-details"><summary>{_esc(summary)}</summary>{body}</details>'
+        rid in _POPOVER_DISPLAY_OVERRIDES
+        or r"\frac" in tex
+        or r"\tfrac" in tex
+        or r"\dfrac" in tex
     )
 
 
@@ -1317,6 +2298,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
     )
 
     rows_html: list[str] = []
+    popovers_html: list[str] = []
     for direction, row in entries:
         rid = str(row.get("id", ""))
         standing = str(row.get("standing", "historical"))
@@ -1325,18 +2307,27 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         exp_display = f"{float(exp):.5f}" if isinstance(exp, (int, float)) else "\u2014"
         exp_sort = f"{float(exp):.5f}" if isinstance(exp, (int, float)) else ""
         disp = row.get("display_bound")
-        bound_cell = (
-            _math(str(disp)) if disp else _esc(str(row.get("bound") or row.get("result") or ""))
-        )
+        if disp or rid in _TABLE_FORMULA_OVERRIDES:
+            bound_cell = _table_formula_html(rid, str(disp or ""))
+        else:
+            bound_cell = _format_plain_scripts(str(row.get("bound") or row.get("result") or ""))
         regime = str(row.get("regime") or row.get("side_condition") or "Good-squares reduction")
         authors_str = _authors_year(row["authors"], row.get("year"))
-        details_parts: list[str] = []
+        dir_label = {"upper": "Upper", "lower": "Lower", "structural": "Structural"}[direction]
+        dir_tone = {"upper": "positive", "lower": "alert", "structural": "accent"}[direction]
+        raw_bound = str(row.get("bound") or row.get("result") or rid).strip()
+        detail_rows: list[tuple[str, str]] = []
+        if disp and _needs_popover_formula(rid, str(disp)):
+            detail_rows.append(("Full formula", _popover_statement_html(rid, str(disp))))
+        if rid in _POPOVER_BOUND_TITLES and row.get("bound"):
+            detail_rows.append(("Full statement", _format_plain_scripts(str(row["bound"]))))
+        detail_rows.append(("Regime", _format_plain_scripts(regime)))
         if row.get("constant"):
-            details_parts.append(f"<p><strong>Constant:</strong> {_esc(row['constant'])}</p>")
+            detail_rows.append(("Constant", _format_plain_scripts(str(row["constant"]))))
         if row.get("note"):
-            details_parts.append(f"<p>{_esc(row['note'])}</p>")
+            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]))))
         elif row.get("result"):
-            details_parts.append(f"<p>{_esc(row['result'])}</p>")
+            detail_rows.append(("Notes", _format_plain_scripts(str(row["result"]))))
         links: list[str] = []
         if row.get("review_artifact"):
             links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
@@ -1345,26 +2336,40 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
         if links:
-            details_parts.append(f"<p>{' \u00b7 '.join(links)}</p>")
-        dir_label = {"upper": "Upper", "lower": "Lower", "structural": "Structural"}[direction]
-        dir_tone = {"upper": "positive", "lower": "alert", "structural": "accent"}[direction]
+            detail_rows.append(("Sources", " \u00b7 ".join(links)))
+        detail = _row_note_detail(
+            rid,
+            trigger_label="Notes",
+            kicker=f"{rid} \u00b7 W(x) {dir_label} \u00b7 {authors_str}",
+            title_html=_short_bound_title(rid, raw_bound),
+            aria_name=f"{rid}: W(x) {dir_label.lower()} bound, {authors_str}",
+            detail_rows=detail_rows,
+        )
+        row_pop_attr = f" {detail.attributes}" if detail else ""
+        trigger_html = (
+            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+        )
+        if detail:
+            popovers_html.append(detail.popover)
         rows_html.append(
             f'<tr id="{_esc(rid)}" data-wdirection="{_esc(direction)}" '
-            f'data-wstanding="{_esc(standing)}" data-weffectiveness="{_esc(eff)}">'
+            f'data-wstanding="{_esc(standing)}" data-weffectiveness="{_esc(eff)}"'
+            f"{row_pop_attr}>"
             f"<td>{_chip(dir_label, kind=dir_tone)}</td>"
             f'<td><div class="site-asym-formula">{bound_cell}</div>'
-            f'<div class="site-cell-quiet">{_esc(regime)}</div>'
-            f"{_details_block('Notes', details_parts)}</td>"
+            f'<div class="site-cell-quiet">{_format_plain_scripts(regime)}</div>'
+            f"{trigger_html}</td>"
             f'<td class="num" data-value="{_esc(exp_sort)}">{_esc(exp_display)}</td>'
             f"<td>{_chip(_EFFECTIVENESS_LABELS[eff], kind=_eff_tone(eff))}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
-            f"<td>{_esc(authors_str)}</td>"
+            f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
             "</tr>"
         )
 
     count = len(rows_html)
     body = "".join(rows_html)
+    pops = "\n".join(popovers_html)
     return (
         '<div class="site-wide">\n'
         '<div class="site-table-tools" hidden>\n'
@@ -1391,7 +2396,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         f"{count} bounds</span>\n"
         "</div>\n"
         '<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
         '<th scope="col" data-sort="text">Direction</th>'
         '<th scope="col" data-sort="text">Bound and regime</th>'
@@ -1402,7 +2407,8 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         '<th scope="col" data-sort="text">Standing</th>'
         "</tr></thead>\n"
         f"<tbody>{body}</tbody>\n"
-        "</table>\n</div>\n</div>"
+        "</table>\n</div>\n</div>\n"
+        f"{pops}"
     )
 
 
@@ -1418,6 +2424,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
     )
 
     rows_html: list[str] = []
+    popovers_html: list[str] = []
     for direction, row in entries:
         rid = str(row.get("id", ""))
         standing = str(row.get("standing", "historical"))
@@ -1436,14 +2443,26 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
             exp_display = "\u2014"
             exp_sort = ""
         disp = row.get("display_bound")
-        bound_cell = _math(str(disp)) if disp else _esc(str(row["bound"]))
+        bound_cell = (
+            _table_formula_html(rid, str(disp))
+            if disp
+            else _format_plain_scripts(str(row["bound"]))
+        )
         regime = str(row.get("regime") or row.get("side_condition") or "")
         authors_str = _authors_year(row["authors"], row.get("year"))
-        details_parts = [f"<p><strong>Full statement:</strong> {_esc(row['bound'])}</p>"]
+        dir_label = "Upper" if direction == "upper" else "Lower"
+        dir_tone = "positive" if direction == "upper" else "alert"
+        raw_bound = str(row["bound"]).strip()
+        detail_rows: list[tuple[str, str]] = []
+        if disp and _needs_popover_formula(rid, str(disp)):
+            detail_rows.append(("Full formula", _popover_statement_html(rid, str(disp))))
+        detail_rows.append(("Full statement", _format_plain_scripts(raw_bound)))
+        if regime:
+            detail_rows.append(("Range", _format_plain_scripts(regime)))
         if row.get("constant"):
-            details_parts.append(f"<p><strong>Constant:</strong> {_esc(row['constant'])}</p>")
+            detail_rows.append(("Constant", _format_plain_scripts(str(row["constant"]))))
         if row.get("note"):
-            details_parts.append(f"<p>{_esc(row['note'])}</p>")
+            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]))))
         links: list[str] = []
         if row.get("review_artifact"):
             links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
@@ -1452,26 +2471,40 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
         if links:
-            details_parts.append(f"<p>{' \u00b7 '.join(links)}</p>")
-        dir_label = "Upper" if direction == "upper" else "Lower"
-        dir_tone = "positive" if direction == "upper" else "alert"
+            detail_rows.append(("Sources", " \u00b7 ".join(links)))
+        detail = _row_note_detail(
+            rid,
+            trigger_label="Notes",
+            kicker=f"{rid} \u00b7 c*(k) {dir_label} \u00b7 {authors_str}",
+            title_html=_short_bound_title(rid, raw_bound),
+            aria_name=f"{rid}: c*(k) {dir_label.lower()} bound, {authors_str}",
+            detail_rows=detail_rows,
+        )
+        row_pop_attr = f" {detail.attributes}" if detail else ""
+        trigger_html = (
+            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+        )
+        if detail:
+            popovers_html.append(detail.popover)
         rows_html.append(
             f'<tr id="{_esc(rid)}" data-cdirection="{_esc(direction)}" '
-            f'data-cstanding="{_esc(standing)}" data-ceffectiveness="{_esc(eff)}">'
+            f'data-cstanding="{_esc(standing)}" data-ceffectiveness="{_esc(eff)}"'
+            f"{row_pop_attr}>"
             f"<td>{_chip(dir_label, kind=dir_tone)}</td>"
             f'<td><div class="site-asym-formula">{bound_cell}</div>'
-            f'<div class="site-cell-quiet">{_esc(regime)}</div>'
-            f"{_details_block('Notes', details_parts)}</td>"
+            f'<div class="site-cell-quiet">{_format_plain_scripts(regime)}</div>'
+            f"{trigger_html}</td>"
             f'<td class="num" data-value="{_esc(exp_sort)}">{_esc(exp_display)}</td>'
             f"<td>{_chip(_EFFECTIVENESS_LABELS[eff], kind=_eff_tone(eff))}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
-            f"<td>{_esc(authors_str)}</td>"
+            f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
             "</tr>"
         )
 
     count = len(rows_html)
     body = "".join(rows_html)
+    pops = "\n".join(popovers_html)
     return (
         '<div class="site-wide">\n'
         '<div class="site-table-tools" hidden>\n'
@@ -1494,7 +2527,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         f"{count} bounds</span>\n"
         "</div>\n"
         '<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
         '<th scope="col" data-sort="text">Direction</th>'
         '<th scope="col" data-sort="text">Bound and range</th>'
@@ -1505,7 +2538,8 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         '<th scope="col" data-sort="text">Standing</th>'
         "</tr></thead>\n"
         f"<tbody>{body}</tbody>\n"
-        "</table>\n</div>\n</div>"
+        "</table>\n</div>\n</div>\n"
+        f"{pops}"
     )
 
 
@@ -1532,7 +2566,7 @@ def cstar_staircase_table(cases: Sequence[Mapping[str, Any]]) -> str:
     return (
         '<div class="site-wide">\n'
         '<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-staircase">\n'
         f'<thead><tr><th scope="col">Grid side {_math("k")}</th>{ks}</tr></thead>\n'
         "<tbody>\n"
         f'  <tr><th scope="row">{_math("c^*(k) \\ge")} (verified)</th>{proved}</tr>\n'
@@ -1545,46 +2579,74 @@ def cstar_staircase_table(cases: Sequence[Mapping[str, Any]]) -> str:
 def fixed_deficit_table(asym: Mapping[str, Any]) -> str:
     """Section 2c fixed-deficit exact families s(k^2 - c) = k."""
     rows_html: list[str] = []
+    popovers_html: list[str] = []
     for row in canonical_asymptotic_rows(asym, "fixed_deficit_families"):
         rid = str(row["id"])
         standing = str(row["standing"])
+        deficit = int(row["deficit"])
         links: list[str] = []
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
         links.extend(_repo_link(str(rev)) for rev in row.get("review_artifacts", []))
-        link_html = (
-            f'<div class="site-cell-quiet">{" \u00b7 ".join(links)}</div>' if links else ""
+        theorem_range = str(row["theorem_range"])
+        small_k_status = str(row["small_k_status"])
+        detail_rows: list[tuple[str, str]] = [
+            ("Theorem-wide range", _format_plain_scripts(theorem_range)),
+            ("Small-k status", _format_plain_scripts(small_k_status)),
+            ("Proof route", _format_plain_scripts(str(row["proof_route"]))),
+        ]
+        if row.get("note"):
+            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]))))
+        if links:
+            detail_rows.append(("Sources", " \u00b7 ".join(links)))
+        eq_plain = "s(k^2) = k" if deficit == 0 else f"s(k^2 - {deficit}) = k"
+        eq_html = (
+            "s(k<sup>2</sup>) = k" if deficit == 0 else f"s(k<sup>2</sup> \u2212 {deficit}) = k"
         )
-        deficit = int(row["deficit"])
+        detail = _row_note_detail(
+            rid,
+            trigger_label="Proof route and links",
+            kicker=f"{rid} \u00b7 Fixed deficit c = {deficit}",
+            title_html=eq_html,
+            aria_name=f"{rid}: fixed deficit c = {deficit}, {eq_plain}",
+            detail_rows=detail_rows,
+        )
+        row_pop_attr = f" {detail.attributes}" if detail else ""
+        trigger_html = (
+            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+        )
+        if detail:
+            popovers_html.append(detail.popover)
         rows_html.append(
-            f'<tr id="{_esc(rid)}">'
+            f'<tr id="{_esc(rid)}"{row_pop_attr}>'
             f'<td class="num" data-value="{deficit}">{_math(f"c = {deficit}")}</td>'
-            f"<td>{_esc(row['theorem_range'])}</td>"
-            f"<td>{_esc(row['small_k_status'])}</td>"
+            f"<td>{_format_plain_scripts(_short_lead_clause(theorem_range))}{trigger_html}</td>"
+            f"<td>{_format_plain_scripts(_short_lead_clause(small_k_status, limit=85))}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
-            f"<td>{_esc(row['proof_route'])}{link_html}</td>"
             f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
             "</tr>"
         )
     body = "".join(rows_html)
+    pops = "\n".join(popovers_html)
     return (
         '<div class="site-wide">\n<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
         '<th scope="col" class="num" data-sort="num">Deficit</th>'
         '<th scope="col">Theorem-wide range</th>'
         f'<th scope="col">Small-{_math("k")} status</th>'
         '<th scope="col">Ratings</th>'
-        '<th scope="col">Proof route and links</th>'
         '<th scope="col">Standing</th>'
         "</tr></thead>\n"
-        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>"
+        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>\n"
+        f"{pops}"
     )
 
 
 def above_integer_table(asym: Mapping[str, Any]) -> str:
     """Section 3a table for bounds just above integer squares: delta_k and s(k^2 + m) - k."""
     rows_html: list[str] = []
+    popovers_html: list[str] = []
     for row in canonical_asymptotic_rows(asym, "above_integer_bounds"):
         rid = str(row["id"])
         direction = str(row["direction"])
@@ -1592,6 +2654,8 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
         eff = str(row["effectiveness"])
         dir_label = "Upper" if direction == "upper" else "Lower"
         dir_tone = "positive" if direction == "upper" else "alert"
+        authors_str = _authors_year(row["authors"], row.get("year"))
+        disp = str(row["display_bound"])
         links: list[str] = []
         if row.get("review_artifact"):
             links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
@@ -1599,25 +2663,44 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
             links.append(f"Lean: <code>{_esc(row['lean_ref'])}</code>")
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
-        parts = [f"<p>{_esc(row['note'])}</p>"]
+        detail_rows: list[tuple[str, str]] = [
+            ("Full formula", _popover_statement_html(rid, disp)),
+            ("Regime", _format_plain_scripts(str(row["regime"]))),
+            ("Notes", _format_plain_scripts(str(row["note"]))),
+        ]
         if links:
-            parts.append(f"<p>{' \u00b7 '.join(links)}</p>")
+            detail_rows.append(("Sources", " \u00b7 ".join(links)))
+        detail = _row_note_detail(
+            rid,
+            trigger_label="Notes",
+            kicker=f"{rid} \u00b7 Above-integer {dir_label} \u00b7 {authors_str}",
+            title_html=_short_bound_title(rid, disp),
+            aria_name=f"{rid}: above-integer {dir_label.lower()} bound, {authors_str}",
+            detail_rows=detail_rows,
+        )
+        row_pop_attr = f" {detail.attributes}" if detail else ""
+        trigger_html = (
+            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+        )
+        if detail:
+            popovers_html.append(detail.popover)
         rows_html.append(
-            f'<tr id="{_esc(rid)}">'
+            f'<tr id="{_esc(rid)}"{row_pop_attr}>'
             f"<td>{_chip(dir_label, kind=dir_tone)}</td>"
-            f'<td><div class="site-asym-formula">{_math(str(row["display_bound"]))}</div>'
-            f'<div class="site-cell-quiet">{_esc(row["regime"])}</div>'
-            f"{_details_block('Notes', parts)}</td>"
+            f'<td><div class="site-asym-formula">{_table_formula_html(rid, disp)}</div>'
+            f'<div class="site-cell-quiet">{_format_plain_scripts(str(row["regime"]))}</div>'
+            f"{trigger_html}</td>"
             f"<td>{_chip(_EFFECTIVENESS_LABELS[eff], kind=_eff_tone(eff))}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
-            f"<td>{_esc(_authors_year(row['authors'], row.get('year')))}</td>"
+            f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
             "</tr>"
         )
     body = "".join(rows_html)
+    pops = "\n".join(popovers_html)
     return (
         '<div class="site-wide">\n<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
         '<th scope="col">Direction</th>'
         '<th scope="col">Bound and regime</th>'
@@ -1626,21 +2709,9 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
         '<th scope="col">Authors</th>'
         '<th scope="col">Standing</th>'
         "</tr></thead>\n"
-        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>"
+        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>\n"
+        f"{pops}"
     )
-
-
-_BRACED_SUP_RE = re.compile(r"\^\{([^{}]+)\}")
-_BRACED_SUB_RE = re.compile(r"_\{([^{}]+)\}")
-_SIMPLE_EXP_RE = re.compile(r"([A-Za-z0-9)\]])\^([0-9]+)\b")
-
-
-def _format_plain_scripts(text: str) -> str:
-    """HTML-escape plain prose and convert ASCII TeX scripts (^{...}, _{...}, x^2) cleanly."""
-    escaped = _esc(text)
-    escaped = _BRACED_SUP_RE.sub(r"<sup>\1</sup>", escaped)
-    escaped = _BRACED_SUB_RE.sub(r"<sub>\1</sub>", escaped)
-    return _SIMPLE_EXP_RE.sub(r"\1<sup>\2</sup>", escaped)
 
 
 def pending_intake_block(asym: Mapping[str, Any]) -> str:
@@ -1692,9 +2763,10 @@ def adjacent_related_block(asym: Mapping[str, Any]) -> str:
         standing_chip = _chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))
         lis.append(
             f'<li id="{_esc(rid)}">{standing_chip} '
-            f"{_chip(actor, kind='neutral')} <strong>{_esc(row['result'])}</strong><br>"
+            f"{_chip(actor, kind='neutral')} "
+            f"<strong>{_format_plain_scripts(str(row['result']))}</strong><br>"
             f'<span class="site-cell-quiet">{_esc(authors_str)}'
-            + (f" \u00b7 {_esc(note)}" if note else "")
+            + (f" \u00b7 {_format_plain_scripts(note)}" if note else "")
             + "</span></li>"
         )
     items_html = "".join(lis)
@@ -1712,10 +2784,12 @@ def _render_theorems_table(
     filterable: bool,
 ) -> str:
     rows_html: list[str] = []
+    popovers_html: list[str] = []
     for row in rows:
         rid = str(row["id"])
         theme = str(row["theme"])
         status = str(row["status"])
+        authors_str = _authors_year(row["authors"], row.get("year"))
         links: list[str] = []
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
@@ -1726,18 +2800,42 @@ def _render_theorems_table(
             links.append(
                 f'<a href="{_safe_external_url(row["external_url"])}">External source</a>'
             )
-        parts = [f"<p>{_esc(row['note'])}</p>"]
+        statement = str(row["statement"])
+        detail_rows: list[tuple[str, str]] = []
+        if _needs_popover_formula(rid, statement) or rid in _TABLE_FORMULA_OVERRIDES:
+            detail_rows.append(("Full statement", _popover_statement_html(rid, statement)))
+        detail_rows.extend(
+            [
+                ("Scope", _format_plain_scripts(str(row["scope"]))),
+                ("Notes", _format_plain_scripts(str(row["note"]))),
+            ]
+        )
         if links:
-            parts.append(f"<p>{' \u00b7 '.join(links)}</p>")
+            detail_rows.append(("Sources", " \u00b7 ".join(links)))
+        detail = _row_note_detail(
+            rid,
+            trigger_label="Notes and sources",
+            kicker=f"{rid} \u00b7 {theme_labels[theme]} \u00b7 {authors_str}",
+            title_html=_format_plain_scripts(str(row["title"])),
+            aria_name=f"{rid}: {row['title']}",
+            detail_rows=detail_rows,
+        )
+        row_pop_attr = f" {detail.attributes}" if detail else ""
+        trigger_html = (
+            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+        )
+        if detail:
+            popovers_html.append(detail.popover)
         rows_html.append(
-            f'<tr id="{_esc(rid)}" data-gtheme="{_esc(theme)}" data-gstatus="{_esc(status)}">'
+            f'<tr id="{_esc(rid)}" data-gtheme="{_esc(theme)}" data-gstatus="{_esc(status)}"'
+            f"{row_pop_attr}>"
             f"<td>{_chip(theme_labels[theme], kind='neutral')}</td>"
-            f"<td><strong>{_esc(row['title'])}</strong>"
-            f'<div class="site-asym-formula">{_math(str(row["statement"]))}</div>'
-            f'<div class="site-cell-quiet">{_esc(row["scope"])}</div>'
-            f"{_details_block('Notes and sources', parts)}</td>"
+            f"<td><strong>{_format_plain_scripts(str(row['title']))}</strong>"
+            f'<div class="site-asym-formula">{_table_formula_html(rid, statement)}</div>'
+            f'<div class="site-cell-quiet">{_format_plain_scripts(str(row["scope"]))}</div>'
+            f"{trigger_html}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
-            f"<td>{_esc(_authors_year(row['authors'], row.get('year')))}</td>"
+            f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_chip(_STANDING_LABELS[status], kind=_standing_tone(status))}</td>"
             "</tr>"
         )
@@ -1766,10 +2864,11 @@ def _render_theorems_table(
         )
 
     body = "".join(rows_html)
+    pops = "\n".join(popovers_html)
     return (
         f'<div class="site-wide">\n{tools}'
         '<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
         '<th scope="col" data-sort="text">Theme</th>'
         '<th scope="col" data-sort="text">Theorem and scope</th>'
@@ -1777,7 +2876,8 @@ def _render_theorems_table(
         '<th scope="col" data-sort="text">Authors</th>'
         '<th scope="col" data-sort="text">Status</th>'
         "</tr></thead>\n"
-        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>"
+        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>\n"
+        f"{pops}"
     )
 
 
@@ -1874,11 +2974,13 @@ def open_questions_table(
     n2_live = compute_n2_live_bracket(cases)
     v4_gap = compute_v4_c4_gap(asym, gen)
     rows_html: list[str] = []
+    popovers_html: list[str] = []
     for row in questions_doc["questions"]:
         qid = str(row["id"])
         actor = str(row["actor"])
         status = str(row["status"])
         scope = str(row["scope"])
+        statement = str(row["statement"])
         state_text = str(row["current_state"]).strip()
         if row.get("dynamic_metric"):
             state_text += _format_dynamic_metric(
@@ -1888,22 +2990,19 @@ def open_questions_table(
                 n2_live=n2_live,
                 v4_gap=v4_gap,
             )
-        meta_bits: list[str] = [f"Stated by: {_esc(row['attributed_to'])}"]
-        if row.get("prize"):
-            prize = str(row["prize"]).replace(r"\$", "$")
-            meta_bits.append(f"Prize: {_esc(prize)}")
-        if row.get("lean_conjecture"):
-            lc = row["lean_conjecture"]
-            meta_bits.append(
-                f'Lean: <a href="{_safe_external_url(lc["url"])}">'
-                f"<code>{_esc(lc['symbol'])}</code></a>"
-            )
+        prize = str(row["prize"]).replace(r"\$", "$") if row.get("prize") else ""
+        summary_bits: list[str] = [
+            f"Stated by: {_format_plain_scripts(str(row['attributed_to']))}"
+        ]
+        if prize:
+            summary_bits.append(f"Prize: {_esc(prize)}")
+
+        source_links: list[str] = []
         if row.get("external_url"):
-            meta_bits.append(
+            source_links.append(
                 f'<a href="{_safe_external_url(row["external_url"])}">Primary tracker</a>'
             )
-        meta_bits.extend(_repo_link(str(rev)) for rev in row.get("review_artifacts", []))
-
+        source_links.extend(_repo_link(str(rev)) for rev in row.get("review_artifacts", []))
         related_links = [
             f'<a href="result/{_esc(ref.lower())}.html">{_esc(ref)}</a>'
             if ref.startswith("T-")
@@ -1911,22 +3010,55 @@ def open_questions_table(
             for ref in row.get("related_ids", [])
         ]
         if related_links:
-            meta_bits.append("See: " + ", ".join(related_links))
+            source_links.append("See: " + ", ".join(related_links))
+
+        detail_rows: list[tuple[str, str]] = [
+            ("Statement", _popover_statement_html(qid, statement)),
+            ("Current state", _format_plain_scripts(state_text)),
+            ("Attributed to", " \u00b7 ".join(summary_bits)),
+        ]
+        if row.get("lean_conjecture"):
+            lc = row["lean_conjecture"]
+            lean_link = (
+                f'<a href="{_safe_external_url(lc["url"])}">'
+                f"<code>{_esc(lc['symbol'])}</code></a>"
+            )
+            detail_rows.append(("Lean conjecture", lean_link))
+        if source_links:
+            detail_rows.append(("Sources", " \u00b7 ".join(source_links)))
+
+        detail = _row_note_detail(
+            qid,
+            trigger_label="Details",
+            kicker=(
+                f"{qid} \u00b7 {_ACTOR_LABELS[actor]} \u00b7 {_QUESTION_STATUS_LABELS[status]}"
+            ),
+            title_html=_format_plain_scripts(str(row["title"])),
+            aria_name=f"{qid}: {row['title']}",
+            detail_rows=detail_rows,
+        )
+        row_pop_attr = f" {detail.attributes}" if detail else ""
+        trigger_html = (
+            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+        )
+        if detail:
+            popovers_html.append(detail.popover)
 
         rows_html.append(
             f'<tr id="{_esc(qid)}" data-qactor="{_esc(actor)}" data-qstatus="{_esc(status)}" '
-            f'data-qscope="{_esc(scope)}">'
+            f'data-qscope="{_esc(scope)}"{row_pop_attr}>'
             f"<td>{_chip(_ACTOR_LABELS[actor], kind='neutral')}</td>"
             f"<td>{_chip(_QUESTION_STATUS_LABELS[status], kind=_standing_tone(status))} "
             f"{_chip(_SCOPE_LABELS[scope], kind='neutral')}</td>"
-            f"<td><strong>{_esc(row['title'])}</strong>"
-            f'<div class="site-asym-formula">{_math(str(row["statement"]))}</div>'
-            f'<p class="site-asym-state">{_esc(state_text)}</p>'
-            f'<div class="site-cell-quiet">{" \u00b7 ".join(meta_bits)}</div></td>'
+            f"<td><strong>{_format_plain_scripts(str(row['title']))}</strong>"
+            f'<div class="site-asym-formula">{_table_formula_html(qid, statement)}</div>'
+            f'<div class="site-cell-quiet">{" \u00b7 ".join(summary_bits)}</div>'
+            f"{trigger_html}</td>"
             "</tr>"
         )
 
     body = "".join(rows_html)
+    pops = "\n".join(popovers_html)
     return (
         '<div class="site-wide">\n'
         '<div class="site-table-tools" hidden>\n'
@@ -1951,13 +3083,14 @@ def open_questions_table(
         f"{len(rows_html)} questions</span>\n"
         "</div>\n"
         '<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
         '<th scope="col" data-sort="text">Actor</th>'
         '<th scope="col" data-sort="text">Status and scope</th>'
-        '<th scope="col" data-sort="text">Problem statement and current state</th>'
+        '<th scope="col" data-sort="text">Problem and brief statement</th>'
         "</tr></thead>\n"
-        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>"
+        f"<tbody>{body}</tbody>\n</table>\n</div>\n</div>\n"
+        f"{pops}"
     )
 
 
@@ -1976,19 +3109,21 @@ def errata_table(gen: Mapping[str, Any]) -> str:
             refs.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
         refs.extend(_repo_link(str(ref)) for ref in row.get("repo_refs", []))
         ref_html = f'<div class="site-cell-quiet">{" \u00b7 ".join(refs)}</div>' if refs else ""
+        claim_html = _format_plain_scripts(str(row["claim"]))
         rows_html.append(
             f'<tr id="{_esc(eid)}">'
             f"<td>{_chip(_ERRATUM_LABELS[status], kind=_standing_tone(status))}</td>"
-            f"<td><strong>{_esc(row['subject'])}</strong>"
-            f'<div class="site-cell-quiet">{_esc(row["claim"])}</div></td>'
-            f"<td>{_esc(row['finding'])}{ref_html}</td>"
-            f"<td>{_esc(_authors_year(row['corrected_by'], row.get('year')))}</td>"
+            f"<td><strong>{_format_plain_scripts(str(row['subject']))}</strong>"
+            f'<div class="site-cell-quiet">{claim_html}</div></td>'
+            f"<td>{_format_plain_scripts(str(row['finding']))}{ref_html}</td>"
+            f'<td class="site-asym-authors">'
+            f"{_esc(_authors_year(row['corrected_by'], row.get('year')))}</td>"
             "</tr>"
         )
     body = "".join(rows_html)
     return (
         '<div class="site-wide">\n<div class="site-table-wrap">\n'
-        '<table class="kpress-table site-table">\n'
+        '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
         '<th scope="col">Status</th>'
         '<th scope="col">Published claim or folklore</th>'

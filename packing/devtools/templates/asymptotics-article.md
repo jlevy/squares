@@ -24,13 +24,12 @@ $c^*(k) := \max\{c \ge 0 : s(k^2 - c) = k\}$ at the left-hand limit $x \to k^-$,
 ## 1. Wasted Space
 
 When the container side $x$ is an integer, the axis-parallel grid wastes zero area,
-$W(k) = 0$. Away from integers—worst near half-integers $x = k + \tfrac{1}{2}$—tilting
-squares beats the grid’s $O(x)$ waste dramatically.
+$W(k) = 0$. Away from integers—worst near half-integers $x = k + 1/2$—tilting squares
+beats the grid’s $O(x)$ waste dramatically.
 Fifty-one years of upper bounds descending from Erdős and Graham’s $O(x^{7/11})$ (1975)
 to Bui (2025) and McClenagan (2026) $O(x^{3/5})$ met Hakan Karakuş’s November 2026 Lean
-4.36.0 lower bound $W(k + \tfrac{1}{2}) \ge c\,k^{3/5}$ (`V3/C3`), determining
-$W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and settling all three Chung–Graham 2020
-challenges.
+4.36.0 lower bound $W(k + 1/2) \ge c\,k^{3/5}$ (`V3/C3`), determining
+$W(k + 1/2) = \Theta(k^{3/5})$ and settling all three Chung–Graham 2020 challenges.
 
 Two caveats separate this from a finished chapter: Karakuş’s Lean constant is
 **ineffective** (proved by compactness), whereas Bui and McClenagan’s upper bounds are
@@ -148,9 +147,9 @@ updated against this repository’s verified December 2026 record.
 
 No 2025–2026 asymptotic theorem on this page carries human peer review or a retained
 human oversight record (`V4/C4`). Both standing two-sided
-orders—$W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$—pair
-Lean-checked ineffective lower bounds (`V3/C3`) with unrefereed upper bounds (neither
-standing upper bound is formalized in a proof assistant).
+orders—$W(k + 1/2) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$—pair Lean-checked
+ineffective lower bounds (`V3/C3`) with unrefereed upper bounds (neither standing upper
+bound is formalized in a proof assistant).
 Short-wall local Lean replays can promote Daniel `#1245`, Bian `#1143`, Karakuş `T-386`,
 and `T-395` Lean (`think-iie2`). Although `T-424`–`T-427` and Wave 2B (`T-437`, `T-439`,
 `T-442`, `T-443`) closed $c = 4\ldots 7$ at `V3/C3` above threshold and `T-383`/`T-455`
