@@ -8,7 +8,7 @@ repository: https://github.com/jlevy/squares
 entries:
 - id: de-winter-t464-s30-audited
   date: '2026-12-23'
-  title: 'Audited Computer-Assisted Proof for Thirty Squares, s(30) = 6 (T-464)'
+  title: 'Audited Computer-Assisted Proof for Thirty Squares, $s(30) = 6$ (T-464)'
   significance:
     score: 5
     rationale: >-
@@ -33,25 +33,25 @@ entries:
   result_ids:
   - T-464
   summary: >-
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s MIT-licensed proof
-    of **s(30) = 6** (`T-464`, issue 1368, after `wlo2`, Mira Cult, and Bentz) is
-    registered at **`V3/C2`** after a distinct-family Gemini Pass-2 audit verified the
-    Group-Width Lemma and all 13 C++ search rules line by line (`0` defects) and replayed
-    all `2,751` classes locally (`5.20` CPU-hours, bit-identical canonical digest), while
-    keeping `n = 30` open on the verified `C3` lane.
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) proves
+    $s(30) = 6$ for thirty unit squares (`T-464`, after `wlo2`, Mira Cult, and Bentz),
+    confirming that the $6 \times 6$ grid side is optimal. Following a full local replay
+    and line-by-line audit, the result is registered at `V3/C2`; count 30 stays open on
+    the verified `C3` lane pending formalization of the Group-Width Lemma or an
+    independent proof-tree checker.
   details: >-
-    **Full 2,751-class replay, fatal UBSan, and line-by-line audit (`V3/C2`).** Building on
-    Pass 1’s independent proof of the 33-mark cover and class census, Pass 2 (Gemini,
-    distinct from OpenAI GPT-6.3 Astra and Anthropic Claude) audited every step of the
-    Group-Width Lemma (`Rays.md`, `SharpRays.md`, `Moving.md`, `ProofNinth.md`,
-    `RankSpan.md`) and all 13 C++ solver rules (`plus.cc`, `direct.cc`, `sight.cc`),
-    reproduced all `2,751/2,751` zero-margin classes (`1,360,510` nodes, `5,470,722`
-    terminals, `0` wall margin, exact SHA-256 parity across all 30 deterministic columns),
-    ran strict fatal UBSan across `moving.cpp` (`1,666/1,666` cases) and all 11 active
-    modes (`0` trips), and passed `8/8` negative mutants. Because the load-bearing
-    Group-Width Lemma is prose-audited and the single-implementation solver emits counters
-    rather than proof trees, `T-464` stands at `V3/C2` and `n = 30` remains open on the
-    verified lane (`T-441`).
+    **Full 2,751-class replay and line-by-line audit (`V3/C2`).** Building on Pass 1’s
+    independent proof of the 33-mark cover and class census, a distinct-family Gemini
+    Pass-2 audit checked every step of the Group-Width Lemma (`Rays.md`, `SharpRays.md`,
+    `Moving.md`, `ProofNinth.md`, `RankSpan.md`) and all 13 C++ solver rules (`plus.cc`,
+    `direct.cc`, `sight.cc`) with zero defects, replayed all 2,751 zero-margin classes
+    locally in 5.20 CPU-hours (1,360,510 nodes, 5,470,722 terminals, bit-identical
+    canonical table parity), ran strict fatal UBSan across `moving.cpp` (1,666 cases) and
+    all 11 active modes with zero trips, and rejected 8 of 8 negative mutants. Because
+    the load-bearing Group-Width Lemma is prose-audited and the single-implementation
+    solver emits counters rather than proof trees, `T-464` stands at `V3/C2` and 30
+    squares remains open on the verified lane (`T-441`).
+  license: MIT
   references:
   - label: 'Pass-2 distinct-family Stage 4 audit and full 2,751-class replay of s(30) = 6 (issue 1368)'
     target: docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
@@ -82,28 +82,29 @@ entries:
   result_ids:
   - T-465
   summary: >-
-    `FFMeat`’s Lean 4 formalization proving exact optimality and uniqueness of David
-    Ellsworth’s 2025 packing at **n = 28** (`s(28) = (7 + 6t − t²)/(1 + 2t − t²) ≈
-    5.8244446`, `T-465`, issue 1357) is registered at **`V0/C1`** after rebuilding all
-    `86/86` kernel proof modules and `9/27` compiled evaluations locally (`18/27`
-    remaining, ~11–15 CPU-hours; explicit licence requested), keeping `n = 28` open on the
-    verified lane (`T-440`).
+    `FFMeat` reports a Lean 4 formalization proving exact optimality and uniqueness of
+    David Ellsworth’s 2025 packing of 28 unit squares,
+    $s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) \approx 5.8244446$ (`T-465`). All 86 kernel
+    proof modules and 9 of 27 compiled evaluations rebuilt locally, so the result is
+    registered at `V0/C1` while the remaining evaluations await replay and count 28 stays
+    open on the verified lane (`T-440`).
   details: >-
-    **Kernel-checked conditional reduction and 9/27 evaluations replayed (`V0/C1`).** In our
-    blind distinct-family Claude Stage 4 review, a blind Mathlib statement bridge confirmed
+    **Kernel-checked conditional reduction and partial evaluation replay (`V0/C1`).** In
+    a blind distinct-family Claude Stage 4 review, a Mathlib statement bridge confirmed
     that `Sq28.squares_in_squares_28` expresses unrestricted optimality and uniqueness,
-    Ellsworth’s packing was checked independently in `Q(t)`, all `86/86` non-evaluation
-    modules and 5 test files rebuilt in Lean 4.36.0 on standard axioms only with zero
-    escape tokens across all 121 files, C-emission digests matched on all 6 computational
-    modules, and `9/27` `decide +native` evaluations returned `true`. Completing the
-    remaining `18/27` evaluations and adding an explicit open-source licence are the next
-    steps toward verified confirmation.
+    Ellsworth’s packing was checked independently in $\mathbb{Q}(t)$, all 86
+    non-evaluation modules and 5 test files rebuilt in Lean 4.36.0 on standard axioms only
+    with zero escape tokens across all 121 files, C-emission digests matched on all 6
+    computational modules, and 9 of 27 `decide +native` evaluations returned `true`.
+    Replaying the remaining 18 evaluations (about 11–15 CPU-hours) and clarifying the
+    upstream source license are the next steps toward verified confirmation.
+  license: Unspecified (clarification requested)
   references:
   - label: 'Blind Stage 4 mathematical review of FFMeat’s Lean 4 proof for s(28) (issue 1357)'
     target: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
 - id: vachharajani-t466-t467-s38-families-lean
   date: '2026-12-23'
-  title: 'Reported Lean 4 Proofs of s(38) = 6 + √2/2 and Optimality Families (T-466, T-467)'
+  title: 'Reported Lean 4 Proofs of $s(38) = 6 + \sqrt{2}/2$ and Optimality Families (T-466, T-467)'
   significance:
     score: 5
     rationale: >-
@@ -128,22 +129,23 @@ entries:
   - T-466
   - T-467
   summary: >-
-    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s Apache-2.0
-    Lean 4 release `v1.5.0` (issue 1375) is registered at **`V0/C1`**: **`s(38) = 6 +
-    √2/2`** (`T-466`, `S5`, with all 141 library modules, 45-mark cover, and `11,349,632`
-    orbits verified locally while 12,031 compiled evaluations at ~2,950 core-hours remain
-    deferred) alongside Lean 4 formalizations of `s(317) = 18`, `s(477) = 22`, `s(k² − 5) =
-    k` (`k ≥ 9`), and `s(k² − 7) = k` (`k ≥ 22`) (`T-467`, `S4`).
+    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) reports
+    Lean 4 formalizations proving Göbel’s 38-square optimum $s(38) = 6 + \sqrt{2}/2$
+    (`T-466`, `S5`) alongside $s(317) = 18$, $s(477) = 22$, and the families
+    $s(k^2 - 5) = k$ ($k \ge 9$) and $s(k^2 - 7) = k$ ($k \ge 22$) (`T-467`, `S4`). The
+    library modules and conditional reductions verified locally, so both results are
+    registered at `V0/C1` while the large compiled evaluation suites remain deferred.
   details: >-
     **Statement fidelity, 45-mark cover, and conditional Lean 4 reductions verified
-    (`V0/C1`).** For `s(38)` (`T-466`), Stage 4 independently verified Göbel’s 38-square
-    packing over `Q(√2)`, proved Lemma 1’s 45-mark cover clean-room over 64,643 boxes,
-    confirmed the `11,349,632`-orbit census, and rebuilt all 141 library modules plus
-    `R1375Conditional.lean` on standard axioms only; `n = 38` remains open on the verified
-    lane (`T-441`) because none of the 12,031 `native_decide` evaluations was replayed.
-    For `T-467`, the conditional reductions for `k² − 5` (`k ≥ 9`) and `k² − 7` (`k ≥ 22`)
-    rebuilt on standard axioms while the 546 CPU-hour side-23 band build and 260,557-file
-    `317`/`477` cells remain deferred.
+    (`V0/C1`).** For 38 squares (`T-466`, release `v1.5.0`), Stage 4 independently
+    verified Göbel’s packing over $\mathbb{Q}(\sqrt{2})$, proved Lemma 1’s 45-mark cover
+    clean-room over 64,643 boxes, confirmed the 11,349,632-orbit census, and rebuilt all
+    141 library modules plus `R1375Conditional.lean` on standard axioms only; count 38
+    remains open on the verified lane (`T-441`) because none of the 12,031
+    `native_decide` evaluations (about 2,950 core-hours) was replayed. For `T-467`, both
+    infinite-family conditional reductions rebuilt on standard axioms while the 546
+    CPU-hour side-23 band build and 260,557-file cells at 317 and 477 remain deferred.
+  license: Apache-2.0
   references:
   - label: 'Blind Stage 4 review of Vachharajani’s Lean 4 proofs for s(38) and families (issue 1375)'
     target: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
@@ -179,26 +181,27 @@ entries:
   - T-463
   - T-468
   summary: >-
-    Exact side descriptions now cover all **324 counts** (`n = 1..324`): `T-121` (`n =
-    106`), `T-122` (`n = 152`), and `T-123` (`n = 177`) advance to **`V3/C3`** (`S2`,
-    issue 1361, retaining Francisco Couzo and Evan Daniel’s credit), [Joost de
-    Winter](packing/contributors/people/joost-de-winter.md)’s `T-463` (`V3/C3`, `S3`,
-    issue 1385) certifies exact Krawczyk-isolated sides and local minimality across the
-    last 30 counts below 325, and Yubin Kim’s mark-cover lower bounds at `n = 29, 41, 42`
-    are registered at **`V0/C1`** (`T-468`, `S3`, issue 1373).
+    Exact side descriptions now cover all 324 counts (1–324): [Joost de
+    Winter](packing/contributors/people/joost-de-winter.md) certifies exact
+    Krawczyk-isolated sides and local minimality across the last 30 counts below 325
+    (`T-463`, `V3/C3`), while `T-121` (106 squares), `T-122` (152), and `T-123` (177)
+    advance to `V3/C3` (retaining Francisco Couzo and Evan Daniel’s credit). Separately,
+    Yubin Kim’s mark-cover lower bounds at 29, 41, and 42 squares are registered at
+    `V0/C1` (`T-468`).
   details: >-
     **Three-route exact algebraic replays, independent Krawczyk verification, and sampled
-    mark-cover bounds.** For `T-121..T-123` (issue 1361), Gemini’s Stage 4 review replayed
-    all three independent exact algebraic routes (`verify_exact.py`,
+    mark-cover bounds.** For `T-121`–`T-123`, Gemini’s Stage 4 review replayed all three
+    independent exact algebraic routes (`verify_exact.py`,
     `devtools.check_algebraic_witness_independent`, and audited `fast.py`), proved
     polynomial irreducibility and Sturm isolation in SymPy, and rejected 52 controls and
-    mutants. For `T-463` (issue 1385), an independent exact integer interval verifier
-    sharing zero code or trial inverses certified all 31 packings across 30 counts (5,934
-    squares, 642,429 pairs, 23,736 walls, 31 short formulas, 12/12 mutants rejected). For
-    `T-468` (issue 1373), Yubin Kim’s reported lower bounds (`s(29) > 589/100`, `s(41) >
-    137/20`, `s(42) > 69/10`) passed clean-room cover, orbit-count, and sampled-exclusion
-    audits with 0 defects while full 5.3 CPU-hour replay and licence/attribution remain
+    mutants. For `T-463`, an independent exact integer interval verifier sharing zero
+    code or trial inverses certified all 31 packings across 30 counts (5,934 squares,
+    642,429 pairs, 23,736 walls, 31 short formulas, 12 of 12 mutants rejected). For
+    `T-468`, Yubin Kim’s reported lower bounds ($s(29) > 589/100$, $s(41) > 137/20$,
+    $s(42) > 69/10$) passed clean-room cover, orbit-count, and sampled-exclusion audits
+    with zero defects while full 5.3 CPU-hour replay and attribution/licensing remain
     pending, keeping the verified lane at `T-461`, `T-440`, and `T-438`.
+  license: 'T-468: Unspecified (clarification pending)'
   references:
   - label: 'Stage 4 exact algebraic replay of T-121, T-122, and T-123 (issue 1361)'
     target: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
@@ -210,7 +213,7 @@ entries:
     target: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
 - id: de-winter-cyanseek-wave-5a-n110-n29-contraction
   date: '2026-12-23'
-  title: 'New Record Packing at n = 110, Mark-Cover Lower Bound at n = 29, and Wider Contraction Bounds (T-460, T-461, T-462)'
+  title: 'New Record Packing at $n = 110$, Mark-Cover Lower Bound at $n = 29$, and Wider Contraction Bounds (T-460, T-461, T-462)'
   significance:
     score: 3
     rationale: >-
@@ -243,30 +246,31 @@ entries:
   - T-461
   - T-462
   summary: >-
-    Three Stage 4 reviewed MIT-licensed contributions are registered together:
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s new bent-band
-    packing for **n = 110** (`T-460`, `V3/C3`, issue 1372, s(110) ≤ 10.994566127503,
-    improving `T-174` by 0.00221727 and adopted as the house witness), de Winter’s
-    mark-cover lower bound **s(29) > 5849/1000 = 5.849** (`T-461`, `V3/C3`, issue 1363),
-    and `cyanseek`’s six strict beyond-horizon bounds at 832, 833, 891, 892, 952, and 953
-    with a wider uniform contraction range for k ≥ 32 (`T-462`, `V3/C2`, issue 1379, after
-    de Winter and [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)).
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) lowers the record
+    packing for 110 unit squares to $s(110) \le 10.994566127503$ (`T-460`, `V3/C3`,
+    improving `T-174` by 0.00221727 and adopted as the house witness) and raises the
+    verified lower bound for 29 squares to $s(29) > 5849/1000 = 5.849$ (`T-461`,
+    `V3/C3`). Beyond the 324-case horizon, `cyanseek` raises six strict lower bounds at
+    832, 833, 891, 892, 952, and 953 squares and widens the uniform contraction range for
+    $k \ge 32$ (`T-462`, `V3/C2`, after de Winter and
+    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)).
   details: >-
     **Exact dual-route certification, clean-room mark-cover verification, and contraction
-    proof audit.** At `n = 110` (`T-460`, `V3/C3`, `S3`), de Winter’s rational `Witness/v2`
-    packing (`s = 34358019148444756419912109/3125000000000000000000000`, 0.00221727 below
-    `T-174`) passed both exact rational verification routes (`sqpack.witness.exact_verify`
-    and the independent checker), all sharp negative controls, and strong regularization
-    with zero light, uneven, or near-axis squares. At `n = 29` (`T-461`, `V3/C3`, `S3`),
-    de Winter’s `s29_5849_dec21` certificate raised both lower-bound lanes from `T-440`’s
-    `5.82124430693` to `5849/1000 = 5.849` (`+0.02775569307`) and was verified in full
-    across all 1,255 classes by both the author’s engine and a clean-room independent
-    verifier with all negative controls rejected. Beyond the 324-case horizon (`T-462`,
-    `V3/C2`, `S3`), `cyanseek`’s MIT-licensed contraction refinement raises `s(832) >
-    28.9340142` (0.0377177 above `T-180`’s closed form) and sharpens five `T-458` endpoints
-    (`833, 891, 892, 952, 953`) while widening the uniform `k ≥ 32` deletion range with
-    exact rational replays and independent clean-room verification, inheriting `T-458`’s
-    `V3/C2` ceiling for its audited prose reduction.
+    proof audit.** At 110 squares (`T-460`, `V3/C3`, `S3`), de Winter’s rational
+    `Witness/v2` bent-band packing (0.00221727 below `T-174`) passed both exact rational
+    verification routes (`sqpack.witness.exact_verify` and the independent checker), all
+    sharp negative controls, and strong regularization with zero light, uneven, or
+    near-axis squares. At 29 squares (`T-461`, `V3/C3`, `S3`), de Winter’s
+    `s29_5849_dec21` certificate raised both lower-bound lanes from `T-440`’s
+    5.82124430693 to 5.849 (+0.02775569307) and was verified across all 1,255 classes by
+    both the author’s engine and a clean-room independent verifier with all negative
+    controls rejected. Beyond the 324-case horizon (`T-462`, `V3/C2`, `S3`), `cyanseek`’s
+    contraction refinement raises $s(832) > 28.9340142$ (0.0377177 above `T-180`’s closed
+    form) and sharpens five `T-458` endpoints (833, 891, 892, 952, and 953) while
+    widening the uniform deletion range with exact rational replays and independent
+    clean-room verification, inheriting `T-458`’s `V3/C2` ceiling for its audited prose
+    reduction.
+  license: MIT
   references:
   - label: 'Stage 4 review of upper-bound issues 1359 to 1372 (including issue 1372 at n = 110)'
     target: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
@@ -276,7 +280,7 @@ entries:
     target: docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
 - id: wlo2-de-winter-t382-s31-proved
   date: '2026-12-20'
-  title: 'Exact Optimality Confirmed for Thirty-One Squares, s(31) = 6 (T-382, T-459)'
+  title: 'Exact Optimality Confirmed for Thirty-One Squares, $s(31) = 6$ (T-382, T-459)'
   significance:
     score: 5
     rationale: >-
@@ -301,30 +305,28 @@ entries:
   - T-382
   - T-459
   summary: >-
-    `wlo2`’s exact proof of **s(31) = 6** (`T-382`, issue 1132) is promoted from `V0/C1`
-    to **`V3/C3`** — closing open case n = 31 at the trivial 6 × 6 grid (`121` proved out
-    of `324`) and settling `k = 6` of `s(k² − 5) = k` — following
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s fast MIT-licensed
-    chord-branching and fresh arc-pair alternative verification (`T-459`, issue 1355),
-    which removes both the 230 CPU-hour compute blocker and all unlicensed upstream code.
+    `wlo2`’s exact proof of $s(31) = 6$ (`T-382`) is confirmed at `V3/C3`, closing open
+    case 31 at the $6 \times 6$ grid side (121 proved out of 324) and settling $k = 6$ of
+    $s(k^2 - 5) = k$. Confirmation follows
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s fast
+    chord-branching and arc-pair alternative verification (`T-459`).
   details: >-
-    **Full three-mode local replay under UBSan and 10/10 cross-platform parity (`V3/C3`,
-    `shared-components`, `third_party_replayed`).** Sharing only `wlo2`’s four
-    MIT-licensed inputs (`cover6.py`, `initial-64`, `cert-64`, `classes.csv` at
-    `c9e65f42`) with zero dependency on unlicensed `Mira-Cult/math`, Joost de Winter’s
-    `s31_chords_dec20` package (`T-459`, `V3/C3`, `S3`, MIT licence) checks all 2,112
-    starting outer polygons in exact arbitrary-precision Farkas arithmetic (`start.py`,
-    221,738 implications) and closes all 273 mirror orbits in 127,123 end states (17,067
-    line branchings, 694 coordinate splits, max depth 18) with a 619-line integer C++17
-    verifier (`check.cc`). In our blind Stage 4 review (Gemini), local replays on macOS
-    arm64 / Apple clang 21.0.0 passed in optimized (72.613 s wall / 0.1095 CPU-h),
-    `--plain` (98.510 s / 0.1552 CPU-h), and strict fatal UBSan (130.517 s / 0.2097
-    CPU-h, 0 UBSan trips) modes with **10/10 exact canonical non-resource table SHA-256
-    parity** across Linux GCC 13.3, GCC 14.2, Clang 18.1, and macOS Apple clang 21.0.0,
-    alongside `audit.py`, 2,989 random packings (786,618 tile checks, 0 violations), and
-    16/16 independent reviewer controls and negative mutants rejected. Theorem credit
-    stays with `wlo2` (`T-382`), and zero third-party source bytes are committed in Git
-    under OR-18.
+    **Full three-mode local replay under UBSan and cross-platform parity (`V3/C3`,
+    `shared-components`, `third_party_replayed`).** Using only `wlo2`’s four shared
+    inputs (`cover6.py`, `initial-64`, `cert-64`, `classes.csv`) with zero dependency on
+    unlicensed upstream code, Joost de Winter’s `s31_chords_dec20` package (`T-459`,
+    `V3/C3`, `S3`) cuts verification from 230 CPU-hours to 0.21 CPU-hours under UBSan. It
+    checks all 2,112 starting outer polygons in exact arbitrary-precision Farkas
+    arithmetic (`start.py`, 221,738 implications) and closes all 273 mirror orbits in
+    127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18) with
+    a 619-line integer C++17 verifier (`check.cc`). In a blind Stage 4 review (Gemini),
+    local replays on macOS arm64 passed in optimized (0.11 CPU-h), `--plain` (0.16 CPU-h),
+    and strict fatal UBSan (0.21 CPU-h, zero trips) modes with 10/10 exact canonical
+    table parity across Linux GCC, Linux Clang, and macOS Apple clang, alongside
+    `audit.py`, 2,989 random packings (786,618 tile checks, zero violations), and 16 of
+    16 independent controls and negative mutants rejected. Theorem credit stays with
+    `wlo2` (`T-382`).
+  license: MIT
   references:
   - label: 'Blind stage 4 review of issue 1355 (de Winter short second computation for s(31) = 6)'
     target: docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
@@ -332,7 +334,7 @@ entries:
     target: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
 - id: de-winter-t458-k2-minus-8-family
   date: '2026-12-20'
-  title: 'Eight-Deletion Shrinkage Family k − s(k² − 8) < 0.95/k for All k ≥ 10 Confirmed at V3/C2 (T-458)'
+  title: 'Eight-Deletion Shrinkage Family $k - s(k^2 - 8) < 0.95/k$ for All $k \ge 10$ Confirmed at V3/C2 (T-458)'
   significance:
     score: 4
     rationale: >-
@@ -355,29 +357,30 @@ entries:
   - T-458
   summary: >-
     [Joost de Winter](packing/contributors/people/joost-de-winter.md) proves the uniform
-    infinite eight-deletion shrinkage family **k − s(k² − 8) < 0.95/k** for every integer
-    k ≥ 10 (`T-458`, `V3/C2`, `S4`, issue 1352, MIT), sharpening to **s(k² − 8) >
-    k − 0.875/k** and **s(k² − 9) > k − 1.75/k** for all k ≥ 32 and raising five strict
-    beyond-horizon lower bounds (`833, 891, 892, 952, 953`), building by non-uniform C¹
-    contraction on [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s
+    infinite eight-deletion shrinkage family $k - s(k^2 - 8) < 0.95/k$ for every integer
+    $k \ge 10$ (`T-458`, `V3/C2`), sharpening to $s(k^2 - 8) > k - 0.875/k$ and
+    $s(k^2 - 9) > k - 1.75/k$ for all $k \ge 32$ and raising five strict beyond-horizon
+    lower bounds (833, 891, 892, 952, and 953). The proof applies non-uniform $C^1$
+    contraction to [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s
     side-23 periodic measure (`T-443`).
   details: >-
     **Side-23 UBSan replay, clean-room exact audit, and line-by-line proof audit (`V3/C2`).**
-    In our blind Stage 4 review (Gemini), we replayed the pinned `FAMILY66P` side-23
-    reference cover under strict fatal UBSan (298.15 s wall / 11.10 CPU-min, 0 violations,
-    100% SHA-256 parity with `T-443`), verified all 5 finite contraction margins (`833`
-    above `28.96767`, `891` above `29.93855`, `892` above `29.96988`, `952` above
-    `30.94244`, `953` above `30.97177`), degree-2 forward differences for all k ≥ 32,
-    all 22 rows of `eight.csv` (0 upper-bound contradictions; complete independence from
-    issue 1351 confirmed across 10 ≤ k ≤ 29), and 714 boundary-straddling slices in exact
-    `Fraction` arithmetic, rejected 8/8 negative mutants, and re-derived Sections 2 to 8
-    line by line from first principles (noting one non-blocking prose slip F1 at Section 4
-    line 163 whose numerical bound remains strictly valid). Because the analytic
-    contraction reduction is an audited prose proof without a proof-assistant formalization
-    or direct shrunk-board certificates, the derived theorem stands at `V3/C2` while its
+    In a blind Stage 4 review (Gemini), we replayed the pinned `FAMILY66P` side-23
+    reference cover under strict fatal UBSan (11.10 CPU-min, zero violations, exact
+    parity with `T-443`), verified all 5 finite contraction margins (833 above 28.96767,
+    891 above 29.93855, 892 above 29.96988, 952 above 30.94244, and 953 above 30.97177),
+    degree-2 forward differences for all $k \ge 32$, all 22 rows of `eight.csv` (zero
+    upper-bound contradictions; complete independence from issue 1351 across
+    $10 \le k \le 29$), and 714 boundary-straddling slices in exact `Fraction`
+    arithmetic, rejected 8 of 8 negative mutants, and re-derived Sections 2 to 8 line by
+    line from first principles (noting one non-blocking prose slip F1 at Section 4 line
+    163 whose numerical bound remains strictly valid). Because the analytic contraction
+    reduction is an audited prose proof without a proof-assistant formalization or direct
+    shrunk-board certificates, the derived theorem stands at `V3/C2` while its
     machine-checkable premises stand at `V3/C3`. Companion registration `T-457` (`V3/C3`,
-    `S3`, issue 1351) independently raises nine open frontier lower bounds (`112..188` and
-    `316` above `17.975`, gap `0.025` to `18`).
+    `S3`, issue 1351) independently raises nine open frontier lower bounds across counts
+    112–188 and $s(316) > 17.975$ (gap 0.025 to 18).
+  license: MIT
   references:
   - label: 'Stage 4 review of issue 1352 (de Winter eight-deletion shrinkage family and five bounds)'
     target: docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
@@ -385,7 +388,7 @@ entries:
     target: docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md
 - id: hosono-de-winter-t180-closed-form-verified
   date: '2026-12-20'
-  title: 'Closed-Form Lower Bound for All Non-Squares N ≥ 49 Confirmed at V3/C3 (T-180, T-456)'
+  title: 'Closed-Form Lower Bound for All Non-Squares $N \ge 49$ Confirmed at V3/C3 (T-180, T-456)'
   significance:
     score: 4
     rationale: >-
@@ -410,28 +413,29 @@ entries:
   - T-180
   - T-456
   summary: >-
-    [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md)’s closed-form lower
-    bound **s(N) ≥ a(N)** for every non-square N ≥ 49 (`T-180`, 34 measure families) is
-    promoted from `V0/C1` to **`V3/C3`** following
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s fast C++17+GMP
-    finite-contact and Bernstein alternative verification (`T-456`, issue 1350, MIT),
-    reducing full UBSan verification from 4,294 CPU-hours to 1.51 CPU-hours.
+    [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md)’s general closed-form
+    lower bound $s(N) \ge a(N)$ for every non-square $N \ge 49$ (`T-180`, 34 measure
+    families) is confirmed at `V3/C3`, following
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s fast
+    finite-contact and Bernstein alternative verification (`T-456`).
   details: >-
     **Full four-mode local replay under UBSan (`V3/C3`, `shared-components`,
-    `third_party_replayed`).** In our second blind Stage 4 review (Gemini, after Claude’s
-    14 October 2026 review), we verified 34/34 Hosono family and input byte parity against
-    retained `T-180` packets, audited `right/PROOF.md §7` (68 exact rational rotation band
-    identities) and `MOVING.md` (including Family 1’s reserved vertical mass transfer)
-    from first principles, and replayed all four modes of `run.sh` on macOS arm64 / Apple
-    clang 21.0.0 + Homebrew GMP 6.3.0: `fast` in 138.958 s wall (0.1085 CPU-h), `review`
-    under UBSan in 920.015 s wall (1.5134 CPU-h, 0 UBSan trips), 47/47 exact hash and
-    counter parity vs Linux/GCC 14.2, byte-identical 5,218,494-candidate `vertices.csv`,
-    and 19/19 built-in controls plus 9/9 independent reviewer controls and mutants
-    rejected. Standing `n <= 324` verified lower bounds are unchanged while `T-180`
-    establishes the verified general closed-form lower bound beyond finite pockets and
-    without Nagamochi’s false Lemma 1 (`T-085`); `T-180` now needs only a retained human
-    oversight record for `V4/C4`. Companion audit `T-456` (`V3/C3`, `S3`) credits Joost de
-    Winter’s fast verification method without disturbing Hosono’s theorem credit.
+    `third_party_replayed`).** De Winter’s C++17+GMP package (`T-456`, issue 1350) cuts
+    full UBSan verification from 4,294 CPU-hours to 1.51 CPU-hours (0.11 CPU-hours fast).
+    In a second blind Stage 4 review (Gemini, after Claude’s 14 October 2026 review), we
+    verified 34/34 Hosono family and input byte parity against retained `T-180` packets,
+    audited `right/PROOF.md` Section 7 (68 exact rational rotation band identities) and
+    `MOVING.md` (including Family 1’s reserved vertical mass transfer) from first
+    principles, and replayed all four modes of `run.sh` locally with zero UBSan trips,
+    47/47 exact hash and counter parity across platforms, byte-identical
+    5,218,494-candidate `vertices.csv`, and 19/19 built-in controls plus 9/9 independent
+    reviewer controls and mutants rejected. Standing $n \le 324$ verified lower bounds
+    are unchanged while `T-180` establishes the verified general closed-form lower bound
+    beyond finite pockets and without Nagamochi’s false Lemma 1 (`T-085`); `T-180` now
+    needs only a retained human oversight record for `V4/C4`. Companion audit `T-456`
+    (`V3/C3`, `S3`) credits Joost de Winter’s fast verification method without disturbing
+    Hosono’s theorem credit.
+  license: 'MIT (T-456 verification package)'
   references:
   - label: 'Blind stage 4 review of issue 1350 (de Winter fast alternative verification of T-180)'
     target: docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md
@@ -439,7 +443,7 @@ entries:
     target: docs/project/reviews/review-2026-10-14-wand125-closed-form-lower-bound.md
 - id: mira-cult-gold14526-s18-optimality-confirmed
   date: '2026-12-20'
-  title: 'Exact Optimality Confirmed for Eighteen Squares, s(18) = (7 + √7)/2 (T-383, T-455)'
+  title: 'Exact Optimality Confirmed for Eighteen Squares, $s(18) = (7 + \sqrt{7})/2$ (T-383, T-455)'
   significance:
     score: 5
     rationale: >-
@@ -463,34 +467,32 @@ entries:
   - T-383
   - T-455
   summary: >-
-    Mira Cult’s exact proof of **s(18) = (7 + √7)/2** (`T-383`, issue 1050) is promoted
-    from `V0/C1` to **`V3/C3`** — closing open case n = 18 at Pertti Hämäläinen’s 1980
-    side — following [Gold14526](packing/contributors/people/gold14526.md)’s full
-    third-party replay, 428-terminal domain-coverage audit, and 185/187-orbit UBSan
-    alternate-chart check (`T-455`, issue 1348).
+    Mira Cult’s exact proof of $s(18) = (7 + \sqrt{7})/2$ (`T-383`) is confirmed at
+    `V3/C3`, closing classic open case 18 at Pertti Hämäläinen’s 1980 packing side,
+    following [Gold14526](packing/contributors/people/gold14526.md)’s full third-party
+    replay and independent domain-coverage and alternate-chart audits (`T-455`).
   details: >-
     **Three-way 428-terminal replay parity and companion audit (`V3/C3`).** In our second
     blind Stage 4 review (Gemini, after Claude’s 20 November 2026 review), replaying Mira
     Cult’s pinned `verify_exact_18.py` across all 187 symmetry orbits and 428 terminals
-    (`324 empty`, `46 chord`, `58 two-face`) on macOS arm64 / Apple clang 21.0.0 finished
-    in 327.134 s wall (0.329 CPU-h) with **10/10 bit-identical ordered verdict SHA-256
-    digests** matching both Claude’s Linux/GCC 13.3 replay and Gold14526’s Linux/GCC 14.2
-    replay. Gold14526’s companion audit (`T-455`, `V3/C3`, `S3`) independently verified
-    exact rational coverage of all 428/428 terminal domains (`check_domains.py`),
-    Hämäläinen’s eight-tilt packing in `Z[√7]` (`upper18.py`), and 185 of 187 orbits (464
-    terminals, 1,320/1,330 selections, 185/185 exact count parity) on a separate 21-mark
-    chart under UBSan, with 21/21 built-in controls and independent mutants rejected. With
-    two distinct adversarial AI reviews in place, `T-383` needs only a retained human
-    oversight record for `V4/C4`; zero unlicensed third-party bytes are committed in Git
-    under OR-18.
+    (324 empty, 46 chord, 58 two-face) locally finished in 0.33 CPU-hours with 10/10
+    bit-identical ordered verdict parity matching both Claude’s Linux/GCC 13.3 replay and
+    Gold14526’s Linux/GCC 14.2 replay. Gold14526’s companion audit (`T-455`, `V3/C3`,
+    `S3`) independently verified exact rational coverage of all 428 terminal domains
+    (`check_domains.py`), Hämäläinen’s eight-tilt packing in $\mathbb{Z}[\sqrt{7}]$
+    (`upper18.py`), and 185 of 187 orbits (464 terminals, 1,320/1,330 selections, 185/185
+    exact count parity) on a separate 21-mark chart under UBSan, with 21 of 21 built-in
+    controls and independent mutants rejected. With two distinct adversarial AI reviews
+    in place, `T-383` needs only a retained human oversight record for `V4/C4`.
+  license: Unspecified
   references:
-  - label: 'Blind stage 4 review of issue 1348 (Gold14526 verification of s(18) = (7 + √7)/2)'
+  - label: 'Blind stage 4 review of issue 1348 (Gold14526 verification of 18-square optimality)'
     target: docs/project/reviews/review-2026-12-20-gold14526-1348-s18-verification.md
-  - label: 'Blind stage 4 review of issue 1050 (Mira Cult s(18) = (7 + √7)/2)'
+  - label: 'Blind stage 4 review of issue 1050 (Mira Cult 18-square optimality proof)'
     target: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
 - id: bystrov-s18-lean4-formalization-t451
   date: '2026-12-20'
-  title: Viktor Bystrov Reports Kernel-Only Lean 4 Formalization of s(18) = (7 + √7)/2 (T-451)
+  title: 'Viktor Bystrov Reports Kernel-Only Lean 4 Formalization of $s(18) = (7 + \sqrt{7})/2$ (T-451)'
   significance:
     score: 5
     rationale: Reports a kernel-only Lean 4.36.0 formalization of the classic open case s(18) = 
@@ -509,21 +511,23 @@ entries:
   - 1293
   result_ids:
   - T-451
-  summary: '[Viktor Bystrov](packing/contributors/people/viktor-bystrov.md) (#1293) reports a kernel-only
-    Lean 4.36.0 formalization of **s(18) = (7 + √7)/2** (`T-451`, `V0/C1`, formalizing `T-383`, MIT
-    licence, zero `native_decide`).'
+  summary: >-
+    [Viktor Bystrov](packing/contributors/people/viktor-bystrov.md) reports a kernel-only
+    Lean 4.36.0 formalization of $s(18) = (7 + \sqrt{7})/2$ (`T-451`, formalizing `T-383`
+    with zero `native_decide`), registered at `V0/C1` pending full local replay of the
+    remaining closure classes.
   details: '**Audited specification and partial local replay (`V0/C1`).** Our blind Stage 4 review
     audited `ConjectureLab.Pack18.exact_side` and the full conditional reduction (standard Lean axioms
     `propext`, `Classical.choice`, and `Quot.sound` only) and locally replayed 149 of 187 symmetry
     classes in Lean 4.36.0 and `nanoda_bin`. The remaining 38 closure classes are queued under `think-x6d4`
     for full cold replay to `V3/C3`.'
+  license: MIT
   references:
   - label: 'Stage 4 review of #1293 (Viktor Bystrov Lean 4 formalization of s(18))'
     target: docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
 - id: de-winter-1344-n325-733-lower-bounds
   date: '2026-12-19'
-  title: '94 Beyond-Horizon Strict Lower Bounds Across n = 325–733 and s(n)² > n + 49/8 Through k
-    = 20 (T-454)'
+  title: '94 Beyond-Horizon Strict Lower Bounds Across Counts 325–733 and $s(n)^2 > n + 49/8$ Through $k = 20$ (T-454)'
   significance:
     score: 4
     rationale: >-
@@ -539,31 +543,31 @@ entries:
   issues: [1344]
   result_ids: [T-454]
   summary: >-
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1344) raises **94
-    strict lower bounds** across n = 325 to 733 (`T-454`, `V3/C3`, direct gains 0.016358
-    to 0.050999, median 0.027311), upgrades six `#1330` line bounds from non-strict to
-    strict, and extends the unused-area corollary **s(n)² > n + 49/8** through k = 20 (all
-    276 counts for 9 ≤ k ≤ 20 alongside `T-440`, `T-442`, and `T-443`).
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) raises 94 strict
+    lower bounds across counts 325–733 (`T-454`, `V3/C3`), upgrades six `#1330` line
+    bounds from non-strict to strict, and extends the unused-area corollary
+    $s(n)^2 > n + 49/8$ through $k = 20$ (covering all 276 counts for $9 \le k \le 20$
+    alongside `T-440`, `T-442`, and `T-443`).
   details: >-
-    **Full 96-certificate offline replay and clean-room audit (`V3/C3`).**
-    Across 89 version-2 area-density proofs with prepaid symmetric shortfall allowances
-    (325 to 350, 362 to 390, 401 to 431, 455, 628, 731), one new strict line-measure bound
-    s(351) > 18.898, six strictness upgrades at 352, 353, 391, 392, 432, and 433 via
+    **Full 96-certificate offline replay and clean-room audit (`V3/C3`).** Direct gains
+    range from 0.016358 to 0.050999 (median 0.027311) across 89 version-2 area-density
+    proofs with prepaid symmetric shortfall allowances (325–350, 362–390, 401–431, 455,
+    628, and 731), one new strict line-measure bound $s(351) > 18.898$, six strictness
+    upgrades at 352, 353, 391, 392, 432, and 433 via
     [Hakan Karakuş](packing/contributors/people/hakan-karakus.md)’s nonintegral-board
     aligned-tile perturbation, and four square-deletion bounds at 456, 629, 732, and 733
-    (bracketing 27.145 < s(731) ≤ 27.523850947699 with #1332), the blind Stage 4 review
-    replayed all 96 proofs locally in 697.55 s wall (0.75339 CPU-hours) with 89/89
-    byte-identical area receipts, dual-checker UBSan on n = 351, 81,770 UBSan rational
-    clips, exact `Fraction` accounting over all 100 comparison rows and 276 intervals
-    (0/100 contradictions against `main`), and 8/8 UBSan negative mutants rejected.
+    (bracketing $27.145 < s(731) \le 27.523850947699$ with `#1332`). The blind Stage 4
+    review replayed all 96 proofs locally in 0.75 CPU-hours with 89/89 byte-identical area
+    receipts, dual-checker UBSan on count 351, 81,770 UBSan rational clips, exact
+    `Fraction` accounting over all 100 comparison rows and 276 intervals (zero
+    contradictions against `main`), and 8 of 8 UBSan negative mutants rejected.
   references:
   - label: 'Stage 4 review of #1344 (de Winter 94 strict lower bounds across n = 325 to 733 and s(n)^2
       > n + 49/8 through k = 20)'
     target: docs/project/reviews/review-2026-12-19-de-winter-1344-n325-733-lower-bounds.md
 - id: gold14526-s18-lower-bound-formalizations-and-structural-wave
   date: '2026-12-19'
-  title: 'Verified s(18) > 4.815 Closes 93.2% of the Gap, Plus Lean 4 Formalizations and Structural
-    Proofs (T-445–T-453)'
+  title: 'Verified $s(18) > 4.815$ Closes 93.2% of the Gap, Plus Lean 4 Formalizations and Structural Proofs (T-445–T-453)'
   significance:
     score: 4
     rationale: >-
@@ -580,40 +584,43 @@ entries:
   issues: [1286, 1287, 1293, 1297, 1314, 1328]
   result_ids: [T-445, T-446, T-447, T-448, T-449, T-450, T-451, T-452, T-453]
   summary: >-
-    [Gold14526](packing/contributors/people/gold14526.md) (#1287) raises the verified
-    lower bound for eighteen squares to **s(18) > 963/200 = 4.815** (`T-445`, `V3/C3`),
-    closing 93.2% of the verified gap to `(7 + √7)/2`, alongside kernel-only Lean 4
+    [Gold14526](packing/contributors/people/gold14526.md) raises the verified lower bound
+    for eighteen squares to $s(18) > 963/200 = 4.815$ (`T-445`, `V3/C3`), closing 93.2%
+    of the verified gap to $(7 + \sqrt{7})/2$, alongside kernel-only Lean 4
     formalizations by [Viktor Bystrov](packing/contributors/people/viktor-bystrov.md)
-    (`T-451`, n = 18, `V0/C1`) and [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md)
-    (`T-452`, n = 11, `V0/C1`), plus verified structural and stability results at n = 28,
-    30, and 38 (`T-446`–`T-450`, `T-453`).
+    (`T-451`, 18 squares, `V0/C1`) and
+    [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md) (`T-452`, 11 squares,
+    `V0/C1`), plus verified structural and stability results at 28, 30, and 38 squares
+    (`T-446`–`T-450`, `T-453`).
   details: >-
-    **Verified lower bound s(18) > 4.815 (`T-445`, `V3/C3`).**
+    **Verified lower bound at 18 squares (`T-445`, `V3/C3`).**
     By 21-mark exclusion across 187 symmetry classes (425 leaves, reproduced with the
     producer’s audited C++17 solver under sanitizers plus clean-room orbit transversals
     and feasible-side negative controls), [Gold14526](packing/contributors/people/gold14526.md)
-    beats `T-396` by +0.10789 at n = 18 (while `T-445`’s s(19) > 4.883 is superseded by
-    `T-436`).
+    beats `T-396` by +0.10789 at count 18 (while `T-445`’s $s(19) > 4.883$ is superseded
+    by `T-436`).
 
     **Reported kernel-only Lean 4 formalizations (`T-451`, `T-452`, `V0/C1`).**
-    [Viktor Bystrov](packing/contributors/people/viktor-bystrov.md) (#1293, MIT, 390
-    modules, 0 `native_decide`) formalizes `T-383` at n = 18 (149/187 classes replayed
+    [Viktor Bystrov](packing/contributors/people/viktor-bystrov.md) (390 modules, zero
+    `native_decide`) formalizes `T-383` for 18 squares (149 of 187 classes replayed
     locally in Lean 4.36.0 and `nanoda_bin`; full replay in `think-x6d4`), and
-    [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md) (#1297, 114 modules,
-    0 `native_decide`) unifies `T-060` optimality and `T-112`’s eight optimal layouts at
-    n = 11 (72/114 modules rebuilt byte-for-byte; witness-chain replay in `think-r88c`).
+    [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md) (114 modules, zero
+    `native_decide`) unifies `T-060` optimality and `T-112`’s eight optimal layouts for
+    11 squares (72 of 114 modules rebuilt byte-for-byte; witness-chain replay in
+    `think-r88c`).
 
     **Structural, rigidity, and historical bounds (`T-446`–`T-450`, `T-453`).**
-    At n = 28 (#1314), Gold14526 proves centre-only 7/16 stability and an escape barrier
-    past L* + 0.0002 around Ellsworth’s packing (`T-447`, `V3/C3`), a near-axis exclusion
-    for 25 parallel tiles (`T-448`, `V3/C2`), and historical bound s(28) > 5.74670
-    (`T-446`, `V3/C3`, superseded by `T-440`). At n = 38 (#1286), Gold14526 proves a
-    clean-room-confirmed restricted Göbel staircase threshold 6 + 1/√2 (`T-450`, `V3/C3`)
-    and historical bound s(38) > 6.580002039 (`T-449`, `V3/C3`, superseded by `T-441`).
-    At n = 30 (#1328), [David Park](packing/contributors/people/david-park.md) and
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md) prove that side < 6
-    requires at least 13 centers within 497/400 of a wall (`T-453`, `V3/C3`, full
-    26,680/26,680 local replay and 5,137,712-entry Decimal audit).
+    At 28 squares, Gold14526 proves centre-only 7/16 stability and an escape barrier past
+    $L^* + 0.0002$ around Ellsworth’s packing (`T-447`, `V3/C3`), a near-axis exclusion
+    for 25 parallel tiles (`T-448`, `V3/C2`), and historical bound $s(28) > 5.74670$
+    (`T-446`, `V3/C3`, superseded by `T-440`). At 38 squares, Gold14526 proves a
+    clean-room-confirmed restricted Göbel staircase threshold $6 + 1/\sqrt{2}$ (`T-450`,
+    `V3/C3`) and historical bound $s(38) > 6.580002039$ (`T-449`, `V3/C3`, superseded by
+    `T-441`). At 30 squares, [David Park](packing/contributors/people/david-park.md) and
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) prove that any
+    packing of side under 6 requires at least 13 centers within 497/400 of a wall
+    (`T-453`, `V3/C3`, full 26,680-case local replay and 5,137,712-entry Decimal audit).
+  license: 'T-451: MIT'
   references:
   - label: 'Stage 4 review of #1287 (Gold14526 s(18) > 963/200 and s(19) > 4883/1000)'
     target: docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md
@@ -629,7 +636,7 @@ entries:
     target: docs/project/reviews/review-2026-12-19-park-1328-s30-13-centers.md
 - id: strydom-1329-s19-optimality-confirmed
   date: '2026-12-19'
-  title: 'Exact Optimality Confirmed for Nineteen Squares, s(19) = 3 + 4√2/3 (T-436)'
+  title: 'Exact Optimality Confirmed for Nineteen Squares, $s(19) = 3 + 4\sqrt{2}/3$ (T-436)'
   significance:
     score: 5
     rationale: >-
@@ -644,28 +651,27 @@ entries:
   issues: [1329]
   result_ids: [T-436]
   summary: >-
-    [Migael Strydom](packing/contributors/people/migael-strydom.md) (#1329, `v1.1`)
-    confirms Robert Wainwright’s 1979 packing is optimal, **s(19) = 3 + 4√2/3** (`T-436`,
-    `V3/C3`), closing open case n = 19 in 2.3 CPU-hours of full local replay while
-    preserving [Oscar Fitzharding](packing/contributors/people/oscar-fitzharding.md)’s
-    `T-194` first-report priority on the reported lane.
+    [Migael Strydom](packing/contributors/people/migael-strydom.md) confirms that Robert
+    Wainwright’s 1979 packing is optimal, $s(19) = 3 + 4\sqrt{2}/3$ (`T-436`, `V3/C3`),
+    closing classic open case 19 on the verified lane while preserving
+    [Oscar Fitzharding](packing/contributors/people/oscar-fitzharding.md)’s `T-194`
+    first-report priority on the reported lane.
   details: >-
     **Full 22,602-certificate replay and independent endgame (`V3/C3`).**
     Partitioning the container into 25 convex cells of capacity at most 1 reduces all
     19-square configurations to 22,475 symmetry orbits. In the blind Stage 4 review,
     all 22,602 integer trace certificates (284,622,617 records, 4.50 GB) were replayed
-    locally from scratch on audited, UBSan/ASan-tested `check/sqcheck.c` with 100%
-    byte-identical certificate outputs, while independent first-party code verified the exact
-    upper bounds, 25-cell tiling, Burnside orbit census, angle partitions, 4 differential
-    traces, and the 3-chain local endgame inequality in 150-bit interval arithmetic on
-    all 39 captured leaves (3/3 mutants rejected).
+    locally from scratch in 2.3 CPU-hours on audited, UBSan/ASan-tested `check/sqcheck.c`
+    with 100% byte-identical certificate outputs, while independent first-party code
+    verified the exact upper bounds, 25-cell tiling, Burnside orbit census, angle
+    partitions, 4 differential traces, and the 3-chain local endgame inequality in
+    150-bit interval arithmetic on all 39 captured leaves (3 of 3 mutants rejected).
   references:
-  - label: 'Blind stage 4 review of #1329 (Strydom s(19) = 3 + 4√2/3)'
+  - label: 'Blind stage 4 review of #1329 (Strydom 19-square optimality proof)'
     target: docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
 - id: k2-minus-7-family-breakthrough-and-201-lower-bounds
   date: '2026-12-19'
-  title: 'Exact Optimality Proved for s(k² − 7) = k for Every k ≥ 11, Plus 201 Raised Lower Bounds
-    (T-437–T-444)'
+  title: 'Exact Optimality Proved for $s(k^2 - 7) = k$ for Every $k \ge 11$, Plus 201 Raised Lower Bounds (T-437–T-444)'
   significance:
     score: 5
     rationale: >-
@@ -685,46 +691,46 @@ entries:
   result_ids: [T-437, T-438, T-439, T-440, T-441, T-442, T-443, T-444]
   summary: >-
     Four coordinated submissions by
-    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (#1333),
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1325, #1330), and
-    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) (#1331)
-    settle **s(k² − 7) = k for every integer k ≥ 11** at `V3/C3` (`T-437`, `T-439`,
-    `T-442`, `T-443`) and raise **all 201 remaining open lower bounds below 325**
-    (`T-438`, `T-440`, `T-441`) — together with `T-436` (n = 19), closing **9 open cases**
-    in n = 1..324 (110 to 119 proved of 324; 166 to 175 of 1,024).
+    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md),
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md), and
+    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) settle
+    $s(k^2 - 7) = k$ for every integer $k \ge 11$ at `V3/C3` (`T-437`, `T-439`, `T-442`,
+    `T-443`) and raise all 201 remaining open lower bounds below 325 (`T-438`, `T-440`,
+    `T-441`). Together with `T-436` (19 squares), this closes 9 open cases in 1–324
+    (110 to 119 proved of 324; 166 to 175 of 1,024).
   details: >-
-    **Complete family s(k² − 7) = k for every k ≥ 11 (`V3/C3`).**
-    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved 11 ≤ k ≤ 14
-    (n = 114, 137, 162, 189; `T-437`, #1333), closing n = 114 via a clean-room-verified
+    **Complete family for every $k \ge 11$ (`V3/C3`).**
+    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved $11 \le k \le 14$
+    (counts 114, 137, 162, and 189; `T-437`), closing count 114 via a clean-room-verified
     96-vertex / 108-edge triangle-free local-compensation graph and 36 residual groups.
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved 15 ≤ k ≤ 18
-    (n = 218, 249, 282, 317; `T-439`, #1325, dual-checker UBSan replay) and 19 ≤ k ≤ 33
-    (n = 354 to 1082; `T-442`, #1330, 15/15 offline replay).
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved
+    $15 \le k \le 18$ (counts 218, 249, 282, and 317; `T-439`, dual-checker UBSan replay)
+    and $19 \le k \le 33$ (counts 354–1082; `T-442`, 15/15 offline replay).
     [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) proved
-    every k ≥ 22 uniformly (`T-443`, #1331, `v1.3.0`) via the `FAMILY66P` side-23
-    periodic measure (full UBSan replay, 10/10 byte-identical digests, clean-room board
-    parity and transfer poses) plus reported Lean 4 cells for k = 19, 20, 21 (`T-444`,
-    `V0/C1`, formalizing `T-442`).
+    every $k \ge 22$ uniformly (`T-443`, `v1.3.0`) via the `FAMILY66P` side-23 periodic
+    measure (full UBSan replay, 10/10 byte-identical digests, clean-room board parity and
+    transfer poses) plus reported Lean 4 cells for $k = 19, 20, 21$ (`T-444`, `V0/C1`,
+    formalizing `T-442`).
 
     **Every open lower bound below 325 raised (`V3/C3`).**
-    Across #1333 (`T-438`, 4 strict bounds up to s(93) > 399/40), #1325 (`T-440`, 205
-    bounds below 325, 189 standing, plus s(n)² > n + 6.125 across 180 counts), and #1330
-    (`T-441`, 25 bounds across n = 30 to 833, 8 standing below 325 and 14 beyond-horizon),
-    all 201 remaining non-reported-proved open lower bounds below 325 advance at `V3/C3`,
-    superseding `T-403`, `T-422`, `T-429`, and #1290 Class B below 325.
+    Across `T-438` (4 strict bounds up to $s(93) > 399/40$), `T-440` (205 bounds below
+    325, 189 standing, plus $s(n)^2 > n + 6.125$ across 180 counts), and `T-441` (25
+    bounds across counts 30–833, 8 standing below 325 and 14 beyond-horizon), all 201
+    remaining non-reported-proved open lower bounds below 325 advance at `V3/C3`,
+    superseding `T-403`, `T-422`, `T-429`, and `#1290` Class B below 325.
   references:
-  - label: 'Blind stage 4 review of #1333 (Karakuş s(k² − 7) = k for 11 ≤ k ≤ 14 and lower bounds)'
+  - label: 'Blind stage 4 review of #1333 (Karakuş seven-deletion family for k = 11 to 14 and lower bounds)'
     target: docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
-  - label: 'Blind stage 4 review of #1325 (de Winter s(k² − 7) = k for 15 ≤ k ≤ 18 and 205 lower bounds)'
+  - label: 'Blind stage 4 review of #1325 (de Winter seven-deletion family for k = 15 to 18 and 205 lower bounds)'
     target: 
       docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
-  - label: 'Blind stage 4 review of #1330 (de Winter s(k² − 7) = k for 19 ≤ k ≤ 33 and 25 lower bounds)'
+  - label: 'Blind stage 4 review of #1330 (de Winter seven-deletion family for k = 19 to 33 and 25 lower bounds)'
     target: docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
-  - label: 'Blind stage 4 review of #1331 (Vachharajani uniform family k ≥ 22 and Lean 4 cells)'
+  - label: 'Blind stage 4 review of #1331 (Vachharajani uniform seven-deletion family and Lean 4 cells)'
     target: docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
 - id: k2-minus-6-family-breakthrough-25-cases-closed
   date: '2026-12-16'
-  title: 'Exact Optimality Proved for s(k² − 6) = k for Every k ≥ 9, Closing 25 Open Cases (T-424–T-428)'
+  title: 'Exact Optimality Proved for $s(k^2 - 6) = k$ for Every $k \ge 9$, Closing 25 Open Cases (T-424–T-428)'
   significance:
     score: 5
     rationale: >-
@@ -746,51 +752,51 @@ entries:
   result_ids: [T-424, T-425, T-426, T-427, T-428]
   summary: >-
     Building on [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s
-    `T-421` (s(190) = 14), three coordinated 16 December submissions by
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md) (#1290),
-    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) (#1306), and
-    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (#1309) establish
-    s(k² − 6) = k at `V3/C3` for **every integer k ≥ 9** (`T-424`–`T-427`) plus a full
-    Lean 4.36.0 formalization for every k ≥ 11 (`T-428`, `V0/C1`) — closing **25 open
-    cases** in n = 1..324 (85 to 110 proved of 324; 141 to 166 of 1,024).
+    `T-421` ($s(190) = 14$), three coordinated 16 December submissions by
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md),
+    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md), and
+    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) establish
+    $s(k^2 - 6) = k$ at `V3/C3` for every integer $k \ge 9$ (`T-424`–`T-427`) alongside a
+    full Lean 4.36.0 formalization for every $k \ge 11$ (`T-428`, `V0/C1`), closing 25
+    open cases in 1–324 (85 to 110 proved of 324; 141 to 166 of 1,024).
   details: >-
     **Clean-room base cases (`V3/C3`, independent implementation).**
-    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved s(75) = 9
-    (`T-424`, #1309, independently decided clean-room in exact `__int128` C++17 across
+    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved $s(75) = 9$
+    (`T-424`, independently decided clean-room in exact `__int128` C++17 across
     13,630,390 boxes in 172 s) and
-    [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved s(94) = 10
-    (`T-425`, #1290, introducing directional selectors; independently decided clean-room
-    across 10,125 roots and 1,721,293 paid leaves in 94 CPU-s).
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved $s(94) = 10$
+    (`T-425`, introducing directional selectors; independently decided clean-room across
+    10,125 roots and 1,721,293 paid leaves in 94 CPU-s).
 
     **Periodic family, uniform rectangle bound, and monotonicity (`V3/C3`, producer-code
     replay).** [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved
-    s(k² − 6) = k for 11 ≤ k ≤ 31 (`T-426`, #1290), closing 7 direct open cases (115, 138,
-    163, 219, 250, 283, 318; n = 190 stays on `T-421`) and lifting all 16 monotonicity
-    counts at k² − 5 and k² − 4 (k = 11..18) from reported-only (`T-298`, `T-081`) to
-    verified proved. [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved
-    that every < a × < b rectangle with integers a, b ≥ 14 holds at most ab − 7 unit
-    squares, specializing to s(k² − 6) = k for all k ≥ 14 (`T-427`, #1309, completing
-    every k ≥ 9 at `V3/C3`, with independent mass checks on 8 boards and 1,521,680 sampled
-    poses).
+    the family for $11 \le k \le 31$ (`T-426`), closing 7 direct open cases (115, 138,
+    163, 219, 250, 283, and 318; count 190 stays on `T-421`) and lifting all 16
+    monotonicity counts at $k^2 - 5$ and $k^2 - 4$ ($11 \le k \le 18$) from reported-only
+    (`T-298`, `T-081`) to verified proved.
+    [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved that every
+    open $a \times b$ rectangle with integers $a, b \ge 14$ holds at most $ab - 7$ unit
+    squares, specializing to the full family for all $k \ge 14$ (`T-427`, completing
+    every $k \ge 9$ at `V3/C3`, with independent mass checks on 8 boards and 1,521,680
+    sampled poses).
 
     **Lean 4 formalization (`V0/C1`, `S5`) and Class B sample (`T-429`).**
     [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) filed the
-    first claim for all k ≥ 32 and first full Lean 4.36.0 proof for k ≥ 11 (`T-428`,
-    #1306, `v1.1.0`, 133,858 files, 9.42M `decide +kernel` decisions; bridge and budget
-    replayed in `lean` and `nanoda_bin`, full ~1,700 CPU-h replay deferred under
-    `think-gyoy`). From #1290 Class B, s(106) > 10.58833855 (`T-429`, `V3/C3`, `S2`) is
-    also confirmed clean-room via the `#1246` verifier.
+    first claim for all $k \ge 32$ and first full Lean 4.36.0 proof for $k \ge 11$
+    (`T-428`, `v1.1.0`, 133,858 files, 9.42M `decide +kernel` decisions; bridge and
+    budget replayed in `lean` and `nanoda_bin`, full ~1,700 CPU-h replay deferred under
+    `think-gyoy`). From `#1290` Class B, $s(106) > 10.58833855$ (`T-429`, `V3/C3`, `S2`)
+    is also confirmed clean-room via the `#1246` verifier.
   references:
   - label: 'Blind stage 4 review of #1309 (Karakuş s(75) = 9 and rectangle bound)'
     target: docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
-  - label: 'Blind stage 4 review of #1290 (de Winter s(k² − 6) = k for 10 ≤ k ≤ 31 and lower bounds)'
+  - label: 'Blind stage 4 review of #1290 (de Winter six-deletion family for k = 10 to 31 and lower bounds)'
     target: docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
-  - label: 'Blind stage 4 review of #1306 (Vachharajani Lean 4 proof for k ≥ 11)'
+  - label: 'Blind stage 4 review of #1306 (Vachharajani Lean 4 six-deletion family proof)'
     target: docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
 - id: drtorkal-1253-s17-optimality-and-six-ball
   date: '2026-12-15'
-  title: DrTorkal Proves s(17) Equals Bidwell’s Side and Classifies Optimal Packings as a 
-    Six-Ball (T-417–T-420)
+  title: 'DrTorkal Proves $s(17)$ Equals Bidwell’s Side and Classifies Optimal Packings as a Six-Ball (T-417–T-420)'
   significance:
     score: 5
     rationale: >-
@@ -823,15 +829,14 @@ entries:
     Astra) independently re-implemented every computational stage in exact `__int128`
     C++17 (`79.87 s` wall, UBSan/ASan clean) and exact Python 3.14 (including the
     $\mathbb{Q}[t]/(p(t))$ upper witness, 16 exact motion witnesses, 164 strict gaps,
-    102 disk rectangles, and 22/22 negative controls). Zero third-party files are
-    retained in Git because no licence is specified on the submission archive (F2).
+    102 disk rectangles, and 22/22 negative controls).
+  license: Unspecified
   references:
   - label: Blind stage 4 review and W1 clean-room addendum (15 December 2026)
     target: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
 - id: de-winter-1227-s20-optimality-verified
   date: '2026-12-15'
-  title: Independent Clean-Room Verification Confirms s(20) = 5, Closing Open Case n = 20 
-    (T-397)
+  title: 'Independent Clean-Room Verification Confirms $s(20) = 5$, Closing Open Case $n = 20$ (T-397)'
   significance:
     score: 5
     rationale: >-
@@ -857,7 +862,7 @@ entries:
     141 auxiliary covers; W1a 6,787-orbit census without stabilizer pruning and
     five-stage matching filter (161/161 clean-room survivors in `priority403.csv` and
     $L$); W1b elimination of all 161/161 survivors and 403/403 priority assignments from
-    raw marks alone with 5 regenerated `Q` enclosures; W2 four grid closures (1,024 PD
+    raw marks alone with 5 regenerated $Q$ enclosures; W2 four grid closures (1,024 PD
     matrices, 76,606 regenerated inequalities, 289/289 Farkas contradictions); and W4
     corner row 6431 in both coordinate frames (UBSan/ASan clean, 1/1 positive control,
     42/42 negative controls refused).
@@ -866,7 +871,7 @@ entries:
     target: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
 - id: vachharajani-1261-s190-optimality
   date: '2026-12-15'
-  title: Poojan Vachharajani Proves s(190) = 14, Closing Open Case n = 190 (T-421)
+  title: 'Poojan Vachharajani Proves $s(190) = 14$, Closing Open Case $n = 190$ (T-421)'
   significance:
     score: 5
     rationale: >-
@@ -991,7 +996,7 @@ entries:
   summary: >-
     [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md) proved the uniform
     deficiency upper bound $c^*(K) \le \lceil 25 K^{3/8} \rceil - 2$ for every integer
-    $K \ge 2$ — cutting Sungjoon Ryu’s best $K^{3/8}$ coefficient (`40.62`) by 38.5% —
+    $K \ge 2$ — cutting Sungjoon Ryu’s best $K^{3/8}$ coefficient (40.62) by 38.5% —
     plus the asymptotic bound
     $c^*(K) \le 64(\sqrt{2}/6)^{3/4} K^{3/8} + O(K^{7/20})$ ($\approx 21.65 K^{3/8}$),
     recorded in the asymptotic register at `V3/C1` (#1249, `S4`).
@@ -1009,7 +1014,7 @@ entries:
     target: docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md
 - id: de-winter-1227-s20-optimality-reported
   date: '2026-12-13'
-  title: Joost de Winter Reports Computer-Assisted Optimality Proof for s(20) = 5 (T-397)
+  title: 'Joost de Winter Reports Computer-Assisted Optimality Proof for $s(20) = 5$ (T-397)'
   significance:
     score: 5
     rationale: >-
@@ -1026,15 +1031,16 @@ entries:
   result_ids: [T-397]
   summary: >-
     [Joost de Winter](packing/contributors/people/joost-de-winter.md) reported a
-    computer-assisted optimality proof showing s(20) = 5 (`T-397`, #1227), recorded at
+    computer-assisted optimality proof showing $s(20) = 5$ (`T-397`), recorded at
     `V0/C1` on the reported lane while the verified lower bound remains `T-374`.
   details: >-
-    The MIT-licensed `s20_proof` package combines exact point covers, an orbit census,
-    native C++ screens and enclosures, and sixteen geometric closures. The blind stage 4
+    The `s20_proof` package combines exact point covers, an orbit census, native C++
+    screens and enclosures, and sixteen geometric closures. The blind stage 4
     mathematical review independently checked the exact-rational setup and replayed the
     C++ binaries with zero blocking defects, while holding confirmation at `V0/C1`
     because the core C++ enclosure kernels were read and replayed rather than
     independently re-implemented (finding F7).
+  license: MIT
   references:
   - label: Blind stage 4 mathematical review (13 December 2026)
     target: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
@@ -1058,12 +1064,12 @@ entries:
   result_ids: [T-395]
   summary: >-
     [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved the infinite
-    half-integer lower-bound family s(k² + k − 5) > k + 1/2 for every k ≥ 6 — including
-    sharp s(37) > 13/2 — plus L + 1/(84L) for k ≥ 16, raising verified lower bounds at
-    39 open counts from 37 through 304 (`T-395`, #1228, `S4`).
+    half-integer lower-bound family $s(k^2 + k - 5) > k + 1/2$ for every $k \ge 6$ —
+    including sharp $s(37) > 13/2$ — plus $L + 1/(84L)$ for $k \ge 16$, raising verified
+    lower bounds at 39 open counts from 37 through 304 (`T-395`, `S4`).
   details: >-
     A reusable periodic corner-and-wall density construction proves that every packing
-    at side k + 1/2 leaves at least 25/4 area uncovered, paired with thirteen finite
+    at side $k + 1/2$ leaves at least $25/4$ area uncovered, paired with thirteen finite
     measures (37 through 127) and 26 derived improvements through 304, lifting 24 open
     counts cleanly above unverified `T-180` and `T-388`. The blind stage 4 review
     independently checked the geometric premises and certificates.
@@ -1090,19 +1096,19 @@ entries:
   result_ids: [T-382, T-383, T-384, T-385, T-386]
   summary: >-
     Five external optimality claims and proof-assistant formalizations were recorded at
-    V0/C1 on the reported lane with no verified bound changed: wlo2’s s(31) = 6 (T-382,
-    #1132), Mira Cult’s s(18) = (7 + √7)/2 (T-383, #1050), Michael Lingzhi Li’s
-    s(26) = (7 + 3√2)/2 (T-384, #1114), Juneyoung Lee’s HOL Light proofs for 12, 10,
-    and 5 squares (T-385, #1142), and Hakan Karakuş’s Lean 4.36.0 proof of T-083 and
-    T-084 (T-386, #1144).
+    `V0/C1` on the reported lane with no verified bound changed: `wlo2`’s $s(31) = 6$
+    (`T-382`), Mira Cult’s $s(18) = (7 + \sqrt{7})/2$ (`T-383`), Michael Lingzhi Li’s
+    $s(26) = (7 + 3\sqrt{2})/2$ (`T-384`), Juneyoung Lee’s HOL Light proofs for 12, 10,
+    and 5 squares (`T-385`), and Hakan Karakuş’s Lean 4.36.0 proof of `T-083` and
+    `T-084` (`T-386`).
   details: >-
-    Each claim received a stage 4 review while remaining at V0/C1 pending complete local
-    replay or upstream licence clearance: T-382 (33-mark cover, 8.98M C++ leaves, Lean 4
-    assembly), T-383 (21-mark cover and six-tilt Q(√7) packing, unlicensed), T-384
-    (30-mark cover, 13,755 orbits, GMP trees, Lean 4.36.0), T-385 (HOL Light proofs
-    repairing Stromquist 2003 Steps 3–4 at n = 10, unlicensed), and T-386 (Apache-2.0
-    Lean 4.36.0 / Mathlib formalization of T-083 and s(k² − 1) = k). Verified bounds
-    are unchanged.
+    Each claim received a stage 4 review while remaining at `V0/C1` pending complete
+    local replay: `T-382` (33-mark cover, 8.98M C++ leaves, Lean 4 assembly), `T-383`
+    (21-mark cover and six-tilt $\mathbb{Q}(\sqrt{7})$ packing), `T-384` (30-mark cover,
+    13,755 orbits, GMP trees, Lean 4.36.0), `T-385` (HOL Light proofs repairing
+    Stromquist 2003 Steps 3–4 for 10 squares), and `T-386` (Lean 4.36.0 / Mathlib
+    formalization of `T-083` and $s(k^2 - 1) = k$). Verified bounds are unchanged.
+  license: 'T-386: Apache-2.0; T-383, T-385: Unspecified'
   references:
   - label: Review of wlo2's s(31) = 6 proof (#1132)
     target: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
@@ -1138,7 +1144,8 @@ entries:
     `S4`), alongside companions at 19 (`T-372`, #1039) and 18 and 20 (`T-374`, #1042) —
     98 verified moves with zero `T-180` dependency. The update lifts 44 counts past `T-180`,
     lifts 40 off Karakuş’s strip floor, frees 279 from `T-180`, and enters 8 of the 10
-    smallest open gaps (including s(318) > 17.97459518711171 and s(162) > 12.896484854176723).
+    smallest open gaps (including $s(318) > 17.97459518711171$ and
+    $s(162) > 12.896484854176723$).
   details: >-
     Issue #1060 Attachment D combines six non-`T-180` proof families — `wall-bounds` (14),
     `overnight/combined` (2), `fine_verify` and `reserve` (9), `wallplus` and periodic
@@ -1195,8 +1202,8 @@ entries:
     (T-233) by 0.052107 to zero gap — only the fourth non-integer exact value proved
     in the sequence after 5, 10, and 11, moving the corpus from 81 to 82 proved cases.
   details: >-
-    Extending Michael Lingzhi Li’s 32-mark proof-tree framework on [0, 71339/12500]²
-    (side 5.70712 > 5 + √2/2, radius 9999/20000 < 1/2), the proof partitions all
+    Extending Michael Lingzhi Li’s 32-mark proof-tree framework on $[0, 71339/12500]^2$
+    (side $5.70712 > 5 + \sqrt{2}/2$, radius $9999/20000 < 1/2$), the proof partitions all
     201,376 five-mark vacancy sets under 4 rack symmetries into 50,449 canonical
     classes: 50,357 excluded by 7,479 exact GMP exclusion certificates and 92 closed
     by projection trees (8 infeasible, 78 lower-bounded by a nine-square Göbel
@@ -1444,7 +1451,7 @@ entries:
     evidence: https://github.com/jlevy/squares/actions/runs/45119059616/job/137512140261
 - id: khalili-gharabaghi-k2m5-family-reported
   date: '2026-11-14'
-  title: Khalili and Gharabaghi Report s(k² − 5) = k for Every k ≥ 7
+  title: 'Khalili and Gharabaghi Report $s(k^2 - 5) = k$ for Every $k \ge 7$'
   significance:
     score: 4
     rationale: >-
@@ -1800,7 +1807,7 @@ entries:
     target: https://github.com/jlevy/squares/issues/763
 - id: daniel-fang-theorems-lean-and-small-n-register
   date: '2026-10-24'
-  title: Daniel Reports Lean Proofs of Fang’s Theorems, and the Register Takes In s(2) to s(5)
+  title: 'Daniel Reports Lean Proofs of Fang’s Theorems, and the Register Takes In $s(2)$ to $s(5)$'
   significance:
     score: 3
     rationale: >-
