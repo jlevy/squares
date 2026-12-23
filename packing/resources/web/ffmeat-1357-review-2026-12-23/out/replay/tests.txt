@@ -1,0 +1,23 @@
+== tests/Boundary.lean
+rc=0
+== tests/Canonical.lean
+'Sq28.Global.all_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.to_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
+== tests/Cover.lean
+'Sq28.Global.tangent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.cover_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.label_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
+== tests/Global.lean
+'Sq28.Global.Good.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.Placed.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.real_to_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.take_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.recover_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.global_of_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
+== tests/Original.lean
+rc=0

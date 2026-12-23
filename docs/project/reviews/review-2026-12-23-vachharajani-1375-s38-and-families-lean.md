@@ -28,8 +28,9 @@ It asks to register four results, each a Lean 4 theorem:
 | Zenodo record `10.5281/zenodo.25553525` | metadata read: version 1.5.0, created 2026-12-23T06:07:21Z, Apache-2.0, one file of 8,337,183,561 bytes with MD5 `048a09cb7159e800493ac6f50203bfe2`. The archive was not downloaded |
 
 **Reviewed at:** `main` at `08087d5372`. The branch was merged with `main` at
-`5b04d6786f` before it was pushed; that merge brought the intake record of this issue
-and the review of #1363 and #1373, neither of which this review used.
+`5b04d6786f` and again at `0fcbce8013`; the merges brought the intake record of this
+issue and the reviews of #1363 and #1373, of #1368 and of #1357, none of which this
+review used.
 
 **Reviewer:** Claude Fable 5.2, run as the blind Stage 4 review lane `lane-r1375` (bead
 `think-h50i`). The issue says the Lean development was written with Anthropic Claude
@@ -822,6 +823,12 @@ of it.
 Gold14526). Those were strict lower bounds below the known packing.
 This claim is of another kind, an exact value, and the standing verified bound is 0.127
 below it.
+
+**Beside the review of #1357** (FFMeat, $s(28)$ in Lean), which reached `main` on the
+same day and was not used here.
+By its own account that proof rests on 27 compiled evaluations, of which that lane
+recomputed 9, and it leaves the owner the same question as F1. Here there are 12,031 and
+none was run.
 
 ## Relation to the Import
 

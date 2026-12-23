@@ -1,0 +1,49 @@
+{
+ "program": "r1357_register.py",
+ "case_files_read": 324,
+ "claimed_side": "5.8244446166740591",
+ "window_25_to_32": {
+  "25": {
+   "verified_lower": "5.00000000000000",
+   "verified_upper": "5.00000000000000"
+  },
+  "26": {
+   "verified_lower": "5.56500000000000",
+   "verified_upper": "5.62132034355964"
+  },
+  "27": {
+   "verified_lower": "5.70710678118655",
+   "verified_upper": "5.70710678118655"
+  },
+  "28": {
+   "verified_lower": "5.74678933893000",
+   "verified_upper": "5.82444461667406"
+  },
+  "29": {
+   "verified_lower": "5.82124430693000",
+   "verified_upper": "5.93383346267693"
+  },
+  "30": {
+   "verified_lower": "5.89535998877666",
+   "verified_upper": "6.00000000000000"
+  },
+  "31": {
+   "verified_lower": "6.00000000000000",
+   "verified_upper": "6.00000000000000"
+  },
+  "32": {
+   "verified_lower": "6.00000000000000",
+   "verified_upper": "6.00000000000000"
+  }
+ },
+ "violations": [],
+ "lower_bounds_below_the_side_above_28": [
+  {
+   "n": 29,
+   "verified_lower": "5.821244306930",
+   "verified_upper": "5.933833462677"
+  }
+ ],
+ "upper_bounds_above_the_side_below_28": [],
+ "verdict": "ACCEPTED"
+}

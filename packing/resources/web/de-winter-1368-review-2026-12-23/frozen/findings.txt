@@ -1,0 +1,35 @@
+Findings of review lane r30 on issues 1368, 1360 and 1364, frozen before the review document was committed.
+
+Verdict per item (verified here / reproduced with the producer's code / by reading / not checked)
+1  Pins, files, licences, AI statements: verified here.
+2  Reduction of 1368: scaling, cover, ownership and the count 2751 verified here (cover by hand and by
+   r1368_cover.py; classes by r1368_classes.py, all 2751 masks equal to the source's). The marks are a
+   rational variant of Bentz's pattern, cited to the wrong figure. Zero wall margin and strictness:
+   by reading, for the rules read; the six-chord closure and the width rule use strictness correctly.
+3  Group-width lemma: statement and use in the search verified here (r1368_rankcut.py, rankcut.h read).
+   Proof not checked as a proof: Moving.md and RankSpan.md section 1 by reading; the rest read, not
+   verified line by line. Adversarial searches found no counterexample (r1368_inequalities.py,
+   r1368_rays.py, r1368_lemma_opt.py) and refuted their planted false claims. The source's count.py,
+   ninth.py, moving.cpp and second_check/check.py reproduced with the source's counts.
+4  Search: integer decisions with outward rounding, floating point in heuristics only (by reading).
+   Outputs are counters, not certificates. Replay with the producer's code: 280 classes,
+   all counters equal to the archive: S1 121 of 121, S2 164 of 164
+   (66 of 66 batches). Independent re-check of classes: not done.
+   Full replay: 23108 archived CPU seconds; about 4.75 CPU hours at the speed measured here.
+5  1360: reduction by reading; launcher controls and 70 classes reproduced, counters equal. 1364: statements
+   and method by reading; all seven finite checks reproduced. 1368 depends on neither result; it shares
+   the 1360 code and text.
+6  Controls on this lane's checkers: K1, K2, K3, KR, KC, KB, K5a, K5b all detect their planted defect.
+   K4 not run (no clean-room class checker).
+
+Findings
+F1 major  One implementation of the search, no certificates; the source's planted-error test caught 4 of 5.
+F2 major  The group-width lemma is the weakest step: new, long, untestable on packings, second check shares its rules.
+F3 minor  Marks attributed to Bentz and to Figure 3; they are wlo2's rational variant of Bentz's Figure 1 pattern.
+F4 minor  paper.tex describes the second check more strongly than second_check/README.md does.
+F5 minor  The source's random-packing test runs with the width rule off and at most 29 squares.
+F6 minor  1360 and 1364: issue says GPT-6.3 Astra, commits carry Co-Authored-By: Claude Opus 5.5.
+F7 note   Rays.md cites an earlier slope-1/10 proof that is in none of the pinned folders.
+F8 note   verify.py admits 18 mode values; the schedules use 11.
+
+No located error. No class undecided. Total CPU 9240.4 seconds of 21600.

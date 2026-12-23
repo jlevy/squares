@@ -1,0 +1,121 @@
+{
+ "program": "r1357_reference.py",
+ "labels": {
+  "nearest_mark_by_square": [
+   27,
+   28,
+   29,
+   21,
+   16,
+   12,
+   6,
+   4,
+   3,
+   2,
+   10,
+   15,
+   19,
+   25,
+   31,
+   26,
+   20,
+   30,
+   24,
+   18,
+   22,
+   0,
+   5,
+   11,
+   1,
+   7,
+   13,
+   9
+  ],
+  "nearest_unique": true,
+  "labels_distinct": true,
+  "largest_nearest_distance": "0.498222308337",
+  "all_below_0.4995": true,
+  "unassigned": [
+   8,
+   14,
+   17,
+   23
+  ],
+  "unassigned_in_reference_orbit": true,
+  "unassigned_each_strictly_inside_a_square": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "rows": {
+  "wall_contacts": 20,
+  "touching_pairs": 52,
+  "wall_rows": 40,
+  "pairs_retained": 44,
+  "pairs_dropped": [
+   [
+    2,
+    4,
+    2,
+    true
+   ],
+   [
+    5,
+    7,
+    2,
+    true
+   ],
+   [
+    9,
+    11,
+    2,
+    true
+   ],
+   [
+    12,
+    14,
+    2,
+    true
+   ],
+   [
+    16,
+    18,
+    2,
+    true
+   ],
+   [
+    19,
+    21,
+    2,
+    true
+   ],
+   [
+    23,
+    25,
+    2,
+    true
+   ],
+   [
+    26,
+    28,
+    2,
+    true
+   ]
+  ],
+  "pair_rows": 76
+ },
+ "checks": {
+  "the claimed side is below B = 5.82445": true,
+  "B less the side is below 54/10^7": true,
+  "nearest marks unique and distinct, all below 0.4995": true,
+  "the unassigned marks are {7, 12, 19, 24} up to the reflections": true,
+  "each unassigned mark is strictly inside some square": true,
+  "20 wall contacts and 52 touching pairs": true,
+  "40 wall rows": true,
+  "76 pair rows": true,
+  "(3 sqrt 2 + 1)/250 < 1/10, with sqrt 2 < 1.4143": true
+ },
+ "verdict": "ACCEPTED"
+}

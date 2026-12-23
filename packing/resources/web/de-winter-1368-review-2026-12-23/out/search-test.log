@@ -1,0 +1,13 @@
+exactly strict packings: 300 {22: 18, 23: 11, 24: 14, 25: 52, 26: 35, 27: 26, 28: 38, 29: 106} smallest gap quantiles ['5.5e-05', '1.3e-04', '1.7e-02']
+ordinary 56 intervals, mode 3989: OK packings 33, guided paths 165, deepest 54, rule calls: bisection=5484; fine=6164; line branch=1271; marks=99; reduce=21614;
+ordinary 64 intervals, mode 454405: OK packings 41, guided paths 205, deepest 54, rule calls: arm=9361; bisection=7494; chain=9361; fine=8700; line branch=2357; marks=123; reduce=31050; slab=9361;
+ordinary 64 intervals, mode 978693: OK packings 41, guided paths 205, deepest 54, rule calls: arm=9361; bisection=7494; chain=9361; fine=8700; line branch=2357; marks=123; reduce=31050; slab=9361;
+ordinary 64 intervals, mode 61189: OK packings 41, guided paths 205, deepest 54, rule calls: arm=9361; bisection=7494; chain=9361; fine=8700; line branch=2357; marks=123; reduce=31050; slab=9361;
+ordinary 64 intervals, mode 12037: OK packings 41, guided paths 205, deepest 54, rule calls: arm=9361; bisection=7494; fine=8700; line branch=2357; marks=123; reduce=31050; slab=9361;
+ordinary 64 intervals, mode 28421: OK packings 40, guided paths 200, deepest 54, rule calls: arm=9128; bisection=7338; chain=9128; fine=8491; line branch=2268; marks=120; reduce=30289; slab=9128;
+ordinary 64 intervals, mode 1044229: OK packings 18, guided paths 90, deepest 54, rule calls: arm=4140; bisection=3321; chain=4140; fine=3857; line branch=1009; marks=54; reduce=13685; slab=4140;
+extra 64 intervals, mode 4124421: OK packings 26, guided paths 130, deepest 54, rule calls: arm=5890; axis choice=749; bisection=3342; chain=5890; fine=5345; hall x=5890; hall y=5890; line branch=2076; marks=78; profile=5890; reduce=22989; slab=5890;
+extra 64 intervals, mode 2027269: OK packings 37, guided paths 185, deepest 54, rule calls: arm=8615; axis choice=1083; bisection=5258; chain=8615; fine=7882; line branch=2671; marks=111; profile=8615; reduce=31706; slab=8615;
+views 64 intervals, mode 17821445: OK packings 18, guided paths 90, deepest 54, rule calls: arm=4009; bisection=3126; chain=4009; fine=3715; four views=4171; line branch=1072; marks=54; profile=4009; reduce=16114; slab=4009;
+views 64 intervals, mode 17755909: OK packings 29, guided paths 145, deepest 54, rule calls: arm=6569; bisection=5333; chain=6569; fine=6113; four views=6828; line branch=1546; marks=87; profile=6569; reduce=27502; slab=6569;
+SEARCH TEST PASS
