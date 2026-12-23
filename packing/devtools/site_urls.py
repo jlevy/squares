@@ -51,15 +51,19 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "news.html": (
-        700_000,
+        900_000,
         (
             "Complete editorial News history; measured 612,868 bytes in hosted CI on PR "
             "#1340 on 19 December 2026 (past the 600,000 default page ceiling) after the "
             "S5 s(k^2 - 6) = k (k >= 9) breakthrough card joined the feed, 582,663 bytes "
-            "after tightening that card's inline math (ceiling 650,000), and 662,188 bytes "
+            "after tightening that card's inline math (ceiling 650,000), 662,188 bytes "
             "locally on 23 December 2026 after Wave 5B added three S5 cards (T-464..T-467) "
-            "and one S3 card (T-121..T-123, T-463, T-468). The ceiling moves to 700,000 as "
-            "a measured choice leaving 37,812 bytes of headroom."
+            "and one S3 card (T-121..T-123, T-463, T-468) (ceiling 700,000), 686,520 bytes "
+            "after the Results Activity Chart joined the page (#1398), and 833,318 raw "
+            "bytes (90,846 gzipped) on 23 December 2026 after converting all December News "
+            "titles and prose from raw Unicode and backticked math to server-rendered "
+            "KaTeX LaTeX (think-zahh, think-non5). The ceiling moves to 900,000 as a "
+            "measured choice leaving 66,682 bytes of headroom."
         ),
     ),
     "index.html": (

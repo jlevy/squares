@@ -176,6 +176,13 @@ $defs:
               type: string
               pattern: '^(?:site|infographics|paper:[a-z0-9]+(?:-[a-z0-9]+)*)$'
             version: {type: string, pattern: '^v\d+\.\d+\.\d+$'}
+      license:
+        allOf:
+          - {$ref: '#/$defs/text'}
+          - {pattern: '\S'}
+        description: >-
+          Upstream source license(s), rendered quietly in the entry metadata at the
+          bottom of the News card and changelog rather than in the opening prose.
       references:
         type: array
         items: {$ref: '#/$defs/reference'}
