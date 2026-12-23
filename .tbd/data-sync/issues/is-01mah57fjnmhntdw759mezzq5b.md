@@ -5,7 +5,7 @@ title: "Records pass 23 Dec (b): review notes on entries 1357, 1359-1373, 1375, 
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-rec1223b
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T09:55:26.933Z
-updated_at: 2026-12-23T10:15:59.569Z
+updated_at: 2026-12-23T10:27:40.046Z
 started_at: 2026-12-23T09:55:44.475Z
 ---
 
@@ -34,3 +34,5 @@ Done:
 Validation: packing-validate --records passed twice (55 of 113 steps); check_requests --github 0 differences at 10:07Z before the edit.
 
 Left to the coordinator: merge, ready-for-review, closing this bead. Nothing held for the owner beyond the reviews' own questions, which each note lists.
+
+Hosted CI on head 75512c79a5288cb13f9fe7d1297f4a66e0228aba: green, 16 check runs succeeded (packing-required and pages-required among them), 53 skipped, none failed. After the edit: check_requests --github 0 differences; the full sweep reports 0 items whose blocker has resolved, with 1379's second result owned by think-iu7p. Main still at 50611d022d at the final duplicate guard; no other open PR carries these files. Worktree removed.
