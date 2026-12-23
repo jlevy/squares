@@ -8,6 +8,6 @@ outputs:
 reason: >-
   Enters issue 1405 in packing/campaign/result-requests.yaml with triage pending, and adds
   to packing/campaign/intake-watch.yaml the read of 23 December 2026 of main through pull
-  request 1401. Registers no result, changes no other triage state, rung, register field
+  request 1403. Registers no result, changes no other triage state, rung, register field
   or claim status, and modifies no paper content or layout. The paper keeps its current
   version (v0.2.7).
