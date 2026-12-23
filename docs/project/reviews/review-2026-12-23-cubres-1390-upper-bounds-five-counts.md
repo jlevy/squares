@@ -3,10 +3,11 @@
 **Date:** 2026-12-23 UTC. **Subject:** issue
 [#1390](https://github.com/jlevy/squares/issues/1390) (“s(n) upper bounds at five counts
 from Astra arrangements: registration request”), filed by the GitHub account `cubres` at
-2026-12-23T13:57:28Z, with no comment when read.
-It reports five packings of unit squares, one per count, each below this repository’s
-standing verified side, and gives the credit line “Packings: prvsiyan (Kaggle).
-Arrangements found with GPT-6.3 Astra.
+2026-12-23T13:57:28Z, with no comment when read at 14:25Z. The project’s acknowledgement
+of 15:04:32Z came after the receipts were frozen; it reports nothing and the source’s
+head had not moved. The issue reports five packings of unit squares, one per count, each
+below this repository’s standing verified side, and gives the credit line “Packings:
+prvsiyan (Kaggle). Arrangements found with GPT-6.3 Astra.
 Starting packings: jazivxt (Apache 2.0).”
 
 **Source:**
