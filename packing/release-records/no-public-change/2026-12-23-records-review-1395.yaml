@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records in packing/campaign/result-requests.yaml the merged stage 4 verification of
+  issue 1395 (pull request 1396) as a note on its entry, and adds to
+  packing/campaign/intake-watch.yaml the reads of 23 December 2026 of
+  Hakkush-07/square-packing, of JoostdeWinter/joostdewinter.github.io and of main through
+  pull request 1396. Registers no result, changes no triage state, rung, register field
+  or claim status, and modifies no paper content or layout. The paper keeps its current
+  version (v0.2.7).

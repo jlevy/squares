@@ -53919,7 +53919,7 @@ issues:
       the sources' licences and retention, the kind of each result, the report order
       against the Kaggle scores without coordinates and against #1278, #1279, #1362 and
       #1369, and the path into the n = 325 to 1024 partition are the owner's, in
-      think-8c88. The exact verification is think-2gxj's.
+      think-8c88. The exact verification is think-2gxj's and is on main.
     queued: true
     bead: think-8c88
   beads: [think-8c88, think-2gxj]
@@ -54069,4 +54069,67 @@ issues:
     #1362, and at the eight counts of #1279; whether the 999 claim replaces the same
     author's in #1278; the credit for the pinwheel design at 605; which AI statement the
     record carries; and the path into the n = 325 to 1024 partition. The exact
-    verification is think-2gxj's (lane-r1395).
+    verification is think-2gxj's (lane-r1395); it is on main, as the note below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-utri):
+    docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md
+    (lane-r1395, think-2gxj; receipts in
+    packing/resources/web/de-winter-1395-review-2026-12-23/), merged in #1396 and made
+    against main at 84f21d8a2d on the source at 8ae6f7c, the pin of this entry. Its
+    verdict, as it states it: "all fourteen packings are valid, and each proves the upper
+    bound the issue states." Verified there, on two exact routes
+    (sqpack.witness.exact_verify over all pairs on the Witness/v2 file, and the clean-room
+    Fraction verifier of the #1318 packet on the integer certificate and again on the
+    Witness/v2 file), which agree exactly on the side, the least wall clearance and the
+    least pair gap at every count: that each bound of the issue is the exact 12-place
+    ceiling of its certified side, a terminating decimal of 55 to 80 places; and the exact
+    gains against the standing witnesses, which begin 0.000263160101018924392864 at 342,
+    0.002420987750014215097366 at 371, 0.002132531838010283359261 at 411,
+    0.003205454333074746330375 at 417, 0.003470000828193463931984 at 461,
+    0.002180216708925433170889 at 462, 0.003183767854721625042751 at 542,
+    0.000340014287810005421535 at 605, 0.006058119596492513774187 at 644,
+    0.001324396019544680515011 at 761, 0.000363143702057575138668 at 868,
+    0.001466821237216093247285 at 903, 0.006194262450496269671995 at 989 and
+    0.002354239218580421261371 at 999. The witness files load as submitted, the two
+    encodings hold the same packing at every count, 66 of 66 SHA256SUMS lines match, and
+    70 of 70 control documents behaved as planned. The certificates are not padded: no two
+    squares touch, and the least pair gaps are 4.0e-55 to 3.0e-80, three or four units of
+    the certificate's denominator (its finding F5). Measured there, by the maintained
+    tools, which decide nothing about validity. The measure of option D (think-b0w5),
+    which the note above left untaken: `within_margin` is false at all fourteen counts
+    against the standing witnesses, the least ratio of gain to standing margin being
+    2.1e6, at 411. At 461 against #1369: the new side is 0.002030649369485884294666...
+    below that certificate's exact side, 9.7e7 times its contraction margin, and no
+    symmetry pairs the two packings, 168 squares moving beyond 0.1. At 999 against #1278:
+    the new side is 0.001095163030091092013810... below the author's latest certificate
+    there, and no symmetry pairs the two, 581 of 999 squares moving beyond 0.1; in both
+    cases a different packing by that measure, with `within_margin` false (F8). At 605:
+    all 556 squares of the author's pinwheel of #1278 are found in the new packing within
+    0.1 (F11); the new side is 0.000177534017215790023181... below the side on record for
+    the public 605 that #1362 points to, but that packing is in an attachment that
+    answered HTTP 403, so option D and identity against it were not measured. 342 and 868
+    pair with the standing arrangement of their own count under a symmetry, with 17 and 34
+    squares moved beyond 0.1, and 644 moves only 33; the other eleven do not pair.
+    Adopting the bounds would move no neighbouring count. Not checked there: no program of
+    the source was opened or run and no Kaggle data was fetched, so the leaderboard
+    scores, the team names, the dataset versions and every public side the repository does
+    not hold are as the issue states them. Its nineteen findings are all notes, none
+    blocking. Among them: F9, the issue's public-coordinates figure at 461, 0.00203064, is
+    the exact gain over #1369's certificate cut at eight places and not rounded as its
+    other columns are, so either it was truncated or the public packing compared is more
+    than 4.3e-9 shorter than that certificate, which the repository does not hold; F12,
+    the README's "nine squares moved by more than 0.05" at 342 is not the count against
+    the record's copy of prvsiyan's packing, where 20 squares lie more than 0.05 away and
+    16 more than 0.1, and the issue's public figure at 342 implies a public packing
+    1.28e-6 below that copy; F13, of the Kaggle scores without coordinates that the issue
+    reports at all fourteen counts the manifest carries one, at 605, where the stated
+    difference is exact, and the rest was not fetched; F17, the issue and the README say
+    GPT-6.3 Astra did the search, the packings and the certificates and Claude Opus 5.6
+    checked them and prepared the folder, the commit carries a Co-Authored-By: Claude Opus
+    5.6 trailer, and the review ran on Claude. It registers nothing; triage stays pending,
+    the result stays queued on think-8c88, and every owner question stays open, the
+    review's ten among them: the credit of the starting packings' authors, the kind, 605
+    and the pinwheel, the report order against the Kaggle scores and against the earlier
+    issues, registration and its path, the acceptability of the licences, the witness's
+    `claim` value, which AI statement the record carries, and whether its measurement of
+    lineage across counts becomes a maintained tool.
