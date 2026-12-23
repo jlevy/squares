@@ -6,7 +6,8 @@ LEAN_PATH, and this lane's .olean files go to OUT_LIB.  Each module runs with no
 (`unshare -n`), an empty environment and one thread.  A watchdog stops a module whose
 anonymous memory passes LIMIT_KB; the run stops before a module when the CPU time spent
 so far in this run passes CAP_CPU_S.  One JSON line per module goes to LOG.  A module that
-already has an .olean is skipped.  The options are the `leanOptions` of the source's
+already has an .olean is skipped.  A module given as MODULE=FILE is this lane's own file
+and is elaborated from its own directory.  The options are the `leanOptions` of the source's
 lakefiles; R1375_EXTRA adds a lakefile's `weakLeanArgs`.
 
 Usage: python3 -I r1375_lean.py TOOLCHAIN PACKAGES SRC_ROOT OUT_LIB LOG.jsonl LIMIT_KB CAP_CPU_S MODULE[=FILE]...
@@ -59,7 +60,8 @@ def compile_one(module: str, source: Path) -> dict[str, object]:
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.time()
     with open(out_file, "w", encoding="utf-8") as sink:
-        proc = subprocess.Popen(command, cwd=src_root, stdout=sink, stderr=subprocess.STDOUT)
+        inside = Path(src_root).resolve() in source.resolve().parents
+        proc = subprocess.Popen(command, cwd=src_root if inside else source.parent, stdout=sink, stderr=subprocess.STDOUT)
     state = {"peak": 0, "stopped": ""}
 
     def watch() -> None:
@@ -87,6 +89,7 @@ def compile_one(module: str, source: Path) -> dict[str, object]:
         "errors": text.count("error:"),
         "sorry_warnings": text.count("declaration uses 'sorry'"),
         "olean": target.is_file(),
+        "extra_options": os.environ.get("R1375_EXTRA", ""),
         "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 

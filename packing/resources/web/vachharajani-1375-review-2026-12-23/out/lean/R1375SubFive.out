@@ -1,0 +1,3 @@
+'SqPack.T2.sub_five_of_sub_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r1375_sub_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@T2.sub_five_of_sub_six : ∀ {size : ℕ}, IsOptimal (size ^ 2 - 6) ↑size → IsOptimal (size ^ 2 - 5) ↑size

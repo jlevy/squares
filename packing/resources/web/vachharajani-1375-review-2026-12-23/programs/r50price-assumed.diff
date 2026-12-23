@@ -1,0 +1,20 @@
+--- x/k2minus7-family-lean/lean/SqPack/SqPack/Draft/R50Price.lean
++++ variant/SqPack/Draft/R50Price.lean
+@@ -137,12 +137,11 @@
+   unfold tableNumerator
+   simp only [normalized_sum, normalized_add]
+ 
+-set_option maxRecDepth 100000 in
+-set_option maxHeartbeats 0 in
+-/-- The painted numerators are the nine prices of the board module (kernel evaluation). -/
+-theorem tableNumerator_eq :
+-    ∀ E N : Painted42.Slot 1, tableNumerator E N = price (slotIndex N) (slotIndex E) := by
+-  decide +kernel
++/-- lane-r1375: ASSUMED HERE.  The source proves this statement by one kernel decision, which
++passed this lane's memory limit twice; so did nine decisions, one a pair of slots.  Declared
++as an axiom in this lane's copy so that every axiom report below this module names it. -/
++axiom tableNumerator_eq :
++    ∀ E N : Painted42.Slot 1, tableNumerator E N = price (slotIndex N) (slotIndex E)
+ 
+ /-- THE NINE RECTANGLE INTEGRALS: hypothesis `integrals` of `deficit_of_cover_and_prices`. -/
+ theorem integrals : Painted42.massTable seed paint 10 = tapeTable := by

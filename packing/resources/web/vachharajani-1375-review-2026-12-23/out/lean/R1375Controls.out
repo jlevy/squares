@@ -1,0 +1,9 @@
+R1375Controls.lean:22:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+R1375Controls.lean:39:46: warning: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove `False`.
+
+Note: This linter can be disabled with `set_option linter.style.native false`
+'k3_pins_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'k1_native' depends on axioms: [propext, k1_native._native.native_decide.ax_1_1]
+'k1_kernel' depends on axioms: [propext]

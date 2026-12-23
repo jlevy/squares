@@ -1,0 +1,5 @@
+'SqPack.Board49.deficit_of_cover_and_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r1375_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Board49.deficit_of_cover_and_prices : IsMeasureCover 23 (Painted42.board Board49.seed Board49.paint 10 23) →
+  Painted42.massTable Board49.seed Board49.paint 10 = Board49.tapeTable →
+    ∀ {side : ℕ}, 22 ≤ side → IsOptimal (side ^ 2 - 7) ↑side
