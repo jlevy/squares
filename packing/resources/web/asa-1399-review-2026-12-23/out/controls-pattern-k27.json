@@ -1,0 +1,28 @@
+{
+ "K8_scaled_999_1000": {
+  "mass_drop_in_units_of_one": 0.7209962184230486,
+  "upright_limits_below_one": 6584,
+  "least_minus_one": -0.0010000004193797293,
+  "caught": true
+ },
+ "K9_planted_zero_cell": {
+  "cell": [
+   47,
+   47
+  ],
+  "density_removed": 3.133470118511468,
+  "upright_limits_below_one": 84,
+  "caught_by_upright_scan": true,
+  "tilted_starts": 400,
+  "tilted_descent_value_minus_one": -0.021307937798801135,
+  "tilted_exact_minus_one": -0.021307937798805986,
+  "caught_by_tilted_descent": true
+ },
+ "K10_shared_edge": {
+  "left_closed": 1.608773736202339,
+  "right_closed": 1.497054598916697,
+  "union_closed": 2.8576154518895134,
+  "sum_minus_union": 0.24821288322952265,
+  "closed_squares_double_count_the_shared_line": true
+ }
+}

@@ -1,0 +1,4 @@
+12c12
+< import Mathlib
+---
+> import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
