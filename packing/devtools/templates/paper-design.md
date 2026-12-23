@@ -2294,6 +2294,17 @@ contributor articles use their component sheets and the same text tokens.
   pixels at 1024 and 407.5 at 768 with every row showing.
   The rule takes any `.site-wide` that is or holds a `.site-table-wrap`, so a new table
   bleeds with no rule of its own.
+  On pages carrying KPress’s docked left contents rail (`>= 75rem` container width,
+  where the three-column grid centres the reading column beside the fixed 15rem rail and
+  3rem gap), wide figures, `.site-wide` data tables, and wide KPress tables never anchor
+  right-only (`think-elyj`). Instead, the TOC grid declares shared geometry tokens
+  (`--site-toc-rail`, `--site-toc-gap`, `--site-toc-doc-gutter`, `--site-toc-col2`,
+  `--site-toc-left-track`, `--site-toc-bleed-left-max`, and `--site-toc-safe-room`): a
+  wide block caps its width inside the safe span between the 3rem TOC clearance and the
+  matching right document gutter, bleeds left by `min((width - 100%) / 2, left-max)` so
+  any margin opening between the TOC and the centred text is used immediately, and
+  becomes strictly centred on the reading column as soon as the left margin reaches half
+  its bleed, with zero TOC collision and zero horizontal overflow at every width.
 
 - **Video playback.** A paused film has a large keyboard-accessible Play video target
   over its picture, with a prominent central play icon.

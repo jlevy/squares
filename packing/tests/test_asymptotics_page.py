@@ -981,3 +981,30 @@ def test_regime_terminology_and_figure1_figure2_timelines_and_clearances() -> No
             assert not (lx - r <= cx <= rx + r and ty - r <= cy <= by + r), (
                 f"Figure 2 dot hit: {label_text!r} at {(cx, cy)}"
             )
+
+
+def test_toc_wide_bleed_uses_shared_grid_tokens_without_right_only_anchor() -> None:
+    """TOC-bearing pages at >=75rem derive wide-block left/right bleed from the same
+    geometry tokens that build the three-column TOC grid (`think-elyj`), never hardcoding
+    a right-only `100cqw - 23rem` bleed that leaves an unused left band and overflows on
+    wide screens."""
+    css = render_overview.SITE_CSS.read_text(encoding="utf-8")
+    assert "100cqw - 23rem" not in css
+    for token in (
+        "--site-toc-doc-gutter:",
+        "--site-toc-rail: 15rem;",
+        "--site-toc-gap: 3rem;",
+        "--site-toc-col2:",
+        "--site-toc-left-track:",
+        "--site-toc-bleed-left-max:",
+        "--site-toc-safe-room:",
+        "--site-toc-bleed-left:",
+    ):
+        assert token in css, f"missing shared TOC-bleed token {token!r} in site.css"
+    assert (
+        "grid-template-columns: minmax(var(--site-toc-rail), 1fr) var(--site-toc-col2) "
+        "minmax(0, 1fr);"
+    ) in css
+    assert "inline-size: var(--site-toc-rail);" in css
+    assert '.kpress-table-wrap[data-kpress-table-scale="wide"]' in css
+    assert ".site-table-wrap .kpress-table-wrap" in css

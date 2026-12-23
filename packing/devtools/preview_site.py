@@ -88,7 +88,7 @@ OTHER_PAPERS = tuple(
 BUILDS = (render_overview.N11_LOWER_BOUNDS_EXPLAINER, "pages", "workbench", *OTHER_PAPERS)
 WIDTHS = (1280, 390)
 PROBES = PACKING / "devtools" / "probes"
-_OVERFLOW = probe(PROBES, "preview_site/overflow")
+OVERFLOW = probe(PROBES, "preview_site/overflow")
 _MATH_PENDING = probe(PROBES, "preview_site/math_pending")
 MATH_FACE = probe(PROBES, "preview_site/math_face")
 _SCROLL_TOP = probe(PROBES, "preview_site/scroll_top")
@@ -784,7 +784,7 @@ def screenshots(
                     errors.extend(
                         f"{where}: {problem}" for problem in off_centre(page.evaluate(_CARDS))
                     )
-                    overflow = page.evaluate(_OVERFLOW)
+                    overflow = page.evaluate(OVERFLOW)
                     if overflow > 0:
                         errors.append(f"{where}: {overflow}px wider than the viewport")
                     header = page.evaluate(HEADER)
