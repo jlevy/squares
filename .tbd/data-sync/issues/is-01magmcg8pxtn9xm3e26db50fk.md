@@ -3,9 +3,9 @@ type: is
 id: is-01magmcg8pxtn9xm3e26db50fk
 title: "Blind stage-4 review of issue 1357 (FFMeat: exact minimum and uniqueness at n=28, Lean 4)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1357
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T05:01:05.686Z
-updated_at: 2026-12-23T09:03:09.170Z
+updated_at: 2026-12-23T09:05:41.043Z
 started_at: 2026-12-23T05:01:08.605Z
+closed_at: 2026-12-23T09:05:41.043Z
+close_reason: Review merged in PR 1377
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

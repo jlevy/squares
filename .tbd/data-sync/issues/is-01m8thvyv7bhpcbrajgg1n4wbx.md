@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 236
+version: 237
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -140,7 +140,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T09:02:06.379Z
+updated_at: 2026-12-23T09:05:41.496Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -360,3 +360,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 08:52Z cycle (earlier entries today marked "~08:25Z" to "~09:15Z" were estimates; all preceded this cycle): main 5b04d678. Sweep (intake1223f.log) nothing new; 1379 and main's merges unowned only until PR 1381 lands. Open lane PRs: 1380 (n=30 review, correction commit in CI), 1381 (triage 1379, red on a frontend hang, waits for a merge of main), 1377 (review 1357, in CI, lane not reported), 1382 (review 1375, lane not reported). Replay lane think-t99g lane-p1373 launched: complete replay of 1373's three bounds with the source's engine plus clean-room n=29, cap 12 CPU-hours, addendum to the merged review.
 
 2026-12-23 ~09:20Z: PR 1380 merged at head 8ab0c8a8 (review-2026-12-23-de-winter-1368-1360-1364-s30.md; CI 16 success; deviations D2 and D6 completed before merge). think-m0fe closed. Triage lane for 1379 resumed to merge main into PR 1381.
+
+2026-12-23 ~09:40Z: PR 1377 merged at head 6ff5a2a6 (review-2026-12-23-ffmeat-1357-s28-exact-lean.md, lane-r1357, think-9s5t closed). No blocking finding, no defect. Pin FFMeat/packing-28-unit-squares d0f86062 (no licence, no tag). Verified here: statement fidelity in Lean against a blind statement (arbitrary rotations, closed tiles, no hypothesis); trust base by word search (no sorry/axiom/native_decide; `decide +native` in exactly 27 modules); upper side exact over Q(t); all 86 kernel-only modules rebuilt; a conditional theorem proving the claim from the 27 Booleans on the three standard axioms. Evaluations recomputed here: 9 of 27 (Bridge, Band11, 15-20, Medium), 1,211 of 9,094 classes incl. the reference class; 18 not run (Band00-10, 12-14, Focus, Fine, Mixed, Extra). Lane CPU 3.4 h. Full replay estimate 11-15 CPU-hours here; a 30 CPU-minute per-computation cap is too low for the rest. Next: a replay lane for the remaining 18 (inside the 40 CPU-hour cap) once the 1373 replay frees the machine. Owner questions: evidence class with compiled evaluations, second route, credit (FFMeat asks Ellsworth retained; issue says OpenAI Codex did the work), uniqueness and stability, consequence at 29, licence, issue 780's tracked replay.
