@@ -5,7 +5,7 @@ title: "Triage issue 1390 (cubres: upper bounds at five counts from Astra arrang
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1385
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T14:24:48.309Z
-updated_at: 2026-12-23T14:48:32.978Z
+updated_at: 2026-12-23T15:17:17.255Z
 started_at: 2026-12-23T14:25:13.346Z
 ---
 
@@ -29,3 +29,5 @@ Mapping (no T-id: all five beyond 324; standing = witness of corpus/n-325-1024/w
 Local: packing-validate --records passed (55 steps); check_requests --github 0 differences.
 
 Hosted CI on 5c5425787b: 14 success; suite-c passed this time; frontend FAILED on "workbench browser behavior in Chromium" (check_layout: animate at n = 16 at 390 x 844, the controls scroll sideways, 398 px of content in 390; attribution baseline 28.68 against 29.69), packing-required after it. The commit changes two YAML records and a release record; frontend passed on both earlier heads of this PR. Not re-run. Bead left open.
+
+lane-t1385, later on 2026-12-23: fourth commit on PR 1389, head 35e3364f21: watch read of Hakkush-07/square-packing through f51bc3f420 (bead think-c2ve, note appended there). Hosted CI on this head green: 16 success, 41 skipped; the frontend layout failure and the suite-c timeout of the earlier heads did not recur; nothing was re-run. Local: records tier passed, check_requests --github 0 differences.
