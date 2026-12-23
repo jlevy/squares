@@ -1,0 +1,27 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/render_changelog.py
+  - packing/devtools/site_urls.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Cleans News editorial prose prominence and converts raw Unicode and backticked fake
+  math across packing/site-changelog.yaml to LaTeX (think-non5, think-zahh): adds the
+  optional `license` metadata slot in site-changelog.schema.yaml and render_changelog.py,
+  preserves `$...$` LaTeX in GitHub CHANGELOG.md titles, adds automated math-typography
+  and opening-sentence license guards in render_changelog.py, and raises the measured
+  news.html page budget in site_urls.py from 700,000 to 900,000 bytes (833,318 raw /
+  90,846 gzipped bytes). Touches no paper prose, theorem, figure, register bound, or PDF
+  layout; all four papers keep their current versions (v0.4.36, v0.1.11, v0.1.4, and
+  v0.2.7).

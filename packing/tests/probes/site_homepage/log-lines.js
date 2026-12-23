@@ -16,6 +16,10 @@ async () => {
       .filter(
         (element) =>
           element.checkVisibility({ visibilityProperty: true }) &&
+          !element.closest(
+            '.kpress-math[data-kpress-math-rendered="true"] .kpress-math-semantic',
+          ) &&
+          !(element.closest(".katex .hide-tail") && !element.matches(".katex .hide-tail")) &&
           [...element.getClientRects()].some(
             (rect) =>
               rect.width > 0 && (rect.left < frame.left - 0.5 || rect.right > frame.right + 0.5),

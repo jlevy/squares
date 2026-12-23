@@ -22,6 +22,7 @@ from devtools import (
     render_changelog,
     render_overview,
     site_topics,
+    site_urls,
 )
 from devtools.profile_links import public_names
 
@@ -686,7 +687,7 @@ def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:
 def test_activity_chart_appears_on_news_and_homepage_but_not_results() -> None:
     news_html = render_overview.news_page().html
     assert "data-activity-chart" in news_html
-    assert len(news_html.encode("utf-8")) < 700_000
+    assert len(news_html.encode("utf-8")) < site_urls.PAGE_BUDGET_EXCEPTIONS["news.html"][0]
     assert "{{ACTIVITY_CHART}}" in render_overview.NEWS_ARTICLE.read_text(encoding="utf-8")
     assert "{{ACTIVITY_CHART}}" in render_overview.OVERVIEW_ARTICLE.read_text(encoding="utf-8")
     assert "{{ACTIVITY_CHART}}" not in render_overview.RESULTS_ARTICLE.read_text(
