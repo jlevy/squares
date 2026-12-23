@@ -4957,13 +4957,17 @@ repositories:
       here, and no page or attachment that the record cites changes. Nothing to import
       on this reading. Read by `git log`, `git show --stat` and `git diff --stat`.
   - url: https://github.com/jlevy/squares
-    read_through: 396ac234f6d6a6a1849eff4190fb88e8d6e11fd8
+    read_through: 301806fcfb954a007b1562f7c5880f2fae596239
     read_on: '2026-12-23'
     note: >-
-      Main through #1397: the 2 commits past the 3b8ed5d read, one merge of 23 December
-      (20:24:05Z). #1397 is the records pass of lane-t1385 that the read above
-      describes: the review note on the entry for 1395 and three watch reads. No
-      registry record and no rung; nothing under packing/frontier/ changes. Main retains
+      Main through #1398: the 14 commits past the 3b8ed5d read, two merges of 23
+      December. #1397 (20:24:05Z) is the records pass of lane-t1385 that the read above
+      describes: the review note on the entry for 1395 and three watch reads. #1398
+      (22:10:30Z) is site work by another session, a chart of published results over
+      time on the overview: a plan document, packing/devtools/activity_chart.py with its
+      script and style sheet, template and test changes, rows in the document map and
+      SYNOPSIS.md, and a release record. Neither adds a registry record or a rung;
+      nothing under packing/frontier/ or packing/campaign/ changes in #1398. Main retains
       all of it. Nothing to import. This pass (think-ddr6) enters issue 1399 with triage
       pending and the reads of Hakkush-07/square-packing and
       JoostdeWinter/joostdewinter.github.io above. The issue's source,

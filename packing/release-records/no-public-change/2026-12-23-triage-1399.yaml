@@ -9,6 +9,6 @@ reason: >-
   Enters issue 1399 in packing/campaign/result-requests.yaml with triage pending, and adds
   to packing/campaign/intake-watch.yaml the reads of 23 December 2026 of
   Hakkush-07/square-packing, of JoostdeWinter/joostdewinter.github.io and of main through
-  pull request 1397. Registers no result, changes no other triage state, rung, register
+  pull request 1398. Registers no result, changes no other triage state, rung, register
   field or claim status, and modifies no paper content or layout. The paper keeps its
   current version (v0.2.7).
