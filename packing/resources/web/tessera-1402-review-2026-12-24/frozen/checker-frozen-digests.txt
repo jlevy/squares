@@ -1,0 +1,11 @@
+18f396b4df4e5b2a6681c9520e300dc9e42a834a7544d5cfaf22a8885e2eb191  programs/r1402_check.py
+a86576658af4d2830c7bfa2c4c131c82773c93fe528e75aee35ae96c15414f13  out/standing.json
+972d70a5493ea7ca1c088e75001f8645eede865cbb30ce0ac74ca168c7b9c71c  out/reach.json
+e82584996ec66fca4664740dc6efa618e4b920abb64167158f7202240a655593  out/derive.json
+20b87f7abe27fff1ee7232d3909a30894b13992a07adbf4f59fd6e73f17bad9d  out/dominance.json
+37ab6204dd8727720d8939ef119250b03222a2b7a09c68db7fee4ab11c2f037c  out/bracket.json
+51f15654cec98bc883aabe72ed4cd91220ec04dfca6ee4cbf52f3fde63ce44ba  out/controls.json
+1cbe7ae692b85c1c6acf82ef04a0b2893e872a5b21506aedd05289f5a7c93da2  ../cyanseek-1379-review-2026-12-23/out/board-aggregates.json
+2ced6f52fd7e3bac4fd4d4cb2065d63dae897ad949c578ca68eeaa989f272202  ../cyanseek-1379-review-2026-12-23/out/witness.json
+8deff03df5b4a78085fd56292efb700557a1fd4145bbc4412e05d9a6a0323c9e  ../cyanseek-1379-review-2026-12-23/out/theorem.json
+3a4d7971247eebe7ea49096782d58992c04e5a0264df60ee9cc33e03096a2ac8  ../cyanseek-1379-review-2026-12-23/programs/source-rows.json
