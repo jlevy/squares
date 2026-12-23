@@ -237,30 +237,91 @@ body {
   --site-table-bleed-from: 74rem;
   --site-table-max: var(--site-results-table-max);
 }
-/* When a site page carries KPress's sticky left TOC rail (`min-width: 75rem`), the
-   reading column is left-aligned in grid column 2 after the 15rem rail and 3rem gap.
-   Symmetric negative `margin-inline` would pull `.site-wide` figures and tables left
-   across the TOC; anchor them flush with the reading column and bleed rightward only,
-   capped at KPress's own trailing-edge budget (`100cqw - 23rem`). */
+/* When a page carries KPress's sticky left TOC rail (`min-width: 75rem`), `site.css`
+   below centres the reading column in a three-column grid
+   (`minmax(15rem, 1fr) <col2> minmax(0, 1fr)` with 3rem gaps). Anchoring `.site-wide`
+   blocks flush left (`margin-inline: 0`) left a wide empty band between the TOC and
+   the prose on large displays and overflowed past the right viewport edge. Instead,
+   derive exact left/right bleed from the grid's own tokens (`think-elyj`): stay at
+   least `--site-toc-gap` (3rem) clear of the TOC on the left and `--site-toc-doc-gutter`
+   inside the right edge, bleed left up to `--site-toc-bleed-left-max` as space opens
+   between the TOC and the centred text, and centre symmetrically on the prose column
+   once half the bleed fits in that left margin. */
 @container kpress-doc (min-width: 75rem) {
-  .kpress-content-with-toc:has(.kpress-toc) .site-page .site-wide:not(.site-cards-frame) {
-    --site-wide-room: max(100%, calc(100cqw - 23rem));
-    inline-size: min(var(--site-wide), var(--site-wide-room));
-    margin-inline: 0;
-    max-width: min(var(--site-wide), var(--site-wide-room));
+  .kpress .kpress-content-with-toc:has(.kpress-toc) .site-page .site-wide:not(.site-cards-frame) {
+    --site-wide-room: max(100%, var(--site-toc-safe-room));
+    --site-toc-block-width: min(var(--site-wide), var(--site-wide-room));
+    --site-toc-bleed-left: min(
+      max(0px, calc((var(--site-toc-block-width) - 100%) / 2)),
+      var(--site-toc-bleed-left-max)
+    );
+    inline-size: var(--site-toc-block-width);
+    margin-inline-end: calc(
+      max(0px, var(--site-toc-block-width) - 100% - var(--site-toc-bleed-left)) *
+      -1
+    );
+    margin-inline-start: calc(var(--site-toc-bleed-left) * -1);
+    max-width: var(--site-toc-block-width);
   }
-  .kpress-content-with-toc:has(.kpress-toc)
+  .kpress
+    .kpress-content-with-toc:has(.kpress-toc)
     .site-page
     .site-wide:is(.site-table-wrap, :has(> .site-table-wrap)) {
-    --site-table-grow: max(0px, 100cqw - var(--site-table-bleed-from));
+    --site-table-grow: max(0px, calc(100cqw - var(--site-table-bleed-from)));
     --site-table-wide: min(
       var(--site-table-max),
       var(--site-wide-room),
       calc(var(--site-wide) + var(--site-table-grow))
     );
+    --site-toc-bleed-left: min(
+      max(0px, calc((var(--site-table-wide) - 100%) / 2)),
+      var(--site-toc-bleed-left-max)
+    );
     inline-size: var(--site-table-wide);
-    margin-inline: 0;
+    margin-inline-end: calc(
+      max(0px, var(--site-table-wide) - 100% - var(--site-toc-bleed-left)) *
+      -1
+    );
+    margin-inline-start: calc(var(--site-toc-bleed-left) * -1);
     max-width: var(--site-table-wide);
+  }
+  .kpress
+    .kpress-content-with-toc:has(.kpress-toc)
+    .kpress-table-wrap[data-kpress-table-scale="wide"] {
+    --site-wide-room: max(100%, var(--site-toc-safe-room));
+    --site-table-grow: max(0px, calc(100cqw - var(--site-table-bleed-from)));
+    --site-table-wide: min(
+      var(--site-table-max),
+      var(--site-wide-room),
+      calc(var(--site-wide) + var(--site-table-grow))
+    );
+    --site-toc-bleed-left: min(
+      max(0px, calc((var(--site-table-wide) - 100%) / 2)),
+      var(--site-toc-bleed-left-max)
+    );
+    inline-size: var(--site-table-wide);
+    left: 0;
+    margin-inline-end: calc(
+      max(0px, var(--site-table-wide) - 100% - var(--site-toc-bleed-left)) *
+      -1
+    );
+    margin-inline-start: calc(var(--site-toc-bleed-left) * -1);
+    max-width: var(--site-table-wide);
+    min-width: 100%;
+    transform: none;
+    width: var(--site-table-wide);
+  }
+  /* A KPress table wrap nested inside a site wide table wrapper fills its wrapper
+     rather than applying KPress's own wide-table bleed rule a second time. */
+  .kpress .kpress-content-with-toc:has(.kpress-toc) .site-table-wrap .kpress-table-wrap,
+  .kpress
+    .kpress-content-with-toc:has(.kpress-toc)
+    .site-table-wrap
+    .kpress-table-wrap[data-kpress-table-scale="wide"] {
+    inline-size: 100%;
+    margin-inline: 0;
+    max-width: 100%;
+    width: 100%;
   }
 }
 .site-hero {
@@ -280,9 +341,13 @@ body {
    column's own top padding is that token, and its first block, a hero or a document's
    title, brings no margin of its own. */
 @media screen {
+  .kpress-doc {
+    --site-toc-doc-gutter: var(--kpress-doc-gutter);
+  }
   /* Wide blocks use the page container's width. Keep their outer clip at that
      width too; the layout and text wrappers retain the reading-column cap. */
   .kpress-page-main > .kpress-doc:has(.site-page) {
+    --site-toc-doc-gutter: var(--site-reading-gutter);
     max-width: none;
     padding-inline: var(--site-reading-gutter);
   }
@@ -3677,18 +3742,40 @@ html[data-site-nav-enhanced="true"]
    reading column on the page once the pane is wide enough, so the text sits under the
    centred navigation rather than drifting left of it. The two outer tracks share the
    spare width: the rail's never drops below its own 15rem, so on a pane too narrow to
-   centre, the column simply sits as close to centre as the rail allows. */
+   centre, the column simply sits as close to centre as the rail allows. The shared
+   `--site-toc-*` geometry tokens drive both the grid tracks and the wide-bleed rules
+   above so left/right bleed stays exact by construction (`think-elyj`). */
 @container kpress-doc (min-width: 75rem) {
   .kpress .kpress-content-with-toc:has(.kpress-toc) {
-    grid-template-columns:
-      minmax(15rem, 1fr)
-      min(calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)), calc(100cqw - 20rem))
-      minmax(0, 1fr);
+    --site-toc-rail: 15rem;
+    --site-toc-gap: 3rem;
+    --site-toc-col2: min(
+      calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)),
+      calc(100cqw - 20rem)
+    );
+    --site-toc-left-track: max(
+      var(--site-toc-rail),
+      calc(
+        (100cqw - 2 * var(--site-toc-doc-gutter) - var(--site-toc-col2) - 2 * var(--site-toc-gap)) /
+        2
+      )
+    );
+    --site-toc-bleed-left-max: calc(
+      var(--site-toc-left-track) -
+      var(--site-toc-rail) +
+      var(--kpress-column-inset)
+    );
+    --site-toc-safe-room: max(
+      0px,
+      calc(100cqw - 2 * var(--site-toc-doc-gutter) - var(--site-toc-rail) - var(--site-toc-gap))
+    );
+    column-gap: var(--site-toc-gap);
+    grid-template-columns: minmax(var(--site-toc-rail), 1fr) var(--site-toc-col2) minmax(0, 1fr);
     justify-content: stretch;
   }
   .kpress .kpress-content-with-toc:has(.kpress-toc) > .kpress-toc {
     grid-column: 1;
-    inline-size: 15rem;
+    inline-size: var(--site-toc-rail);
     justify-self: start;
   }
 }
