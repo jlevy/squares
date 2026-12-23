@@ -1,0 +1,158 @@
+{
+ "row": "68",
+ "data": "systems/root68.json",
+ "kind": "cosine",
+ "house_witness": "W-known-best-n068",
+ "source_side_at_box_centre": "8.798795237218284",
+ "S1": {
+  "matched": true,
+  "symmetry": "identity",
+  "squares": 68,
+  "largest_centre_deviation": "2.165e-51",
+  "squares_moved_more_than_1e-4": [],
+  "largest_centre_deviation_of_the_rest": "2.165e-51",
+  "largest_direction_deviation_of_the_rest": "9.405e-96",
+  "largest_direction_deviation": "9.405e-96",
+  "side_house_minus_source": "1.006e-94"
+ },
+ "S2": {
+  "witness": "source-68",
+  "n": 68,
+  "witness_side": "8.798795237218284",
+  "angle_classes": 9,
+  "axis_class": true,
+  "class_distance_apart": "9.132e-4",
+  "class_distance_joined": "0",
+  "contact_threshold": "1.000e-64",
+  "spectrum_neighbours": [
+   "1.179e-120",
+   "10.000e-9"
+  ],
+  "near_contacts_left_out": [
+   [
+    "pair",
+    57,
+    34,
+    "10.000e-9"
+   ],
+   [
+    "pair",
+    51,
+    47,
+    "10.000e-9"
+   ],
+   [
+    "pair",
+    50,
+    63,
+    "1.000e-8"
+   ],
+   [
+    "pair",
+    61,
+    60,
+    "10.000e-9"
+   ]
+  ],
+  "flags": [
+   "pair 5-10: a second axis is within reach (1.000e-120)",
+   "pair 6-9: a second axis is within reach (1.000e-120)",
+   "pair 7-10: a second axis is within reach (1.000e-120)",
+   "pair 12-17: a second axis is within reach (1.000e-120)",
+   "pair 13-16: a second axis is within reach (1.000e-120)",
+   "pair 13-18: a second axis is within reach (1.000e-120)",
+   "pair 14-17: a second axis is within reach (1.000e-120)",
+   "pair 14-19: a second axis is within reach (1.000e-120)",
+   "pair 15-18: a second axis is within reach (1.000e-120)",
+   "pair 16-21: a second axis is within reach (1.000e-120)",
+   "pair 17-20: a second axis is within reach (1.000e-120)",
+   "pair 18-21: a second axis is within reach (1.000e-120)",
+   "pair 21-22: a second axis is within reach (1.000e-120)",
+   "pair 24-27: a second axis is within reach (1.000e-120)"
+  ],
+  "contacts": {
+   "wall": 32,
+   "pair": 138
+  },
+  "variables": 153,
+  "circle_rows": 8,
+  "chosen_contact_rows": 141,
+  "implied_rows_proved": 29,
+  "unproved_rows": [],
+  "pivot_accepted_rejected": [
+   0.1514666617058055,
+   6.617410387791122e-16
+  ],
+  "proposed_support_rows": 109,
+  "pins": [
+   "y11",
+   "y50",
+   "y57",
+   "y61"
+  ],
+  "side_motion_in_free_directions": 1.178301185517927e-16,
+  "condition_binary64": 144.24278034102633,
+  "uniqueness_radius": "1.000e-6",
+  "uniqueness_q": "5.219e-4",
+  "enclosure_radius": "4.445e-152",
+  "enclosure_width": "8.890e-152",
+  "enclosure_q": "3.089e-14",
+  "side_low": "8.7987952372182839025766809670213940835210190302278792632403695419612531818248277442821309998691535440",
+  "side_high": "8.7987952372182839025766809670213940835210190302278792632403695419612531818248277442821309998691535440",
+  "witness_side_minus_side": [
+   "8.799e-120",
+   "8.799e-120"
+  ],
+  "witness_side_is_upper_bound": true,
+  "largest_move_from_witness": "8.799e-120",
+  "feasibility": {
+   "wall_contacts": 32,
+   "pair_contacts": 138,
+   "undecided": [],
+   "violated": [],
+   "sign_failures": [],
+   "unproved_found_apart": [],
+   "far_pairs": 2116,
+   "near_pairs_checked": 162,
+   "min_wall_clearance": [
+    "6.788e-1",
+    "wall0:56"
+   ],
+   "min_pair_gap": [
+    "10.000e-9",
+    "pair 47-51"
+   ],
+   "min_noncontact_lower_bound": "10.000e-9",
+   "feasible": true
+  },
+  "multipliers": {
+   "computed": true,
+   "positive": 109,
+   "negative": 0,
+   "zero_or_undecided": 32,
+   "proposed_support_rows": 109,
+   "basis_is_main_basis": false,
+   "box_radius": "1.778e-151",
+   "error_bound_factor": "8.160e-15",
+   "smallest_positive_lower_bound": "1.604e-6",
+   "negative_rows": []
+  },
+  "verdict": "unique zero enclosed; feasible",
+  "cpu_seconds": 1.48
+ },
+ "S2_pin_derivatives": {
+  "computed": true,
+  "pins": 4,
+  "largest_bound": "5.249e-15",
+  "largest_bound_pin": "y57",
+  "decided_nonzero": 0,
+  "largest_decided_nonzero": []
+ },
+ "S2_side_against_sides_csv": {
+  "source_interval_width": "2.000e-190",
+  "rebuilt_minus_source_low": "-6.787e-101",
+  "rebuilt_minus_source_high": "3.213e-101",
+  "intervals_meet": true
+ },
+ "cpu_seconds": 1.71
+}

@@ -1,0 +1,40 @@
+{
+ "row": "132",
+ "data": "earlier/systems/root132.json",
+ "kind": "cosine",
+ "equations": 98,
+ "variables": 98,
+ "stated_radius": "1.000e-330",
+ "side_block": 75,
+ "condition_binary64": 1.8454385988278087e+52,
+ "S3": {
+  "passed": true,
+  "q": "1.263e-11",
+  "kx_radius": "5.534e-341",
+  "zero_in_stated_box": true,
+  "verdict": "exactly one zero in the stated box; Jacobian nonsingular on it"
+ },
+ "side_low": "11.97604838360340752372871695271367782454646197183552190023110763977366454453863974346078823010370265116378577898723780150581764973981827650698465843401145613852233542888996557350547801291390981131589683",
+ "side_high": "11.97604838360340752372871695271367782454646197183552190023110763977366454453863974346078823010370265116378577898723780150581764973981827650698465843401145613852233542888996557350547801291390981131589683",
+ "side_inside_sides_csv_interval": true,
+ "sides_csv_width": "2.000e-330",
+ "S4": {
+  "evaluated": true,
+  "how": "N/D of FORMULAS.md",
+  "formula_width": "4.776e-340",
+  "side_width": "1.107e-340",
+  "enclosures_meet": true,
+  "midpoint_difference": "4.603e-341"
+ },
+ "S5": {
+  "computed": true,
+  "side_block_rows": 75,
+  "circle_rows": 12,
+  "positive": 63,
+  "negative": 0,
+  "zero_or_undecided": 0,
+  "smallest_positive_lower_bound": "3.503e-5",
+  "error_bound_factor": "3.155e-14"
+ },
+ "cpu_seconds": 0.37
+}

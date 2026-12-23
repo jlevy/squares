@@ -1,0 +1,61 @@
+Lane r1385, findings freeze. 23 December 2026. Written after the receipts under receipts/ were
+made with the programs of frozen/checker-frozen-digests.txt, after the source's programs were
+read and replayed, and before the review document was written.
+
+Subject: jlevy/squares issue 1385 (Joost de Winter, 2026-12-23T12:08:44Z), JoostdeWinter/square-packing
+at f6ec49eba0703723670319d6638c524e2d33e554, attachments/exact-sides-30.zip
+(SHA-256 adeb0fed762b70f1116187611df4e6ce9267aa89791064979a03ade65c8cb643).
+
+No blocking finding. No row fails a check that this lane could decide.
+
+Decided here, all 31 rows (30 counts, 110 twice):
+- The source's stored configuration is the house witness under the identity symmetry: largest centre
+  deviation 1.6e-6 at 306, 8.4e-10 at 110 (#1372), 2.5e-11 at 127, 2.8e-13 or less elsewhere.
+- The source's own equations have exactly one zero in the stated box and a nonsingular Jacobian on it
+  (frozen Krawczyk test, outward-rounded integers; q at most 1.7e-9).
+- The contact system this lane rebuilds from the source's configuration alone has exactly one zero
+  within 1e-6, enclosed to a width of 4.8e-152 to 1.3e-149, and its side agrees with the source's
+  interval in sides.csv to the 1e-100 the comparison resolves.
+- The house's listed side is above the source's L at every row: by 4.1e-15 at 306, 3.0e-16 at
+  110 (#1372), 1.7e-19 at 127, 1.6e-19 or less elsewhere. The issue's 18-place values are the
+  source's L rounded up, at every row.
+
+F-1 (medium, coverage). Count 259 is not among the 30, and main holds no exact description of its
+listed packing. The house there is T-337 (GeiserX, issue 1040, 19 November 2026). Main's exact-side
+register gives one entry at 259, T-193's degree-6 side, as "The packing T-193's exact certificate
+describes, at its side; a smaller packing is the house", 1.362e-3 above the house. By reading of main;
+the audit's date rule cannot tell a new arrangement from a new certificate of the same one, so each
+flagged count was read by hand, and 259 is the one that stands. The four counts the issue rests on
+unconfirmed reports are as stated: T-246 at 29 and T-121, T-122, T-123 at 106, 152, 177, all V0/C0.
+
+F-2 (minor, 127). The source's packing at 127 is not the house witness's literal contact pattern.
+The witness's contacts at the default threshold fix a side 2.2e-74 below the house with ten negative
+multipliers; the source's solution closes further near-contacts, moves centres by up to 2.5e-11, and
+has the side 11.7982042643785428048404..., 1.7e-19 below the house. Both are feasible.
+
+F-3 (minor, 306). The source's solution at 306 is the stationary member of a one-parameter family.
+The house witness sits 1.6e-6 away along it and 4.1e-15 above. At the house the derivative of the
+side with respect to one held coordinate is 1.08e-8, decided nonzero; at the source's point every
+such derivative is bounded by 2.7e-14 and none is decided nonzero.
+
+F-4 (minor, 211 and 308, feasibility). This lane's rebuild encloses the zero at both rows but leaves
+7 contact rows at 211 and 14 at 308 not proved to vanish; their enclosures are about zero at width
+1e-151 and no pair is violated. Feasibility at these two rows is the source's check.py, replayed and
+read in part, not a proof of this lane.
+
+F-5 (minor, local minimum). Claim (d) is about the source's reduced model. Decided here: every
+contact multiplier of the source's side system is strictly positive at 21 rows, and at 306 all 116
+stored multipliers are positive and the 233-equation stationarity system has one zero in its box.
+Read only: the added dependent contact at 180, 181 and 238 (where 1, 1 and 2 multipliers of the side
+system are negative), the two weightless contacts at 211, the three dependent contacts at 299, and
+the curvature step at 176, 182, 208, 234 and 306. In the full contact system rebuilt from the
+source's configuration no multiplier is negative at the 29 rows where they were computed.
+
+F-6 (note). The issue links blob/main and names no commit. The pin is the head when cloned.
+F-7 (note). The formulas at 127 and 299 are in determinant form and were not evaluated here.
+F-8 (note). The archive's credit table at 110 names the holders of the T-174 packing; main's house
+at 110 is now T-460 (de Winter, issue 1372). The archive covers both rows.
+
+Controls K1 to K5: all pass (receipts/controls.json).
+Source replay: check.py PASS 31 packings and the short formulas, 6.7 CPU-seconds; check.py --reject
+refuses all eight errors; second_check.py PASS 31.

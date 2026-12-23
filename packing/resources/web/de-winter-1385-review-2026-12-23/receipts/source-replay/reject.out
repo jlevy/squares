@@ -1,0 +1,9 @@
+REFUSED 68: two squares at the same place
+REFUSED 68: a square outside the box
+REFUSED 68: side moved away from the solution
+REFUSED 110: one equation changed
+REFUSED 211: two squares at the same place
+REFUSED 155: smaller side
+REFUSED 127: empty approximate inverse
+REFUSED 308: one coefficient of the short formula changed
+PASS all eight errors were refused.

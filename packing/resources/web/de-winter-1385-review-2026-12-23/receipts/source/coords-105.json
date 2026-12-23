@@ -1,0 +1,257 @@
+{
+ "row": "105",
+ "data": "systems/root105.json",
+ "kind": "cosine",
+ "house_witness": "W-known-best-n105",
+ "source_side_at_box_centre": "10.789303783742975",
+ "S1": {
+  "matched": true,
+  "symmetry": "identity",
+  "squares": 105,
+  "largest_centre_deviation": "1.958e-50",
+  "squares_moved_more_than_1e-4": [],
+  "largest_centre_deviation_of_the_rest": "1.958e-50",
+  "largest_direction_deviation_of_the_rest": "4.760e-51",
+  "largest_direction_deviation": "4.760e-51",
+  "side_house_minus_source": "7.849e-82"
+ },
+ "S2": {
+  "witness": "source-105",
+  "n": 105,
+  "witness_side": "10.789303783742975",
+  "angle_classes": 15,
+  "axis_class": true,
+  "class_distance_apart": "2.579e-12",
+  "class_distance_joined": "2.000e-17",
+  "contact_threshold": "1.000e-69",
+  "spectrum_neighbours": [
+   "1.179e-120",
+   "10.000e-18"
+  ],
+  "near_contacts_left_out": [
+   [
+    "wall",
+    30,
+    2,
+    "1.980e-12"
+   ],
+   [
+    "pair",
+    90,
+    9,
+    "1.900e-16"
+   ],
+   [
+    "pair",
+    19,
+    21,
+    "1.349e-7"
+   ],
+   [
+    "pair",
+    40,
+    90,
+    "1.700e-16"
+   ],
+   [
+    "pair",
+    90,
+    41,
+    "10.000e-18"
+   ],
+   [
+    "pair",
+    42,
+    90,
+    "1.700e-16"
+   ],
+   [
+    "pair",
+    48,
+    72,
+    "7.423e-16"
+   ],
+   [
+    "pair",
+    58,
+    65,
+    "9.167e-15"
+   ],
+   [
+    "pair",
+    58,
+    90,
+    "4.731e-13"
+   ],
+   [
+    "pair",
+    73,
+    90,
+    "10.000e-18"
+   ]
+  ],
+  "flags": [
+   "pair 11-18: a second axis is within reach (1.000e-120)",
+   "pair 12-17: a second axis is within reach (1.000e-120)",
+   "pair 12-62: a second axis is within reach (1.000e-120)",
+   "pair 13-18: a second axis is within reach (1.000e-120)",
+   "pair 14-62: a second axis is within reach (1.000e-120)",
+   "pair 17-63: a second axis is within reach (1.000e-120)",
+   "pair 18-20: a second axis is within reach (1.000e-120)",
+   "pair 22-32: a second axis is within reach (1.000e-120)",
+   "pair 23-31: a second axis is within reach (1.000e-120)",
+   "pair 23-33: a second axis is within reach (1.000e-120)",
+   "pair 24-32: a second axis is within reach (1.000e-120)",
+   "pair 24-34: a second axis is within reach (1.000e-120)",
+   "pair 25-33: a second axis is within reach (1.000e-120)",
+   "pair 25-35: a second axis is within reach (1.000e-120)",
+   "pair 26-34: a second axis is within reach (1.000e-120)",
+   "pair 26-36: a second axis is within reach (1.000e-120)",
+   "pair 27-35: a second axis is within reach (1.000e-120)",
+   "pair 27-101: a second axis is within reach (1.000e-120)",
+   "pair 28-36: a second axis is within reach (1.000e-120)",
+   "pair 28-104: a second axis is within reach (1.000e-120)",
+   "pair 29-101: a second axis is within reach (1.000e-120)",
+   "pair 31-38: a second axis is within reach (1.000e-120)",
+   "pair 32-37: a second axis is within reach (1.000e-120)",
+   "pair 32-39: a second axis is within reach (1.000e-120)",
+   "pair 33-38: a second axis is within reach (1.000e-120)",
+   "pair 33-102: a second axis is within reach (1.000e-120)",
+   "pair 34-39: a second axis is within reach (1.000e-120)",
+   "pair 34-87: a second axis is within reach (1.000e-120)",
+   "pair 35-89: a second axis is within reach (1.000e-120)",
+   "pair 35-102: a second axis is within reach (1.000e-120)",
+   "pair 36-87: a second axis is within reach (1.000e-120)",
+   "pair 36-88: a second axis is within reach (1.000e-120)",
+   "pair 37-41: a second axis is within reach (1.000e-120)",
+   "pair 38-40: a second axis is within reach (1.000e-120)",
+   "pair 38-73: a second axis is within reach (1.000e-120)",
+   "pair 39-41: a second axis is within reach (1.000e-120)",
+   "pair 39-103: a second axis is within reach (1.000e-120)",
+   "pair 41-42: a second axis is within reach (1.000e-120)",
+   "pair 62-63: a second axis is within reach (1.000e-120)",
+   "pair 73-102: a second axis is within reach (1.000e-120)",
+   "pair 87-103: a second axis is within reach (1.000e-120)",
+   "pair 88-104: a second axis is within reach (1.000e-120)",
+   "pair 89-101: a second axis is within reach (1.000e-120)",
+   "pair 100-101: a second axis is within reach (1.000e-120)"
+  ],
+  "contacts": {
+   "wall": 32,
+   "pair": 214
+  },
+  "variables": 239,
+  "circle_rows": 14,
+  "chosen_contact_rows": 188,
+  "implied_rows_proved": 58,
+  "unproved_rows": [],
+  "pivot_accepted_rejected": [
+   0.08059362944691072,
+   8.199282222612297e-16
+  ],
+  "proposed_support_rows": 146,
+  "pins": [
+   "x1",
+   "x2",
+   "x3",
+   "y3",
+   "x6",
+   "y10",
+   "y16",
+   "y19",
+   "y21",
+   "y30",
+   "x45",
+   "y45",
+   "x47",
+   "x50",
+   "y50",
+   "x54",
+   "y54",
+   "x55",
+   "y55",
+   "y58",
+   "x59",
+   "y65",
+   "y72",
+   "y78",
+   "y83",
+   "y84",
+   "x90",
+   "y90",
+   "y92",
+   "x98",
+   "y98",
+   "c7",
+   "c10",
+   "c11",
+   "c12",
+   "c13",
+   "c14"
+  ],
+  "side_motion_in_free_directions": 2.211207241489099e-16,
+  "condition_binary64": 338.9261409860625,
+  "uniqueness_radius": "1.000e-6",
+  "uniqueness_q": "1.760e-3",
+  "enclosure_radius": "1.542e-151",
+  "enclosure_width": "3.085e-151",
+  "enclosure_q": "1.477e-13",
+  "side_low": "10.7893037837429753923766742839062142920021347071476430859184009525846439074887619719655820430662917297",
+  "side_high": "10.7893037837429753923766742839062142920021347071476430859184009525846439074887619719655820430662917297",
+  "witness_side_minus_side": [
+   "1.079e-119",
+   "1.079e-119"
+  ],
+  "witness_side_is_upper_bound": true,
+  "largest_move_from_witness": "1.158e-119",
+  "feasibility": {
+   "wall_contacts": 32,
+   "pair_contacts": 214,
+   "undecided": [],
+   "violated": [],
+   "sign_failures": [],
+   "unproved_found_apart": [],
+   "far_pairs": 5174,
+   "near_pairs_checked": 286,
+   "min_wall_clearance": [
+    "1.980e-12",
+    "wall2:30"
+   ],
+   "min_pair_gap": [
+    "2.000e-17",
+    "pair 41-90"
+   ],
+   "min_noncontact_lower_bound": "2.000e-17",
+   "feasible": true
+  },
+  "multipliers": {
+   "computed": true,
+   "positive": 154,
+   "negative": 0,
+   "zero_or_undecided": 34,
+   "proposed_support_rows": 146,
+   "basis_is_main_basis": false,
+   "box_radius": "6.170e-151",
+   "error_bound_factor": "1.671e-14",
+   "smallest_positive_lower_bound": "2.246e-10",
+   "negative_rows": []
+  },
+  "verdict": "unique zero enclosed; feasible",
+  "cpu_seconds": 1.92
+ },
+ "S2_pin_derivatives": {
+  "computed": true,
+  "pins": 37,
+  "largest_bound": "1.682e-14",
+  "largest_bound_pin": "y65",
+  "decided_nonzero": 0,
+  "largest_decided_nonzero": []
+ },
+ "S2_side_against_sides_csv": {
+  "source_interval_width": "2.000e-190",
+  "rebuilt_minus_source_low": "-8.518e-101",
+  "rebuilt_minus_source_high": "1.482e-101",
+  "intervals_meet": true
+ },
+ "cpu_seconds": 2.15
+}

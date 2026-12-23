@@ -1,0 +1,3 @@
+rebuild sweep: cpu user 441.517 s, system 5.713 s, wall 449.385 s
+controls: cpu user 75.315 s, system 0.451 s, wall 76.194 s
+source sweep: cpu user 582.154 s, system 8.113 s, wall 631.325 s
