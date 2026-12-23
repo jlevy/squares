@@ -4976,4 +4976,9 @@ repositories:
       cites, and none cites it yet; the entry for 1399 holds what was read. This pass
       changes no other triage state, no rung and no register field, and registers
       nothing. Looked at on 23 December 2026 at 22:04Z: check_requests --github listed no
-      difference, and no issue newer than 1399 existed.
+      difference, and no issue newer than 1399 existed. Issue 1402 was opened at
+      22:37:37Z and is entered by the same pass (think-dsii) with triage pending on
+      think-kyu0; its material is a GitHub attachment with no repository, so it has no
+      read here. Main had not moved past 301806f at 22:58Z. At 23:06Z check_requests
+      --github listed one difference, issue 1405 (opened 22:59:56Z, an exact value
+      claimed at 521), which this pass does not enter.

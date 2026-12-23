@@ -54283,3 +54283,149 @@ issues:
     wording on novelty against Ryu's reported bounds in a different disjointness setting
     and Karakuş's ineffective one; retention of the source and its licence; and the Coq
     folder the issue does not mention. The stage 4 review is think-v1dc's (lane-r1399).
+- number: 1402
+  title: 'Four strict lower bounds at 1012–1015 and sharper uniform contraction budgets: registration
+    request'
+  author: Tessera868
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    The account Tessera868 (credit name "Tessera, after Poojan Vachharajani, Joost de
+    Winter, and cyanseek") reports four strict lower bounds, s(1012) > 31.863002, s(1013)
+    > 31.890696, s(1014) > 31.918333 and s(1015) > 31.945913, and wider uniform
+    contraction budgets built on T-443, T-458 and T-462, with exact rational checks in
+    Python, OpenAI ChatGPT Dot and GPT-6.2 Astra disclosed. The material is one GitHub
+    attachment, a zip with a stated SHA-256, and no repository or commit; this session
+    could not fetch it. Triage is pending: nothing is retained, checked or registered.
+  read_through: '2026-12-23T22:37:37Z'
+  results:
+  - key: lower-bounds-1012-to-1015
+    claim: >-
+      Strict lower bounds s(1012) > 31.863002, s(1013) > 31.890696, s(1014) > 31.918333
+      and s(1015) > 31.945913 (k = 32, d = 12, 11, 10, 9), by the contraction construction
+      of T-458 on the cover of T-443 with the line reserve of T-462, a matched-angle rule
+      and a central inset of 10.75, with four positive exact rational margins from
+      matched_check.py.
+    source: body
+    not_registered: >-
+      Triage is pending. The material is a GitHub attachment that was not fetched; nothing
+      is retained and nothing has been run or checked here. Retrieval and retention, the
+      kind and rung, the credit under a pseudonym, the scope beyond 324 and the order
+      against T-462, T-458 and T-180 are the owner's (think-kyu0).
+    queued: true
+    bead: think-kyu0
+  - key: uniform-contraction-budgets
+    claim: >-
+      Uniform contraction budgets wider than those of T-462: a contraction parameter up to
+      0.05 rather than 0.015 with the inset 10.75, and the full budget with w = 8, beta =
+      0.0061 strictly dominating T-462's w = 4, beta = 0.0103 when k ≥ 42 and 0 < x ≤
+      0.015(1.0061k − 29.44), checked in exact rational arithmetic by wide_check.py,
+      standalone.py and tuned_uniform.py.
+    source: body
+    not_registered: >-
+      Triage is pending. The material is a GitHub attachment that was not fetched; the
+      statements of the budgets are in notes this lane could not read, so the claim is
+      entered only as far as the issue body states it. The owner's questions are those of
+      the first result (think-kyu0).
+    queued: true
+    bead: think-kyu0
+  beads: [think-kyu0, think-35ta]
+  answer_bead: think-kyu0
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body (think-dsii, lane-t1385);
+    the issue had no comment and no label when read at 22:58Z, and this lane added the
+    intake label. The reporter is the account Tessera868, with the credit name "Tessera,
+    after Poojan Vachharajani, Joost de Winter, and cyanseek" given in the body, which
+    also says "Human owner authorized the submission under the pseudonym Tessera." What
+    the repository's API shows of the account, with no inference: login Tessera868, id
+    372927397, type User, author association NONE on this repository, and this issue as
+    the only issue the account had opened here when it was read; at 22:59:56Z the same
+    account opened #1405, an exact value claimed at 521 with a credit line that names
+    asa.jp, which this pass does not enter. The users endpoint is refused to this session,
+    so the account's creation date was not read. Nothing else in this repository names the
+    account or the credit name.
+
+    Where the material is: only in a GitHub attachment. The body links one file,
+    https://github.com/user-attachments/files/36782220/Tessera_Contraction_Proofs.zip,
+    described as a "ZIP containing code, notes and logs" with a stated SHA-256 of
+    0fb6767b05113484fa4ed5aedcefc4a341cd2e86eba3517e73343259fe4fdb3c. It names no
+    repository and no commit, so there is no pin and no watch read. This session's proxy
+    refuses attachments under github.com/user-attachments, so the archive was not fetched
+    and no other route was tried: its digest, its contents, the notes the body names
+    (README.md, MATCHED_ANGLE.md, WIDE_CONTRACTION.md, TECHNICAL_NOTE.md, TUNED_NOTE.md),
+    the programs (matched_check.py, wide_check.py, standalone.py, tuned_uniform.py) and
+    the LICENSE are all as stated and unread. Nothing is retained and nothing was run.
+
+    The issue, as stated and not checked. Strict lower bounds, "not exact values", with
+    the figure it gives for T-180 from the project's case page beside each: 1012,
+    31.863002 against 31.856494842360; 1013, 31.890696 against 31.873240317431; 1014,
+    31.918333 against 31.889976409166; 1015, 31.945913 against 31.906703133320. As far as
+    those digits allow, the claimed gains over the stated T-180 figures are
+    0.006507157640, 0.017455682569, 0.028356590834 and 0.039209866680. It adds that "the
+    old fixed-parameter full T-458 bounds also imply approximately" 31.918073813363 at
+    1014 and 31.945726213147 at 1015, over which the claimed gains are 0.000259186637 and
+    0.000186786853, and that "T-462's original permitted contraction range does not reach
+    n=1012 or 1013". The method works from T-443's covering theorem, T-458's contraction
+    and T-462's line reserve: an exact trapezoid integral in the rotation-loss term, a
+    central inset of 10.75 instead of 10.72 that permits a contraction parameter up to
+    0.05 rather than 0.015, and a matched-angle rule in the projection budget. A uniform
+    comparison is stated: the full budget with w = 8, beta = 0.0061 strictly dominates
+    T-462's w = 4, beta = 0.0103 when k ≥ 42 and 0 < x ≤ 0.015(1.0061k − 29.44). Checking
+    as stated: python3 -B matched_check.py gives four positive exact rational margins
+    (about 6.75e−5, 5.34e−5, 3.99e−5, 4.13e−5) and rejects eight altered controls; a
+    direct-edge regression checks 1,664 finite poses, "not the proof of the continuum
+    lemma"; three further programs check fallback inequalities and the uniform comparison
+    in exact rationals. Stated as not done: no rerun of the T-443 cover computation, no
+    formalization, no human peer review. "No priority over all literature is claimed", and
+    no optimality or upper bound. Stated AI use: OpenAI ChatGPT Dot and GPT-6.2 Astra
+    agents for the derivations, implementation, tests, checks and writing. Stated licence:
+    MIT for the new notes and code, the original sources keeping theirs.
+
+    What main holds at the four counts, as facts. They are k² − d for k = 32: 1012 = 1024
+    − 12, 1013 = 1024 − 11, 1014 = 1024 − 10 and 1015 = 1024 − 9. results.yaml scopes no
+    result to any of them. T-180 (Hosono, kind lower-bound) is held at V3/C3 since 20
+    December 2026; its closed form covers every non-square N ≥ 49, and its scope lists
+    counts to 324. The assembler of the 325 to 1024 lower bounds still labels T-180
+    reported at V0/C1, which think-d68y tracks; the T-180 figures above are the issue's
+    and were not recomputed here. T-458 (V3/C2, scope 833, 891, 892, 952, 953) has its row
+    s(k² − d) > k − (d − σ)/(2(k − 14)) for 8 ≤ d ≤ 7 + floor((k − 14)/6), which at k = 32
+    is d ≤ 10: it reaches 1015 and 1014 and not 1013 or 1012. T-462 (V3/C2, scope 832,
+    833, 891, 892, 952, 953) states for k ≥ 32 and 0 < x ≤ 0.015(1.0103k − 25.44) that d ≤
+    σ + 2(k − 13.864)x − x² implies s(k² − d) > k − x, and names 1014, 1015 and 1016 as
+    counts of its row with a = 13.92. By this lane's arithmetic on those statements, not a
+    check of the issue: at k = 32 the T-462 range ends at x = 0.103344, which admits d = 9
+    (x about 0.054310, so s(1015) > 31.945689) and d = 10 (x about 0.081984, so s(1014) >
+    31.918016) and not d = 11 or 12, which would need x about 0.1097 and 0.1375; the T-462
+    row with a = 13.92 gives 31.945603 and 31.917948, and the T-458 row 31.945362 and
+    31.917583. The claimed bounds at 1015 and 1014 are above each of those figures, by
+    about 0.000223 and 0.000317 over the T-462 inequality as computed here, and the claims
+    at 1013 and 1012 are at counts where main holds only T-180. The issue's own figures
+    for "the old fixed-parameter full T-458 bounds" are not the figures computed here and
+    were not reproduced. The standing side at each of the four counts is 32, the integer
+    grid, by the manifest of corpus/n-325-1024/witnesses/v1 fetched on 23 December 2026;
+    each claimed bound is below 32, so none contradicts a standing packing.
+
+    Against #1399 (asa20261224, open, triage pending on think-bqrb), which claims s(k² −
+    8) = k for k ≥ 24: no count is shared. That claim is at d = 8, which at k = 32 is
+    1016; these four bounds are at d = 9 to 12. The issue says "We do not use or assume
+    the pending #1399 eight-deletion claim." An exact value at 1016 gives no lower bound
+    at a smaller count, so neither claim implies or contradicts the other at 1012 to 1015.
+    The uniform comparison is stated in x and not by d; where it yields a bound at d = 8
+    for k ≥ 42, that bound is below k and so weaker than the equality #1399 claims, and
+    the issue does not say which rows it yields. Against #1379 (cyanseek, closed, T-462):
+    the same construction, from which this issue claims wider parameters; 1014 and 1015
+    are counts that entry names.
+
+    Open for the owner in think-kyu0, not decided: how the attachment is retrieved and
+    whether it is retained, with its stated digest and licence; the kind and rung of four
+    finite bounds and of a uniform comparison resting on T-443 (V3/C3), T-458 and T-462
+    (both V3/C2); the credit under a pseudonym and the "after" line naming three people;
+    the scope in results.yaml of bounds beyond 324; what is said of T-462 and T-458 where
+    the comparison claims to dominate them; the comparison column, since the issue
+    measures against T-180 while T-458 and T-462 already exceed T-180 at 1014 and 1015;
+    and the label of T-180 in the assembler (think-d68y). The stage 4 review is
+    think-35ta's (lane-r1402).
