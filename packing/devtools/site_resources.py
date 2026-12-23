@@ -531,7 +531,10 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "wlo2's s(31) = 6 optimality theorem at V3/C3 (T-382) alongside companion "
             "audit T-459 (#1355). A new bent-band packing at 110 (T-460, #1372, adopted "
             "as house) and the 32-mark transpose-pocket lower bound s(29) > 5849/1000 = "
-            "5.849 (T-461, #1363) are confirmed at V3/C3."
+            "5.849 (T-461, #1363) are confirmed at V3/C3. Exact side descriptions and "
+            "local-minimality proofs for the last 30 counts below 325 (T-463, #1385) "
+            "are confirmed at V3/C3, and the computer-assisted optimality proof s(30) = 6 "
+            "(s30_proof/, T-464, #1368) is audited and replayed in full at V3/C2."
         ),
     ),
     (
@@ -781,8 +784,20 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         "Poojan Vachharajani",
         (
             "s(190) = 14 (T-421); s(k\u00b2 \u2212 6) = k (T-428);"
-            " s(k\u00b2 \u2212 7) = k for k \u2265 22 (T-443, T-444)."
+            " s(k\u00b2 \u2212 7) = k for k \u2265 22 (T-443, T-444);"
+            " reported Lean 4 proofs of s(38) = 6 + \u221a2/2 (T-466, V0/C1) and"
+            " s(317) = 18, s(477) = 22, k\u00b2 \u2212 5, k\u00b2 \u2212 7 (T-467, V0/C1)."
         ),
+    ),
+    (
+        "https://github.com/FFMeat/packing-28-unit-squares",
+        "FFMeat",
+        "Reported Lean 4 proof of s(28) optimality (T-465, V0/C1, #1357).",
+    ),
+    (
+        "https://github.com/ybkim95/squares-lower-bounds",
+        "Yubin Kim",
+        "Reported lower bounds at n = 29, 41, 42 (T-468, V0/C1, #1373).",
     ),
     (
         "https://github.com/migaelstrydom/s19-square-packing",
@@ -1158,6 +1173,42 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             "Six strict lower bounds at 832 to 953 and wider k^2 - d contraction range "
             "after de Winter and Vachharajani (T-462, V3/C2)."
         ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1357",
+        "Issue #1357: Lean 4 s(28) proof",
+        "FFMeat",
+        "Reported Lean 4 optimality proof for Ellsworth's 28-square packing (T-465, V0/C1).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1361",
+        "Issue #1361: T-121..T-123 exact replay",
+        "Joost de Winter",
+        "Exact algebraic replay promoting T-121..T-123 to V3/C3 (Couzo and Daniel).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1368",
+        "Issue #1368: audited s(30) = 6 proof",
+        "Joost de Winter",
+        "2,751-class replay and line-by-line audit of s(30) = 6 (T-464, V3/C2).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1373",
+        "Issue #1373: n = 29, 41, 42 lower bounds",
+        "Yubin Kim",
+        "Reported mark-cover lower bounds at 29, 41, and 42 (T-468, V0/C1).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1375",
+        "Issue #1375: Lean 4 s(38) and families",
+        "Poojan Vachharajani",
+        "Reported Lean 4 proofs for s(38) and k^2 - 5, k^2 - 7 families (T-466, T-467).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1385",
+        "Issue #1385: 30 exact sides below 325",
+        "Joost de Winter",
+        "Krawczyk exact sides and local minimality for 30 counts below 325 (T-463, V3/C3).",
     ),
 )
 

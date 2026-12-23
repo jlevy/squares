@@ -6,6 +6,208 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: de-winter-t464-s30-audited
+  date: '2026-12-23'
+  title: 'Audited Computer-Assisted Proof for Thirty Squares, s(30) = 6 (T-464)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers Joost de Winter’s MIT-licensed computer-assisted proof of s(30) = 6 (issue
+      1368, after wlo2, Mira Cult, and Bentz) at V3/C2 after a distinct-family Gemini
+      Pass-2 audit verified all 13 C++ search rules and the Group-Width Lemma line by line
+      with zero defects, replayed all 2,751 classes locally in 5.20 CPU-hours with
+      bit-identical canonical hash parity, and passed strict UBSan and 8/8 mutants; keeps
+      n = 30 open on the verified C3 lane pending proof-assistant formalization of the
+      prose lemma or an independent proof-tree checker.
+  topics:
+  - optimality
+  - verification
+  categories:
+  - records
+  grouping: related
+  pull_requests:
+  - 1380
+  - 1384
+  issues:
+  - 1368
+  result_ids:
+  - T-464
+  summary: >-
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s MIT-licensed proof
+    of **s(30) = 6** (`T-464`, issue 1368, after `wlo2`, Mira Cult, and Bentz) is
+    registered at **`V3/C2`** after a distinct-family Gemini Pass-2 audit verified the
+    Group-Width Lemma and all 13 C++ search rules line by line (`0` defects) and replayed
+    all `2,751` classes locally (`5.20` CPU-hours, bit-identical canonical digest), while
+    keeping `n = 30` open on the verified `C3` lane.
+  details: >-
+    **Full 2,751-class replay, fatal UBSan, and line-by-line audit (`V3/C2`).** Building on
+    Pass 1’s independent proof of the 33-mark cover and class census, Pass 2 (Gemini,
+    distinct from OpenAI GPT-6.3 Astra and Anthropic Claude) audited every step of the
+    Group-Width Lemma (`Rays.md`, `SharpRays.md`, `Moving.md`, `ProofNinth.md`,
+    `RankSpan.md`) and all 13 C++ solver rules (`plus.cc`, `direct.cc`, `sight.cc`),
+    reproduced all `2,751/2,751` zero-margin classes (`1,360,510` nodes, `5,470,722`
+    terminals, `0` wall margin, exact SHA-256 parity across all 30 deterministic columns),
+    ran strict fatal UBSan across `moving.cpp` (`1,666/1,666` cases) and all 11 active
+    modes (`0` trips), and passed `8/8` negative mutants. Because the load-bearing
+    Group-Width Lemma is prose-audited and the single-implementation solver emits counters
+    rather than proof trees, `T-464` stands at `V3/C2` and `n = 30` remains open on the
+    verified lane (`T-441`).
+  references:
+  - label: 'Pass-2 distinct-family Stage 4 audit and full 2,751-class replay of s(30) = 6 (issue 1368)'
+    target: docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+  - label: 'Pass-1 blind Stage 4 review of issues 1368, 1360, and 1364'
+    target: docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md
+- id: ffmeat-t465-s28-lean-reported
+  date: '2026-12-23'
+  title: 'Reported Lean 4 Optimality and Uniqueness Proof for Ellsworth’s 28-Square Packing (T-465)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers FFMeat’s Lean 4 formalization of exact optimality and uniqueness for David
+      Ellsworth’s 28-square packing (issue 1357, side (7 + 6t - t squared)/(1 + 2t - t
+      squared) near 5.8244446) at V0/C1 after a blind distinct-family Claude Stage 4 audit
+      verified statement fidelity, checked the packing in Q(t), rebuilt all 86/86 kernel
+      proof modules on standard axioms only, and recomputed 9/27 compiled evaluations;
+      keeps n = 28 open on the verified lane while 18/27 evaluations (~11 to 15 CPU-hours)
+      and licence clarification remain pending.
+  topics:
+  - optimality
+  - formalization
+  categories:
+  - records
+  pull_requests:
+  - 1377
+  issues:
+  - 1357
+  result_ids:
+  - T-465
+  summary: >-
+    `FFMeat`’s Lean 4 formalization proving exact optimality and uniqueness of David
+    Ellsworth’s 2025 packing at **n = 28** (`s(28) = (7 + 6t − t²)/(1 + 2t − t²) ≈
+    5.8244446`, `T-465`, issue 1357) is registered at **`V0/C1`** after rebuilding all
+    `86/86` kernel proof modules and `9/27` compiled evaluations locally (`18/27`
+    remaining, ~11–15 CPU-hours; explicit licence requested), keeping `n = 28` open on the
+    verified lane (`T-440`).
+  details: >-
+    **Kernel-checked conditional reduction and 9/27 evaluations replayed (`V0/C1`).** In our
+    blind distinct-family Claude Stage 4 review, a blind Mathlib statement bridge confirmed
+    that `Sq28.squares_in_squares_28` expresses unrestricted optimality and uniqueness,
+    Ellsworth’s packing was checked independently in `Q(t)`, all `86/86` non-evaluation
+    modules and 5 test files rebuilt in Lean 4.36.0 on standard axioms only with zero
+    escape tokens across all 121 files, C-emission digests matched on all 6 computational
+    modules, and `9/27` `decide +native` evaluations returned `true`. Completing the
+    remaining `18/27` evaluations and adding an explicit open-source licence are the next
+    steps toward verified confirmation.
+  references:
+  - label: 'Blind Stage 4 mathematical review of FFMeat’s Lean 4 proof for s(28) (issue 1357)'
+    target: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+- id: vachharajani-t466-t467-s38-families-lean
+  date: '2026-12-23'
+  title: 'Reported Lean 4 Proofs of s(38) = 6 + √2/2 and Optimality Families (T-466, T-467)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers Poojan Vachharajani’s Apache-2.0 Lean 4 formalizations (issue 1375, tag
+      v1.5.0) of Göbel’s 38-square optimum s(38) = 6 + sqrt(2)/2 (T-466, V0/C1, S5) and of
+      s(317) = 18, s(477) = 22, s(k squared minus 5) = k for k at least 9, and s(k squared
+      minus 7) = k for k at least 22 (T-467, V0/C1, S4) after Stage 4 audit verified the
+      45-mark cover, 11,349,632-orbit census, and 141-module conditional reduction for
+      s(38) plus conditional reductions for k squared minus 5 and k squared minus 7; keeps
+      n = 38 open on the verified lane while compiled evaluations (~2,950 core-hours)
+      remain deferred.
+  topics:
+  - optimality
+  - formalization
+  categories:
+  - records
+  pull_requests:
+  - 1382
+  issues:
+  - 1375
+  result_ids:
+  - T-466
+  - T-467
+  summary: >-
+    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)’s Apache-2.0
+    Lean 4 release `v1.5.0` (issue 1375) is registered at **`V0/C1`**: **`s(38) = 6 +
+    √2/2`** (`T-466`, `S5`, with all 141 library modules, 45-mark cover, and `11,349,632`
+    orbits verified locally while 12,031 compiled evaluations at ~2,950 core-hours remain
+    deferred) alongside Lean 4 formalizations of `s(317) = 18`, `s(477) = 22`, `s(k² − 5) =
+    k` (`k ≥ 9`), and `s(k² − 7) = k` (`k ≥ 22`) (`T-467`, `S4`).
+  details: >-
+    **Statement fidelity, 45-mark cover, and conditional Lean 4 reductions verified
+    (`V0/C1`).** For `s(38)` (`T-466`), Stage 4 independently verified Göbel’s 38-square
+    packing over `Q(√2)`, proved Lemma 1’s 45-mark cover clean-room over 64,643 boxes,
+    confirmed the `11,349,632`-orbit census, and rebuilt all 141 library modules plus
+    `R1375Conditional.lean` on standard axioms only; `n = 38` remains open on the verified
+    lane (`T-441`) because none of the 12,031 `native_decide` evaluations was replayed.
+    For `T-467`, the conditional reductions for `k² − 5` (`k ≥ 9`) and `k² − 7` (`k ≥ 22`)
+    rebuilt on standard axioms while the 546 CPU-hour side-23 band build and 260,557-file
+    `317`/`477` cells remain deferred.
+  references:
+  - label: 'Blind Stage 4 review of Vachharajani’s Lean 4 proofs for s(38) and families (issue 1375)'
+    target: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+- id: wave-5b-exact-sides-and-lower-bounds
+  date: '2026-12-23'
+  title: 'Exact Side Descriptions Completed Across All 324 Counts and Lower Bounds at 29, 41, 42 (T-121..T-123, T-463, T-468)'
+  significance:
+    score: 3
+    rationale: >-
+      Promotes T-121 (n = 106), T-122 (n = 152), and T-123 (n = 177) to V3/C3 via three
+      independent exact algebraic routes (issue 1361, retaining Couzo and Daniel’s credit),
+      registers Joost de Winter’s exact Krawczyk-isolated sides and strict reduced-model
+      local minimality across the last 30 counts below 325 at V3/C3 (T-463, issue 1385,
+      completing exact side descriptions across all 324 counts), and registers Yubin Kim’s
+      mark-cover lower bounds at n = 29, 41, and 42 at V0/C1 (T-468, issue 1373).
+  topics:
+  - exact-side
+  - lower-bound
+  - verification
+  categories:
+  - records
+  pull_requests:
+  - 1384
+  issues:
+  - 419
+  - 1361
+  - 1373
+  - 1385
+  result_ids:
+  - T-121
+  - T-122
+  - T-123
+  - T-463
+  - T-468
+  summary: >-
+    Exact side descriptions now cover all **324 counts** (`n = 1..324`): `T-121` (`n =
+    106`), `T-122` (`n = 152`), and `T-123` (`n = 177`) advance to **`V3/C3`** (`S2`,
+    issue 1361, retaining Francisco Couzo and Evan Daniel’s credit), [Joost de
+    Winter](packing/contributors/people/joost-de-winter.md)’s `T-463` (`V3/C3`, `S3`,
+    issue 1385) certifies exact Krawczyk-isolated sides and local minimality across the
+    last 30 counts below 325, and Yubin Kim’s mark-cover lower bounds at `n = 29, 41, 42`
+    are registered at **`V0/C1`** (`T-468`, `S3`, issue 1373).
+  details: >-
+    **Three-route exact algebraic replays, independent Krawczyk verification, and sampled
+    mark-cover bounds.** For `T-121..T-123` (issue 1361), Gemini’s Stage 4 review replayed
+    all three independent exact algebraic routes (`verify_exact.py`,
+    `devtools.check_algebraic_witness_independent`, and audited `fast.py`), proved
+    polynomial irreducibility and Sturm isolation in SymPy, and rejected 52 controls and
+    mutants. For `T-463` (issue 1385), an independent exact integer interval verifier
+    sharing zero code or trial inverses certified all 31 packings across 30 counts (5,934
+    squares, 642,429 pairs, 23,736 walls, 31 short formulas, 12/12 mutants rejected). For
+    `T-468` (issue 1373), Yubin Kim’s reported lower bounds (`s(29) > 589/100`, `s(41) >
+    137/20`, `s(42) > 69/10`) passed clean-room cover, orbit-count, and sampled-exclusion
+    audits with 0 defects while full 5.3 CPU-hour replay and licence/attribution remain
+    pending, keeping the verified lane at `T-461`, `T-440`, and `T-438`.
+  references:
+  - label: 'Stage 4 exact algebraic replay of T-121, T-122, and T-123 (issue 1361)'
+    target: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+  - label: 'Stage 4 review of exact sides for the last 30 counts below 325 (issue 1385)'
+    target: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+  - label: 'Pass-2 distinct-family Gemini Stage 4 review of issue 1385'
+    target: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
+  - label: 'Stage 4 review of mark-cover lower bounds at 29, 41, and 42 (issues 1363 and 1373)'
+    target: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
 - id: de-winter-cyanseek-wave-5a-n110-n29-contraction
   date: '2026-12-23'
   title: 'New Record Packing at n = 110, Mark-Cover Lower Bound at n = 29, and Wider Contraction Bounds (T-460, T-461, T-462)'
@@ -4325,6 +4527,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1386
+  title: 'Intake Wave 5A: adopt n=110 house T-460 (#1372), register T-461 (#1363 n=29 LB) & T-462 (#1379)'
+  merged_at: '2026-12-23T12:52:02Z'
+  base_ref: main
+  merge_commit: 43b63f08729f693dc82423643dfac0ed82faa1e2
 - number: 1384
   title: 'intake: review notes on issues 1357 to 1379, the declared wait of 1379, watch read of main'
   merged_at: '2026-12-23T10:28:29Z'
@@ -4335,11 +4542,26 @@ deliveries:
   merged_at: '2026-12-23T09:31:21Z'
   base_ref: main
   merge_commit: a48bc28af547256f07a324ea8d92470b4c299d64
+- number: 1382
+  title: "review(1375): stage 4 review of Vachharajani's Lean proofs of s(38), s(317), s(477) and two families; s(38) evaluations not replayed"
+  merged_at: '2026-12-23T09:33:52Z'
+  base_ref: main
+  merge_commit: 50611d022ddbb274ae1bc9d7872b6ed7a1bee0ad
+- number: 1380
+  title: 'review: stage 4 review of the candidate proof of s(30) = 6 and two companion reports (issues 1368, 1360, 1364)'
+  merged_at: '2026-12-23T09:02:01Z'
+  base_ref: main
+  merge_commit: 6e1ee3c5c5642e393c77a98b21f5051112cb0245
 - number: 1378
   title: 'review: stage 4 review of the mark-cover lower bounds at 29, 41 and 42 (issues 1363 and 1373)'
   merged_at: '2026-12-23T08:16:57Z'
   base_ref: main
   merge_commit: 5b04d6786f0cc586b02f6b219a7194838889819e
+- number: 1377
+  title: "review(1357): stage 4 review of FFMeat's Lean proof of the exact value of s(28), replayed in part"
+  merged_at: '2026-12-23T09:05:36Z'
+  base_ref: main
+  merge_commit: 0fcbce8013eff486db16269c9c60d2b40815cf90
 - number: 1376
   title: 'review: stage 4 verification of 28 upper bounds in issues 1359 to 1372'
   merged_at: '2026-12-23T07:18:21Z'
@@ -5303,9 +5525,13 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1386
   - 1384
   - 1383
+  - 1382
+  - 1380
   - 1378
+  - 1377
   - 1376
   - 1356
   - 1354
@@ -5465,6 +5691,11 @@ coverage:
   - 615
   - 619
   omissions:
+  - pull_request: 1386
+    reason: >-
+      Merged Wave 5A delivery whose results (T-460, T-461, T-462) are already announced in
+      the frozen entry de-winter-cyanseek-wave-5a-n110-n29-contraction; no additional
+      result or publication is announced here.
   - pull_request: 1095
     reason: S2 maintenance of internal drawing review and deployment instructions.
   - pull_request: 628

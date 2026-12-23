@@ -443,6 +443,11 @@ REPORTS_WITHOUT_PARSER_IDENTITY: Mapping[int, tuple[str, str, str]] = {
         "[Overbeck n17 candidate 2026]",
         "E-n017-overbeck-optimality-candidate-report",
     ),
+    28: (
+        "5.82444461667405",
+        "[FFMeat s28 exact Lean 2026-12-21]",
+        "E-n028-ffmeat-1357-lean-report",
+    ),
 }
 
 

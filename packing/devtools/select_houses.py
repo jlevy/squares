@@ -231,7 +231,13 @@ class Pending:
 #: The adoption of 19 December 2026 (Wave 2A, think-1ltd) took 127 off: Joost de Winter's
 #: certificate of issue 1277 (T-430) is 2.589e-3 below T-341 and below T-369's side there.
 PENDING_ADOPTION: dict[int, Pending] = {
-    n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER) for n in (88, 126, 266, 267, 301)
+    **{
+        n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
+        for n in (88, 126, 266, 267, 301)
+    },
+    106: Pending(house="T-121", bead=WRITER_BEAD, why=NO_WRITER),
+    152: Pending(house="T-122", bead=WRITER_BEAD, why=NO_WRITER),
+    177: Pending(house="T-123", bead=WRITER_BEAD, why=NO_WRITER),
 }
 
 
@@ -630,6 +636,31 @@ def evand_exact_side(n: int) -> Side:
     return exact_sides.algebraic(coefficients, (low, high))
 
 
+#: Issue 419's exact algebraic forms (T-121..T-123, promoted to V3/C3 via issue #1361 on
+#: 23 December 2026): each entry carries its primitive irreducible integer polynomial and
+#: isolating rational interval in `reported-catalogue.json` (`new_form_claims`).
+EVAND_EXACT_AND_LOCAL_REPORTS = (
+    ROOT / "resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json"
+)
+
+
+@cache
+def _evand_exact_and_local_rows() -> dict[int, Mapping[str, Any]]:
+    table = json.loads(EVAND_EXACT_AND_LOCAL_REPORTS.read_text(encoding="utf-8"))
+    return {int(n): row for n, row in table["new_form_claims"].items()}
+
+
+@cache
+def evand_exact_and_local_side(n: int) -> Side:
+    """The exact algebraic side issue 419 states at `n` (`T-121..T-123`)."""
+    row = _evand_exact_and_local_rows().get(n)
+    if row is None:
+        raise exact_sides.ExactSideError(f"issue 419 states no exact side at n = {n}")
+    low, high = (Fraction(str(end)) for end in row["reported_root_interval"])
+    coefficients = [Fraction(str(value)) for value in reversed(row["polynomial_ascending"])]
+    return exact_sides.algebraic(coefficients, (low, high))
+
+
 #: Sources whose packets state only algebraic sides, in a form `upper_bound_reports` has
 #: no reader for, each with the reader of its exact side at a count. An eligible entry
 #: whose source has no reader here or there is unread, and `--check` fails where it states
@@ -638,6 +669,7 @@ ALGEBRAIC_READERS: dict[str, Callable[[int], Side]] = {
     n179_algebraic_report.SOURCE_KEY: n179_algebraic_report.exact_side,
     n228_algebraic_report.SOURCE_KEY: n228_algebraic_report.exact_side,
     "[Daniel exact current records 2026-10-16]": evand_exact_side,
+    "[Daniel exact and local reports 2026]": evand_exact_and_local_side,
 }
 
 

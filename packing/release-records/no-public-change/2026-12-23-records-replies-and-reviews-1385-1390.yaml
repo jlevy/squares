@@ -11,7 +11,12 @@ reason: >-
   note of where its statements agree with and differ from what main holds; a third
   party's comment of that day on issue 1279, a question about counts 730 and 785; and
   the merged stage 4 reviews of issues 1385 and 1390 (pull requests 1391 and 1393) as
-  notes on their entries. Adds the watch read of main through pull request 1393 to
-  packing/campaign/intake-watch.yaml. Registers no result, changes no triage state,
+  notes on their entries, beside the registration of T-463 that pull request 1392 wrote on the
+  entry for 1385. Dates the statements that notes of 23 December made in the present
+  tense and that pull request 1392 left standing, on the entries for issues 1357, 1360,
+  1361, 1364, 1368, 1373, 1375, 1379, 1385 and 1390 and in four watch notes. Adds to
+  packing/campaign/intake-watch.yaml the reads of JoostdeWinter/square-packing,
+  FFMeat/packing-28-unit-squares and ybkim95/squares-lower-bounds and the read of main
+  through pull request 1392. Registers no result, changes no triage state,
   rung, register field or claim status, and modifies no paper content or layout. The
   paper keeps its current version (v0.2.7).

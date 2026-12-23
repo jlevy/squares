@@ -166,15 +166,19 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # Winter's fast MIT-licensed chord-branching verifier in #1355, companion T-459) from
     # V0/C1 to V3/C3, closing n = 31 in the verified lane (already reported-proved on
     # T-382): formal-open falls by 1 in every corpus, while reported-open is unchanged.
-    "n=1..100": (43, 41, 0),
-    "n=1..200": (111, 109, 0),
-    "n=1..324": (203, 201, 0),
-    # Readiness tripwire for n = 1..1024: n = 1..324 (203, 201, 0) plus the 700
+    # 2026-12-23: Wave 5B registers reported optimality proofs at n = 30 (T-464, V3/C2,
+    # de Winter #1368), n = 28 (T-465, V0/C1, FFMeat #1357), and n = 38 (T-466, V0/C1,
+    # Vachharajani #1375), keeping all three open on the verified C3 lane: formal-open is
+    # unchanged, while reported-open falls by 3 in every corpus.
+    "n=1..100": (43, 38, 0),
+    "n=1..200": (111, 106, 0),
+    "n=1..324": (203, 198, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (203, 198, 0) plus the 700
     # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
     # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
     # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
     # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (847, 817, 0),
+    "n=1..1024": (847, 814, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the

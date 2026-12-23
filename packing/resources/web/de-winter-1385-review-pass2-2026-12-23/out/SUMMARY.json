@@ -1,0 +1,81 @@
+{
+  "date_utc": "2026-12-23",
+  "issue": 1385,
+  "title": "Exact sides for the current packings at 30 counts below 325",
+  "author": "Joost de Winter (@JoostdeWinter)",
+  "source_repo": "https://github.com/JoostdeWinter/square-packing",
+  "source_commit": "f6ec49eba0703723670319d6638c524e2d33e554",
+  "archive_sha256": "adeb0fed762b70f1116187611df4e6ce9267aa89791064979a03ade65c8cb643",
+  "archive_bytes": 3201036,
+  "license_spdx": "MIT",
+  "verdict": "accept",
+  "recommended_rungs": "V3/C3",
+  "recommended_verification": "V3",
+  "recommended_confirmation": "C3",
+  "recommended_significance": "S3",
+  "recommended_novelty": "apparently-novel",
+  "recommended_kind": "exact-side",
+  "confirmation_level": "independent-implementation",
+  "clean_room": false,
+  "reviewer_family": "Gemini",
+  "producer_families": [
+    "OpenAI (GPT-6.3 Astra)",
+    "Anthropic (Claude Opus 5.6)"
+  ],
+  "overlaps_producer": "none",
+  "human_oversight": false,
+  "packings_verified": 31,
+  "distinct_counts": 30,
+  "total_squares": 5934,
+  "total_pairs": 642429,
+  "total_walls": 23736,
+  "producer_check_wall_s": 9.74,
+  "producer_check_cpu_s": 6.78,
+  "cleanroom_check_wall_s": 13.155,
+  "mutants_rejected": "12/12",
+  "findings_by_severity": {
+    "blocking": 0,
+    "major": 0,
+    "minor": 0,
+    "note": 5
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "note",
+      "title": "Strict local minimality scope with non-core rattler variables",
+      "summary": "All 24 cosine systems have side_block k < N (pinning free/rattler coordinates in equations[k:]) and all 5 pinwheels have 29 to 96 unused (X, T) entries; local minimality is strictly proven in core/active variables, guaranteeing L(y) >= L(y*) for all small reduced-model moves and L(y) > L(y*) whenever any core variable moves."
+    },
+    {
+      "id": "F2",
+      "severity": "note",
+      "title": "Dead default entries in systems/dual.py __main__",
+      "summary": "systems/dual.py lists 157 and 304 in its __main__ default list although root157.json and root304.json are not part of this 31-packing archive; check.py does not invoke dual.py __main__."
+    },
+    {
+      "id": "F3",
+      "severity": "note",
+      "title": "Hardcoded 10^7 Lipschitz/Hessian threshold in band checkers",
+      "summary": "quick/bands.py and earlier/bands/check{127,299}.py use a comment-level 10^7 variation bound rather than computing it per polynomial; independent symbolic evaluation confirms true worst-case gradient L1 <= 1117 and Hessian L1 <= 2378 (>4000x safety margin)."
+    },
+    {
+      "id": "F4",
+      "severity": "note",
+      "title": "Minimal polynomials omitted and n=110 (#1372) scope separation",
+      "summary": "Minimal polynomials for L are explicitly out of scope (each L is certified via Krawczyk root isolation of an integer polynomial system plus an exact rational formula in <= 3 half-angle tangents). No new upper bound is claimed in #1385; the smaller n=110 packing is tracked separately in #1372."
+    },
+    {
+      "id": "F5",
+      "severity": "note",
+      "title": "Model-family disclosure and independent review separation",
+      "summary": "Archive transparently credits OpenAI GPT-6.3 Astra and Anthropic Claude Opus 5.6; this Stage 4 review was performed by Gemini (distinct model family) with an independent exact-interval reimplementation sharing zero code or trial inverses with the archive."
+    }
+  ],
+  "deliverables": [
+    "review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md",
+    "SUMMARY.json",
+    "custody.json",
+    "replay_receipts.json",
+    "mutants_receipt.json"
+  ]
+}

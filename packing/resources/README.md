@@ -2786,6 +2786,65 @@ review.
   theorem, witness, control, and `T-180` comparison receipts in
   [web/cyanseek-1379-review-2026-12-23/](web/cyanseek-1379-review-2026-12-23/README.md).
 
+- **[de Winter exact replay T121 T123 2026-12-21]** pins Joost de Winter’s exact
+  algebraic geometry replay pointer (`SquareMath-419-Replay.zip`,
+  [jlevy/squares#1361](https://github.com/jlevy/squares/issues/1361), zero third-party
+  bytes retained under OR-18) promoting `T-121` ($n = 106$), `T-122` ($n = 152$), and
+  `T-123` ($n = 177$) from `V0/C0` to `V3/C3` (`S2`, credit retained with Francisco
+  Couzo and Evan Daniel), with Stage 4 three-route replay and mutant receipts in
+  [web/de-winter-1361-review-2026-12-23/](web/de-winter-1361-review-2026-12-23/README.md).
+
+- **[de Winter exact sides 30 counts 2026-12-23]** pins Joost de Winter’s exact
+  implicit/angle side descriptions and strict reduced-model local-minimality proofs
+  across the last 30 counts below 325 (`T-463`, `V3/C3`, `S3`,
+  [jlevy/squares#1385](https://github.com/jlevy/squares/issues/1385),
+  `JoostdeWinter/square-packing@f6ec49eba070`, `attachments/exact-sides-30.zip`, MIT
+  code / CC BY 4.0 data, zero third-party bytes retained under OR-18), with Stage 4
+  independent exact-interval receipts in
+  [web/de-winter-1385-review-2026-12-23/](web/de-winter-1385-review-2026-12-23/README.md)
+  (Pass 1, PR #1391) and
+  [web/de-winter-1385-review-pass2-2026-12-23/](web/de-winter-1385-review-pass2-2026-12-23/README.md)
+  (Pass 2, Gemini).
+
+- **[de Winter s30 optimality 2026-12-22]** pins Joost de Winter’s computer-assisted
+  optimality proof of $s(30) = 6$ (`T-464`, `V3/C2`, `S5`, after `wlo2`, Mira Cult, and
+  Bentz, [jlevy/squares#1368](https://github.com/jlevy/squares/issues/1368),
+  `JoostdeWinter/square-packing@1f416463539f`, `s30_proof/`, MIT licence, zero
+  third-party bytes retained under OR-18), with Pass-1 receipts in
+  [web/de-winter-1368-review-2026-12-23/](web/de-winter-1368-review-2026-12-23/README.md)
+  and Pass-2 distinct-family Gemini full 2,751-class replay, UBSan, mutant, and
+  Group-Width Lemma audit receipts in
+  [web/de-winter-1368-pass2-review-2026-12-23/](web/de-winter-1368-pass2-review-2026-12-23/README.md).
+
+- **[FFMeat s28 exact Lean 2026-12-21]** pins FFMeat’s Lean 4 optimality and uniqueness
+  proof for $s(28) = (7 + 6t - t^2)/(1 + 2t - t^2)$ (`T-465`, `V0/C1`, `S5`, after David
+  Ellsworth, [jlevy/squares#1357](https://github.com/jlevy/squares/issues/1357),
+  `FFMeat/packing-28-unit-squares@d0f86062a086`, zero third-party bytes retained under
+  OR-18), with Stage 4 blind Claude audit receipts in
+  [web/ffmeat-1357-review-2026-12-23/](web/ffmeat-1357-review-2026-12-23/README.md).
+
+- **[Vachharajani s38 and families Lean 2026-12-23]** pins Poojan Vachharajani’s Lean 4
+  proofs of $s(38) = 6 + \sqrt{2}/2$ (`T-466`, `V0/C1`, `S5`) and $s(317) = 18$,
+  $s(477) = 22$, $s(k^2 - 5) = k$ ($k \ge 9$), and $s(k^2 - 7) = k$ ($k \ge 22$)
+  (`T-467`, `V0/C1`, `S4`,
+  [jlevy/squares#1375](https://github.com/jlevy/squares/issues/1375),
+  `pj-mathematician/square-packing-proofs@49a0236ef76e`, tag `v1.5.0`, Apache-2.0, zero
+  third-party bytes retained under OR-18), with Stage 4 audit receipts in
+  [web/vachharajani-1375-review-2026-12-23/](web/vachharajani-1375-review-2026-12-23/README.md).
+
+- **[Yubin Kim n29 n41 n42 lower 2026-12-23]** pins Yubin Kim’s mark-cover lower bounds
+  at $n = 29, 41, 42$ (`T-468`, `V0/C1`, `S3`,
+  [jlevy/squares#1373](https://github.com/jlevy/squares/issues/1373),
+  `ybkim95/squares-lower-bounds@229359883bbc`, zero third-party bytes retained under
+  OR-18), with Stage 4 cover, orbit-count, and sampled-exclusion receipts in
+  [web/lower-bounds-1363-1373-review-2026-12-23/](web/lower-bounds-1363-1373-review-2026-12-23/README.md).
+
+- **Public Kaggle upper bounds at 46 counts (#1358 and #1362):** Stage 4 dual-route
+  exact rational verification receipts (46/46 valid, queued for beyond-324 batch
+  adoption under `think-31o1`, zero third-party witness bytes retained under OR-18) live
+  in
+  [web/de-winter-1358-1362-review-2026-12-23/](web/de-winter-1358-1362-review-2026-12-23/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
