@@ -5,7 +5,7 @@ title: Square Packing Asymptotics, General Theorems, and Dual-Frontier Survey
 kind: epic
 status: open
 priority: 1
-version: 16
+version: 19
 spec_path: docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md
 labels: []
 dependencies: []
@@ -25,7 +25,10 @@ child_order_hints:
   - is-01mahssz4g3ccx549vzh6y5pcw
   - is-01maht3j78zyfs5vxfc3cssqdy
   - is-01mahwzzpfpsc4bvpa4t086h9q
+  - is-01maj0gv9j9263jy1srx47crks
+  - is-01maj0xgb23akfhwesmj0yzjfz
+  - is-01maj0xh6z06w73x76hbg82976
 created_at: 2026-12-15T23:41:00.325Z
-updated_at: 2026-12-23T16:50:47.118Z
+updated_at: 2026-12-23T17:59:21.055Z
 ---
 Track phased implementation of asymptotics.html (W, c*, s, other general theorems, open problems informed by Evan Daniel's problems.html and Conjectures.lean, historical errata), structured YAML registers, dual-frontier research survey revisions, and tutorial/learning doc updates.
