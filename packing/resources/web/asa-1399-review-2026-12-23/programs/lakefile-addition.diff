@@ -4,4 +4,4 @@
 > [[lean_lib]]
 > name = "R1399"
 > srcDir = "r1399"
-> roots = ["R1399Reference", "R1399Bridge", "R1399Conditional", "R1399Controls", "R1399Reject", "R1399T"]
+> roots = ["R1399Reference", "R1399Bridge", "R1399Conditional", "R1399Controls", "R1399Reject", "R1399T", "R1399Final"]
