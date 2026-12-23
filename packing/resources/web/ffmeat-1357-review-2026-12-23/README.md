@@ -34,11 +34,8 @@ read, with no comments.
 | Findings, frozen before the reviews of issues 1260 and 1314 were read, while the queue of evaluations was running | `518b766ae6` | `frozen/findings-frozen-digests.txt` |
 | Replay receipts and summary, when the queue stopped | the commit that adds this line | `frozen/replay-digests.txt` |
 
-Verify from this directory with `sha256sum -c frozen/<file>`. Three lines of
-`frozen/findings-frozen-digests.txt` fail by design after its commit: `replay.py` and
-`queue.sh` were amended when the coordinator said the limit for one computation is CPU
-time (the amended files are in `frozen/replay-digests.txt`), and the same holds for any
-file the second deviation below names.
+Verify from this directory with `sha256sum -c frozen/<file>`; every line of the four
+files holds.
 
 ## Deviations From the Plan
 

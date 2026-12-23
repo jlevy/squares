@@ -55,7 +55,7 @@ It decides neither credit nor evidence class; both are listed under
 The statement is the right one, the upper bound is confirmed by an exact route that owes
 nothing to your code, and everything in your proof that does not depend on the 27
 compiled evaluations was rebuilt here in Lean’s kernel.
-Of the 27 evaluations, 3 were recomputed here and returned `true`; the other 24 were not
+Of the 27 evaluations, 9 were recomputed here and returned `true`; the other 18 were not
 completed here, for want of compute and for no other reason.** Thank you for a release
 that pins a commit, ships a manifest that matches to the last file, states its trust
 boundary in the first screen, and says that no external replay is claimed.
@@ -81,8 +81,8 @@ boundary in the first screen, and says that no external replay is claimed.
 - **The 27 evaluations are where the trust lies, as you say.** Each is `decide +native`:
   compiled code computes a Boolean and Lean records the answer as an axiom.
   The C that Lean emitted here for your six computational modules has the six digests of
-  your record. The refinement evaluation ran here in 16 CPU-seconds; the 2 first-pass
-  evaluations completed here cost 1.8 to 1.9 times the seconds of your log, on a machine
+  your record. The refinement evaluation ran here in 16 CPU-seconds; the 8 first-pass
+  evaluations completed here cost 1.6 to 2.1 times the seconds of your log, on a machine
   other lanes were loading.
 - **Your data agree with what this review derived on its own.** The 9,094 masks in
   `DiscreteCases.lean` are exactly one representative of each class of this review’s own
@@ -111,7 +111,7 @@ on this machine), **verified by reading**, or **not checked**.
 | Geometry and search soundness use the three standard axioms only | verified here | 62 axiom reports of `Sq28.Proofs`, 13 of the tests, 12 of the lane’s file |
 | 35,960 omitted-label sets, 9,094 classes | verified here | K8 by enumeration and by Burnside; the Lean census in the kernel |
 | The claim follows from the 27 evaluations | verified here | `R1357.claim_of_checks`, three standard axioms |
-| The 27 evaluations return `true` | verified here for 3, not checked for 24 | [The Replay](#the-replay) |
+| The 27 evaluations return `true` | verified here for 9, not checked for 18 | [The Replay](#the-replay) |
 | The final theorem depends on the three standard axioms and 27 generated assertions | verified by reading | the producer’s `results/theorem-axioms.txt`; `Sq28.Solution` cannot be built without all 27 |
 | No `sorry`, declared axiom, `native_decide`, `implemented_by`, `extern` or `unsafe` | verified here | `r1357_tokens.py`, a word search of every file, comments included |
 | Uniqueness up to board symmetry and relabeling | verified here conditional on the evaluations | `Sq28.Global.unique_at_optimum` in the kernel; the symmetry count decided exactly |
@@ -193,7 +193,13 @@ the claim with tiles given by centre and angle, $\lvert u\rvert, \lvert v\rvert 
 in the tile’s frame, and quantifies over every root of the sextic in the bracket.
 `R1357Bridge.lean` copies the type above as `SourceStatement` and proves
 `SourceStatement → R1357.Claim`, importing Mathlib and no module of the source.
-Lean reports `propext`, `Classical.choice` and `Quot.sound`.
+Lean reports `propext`, `Classical.choice` and `Quot.sound`. The copy equals the
+source’s text, 709 characters, by a comparison in `r1357_tokens.py`.
+
+**One limit.** `Sq28.Solution` was not compiled here, since it imports the 27
+evaluations. In it the top theorem is `Original.statement_of_least Original.optimum`.
+Lean did check here that `Original.statement_of_least`, applied to a proof of the
+minimum, has the copied type: the lane’s conditional theorem feeds it to the bridge.
 
 **Controls on the predicate (K5).** In `R1357Controls.lean`, over the same definitions:
 `Fits 1 1` holds; `¬ Fits 2 1` holds, which needs that a unit square inside the unit
@@ -276,7 +282,7 @@ The argument has an exact upper half and a lower half in seven links.
 | Census | under the two mid-line reflections the 35,960 unused sets fall into 9,094 classes, listed as bit masks | `DiscreteCases`, `Global.Census`, `AllMasks`, `Canonical` | kernel here; K8 and the data check |
 | Realization | a real packing with a given class satisfies the integer constraint system: initial boxes, own-mark and other-mark rules, nearest-mark rules, pairwise separation on an angular grid | `Global.Angles` to `Global.Realize` | kernel here |
 | Search soundness | if the search returns `some`, no realization exists, or, for the reference class only, every centre is within 1749996/4000000 of the reference | `Clip` to `SearchSound`, `BatchSound`, `Checklist` | kernel here |
-| First pass | the search returns `some` on all 9,094 masks, in 26 batches | `ReplayBand00` to `20`, `ReplayFocus`, `Medium`, `Fine`, `Mixed`, `Extra` | compiled evaluation; 2 of 26 recomputed here |
+| First pass | the search returns `some` on all 9,094 masks, in 26 batches | `ReplayBand00` to `20`, `ReplayFocus`, `Medium`, `Fine`, `Mixed`, `Extra` | compiled evaluation; 8 of 26 recomputed here |
 | Refinement | from the 7/16 boxes, all angles again on a 205-bin grid: centres within 7996/4000000 and angles in the bins next to the reference | `ReplayBridge`, `Global.Capture`, `Rotation`, `Reduction` | compiled evaluation, recomputed here; the rest kernel here |
 | Local rigidity | 168 lists of multipliers on 116 contact rows, one for each tile, component (two centre coordinates and the turn) and sign, bound each signed error by $h/10000 + 232h^2 + 9.968\,(L - L_\star)$, where $h \le 1/250$ is the largest error; at $L_\star$ that forces $h = 0$ | `Contacts`, `Residual`, `Dual`, `DualData`, `Rigidity` | kernel here; K10 |
 | Minimum | a packing at $L \le L_\star$ is a packing at $L_\star$ on the concentric board, so it is the reference, and the reference has a tile in the corner of the board of side $L_\star$ | `Minimum`, `Certification` | kernel here |
@@ -452,7 +458,7 @@ the cap.
   peaked at 6,495 MB, of which 280 MB were anonymous, so the 6 GiB stop was read on
   anonymous memory for this one file of the lane’s (F11).
 
-**The evaluations: 3 of 27.** The shared library was built from the C emitted here, with
+**The evaluations: 9 of 27.** The shared library was built from the C emitted here, with
 the flags of `finite.py` and the compiler bundled with the toolchain.
 The queue ran cheapest first by the producer’s seconds, two at a time, each under a cap
 of 30 CPU-minutes, inside the lane’s budget of 3.5 CPU-hours.
@@ -473,53 +479,54 @@ source’s tables.
 | `Band08` | 256 | 1,057 | not run | n/a | n/a | none |
 | `Band09` | 768 | 993 | not run | n/a | n/a | none |
 | `Band10` | 384 | 921 | not run | n/a | n/a | none |
-| `Band11` | 372 | 632 | not run | n/a | n/a | none |
+| `Band11` | 372 | 632 | `true` | 1,106 | 1.75 | none |
 | `Band12` | 249 | 1,069 | not run | n/a | n/a | none |
 | `Band13` | 122 | 886 | not run | n/a | n/a | none |
 | `Band14` | 114 | 1,038 | not run | n/a | n/a | none |
-| `Band15` | 126 | 663 | not run | n/a | n/a | none |
+| `Band15` | 126 | 663 | `true` | 1,374 | 2.07 | none |
 | `Band16` | 255 | 411 | `true` | 754 | 1.84 | 602 CPU-s, wall limit |
-| `Band17` | 114 | 664 | not run | n/a | n/a | none |
-| `Band18` | 120 | 681 | not run | n/a | n/a | none |
+| `Band17` | 114 | 664 | `true` | 1,420 | 2.14 | none |
+| `Band18` | 120 | 681 | `true` | 1,344 | 1.97 | none |
 | `Band19` | 115 | 488 | `true` | 910 | 1.87 | 189 CPU-s, by hand |
-| `Band20` | 98 | 728 | not run | n/a | n/a | none |
+| `Band20` | 98 | 728 | `true` | 1,406 | 1.93 | none |
 | `Focus` | 78 | 2,066 | not run | n/a | n/a | none |
-| `Medium` | 11 | 504 | not completed | n/a | n/a | 186 CPU-s, by hand |
+| `Medium` | 11 | 504 | `true` | 790 | 1.57 | 186 CPU-s, by hand |
 | `Fine` | 14 | 1,391 | not run | n/a | n/a | none |
 | `Mixed` | 6 | 925 | not run | n/a | n/a | none |
 | `Extra` | 4 | 2,239 | not run | n/a | n/a | none |
 
-- **Started and not completed:** `Medium`, stopped in the lane’s first runs (F10) and
-  not reached again inside the budget.
 - **Not run:** `Band00`, `Band01`, `Band02`, `Band03`, `Band04`, `Band05`, `Band06`,
-  `Band07`, `Band08`, `Band09`, `Band10`, `Band11`, `Band12`, `Band13`, `Band14`,
-  `Band15`, `Band17`, `Band18`, `Band20`, `Focus`, `Fine`, `Mixed`, `Extra`.
+  `Band07`, `Band08`, `Band09`, `Band10`, `Band12`, `Band13`, `Band14`, `Focus`, `Fine`,
+  `Mixed`, `Extra`.
 - **Stopped runs of evaluations that later completed** are in the last column; none of
   them returned a value.
-- **CPU.** The completed evaluations took 1,680 CPU-seconds and the stopped runs 977.
+- **The queue ended at the lane’s stop of 3.5 CPU-hours.** The next in line, `Band13`,
+  would have passed it.
+- **CPU.** The completed evaluations took 9,120 CPU-seconds and the stopped runs 977.
   The largest resident set of an evaluation was 1,881 MB.
 - **Each completed evaluation printed its axiom report:** `propext`, `Classical.choice`,
   `Quot.sound` and its own `…._native.decide.ax_1_1`.
 
-**What the replayed evaluations cover.** The 2 first-pass evaluations completed here
-decide 370 of the 9,094 classes, 4.1 percent by count and 3.5 percent of the first pass
-by the producer’s seconds.
+**What the replayed evaluations cover.** The 8 first-pass evaluations completed here
+decide 1,211 of the 9,094 classes, 13.3 percent by count and 18.7 percent of the first
+pass by the producer’s seconds.
 The reference class, number 8958, is decided by `Band19`, which is among them: its
 capture in the 7/16 boxes and the refinement from those boxes (`Bridge`) were both
 recomputed here. The source’s five finer routes hold 113 classes and 7,125 producer
-seconds, more than a quarter of the first pass; none of those was completed here.
+seconds, more than a quarter of the first pass; of those, `Medium` was completed here.
 
 ## What a Full Replay Would Cost
 
 The 27 evaluation modules sum to 25,576 s in the producer’s log.
-The 2 first-pass evaluations completed here took 1.8 to 1.9 times their producer
-seconds, so the whole set is of the order of 13 CPU-hours on this machine as it was
-loaded, in 27 independent pieces that can run side by side.
+The 8 first-pass evaluations completed here took 1.6 to 2.1 times their producer
+seconds, so the whole set is of the order of 11 to 15 CPU-hours on this machine as it
+was loaded, in 27 independent pieces that can run side by side.
 Part of that ratio may be the load: CPU time here was measured on four cores shared with
-other lanes, at a load average of 20 to 40. `Focus` (2,066 s), `Fine` (1,391 s), `Extra`
-(2,239 s) were never queued: at the ratio measured each would pass 30 CPU-minutes, so a
-replay of those needs a higher limit for one computation.
-The kernel-only part adds 18 CPU-minutes.
+other lanes, at a load average between 3 and 40. The limit of 30 CPU-minutes for one
+computation is too low for a full replay on this machine: at the largest ratio measured,
+all 18 evaluations not completed would pass it, and at the smallest, 4 would.
+`Focus` (2,066 s), `Fine` (1,391 s) and `Extra` (2,239 s) were never queued for that
+reason. The kernel-only part adds 18 CPU-minutes.
 That is inside the owner’s cap of 40 CPU-hours an item and outside this lane’s 4.
 
 A replay does not remove the trust in compiled code; it shows that a second machine,
@@ -615,7 +622,7 @@ No blocking finding.
   defect of the proof.
   Everything else is kernel-checked, on the producer’s machine and here.
 - **F2. Nobody but the producer has run all 27 evaluations.** The issue says no external
-  replay is claimed. This review recomputed 3 of them; see
+  replay is claimed. This review recomputed 9 of them; see
   [What a Full Replay Would Cost](#what-a-full-replay-would-cost).
 
 **Minor**
@@ -662,11 +669,11 @@ This review decides none of these.
 
 1. **Evidence class.** How is a lower bound classed whose 27 finite facts are compiled
    evaluations recorded as Lean axioms, when everything else is kernel-checked and was
-   rebuilt here, and 3 of the 27 evaluations returned `true` here?
-2. **Full replay.** Is the replay of the remaining 24 evaluations ordered?
-   This review’s estimate is of the order of 13 CPU-hours on a machine loaded as this
-   one was. And is a second route wanted before any status change: the source’s two C++
-   checkers, or a search written independently?
+   rebuilt here, and 9 of the 27 evaluations returned `true` here?
+2. **Full replay.** Is the replay of the remaining 18 evaluations ordered?
+   This review’s estimate is of the order of 11 to 15 CPU-hours on a machine loaded as
+   this one was. And is a second route wanted before any status change: the source’s two
+   C++ checkers, or a search written independently?
 3. **Credit.** FFMeat asks that Ellsworth’s credit for the packing be retained.
    The issue says an AI system chose the case and did the work at FFMeat’s direction,
    and names the lineage quoted under [Stated Provenance](#stated-provenance).
@@ -680,10 +687,9 @@ This review decides none of these.
 
 ## What Was Not Checked
 
-- 24 of the 27 evaluations: `Medium` started and not completed; `Band00`, `Band01`,
-  `Band02`, `Band03`, `Band04`, `Band05`, `Band06`, `Band07`, `Band08`, `Band09`,
-  `Band10`, `Band11`, `Band12`, `Band13`, `Band14`, `Band15`, `Band17`, `Band18`,
-  `Band20`, `Focus`, `Fine`, `Mixed`, `Extra` not run.
+- 18 of the 27 evaluations: `Band00`, `Band01`, `Band02`, `Band03`, `Band04`, `Band05`,
+  `Band06`, `Band07`, `Band08`, `Band09`, `Band10`, `Band12`, `Band13`, `Band14`,
+  `Focus`, `Fine`, `Mixed`, `Extra` not run.
 - The axiom report and the build of `Sq28.Results`, `Sq28.Solution` and `Sq28`, which
   import all 27.
 - `leanchecker` on any module, and any second kernel.
@@ -700,7 +706,8 @@ This review decides none of these.
 
 ## What I Ran
 
-Times are CPU on a shared four-core x86-64 Linux machine at load 20 to 40.
+Times are CPU on a shared four-core x86-64 Linux machine whose load average ran between
+3 and 40.
 
 | Step | Command | Result | CPU |
 | --- | --- | --- | --- |
@@ -713,14 +720,27 @@ Times are CPU on a shared four-core x86-64 Linux machine at load 20 to 40.
 | K9, K10 | `r1357_reference.py WITNESS` | ACCEPTED | about a minute |
 | Data | `r1357_leandata.py SRC/lean WITNESS` | ACCEPTED, 11 of 11 | 8 s |
 | Symmetry | `r1357_symmetry.py WITNESS` | stabiliser of order 4 | seconds |
-| Word search | `r1357_tokens.py SRC` | one hit in the Lean files, a comment | seconds |
+| Word search | `r1357_tokens.py SRC OUT BRIDGE` | one hit in the Lean files, a comment; the top statement equals the bridge’s copy | seconds |
 | K4 to K6 | `replay/controls.sh` | reference, bridge and controls elaborate; three mutants refused | under a minute |
 | Kernel-only replay | `replay/replay.py … Sq28.Proofs`, with `split_blocks.py` | 86 modules, 117 runs | 1,046 s |
 | Tests | `lean … tests/*.lean` | five pass | 7 s |
 | Conditional theorem | `lean … R1357Conditional.lean` | proved, three standard axioms | 5 s |
 | Shared library | `replay/native.sh` | six C files with the producer’s digests | 3 s |
-| Evaluations | `replay/queue.sh`, two workers | 3 of 27 `true` | 1,680 s, and 977 s in stopped runs |
-| Whole lane |  |  | about 1.3 CPU-hours of 4 |
+| Evaluations | `replay/queue.sh`, two workers | 9 of 27 `true` | 9,120 s, and 977 s in stopped runs |
+| Whole lane |  |  | about 3.4 CPU-hours of 4, of which 16 minutes are an allowance for runs outside the driver’s log |
+
+## After the Freeze
+
+`frozen/findings.txt` was written while the queue of evaluations was running.
+Against it, this document differs in four places, and in no verdict or severity:
+
+- **Evaluations.** The frozen text has one completed, `Bridge`; eight first-pass
+  evaluations completed after it, all `true`.
+- **Cost.** The frozen estimate of a full replay, 10 to 14 CPU-hours, rested on one
+  stopped run. The estimate here rests on eight completed ones.
+- **A count.** The frozen text says 173 uses of `decide +kernel`; the Lean files hold
+  171, and the other two are mentions in files that are not Lean.
+- **Two additions from later reading:** F12, and owner question 7 on issue 780.
 
 ## Comparison With Earlier Reviews
 
