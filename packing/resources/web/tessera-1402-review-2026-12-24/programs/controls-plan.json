@@ -1,0 +1,24 @@
+{
+  "frozen": "2026-12-23 UTC, before the checker was written; no file of the source was or will be read (attachment refused by the session proxy)",
+  "positive": [
+    {"id": "P1", "what": "the six rows of T-462 (n, k, d, w, beta, L) as packing/resources/web/cyanseek-1379-review-2026-12-23/programs/source-rows.json holds them, with J0 = 31.06575 + (k - 29) G0", "expect": "all six certified; each exact margin equals the fraction in the 1379 packet's out/witness.json"},
+    {"id": "P2", "what": "T-462's general statement: T1 = C - (k - 13.864) M and T2 = M^2 - D at w = 4, beta = 0.0103, k = 32", "expect": "T1(32) and T2(32) and both slopes equal the exact fractions in the 1379 packet's out/theorem.json, for both reserves"},
+    {"id": "P3", "what": "the five rows of T-458's table with J0 = 31 + (k - 29) G0", "expect": "all five certified; floor(1e6 * margin) = 147, 124, 70, 292, 177 for n = 833, 892, 953, 891, 952"},
+    {"id": "P4", "what": "T-462's row a at k = 32: d = 8, 9, 10", "expect": "bounds 31.973258..., 31.945603..., 31.917948... as the 1379 review states them; each certified by main's inequality at w = 4, beta = 0.0103"}
+  ],
+  "negative": [
+    {"id": "N1", "what": "each side the checker certifies at k = 32 (K3), raised by 1/100000 with the same (w, beta)", "expect": "rejected: margin not positive or a hypothesis fails"},
+    {"id": "N2", "what": "each of T-462's six sides raised by 1/100000", "expect": "rejected, six of six"},
+    {"id": "N3", "what": "the claim at 1012 (x = 0.136998) under main's inequality, over the whole domain", "expect": "rejected for every admissible (w, beta): the largest x = 0.015 M the domain allows at k = 32 is below 0.136998"},
+    {"id": "N4", "what": "a parameter outside the admissible range: e = 0.016; beta = 0.0141; w with 2 a0 + 2w > k (w = 5.29 at k = 32); a (w, beta, e) failing the guard", "expect": "each rejected with the failed hypothesis named"},
+    {"id": "N5", "what": "claim (d) with the roles exchanged (B_4 > B_8 on the stated range)", "expect": "rejected at every k = 42..400 tested"},
+    {"id": "N6", "what": "claim (d) with beta = 0.0060 in place of 0.0061 at w = 8", "expect": "rejected: the guard fails at e = 0.015"},
+    {"id": "N7", "what": "claim (d) below its stated threshold", "expect": "reported either way: the least integer k at which the comparison holds on the whole x range, and whether 42 is that integer"},
+    {"id": "N8", "what": "sigma raised by 4/10000 (the mass lowered) at the rows of P1", "expect": "rejected, six of six"}
+  ],
+  "blind_prediction": {
+    "id": "B1",
+    "what": "for d = 9, 10, 11, 12 at k = 32, the largest six-place side the reviewer's search certifies from main's inequality, with both reserves",
+    "expect": "recorded before any comparison with the claims is drawn; the four claims are then placed against it"
+  }
+}
