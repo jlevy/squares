@@ -3203,6 +3203,49 @@ pointer and by keyboard, and measures its label at 1280, 768 and 390 pixels.
   A pull request’s build names a commit that may not outlive the merge; it is checked
   and never published.
 
+### Results Activity Chart
+
+`news.html` and the homepage `#news` preview (`index.html`) open above the News cards
+with a server-rendered stacked bar chart (`devtools.activity_chart`, styled in
+`devtools/overview/activity-chart.css` and enhanced by
+`devtools/overview/activity-chart.js`). `results.html` stays focused on the full
+detailed table and does not carry the chart.
+Each column aggregates registered results by their **official publication or
+announcement date** (`result.dated`, rather than the website import date recorded in the
+Changelog) across the continuous modern research series (`>= 2026-01-01`), toggled
+between **By Week** (default, Monday-anchored weeks) and **By Day** without layout
+shift; earlier classical literature results (`1979–2018`) are stated transparently in
+the chart subtitle rather than distorting the uniform calendar axis.
+
+Within every bar, segments stack strictly from `S5` at the baseline (darkest and most
+saturated in light mode; strongest chroma anchor in dark mode) up to `S1` at the top
+(lightest and softest tint), so central milestones form a dark bedrock along the x-axis.
+Five result-type groups take their `oklch` hues directly from the site’s existing topic
+palette (`--site-activity-hue-*`):
+
+| Type group | Result kinds | OKLCH hue |
+| --- | --- | --- |
+| Optimality | `optimality`, `restricted-optimality`, `uniqueness` | 310 (plum) |
+| Formalization & audits | `formalization`, `audit` | 250 (cobalt) |
+| Lower bounds | `lower-bound`, `case-exclusion` | 25 (terracotta) |
+| Upper bounds | `upper-bound` | 145 (emerald) |
+| Exact sides & structure | `exact-side`, `rigidity`, `correction`, `method-limit`, `simplification` | 70 (ochre) |
+
+Every segment fill resolves from named custom properties (`--site-activity-l-1` through
+`--site-activity-l-5` and `--site-activity-c-1` through `--site-activity-c-5`) so
+`devtools.check_colour_tokens` holds in both themes, and the figure matches the
+`.site-news` column width and square-corner editorial framing so it aligns flush with
+the News cards below it.
+The segmented control bar (**By Type | By Significance** and **By Week | By Day**,
+defaulting to **By Type** and **By Week**) sits cleanly outside above the bordered chart
+frame, **right-aligned** (`justify-content: flex-end`) as the site’s standard filter-bar
+placement above a framed card or figure.
+Titles, subtitles, and the interactive filter legend below the frame are **centered**,
+matching the site’s centered heading and caption grammar.
+**By Type** paints bars with the five topic hues shaded `S5 -> S1` with clickable
+type-filter pills; **By Significance** paints each `S5..S1` tier as one solid band in
+`--site-activity-hue-neutral` with clickable `S5`–`S1` filter pills.
+
 ## Result Overview
 
 A result’s row, in the homepage preview and All Results, opens a popover with the full
