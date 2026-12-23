@@ -1,0 +1,134 @@
+{
+ "program": "rub_run.py",
+ "python": "3.14.7",
+ "n": 654,
+ "issue": 1390,
+ "controls_total": 5,
+ "as_expected": 5,
+ "controls": {
+  "K0_unchanged_corners": {
+   "perturbation": "the subject rewritten as corners, unchanged",
+   "must_be_refused": false,
+   "route1_refused": false,
+   "route1_reason": [],
+   "route1_failure_count": 0,
+   "route2_refused": false,
+   "route2_reason": [],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "49737991503/500000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K1_tightest_pair_overlap": {
+   "perturbation": "square 177 moved gap + 1e-30 toward square 169 (0-based)",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 169 and 177 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[169, 177]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K2_box_shrink": {
+   "perturbation": "side set to the greatest corner coordinate - 1e-30",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 345 violates y<=s"
+    ],
+    [
+     "container",
+     "square 345 violates y<=s"
+    ],
+    [
+     "container",
+     "square 346 violates y<=s"
+    ],
+    [
+     "container",
+     "square 346 violates y<=s"
+    ]
+   ],
+   "route1_failure_count": 94,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 345 has a corner outside the container",
+    "square 345 has a corner outside the container",
+    "square 346 has a corner outside the container",
+    "square 346 has a corner outside the container"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "49737991503/500000000000000000000000",
+   "route2_least_wall_clearance": "-1/1000000000000000000000000000000",
+   "as_expected": true
+  },
+  "K4_duplicate_square": {
+   "perturbation": "last square given the first square's corners",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 0 and 653 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[0, 653]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K5_scale_1e-9": {
+   "perturbation": "every centre and the side multiplied by 1 - 1e-9, each square translated rigidly",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 181 violates y>=0"
+    ],
+    [
+     "container",
+     "square 181 violates y>=0"
+    ],
+    [
+     "container",
+     "square 224 violates y>=0"
+    ],
+    [
+     "container",
+     "square 224 violates y>=0"
+    ]
+   ],
+   "route1_failure_count": 2002,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 181 has a corner outside the container",
+    "square 181 has a corner outside the container",
+    "square 224 has a corner outside the container",
+    "square 224 has a corner outside the container",
+    "1828 overlapping pairs, first [[0, 1], [0, 4], [0, 79], [0, 318], [0, 319], [1, 2]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1272506399493170251361594877229508127760648260116217230523475762490486619010539917982540296006177549017094724026263545429/1058301631920787028284838984049187582900011506322158933912742339466576854199427832032540189683321000000000000000000000000000000000",
+   "route2_least_wall_clearance": "-13253637552893101117930955129750016315433403223490902702251229044641/20298925525226916535295773431995079013139760125000000000000000000000000000000",
+   "as_expected": true
+  }
+ }
+}
