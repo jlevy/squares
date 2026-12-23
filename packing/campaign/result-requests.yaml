@@ -52991,3 +52991,176 @@ issues:
     the wider uniform k >= 32 contraction range, crediting cyanseek after Joost de Winter
     and Poojan Vachharajani (MIT licence at 5ee4e41406d1; zero third-party source bytes
     retained in Git under OR-18).
+- number: 1385
+  title: "Exact sides for the current packings at 30 counts below 325"
+  author: JoostdeWinter
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports exact sides for the packings the site lists at 30 counts
+    below 325 (68, 90, 103, 105, 108, 110, 127, 131, 132, 155, 156, 176, 180, 181, 182,
+    204, 208, 211, 229, 232, 234, 238, 239, 264, 271, 272, 299, 305, 306 and 308), 31
+    packings with both the earlier one and that of #1372 at 110: at each, the contact
+    equations of the packing have exactly one solution in a stated small box, the
+    solution gives the side L exactly, all squares fit in a square of side L, and L is
+    also a closed formula in at most three angles. Each L is stated to be a strict local
+    minimum within its contact pattern. The issue claims no new bound, says the
+    arrangements are unchanged and the sides differ from the listed values by at most
+    4.2e-15, relates itself to #811, gives no minimal polynomials, and credits the
+    packings to the finders and improvers the site lists. The source is attachments/exact-sides-30.zip of
+    JoostdeWinter/square-packing (3,201,036 bytes at f6ec49e). It says GPT-6.3 Astra
+    derived the equations and wrote the proofs and main programs and Claude Opus 5.6
+    assembled the archive, added the formula checks at 211 and 308 and rebuilt all 31
+    packings.
+  read_through: '2026-12-23T12:13:38Z'
+  results:
+  - key: exact-sides-thirty-counts
+    claim: >-
+      Exact sides for 31 listed packings at 30 counts below 325: at each, the contact
+      equations (30 to 233 of them by the issue's table) have exactly one solution in a
+      stated small box, which gives the side L exactly, with all squares inside a square
+      of side L, and L is a formula in at most three angles that the equations determine,
+      for example L = 6 + cos t + (5 + sin t)/cos t at 132. The sides are given rounded up
+      at 18 places, from 8.798795237218283903 at 68 to 17.993248956823998910 at 308, with
+      10.996783396631591640 for the earlier packing at 110 and 10.994566127502321755 for
+      that of #1372. No new bound and no minimal polynomial is claimed.
+    source: body
+    not_registered: >-
+      Triage is pending. The archive is not retained and was not opened, and no program of
+      the source has been run here. The issue claims no bound: each count's upper bound
+      stands on the register at V3/C3 from the result its house cites, and the 18-place
+      ceiling of the house's exact side equals the issue's value at 28 of the 31 packings.
+      Earlier reports of this shape are on the register with kind exact-side (T-363 for
+      Part 1 of #1127, T-371). The kind, the rung and whether one result or several are
+      the owner's, in think-rd2g. The blind stage 4 review is think-t6qm's.
+    queued: true
+    bead: think-rd2g
+  - key: strict-local-minima-within-contact-pattern
+    claim: >-
+      Each of the 31 sides is a strict local minimum within its contact pattern: small
+      movements that keep the shared angles and positions cannot reduce it. Movements that
+      break the pattern are not covered, and global optimality is not claimed.
+    source: body
+    not_registered: >-
+      Triage is pending. The archive is not retained and was not opened, and no program of
+      the source has been run here. The register holds statements of local optimality
+      under a restriction with kind restricted-optimality (T-364 at 261, T-124), and T-363
+      carries one curvature statement at 55 inside an exact-side result. Whether this is
+      recorded with the exact sides or apart, and its kind and rung, are the owner's, in
+      think-rd2g. The blind stage 4 review is think-t6qm's.
+    queued: true
+    bead: think-rd2g
+  beads: [think-rd2g, think-t6qm]
+  answer_bead: think-rd2g
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1385#issuecomment-7992115074
+    date: '2026-12-23'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: exact-sides-thirty-counts
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body and its one comment
+    (think-i12x, lane-t1385). The issue, opened at 12:08:44Z, links the archive at the
+    repository's main branch and names no commit. JoostdeWinter/square-packing was read
+    on 23 December 2026 at its head f6ec49eba0703723670319d6638c524e2d33e554 from a clone
+    made without a checkout, by `git log` and `git show --stat`: that commit (12:07:18Z on
+    23 December, 86 seconds before the issue, "Add exact sides for the current packings
+    at 30 counts") adds attachments/exact-sides-30.zip (3,201,036 bytes, Git blob
+    2b4aa960ae1a0f9305ca24ed292aa4fb03856d43) and one line of attachments/SHA256SUMS, and
+    is the only commit that touches the archive. Its message carries a Co-Authored-By
+    trailer naming Claude Opus 5.6. The repository's licence file is MIT by the earlier
+    entries for this source; a licence inside the archive would not have been seen.
+    Nothing is retained, the archive was not opened, its SHA-256 was not taken, nothing
+    was built and no program was run. The issue carried the label `intake` when it was
+    read, set by the owner's account at 12:13:35Z; no case label applies.
+
+    The comment. The owner's account replied at 12:13:38Z, before this entry existed; it
+    is recorded as an acknowledgement. It thanks the author for "exact side descriptions
+    for all 30 remaining counts below 325 (including both the prior and #1372 packings at
+    n = 110)", says the issue is triaged and that an independent stage 4 mathematical
+    review and a local replay of the archive are queued, and names no register id. As
+    facts beside it: the record's triage of the issue is this entry, which leaves triage
+    pending; the review is think-t6qm's (lane-r1385); and "all 30 remaining counts" is
+    the issue's reading of the record, which was not checked here.
+
+    Stated by the issue and not checked: uniqueness of each solution in its box; that the
+    squares fit at side L; the closed formulas; the local minima; that the check needs
+    only Python 3.11 or later and `python -B check.py` takes about 10 seconds; that a
+    separate high-precision program rebuilt all 31 packings without overlap; and the
+    coverage statement, that by the author's reading of the project's records of 23
+    December every count below 325 then has an exact description of its listed packing,
+    resting at 29, 106, 152 and 177 on reported results that are not yet confirmed. On
+    main, T-246 at 29 stands at V0/C0, and #811 lists the reported roots at 106, 152 and
+    177 (#419, #420) among its items. The generated exact-side register holds 29 entries
+    on 28 counts, and 19 results have kind exact-side.
+
+    What the record holds, as facts: the map of the 31 rows. Each count is a corpus count
+    and open, and each house is a rational witness verified at V3/C3. "House" below is
+    the exact_form of the verified upper bound on the count's page; the result is the
+    upper-bound row whose source key the page cites; the names are the page's found_by,
+    then its improved_by after a semicolon; the last figure is the house's exact side
+    less the issue's 18-place value. 68: T-174 (Francisco Couzo; Seth Rehwaldt, PingYou
+    Ltd), -4.2e-19. 90: T-338 (jazivxt; Joost de Winter), -4.4e-19. 103: T-174 (Ryan Xu;
+    Mishapolk, Evan Daniel, PingYou Ltd), -4.3e-19. 105: T-369 (Ryan Xu; Francisco Couzo,
+    PingYou Ltd, Mishapolk), -6.2e-19. 108: T-174 (Ryan Xu; Francisco Couzo, PingYou
+    Ltd), -5.3e-20. 110, the earlier packing: T-174 (Francisco Couzo; Evan Daniel,
+    PingYou Ltd), the house until Wave 5A of this day, -5.0e-19. 110, the packing of
+    #1372: T-460 (Joost de Winter), the house since Wave 5A, +2.99e-16. 127: T-430
+    (Joost de Winter), +8.0e-21. 131: T-174 (Nate Chaoweeraprasit (itsnaka); PingYou
+    Ltd), -3.9e-19. 132: T-292 (Joost de Winter), -2.7e-19. 155: T-404 (Evan Daniel),
+    -6.5e-19. 156: T-369 (Doğa Özden; Mishapolk), -3.5e-19. 176: T-186 (Daniil Ostashev;
+    PingYou Ltd, Mishapolk), -8.3e-19. 180: T-369 (Doğa Özden; Mishapolk), -2.9e-20. 181:
+    T-174 (Nate Chaoweeraprasit (itsnaka); PingYou Ltd), -9.3e-19. 182: T-369 (Evan
+    Daniel), -7.5e-19. 204: T-370 (Sergio Fernández Rubio; Joost de Winter), -8.5e-19.
+    208: T-174 (Nate Chaoweeraprasit (itsnaka); Siddharth Gupta, PingYou Ltd), -8.1e-20.
+    211: T-435 (Joost de Winter), -5.7e-20. 229: T-348 (Evan Daniel), -2.4e-19. 232:
+    T-431 (Joost de Winter), -1.3e-19. 234: T-349 (Evan Daniel), -6.9e-19. 238: T-174
+    (Nate Chaoweeraprasit (itsnaka); PingYou Ltd), -8.5e-19. 239: T-174 (Nate
+    Chaoweeraprasit (itsnaka); PingYou Ltd), -9.1e-19. 264: T-390 (Joost de Winter),
+    -7.6e-19. 271: T-432 (Joost de Winter), -7.1e-19. 272: T-369 (Mishapolk), -1.3e-19.
+    299: T-369 (Joost de Winter), -6.7e-19. 305: T-342, the project's exact
+    regularization (Tomáš Kodaj; JoeGun, Joost de Winter), -9.4e-19. 306: T-433 (Evan
+    Daniel; Joost de Winter), +4.14e-15. 308: T-434 (Evan Daniel; Joost de Winter),
+    -7.9e-19.
+
+    Read together. At 28 of the 31 rows the house's exact side, rounded up at 18 places,
+    is the issue's value digit for digit, so the house lies less than 1e-18 below the
+    rounded value and 18 places do not say on which side of the exact L it lies. At the
+    other three the house is above the issue's value: by 7.98e-21 at 127 (the ceilings
+    differ by one unit in the 18th place), by 2.99e-16 at 110 for the packing of #1372
+    and by 4.14e-15 at 306, where the page prints 17.9628978935420981 and the issue's
+    "at most 4.2e-15" is that printed value less its own, 4.184e-15. If confirmed, the
+    exact sides there are smaller than the houses by those amounts; the issue claims no
+    bound from them, and under option D (think-b0w5) a restatement within the contraction
+    to first contact is no new result. devtools.contraction_margin was not run: it
+    measures exact sides, and the issue gives 18 places.
+
+    The record's earlier treatment of such reports, as facts for the owner and no
+    classification made here. #811 is the owner's tracker of the minimal polynomials of
+    record sides and the exact forms built from them (kind other, intake: true, triage
+    done, its one ask queued on think-jmb4); it does not list this issue, and this issue
+    gives no minimal polynomial. Reports that give exact descriptions of packings the
+    register already holds, with no new bound, are registered with kind exact-side: T-363
+    (Part 1 of #1127, the same author's exact-sides-11.zip, eleven existing packings,
+    with Krawczyk root isolations and rational enclosures, V3/C3, S2), T-371 (eleven
+    constructions, V3/C3, S2) and the single-count minimal polynomials of #1128 (T-359,
+    T-360 and T-361, imported under think-zd7q, V3/C3, S3) and after. Three of the 30
+    counts have an exact-side result for another arrangement than the present house:
+    234 in T-363 and 308 in T-416 are earlier designs, and the exact-side register's
+    entries at 204 and 232 are T-193's configurations, each above the house. For the
+    local minima the nearest holdings are T-364 (restricted-optimality, a finite
+    neighbourhood at 261, V3/C3, S2), T-124 (Daniel's 178 reported non-strict local
+    minima, V0/C0, whose scope includes 90 and 308) and the curvature at 55 inside T-363.
+
+    Open for the owner in think-rd2g, not decided: whether the 31 exact sides are
+    registered, as one exact-side result as T-363 was or otherwise, and at what
+    significance; whether the local minima are part of it or a result of their own; the
+    rung, given solutions isolated in boxes and no minimal polynomials; what is retained
+    from the archive; whether #811 takes this issue as an item; whether any house or
+    page is restated at an exact side, at 110, 127 and 306 in particular; whether the
+    coverage statement is checked and stated anywhere; and the credit line for work the
+    issue assigns to two AI systems on packings found by others.
