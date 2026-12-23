@@ -3,9 +3,9 @@ type: is
 id: is-01mahzjazr6ecdhk3f3vczfskg
 title: "Triage issue 1395 (de Winter: upper bounds at 14 counts between 342 and 999) and record replies/closes of 17Z"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T17:35:45.655Z
-updated_at: 2026-12-23T18:06:04.719Z
+updated_at: 2026-12-23T18:07:17.271Z
 started_at: 2026-12-23T17:36:11.153Z
+closed_at: 2026-12-23T18:07:17.271Z
+close_reason: Merged in PR 1394
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
