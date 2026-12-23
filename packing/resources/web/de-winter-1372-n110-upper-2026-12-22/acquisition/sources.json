@@ -1,0 +1,106 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-23T10:17Z",
+  "git_scope": "A sparse blobless clone of JoostdeWinter/square-packing at commit c2621e8b51b328610b5322ca800105b0b1b5cdc6 (committed 2026-12-22T21:03:43Z, 'Add a certified packing of 110 squares'), the commit pinned by Stage 4 review docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (PR #1376) for jlevy/squares#1372 (filed 2026-12-22T21:06:22Z by Joost de Winter, @JoostdeWinter; bead think-iq86). The scope is the root LICENSE (MIT, 1,072 bytes) and the n110/ folder. Under OR-18, zero third-party source bytes are retained in Git; every upstream file is pinned by digest only and the exact rational certificate is stored as the first-party derived fact facts/n-110.yaml.gz. No source program ran in writing this packet.",
+  "sources": [
+    {
+      "id": "de-winter-1372-n110-upper-2026-12-22",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "c2621e8b51b328610b5322ca800105b0b1b5cdc6",
+      "source_commit": "c2621e8b51b328610b5322ca800105b0b1b5cdc6",
+      "committed_utc": "2026-12-22T21:03:43Z",
+      "git_tree": "b5ab5e7f7def566df584ca6fa22f50cdd122bdce",
+      "archived_path": "packing/resources/web/de-winter-1372-n110-upper-2026-12-22/source",
+      "subtree_manifest": "packing/resources/web/de-winter-1372-n110-upper-2026-12-22/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "n110"
+      ],
+      "subtree_file_count": 12,
+      "subtree_total_bytes": 201241,
+      "retained_file_count": 0,
+      "retained_total_bytes": 0,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "LICENSE",
+          "bytes": 1072,
+          "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+          "reason": "MIT root license pinned by digest only under OR-18 (zero third-party source bytes in Git)."
+        },
+        {
+          "path": "n110/README.md",
+          "bytes": 2260,
+          "sha256": "1c9c84b9e24fc0b4b3194be29f5385f9d08b6ce1601634df5feec6015313727d",
+          "reason": "Source README pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/SHA256SUMS",
+          "bytes": 822,
+          "sha256": "fd1a2ecb8f20743e7336131aedb552a145c21b8a9f74038570ab9158b2c62007",
+          "reason": "Source digest listing (verified 104/104 in Stage 4 review); pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/n110.pin",
+          "bytes": 7653,
+          "sha256": "3648d8cf35c457f049db30822623f8784a8d237124ae762dcf666c120ff6adef",
+          "reason": "Redundant integer half-angle encoding of the identical packing (verified exact ordered square-for-square match in Stage 4 review); pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/n110.png",
+          "bytes": 123198,
+          "sha256": "9a4d9ca97ca9fc576cfbff6bde76ee3939ec9a50a4159b4ebd37c11703242cf4",
+          "reason": "Raster figure of the packing, which decides nothing; pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/n110.yaml",
+          "bytes": 28708,
+          "sha256": "d1520ecf171d3a46804a3caa854f0a391fd079656893fd35ed6903e2fbd5ece2",
+          "reason": "Exact rational Witness/v2 center-basis certificate pinned by digest under OR-18; exact geometry retained as first-party derived fact facts/n-110.yaml.gz."
+        },
+        {
+          "path": "n110/notices/Apache-2.0.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "reason": "Third-party license notices pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/notices/NOTICE.txt",
+          "bytes": 879,
+          "sha256": "f80c2aa08826876f85b46d3fc45a865da562416a2c9bbd95ec08e36c736a29f0",
+          "reason": "Third-party license notices pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/notices/Squares-Project-LICENSE.txt",
+          "bytes": 22045,
+          "sha256": "37e843e6f72de34505f3d361b4c74f2556dcf634610672ec270b0cff77ebeb21",
+          "reason": "Third-party license notices pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/verification.log",
+          "bytes": 821,
+          "sha256": "32b8976c37e5dee6bcf1df783fa204987c910fee7a26dda8b149d94389bb27cd",
+          "reason": "Author's own verification log, not relied on; pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/verify.py",
+          "bytes": 1001,
+          "sha256": "3a0ad92797b70458938f3106612f8a537b8d3c05756d0292fa2112601a5c5cc3",
+          "reason": "Author's own checker scripts, not relied on and never executed in writing this packet; pinned by digest only under OR-18."
+        },
+        {
+          "path": "n110/verify_vertices.py",
+          "bytes": 1424,
+          "sha256": "0b5917d9a8c35e504b090225157529a4689a50fcd5a33db43730c2de9ebb451c",
+          "reason": "Author's own checker scripts, not relied on and never executed in writing this packet; pinned by digest only under OR-18."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit c2621e8b51b328610b5322ca800105b0b1b5cdc6 (1,072 bytes). Under OR-18, no upstream file is copied into Git; the packet pins all upstream digests and retains only the first-party derived Witness/v2 fact and verification receipts.",
+      "claims": [
+        "n110/n110.yaml states an exact rational Witness/v2 center-basis packing of 110 unit squares with exact side 34358019148444756419912109/3125000000000000000000000 = 10.99456612750232205437187488 (12-place ceiling 10.994566127503), 0.002217269129269585... below standing T-174.",
+        "n110/n110.pin encodes the identical 110-square packing (verified exact ordered square-for-square match in Stage 4 review docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md).",
+        "Issue #1372 discloses that Claude Opus 5.6 did the work under Joost de Winter's direction, starting from the public 156-square packing found by Do\u011fa \u00d6zden and improved by Mishapolk by removing two layers of squares in each direction and searching, and claims feasibility only (no priority or optimality claim). No source program ran in writing this packet."
+      ]
+    }
+  ]
+}

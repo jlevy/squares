@@ -2146,6 +2146,7 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
         "de-winter-1277-five-upper-bounds-2026-12-16"
     ),
     "[de Winter issue 1326 n211 2026-12-18]": _import("de-winter-1326-n211-upper-2026-12-18"),
+    "[de Winter issue 1372 n110 2026-12-22]": _import("de-winter-1372-n110-upper-2026-12-22"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }

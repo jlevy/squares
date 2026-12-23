@@ -1,0 +1,111 @@
+{
+ "program": "r1357_algebra.py",
+ "sextic": [
+  1,
+  -4,
+  3,
+  -4,
+  -13,
+  8,
+  1
+ ],
+ "sextic_real_roots": 4,
+ "sextic_irreducibility_evidence": [
+  {
+   "prime": 3,
+   "factor_degrees": [
+    2,
+    4
+   ]
+  },
+  {
+   "prime": 5,
+   "factor_degrees": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "prime": 7,
+   "factor_degrees": [
+    2,
+    4
+   ]
+  },
+  {
+   "prime": 11,
+   "factor_degrees": [
+    2,
+    4
+   ]
+  },
+  {
+   "prime": 13,
+   "factor_degrees": [
+    6
+   ]
+  }
+ ],
+ "record_polynomial": [
+  -1615,
+  882,
+  1025,
+  -812,
+  212,
+  -24,
+  1
+ ],
+ "record_polynomial_real_roots": 4,
+ "record_polynomial_irreducibility_evidence": [
+  {
+   "prime": 5,
+   "factor_degrees": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "prime": 11,
+   "factor_degrees": [
+    2,
+    4
+   ]
+  },
+  {
+   "prime": 13,
+   "factor_degrees": [
+    6
+   ]
+  }
+ ],
+ "side_in_power_basis": [
+  "23/4",
+  "0",
+  "-1",
+  "17/2",
+  "-15/4",
+  "-1/2"
+ ],
+ "side_truncated_70": "5.8244446166740592969586287588483810199039013470552914501064926613734403",
+ "t_truncated_70": "0.2706766498412455034881266616445056414657911273356383661419041634009837",
+ "witness_side": "5.824444616674059296958628758848381019903901347055291450106",
+ "verified_exact_form_minus_side_upper": "5.824445e-20",
+ "checks": {
+  "sextic_irreducible": true,
+  "sextic_one_root_in_bracket": true,
+  "denominator_nonzero": true,
+  "side_is_root_of_record_polynomial": true,
+  "record_polynomial_irreducible": true,
+  "record_polynomial_one_root_in_display_interval": true,
+  "side_in_display_interval": true,
+  "equals_earlier_closed_form": true,
+  "witness_side_is_truncation": true,
+  "issue_digits_are_truncation": true,
+  "reported_display_is_truncation": true,
+  "verified_display_is_ceiling": true,
+  "verified_exact_form_not_below": true
+ },
+ "verdict": "ACCEPTED"
+}

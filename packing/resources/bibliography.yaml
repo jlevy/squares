@@ -8240,6 +8240,63 @@ sources:
       docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md;
       first-party receipts in web/de-winter-1355-review-2026-12-20/ (zero third-party
       bytes in Git under OR-18).
+  - key: '[de Winter issue 1372 n110 2026-12-22]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-22'
+    lineage: independent
+    credit: de Winter
+    note: >-
+      Exact rational Witness/v2 center-basis certificate n110/n110.yaml at
+      JoostdeWinter/square-packing@c2621e8b51b328610b5322ca800105b0b1b5cdc6 (committed
+      2026-12-22T21:03:43Z, MIT licence), reported in jlevy/squares#1372: new bent-band
+      arrangement of 110 unit squares (46 tilted along two walls and 64 upright, seeded
+      from the 156-square public packing by Doğa Özden and Mishapolk) proving s(110) <=
+      34358019148444756419912109/3125000000000000000000000 = 10.99456612750232205437187488
+      (12-place ceiling 10.994566127503, 2.217269e-3 below T-174). Claude Opus 5.6
+      assistance disclosed. Registered as T-460 (V3/C3, S3) and adopted as W-known-best-n110.
+      Stage 4 review in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md;
+      first-party derived fact and receipts in web/de-winter-1372-n110-upper-2026-12-22/
+      and web/upper-bounds-1359-1372-review-2026-12-23/ (zero third-party source bytes in
+      Git beyond the adopted house witness under OR-18).
+  - key: '[de Winter n29 mark cover 2026-12-21]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-21'
+    lineage: independent
+    credit: de Winter
+    note: >-
+      Joost de Winter’s issue #1363 (JoostdeWinter/square-packing@a6fbedaa3dac,
+      s29_5849_dec21/, 21 December 2026, MIT licence): strict unrestricted lower bound
+      s(29) > 5849/1000 = 5.849 (+0.027756 above T-440) by a 32-mark transpose-pocket
+      cover and exact 48-interval half-plane exclusion of all 1,255 reflection classes
+      (4,960 triples). Registered as T-461 (V3/C3, S3) after two complete independent
+      replays of all 1,255/1,255 classes (clean-room rlb_cover.py / rlb_exclude.cpp and
+      audited source verify.py --compare) with K0-K5 controls. Stage 4 review in
+      docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md;
+      first-party receipts in web/lower-bounds-1363-1373-review-2026-12-23/ (zero
+      third-party source bytes in Git under OR-18).
+  - key: '[cyanseek contraction bounds 2026-12-23]'
+    authors: [cyanseek]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-23'
+    lineage: independent
+    credit: cyanseek after de Winter, Vachharajani
+    note: >-
+      cyanseek’s issue #1379 (cyanseek/square-contraction-bounds@5ee4e41406d1, same five
+      blobs as 89fe5c63d4ce plus MIT LICENSE and NOTICE.md, 23 December 2026, OpenAI Codex
+      disclosed): six strict beyond-horizon lower bounds (s(832) > 28.9340142, s(833) >
+      28.9676771, s(891) > 29.9385699, s(892) > 29.9698862, s(952) > 30.9424512, s(953) >
+      30.9717737) and wider uniform contraction range for k >= 32 (corollary rows a and b),
+      building on Poojan Vachharajani’s T-443 periodic measure and Joost de Winter’s T-458
+      contraction inequality with the stronger line reserve 31.06575 + (k - 29)G_0.
+      Registered as T-462 (V3/C2, S3). Stage 4 review in
+      docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md;
+      first-party receipts in web/cyanseek-1379-review-2026-12-23/ (zero third-party source
+      bytes in Git under OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -8319,3 +8376,4 @@ credited_names:
   Gold14526: Gold14526
   Migael Strydom: Strydom
   Viktor Bystrov: Bystrov
+  cyanseek: cyanseek

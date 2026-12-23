@@ -1,0 +1,20 @@
+{
+  "lane": "lane-r1357",
+  "bead": "think-9s5t",
+  "issue": 1357,
+  "frozen": "before the source was cloned",
+  "limits": {"cpu_hours_total": 4, "minutes_per_computation": 30, "lean_module_memory_gib": 6},
+  "self_tests": ["K0a", "K0b", "K0c", "K0d", "K0e", "K0f"],
+  "controls": [
+    {"id": "K1", "program": "r1357_algebra.py", "inputs": ["packing/frontier/n-028.md", "packing/witnesses/known-best/n-028.yaml"], "refuses": "any of its thirteen checks fails"},
+    {"id": "K2", "program": "r1357_packing.py", "inputs": ["packing/witnesses/known-best/n-028.yaml"], "refuses": "a square outside the board or an overlapping pair at the claimed side, decided in Q(t)"},
+    {"id": "K3", "program": "r1357_register.py", "inputs": ["packing/frontier/n-NNN.md"], "refuses": "a verified bound that contradicts the claim by monotonicity"},
+    {"id": "K4", "program": "R1357Bridge.lean against R1357Reference.lean", "refuses": "the bridge does not type-check; by reading if no bridge is written"},
+    {"id": "K5", "program": "Lean, against the source's definitions", "refuses": "a wrong neighbouring statement type-checks or the predicate is trivial"},
+    {"id": "K6", "program": "Lean", "refuses": "the axiom report misses sorryAx or the compiler axioms"},
+    {"id": "K7", "program": "by hand", "refuses": "the stability statement contradicts T-447 or T-448 or excludes a translate of the packing"},
+    {"id": "K8", "program": "written from the source's prose before its programs are opened", "refuses": "35,960 or 9,094 is not reproduced from the definition"},
+    {"id": "K9", "program": "written from the source's prose before its programs are opened", "refuses": "a ledger total or a sampled certificate fails"},
+    {"id": "K10", "program": "by comparison", "refuses": "the local argument uses a contact K2 does not find"}
+  ]
+}

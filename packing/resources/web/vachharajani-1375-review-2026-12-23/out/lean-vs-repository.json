@@ -1,0 +1,18 @@
+{
+ "same_side": true,
+ "squares": [
+  38,
+  38
+ ],
+ "common_squares_by_symmetry": [
+  4,
+  32,
+  32,
+  4,
+  4,
+  32,
+  32,
+  4
+ ],
+ "identical_up_to_symmetry": false
+}

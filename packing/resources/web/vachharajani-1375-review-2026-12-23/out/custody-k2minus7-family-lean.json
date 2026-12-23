@@ -1,0 +1,1 @@
+{"manifest": "MANIFEST.sha256", "manifest_sha256": "0a46afb3c153c8ae951e17b779699f456c4f8305e747189c6261c08d620e73bf", "comparison": {"lines": 1144, "equal": 1144, "not_equal_or_missing": []}, "K5_one_digit_changed": {"lines": 1144, "equal": 1143, "not_equal_or_missing": ["AUDIT.md"]}, "K5_detected": true}

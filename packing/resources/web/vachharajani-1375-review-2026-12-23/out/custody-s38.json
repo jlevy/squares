@@ -1,0 +1,1 @@
+{"manifest": "MANIFEST.sha256", "manifest_sha256": "d166227813023c9ed053627b23753b810812537c65aac7d69367336c9f886942", "comparison": {"lines": 280, "equal": 280, "not_equal_or_missing": []}, "K5_one_digit_changed": {"lines": 280, "equal": 279, "not_equal_or_missing": ["LICENSE"]}, "K5_detected": true}

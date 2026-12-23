@@ -1,0 +1,42 @@
+{
+  "program": "r1379_followup.py compare",
+  "slack_1_is_twice_T1": true,
+  "slack_2_is_T2": true,
+  "source_margins_1e9": {
+    "832": 3069,
+    "833": 1708,
+    "891": 3233,
+    "892": 2171,
+    "952": 3749,
+    "953": 1670
+  },
+  "reviewer_margins_1e9": {
+    "832": 3069,
+    "833": 1708,
+    "891": 3233,
+    "892": 2171,
+    "952": 3749,
+    "953": 1670
+  },
+  "margins_equal": true,
+  "source_passed": true,
+  "source_direct_1e9": {
+    "832": 3072,
+    "833": 1709,
+    "891": 3235,
+    "892": 2172,
+    "952": 3750,
+    "953": 1671
+  },
+  "reviewer_direct_1e9": {
+    "832": 3072,
+    "833": 1709,
+    "891": 3235,
+    "892": 2172,
+    "952": 3750,
+    "953": 1671
+  },
+  "direct_equal": true,
+  "source_board_passed": true,
+  "all_agree": true
+}

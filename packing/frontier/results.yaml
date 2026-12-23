@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-20'
+last_reviewed: '2026-12-23'
 results:
   - id: T-001
     kind: lower-bound
@@ -67478,6 +67478,316 @@ results:
       human oversight record checking `trust-boundary`, `certificate-meaning`, and
       `ai-findings` would reach V4/C4.
 
+  - id: T-460
+    kind: upper-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: 'de Winter’s bent-band packing of 110 squares, `2.22e-3` below `T-174`'
+    claim: >-
+      Joost de Winter’s exact rational `Witness/v2` center-basis certificate
+      (22 December 2026, `JoostdeWinter/square-packing`, `n110/n110.yaml`, MIT licence,
+      `jlevy/squares#1372`) proves
+      `s(110) <= 34358019148444756419912109/3125000000000000000000000`
+      (`10.99456612750232205437187488`, exact 12-place ceiling `10.994566127503`), lying
+      `0.002217269129...` (`2.22e-3`) below standing house `T-174` (Francisco Couzo,
+      improved by Evan Daniel and PingYou Ltd).
+
+      Measured by `devtools.measure_identity`, it is a new bent-band arrangement (46
+      tilted squares along two walls and 64 upright squares; no symmetry pairs it one to
+      one with `T-174`, 33 squares moved beyond `0.1`, max move `0.870224`, max turn
+      `40.46 deg`, zero shared tilt angles), and `devtools.contraction_margin` reports
+      `within_margin: false` (`T-174`’s contraction margin is zero).
+
+      Both maintained exact routes (`sqpack.witness.exact_verify` and
+      `devtools.check_rational_witness_independent`, with duplicate-square,
+      outside-container, and sharp controls) and the blind Stage 4 review of 23 December
+      2026 (`r1318_exact.py` deciding all 5,995 pairs by Method A separating axes and
+      Method B exact polygon clipping on both `n110.yaml` and `n110.pin` with 0
+      disagreements and 5/5 controls K0/K1/K2/K4/K5 as expected) accept the certificate.
+      Credit Joost de Winter (noting the public 156-square seed packing found by Doğa
+      Özden and improved by Mishapolk and an earlier non-public Kaggle leaderboard score
+      by `bbarclay6`); Claude Opus 5.6 assistance under human direction is disclosed. No
+      priority or global optimality is claimed.
+    scope:
+      n_values: [110]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new verified record at `n = 110` via a genuinely new bent-band arrangement
+        (`2.22e-3` below `T-174`, zero shared tilt angles), matching the S3
+        new-arrangement upper-bound tier of `T-430..T-435`; establishes no refuted
+        conjecture or optimality value, so S4 does not apply.
+      scored: '2026-12-23'
+      by: >-
+        Wave 5A Stage 5 adoption, confirming S3 per
+        docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[de Winter issue 1372 n110 2026-12-22]'
+      published: '2026-12-22'
+    composition: >-
+      Not compound. `V3/C3` is earned independently by
+      `E-de-winter-1372-n110-exact-feasibility` across both maintained exact routes
+      (`sqpack.witness.exact_verify` and `devtools.check_rational_witness_independent`)
+      with sharp controls, corroborated by the blind Stage 4 clean-room verifier
+      `r1318_exact.py` on both `n110.yaml` and `n110.pin` with 5/5 controls.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 verification lane lane-rub (think-zgzp)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Dual-route exact rational verification (`sqpack.witness.exact_verify` GMP and
+          clean-room `r1318_exact.py` Method A/B on both `n110.yaml` and `n110.pin`),
+          13/13 self-tests, 5/5 controls (K0/K1/K2/K4/K5), Option D contraction margin,
+          and arrangement identity against `T-174`.
+        verdict: accepted
+        covers:
+          - T-460
+    evidence:
+      - E-de-winter-1372-n110-report
+      - E-de-winter-1372-n110-exact-feasibility
+    artifacts:
+      - packing/resources/web/de-winter-1372-n110-upper-2026-12-22/README.md
+      - packing/resources/web/de-winter-1372-n110-upper-2026-12-22/facts/n-110.yaml.gz
+      - packing/resources/web/de-winter-1372-n110-upper-2026-12-22/receipts/exact-certification.json.xz
+      - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/README.md
+      - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    controls:
+      - packing/resources/web/de-winter-1372-n110-upper-2026-12-22/receipts/sharp-controls.json
+      - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0110.json
+    notes: >-
+      Adopted as `W-known-best-n110` on 23 December 2026 (replacing `T-174`), with
+      strong-generator regularization in the regularized atlas layer. MIT licensed; Claude
+      Opus 5.6 assistance disclosed; zero third-party source bytes retained in Git beyond
+      the adopted house witness under OR-18.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer family and a retained human oversight record.
+
+  - id: T-461
+    kind: lower-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: 'de Winter raises `s(29) > 5849/1000 = 5.849` by 32-mark transpose-pocket exclusion'
+    claim: >-
+      Joost de Winter proves the strict unrestricted lower bound
+      `s(29) > 5849/1000 = 5.849` (21 December 2026, `JoostdeWinter/square-packing`,
+      `s29_5849_dec21/`, MIT licence, `jlevy/squares#1363`), raising both lower lanes at
+      `n = 29` by `+0.02775569307` above `T-440` (`582124430693/100000000000 = 5.82124430693`)
+      and narrowing the open gap to `0.08483346` against `T-195` (`5.9338334626769292`).
+
+      The proof adapts FFMeat’s mark-cover exclusion method (`#1357`): a 32-mark set and
+      its transpose each cover every unit tile outside two central pockets whose disjoint
+      pockets cannot both hold a missed tile simultaneously, so after transposition every
+      tile of a hypothetical 29-square packing hits a mark and leaves 3 marks unused,
+      splitting into 1,255 reflection classes (covering 4,960 triples) that are excluded
+      by exact integer 48-interval half-plane propagation and branching.
+
+      The blind Stage 4 review (`lane-rlb`, Claude Fable 5.2) re-derived the reduction,
+      cover lemmas, pocket argument, and exclusion inequalities by hand; verified the
+      32-mark cover and all 11 pocket constants in exact rational arithmetic
+      (`rlb_cover.py`); and verified the 1,255 classes two ways (enumeration and
+      Burnside’s lemma).
+
+      All 1,255/1,255 classes were excluded in full twice: by clean-room `rlb_exclude.cpp`
+      (14,361 nodes, 420.7 CPU-s, 0 open, sharing no code with the source) and by audited
+      producer `verify.py --compare` (5,691 nodes, max depth 11, 89.7 CPU-s, byte-identical
+      ledger parity with `expected.txt`), passing all planned controls (`K0`–`K5`). Issue
+      #1363 states GPT-6.3 Astra did the work while the pinned source carries a
+      `Co-Authored-By: Claude Opus 5.5` trailer (finding F4).
+    scope:
+      n_values: [29]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises the verified lower bound at open small-`n` case `n = 29` by `+0.02776`
+        (from `5.82124430693` to `5.849`, cutting the open gap by nearly a quarter) via
+        a clean transpose-pocket mark-cover exclusion proof independently replayed in full
+        twice across all 1,255/1,255 classes at `V3/C3`; leaves `n = 29` open, so S4 does
+        not apply.
+      scored: '2026-12-23'
+      by: >-
+        Wave 5A Stage 5 registration, confirming S3 per
+        docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[de Winter n29 mark cover 2026-12-21]'
+      published: '2026-12-21'
+    composition: >-
+      Not compound. `V3/C3` is earned directly by `E-de-winter-1363-n29-replay`, which
+      independently verifies the exact cover and pocket argument and excludes all
+      1,255/1,255 reflection classes in full twice (clean-room `rlb_exclude.cpp` plus
+      audited source `verify.py --compare`), paired with the author’s report
+      `E-de-winter-1363-n29-report`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+        kind: adversarial
+        reviewer: Claude (Fable 5.2), blind Stage 4 review lane lane-rlb (bead think-ofdu)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          First-principles re-derivation of the mark-cover reduction, transpose-pocket
+          lemma, and 48-interval half-plane inequalities; exact rational cover check;
+          dual-method class enumeration (1,255 classes); two complete replays of all
+          1,255/1,255 classes (clean-room `rlb_exclude.cpp` and audited `verify.py
+          --compare`); and controls K0 to K5.
+        verdict: accepted
+        covers:
+          - T-461
+    evidence:
+      - E-de-winter-1363-n29-report
+      - E-de-winter-1363-n29-replay
+    artifacts:
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-A.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-A-sample.json
+      - docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    controls:
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/selftest.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/k1-A.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/k2-A-a-delete-nearest-centre.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/k2-A-b-move-least-index.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/k2-A-c-delete-greatest-index.json
+    notes: >-
+      Raises both lower lanes of `packing/frontier/n-029.md` from `T-440`
+      (`5.82124430693`) to `5849/1000 = 5.849`, updating `piercing-lower-bounds.json` and
+      `credit-attributions.json`. Non-blocking review findings: F3 (issue links branch
+      `main`, pinned in the evidence entry and review packet), F4 (AI statement GPT-6.3
+      Astra vs trailer Claude Opus 5.5). Later issue `#1373` claims `5.890` at `n = 29`
+      but remains unconfirmed (sampled only) and unlicensed. MIT licence; zero third-party
+      source bytes retained in Git under OR-18.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer family and a retained human oversight record.
+
+  - id: T-462
+    kind: lower-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: 'cyanseek raises six bounds (`832..953`) and widens `k² − d` contraction range (`k ≥ 32`)'
+    claim: >-
+      `cyanseek` (after Joost de Winter and Poojan Vachharajani; 23 December 2026,
+      `cyanseek/square-contraction-bounds`, MIT licence, `jlevy/squares#1379`, OpenAI
+      Codex disclosed) establishes six strict beyond-horizon lower bounds and widens the
+      uniform `k >= 32` contraction range of `T-458`, combining Vachharajani’s pinned
+      side-23 periodic measure (`T-443`, `V3/C3`) with de Winter’s audited non-uniform
+      `C^1` contraction inequality (`T-458`, `V3/C2`) and its stronger line reserve
+      `J_0 = 31.06575 + (k - 29)G_0`.
+
+      The six strict finite bounds are `s(832) > 144670071/5000000 = 28.9340142`
+      (`+0.03771768` above `T-180`’s `28.89629652` on `main`),
+      `s(833) > 289676771/10000000 = 28.9676771`,
+      `s(891) > 299385699/10000000 = 29.9385699`,
+      `s(892) > 149849431/5000000 = 29.9698862`,
+      `s(952) > 2417379/78125 = 30.9424512`, and
+      `s(953) > 309717737/10000000 = 30.9717737` (raising `T-458` at the latter five
+      counts by `3.7e-6` to `1.99e-5`, sitting at the parameter-domain reach of the
+      inequality).
+
+      For every integer `k >= 32` and `0 < x <= 0.015(1.0103k - 25.44)`,
+      `d <= sigma + 2(k - 13.864)x - x^2` implies `s(k^2 - d) > k - x` with
+      `sigma = 2197817169088645079/312500000000000000`, yielding corollary rows
+      `s(k^2 - d) > k - (d - sigma)/(2(k - a))` for `8 <= d <= 7 + floor((k - a)/r)` at
+      `(k >= 32, a = 13.92, r = 5)` (above `T-458` and `T-180` throughout, including
+      `1014`, `1015`, `1016`) and `(k >= 42, a = 13.99, r = 2)` (above `T-180` up to about
+      `d = 0.31k`, finding F7).
+
+      The blind Stage 4 review (`lane-r1379`, Claude, distinct AI family from OpenAI
+      Codex) rebuilt Vachharajani’s periodic measure at `k = 29..34, 42, 52` by two
+      independent routes (`76/76` checks, verifying reserve `31.06575` with `8.9e-6`
+      slack), verified the `k >= 32` affine inequalities, both corollary rows (`51,827`
+      pairs to `k = 400`, `0` failures), all six rows of `bounds.csv` with exact positive
+      margins, `T-458` reproduction, and `9/9` negative controls rejected in clean-room
+      exact `Fraction` arithmetic, and replayed audited source `check.py` (`0.10 s`) and
+      `board_check.py` (`0.45 s`) with exact fraction agreement.
+    scope:
+      n_values: [832, 833, 891, 892, 952, 953]
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 3
+      rationale: >-
+        Raises `s(832)` by `+0.0377` above `T-180` on `main`, sharpens five `T-458`
+        beyond-horizon bounds (`833..953`) to the reach of the contraction inequality, and
+        widens `T-458`’s uniform `k >= 32` contraction range (exceeding `T-180` up to
+        about `d = 0.31k`); because it extends `T-458`’s already-registered `V3/C2`
+        contraction family with the same measure and inequality, S3 applies rather than
+        S4.
+      scored: '2026-12-23'
+      by: >-
+        Wave 5A Stage 5 registration, confirming S3 per
+        docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+        - '[cyanseek contraction bounds 2026-12-23]'
+      published: '2026-12-23'
+    composition: >-
+      One proof-audited entry (`E-cyanseek-1379-contraction-proof`, `lower-bound`,
+      `method: proof-audited`, `origin: audited-here`, with full `proof:` block) backed by
+      clean-room exact `Fraction` board reconstruction and theorem/witness checkers
+      (`V-cyanseek-1379-review-cleanroom`) and exact replay of the source checkers
+      (`V-cyanseek-1379-source-check`), paired with the author’s report
+      (`E-cyanseek-1379-contraction-report`). Under `epistemics.md` Scope and Composition,
+      the derived theorem inherits `V3/C2` from `T-458`’s audited prose contraction
+      inequality while its exact arithmetic and `T-443` measure premises stand at `V3/C3`.
+      The scope lists the six concrete beyond-horizon counts (`832, 833, 891, 892, 952,
+      953`); the uniform theorem covers `k >= 32` (`1014, 1015, 1016` inside `n <= 1024`).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+        kind: adversarial
+        reviewer: Claude (Anthropic), blind Stage 4 mathematical review lane lane-r1379 (distinct AI system family from OpenAI Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Dual-route exact rational board reconstruction at k = 29..34, 42, 52 confirming
+          line reserve 31.06575 + (k - 29)G_0 (76/76 checks), clean-room exact Fraction
+          verification of the k >= 32 affine inequalities, both corollary rows (51,827
+          pairs to k = 400), all 6 finite bounds, T-458 reproduction, 9/9 negative
+          controls, T-180 comparison (finding F7), and isolated replay of check.py and
+          board_check.py.
+        verdict: accepted
+        covers:
+          - T-462
+    evidence:
+      - E-cyanseek-1379-contraction-report
+      - E-cyanseek-1379-contraction-proof
+    artifacts:
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/README.md
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/custody.json
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/board-aggregates.json
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/theorem.json
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/witness.json
+      - docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+    controls:
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/theorem.json
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/witness.json
+    notes: >-
+      Beyond-horizon registration (`832, 833, 891, 892, 952, 953` plus uniform `k >= 32`
+      family); changes no `n <= 324` case file. Credited to `cyanseek` after Joost de
+      Winter and Poojan Vachharajani; the pinned source revision in the evidence entry adds
+      MIT `LICENSE` and `NOTICE.md` alongside the five unchanged files of the initial
+      submission. Non-blocking notes F1–F7 recorded in Stage 4 review, notably F7 (corollary
+      row b exceeds `T-180` only up to about `d = 0.31k`). Zero third-party source bytes
+      retained in Git under OR-18.
+    next_rung: >-
+      A locally built proof-assistant formalization of de Winter’s contraction inequality
+      (Sections 2 to 7 of `T-458`’s note) or direct shrunk-board certificates would lift
+      `T-462` to V3/C3; a second adversarial review with a retained human oversight record
+      would reach V4/C4.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -67791,17 +68101,18 @@ regularized_drawings:
         max_turn_deg: 0.0220678
       view: packing/atlas/known-best/regularized/n-109-regularized.yaml.gz
     - n: 110
-      of: T-174
+      of: T-460
       by: project
-      method: regularize_axis_components/2
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 2
-        max_move: 0.01405415
-        max_turn_deg: 0.0
+        moved: 11
+        max_move: 0.1228268
+        max_turn_deg: 9.62202e-08
       view: packing/atlas/known-best/regularized/n-110-regularized.yaml.gz
     - n: 123
       of: T-193

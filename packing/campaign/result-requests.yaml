@@ -50535,7 +50535,65 @@ issues:
     credit name, with Ellsworth kept for the packing. The rung of a native-evaluation Lean
     theorem. What may be retained from a repository with no licence file. Whether
     uniqueness and stability are recorded, and as what kind. The blind stage 4 review is
-    think-9s5t's, in its own lane.
+    think-9s5t's (lane-r1357); it is on main, as the note below records.
+
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md (lane-r1357,
+    think-9s5t; receipts in packing/resources/web/ffmeat-1357-review-2026-12-23/), merged
+    in #1377, made against main at 5b04d6786f on the source at this entry's pin,
+    d0f86062a086592834b87d587424d96d3a505299. Its verdict, as it states it: "no defect
+    found in anything read or checked here", and "Of the 27 evaluations, 9 were recomputed
+    here and returned `true`; the other 18 were not completed here, for want of compute
+    and for no other reason." The pin holds: 157 of 157 SHA256SUMS lines equal the files,
+    and the later revision differs in four documentation files alone.
+
+    Verified there, by that lane's own programs or by Lean on its machine. The statement
+    is the claim: before the source was cloned the review wrote its own Lean statement
+    over Mathlib alone, and it then proved that the type of Sq28.squares_in_squares_28,
+    copied character for character, implies it. The upper bound, by a route that owes
+    nothing to the source: the standing witness of Ellsworth's packing lifted to exact
+    elements of Q(t) and decided at exactly L*, 28 squares in the board and 378 pairs with
+    disjoint interiors; Sq28.upper_bound was also rebuilt in the kernel. Everything that
+    needs no evaluation: all 86 such modules rebuilt from the pinned files on propext,
+    Classical.choice and Quot.sound alone (85 unchanged, Global.Blocks in 31 pieces), the
+    five test files, and the lane's own theorem R1357.claim_of_checks, that the claim
+    follows if the 27 Boolean expressions are true. The counts 35,960 and 9,094, by
+    enumeration and by Burnside's lemma, and that the 9,094 masks of the source are one
+    representative of each class. A word search of every file finds none of sorry, a
+    declared axiom, native_decide, implemented_by, extern or unsafe in the Lean files.
+    Uniqueness up to board symmetry and relabeling, and the stability bound through side
+    5.82445, are verified there conditional on the evaluations.
+
+    Recomputed there with the source's Lean, compiled and run by the lane's own driver, no
+    script of the source being executed: 9 of the 27 `decide +native` evaluations, each
+    returning true, the refinement (Bridge) and eight of the 26 first-pass batches
+    (Band11, Band15 to Band20 and Medium), which decide 1,211 of the 9,094 classes, the
+    reference class 8958 among them. The C that Lean emitted there for the six
+    computational modules has the digests of the producer's record.
+
+    Not checked there. The other 18 evaluations (Band00 to Band10, Band12 to Band14,
+    Focus, Fine, Mixed and Extra) were not run; the queue ended at the lane's stop of 3.5
+    CPU-hours. Sq28.Solution, which imports all 27, was not built, so the axiom report of
+    the top theorem is the producer's, read. leanchecker and any second kernel were not
+    run; the two C++ checkers were not rerun, their ledgers being checked as shipped data,
+    and they are no Lean premise; audit/PlainStatement.lean was read and not built. Its
+    two major findings, neither a defect of the proof by its account: F1, the lower bound
+    rests on 27 compiled evaluations that Lean's kernel does not check and that enter the
+    theorem as axioms, as the issue states; F2, nobody but the producer has run all 27.
+    Minor: check.py's -M3800 aborts Global.AllMasks on Linux, where -M5800 suffices (F3);
+    no licence and no tag (F4); the producer's module times include unmarked pauses (F5).
+    Among its notes: reviewer and producer are of different system families (F7), and by
+    monotonicity the claim would raise the verified lower bound at 29 (F9). It puts a full
+    replay of the 27 at the order of 11 to 15 CPU-hours on its machine as loaded.
+
+    It registers nothing. Triage stays pending, the two results stay queued on think-94pq,
+    and every owner question stays open, the review's seven among them: the evidence class
+    of a lower bound whose finite facts are compiled evaluations, whether the full replay
+    is ordered and whether a second route is wanted first, credit, whether uniqueness and
+    stability are recorded, the consequences at 29 and for the upper bound's form, the
+    licence, and whether the tracked replay of T-192 (#780) lapses. Planned work and no
+    result: a replay of the remaining 18 evaluations is planned; it has no bead yet and
+    nothing here rests on it.
 - number: 1358
   title: "Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993"
   author: JoostdeWinter
@@ -50701,7 +50759,60 @@ issues:
     third parties' packings; the licence and retention of the Kaggle source; the kind of
     each result; how the earlier leaderboard scores are recorded; and whether, under
     option D, either is a new result against the public packing it refines. The exact
-    verification is think-zgzp's, in its own lane.
+    verification is think-zgzp's (lane-rub); it is on main, as the note below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's 548 and 693 among them, on
+    JoostdeWinter/square-packing, at c2621e8b51b328610b5322ca800105b0b1b5cdc6, the head
+    when it was read and the read this entry records; the pin is the review's, the issue
+    linking a branch. Its verdict, as it states it: "all 28 packings are valid, and each
+    proves the upper bound its issue states". Two exact routes that share no code decided
+    each file: this repository's sqpack.witness.exact_verify over all pairs in GMP
+    rationals on the Witness/v2 file, and the clean-room Fraction verifier of the #1318
+    packet (r1318_exact.py, reused there and not written for that review) on the integer
+    certificate and again on the Witness/v2 file. They agree exactly on the side, the
+    least wall clearance and the least pair gap, and both refused the four perturbed
+    control documents and accepted the unchanged one at each count. Verified there: the
+    exact sides 23.8707932433280947091 at 548 (149,878 pairs) and 26.7925443833665721982
+    at 693 (239,778 pairs); that each bound of the issue is the exact 12-place ceiling of
+    its side; and the exact gains against the standing witnesses, 0.0006531543462561909
+    and 0.0006542991777246018. The witness files load as submitted, the integer
+    certificate and the Witness/v2 file hold the same packing at each count, and every
+    SHA256SUMS line of the folder matches.
+
+    Measured there, by the maintained tools, which decide nothing about validity. The
+    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
+    the note above left untaken: the standing contraction margins are 5.032e-10 and
+    5.675e-10, the gains 6.532e-4 and 6.543e-4, and `within_margin` is false at both
+    counts, so by that measure neither is the standing packing with its padding removed.
+    devtools.measure_identity: at both counts a symmetry of the box pairs the new packing
+    with the standing one square for square, with 10 and 4 squares moved beyond 0.1; the
+    review does not decide the kind ("whether a count is a new arrangement or a refinement
+    is the owner's to record"). Against the manifest's sides, adopting the bounds would
+    move no neighbouring count.
+
+    Not checked there. No program of the source was opened or run, by that lane's brief:
+    the offline checkers and the logs beside them are as the author states them, and in
+    the review's words each bound "is not reproduced with the producers' programs, which
+    were not run". No Kaggle data was fetched, no dataset, notebook, leaderboard or
+    database, so the parent packings, the public sides, the leaderboard scores and the
+    teams named are as stated: at both counts goodpjw2008's Union Register v234, stated as
+    CC BY 4.0, read from the Kaggle dataset. No statement about optimality was reviewed;
+    the issue makes none. Both counts are among the 183 of #1279, whose sides are in an
+    attachment that was not fetched. The two witness files name no schema in their
+    `softschema` block and carry a `source` block whose url is the Kaggle dataset of the
+    parent packing and not the folder (its finding F3); the issue's AI statement and the
+    commit's trailer differ as the note above says (F11). Its sixteen findings are all
+    notes, none blocking. It registers nothing and adopts nothing: triage stays pending,
+    the two results stay queued on think-f1qt, and every owner question stays open, the
+    review's ten among them: attribution at each count, accounts and names, the
+    acceptability of the licences, the kind, the report order, the Kaggle scores,
+    registration and its path into the n = 325 to 1024 partition, the padded certificates
+    of #1369, the witness's `claim` value and which AI statement the record carries.
 - number: 1360
   title: "s(30) ≥ 299/50 = 5.98: a computer-assisted lower bound"
   author: JoostdeWinter
@@ -50763,7 +50874,42 @@ issues:
 
     Open for the owner in think-trmi, not decided: whether this bound is registered on its
     own or only with #1368; credit after Bentz, wlo2 and Mira Cult; and what of the inputs
-    may be retained. The blind stage 4 review is think-m0fe's, in its own lane.
+    may be retained. The blind stage 4 review is think-m0fe's (lane r30); it is on main,
+    as the note below records.
+
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md (lane r30,
+    think-m0fe; receipts in packing/resources/web/de-winter-1368-review-2026-12-23/),
+    merged in #1380 and made against main at 08087d5372. One document covers #1368, #1360
+    and #1364; it reads this issue's folder at 578a2f9dd8a916eb665f76000ffb85c0df509f33,
+    where the outer manifest verifies 3 of 3 lines and the inner one 28 of 32, the other
+    four being wlo2's files that the launcher downloads. Its subject is #1368, and it
+    gives this issue no verdict of its own: it was "read at lower depth and partly
+    replayed" with the source's programs, and its status there is by reading, and
+    reproduced on a sample.
+
+    What it states of this issue. The reduction is correct: a packing of side below 5.98
+    scales to a strict packing at distance more than 0.01 from each wall of the side-six
+    board. The method is the search of #1368 without its later rules, with the same marks,
+    classes and starting table, and the cover is wlo2's cover6.py, reviewed under #1132;
+    the digests of wlo2's three inputs equal those audited in the reviews of #1132 and
+    #1355. Reproduced there with the source's programs: the launcher's controls passed,
+    and 70 classes were rerun, the 64 of the launcher's own cost-quantile benchmark and
+    the six most expensive of a full run that was stopped for time, every integer column
+    of every row equal to the archived record.
+
+    Not checked there. No full replay: the lane stopped its own, and the 23 minutes on two
+    workers are the author's record. No clean-room check of any class, and no second
+    implementation; the review's major finding F1 on #1368's search, one implementation
+    with counters and no certificates, is of a program that differs from this one's in 152
+    lines, so in its words "a defect in the shared core would affect both". The mark
+    attribution (F3) and the difference between the issue's AI statement and the commit's
+    trailer (F6) are findings on this folder too. #1368 assumes no result of this issue.
+    It registers nothing. Triage stays pending, the result stays queued on think-trmi, and
+    every owner question stays open, the review's among them: whether #1360 is recorded
+    separately, given that #1368 would supersede it and that it has had no "more than a
+    sample replay and a reading here", credit, the licence of rule R4 and the AI
+    statement.
 - number: 1361
   title: "Pointer: an exact replay of the packing geometry for T-121, T-122 and T-123 (n = 106, 152, 177)"
   author: JoostdeWinter
@@ -50927,17 +51073,15 @@ issues:
   opened: '2026-12-21'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
-    Joost de Winter reports a computer-assisted proof that s(29) > 5849/1000 = 5.849, up
-    from 5.82124430693 (T-440), in folder s29_5849_dec21 of JoostdeWinter/square-packing:
-    two arrangements of 32 marks, 1,255 reflection classes over 4,960 triples, 48 angular
-    intervals and 5,691 nodes, run offline in about a minute by `python3 -IB verify.py
-    --compare`, with a second run without the redundant-direction shortcut giving an
-    identical ledger and an adaptation of FFMeat's engine agreeing on every case. It
-    credits the mark and pairwise exclusion methods to FFMeat's #1357, uses Ellsworth's
-    28-square packing as the feasibility control, says the calculation has not been
-    independently reviewed and that GPT-6.3 Astra did the work.
+    Joost de Winter proves s(29) > 5849/1000 = 5.849 (+0.027756 above T-440) in
+    JoostdeWinter/square-packing@a6fbedaa3dac s29_5849_dec21/ (MIT licence) via a 32-mark
+    transpose-pocket cover and exact 48-interval half-plane exclusion of all 1,255
+    reflection classes (4,960 triples). Confirmed in our blind Stage 4 review (lane-rlb,
+    Claude Fable 5.2: exact cover and pocket check plus two complete independent replays
+    of all 1,255/1,255 classes by clean-room rlb_exclude.cpp and audited verify.py
+    --compare, with K0-K5 controls) and registered at V3/C3 (S3) as T-461.
   read_through: '2026-12-21T15:13:25Z'
   results:
   - key: n29-lower-5849-over-1000
@@ -50949,17 +51093,12 @@ issues:
       first; nearest-mark assignment leaves three marks unassigned, and a checker excludes
       all 1,255 reflection classes covering all 4,960 triples.
     source: body
-    not_registered: >-
-      Triage is pending. The source files are not retained, and no program of the source
-      has been run here. #1373, opened two days later by another author, claims s(29) >
-      589/100, a larger bound that cites this issue. The import is think-qx0o's and the
-      review think-ofdu's.
-    queued: true
-    bead: think-qx0o
+    register:
+    - T-461
   beads: [think-qx0o, think-ofdu]
   answer_bead: think-qx0o
   replies: []
-  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it
     had no comment. The issue links the folder at the repository's main branch and names
@@ -50982,9 +51121,42 @@ issues:
     above this claim; under the report-order rule both are reports in order, the later the
     stronger. The issue carries the labels `intake` and `n-29`.
 
-    Open for the owner in think-qx0o, not decided: whether this bound is registered on its
-    own if #1373's larger one is confirmed first; credit after FFMeat for the method; and
-    the kind. The blind stage 4 review is think-ofdu's, in its own lane.
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    (lane-rlb, think-ofdu; receipts in
+    packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/), merged in #1378 and
+    made against main at 08087d53720f8e91101497bdc3f36a83ca5ba06f. One document covers
+    #1363 and #1373; it pins this issue's folder at
+    a6fbedaa3dac1f0984576c662d3cb3785e82108d, the last commit that touches it, the issue
+    linking a branch (its finding F3), and 13 of 13 SHA256SUMS lines verify. Its verdict
+    on this claim, as it states it: "Verified here. No defect found."
+
+    Verified there, by that lane's own programs or by hand. The reduction from a packing
+    to a finite list of classes, re-derived, with the one step this claim needs beyond the
+    others: the 32 marks leave two central rectangles uncovered, and a pocket argument
+    shows that in any packing either the marks or their transpose are hit by every tile.
+    The cover, exact, by its own checker: 36 triangles, 18 wall trapezoids and 4 corners
+    leave exactly the two rectangles, and the eleven constants of the pocket argument
+    check. The class count 1,255, by enumeration and by Burnside's lemma. The exclusion of
+    every class, in full, by a clean-room engine written from the prose before any program
+    of the source was opened: 1,255 of 1,255 classes excluded, none open. Its control on
+    this claim: with marks and board scaled to just above the standing upper bound, the
+    cover is refused.
+
+    Reproduced there with the source's programs, each read before it ran: verify.py
+    --compare in full, PASS, 1,255 EMPTY representatives covering 4,960 triples in 5,691
+    nodes, the fresh ledger byte-identical to the retained expected.txt, in 89.7
+    CPU-seconds, after the source's own controls passed. exclude.cpp was read against the
+    lane's derivation and found sound in every place checked, in integer arithmetic
+    throughout.
+
+    Stage 5 registration (23 December 2026, Wave 5A): registered at V3/C3 (S3) as T-461,
+    raising both lower lanes of packing/frontier/n-029.md from T-440 (5.82124430693) to
+    5849/1000 = 5.849 and updating piercing-lower-bounds.json and credit-attributions.json
+    (MIT licence; zero third-party source bytes retained in Git under OR-18). Non-blocking
+    findings F3 (branch link) and F4 (GPT-6.3 Astra statement vs Claude Opus 5.5 commit
+    trailer) are recorded. Later issue #1373 claims 589/100 at 29 but remains unconfirmed
+    (sampled only) and unlicensed.
 - number: 1364
   title: "30 unit squares near the axes: side at least 6 − T²/4 for slopes up to 1/12, and side 6 below a fixed tilt"
   author: JoostdeWinter
@@ -51055,7 +51227,33 @@ issues:
     Open for the owner in think-xhkx, not decided: whether restricted statements at 30 are
     registered, and as what kind, in particular the second, whose eps has no value; and
     whether they are registered at all if #1368 is confirmed. The blind stage 4 review is
-    think-m0fe's, in its own lane.
+    think-m0fe's (lane r30); it is on main, as the note below records.
+
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md (lane r30,
+    think-m0fe; receipts in packing/resources/web/de-winter-1368-review-2026-12-23/),
+    merged in #1380 and made against main at 08087d5372. One document covers #1368, #1360
+    and #1364; it reads this issue's folder at a6fbedaa3dac1f0984576c662d3cb3785e82108d,
+    where the manifest verifies 14 of 14 lines. Its subject is #1368, and it gives this
+    issue no verdict of its own: its status there is by reading, for the statements and
+    the method, with the finite parts reproduced.
+
+    What it states of this issue. Both statements are hand arguments with finite case
+    checks over vacancy permutations and axis choices. Reproduced there with the source's
+    programs: all seven scripts reran with the published counts, 6,656 assignments over
+    115 representatives and 40,384 over all 720 permutations, none unresolved, the
+    alternative census leaving the five cases its note treats by hand. Not checked there:
+    the hand geometry of Tilt.md, OneScale.md and Exact.md, which was read for statement
+    and method only and not verified, so neither statement is verified there. #1368
+    assumes neither statement; its ProofNinth.md, that slopes of at most 1/9 force side 6,
+    would supersede both by the same method, and sections 2 to 5 of that note were not
+    verified there either. The difference between the issue's AI statement and the
+    commit's trailer is its finding F6.
+
+    It registers nothing. Triage stays pending, the two results stay queued on think-xhkx,
+    and every owner question stays open, the review's among them: whether #1364 is
+    recorded separately, given that #1368 would supersede it and that it has had no "more
+    than a sample replay and a reading here", credit and the AI statement.
 - number: 1365
   title: "s(593) ≤ 24.815407554092, s(735) ≤ 27.596043116632, s(924) ≤ 30.841618468929 and s(925) ≤ 30.854303993129: smaller certified upper bounds"
   author: JoostdeWinter641
@@ -51196,7 +51394,65 @@ issues:
     built on the public work of prvsiyan, JoeGun, goodpjw2008 and cosmorin; the licences
     of the database and its sources and what may be retained; the kind of each result; and
     how the earlier leaderboard scores are recorded. The exact verification is
-    think-zgzp's, in its own lane.
+    think-zgzp's (lane-rub); it is on main, as the note below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's 593, 735, 924 and 925 among
+    them, on JoostdeWinter/square-packing, at c2621e8b51b328610b5322ca800105b0b1b5cdc6,
+    the head when it was read and the read this entry records; the pin is the review's,
+    the issue linking a branch. Its verdict, as it states it: "all 28 packings are valid,
+    and each proves the upper bound its issue states". Two exact routes that share no code
+    decided each file: this repository's sqpack.witness.exact_verify over all pairs in GMP
+    rationals on the Witness/v2 file, and the clean-room Fraction verifier of the #1318
+    packet (r1318_exact.py, reused there and not written for that review) on the integer
+    certificate and again on the Witness/v2 file. They agree exactly on the side, the
+    least wall clearance and the least pair gap, and both refused the four perturbed
+    control documents and accepted the unchanged one at each count. Verified there: the
+    exact sides 24.815407554091671674158664204834 at 593 (175,528 pairs),
+    27.59604311663166991989831454596 at 735 (269,745), 30.841618468928553729189658909089
+    at 924 (426,426) and 30.854303993128409373082019770204 at 925 (427,350), which equal
+    the four fractions the note above read in scores.csv, a file the review did not
+    compare; that each bound of the issue is the exact 12-place ceiling of its side; and
+    the exact gains against the standing witnesses, 0.002149874860735325841335795166,
+    0.00419916868303948010168545404, 0.006039997304415770810341090911 and
+    0.006070745641255426917980229796. The witness files load as submitted, the two
+    encodings hold the same packing at each count, and every SHA256SUMS line of the folder
+    matches.
+
+    Measured there, by the maintained tools, which decide nothing about validity. The
+    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
+    the note above left untaken: the standing contraction margins are 4.883e-12 at 593,
+    5.851e-10 at 735, 6.040e-12 at 924 and 6.570e-10 at 925, the gains 2.150e-3, 4.199e-3,
+    6.040e-3 and 6.071e-3, and `within_margin` is false at every count.
+    devtools.measure_identity: at 593 a symmetry of the box pairs the new packing with the
+    standing one square for square, with 21 squares moved beyond 0.1; at 735, 924 and 925
+    no symmetry pairs them, with 125, 331 and 260 squares moved beyond 0.1. The review
+    does not decide the kind of any of the four. Adopting the bounds would move no
+    neighbouring count.
+
+    Not checked there. No program of the source was opened or run, by that lane's brief:
+    verify.py, check_witnesses.py and the logs beside them are as the author states them,
+    and in the review's words each bound "is not reproduced with the producers' programs,
+    which were not run". No Kaggle data was fetched, no dataset, notebook, leaderboard or
+    database, so the parent packings, the public sides, the leaderboard scores and the
+    teams named are as stated: prvsiyan's A Square Deal with a piece of JoeGun's
+    335-square packing at 593, the #1278 packing with the end pattern of JoeGun's
+    534-square packing at 735, goodpjw2008's Union and Register Packings at 924 and
+    cosmorin's packing at 925. No statement about optimality was reviewed; the issue makes
+    none. The review records the overlap at 735 with #1278 (27.598709869299, 16 December)
+    as a fact and leaves the report order to the owner; #1279's attachment was not
+    fetched. It records that JoostdeWinter641 filed this issue and decides neither
+    identity (its finding F12). Its sixteen findings are all notes, none blocking. It
+    registers nothing and adopts nothing: triage stays pending, the four results stay
+    queued on think-zp5u, and every owner question stays open, the review's ten among
+    them: attribution at each count, accounts and names, the acceptability of the
+    licences, the kind, the report order, the Kaggle scores, registration and its path
+    into the n = 325 to 1024 partition, the padded certificates of #1369, the witness's
+    `claim` value and which AI statement the record carries.
 - number: 1366
   title: "s(464) ≤ 21.976800836198, s(509) ≤ 22.985368650718 and s(817) ≤ 28.983614747965: smaller certified upper bounds"
   author: JoostdeWinter641
@@ -51308,7 +51564,59 @@ issues:
     pinwheels and at 817 for a refinement of prvsiyan's packing with JoeGun, Ross Wade and
     avazaku; the licences and retention of the public sources; the kind of each result;
     and how the earlier leaderboard scores are recorded. The exact verification is
-    think-zgzp's, in its own lane.
+    think-zgzp's (lane-rub); it is on main, as the note below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's 464, 509 and 817 among them,
+    on JoostdeWinter/square-packing, at c2621e8b51b328610b5322ca800105b0b1b5cdc6, the head
+    when it was read and the read this entry records; the pin is the review's, the issue
+    linking a branch. Its verdict, as it states it: "all 28 packings are valid, and each
+    proves the upper bound its issue states". Two exact routes that share no code decided
+    each file: this repository's sqpack.witness.exact_verify over all pairs in GMP
+    rationals on the Witness/v2 file, and the clean-room Fraction verifier of the #1318
+    packet (r1318_exact.py, reused there and not written for that review) on the integer
+    certificate and again on the Witness/v2 file. They agree exactly on the side, the
+    least wall clearance and the least pair gap, and both refused the four perturbed
+    control documents and accepted the unchanged one at each count. Verified there: the
+    exact sides 21.976800836197911319413020884952240778545912883 at 464 (107,416 pairs),
+    22.985368650717579449711349033508734665946282089 at 509 (129,286) and
+    28.983614747964335672525774452174896127257780538 at 817 (333,336); that each bound of
+    the issue is the exact 12-place ceiling of its side; and the exact gains against the
+    standing witnesses, which to twelve places are 0.003041569902, 0.002039384366 and
+    0.000192508260. The three packings touch no wall, clearing them by 5e-41 to 5e-35. The
+    witness files load as submitted, the two encodings hold the same packing at each
+    count, and every SHA256SUMS line of the folder matches.
+
+    Measured there, by the maintained tools, which decide nothing about validity. The
+    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
+    the note above left untaken: the standing contraction margins are 2.421e-9 at 464,
+    4.603e-12 at 509 and 5.647e-12 at 817, the gains 3.042e-3, 2.039e-3 and 1.925e-4, and
+    `within_margin` is false at every count. devtools.measure_identity: at 464 and 509 no
+    symmetry of the box pairs the new packing with the standing one, with 281 and 310
+    squares moved beyond 0.1; at 817 a symmetry pairs them square for square, with 5
+    squares moved beyond 0.1. The review does not decide the kind of any of the three.
+    Adopting the bounds would move no neighbouring count.
+
+    Not checked there. No program of the source was opened or run, by that lane's brief:
+    verify.py, verify_vertices.py and the logs beside them are as the author states them,
+    and in the review's words each bound "is not reproduced with the producers' programs,
+    which were not run". No Kaggle data was fetched, no dataset, notebook, leaderboard or
+    database, so the parent packings, the public sides, the leaderboard scores and the
+    teams named are as stated: no parent packing at 464 and 509, pinwheels in the style of
+    Evan Daniel's, and prvsiyan's A Square Deal at 817. No statement about optimality was
+    reviewed; the issue makes none. 464 and 509 are among the 183 counts of #1279, whose
+    attachment was not fetched. It records that JoostdeWinter641 filed this issue and
+    decides neither identity (its finding F12). Its sixteen findings are all notes, none
+    blocking. It registers nothing and adopts nothing: triage stays pending, the three
+    results stay queued on think-bpb5, and every owner question stays open, the review's
+    ten among them: attribution at each count, accounts and names, the acceptability of
+    the licences, the kind, the report order, the Kaggle scores, registration and its path
+    into the n = 325 to 1024 partition, the padded certificates of #1369, the witness's
+    `claim` value and which AI statement the record carries.
 - number: 1367
   title: "s(861) ≤ 29.795414630711: smaller certified upper bound"
   author: JoostdeWinter
@@ -51379,7 +51687,55 @@ issues:
     Open for the owner in think-13u1, not decided: credit for a packing that starts from a
     third party's public packing; the licence of the database and its source and what may
     be retained; the kind of the result; and how the earlier leaderboard score is
-    recorded. The exact verification is think-zgzp's, in its own lane.
+    recorded. The exact verification is think-zgzp's (lane-rub); it is on main, as the
+    note below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's count 861 among them, on
+    JoostdeWinter/square-packing, at c2621e8b51b328610b5322ca800105b0b1b5cdc6, the head
+    when it was read and the read this entry records; the pin is the review's, the issue
+    linking a branch. Its verdict, as it states it: "all 28 packings are valid, and each
+    proves the upper bound its issue states". Two exact routes that share no code decided
+    each file: this repository's sqpack.witness.exact_verify over all pairs in GMP
+    rationals on the Witness/v2 file, and the clean-room Fraction verifier of the #1318
+    packet (r1318_exact.py, reused there and not written for that review) on the integer
+    certificate and again on the Witness/v2 file. They agree exactly on the side, the
+    least wall clearance and the least pair gap, and both refused the four perturbed
+    control documents and accepted the unchanged one at each count. Verified there: the
+    exact side 29.795414630710345830384583608889328433193681504 (370,230 pairs); that the
+    bound of the issue is the exact 12-place ceiling of that side; and the exact gain
+    against the standing witness, 0.000716246315699969615416391110671566806318496. The
+    packing touches no wall. The witness file loads as submitted, the integer certificate
+    and the Witness/v2 file hold the same packing, and every SHA256SUMS line of the folder
+    matches.
+
+    Measured there, by the maintained tools, which decide nothing about validity. The
+    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
+    the note above left untaken: the standing contraction margin is 6.337e-10, the gain
+    7.162e-4, and `within_margin` is false, so by that measure this is not the standing
+    packing with its padding removed. devtools.measure_identity: no symmetry of the box
+    pairs the new packing with the standing one, and 282 squares moved beyond 0.1. The
+    review does not decide the kind. Adopting the bound would move no neighbouring count.
+
+    Not checked there. No program of the source was opened or run, by that lane's brief:
+    verify.py, verify_vertices.py and the logs beside them are as the author states them,
+    and in the review's words each bound "is not reproduced with the producers' programs,
+    which were not run". No Kaggle data was fetched, no dataset, notebook, leaderboard or
+    database, so the parent packing, the public sides, the leaderboard score and the team
+    named are as stated: cosmorin's public packing, upstream jazivxt, stated as CC BY 4.0.
+    No statement about optimality was reviewed; the issue makes none. 861 is among the 43
+    counts of #1362, whose archive is an attachment that was not fetched; that #1362
+    already lists 861 is as this issue says. Its sixteen findings are all notes, none
+    blocking. It registers nothing and adopts nothing: triage stays pending, the result
+    stays queued on think-13u1, and every owner question stays open, the review's ten
+    among them: attribution at each count, accounts and names, the acceptability of the
+    licences, the kind, the report order, the Kaggle scores, registration and its path
+    into the n = 325 to 1024 partition, the padded certificates of #1369, the witness's
+    `claim` value and which AI statement the record carries.
 - number: 1368
   title: "s(30) = 6: a computer-assisted proof, open for review"
   author: JoostdeWinter
@@ -51460,8 +51816,70 @@ issues:
     Open for the owner in think-af3u, not decided: the rung a single-implementation search
     can reach and what Karakuş's replay counts for; credit after Bentz, wlo2 and Mira
     Cult; whether the pair exclusion brings any file of the unlicensed Mira-Cult/math; and
-    whether #1360 is registered beside it. The blind stage 4 review is think-m0fe's, in
-    its own lane.
+    whether #1360 is registered beside it. The blind stage 4 review is think-m0fe's (lane
+    r30); it is on main, as the note below records.
+
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md (lane r30,
+    think-m0fe; receipts in packing/resources/web/de-winter-1368-review-2026-12-23/),
+    merged in #1380 and made against main at 08087d5372. One document covers #1368, #1360
+    and #1364; it reads this issue at the pin it asks for,
+    1f416463539f3f92fbbd0c2ed602846517ac54ee, where both SHA256SUMS manifests verify. Its
+    result, as it states it: "No error was found. The claim is not confirmed by this
+    review either." In its words what was not checked "is most of what decides the claim:
+    the search rules as implemented in about 4,300 lines of solver, and the proof of the
+    group-width lemma".
+
+    Verified there, by that lane's own programs or by hand. The reduction: scaling to a
+    strict packing, strictness, nearest-mark ownership and the count (5456 + 46)/2 = 2751.
+    The cover, that every closed unit square strictly inside the board contains one of the
+    33 marks, by a hand proof with its exact rational facts and 1,186,545 lattice poses
+    with none uncovered, independently of the source's cover.py. The class count 2,751 by
+    an independent enumeration, every mask equal to the source's, and the bookkeeping:
+    three schedules partition the classes, and the first 164 entries of the order are the
+    conditional classes. The statement of the group-width lemma and the way the search
+    uses it: the interval formula was checked against brute force on 20,000 instances and
+    rankcut.h read against it line by line, so that the rule is sound given the lemma.
+    Three adversarial programs written before the source's programs were opened found no
+    counterexample to the claims of the lemma's proof they target. Eight planted defects
+    were detected by its checkers.
+
+    Reproduced there with the source's programs. 280 of the 2,751 classes were rerun with
+    the source's solvers, the pre-registered random sample of 121 and all 164 conditional
+    classes, every one ending PASS with every counter equal to the archived row. cover.py,
+    count.py, ninth.py, moving.cpp, the second check's check.py and the source's
+    preliminary controls and search test reran with the source's counts. By reading: the
+    search decides in integer arithmetic with outward rounding; the floating-point lines
+    of sight.cc order the search and decide no exclusion by their names and position, and
+    those of plus.cc and direct.cc were not inspected; the four-view argument is sound as
+    mathematics. Karakuş's replay, recorded above, is to the review a full rerun by a
+    third party with the producer's code.
+
+    Not checked there. The proof of the group-width lemma as a proof: Moving.md and the
+    opening of RankSpan.md were verified by reading, and Rays.md sections 3 to 4,
+    SharpRays.md, ProofNinth.md sections 2 to 5 and RankSpan.md from section 2 were read
+    and not verified line by line. The solvers: of the code only rankcut.h, the first half
+    of sight.h and the chord sweep of sight.cc were read line by line, and several notes
+    of rules were not read. No class was re-checked independently: no clean-room class
+    checker was built (its deviation D1), and a class's output is a line of counters and
+    no certificate. The other 2,471 classes were not rerun there; it puts a full replay at
+    about 4.8 CPU-hours on its machine.
+
+    Its findings, none blocking "in the sense of a located error". Major: F1, the search
+    has one implementation and no certificates, and every confirmation so far, the
+    author's second machine, the replay reported in the issue and the review's sample,
+    reruns the same programs; F2, the group-width lemma is the weakest step, since it
+    decides the 164 conditional classes, is new mathematics of about 100 KB, cannot be
+    tested on real packings and has a second check that shares its rules. Minor: the marks
+    are wlo2's rational variant of Bentz's pattern and are cited to the wrong figure (F3);
+    the paper describes the second check more strongly than the second check's own README
+    (F4); the source's soundness test cannot reach the width rule (F5). The reviewer is of
+    the system family the source names as its checker. It registers nothing. Triage stays
+    pending, the result stays queued on think-af3u, and every owner question stays open,
+    the review's six among them: the evidence class, whether #1360 and #1364 are recorded
+    separately, credit and priority at 30, the licence of rule R4, the AI-statement
+    mismatch on the two earlier issues, and whether a second reading of the lemma is
+    commissioned and from whom.
 - number: 1369
   title: "s(n) verified upper bounds at 15 counts from refined public packings: registration request"
   author: cubres
@@ -51588,7 +52006,79 @@ issues:
     those their notebooks collected from; the licences and what may be retained; the kind
     of each result; whether, under option D, refinements of 1.6e-08 to 1.5e-03 are new
     results against the public packings; and the report order at 636, 762, 801, 911 and
-    912. The exact verification is think-zgzp's, in its own lane.
+    912. The exact verification is think-zgzp's (lane-rub); it is on main, as the note
+    below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's fifteen among them, on
+    cubres/unit-square-certificates, at d0551b8ae0ff71aa44204c25301cb3b13e2f30d6, the
+    commit the issue names and the repository's only one. Its verdict, as it states it:
+    "all 28 packings are valid, and each proves the upper bound its issue states". Two
+    exact routes that share no code decided each file: this repository's
+    sqpack.witness.exact_verify over all pairs in GMP rationals on the Witness/v2 file,
+    and the clean-room Fraction verifier of the #1318 packet (r1318_exact.py, reused there
+    and not written for that review) on the integer certificate and again on the
+    Witness/v2 file. They agree exactly on the side, the least wall clearance and the
+    least pair gap, and both refused the four perturbed control documents and accepted the
+    unchanged one at each count. Verified there, the exact sides:
+    21.930562608128060020362682 at 461, 25.727251868561561669513853 at 636,
+    25.97848611295581845603891 at 653, 27.996091747008558488561942 at 762,
+    28.753897829463771597986253 at 799, 28.778968181869450779805921 at 801,
+    28.841212606011889098690282 at 806, 28.917539686329382275554472 at 812,
+    29.788369482697641291754899 at 860, 29.866004552862919970543989 at 866,
+    30.550277584100118515437266 at 904, 30.661172113761926183618135 at 911,
+    30.687510516319134062707649 at 912, 30.829085339784050039968809 at 923 and
+    31.841110341742391532687845 at 986, each bound of the issue being the exact 12-place
+    ceiling of its side. The witness files load as submitted, the two encodings hold the
+    same packing at every count, and 53 of 53 SHA256SUMS lines match; the repository's own
+    witness schema was not used.
+
+    The exact gains there are standing less certified side, from 9.31230099102013747e-7 at
+    799 to 0.009218403093978216381865 at 911, and 0.003908252991441511438058 at 762
+    against the 28 by 28 grid. At 636 the standing witness is Göbel's construction over
+    Q(sqrt 2), which only the first route reads: it accepts it, with 2,250 touching pairs,
+    and the gain is enclosed at 0.000670192796.... No two squares touch in any of the
+    fifteen packings: every pair is about 1e-12 apart, which the review reads as the
+    padding the source's rounding at 24 decimals leaves: the bound proved is the side as
+    certified, of which about 1e-12 is padding (its finding F5, and owner question 8).
+
+    Measured there, by the maintained tools, which decide nothing about validity. The
+    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
+    the note above left untaken: `within_margin` is false at the fourteen rational counts,
+    the least ratio of gain to standing margin being 1.6e5, at 799, where the standing
+    margin is 5.773e-12; at 636 the tool refuses the algebraic witness, and that the new
+    side is below the standing floor there is that lane's derivation from the touching
+    pairs and no receipt of the tool. devtools.measure_identity: at 799, 812 and 911 a
+    symmetry of the box pairs the new packing with the standing one square for square,
+    with 37, 40 and 19 squares moved beyond 0.1; at the other eleven measured counts no
+    symmetry pairs them; 636 was not measured. The review does not decide the kind of any
+    count. Adopting the bounds would move no neighbouring count.
+
+    Not checked there. No program of the source was opened or run, by that lane's brief:
+    check.py and the logs are as the author states them, and in the review's words each
+    bound "is not reproduced with the producers' programs, which were not run". No Kaggle
+    data was fetched, so the starting notebooks (jazivxt's at thirteen counts,
+    akibshaikh07's at 911 and avazaku's at 912, stated as Apache 2.0), the public sides,
+    the split of nine packings in a public notebook and six not, and the shorter sides the
+    issue says were submitted on Kaggle at all fifteen counts are as stated; credits.csv
+    was read for the parents only, and bounds.csv was not compared with the certificates.
+    Neither the account cubres nor the name prvsiyan was checked (F12). As facts and no
+    decision of report order, it records the overlaps at 911 with #1281 (30.661201381834),
+    at 912 with #1278 (30.687995153017), and at 762, 801 and 912 with the pointer #1362,
+    whose attachment and #1279's were not fetched; its list of overlaps does not name
+    #1270, whose side at 636 the note above compares, so that comparison was not made
+    there. At 762 the certificate improves the verified lane only, the site listing a
+    smaller reported side without coordinates (F16). Its sixteen findings are all notes,
+    none blocking. It registers nothing and adopts nothing: triage stays pending, the one
+    result stays queued on think-odhd, and every owner question stays open, the review's
+    ten among them: attribution at each count, accounts and names, the acceptability of
+    the licences, the kind, the report order, the Kaggle scores, registration and its path
+    into the n = 325 to 1024 partition, the padded certificates of #1369, the witness's
+    `claim` value and which AI statement the record carries.
 - number: 1370
   title: "s(862) ≤ 29.812086455883: smaller certified upper bound"
   author: JoostdeWinter
@@ -51659,7 +52149,55 @@ issues:
     Open for the owner in think-tunx, not decided: credit for a packing that starts from a
     third party's public packing; the licence of the database and its source and what may
     be retained; the kind of the result; and how the earlier leaderboard score is
-    recorded. The exact verification is think-zgzp's, in its own lane.
+    recorded. The exact verification is think-zgzp's (lane-rub); it is on main, as the
+    note below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's count 862 among them, on
+    JoostdeWinter/square-packing, at c2621e8b51b328610b5322ca800105b0b1b5cdc6, the head
+    when it was read and the read this entry records; the pin is the review's, the issue
+    linking a branch. Its verdict, as it states it: "all 28 packings are valid, and each
+    proves the upper bound its issue states". Two exact routes that share no code decided
+    each file: this repository's sqpack.witness.exact_verify over all pairs in GMP
+    rationals on the Witness/v2 file, and the clean-room Fraction verifier of the #1318
+    packet (r1318_exact.py, reused there and not written for that review) on the integer
+    certificate and again on the Witness/v2 file. They agree exactly on the side, the
+    least wall clearance and the least pair gap, and both refused the four perturbed
+    control documents and accepted the unchanged one at each count. Verified there: the
+    exact side 29.812086455882719257138391104869 (371,091 pairs); that the bound of the
+    issue is the exact 12-place ceiling of that side; and the exact gain against the
+    standing witness, 0.009988797508202842861608895131. The packing touches its walls and
+    no two squares touch. The witness file loads as submitted, the integer certificate and
+    the Witness/v2 file hold the same packing, and every SHA256SUMS line of the folder
+    matches.
+
+    Measured there, by the maintained tools, which decide nothing about validity. The
+    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
+    the note above left untaken: the standing contraction margin is 5.793e-12, the gain
+    9.989e-3, and `within_margin` is false, so by that measure this is not the standing
+    packing with its padding removed. devtools.measure_identity: no symmetry of the box
+    pairs the new packing with the standing one, and 343 squares moved beyond 0.1. The
+    review does not decide the kind. Adopting the bound would move no neighbouring count.
+
+    Not checked there. No program of the source was opened or run, by that lane's brief:
+    verify.py, verify_vertices.py and the logs beside them are as the author states them,
+    and in the review's words each bound "is not reproduced with the producers' programs,
+    which were not run". No Kaggle data was fetched, no dataset, notebook, leaderboard or
+    database, so the parent packing, the public sides, the leaderboard score and the team
+    named are as stated: alessandrodaldossi's public packing of 10 December 2026, stated
+    as CC BY 4.0. No statement about optimality was reviewed; the issue makes none. 862 is
+    among the 183 counts of #1279, whose attachment was not fetched. The issue names no
+    team for the earlier leaderboard score. Its sixteen findings are all notes, none
+    blocking. It registers nothing and adopts nothing: triage stays pending, the result
+    stays queued on think-tunx, and every owner question stays open, the review's ten
+    among them: attribution at each count, accounts and names, the acceptability of the
+    licences, the kind, the report order, the Kaggle scores, registration and its path
+    into the n = 325 to 1024 partition, the padded certificates of #1369, the witness's
+    `claim` value and which AI statement the record carries.
 - number: 1371
   title: "s(932) ≤ 30.932447667953: smaller certified upper bound"
   author: JoostdeWinter
@@ -51730,23 +52268,74 @@ issues:
     Open for the owner in think-989c, not decided: credit for a packing that starts from a
     third party's public packing; the licence of the database and its source and what may
     be retained; the kind of the result; and how the earlier leaderboard score is
-    recorded. The exact verification is think-zgzp's, in its own lane.
+    recorded. The exact verification is think-zgzp's (lane-rub); it is on main, as the
+    note below records.
+
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's count 932 among them, on
+    JoostdeWinter/square-packing, at c2621e8b51b328610b5322ca800105b0b1b5cdc6, the head
+    when it was read and the read this entry records; the pin is the review's, the issue
+    linking a branch. Its verdict, as it states it: "all 28 packings are valid, and each
+    proves the upper bound its issue states". Two exact routes that share no code decided
+    each file: this repository's sqpack.witness.exact_verify over all pairs in GMP
+    rationals on the Witness/v2 file, and the clean-room Fraction verifier of the #1318
+    packet (r1318_exact.py, reused there and not written for that review) on the integer
+    certificate and again on the Witness/v2 file. They agree exactly on the side, the
+    least wall clearance and the least pair gap, and both refused the four perturbed
+    control documents and accepted the unchanged one at each count. Verified there: the
+    exact side 30.932447667952996243179806464459 (433,846 pairs); that the bound of the
+    issue is the exact 12-place ceiling of that side; and the exact gain against the
+    standing witness, 0.002013873113134456820193535541. The packing touches its walls and
+    no two squares touch. The witness file loads as submitted, the integer certificate and
+    the Witness/v2 file hold the same packing, and every SHA256SUMS line of the folder
+    matches.
+
+    Measured there, by the maintained tools, which decide nothing about validity. The
+    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
+    the note above left untaken: the standing contraction margin is 6.050e-12, the gain
+    2.014e-3, and `within_margin` is false, so by that measure this is not the standing
+    packing with its padding removed. devtools.measure_identity: a symmetry of the box
+    pairs the new packing with the standing one square for square, with 27 squares moved
+    beyond 0.1. The review does not decide the kind. Adopting the bound would move no
+    neighbouring count.
+
+    Not checked there. No program of the source was opened or run, by that lane's brief:
+    verify.py, verify_vertices.py and the logs beside them are as the author states them,
+    and in the review's words each bound "is not reproduced with the producers' programs,
+    which were not run". No Kaggle data was fetched, no dataset, notebook, leaderboard or
+    database, so the parent packing, the public sides, the leaderboard score and the team
+    named are as stated: akibshaikh07's public packing, stated as Apache 2.0. No statement
+    about optimality was reviewed; the issue makes none. 932 is among the 183 counts of
+    #1279, whose attachment was not fetched. The issue names no team for the earlier
+    leaderboard score. Its sixteen findings are all notes, none blocking. It registers
+    nothing and adopts nothing: triage stays pending, the result stays queued on
+    think-989c, and every owner question stays open, the review's ten among them:
+    attribution at each count, accounts and names, the acceptability of the licences, the
+    kind, the report order, the Kaggle scores, registration and its path into the n = 325
+    to 1024 partition, the padded certificates of #1369, the witness's `claim` value and
+    which AI statement the record carries.
 - number: 1372
   title: "s(110) ≤ 10.994566127503: smaller certified upper bound"
   author: JoostdeWinter
   opened: '2026-12-22'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
-    Joost de Winter requests registration of a new upper bound for 110 squares, s(110) <=
-    10.994566127503, in folder n110 of JoostdeWinter/square-packing: 46 tilted squares in
-    a bent band along two walls and 64 upright squares, starting from the public packing
-    of 156 squares found by Doğa Özden and improved by Mishapolk, read from Cosm0rder's
-    Squares in Squares Database, whose credits the issue asks to keep. It says the side is
-    level with the Kaggle per-puzzle leaderboard of 22 December 2026 (10.994566127505),
-    which bbarclay6 reached first on 21 December with coordinates that are not public,
-    makes no priority or optimality claim, and says Claude Opus 5.6 did the work.
+    Joost de Winter proves s(110) <= 34358019148444756419912109/3125000000000000000000000
+    = 10.99456612750232205437187488 (12-place ceiling 10.994566127503, 2.217269e-3 below
+    standing T-174) in JoostdeWinter/square-packing@c2621e8b51b3 n110/ (MIT licence): a
+    new bent-band arrangement (46 tilted squares along two walls and 64 upright squares,
+    seeded from the public 156-square packing by Doğa Özden and Mishapolk; Claude Opus 5.6
+    disclosed; noting earlier non-public Kaggle leaderboard score by bbarclay6). Confirmed
+    in our blind Stage 4 review (lane-rub: sqpack GMP + clean-room r1318_exact.py on both
+    n110.yaml and n110.pin, 5/5 controls, Option D within_margin: false) and maintained
+    dual-route certification + sharp controls, registered at V3/C3 (S3) as T-460 and
+    adopted as W-known-best-n110 with strong-generator regularization in Wave 5A.
   read_through: '2026-12-22T21:06:22Z'
   results:
   - key: n110-upper
@@ -51757,17 +52346,12 @@ issues:
       squares found by Doğa Özden and improved by Mishapolk by removing two layers of
       squares in each direction and searching.
     source: body
-    not_registered: >-
-      Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing derived from a third party's 156-square packing,
-      the kind of the result and how the earlier leaderboard score (bbarclay6, 21
-      December, coordinates not public) is recorded are the owner's, in think-iq86.
-    queued: true
-    bead: think-iq86
+    register:
+    - T-460
   beads: [think-iq86, think-zgzp]
   answer_bead: think-iq86
   replies: []
-  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it
     had no comment. The issue links the folder at the repository's main branch and names
@@ -51783,27 +52367,37 @@ issues:
     34358019148444756419912109/3125000000000000000000000 = 10.99456612750232205437...; its
     README says the tilted squares lean by 23.9 to 27.3 degrees, that the database lists
     the 156-square packing under Apache 2.0, and that both checkers test all walls and all
-    5,995 pairs. None of that was checked.
+    5,995 pairs.
 
-    What the record holds, as facts. n = 110 is a corpus count and is open. The verified
-    upper bound is the rational side printed 10.9967833966315916396 (found by Francisco
-    Couzo, improved by Evan Daniel and PingYou Ltd; evidence
-    E-pingyou-574-exact-feasibility), which the issue's SquareMath value is at 16 places,
-    and the verified lower bound is 107846253/10000000 = 10.7846253 (T-440). With the side
-    the witness states, standing less new is 0.0022172691292696..., which rounds to the
-    issue's figure, and the 12-place bound of the issue is the exact ceiling of the stated
-    side. If registered and verified, the result would lower the upper bound at 110,
-    become the case's house best packing under the house rule and so owe a regularization,
-    and replace the packing the page credits to Couzo, Daniel and PingYou Ltd. The watch
-    read of evand/square-packing of the same day notes a survey page there of local minima
-    at 110. The measure of option D (think-b0w5), devtools.contraction_margin on exact
-    sides, was not taken, and the report-order ledger was not run.
+    The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
+    think-zgzp; receipts in
+    packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/), merged in #1376 and
+    made against main at 08087d5372. One document covers the 28 counts of #1359, #1365,
+    #1366, #1367, #1369, #1370, #1371 and #1372, this entry's count 110 among them, on
+    JoostdeWinter/square-packing, at c2621e8b51b328610b5322ca800105b0b1b5cdc6, the head
+    when it was read and the read this entry records; the pin is the review's, the issue
+    linking a branch. Its verdict, as it states it: "all 28 packings are valid, and each
+    proves the upper bound its issue states". Two exact routes that share no code decided
+    each file: this repository's sqpack.witness.exact_verify over all pairs in GMP
+    rationals on the Witness/v2 file, and the clean-room Fraction verifier of the #1318
+    packet (r1318_exact.py, reused there and not written for that review) on the integer
+    certificate and again on the Witness/v2 file. They agree exactly on the side, the
+    least wall clearance and the least pair gap, and both refused the four perturbed
+    control documents and accepted the unchanged one at each count. Verified there: the
+    exact side 10.99456612750232205437187488, the side the witness file states, over all
+    5,995 pairs; that the bound of the issue is the exact 12-place ceiling of that side;
+    and the gain against the house witness W-known-best-n110 (T-174), 0.002217269129...,
+    the standing side being a fraction whose decimal does not end. Option D
+    devtools.contraction_margin gives within_margin false (standing margin 0, gain
+    2.217e-3), and devtools.measure_identity confirms a new arrangement (33 of 110 squares
+    moved beyond 0.1).
 
-    Open for the owner in think-iq86, not decided: credit, the finder of a 110-square
-    packing cut from Özden's and Mishapolk's 156-square packing; the licence of the
-    database entry and what may be retained; the kind; and how bbarclay6's earlier
-    leaderboard score is recorded. The exact verification is think-zgzp's, in its own
-    lane.
+    Stage 5 adoption and registration (23 December 2026, Wave 5A): registered at V3/C3
+    (S3) as T-460, adopted as W-known-best-n110 with strong-generator regularization
+    (regularize_grid_slack/3: 0 light, 0 uneven, 0 near-axis) and first-party derived fact
+    packet packing/resources/web/de-winter-1372-n110-upper-2026-12-22/ (zero third-party
+    source bytes in Git beyond the adopted house witness under OR-18).
 - number: 1373
   title: "s(29) > 589/100 = 5.890, s(41) > 137/20 = 6.850, and s(42) > 69/10 = 6.900: computer-assisted lower bounds — registration request"
   author: ybkim95
@@ -51867,7 +52461,7 @@ issues:
       the claim is 0.025 above it. The import is think-l75h's and the review think-ofdu's.
     queued: true
     bead: think-l75h
-  beads: [think-l75h, think-ofdu]
+  beads: [think-l75h, think-ofdu, think-t99g]
   answer_bead: think-l75h
   replies: []
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -51910,7 +52504,57 @@ issues:
     affiliation in it); what may be retained from a repository with no licence file; the
     rung reachable at 41 and 42 while the second implementation ran on samples; credit
     after FFMeat, de Winter and wlo2 for the framework; and whether #1363's bound at 29 is
-    registered beside this one. The blind stage 4 review is think-ofdu's, in its own lane.
+    registered beside this one. The blind stage 4 review is think-ofdu's (lane-rlb); it is
+    on main, as the note below records.
+
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    (lane-rlb, think-ofdu; receipts in
+    packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/), merged in #1378 and
+    made against main at 08087d53720f8e91101497bdc3f36a83ca5ba06f. One document covers
+    #1363 and #1373; it reads this issue at its pin,
+    229359883bbc4fd1e2a89a4e670a36993d85f17f, where 9 of 9 SHA256SUMS.txt lines verify.
+    Its verdict on each of the three claims, as it states it: "Not confirmed: sampled
+    only. No defect found."
+
+    Verified there, by that lane's own programs or by hand. The reduction, re-derived. The
+    three covers in full and exactly, by its own checker: 45, 66 and 66 triangles with
+    wall trapezoids and corners leave area exactly 0 at 29, 41 and 42. The class counts
+    20,535, 37,526 and 3,611, by enumeration and by Burnside's lemma. The exclusion on a
+    declared sample only, set before any timing was seen, by a clean-room engine: 321 of
+    20,535 classes at 29 and 293 of 37,526 at 41, all excluded; at 42, of 301 sampled of
+    3,611, 107 excluded and 194 not reached under the lane's caps; none came back open.
+    The certificates are stated for boards 0.0002 larger than the claimed values.
+
+    Reproduced there with the source's programs, each read before it ran:
+    verify_geometry_exact.py in full, PASS for the three certificates; and the unmodified
+    mark_prover on the same samples, 321 of 321, 293 of 293 and 301 of 301 classes empty.
+    mark_prover.cpp was read in full with no change found that affects soundness. Not
+    checked there: every class outside the samples; verify_all.py --full and --quick,
+    which were not run; mark_prover_alt.cpp, whose header alone was read; and the Lean
+    file, read and not run.
+
+    Its findings. F1, which it heads "Blocking for `V3/C3` of #1373, not a defect of the
+    claims": no complete replay of any of the three, a certificate being a mark set with
+    no retained search tree, and a sample of classes being a diagnostic under stage 4; it
+    puts a complete replay at about 5 CPU-hours with the source's engine. F2: the primary
+    engine restates #1363's exclude.cpp under a header that calls it "100% Clean-Room",
+    with the same routines in the same order and the same constants (token similarity
+    0.681, 29 common runs of 40 tokens or more), the second engine shares long passages
+    with it too (0.533), and the repository names neither #1363's author nor FFMeat and
+    carries no licence; so the packet retains digests only, and in its words "an import
+    would need the author's grant". Minor: the source assigns itself rungs and ranks and
+    an affiliation in the credit (F5); the Lean file states lemmas that mention no
+    certificate, mark or search (F6); the second engine is exhaustive at 29 only (F7).
+
+    It registers nothing. Triage stays pending, the three results stay queued on
+    think-l75h, and every owner question stays open, the review's four among them: the
+    overlap at 29 with #1363, whose smaller value is the one confirmed there; whether a
+    complete replay is authorised and by which engine; whether the author is asked for a
+    licence and an acknowledgement before anything is imported; and the credit strings.
+    Planned work and no result: a complete replay of the three bounds with the source's
+    engine is planned under think-t99g, as an addendum to the review; nothing here rests
+    on it.
 - number: 1375
   title: "s(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k >= 22 fully in Lean (Lean 4): registration request"
   author: pj-mathematician
@@ -52065,5 +52709,285 @@ issues:
     under the 40 CPU-hour cap; the kind of the three formalizations and which results they
     attach to; whether a kernel-checked Lean proof changes the V0/C1 standing of T-298;
     whether the rectangle theorems are recorded; and whether #1306 and #1331 are closed as
-    the issue asks. The blind stage 4 review is think-h50i's, in its own lane
-    (lane-r1375).
+    the issue asks. The blind stage 4 review is think-h50i's (lane-r1375); it is on main,
+    as the note below records.
+
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+    (lane-r1375, think-h50i; receipts in
+    packing/resources/web/vachharajani-1375-review-2026-12-23/), merged in #1382, made
+    against main at 08087d5372 on the source at this entry's pin,
+    49a0236ef76e743530e7176fc373e141ca311e1f, to which the tag v1.5.0 resolves. Its
+    verdict, as it states it: "no defect found in anything read or checked here", and for
+    38: "The evaluations themselves are the whole of the lower bound, and none was
+    replayed." Custody: 280, 1,144 and 21 manifest lines of s38/, k2minus7-family-lean/
+    and k2minus5/ equal the Git blobs at the pin; the manifest of the 260,618-file folder
+    of the cells and the Zenodo archive were not checked (its finding F8), the record's
+    metadata having been read. SqPack/Basic.lean is one Git blob in all four folders and
+    at the pins of #1306 and #1331, so the equivalence of its IsOptimal with a blind
+    reference, proved in the review of #1306, carries over and was not redone.
+
+    s(38), the first result. Verified there, by that lane's own programs or type-checked
+    in Lean on its machine from the pin: the packing, the Lean coordinates checked exactly
+    over Q(sqrt 2) on 38 squares and 703 pairs, which is Göbel's packing with the six
+    tilted squares slid and after that slide identical to this repository's witness; the
+    cover lemma, that every unit square in the board of side 83839/12500 has one of the 45
+    marks within 9999/20000 in its own frame, by a clean-room exact proof over 64,643
+    boxes; the counts 45,379,620 sets and 11,349,632 orbits, by Burnside's lemma and by
+    enumeration; all 141 library modules that need no evaluation, built with 260 axiom
+    reports inside the three standard axioms; and the passage from the evaluations to the
+    theorem, by the lane's own conditional theorem on the three standard axioms, for the
+    11,962 plain parts, the other 45 parts being verified by reading. The statement and
+    the count of 12,031 evaluations by native_decide are verified by reading. Not checked
+    there: any of the 12,031 evaluations, and so the lower bound at any single case; the
+    soundness proofs of the search line by line, which type-check; CellBase.lean, the part
+    files, the joins and IsOptimal38.lean as compiled modules, so that isOptimal_38 is no
+    type-checked constant there; and the author's C++ cross-check and second-machine
+    comparison, asserted and not in the folder.
+
+    The three formalizations. The cells 317 and 477: read and not replayed; the statements
+    are verified by reading, no module was built, and the folder's own notes say it is not
+    a cold build. s(k^2 - 5) = k for k >= 9: sub_five_of_sub_six, the one new proof,
+    builds there from the pin on the three standard axioms; its hypothesis, the k^2 - 6
+    family of v1.1.1 in 231,887 files, was not built or checked there. s(k^2 - 7) = k for
+    k >= 22: the transfer of v1.3.0 is unchanged, by diff, and
+    Board49.deficit_of_cover_and_prices type-checks from the pin on the three standard
+    axioms, the family from the side-23 cover and the table of nine prices; R50Price.lean,
+    which proves that table, and R27TileMirrors.lean were stopped on memory (F10), so the
+    reduction of the side-23 cover to the small turns and the hundred bands is read and
+    not type-checked, and the small turns and the bands themselves, 546 CPU-hours by the
+    author's record, were not attempted. No native_decide, sorry or declared axiom is
+    found in the 994 Lean files of that folder; its 20,439 generated modules were not
+    checked. The nine literal cells and the four rectangle theorems were not examined.
+
+    Its findings: "None is blocking, and none is a defect of a proof." F1, major and open:
+    the lower bound for 38 rests on 12,031 compiled evaluations, searches and no checks of
+    stored certificates, and none was replayed there; the smallest replay the folder
+    offers needs the library and the stock first, 37 core-hours by the README against the
+    lane's two CPU-hours, a full one is about 2,950 core-hours by the same record, and the
+    recorded run was put together from several machines. Minor: the stock and 21 lists of
+    exceptions are made at build time and not pinned as source (F2); the lower bound the
+    issue names for 38 is not the standing one, as the note above says (F3); `./verify.sh
+    sample 20` takes minutes only with many cores (F4). Notes: the cells, the k^2 - 7
+    family and the base of the k^2 - 5 corollary are joins of compiled parts (F5); and the
+    reviewer is the lead producer's model (F9).
+
+    It registers nothing. Triage stays pending, the four results stay queued on
+    think-5xc6, and every owner question stays open, the review's eight among them: the
+    evidence class of s(38) and whether 38 may be closed on it; whether unreplayed
+    native_decide evaluations are acceptable for an exact value and what replay is asked
+    for; credit and priority for the three formalizations; credit for the method at 38;
+    what the three become on the register beside T-428 and T-444; the request to close
+    #1306 and #1331; whether a reviewer of another system is wanted; and the literal cells
+    and rectangle theorems.
+- number: 1379
+  title: "Six strict lower bounds including s(832) > 28.9340142 and a wider contraction range for k² − d: registration request"
+  author: cyanseek
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    The account cyanseek requests registration of six strict lower bounds, s(832) >
+    28.9340142, s(833) > 28.9676771, s(891) > 29.9385699, s(892) > 29.9698862, s(952) >
+    30.9424512 and s(953) > 30.9717737, and of a uniform extension of the deletion range
+    of T-458: for integers k >= 32 and 0 < x <= 0.015(1.0103k - 25.44), d <= sigma + 2(k -
+    13.864)x - x^2 implies s(k^2 - d) > k - x, with sigma =
+    2197817169088645079/312500000000000000, which the issue says widens the asymptotic
+    range of d from k/6 to k/2. The source is cyanseek/square-contraction-bounds at
+    5ee4e41406d1ab39dd6e3eb5ea10294ce7fcd809 (MIT, adding LICENSE and NOTICE.md to
+    89fe5c63): a written proof, a table of rational witnesses and two Python checkers in
+    exact arithmetic. It takes Poojan Vachharajani's periodic cover (#1331, T-443) and
+    Joost de Winter's contraction argument and line estimate (#1352, T-458) as inputs,
+    gives no matching packings, and says AI assisted the derivations, code, testing and
+    writing.
+  read_through: '2026-12-23T09:31:21Z'
+  results:
+  - key: six-strict-lower-bounds-832-to-953
+    claim: >-
+      Six strict lower bounds for unrestricted unit-square packing: s(832) > 28.9340142,
+      s(833) > 28.9676771, s(891) > 29.9385699, s(892) > 29.9698862, s(952) > 30.9424512
+      and s(953) > 30.9717737, the counts k^2 - 9 and k^2 - 8 at k = 29, 30 and 31, by
+      finite substitutions in de Winter's contraction of Vachharajani's side-23 periodic
+      measure, with margins above 0.0000016 by the issue.
+    source: body
+    register: [T-462]
+  - key: contraction-range-k2-minus-d-k32-onwards
+    claim: >-
+      For integers k >= 32 and 0 < x <= 0.015(1.0103k - 25.44), d <= sigma + 2(k -
+      13.864)x - x^2 implies s(k^2 - d) > k - x, with sigma =
+      2197817169088645079/312500000000000000. In particular s(k^2 - d) > k - (d -
+      sigma)/(2(k - a)) for 8 <= d <= 7 + floor((k - a)/r) with a = 13.92 and r = 5 for k
+      >= 32, and with a = 13.99 and r = 2 for k >= 42, by a proof that takes w = 4 and
+      beta = 0.0103 and keeps the quadratic term.
+    source: body
+    register: [T-462]
+  beads: [think-iu7p, think-82os]
+  answer_bead: think-iu7p
+  replies: []
+  close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body (think-pw1d, lane-t1379); it
+    had no comment, and its body links no attachment. Credit name by the issue: cyanseek,
+    "after Joost de Winter and Poojan Vachharajani"; it gives no other name. The pin it
+    names is cyanseek/square-contraction-bounds at
+    89fe5c63d4ce3cc1a78efbaeb4272b9ee59dd4de (07:27:53Z on 23 December 2026, 93 seconds
+    before the issue, "Extend the contraction range and certify six strict packing
+    bounds"), which was the head of the only branch and the repository's only commit when
+    it was read on 23 December from a clone made without a checkout, by `git log`, `git
+    show --stat` and `git ls-tree`: 5 files and 16,053 bytes, README.md, proof.md (93
+    lines), bounds.csv (7 lines), check.py (103 lines) and board_check.py (127 lines). The
+    tree holds no licence file, and no file was opened, so a licence stated in the README
+    would not have been seen. The commit carries no trailer; the AI statement is the
+    issue's, which names no system. Nothing is retained, nothing was built and no program
+    was run. cyanseek/square-contraction-bounds is not a watched repository: no source in
+    the register, no packet's acquisition record and no entry of the site's other projects
+    names it, and intake-watch.yaml takes a read only of a repository the record cites, so
+    no read of it is entered there.
+
+    Stated by the issue and not checked. `python3 -B check.py` is self-contained, on the
+    Python 3.10 standard library in exact integer and rational arithmetic, and verifies
+    the six inequalities and the signs and increments of the uniform result in about 0.07
+    s. `python3 -B board_check.py incumbent.board.json` reads the board of
+    pj-mathematician/square-packing-proofs at e544dcb0 (k2minus7-family/board/), checks
+    its digest, rebuilds the aggregate data for k = 29 to 34 and evaluates the six budgets
+    with the full line reserve, in about 0.30 s. The intercept 31.06575 of the line
+    reserve is the lower estimate of Section 6 of de Winter's note. The two checkers share
+    authorship, geometry, parameter table and reference measure, and only the second reads
+    the board. The work takes the reviewed geometric inequality and the one-tile cover as
+    inputs and does not reprove them, does not rerun the side-23 pose enumeration, and
+    gives no packings. The needed coefficient comparisons reduce to two affine
+    inequalities.
+
+    What the record holds, as facts. The six counts are beyond the 324-case corpus and
+    open; each is at most k by monotonicity from s(k^2 - 7) = k (T-443), and this pass
+    did not look up the smaller sides the record's beyond-horizon rows hold. The
+    six claimed sides are 144670071/5000000, 289676771/10000000, 299385699/10000000,
+    149849431/5000000, 2417379/78125 and 309717737/10000000. T-458 (de Winter, #1352,
+    registered 20 December at V3/C2) holds 2896767/100000 at 833, 598771/20000 at 891,
+    749247/25000 at 892, 773561/25000 at 952 and 3097177/100000 at 953: the issue's five
+    previous values are these, and its increases 0.0000071, 0.0000199, 0.0000062,
+    0.0000112 and 0.0000037 are the exact differences 71/10000000, 199/10000000,
+    31/5000000, 7/625000 and 37/10000000. At 832 = 29^2 - 9 no result is scoped to the
+    count: T-458's formula for d = 9 starts at k = 32, T-454 stops at 733 and T-457 at
+    316, so the record's bounds there are the general ones: Hosono's closed form a(832) =
+    28.896296516031... (T-180, every non-square N >= 49, at V3/C3 since 20 December) and,
+    below it, Karakuş's 1/2 + sqrt(832 - 28 + 1/4) = 28.8593018249 (T-083).
+    `devtools.assemble_n1024_lower_bounds`, run here for the six counts, still labels the
+    first of these reported at V0/C1 and the second the verified floor; that is noted and
+    not changed. The issue's previous value at 832, 28.931751402, is a row of the table of
+    #1290 (lower_bounds_dec16/best.csv of JoostdeWinter/square-packing, linked at c2621e8,
+    which the watch has read through): #1290's entry closed its rows beyond the corpus
+    without replay, so main holds no such row, and the value was not read here. Against it
+    the claim's increase is 0.002262798; against main's T-180 it is 0.037717683969, and
+    against T-083 0.0747123751.
+
+    The uniform claim against T-458, as arithmetic on the two statements and no check of
+    either proof. sigma is T-443's and T-458's constant, 7.0330149410836.... T-458 gives
+    s(k^2 - d) > k - (d - sigma)/(2(k - 14)) for k >= 32 and 8 <= d <= 7 + floor((k -
+    14)/6). The claim's first row replaces 14 by 13.92 and 6 by 5, so its subtracted term
+    is smaller wherever T-458 applies; the two ranges of d agree at k = 32 and 33 (d <=
+    10) and the claim's is wider from k = 34 (d <= 11 against 10). Its second row, from k
+    = 42, replaces 14 by 13.99 and reaches d <= 7 + floor((k - 13.99)/2): 21 against 11 at
+    k = 42, 50 against 21 at k = 100, which is the k/2 against k/6 the issue states. Within
+    the 1024 counts the record's assembly covers, the first row would raise T-458's bounds
+    at k = 32 by 0.000118852637, 0.000241763158 and 0.000364673679, at 1016, 1015 and 1014
+    (to 31.973258156556, 31.945603289299 and 31.917948422043); every other count it
+    reaches is above 1024. T-458 also holds s(k^2 - 8) > k - 0.95/k for every k >= 10;
+    below k = 32 the claim touches that only at 833, 892 and 953. The families
+    s(k^2 - 6) = k (T-424 to T-427) and s(k^2 - 7) = k (T-437, T-439, T-442, T-443) are
+    exact values at d <= 7 and are inputs here, not claims. #1375's Lean form of the
+    side-23 board is pending on think-5xc6; this issue uses the v1.3.0 board that T-443
+    pins. If registered and confirmed, the six bounds would raise the lower bound at 832
+    above T-180's general one and replace T-458's endpoints at the other five, and the
+    uniform statement would sharpen and widen T-458's for k >= 32.
+
+    The issue carries the label `intake`; no case label applies, since every count is
+    above 324. No review bead was opened in this pass: think-iu7p holds the import, and a
+    stage 4 lane is the coordinator's to open. It was opened afterwards as think-82os
+    (lane-r1379), and the review is on main, as the note below records.
+
+    Open for the owner in think-iu7p, not decided: the credit line for an account that
+    gives no other name, and how it stands after de Winter and Vachharajani, whom the
+    issue credits for the cover, the contraction argument and the line estimate; what may
+    be retained from a repository with no licence file; whether five increases of
+    0.0000037 to 0.0000199 over T-458's endpoints, from the same measure and argument
+    with other parameters, are recorded as results of their own, and whether they
+    supersede T-458's endpoints at those counts; whether the uniform statement is a result
+    of its own or an extension recorded with T-458, and what its scope lists when all but
+    three of its counts are above 1024; the rung it can reach, since T-458's written
+    reduction stands at C2 and this adds a written proof whose two checkers share an
+    author; and whether the 832 row is compared with #1290's unreplayed table or with
+    main alone. Also for the owner or the coordinator: the assembler's stale label for
+    T-180 beyond the corpus, noted above.
+
+    The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
+    docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+    (lane-r1379, think-82os; receipts in
+    packing/resources/web/cyanseek-1379-review-2026-12-23/), merged in #1383, on the
+    source at this entry's pin, 89fe5c63d4ce3cc1a78efbaeb4272b9ee59dd4de. Its verdict, as
+    it states it: "Both claims follow, by exact rational arithmetic, from two results
+    `main` already holds, and that arithmetic was verified here", with no blocking
+    finding, and: "This review does not re-audit the two inputs, so the claims are as
+    strong as the weaker of them". The inputs are Vachharajani's periodic measure (T-443,
+    V3/C3) and de Winter's contraction inequality, Section 7 of the note behind T-458
+    (V3/C2). It also read a second commit of the source,
+    5ee4e41406d1ab39dd6e3eb5ea10294ce7fcd809, which adds an MIT LICENSE and a NOTICE.md
+    and leaves the five files byte-identical; the note above, made at the first commit,
+    found no licence file. NOTICE.md and the issue's addendum name OpenAI's Codex.
+
+    Verified there, given the inputs, by checkers independent of the source's two
+    programs. The six bounds: each row of bounds.csv meets every hypothesis of the note
+    and has positive exact margin, by a checker frozen before the source was opened; each
+    decimal of the issue is the rational witness itself, so the strict inequality is
+    proved at exactly the stated value; each side raised by 1e-5 is rejected. The general
+    statement: two affine inequalities and one guard, derived by the reviewer before the
+    source's proof was read, hold for every integer k >= 32, and k >= 32 and the constant
+    13.864 are tight for the source's choice of parameters. The two corollary rows: two
+    sufficient inequalities for every k, and 51,827 pairs (k, d) evaluated directly to k =
+    400 with no failure. The board aggregates, recomputed from Vachharajani's board at the
+    digest of the #1331 and #1352 custody: 76 of 76 checks, and the line integral at k =
+    29 is 31.0657589128..., so the reserve 31.06575 the source uses is valid. The standing
+    values on main are there as the note above gives them, and the row of #1290's table at
+    832, 28.931751402, was read there.
+
+    Reproduced there with the source's programs, each read in full first: check.py and
+    board_check.py both exit 0, and the slacks and twelve margins they print equal that
+    lane's. Not checked there: the two inputs, Sections 2 to 8 of de Winter's note not
+    being re-audited and the side-23 enumeration behind T-443 not rerun, so that a defect
+    in either would carry to every claim of the issue; any k above 400 by direct
+    evaluation, the affine argument covering every k; and who cyanseek is.
+
+    Its findings, all notes or minor. F7, which it puts first: the second corollary row is
+    only partly above what main holds, since beyond d of about 0.31k Hosono's closed form
+    (T-180, V3/C3) already gives the larger bound; to k = 400, 22,430 of its 37,067 pairs
+    are above T-180 and all 14,760 of the first row's are, so the widening from k/6 to k/2
+    is true of the inequality and overstates what is new. F1: all six bounds need the
+    reserve 31.06575, which the note behind T-458 states and its own formula does not use;
+    with 31 every row fails. F2: the six sit at the reach of the inequality, a float
+    search along the guard boundary finding nothing above them by more than one unit in
+    the seventh place. F3: the two baselines at 832, as above. F6: the input is the
+    inequality, which T-458's record does not state; under the composition rule a bound
+    resting on it stands no higher than V3/C2, the class being the owner's. F4, minor: an
+    unneeded guard. F5, minor and outside the issue: the assembler's label for T-180,
+    noted above and now tracked as think-d68y.
+
+    It registers nothing. Triage stays pending, the two results stay queued on think-iu7p,
+    and every owner question stays open, the review's six among them: the three-name
+    credit line; the evidence class and what counts as confirmation; whether the general
+    statement is recorded as a family, and with which scope given F7; whether the five
+    small gains are recorded; which comparison the record states at 832; and whether the
+    input inequality is stated on the record in its own right. The wait of the second
+    result, corrected in this pass: the sweep read it as waiting on #1352, closed on 20
+    December, from a sentence of its not_registered that cited #1352 as T-458's issue
+    beside the word "holds". Nothing here waited on #1352, which was the registration of
+    T-458. The sentence is reworded, and the result carries `blocked_on` think-iu7p, the
+    bead that holds the owner's decisions it does wait on: the review's questions on
+    credit, on the evidence class, on whether and with what scope the statement is
+    recorded as a family, and on whether the input inequality is stated on the record.
+
+    Stage 5 registration (23 December 2026, Wave 5A): registered at V3/C2 (S3) as T-462,
+    covering both the six beyond-horizon strict bounds (832, 833, 891, 892, 952, 953) and
+    the wider uniform k >= 32 contraction range, crediting cyanseek after Joost de Winter
+    and Poojan Vachharajani (MIT licence at 5ee4e41406d1; zero third-party source bytes
+    retained in Git under OR-18).

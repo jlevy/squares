@@ -1,0 +1,11 @@
+s(832) > 28.9340142   margin x 10^9 >= 3069
+s(833) > 28.9676771   margin x 10^9 >= 1708
+s(891) > 29.9385699   margin x 10^9 >= 3233
+s(892) > 29.9698862   margin x 10^9 >= 2171
+s(952) > 30.9424512   margin x 10^9 >= 3749
+s(953) > 30.9717737   margin x 10^9 >= 1670
+positive affine slack at 32 89384341258195566943/15625000000000000000000 increment 199296232053439/312500000000000
+positive affine slack at 32 37866101662618810340744988083/19531250000000000000000000000 increment 224960278428589895443/781250000000000000000
+linear corollary from 32 with offset 13.92 and divisor 5
+linear corollary from 42 with offset 13.99 and divisor 2
+PASS six endpoints and uniform arithmetic

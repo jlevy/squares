@@ -1,0 +1,35 @@
+== vanishing-tilt/one_scale.py
+{'words': 115, 'assignments': 6656, 'empty': 3424, 'limit': 1935, 'turn': 1005, 'sign': 292}
+PASS
+cpu 2.741+0.008 wall 7.918
+exit 0
+== vanishing-tilt/check_units.py
+{'words': 115, 'assignments': 6656, 'empty': 3424, 'limit': 1935, 'turn': 1005, 'sign': 292}
+PASS
+cpu 3.324+0.004 wall 8.224
+exit 0
+== vanishing-tilt/all_words.py
+{'words': 720, 'pairs': 4000, 'assignments': 40384, 'empty': 21312, 'limit': 10492, 'turn': 6500, 'sign': 2080}
+PASS all words
+cpu 18.334+0.008 wall 45.847
+exit 0
+== vanishing-tilt/exact_census.py
+{'words': 115, 'assignments': 6656, 'empty': 3424, 'scale': 2935, 'sign': 292, 'manual': 5}
+Remaining 5 [('130524', '01000010'), ('130524', '01000110'), ('130524', '01100010'), ('130524', '01100110'), ('135024', '0000000')]
+cpu 1.481+0.004 wall 3.937
+exit 0
+== tilt/constants.py
+PASS rational bounds
+cpu 0.027+0.004 wall 0.078
+exit 0
+== tilt/quarter.py
+PASS permutations 720 opposing pairs 4000 assignments 40384
+Exclusions by round [(1, 36096), (2, 4236), (3, 48), (4, 4)]
+cpu 1.855+0.004 wall 4.628
+exit 0
+== tilt/quarter_exact.py
+PASS permutations=720 pairs=4000 assignments=40384
+Opposing pairs per word {5: 422, 6: 212, 7: 72, 8: 12, 9: 2}
+First closing round {1: 36096, 2: 4236, 3: 48, 4: 4}
+cpu 3.479+0.012 wall 8.768
+exit 0

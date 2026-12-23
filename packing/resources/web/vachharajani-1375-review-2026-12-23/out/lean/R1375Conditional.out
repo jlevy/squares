@@ -1,0 +1,45 @@
+R1375Conditional.lean:24:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+R1375Conditional.lean:47:2: warning: Try this: intro word name hit seven avoids side below tiles packing owner same model
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+R1375Conditional.lean:52:2: warning: Try this: intro word name hit seven avoids side below tiles packing owner same model
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+'SqPack.T3.Opus.R1375.lastOk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Opus.R1375.part_of_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Opus.R1375.optimal_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Opus.R1375.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Opus.R1375.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Rack38.rack_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.DeWinterCensus63.optimal_of_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Opus.AngleWindow.bound_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Opus.Engine.strictBy_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SqPack.T3.Opus.Engine.paid_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+SqPack.T3.Rack38.rack_property : ∀ (tile : SqPack.USq),
+  tile.closedSet ⊆ SqPack.box ↑SqPack.T3.ControlBoard.board →
+    ∃ idx,
+      SqPack.T3.CutModel.ownNorm tile (SqPack.T3.ReplayState.plane (SqPack.T3.ControlBoard.config.location idx)) ≤
+        ↑SqPack.T3.ControlBoard.config.core
+@SqPack.T3.Opus.AngleWindow.bound_angle : ∀ {count : ℕ} {side : ℝ} {tiles : Fin count → SqPack.USq},
+  SqPack.IsPacking side tiles →
+    side ∈ Set.Icc (67 / 10) SqPack.ThirtyEight.rackSide →
+      ∀ (chart : SqPack.T3.Opus.AngleWindow.Certificate (SqPack.ThirtyEight.onRack side ∘ tiles)), 6 + √2 / 2 ≤ side
+@SqPack.T3.Opus.R1375.conditional : ∀ {stock : Array UInt64},
+  SqPack.T3.Opus.Engine.CfgOk SqPack.T3.Opus.Engine.cfg48 SqPack.T3.Opus.Engine.mid48 →
+    SqPack.T3.Opus.Engine.CfgOk SqPack.T3.Opus.R1375.fine
+        (SqPack.T3.Opus.Engine.midOf
+          (SqPack.T3.Opus.Engine.finer (SqPack.T3.Opus.Engine.finer SqPack.T3.Opus.Engine.gridS))) →
+      SqPack.T3.Opus.Engine.settles SqPack.T3.Opus.Engine.cfg48 61 302 stock = true →
+        (∀ p < 12007,
+            SqPack.T3.Opus.Engine.blocks SqPack.T3.Opus.Engine.cfg48 61 302 stock SqPack.T3.Opus.R1375.last 12007 p
+                (p + 1) =
+              true) →
+          SqPack.IsOptimal 38 (6 + √2 / 2)

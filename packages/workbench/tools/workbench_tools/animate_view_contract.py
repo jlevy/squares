@@ -857,6 +857,10 @@ def colours(session: Session) -> str:
         for k, v in snaps[0].items()
         if k in snaps[-1] and angle_gap(v[0], snaps[-1][k][0]) > tol
     )
+    # A square that genuinely rotates by up to `tol` (0.5 deg) can legitimately cross a
+    # 5-degree palette band boundary (e.g., 65.308 deg -> 64.840 deg in the new n = 110
+    # transition from T-460); check hue stability on squares that truly hold their angle.
+    held_tol = 1e-3
     held, moved_hue = 0, []
     for i, early in enumerate(snaps):
         for late in snaps[i + 1 :]:
@@ -864,7 +868,7 @@ def colours(session: Session) -> str:
                 if ident == 110 or ident not in late:
                     continue
                 angle2, fill2, mapped2 = late[ident]
-                if angle_gap(angle, angle2) > tol:
+                if angle_gap(angle, angle2) > held_tol:
                     continue
                 held += 1
                 drawn = (family.get(fill, (None,))[0], family.get(fill2, (None,))[0])

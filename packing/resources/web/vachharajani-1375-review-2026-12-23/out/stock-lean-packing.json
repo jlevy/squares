@@ -1,0 +1,271 @@
+{
+ "stock_sets": 15588,
+ "distinct": 15588,
+ "all_below_2_pow_45": true,
+ "size_min_max": [
+  8,
+  29
+ ],
+ "gobel_control": {
+  "placements": [
+   {
+    "symmetry": 0,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     71951212544
+    ],
+    "vacant_marks": [
+     [
+      13,
+      14,
+      21,
+      23,
+      30,
+      31,
+      36
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   },
+   {
+    "symmetry": 1,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     17392074752
+    ],
+    "vacant_marks": [
+     [
+      17,
+      18,
+      21,
+      23,
+      26,
+      27,
+      34
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   },
+   {
+    "symmetry": 2,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     212206592
+    ],
+    "vacant_marks": [
+     [
+      10,
+      17,
+      18,
+      21,
+      23,
+      26,
+      27
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   },
+   {
+    "symmetry": 3,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     3231736064
+    ],
+    "vacant_marks": [
+     [
+      8,
+      13,
+      14,
+      21,
+      23,
+      30,
+      31
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   },
+   {
+    "symmetry": 4,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     71951212544
+    ],
+    "vacant_marks": [
+     [
+      13,
+      14,
+      21,
+      23,
+      30,
+      31,
+      36
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   },
+   {
+    "symmetry": 5,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     212206592
+    ],
+    "vacant_marks": [
+     [
+      10,
+      17,
+      18,
+      21,
+      23,
+      26,
+      27
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   },
+   {
+    "symmetry": 6,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     17392074752
+    ],
+    "vacant_marks": [
+     [
+      17,
+      18,
+      21,
+      23,
+      26,
+      27,
+      34
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   },
+   {
+    "symmetry": 7,
+    "every_square_has_a_mark_within_rho": true,
+    "squares_with_tied_nearest_marks": 0,
+    "no_mark_of_one_square_inside_another": true,
+    "vacant_sets": [
+     3231736064
+    ],
+    "vacant_marks": [
+     [
+      8,
+      13,
+      14,
+      21,
+      23,
+      30,
+      31
+     ]
+    ],
+    "some_image_inside_a_stock_set": false
+   }
+  ],
+  "stock_contradicts_the_packing": false,
+  "meaning": "a stock set W asserts that no squares can stand on the marks outside W; a real packing whose vacant marks lie in W would stand on them"
+ },
+ "sample": [
+  "SqPack.T3.Opus.Part08149.won_8149._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part02753.won_2753._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part04667.won_4667._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part08971.won_8971._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part11922.won_11922._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part11366.won_11366._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part01633.won_1633._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part03916.won_3916._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part02133.won_2133._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part11082.won_11082._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part11814.won_11814._native.native_decide.ax_1",
+  "SqPack.T3.Opus.Part04993.won_4993._native.native_decide.ax_1"
+ ],
+ "sampled_parts": [
+  {
+   "part": 1633,
+   "least_sets": 977,
+   "settled_by_stock": 789,
+   "left_to_a_search": 188
+  },
+  {
+   "part": 2133,
+   "least_sets": 956,
+   "settled_by_stock": 759,
+   "left_to_a_search": 197
+  },
+  {
+   "part": 2753,
+   "least_sets": 941,
+   "settled_by_stock": 753,
+   "left_to_a_search": 188
+  },
+  {
+   "part": 3916,
+   "least_sets": 910,
+   "settled_by_stock": 728,
+   "left_to_a_search": 182
+  },
+  {
+   "part": 4667,
+   "least_sets": 934,
+   "settled_by_stock": 739,
+   "left_to_a_search": 195
+  },
+  {
+   "part": 4993,
+   "least_sets": 912,
+   "settled_by_stock": 730,
+   "left_to_a_search": 182
+  },
+  {
+   "part": 8149,
+   "least_sets": 939,
+   "settled_by_stock": 732,
+   "left_to_a_search": 207
+  },
+  {
+   "part": 8971,
+   "least_sets": 959,
+   "settled_by_stock": 743,
+   "left_to_a_search": 216
+  },
+  {
+   "part": 11082,
+   "least_sets": 959,
+   "settled_by_stock": 750,
+   "left_to_a_search": 209
+  },
+  {
+   "part": 11366,
+   "least_sets": 921,
+   "settled_by_stock": 744,
+   "left_to_a_search": 177
+  },
+  {
+   "part": 11814,
+   "least_sets": 978,
+   "settled_by_stock": 790,
+   "left_to_a_search": 188
+  },
+  {
+   "part": 11922,
+   "least_sets": 879,
+   "settled_by_stock": 714,
+   "left_to_a_search": 165
+  }
+ ]
+}

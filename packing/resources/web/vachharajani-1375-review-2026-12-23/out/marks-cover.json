@@ -1,0 +1,17 @@
+{
+ "marks": 45,
+ "rho": "9999/20000",
+ "board_side": "83839/12500",
+ "marks_symmetric_under_both_reflections": true,
+ "angle_range": "theta in [0, 2 atan(p/2^40)] with (1 + p/2^40)^2 >= 2, so [0, pi/4] is covered",
+ "centre_range": "x <= B/2, every y",
+ "boxes": 129285,
+ "proved_by_one_mark": 64643,
+ "dropped_outside_centre_domain": 0,
+ "max_depth": 28,
+ "open_boxes": 0,
+ "first_open": [],
+ "uncovered_pose": null,
+ "cover_proved": true,
+ "cpu_seconds": 1.3
+}

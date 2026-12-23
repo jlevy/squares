@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1379 (a report of 23 December 2026: six strict lower bounds at 832, 833,
+  891, 892, 952 and 953 and a wider deletion range for the contraction family of T-458)
+  in packing/campaign/result-requests.yaml with triage pending, each result queued under
+  its import bead. Records the watch read of main of 23 December in
+  packing/campaign/intake-watch.yaml. Registers no result, changes no rung or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).
