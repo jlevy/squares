@@ -5,10 +5,19 @@ title: "Efficiency: fast local pre-push gate for site/renderer PRs (check_site_s
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels: []
 dependencies: []
 created_at: 2026-12-23T21:39:41.066Z
-updated_at: 2026-12-23T21:39:41.066Z
+updated_at: 2026-12-23T21:40:41.795Z
 ---
 Retrospective from PR #1398 (2026-12-23): four separate 15-minute CI round-trips were spent catching checks that each run in <10s locally: (1) check_site_scripts family registration, (2) check_documentation / render_document_map, (3) check_release_impact --baseline-ref origin/main, (4) suite_files check unrecorded shard share and HTML byte budgets (news.html < 700 KB), and (5) per-test wall blowup when news_page() called uncached overview_data.load() (~40s) inside a 15-call loop in test_changelog.py. Action items: (a) make packing-validate work cleanly in linked worktrees (resolve repo root from cwd/git-toplevel rather than symlinked .venv), (b) run all 5 fast static/budget checks in one sub-15s pre-push step without short-circuiting so all failures surface at once, (c) enforce a local per-test wall warning (e.g. >5s) in --edit / targeted pytest runs so accidental O(N) heavy-loader calls fail immediately locally rather than after 15 minutes on hosted CI, and (d) investigate why overview_data.load() takes ~40s uncached.
+
+## Notes
+
+Guideline & process retrospective (reviewing tbd general-testing-rules & ci-and-gates-rules after PR #1398):
+1. Non-short-circuiting fast pre-push tier (<15s): run check_site_scripts, check_documentation, check_release_impact --baseline-ref origin/main, suite_files check, check_colour_tokens, check_no_embedded_js, ruff, basedpyright, biome, tsc in one pass without short-circuiting so all contract misses surface together before pushing.
+2. Worktree-safe unified gate: packing-validate must resolve REPO/ROOT from cwd/git-toplevel rather than symlinked .venv; never fall back to ad-hoc hand-picked checks when the unified gate fails to launch.
+3. Local duration as a hard defect signal (candidate addition to general-testing-rules): run targeted pytest with --durations=5 during development; treat any unit test >2s (e.g. 3m48s for 5 tests when overview_data.load() took ~40s uncached) as an immediate performance defect to profile before pushing.
+4. Caller latency audit: whenever adding a data load to an existing renderer/helper (like news_page()), grep all test callers (test_changelog.py called news_page() 15x in a loop) and stay within its latency class (0.3s mtime-cached results.yaml vs 40s overview_data.load()).
+5. Fast single-page HTML byte-budget checks: expose per-page budget assertions (<2s) in the fast tier instead of waiting 7 minutes for Certificate page / overview.
