@@ -4610,3 +4610,27 @@ repositories:
       is entered here; the issue's entry records the pin. 1376, 1377, 1378, 1380, 1382
       and 1383 are the project's own pull requests, 1381 is this pass's, and no issue
       newer than 1379 existed when main was read again after #1380 merged.
+  # The records pass of 23 December 2026 after the six stage 4 reviews of that day,
+  # lane-rec1223b (think-imeh).
+  - url: https://github.com/jlevy/squares
+    read_through: 50611d022ddbb274ae1bc9d7872b6ed7a1bee0ad
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1382: the 30 commits past the 6e1ee3c read, four merges of 23
+      December. #1377 (09:05:36Z) lands the stage 4 review of issue 1357, FFMeat's Lean
+      proof of the exact value at 28, with 9 of its 27 compiled evaluations recomputed;
+      #1383 (09:31:21Z) the stage 4 review of issue 1379, cyanseek's six lower bounds and
+      wider contraction range, verified given T-443 and the inequality behind T-458; and
+      #1382 (09:33:52Z) the stage 4 review of issue 1375, Vachharajani's Lean proofs of
+      s(38), two cells and two families, with none of the 12,031 evaluations for 38
+      replayed: each a review document and a packet under packing/resources/web/, of 65,
+      25 and 65 files, with rows in the document map and SYNOPSIS.md, and no registry
+      record. #1381 (09:18:48Z) is the triage of issue 1379 by lane-t1379, entered with
+      triage pending under think-iu7p, with one watch read and one release record.
+      Nothing under packing/frontier/ changes, on 163 changed files. Main retains all of
+      it. Nothing to import. This pass adds to the entries for issues 1357, 1359, 1360,
+      1363 to 1373, 1375 and 1379 a note of what the review of each verified, reproduced
+      and left unchecked, and registers nothing. Looked at on 23 December 2026 at 10:07Z:
+      `check_requests --github` reported no difference between the record and the
+      repository, no issue newer than 1379 existed, and 1376 to 1378 and 1380 to 1383
+      are the project's own pull requests.
