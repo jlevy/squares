@@ -4698,6 +4698,42 @@ repositories:
       import. Read from a clone made without a checkout, by `git log`, `git show --stat`
       and `git ls-tree` alone: no file was opened, so the licence and the notice are as
       the review states them. Nothing retained, nothing checked, nothing run.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: f51bc3f420c87b158e55cb6780f9aebd0e0900e0
+    read_on: '2026-12-23'
+    bead: think-c2ve
+    note: >-
+      One commit past the 6e51f3b read: the head f51bc3f (14:39:38Z on 23 December 2026,
+      "non optimality of Göbel packings, and general upper bound construction"), 47
+      files, 33 added and 14 changed, 6,602 added lines. Its message is that subject line
+      alone. By the paths of `git show --stat` it adds results/goebel-packings.md; two
+      papers, papers/smaller-squares-for-goebel-packings and
+      papers/upright-squares-and-diamonds (tex and pdf); twelve Lean modules under
+      SquarePacking/Finite/Goebel/ (Assembly, Average, Bands, Comparison, Composition,
+      Cutoffs, Families, Savings, Sharp, Strips, Upper, Variable) and
+      SquarePacking/Finite/Diamonds.lean; WastedSpace/FixedOrientations/Improvement.lean;
+      verification/external/goebel/ with verify.py, unit_squares.py, figures.py,
+      witnesses.json, comparison.csv and data (packing.csv of 1,310 lines, credits.csv);
+      verification/Axioms.lean and Signatures.lean; and four figures, among them
+      docs/assets/goebel-1102.svg, goebel-1309.svg and goebel-1544.svg. It changes
+      results/orientations.md, results/square-packing.md, the README and the papers'
+      index. No file was opened, so what the new page and papers state, at which counts
+      and with which sides, is not known here. Against the record, by the paths alone:
+      the subject line speaks of packings of Göbel's that are not optimal and of an upper
+      bound construction, which would be upper bounds at counts where the best known
+      packing is Göbel's, and the three figure names are numbers above 1024; main's
+      register of upper bounds ends at 1024, where Göbel's packing is the standing
+      witness at 636 among others. It touches no path of the results the record holds
+      from this source: SquarePacking/Finite/SixDeletions and SevenDeletions (#1309,
+      #1333, T-437) are unchanged in this commit. T-298 and the families s(k^2 - 7) = k
+      of T-439, T-442 and T-443 are exact values attained by the grid, which an upper
+      bound cannot lower; and whether the count 38 of #1375, where Göbel's packing is
+      the upper bound whose optimality that issue claims, is among the commit's counts
+      could not be told from the paths. No issue reports any of it. think-c2ve, which
+      holds this source's unreported orientation and tilt results for the owner, holds
+      this commit too, and the owner decides import or read. Read from a clone made
+      without a checkout, by `git log` and `git show --stat` alone. Not imported, nothing
+      retained, nothing checked, nothing run.
   - url: https://github.com/jlevy/squares
     read_through: 11fee112f78cb2b9f21f1ab8dd4f1de86a270355
     read_on: '2026-12-23'
