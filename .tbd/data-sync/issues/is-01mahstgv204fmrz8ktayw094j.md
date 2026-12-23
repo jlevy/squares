@@ -3,9 +3,9 @@ type: is
 id: is-01mahstgv204fmrz8ktayw094j
 title: "Records pass 23 Dec (d): owner replies on 1359, 1365, 1366, 1367, 1369, 1370, 1371, 1390; viftode4's comment on 1279; main read"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T15:55:22.337Z
-updated_at: 2026-12-23T17:34:59.910Z
+updated_at: 2026-12-23T18:07:16.710Z
 started_at: 2026-12-23T15:55:36.364Z
+closed_at: 2026-12-23T18:07:16.710Z
+close_reason: Merged in PR 1394
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 272
+version: 273
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -154,7 +154,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T17:55:29.350Z
+updated_at: 2026-12-23T18:07:17.837Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -293,3 +293,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~17:45Z: records lane reported PR 1394 at head dd493521 (rebuilt on wave 5b): eight owner replies (1359-1371, 1390 x2) recorded with fact notes, 1279's comment (viftode4 asks for the coordinates behind the Cats and boxes values at 730 and 785; no material), review notes for 1390 and 1385's findings, watch reads, stale sentences after wave 5b dated. CI red on a suite-c 900 s timeout again (two earlier heads green); not re-run. Mismatches recorded as facts: the replies say "ACCEPTED (V3/C3)" and "zero defects" while main holds no rung and the reviews list findings and owner questions; "all 15 pass option D" is wrong at 636 on 1369; licence wording on 1390. New since: issue 1395 (de Winter, 16:57Z, fourteen upper bounds 342..999), ten more owner replies and closes of 1360, 1361, 1364, 1385, a de Winter comment on 1278. Lanes: think-a5ew (triage of 1395 and the rest as the next commit on PR 1394), think-2gxj lane-r1395 (blind review). Main's head 84f21d8a has a failed slow-lane check (the other session's merge).
 
 2026-12-23 17:52Z cycle: main unchanged (84f21d8a). Sweep (intake1223o.log): nothing beyond what the records lane already carries on draft PR 1394 (now at head e92cc735, CI pending): issue 1395, comments on 1278 and 1279, closes of 1360, 1361, 1364, 1385, the replies, four watch reads. Running: records lane (think-9exy, think-a5ew), review of 1395 (think-2gxj), 1357 replay (think-f2nh). Disk 13 GB free.
+
+2026-12-23 ~18:30Z: PR 1394 merged at head e92cc735 (CI 16 success, no re-run). On main: entry 1395 (import bead think-8c88, pin de Winter 8ae6f7c6, 14 counts mapped; overlaps 999 with 1278, 461 with 1369, 605 with 1362); 20 owner-account replies of today recorded with fact notes; closes of 1360, 1361, 1364, 1385; comments on 1278 (de Winter corrects pinwheel credit: first of the type Guilherme Dias da Fonseca's 109 of 6 Nov, his own 157 from issue 958) and 1279; review notes on 1390 and 1385; watch reads; stale sentences dated. think-9exy and think-a5ew closed. Reply-vs-main mismatches for the owner: 1358's reply names counts 934, 963, 998 where issue, entry and review hold 934, 982, 993; 1385's reply and T-463's claim say "all 324 counts" while PR 1391's review found count 259 has no exact description, and say feasibility and strict local minimality were verified in full where that review's F-4/F-5 say not at 211, 308 and about ten rows; 1361's reply says exact-side houses while results.yaml kind is upper-bound and its second result (41 quadratic forms) is still queued; "ACCEPTED (V3/C3)" on ten issues whose results are queued, not registered; "0 defects" beside major findings on 1357, 1368, 1375.
