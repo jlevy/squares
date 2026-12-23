@@ -1714,3 +1714,76 @@ def test_a_space_hash_outside_quotes_is_refused_rather_than_cut(tmp_path: Path) 
 def test_no_committed_changelog_value_is_cut_by_a_comment() -> None:
     text = render_changelog.SRC.read_text(encoding="utf-8")
     assert render_changelog.inline_comments(text) == []
+
+
+def test_editorial_guard_rejects_raw_unicode_and_backticked_fake_math() -> None:
+    """News titles and prose must use LaTeX `$...$` rather than raw Unicode math,
+    plain-text `s(...)`, or inline-code fake math (`think-zahh`)."""
+    bad_cases = [
+        ("title", "Proof of s(38) = 6 + \u221a2/2"),
+        ("title", "Family s(k\u00b2 \u2212 7) = k for k \u2265 11"),
+        ("title", "Confirmed s(30) = 6"),
+        ("title", "Record packing at `n = 30`"),
+        ("summary", "Proves s(30) = 6 for thirty squares."),
+        ("summary", "Proves `s(30) = 6` for thirty squares."),
+        ("summary", "Closes `n = 30` at side 6."),
+        ("summary", "Bounds hold for `k \u2265 9`."),
+        ("summary", "Holds for all k \u2265 10."),
+        ("details", "Verified over `Q(\u221a2)` and `n <= 324`."),
+        ("details", "Covers `n = 1..324` and `O(x^{3/5})`."),
+    ]
+    for field, value in bad_cases:
+        data = document()
+        data["entries"][0][field] = value
+        with pytest.raises(
+            ValueError, match=r"LaTeX|Unicode math|unformatted math|inline code"
+        ):
+            render_changelog.validate(data)
+
+    # Proper LaTeX math and real code identifiers pass cleanly.
+    good = document()
+    good["entries"][0]["title"] = r"Proof of $s(38) = 6 + \sqrt{2}/2$ (T-466)"
+    good["entries"][0]["summary"] = (
+        r"Proves $s(k^2 - 7) = k$ for $k \ge 11$ (`T-466`, `V3/C3`) with `verify_exact.py`."
+    )
+    good["entries"][0]["details"] = (
+        r"Checked over $\mathbb{Q}(\sqrt{2})$ with zero `native_decide` calls."
+    )
+    render_changelog.validate(good)
+    github = render_changelog.render_markdown(good)
+    assert r"#### Proof of $s(38) = 6 + \sqrt{2}/2$ (T-466)" in github
+
+
+def test_editorial_guard_rejects_license_in_news_opening_and_renders_metadata_footer() -> None:
+    """License information belongs in the quiet `license` metadata slot at the bottom of
+    a News item, never in its opening sentence (`think-non5`)."""
+    for opening in (
+        "Author's MIT-licensed proof establishes $s(30) = 6$.",
+        "Author's Apache-2.0 Lean 4 release proves $s(38) = 6 + \\sqrt{2}/2$.",
+        "A BSD-licensed package verifies $s(31) = 6$.",
+        "An unlicensed proof claims $s(18) = (7 + \\sqrt{7})/2$.",
+        "Reports a Lean 4 proof (explicit licence requested) of $s(28)$.",
+    ):
+        data = document()
+        data["entries"][0]["summary"] = opening
+        with pytest.raises(ValueError, match="opening sentence mentions license"):
+            render_changelog.validate(data)
+
+    # Recording the license in `license` passes and renders quietly in `site-news-records`.
+    clean = document()
+    clean["entries"][0]["summary"] = "Proves $s(30) = 6$ for thirty squares."
+    clean["entries"][0]["license"] = "MIT"
+    render_changelog.validate(clean)
+    news = render_changelog.render_news(clean)
+    article = news.split('data-news-entry="admission">', 1)[1].split("</article>", 1)[0]
+    records = article.split('<div class="site-news-records sans-text">', 1)[1]
+    assert "<p>License: MIT</p>" in records
+    github = render_changelog.render_markdown(clean)
+    assert "License: MIT." in github
+
+
+def test_committed_changelog_passes_all_editorial_and_math_guards() -> None:
+    """Every committed entry uses LaTeX for math and avoids license boilerplate in News
+    opening sentences."""
+    data = render_changelog.load()
+    assert render_changelog.editorial_findings(data, strict_titles=True) == []

@@ -107,12 +107,14 @@ HOME_DAY = re.compile(
     re.DOTALL,
 )
 #: The most bytes the home page's Changelog section may weigh when it shows more than
-#: its newest day: the 40,000 argued for a section of the home page when it carried
-#: Recently Added (see `RECENT_BYTES`), to stop it becoming a second results table. It
-#: measured 12,073 bytes on 3 November 2026 over 37 lines, and the heaviest three days
-#: the record holds weigh 31,352 before the line cap
-#: (`overview_sections.HOME_CHANGELOG_LINES`) trims them.
-HOME_CHANGELOG_BYTES = 40_000
+#: its newest day: originally 40,000 when it carried Recently Added over 3 days / 37
+#: lines (12,073 bytes on 3 November 2026, before News titles carried server-rendered
+#: KaTeX math and before the preview widened to `HOME_CHANGELOG_DAYS = 7` /
+#: `HOME_CHANGELOG_LINES = 74`). On 23 December 2026, after converting all December News
+#: titles from raw Unicode to KaTeX LaTeX (`think-zahh`), the 4-day / 69-line window
+#: (including 13 math-titled News lines totaling 33,832 bytes of KaTeX markup) measures
+#: 48,540 bytes; the ceiling moves to 64,000 (matching `NEWS_BOX_BYTES`, ~24% headroom).
+HOME_CHANGELOG_BYTES = 64_000
 
 
 @pytest.fixture(scope="module")
