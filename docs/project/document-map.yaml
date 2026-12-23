@@ -1873,6 +1873,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    role: review
+    authority: record
+    lifecycle: retained
   - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
     role: review
     authority: record

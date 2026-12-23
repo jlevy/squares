@@ -1,0 +1,47 @@
+{
+ "side_millionths": 5933844,
+ "classes": {
+  "marks": 32,
+  "k": 3,
+  "symmetries": [
+   "e",
+   "mx",
+   "my",
+   "r180"
+  ],
+  "subsets": 4960,
+  "classes_by_enumeration": 1255,
+  "classes_by_burnside": "1255",
+  "orbit_sizes_sum": 4960,
+  "class_list_sha256": "20e68e3068ea049d8f44ea603032f7f01ed78eeb7ceb144c24134f0211257c17"
+ },
+ "stride": 4,
+ "offset": 0,
+ "run": {
+  "classes_run": 1,
+  "excluded": 1,
+  "open": 0,
+  "stopped_undecided": 0,
+  "closed_at_root": 0,
+  "nodes_total": 3,
+  "nodes_max": 3,
+  "depth_max": 1,
+  "node_cap": 300,
+  "class_seconds_cap": 100000.0,
+  "wall_seconds_cap": 1500.0,
+  "wall_seconds": 7.2,
+  "cpu_seconds": 0.2,
+  "jobs": 1,
+  "ledger": [
+   [
+    0,
+    1,
+    2,
+    "EXCLUDED",
+    3,
+    1,
+    0.16
+   ]
+  ]
+ }
+}
