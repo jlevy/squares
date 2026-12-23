@@ -1,0 +1,165 @@
+Findings and deviations, lane-r1395, issue 1395.
+Frozen 2026-12-23 UTC, after the receipts in out/ and before the review prose.
+
+VERDICT
+All fourteen packings are valid on both exact routes, with exact agreement on side, least
+wall clearance and least pair gap, and each 12-place side of the issue is the exact
+ceiling of the certified side. 3,106,603 pairs in all, the README's count. 70 of 70
+control documents behaved as planned. Each new side is strictly below the standing
+verified side of its count. Option D: within_margin false at all fourteen counts against
+the standing witness, false at 461 against the certificate of issue 1369 and false at
+999 against the latest certificate of issue 1278. Against the 605 of issue 1362 the gain
+is exact and option D is not measured (the attachment could not be fetched).
+
+EXACT SIDES (cut at 24 places; the rationals are in out/summary.json)
+342  18.964037704963315275607135   gain 0.000263160101018924392864
+371  19.773882395791872384902633   gain 0.002420987750014215097366
+411  20.774170851753874616640738   gain 0.002132531838010283359261
+417  20.893937590488914353669624   gain 0.003205454333074746330375
+461  21.928531958758574136068015   gain 0.003470000828193463931984
+462  21.945792127432441566829110   gain 0.002180216708925433170889
+542  23.775215989680300574957248   gain 0.003183767854721625042751
+605  24.999659985712189994578464   gain 0.000340014287810005421535
+644  25.840013067588342686225812   gain 0.006058119596492513774187
+761  27.989020776183494219484988   gain 0.001324396019544680515011
+868  29.890822455156384124861331   gain 0.000363143702057575138668
+903  30.531702460813750206752714   gain 0.001466821237216093247285
+989  31.874982822593489130328004   gain 0.006194262450496269671995
+999  31.992688923494038678738628   gain 0.002354239218580421261371
+
+FINDINGS (all notes, none blocking)
+F1  number system: rational; pin format `n H D`, `x y t`, tan(theta/2) = t/D, as in the
+    1278, 1318 and 1369 certificates and as the README states; D a power of ten, 10^55
+    (462), 10^60 (868, 999), 10^62 (411), 10^66 (371, 761), 10^68 (342, 605, 989) and
+    10^80 (417, 461, 542, 644, 903).
+F2  encodings and digests: pin and Witness/v2 hold the same corners in file order at all
+    fourteen counts; the folder's SHA256SUMS lists 66 files and all 66 match.
+F3  witness files: all fourteen load as submitted and name witness.schema.yaml; one line
+    of JSON each; claim coordinate_provenance verified, method exact-algebraic; no source
+    block; a certificate block with kind exact-rational-sat and a replay command of the
+    source. Ids W-nNNN-20261223.
+F4  issue figures: each stated side is the exact 12-place ceiling. Each "SquareMath
+    value" is the 14-place ceiling of the standing exact side (25 exactly at 605), and
+    each "Below SquareMath by" is the exact gain rounded to the nearest at 8 places.
+    3,106,603 pairs is the sum of n(n-1)/2 over the fourteen counts and the number
+    Route 1 tested.
+F5  no padding: no touching pair in any of the fourteen; least pair gaps 4.0e-55 (462)
+    to 3.0e-80 (461), between 2.9 and 4.2 units of 1/D. Four touch a wall (371, 461, 542,
+    761: 86, 2, 2 and 8 corner coordinates). Own uniform contraction margin 8.5e-54 (462)
+    to 6.3e-79 (461). The certificates of issue 1369 carried about 1e-12, those of issue
+    1390 about 1e-13.
+F6  standing witnesses: the fourteen partition files match the receipt digests and pass
+    both routes with exact agreement. Holders: prvsiyan (342); Sergio Fernandez Rubio,
+    GeiserX (371, 411, 417, 461, 644, 761); malyshevdanil (462, 868, 903, 999); avazaku
+    (542); areebbb (989); the integer grid of side 25 at 605, with 2,273 touching pairs
+    and the manifest's claim-only Kaggle score 24.99912593654495. No entry of
+    results.yaml is an upper bound scoped to any of the fourteen counts; T-189's
+    beyond-horizon sides at 342, 461 and 542 are above the partition's by 4.06e-4,
+    4.12e-2 and 5.00e-2; none of T-460 to T-468 concerns one of the counts.
+F7  option D against the standing witness: within_margin false at all fourteen. Standing
+    margins 3.7e-12 to 1.2e-9; gain over margin from 2.1e6 (411) to 6.9e8 (542); 0 at the
+    grid of 605.
+F8  earlier certificates. 461 against issue 1369 (21.930562608128060020362682): gain
+    0.002030649369485884..., margin 2.09e-11, ratio 9.7e7, within_margin false; no
+    symmetry pairs the two, 168 squares beyond 0.1. 999 against issue 1278, third pass
+    (31.993784086524129770752438...): gain 0.001095163030091092..., margin 3.2e-56,
+    within_margin false; no symmetry pairs the two, 581 squares beyond 0.1. 605 against
+    issue 1362 (24.999837519729405784601646, the side the review of issues 1358 and 1362
+    recorded): gain 0.000177534017215790023181...; the attachment answered HTTP 403, so
+    option D and identity against it are not measured.
+F9  the 461 public figure: "Below the best public coordinates by" is 0.00203064, the
+    exact gain over issue 1369's certificate cut at 8 places; rounded to the nearest, as
+    the two columns that can be checked are, it is 0.00203065. Either the figure was
+    truncated or the public packing compared is more than 4.3e-9 shorter than that
+    certificate; it is not held here. At 411, 605 and 999 the column equals the gain
+    over the standing side, over issue 1362's side and over issue 1278's latest side,
+    rounded at 8 places.
+F10 identity against the standing packing: 342 and 868 pair under a symmetry with 17 and
+    34 squares beyond 0.1 (largest moves 0.277 and 0.495); 644 does not pair one to one
+    and moves 33 squares beyond 0.1; the other eleven do not pair, with 86 to 367 squares
+    beyond 0.1. The issue names 342, 605, 644 and 868 as close to public packings of the
+    same count credited to prvsiyan, goodpjw2008, jazivxt and JoeGun.
+F11 lineage across counts (r1395_parent.py, binary64, capped assignment; pairs within
+    0.1, then tilted squares within 0.1 and 5 degrees):
+      605 from the 556 of issue 1278    556 of 556; 211 of 212   (grid 389)
+      371 from the 411 of this issue    369 of 371; 100 of 102   (grid 219)
+      342 against the standing 342      326 of 342; 103 of 109
+    against the standing witness at each named start count:
+      411/454 404 of 411, 98 of 114     411/453 352, 64 of 114    411/542 398, 107 of 114
+      417/377 307 of 377, 60 of 126     461/419 342 of 419, 78 of 144
+      462/419 352 of 419, 75 of 144     542/495 333 of 495, 0 of 136
+      644/697 617 of 644, 192 of 218    761/706 669 of 706, 185 of 227
+      868/810 783 of 810, 311 of 325    903/627 624 of 627, 279 of 283
+      989/808 789 of 808, 273 of 283    989/866 684 of 866, 118 of 303
+      989/755 743 of 755, 242 of 268    999/877 the grid: 707 of 877, no tilted square
+    The manifest's holder is the author the issue names at 454 and 808 only. The
+    other-count calibration gives 0 to 35 tilted squares at ten counts and 90, 208 and
+    173 at 542, 868 and 989, where the other count's standing packing is of the same
+    family: the measurement tells related from unrelated and does not tell two related
+    starts apart.
+F12 the 342 statement: against the record copy that credits.csv names as the start, 20
+    squares lie more than 0.05 from their counterparts and 16 more than 0.1 in the
+    lineage measurement (17 beyond 0.1 by measure_identity, which allows no shift), where
+    the README says nine moved by more than 0.05. 206 squares are within 0.001. The
+    issue's public figure at 342 implies a public packing 1.28e-6 below the record copy.
+F13 Kaggle scores: the issue says leaderboard teams hold shorter sides at all fourteen
+    counts without coordinates. At 605 the manifest carries 24.99912593654495 and the
+    stated 0.00053405 is the certified side less that score rounded at 8 places. The
+    other thirteen and the 417 remark (20.893937587987, 2.5e-9 below the new side as
+    stated) were not fetched.
+F14 overlaps: 999 in issue 1278; 605 in issue 1362; 461 in issues 1369 and 1279; 417,
+    462, 542, 644, 761, 868 and 903 in issue 1279; 342, 371, 411 and 989 in no other
+    entry. Where a side is on record it is larger.
+F15 credit as stated: every packing but 605 and 371 starts from other people's public
+    packings; the author asks that the credit lines of credits.csv be kept; for 411 and
+    989 the sources were identified after the search.
+F16 licences and notices: MIT repository; NOTICE lists CC BY 4.0 (the Union Register
+    versions 189 and 265, GeiserX, this project's record copies), Apache 2.0
+    (lightningv08) and MIT (Evan Daniel); GeiserX-NOTICE.txt sets conditions on
+    derivatives and asks automated tools to keep the credit.
+F17 AI statements: issue and README, GPT-6.3 Astra did the work and Claude Opus 5.6
+    checked the certificates and prepared the folder; commit trailer Co-Authored-By
+    Claude Opus 5.6. This review ran on Claude.
+F18 the source's logs: the fourteen logs of packing-witness verify agree with Route 1 on
+    side, pair count, least wall clearance, least pair gap and id; they name commit
+    2d55be2d of this repository (the merge of pull request 1393, an ancestor of the main
+    reviewed) and Python 3.14.6 with gmpy2 2.3.1.
+F19 controls and neighbours: 70 of 70 controls as expected on both routes; adopting the
+    bounds moves no neighbouring count.
+
+DEVIATIONS FROM THE FROZEN PLAN
+D1  The attachment Squares-43.1.zip of issue 1362 answered HTTP 403. As the plan
+    provides, the 605 gain is computed from the recorded exact side, and option D and
+    identity against that packing are not measured. The public 877 of the same
+    attachment was not available either.
+D2  r1395_parent.py reports two figures beyond the plan's definition, beside the ones it
+    defines: `capped`, the same assignment with each cost capped at 0.5, and the counts
+    for the smaller packing's tilted squares. The review tabulates the capped assignment;
+    every receipt holds both. `best` is the symmetry with the most pairs within 0.1, ties
+    to the least total squared cost, which the plan left open.
+D3  The plan's second calibration names "an unrelated neighbouring count". It was fixed
+    before the runs as the standing witness of the nearest other named start count
+    (371: 419; 411: 419; 417: 419; 461 and 462: 453; 542: 454; 605: 542; 644: 706;
+    761: 697; 868: 808; 903: 697; 989: 810; 999: 866). Three of those are related
+    packings (F11).
+D4  The grid calibration at 605 was run twice, in a box of the side of issue 1278's 556
+    and of the standing 556; both give 389.
+D5  Eight counts (461, 542, 605, 644, 761, 903, 989, 999) were first run with
+    --skip-controls, when the cost of the first count suggested the controls would not
+    fit the budget, and then run again with the controls once the measured cost showed
+    they would. The second runs wrote the receipts in out/; the route results are the
+    same.
+D6  r1395_tables.py was written after the frozen programs had started. It decides
+    nothing.
+D7  The record on main was first searched in the coordinator's checkout, which was on
+    another branch; every fact used was read again in this lane's worktree at
+    84f21d8a2d.
+D8  Main gained the intake row of this issue (pull request 1394) while the review ran.
+    The review is of main at 84f21d8a2d; the row's pin is the same commit of the source.
+D9  No program of the source was opened at any point (verify.py, verify_vertices.py), so
+    no comparison with the author's checkers exists. The plan foresaw this. No Kaggle
+    file was fetched and the file issue 1279 names was never held.
+D10 CPU used: about 95 minutes of the 2-hour cap, one process at a time: 67 minutes for
+    the fourteen driver runs with controls, 11 for the first pass of D5, 13 for the
+    thirty contraction and fourteen identity runs, 4 for the fifty lineage runs. The
+    longest single computation was 930 CPU-seconds (989 with its controls).
