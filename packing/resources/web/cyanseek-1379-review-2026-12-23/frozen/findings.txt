@@ -1,0 +1,89 @@
+Findings and deviations, lane-r1379, issue 1379 (cyanseek/square-contraction-bounds).
+Frozen 2026-12-23 UTC, after the receipts in out/ and before the review prose.
+
+VERDICT
+Given the two inputs main holds (T-443's measure, V3/C3; the cost inequality of Section 7
+of de Winter's note, audited for T-458, V3/C2), every claim of the issue follows by exact
+rational arithmetic, and that arithmetic was checked here by programs frozen before the
+source was opened. Nothing here re-audits either input. No blocking finding.
+
+Claim 1 (six bounds): verified here. All six rows of bounds.csv meet every hypothesis of
+the note and have positive exact margin; floor(1e9 * margin) = 3069, 1708, 3233, 2171,
+3749, 1670. Each decimal of the issue IS its rational witness (difference 0), so nothing
+is rounded. All six need the line reserve 31.06575 + (k - 29) G0 (F1).
+Claim 2 (general statement): verified here, with either line reserve.
+Claims 2a, 2b (the two rows): verified here, 14,760 and 37,067 pairs to k = 400 beside
+the two sufficient inequalities that cover every k.
+
+CHECKS (plan.md section 6)
+K1  pins: both commits resolve; the five files are the same blobs in both trees.
+K2  licence: none at the first pin; MIT at the second, 42 minutes later, with NOTICE.md.
+    AI: the issue and NOTICE.md name OpenAI's Codex; neither commit carries a trailer.
+K3  imports: T-443 (measure, mass k^2 - sigma, V3/C3); T-458's Sections 2 to 7 (the
+    inequality n <= k^2 - sigma - 2eC + e^2 D and its strictness, V3/C2). No other.
+K4  standing: 832 has no scoped result on main; T-180's a(832) = 28.896296516031...
+    stands (V3/C3), and the claim is 0.0377176839... above it. At 833, 891, 892, 952,
+    953 T-458 stands and the gains are exactly 71/10^7, 199/10^7, 62/10^7, 112/10^7,
+    37/10^7. Upper bounds 29, 29, 30, 30, 31, 31 (integer grid); every claim is below.
+K5  board: 76 of 76 checks. A, V, S, G0 equal the note's formulas at k = 29..34, 42, 52;
+    total mass k^2 - sigma at each; the line integral at 29 is
+    1213506207533991391/39062500000000000 = 31.0657589128..., and it grows by exactly G0.
+K6  T1 = C - (k - 13.864) M and T2 = M^2 - D are affine in k. With reserve 31: T1(32) =
+    0.0021830739, slope 0.3188739713. With 31.06575: T1(32) = 0.0028602989. T2(32) =
+    1.9387444051, slope 0.2879491564. Guard slack at e = 0.015: 6027/31250000. Direct
+    evaluation at x = 0.015 M and the largest d, k = 32..400: least margin 0.2293 (k = 55).
+K7  rows: 1/5 <= 28/125 and 6459/62500 >= 1/10; 1/2 <= 63/125 and 254889/1000000 >= 1/4.
+K8  reviewer's grid search (frozen): with 31.06575 it reached the claim at 832, 833, 892,
+    953, one unit of the 7th place above it at 891, three below at 952 (D1).
+K9  as under Claim 1.
+K10 the source's proof is the reviewer's derivation: same T1 and T2 (its first slack is
+    2 T1), same row argument in the form x < 2(a - 13.864). Three extra guards it checks
+    follow from e <= 0.015 and beta <= 0.014, or are not needed by the note (F4).
+K11 both source programs read, then run: exit 0; printed slacks equal the frozen
+    receipt's as exact fractions; six margins and six direct budgets equal to the unit.
+
+CONTROLS (controls-plan.json): all as planned.
+P1 three exact fractions equal the 1352 receipt. P2 147, 124, 70, 292, 177. P3 12,270
+pairs, 0 failures. P4 as K5. N1 rejected (T1(32) = -0.0040). N2 rejected (T1(31) =
+-0.3160). N3 rejected (guard). N4 rejected at k = 41, d = 20 (x = 0.24004 > 0.23973).
+N5 rejected at k = 32, d = 11. N6 rejected at k = 42, d = 21. N7 six of six rejected
+(margins about -3e-4). N8 rejected (ramp). N9 refused at every side. N10 (exploratory):
+with 0.99 x^2 the two-affine test does not apply, and the direct evaluation at x = 0.015 M
+still passes to k = 2000; the coefficient 1 is not tight. No finding.
+
+FINDINGS (notes; none blocking)
+F1  The six bounds rest on the reserve intercept 31.06575, which the note states ("at k
+    = 29 the second sum exceeds 31.06575") and its own C does not use. With the note's 31
+    all six rows fail (margins -3.9e-6 to -1.9e-5), and the largest 7-place sides the
+    reviewer's two searches certify are 28.9340135, 28.9676768, 29.9385695, 29.9698860,
+    30.9424510, 30.9717735: below each claim (a float search, not a proof that no
+    parameters exist). The stronger intercept is established here from the board (K5)
+    and was computed in the 1352 review. The general statement does not need it.
+F2  The claims sit at the reach of the inequality. Along the guard boundary, with
+    31.06575, the largest 7-place sides the follow-up search certifies are 28.9340143, 28.9676771,
+    29.9385700, 29.9698862, 30.9424513, 30.9717737: the claim itself at 833, 892, 953
+    and one unit above it at 832, 891, 952. The five gains over T-458 are 3.7e-6 to
+    2.0e-5, from the same measure and inequality with other (w, beta).
+F3  At 832 the issue's "previous" is a row of issue 1290's table, which main does not
+    hold; main's standing bound there is T-180's. NOTICE.md at the second pin states both
+    baselines and cites pull request 1381, the triage of this issue.
+F4  The source checks W > (1 + 1/w)/2, which the note does not require: the reserve term
+    it guards is a valid lower bound of either sign. Harmless; all rows meet it.
+F5  devtools.assemble_n1024_lower_bounds labels T-180 V0/C1; results.yaml has it at
+    V3/C3. Not this review's to change.
+F6  T-458's record states consequences of the Section 7 inequality, not the inequality.
+    Both claims here use the inequality itself, for parameters T-458 did not use, inside
+    the hypotheses the 1352 review audited it under.
+
+DEVIATIONS
+D1  Blind prediction B1: the frozen grid search (w in 1/5000, beta in 1e-7 around a
+    coarse optimum) stopped 3 units of the 7th place short of the claim at 952. The
+    claim was investigated before acceptance: the source's row is certified exactly by
+    the frozen checker, and a boundary search written afterwards (r1379_followup.py
+    supremum) reaches 30.9424513.
+D2  r1379_followup.py was written after the freeze. Its first run looped without bound
+    while rounding a boundary side down and was stopped after about 10 CPU-minutes; the
+    fix leaves 1e-7 of guard room and caps the loop. It decides nothing.
+D3  K6's direct evaluation of the two rows uses the reserve 31, the weaker one.
+Cost: about 12 CPU-minutes in all, 10 of them D2. No computation reached the 30-minute
+stop.

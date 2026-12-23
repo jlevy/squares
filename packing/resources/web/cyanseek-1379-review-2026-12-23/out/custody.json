@@ -1,0 +1,144 @@
+{
+  "repository": "https://github.com/cyanseek/square-contraction-bounds",
+  "retained": "none of the source files (OR-18); programs/source-rows.json transcribes the six rows of bounds.csv, and out/source-*.stdout.txt hold what the two programs printed here",
+  "pins": {
+    "89fe5c63d4ce3cc1a78efbaeb4272b9ee59dd4de": {
+      "tree": "d44fd3fd2e551fbb97ee72ed7ded9db96a16396b",
+      "author": "cyanseek",
+      "author_email": "289931646+cyanseek@users.noreply.github.com",
+      "author_date": "2026-12-23T15:27:53+08:00",
+      "commit_date": "2026-12-23T15:27:53+08:00",
+      "subject": "Extend the contraction range and certify six strict packing bounds",
+      "body": "",
+      "files": {
+        "README.md": {
+          "blob": "1e74809e183f386ed78a298e6f19b8f7ede93fc1",
+          "bytes": 3189,
+          "sha256": "c4de97e0ef8ec3aeafd3d6883a1ee12c30306623f9211969bfb67c9e9e568f61"
+        },
+        "board_check.py": {
+          "blob": "9c129ba5652228afd47220e7c4113fb21e8bab03",
+          "bytes": 4583,
+          "sha256": "a1121c1a52a27b9ec3d764d7e471fbf0afe1f5a3fa69ab62ee07b51f750abace"
+        },
+        "bounds.csv": {
+          "blob": "02fe52b854863b78075bfbde9d3deccf05e2a057",
+          "bytes": 322,
+          "sha256": "ec972380a1752d1c8d9e14a241da3419efb54db6bf622b83cf9064fcdba2ed7d"
+        },
+        "check.py": {
+          "blob": "8984c11de26a35cae073858050ac5cd9fdf6a694",
+          "bytes": 3351,
+          "sha256": "4dd23a978ea18100bde1286450d5718421c10028183a3d19d1af1e567f4fd96c"
+        },
+        "proof.md": {
+          "blob": "eb123789f10223c596743355aca5833caa24faa8",
+          "bytes": 4608,
+          "sha256": "63e35b081f0a31995cefaefdd220010e448da6842e662cc607b47c7596dbf7e5"
+        }
+      },
+      "role": "the commit the issue names for the proof and the witnesses"
+    },
+    "5ee4e41406d1ab39dd6e3eb5ea10294ce7fcd809": {
+      "tree": "6e268d1faef918385dd7bb39a744130c06aae016",
+      "author": "cyanseek",
+      "author_email": "289931646+cyanseek@users.noreply.github.com",
+      "author_date": "2026-12-23T16:09:36+08:00",
+      "commit_date": "2026-12-23T16:09:36+08:00",
+      "subject": "Specify reuse terms and distinguish the two reference endpoints at 832",
+      "body": "",
+      "files": {
+        "LICENSE": {
+          "blob": "6cc883943e9caed550d8b06408801e140b380d2d",
+          "bytes": 1065,
+          "sha256": "8749358c153b28bc8c46c563a9cce95069e319a756bf265a7991634e6740b17d"
+        },
+        "NOTICE.md": {
+          "blob": "023cb129ed76e1532fd0060cfcdbaa959e7b3b38",
+          "bytes": 1628,
+          "sha256": "07e1f204bc36cd33d250bf36854e2d582b9d86116b74ab0ef4f7ad067e8a37b5"
+        },
+        "README.md": {
+          "blob": "1e74809e183f386ed78a298e6f19b8f7ede93fc1",
+          "bytes": 3189,
+          "sha256": "c4de97e0ef8ec3aeafd3d6883a1ee12c30306623f9211969bfb67c9e9e568f61"
+        },
+        "board_check.py": {
+          "blob": "9c129ba5652228afd47220e7c4113fb21e8bab03",
+          "bytes": 4583,
+          "sha256": "a1121c1a52a27b9ec3d764d7e471fbf0afe1f5a3fa69ab62ee07b51f750abace"
+        },
+        "bounds.csv": {
+          "blob": "02fe52b854863b78075bfbde9d3deccf05e2a057",
+          "bytes": 322,
+          "sha256": "ec972380a1752d1c8d9e14a241da3419efb54db6bf622b83cf9064fcdba2ed7d"
+        },
+        "check.py": {
+          "blob": "8984c11de26a35cae073858050ac5cd9fdf6a694",
+          "bytes": 3351,
+          "sha256": "4dd23a978ea18100bde1286450d5718421c10028183a3d19d1af1e567f4fd96c"
+        },
+        "proof.md": {
+          "blob": "eb123789f10223c596743355aca5833caa24faa8",
+          "bytes": 4608,
+          "sha256": "63e35b081f0a31995cefaefdd220010e448da6842e662cc607b47c7596dbf7e5"
+        }
+      },
+      "role": "the addendum: LICENSE and NOTICE.md added"
+    }
+  },
+  "five_shared_blobs_identical": true,
+  "branches_and_tags": {
+    "branches": [
+      "main"
+    ],
+    "tags": [],
+    "commits_reachable": 2
+  },
+  "licence": {
+    "at_first_pin": "no licence file",
+    "at_second_pin": "MIT, Copyright (c) 2026 cyanseek; NOTICE.md says it covers the original cyanseek material as first published at the first pin"
+  },
+  "inputs_main_holds": {
+    "de_winter_note_tex": {
+      "repository": "JoostdeWinter/square-packing",
+      "commit": "f3e1105391d6889626bdf975f6d111bbdcd1a269",
+      "path": "eight_deletions_dec20/SquareMath-Eight-Deletions.tex",
+      "sha256": "ee5673298a370d37a50c21318c471f1757e743cf6e8b7319972a4c8829d0fc41",
+      "held_as": "T-458 custody (1352 packet)"
+    },
+    "vachharajani_board": {
+      "repository": "pj-mathematician/square-packing-proofs",
+      "commit": "e544dcb0c1961ddb24a6e4e19b081b34cacaec2d",
+      "path": "k2minus7-family/board/incumbent.board.json",
+      "sha256": "923dac7316257cad3248797fb6646a9b252202c57d8a1011e7e0d46c343fc3e8",
+      "bytes": 112724,
+      "held_as": "T-443 custody (1331 and 1352 packets)"
+    },
+    "witness_manifest_n325_1024": {
+      "uri": "gs://squaremath-org/squaremath/corpus/n-325-1024/witnesses/v1/manifest.json",
+      "sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5"
+    },
+    "table_1290": {
+      "repository": "JoostdeWinter/square-packing",
+      "commit": "c2621e8b51b328610b5322ca800105b0b1b5cdc6",
+      "path": "lower_bounds_dec16/best.csv",
+      "note": "six rows read; main holds none of them"
+    }
+  },
+  "replay_of_source_programs": {
+    "interpreter": "CPython 3.14.7, -I -B, env -i PATH=/usr/bin:/bin HOME=/nonexistent, cwd the extracted first pin, read before run",
+    "check.py": {
+      "exit": 0,
+      "wall_seconds": 0.1,
+      "last_line": "PASS six endpoints and uniform arithmetic"
+    },
+    "board_check.py": {
+      "exit": 0,
+      "wall_seconds": 0.45,
+      "last_line": "PASS reference totals for k=29..34 and six direct budgets"
+    },
+    "tree_unchanged_after_runs": true
+  },
+  "main_at_review": "ac282685c7"
+}

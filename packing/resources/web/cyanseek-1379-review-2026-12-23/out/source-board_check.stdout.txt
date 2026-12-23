@@ -1,0 +1,7 @@
+832 direct margin x 10^9 >= 3072
+833 direct margin x 10^9 >= 1709
+891 direct margin x 10^9 >= 3235
+892 direct margin x 10^9 >= 2172
+952 direct margin x 10^9 >= 3750
+953 direct margin x 10^9 >= 1671
+PASS reference totals for k=29..34 and six direct budgets

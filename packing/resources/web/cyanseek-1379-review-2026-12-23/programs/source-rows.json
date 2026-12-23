@@ -1,0 +1,11 @@
+{
+  "source": "bounds.csv of cyanseek/square-contraction-bounds at 89fe5c63d4ce3cc1a78efbaeb4272b9ee59dd4de (SHA-256 ec972380a1752d1c8d9e14a241da3419efb54db6bf622b83cf9064fcdba2ed7d), columns n, k, d, w, beta, L transcribed as strings; issue_claim is the issue's table",
+  "rows": [
+    {"n": 832, "k": 29, "d": 9, "w": "3.01", "beta": "0.012578", "side": "28.9340142", "issue_claim": "28.9340142"},
+    {"n": 833, "k": 29, "d": 8, "w": "3.20", "beta": "0.011070", "side": "28.9676771", "issue_claim": "28.9676771"},
+    {"n": 891, "k": 30, "d": 9, "w": "3.43", "beta": "0.010964", "side": "29.9385699", "issue_claim": "29.9385699"},
+    {"n": 892, "k": 30, "d": 8, "w": "3.62", "beta": "0.009738", "side": "29.9698862", "issue_claim": "29.9698862"},
+    {"n": 952, "k": 31, "d": 9, "w": "3.86", "beta": "0.009686", "side": "30.9424512", "issue_claim": "30.9424512"},
+    {"n": 953, "k": 31, "d": 8, "w": "4.02", "beta": "0.008725", "side": "30.9717737", "issue_claim": "30.9717737"}
+  ]
+}
