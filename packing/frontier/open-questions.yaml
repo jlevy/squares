@@ -43,8 +43,8 @@ questions:
     scope: large_n
     attributed_to: Paul Erdős and Ronald Graham (1975); Erich Friedman (DS7, 1998)
     current_state: >
-      Disproved in November 2026 by Hakan Karakuş's Lean 4.36.0 theorem W(k + 1/2) >= c k^{3/5}
-      (V3/C3, #1117, ineffective constant) and independently by Huilong Bian's Lean 4.35
+      Disproved in November 2026 by Hakan Karakuş's Lean theorem W(k + 1/2) >= c k^{3/5}
+      (V3/C3, #1117, ineffective constant) and independently by Huilong Bian's Lean
       theorem W(L) >= c_delta L^{5/9} (V3/C1, #1143). Supersedes the open status on Evan
       Daniel's October 2026 problems.html.
     lean_conjecture:
@@ -84,7 +84,7 @@ questions:
     attributed_to: F. Göbel (1979); Fan Chung and Ronald Graham (2009)
     current_state: >
       Settled in 2026: Sungjoon Ryu proved explicit lower bounds up to 0.06285 k^{1/3} from
-      k >= 10^{24} (V3/C1) and Hakan Karakuş proved c*(k) >= c k^{3/8} in Lean 4.36.0
+      k >= 10^{24} (V3/C1) and Hakan Karakuş proved c*(k) >= c k^{3/8} in Lean
       (V3/C3, ineffective constant), matched above by Hiroaki Hosono's uniform
       c*(K) <= ceil(25 K^{3/8}) - 2 for every K >= 2 (V3/C1 with C3-grade clean-room checks).
     lean_conjecture:
