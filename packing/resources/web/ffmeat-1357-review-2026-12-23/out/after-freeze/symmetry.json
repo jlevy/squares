@@ -1,0 +1,16 @@
+{
+ "fixed_by": {
+  "identity": true,
+  "reflection in the vertical mid-line": false,
+  "reflection in the horizontal mid-line": false,
+  "half turn": true,
+  "quarter turn": true,
+  "three-quarter turn": true,
+  "reflection in the main diagonal": false,
+  "reflection in the other diagonal": false
+ },
+ "stabiliser_order": 4,
+ "images_of_the_packing_under_the_eight_symmetries": 2,
+ "four_maps_of_the_source_reach_every_image": true,
+ "accepted": true
+}

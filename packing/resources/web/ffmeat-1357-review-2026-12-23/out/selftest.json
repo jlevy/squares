@@ -1,0 +1,56 @@
+{
+ "program": "r1357_selftest.py",
+ "results": {
+  "K0a Sturm counts of x^2 - 2 on (1,2], (-2,2], (2,3]": {
+   "got": [
+    1,
+    2,
+    0
+   ],
+   "pass": true
+  },
+  "K0b irreducibility: the sextic certified, two reducible sextics not": {
+   "got": [
+    true,
+    false,
+    false
+   ],
+   "pass": true
+  },
+  "K0c field: inverse, bracket signs, zero of the modulus, a sign at 1e-75": {
+   "got": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "pass": true
+  },
+  "K0d an element with denominators 40 is recovered from 40 places": {
+   "pass": true
+  },
+  "K0e packing decision: the witness and five mutants": {
+   "got": {
+    "the witness at the claimed side is valid": true,
+    "side less 1e-40 is refused": true,
+    "side plus 1e-40 is valid and loses wall contacts": true,
+    "a square pushed 1e-40 into a neighbour is refused": true,
+    "a duplicated square is refused": true,
+    "a wall square turned by 2 arctan t is refused": true
+   },
+   "pass": true
+  },
+  "K0f register: a consistent record accepted, two contradictions refused": {
+   "got": [
+    0,
+    1,
+    1
+   ],
+   "pass": true
+  }
+ },
+ "verdict": "PASS"
+}

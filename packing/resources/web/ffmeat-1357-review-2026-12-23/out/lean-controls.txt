@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== R1357Reference.lean 447125860ae44261087503fdb2a56e1db590265cdcd175db9ef73a29db980cfe
+rc=0
+== R1357Bridge.lean 0f9295b22ef6e7a0b64c12f4922b687fec763b4a7644e131ec3b41b080341ada
+'R1357.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
+== R1357Controls.lean e4a69e198487a8cf56b1f3d3a63f3caf75252bfecb1f19ac38c4346f74a627d6
+'R1357.fits_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1357.not_fits_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1357.five_and_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
+== R1357AxiomControl.lean 603022f5427256a6ea9db036dff2bf0efcd9df463eecb850100f31861caaf84d
+R1357AxiomControl.lean:6:8: warning: declaration uses `sorry`
+'k6_sorry' depends on axioms: [sorryAx]
+'k6_native' depends on axioms: [k6_native._native.decide.ax_1_1]
+'k6_kernel' does not depend on any axioms
+rc=0
+== R1357Mutant.lean a29c1e8dede59ff27107f39ab5ae28aabebf6bc55c4c4c80a3dd60d4acbda7ef (expected to fail)
+R1357Mutant.lean:11:89: error: Type mismatch
+R1357Mutant.lean:15:67: error: Type mismatch
+R1357Mutant.lean:18:89: error: Type mismatch
+errors=3

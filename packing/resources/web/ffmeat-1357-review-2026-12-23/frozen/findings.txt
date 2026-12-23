@@ -1,0 +1,151 @@
+Findings of the stage 4 review of issue 1357, frozen before the reviews of issues 1260
+and 1314, issue 780 and the record of T-192 were read.
+Lane lane-r1357, bead think-9s5t, 23 December 2026 UTC.
+Frozen while the queue of native evaluations was still running; what it adds is a count
+of evaluations replayed, in the receipts. A failed evaluation would be a new finding.
+
+VERDICTS BY ITEM
+
+1. Pin. Verified here: FFMeat/packing-28-unit-squares has one ref, main at 701037a9;
+   the pin d0f86062 is its root commit, tree cabe69ec, authored 2026-12-21T06:46:41Z,
+   158 files, 1,681,963 bytes; its SHA256SUMS has 157 lines, all equal to the files;
+   the three later commits change PROOF.md, README.md, SHA256SUMS, results/README.md
+   and nothing else. No tag. No licence file and no licence statement in either
+   revision. Not read: the GitHub API of the source repository (refused for this
+   session), so the repository's description and licence field.
+
+2. Statement. Verified here in Lean: R1357Bridge.lean proves, over Mathlib alone, that
+   the type of Sq28.squares_in_squares_28 (copied from Solution.lean) implies the claim
+   as the lane wrote it before the clone (Fits 28 L iff side t <= L at every root t of
+   the sextic in (27/100, 28/100)); three standard axioms. Controls: one square fits at
+   side 1, two do not, the statement refuses side 5 and grants side 6, three mutated
+   claims are refused. By reading: the statement names Mathlib only (Real.cos, Real.sin,
+   Set.Icc, image, interior, Disjoint), every tile has its own corner and angle, the
+   board is closed, the equivalence is for every real L. No restricted configuration
+   space and no hypothesis.
+
+3. Trust base. By reading, word search of all files at the pin with comments left in:
+   no sorry, admit, axiom, native_decide, ofReduceBool, reduceBool, trustCompiler,
+   implemented_by, extern, unsafe, opaque, csimp, macro, elab, syntax, notation,
+   run_cmd, initialize, #eval, IO, partial. The only hit is the English word
+   "initialize" in a comment. Attributes are @[simp] and @[inline] only; four instances
+   (arithmetic on Lin); set_option only maxRecDepth and maxHeartbeats; no invisible or
+   bidirectional characters. `decide +native` occurs in exactly the 27 Replay modules,
+   each one theorem `passedX : <Bool expression> = true`. 173 uses of `decide +kernel`
+   elsewhere, which add no axiom (K6 shows the report tells the two apart).
+   Verified here: the 62 axiom reports of Sq28.Proofs name at most propext,
+   Classical.choice, Quot.sound; so do the 13 of the test files and the 12 of the lane's
+   conditional file. Not checked here: the axiom report of the top theorem itself,
+   which needs all 27 evaluations.
+
+4. Upper side. Verified here, independently and exactly: Ellsworth's packing from the
+   repository's witness, lifted to Q(t), is a packing at exactly the claimed side (28
+   squares in the board, 378 pairs with disjoint interiors, 20 wall contacts, 52 touching
+   pairs); the side is a root of the record's minimal polynomial and agrees with every
+   recorded digit. Also verified here in Lean's kernel: Sq28.upper_bound.
+
+5. Lower side. Architecture, by reading and by replay:
+   (a) covering lemma: every unit square in a board of side at most 5.82445 has one of
+       32 marks within 0.4995 in its own frame (465 angular cells, 31 kernel decisions);
+   (b) nearest-mark labels are injective; the 4 unused labels fall in one of 9,094
+       classes under the two reflections (58 kernel decisions over the census);
+   (c) a real packing satisfies the integer constraint system the search consumes;
+   (d) soundness of the search: a returned `some` implies no realization, or, for the
+       reference class, centres within 1749996/4000000 of the reference;
+   (e) the 26 first-pass evaluations and the refinement evaluation: `decide +native`;
+   (f) refinement to 1/250 in centres and relative sine; (g) 168 nonnegative
+       combinations of 116 contact rows (28 kernel decisions) force the error to zero;
+   (h) transfer to corner-and-angle coordinates on [0, L]^2.
+   Verified here: all 86 modules of the source that need no evaluation were rebuilt, 85
+   from the pinned files unchanged and Global.Blocks in 31 pieces (its statements and
+   proof terms byte for byte, to respect the limit per computation); the five test
+   files pass; and the lane's own theorem R1357.claim_of_checks proves the claim in the
+   blind wording from Sq28.Discrete.Checks, the conjunction of the 27 Boolean
+   evaluations, on the three standard axioms. So (a) to (d), (f) to (h) are
+   kernel-checked here and only (e) remains.
+   (e) here: the refinement evaluation (passedBridge) was recomputed and returned true
+   in 15.9 CPU-seconds. The C that Lean emitted here for the six computational modules
+   is byte-identical to the producer's record (six SHA-256). First-pass evaluations:
+   in progress at freeze; each is 400 to 2,200 producer seconds.
+   Not replayed: the remaining evaluations; leanchecker on any module; the source's
+   driver check.py as such; both C++ checkers.
+   Data cross-checks, verified here: the 9,094 masks in the Lean source are exactly one
+   representative of each class of the lane's own enumeration; marks, reference centres
+   (within 2 units of 1/4,000,000 of the lane's exact ones), the upright flags, the
+   route lists and the counts of contact rows and multiplier lists all agree with what
+   the lane derived from the prose and the witness. The shipped ledgers of the two C++
+   checkers agree with each other on all 9,094 verdicts.
+
+6. Sanity controls not using the source's code: K0 to K3 frozen before the clone; K8 to
+   K10 frozen after its prose and before its programs; all accepted. A numerical sweep
+   of the covering lemma on the lane's own grid (1,698 directions) found no gap.
+
+7. Uniqueness and stability. By reading, and kernel-checked here conditional on the
+   evaluations: Sq28.Global.unique_at_optimum, Sq28.stability_of_checks,
+   Sq28.ranges_of_checks. Uniqueness is stated up to four board maps (identity, two
+   mid-line reflections, half turn) and relabeling; the lane decided exactly that the
+   packing is fixed by the quarter turns and by no reflection, so four maps reach both
+   of its images and the statement equals uniqueness up to all eight symmetries.
+   Stability: for L <= 5.82445 every packing is, after one of the four maps and a
+   relabeling, within 10.1 (L - L*) of the reference in each centre coordinate (board
+   concentric) and in angle, with 12 tiles tilted between 30.288 and 30.295 degrees and
+   16 below 0.0032 degrees. Against the claims of T-447 and T-448 as read before the
+   plan: no contradiction (T-447: 8.5 (L - L*) in centres and 11 (L - L*) in tangents
+   inside the 7/16 box for L - L* <= 2e-4; T-448: at least 4 tiles tilted beyond
+   arctan(73/5000) at any side up to 5.82445; the source's capture box in the first pass
+   is the same 7/16). A translate of the packing by at most (L - L*)/2 satisfies the
+   stability bound.
+
+FINDINGS
+
+F1 major, not a defect. The lower bound rests on 27 compiled evaluations. Lean's
+   kernel does not check them; each enters as an axiom named
+   Sq28.Discrete.passedX._native.decide.ax_1_1. The issue says so. Everything else is
+   kernel-checked, here too. The evaluated code is the Lean-compiled search over 64-bit
+   machine integers whose overflow bounds are proved against Lean's model of Int64.
+F2 major, replay. No party other than the producer has run all 27 evaluations; the
+   issue says no external replay is claimed. This lane replays a part. The producer's
+   log prices them at 25,576 seconds on arm64; the first band tried here needed more
+   than 1.46 times its producer time. A full replay is of the order of 10 to 14
+   CPU-hours here, inside the owner's cap of 40 CPU-hours an item and outside this
+   lane's 4.
+F3 minor. The source's driver passes -M3800 to Lean. On Linux that threshold counts
+   the mapped Mathlib files, and Sq28.Global.AllMasks aborts with
+   lean::memory_exception at 3.8 GB resident (1.3 GB anonymous). It builds with -M5800
+   (peak 4,698 MB resident, 2,235 MB anonymous, 339 CPU-seconds). So check.py as shipped
+   would stop on this machine before any evaluation.
+F4 minor. No licence and no tag at the pin. The packet retains no file of the source;
+   it quotes the top statement and regenerates the split of Global.Blocks from the pin.
+F5 minor. The producer's elapsed times include pauses the log does not mark:
+   Global.Blocks 3,078 s there, 368 CPU-seconds here in 31 pieces; Global.Width 452 s
+   there, 2 CPU-seconds here. The issue says the total includes pauses.
+F6 note. The issue links its exposition and timing note at a later revision than the
+   pin; only four documentation files differ.
+F7 note. Reviewer and producer are of different system families (producer: OpenAI
+   Codex, by the issue).
+F8 note. The repository's verified upper bound at 28 is a rational about 6e-20 above
+   the algebraic side, and the standing witness carries a numerical receipt; K2 is an
+   exact decision at the algebraic side.
+F9 note. By monotonicity the claim would raise the verified lower bound at 29 (now
+   5.82124430693) to the claimed side; no recorded bound contradicts the claim.
+F10 note. The lane's first runs used a wall limit of 30 minutes; one evaluation
+   (Band16) was stopped by it unfinished at 602 CPU-seconds and two were stopped by
+   hand; the coordinator then said the limit is CPU time, and they were queued again.
+F11 note. The lane's conditional file imports all of Mathlib and peaked at 6,495 MB
+   resident, of which 280 MB anonymous; the 6 GiB stop was applied to the source's
+   modules on resident memory and to this one file on anonymous memory.
+
+OWNER QUESTIONS (not decided here)
+
+Q1 Evidence class for a lower bound whose 27 finite facts are compiled evaluations
+   under Lean axioms, with everything else kernel-checked and replayed here.
+Q2 Whether to order the full replay of the 27 evaluations (10 to 14 CPU-hours), and
+   whether a second route (the source's two C++ checkers, or an independent one) is
+   wanted before a status change.
+Q3 Credit: FFMeat asks that Ellsworth's credit for the packing be retained; the
+   producer is an AI system at FFMeat's direction; the lineage the issue names.
+Q4 Whether uniqueness and stability are recorded, and how they relate to T-423, T-447
+   and T-448.
+Q5 The monotone consequence at 29, and whether the verified upper bound at 28 should
+   become the algebraic number.
+Q6 Licence: the source repository states none.
