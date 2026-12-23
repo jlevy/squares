@@ -1229,11 +1229,12 @@ def frontier_markdown(
     proved = sum(case["status"] == "proved" for case in cases)
     opened = sum(case["status"] == "open" for case in cases)
     if available_max_n is not None and available_max_n > len(cases) and extra_data_url:
+        available_math = f"{available_max_n:,}".replace(",", "{,}")
         scope_prose = (
             f"reported and verified bounds for $n$ up to {available_max_n:,} "
             f"(with complete case proof records for $n = 1\\ldots {len(cases)}$: "
             f"{proved} proved and {opened} open, plus best-known packings and universal "
-            f"lower bounds through $n = {available_max_n:,}$)."
+            f"lower bounds through $n = {available_math}$)."
         )
     else:
         scope_prose = (
