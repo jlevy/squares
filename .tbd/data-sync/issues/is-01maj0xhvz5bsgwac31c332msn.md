@@ -5,7 +5,7 @@ title: Results activity stacked bar chart (day/week toggle, significance shading
 kind: epic
 status: in_progress
 priority: 2
-version: 5
+version: 6
 spec_path: docs/project/specs/active/plan-2026-12-23-results-activity-chart.md
 delegate: gemini-activity-chart
 labels: []
@@ -14,9 +14,10 @@ child_order_hints:
   - is-01maj0xjqz3v8k2zrvj70swvzv
   - is-01maj0xkwa7b47dqpbebejj4f6
   - is-01maj0xmdfbdbdac64p87p4dh9
+  - is-01maj28vthgzsxb0h4323s3bra
 hold: null
 hold_until: null
 created_at: 2026-12-23T17:59:21.726Z
-updated_at: 2026-12-23T17:59:25.192Z
+updated_at: 2026-12-23T18:23:00.944Z
 started_at: 2026-12-23T17:59:25.191Z
 ---
