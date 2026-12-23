@@ -5,7 +5,7 @@ title: Stage-4 exact verification of upper bounds in issues 1359, 1365, 1366, 13
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-rub
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T05:01:07.429Z
-updated_at: 2026-12-23T06:54:04.289Z
+updated_at: 2026-12-23T07:12:42.894Z
 started_at: 2026-12-23T05:01:09.825Z
 ---
 
@@ -31,3 +31,5 @@ Not checked: no program of a source opened or run; no Kaggle data and no attachm
 Held for the owner (ten questions in the review): attribution where a public parent is named; accounts (JoostdeWinter641 beside JoostdeWinter; cubres asking for credit name prvsiyan); licence acceptability; kind per count; report order at 735, 911, 912 against 1278 and 1281 and at 762, 801, 861, 912 and 19 counts against pointers 1362 and 1279; Kaggle scores; registration in the 325..1024 partition and adoption at 110; 1e-12 padding of 1369's certificates; claim value; AI statement.
 
 Cost: about 100 CPU-minutes (cap 3 CPU-hours). Local packing-validate --edit: 69 of 71 steps passed first time; a dead anchor was fixed and check_documentation re-run green; the type floor was killed for memory on the shared machine (see the lane report for the retry).
+
+lane-rub, later on 2026-12-23: head 85a0e391cd; hosted CI green on the head (Packing validation, Certificate page, Branch mergeability; typecheck included). The local type floor was killed for memory twice on the shared machine and was not retried a third time; the five packet programs pass basedpyright alone (0 errors).
