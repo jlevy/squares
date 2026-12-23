@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 257
+version: 258
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -149,7 +149,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T14:24:49.453Z
+updated_at: 2026-12-23T14:25:23.898Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -268,3 +268,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~13:50Z: PR 1388 merged at head 20254b65 (addendum: complete replay of issue 1373; think-t99g closed). Source engine mark_prover: every class excluded, none open, none unreached: n=29 20,535 (1,569 CPU-s), n=41 37,526 (11,275 CPU-s), n=42 3,611 (5,801 CPU-s). Clean-room engine: all 20,535 at n=29 (8,710 CPU-s); n=42 602 of 3,611; n=41 the 293 sampled only. So s(29) > 5.890 has two complete replays by two engines; 41 and 42 have one complete replay by the source's engine, which restates 1363's (F2). Lane cost 10.9 CPU-hours. Open for the owner: whether that suffices at 41/42 or the clean-room engine finishes them (about 15 and 18-20 CPU-hours, each inside the 40 cap but the item is already at about 12).
 
 2026-12-23 13:52Z cycle: main 11fee112 (PRs 1387 and 1388 merged this hour). Sweep (intake1223k.log): the other session closed issues 1363, 1372, 1379 with replies of 23 Dec (not yet in the record); cyanseek repo at 5ee4e414 unpinned; main unread. All folded into the running records lane (think-rrwq, draft PR 1389). Running: 1357 replay (think-f2nh), 1385 verification (think-t6qm). Asked the owner whether the clean-room engine should finish n=42 for issue 1373 (about 15 CPU-hours; both 41 and 42 would pass the 40-hour cap).
+
+2026-12-23 ~14:40Z: records lane reported draft PR 1389 at head 911ace71: stale notes corrected, closes and final replies of 1363/1372/1379 recorded, cyanseek 5ee4e414 read, 1373 replay line. CI red on a suite-c 900 s timeout (first commit was green on the same shard); not re-run. New issue 1390 (cubres, 13:57Z: five upper bounds at 603, 654, 707, 762, 819, batch 2026-12-23-astra). Lanes: think-yzpv (triage of 1390 as one more commit on PR 1389, which re-tests the head), think-2st4 lane-r1390 (blind review on the two exact routes of the 1359-1372 review).
