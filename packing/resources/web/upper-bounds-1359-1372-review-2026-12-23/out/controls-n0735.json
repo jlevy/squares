@@ -1,0 +1,134 @@
+{
+ "program": "rub_run.py",
+ "python": "3.14.7",
+ "n": 735,
+ "issue": 1365,
+ "controls_total": 5,
+ "as_expected": 5,
+ "controls": {
+  "K0_unchanged_corners": {
+   "perturbation": "the subject rewritten as corners, unchanged",
+   "must_be_refused": false,
+   "route1_refused": false,
+   "route1_reason": [],
+   "route1_failure_count": 0,
+   "route2_refused": false,
+   "route2_reason": [],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "458036632663420299434493360161021021742328910664605562651706747650407/45803617468207317164100847581483392439035423561365502804609000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K1_tightest_pair_overlap": {
+   "perturbation": "square 358 moved gap + 1e-30 toward square 355 (0-based)",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 355 and 358 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[355, 358]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K2_box_shrink": {
+   "perturbation": "side set to the greatest corner coordinate - 1e-30",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 227 violates x<=s"
+    ],
+    [
+     "container",
+     "square 227 violates x<=s"
+    ],
+    [
+     "container",
+     "square 238 violates x<=s"
+    ],
+    [
+     "container",
+     "square 238 violates x<=s"
+    ]
+   ],
+   "route1_failure_count": 84,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 227 has a corner outside the container",
+    "square 227 has a corner outside the container",
+    "square 238 has a corner outside the container",
+    "square 238 has a corner outside the container"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "458036632663420299434493360161021021742328910664605562651706747650407/45803617468207317164100847581483392439035423561365502804609000000000000000000000000000000",
+   "route2_least_wall_clearance": "-1/1000000000000000000000000000000",
+   "as_expected": true
+  },
+  "K4_duplicate_square": {
+   "perturbation": "last square given the first square's corners",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 0 and 734 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[0, 734]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K5_scale_1e-9": {
+   "perturbation": "every centre and the side multiplied by 1 - 1e-9, each square translated rigidly",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 0 violates x>=0"
+    ],
+    [
+     "container",
+     "square 10 violates y>=0"
+    ],
+    [
+     "container",
+     "square 10 violates y>=0"
+    ],
+    [
+     "container",
+     "square 11 violates y>=0"
+    ]
+   ],
+   "route1_failure_count": 2558,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 0 has a corner outside the container",
+    "square 10 has a corner outside the container",
+    "square 10 has a corner outside the container",
+    "square 11 has a corner outside the container",
+    "2359 overlapping pairs, first [[0, 2], [0, 17], [1, 2], [1, 4], [1, 10], [1, 11]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-55236295439228682214945973828767401042549455941184736371919322612682473930982800863716799/45803617468207317164100847581483392439035423561365502804609000000000000000000000000000000000000000",
+   "route2_least_wall_clearance": "-5052263547711569018791402861450302560937372945246186395081042153778568932169224685830077/7156815229407393306945279110228120993878764276910699824736900000000000000000000000000000000000000",
+   "as_expected": true
+  }
+ }
+}
