@@ -1,0 +1,21 @@
+# env -i PATH=/usr/bin:/bin HOME=<empty> python3 -IB verify_geometry_exact.py cert_n29_L5890200.json cert_n41_L6850200.json cert_n42_L6900200.json
+ZERO-FLOAT EXACT AUDIT PASS: cert_n29_L5890200.json
+  Proof box: L_1 = 5890200/1000000 (certifies strict s(29) > L_0 for every L_0 < L_1)
+  Marks: M = 33, u = 4, rows = [5, 6, 5, 6, 5, 6]
+  Full board: 45 triangles, max_edge^2 = 971972448221 < 1000000000000 (slack = 28027551779)
+  Walls: 14 segments x 2 orientations = 44 exact Bernstein leaves; all 4 corners < (1,1)
+  Symmetry (x-reflection): 20535 reps -> 100% of C(33,4) = 40920 tuples (neg-ctrl PASS)
+ZERO-FLOAT EXACT AUDIT PASS: cert_n41_L6850200.json
+  Proof box: L_1 = 6850200/1000000 (certifies strict s(41) > L_0 for every L_0 < L_1)
+  Marks: M = 45, u = 4, rows = [6, 7, 6, 7, 6, 7, 6]
+  Full board: 66 triangles, max_edge^2 = 966008343490 < 1000000000000 (slack = 33991656510)
+  Walls: 16 segments x 2 orientations = 52 exact Bernstein leaves; all 4 corners < (1,1)
+  Symmetry (D2): 37526 reps -> 100% of C(45,4) = 148995 tuples (neg-ctrl PASS)
+ZERO-FLOAT EXACT AUDIT PASS: cert_n42_L6900200.json
+  Proof box: L_1 = 6900200/1000000 (certifies strict s(42) > L_0 for every L_0 < L_1)
+  Marks: M = 45, u = 3, rows = [6, 7, 6, 7, 6, 7, 6]
+  Full board: 66 triangles, max_edge^2 = 977020711290 < 1000000000000 (slack = 22979288710)
+  Walls: 16 segments x 2 orientations = 56 exact Bernstein leaves; all 4 corners < (1,1)
+  Symmetry (D2): 3611 reps -> 100% of C(45,3) = 14190 tuples (neg-ctrl PASS)
+exit=0
+# bash time: user=0.188 sys=0.009 wall=0.616

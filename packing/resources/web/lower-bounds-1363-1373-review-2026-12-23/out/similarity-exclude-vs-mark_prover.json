@@ -1,0 +1,15 @@
+{
+ "tokens_first": 6064,
+ "tokens_second": 7565,
+ "difflib_ratio": 0.681,
+ "run_length": 40,
+ "common_runs": 29,
+ "tokens_in_common_runs": 2125,
+ "longest_common_run": 231,
+ "shared_integer_literals_of_5_or_more_digits": [
+  "14000",
+  "50000",
+  "2840000",
+  "4000000"
+ ]
+}

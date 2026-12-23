@@ -1,0 +1,15 @@
+# env -i PATH=/usr/bin:/bin HOME=<empty> python3 -IB verify.py --compare --jobs 4 --out LEDGER   (Python 3.13.18, g++ 13.3.0)
+Marker inequalities passed. 19 wall intervals. 1255 representatives.
+Controls passed. Exact feasible 28-tile example preserved. Budget and coverage tests passed.
+313 cases excluded
+627 cases excluded
+941 cases excluded
+1255 cases excluded
+Fresh ledger SHA-256 bbb842defcdf9396e2440e4c8d5e654ea8e92a72d1e079781f4cd300efda9e4e
+Exact ledger match.
+Setup and compilation 3.17 s. Controls 0.40 s. Full replay and coverage 199.49 s. Workers 4.
+PASS. 1255 EMPTY representatives covering 4960 triples. 5691 nodes. Maximum depth 11
+s(29) > 5849/1000. Elapsed seconds 203.06
+exit=0
+# bash time: user=89.720 sys=0.253 wall=203.980
+# sha256(LEDGER) = sha256(expected.txt) = bbb842defcdf9396e2440e4c8d5e654ea8e92a72d1e079781f4cd300efda9e4e
