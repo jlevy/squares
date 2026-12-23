@@ -1,0 +1,45 @@
+{
+ "control": "K1",
+ "claim_side_millionths": 6850200,
+ "scaled_board_side_millionths": 6926696,
+ "witness": "n-041.yaml",
+ "witness_tiles_without_a_scaled_mark_strictly_inside": [],
+ "least_margin_of_a_hit_float": 0.010620452765599087,
+ "scaled_marks_file": "k1-scaled-marks.json",
+ "witness_class": [
+  15,
+  20,
+  22,
+  33
+ ],
+ "engine_on_witness_class": "OPEN",
+ "engine_expected": "OPEN",
+ "run": {
+  "classes_run": 1,
+  "excluded": 0,
+  "open": 1,
+  "stopped_undecided": 0,
+  "closed_at_root": 0,
+  "nodes_total": 301,
+  "nodes_max": 301,
+  "depth_max": 23,
+  "node_cap": 300,
+  "class_seconds_cap": 100000.0,
+  "wall_seconds_cap": 1500.0,
+  "wall_seconds": 75.4,
+  "cpu_seconds": 10.4,
+  "jobs": 1,
+  "ledger": [
+   [
+    15,
+    20,
+    22,
+    33,
+    "OPEN",
+    301,
+    23,
+    10.36
+   ]
+  ]
+ }
+}

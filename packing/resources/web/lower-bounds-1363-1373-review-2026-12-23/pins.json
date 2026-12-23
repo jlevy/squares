@@ -1,0 +1,150 @@
+{
+ "fetched": "2026-12-23",
+ "note": "Digests of the two sources as fetched with git over HTTPS. No source file is retained in this packet. Neither issue carries an attachment.",
+ "issue_1363": {
+  "repository": "https://github.com/JoostdeWinter/square-packing",
+  "issue_link": "tree/main/s29_5849_dec21 (a branch, not a commit)",
+  "commit": "a6fbedaa3dac1f0984576c662d3cb3785e82108d",
+  "commit_date": "2026-12-21T16:12:23+01:00",
+  "repository_head_at_fetch": "c2621e8b51b328610b5322ca800105b0b1b5cdc6",
+  "subtree": "s29_5849_dec21",
+  "subtree_git_tree": "5e605dc6211966604dff038b169998fa6579f4c4",
+  "licence": "MIT (root LICENSE, Copyright 2026 Joost de Winter)",
+  "files": [
+   {
+    "path": "LICENSE",
+    "bytes": 1072,
+    "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+   },
+   {
+    "path": "s29_5849_dec21/README.md",
+    "bytes": 6861,
+    "sha256": "5e1f60111b662e82f09ea03ae7878d6a246be7ec8fa2db783b03dfae24efcc69"
+   },
+   {
+    "path": "s29_5849_dec21/S29-5849-Fast.pdf",
+    "bytes": 338491,
+    "sha256": "66f9b789028b4c0a89c3b02cbf088a65d0adc0f33304c6bbeb562fa421fdb12c"
+   },
+   {
+    "path": "s29_5849_dec21/S29-5849-Fast.tex",
+    "bytes": 22229,
+    "sha256": "eb6a4a85b082ae5435f8b444e210c8e7e3e27c8439334b11ccd4a136675c3304"
+   },
+   {
+    "path": "s29_5849_dec21/SHA256SUMS",
+    "bytes": 1053,
+    "sha256": "d6abf109514a56ef2428d9493eda6647b1121e337a543dc1b53094f6d8b06711"
+   },
+   {
+    "path": "s29_5849_dec21/audit.py",
+    "bytes": 775,
+    "sha256": "df40fd8e62d850b202685e3d23f4e5e3969068884cfcd585974610ddaaa7669d"
+   },
+   {
+    "path": "s29_5849_dec21/cover.py",
+    "bytes": 5392,
+    "sha256": "02a338f8c5adaff1702028a177d716a4db5d3a05dbd3300267a696c423f58abc"
+   },
+   {
+    "path": "s29_5849_dec21/example.py",
+    "bytes": 1826,
+    "sha256": "f58f3657c2f5f0d42ade53035fef9f320ba49eb6f7efc0f5c2cfed8d4e3d5c4a"
+   },
+   {
+    "path": "s29_5849_dec21/exclude.cpp",
+    "bytes": 18612,
+    "sha256": "efdf72292df9c33c0121049a207ac532ca479c0413535f40ce9defa45d7e2f0a"
+   },
+   {
+    "path": "s29_5849_dec21/expected.txt",
+    "bytes": 22174,
+    "sha256": "bbb842defcdf9396e2440e4c8d5e654ea8e92a72d1e079781f4cd300efda9e4e"
+   },
+   {
+    "path": "s29_5849_dec21/replay.txt",
+    "bytes": 4448,
+    "sha256": "b731b5a3224dc4e1880e26124f7bdb098b51ef89d80a37650249b09507c7c295"
+   },
+   {
+    "path": "s29_5849_dec21/verify.py",
+    "bytes": 6775,
+    "sha256": "9c383c18eccf3a1682865db382c2880b88e777ec167d5e0b846bf831cf324ac5"
+   },
+   {
+    "path": "s29_5849_dec21/crosscheck/expected-48.txt",
+    "bytes": 46093,
+    "sha256": "c55003de8df703734a872d6e1e1886d3141a937b918aeddfc4ae6f64e485c38b"
+   },
+   {
+    "path": "s29_5849_dec21/crosscheck/partition.py",
+    "bytes": 2597,
+    "sha256": "44aea21de17f30548fc694db0f8d41d06876ca030d05531cc5ad2fdac57f4a02"
+   },
+   {
+    "path": "s29_5849_dec21/crosscheck/replay48.py",
+    "bytes": 4219,
+    "sha256": "e68bf8f0b8f8f51367176932680b7c5c23deef5cb5577fd7339fa2267539cc91"
+   }
+  ]
+ },
+ "issue_1373": {
+  "repository": "https://github.com/ybkim95/squares-lower-bounds",
+  "commit": "229359883bbc4fd1e2a89a4e670a36993d85f17f",
+  "commit_date": "2026-12-22T16:51:18-08:00",
+  "git_tree": "b20c5743dab84a39e899c00fb27de5bdb37ac29b",
+  "licence": "none: the repository has no licence file and no file states one",
+  "files": [
+   {
+    "path": "MarkCoverReduction.lean",
+    "bytes": 12067,
+    "sha256": "a8508fecd25670737ee9ecada0eaa87df624c7a12b541c1ccbd8e477f8b5b96e"
+   },
+   {
+    "path": "README.md",
+    "bytes": 7770,
+    "sha256": "ed9e3d5be649803830eaaeaa784b5d18fa0d186f9358777ec40990ce84c9416d"
+   },
+   {
+    "path": "SHA256SUMS.txt",
+    "bytes": 772,
+    "sha256": "b6ab3c89c33c85d5aca3318f025a7fc32c4ba188738010154708cecf4a0e166c"
+   },
+   {
+    "path": "cert_n29_L5890200.json",
+    "bytes": 3209,
+    "sha256": "c4168bfddc1ab3c9adf2830c00bf4948db33d19b38f1c74827fd82ab2b835a0d"
+   },
+   {
+    "path": "cert_n41_L6850200.json",
+    "bytes": 3346,
+    "sha256": "7fb224b57e266443cb76a7126d3678bc543457394e111c608a56c561fa169229"
+   },
+   {
+    "path": "cert_n42_L6900200.json",
+    "bytes": 3344,
+    "sha256": "868a2121c9f77db18b1dabc9259df1e0f0ea902f6f3ce524b18e2757c2d31735"
+   },
+   {
+    "path": "mark_prover.cpp",
+    "bytes": 27098,
+    "sha256": "cd9da37568ebcb20ef024f8a9a62bef629292559312c1a6e7abed72de95660aa"
+   },
+   {
+    "path": "mark_prover_alt.cpp",
+    "bytes": 18566,
+    "sha256": "6725e8df66357fe621c259ba4b9d2174afccadcf9c8a4b583e00286933d56bc8"
+   },
+   {
+    "path": "verify_all.py",
+    "bytes": 10317,
+    "sha256": "ae4b5665c4da70ec24a096358c210732de80291d79d84c90d0dd58cfe8cae771"
+   },
+   {
+    "path": "verify_geometry_exact.py",
+    "bytes": 8480,
+    "sha256": "60d894a5d0b9f1b13a3bbda1febc90961277e5311b50771825ce68db31da4760"
+   }
+  ]
+ }
+}
