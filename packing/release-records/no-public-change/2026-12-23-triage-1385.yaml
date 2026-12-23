@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1385 (a report of 23 December 2026: exact sides, from contact equations
+  with one solution in a stated box, for the 31 packings listed at 30 counts below 325,
+  with no new bound claimed) in packing/campaign/result-requests.yaml with triage
+  pending, each result queued under its import bead, and records the owner's
+  acknowledgement on the issue. Records the watch reads of JoostdeWinter/square-packing
+  and of main of 23 December in packing/campaign/intake-watch.yaml. Registers no result,
+  changes no rung or claim status, and modifies no paper content or layout. The paper
+  keeps its current version (v0.2.7).

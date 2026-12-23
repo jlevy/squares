@@ -4634,3 +4634,44 @@ repositories:
       `check_requests --github` reported no difference between the record and the
       repository, no issue newer than 1379 existed, and 1376 to 1378 and 1380 to 1383
       are the project's own pull requests.
+  # The triage of issue 1385 on 23 December 2026, lane-t1385 (think-i12x).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: f6ec49eba0703723670319d6638c524e2d33e554
+    read_on: '2026-12-23'
+    bead: think-rd2g
+    note: >-
+      One commit past the c2621e8 read: the head f6ec49e (12:07:18Z on 23 December 2026,
+      "Add exact sides for the current packings at 30 counts"), which adds
+      attachments/exact-sides-30.zip (3,201,036 bytes) and one line of
+      attachments/SHA256SUMS and changes nothing else; its message carries a
+      Co-Authored-By trailer naming Claude Opus 5.6. It is the archive that
+      jlevy/squares#1385 reports, opened 86 seconds later: exact sides, by contact
+      equations with one solution in a stated box, for the 31 packings the site lists at
+      30 counts below 325, with no new bound claimed. No packet retains it; the issue is
+      entered in result-requests.yaml with triage pending, and think-rd2g imports it once
+      the owner's questions in its entry are answered. Read from a clone made without a
+      checkout, by `git log` and `git show --stat`. Not imported, nothing retained,
+      nothing checked, nothing run; the archive was not opened.
+  - url: https://github.com/jlevy/squares
+    read_through: 43b63f08729f693dc82423643dfac0ed82faa1e2
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1386: the 8 commits past the 50611d0 read, two merges of 23 December.
+      #1384 (10:28:29Z) is the records pass of lane-rec1223b: review notes on the entries
+      for issues 1357, 1359, 1360, 1363 to 1373, 1375 and 1379, the declared wait of
+      1379's second result and the watch read of main, with one release record. #1386
+      (12:52:02Z), "wave 5a" of the owner's other session, is a registration: T-460 for
+      issue 1372 (de Winter's packing of 110 squares, adopted as the house
+      W-known-best-n110 in place of T-174's, V3/C3), T-461 for issue 1363 (s(29) >
+      5849/1000, V3/C3, both lower lanes of n-029.md) and T-462 for issue 1379
+      (cyanseek's six lower bounds and wider contraction range, V3/C2), with the packet
+      packing/resources/web/de-winter-1372-n110-upper-2026-12-22/, the entries for the
+      three issues set to triage done and a release record. The register goes from 459 to
+      462 results over the range, on 73 changed files, 12 of them under
+      packing/frontier/. Main retains all of it. Nothing to import. Looked at on 23
+      December 2026 from 13:00Z: issue 1385, opened at 12:08:44Z by JoostdeWinter, was
+      not in the record and is entered in this pass with triage pending under think-rd2g;
+      it carried the `intake` label and one reply by the owner's account (12:13:38Z),
+      recorded as an acknowledgement. Its source is the watched repository of the read
+      above. 1386 is the project's own pull request, 1387 is this pass's, and no issue
+      newer than 1385 existed when main was read.

@@ -61,6 +61,11 @@ Workflow:
 | B41 | **Not confirmed: sampled only.** No defect found. | Cover in full; exclusion on a declared sample of 293 of 37,526 classes, by this lane’s engine and by the source’s |
 | B42 | **Not confirmed: sampled only.** No defect found. | Cover in full; exclusion on a declared sample of 301 of 3,611 classes: all 301 by the source’s engine, 107 by this lane’s, which did not reach the other 194 |
 
+The table is the review as frozen.
+A complete replay of B29, B41 and B42 was run afterwards and is recorded in the
+[addendum](#addendum-2026-12-23-complete-replay-of-1373); the verdict column is left as
+the review wrote it.
+
 Claim A has two complete replays by two engines that share no code, so it meets the
 complete-replay condition that
 [stage 4](../../../packing/campaign/result-import.md#stage-4-validate) sets for `C3`.
@@ -513,6 +518,176 @@ Full lists are in the packet’s `pins.json`. SHA-256 prefixes:
 - This lane’s freezes: `frozen/plan-frozen-digests.txt`,
   `frozen/checker-frozen-digests.txt` and `frozen/findings-frozen-digests.txt` in the
   packet.
+
+## Addendum, 2026-12-23: Complete Replay of #1373
+
+Replay lane `lane-p1373` (bead `think-t99g`) ran the class exclusion of B29, B41 and B42
+on every class, at standing `main` commit `5b04d6786f`, within the owner’s cap of 40
+CPU-hours per item. This is the replay that finding F1 says was missing and question Q2
+asks about. The lane was not blind: it began from this review and its packet, and it
+reuses the review’s class lists, mark sets and clean-room engine unchanged.
+It adds no registry record and assigns no rung.
+The sections above stand as written; this addendum says what has been replayed since.
+Receipts:
+[`replay-1373-2026-12-23/`](../../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/replay-1373-2026-12-23/README.md)
+in the packet.
+
+### What Was Replayed
+
+| Claim | Classes | Source’s engine `mark_prover` | Review’s clean-room engine `rlb_exclude` | By both |
+| --- | ---: | --- | --- | ---: |
+| B29 | 20,535 | all 20,535 excluded, 0 open, 0 not reached | all 20,535 excluded, 0 open, 0 not reached | 20,535 |
+| B41 | 37,526 | all 37,526 excluded, 0 open, 0 not reached | 293 excluded, the review’s sample; the other 37,233 **not run** | 293 |
+| B42 | 3,611 | all 3,611 excluded, 0 open, 0 not reached | 602 excluded, 0 open; the other 3,009 **not run** | 602 |
+
+No class came back open from either engine, and no chunk was stopped.
+The cover and the class counts were verified exactly by the review and were not redone;
+the class lists rebuilt here have the digests of the review’s receipts.
+
+- **B29 now has two complete replays by two engines**, the source’s and the review’s,
+  which was written from the prose before the source’s programs were opened.
+- **B41 and B42 have one complete replay each, by the source’s engine alone.** The
+  clean-room engine covers 0.8 percent of B41’s classes and 16.7 percent of B42’s.
+
+### The Source’s Engine on Every Class
+
+The pin was recreated with `git clone --no-checkout` and a checkout of `229359883bbc`
+into an empty directory: tree `b20c5743dab8`, and all ten files match `pins.json`.
+`mark_prover.cpp` (SHA-256 `cd9da375…`) was built with the command of the source’s
+`verify_all.py`, `g++ -O3 -std=c++20 -pthread`, with the binary outside the source tree.
+It was run as in the review’s sample runs: unmodified, on this review’s representative
+of each class written in the source’s mark order by the packet’s `rlb_author_map.py`,
+with the node limits of `verify_all.py` (2,500, and 5,000 for $n = 42$). Each chunk is
+one residue of the class list, run as one single-threaded process under `env -i`, three
+at a time.
+
+| Claim | Chunks | Classes | Excluded | Open | Not reached | Closed at root | Nodes | Largest tree | Depth | CPU s | Largest chunk, CPU s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B29 | 21 | 20,535 | 20,535 | 0 | 0 | 5,456 | 162,613 | 109 | 12 | 1,568.7 | 93.5 |
+| B41 | 38 | 37,526 | 37,526 | 0 | 0 | 4,181 | 952,504 | 833 | 15 | 11,274.6 | 358.1 |
+| B42 | 19 | 3,611 | 3,611 | 0 | 0 | 0 | 629,161 | 1,877 | 17 | 5,801.0 | 331.6 |
+
+That is 78 chunks and 18,644 CPU-seconds, 5.18 CPU-hours, against the 4.8 the review
+scaled from its samples and the 5.3 of the source’s figures.
+The program prints one line per run and names only open classes, so a class’s verdict
+here is its chunk’s: every chunk printed `PASS` with all of its classes empty and exit
+status 0. The ledgers list each class with its chunk.
+
+**Against the source’s published counts.** The class counts and the absence of open
+classes agree.
+The search statistics differ slightly, because the source’s driver picks a
+different member of each orbit:
+
+| Claim | Statistic | Published | Replay, review’s representatives | Comparison, source’s representatives |
+| --- | --- | ---: | ---: | ---: |
+| B29 | closed at root | 5,467 | 5,456 | 5,467 |
+| B29 | nodes | 162,713 | 162,613 | 162,713 |
+| B29 | largest tree, depth | 109, 10 | 109, 12 | 109, 10 |
+| B41 | closed at root | 4,085 | 4,181 | not run |
+| B41 | nodes | 942,542 | 952,504 | not run |
+| B41 | largest tree, depth | 555, 15 | 833, 15 | not run |
+| B42 | nodes | 626,279 | 629,161 | not run |
+| B42 | largest tree, depth | 1,877, 17 | 1,877, 17 | not run |
+
+The comparison column is a second run for $n = 29$ only.
+`replay_source_order.py` rebuilds the source’s list, the first member of each orbit in
+the source’s index order, from this review’s classes and symmetries, and the unmodified
+program then reproduces the four published figures for $n = 29$ exactly, with all 20,535
+classes empty. So for B29 the differences come from the choice of representative alone.
+For B41 and B42 that is the likely cause and was not tested.
+
+**Against the review’s samples.** The three sample runs were repeated with one thread,
+and each output line is identical to the review’s receipt: 321 of 321, 293 of 293 and
+301 of 301 empty, with 2,719, 6,873 and 54,301 nodes.
+
+### The Clean-Room Engine
+
+`rlb_exclude.cpp` is the packet’s file unchanged (SHA-256 `06430998…`, the frozen
+digest), built with the packet’s command and driven by the packet’s `rlb_run.py` and
+`rlb_continue.py` with the review’s node cap of 2,000.
+
+| Claim | Classes run here | Excluded | Open | Not reached | Closed at root | Nodes | Largest tree | Depth | CPU s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B29, all 24 residues of stride 24 | 20,535 | 20,535 | 0 | 0 | 3,489 | 304,375 | 175 | 16 | 8,710.4 |
+| B42, the 194 sampled classes the review did not reach | 194 | 194 | 0 | 0 | 0 | 80,782 | 1,421 | 19 | 3,388.6 |
+| B42, rank 6 modulo 12 | 301 | 301 | 0 | 0 | 0 | 114,415 | 1,875 | 19 | 5,554.6 |
+
+- **B29 is complete.** The run includes the review’s 321 sampled classes again, and each
+  has the verdict, node count and depth of the review’s receipt.
+- **B42’s declared sample is complete**: 107 classes by the review and 194 here, all 301
+  excluded. One further residue, rank 6 modulo 12, brings the clean-room coverage of B42
+  to 602 classes, those of rank 5 or 6 modulo 12.
+- **One class of B42 needed 1,875 of the 2,000 nodes allowed.** The review warned that
+  this engine, weaker per node than the source’s, might leave a class of B42 open at its
+  cap. None of the 602 is open, and the margin is small.
+- **B41 was not extended**, by the lane’s brief: the clean-room engine still covers the
+  review’s 293 sampled classes and no others.
+
+The classes of B42 cost 17.5 and 18.5 CPU-seconds each here, against the 11.3 of the 107
+that the review decided first.
+At that rate the 3,009 remaining classes of B42 need about 15 CPU-hours with this
+engine. The review’s estimate for B41 with it, 17.7 CPU-hours, was not re-measured.
+
+### What the Replay Is Evidence Of
+
+Finding F2 stands: `mark_prover.cpp` substantially restates `exclude.cpp` of #1363. A
+complete run of it by a second party therefore confirms that the source’s program gives
+the stated result on every class, on another machine and architecture and with a class
+list derived independently.
+It is a replay. It is not an independent implementation, and for B41 and B42 it is the
+only complete check there is.
+A fault in the shared design of that engine would pass through this replay unseen; the
+review’s reading of the engine, in section 2, is what stands against that.
+
+The clean-room engine was frozen before either source’s programs were opened, and the
+review’s token comparison found no common run of 40 tokens between it and #1363’s
+engine. Where it was run it adds an independent decision of the same classes:
+
+- for B29, of every class;
+- for B42, of 602 classes, one sixth of the list, in two residues each chosen before any
+  of its classes was run;
+- for B41, of the 293 sampled classes only.
+
+Whether one complete replay by the source’s engine, with the clean-room coverage above,
+is enough for B41 and B42 is the owner’s decision.
+So is whether to spend about 15 CPU-hours on B42 and about 18 to 20 on B41 to finish
+them with the clean-room engine; each fits the cap of 40 CPU-hours per item.
+Questions Q1, Q3 and Q4 are untouched.
+
+### Cost and Departures
+
+About 10.9 CPU-hours of the lane’s allowance of 12, on a shared 4-core Linux container
+(g++ 13.3.0, Python 3.14.7 for every Python program), between 08:58 and 13:07 UTC with a
+load average of 3 to 8:
+
+| Part | CPU s |
+| --- | ---: |
+| Source’s engine, all classes of B29, B41 and B42 | 18,644.3 |
+| Clean-room engine, B29 in full | 8,710.4 |
+| Clean-room engine, B42: rest of the sample, then one residue | 8,943.2 |
+| Comparison run for $n = 29$ on the source’s representatives | 1,967.2 |
+| Rerun of the review’s three samples | 810.1 |
+
+No process passed 30 CPU-minutes; the largest used 1,541.0 CPU-seconds.
+
+- **The clean-room engine was not extended over all of B42.** The brief asked for that
+  if the allowance permitted.
+  After the other runs about 3 CPU-hours were left and the remaining 3,310 classes
+  needed about 16, so one residue of 301 classes was run.
+- **Two runs were added that the brief did not name**: the comparison on the source’s
+  representatives for $n = 29$ and the rerun of the three samples, 0.77 CPU-hours
+  together. They explain the difference from the published counts and tie the replay to
+  the review’s receipts.
+- **The raw clean-room receipts are not retained**, to keep about 1.7 MB of indented
+  JSON out of the repository.
+  Their digests and totals are in `summary.json`, and every row is in the ledgers.
+- The source’s second engine `mark_prover_alt` and its Lean file were not run, as in the
+  review.
+
+Custody: `mark_prover` as built `fc53ce43f798242b`, `rlb_exclude` as built
+`0207a0912c573e86`; class lists `048eb624bd9d647c` (B29), `dd8009cf0de904a6` (B41) and
+`d4e5da18cfbdeb96` (B42), as in the review’s receipts; the receipts’ digests are in
+`SHA256SUMS` of the replay directory.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
