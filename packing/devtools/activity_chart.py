@@ -1,0 +1,470 @@
+"""Server-rendered Results Activity stacked bar chart (`results.html`).
+
+Renders a continuous timeline of registered results in both Weekly (Monday-anchored) and
+Daily granularities as inline SVGs. Within each bar, segments stack monotonically by
+significance from S5 (darkest, most saturated) at the baseline up to S1 (lightest) at the
+top, color-coded by five semantic result-type groups drawn from the site's OKLCH hue
+tokens (`paper-design.md`, Results Activity Chart).
+
+With JavaScript disabled, the initial Weekly chart and legend render cleanly with zero
+layout shift. `packing/devtools/overview/activity-chart.js` enhances the figure with the
+By Week / By Day toggle, clickable type legend filters (with dynamic re-stacking and
+y-axis rescaling), and an accessible hover/focus tooltip.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import math
+from collections import Counter
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from devtools.overview_data import Overview, Result
+
+#: Significance scores ordered from baseline (bottom, darkest) to top (lightest).
+SIGNIFICANCE_ORDER: tuple[int, ...] = (5, 4, 3, 2, 1)
+
+
+@dataclass(frozen=True, slots=True)
+class TypeGroup:
+    """One semantic result-type bucket mapped to a site OKLCH hue token."""
+
+    key: str
+    label: str
+    short_label: str
+    kinds: frozenset[str]
+
+
+#: Five perceptually distinct type buckets aligned with `site.css` topic hues.
+#: Ordered from foundational milestones to structural/supporting results so within any
+#: significance band the stacking order is deterministic across every bar.
+TYPE_GROUPS: tuple[TypeGroup, ...] = (
+    TypeGroup(
+        key="optimality",
+        label="Optimality",
+        short_label="Optimality",
+        kinds=frozenset({"optimality", "restricted-optimality", "uniqueness"}),
+    ),
+    TypeGroup(
+        key="formalization",
+        label="Formalization & audits",
+        short_label="Formalization",
+        kinds=frozenset({"formalization", "audit"}),
+    ),
+    TypeGroup(
+        key="lower-bound",
+        label="Lower bounds",
+        short_label="Lower bounds",
+        kinds=frozenset({"lower-bound", "case-exclusion"}),
+    ),
+    TypeGroup(
+        key="upper-bound",
+        label="Upper bounds",
+        short_label="Upper bounds",
+        kinds=frozenset({"upper-bound"}),
+    ),
+    TypeGroup(
+        key="structure",
+        label="Exact sides & structure",
+        short_label="Exact & structure",
+        kinds=frozenset(
+            {"exact-side", "rigidity", "correction", "method-limit", "simplification"}
+        ),
+    ),
+)
+
+_KIND_TO_GROUP: dict[str, TypeGroup] = {
+    kind: group for group in TYPE_GROUPS for kind in group.kinds
+}
+
+#: SVG coordinate geometry shared by both Weekly and Daily views so toggling never shifts.
+VIEW_WIDTH = 1040
+VIEW_HEIGHT = 228
+PAD_LEFT = 36
+PAD_RIGHT = 14
+PAD_TOP = 14
+PAD_BOTTOM = 28
+PLOT_WIDTH = VIEW_WIDTH - PAD_LEFT - PAD_RIGHT
+PLOT_HEIGHT = VIEW_HEIGHT - PAD_TOP - PAD_BOTTOM
+PLOT_BOTTOM = PAD_TOP + PLOT_HEIGHT
+
+
+@dataclass(frozen=True, slots=True)
+class ActivityBucket:
+    """One time bin (a single calendar day or a Monday-anchored ISO week)."""
+
+    start: date
+    end: date
+    label: str
+    total: int
+    #: Counts keyed by `(significance_score, type_group_key)` for nonzero cells.
+    cells: tuple[tuple[int, str, int], ...]
+
+    def by_significance(self) -> dict[int, int]:
+        counts: Counter[int] = Counter()
+        for sig, _, n in self.cells:
+            counts[sig] += n
+        return dict(counts)
+
+    def by_type(self) -> dict[str, int]:
+        counts: Counter[str] = Counter()
+        for _, group_key, n in self.cells:
+            counts[group_key] += n
+        return dict(counts)
+
+
+def type_group_for_kind(kind: str) -> TypeGroup:
+    """Map a registered result `kind` to its activity chart type group."""
+    group = _KIND_TO_GROUP.get(kind)
+    if group is None:
+        raise ValueError(f"unmapped result kind for activity chart: {kind!r}")
+    return group
+
+
+def _short_date(day: date) -> str:
+    return f"{day.day} {day.strftime('%b')}"
+
+
+def _week_label(start: date, end: date) -> str:
+    if start.month == end.month:
+        return f"Week of {start.day}\u2013{end.day} {end.strftime('%b %Y')}"
+    return f"Week of {_short_date(start)} \u2013 {_short_date(end)} {end.year}"
+
+
+def _day_label(day: date) -> str:
+    return f"{day.day} {day.strftime('%b %Y')}"
+
+
+def nice_y_max(peak: int) -> tuple[int, tuple[int, ...]]:
+    """Choose a clean upper y-axis ceiling and 3-5 evenly spaced integer ticks."""
+    if peak <= 0:
+        return 4, (0, 2, 4)
+    raw_step = peak / 4.0
+    magnitude = 10 ** math.floor(math.log10(raw_step))
+    step = magnitude
+    for mult in (1, 2, 2.5, 5, 10):
+        candidate = mult * magnitude
+        if candidate >= raw_step:
+            step = math.ceil(candidate)
+            break
+    step = max(1, step)
+    top = int(math.ceil(peak / step) * step)
+    if top == peak and peak >= 4:
+        # Leave slight breathing room above the tallest bar only when it sits flush.
+        top = peak
+    ticks = tuple(range(0, top + 1, step))
+    return top, ticks
+
+
+def bucket_results(
+    results: Iterable[Result],
+    *,
+    granularity: str,
+) -> tuple[ActivityBucket, ...]:
+    """Aggregate registered results into continuous `'week'` or `'day'` calendar buckets."""
+    from devtools import overview_sections  # noqa: PLC0415
+
+    if granularity not in {"week", "day"}:
+        raise ValueError(f"granularity must be 'week' or 'day', got {granularity!r}")
+
+    records: list[tuple[date, int, str]] = []
+    for result in results:
+        day = overview_sections.landed_day(result)
+        sig = overview_sections.significance(result)
+        group = type_group_for_kind(str(result.record["kind"]))
+        records.append((day, sig, group.key))
+
+    if not records:
+        return ()
+
+    first_day = min(day for day, _, _ in records)
+    last_day = max(day for day, _, _ in records)
+
+    if granularity == "week":
+        start_monday = first_day - timedelta(days=first_day.weekday())
+        end_monday = last_day - timedelta(days=last_day.weekday())
+        bin_starts: list[date] = []
+        cursor = start_monday
+        while cursor <= end_monday:
+            bin_starts.append(cursor)
+            cursor += timedelta(days=7)
+        counts_by_bin: dict[date, Counter[tuple[int, str]]] = {b: Counter() for b in bin_starts}
+        for day, sig, group_key in records:
+            monday = day - timedelta(days=day.weekday())
+            counts_by_bin[monday][(sig, group_key)] += 1
+        buckets: list[ActivityBucket] = []
+        for monday in bin_starts:
+            sunday = monday + timedelta(days=6)
+            counter = counts_by_bin[monday]
+            cells = tuple(
+                (sig, group.key, counter[(sig, group.key)])
+                for sig in SIGNIFICANCE_ORDER
+                for group in TYPE_GROUPS
+                if counter[(sig, group.key)] > 0
+            )
+            buckets.append(
+                ActivityBucket(
+                    start=monday,
+                    end=sunday,
+                    label=_week_label(monday, sunday),
+                    total=sum(n for _, _, n in cells),
+                    cells=cells,
+                )
+            )
+        return tuple(buckets)
+
+    # Daily granularity: every continuous calendar day from first_day through last_day.
+    day_starts: list[date] = []
+    cursor = first_day
+    while cursor <= last_day:
+        day_starts.append(cursor)
+        cursor += timedelta(days=1)
+    counts_by_day: dict[date, Counter[tuple[int, str]]] = {d: Counter() for d in day_starts}
+    for day, sig, group_key in records:
+        counts_by_day[day][(sig, group_key)] += 1
+    daily_buckets: list[ActivityBucket] = []
+    for day in day_starts:
+        counter = counts_by_day[day]
+        cells = tuple(
+            (sig, group.key, counter[(sig, group.key)])
+            for sig in SIGNIFICANCE_ORDER
+            for group in TYPE_GROUPS
+            if counter[(sig, group.key)] > 0
+        )
+        daily_buckets.append(
+            ActivityBucket(
+                start=day,
+                end=day,
+                label=_day_label(day),
+                total=sum(n for _, _, n in cells),
+                cells=cells,
+            )
+        )
+    return tuple(daily_buckets)
+
+
+def _x_axis_ticks(
+    buckets: Sequence[ActivityBucket], *, granularity: str
+) -> list[tuple[int, str]]:
+    """Select clean, non-overlapping x-axis labels anchored on month boundaries."""
+    if not buckets:
+        return []
+    ticks: list[tuple[int, str]] = []
+    seen_months: set[tuple[int, int]] = set()
+    if granularity == "week":
+        for index, bucket in enumerate(buckets):
+            # Mark the first week containing a new month (or every 2nd week if <= 8 weeks).
+            anchor_date = bucket.end if bucket.start.month != bucket.end.month else bucket.start
+            ym = (anchor_date.year, anchor_date.month)
+            if ym not in seen_months:
+                seen_months.add(ym)
+                label = f"{anchor_date.strftime('%b')} {anchor_date.day}"
+                ticks.append((index, label))
+            elif len(buckets) <= 20 and index % 2 == 0:
+                ticks.append((index, f"{bucket.start.strftime('%b')} {bucket.start.day}"))
+        # Deduplicate ticks that sit too close together (within 1 index when >12 weeks).
+        if len(buckets) > 12:
+            pruned: list[tuple[int, str]] = []
+            for idx, lbl in ticks:
+                if not pruned or idx - pruned[-1][0] >= 2:
+                    pruned.append((idx, lbl))
+            ticks = pruned
+        return ticks
+
+    # Daily: place ticks on the 1st of each month, plus the first and last days if far enough.
+    for index, bucket in enumerate(buckets):
+        day = bucket.start
+        if index == 0 or day.day in {1, 15}:
+            label = f"{day.strftime('%b')} {day.day}"
+            if not ticks or index - ticks[-1][0] >= 10:
+                ticks.append((index, label))
+    if ticks and len(buckets) - 1 - ticks[-1][0] >= 8:
+        last = buckets[-1].start
+        ticks.append((len(buckets) - 1, f"{last.strftime('%b')} {last.day}"))
+    return ticks
+
+
+def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
+    """Render one inline SVG stacked bar chart for `'week'` or `'day'`."""
+    peak = max((bucket.total for bucket in buckets), default=0)
+    y_max, y_ticks = nice_y_max(peak)
+    count = max(1, len(buckets))
+    slot = PLOT_WIDTH / count
+    gap = max(1.0, min(8.0, slot * 0.24)) if granularity == "week" else max(0.6, slot * 0.18)
+    bar_width = max(1.5, slot - gap)
+    scale = PLOT_HEIGHT / y_max if y_max > 0 else 0.0
+
+    parts: list[str] = [
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" class="site-activity-svg" '
+            f'viewBox="0 0 {VIEW_WIDTH} {VIEW_HEIGHT}" '
+            f'role="img" aria-label="Registered results per {granularity}, stacked from S5 '
+            f"(most significant, darkest) at the bottom to S1 (lightest) at the top, "
+            f'color-coded by result type" '
+            f'data-activity-svg="{granularity}" '
+            f'data-plot-top="{PAD_TOP}" data-plot-bottom="{PLOT_BOTTOM}" '
+            f'data-plot-height="{PLOT_HEIGHT}" data-y-max="{y_max}">'
+        )
+    ]
+
+    # Horizontal gridlines and right-aligned y-axis tick labels.
+    parts.append('<g class="site-activity-grid" data-activity-grid="true">')
+    for tick in y_ticks:
+        y = PLOT_BOTTOM - tick * scale
+        cls = "site-activity-axis" if tick == 0 else "site-activity-gridline"
+        parts.append(
+            f'<line class="{cls}" x1="{PAD_LEFT}" y1="{y:.2f}" '
+            f'x2="{VIEW_WIDTH - PAD_RIGHT}" y2="{y:.2f}"/>'
+        )
+        parts.append(
+            f'<text class="site-activity-ylabel" x="{PAD_LEFT - 7}" '
+            f'y="{y + 3.5:.2f}" text-anchor="end">{tick}</text>'
+        )
+    parts.append("</g>")
+
+    # X-axis tick labels.
+    parts.append('<g class="site-activity-xaxis">')
+    for idx, label in _x_axis_ticks(buckets, granularity=granularity):
+        cx = PAD_LEFT + (idx + 0.5) * slot
+        parts.append(
+            f'<line class="site-activity-xtick" x1="{cx:.2f}" y1="{PLOT_BOTTOM}" '
+            f'x2="{cx:.2f}" y2="{PLOT_BOTTOM + 4}"/>'
+        )
+        parts.append(
+            f'<text class="site-activity-xlabel" x="{cx:.2f}" '
+            f'y="{PLOT_BOTTOM + 18}" text-anchor="middle">{html.escape(label)}</text>'
+        )
+    parts.append("</g>")
+
+    # Stacked bar columns (one interactive <g> per bucket).
+    parts.append('<g class="site-activity-bars">')
+    for idx, bucket in enumerate(buckets):
+        slot_x = PAD_LEFT + idx * slot
+        bar_x = slot_x + gap / 2.0
+        payload = json.dumps(
+            {
+                "label": bucket.label,
+                "start": bucket.start.isoformat(),
+                "end": bucket.end.isoformat(),
+                "total": bucket.total,
+                "cells": [[sig, gkey, n] for sig, gkey, n in bucket.cells],
+            },
+            separators=(",", ":"),
+        )
+        aria = f"{bucket.label}: {bucket.total} result{'s' if bucket.total != 1 else ''}"
+        parts.append(
+            f'<g class="site-activity-col" tabindex="0" role="button" '
+            f'aria-label="{html.escape(aria, quote=True)}" '
+            f'data-activity-col="{idx}" '
+            f"data-activity-bucket='{html.escape(payload, quote=True)}'>"
+        )
+        # Full-height hover/focus hit band so quiet or short bars are easy to inspect.
+        parts.append(
+            f'<rect class="site-activity-hit" x="{slot_x:.2f}" y="{PAD_TOP}" '
+            f'width="{slot:.2f}" height="{PLOT_HEIGHT}"/>'
+        )
+        # Stack segments strictly S5 -> S4 -> S3 -> S2 -> S1 from PLOT_BOTTOM upward.
+        y_cursor = float(PLOT_BOTTOM)
+        for sig, gkey, n in bucket.cells:
+            seg_h = n * scale
+            y_top = y_cursor - seg_h
+            parts.append(
+                f'<rect class="site-activity-seg" '
+                f'data-s="{sig}" data-type="{gkey}" data-count="{n}" '
+                f'x="{bar_x:.2f}" y="{y_top:.2f}" '
+                f'width="{bar_width:.2f}" height="{seg_h:.2f}"/>'
+            )
+            y_cursor = y_top
+        parts.append("</g>")
+    parts.append("</g>")
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def render_activity_chart(overview: Overview) -> str:
+    """Render the complete Results Activity stacked bar chart figure for `results.html`."""
+    weekly = bucket_results(overview.results, granularity="week")
+    daily = bucket_results(overview.results, granularity="day")
+    if not weekly:
+        return ""
+
+    total = len(overview.results)
+    week_peak = max((b.total for b in weekly), default=0)
+    day_peak = max((b.total for b in daily), default=0)
+    active_days = sum(1 for b in daily if b.total > 0)
+    type_totals: Counter[str] = Counter()
+    for bucket in weekly:
+        for _, gkey, n in bucket.cells:
+            type_totals[gkey] += n
+
+    week_summary = f"{total} results · {len(weekly)} weeks · peak {week_peak} / week"
+    day_summary = (
+        f"{total} results · {len(daily)} days ({active_days} active) · peak {day_peak} / day"
+    )
+
+    legend_buttons = "".join(
+        f'<button type="button" class="site-activity-type-btn" '
+        f'data-activity-type="{group.key}" aria-pressed="true">'
+        f'<span class="site-activity-swatch" data-type="{group.key}" data-s="4" '
+        f'aria-hidden="true"></span>'
+        f'<span class="site-activity-type-name">{html.escape(group.label)}</span>'
+        f'<span class="site-activity-type-count" data-activity-type-count="{group.key}">'
+        f"{type_totals[group.key]}</span>"
+        f"</button>"
+        for group in TYPE_GROUPS
+    )
+
+    ramp_swatches = "".join(
+        f'<span class="site-activity-ramp-step" data-s="{sig}" title="S{sig}"></span>'
+        for sig in SIGNIFICANCE_ORDER
+    )
+
+    weekly_svg = _render_svg(weekly, granularity="week")
+    daily_svg = _render_svg(daily, granularity="day")
+
+    return (
+        '<figure class="site-activity site-wide" data-activity-chart data-granularity="week">\n'
+        '<div class="site-activity-head">\n'
+        '<div class="site-activity-title-group">\n'
+        '<h2 class="site-activity-title">Results Over Time</h2>\n'
+        f'<p class="site-activity-summary" data-activity-summary '
+        f'data-week-summary="{html.escape(week_summary, quote=True)}" '
+        f'data-day-summary="{html.escape(day_summary, quote=True)}">'
+        f"{html.escape(week_summary)}</p>\n"
+        "</div>\n"
+        '<div class="site-activity-controls">\n'
+        '<div class="site-tabs site-chooser-small" role="group" '
+        'aria-label="Chart granularity">\n'
+        '<button type="button" data-activity-granularity="week" aria-pressed="true">'
+        "By Week</button>\n"
+        '<button type="button" data-activity-granularity="day" aria-pressed="false">'
+        "By Day</button>\n"
+        "</div>\n"
+        "</div>\n"
+        "</div>\n"
+        '<div class="site-activity-stage" data-activity-stage>\n'
+        f'<div class="site-activity-panel" data-activity-panel="week">{weekly_svg}</div>\n'
+        f'<div class="site-activity-panel" data-activity-panel="day" hidden>{daily_svg}</div>\n'
+        '<div class="site-activity-tooltip" data-activity-tooltip role="status" '
+        'aria-live="polite" hidden></div>\n'
+        "</div>\n"
+        '<figcaption class="site-activity-footer">\n'
+        '<div class="site-activity-legend" role="group" aria-label="Filter by result type">\n'
+        f"{legend_buttons}\n"
+        '<button type="button" class="site-activity-reset" data-activity-reset hidden>'
+        "All</button>\n"
+        "</div>\n"
+        '<div class="site-activity-ramp" aria-label="Shading from S5 darkest at bottom '
+        'to S1 lightest at top">\n'
+        '<span class="site-activity-ramp-label">S5 (bottom)</span>\n'
+        f'<span class="site-activity-ramp-bar" aria-hidden="true">{ramp_swatches}</span>\n'
+        '<span class="site-activity-ramp-label">S1 (top)</span>\n'
+        "</div>\n"
+        "</figcaption>\n"
+        "</figure>\n"
+    )

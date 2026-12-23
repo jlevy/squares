@@ -108,6 +108,7 @@ NEWS_FORWARD_SCRIPT = BROWSER / "news-forward.js"
 NEWS_FILTERS_SCRIPT = BROWSER / "news-filters.js"
 FILTER_MENU_SCRIPT = BROWSER / "filter-menu.js"
 TABLE_SCRIPT = BROWSER / "table.js"
+ACTIVITY_CHART_SCRIPT = BROWSER / "activity-chart.js"
 MATH_SCRIPT = BROWSER / "math.js"
 POPOVER_SCRIPT = BROWSER / "popover.js"
 ROW_POPOVER_SCRIPT = BROWSER / "row-popover.js"
@@ -1752,12 +1753,13 @@ def about_page() -> Page:
 
 def results_page() -> Page:
     """Every registered result, one row each at its own id, sortable and filterable."""
-    from devtools import overview_data, overview_sections  # noqa: PLC0415
+    from devtools import activity_chart, overview_data, overview_sections  # noqa: PLC0415
     from devtools.render_case_pages import compact_visual_math_classes  # noqa: PLC0415
 
     overview = overview_data.load()
     values = {
         "ARROW_RIGHT": overview_sections.arrow_icon("right"),
+        "ACTIVITY_CHART": activity_chart.render_activity_chart(overview),
         "RESULTS_TABLE": overview_sections.results_table(overview),
     }
     markdown = fill(
@@ -1772,7 +1774,7 @@ def results_page() -> Page:
         toc=False,
         rewrite_body=_authored_profile_links,
         page_styles=(RESULTS_CSS,),
-        page_scripts=(TABLE_SCRIPT, POPOVER_SCRIPT, ROW_POPOVER_SCRIPT),
+        page_scripts=(ACTIVITY_CHART_SCRIPT, TABLE_SCRIPT, POPOVER_SCRIPT, ROW_POPOVER_SCRIPT),
     )
 
     return page._replace(html=compact_visual_math_classes(page.html, profile_links=True))
