@@ -1,0 +1,19 @@
+Addendum to the findings, lane-r1379, issue 1379. Written 2026-12-23 UTC after
+frozen/findings.txt, while the review prose was being drafted. It changes no verdict.
+
+F7  The frozen plan compared the claims with T-458 and never with T-180, Hosono's closed
+    form a(N), which main holds at V3/C3 for every non-square N >= 49. A program written
+    after the freeze (r1379_t180.py, receipt out/t180-comparison.json) makes the
+    comparison with this repository's own evaluator of a(N), for k up to 400:
+      row a (a = 13.92, r = 5):  14,760 of 14,760 pairs are above a(k^2 - d);
+      row b (a = 13.99, r = 2):  22,430 of 37,067 pairs are above it. At each k the
+        pairs above form an initial run of d: to d = 15 of 21 at k = 42, 33 of 50 at
+        k = 100, 63 of 100 at k = 200, 124 of 200 at k = 400, about 0.31 k;
+      general statement, best x: 22,592 of the 554,058 pairs it covers are above a(N),
+        and past d of about k/2 it is below the area bound sqrt(n) as well.
+    So the issue's "from k/6 to k/2" is true of the inequality and overstates what is new
+    against main: beyond d of about 0.31 k, T-180 already gives more. Row a, and
+    T-458's own range inside it, stand above T-180 throughout.
+D4  r1379_t180.py took 3.6 CPU-minutes; its first run stopped on a perfect square
+    k^2 - d, which the closed form does not cover, and the fix takes s(m^2) = m there.
+Cost in all: about 17 CPU-minutes.

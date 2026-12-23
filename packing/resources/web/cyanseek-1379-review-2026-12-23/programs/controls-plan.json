@@ -1,0 +1,42 @@
+{
+  "frozen": "2026-12-23, before any file of cyanseek/square-contraction-bounds was opened",
+  "positive": [
+    {
+      "id": "P1",
+      "what": "T-458's uniform quadratic P(k) = 24 M (C - (k - 14) M) - D with w = 4, beta = 1/100, J0 = 31 + (k - 29) G0",
+      "expect": "P(32), first and second forward differences equal the three exact fractions in packing/resources/web/de-winter-1352-review-2026-12-20/out/cleanroom_audit.json (uniform_quadratic_P)"
+    },
+    {
+      "id": "P2",
+      "what": "the five rows of the note's Section 8 table (n, k, d, w, beta, L) with J0 = 31 + (k - 29) G0",
+      "expect": "guard holds; floor(1e6 * margin) = 147, 124, 70, 292, 177 for n = 833, 892, 953, 891, 952"
+    },
+    {
+      "id": "P3",
+      "what": "T-458's range: for k = 32..400 and 8 <= d <= 7 + floor((k - 14)/6), e = (d - sigma)/(2 (k - 14) M), w = 4, beta = 1/100",
+      "expect": "guard holds and 2eC - e^2 D > d - sigma at every pair"
+    },
+    {
+      "id": "P4",
+      "what": "board aggregates for k = 29..34 from incumbent.board.json",
+      "expect": "A, V, S, G0 equal the note's formulas exactly; total mass = k^2 - sigma; line integral at k = 29 equals 1213506207533991391/39062500000000000 (the 1352 review's value) and grows by exactly G0 per unit of k"
+    }
+  ],
+  "negative": [
+    {"id": "N1", "what": "general statement with 13.863 in place of 13.864", "expect": "rejected: T1 not positive at k = 32"},
+    {"id": "N2", "what": "general statement from k = 31", "expect": "rejected: T1 not positive at k = 31"},
+    {"id": "N3", "what": "general statement with beta = 0.0101", "expect": "rejected: guard fails at e = 0.015"},
+    {"id": "N4", "what": "row b (a = 13.99, r = 2) from k = 41", "expect": "rejected: x exceeds 0.015 M at k = 41, d = 20"},
+    {"id": "N5", "what": "row a (a = 13.92) with r = 4", "expect": "rejected: d - sigma > 4 (a - 13.864)(k - a) at some k"},
+    {"id": "N6", "what": "row b with a = 13.98, r = 2", "expect": "rejected: d - sigma > 4 (a - 13.864)(k - a) at some k"},
+    {"id": "N7", "what": "each of the six claimed sides raised by 1/100000, source's (w, beta)", "expect": "rejected: margin not positive, six of six"},
+    {"id": "N8", "what": "a row at k = 29 with w = 3.79", "expect": "rejected: 2 a0 + 2w > k"},
+    {"id": "N9", "what": "sigma replaced by sigma + 1/10^18 in the board mass identity", "expect": "rejected: total mass differs from k^2 - sigma'"},
+    {"id": "N10", "what": "general statement with the quadratic coefficient 1 replaced by 0.99 (bound sigma + 2 (k - 13.864) x - 0.99 x^2)", "expect": "reported either way; rejected if M^2 - D < 0.01 M^2 fails to compensate"}
+  ],
+  "blind_prediction": {
+    "id": "B1",
+    "what": "for each of the six counts, the largest side the reviewer's search over (w, beta) certifies with intercepts 31 and 31.06575, at 7 decimal places",
+    "expect": "recorded before bounds.csv is opened; a claim above the reviewer's best by more than the search resolution is investigated before it is accepted"
+  }
+}
