@@ -52067,3 +52067,159 @@ issues:
     whether the rectangle theorems are recorded; and whether #1306 and #1331 are closed as
     the issue asks. The blind stage 4 review is think-h50i's, in its own lane
     (lane-r1375).
+- number: 1379
+  title: "Six strict lower bounds including s(832) > 28.9340142 and a wider contraction range for k² − d: registration request"
+  author: cyanseek
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    The account cyanseek requests registration of six strict lower bounds, s(832) >
+    28.9340142, s(833) > 28.9676771, s(891) > 29.9385699, s(892) > 29.9698862, s(952) >
+    30.9424512 and s(953) > 30.9717737, and of a uniform extension of the deletion range
+    of T-458: for integers k >= 32 and 0 < x <= 0.015(1.0103k - 25.44), d <= sigma + 2(k -
+    13.864)x - x^2 implies s(k^2 - d) > k - x, with sigma =
+    2197817169088645079/312500000000000000, which the issue says widens the asymptotic
+    range of d from k/6 to k/2. The source is cyanseek/square-contraction-bounds at
+    89fe5c63: a written proof, a table of rational witnesses and two Python checkers in
+    exact arithmetic. It takes Poojan Vachharajani's periodic cover (#1331, T-443) and
+    Joost de Winter's contraction argument and line estimate (#1352, T-458) as inputs,
+    gives no matching packings, and says AI assisted the derivations, code, testing and
+    writing.
+  read_through: '2026-12-23T07:29:26Z'
+  results:
+  - key: six-strict-lower-bounds-832-to-953
+    claim: >-
+      Six strict lower bounds for unrestricted unit-square packing: s(832) > 28.9340142,
+      s(833) > 28.9676771, s(891) > 29.9385699, s(892) > 29.9698862, s(952) > 30.9424512
+      and s(953) > 30.9717737, the counts k^2 - 9 and k^2 - 8 at k = 29, 30 and 31, by
+      finite substitutions in de Winter's contraction of Vachharajani's side-23 periodic
+      measure, with margins above 0.0000016 by the issue.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no program of the source
+      has been run here. Five of the six counts are T-458's (de Winter, #1352, V3/C2),
+      whose bounds 28.96767, 29.93855, 29.96988, 30.94244 and 30.97177 the claim exceeds
+      by 0.0000071, 0.0000199, 0.0000062, 0.0000112 and 0.0000037. At 832 the record holds
+      no result scoped to the count: its strongest bound there is Hosono's closed form
+      a(832) = 28.896296516031 (T-180, V3/C3), and the claim is 0.037717683969 above it.
+      The import is think-iu7p's.
+    queued: true
+    bead: think-iu7p
+  - key: contraction-range-k2-minus-d-k32-onwards
+    claim: >-
+      For integers k >= 32 and 0 < x <= 0.015(1.0103k - 25.44), d <= sigma + 2(k -
+      13.864)x - x^2 implies s(k^2 - d) > k - x, with sigma =
+      2197817169088645079/312500000000000000. In particular s(k^2 - d) > k - (d -
+      sigma)/(2(k - a)) for 8 <= d <= 7 + floor((k - a)/r) with a = 13.92 and r = 5 for k
+      >= 32, and with a = 13.99 and r = 2 for k >= 42, by a proof that takes w = 4 and
+      beta = 0.0103 and keeps the quadratic term.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, the written proof has not been
+      read, and no program of the source has been run here. The record holds the family
+      this extends as T-458 (de Winter, #1352, V3/C2): s(k^2 - d) > k - (d - sigma)/(2(k -
+      14)) for k >= 32 and 8 <= d <= 7 + floor((k - 14)/6), with the same sigma. The claim
+      has a smaller subtracted term at every k and d of that range and a wider range of d
+      from k = 34. Its kind, and whether it is a result of its own or an extension
+      recorded beside T-458, are the owner's, in think-iu7p.
+    queued: true
+    bead: think-iu7p
+  beads: [think-iu7p]
+  answer_bead: think-iu7p
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body (think-pw1d, lane-t1379); it
+    had no comment, and its body links no attachment. Credit name by the issue: cyanseek,
+    "after Joost de Winter and Poojan Vachharajani"; it gives no other name. The pin it
+    names is cyanseek/square-contraction-bounds at
+    89fe5c63d4ce3cc1a78efbaeb4272b9ee59dd4de (07:27:53Z on 23 December 2026, 93 seconds
+    before the issue, "Extend the contraction range and certify six strict packing
+    bounds"), which was the head of the only branch and the repository's only commit when
+    it was read on 23 December from a clone made without a checkout, by `git log`, `git
+    show --stat` and `git ls-tree`: 5 files and 16,053 bytes, README.md, proof.md (93
+    lines), bounds.csv (7 lines), check.py (103 lines) and board_check.py (127 lines). The
+    tree holds no licence file, and no file was opened, so a licence stated in the README
+    would not have been seen. The commit carries no trailer; the AI statement is the
+    issue's, which names no system. Nothing is retained, nothing was built and no program
+    was run. cyanseek/square-contraction-bounds is not a watched repository: no source in
+    the register, no packet's acquisition record and no entry of the site's other projects
+    names it, and intake-watch.yaml takes a read only of a repository the record cites, so
+    no read of it is entered there.
+
+    Stated by the issue and not checked. `python3 -B check.py` is self-contained, on the
+    Python 3.10 standard library in exact integer and rational arithmetic, and verifies
+    the six inequalities and the signs and increments of the uniform result in about 0.07
+    s. `python3 -B board_check.py incumbent.board.json` reads the board of
+    pj-mathematician/square-packing-proofs at e544dcb0 (k2minus7-family/board/), checks
+    its digest, rebuilds the aggregate data for k = 29 to 34 and evaluates the six budgets
+    with the full line reserve, in about 0.30 s. The intercept 31.06575 of the line
+    reserve is the lower estimate of Section 6 of de Winter's note. The two checkers share
+    authorship, geometry, parameter table and reference measure, and only the second reads
+    the board. The work takes the reviewed geometric inequality and the one-tile cover as
+    inputs and does not reprove them, does not rerun the side-23 pose enumeration, and
+    gives no packings. The needed coefficient comparisons reduce to two affine
+    inequalities.
+
+    What the record holds, as facts. The six counts are beyond the 324-case corpus and
+    open; each is at most k by monotonicity from s(k^2 - 7) = k (T-443), and this pass
+    did not look up the smaller sides the record's beyond-horizon rows hold. The
+    six claimed sides are 144670071/5000000, 289676771/10000000, 299385699/10000000,
+    149849431/5000000, 2417379/78125 and 309717737/10000000. T-458 (de Winter, #1352,
+    registered 20 December at V3/C2) holds 2896767/100000 at 833, 598771/20000 at 891,
+    749247/25000 at 892, 773561/25000 at 952 and 3097177/100000 at 953: the issue's five
+    previous values are these, and its increases 0.0000071, 0.0000199, 0.0000062,
+    0.0000112 and 0.0000037 are the exact differences 71/10000000, 199/10000000,
+    31/5000000, 7/625000 and 37/10000000. At 832 = 29^2 - 9 no result is scoped to the
+    count: T-458's formula for d = 9 starts at k = 32, T-454 stops at 733 and T-457 at
+    316, so the record's bounds there are the general ones: Hosono's closed form a(832) =
+    28.896296516031... (T-180, every non-square N >= 49, at V3/C3 since 20 December) and,
+    below it, Karakuş's 1/2 + sqrt(832 - 28 + 1/4) = 28.8593018249 (T-083).
+    `devtools.assemble_n1024_lower_bounds`, run here for the six counts, still labels the
+    first of these reported at V0/C1 and the second the verified floor; that is noted and
+    not changed. The issue's previous value at 832, 28.931751402, is a row of the table of
+    #1290 (lower_bounds_dec16/best.csv of JoostdeWinter/square-packing, linked at c2621e8,
+    which the watch has read through): #1290's entry closed its rows beyond the corpus
+    without replay, so main holds no such row, and the value was not read here. Against it
+    the claim's increase is 0.002262798; against main's T-180 it is 0.037717683969, and
+    against T-083 0.0747123751.
+
+    The uniform claim against T-458, as arithmetic on the two statements and no check of
+    either proof. sigma is T-443's and T-458's constant, 7.0330149410836.... T-458 gives
+    s(k^2 - d) > k - (d - sigma)/(2(k - 14)) for k >= 32 and 8 <= d <= 7 + floor((k -
+    14)/6). The claim's first row replaces 14 by 13.92 and 6 by 5, so its subtracted term
+    is smaller wherever T-458 applies; the two ranges of d agree at k = 32 and 33 (d <=
+    10) and the claim's is wider from k = 34 (d <= 11 against 10). Its second row, from k
+    = 42, replaces 14 by 13.99 and reaches d <= 7 + floor((k - 13.99)/2): 21 against 11 at
+    k = 42, 50 against 21 at k = 100, which is the k/2 against k/6 the issue states. Within
+    the 1024 counts the record's assembly covers, the first row would raise T-458's bounds
+    at k = 32 by 0.000118852637, 0.000241763158 and 0.000364673679, at 1016, 1015 and 1014
+    (to 31.973258156556, 31.945603289299 and 31.917948422043); every other count it
+    reaches is above 1024. T-458 also holds s(k^2 - 8) > k - 0.95/k for every k >= 10;
+    below k = 32 the claim touches that only at 833, 892 and 953. The families
+    s(k^2 - 6) = k (T-424 to T-427) and s(k^2 - 7) = k (T-437, T-439, T-442, T-443) are
+    exact values at d <= 7 and are inputs here, not claims. #1375's Lean form of the
+    side-23 board is pending on think-5xc6; this issue uses the v1.3.0 board that T-443
+    pins. If registered and confirmed, the six bounds would raise the lower bound at 832
+    above T-180's general one and replace T-458's endpoints at the other five, and the
+    uniform statement would sharpen and widen T-458's for k >= 32.
+
+    The issue carries the label `intake`; no case label applies, since every count is
+    above 324. No review bead was opened in this pass: think-iu7p holds the import, and a
+    stage 4 lane is the coordinator's to open.
+
+    Open for the owner in think-iu7p, not decided: the credit line for an account that
+    gives no other name, and how it stands after de Winter and Vachharajani, whom the
+    issue credits for the cover, the contraction argument and the line estimate; what may
+    be retained from a repository with no licence file; whether five increases of
+    0.0000037 to 0.0000199 over T-458's endpoints, from the same measure and argument
+    with other parameters, are recorded as results of their own, and whether they
+    supersede T-458's endpoints at those counts; whether the uniform statement is a result
+    of its own or an extension recorded with T-458, and what its scope lists when all but
+    three of its counts are above 1024; the rung it can reach, since T-458's written
+    reduction stands at C2 and this adds a written proof whose two checkers share an
+    author; and whether the 832 row is compared with #1290's unreplayed table or with
+    main alone. Also for the owner or the coordinator: the assembler's stale label for
+    T-180 beyond the corpus, noted above.
