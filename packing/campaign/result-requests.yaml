@@ -51911,3 +51911,159 @@ issues:
     rung reachable at 41 and 42 while the second implementation ran on samples; credit
     after FFMeat, de Winter and wlo2 for the framework; and whether #1363's bound at 29 is
     registered beside this one. The blind stage 4 review is think-ofdu's, in its own lane.
+- number: 1375
+  title: "s(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k >= 22 fully in Lean (Lean 4): registration request"
+  author: pj-mathematician
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Poojan Vachharajani (pj-mathematician) requests registration of four Lean 4 results
+    from pj-mathematician/square-packing-proofs, pinned at 49a0236e (tag v1.5.0, which
+    contains v1.4.0): s(38) = 6 + sqrt 2 / 2, which would settle an open case, by a Lean
+    search run through 12,031 native_decide evaluations (about 2,950 core-hours by the
+    issue); s(317) = 18 and s(477) = 22 in the Lean kernel; s(k^2 - 5) = k for every k >=
+    9 as a kernel-checked corollary of his Lean proof of s(k^2 - 6) = k; and s(k^2 - 7) =
+    k for every k >= 22 with the side-23 board of T-443 now proved in the kernel. He
+    claims no priority at 317, 477, k^2 - 5 or the cells others reported, credits Göbel,
+    M. L. Li, de Winter (whose exclude.cpp of #1363 the 38 search follows), Gold14526,
+    Khalili and Gharabaghi, Karakuş and chelokot, and discloses Claude Fable 5.2, Claude
+    Opus 5.6 and GPT-6.2 Astra. The issue also asks that #1306 and #1331 be closed as
+    completed and that this issue be closed once the four are registered, with the Lean
+    replays tracked on the project's side.
+  read_through: '2026-12-23T06:07:50Z'
+  results:
+  - key: n38-exact-value
+    claim: >-
+      s(38) = 6 + sqrt 2 / 2 = 6.70710678...: Göbel's packing of 38 unit squares is
+      optimal, as the Lean 4 theorem SqPack.isOptimal_38 : IsOptimal 38 (6 + Real.sqrt 2 /
+      2), by a board of 45 marks, 45,379,620 sets of unowned marks in 11,349,632 orbits,
+      each excluded by a search written and proved correct in Lean and run by 12,031
+      native_decide evaluations.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no Lean build, axiom check
+      or program of the source has been run here. The verification rung of a Lean theorem
+      that rests on native evaluation, and whether a run stated at about 2,950 core-hours
+      is replayed against the owner's 40 CPU-hour item cap, are the owner's, in
+      think-5xc6. The blind stage 4 review is think-h50i's.
+    queued: true
+    bead: think-5xc6
+  - key: lean-cells-317-477
+    claim: >-
+      s(317) = 18 and s(477) = 22, the cells k = 18 and k = 22 of n = k^2 - 7, as the Lean
+      4 theorems SqPack.isOptimal_317 and SqPack.isOptimal_477, checked by the Lean kernel
+      on the three standard axioms with no native_decide.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no Lean build, axiom check
+      or program of the source has been run here. The record holds both values as proved
+      from other certificates (T-439 at 317; T-442 and T-443 at 477), so this is a
+      formalization of held results; its kind and rung are the owner's, in think-5xc6.
+    queued: true
+    bead: think-5xc6
+  - key: exact-family-k2-minus-5-k9-onwards-lean
+    claim: >-
+      s(k^2 - 5) = k for every integer k >= 9, as the Lean 4 theorem
+      SqPack.T2.isOptimal_sq_sub_five_from_nine : 9 <= k -> IsOptimal (k^2 - 5) k, a
+      kernel-checked corollary of the source's Lean proof of s(k^2 - 6) = k for k >= 9
+      (v1.1.1), with the 23 cells n = 76 to 956 stated one by one.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no Lean build, axiom check
+      or program of the source has been run here. The record holds the statement for k >=
+      7 from Khalili and Gharabaghi (T-298), so this is a formalization of a held result
+      that rests on the Lean tree of #1306, whose replay think-gyoy holds; its kind and
+      rung are the owner's, in think-5xc6.
+    queued: true
+    bead: think-5xc6
+  - key: exact-family-k2-minus-7-k22-onwards-lean
+    claim: >-
+      s(k^2 - 7) = k for every integer k >= 22 with every step in Lean, as
+      SqPack.isOptimal_sq_sub_seven_from_twentytwo : 22 <= k -> IsOptimal (k^2 - 7) k, by
+      decide +kernel alone on the three standard axioms: the side-23 reference board that
+      T-443 certified by an exact computation outside Lean is proved in Lean, the nine
+      cells n = 522, 569, 618, 669, 722, 777, 834, 893 and 954 are stated with literal
+      numbers, and four theorems concern ab - 7 unit squares in an a by b rectangle.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no Lean build, axiom check
+      or program of the source has been run here. The record holds the family from the
+      same author's computer-assisted certificate (T-443), so this is a formalization of a
+      held result; its kind and rung, and whether the four rectangle theorems are
+      recorded, are the owner's, in think-5xc6.
+    queued: true
+    bead: think-5xc6
+  beads: [think-5xc6, think-h50i]
+  answer_bead: think-5xc6
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223), in
+    a second look after the pass that entered #1357 to #1373; it had no comment. The
+    import bead is think-5xc6, which the watch read of the same day had opened for the
+    v1.4.0 release before any issue carried it. Credit name by the issue: Poojan
+    Vachharajani (`pj-mathematician`). The pin it asks for is
+    pj-mathematician/square-packing-proofs at 49a0236ef76e743530e7176fc373e141ca311e1f
+    (05:33:07Z on 23 December 2026, tag v1.5.0); v1.4.0 is
+    aec8b4a3f8841665944851c0e36f079c0c1041b9. The repository was read on 23 December from
+    a clone made without a checkout, by `git log`, `git diff --name-status` and `git
+    ls-tree`: its head was 3f9048c9fed34577a90b18304aa3619e4f4e1dc7, one commit past the
+    pin (06:08:22Z, "update zenodo doi", README.md alone). Between v1.4.0 and the pin, one
+    commit adds k2minus7-family-lean/ (1,145 files and 28,607,189 bytes) and changes
+    README.md, CITATION.cff and .zenodo.json; by its message the earlier folders are
+    unchanged and the README corrects its column of earlier statuses. The folders s38/,
+    k2minus7-cells-317-477/ and k2minus5/ are v1.4.0's, which the watch read describes.
+    Nothing is retained, no Lean file was opened, nothing was built and no program was
+    run. The Zenodo DOI the issue gives, 10.5281/zenodo.25553525, was not resolved.
+
+    Stated by the issue and not checked: Lean v4.36.0 and Mathlib fc4f59e5 throughout, one
+    predicate SqPack.IsOptimal n L for all four; for 38, `./verify.sh all` succeeds only
+    if SqPack.isOptimal_38 depends on the three standard axioms and exactly the 12,031
+    listed native_decide evaluations (12,007 case checks, 21 exceptions, 2 angle tables, 1
+    stock), with no sorry and no declared axiom, a recorded run of about 2,950 core-hours
+    on 192-core machines, and `./verify.sh sample 20` for a check of minutes; for 317 and
+    477, a release check on the published tree with both theorems on the three standard
+    axioms; for k^2 - 7, 21,432 modules of which a generator writes 20,439, and 127
+    closing theorems on the three axioms; for k^2 - 5, a build on the released v1.1.1
+    tree. s38/licenses/ carries the MIT licence of de Winter's exclude.cpp and an
+    Apache-2.0 notice by the issue; the repository is Apache-2.0 by its earlier entries.
+
+    What the record holds, as facts. n = 38 is open. Its verified lower bound is
+    1316013225591/200000000000 = 6.580066127955 (T-441, de Winter, #1330), which is above
+    the 6.580002039 the issue names as the best lower bound (T-449, Gold14526, #1286, at
+    V3/C3); the verified upper bound is Göbel's 6 + sqrt 2 / 2 = 6.70710678118654752....
+    If registered and confirmed, the result would raise the lower bound to the upper
+    bound, 0.127040653232 above the standing one, and move the case from open to proved.
+    s(317) = 18 is proved in the record by T-439 (de Winter, #1325, k = 15 to 18 of k^2 -
+    7, V3/C3). s(477) = 22 is held by T-442 (de Winter, #1330, k = 19 to 33, V3/C3) and by
+    T-443 (Vachharajani, #1331, every k >= 22 by a periodic measure, V3/C3). The family
+    s(k^2 - 7) = k for k >= 22 is T-443; T-444 holds his Lean cells at k = 19, 20 and 21
+    as a formalization at V0/C1, and T-437 (Karakuş, #1333) holds k = 11 to 14. s(k^2 - 5)
+    = k for every k >= 7 is T-298 (Khalili and Gharabaghi, #973), which stands at V0/C1
+    with its cases at k = 7, 8, 9 and 10 held by T-252, T-066, T-184 and T-191; the
+    corollary here starts from s(k^2 - 6) = k for k >= 9, which the record holds at V3/C3
+    by T-424, T-425, T-426 and T-427 and whose Lean form, T-428 (#1306, k >= 11), is a
+    formalization at V0/C1. So three of the four claims are formalizations of statements
+    the record already holds from others or from the same author, and the first is new.
+
+    Where the issue's account of earlier requests differs from main, as facts and with
+    nothing corrected. It says #1306 is registered as T-428 and #1331 as T-443 and T-444,
+    which agrees. It says k2minus7-family/ of v1.3.0 is accepted at V3/C3, which agrees
+    for T-443. It says both issues are open only for the local replay of their Lean
+    builds: on main the entries for #1306 and #1331 are open with triage done, T-428 and
+    T-444 stand at V0/C1, and think-gyoy holds the replay of #1306. Its request to close
+    #1306 and #1331 as completed is an ask of the owner and is not acted on here. The
+    search for 38 follows the exclude.cpp of #1363, whose own entry is pending on
+    think-qx0o. The label list has no `n-38`; development.md gives a count a case label
+    once it has an optimality claim under review, and creating one was left to the
+    coordinator.
+
+    Open for the owner in think-5xc6, not decided: the rung a native-evaluation Lean
+    theorem can reach and whether its run is replayed in full, in a sample, or not at all
+    under the 40 CPU-hour cap; the kind of the three formalizations and which results they
+    attach to; whether a kernel-checked Lean proof changes the V0/C1 standing of T-298;
+    whether the rectangle theorems are recorded; and whether #1306 and #1331 are closed as
+    the issue asks. The blind stage 4 review is think-h50i's, in its own lane
+    (lane-r1375).
