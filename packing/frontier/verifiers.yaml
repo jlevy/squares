@@ -16401,9 +16401,9 @@ verifiers:
       --reject 8/8; second_check.py 2.15 s at >= 200 digits; 7/7 legacy standalone
       checkers passing).
     source:
-      - packing/resources/web/de-winter-1385-review-2026-12-23/README.md
-      - packing/resources/web/de-winter-1385-review-2026-12-23/out/custody.json
-      - packing/resources/web/de-winter-1385-review-2026-12-23/out/replay_receipts.json
+      - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md
+      - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/custody.json
+      - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json
     versions:
       - sha256: bd4ca7bc8ae55e5e6acf03b6a5acfd1b2d5a45a242cf09073d262916730c8b85
         revision: f6ec49eba0703723670319d6638c524e2d33e554
@@ -16430,7 +16430,7 @@ verifiers:
         separate_prompt: false
         separate_code: false
         note: Producer’s checkers audited line by line and replayed offline unchanged.
-    note: Receipts in packing/resources/web/de-winter-1385-review-2026-12-23/out/.
+    note: Receipts in packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/.
 
   - id: V-de-winter-1385-review-independent
     program: Stage 4 independent exact-interval Krawczyk and local-minimality verifier
@@ -16452,11 +16452,11 @@ verifiers:
       ceiling comparisons (all 30 strictly below standing rational side), D4 witness
       matching, band gradient/Hessian norms, and 12/12 negative mutants rejected in 13.155 s.
     source:
-      - packing/resources/web/de-winter-1385-review-2026-12-23/README.md
-      - packing/resources/web/de-winter-1385-review-2026-12-23/out/SUMMARY.json
-      - packing/resources/web/de-winter-1385-review-2026-12-23/out/replay_receipts.json
-      - packing/resources/web/de-winter-1385-review-2026-12-23/out/mutants_receipt.json
-    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+      - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md
+      - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/SUMMARY.json
+      - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json
+      - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/mutants_receipt.json
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
     independence:
       read:
         - mathematics
@@ -16475,7 +16475,7 @@ verifiers:
         note: >-
           Independently re-implemented after reading the producer’s code (clean_room: false),
           sharing zero code and zero trial*.json preconditioners with the archive.
-    note: Receipts in packing/resources/web/de-winter-1385-review-2026-12-23/out/.
+    note: Receipts in packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/.
 
   - id: V-de-winter-1368-source-solver
     program: run.py, plus.cc, direct.cc, sight.cc, and moving.cpp

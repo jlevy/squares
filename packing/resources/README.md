@@ -2801,7 +2801,10 @@ review.
   `JoostdeWinter/square-packing@f6ec49eba070`, `attachments/exact-sides-30.zip`, MIT
   code / CC BY 4.0 data, zero third-party bytes retained under OR-18), with Stage 4
   independent exact-interval receipts in
-  [web/de-winter-1385-review-2026-12-23/](web/de-winter-1385-review-2026-12-23/README.md).
+  [web/de-winter-1385-review-2026-12-23/](web/de-winter-1385-review-2026-12-23/README.md)
+  (Pass 1, PR #1391) and
+  [web/de-winter-1385-review-pass2-2026-12-23/](web/de-winter-1385-review-pass2-2026-12-23/README.md)
+  (Pass 2, Gemini).
 
 - **[de Winter s30 optimality 2026-12-22]** pins Joost de Winter’s computer-assisted
   optimality proof of $s(30) = 6$ (`T-464`, `V3/C2`, `S5`, after `wlo2`, Mira Cult, and

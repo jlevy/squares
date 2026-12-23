@@ -80463,7 +80463,7 @@ evidence:
     origin: external
     novelty: previously-published
     source_key: '[de Winter exact sides 30 counts 2026-12-23]'
-    certificate: packing/resources/web/de-winter-1385-review-2026-12-23/out/custody.json
+    certificate: packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/custody.json
     replay_status: not-attempted
     verifiers:
       - V-de-winter-1385-source-exact
@@ -80519,7 +80519,7 @@ evidence:
     origin: replayed-here
     novelty: previously-published
     source_key: '[de Winter exact sides 30 counts 2026-12-23]'
-    certificate: packing/resources/web/de-winter-1385-review-2026-12-23/out/replay_receipts.json
+    certificate: packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json
     replay: >-
       Extract attachments/exact-sides-30.zip (SHA-256
       adeb0fed762b70f1116187611df4e6ce9267aa89791064979a03ade65c8cb643, 102/102 SHA256SUMS)
@@ -80532,7 +80532,7 @@ evidence:
     replay_status: passed
     verifiers:
       - V-de-winter-1385-review-independent
-    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
     independence:
       coverage:
         extent: full

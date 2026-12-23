@@ -67935,6 +67935,22 @@ results:
       - path: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
         kind: adversarial
         reviewer: >-
+          Claude Opus 5.6 (Anthropic), blind Stage 4 mathematical review lane (lane-r1385,
+          PR #1391)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Frozen clean-room source adapters and independent exact Krawczyk rebuild across
+          all 30 counts (31 packings including old and #1372 n = 110), source replay of
+          check.py, check.py --reject, and second_check.py, frontier comparisons, and
+          negative controls.
+        verdict: accepted
+        covers:
+          - T-463
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
+        kind: adversarial
+        reviewer: >-
           Gemini (Google), blind Stage 4 mathematical review lane (third distinct AI system
           family vs OpenAI GPT-6.3 Astra and Anthropic Claude Opus 5.6)
         reviewer_kind: ai
@@ -67953,13 +67969,14 @@ results:
     - E-de-winter-1385-exact-sides-30-report
     - E-de-winter-1385-exact-sides-30-replay
     artifacts:
-    - packing/resources/web/de-winter-1385-review-2026-12-23/README.md
-    - packing/resources/web/de-winter-1385-review-2026-12-23/out/SUMMARY.json
-    - packing/resources/web/de-winter-1385-review-2026-12-23/out/custody.json
-    - packing/resources/web/de-winter-1385-review-2026-12-23/out/replay_receipts.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/custody.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json
     - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+    - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
     controls:
-    - packing/resources/web/de-winter-1385-review-2026-12-23/out/mutants_receipt.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/mutants_receipt.json
     notes: >-
       Registered on 23 December 2026 for jlevy/squares#1385 (Joost de Winter, MIT code /
       CC BY 4.0 data) at V3/C3 (S3). Underlying arrangements remain credited to their
@@ -67972,7 +67989,7 @@ results:
     kind: optimality
     registered: '2026-12-23'
     landed: '2026-12-23'
-    headline: de Winter’s audited computer-assisted proof of `s(30) = 6` (`V3/C2`)
+    headline: 's(30) = 6: de Winter’s audited computer-assisted proof across 2,751 classes (V3/C2)'
     claim: |
       Joost de Winter (after wlo2, Mira Cult, and Bentz; 22 December 2026, JoostdeWinter/square-packing, s30_proof/, MIT licence, issue 1368; GPT-6.3 Astra author and Claude Opus 5.6 checker disclosed) presents a computer-assisted optimality proof that s(30) = 6 for unrestricted unit-square packing with independent rotations and pairwise disjoint interiors, combining a 33-mark cover, 2,751 reflection classes, exact integer branching solvers (plus.cc, direct.cc, sight.cc), and the Group-Width Lemma closing the 164 conditional classes.
 
@@ -68084,7 +68101,7 @@ results:
     kind: optimality
     registered: '2026-12-23'
     landed: '2026-12-23'
-    headline: FFMeat reports Lean 4 optimality and uniqueness proof for `s(28)` (Ellsworth)
+    headline: FFMeat reports Lean 4 optimality and uniqueness proof for s(28) (Ellsworth)
     claim: |
       FFMeat (after David Ellsworth; 21 December 2026, FFMeat/packing-28-unit-squares, 121 Lean 4.36.0 files, OpenAI Codex disclosed, no open-source licence yet per F4, issue 1357) reports a Lean 4 formalization Sq28.squares_in_squares_28 proving exact optimality and uniqueness (up to board symmetry and relabeling) of David Ellsworth’s 2025 packing at n = 28, with exact algebraic side s(28) = L_* = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586… (where t in (0.27, 0.28) solves t^6 + 8t^5 - 13t^4 - 4t^3 + 3t^2 - 4t + 1 = 0), plus a stability bound up to side 5.82445.
 
@@ -68175,7 +68192,7 @@ results:
     kind: optimality
     registered: '2026-12-23'
     landed: '2026-12-23'
-    headline: Vachharajani reports Lean 4 proof of `s(38) = 6 + √2/2` (Göbel)
+    headline: Vachharajani reports Lean 4 proof of s(38) = 6 + √2/2 (Göbel)
     claim: |
       Poojan Vachharajani (23 December 2026, pj-mathematician/square-packing-proofs, tag v1.5.0, s38/, Apache-2.0, issue 1375 Claim 1; Claude Fable 5.2, Claude Opus 5.6, and GPT-6.2 Astra disclosed) reports a Lean 4.36.0 theorem SqPack.isOptimal_38 proving s(38) = 6 + sqrt(2)/2 = 6.7071067811865475… for unrestricted unit-square packing, meeting Frits Göbel’s 1979 diagonal-strip packing via a 45-mark cover, 11,349,632 reflection orbits, and 12,031 native_decide compiled evaluations (~2,950 core-hours recorded across multiple machines).
 
@@ -68269,7 +68286,7 @@ results:
     proves_kind: optimality
     registered: '2026-12-23'
     landed: '2026-12-23'
-    headline: Vachharajani reports Lean 4 proofs for `s(317)=18`, `s(477)=22`, `k²−5`, `k²−7`
+    headline: Vachharajani reports Lean 4 proofs for s(317)=18, s(477)=22, k²−5, k²−7
     claim: |
       Poojan Vachharajani (23 December 2026, pj-mathematician/square-packing-proofs, tag v1.5.0, Apache-2.0, issue 1375 Claims 2–4; Claude Fable 5.2, Claude Opus 5.6, and GPT-6.2 Astra disclosed) reports three Lean 4.36.0 optimality formalizations of held register results: Claim 2 formalizes s(317) = 18 (T-439) and s(477) = 22 (T-442, T-443) in k2minus7-cells-317-477/ (260,557 Lean files); Claim 3 formalizes s(k^2 - 5) = k for every k >= 9 (T-298) in k2minus5/ from the k^2 - 6 family; and Claim 4 formalizes s(k^2 - 7) = k for every k >= 22 (T-443) in k2minus7-family-lean/ with the side-23 reference board proved inside Lean.
 
@@ -68372,13 +68389,13 @@ results:
     kind: lower-bound
     registered: '2026-12-23'
     landed: '2026-12-23'
-    headline: Yubin Kim reports mark-cover lower bounds at `n = 29, 41, 42` (`V0/C1`)
+    headline: Yubin Kim reports mark-cover lower bounds at n = 29, 41, 42 (V0/C1)
     claim: |
       Yubin Kim (23 December 2026, ybkim95/squares-lower-bounds, Antigravity / Gemini assistance disclosed, issue 1373) reports three computer-assisted mark-cover strict lower bounds for unrestricted unit-square packing: s(29) > 589/100 = 5.890 (33 marks, 4 omitted, 20,535 classes, +0.041 above T-461), s(41) > 137/20 = 6.850 (45 marks, 4 omitted, 37,526 classes, +0.046085 above T-440), and s(42) > 69/10 = 6.900 (45 marks, 3 omitted, 3,611 classes, +0.025 above T-438), with certificates constructed on boards 0.0002 larger.
 
       The blind distinct-family Stage 4 Claude review (lane-rlb) verified all three mark covers and exact orbit class counts clean-room, read mark_prover.cpp for soundness, and replayed declared class samples with zero defects (321/20,535 at 29, 293/37,526 at 41, and 301/3,611 at 42 by source engine / 107 by clean-room engine).
 
-      Because only a sample was replayed (~5.3 CPU-h full replay pending, F1), the repository currently carries no open-source licence, and attribution to #1363 and #1357 was requested (F2), T-468 stands at V0/C1 and keeps the verified lane at T-461, T-440, and T-438.
+      The subsequent full-replay addendum (PR #1388) replayed all 20,535/20,535 classes at n = 29 on both engines plus all 37,526/37,526 at n = 41 and 3,611/3,611 at n = 42 on mark_prover with zero errors. Because the repository still carries no open-source licence and attribution to #1363 and #1357 was requested (F2/Q3), T-468 remains at V0/C1 and keeps the verified lane at T-461, T-440, and T-438.
     scope:
       n_values:
       - 29

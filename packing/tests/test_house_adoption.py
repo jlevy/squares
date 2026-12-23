@@ -346,7 +346,7 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     assert 263 in held_counts
     assert houses.ADOPTED[263] == "T-344"
     assert held_counts | {70, 153, 207} | set(T193_BELOW_T186) | t193 | set(OVERTAKEN) == (
-        (set(select.PENDING_ADOPTION) - {127, 308})
+        (set(select.PENDING_ADOPTION) - {106, 127, 152, 177, 308})
         | previous_t174
         | set(OVERTAKEN)
         | set(ALGEBRAIC_ADOPTED)

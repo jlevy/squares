@@ -8339,7 +8339,8 @@ sources:
       in exact integer interval arithmetic with zero shared code or trial inverses and
       12/12 negative mutants rejected. Registered as T-463 (V3/C3, S3). Stage 4 review in
       docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md;
-      first-party receipts in web/de-winter-1385-review-2026-12-23/ (zero third-party
+      and docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md;
+      first-party receipts in web/de-winter-1385-review-2026-12-23/ and web/de-winter-1385-review-pass2-2026-12-23/ (zero third-party
       bytes in Git under OR-18).
   - key: '[de Winter s30 optimality 2026-12-22]'
     authors: [de Winter]

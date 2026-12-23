@@ -8,7 +8,7 @@ repository: https://github.com/jlevy/squares
 entries:
 - id: de-winter-t464-s30-audited
   date: '2026-12-23'
-  title: 'Audited Computer-Assisted Proof of s(30) = 6 Replayed Across All 2,751 Classes (T-464)'
+  title: 'Audited Computer-Assisted Proof for Thirty Squares, s(30) = 6 (T-464)'
   significance:
     score: 5
     rationale: >-
@@ -204,6 +204,8 @@ entries:
     target: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
   - label: 'Stage 4 review of exact sides for the last 30 counts below 325 (issue 1385)'
     target: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+  - label: 'Pass-2 distinct-family Gemini Stage 4 review of issue 1385'
+    target: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
   - label: 'Stage 4 review of mark-cover lower bounds at 29, 41, and 42 (issues 1363 and 1373)'
     target: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
 - id: de-winter-cyanseek-wave-5a-n110-n29-contraction

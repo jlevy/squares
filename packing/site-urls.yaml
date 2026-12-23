@@ -38186,11 +38186,12 @@ urls:
     - E-de-winter-1385-exact-sides-30-report
     - E-de-winter-1385-exact-sides-30-replay
     artifacts:
-    - packing/resources/web/de-winter-1385-review-2026-12-23/README.md
-    - packing/resources/web/de-winter-1385-review-2026-12-23/out/SUMMARY.json
-    - packing/resources/web/de-winter-1385-review-2026-12-23/out/custody.json
-    - packing/resources/web/de-winter-1385-review-2026-12-23/out/replay_receipts.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/custody.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json
     - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+    - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
 - path: result/t-464.html
   canonical: result/t-464.html
   kind: result

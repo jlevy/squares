@@ -52694,8 +52694,6 @@ issues:
       at 308, with 10.996783396631591640 for the earlier packing at 110 and 10.994566127502321755 for
       that of #1372. No new bound and no minimal polynomial is claimed.'
     source: body
-    queued: true
-    bead: think-rd2g
     register:
     - T-463
   - key: strict-local-minima-within-contact-pattern
@@ -52703,8 +52701,6 @@ issues:
       that keep the shared angles and positions cannot reduce it. Movements that break the pattern are
       not covered, and global optimality is not claimed.'
     source: body
-    queued: true
-    bead: think-rd2g
     register:
     - T-463
   beads:

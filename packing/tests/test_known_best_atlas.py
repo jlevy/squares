@@ -1184,14 +1184,14 @@ def test_the_poster_canvas_is_what_its_specification_computes() -> None:
     assert float(canvas.legend_baseline) == pytest.approx(778.7511853125)
     assert canvas.explainer_baseline is not None
     assert float(canvas.explainer_baseline) == pytest.approx(484.16015625)
-    # Four packing, four lower-bound, and ten optimality/formalization credit lines
+    # Four packing, five lower-bound, and eleven optimality/formalization credit lines
     # tapered along the triangle diagonal from PosterCredits/v1, then the four tapered
     # lines of the regularization credit, precede the closing anchors and three-line
     # project credit. The default canvas reserves the deepest possible date descender.
-    assert float(canvas.citations_baseline) == pytest.approx(3496.0480603125)
-    assert float(canvas.credit_baseline) == pytest.approx(3235.0949353125)
-    assert float(canvas.stamp_baseline) == pytest.approx(3307.0949353125)
-    assert float(canvas.website_baseline) == pytest.approx(3640.0480603125)
+    assert float(canvas.citations_baseline) == pytest.approx(3640.0480603125)
+    assert float(canvas.credit_baseline) == pytest.approx(3379.0949353125)
+    assert float(canvas.stamp_baseline) == pytest.approx(3451.0949353125)
+    assert float(canvas.website_baseline) == pytest.approx(3784.0480603125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-324.svg",
         "square-packings-324-2026-12-14-7477d6.pdf",
@@ -5546,7 +5546,7 @@ def test_print_attribution_paragraphs_share_the_balanced_packing_measure() -> No
     width = known_best_builder._text_width  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     measure = max(width(line, known_best_builder.POSTER_BODY_SIZE) for line in packing)
     assert len(packing) == 4
-    assert [len(lines) for lines in attributed] == [4, 10]
+    assert [len(lines) for lines in attributed] == [5, 11]
     for paragraph, lines in zip(paragraphs, attributed, strict=True):
         assert " ".join(lines) == " ".join(paragraph.atoms)
         assert (

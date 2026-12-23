@@ -17268,7 +17268,9 @@ sources:
   represented_by:
   - frontier/results.yaml
   - resources/web/de-winter-1385-review-2026-12-23/README.md
+  - resources/web/de-winter-1385-review-pass2-2026-12-23/README.md
   - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+  - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
   evidence:
   - E-de-winter-1385-exact-sides-30-report
   - E-de-winter-1385-exact-sides-30-replay
