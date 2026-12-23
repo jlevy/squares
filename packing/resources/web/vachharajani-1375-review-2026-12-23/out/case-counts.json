@@ -1,0 +1,25 @@
+{
+ "marks": 45,
+ "subset_size": 7,
+ "binomial": 45379620,
+ "sets_run_through": 45379620,
+ "least_sets_by_burnside": 11349632,
+ "least_sets_by_running_through": 11349632,
+ "parts": 12007,
+ "sets_per_part_min_max": [
+  3564,
+  4037
+ ],
+ "least_sets_per_part_min_max": [
+  845,
+  1041
+ ],
+ "least_sets_per_part_sum": 11349632,
+ "group_order": 4,
+ "marks_fixed_by_each_map": [
+  45,
+  7,
+  3,
+  1
+ ]
+}
