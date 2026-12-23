@@ -1,0 +1,120 @@
+Findings and deviations, lane-r1390, issue 1390.
+Frozen 2026-12-23 UTC, after the receipts in out/ and before the review prose.
+
+VERDICT
+All five packings are valid on both exact routes, with exact agreement on side, least
+wall clearance and least pair gap, and each 12-place side of the issue is the exact
+ceiling of the certified side. 1,269,517 pairs in all, the issue's count. 25 of 25
+control documents behaved as planned. Each new side is strictly below the standing
+verified side of its count. Option D: within_margin false at all five counts against the
+standing witness, false at 762 against the certificate of issue 1369 and false at 707
+against the latest certificate of issue 1278.
+
+EXACT SIDES
+603  24.981007542937360810242429   gain 0.000469546225365689757571
+654  25.986122340959481036293255   gain 0.001369592358791563706745
+707  26.991645109443620498268501   gain 0.003480035988717101731499
+762  27.995594884204880514744218   gain 0.004405115795119485255782
+819  28.999827218611368806477912   gain 0.000172781388631193522088
+
+FINDINGS (all notes, none blocking)
+F1  number system: rational; pin format `n H D`, `x y t`, tan(theta/2) = t/D, as in the
+    1318 and 1369 certificates; D = 10^24 at all five counts.
+F2  encodings and digests: pin and Witness/v2 hold the same corners in file order at all
+    five counts; the root SHA256SUMS lists 73 files and all 73 match, the 20 of the batch
+    among them. The 54 files of issue 1369 are unchanged from d0551b8a apart from
+    README.md and SHA256SUMS.
+F3  witness files: all five load as submitted and name witness.schema.yaml; claim
+    coordinate_provenance verified, method exact-algebraic; no source block; a certificate
+    block with kind exact-rational-sat and a replay command of the source.
+F4  issue figures: each stated side is the exact 12-place ceiling. Each "Verified bound"
+    is the 14-place ceiling of the standing exact side (28 and 29 exactly), and each
+    "Below it by" is the exact gain rounded to 10 places. 1,269,517 pairs is the sum of
+    n(n-1)/2 over the five counts and the number Route 1 tested.
+F5  padding: no touching pair in any of the five; least pair gaps 9.7e-14 to 1.0e-13; all
+    five touch their walls (least wall clearance 0). Own uniform contraction: 1 - lambda*
+    from 9.6e-14 to 1.0e-13, margin 2.38e-12 to 2.69e-12 of the side. The batch README
+    says the published rows carry a 1e-13 centre stretch and that none was added. The
+    certificates of issue 1369 carried about 1e-12.
+F6  standing witnesses: the five partition files match the receipt digests and pass both
+    routes with exact agreement. 603 and 707 malyshevdanil, 654 avazaku (Kaggle notebooks,
+    29 November and 1 December); 762 and 819 the integer grids of side 28 and 29, with
+    2,883 and 3,105 touching pairs. No T- entry of results.yaml holds any of the five
+    counts; the standing witnesses are W-n1024-n0603 and so on.
+F7  option D against the standing witness: within_margin false at all five. Standing
+    margins 4.88e-12, 5.12e-12, 1.22e-11 at 603, 654, 707 (gain over margin 9.6e7, 2.7e8,
+    2.8e8) and 0 at the two grids.
+F8  762 against issue 1369: the new side is 0.000496862803677973817724 below the
+    certificate of issue 1369 (27.996091747008558488561942), whose contraction margin is
+    2.70e-11; gain over margin 1.8e7; within_margin false. A symmetry of the box pairs the
+    two packings square for square: 4 squares move beyond 0.1, 101 beyond 0.01, largest
+    move 0.130. The issue's sentence that the 762 certificate improves the earlier one is
+    true of the side.
+F9  707 against issue 1278: the new side is 0.001632652596555... below the latest 707
+    certificate of issue 1278 (26.993277762040176..., 12-place ceiling 26.993277762041),
+    whose contraction margin is 2.7e-56; within_margin false. No symmetry pairs the two
+    packings; 441 squares move beyond 0.1. The issue's sentence "also below the accepted
+    bound in #1278" is true of the number. "Accepted" is the word of the project's reply
+    of 17 December on that issue; on main the 707 bound of issue 1278 is queued with
+    triage pending, no register entry holds it, and the standing verified side at 707 is
+    still the partition's.
+F10 identity against the standing packing: at 603, 654 and 707 a symmetry pairs the new
+    packing with the standing one square for square, with 71, 89 and 54 squares moved
+    beyond 0.1 and largest moves 0.249, 0.249 and 0.425. At 762 and 819 the standing
+    packing is the grid and nothing pairs.
+F11 shorter public coordinates, as the issue states: a later snapshot of jazivxt's public
+    notebook has shorter sides at all five counts (24.980970606389, 25.986122340628,
+    26.991598959019, 27.995584727704, 28.999819039506), below the certified sides by
+    3.7e-5, 3.3e-10, 4.6e-5, 1.0e-5 and 8.2e-6 as stated; inversion's Kaggle table lists
+    shorter sides still without coordinates; the batch README says the latest build of
+    prvsiyan's notebook replaced these packings with shorter ones. None was fetched and
+    no certificate of any is offered. The issue claims no record.
+F12 claim-only notes on main: the manifest carries at 762 the Kaggle score
+    27.995547022329074 and at 819 the score 28.99974838857453 (Cats and boxes, 29
+    November), both without coordinates and both below the new certified sides. The
+    certificates improve the verified lane only at those two counts.
+F13 overlaps: 603 and 654 are among the 183 counts of pointer 1279, and a comment on
+    1281 gives a public side 24.981417319506 at 603, above the new side; 707 is in 1278;
+    762 is in pointer 1362 and in 1369; 819 is in no entry. Every one of those reports is
+    earlier, and where a side is on record it is larger than the new one. Nothing on main
+    already improves any of the five.
+F14 credit and AI statements as written: issue and batch README, "Packings: prvsiyan
+    (Kaggle). Arrangements found with GPT-6.3 Astra. Starting packings: jazivxt (Apache
+    2.0)"; the commit that added the batch carries Co-Authored-By: Claude Code. The
+    statement of issue 1369 was different (Claude did the search and the certificates,
+    part of the LP code by GPT-6.3 Astra). This review ran on Claude.
+F15 accounts and licences: the issue was filed by the account cubres; the batch's
+    LICENSE-MIT reads "Copyright (c) 2026 prvsiyan" and its README calls prvsiyan's Kaggle
+    notebook "our notebook". Neither identity was checked. The batch is MIT for "our
+    contributions", the root LICENSE is Apache 2.0, and the NOTICE says the starting
+    packings are jazivxt's Boxed In Sub under Apache 2.0.
+F16 controls: 5 unchanged rewritings accepted and 20 perturbed documents refused, by both
+    routes, among them the scale-down by 1e-9 and two planted overlaps per count.
+F17 neighbours: no neighbouring count moves.
+F18 the source's logs: the five logs of this repository's packing-witness verify that the
+    batch ships state the same side, pair count, least wall clearance, least pair gap and
+    witness id as Route 1 here. They name commit 43b63f08, an ancestor of the main this
+    review ran on. The logs are data; no program of the source was opened or run.
+
+DEVIATIONS FROM THE FROZEN PLAN
+D1  The driver, the bookkeeping program and the clean-room verifier are those of earlier
+    packets, used in place and unchanged, as planned. The batch has the layout and the
+    formats of issue 1369, so no adapter for it was written.
+D2  One program was written before the checker freeze, r1390_derive.py: the 707 witness
+    of issue 1278 has no claim block, so the two maintained tools read a copy with the
+    1278 review's claim block added. The copy's SHA-256 is the one that review pinned.
+D3  The source's whole tree was extracted, 74 files, not the batch folder alone, so that
+    the root SHA256SUMS could be checked and the 762 files of issue 1369 read from the
+    same extraction; they match the digests this morning's review pinned.
+D4  The first start of the driver wrote nothing: the shell had no /usr/bin/time. It was
+    started again with the shell's own timer; each count's receipts come from one run.
+D5  contraction-own-nNNNN.json, the certificate's own margin, is one more run of
+    devtools.contraction_margin per count with no --against. The plan names it.
+D6  r1390_tables.py was written after the frozen programs had run. It reads receipts, the
+    manifest and the source's five verifier logs, and decides nothing.
+D7  No program of the source was opened at any point (check.py, check_batch.py), so no
+    comparison with the authors' integer checker exists. The plan foresaw this.
+D8  The attachments of issues 1279 and 1362 and every Kaggle file were not fetched, so at
+    603, 654 and 762 the pointers' packings were not compared.
+D9  CPU used: about 15 minutes of the 2-hour cap, on one core; the longest single
+    computation was 132 CPU-seconds.
