@@ -8,7 +8,7 @@ lower significance level, then by the most recent result and name.
 Contributor bylines link to their profiles; the result tallies open the register with
 the corresponding filters.
 For open conjectures and formal Lean problem statements beyond individual counts, see
-[Asymptotics](asymptotics.html) and Evan Daniel’s
+[Asymptotic Frontier](asymptotics.html) and Evan Daniel’s
 [Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html)
 ([`Sqpack/Conjectures.lean`](https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean)).
 
