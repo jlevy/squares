@@ -561,8 +561,136 @@ def validate_previous_ref(document: Document, ref: str) -> None:
             check=True,
         ).stdout
     )
-    validate(previous, schema=previous_schema, allow_moved_copies=True)
+    validate(
+        previous,
+        schema=previous_schema,
+        allow_moved_copies=True,
+        enforce_editorial=False,
+    )
     validate_frozen(document, previous)
+
+
+#: Raw mathematical Unicode symbols that belong inside `$...$` LaTeX rather than prose or
+#: code spans (`think-zahh`). En dashes (`\u2013`), em dashes (`\u2014`) and curly quotes
+#: are typography, not mathematics, and stay outside this set.
+_UNICODE_MATH = re.compile(
+    r"[\u00b0\u00b1\u00b2\u00b3\u00b7\u00b9\u00bc\u00bd\u00be\u00d7\u00f7"
+    r"\u0393\u0394\u0398\u039b\u039e\u03a0\u03a3\u03a5\u03a6\u03a8\u03a9"
+    r"\u03b1-\u03c9\u03d1\u03d5\u03f5"
+    r"\u2032\u2033\u2070\u2074-\u207f\u2080-\u208e\u2090-\u209c"
+    r"\u2102\u2115\u211a\u211d\u2124\u2192\u2194\u21d2"
+    r"\u2200\u2202\u2203\u2205\u2207\u2208\u2209\u220f\u2211\u2212\u2213\u221a\u221d\u221e"
+    r"\u222b\u223c\u2245\u2248\u2260\u2261\u2264\u2265\u226a\u226b\u2282\u2283\u2286\u2287"
+    r"\u22c5\u2308-\u230b\u27e8\u27e9]"
+)
+#: ASCII mathematical notation written inside backticks (`n <= 324`, `n = 1..324`,
+#: `sqrt(2)`) that `migrate_math.classify` marks uncertain rather than `math`.
+_ASCII_FAKE_MATH = re.compile(
+    r">=|<=|\bsqrt\s*\(|\b[nNk]\s*=\s*\d+\.\.\d+|(?<![A-Za-z0-9_\\])s\s*\([^)]+\)"
+)
+#: Plain-text `s(...)` expressions outside `$...$`.
+_PLAIN_SN_MATH = re.compile(r"(?<![A-Za-z0-9_\\])s\((?:\d+|n|N|k\b[^)]*)\)")
+#: Plain-text case equations (`n = 30`, `k = 20`) outside `$...$`.
+_PLAIN_CASE_EQ = re.compile(r"\b[nNk]\s*=\s*\d+")
+#: Markdown link targets, blanked before finding the first sentence of a summary.
+_MD_LINK_TARGET = re.compile(r"\]\([^)\s]*\)")
+#: End of the opening sentence: punctuation followed by whitespace or end of string.
+_FIRST_SENTENCE_END = re.compile(r"(?<=[A-Za-z0-9)\]\"'\u2019`])[.!?](?:\s|$)")
+#: License language that belongs in the structured `license` metadata field at the bottom
+#: of a News item rather than in its opening sentence (`think-non5`).
+_LICENSE_IN_OPENING = re.compile(
+    r"\b(?:MIT|Apache(?:-[0-9.]+)?|GPL(?:v?\d)?|LGPL|AGPL|BSD|CC-BY|CC0|MPL)"
+    r"(?:-licensed|\s+licen[cs]e[ds]?)?\b"
+    r"|\bunlicensed\b"
+    r"|\blicen[cs]e[ds]?\b",
+    re.IGNORECASE,
+)
+
+
+def _opening_sentence(text: str) -> str:
+    """The first sentence of a Markdown summary, with link destinations blanked."""
+    visible = _MD_LINK_TARGET.sub("]()", " ".join(text.split()))
+    match = _FIRST_SENTENCE_END.search(visible)
+    return visible[: match.end()].strip() if match is not None else visible
+
+
+def entry_editorial_findings(
+    entry: Mapping[str, Any], *, strict_titles: bool = False
+) -> list[str]:
+    """Math typography and proportional-prominence findings for one changelog entry.
+
+    Enforces `think-zahh` (LaTeX `$...$` for math rather than raw Unicode or backticked
+    fake math in `title`, `summary`, and `details`) and `think-non5` (no license
+    boilerplate in a News entry's opening sentence; record licenses in `license`).
+    """
+    identifier = str(entry["id"])
+    findings: list[str] = []
+    parser = _markdown()
+    for field_name in ("title", "summary", "details"):
+        value = entry.get(field_name)
+        if not value:
+            continue
+        parsed = (
+            parser.parseInline(str(value), {})
+            if field_name == "title"
+            else parser.parse(str(value), {})
+        )
+        for token in _walk(parsed):
+            if token.type == "text":
+                if match := _UNICODE_MATH.search(token.content):
+                    findings.append(
+                        f"{identifier}: {field_name} contains raw Unicode math "
+                        f"{match.group(0)!r} outside $...$; use LaTeX math"
+                    )
+                if match := _PLAIN_SN_MATH.search(token.content):
+                    findings.append(
+                        f"{identifier}: {field_name} contains unformatted math "
+                        f"{match.group(0)!r} outside $...$; wrap in LaTeX $...$"
+                    )
+                if (field_name != "title" or strict_titles) and (
+                    match := _PLAIN_CASE_EQ.search(token.content)
+                ):
+                    findings.append(
+                        f"{identifier}: {field_name} contains unformatted equation "
+                        f"{match.group(0)!r} outside $...$; wrap in LaTeX $...$"
+                    )
+            elif token.type == "code_inline":
+                content = token.content
+                if match := _UNICODE_MATH.search(content):
+                    findings.append(
+                        f"{identifier}: {field_name} contains Unicode math "
+                        f"{match.group(0)!r} in code span `{content}`; use LaTeX $...$"
+                    )
+                elif (
+                    classify(content).kind == "math"
+                    or _ASCII_FAKE_MATH.search(content) is not None
+                ):
+                    findings.append(
+                        f"{identifier}: {field_name} formats math `{content}` as inline "
+                        "code; use LaTeX $...$"
+                    )
+    is_news = (
+        "news_exclusion" not in entry
+        and "significance" in entry
+        and entry_significance(entry)["score"] >= NEWS_FLOOR
+    )
+    if is_news and (match := _LICENSE_IN_OPENING.search(_opening_sentence(entry["summary"]))):
+        findings.append(
+            f"{identifier}: summary opening sentence mentions license {match.group(0)!r}; "
+            "move license information to the structured `license` metadata field"
+        )
+    return findings
+
+
+def editorial_findings(
+    document: Mapping[str, Any], *, strict_titles: bool = False
+) -> list[str]:
+    """All editorial math-typography and opening-sentence findings across `document`."""
+    return [
+        finding
+        for entry in document["entries"]
+        for finding in entry_editorial_findings(entry, strict_titles=strict_titles)
+    ]
 
 
 def validate(
@@ -570,6 +698,7 @@ def validate(
     *,
     schema: Document | None = None,
     allow_moved_copies: bool = False,
+    enforce_editorial: bool = True,
 ) -> None:
     """Enforce the structural contract and retained merge/publication semantics."""
     release.validate_release_impacts()
@@ -648,6 +777,8 @@ def validate(
         _prose(entry["summary"])
         if "details" in entry:
             _prose(entry["details"])
+        if enforce_editorial and (problems := entry_editorial_findings(entry)):
+            raise ValueError(problems[0])
         if entry.get("grouping") == "related" and (
             "stack_id" in entry or len(entry["pull_requests"]) < 2
         ):
@@ -1301,7 +1432,32 @@ def _entry_lines(
     )
     heading = "Issues, PRs and supporting records:" if issues else "PRs and supporting records:"
     out.extend([heading + label_separator + link_separator.join(links) + ending, ""])
+    if license_text := entry.get("license"):
+        out.extend([f"License: {_text(license_text)}" + ending, ""])
     return out
+
+
+def _github_title(value: str) -> str:
+    """Render an authored title for GitHub Markdown, preserving `$...$` LaTeX math and
+    inline formatting while escaping raw HTML and stray Markdown punctuation in text."""
+    parser = _markdown()
+    parser.options["html"] = False
+    parsed = parser.parseInline(value, {})
+    parts: list[str] = []
+    for token in _walk(parsed):
+        if token.type == "text":
+            parts.append(_text(token.content))
+        elif token.type == "math_inline":
+            parts.append(f"${token.content}$")
+        elif token.type == "code_inline":
+            parts.append(f"`{token.content}`")
+        elif token.type in ("strong_open", "strong_close"):
+            parts.append("**")
+        elif token.type in ("em_open", "em_close"):
+            parts.append("*")
+        elif token.type in ("softbreak", "hardbreak"):
+            parts.append(" ")
+    return "".join(parts)
 
 
 def render_markdown(
@@ -1366,7 +1522,7 @@ def render_markdown(
                 [
                     f'<a id="{anchor}"></a>',
                     "",
-                    "#" * level + " " + _text(entry["title"]),
+                    "#" * level + " " + _github_title(entry["title"]),
                     "",
                 ]
             )
