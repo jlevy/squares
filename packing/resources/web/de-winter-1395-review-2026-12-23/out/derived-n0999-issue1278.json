@@ -1,0 +1,14 @@
+{
+ "program": "r1395_derive.py",
+ "n": 999,
+ "source_file": "pinwheels_dec16/witnesses/n0999.yaml",
+ "source_sha256": "c6416298c7da044ea3ef8f417a9f81de58427ba2e4d7e5b0fee339251c750e80",
+ "source_bytes": 543492,
+ "claim_block_added": true,
+ "identical_to_source_apart_from_added_claim": true,
+ "derived_sha256": "c5f985d866498a992c6f4baddbafb6998ba623a3d905aa1114d190812623f9f1",
+ "derived_bytes": 551680,
+ "derived_sha256_pinned_by_the_1278_review": "c5f985d866498a992c6f4baddbafb6998ba623a3d905aa1114d190812623f9f1",
+ "same_copy_as_the_1278_review_read": true,
+ "note": "The copy is not retained (OR-18)."
+}

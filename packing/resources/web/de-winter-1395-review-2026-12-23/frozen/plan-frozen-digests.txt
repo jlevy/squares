@@ -1,0 +1,7 @@
+9aba546d88346731c3dd61732b160bd739ba3eaa32649fc28b3e0337329c759b  programs/plan.md
+e4697c9e05b18682bf00ad4bda39267460ec111ed902f832c36a612569536778  programs/controls-plan.json
+3d1037c5f9b8304456800f9ffee7283d2c515ab1ecf3efeee29bae8b50fe5f71  programs/issue-as-read.json
+41bc8cff6ec1eda4b107881ce3ea68dec14ecd058e2b1b0e6208ee8ac5f55e03  ../de-winter-1318-review-2026-12-17/programs/r1318_exact.py
+c107dcfbae87cb8179b475ab3b816bb85c794e18e297c9005196a7631530818d  ../upper-bounds-1359-1372-review-2026-12-23/programs/rub_run.py
+2ffc19d63996161717b50d3ffd102624cb538e5b6ac6cff411d87ac7608ed826  ../upper-bounds-1359-1372-review-2026-12-23/programs/rub_bookkeeping.py
+691871f81e740a5a56604b3b24cd03e8ed1e2e1e37541e6a4541406b0ce1935f  ../de-winter-1278-review-2026-12-16/programs/r1278_runmod.py
