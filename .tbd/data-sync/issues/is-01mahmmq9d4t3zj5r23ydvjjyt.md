@@ -3,9 +3,9 @@ type: is
 id: is-01mahmmq9d4t3zj5r23ydvjjyt
 title: "Stage-4 review of issue 1390 (cubres: upper bounds at five counts)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 5
 delegate: lane-r1390
 labels:
   - intake
@@ -14,13 +14,17 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T14:24:49.453Z
-updated_at: 2026-12-23T15:08:41.161Z
+updated_at: 2026-12-23T15:49:40.952Z
 started_at: 2026-12-23T14:25:14.026Z
+closed_at: 2026-12-23T15:49:40.952Z
+close_reason: Review merged in PR 1393
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
 
-lane-r1390, 2026-12-23: stage 4 verification of issue 1390 done; draft PR 1393 (branch claude/review-1390-r1390, head 355fededa5 when opened).
+lane-r1390, 2026-12-23: stage 4 verification of issue 1390 done; draft PR 1393 (branch claude/review-1390-r1390, final head caec47c1e4, hosted CI green; origin/main bce517fc67 merged in).
 
 Source pinned at cubres/unit-square-certificates@2142d6b4a4af13b909e199b91038d0f0ec356d8f. Plan frozen cd4f77f96d (before any source object), subjects cc9ac0250d (before any source program; none opened), receipts and findings 89f833cbd7.
 
