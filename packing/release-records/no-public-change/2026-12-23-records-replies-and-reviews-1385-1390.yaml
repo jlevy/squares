@@ -17,6 +17,10 @@ reason: >-
   1361, 1364, 1368, 1373, 1375, 1379, 1385 and 1390 and in four watch notes. Adds to
   packing/campaign/intake-watch.yaml the reads of JoostdeWinter/square-packing,
   FFMeat/packing-28-unit-squares and ybkim95/squares-lower-bounds and the read of main
-  through pull request 1392. Registers no result, changes no triage state,
+  through pull request 1392. Enters issue 1395 (a report of 23 December 2026: upper bounds
+  at fourteen counts between 342 and 999) with triage pending, its result queued under
+  its import bead; records the owner account's replies of 17:00Z that day on issues 1357,
+  1358, 1360, 1361, 1362, 1364, 1368, 1373, 1375 and 1385, the closes of 1360, 1361, 1364
+  and 1385, and a comment on issue 1278. Registers no result, changes no triage state,
   rung, register field or claim status, and modifies no paper content or layout. The
   paper keeps its current version (v0.2.7).

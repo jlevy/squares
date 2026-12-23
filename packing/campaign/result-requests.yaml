@@ -47402,7 +47402,7 @@ issues:
     comments by the author on 16 December (09:02:47Z, 10:15:56Z and 17:44:49Z)
     replace the packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller
     stated sides, in the same folder at later commits.
-  read_through: '2026-12-17T15:00:05Z'
+  read_through: '2026-12-23T17:02:30Z'
   results:
   - key: n343-upper
     claim: >-
@@ -47806,6 +47806,33 @@ issues:
     result, how the Kaggle comparison is recorded, what may be retained and whether
     any earlier packing is recorded. Nothing is registered or decided here; triage
     stays pending and the results stay queued on think-8f45.
+
+    The author's comment of 23 December 2026 (17:02:30Z, issuecomment-8001339181), read
+    that day (think-a5ew, lane-t1385); read_through moves to it. It reads in full: "A
+    correction to the credits above: the pinwheel of 157 squares is my own packing from
+    #958, grown from Samanyu-dev's pinwheel of 109 squares. The first pinwheel of this
+    type that I know of, a tilted block with four arms, is the packing of 109 squares that
+    Guilherme Dias da Fonseca posted on Kaggle on 6 November 2026
+    (https://www.kaggle.com/competitions/squares-in-squares/discussion/756468).
+    Samanyu-dev published a slightly shorter one on 7 November. Evan Daniel's pinwheels,
+    such as 308, followed in December." It reports no result and no side, carries no
+    attachment, and asks nothing. Against the record, as facts. What it corrects is the
+    issue body's credit sentence for the eight pinwheel counts, 343, 421, 556, 707, 876,
+    937, 999 and 1000: "following Evan Daniel's pinwheels (cases 157 and 308)". #958 is in
+    this file: the same author's report of 11 November 2026, "s(157) below 13 and a new
+    s(132): two pinwheel packings", closed on 12 November. The Kaggle discussion it links
+    was not fetched, so the dates of 6 and 7 November and the two names are as stated. The
+    source's commit 60ff30a of the same day (16:49:52Z, "Credit the earliest pinwheel
+    packings") changes pinwheels_dec16/README.md among ten files, past every pin of this
+    entry; it was read by `git show --stat` only, and intake-watch.yaml records the read.
+    #1395, opened by the author 34 minutes earlier, makes the same statement about the
+    earliest pinwheels for its count 605, which it says starts from "my 556 in #1278".
+    Nothing in this entry's results, sides or verification changes. Open for the owner in
+    think-8f45, not decided: which credit line the import carries at the eight pinwheel
+    counts, the body's or the corrected one, and from which commit of the source; whether
+    the credits this record holds for the pinwheels at 157 and 308 are touched by the
+    statement; and whether a reply is due. Triage stays pending and the eleven results
+    stay queued on think-8f45.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -50496,7 +50523,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-21T06:48:28Z'
+  read_through: '2026-12-23T17:00:53Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -50521,7 +50548,22 @@ issues:
   - think-94pq
   - think-9s5t
   answer_bead: think-94pq
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8001286391
+    date: '2026-12-23'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: recorded
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: recorded
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -50613,7 +50655,26 @@ issues:
     Stage 5 registration (23 December 2026, Wave 5B): registered at V0/C1 (S5) as T-465 (FFMeat after
     David Ellsworth, updating reported_status and reported_lower_bound on packing/frontier/n-028.md while
     keeping status: open and verified_lower_bound at T-440). Remaining 18/27 decide +native evaluations
-    (~11 to 15 CPU-h) and explicit open-source licence (F4) tracked under think-94pq.'
+    (~11 to 15 CPU-h) and explicit open-source licence (F4) tracked under think-94pq.
+
+    The project''s reply of 23 December 2026 (17:00:53Z, issuecomment-8001286391) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: "Registered at **V0/C1** (**S5**) and live
+    on SquareMath as **T-465** (**PR #1392**, crediting `FFMeat` after David Ellsworth)", with links
+    to the result page, the case page for 28, the News page and the stage 4 review; a list of "What
+    Stage 4 verified (`0` defects)"; and "What remains before promoting `T-465` above `V0/C1`
+    (leaving this issue open)": a request to the reporter to "attach an explicit open-source licence
+    (e.g. MIT or Apache-2.0)" to the repository (its F4), and that "`18 / 27` `decide +native`
+    evaluations (~11–15 CPU-hours) are queued for full cold Lean replay". It is recorded as naming
+    T-465 at V0 and C1 for both results. The issue is open on GitHub. Against main, as facts. In
+    agreement: results.yaml holds T-465 at V0/C1 with significance 5, registered by #1392, and both
+    results of this entry carry it. Differing: "`0` defects" stands beside the review''s two major
+    findings as the note above records them, F1 (the lower bound rests on 27 compiled evaluations
+    that Lean''s kernel does not check) and F2 (nobody but the producer has run all 27), neither a
+    defect of the proof by the review''s account; and the reply names no bead for the queued replay
+    of the 18 evaluations, none being recorded in this entry. The licence request is a question to
+    the reporter; no answer is on the thread. The reply stands as posted and nothing here corrects
+    it.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -50628,7 +50689,7 @@ issues:
     A comment by the author on 21 December attaches exact rational certificates for the three with two
     geometric checkers covering 1,409,910 pairs, asks that they be considered for registration, and says
     GPT-6.3 Astra assisted with the conversion and verification.'
-  read_through: '2026-12-21T10:40:57Z'
+  read_through: '2026-12-23T17:00:59Z'
   results:
   - key: kaggle-934-982-993-public-packings
     claim: Public packings in goodpjw2008's Squares in Squares Union and Register Packings, Kaggle dataset
@@ -50647,7 +50708,17 @@ issues:
   beads:
   - think-1uxe
   answer_bead: think-1uxe
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1358#issuecomment-8001289854
+    date: '2026-12-23'
+    by: jlevy
+    kind: confirmation
+    reported:
+    - result: kaggle-934-982-993-public-packings
+      verification: V3
+      confirmation: C3
+      status: reviewed
+    beads: [think-31o1]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223) and its one
     comment, the author''s of 21 December 2026 (10:40:57Z, issuecomment-7909401453). The source as the
@@ -50678,7 +50749,25 @@ issues:
     three join the disposition of #1279 (think-224f).
 
     Stage 4 verification complete (23 December 2026, Wave 5B): docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md.
-    Queued for beyond-324 corpus batch adoption under think-31o1.'
+    Queued for beyond-324 corpus batch adoption under think-31o1.
+
+    The project''s reply of 23 December 2026 (17:00:59Z, issuecomment-8001289854) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: the stage 4 "exact-certificate
+    verification for `#1358` and `#1362` (all 46 public Kaggle upper bounds across `n = 327..998`)
+    is complete and merged on `main` (**PR #1392**)", with a link to the review document; "all 3
+    counts in `#1358` (`n = 934, 963, 998`) are ACCEPTED (`V3/C3`) with zero defects" on
+    sqpack.witness.exact_verify and "an independent clean-room `Fraction` verifier (`30 / 30`
+    controls)"; and, as the "Stage 5 adoption path", that "these verified counts are queued in our
+    batched GCS witness partition publish + Git pin task (`think-31o1`). Leaving this issue open
+    until that partition bump deploys live." It names no register id. It is recorded as stating V3
+    and C3 for the one result, reviewed, and as naming think-31o1. The issue is open on GitHub.
+    Against main, as facts. In agreement: the review is on main at the linked path, merged in #1392,
+    and the result is queued on think-31o1. Differing: (1) the reply names the counts 934, 963 and
+    998; the issue, this entry and the review''s table hold 934, 982 and 993, and neither 963 nor
+    998 is a count of this issue. (2) main holds no rung for the result: results.yaml holds no
+    result scoped to 934, 982 or 993 and the result is queued, not registered. The reply stands as
+    posted and nothing here corrects it.'
 - number: 1359
   title: 's(548) ≤ 23.870793243329 and s(693) ≤ 26.792544383367: smaller certified upper bounds'
   author: JoostdeWinter
@@ -50856,7 +50945,8 @@ issues:
   title: 's(30) ≥ 299/50 = 5.98: a computer-assisted lower bound'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-23'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports a computer-assisted proof that s(30) >= 299/50 = 5.98, up from 21011063/3564000
@@ -50866,7 +50956,7 @@ issues:
     of 23 minutes with two workers (314,078 nodes, 1,902,504 terminal states), credits Bentz, wlo2 and
     Mira Cult (rule R4), says equality at 6 remains open and that the calculation has not been independently
     reviewed, and says GPT-6.3 Astra did the work.'
-  read_through: '2026-12-21T09:55:38Z'
+  read_through: '2026-12-23T17:00:28Z'
   results:
   - key: n30-lower-299-over-50
     claim: 's(30) >= 299/50 = 5.98: if 30 unit squares fit in a square of side below 5.98, scaling gives
@@ -50883,7 +50973,13 @@ issues:
   - think-trmi
   - think-m0fe
   answer_bead: think-trmi
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1360#issuecomment-8001273292
+    date: '2026-12-23'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n30-lower-299-over-50
   close_when: 'Wave 5B merges to main, deploys, and Stage 7 reply is posted noting subsumption by #1368
     (T-464).'
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
@@ -50942,12 +51038,26 @@ issues:
     given that #1368 would supersede it and that it has had no "more than a sample replay and a
     reading here", credit, the licence of rule R4 and the AI statement. Since then #1392 has set
     triage done and recorded the result as superseded and subsumed by #1368 (T-464), not registered
-    separately and no longer queued; this note does not say which of the questions that settles.'
+    separately and no longer queued; this note does not say which of the questions that settles.
+
+    The project''s reply of 23 December 2026 (17:00:28Z, issuecomment-8001273292) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: the bound "was audited alongside `#1368`"
+    in the review of #1368, #1360 and #1364, linked, "and is superseded and subsumed by your full
+    `s(30) = 6` proof in `#1368`, which is now registered and live on SquareMath as **T-464**
+    (`V3/C2`, `S5`)", with links to the result page and the case page for 30; and "Closing this
+    issue as subsumed by `#1368` / **T-464**." It names T-464 as the result of #1368 and no id for
+    this entry''s result, so this entry''s result is recorded as reported without an id. The issue
+    was closed on GitHub at 17:00:30Z on 23 December 2026, and the entry''s state follows. Against
+    main, as facts, the reply agrees: results.yaml holds T-464 at V3/C2 with significance 5, and
+    #1392 recorded this entry''s result as superseded and subsumed by #1368, not registered
+    separately and not queued. The reply stands as posted and nothing here corrects it.'
 - number: 1361
   title: 'Pointer: an exact replay of the packing geometry for T-121, T-122 and T-123 (n = 106, 152, 177)'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-23'
   kind: result-report
   triage: done
   summary: 'Joost de Winter points to an attached archive that supplies a replay of the packing geometry
@@ -50957,7 +51067,7 @@ issues:
     archive also compares the 41 quadratic forms of Evan Daniel''s request in #419 with the register.
     He says all credit for the packings and exact forms belongs to Francisco Couzo and Evan Daniel and
     that GPT-6.3 Astra did the work.'
-  read_through: '2026-12-21T10:01:39Z'
+  read_through: '2026-12-23T17:00:18Z'
   results:
   - key: exact-geometry-replay-106-152-177
     claim: 'An exact replay of the packing geometry for the reported exact sides at 106, 152 and 177 of
@@ -50986,7 +51096,27 @@ issues:
   beads:
   - think-hftx
   answer_bead: think-hftx
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1361#issuecomment-8001267948
+    date: '2026-12-23'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-geometry-replay-106-152-177
+      id: T-121
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: exact-geometry-replay-106-152-177
+      id: T-122
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: exact-geometry-replay-106-152-177
+      id: T-123
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The attachment, https://github.com/user-attachments/files/36643322/SquareMath-419-Replay.zip,
@@ -51019,7 +51149,25 @@ issues:
     T-098 pose-lineage matching (<= 2.05e-14), and 52 negative controls/mutants. T-121 (n = 106), T-122
     (n = 152), and T-123 (n = 177) promoted from V0/C0 to V3/C3 (S2, retaining Francisco Couzo and Evan
     Daniel''s credit). Secondary 41 quadratic forms verified 41/41 (27 tighter) and queued under think-ot5c
-    / #811.'
+    / #811.
+
+    The project''s reply of 23 December 2026 (17:00:18Z, issuecomment-8001267948) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: "Promoted to **V3/C3** and live on
+    SquareMath (**PR #1392**)", with the result and case pages of T-121 (106), T-122 (152) and T-123
+    (177) and a link to the stage 4 review; and that "Our blind distinct-family Stage 4 review
+    independently verified all three exact algebraic packings across three exact routes (with 52/52
+    negative mutants rejected and exact rational bounds matching the `T-121..T-123` minimal
+    polynomials), lifting all three entries from `V0/C1` to **`V3/C3`** and registering them as
+    exact-side algebraic houses." It is recorded as naming T-121, T-122 and T-123 at V3 and C3 for
+    the first result. The issue was closed on GitHub at 17:00:20Z on 23 December 2026, and the
+    entry''s state follows. Against main, as facts. In agreement: results.yaml holds T-121, T-122
+    and T-123 at V3/C3, and the first result of this entry carries the three ids. Differing or
+    unsaid: results.yaml gives the three the kind upper-bound, where the reply says "exact-side
+    algebraic houses"; and the reply does not mention this entry''s second result, the comparison of
+    the 41 quadratic forms, which #1392 left queued on think-ot5c, so the issue is closed with one
+    result of its entry still queued. The review''s counts of routes and mutants were not compared
+    here. The reply stands as posted and nothing here corrects it.'
 - number: 1362
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 43 more counts'
   author: JoostdeWinter
@@ -51034,7 +51182,7 @@ issues:
     archive''s credits.csv. The issue says the packings beat the verified grid bounds at 605, 762 and
     877, improve the bounds of #1278 at 912 and 978, and give s(738) <= 27.671404250907; that this project''s
     packing-witness verify passed on all 43 files at 08087d53; and that GPT-6.3 Astra did the work.'
-  read_through: '2026-12-21T12:50:07Z'
+  read_through: '2026-12-23T17:01:01Z'
   results:
   - key: kaggle-43-public-packings
     claim: Exact rational Witness/v2 files for 43 public packings in goodpjw2008's Squares in Squares
@@ -51054,7 +51202,17 @@ issues:
   beads:
   - think-tp9u
   answer_bead: think-tp9u
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1362#issuecomment-8001291062
+    date: '2026-12-23'
+    by: jlevy
+    kind: confirmation
+    reported:
+    - result: kaggle-43-public-packings
+      verification: V3
+      confirmation: C3
+      status: reviewed
+    beads: [think-31o1]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The attachment, https://github.com/user-attachments/files/36651454/Squares-43.1.zip, answered
@@ -51088,7 +51246,23 @@ issues:
     report order at 762, 801, 861, 912 and 978 against #1278, #1367 and #1369.
 
     Stage 4 verification complete (23 December 2026, Wave 5B): docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md.
-    Queued for beyond-324 corpus batch adoption under think-31o1.'
+    Queued for beyond-324 corpus batch adoption under think-31o1.
+
+    The project''s reply of 23 December 2026 (17:01:01Z, issuecomment-8001291062) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: the same opening as the reply on #1358,
+    with the link to the review of the 46 counts; "all 43 counts in `#1362` PASS both
+    `sqpack.witness.exact_verify` (GMP rationals) and an independent clean-room `Fraction` verifier
+    (`30 / 30` controls), yielding 42 net-new verified bests (`V3/C3`) across `#1358 + #1362`"; and,
+    as the "Stage 5 adoption path", "Queued together with `#1358` and the other verified `n =
+    325..1024` bounds in our batched GCS witness partition publish + Git pin task (`think-31o1`).
+    Leaving this issue open until that partition bump deploys live." It names no register id. It is
+    recorded as stating V3 and C3 for the one result, reviewed, and as naming think-31o1. The issue
+    is open on GitHub. Against main, as facts. In agreement: the review is on main at the linked
+    path, merged in #1392, counts 42 of the 46 as new bests, and the result is queued on think-31o1.
+    Differing: main holds no rung for the result, which is queued and not registered, results.yaml
+    holding no upper bound scoped to any of the 43 counts by this issue. The reply stands as posted
+    and nothing here corrects it.'
 - number: 1363
   title: 's(29) > 5849/1000 = 5.849: a computer-assisted lower bound'
   author: JoostdeWinter
@@ -51188,7 +51362,8 @@ issues:
     a fixed tilt'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-23'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports two results on 30 unit squares whose sides stay close to the board
@@ -51197,7 +51372,7 @@ issues:
     a paper and standard-library checks that run in seconds. The arguments build on wlo2''s unit-chord
     test (#1132) and the chain arguments of #1360. The issue says neither settles s(30) = 6 for unrestricted
     rotations, that they have not been independently reviewed, and that GPT-6.3 Astra did the work.'
-  read_through: '2026-12-21T15:13:39Z'
+  read_through: '2026-12-23T17:00:33Z'
   results:
   - key: n30-near-axis-quadratic-bound
     claim: If each of 30 unit squares in a square has a side of absolute slope at most T <= 1/12, the
@@ -51221,7 +51396,14 @@ issues:
   - think-xhkx
   - think-m0fe
   answer_bead: think-xhkx
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1364#issuecomment-8001276060
+    date: '2026-12-23'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n30-near-axis-quadratic-bound
+    - result: n30-vanishing-tilt-side-six
   close_when: 'Wave 5B merges to main, deploys, and Stage 7 reply is posted noting subsumption by #1368
     (T-464).'
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
@@ -51271,7 +51453,21 @@ issues:
     and that it has had no "more than a sample replay and a reading here", credit and the AI
     statement. Since then #1392 has set triage done and recorded the two results as superseded and
     subsumed by #1368 (T-464), not registered separately and no longer queued; this note does not
-    say which of the questions that settles.'
+    say which of the questions that settles.
+
+    The project''s reply of 23 December 2026 (17:00:33Z, issuecomment-8001276060) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: the bounds "were audited alongside
+    `#1368`" in the review of #1368, #1360 and #1364, linked, "and are superseded and subsumed by
+    your full `s(30) = 6` proof in `#1368`, which is now registered and live on SquareMath as
+    **T-464** (`V3/C2`, `S5`)", with links to the result page and the case page for 30; and "Closing
+    this issue as subsumed by `#1368` / **T-464**." It names T-464 as the result of #1368 and no id
+    for this entry''s two results, so this entry''s two results are recorded as reported without an
+    id. The issue was closed on GitHub at 17:00:35Z on 23 December 2026, and the entry''s state
+    follows. Against main, as facts, the reply agrees: results.yaml holds T-464 at V3/C2 with
+    significance 5, and #1392 recorded this entry''s two results as superseded and subsumed by
+    #1368, not registered separately and not queued. The reply stands as posted and nothing here
+    corrects it.'
 - number: 1365
   title: 's(593) ≤ 24.815407554092, s(735) ≤ 27.596043116632, s(924) ≤ 30.841618468929 and s(925) ≤ 30.854303993129:
     smaller certified upper bounds'
@@ -51855,7 +52051,7 @@ issues:
     the pair exclusion, and says GPT-6.3 Astra did the work under his direction and Claude Opus 5.6 checked
     it. Hakan Karakuş (Hakkush-07) comments that he replayed the full computation at 1f41646 and reproduced
     both counts.'
-  read_through: '2026-12-22T19:53:39Z'
+  read_through: '2026-12-23T17:00:38Z'
   results:
   - key: n30-exact-value
     claim: 's(30) = 6: thirty unit squares, each free to rotate, do not fit in a square of side below
@@ -51873,7 +52069,17 @@ issues:
   - think-af3u
   - think-m0fe
   answer_bead: think-af3u
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1368#issuecomment-8001278641
+    date: '2026-12-23'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n30-exact-value
+      id: T-464
+      verification: V3
+      confirmation: C2
+      status: confirmed
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223) and its two
     comments. Credit name by the issue: Joost de Winter. The pin it asks for is JoostdeWinter/square-packing
@@ -51969,7 +52175,24 @@ issues:
     line-by-line audit of the Group-Width Lemma and all 13 C++ search rules (0 defects), strict fatal
     UBSan (0 trips), and 8/8 mutants. Registered as T-464 at V3/C2 (S5, proof-audited for the prose Group-Width
     Lemma; keeps n = 30 open on the verified C3 lane, updating reported_status and reported_lower_bound
-    on packing/frontier/n-030.md).'
+    on packing/frontier/n-030.md).
+
+    The project''s reply of 23 December 2026 (17:00:38Z, issuecomment-8001278641) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: "Registered at **V3/C2** (**S5**) and live
+    on SquareMath as **T-464** (**PR #1392**, crediting Joost de Winter after `wlo2`, Mira Cult, and
+    Bentz)", with links to the result page, the case page for 30, the News page and the two stage 4
+    reviews; a list of "What Pass 1 and Pass 2 verified (zero defects)", among it the "Complete
+    local replay of all `2,751 / 2,751` zero-margin classes"; and "Why `T-464` stands at `V3/C2`
+    (keeping `n = 30` open on the verified `C3` lane)": that promotion to V3/C3 "requires either a
+    proof-assistant formalization of the load-bearing Group-Width Lemma or an independent clean-room
+    verifier / proof-tree checker for the single-implementation solver. Leaving this issue open to
+    track a future `C3` promotion". It is recorded as naming T-464 at V3 and C2. The issue is open
+    on GitHub. Against main, as facts. In agreement: results.yaml holds T-464 at V3/C2 with
+    significance 5, registered by #1392, and this entry''s result carries it. Beside "zero defects":
+    the first review''s major finding F1, as the note above records it, is that the search has one
+    implementation and no certificates, which the reply''s own last paragraph gives as the reason
+    for C2. The reply stands as posted and nothing here corrects it.'
 - number: 1369
   title: 's(n) verified upper bounds at 15 counts from refined public packings: registration request'
   author: cubres
@@ -52580,7 +52803,7 @@ issues:
     audit, feasibility controls and a Lean 4 file for the cover lemmas and the reduction. It builds on
     #1132, #1357 and #1363, says no independent human review has been performed, asks for the credit Yubin
     Kim (MIT), and says the work was developed with AI assistance (Antigravity / Gemini) under his direction.'
-  read_through: '2026-12-23T00:52:00Z'
+  read_through: '2026-12-23T17:00:57Z'
   results:
   - key: n29-lower-589-over-100
     claim: s(29) > 589/100 = 5.890, by an exact rational zero-gap alternating mark cover in a box dilated
@@ -52617,7 +52840,27 @@ issues:
   - think-ofdu
   - think-t99g
   answer_bead: think-l75h
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1373#issuecomment-8001288699
+    date: '2026-12-23'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n29-lower-589-over-100
+      id: T-468
+      verification: V0
+      confirmation: C1
+      status: recorded
+    - result: n41-lower-137-over-20
+      id: T-468
+      verification: V0
+      confirmation: C1
+      status: recorded
+    - result: n42-lower-69-over-10
+      id: T-468
+      verification: V0
+      confirmation: C1
+      status: recorded
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: Yubin Kim (MIT), with the page https://ybkim95.github.io/. The
@@ -52709,7 +52952,29 @@ issues:
 
     Stage 5 registration (23 December 2026, Wave 5B): registered at V0/C1 (S3) as T-468 (full replay in
     PR #1388 passed all 20,535/37,526/3,611 classes with 0 errors; held at V0/C1 pending explicit open-source
-    licence and attribution to #1363/FFMeat).'
+    licence and attribution to #1363/FFMeat).
+
+    The project''s reply of 23 December 2026 (17:00:57Z, issuecomment-8001288699) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: "Registered at **V0/C1** (**S3**) and live
+    on SquareMath as **T-468** (**PR #1392**)", with links to the result page, the case pages for
+    29, 41 and 42, the News page and the stage 4 review with its addendum; that the review and the
+    addendum of #1388 "verified all three mark covers and exact orbit counts clean-room and replayed
+    **100% of all classes** with zero errors: `B29` (`20,535 / 20,535` on both engines), `B41`
+    (`37,526 / 37,526` on `mark_prover`), and `B42` (`3,611 / 3,611` on `mark_prover`)", under the
+    heading "(`0` defects)"; and that "Only one small non-mathematical item holds `T-468` at
+    `V0/C1`": a request to the reporter to add a LICENSE file "and confirm the attribution wording
+    to `#1363` / `#1357` (Q3 in the review)", after which "we can promote **T-468** straight to
+    **`V3/C3`** and raise the verified lower bounds at `n = 29, 41, 42`". It is recorded as naming
+    T-468 at V0 and C1 for the three results. The issue is open on GitHub. Against main, as facts.
+    In agreement: results.yaml holds T-468 at V0/C1 with significance 3, registered by #1392, and
+    the three results carry it; the replay counts are the addendum''s, with 41 and 42 replayed by
+    the source''s engine alone. Differing: "straight to `V3/C3`" once a licence file exists is the
+    reply''s statement of what would follow and no rung main holds; among the review''s questions to
+    the owner, as the notes above list them, is whether a replay by the source''s engine alone is
+    enough at 41 and 42, and this record does not say that it was answered. The licence and
+    attribution request is a question to the reporter; no answer is on the thread. The reply stands
+    as posted and nothing here corrects it.'
 - number: 1375
   title: 's(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k
     >= 22 fully in Lean (Lean 4): registration request'
@@ -52729,7 +52994,7 @@ issues:
     Fable 5.2, Claude Opus 5.6 and GPT-6.2 Astra. The issue also asks that #1306 and #1331 be closed as
     completed and that this issue be closed once the four are registered, with the Lean replays tracked
     on the project''s side.'
-  read_through: '2026-12-23T06:07:50Z'
+  read_through: '2026-12-23T17:00:55Z'
   results:
   - key: n38-exact-value
     claim: 's(38) = 6 + sqrt 2 / 2 = 6.70710678...: Göbel''s packing of 38 unit squares is optimal, as
@@ -52774,7 +53039,32 @@ issues:
   - think-5xc6
   - think-h50i
   answer_bead: think-5xc6
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1375#issuecomment-8001287460
+    date: '2026-12-23'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n38-exact-value
+      id: T-466
+      verification: V0
+      confirmation: C1
+      status: recorded
+    - result: lean-cells-317-477
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: recorded
+    - result: exact-family-k2-minus-5-k9-onwards-lean
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: recorded
+    - result: exact-family-k2-minus-7-k22-onwards-lean
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: recorded
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223), in a second
     look after the pass that entered #1357 to #1373; it had no comment. The import bead is think-5xc6,
@@ -52900,7 +53190,26 @@ issues:
     status: open and verified_lower_bound at T-441) and Claims 2 to 4 as T-467 (Lean 4 formalizations
     of s(317)=18, s(477)=22, k^2-5 for k>=9, k^2-7 for k>=22, V0/C1, S4), Apache-2.0 tag v1.5.0. Deferred
     Lean replays (~2,950 core-hours for s(38) and ~546 CPU-h for k2minus7-family-lean/) tracked under
-    think-5xc6.'
+    think-5xc6.
+
+    The project''s reply of 23 December 2026 (17:00:55Z, issuecomment-8001287460) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: "Registered at **V0/C1** and live on
+    SquareMath (**PR #1392**)": T-466 ("`s(38) = 6 + √2/2`, **S5**") and T-467 ("`s(317) = 18`,
+    `s(477) = 22`, `s(k² − 5) = k` for `k ≥ 9`, `s(k² − 7) = k` for `k ≥ 22`, **S4**
+    formalizations"), with links to the result pages, the case page for 38, the News page and the
+    stage 4 review; a list of "What Stage 4 verified (`0` defects)"; and "Why `T-466` and `T-467`
+    stand at `V0/C1` (keeping `n = 38` open on the verified lane)": that replaying the 12,031
+    native_decide evaluations for s(38) "(~2,950 core-hours)" and the k² − 7 cell evaluation "(~546
+    CPU-hours) exceeds our local compute cap", the issue being left "open for future dedicated
+    replay and distinct-family review (F9)". It is recorded as naming T-466 for the first result and
+    T-467 for the other three, each at V0 and C1. The issue is open on GitHub. Against main, as
+    facts. In agreement: results.yaml holds T-466 at V0/C1 with significance 5 and T-467 at V0/C1
+    with significance 4, registered by #1392, and the four results carry them as the reply says.
+    Beside "`0` defects": the review''s finding F1, major and open as the note above records it, is
+    that the lower bound for 38 rests on 12,031 compiled evaluations of which none was replayed,
+    which the reply''s own last paragraph gives as the reason for V0/C1. The reply stands as posted
+    and nothing here corrects it.'
 - number: 1379
   title: 'Six strict lower bounds including s(832) > 28.9340142 and a wider contraction range for k² −
     d: registration request'
@@ -53118,7 +53427,8 @@ issues:
   title: Exact sides for the current packings at 30 counts below 325
   author: JoostdeWinter
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-23'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports exact sides for the packings the site lists at 30 counts below 325
@@ -53133,7 +53443,7 @@ issues:
     of JoostdeWinter/square-packing (3,201,036 bytes at f6ec49e). It says GPT-6.3 Astra derived the equations
     and wrote the proofs and main programs and Claude Opus 5.6 assembled the archive, added the formula
     checks at 211 and 308 and rebuilt all 31 packings.'
-  read_through: '2026-12-23T12:13:38Z'
+  read_through: '2026-12-23T17:00:23Z'
   results:
   - key: exact-sides-thirty-counts
     claim: 'Exact sides for 31 listed packings at 30 counts below 325: at each, the contact equations
@@ -53164,6 +53474,21 @@ issues:
     kind: acknowledgement
     reported:
     - result: exact-sides-thirty-counts
+  - url: https://github.com/jlevy/squares/issues/1385#issuecomment-8001270653
+    date: '2026-12-23'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-sides-thirty-counts
+      id: T-463
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: strict-local-minima-within-contact-pattern
+      id: T-463
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: Wave 5B merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body and its one comment (think-i12x, lane-t1385).
     The issue, opened at 12:08:44Z, links the archive at the repository''s main branch and names no commit.
@@ -53286,7 +53611,32 @@ issues:
     recomputed. That review registered nothing and left six questions to the owner, count
     259 among them. The registration of T-463 and the triage state are the note above''s,
     from #1392, which this pass did not write and does not change; whether any of these
-    findings bears on T-463 is the owner''s, and nothing is decided here.'
+    findings bears on T-463 is the owner''s, and nothing is decided here.
+
+    The project''s reply of 23 December 2026 (17:00:23Z, issuecomment-8001270653) was posted from
+    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
+    not write it; read_through moves to it. As it states: "Registered at **V3/C3** (**S3**) and live
+    on SquareMath as **T-463** (**PR #1392**), completing exact side descriptions across all 324
+    counts `n = 1..324`", with links to the result page, the News page and the two stage 4 reviews;
+    that "Both independent Stage 4 reviews verified all 31 packings (the 30 remaining counts below
+    325, covering both the earlier `n = 110` packing and `#1372`) via full producer replay plus
+    independent clean-room exact integer-interval Krawczyk, complete geometric feasibility (`5,934`
+    squares, `642,429` pairs, `23,736` walls), strict reduced-model local minimality, and negative
+    controls (`0` defects)"; and "Closing this issue as complete". It is recorded as naming T-463 at
+    V3 and C3 for both results. The issue was closed on GitHub at 17:00:25Z on 23 December 2026, and
+    the entry''s state follows. Against main, as facts. In agreement: results.yaml holds T-463, kind
+    exact-side, at V3/C3 with significance 3, registered by #1392, and both results carry it; its
+    claim text also says "completing exact side descriptions across all 324 counts n = 1..324".
+    Differing, of the first review (#1391) as the note above records its findings: (1) "all 324
+    counts": its finding F-1 is that count 259 had no exact description on the main it read and is
+    not among the 30, so it did not confirm the coverage statement; the second review''s document
+    does not contain the number 259. (2) "Both ... verified ... complete geometric feasibility": the
+    first review''s own rebuild left 7 and 14 contact rows unproved at 211 and 308, feasibility
+    there resting on the source''s check.py (F-4). (3) "strict reduced-model local minimality": the
+    first review decided that claim only in part, the multiplier signs at 21 rows and the
+    stationarity system at 306 (F-5). (4) "`0` defects": the first review lists five findings, one
+    medium and four minor, none blocking. What the second review decided on these points was not
+    compared here. The reply stands as posted and nothing here corrects it.'
 - number: 1390
   title: 's(n) upper bounds at five counts from Astra arrangements: registration request'
   author: cubres
@@ -53532,3 +53882,191 @@ issues:
     and 6). Whether the reply''s rung and acceptance become the record''s is the owner''s,
     with the questions above: triage stays pending, the result stays queued on think-157g,
     and nothing is registered.'
+- number: 1395
+  title: Smaller certified upper bounds for 14 counts between 342 and 999
+  author: JoostdeWinter
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports fourteen exactly certified packings, at 342, 371, 411, 417,
+    461, 462, 542, 605, 644, 761, 868, 903, 989 and 999, each with a side below the
+    verified SquareMath value and below the best public coordinates he could find, in
+    folder fourteen_packings_dec23 of JoostdeWinter/square-packing, as an exact integer
+    certificate and a Witness/v2 file per count with two offline exact checkers. Each
+    starts from public packings or from one of his own; he asks that the credits of the
+    sources be kept. He says Kaggle teams have shorter sides at all 14 counts without
+    public coordinates, makes no priority or optimality claim, and says GPT-6.3 Astra did
+    the work and Claude Opus 5.6 checked the certificates and prepared the folder.
+  read_through: '2026-12-23T17:01:31Z'
+  results:
+  - key: upper-bounds-fourteen-counts
+    claim: >-
+      Upper bounds at 14 counts, each side rounded up at 12 places: s(342) <=
+      18.964037704964, s(371) <= 19.773882395792, s(411) <= 20.774170851754, s(417) <=
+      20.893937590489, s(461) <= 21.928531958759, s(462) <= 21.945792127433, s(542) <=
+      23.775215989681, s(605) <= 24.999659985713, s(644) <= 25.840013067589, s(761) <=
+      27.989020776184, s(868) <= 29.890822455157, s(903) <= 30.531702460814, s(989) <=
+      31.874982822594, s(999) <= 31.992688923495, stated as below the SquareMath values by
+      0.00026316 to 0.00619426 and below the best public coordinates by 0.00011064 to
+      0.00316106, and as above the best Kaggle scores, whose coordinates are not public,
+      at every count.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no certificate has been
+      checked here. Credit for packings that start from third parties' public packings,
+      the sources' licences and retention, the kind of each result, the report order
+      against the Kaggle scores without coordinates and against #1278, #1279, #1362 and
+      #1369, and the path into the n = 325 to 1024 partition are the owner's, in
+      think-8c88. The exact verification is think-2gxj's.
+    queued: true
+    bead: think-8c88
+  beads: [think-8c88, think-2gxj]
+  answer_bead: think-8c88
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1395#issuecomment-8001306891
+    date: '2026-12-23'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: upper-bounds-fourteen-counts
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body and its one comment
+    (think-a5ew, lane-t1385). The issue links
+    https://github.com/JoostdeWinter/square-packing/tree/main/fourteen_packings_dec23, a
+    branch and no commit; the pin is this lane's, JoostdeWinter/square-packing at
+    8ae6f7c627e5500e59639b306dc732707f4129f7 (16:49:52Z on 23 December 2026, "Add fourteen
+    certified packings between 342 and 999 squares", with a Co-Authored-By trailer naming
+    Claude Opus 5.6), the head when it was read from a clone made without a checkout, by
+    `git log`, `git show --stat` and `git ls-tree`: the commit adds the folder (14 files
+    each under certificates, figures, verification and witnesses, with README.md,
+    SHA256SUMS, credits.csv, verify.py, verify_vertices.py and four notices) and one line
+    of the root README, 68 files in all. The repository's licence file is MIT, as earlier
+    entries record. Nothing is retained, no file was opened, no certificate was checked
+    and no program was run. intake-watch.yaml records the read under think-8c88. The issue
+    carried the label `intake` when read; no case label applies, every count being above
+    324.
+
+    The issue's table, as stated, gives for each count the new side rounded up, the
+    SquareMath value, the difference, the difference from the best public coordinates the
+    author found, the amount by which the side is above the best Kaggle score, and the
+    starting packing. Below the best public coordinates by: 0.00026188 at 342, 0.00036387
+    at 371, 0.00213253 at 411, 0.00316106 at 417, 0.00203064 at 461, 0.00209456 at 462,
+    0.00107204 at 542, 0.00017753 at 605, 0.00011064 at 644, 0.00042022 at 761, 0.00036232
+    at 868, 0.00143549 at 903, 0.00084500 at 989 and 0.00109516 at 999. Above the best
+    Kaggle score by: 0.00179702, 0.00684980, 0.00057586, 0.00382990, 0.00141117,
+    0.00136103, 0.00224631, 0.00053405, 0.00004146, 0.00060995, 0.00006638, 0.00217560,
+    0.00273996 and 0.00100596, in the same order; the issue says that on the Kaggle
+    per-puzzle leaderboard of 23 December 2026 "teams have shorter sides at all 14 counts,
+    with coordinates that are not public", that "At 605 SquareMath already lists that
+    shorter score as reported" and that "Cats and boxes had practically the same side at
+    417 earlier". Starts from: 342, the 342 of prvsiyan; 371, "my 411 in this table"; 411,
+    "parts of 454 (Sergio Fernández Rubio, GeiserX), 453 (lightningv08) and 542
+    (samanyu1808)"; 417, the 377 of windnict; 461 and 462, the 419 of jazivxt; 542, the
+    495 of JoeGun (jonathan1506); 605, "my 556 in #1278"; 644, the 697 of Sargis
+    Khachatryan (avazaku); 761, the 706 of jazivxt; 868, the 810 of goodpjw2008 (Ross
+    Wade's hopper); 903, the 627 of samanyu1808; 989, "parts of 808 (areebbb), 866
+    (goodpjw2008, Ross Wade's hopper) and 755 (lightningv08)"; 999, the 877 of goodpjw2008
+    (Ross Wade's hopper). It says the public packings come from goodpjw2008's Squares in
+    Squares Union and Register Packings (CC BY 4.0), SquareMath and public Kaggle
+    notebooks; that for most counts chains of squares from wall to wall were added or
+    removed, at 903 five tilted rows were repeated, and 411 and 989 combine parts of
+    several packings; that "The search log is incomplete for 411 and 989, so part of their
+    sources was worked out afterwards by matching the squares"; that the results at 342,
+    605, 644 and 868 "lie close to the public packings of the same count, which are
+    credited to prvsiyan, goodpjw2008, jazivxt and JoeGun (jonathan1506)"; and "Please
+    keep these credits." Of 605 it says it "is a pinwheel, a design that others published
+    first", naming the packings of 109 squares by Guilherme Dias da Fonseca and
+    Samanyu-dev (November 2026) and then Evan Daniel's pinwheels, and "My own part was the
+    idea to carry the design over from 556 to 605." None of this was checked: no Kaggle
+    data, dataset or leaderboard was fetched.
+
+    What the record holds, as facts. The fourteen counts are beyond 324. results.yaml
+    holds no upper bound scoped to any of them; T-454, a lower bound, is scoped to 342,
+    371, 411 and 417 among its hundred counts, and none of the fourteen is a count of
+    T-463 to T-468. The standing packing at each is the published witness of
+    corpus/n-325-1024/witnesses/v1, by the manifest.json fetched on 23 December 2026
+    (SHA-256 f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5). Count,
+    standing side with its holder, and standing less the issue's 12-place side: 342,
+    94821504325321671/5000000000000000 = 18.9643008650643342 (prvsiyan, source date
+    2026-11-20), 0.000263160100; 371, 98881516917709433/5000000000000000 =
+    19.7763033835418866 (Sergio Fernández Rubio (GeiserX), source date 2026-11-18),
+    0.002420987750; 411, 207763033835918849/10000000000000000 = 20.7763033835918849
+    (Sergio Fernández Rubio (GeiserX), source date 2026-11-18), 0.002132531838; 417,
+    208971430448219891/10000000000000000 = 20.8971430448219891 (Sergio Fernández Rubio
+    (GeiserX), source date 2026-11-18), 0.003205454333; 461,
+    54830004898966919/2500000000000000 = 21.9320019595867676 (Sergio Fernández Rubio
+    (GeiserX), source date 2026-11-18), 0.003470000828; 462,
+    21947972344141367/1000000000000000 = 21.947972344141367 (malyshevdanil, source date
+    2026-11-29), 0.002180216708; 542, 118891998787675111/5000000000000000 =
+    23.7783997575350222 (avazaku, source date 2026-12-01), 0.003183767854; 605, the
+    integer grid of side 25, 0.000340014287; 644, 8076897245995261/312500000000000 =
+    25.8460711871848352 (Sergio Fernández Rubio (GeiserX), source date 2026-11-18),
+    0.006058119596; 761, 279903451722030389/10000000000000000 = 27.9903451722030389
+    (Sergio Fernández Rubio (GeiserX), source date 2026-11-18), 0.001324396019; 868,
+    298911855988584417/10000000000000000 = 29.8911855988584417 (malyshevdanil, source date
+    2026-11-29), 0.000363143701; 903, 305331692820509663/10000000000000000 =
+    30.5331692820509663 (malyshevdanil, source date 2026-11-24), 0.001466821237; 989,
+    159405885425219927/5000000000000000 = 31.8811770850439854 (areebbb, source date
+    2026-11-23), 0.006194262450; 999, 319950431627126191/10000000000000000 =
+    31.9950431627126191 (malyshevdanil, source date 2026-11-24), 0.002354239218. The
+    issue's "SquareMath value" column is these sides at the precision it prints, and its
+    differences agree with these at its eight places. At 605 the manifest carries a
+    claim-only note of the Kaggle score 24.99912593654495 by Cats and boxes (29 October
+    2026), without coordinates, 0.000534049168 below the issue's side, which agrees with
+    its Kaggle column; at the other thirteen counts the manifest has no claim-only note,
+    so the Kaggle scores the issue's column implies are not in the record.
+
+    Against other entries of this file. 999 is a count of #1278 (the same author, open,
+    triage pending on think-8f45), whose latest side there is 31.993784086525, from its
+    second update; this claim is 0.001095163030 below it, the issue's public-coordinates
+    figure at 999. 461 is a count of #1369 (cubres, open, triage pending on think-odhd,
+    verified in the stage 4 review of #1359 to #1372, and stated as V3/C3 by the project's
+    reply of 23 December, which main does not hold) at 21.930562608129; this claim is
+    0.002030649370 below it. 605 is one of the 43 counts of the pointer #1362 (the same
+    author, open, its result queued on think-31o1), whose stage 4 review gives
+    24.999837519730 there; this claim is 0.000177534017 below it. 417, 461, 462, 542, 644,
+    761, 868 and 903 are among the 183 counts of the pointer #1279 (think-224f), whose
+    sides are not on record, apart from 461, where the entry for #1281 quotes
+    21.931327946212. These are the entries the issue itself names: "The sides are also
+    below those in #1278 (999), #1279 (417, 461, 462, 542, 644, 761, 868 and 903), #1362
+    (605) and #1369 (461)." 556, from which the issue says 605 starts, is a count of
+    #1278, queued there. 342, 371, 411 and 989 were found as counts in no other entry from
+    #1250 on. The neighbouring counts were not compared, the measure of option D
+    (think-b0w5) was not taken and the report-order ledger was not run. The author's
+    comment on #1278 of 17:02:30Z the same day makes the same statement about the earliest
+    pinwheels.
+
+    Stated by the issue and not checked: that the folder holds an exact integer
+    certificate and a Witness/v2 file for each count and two offline exact checkers; that
+    a run of packing-witness verify passed "at commit 2d55be2" (2d55be2db7 is a commit of
+    main, the merge of #1393); and "GPT-6.3 Astra did the work. Claude Opus 5.6 checked
+    the certificates and prepared the folder." No priority or optimality claim is made, in
+    the issue's words.
+
+    The project's reply of 23 December 2026 (17:01:31Z, issuecomment-8001306891), posted
+    from the jlevy account by another session and recorded here by this lane, which did
+    not write it, is the issue's only comment; read_through is its time. It reads in full:
+    "Thank you for submitting these 14 certified upper bounds (`n = 342..999`)! We have
+    logged `#1395` for Stage 4 dual-route exact verification
+    (`sqpack.witness.exact_verify` + clean-room `Fraction` verifier) and will post the
+    full verification results and queue status here once complete." It names no id and no
+    rung and is recorded as an acknowledgement. As facts beside it: when it was posted
+    main held no entry for this issue, this one being the first; the stage 4 review is
+    think-2gxj's (lane-r1395).
+
+    Open for the owner in think-8c88, not decided: credit at each count, for packings that
+    start from third parties' public packings and, at 342, 605, 644 and 868, lie close to
+    public packings of the same count, with the credit lines the folder gives; the sources
+    at 411 and 989, which the issue says were worked out afterwards; the licences (MIT for
+    the repository, CC BY 4.0 for the dataset, the notebooks' own) and what may be
+    retained; the kind of each result; whether, under the report-order rule, sides that
+    the reporter says are above Kaggle scores without public coordinates at all fourteen
+    counts are recorded, and how those scores are noted where the manifest has none; the
+    order at 999 against #1278, at 461 against #1369, #1279 and #1281, at 605 against
+    #1362, and at the eight counts of #1279; whether the 999 claim replaces the same
+    author's in #1278; the credit for the pinwheel design at 605; which AI statement the
+    record carries; and the path into the n = 325 to 1024 partition. The exact
+    verification is think-2gxj's (lane-r1395).
