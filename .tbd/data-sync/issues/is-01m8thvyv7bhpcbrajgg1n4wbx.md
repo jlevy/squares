@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 249
+version: 250
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -145,7 +145,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T12:55:43.261Z
+updated_at: 2026-12-23T12:56:38.710Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -256,3 +256,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 10:52Z cycle: main 07e467f5; sweep (intake1223h.log) nothing new, only main's merge of PR 1384 unread. No lane PR open. Running: 1373 replay (think-t99g). Launched: replay of the remaining 18 evaluations of 1357 (think-f2nh, lane-r1357 resumed; caps 14 CPU-hours for the lane, 90 CPU-minutes per evaluation, one at a time while the 1373 replay runs).
 
 2026-12-23 11:52Z cycle: main unchanged (07e467f5); sweep (intake1223i.log) unchanged, nothing new. Both replay lanes still running (1373 think-t99g, 1357 think-f2nh); machine at load 4 on 4 cores; no lane PR open.
+
+2026-12-23 12:52Z cycle: main 43b63f08. The owner's other session merged PR 1386 (wave 5a): T-460 (issue 1372, n=110 house), T-461 (issue 1363, s(29) lower bound), T-462 (issue 1379, contraction bounds) registered, building on today's reviews. Sweep (intake1223j.log): new issue 1385 (de Winter, 12:08Z: exact sides for the listed packings at 30 counts below 325, no new bound; relates to 811); de Winter repo at f6ec49eb; main unread. Lanes launched: think-i12x lane-t1385 (triage, watch reads, and a list of any PR 1384 note that wave 5a made stale), think-t6qm lane-r1385 (blind verification: uniqueness in the box by rigorous interval test, feasibility, formula, local minimum, coverage). Replays still running (think-t99g, think-f2nh).
