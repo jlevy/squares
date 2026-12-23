@@ -1,0 +1,33 @@
+{
+ "program": "rub_run.py",
+ "python": "3.14.7",
+ "n": 464,
+ "issue": 1366,
+ "valid": true,
+ "loader_as_submitted": "accepted",
+ "softschema_schema_named": "witness.schema.yaml",
+ "witness_id": "W-n464-20261222",
+ "claim_as_submitted": {
+  "coordinate_provenance": "verified",
+  "method": "exact-algebraic",
+  "limitations": "Exact feasibility only. This construction establishes an upper bound."
+ },
+ "source_as_submitted": null,
+ "representation": "center-basis",
+ "side": "21976800836197911319413020884952240778545912883/1000000000000000000000000000000000000000000000",
+ "pairs_tested": 107416,
+ "touching_pairs": 0,
+ "container_contacts": 0,
+ "minimum_containment_clearance": "1/20000000000000000000000000000000000000000",
+ "minimum_best_pair_gap": "102718102231128531091997522208095902771609282685978031277563660573730931089191072156268247672931/1027196466308151678513518090400916971222718054811230194584402011610162369596253782231456409000000000000000000000000000000000000000000000",
+ "failure_count": 0,
+ "failures_first": [],
+ "seconds": 11.14,
+ "bytes": 181853,
+ "sha256": "7d9359068401dd84d74c2390efafecdf2ed37ce047daab75eee46723e1b3c46b",
+ "claimed12": "21.976800836198",
+ "side_le_claimed": true,
+ "claimed_is_exact_ceil12": true,
+ "routes_agree_exactly": true,
+ "encodings_same_corners_in_file_order": true
+}
