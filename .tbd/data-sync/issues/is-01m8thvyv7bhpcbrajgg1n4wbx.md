@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 243
+version: 244
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -142,7 +142,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T10:06:06.433Z
+updated_at: 2026-12-23T10:28:34.530Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -247,3 +247,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~10:30Z: PR 1382 merged at head 59009a89 (review-2026-12-23-vachharajani-1375-s38-and-families-lean.md, lane-r1375, think-h50i closed). No defect found; pins v1.4.0 aec8b4a3, v1.5.0 49a0236e, Apache-2.0; SqPack/Basic.lean unchanged from the 1306/1331 pins. s(38): rests on 12,031 native_decide evaluations, NONE replayed (no stored certificates; cheapest single part needs a 37 core-hour stock; full run about 2,950 core-hours; F1 major). Verified here: Goebel's packing exact over Q(sqrt 2), the 45-mark cover (64,643 boxes), case counts 45,379,620 sets and 11,349,632 orbits, and a conditional Lean theorem from the evaluations on the three standard axioms against all 141 library modules (45 of 12,007 parts by reading only). Claims 2-4 are formalizations of results main holds; k^2-5 reduction builds; two k^2-7 modules stopped for memory. Reviewer and lead producer are the same model (F9). Owner questions: evidence class and closing n=38, which replay to ask for, credit against T-439/T-442/T-298/T-443, closing 1306 and 1331, reviewer of another system; four questions for the author are in the review, not posted.
 
 2026-12-23 09:52Z cycle (the "~09:20Z" to "~10:30Z" stamps above are estimates that ran ahead of the clock; all precede this cycle): main 50611d02; eight PRs merged today (1374, 1376, 1377, 1378, 1380, 1381, 1382, 1383); no lane PR open. Sweep (intake1223g.log): no new issue or comment; unowned only main's own merges; one resolved blocker (1379's queued result named 1352 as its wait). Records lane think-imeh lane-rec1223b launched: review notes on entries 1357-1379, that blocker, main read. Running: 1373 replay (think-t99g). Queued behind it: replay of the remaining 18 evaluations of 1357.
+
+2026-12-23 after the 09:52Z cycle: PR 1384 merged at head 75512c79 (review notes on entries 1357, 1359-1373, 1375, 1379; main read through 50611d02; CI 16 success). think-imeh closed. Entry 1379's result now carries blocked_on: [think-iu7p], its own import bead (the sweep had read a wait on 1352 from a sentence; reworded): owner may prefer a separate decision bead. Bug bead think-d68y created: devtools.assemble_n1024_lower_bounds labels T-180 V0/C1 while results.yaml has V3/C3; no code changed.
