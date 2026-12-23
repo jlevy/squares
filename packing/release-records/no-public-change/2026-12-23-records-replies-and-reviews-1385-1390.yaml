@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records in packing/campaign/result-requests.yaml the owner account's replies of 23
+  December 2026 on issues 1359, 1365, 1366, 1367, 1369, 1370, 1371 and 1390, each with a
+  note of where its statements agree with and differ from what main holds; a third
+  party's comment of that day on issue 1279, a question about counts 730 and 785; and
+  the merged stage 4 reviews of issues 1385 and 1390 (pull requests 1391 and 1393) as
+  notes on their entries. Adds the watch read of main through pull request 1393 to
+  packing/campaign/intake-watch.yaml. Registers no result, changes no triage state,
+  rung, register field or claim status, and modifies no paper content or layout. The
+  paper keeps its current version (v0.2.7).

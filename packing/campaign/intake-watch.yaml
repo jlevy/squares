@@ -4758,3 +4758,29 @@ repositories:
       under think-157g; it took the `intake` label. Its source,
       cubres/unit-square-certificates, is not a watched repository, so no read of it is
       entered here; the issue's entry records the pin.
+  - url: https://github.com/jlevy/squares
+    read_through: 2d55be2db7ced48af719815b766f010a7387ca92
+    read_on: '2026-12-23'
+    bead: think-9exy
+    note: >-
+      Main through #1393: the 19 commits past the 11fee11 read, three merges of 23
+      December. #1391 (15:08:41Z) is the stage 4 review of issue 1385 by lane r1385
+      (think-t6qm), de Winter's exact sides at 30 counts below 325: a review document, a
+      packet of 137 files under packing/resources/web/, and rows in the document map and
+      SYNOPSIS.md. #1389 (15:18:06Z) is the records pass of lane-t1385 that the read above
+      describes, with the triage of issue 1390. #1393 (15:49:36Z) is the stage 4
+      verification of issue 1390 by lane-r1390 (think-2st4), cubres's five upper bounds at
+      603, 654, 707, 762 and 819: a review document, a packet of 53 files, and the same
+      two rows. No registry record and no rung in any of the three; nothing under
+      packing/frontier/ changes. Main retains all of it. Nothing to import. This pass
+      (think-9exy) enters the two reviews as notes on the entries for 1385 and 1390;
+      records the owner account's replies of 23 December on issues 1359, 1365, 1366,
+      1367, 1369, 1370, 1371 (15:43:28Z to 15:43:40Z, each stating V3/C3 and acceptance,
+      which main does not hold) and the two on 1390 (15:04:32Z, an acknowledgement, and
+      16:01:07Z, stating the same of its five bounds), with a fact note beside each; and
+      reads viftode4's comment of 15:26:55Z on issue 1279, a question about counts 730
+      and 785 with no material. It changes no triage state,
+      rung or register field and registers nothing. Looked at on 23 December 2026 from
+      16:00Z: 1391 and 1393 are the project's own pull requests. Pull request 1392 of the
+      owner's other session ("wave 5b") is open and not merged; nothing of it is read
+      into the record here.
