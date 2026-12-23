@@ -3,15 +3,19 @@
 
 It elaborates named modules of the pinned source, and what they import, one module at a
 time, each in a fresh `lean` process with an empty environment, no network (`unshare
--n`), one thread, the flags the source's `lean/check.py` uses (`-j1 -M3800
--DwarningAsError=true`, and `-M2200 --load-dynlib` for the 27 evaluation modules), a
-wall cap, and a sampler that stops Lean when its resident memory passes a limit. It
-does not run any program of the source. Compiled output goes to a directory outside the
-source tree. One JSON line per module is appended to the log.
+-n`), one thread and the flags the source's `lean/check.py` uses (`-j1
+-DwarningAsError=true`, `-M3800` unless `--lean-memory-mb` says otherwise, and `-M2200
+--load-dynlib` for the 27 evaluation modules). A sampler reads the process once a second
+and stops Lean when its resident memory passes `--limit-gib` or its CPU time passes
+`--cpu-cap` seconds; `--cap` is a wall limit, which the lane used for its first runs
+until its coordinator said the limit of 30 minutes for one computation is CPU time. It
+runs no program of the source. Compiled output goes to a directory outside the source
+tree. One JSON line per module is appended to the log.
 
 Usage:
   replay.py --toolchain T --libs LEAN_PATH --src SRC/lean --out OUT --log LOG.jsonl
-            [--emit-c] [--dynlib LIB.so] [--cap SECONDS] [--limit-gib G] MODULE...
+            --home HOME [--emit-c] [--dynlib LIB.so] [--cap WALL_SECONDS]
+            [--cpu-cap CPU_SECONDS] [--limit-gib G] [--lean-memory-mb M] MODULE...
 Standard library only.
 """
 
@@ -66,6 +70,15 @@ def memory_kb(pid: int) -> tuple[int, int]:
     return rss, anon
 
 
+def cpu_seconds(pid: int) -> float:
+    """User and system CPU time of one process so far."""
+    try:
+        fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+        return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
+    except (OSError, IndexError, ValueError):
+        return 0.0
+
+
 def children(pid: int) -> list[int]:
     out = [pid]
     try:
@@ -87,8 +100,10 @@ def main() -> int:
     parser.add_argument("--home", type=Path, required=True)
     parser.add_argument("--emit-c", action="store_true")
     parser.add_argument("--dynlib", type=Path)
-    parser.add_argument("--cap", type=int, default=1800)
+    parser.add_argument("--cap", type=int, default=0, help="wall seconds; 0 for none")
+    parser.add_argument("--cpu-cap", type=int, default=0, help="CPU seconds; 0 for none")
     parser.add_argument("--limit-gib", type=float, default=6.0)
+    parser.add_argument("--lean-memory-mb", type=int, default=3800, help="Lean's own -M for a module without an evaluation")
     parser.add_argument("modules", nargs="+")
     args = parser.parse_args()
 
@@ -107,7 +122,7 @@ def main() -> int:
         native = "+native" in source.read_text(encoding="utf-8")
         olean = args.out / source.relative_to(args.src).with_suffix(".olean")
         olean.parent.mkdir(parents=True, exist_ok=True)
-        cmd = ["unshare", "-n", "lean", "-j1", "-M2200" if native else "-M3800", "-DwarningAsError=true"]
+        cmd = ["unshare", "-n", "lean", "-j1", "-M2200" if native else f"-M{args.lean_memory_mb}", "-DwarningAsError=true"]
         if args.emit_c and module in CORE:
             cmd += ["-c", str(args.out / (module + ".c"))]
         if native:
@@ -126,8 +141,10 @@ def main() -> int:
             peak_anon = max(peak_anon, sum(anon for _, anon in samples))
             if now > args.limit_gib * 1024 * 1024:
                 stopped = "memory"
-            elif time.monotonic() - start > args.cap:
+            elif args.cap and time.monotonic() - start > args.cap:
                 stopped = "wall cap"
+            elif args.cpu_cap and sum(cpu_seconds(p) for p in children(proc.pid)) > args.cpu_cap:
+                stopped = "cpu cap"
             if stopped:
                 for p in reversed(children(proc.pid)):
                     try:
@@ -142,8 +159,10 @@ def main() -> int:
             "module": module,
             "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
             "native": native,
+            "lean_memory_mb": 2200 if native else args.lean_memory_mb,
             "rc": proc.returncode,
             "stopped": stopped,
+            "caps": {"wall_s": args.cap, "cpu_s": args.cpu_cap, "memory_gib": args.limit_gib},
             "wall_s": round(time.monotonic() - start, 1),
             "cpu_s": round(after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime, 1),
             "peak_rss_mb": peak // 1024,
