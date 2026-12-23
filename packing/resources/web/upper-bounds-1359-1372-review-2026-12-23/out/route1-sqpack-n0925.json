@@ -1,0 +1,38 @@
+{
+ "program": "rub_run.py",
+ "python": "3.14.7",
+ "n": 925,
+ "issue": 1365,
+ "valid": true,
+ "loader_as_submitted": "accepted",
+ "softschema_schema_named": null,
+ "witness_id": "W-n925-20261222",
+ "claim_as_submitted": {
+  "coordinate_provenance": "verified",
+  "method": "exact-algebraic",
+  "limitations": "Verifies this packing and its upper bound only. Optimality is open."
+ },
+ "source_as_submitted": {
+  "key": "n=925",
+  "path": "certificates/n925.pin",
+  "url": "https://github.com/JoostdeWinter/square-packing",
+  "retrieved": "2026-12-22"
+ },
+ "representation": "center-basis",
+ "side": "7713575998282102343270504942551/250000000000000000000000000000",
+ "pairs_tested": 427350,
+ "touching_pairs": 0,
+ "container_contacts": 82,
+ "minimum_containment_clearance": "0",
+ "minimum_best_pair_gap": "1298800563406386301722791655007526060329610360223091800156505260970847/129879926478658101661674186817806506841108233339351626421156125000000000000000000000000000",
+ "failure_count": 0,
+ "failures_first": [],
+ "seconds": 15.38,
+ "bytes": 241750,
+ "sha256": "0dddd04d35eff5dbde73e202512c09ea0ba3890c66d7ad476c1ed47d1be55beb",
+ "claimed12": "30.854303993129",
+ "side_le_claimed": true,
+ "claimed_is_exact_ceil12": true,
+ "routes_agree_exactly": true,
+ "encodings_same_corners_in_file_order": true
+}

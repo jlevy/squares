@@ -1,0 +1,31 @@
+{
+ "program": "rub_n636_standing.py",
+ "sha256": "40468f5bdb4245c04efe5057bace69f8d92f9b3943dd74423c332522f3bfe383",
+ "scalar": {
+  "kind": "algebraic-number-field",
+  "minimal_polynomial": [
+   "1",
+   "0",
+   "-2"
+  ],
+  "isolating_interval": [
+   "1",
+   "2"
+  ]
+ },
+ "side_coefficients_in_1_and_root": [
+  "13",
+  "9"
+ ],
+ "route1_valid": true,
+ "route1_side": "25.72792206135785543921519851788728270712704687839",
+ "pairs_tested": 201930,
+ "touching_pairs": 2250,
+ "container_contacts": 192,
+ "new_side": "25727251868561561669513853/1000000000000000000000000",
+ "gain_lower": "209435248841803031670474339775845977/312500000000000000000000000000000000000",
+ "gain_upper": "6701927962937697013455178872827071273/10000000000000000000000000000000000000000",
+ "gain_lower_float": 0.0006701927962937696,
+ "gain_positive": true,
+ "contraction_margin_is_zero_by_touching_pair": true
+}
