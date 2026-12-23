@@ -543,7 +543,7 @@ lower_bounds:
 
   - id: A-013
     actor: W
-    regime: Half-integers and uniform away from integers (Lean 4.36.0)
+    regime: Half-integers and uniform away from integers (Lean)
     display_bound: "W(k + \\tfrac{1}{2}) \\ge c\\,k^{3/5}; \\ W(x) \\ge c\\min(p, p^{3/5}) \\ (p = x\\lVert x\\rVert)"
     exponent: 0.60000
     effectiveness: ineffective
@@ -624,7 +624,7 @@ lower_bounds:
 
   - id: A-014
     actor: c_star
-    regime: Just below integer sides (asymptotic exponent, Lean 4.36.0)
+    regime: Just below integer sides (asymptotic exponent, Lean)
     display_bound: "c^*(k) \\ge c\\,k^{3/8}"
     exponent: 0.37500
     effectiveness: ineffective
@@ -693,7 +693,7 @@ lower_bounds:
 
   - id: A-015
     actor: W
-    regime: Fixed distance delta from integers (smooth kernel, Lean 4.35)
+    regime: Fixed distance delta from integers (smooth kernel, Lean)
     display_bound: "W(L) \\ge c_\\delta L^{5/9}"
     exponent: 0.55556
     effectiveness: effective_in_principle
@@ -796,7 +796,7 @@ lower_bounds:
   - id: A-016
     canonical_id: A-031
     actor: s
-    regime: Just above integer sides (Lean 4.36.0, local build pending)
+    regime: Just above integer sides (Lean, local build pending)
     display_bound: "s(k^2 + 1) - k \\ge c\\,k^{-1/2}; \\ s(k^2 + m) - k \\ge c\\max(k^{-1/2}, m^{3/8}k^{-5/8})"
     exponent: -0.50000
     effectiveness: ineffective
@@ -1516,7 +1516,7 @@ above_integer_bounds:
     review_artifact: docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md
     issue: 1245
     lean_ref: AboveInt.exists_minimumSide_extra_sqrt
-    note: Lean 4.36.0 development audited mathematically and statically (0 escape tokens); local Lean build pending for V3/C3. Also proves an effective signed tile bound yielding s(k^2 + m) - k >= c m^{1/3} k^{-2/3} without Fourier rigidity.
+    note: Lean development audited mathematically and statically (0 escape tokens); local Lean build pending for V3/C3. Also proves an effective signed tile bound yielding s(k^2 + m) - k >= c m^{1/3} k^{-2/3} without Fourier rigidity.
 
 fixed_deficit_families:
   - id: A-035
@@ -1546,7 +1546,7 @@ fixed_deficit_families:
     small_k_status: Complete
     standing: verified
     rungs: {V: 3, C: 3, S: 3}
-    proof_route: chelokot Lean 4.33.0 compensation proof (T-086, built and kernel-verified locally).
+    proof_route: chelokot Lean compensation proof (T-086, built and kernel-verified locally).
     result_ids: [T-086]
     contributors: [andrey-vlasenko]
     note: Replaced Nagamochi's refuted Lemma 1 (T-007) at deficit c = 2.
@@ -1601,7 +1601,7 @@ fixed_deficit_families:
     small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 4 (s(10) = 3 + sqrt(2)/2 < 4) and k = 5 (s(19) = 3 + 4 sqrt(2)/3 < 5, T-436 V3/C3) false; k = 6, 7, 8 (n = 30, 43, 58) open"
     standing: verified
     rungs: {V: 3, C: 3, S: 5}
-    proof_route: "Karakuş s(75) = 9 (T-424, V3/C3) and uniform rectangle bound a, b >= 14 giving all k >= 14 (T-427, V3/C3); de Winter s(94) = 10 and 11 <= k <= 31 (T-425, T-426, V3/C3); Vachharajani s(190) = 14 (T-421, V3/C3) and Lean 4.36.0 k >= 11 formalization (T-428, V0/C1, replay deferred under think-gyoy)."
+    proof_route: "Karakuş s(75) = 9 (T-424, V3/C3) and uniform rectangle bound a, b >= 14 giving all k >= 14 (T-427, V3/C3); de Winter s(94) = 10 and 11 <= k <= 31 (T-425, T-426, V3/C3); Vachharajani s(190) = 14 (T-421, V3/C3) and Lean k >= 11 formalization (T-428, V0/C1, replay deferred under think-gyoy)."
     result_ids: [T-421, T-424, T-425, T-426, T-427, T-428]
     review_artifacts:
       - docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
@@ -1609,7 +1609,7 @@ fixed_deficit_families:
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
     contributors: [poojan-vachharajani, joost-de-winter, hakan-karakus]
-    note: "Registered at V3/C3 across every integer k >= 9 on 19 December 2026 (T-424..T-427 alongside T-421), also closing c = 4 (k >= 5) and c = 5 (k >= 7) at V3/C3 by monotonicity. Vachharajani's Lean 4.36.0 formalization T-428 (first claimant for k >= 32) remains V0/C1 pending ~1,700 CPU-h replay (think-gyoy), with an unreviewed Dec 18 follow-up k2minus6-k9 on #1306 extending Lean to k >= 9."
+    note: "Registered at V3/C3 across every integer k >= 9 on 19 December 2026 (T-424..T-427 alongside T-421), also closing the k >= 9 tails of c = 4 and c = 5 at V3/C3 by monotonicity. Vachharajani's Lean formalization T-428 (first claimant for k >= 32) remains V0/C1 pending ~1,700 CPU-h replay (think-gyoy), with an unreviewed Dec 18 follow-up k2minus6-k9 on #1306 extending Lean to k >= 9."
 
   - id: A-042
     deficit: 7
@@ -1617,7 +1617,7 @@ fixed_deficit_families:
     small_k_status: "k >= 11 all V3/C3 (T-437, T-439, T-442, T-443; Lean cells k = 19..21 in T-444 stay V0/C1); k = 5 (s(18) = (7 + sqrt(7))/2 < 5, T-383 V3/C3) and k = 6 (s(29) < 6) false; k = 7..10 open (strict lower bounds in T-438)"
     standing: verified
     rungs: {V: 3, C: 3, S: 5}
-    proof_route: "Karakuş local-compensation and charge certificates for 11 <= k <= 14 (T-437 / #1333, V3/C3); de Winter pure line-charge certificates for 15 <= k <= 18 (T-439 / #1325, V3/C3) and 19 <= k <= 33 (T-442 / #1330 line.cpp, V3/C3; directional selectors used only on lower bounds n = 30, 58 in T-441); Vachharajani uniform k >= 22 periodic-measure proof (T-443 / #1331, V3/C3; Lean 4.36.0 cells k = 19..21 registered as T-444, V0/C1)."
+    proof_route: "Karakuş local-compensation and charge certificates for 11 <= k <= 14 (T-437 / #1333, V3/C3); de Winter pure line-charge certificates for 15 <= k <= 18 (T-439 / #1325, V3/C3) and 19 <= k <= 33 (T-442 / #1330 line.cpp, V3/C3; directional selectors used only on lower bounds n = 30, 58 in T-441); Vachharajani uniform k >= 22 periodic-measure proof (T-443 / #1331, V3/C3; Lean cells k = 19..21 registered as T-444, V0/C1)."
     result_ids: [T-437, T-439, T-442, T-443, T-444]
     review_artifacts:
       - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
