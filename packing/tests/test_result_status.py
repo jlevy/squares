@@ -839,9 +839,11 @@ def test_a_superseding_report_is_named_as_one() -> None:
     record = records.results["T-044"]
     (mark,) = view.supersessions(record, view.standing(record, records), records)
     assert "T-440" in mark.by
-    # Li's reported optimality claim at n = 26 (T-384, V0/C1) holds n = 26's reported lane.
-    assert mark.reported == frozenset({"T-384"})
+    # Li's reported optimality claim at n = 26 (T-384, V0/C1) and Yubin Kim's reported
+    # lower bounds at n = 29, 41, 42 (T-468, V0/C1) hold their cases' reported lanes.
+    assert mark.reported == frozenset({"T-384", "T-468"})
     assert "T-384 (reported)" in mark.words()
+    assert "T-468 (reported)" in mark.words()
     assert "T-440 (reported)" not in mark.words()
     reported = {**records.results["T-440"], "confirmation": "C1"}
     before = dataclasses.replace(records, results={**records.results, "T-440": reported})
@@ -849,7 +851,7 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert mark.reported == {
         result for result in mark.by if before.results[result]["confirmation"] in ("C0", "C1")
     }
-    assert mark.reported == {"T-440", "T-384"}
+    assert mark.reported == {"T-440", "T-384", "T-468"}
     assert "T-440 (reported)" in mark.words()
     assert "T-391 (reported)" not in mark.words()
     other = records.results["T-037"]
@@ -912,7 +914,10 @@ def test_a_bound_better_than_its_cases_hold_is_pending_adoption_not_superseded()
     row = next(
         row for row in render_results.render().splitlines() if row.startswith("| T-122 ")
     )
-    assert f"| {status_line(entry, evidence)} |" in row
+    assert (
+        f"| {status_line(entry, evidence, how=render_results.confirmed_how(entry, evidence))} |"
+        in row
+    )
     assert "superseded" not in row
     # No live entry has been both confirmed and pending adoption since the house adoption
     # of 11 October 2026. One raised to C3 by an independently re-implemented replay, as

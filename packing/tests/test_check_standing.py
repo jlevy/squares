@@ -564,18 +564,18 @@ def test_a_bound_better_than_its_case_record_is_pending_adoption(
     house adoption of 11 October 2026 took its sides in (think-fvz4). Pending adoption, it
     passes, and the summary names where it is better. An entry beaten everywhere is refused
     the word (think-h0d1)."""
-    reported = records.results["T-122"]
-    assert view.standing(reported, records) == view.PENDING_ADOPTION
-    assert check_standing.problems(reported, view.PENDING_ADOPTION, records) == []
-    cases = "n = 152"
-    (superseded,) = check_standing.problems(reported, view.SUPERSEDED, records)
-    assert f"T-122 is superseded, yet at {cases} its stated bound" in superseded
-    assert "no worse than the reported one" in superseded
-    record = {**reported, "verification": "V3", "confirmation": "C3"}
+    record = records.results["T-122"]
     assert view.standing(record, records) == view.PENDING_ADOPTION
+    assert check_standing.problems(record, view.PENDING_ADOPTION, records) == []
+    cases = "n = 152"
     (superseded,) = check_standing.problems(record, view.SUPERSEDED, records)
     assert f"T-122 is superseded, yet at {cases} its stated bound" in superseded
     assert "no worse than the verified one" in superseded
+    reported = {**record, "verification": "V0", "confirmation": "C0"}
+    assert view.standing(reported, records) == view.PENDING_ADOPTION
+    (superseded,) = check_standing.problems(reported, view.SUPERSEDED, records)
+    assert f"T-122 is superseded, yet at {cases} its stated bound" in superseded
+    assert "no worse than the reported one" in superseded
     line = check_standing.summary(record, view.PENDING_ADOPTION, records)
     assert f"better than the case record at {cases}" in line
     (beaten,) = check_standing.problems(

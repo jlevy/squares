@@ -8297,6 +8297,139 @@ sources:
       docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md;
       first-party receipts in web/cyanseek-1379-review-2026-12-23/ (zero third-party source
       bytes in Git under OR-18).
+  - key: '[de Winter exact replay T121 T123 2026-12-21]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-21'
+    lineage: independent
+    credit: de Winter
+    note: >-
+      Joost de Winter’s issue #1361 (SquareMath-419-Replay.zip, 2,870,240 bytes, SHA-256
+      f19e300238b33ed26c33ec48239b155fb9612125fd11b77ad0cbc82ee7cbfe65, 82/82 SHA256SUMS
+      verified, pinning 47/47 MIT-licensed evand/square-packing blobs at f58a01774a73 and
+      6bbae379d23b): self-contained exact algebraic geometry replay promoting T-121
+      (n = 106, degree 32), T-122 (n = 152, degree 40), and T-123 (n = 177, degree 32)
+      from V0/C0 to V3/C3 across three independent routes (verify_exact.py,
+      devtools.check_algebraic_witness_independent, and audited fast.py), plus SymPy
+      irreducibility/isolation, T-098 pose-lineage matching (<= 2.05e-14), and 52 negative
+      controls/mutants. All packing and exact-form credits stay with Francisco Couzo and
+      Evan Daniel (#419); OpenAI Codex / GPT-6.3 Astra assistance disclosed (finding F2).
+      Stage 4 review in docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md;
+      first-party receipts in web/de-winter-1361-review-2026-12-23/ (zero third-party
+      bytes in Git under OR-18).
+  - key: '[de Winter exact sides 30 counts 2026-12-23]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-23'
+    lineage: independent
+    credit: de Winter
+    note: >-
+      Joost de Winter’s issue #1385 (JoostdeWinter/square-packing@f6ec49eba070,
+      attachments/exact-sides-30.zip, 3,201,036 bytes, SHA-256
+      adeb0fed762b70f1116187611df4e6ce9267aa89791064979a03ade65c8cb643, 102/102 SHA256SUMS
+      verified, MIT code / CC BY 4.0 data): exact Krawczyk-isolated implicit/angle side
+      descriptions, complete geometric feasibility (5,934 squares, 642,429 pairs, 23,736
+      walls), strict pattern-preserving reduced-model local minimality (26 first-order +
+      5 second-order), and short exact rational formulas in at most three half-angle
+      tangents across all 30 remaining counts below 325 (31 packings including old and
+      #1372 n = 110), completing exact side descriptions across all 324 counts n = 1..324.
+      GPT-6.3 Astra and Claude Opus 5.6 disclosed; independently re-implemented by Gemini
+      in exact integer interval arithmetic with zero shared code or trial inverses and
+      12/12 negative mutants rejected. Registered as T-463 (V3/C3, S3). Stage 4 review in
+      docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md;
+      first-party receipts in web/de-winter-1385-review-2026-12-23/ (zero third-party
+      bytes in Git under OR-18).
+  - key: '[de Winter s30 optimality 2026-12-22]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-22'
+    lineage: independent
+    credit: de Winter after wlo2, Mira Cult, Bentz
+    short_credit: de Winter after wlo2 et al.
+    note: >-
+      Joost de Winter’s issue #1368 (JoostdeWinter/square-packing@1f416463539f,
+      s30_proof/, folder tree f4324268aa2b, 117 files, 2,865,296 bytes, MIT licence):
+      computer-assisted proof of s(30) = 6 via 33-mark cover, 2,751 reflection classes,
+      exact integer branching solvers (plus.cc, direct.cc, sight.cc), and the Group-Width
+      Lemma closing the 164 conditional classes. GPT-6.3 Astra (author) and Claude Opus
+      5.6 (checker) disclosed. Pass-1 Claude review in
+      docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md; Pass-2
+      distinct-family Gemini audit in
+      docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md completed
+      the full 2,751/2,751-class local replay (5.2029 search CPU-h, 1,360,510 nodes,
+      5,470,722 terminals, bit-identical canonical SHA-256 b392db01...), line-by-line
+      audit of the Group-Width Lemma and all 13 C++ search rules (0 defects), strict fatal
+      UBSan across moving.cpp (1,666/1,666 cases) and all 11 active solver modes (0 trips),
+      and 8/8 negative mutants. Registered as T-464 (V3/C2, S5; proof-audited prose
+      Group-Width Lemma keeps n = 30 open on the verified C3 lane). First-party receipts
+      in web/de-winter-1368-review-2026-12-23/ and
+      web/de-winter-1368-pass2-review-2026-12-23/ (zero third-party bytes in Git under OR-18).
+  - key: '[FFMeat s28 exact Lean 2026-12-21]'
+    authors: [FFMeat]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-21'
+    lineage: independent
+    credit: FFMeat after Ellsworth
+    note: >-
+      FFMeat’s issue #1357 (FFMeat/packing-28-unit-squares@d0f86062a086, 158 files, 121
+      Lean 4.36.0 files, 157/157 SHA256SUMS verified; no open-source licence yet, F4;
+      OpenAI Codex disclosed): Lean 4 formalization Sq28.squares_in_squares_28 reporting
+      exact optimality and uniqueness of David Ellsworth’s 2025 packing at n = 28 with
+      side s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.824444616674059... (where t in
+      (0.27, 0.28) solves t^6 + 8t^5 - 13t^4 - 4t^3 + 3t^2 - 4t + 1 = 0), plus stability
+      up to side 5.82445. Blind distinct-family Claude Stage 4 review in
+      docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md verified
+      statement fidelity via blind bridge R1357.claim_of_checks, verified Ellsworth’s
+      packing in Q(t), rebuilt all 86/86 kernel proof modules on standard axioms only, and
+      recomputed 9/27 decide +native evaluations (18/27 remaining, ~11 to 15 CPU-h).
+      Registered as T-465 (V0/C1, S5; keeps n = 28 open on the verified lane). First-party
+      receipts in web/ffmeat-1357-review-2026-12-23/ (zero third-party bytes in Git under OR-18).
+  - key: '[Vachharajani s38 and families Lean 2026-12-23]'
+    authors: [Vachharajani]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-23'
+    lineage: independent
+    credit: Vachharajani
+    note: >-
+      Poojan Vachharajani’s issue #1375 (pj-mathematician/square-packing-proofs@49a0236ef76e,
+      release tag v1.5.0, Apache-2.0, Zenodo 10.5281/zenodo.25553525; Claude Fable 5.2,
+      Claude Opus 5.6, and GPT-6.2 Astra disclosed): four Lean 4.36.0 theorems — Claim 1
+      SqPack.isOptimal_38 proving s(38) = 6 + sqrt(2)/2 (s38/, 45-mark cover, 11,349,632
+      orbits, 12,031 native_decide evaluations ~2,950 core-hours deferred, registered as
+      T-466 at V0/C1, S5); Claim 2 SqPack.isOptimal_317 and SqPack.isOptimal_477
+      (k2minus7-cells-317-477/, 260,557 Lean files); Claim 3
+      SqPack.T2.isOptimal_sq_sub_five_from_nine for k >= 9 (k2minus5/); and Claim 4
+      SqPack.isOptimal_sq_sub_seven_from_twentytwo for k >= 22 with side-23 reference
+      board in Lean (k2minus7-family-lean/, 546 CPU-h small turns/100 bands deferred) —
+      Claims 2 to 4 registered together as T-467 (V0/C1, S4). Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md;
+      first-party receipts in web/vachharajani-1375-review-2026-12-23/ (zero third-party
+      bytes in Git under OR-18).
+  - key: '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
+    authors: [Yubin Kim]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-23'
+    lineage: independent
+    credit: Yubin Kim
+    note: >-
+      Yubin Kim’s issue #1373 (ybkim95/squares-lower-bounds@229359883bbc, 10 files, 9/9
+      SHA256SUMS.txt verified; no licence file yet and attribution to #1363/#1357 requested,
+      finding F2; Antigravity / Gemini assistance disclosed): computer-assisted mark-cover
+      strict lower bounds s(29) > 589/100 = 5.890 (33 marks, 4 omitted, 20,535 classes),
+      s(41) > 137/20 = 6.850 (45 marks, 4 omitted, 37,526 classes), and s(42) > 69/10 =
+      6.900 (45 marks, 3 omitted, 3,611 classes). Blind Stage 4 Claude review in
+      docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+      verified all three mark covers and class counts clean-room and replayed declared
+      samples (321/20,535 at 29, 293/37,526 at 41, 301/3,611 at 42) with 0 defects; full
+      5.3 CPU-h replay and licence/attribution clarification pending. Registered as T-468
+      (V0/C1, S3; keeps verified lane at T-461, T-440, T-438). First-party receipts in
+      web/lower-bounds-1363-1373-review-2026-12-23/ (zero third-party bytes in Git under OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -8377,3 +8510,5 @@ credited_names:
   Migael Strydom: Strydom
   Viktor Bystrov: Bystrov
   cyanseek: cyanseek
+  FFMeat: FFMeat
+  Yubin Kim: Yubin Kim

@@ -1,0 +1,168 @@
+{
+  "schema": "pass2_lemma_and_code_audit_v1",
+  "issue": 1368,
+  "claim": "s(30) = 6",
+  "reviewer_family": "Gemini (distinct from producer OpenAI GPT-6.3 Astra and source checker / Pass-1 reviewer Anthropic Claude)",
+  "pinned_commit": "1f416463539f3f92fbbd0c2ed602846517ac54ee",
+  "folder": "s30_proof/",
+  "folder_tree": "f4324268aa2bef0a29e88869c65596ef1f174465",
+  "f2_group_width_lemma_audit": {
+    "status": "verified_line_by_line_no_gaps_found",
+    "unproved_dependency_on_missing_slope_1_10_proof": false,
+    "f7_q3_resolution": "Rays.md:14 and :166 cite an unpinned earlier slope-1/10 proof for historical lineage of grid.py. Line-by-line inspection of rays/grid.py, rank/grid.py, and slope/grid12.py confirms every combinatorial rule in transform(), grid(), and propagate() is completely proved inside the pinned files Rays.md + Moving.md (arbitrary angles) and ProofNinth.md (slopes <= 1/9). Zero unproved carryover exists.",
+    "sharp_rays_scope_note": "RankSpan.md uses only SharpRays.md section 1 (lines 13-54: inequality (A) on g(x) and g(1/a) + F_a >= K(1+a) for a >= 1). Sections 2-4 of SharpRays.md are not load-bearing for RankSpan.md (their exact rational check for f(43/80) > 0 was also independently verified).",
+    "sections_verified": [
+      {
+        "file": "proof/rays/Rays.md",
+        "sections": "1-4",
+        "verdict": "sound",
+        "checks": [
+          "Exact projected width H(z,p) = (|1+zp|+|z-p|)/h_z and concavity minimization over |z| <= 1 yielding h_y + (|1+pq|+|p-q|)/h_y",
+          "Inequality (1): C(z,p,q) >= K(|p-q| + |P(p)-P(q)|) proved across all subcases (y<=1 equal/opposite signs with exact derivative check 2(1+y^2)<=(1+y)(1+h_y), y>=1 opposite signs on [0,1/y] and [1/y,y], and y>=1 equal signs minimized at x=0)",
+          "Inequality (2): H(z,p) >= h_z + K(|p|-P(p)) proved for |p|<=1 and |p|>=1 (like signs, opposite signs at<=1 decreasing in t to t=1/a, opposite signs at>1 slope >= 1 > 2K)",
+          "Section 3 recording: J_i(t) = 2(u_i + t*v_i - B_t), mutual exclusion of two recorded axes (plus Moving.md:13 diagonal tilt tie u+v > F_1 > B_1), u_i < w_t, favourable tile J_i(q)<0 on [0,1] implies recorded (including negative slope J_i(1) > 2*F_x^2/h_x >= 0), opposing diagonal pair J_i(q)+J_j(q) < 0",
+          "Section 4 backward propagation: marked adverse tile quarter-turn sign preservation, recurrence (4), marked/favourable step bounds on 0<p<=t and t<=p<=1 yielding J_j(p)+2F_p < 0, monotonicity of J_j(p)+2F_p at marked predecessor (derivative 2(w_s-V_j)>0 for p>=s and <= 2F'_p - (h_s+T_s) <= 0 for p<=s), and unmarked adverse tile before wall"
+        ]
+      },
+      {
+        "file": "proof/rays/Moving.md",
+        "sections": "all",
+        "verdict": "sound",
+        "checks": [
+          "Distinct rank pairs from K*sqrt(2) < 1 and inscribed disks; vacancy permutation",
+          "Ray monotonicity and strict positive longitudinal component of separating normal (transverse diff <= K < 1)",
+          "Shift m = (min v_i + max v_i)/2 preserves centre differences and wall slope 0, proving A_j(p) > K*P(p) + 2pm and inequality (M) giving 2u_i > F_{z_i} (including strict u_i > 0 at z_i = 0)",
+          "Restriction to 0 < v_i < 1/2 for favourable negativity; (2+t)F_t < t for both favourable and marked adverse tiles giving t < 0.82 and T_t >= K(1-t^2)",
+          "Nonpositive incoming slopes p = -a <= 0 give H(t,-a)-H(t,0) >= K(a-P(a)) and u_i > w_t (contradicting both favourable and marked adverse via 2w_t(1-t)+3F_t-t = 2F_t^2/h_t > 0)",
+          "Positive incoming slopes t <= p <= 1 using 2v_i < 1 and 2(F_1-F_t)/(1-t) = 2(1+t)/(sqrt(2)+h_t) <= W_t",
+          "Steep incoming slopes p > 1: neither positive-slope current tile nor marked predecessor supplies p > 1, forcing negative-slope favourable predecessor with J_j(p) > -(p-1) vs C(t,p,t)+(1-2v_i)(p-t) > W_t(p-t) >= p-t > p-1"
+        ]
+      },
+      {
+        "file": "proof/rays/SharpRays.md",
+        "sections": "1 (load-bearing for RankSpan.md) + 2-4 (rational checks)",
+        "verdict": "sound",
+        "checks": [
+          "g(x) = h_x + (1+x)/h_x - 2 - Kx: exact g'(x) = x/h_x + (1-x)/h_x^3 - K > 0 and g''(x) = -3x(1-x)/h_x^5 <= 0 on [0,1]",
+          "Inequality (A): C(z,p,q) >= K|p-q| + |g(P(p))-g(P(q))| verified for y<=1 (equal/opposite) and y>=1 (equal >= opposite via (x-1)/(x*h_y) <= 1/4 < K, concave in x on [0,1/y] with endpoints Rays(1) and g(y)>=g(1/y), Lipschitz 1-K on [1/y,y])",
+          "g(1/a) + F_a >= K(1+a) for a >= 1 proved via Phi(1)=0 and Phi'(a) = (a/h_a - K) - r^2*g'(r) >= 0 since (r^2 g'(r))' >= r(2g'(1)-4/9) > 0",
+          "Exact rational verification of f(43/80) > 0: lhs = 321058167/40960000, rhs_coeff = 354707/64000, diff_sq = 9014445899089/1677721600000000 > 0"
+        ]
+      },
+      {
+        "file": "proof/slope/ProofNinth.md",
+        "sections": "1-6 + ninth.py + grid12.py + check_ninth.py",
+        "verdict": "sound",
+        "checks": [
+          "Section 1: T=0 excluded by 25-cell pigeonhole on original side L < 6; chord deficit d(q) and d(q)/2 - w(q) = (1-c_q)(1-s_q) strictly increasing on (0, 1/9]; greedy 5-colouring and displacement bounds (1)",
+          "Monotone suffix-minimum reduction: exact identity |a_{k+1}-a_k| - |tilde{a}_{k+1}-tilde{a}_k| = |e_{k+1}-e_k|, angle shortening >= lost/(1+T^2), concave phi' average >= (phi'(alpha)+phi'(2*alpha))/2 yielding net saving >= (0.809 - S)*delta >= 0.284*delta",
+          "One-wall bound (2) and (3) across interior, extreme inward, and extreme outward transverse ranks using identity B_q + F_q - q*d_q = w_q",
+          "Section 2: virtual-wall bound (4) U_{ia} < 0.174 forcing U_{i,1-a} > F_{q_i}/2 on every chain tile; exact algebraic derivation of transport inequalities (5), (6), (7); ordinary join E_s + E_t <= 0; monotonicity of modified gaps across all 4 sign orderings",
+          "Section 3: extra diagonal separation criterion 4(f-0.028)(g-0.028) > (0.528-f)^2 with y <= 0.49 (100*U[L,a] <= 441*D in ninth.py)",
+          "Sections 4-5: exact code-to-text match of ninth.py against bounds (9)-(17), drift(), chord pairing, axial steps, other diagonals, step-function integral R, virtual wall X_{ia} <= R/9 and K_{ia,s} <= 5C/6, and auxiliary adverse rectangle area bound; all integer rounding outward with D = 10^7",
+          "Section 6: ninth.py (6,656 assignments, 0 unresolved) and check_ninth.py exact Fraction checks reproduced PASS"
+        ]
+      },
+      {
+        "file": "proof/rank/RankSpan.md",
+        "sections": "1-6 + moving.cpp + patterns.py + grid.py",
+        "verdict": "sound",
+        "checks": [
+          "Section 1: exact sign convention epsilon_a = (1-2a)*d_0*d_1*s verified across grid.py, patterns.py, and moving.cpp:178; interior rank U_a <= K and outside rank U_a <= 1",
+          "Section 2: shifted sharp one-wall bound m = b + min v_j gives exact Kq cancellation at p=q yielding (1); identity E = P_a - X_a = epsilon_a{q X_{1-a} + (q - epsilon_a F)w} and monotonicity of w, (q-F)w, (q+F)w; Bin outward rounding and down()/up()/root() exactness in moving.cpp",
+          "Section 3: chord radius identity rho = (c+s)/2 - cs = 1/2 - w - 2w^2 >= b; greedy 5-colouring strict rank order; all_chords() 4+4 anti-sorted matching test exact and outward-rounded",
+          "Section 4: exact frame enumeration in step() (straight transverse k=0 forces p>0; diagonal reversed eta=-1 requires bi<=0 and bj<=0 since outward tile in consecutive rank must be interior with U<=K); exact algebraic verification of (5); cap_owner() and maximum() linear optimization over cut rectangle exact; prepare() corner minimization exact",
+          "Section 5: restriction at recorded coordinate (6) verified in both branches of moving.cpp:315-326 including boundary p=0 impossibility (u_B > w_a + x >= w_a contradicts recorded u_B < w_a)",
+          "Section 6: D = 81,000,000 exact divisibility by 9 (D/9 = 9,000,000 hands off to ProofNinth.md); 1,666/1,666 cases passed under strict fatal UBSan with 0 trips and 0 unresolved"
+        ]
+      }
+    ]
+  },
+  "f1_cpp_search_rules_audit": {
+    "status": "verified_line_by_line_no_errors_found",
+    "files_audited": [
+      "proof/plus.cc (1,404 lines)",
+      "proof/direct.cc (1,458 lines; 243-line diff from plus.cc)",
+      "proof/sight.cc (1,447 lines; 291-line diff from direct.cc)",
+      "proof/sight.h (325 lines)",
+      "proof/rankcut.h (60 lines)",
+      "proof/affast.h (274 lines)",
+      "proof/choice.h (323 lines)",
+      "proof/hall.h (108 lines)",
+      "proof/axis.h (58 lines)",
+      "proof/deepmark.h (31 lines)",
+      "proof/picks.h (46 lines)",
+      "fast/route.h (30 lines)",
+      "fast/route.py (70 lines)"
+    ],
+    "active_schedule_modes_audited": 11,
+    "floating_point_audit": "All double variables in plus.cc, direct.cc, and sight.cc are confined exclusively to heuristic branch selection (linePick, bisection scoring) and timing; zero geometric exclusions or pruning decisions use floating point. All 8 headers contain zero floating-point types.",
+    "rules_verified": [
+      {
+        "rule": "1. Core geometry, polygon hull, outward crossing, Ban::apply, marks()",
+        "verdict": "sound",
+        "key_checks": "Exact rational half-angle frames; crossing() 64-bit fast path guarded by u < 2^40 and delta <= U (product < 6.6e18 < INT64_MAX) plus __int128 fallback with floor/ceil outward lattice enclosure; Ban::apply removes open interior only and keeps boundary vertices; exact cancellation of sin(phi) in mid[k][j] tangent-midpoint identity cos(theta - theta_m) <= 1."
+      },
+      {
+        "rule": "2. R4 pair exclusion (Arcs::start, coarse, envelope, make, Slice::remove)",
+        "verdict": "sound",
+        "key_checks": "Linearity of target support on non-matching bins (u != k), same-bin inscribed-disk C[k][a] = m[d] + 2*y guard, and exact 1-tick floor compensation (T[b]-1) in Arcs::coarse() redundancy test using signed __int128 cross-multiplication."
+      },
+      {
+        "rule": "3. Six-chord sweep cap5() and 3-way line branching bandCut()",
+        "verdict": "sound",
+        "key_checks": "Open-interval sweep with ends before starts; h[k] rounded down with pi/4 bin set to 207106 < (sqrt(2)-1)/2 * 10^6; three closed intervals (-inf, v-h+1], [v-h+1, v+h-1], [v+h-1, +inf) overlap at endpoints and partition R."
+      },
+      {
+        "rule": "4. Fine angular subdivision (mode bits 256, 65536)",
+        "verdict": "sound",
+        "key_checks": "Exact F=4 sub-bin division verified at runtime; same R4 + same-subbin C-bound logic; surviving sub-bins re-merged by convex hull."
+      },
+      {
+        "rule": "5. Coordinate bisection (mode bit 512) and fast/route.h hint replay",
+        "verdict": "sound",
+        "key_checks": "Closed half-spaces x <= mid and x >= mid cover interval; route.h validates live owner, interval bounds, and strict interior midpoint, and runs both children identically."
+      },
+      {
+        "rule": "6. Wall-distance reach rule armPass()",
+        "verdict": "sound",
+        "key_checks": "armInit picks endpoint with minimum c+s minimizing both half-width and (0.5 + sT)/c; 290000 threshold < 1 - sqrt(2)/2 = 0.292893 guarantees left/right ordering relative to tile centre on line y_0; l+r >= 5 kills bin cleanly via 6 disjoint unit chords on y = y_i."
+      },
+      {
+        "rule": "7. Rectangle/slab exclusion slabs (mode bit 8192)",
+        "verdict": "sound",
+        "key_checks": "Sorted left-bound sweep b = max_k(z[k] + (len-k)D) certifies covered rectangle [t.a, b] x [x, y]; same-quadrant property of bin endpoints makes max corner of axis-aligned rectangle exact for all 8 seam normals."
+      },
+      {
+        "rule": "8. Six-tile sign-path, two-arm excursion, and mandatory level (mode bits 16384, 32768, 131072, 262144, 524288)",
+        "verdict": "sound",
+        "key_checks": "Guard X >= 1000*e in forced[] simultaneously proves y <= D and monotonicity f'(t) >= 0 on [0, e/1000]; rate[e], mode 262144 bound, G(e) in twoarm(), and signed 10-trapezoid integral <= 40000*gap in mandatory() match Chain.md and background/PROOF.md to the exact constant; conditional non-forced edge requires both axes to exclude before terminating."
+      },
+      {
+        "rule": "9. Bends / separating-slope piecewise-linear profile bounds (affast.h, choice.h)",
+        "verdict": "sound",
+        "key_checks": "Profiles.md (1)-(2) verified on 81^3 grid (min slack -4.44e-16); choice.h corner sign check and inscribed-disk tangent ceiling; segment-by-segment combination preserves valid minorant; cropBins secant crossing and d>0/d<0 bounds outward-rounded."
+      },
+      {
+        "rule": "10. Axis-choice binary split (axis.h, choice.h, mode bit 1048576)",
+        "verdict": "sound",
+        "key_checks": "Binary split on dominant separating axis is exhaustive; axischoice::init keeps both endpoints of any bin intersecting dominant sector (width < pi/4); denied bits inherited cleanly across children."
+      },
+      {
+        "rule": "11. Deep-mark activity radii and Hall label matching (deepmark.h, hall.h, mode bit 2097152)",
+        "verdict": "sound",
+        "key_checks": "Exact stationary-point and endpoint minimization of (0.5 - u cos)/sin rounded down; quarter-turn coordinates verified for axis 1; hall.h non-coincidence of active chord centre heights justifies <= endpoint test; must() midpoint normals outward-rounded."
+      },
+      {
+        "rule": "12. Four-view rotated-mark filter (sight.h)",
+        "verdict": "sound",
+        "key_checks": "Oct::rot() and tight() integer divisions verified safe for negative P+Q and P-q via max with X,Y >= 0 and (n+1)/2 >= ceil(n/2); Matching::solve Berge/Regin alternating-cycle filter exact; valid[a][i][j] concavity check exact; prefix ordering covers both reflections of every class."
+      },
+      {
+        "rule": "13. Group-width rank cut (rankcut.h, mode bit 8388608)",
+        "verdict": "sound",
+        "key_checks": "W = 414213 < (sqrt(2)-1)*10^6; exact order-statistic interval exclusion removing only open rectangle (x.a, x.b) x (y.a, y.b); conditional on F2."
+      }
+    ]
+  }
+}

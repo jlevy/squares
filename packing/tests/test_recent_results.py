@@ -196,7 +196,11 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     assert without["T-456"] == "audit"
     # T-459, from 2026-12-20: Wave 4 companion audit (#1355, Joost de Winter) for T-382.
     assert without["T-459"] == "audit"
-    assert len(without) == 48
+    # T-463, from 2026-12-23: Wave 5B exact Krawczyk-isolated side descriptions and local
+    # minimality across the last 30 counts below 325 (#1385, Joost de Winter); exact-side
+    # entry claiming no new bound on s(n).
+    assert without["T-463"] == "exact-side"
+    assert len(without) == 49
 
 
 def test_standing_agrees_with_the_recent_rows(

@@ -1785,7 +1785,7 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
         assert n not in defaults.PENDING_ALLOWED
     for n, pending in select.PENDING_ADOPTION.items():
         assert pending.why in select.STAGING_REASONS, n
-        algebraic = pending.house == "T-193"
+        algebraic = pending.house in {"T-193", "T-121", "T-122", "T-123"}
         expected = (
             (select.WRITER_BEAD, select.NO_WRITER)
             if algebraic
@@ -1827,7 +1827,10 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # that of 5 November 2026 took 175 off: T-267 is below it there, and the last pass of 9
     # November 2026 took 199 off: T-284 is below it there, and the pass of 18 November
     # 2026 took 292 off: T-323 is below it there (`OVERTAKEN`).
-    assert sorted(select.PENDING_ADOPTION) == [88, 126, 266, 267, 301]
+    # On 23 December 2026 Wave 5B promoted T-121 (n = 106), T-122 (n = 152), and T-123
+    # (n = 177) to V3/C3 (#1361); like T-193's remaining counts, they wait for think-ot5c's
+    # algebraic-side writer (`NO_WRITER`).
+    assert sorted(select.PENDING_ADOPTION) == [88, 106, 126, 152, 177, 266, 267, 301]
 
 
 def test_the_retained_integration_diagnostic_keeps_its_executed_bytes() -> None:
@@ -4272,6 +4275,85 @@ WAVE5A_N29_PARAGRAPH_RE = re.compile(
 )
 
 
+WAVE5B_N29_RESOURCE: dict[str, Any] = {
+    "key": "[Yubin Kim n29 n41 n42 lower 2026-12-23]",
+    "role": "lower-bound-proof",
+    "local": "web/lower-bounds-1363-1373-review-2026-12-23",
+    "url": "https://github.com/ybkim95/squares-lower-bounds/tree/229359883bbc4fd1e2a89a4e670a36993d85f17f",
+    "retrieved": True,
+}
+WAVE5B_T463_COUNTS: frozenset[int] = frozenset(
+    {
+        68,
+        90,
+        103,
+        105,
+        108,
+        110,
+        127,
+        131,
+        132,
+        155,
+        156,
+        176,
+        180,
+        181,
+        182,
+        204,
+        208,
+        211,
+        229,
+        232,
+        234,
+        238,
+        239,
+        264,
+        271,
+        272,
+        299,
+        305,
+        306,
+        308,
+    }
+)
+WAVE5B_T463_RESOURCE: dict[str, Any] = {
+    "key": "[de Winter exact sides 30 counts 2026-12-23]",
+    "role": "formal-certificate",
+    "local": "web/de-winter-1385-review-2026-12-23",
+    "url": "https://github.com/JoostdeWinter/square-packing/tree/f6ec49eba0703723670319d6638c524e2d33e554",
+    "retrieved": True,
+}
+
+
+def _wave5b_n29_lower_front_projection(held: dict[str, Any]) -> None:
+    """Check Wave 5B's (23 Dec 2026, T-468) n = 29 reported lower-bound registration."""
+    assert held["reported_lower_bound"]["source_key"] == WAVE5B_N29_RESOURCE["key"], "n=29"
+    assert held["reported_lower_bound"]["evidence"] == ["E-yubin-kim-1373-lower-report"], "n=29"
+    wave5b_evs = ("E-yubin-kim-1373-lower-report", "E-yubin-kim-1373-review-audit")
+    held["evidence"] = [e for e in held["evidence"] if e not in wave5b_evs]
+    held["resources"] = [r for r in held["resources"] if r != WAVE5B_N29_RESOURCE]
+    held["reported_lower_bound"] = {
+        **held["reported_lower_bound"],
+        "source_key": WAVE5A_N29_RESOURCE["key"],
+        "evidence": ["E-de-winter-1363-n29-report"],
+    }
+
+
+def _wave5b_t463_exact_front_projection(n: int, held: dict[str, Any]) -> None:
+    """Check Wave 5B's (23 Dec 2026, T-463, #1385) exact-side evidence citations."""
+    t463_evs = (
+        "E-de-winter-1385-exact-sides-30-report",
+        "E-de-winter-1385-exact-sides-30-replay",
+    )
+    for ev in t463_evs:
+        assert held["evidence"].count(ev) == 1, f"n={n}: {ev} cited once"
+    held["evidence"] = [e for e in held["evidence"] if e not in t463_evs]
+    assert held["resources"].count(WAVE5B_T463_RESOURCE) == 1, (
+        f"n={n}: T-463 resource cited once"
+    )
+    held["resources"] = [r for r in held["resources"] if r != WAVE5B_T463_RESOURCE]
+
+
 def _wave5a_n29_lower_front_projection(held: dict[str, Any]) -> None:
     """Check Wave 5A's (23 Dec 2026, T-461) n = 29 lower adoption and project it back."""
     assert held["source_reviewed"] == "2026-12-23", "n=29"
@@ -4471,7 +4553,10 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         for old, new in LATER_FINDERS:
             written = written.replace(old, new)
         held, wrote = _front(committed), _front(written)
+        if move.n in WAVE5B_T463_COUNTS:
+            _wave5b_t463_exact_front_projection(move.n, held)
         if move.n == 29:
+            _wave5b_n29_lower_front_projection(held)
             _wave5a_n29_lower_front_projection(held)
         if move.n != 110:
             _wave2b_lower_front_projection(move.n, held, wrote)
@@ -4777,6 +4862,7 @@ def test_an_opening_only_refresh_keeps_later_lower_bound_evidence_and_prose(
     assert _flat(marker + new_after.split("\n\n", 1)[0]) == _flat(adopt.opening(move))
     refreshed_front = _front(refreshed)
     replayed_front = _front(adopt.replayed_text(move))
+    _wave5b_t463_exact_front_projection(108, refreshed_front)
     _wave2b_lower_front_projection(108, refreshed_front, replayed_front)
     _t403_lower_front_projection(108, refreshed_front, replayed_front)
     refreshed_body = _wave2b_lower_body_projection(108, _body(refreshed))

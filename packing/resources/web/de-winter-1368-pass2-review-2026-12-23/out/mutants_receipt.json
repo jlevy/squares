@@ -1,0 +1,86 @@
+{
+  "schema": "pass2_mutants_receipt_v1",
+  "pinned_commit": "1f416463539f3f92fbbd0c2ed602846517ac54ee",
+  "total_mutants": 8,
+  "passed_mutants": 8,
+  "mutants": [
+    {
+      "id": "M1",
+      "name": "feasible_25_and_29_tile_strict_packings_ubsan",
+      "expected": "retained (exit 0, 0 UBSan trips)",
+      "observed_exit": 0,
+      "passed": true,
+      "detail": "driver.cc 64-bin controls and audit PASS under strict fatal UBSan with 0 trips"
+    },
+    {
+      "id": "M2",
+      "name": "feasible_30_square_packing_side_6_001_neg_gap",
+      "expected": "INCOMPLETE (exit 1, refuses to close feasible 30-tile class at side 6.001)",
+      "observed_exit": 1,
+      "observed_prefix": [
+        "INCOMPLETE",
+        "1010",
+        "1bdefffff"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M3",
+      "name": "disable_rankcut_on_near_grid_class_1010",
+      "expected": "INCOMPLETE at limit=1000 (>652 actual closure nodes, proving group-width lemma is load-bearing)",
+      "observed_exit": 1,
+      "observed_prefix": [
+        "INCOMPLETE",
+        "1010",
+        "1bdefffff"
+      ],
+      "observed_nodes": 1000,
+      "observed_depth": 76,
+      "reference_nodes_with_rankcut": 652,
+      "passed": true
+    },
+    {
+      "id": "M4",
+      "name": "corrupted_initial_64_1byte_tamper",
+      "expected": "rejected (nonzero exit)",
+      "observed_exit": 1,
+      "passed": true,
+      "detail": "initial.py rejected 1-byte tampered data/initial-64"
+    },
+    {
+      "id": "M5",
+      "name": "unsound_inflated_chord_radius_h_plus_50000",
+      "expected": "rejected by controls (nonzero exit)",
+      "observed_exit": -6,
+      "passed": true,
+      "detail": "driver.cc controls aborted (SIGABRT, rc=-6) on inflated chord radius h[k]+50000"
+    },
+    {
+      "id": "M6",
+      "name": "moving_cpp_bad_B_static_assert_and_removed_diagonal_split",
+      "expected": "M6a compile fail (static_assert), M6b runtime fail (exit 1, unresolved 1)",
+      "m6a_exit": 1,
+      "m6b_exit": 1,
+      "passed": true
+    },
+    {
+      "id": "M7",
+      "name": "live_fatal_ubsan_signed_overflow_trap",
+      "expected": "fatal abort (nonzero exit + UBSan signed integer overflow diagnostic)",
+      "observed_exit": -6,
+      "passed": true,
+      "detail": "<scratch>/direct_ubsan_trap.cc: runtime error: signed integer overflow: 9223372036854775807 + 1 cannot be represented in type 'long long'"
+    },
+    {
+      "id": "M8",
+      "name": "perturbed_rankcut_W_450000_on_near_grid_class_1010",
+      "expected": "tree counts diverge from pinned reference (detected by parity check)",
+      "class_index": 1010,
+      "ref_nodes": 652,
+      "mutant_nodes": 627,
+      "ref_rankcut_trims": 824,
+      "mutant_rankcut_trims": 666,
+      "passed": true
+    }
+  ]
+}

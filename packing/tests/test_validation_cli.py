@@ -83,10 +83,10 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # 137, 162, 189), and T-439 (218, 249, 282, 317) close 9 newly reported-proved cases
 # (+1 in 1..100, +5 in 1..200, +9 in 1..324 and 1..1024).
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (59, 41),
-    "n=1..200": (91, 109),
-    "n=1..324": (123, 201),
-    "n=1..1024": (207, 817),
+    "n=1..100": (62, 38),
+    "n=1..200": (94, 106),
+    "n=1..324": (126, 198),
+    "n=1..1024": (210, 814),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"

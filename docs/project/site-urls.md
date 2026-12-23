@@ -702,12 +702,12 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/1022.html | cases/1022.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/1023.html | cases/1023.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/1024.html | cases/1024.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/103.html | cases/103.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/103.html | cases/103.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/104.html | cases/104.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/105.html | cases/105.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/106.html | cases/106.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/105.html | cases/105.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/106.html | cases/106.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/107.html | cases/107.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/108.html | cases/108.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/108.html | cases/108.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/109.html | cases/109.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/11.html | cases/11.html | record | overview | 2026-10-03 | 2026-12-19 | live |
 | cases/110.html | cases/110.html | record | overview | 2026-10-03 | 2026-12-23 | live |
@@ -716,7 +716,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/113.html | cases/113.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/114.html | cases/114.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/115.html | cases/115.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/116.html | cases/116.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/116.html | cases/116.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/117.html | cases/117.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/118.html | cases/118.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/119.html | cases/119.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -728,20 +728,20 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/124.html | cases/124.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/125.html | cases/125.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/126.html | cases/126.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/127.html | cases/127.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/127.html | cases/127.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/128.html | cases/128.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/129.html | cases/129.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/13.html | cases/13.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/130.html | cases/130.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/131.html | cases/131.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/132.html | cases/132.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/131.html | cases/131.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/132.html | cases/132.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/133.html | cases/133.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/134.html | cases/134.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/135.html | cases/135.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/136.html | cases/136.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/137.html | cases/137.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/138.html | cases/138.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/139.html | cases/139.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/139.html | cases/139.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/14.html | cases/14.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/140.html | cases/140.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/141.html | cases/141.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -756,11 +756,11 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/15.html | cases/15.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/150.html | cases/150.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/151.html | cases/151.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/152.html | cases/152.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/152.html | cases/152.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/153.html | cases/153.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/154.html | cases/154.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/155.html | cases/155.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/156.html | cases/156.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/155.html | cases/155.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/156.html | cases/156.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/157.html | cases/157.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/158.html | cases/158.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/159.html | cases/159.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -769,7 +769,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/161.html | cases/161.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/162.html | cases/162.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/163.html | cases/163.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/164.html | cases/164.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/164.html | cases/164.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/165.html | cases/165.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/166.html | cases/166.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/167.html | cases/167.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -782,14 +782,14 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/173.html | cases/173.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/174.html | cases/174.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/175.html | cases/175.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/176.html | cases/176.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/177.html | cases/177.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/176.html | cases/176.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/177.html | cases/177.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/178.html | cases/178.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/179.html | cases/179.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/180.html | cases/180.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/181.html | cases/181.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/182.html | cases/182.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/180.html | cases/180.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/181.html | cases/181.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/182.html | cases/182.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/183.html | cases/183.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/184.html | cases/184.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/185.html | cases/185.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -799,7 +799,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/189.html | cases/189.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/19.html | cases/19.html | record | overview | 2026-10-03 | 2026-12-19 | live |
 | cases/190.html | cases/190.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/191.html | cases/191.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/191.html | cases/191.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/192.html | cases/192.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/193.html | cases/193.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/194.html | cases/194.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -814,15 +814,15 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/201.html | cases/201.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/202.html | cases/202.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/203.html | cases/203.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/204.html | cases/204.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/204.html | cases/204.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/205.html | cases/205.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/206.html | cases/206.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/207.html | cases/207.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/208.html | cases/208.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/208.html | cases/208.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/209.html | cases/209.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/21.html | cases/21.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/210.html | cases/210.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/211.html | cases/211.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/211.html | cases/211.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/212.html | cases/212.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/213.html | cases/213.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/214.html | cases/214.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -832,7 +832,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/218.html | cases/218.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/219.html | cases/219.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/22.html | cases/22.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/220.html | cases/220.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/220.html | cases/220.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/221.html | cases/221.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/222.html | cases/222.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/223.html | cases/223.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -841,18 +841,18 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/226.html | cases/226.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/227.html | cases/227.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/228.html | cases/228.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/229.html | cases/229.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/229.html | cases/229.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/23.html | cases/23.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/230.html | cases/230.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/231.html | cases/231.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/232.html | cases/232.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/232.html | cases/232.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/233.html | cases/233.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/234.html | cases/234.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/234.html | cases/234.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/235.html | cases/235.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/236.html | cases/236.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/237.html | cases/237.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/238.html | cases/238.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/239.html | cases/239.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/238.html | cases/238.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/239.html | cases/239.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/24.html | cases/24.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/240.html | cases/240.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/241.html | cases/241.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -866,7 +866,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/249.html | cases/249.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/25.html | cases/25.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/250.html | cases/250.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/251.html | cases/251.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/251.html | cases/251.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/252.html | cases/252.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/253.html | cases/253.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/254.html | cases/254.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -880,7 +880,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/261.html | cases/261.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/262.html | cases/262.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/263.html | cases/263.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/264.html | cases/264.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/264.html | cases/264.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/265.html | cases/265.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/266.html | cases/266.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/267.html | cases/267.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -888,8 +888,8 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/269.html | cases/269.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/27.html | cases/27.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/270.html | cases/270.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/271.html | cases/271.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/272.html | cases/272.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/271.html | cases/271.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/272.html | cases/272.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/273.html | cases/273.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/274.html | cases/274.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/275.html | cases/275.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -897,12 +897,12 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/277.html | cases/277.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/278.html | cases/278.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/279.html | cases/279.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/28.html | cases/28.html | record | overview | 2026-10-03 | 2026-12-19 | live |
+| cases/28.html | cases/28.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/280.html | cases/280.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/281.html | cases/281.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/282.html | cases/282.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/283.html | cases/283.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/284.html | cases/284.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/284.html | cases/284.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/285.html | cases/285.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/286.html | cases/286.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/287.html | cases/287.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -918,18 +918,18 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/296.html | cases/296.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/297.html | cases/297.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/298.html | cases/298.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/299.html | cases/299.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/299.html | cases/299.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/3.html | cases/3.html | record | overview | 2026-10-03 | 2026-12-10 | live |
-| cases/30.html | cases/30.html | record | overview | 2026-10-03 | 2026-12-19 | live |
+| cases/30.html | cases/30.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/300.html | cases/300.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/301.html | cases/301.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/302.html | cases/302.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/303.html | cases/303.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/304.html | cases/304.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/305.html | cases/305.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/306.html | cases/306.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/305.html | cases/305.html | record | overview | 2026-10-03 | 2026-12-23 | live |
+| cases/306.html | cases/306.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/307.html | cases/307.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/308.html | cases/308.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/308.html | cases/308.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/309.html | cases/309.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/31.html | cases/31.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/310.html | cases/310.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -939,9 +939,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/314.html | cases/314.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/315.html | cases/315.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/316.html | cases/316.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/317.html | cases/317.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/317.html | cases/317.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/318.html | cases/318.html | record | overview | 2026-10-03 | 2026-12-20 | live |
-| cases/319.html | cases/319.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/319.html | cases/319.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/32.html | cases/32.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/320.html | cases/320.html | record | overview | 2026-10-03 | 2026-12-20 | live |
 | cases/321.html | cases/321.html | record | overview | 2026-10-03 | 2026-12-20 | live |
@@ -1008,7 +1008,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/377.html | cases/377.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/378.html | cases/378.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/379.html | cases/379.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/38.html | cases/38.html | record | overview | 2026-10-03 | 2026-12-19 | live |
+| cases/38.html | cases/38.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/380.html | cases/380.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/381.html | cases/381.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/382.html | cases/382.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1042,7 +1042,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/407.html | cases/407.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/408.html | cases/408.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/409.html | cases/409.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/41.html | cases/41.html | record | overview | 2026-10-03 | 2026-12-19 | live |
+| cases/41.html | cases/41.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/410.html | cases/410.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/411.html | cases/411.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/412.html | cases/412.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1053,7 +1053,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/417.html | cases/417.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/418.html | cases/418.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/419.html | cases/419.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/42.html | cases/42.html | record | overview | 2026-10-03 | 2026-12-19 | live |
+| cases/42.html | cases/42.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/420.html | cases/420.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/421.html | cases/421.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/422.html | cases/422.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1341,7 +1341,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/677.html | cases/677.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/678.html | cases/678.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/679.html | cases/679.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/68.html | cases/68.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/68.html | cases/68.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/680.html | cases/680.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/681.html | cases/681.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/682.html | cases/682.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1430,7 +1430,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/757.html | cases/757.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/758.html | cases/758.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/759.html | cases/759.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/76.html | cases/76.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/76.html | cases/76.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/760.html | cases/760.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/761.html | cases/761.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/762.html | cases/762.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1586,7 +1586,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/898.html | cases/898.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/899.html | cases/899.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/9.html | cases/9.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/90.html | cases/90.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/90.html | cases/90.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/900.html | cases/900.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/901.html | cases/901.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/902.html | cases/902.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1641,7 +1641,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/947.html | cases/947.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/948.html | cases/948.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/949.html | cases/949.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/95.html | cases/95.html | record | overview | 2026-10-03 | 2026-12-20 | live |
+| cases/95.html | cases/95.html | record | overview | 2026-10-03 | 2026-12-23 | live |
 | cases/950.html | cases/950.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/951.html | cases/951.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/952.html | cases/952.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1973,9 +1973,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-118.html | result/t-118.html | result | overview | 2026-10-06 | 2026-10-08 | live |
 | result/t-119.html | result/t-119.html | result | overview | 2026-10-07 | 2026-10-07 | live |
 | result/t-120.html | result/t-120.html | result | overview | 2026-10-07 | 2026-10-07 | live |
-| result/t-121.html | result/t-121.html | result | overview | 2026-10-07 | 2026-10-07 | live |
-| result/t-122.html | result/t-122.html | result | overview | 2026-10-07 | 2026-10-07 | live |
-| result/t-123.html | result/t-123.html | result | overview | 2026-10-07 | 2026-10-07 | live |
+| result/t-121.html | result/t-121.html | result | overview | 2026-10-07 | 2026-12-23 | live |
+| result/t-122.html | result/t-122.html | result | overview | 2026-10-07 | 2026-12-23 | live |
+| result/t-123.html | result/t-123.html | result | overview | 2026-10-07 | 2026-12-23 | live |
 | result/t-124.html | result/t-124.html | result | overview | 2026-10-07 | 2026-10-07 | live |
 | result/t-125.html | result/t-125.html | result | overview | 2026-10-08 | 2026-10-08 | live |
 | result/t-126.html | result/t-126.html | result | overview | 2026-10-08 | 2026-10-08 | live |
@@ -2315,6 +2315,12 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-460.html | result/t-460.html | result | overview | 2026-12-23 | 2026-12-23 | live |
 | result/t-461.html | result/t-461.html | result | overview | 2026-12-23 | 2026-12-23 | live |
 | result/t-462.html | result/t-462.html | result | overview | 2026-12-23 | 2026-12-23 | live |
+| result/t-463.html | result/t-463.html | result | overview | 2026-12-23 | 2026-12-23 | live |
+| result/t-464.html | result/t-464.html | result | overview | 2026-12-23 | 2026-12-23 | live |
+| result/t-465.html | result/t-465.html | result | overview | 2026-12-23 | 2026-12-23 | live |
+| result/t-466.html | result/t-466.html | result | overview | 2026-12-23 | 2026-12-23 | live |
+| result/t-467.html | result/t-467.html | result | overview | 2026-12-23 | 2026-12-23 | live |
+| result/t-468.html | result/t-468.html | result | overview | 2026-12-23 | 2026-12-23 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |
@@ -2394,13 +2400,13 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/308.html | 340,000 | Full house history through Wave 2A's adoption of T-434 (#1277, 19 December 2026); prepared HTML measures 296,353 bytes locally, leaving only 3,647 bytes below the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 as a measured choice, leaving 43,647 bytes of headroom for one more adoption; its timing was not re-measured. |
 | frontier.html | 900,000 | On 22 October 2026 the standalone Frontier Survey measures 731,612 bytes for all 324 rows, exact native MathML, credit links, the concise reading key and the shared shell. The 900,000-byte ceiling leaves 168,388 bytes above that measurement; row details remain fetched on demand. Timing has not been re-measured for the split. |
 | index.html | 1,300,000 | The shared 100-case Atlas preview includes all 324 canonical case links and per-case SVG references, with common controls, reading and documentation cards. Retained desktop/mobile expansion checks cover the prepared shared row layout. The page-specific ceiling remains below the global two-megabyte limit. |
-| news.html | 650,000 | Complete editorial News history; measured 612,868 bytes in hosted CI on PR #1340 on 19 December 2026 (past the 600,000 default page ceiling) after the S5 s(k^2 - 6) = k (k >= 9) breakthrough card joined the feed, and 582,663 bytes after tightening that card's inline math. The ceiling moves to 650,000 as a measured choice leaving 67,337 bytes of headroom. |
+| news.html | 700,000 | Complete editorial News history; measured 612,868 bytes in hosted CI on PR #1340 on 19 December 2026 (past the 600,000 default page ceiling) after the S5 s(k^2 - 6) = k (k >= 9) breakthrough card joined the feed, 582,663 bytes after tightening that card's inline math (ceiling 650,000), and 662,188 bytes locally on 23 December 2026 after Wave 5B added three S5 cards (T-464..T-467) and one S3 card (T-121..T-123, T-463, T-468). The ceiling moves to 700,000 as a measured choice leaving 37,812 bytes of headroom. |
 | papers/n11-lower-bounds-explainer.html | 1,500,000 | Four prepared font preferences and the authored paper content measure 1,417,498 bytes. |
 | papers/n11-threshold-bound-review.html | 900,000 | The 401-formula review measures 823,322 bytes after sharing font geometry. Its 842,245-byte edition passed three-run desktop/mobile, light/dark and no-JS checks with CLS ≤0.050 and LCP ≤836 ms. The ceiling leaves headroom above the measured edition. |
-| result/t-007.html | 1,100,000 | Complete broad scope history and prepared exact bounds measure 711,115 bytes. Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run 44221820600), and 811,974 once T-314 to T-326 (#1009) are listed at their thirteen counts (run 44221608402), about 1.3 KB a result, past the 800,000 ceiling, so the ceiling moves to 850,000 as a measured choice, room for about 29 more listed results. On 7 December 2026, once T-347 to T-354 (#1135) are listed at their eight counts, hosted run 47770935477 measures 851,590 bytes, past 850,000, so the ceiling moves to 900,000 as a measured choice, room for about 37 more listed results at 1.3 KB. On 7 December 2026, once Wave B (T-372 to T-375) joins the register, hosted run 47907146488 measures 900,587 bytes, past 900,000, so the ceiling moved to 950,000 as a measured choice, leaving 49,413 bytes of headroom. On 15 December 2026, once Wave 2B (T-398 to T-402) joins the register, hosted CI on PR #1256 measures 955,789 bytes, past 950,000, so the ceiling moved to 1,000,000 as a measured choice, leaving 44,211 bytes of headroom. On 19 December 2026, once T-424..T-429 (s(k^2 - 6) = k family and n = 106) join the register, hosted CI on PR #1340 measures 1,017,626 bytes (ceiling 1,050,000); Wave 2B (T-436..T-444) measures 1,044,875 bytes locally, so the ceiling moves to 1,100,000 as a measured choice leaving 55,125 bytes of headroom. Those are byte measurements only; the timing is owed under think-v4me. |
+| result/t-007.html | 1,150,000 | Complete broad scope history and prepared exact bounds measure 711,115 bytes. Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run 44221820600), and 811,974 once T-314 to T-326 (#1009) are listed at their thirteen counts (run 44221608402), about 1.3 KB a result, past the 800,000 ceiling, so the ceiling moves to 850,000 as a measured choice, room for about 29 more listed results. On 7 December 2026, once T-347 to T-354 (#1135) are listed at their eight counts, hosted run 47770935477 measures 851,590 bytes, past 850,000, so the ceiling moves to 900,000 as a measured choice, room for about 37 more listed results at 1.3 KB. On 7 December 2026, once Wave B (T-372 to T-375) joins the register, hosted run 47907146488 measures 900,587 bytes, past 900,000, so the ceiling moved to 950,000 as a measured choice, leaving 49,413 bytes of headroom. On 15 December 2026, once Wave 2B (T-398 to T-402) joins the register, hosted CI on PR #1256 measures 955,789 bytes, past 950,000, so the ceiling moved to 1,000,000 as a measured choice, leaving 44,211 bytes of headroom. On 19 December 2026, once T-424..T-429 (s(k^2 - 6) = k family and n = 106) join the register, hosted CI on PR #1340 measures 1,017,626 bytes (ceiling 1,050,000); Wave 2B (T-436..T-444) measures 1,044,875 bytes locally (ceiling 1,100,000). On 23 December 2026, once Wave 5B (T-463..T-468) joins the register, it measures 1,108,668 bytes locally, so the ceiling moves to 1,150,000 as a measured choice leaving 41,332 bytes of headroom. Those are byte measurements only; the timing is owed under think-v4me. |
 | result/t-019.html | 390,000 | Complete broad scope history and prepared exact bounds measure 299,697 bytes on main on 4 November 2026, 303 under the 300,000 result budget, and 300,264 once T-233 joined the results its counts rest on (n = 19): moving the ceiling to 350,000. On 19 December 2026, once T-424..T-429 join the register, the page measures 348,335 bytes (1,665 bytes under 350,000), so the ceiling moves to 390,000 as a measured choice leaving 41,665 bytes of headroom. Its timing was not re-measured; result/t-046.html's growth of the same kind is think-rp0d. |
-| result/t-045.html | 350,000 | Broad lower-bound scope history and prepared exact bounds measure 302,367 bytes in hosted CI on 15 December 2026 (PR #1268) once Wave 4 registers T-417..T-423 and promotes T-397 across its counts, past the 300,000 default result ceiling; the ceiling moves to 350,000 as a measured choice, leaving 47,633 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
-| result/t-046.html | 540,000 | Complete broad scope history and prepared exact bounds measure 355,078 bytes. On 31 October 2026 the page measures 401,561 bytes, past the 400,000 ceiling with T-252 listed at n = 44 among its 48 counts' register results; the ceiling moves to 450,000 as a measured choice, about 30 more listed results at 1.5 KB each. On 10 December 2026, once T-382 through T-386 joined the register (PR #1190 overview CI), the page measures 454,567 bytes, past 450,000, so the ceiling moves to 500,000 as a measured choice, leaving 45,433 bytes of headroom. Its timing was not re-measured. How the page scales is think-rp0d. |
+| result/t-045.html | 390,000 | Broad lower-bound scope history and prepared exact bounds measure 302,367 bytes in hosted CI on 15 December 2026 (PR #1268) once Wave 4 registers T-417..T-423 and promotes T-397 across its counts (ceiling 350,000), and 353,118 bytes locally on 23 December 2026 once Wave 5B registers T-463..T-468 across its counts, so the ceiling moves to 390,000 as a measured choice leaving 36,882 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
+| result/t-046.html | 595,000 | Complete broad scope history and prepared exact bounds measure 355,078 bytes. On 31 October 2026 the page measures 401,561 bytes, past the 400,000 ceiling with T-252 listed at n = 44 among its 48 counts' register results; the ceiling moves to 450,000 as a measured choice, about 30 more listed results at 1.5 KB each. On 10 December 2026, once T-382 through T-386 joined the register (PR #1190 overview CI), the page measures 454,567 bytes, past 450,000, so the ceiling moved to 500,000 and then 540,000. On 23 December 2026, once Wave 5B (T-463..T-468) joins its counts, it measures 557,535 bytes locally, so the ceiling moves to 595,000 as a measured choice leaving 37,465 bytes of headroom. Its timing was not re-measured. How the page scales is think-rp0d. |
 | result/t-056.html | 350,000 | Broad scope history and prepared exact bounds measure 300,713 bytes on 10 December 2026 once T-387 and T-388 join the register, past the 300,000 default result ceiling; the ceiling moves to 350,000 as a measured choice, leaving 49,287 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-058.html | 695,000 | Complete broad scope history and prepared exact bounds measure 509,332 bytes; hosted CI on 15 December 2026 (PR #1268) measures 602,854 bytes once Wave 4 joins its counts (moving to 650,000), and on 19 December 2026 once Wave 2C (T-445..T-453) joins its counts, it measures 651,052 bytes locally, so the ceiling moves to 695,000 as a measured choice leaving 43,948 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-068.html | 455,000 | The rectangle-density result's 34 counts, each with every register result on it, and prepared math measure 300,689 bytes on 2 November 2026, after T-184 and T-191 settled 76 and 95 among them, past the 300,000 a result page is given; the ceiling moved to 350,000 as a measured choice. On 12 December 2026, once T-391 joins the register at n = 26, the page measures 351,327 bytes locally, past 350,000, so the ceiling moves to 400,000 as a measured choice, leaving 48,673 bytes of headroom. A byte measurement only; the page's timing is owed under think-v4me. |
@@ -2409,12 +2415,12 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-085.html | 1,100,000 | Complete broad scope history and prepared exact bounds measure 694,374 bytes. Hosted run 44700685021 measures 796,607 bytes on main 935e79c36 on 20 November 2026, 3,393 under the 800,000 ceiling; run 44705338373 measures 798,150 on #1030's head (1,543 bytes) and run 44707408353 800,795 on #1024's, once T-328 to T-330 are listed at 127 (4,188 bytes, about 1.4 KB a result), past it. The ceiling moves to 850,000 as a measured choice: about 47,660 bytes stay once both land, room for about 34 more listed results at 1.4 KB. On 7 December 2026, hosted run 47814959378 measures 852,453 bytes once T-363 through T-366 join the register, past 850,000, so the ceiling moves to 900,000 as a measured choice, leaving 47,547 bytes of headroom. On 10 December 2026, once T-387 and T-388 join the register, the page measures 901,365 bytes, past 900,000, so the ceiling moves to 950,000 as a measured choice, leaving 48,635 bytes of headroom. On 15 December 2026 (PR #1267), once T-404 through T-416 join the register, the page measures 957,043 bytes, past 950,000, so the ceiling moves to 1,000,000 as a measured choice, leaving 42,957 bytes of headroom. On 19 December 2026, once T-430 through T-435 (#1277, #1326) join the register, the page measures 1,004,833 bytes locally, past 1,000,000, so the ceiling moves to 1,050,000 as a measured choice, leaving 45,167 bytes of headroom. Its timing was not re-measured, and is owed under think-v4me. |
 | result/t-098.html | 350,000 | Broad scope history and prepared exact bounds measure 300,447 bytes locally on 11 December 2026 once T-389 joins the register at n = 209, past the 300,000 default result ceiling; the ceiling moves to 350,000 as a measured choice, leaving 49,553 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-101.html | 425,000 | The exact certificate at 109, its register list there and prepared math measure 300,939 bytes on 18 November 2026 at PR #1029's db76300d2 (hosted run 44247789006), past the result budget of 300,000 once that list names T-327 (#1018), about 2.6 KB with its headline's prepared math. The ceiling moves to 325,000 as a measured choice, room for about nine more such rows. On 7 December 2026, hosted run 47814959378 measures 330,416 bytes once T-363 through T-366 join the register, past 325,000, so the ceiling moves to 375,000 as a measured choice, leaving 44,584 bytes of headroom. On 15 December 2026, hosted CI on PR #1268 measures 375,752 bytes once Wave 4 joins the register, past 375,000, so the ceiling moves to 425,000 as a measured choice, leaving 49,248 bytes of headroom. A byte measurement only; the page's timing is owed under think-v4me. |
-| result/t-124.html | 500,000 | Complete 178-case broad scope history and prepared exact bounds measured 304,237 bytes on 10 October 2026. On 10 December 2026, once T-379 (n = 31), T-380 (n = 161, 188), and T-381 (n = 20) joined its 178-case scope chain, the page measured 407,335 bytes locally, past 400,000, moving the ceiling to 450,000. On 19 December 2026, once T-424..T-429 (s(k^2 - 6) = k family and n = 106) joined its scope chain, the page measured 453,863 bytes locally, past 450,000, so the ceiling moves to 500,000 as a measured choice, leaving ~46.1 KB of headroom. Its timing was not re-measured; how a broad scope history scales is think-rp0d. |
+| result/t-124.html | 545,000 | Complete 178-case broad scope history and prepared exact bounds measured 304,237 bytes on 10 October 2026. On 10 December 2026, once T-379 (n = 31), T-380 (n = 161, 188), and T-381 (n = 20) joined its 178-case scope chain, the page measured 407,335 bytes locally, past 400,000, moving the ceiling to 450,000. On 19 December 2026, once T-424..T-429 (s(k^2 - 6) = k family and n = 106) joined its scope chain, the page measured 453,863 bytes locally (ceiling 500,000). On 23 December 2026, once Wave 5B (T-463 across 30 counts) joined its scope chain, it measures 507,190 bytes locally, so the ceiling moves to 545,000 as a measured choice leaving 37,810 bytes of headroom. Its timing was not re-measured; how a broad scope history scales is think-rp0d. |
 | result/t-155.html | 450,000 | Fifty-nine counts' exact regularized sides, their regularizations and prepared math measure 303,829 bytes initially and 405,633 bytes locally on 19 December 2026 after Wave 2C (T-445..T-453); ceiling moves to 450,000 leaving 44,367 bytes of headroom. |
 | result/t-174.html | 500,000 | The complete 68-case result and its 89-step history with prepared math measure 305,917 bytes. Three-run desktop/mobile, light/dark and no-JS checks pass: CLS <=0.001, LCP <=576 ms, longest task <=153 ms and blocking <=123 ms. Main measures 348,784 bytes on 16 November 2026 (31ddae6fe), and 353,469 once T-305 and T-309 (#1001) are listed at 127 and 305, about 2.3 KB a result, past the 350,000 ceiling, and 353,877 once they are adopted there in T-174's place, so the ceiling moves to 375,000 as a measured choice, room for about 9 more listed results. Hosted run 44700685021 measures 374,826 bytes on main 935e79c36 on 20 November 2026, 174 under the ceiling. Run 44705338373 measures 376,161 on #1030's head, its restated entries drawn superseded on T-174's chain and its new houses at 172 and 199 (1,335 bytes), and run 44707408353 379,014 on #1024's, once T-328 to T-330 are listed at 127 (4,188 bytes, about 1.4 KB a result); both are past 375,000, and the open imports at 268 and 270 add to the same chain. So the ceiling moves to 400,000 as a measured choice: about 19,650 bytes stay once both land, room for about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. On 7 December 2026, once T-347, T-350, T-351 and T-353 (#1135) supersede T-174 at 209, 240, 261 and 273, hosted run 47770935477 measures 400,022 bytes, past 400,000, so the ceiling moved to 450,000 as a measured choice, leaving ~50 KB. On 15 December 2026, once Wave 2B (T-398 to T-402) joins T-174's scope chain, hosted CI on PR #1256 measures 456,617 bytes, past 450,000, so the ceiling moves to 500,000 as a measured choice, leaving 43,383 bytes of headroom. Those are byte measurements only; the timing is owed under think-v4me. |
 | result/t-180.html | 750,000 | The closed form's result, its scope of 264 counts and prepared math measure 341,524 bytes, and 402,418 on 22 October 2026, when its register list on those counts reached 138 results. At about 1.5 KB a listed result the room is about 32 more; think-v4me owns the runway and re-measures the page, its timing included, before it passes 440,000 bytes. It passed that mark unmeasured: 448,598 bytes on 31 October 2026 before T-261, and 449,867 with T-261 listed at 233 of its counts (1,269 bytes). On 2 November 2026 it measures 450,697 bytes, after T-184 and T-191 settled 76 and 95 among its counts, so the ceiling moves to 475,000 as a measured choice. Those are byte measurements only; the timing is owed under think-v4me, whose trigger has passed. Hosted run 42661656618 measures 474,579 bytes on main 20f844dbf on 9 November 2026, and run 42674158193 477,057 once T-282 and T-283 (#935, #936) are listed at 172 and 270, about 1.24 KB a result, so the ceiling moves to 500,000 as a measured choice, room for about 18 more listed results; the timing is still think-v4me's. Hosted run 43662981013 measures 501,700 bytes on 15 November 2026 once T-301 and T-302 (#984, #985) are listed at 228 and 147, 2,276 bytes for the two, against 499,424 on #986's head 4544c4c96, so the ceiling moves to 525,000 as a measured choice, room for about 20 more listed results at about 1.14 KB each; the timing is still think-v4me's. Main measures 514,271 bytes on 18 November 2026 (a1a8d0aae, run 44221820600), and 531,877 once T-314 to T-326 (#1009) are listed at their thirteen counts (run 44221608402), about 1.35 KB a result, past 525,000, so the ceiling moves to 550,000 as a measured choice, room for about 13 more listed results; the timing is still think-v4me's. Hosted run 44908838826, overview job 136860280935, measures 550,770 bytes on 21 November 2026 after T-336 is listed at 305, 770 bytes above the 550,000 ceiling. This path alone moves to 575,000 as a measured choice, leaving 24,230 bytes of room while preserving the complete result chain. On 7 December 2026, hosted run 47785501977 (overview job 146515132492) measures 579,127 bytes once T-355 through T-361 are listed, past 575,000, so the ceiling moves to 625,000 as a measured choice, leaving 45,873 bytes of room. On 13 December 2026, once T-392 through T-397 join the register, the page measures 630,213 bytes locally, past 625,000, so the ceiling moved to 675,000 as a measured choice, leaving 44,787 bytes of room. On 19 December 2026, once T-424..T-429 join the register, hosted CI on PR #1340 measures 687,471 bytes, past 675,000, so the ceiling moves to 725,000 as a measured choice, leaving 37,529 bytes of room. On 20 December 2026, once T-180 is promoted to V3/C3 alongside companion audit T-456 (#1350), the page measures 711,333 bytes locally, so the ceiling moves to 750,000 as a measured choice, leaving 38,667 bytes of headroom. This is a byte measurement only; the timing remains owed under think-v4me. |
 | result/t-233.html | 350,000 | Broad lower-bound scope history and prepared exact bounds measure 301,045 bytes locally on 15 December 2026 once T-403 (#1246) joins its counts, past the 300,000 default result ceiling; the ceiling moves to 350,000 as a measured choice, leaving 48,955 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
-| result/t-261.html | 675,000 | The grade-C local minima at 233 counts, the scopes of its three evidence entries and prepared math measure 470,189 bytes on 31 October 2026, as T-124's roster of 178 configurations needs its own exception. Hosted run 44247789006 measures 502,411 bytes on 18 November 2026 at PR #1029's db76300d2, past 500,000 once its register list at 108 and 109 names T-327 (#1018) after #1009's thirteen results (T-314 to T-326), so the ceiling moves to 525,000 as a measured choice, 22,589 bytes of room, about nine more such rows at about 2.4 KB. On 7 December 2026, hosted run 47785501977 (overview job 146515132492) measures 528,069 bytes once T-355 through T-361 are listed, past 525,000, so the ceiling moves to 575,000 as a measured choice, leaving 46,931 bytes of room. On 10 December 2026, once T-382 through T-386 joined the register (PR #1190 overview CI), the page measures 577,511 bytes, past 575,000, so the ceiling moved to 625,000 as a measured choice, leaving 47,489 bytes of headroom. On 19 December 2026, once T-424..T-429 join the register, hosted CI on PR #1340 measures 626,617 bytes, past 625,000, so the ceiling moves to 675,000 as a measured choice, leaving 48,383 bytes of headroom. A byte measurement only; the page's timing is owed under think-v4me. |
+| result/t-261.html | 725,000 | The grade-C local minima at 233 counts, the scopes of its three evidence entries and prepared math measure 470,189 bytes on 31 October 2026, as T-124's roster of 178 configurations needs its own exception. Hosted run 44247789006 measures 502,411 bytes on 18 November 2026 at PR #1029's db76300d2, past 500,000 once its register list at 108 and 109 names T-327 (#1018) after #1009's thirteen results (T-314 to T-326), so the ceiling moves to 525,000 as a measured choice, 22,589 bytes of room, about nine more such rows at about 2.4 KB. On 7 December 2026, hosted run 47785501977 (overview job 146515132492) measures 528,069 bytes once T-355 through T-361 are listed, past 525,000, so the ceiling moves to 575,000 as a measured choice, leaving 46,931 bytes of room. On 10 December 2026, once T-382 through T-386 joined the register (PR #1190 overview CI), the page measures 577,511 bytes, past 575,000, so the ceiling moved to 625,000 as a measured choice, leaving 47,489 bytes of headroom. On 19 December 2026, once T-424..T-429 join the register, hosted CI on PR #1340 measures 626,617 bytes (ceiling 675,000). On 23 December 2026, once Wave 5B (T-463 across 30 counts) joins its scope chain, it measures 689,841 bytes locally, so the ceiling moves to 725,000 as a measured choice leaving 35,159 bytes of headroom. A byte measurement only; the page's timing is owed under think-v4me. |
 | result/t-372.html | 440,000 | Broad 56-count lower-bound scope history and prepared exact bounds measure 351,510 bytes in hosted run 47907146488 on 7 December 2026 (ceiling 400,000) and 399,181 bytes locally on 19 December 2026 after Wave 2B (T-436..T-444), so the ceiling moves to 440,000 as a measured choice leaving 40,819 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-374.html | 350,000 | Broad scope history and prepared exact bounds measure 307,443 bytes in hosted CI on PR #1340 on 19 December 2026 once T-424..T-429 join the register, past the 300,000 default result ceiling; the ceiling moves to 350,000 as a measured choice, leaving 42,557 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-375.html | 500,000 | Broad 95-count lower-bound scope history and prepared exact bounds measure 367,140 bytes in hosted run 47907146488 on 7 December 2026, past the 300,000 default result ceiling; the ceiling moved to 420,000. On 19 December 2026, once T-424..T-429 join its counts, hosted CI on PR #1340 measures 425,500 bytes, past 420,000, so the ceiling moved to 460,000. On 23 December 2026, once T-460..T-462 join, hosted CI on PR #1386 measures 460,064 bytes, past 460,000, so the ceiling moves to 500,000 as a measured choice, leaving 39,936 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
@@ -2423,6 +2429,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-403.html | 815,000 | Broad 220-count lower-bound scope history and prepared exact bounds measure 666,102 bytes locally on 15 December 2026 at registration (#1246), moving the ceiling to 720,000. On 19 December 2026, once T-424..T-429 join its counts, the page measures 719,015 bytes (moving to 760,000), and once Wave 2C (T-445..T-453) joins its counts, it measures 773,014 bytes locally, so the ceiling moves to 815,000 as a measured choice leaving 41,986 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-440.html | 730,000 | Broad 205-count lower-bound scope history and prepared exact bounds measure 678,321 bytes locally on 19 December 2026 at Wave 2B registration (#1325), past the 300,000 default result ceiling; the ceiling moves to 730,000 as a measured choice leaving 51,679 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-456.html | 750,000 | Companion audit to T-180 covering the same 264 non-square counts (n = 50..323) and their complete result chain measures 704,783 bytes locally on 20 December 2026, past the 300,000 default result ceiling; the ceiling moves to 750,000 as a measured choice matching result/t-180.html, leaving 45,217 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
+| result/t-463.html | 345,000 | Thirty-count exact-side and strict local-minimality scope history (issue #1385) measures 304,197 bytes locally on 23 December 2026 at Wave 5B registration, past the 300,000 default result ceiling; the ceiling moves to 345,000 as a measured choice leaving 40,803 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | results.html | 1,700,000 | On 13 December 2026 (think-v1qe) replacing the 391 per-row result popovers on results.html with one shared result popover (`pop-result`, mirroring `frontier.html`'s case popover) while keeping KPress/KaTeX sans math in table cells reduces the 391-result page from 1,999,898 to 1,325,724 source bytes (-674,174 bytes, -33.7%) at a 90th-percentile row of 4,503 bytes. The measured ceiling tightens from 2,000,000 to 1,700,000 bytes (300,000 below HARD_HTML_LIMIT), leaving 374,276 bytes of headroom (82 rows at 4,503 bytes with 5,030 bytes to spare, room through 473 results) and 674,276 bytes (149 rows, through 540 results) to the global hard limit; timing was not re-measured. On 7 December 2026 Wave B registers T-372 to T-375, bringing the register to 375 results at 1,924,155 source bytes, past the 1,900,000 ceiling (and past the 20 November room count of 367). At a 90th-percentile row of 4,495 bytes the ceiling moves to 2,000,000, the 100,000-byte step that think-k8vt sets for intake and the global hard limit, leaving 75,845 bytes (16 rows at that cost with 3,925 bytes to spare, room through 391 results); timing was not re-measured, and lightening stays think-v1qe's. On 20 November 2026 #1035 carries T-057's sources down the chain at 211, 182 and 156 and registers no result; its credit lines add 3,441 bytes to the 327-result page, which measures 1,716,490 source bytes against main's 1,713,049. At a 90th-percentile row of 4,512 bytes the room through 346 results projects to 1,802,218 bytes in hosted run 44271657178, past the 1,800,000 ceiling. The ceiling moves to 1,900,000, the 100,000-byte step that think-k8vt sets for intake, which leaves 183,510 bytes, 40 rows at that row cost with 3,030 bytes to spare, so the room runs through 367 results and the imports of the following days fit without another raise. The 2,000,000-byte hard limit is then about 62 rows away. The page's timing was not re-measured, and the lightening stays think-v1qe's. On 18 November 2026 the 326-result page measures 1,706,120 bytes in hosted run 44221608402, past the 1,700,000 ceiling, once #1009's import registers T-314 to T-326 on top of T-310 to T-313; the room the 12 November note expected through 318 results was used, and eight more registrations fitted in its margin. Main measures 1,660,295 bytes at 313 results the same day (run 44221820600), so the thirteen cost about 3.5 KB each. At a 90th-percentile row of 4,507 bytes the ceiling moves to 1,800,000 as the same measured choice, which leaves 93,880 bytes, 20 rows at that row cost with 3,740 bytes to spare, so the room runs through 346 results; its timing was not re-measured, and the lightening stays think-v1qe's. On 12 November 2026 the 297-result page measures 1,600,513 bytes in hosted run 43182861315, past the 1,600,000 ceiling, once #967's import registers T-297; the room the 5 November note expected through 291 results was used, and six more registrations fitted in its margin. Measured locally the page is 1,600,513 source bytes at a 90th-percentile row of 4,587 bytes. The ceiling moves to 1,700,000 as the same measured choice, which leaves 99,487 source bytes, 21 rows at that row cost with 3,160 bytes to spare, so the room runs through 318 results; its timing was not re-measured, and the lightening stays think-v1qe's. On 5 November 2026 the 273-result page measures 1,510,022 bytes in hosted run 42112356624, past the 1,500,000 ceiling, when one intake (#914) registers seven results, T-267 to T-273, at once; the room the 26 October note expected through 267 results was used as it said. Measured locally the page is 1,511,394 source bytes at a 90th-percentile row of 4,661 bytes. The ceiling moves to 1,600,000 as the same measured choice, which leaves 88,606 source bytes, 18 rows at that row cost with a margin, so the room runs through 291 results; its timing was not re-measured, and the lightening stays think-v1qe's. After the review and the adoptions of the same seven results the page measures 1,512,211 bytes on 6 November 2026, so 18 rows at 4,661 bytes reach 1,596,109, 3,891 bytes below the ceiling at 291 results, less than one row. On 26 October 2026 the 250-result page measures 1,418,298 bytes, past the 1,400,000 ceiling with T-248 to T-251, at a 90th-percentile row of 4,674 bytes; recent arrivals live on their own page and cost the archive nothing. The ceiling moves to 1,500,000 as a measured choice, which leaves 81,702 bytes, about 17 rows, so the room runs through 267 results; its timing was not re-measured, and the lightening stays think-v1qe's. On 22 October 2026 the complete 228-result page measured 1,324,108 bytes with shared popover expand/close controls, versus 1,248,215 on main. Reusing KPress sprite glyphs removes 80,940 bytes compared with repeating their SVG paths. Full result bodies remain fetched on demand. The 1,400,000-byte ceiling leaves 75,892 bytes, about 15 more rows at the measured P90 row plus recent-arrival entry cost of 4,917 bytes. The upstream 238-result runway target is retained. Three-run desktop/mobile light/dark and no-JS checks passed with CLS 0, maximum per-scenario medians of 444 ms LCP, 197 ms longest task and 155 ms blocking. Concurrent builds make these advisory measurements, not a controlled performance comparison. Evidence is tracked in think-xgqg; future runway work remains under think-v1qe. |
 | synopsis/the-program-at-a-glance.html | 900,000 | Main measures 749,619 bytes on 13 December 2026 with the reviews of #1218 and #1227, 381 under the earlier ceiling of 750,000, and the two reviews of #1224 and #1225 bring it to 750,294: about 340 bytes for one review row. Wave 2D (#1344 review and T-454) measures 852,681 bytes in hosted CI on 20 December 2026, so the ceiling moves to 900,000 as a measured choice well inside the hard limit. How the page scales is think-3d9e. |
 | tutorial-advanced.html | 800,000 | The advanced tutorial retains the original technical derivations and reference tables; the complete authored text and prepared formulas measure 771,603 bytes. |

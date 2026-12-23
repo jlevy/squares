@@ -1,0 +1,157 @@
+{
+  "schema": "squares.review.mutants/v1",
+  "review_date_utc": "2026-12-23",
+  "archive_controls_py": {
+    "total_controls": 15,
+    "all_rejected": true,
+    "counts": [106, 152, 177],
+    "classes_per_count": [
+      "wall -1e-50 (rejected at wall 0)",
+      "overlap 1e-50 (rejected at pair 0 1 / 0 41 / 0 1)",
+      "side +1e-50 inside reported interval (rejected at P(S) nonzero)",
+      "constant term +1 (rejected at root not bracketed)",
+      "missing square (rejected at wrong count)"
+    ]
+  },
+  "independent_reviewer_mutants": {
+    "total_mutant_records": 16,
+    "executed_route_checks": {
+      "fast_py": {"run": 15, "rejected": 15},
+      "verify_exact_py": {"run": 15, "rejected": 15},
+      "devtools_check_algebraic_witness_independent": {"run": 7, "rejected": 7},
+      "total": {"run": 37, "rejected": 37}
+    },
+    "all_executed_rejections_confirmed": true,
+    "wall_seconds": 988.991,
+    "mutants": [
+      {
+        "mutant": "M1_shrink_side_1e-40",
+        "n": 106,
+        "perturbation": "subtract 10^-40 from constant term of S in K",
+        "fast": {"rejected": true, "reason": "ValueError: P(S) nonzero", "seconds": 2.028},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: p(S) != 0 mod f", "seconds": 33.962},
+        "independent": {"rejected": null, "reason": "tested at n=177", "seconds": null}
+      },
+      {
+        "mutant": "M2_perturb_center_wall_1e-40",
+        "n": 106,
+        "perturbation": "shift square 0 x by -10^-40 (outward left-wall violation)",
+        "fast": {"rejected": true, "reason": "ValueError: wall 0", "seconds": 0.994},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: square 0: corner outside the box (or not proved inside)", "seconds": 32.725},
+        "independent": {"rejected": true, "reason": "1 squares leave the container: 1", "seconds": 145.376}
+      },
+      {
+        "mutant": "M3_perturb_center_overlap_1e-40",
+        "n": 106,
+        "perturbation": "shift square 0 x by +10^-40 (overlap with square 1)",
+        "fast": {"rejected": true, "reason": "ValueError: pair 0 1", "seconds": 1.138},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: pair (0, 1): no separating line proved", "seconds": 24.915},
+        "independent": {"rejected": null, "reason": "tested at n=152", "seconds": null}
+      },
+      {
+        "mutant": "M4_corrupt_polynomial_coeff",
+        "n": 106,
+        "perturbation": "increment constant term of side poly P(s) by +1 (source) and field poly f(t) by +1 (witness)",
+        "fast": {"rejected": true, "reason": "ValueError: root not bracketed", "seconds": 0.346},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: p(S) != 0 mod f", "seconds": 27.602},
+        "independent": {"rejected": true, "reason": "WitnessFormatError: the isolating interval holds no single root", "seconds": 29.199}
+      },
+      {
+        "mutant": "M5_tilt_u_1e-40",
+        "n": 106,
+        "perturbation": "add 10^-40 to square 0 half-angle parameter u",
+        "fast": {"rejected": true, "reason": "ValueError: wall 0", "seconds": 0.833},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: square 0: corner outside the box (or not proved inside)", "seconds": 25.144},
+        "independent": {"rejected": null, "reason": "n/a (source half-angle representation)", "seconds": null}
+      },
+      {
+        "mutant": "M6_corrupt_witness_basis_1e-40",
+        "n": 106,
+        "perturbation": "add 10^-40 to square 1 basis c component in converted Witness/v2",
+        "fast": {"rejected": null, "reason": "n/a (witness-only)", "seconds": null},
+        "verify_exact": {"rejected": null, "reason": "n/a (witness-only)", "seconds": null},
+        "independent": {"rejected": true, "reason": "square 1: its first axis is not a unit vector; square 1: its second axis is not a unit vector; 1 squares leave the container: 1", "seconds": 145.503}
+      },
+      {
+        "mutant": "M1_shrink_side_1e-40",
+        "n": 152,
+        "perturbation": "subtract 10^-40 from constant term of S in K",
+        "fast": {"rejected": true, "reason": "ValueError: P(S) nonzero", "seconds": 1.53},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: p(S) != 0 mod f", "seconds": 34.84},
+        "independent": {"rejected": null, "reason": "tested at n=177", "seconds": null}
+      },
+      {
+        "mutant": "M2_perturb_center_wall_1e-40",
+        "n": 152,
+        "perturbation": "shift square 0 x by -10^-40 (outward left-wall violation)",
+        "fast": {"rejected": true, "reason": "ValueError: wall 0", "seconds": 1.115},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: square 0: corner outside the box (or not proved inside)", "seconds": 27.167},
+        "independent": {"rejected": null, "reason": "tested at n=106", "seconds": null}
+      },
+      {
+        "mutant": "M3_perturb_center_overlap_1e-40",
+        "n": 152,
+        "perturbation": "shift square 0 x by +10^-40 (overlap with square 41)",
+        "fast": {"rejected": true, "reason": "ValueError: pair 0 41", "seconds": 1.387},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: pair (0, 41): no separating line proved", "seconds": 26.428},
+        "independent": {"rejected": true, "reason": "1 overlapping pairs: squares 1 and 42 overlap", "seconds": 133.575}
+      },
+      {
+        "mutant": "M4_corrupt_polynomial_coeff",
+        "n": 152,
+        "perturbation": "increment constant term of side poly P(s) by +1 (source) and field poly f(t) by +1 (witness)",
+        "fast": {"rejected": true, "reason": "ValueError: root not bracketed", "seconds": 0.588},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: p(S) != 0 mod f", "seconds": 32.85},
+        "independent": {"rejected": true, "reason": "WitnessFormatError: the isolating interval holds no single root", "seconds": 55.231}
+      },
+      {
+        "mutant": "M5_tilt_u_1e-40",
+        "n": 152,
+        "perturbation": "add 10^-40 to square 0 half-angle parameter u",
+        "fast": {"rejected": true, "reason": "ValueError: wall 0", "seconds": 1.221},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: square 0: corner outside the box (or not proved inside)", "seconds": 24.672},
+        "independent": {"rejected": null, "reason": "n/a (source half-angle representation)", "seconds": null}
+      },
+      {
+        "mutant": "M1_shrink_side_1e-40",
+        "n": 177,
+        "perturbation": "subtract 10^-40 from constant term of S in K",
+        "fast": {"rejected": true, "reason": "ValueError: P(S) nonzero", "seconds": 0.493},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: p(S) != 0 mod f", "seconds": 11.635},
+        "independent": {"rejected": true, "reason": "20 squares leave the container: 1, 2, 3, 4, 5, 6, 7, 8", "seconds": 78.203}
+      },
+      {
+        "mutant": "M2_perturb_center_wall_1e-40",
+        "n": 177,
+        "perturbation": "shift square 0 x by -10^-40 (outward left-wall violation)",
+        "fast": {"rejected": true, "reason": "ValueError: wall 0", "seconds": 0.689},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: square 0: corner outside the box (or not proved inside)", "seconds": 20.628},
+        "independent": {"rejected": null, "reason": "tested at n=106", "seconds": null}
+      },
+      {
+        "mutant": "M3_perturb_center_overlap_1e-40",
+        "n": 177,
+        "perturbation": "shift square 0 x by +10^-40 (overlap with square 1)",
+        "fast": {"rejected": true, "reason": "ValueError: pair 0 1", "seconds": 1.521},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: pair (0, 1): no separating line proved", "seconds": 21.407},
+        "independent": {"rejected": null, "reason": "tested at n=152", "seconds": null}
+      },
+      {
+        "mutant": "M4_corrupt_polynomial_coeff",
+        "n": 177,
+        "perturbation": "increment constant term of side poly P(s) by +1 (source) and field poly f(t) by +1 (witness)",
+        "fast": {"rejected": true, "reason": "ValueError: root not bracketed", "seconds": 0.316},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: p(S) != 0 mod f", "seconds": 15.79},
+        "independent": {"rejected": true, "reason": "WitnessFormatError: the isolating interval holds no single root", "seconds": 10.928}
+      },
+      {
+        "mutant": "M5_tilt_u_1e-40",
+        "n": 177,
+        "perturbation": "add 10^-40 to square 0 half-angle parameter u",
+        "fast": {"rejected": true, "reason": "ValueError: wall 0", "seconds": 0.68},
+        "verify_exact": {"rejected": true, "reason": "AssertionError: square 0: corner outside the box (or not proved inside)", "seconds": 16.139},
+        "independent": {"rejected": null, "reason": "n/a (source half-angle representation)", "seconds": null}
+      }
+    ]
+  }
+}

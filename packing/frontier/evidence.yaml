@@ -80284,6 +80284,741 @@ evidence:
       third-party source bytes retained in Git under OR-18.
     source_reviewed: '2026-12-23'
 
+  - id: E-n106-de-winter-1361-exact-replay
+    claim: upper-bound
+    scope:
+      n_values:
+        - 106
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter exact replay T121 T123 2026-12-21]'
+    certificate: packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json
+    replay: >-
+      Extract SquareMath-419-Replay.zip (SHA-256
+      f19e300238b33ed26c33ec48239b155fb9612125fd11b77ad0cbc82ee7cbfe65, 82/82 SHA256SUMS,
+      47/47 evand/square-packing Git blobs at f58a01774a73 and 6bbae379d23b) outside Git
+      and replay all three independent exact algebraic routes under CPython 3.14.7:
+      python3 -I verify_exact.py data/106.gz (VALID: 512 eq, 2,508 gt, 5,234 disc),
+      devtools.check_algebraic_witness_independent witnesses/106.json.gz (76.65 s, pass:
+      324 tested, 5,241 sweep, 232 touch), and python3 fast.py 106 (pass: 290 axis,
+      5,275 disc), plus SymPy irreducibility/squarefreeness/Sturm isolation/rebinding,
+      T-098 pose-lineage check (max displacement 2.512e-15), and negative mutants M1-M6.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1361-fast-replay
+      - V-de-winter-1361-review-audit
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 106 squares, 5,565 unordered pairs, degree-32 primitive irreducible minimal
+          polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact
+          Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M6
+          across three independent exact algebraic routes.
+        checked: 5565
+        of: 5565
+    limitations: >-
+      Certifies finite feasibility and exact degree-32 algebraic side identity
+      (s(106) <= 10.8229080441328475550862078628886723275248..., 1.08229e-19 below
+      T-098’s standing rational ceiling) for Francisco Couzo and Evan Daniel’s n = 106
+      packing. Establishes no global optimality, local minimality, or rigidity. Zero
+      third-party source or witness bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n152-de-winter-1361-exact-replay
+    claim: upper-bound
+    scope:
+      n_values:
+        - 152
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter exact replay T121 T123 2026-12-21]'
+    certificate: packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json
+    replay: >-
+      Extract SquareMath-419-Replay.zip (SHA-256
+      f19e300238b33ed26c33ec48239b155fb9612125fd11b77ad0cbc82ee7cbfe65, 82/82 SHA256SUMS,
+      47/47 evand/square-packing Git blobs at f58a01774a73 and 6bbae379d23b) outside Git
+      and replay all three independent exact algebraic routes under CPython 3.14.7:
+      python3 -I verify_exact.py data/152.gz (VALID: 856 eq, 3,584 gt, 10,974 disc),
+      devtools.check_algebraic_witness_independent witnesses/152.json.gz (82.56 s, pass:
+      491 tested, 10,985 sweep, 398 touch), and python3 fast.py 152 (pass: 443 axis,
+      11,033 disc), plus SymPy irreducibility/squarefreeness/Sturm isolation/rebinding,
+      T-098 pose-lineage check (max displacement 9.930e-16), and negative mutants M1-M5.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1361-fast-replay
+      - V-de-winter-1361-review-audit
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 152 squares, 11,476 unordered pairs, degree-40 primitive irreducible minimal
+          polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact
+          Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M5
+          across three independent exact algebraic routes.
+        checked: 11476
+        of: 11476
+    limitations: >-
+      Certifies finite feasibility and exact degree-40 algebraic side identity
+      (s(152) <= 12.8307188009766099548655164554012486973366..., 1.28307e-19 below
+      T-098’s standing rational ceiling) for Francisco Couzo and Evan Daniel’s n = 152
+      packing. Establishes no global optimality, local minimality, or rigidity. Zero
+      third-party source or witness bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n177-de-winter-1361-exact-replay
+    claim: upper-bound
+    scope:
+      n_values:
+        - 177
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter exact replay T121 T123 2026-12-21]'
+    certificate: packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json
+    replay: >-
+      Extract SquareMath-419-Replay.zip (SHA-256
+      f19e300238b33ed26c33ec48239b155fb9612125fd11b77ad0cbc82ee7cbfe65, 82/82 SHA256SUMS,
+      47/47 evand/square-packing Git blobs at f58a01774a73 and 6bbae379d23b) outside Git
+      and replay all three independent exact algebraic routes under CPython 3.14.7:
+      python3 -I verify_exact.py data/177.gz (VALID: 1,042 eq, 4,118 gt, 14,994 disc),
+      devtools.check_algebraic_witness_independent witnesses/177.json.gz (62.77 s, pass:
+      572 tested, 15,004 sweep, 493 touch), and python3 fast.py 177 (pass: 531 axis,
+      15,045 disc), plus SymPy irreducibility/squarefreeness/Sturm isolation/rebinding,
+      T-098 pose-lineage check (max displacement 2.047e-14), and negative mutants M1-M5.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1361-fast-replay
+      - V-de-winter-1361-review-audit
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 177 squares, 15,576 unordered pairs, degree-32 primitive irreducible minimal
+          polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact
+          Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M5
+          across three independent exact algebraic routes.
+        checked: 15576
+        of: 15576
+    limitations: >-
+      Certifies finite feasibility and exact degree-32 algebraic side identity
+      (s(177) <= 13.8229797341694486000936530989389194393475..., 1.38230e-19 below
+      T-098’s standing rational ceiling) for Francisco Couzo and Evan Daniel’s n = 177
+      packing. Establishes no global optimality, local minimality, or rigidity. Zero
+      third-party source or witness bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-de-winter-1385-exact-sides-30-report
+    claim: derived-structure
+    scope:
+      n_values:
+        - 68
+        - 90
+        - 103
+        - 105
+        - 108
+        - 110
+        - 127
+        - 131
+        - 132
+        - 155
+        - 156
+        - 176
+        - 180
+        - 181
+        - 182
+        - 204
+        - 208
+        - 211
+        - 229
+        - 232
+        - 234
+        - 238
+        - 239
+        - 264
+        - 271
+        - 272
+        - 299
+        - 305
+        - 306
+        - 308
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter exact sides 30 counts 2026-12-23]'
+    certificate: packing/resources/web/de-winter-1385-review-2026-12-23/out/custody.json
+    replay_status: not-attempted
+    verifiers:
+      - V-de-winter-1385-source-exact
+    limitations: >-
+      Source report of Joost de Winter’s issue #1385
+      (JoostdeWinter/square-packing@f6ec49eba070, attachments/exact-sides-30.zip, MIT
+      code / CC BY 4.0 data): exact Krawczyk-isolated implicit/angle side descriptions,
+      complete geometric feasibility, strict reduced-model local minimality, and short
+      exact rational formulas in at most three half-angle tangents across all 30 remaining
+      counts below 325 (31 packings including old and #1372 n = 110). Claims no new upper
+      bounds and omits minimal polynomials; locally replayed and independently
+      re-implemented in E-de-winter-1385-exact-sides-30-replay.
+    source_reviewed: '2026-12-23'
+
+  - id: E-de-winter-1385-exact-sides-30-replay
+    claim: derived-structure
+    scope:
+      n_values:
+        - 68
+        - 90
+        - 103
+        - 105
+        - 108
+        - 110
+        - 127
+        - 131
+        - 132
+        - 155
+        - 156
+        - 176
+        - 180
+        - 181
+        - 182
+        - 204
+        - 208
+        - 211
+        - 229
+        - 232
+        - 234
+        - 238
+        - 239
+        - 264
+        - 271
+        - 272
+        - 299
+        - 305
+        - 306
+        - 308
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter exact sides 30 counts 2026-12-23]'
+    certificate: packing/resources/web/de-winter-1385-review-2026-12-23/out/replay_receipts.json
+    replay: >-
+      Extract attachments/exact-sides-30.zip (SHA-256
+      adeb0fed762b70f1116187611df4e6ce9267aa89791064979a03ade65c8cb643, 102/102 SHA256SUMS)
+      from JoostdeWinter/square-packing@f6ec49eba070 outside Git; run python3 -IB check.py
+      (9.74 s wall / 6.78 s CPU), check.py --reject (8/8 in 0.38 s), second_check.py (2.15 s
+      at >= 200 digits), all 7 standalone pinwheel/band checkers, and the independent Gemini
+      exact integer [lo, hi] Krawczyk/geometry/minimality verifier (13.155 s, zero shared
+      code or trial inverses, kappa <= 2.08e-9, 31/31 symbolic FORMULAS.md checks, 30/30
+      frontier comparisons, D4 witness matches, and 12/12 negative mutants rejected).
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1385-review-independent
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All 31 packings across 30 counts below 325 (5,934 squares, 642,429 unordered
+          pairs, 23,736 walls, 26 first-order + 5 second-order reduced-model local minima,
+          31 short rational formulas) independently certified in exact integer interval
+          arithmetic with zero shared code or trial inverses, plus full producer replay
+          and 12/12 negative mutants rejected.
+        checked: 31
+        of: 31
+    limitations: >-
+      Strict local minimality applies in the active/core coordinates of each reduced
+      contact model (rattlers may move at fixed side L*, F1). Minimal polynomials for L
+      are omitted (F4) and no new upper bound is claimed. Independent re-implementation
+      was written after reading the producer’s code (clean_room: false) by a third distinct
+      AI family (Gemini vs OpenAI GPT-6.3 Astra and Anthropic Claude Opus 5.6); not a human
+      oversight record. Zero third-party source bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n030-de-winter-1368-report
+    claim: exact-value
+    scope:
+      n_values:
+        - 30
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s30 optimality 2026-12-22]'
+    certificate: packing/resources/web/de-winter-1368-review-2026-12-23/programs/source-pin.json
+    replay_status: not-attempted
+    verifiers:
+      - V-de-winter-1368-source-solver
+    external_review:
+      state: informally-verified
+      date: '2026-12-23'
+      reviewed_by: >-
+        Claude (Anthropic), Pass-1 blind Stage 4 review lane r30, and Gemini (Google),
+        Pass-2 distinct-family Stage 4 mathematical and code audit
+      note: >-
+        Pass 1 (docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md)
+        verified the scaling reduction, 33-mark cover, 2,751-class count, schedule
+        partition, and 280 sampled classes; Pass 2 (distinct-family Gemini,
+        docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md) audited
+        the Group-Width Lemma and all 13 C++ search rules line by line (0 defects), replayed
+        all 2,751/2,751 classes locally (5.2029 search CPU-h, bit-identical canonical
+        SHA-256 b392db01...), verified strict fatal UBSan across moving.cpp (1,666/1,666
+        cases) and all 11 active modes (0 trips), and passed 8/8 negative mutants.
+    limitations: >-
+      Joost de Winter’s issue #1368 (JoostdeWinter/square-packing@1f416463539f, s30_proof/,
+      MIT licence) reports s(30) = 6 via a 2,751-class integer search (single-implementation
+      counter solver, F1) plus the ~100 KB prose Group-Width Lemma closing the 164
+      conditional classes (F2). Accompanied by E-n030-de-winter-1368-pass2-proof-audit at
+      V3/C2 while unconditional C3 awaits proof-assistant formalization of the Group-Width
+      Lemma or a second independent / certificate-exporting solver.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n030-de-winter-1368-pass2-proof-audit
+    claim: exact-value
+    scope:
+      n_values:
+        - 30
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[de Winter s30 optimality 2026-12-22]'
+    certificate: packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/SUMMARY.json
+    replay: >-
+      Clone JoostdeWinter/square-packing@1f416463539f3f92fbbd0c2ed602846517ac54ee outside
+      Git; verify outer and inner SHA256SUMS, cover.py, initial.py, count.py, moving.cpp,
+      ninth.py, check_ninth.py, and all 8 built-in C++ controls; run python3 run.py full
+      --jobs 8 across all 2,751/2,751 zero-margin classes (5,412.1 s wall / 5.2029 search
+      CPU-h, 1,360,510 nodes, 5,470,722 terminals, 0 wall margin, canonical deterministic
+      SHA-256 b392db01f90582a61799a3556fabb9be1d7068a13606ec48d47d035385f3122e matching
+      upstream evidence/full-run.csv identically); run strict fatal UBSan on moving.cpp
+      (1,666/1,666 cases) and 13 solver classes spanning all 11 active schedule modes (0
+      trips, exact counter parity); and execute 8/8 negative mutants (M1-M8), accompanying
+      the Pass-2 distinct-family line-by-line audit of the Group-Width Lemma and all 13
+      C++ search rules.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1368-source-solver
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Full 2,751/2,751-class local replay with bit-identical canonical SHA-256 parity,
+          strict fatal UBSan across moving.cpp (1,666/1,666) and all 11 active solver modes,
+          8/8 negative mutant controls, and distinct-family Gemini line-by-line audit of the
+          Group-Width Lemma (Rays.md, SharpRays.md s1, Moving.md, ProofNinth.md, RankSpan.md)
+          and all 13 C++ search rules.
+        checked: 2751
+        of: 2751
+    proof:
+      source: >-
+        docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md (Pass-2
+        distinct-family Gemini audit complementing Pass-1 review
+        docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md).
+      theorem: >-
+        s(30) = 6 for unrestricted unit-square packing with independent rotations and
+        disjoint interiors: 30 unit squares pack in [0, 6]^2 by the trivial grid, and no
+        30 pairwise disjoint closed unit squares fit strictly inside (0, 6)^2 (combining
+        the 33-mark cover, 2,751 reflection classes, 13-rule integer search, and the
+        Group-Width Lemma for the 164 conditional classes).
+      scope: >-
+        Unrestricted unit-square packing at n = 30. The conditional implication (Group-Width
+        Lemma implies s(30) = 6) is replayed in full across all 2,751/2,751 classes under
+        exact integer arithmetic; the unconditional claim relies on the prose-audited
+        Group-Width Lemma for the 164 conditional classes (including load-bearing class 1010).
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md;
+        packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/SUMMARY.json,
+        replay_2751_receipt.json, ubsan_receipt.json, mutants_receipt.json, and
+        lemma_audit.json; upstream JoostdeWinter/square-packing@1f416463539f (s30_proof/).
+      assumptions:
+        - >-
+          The Group-Width Lemma (~100 KB prose reductions in Rays.md, SharpRays.md s1,
+          Moving.md, ProofNinth.md, RankSpan.md) is audited line by line in prose rather
+          than formalized in a proof assistant, and the 2,751-class search is a single C++
+          counter implementation without exported proof-tree certificates (F1, F2); under
+          epistemics.md Scope and Composition this holds unconditional confirmation at C2
+          (V3/C2) and leaves n = 30 open on the verified C3 lane.
+      audit_record: docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+    limitations: >-
+      Distinct-family Gemini Pass-2 audit (distinct from OpenAI GPT-6.3 Astra and Anthropic
+      Claude Opus 5.6; not a human oversight record) found 0 mathematical, rounding, sign,
+      or UBSan defects and reproduced all 2,751/2,751 classes with bit-identical canonical
+      SHA-256 b392db01.... Held at V3/C2 under epistemics.md Scope and Composition because
+      the load-bearing Group-Width Lemma is prose-audited (not proof-assistant-checked) and
+      the counter solver has one implementation without proof-tree certificates. Zero
+      third-party source bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n028-ffmeat-1357-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+        - 28
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[FFMeat s28 exact Lean 2026-12-21]'
+    certificate: packing/resources/web/ffmeat-1357-review-2026-12-23/README.md
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-23'
+      reviewed_by: >-
+        Claude (Anthropic), blind Stage 4 review lane lane-r1357 (bead think-9s5t,
+        distinct AI system family from OpenAI Codex)
+      note: >-
+        docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md verified
+        statement fidelity via blind Mathlib bridge R1357.claim_of_checks, independently
+        certified Ellsworth’s packing in Q(t) at exact L_*, scanned all 121 Lean files for
+        0 escape tokens, rebuilt all 86/86 proof modules on standard axioms only, confirmed
+        C output digests on all 6 computational modules, and recomputed 9/27 decide +native
+        evaluations (returning true); 18/27 evaluations (~11 to 15 CPU-h) remain unbuilt
+        here and no open-source licence is present (F4).
+    limitations: >-
+      FFMeat/packing-28-unit-squares@d0f86062a086 (jlevy/squares#1357, OpenAI Codex
+      disclosed, no licence yet per F4) reports Lean 4.36.0 theorem
+      Sq28.squares_in_squares_28 proving s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) and
+      uniqueness of Ellsworth’s packing via 27 decide +native evaluations. Held at V0/C1
+      pending completion of the remaining 18/27 evaluations (~11 to 15 CPU-h) and licence
+      clarification.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n028-ffmeat-1357-lean-partial-replay
+    claim: derived-structure
+    scope:
+      n_values:
+        - 28
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[FFMeat s28 exact Lean 2026-12-21]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+      theorem: >-
+        Lean 4.36.0 kernel rebuild of all 86/86 non-evaluation proof modules and 5 test
+        files on standard axioms [propext, Classical.choice, Quot.sound] only, blind
+        statement bridge R1357.claim_of_checks showing the 27 Boolean evaluations imply
+        unrestricted optimality and uniqueness of Ellsworth’s packing at
+        L_* = (7 + 6t - t^2)/(1 + 2t - t^2), independent exact Q(t) upper-bound check of
+        all 28 squares and 378 pairs, independent 9,094-class enumeration, 0-escape-token
+        scan across all 121 Lean files, C-emission digest parity on 6 computational modules,
+        and local recomputation of 9/27 decide +native evaluations returning true.
+      scope: >-
+        Statement fidelity, upper bound, covering lemma, 9,094-class census, search
+        soundness, 168 contact certificates, conditional reduction, and 9/27 compiled
+        evaluations; does not recompute the remaining 18/27 decide +native evaluations.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md;
+        packing/resources/web/ffmeat-1357-review-2026-12-23/README.md; upstream
+        FFMeat/packing-28-unit-squares@d0f86062a086592834b87d587424d96d3a505299.
+      assumptions:
+        - >-
+          The remaining 18/27 decide +native compiled evaluations (~11 to 15 CPU-h) have
+          not yet been recomputed locally, and no open-source licence is attached (F4).
+      audit_record: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+    limitations: >-
+      Scoped strictly to the Stage 4 blind distinct-family Claude audit and partial replay
+      of 23 December 2026; establishes no verified lower bound on s(28) until the remaining
+      18/27 decide +native evaluations are replayed locally. Zero third-party bytes
+      retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n038-vachharajani-1375-s38-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+        - 38
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani s38 and families Lean 2026-12-23]'
+    certificate: packing/resources/web/vachharajani-1375-review-2026-12-23/out/custody-s38.json
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-23'
+      reviewed_by: >-
+        Claude Fable 5.2 (Anthropic), blind Stage 4 review lane lane-r1375 (bead think-h50i;
+        shares AI model family with lead producer Claude Fable 5.2 per finding F9)
+      note: >-
+        docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+        verified 280/280 s38/MANIFEST.sha256 entries, statement fidelity via shared
+        SqPack/Basic.lean blob 07c24328..., Göbel’s packing in Q(sqrt 2), the 45-mark cover
+        clean-room over 64,643 boxes, all 11,349,632 orbits, and the Lean 4.36.0 kernel
+        build of all 141 library modules plus R1375Conditional.lean on standard axioms only;
+        none of the 12,031 native_decide evaluations (~2,950 core-hours) was replayed (F1).
+    limitations: >-
+      pj-mathematician/square-packing-proofs@49a0236ef76e (tag v1.5.0, s38/, Apache-2.0,
+      jlevy/squares#1375 Claim 1) reports SqPack.isOptimal_38 : IsOptimal 38 (6 + sqrt 2 / 2)
+      via 12,031 native_decide compiled evaluations (~2,950 core-hours across multiple
+      machines). Held at V0/C1 because none of the 12,031 evaluations has been replayed
+      locally and finding F9 (same model family) stands.
+    source_reviewed: '2026-12-23'
+
+  - id: E-n038-vachharajani-1375-s38-lean-partial-replay
+    claim: derived-structure
+    scope:
+      n_values:
+        - 38
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Vachharajani s38 and families Lean 2026-12-23]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+      theorem: >-
+        Lean 4.36.0 kernel build of all 141 non-evaluation library modules in s38/ and
+        R1375Conditional.lean (showing the three CellBase evaluations and all part
+        evaluations imply SqPack.isOptimal_38 on standard axioms only), shared
+        SqPack/Basic.lean blob parity (07c24328...), clean-room Q(sqrt 2) verification of
+        Göbel’s 38-square packing (703 pairs), clean-room exact integer verification of
+        Lemma 1 (45-mark cover over 64,643 boxes), and exact orbit census of 45,379,620
+        sets into 11,349,632 reflection orbits.
+      scope: >-
+        Statement fidelity, upper bound, 45-mark cover, orbit census, and conditional
+        Lean 4 reduction for s(38) = 6 + sqrt(2)/2; replays 0 of 12,031 native_decide
+        evaluations.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md;
+        packing/resources/web/vachharajani-1375-review-2026-12-23/out/custody-s38.json,
+        marks-cover.json, case-counts.json, and lean-packing-38-check.json; upstream
+        pj-mathematician/square-packing-proofs@49a0236ef76e743530e7176fc373e141ca311e1f.
+      assumptions:
+        - >-
+          Full replay of the 12,031 native_decide evaluations (~2,950 core-hours, including
+          37 core-hours for the stock) exceeds local compute policy (F1), and the Stage 4
+          reviewer shares a model family with the lead producer (F9).
+      audit_record: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+    limitations: >-
+      Scoped strictly to the Stage 4 audit and partial replay of 23 December 2026; replays
+      0 of 12,031 native_decide evaluations and establishes no verified lower bound on
+      s(38). Zero third-party bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-vachharajani-1375-families-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+        - 76
+        - 95
+        - 116
+        - 139
+        - 164
+        - 191
+        - 220
+        - 251
+        - 284
+        - 317
+        - 319
+        - 477
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani s38 and families Lean 2026-12-23]'
+    certificate: packing/resources/web/vachharajani-1375-review-2026-12-23/out/custody-k2minus7-family-lean.json
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-23'
+      reviewed_by: >-
+        Claude Fable 5.2 (Anthropic), blind Stage 4 review lane lane-r1375 (bead think-h50i;
+        shares AI model family with lead producer Claude Fable 5.2 per finding F9)
+      note: >-
+        docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+        rebuilt Claim 3’s sub_five_of_sub_six and Claim 4’s Board49.deficit_of_cover_and_prices
+        on standard axioms only, verified 21/21 k2minus5/SHA256SUMS and 1,144/1,144
+        k2minus7-family-lean/MANIFEST.sha256 entries, and read Claim 2’s 260,557-file
+        k2minus7-cells-317-477/ layout (not a cold build per author notes); Claim 4’s
+        R50Price/R27TileMirrors hit host RAM limits and its 546 CPU-h small turns/100 bands
+        plus Claim 2’s cells and Claim 3’s k2minus6 base were deferred.
+    limitations: >-
+      pj-mathematician/square-packing-proofs@49a0236ef76e (tag v1.5.0, Apache-2.0,
+      jlevy/squares#1375 Claims 2-4) reports Lean 4.36.0 formalizations of s(317) = 18,
+      s(477) = 22, s(k^2 - 5) = k (k >= 9), and s(k^2 - 7) = k (k >= 22, side-23 reference
+      board in Lean). Held at V0/C1 pending cold Lean replay of the underlying cells,
+      k2minus6 base, and 546 CPU-h small turns/100 bands.
+    source_reviewed: '2026-12-23'
+
+  - id: E-vachharajani-1375-families-lean-partial-replay
+    claim: derived-structure
+    scope:
+      n_values:
+        - 76
+        - 95
+        - 116
+        - 139
+        - 164
+        - 191
+        - 220
+        - 251
+        - 284
+        - 317
+        - 319
+        - 477
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Vachharajani s38 and families Lean 2026-12-23]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+      theorem: >-
+        Lean 4.36.0 kernel replay of Claim 3’s reduction sub_five_of_sub_six (deriving
+        s(k^2 - 5) = k for k >= 9 from the k^2 - 6 family) and Claim 4’s
+        Board49.deficit_of_cover_and_prices (deriving s(k^2 - 7) = k for k >= 22 from the
+        side-23 cover and table of nine prices) on standard axioms only, with shared
+        SqPack/Basic.lean blob parity (07c24328...) and full manifest verification of
+        k2minus5/ (21/21) and k2minus7-family-lean/ (1,144/1,144).
+      scope: >-
+        Conditional Lean 4 reductions for Claims 3 and 4 and manifest/spec audit across
+        Claims 2 to 4; does not replay Claim 2’s 260,557 files, Claim 3’s k2minus6 base,
+        or Claim 4’s R50Price/R27TileMirrors/546 CPU-h small turns and 100 bands.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md;
+        packing/resources/web/vachharajani-1375-review-2026-12-23/out/custody-k2minus5.json
+        and custody-k2minus7-family-lean.json; upstream
+        pj-mathematician/square-packing-proofs@49a0236ef76e743530e7176fc373e141ca311e1f.
+      assumptions:
+        - >-
+          Cold Lean 4 replay of k2minus7-cells-317-477/ (260,557 files), k2minus6 base,
+          and k2minus7-family-lean/ small turns and 100 bands (~546 CPU-h) is deferred.
+      audit_record: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+    limitations: >-
+      Scoped strictly to the Stage 4 audit and conditional Lean 4 replays of 23 December
+      2026; leaves the underlying family Equalities held by existing V3/C3 entries untouched.
+      Zero third-party bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-yubin-kim-1373-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+        - 29
+        - 41
+        - 42
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
+    certificate: packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-23'
+      reviewed_by: >-
+        Claude (Fable 5.2), blind Stage 4 review lane lane-rlb (bead think-ofdu, distinct
+        AI system family from Antigravity / Gemini disclosed by Yubin Kim)
+      note: >-
+        docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+        verified 9/9 SHA256SUMS.txt digests at ybkim95/squares-lower-bounds@229359883bbc,
+        independently proved all three mark covers (33, 45, 45 marks) and class counts
+        (20,535, 37,526, 3,611) clean-room, and replayed declared samples (321/20,535 at 29,
+        293/37,526 at 41, 301/3,611 at 42) with 0 defects; full 5.3 CPU-h replay and
+        explicit licence & attribution (F2) remain pending.
+    limitations: >-
+      ybkim95/squares-lower-bounds@229359883bbc (jlevy/squares#1373, Yubin Kim,
+      Antigravity / Gemini assistance disclosed) reports s(29) > 589/100 = 5.890,
+      s(41) > 137/20 = 6.850, and s(42) > 69/10 = 6.900 (certificates stated at +0.0002).
+      Held at V0/C1 because only a declared sample of classes was replayed (~5.3 CPU-h
+      full replay pending, F1), no open-source licence is present, and attribution to
+      #1363/#1357 was requested (F2).
+    source_reviewed: '2026-12-23'
+
+  - id: E-yubin-kim-1373-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+        - 29
+        - 41
+        - 42
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+      theorem: >-
+        Clean-room exact rational verification of all three mark covers (33 marks at 29,
+        45 marks at 41, 45 marks at 42) and exact orbit class counts (20,535 at 29, 37,526
+        at 41, 3,611 at 42, by enumeration and Burnside’s lemma), line-by-line soundness
+        reading of mark_prover.cpp, and sampled exclusion replays with zero defects
+        (321/20,535 at 29 and 293/37,526 at 41 by both clean-room and source engines;
+        301/3,611 at 42 by source engine, 107 by clean-room engine).
+      scope: >-
+        Cover validity, orbit census, and sampled class exclusions for jlevy/squares#1373;
+        does not replay all 20,535 + 37,526 + 3,611 classes in full.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md;
+        packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json,
+        out/cover-B29.json, out/cover-B41.json, out/cover-B42.json, and
+        out/exclude-B{29,41,42}-sample.json; upstream
+        ybkim95/squares-lower-bounds@229359883bbc4fd1e2a89a4e670a36993d85f17f.
+      assumptions:
+        - >-
+          Full 5.3 CPU-h replay across all 61,672 classes and explicit licence /
+          attribution clarification (F1, F2) are pending.
+      audit_record: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    limitations: >-
+      Scoped strictly to the Stage 4 blind audit and declared sample replays of 23 December
+      2026; establishes no verified lower bound on s(29), s(41), or s(42). Zero third-party
+      bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
 
 
 

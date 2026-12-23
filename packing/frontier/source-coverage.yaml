@@ -17186,6 +17186,237 @@ sources:
     clean-room in exact Fraction arithmetic (76/76 board checks, 51,827 pairs to k = 400,
     9/9 negative controls, isolated source replay); inherits V3/C2 from T-458’s prose
     contraction inequality. Zero third-party source bytes retained in Git under OR-18.
+- id: de-winter-1361-t121-t123-exact-replay-2026-12-21
+  title: >-
+    Joost de Winter’s exact algebraic replay for T-121, T-122, and T-123 (issue 1361)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1361
+  local: resources/web/de-winter-1361-review-2026-12-23/
+  source_key: '[de Winter exact replay T121 T123 2026-12-21]'
+  scope:
+    n_values:
+    - 106
+    - 152
+    - 177
+  reviewed: '2026-12-23'
+  source_date: '2026-12-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-106.md
+  - frontier/n-152.md
+  - frontier/n-177.md
+  - resources/web/de-winter-1361-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+  evidence:
+  - E-n106-de-winter-1361-exact-replay
+  - E-n152-de-winter-1361-exact-replay
+  - E-n177-de-winter-1361-exact-replay
+  notes: >-
+    Promotes T-121 (n = 106, degree 32), T-122 (n = 152, degree 40), and T-123 (n = 177,
+    degree 32) from V0/C0 to V3/C3 (S2, retaining Francisco Couzo and Evan Daniel’s credit)
+    via three independent exact algebraic routes (verify_exact.py,
+    devtools.check_algebraic_witness_independent, and audited fast.py), SymPy
+    irreducibility/isolation/rebinding, T-098 pose-lineage matching (<= 2.05e-14), and
+    52 negative controls/mutants. Secondary audit of 41 quadratic forms from #419 confirms
+    41/41 valid (27 tighter than standing rational ceilings, tracked under think-ot5c /
+    #811). Zero third-party bytes retained in Git under OR-18.
+- id: de-winter-1385-exact-sides-30-2026-12-23
+  title: >-
+    Joost de Winter’s exact side descriptions for 30 remaining counts below 325 (issue 1385)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1385
+  local: resources/web/de-winter-1385-review-2026-12-23/
+  source_key: '[de Winter exact sides 30 counts 2026-12-23]'
+  scope:
+    n_values:
+    - 68
+    - 90
+    - 103
+    - 105
+    - 108
+    - 110
+    - 127
+    - 131
+    - 132
+    - 155
+    - 156
+    - 176
+    - 180
+    - 181
+    - 182
+    - 204
+    - 208
+    - 211
+    - 229
+    - 232
+    - 234
+    - 238
+    - 239
+    - 264
+    - 271
+    - 272
+    - 299
+    - 305
+    - 306
+    - 308
+  reviewed: '2026-12-23'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-1385-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+  evidence:
+  - E-de-winter-1385-exact-sides-30-report
+  - E-de-winter-1385-exact-sides-30-replay
+  notes: >-
+    T-463 (V3/C3, S3, independent-implementation): exact Krawczyk-isolated implicit/angle
+    side descriptions, complete geometric feasibility (5,934 squares, 642,429 pairs, 23,736
+    walls), strict pattern-preserving reduced-model local minimality, and short exact
+    rational formulas across all 30 remaining counts below 325 (31 packings including old
+    and #1372 n = 110), completing exact side descriptions across all 324 counts n = 1..324
+    (JoostdeWinter/square-packing@f6ec49eba070, MIT code / CC BY 4.0 data). Zero
+    third-party source bytes retained in Git under OR-18.
+- id: de-winter-1368-s30-optimality-2026-12-22
+  title: >-
+    Joost de Winter’s candidate optimality proof of s(30) = 6 (issue 1368)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1368
+  local: resources/web/de-winter-1368-pass2-review-2026-12-23/
+  source_key: '[de Winter s30 optimality 2026-12-22]'
+  scope:
+    n_values:
+    - 30
+  reviewed: '2026-12-23'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-030.md
+  - resources/web/de-winter-1368-review-2026-12-23/README.md
+  - resources/web/de-winter-1368-pass2-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md
+  - docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+  evidence:
+  - E-n030-de-winter-1368-report
+  - E-n030-de-winter-1368-pass2-proof-audit
+  notes: >-
+    T-464 (V3/C2, S5, proof-audited): Joost de Winter after wlo2, Mira Cult, and Bentz
+    (JoostdeWinter/square-packing@1f416463539f, s30_proof/, MIT licence). Pass-2
+    distinct-family Gemini audit completed the full 2,751/2,751-class local replay
+    (5.2029 search CPU-h, exact SHA-256 b392db01...), line-by-line audit of Group-Width
+    Lemma and all 13 C++ search rules (0 defects), strict fatal UBSan across moving.cpp
+    and all 11 active modes (0 trips), and 8/8 negative mutants. Keeps n = 30 open on the
+    verified C3 lane. Zero third-party source bytes retained in Git under OR-18.
+- id: ffmeat-1357-s28-exact-lean-2026-12-21
+  title: >-
+    FFMeat’s Lean 4 optimality and uniqueness proof for s(28) (issue 1357)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1357
+  local: resources/web/ffmeat-1357-review-2026-12-23/
+  source_key: '[FFMeat s28 exact Lean 2026-12-21]'
+  scope:
+    n_values:
+    - 28
+  reviewed: '2026-12-23'
+  source_date: '2026-12-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-028.md
+  - resources/web/ffmeat-1357-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+  evidence:
+  - E-n028-ffmeat-1357-lean-report
+  - E-n028-ffmeat-1357-lean-partial-replay
+  notes: >-
+    T-465 (V0/C1, S5): FFMeat after David Ellsworth
+    (FFMeat/packing-28-unit-squares@d0f86062a086, Lean 4.36.0, no open-source licence yet
+    per F4). All 86/86 kernel proof modules, blind statement bridge, Q(t) upper bound, and
+    9/27 decide +native evaluations rebuilt locally; 18/27 evaluations (~11 to 15 CPU-h)
+    and licence clarification pending. Keeps n = 28 open on the verified lane. Zero
+    third-party source bytes retained in Git under OR-18.
+- id: vachharajani-1375-s38-and-families-lean-2026-12-23
+  title: >-
+    Poojan Vachharajani’s Lean 4 proofs of s(38) = 6 + sqrt(2)/2 and optimality families (issue 1375)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1375
+  local: resources/web/vachharajani-1375-review-2026-12-23/
+  source_key: '[Vachharajani s38 and families Lean 2026-12-23]'
+  scope:
+    n_values:
+    - 38
+    - 76
+    - 95
+    - 116
+    - 139
+    - 164
+    - 191
+    - 220
+    - 251
+    - 284
+    - 317
+    - 319
+    - 477
+  reviewed: '2026-12-23'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-038.md
+  - resources/web/vachharajani-1375-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+  evidence:
+  - E-n038-vachharajani-1375-s38-lean-report
+  - E-n038-vachharajani-1375-s38-lean-partial-replay
+  - E-vachharajani-1375-families-lean-report
+  - E-vachharajani-1375-families-lean-partial-replay
+  notes: >-
+    T-466 (s(38) = 6 + sqrt(2)/2, V0/C1, S5) and T-467 (s(317)=18, s(477)=22, k^2-5 for
+    k>=9, k^2-7 for k>=22 in Lean 4, V0/C1, S4) at
+    pj-mathematician/square-packing-proofs@49a0236ef76e (tag v1.5.0, Apache-2.0). Keeps
+    n = 38 open on the verified lane while 12,031 native_decide evaluations (~2,950
+    core-hours) and family certificate builds remain deferred. Zero third-party source
+    bytes retained in Git under OR-18.
+- id: yubin-kim-1373-n29-n41-n42-lower-2026-12-23
+  title: >-
+    Yubin Kim’s mark-cover lower bounds at n = 29, 41, and 42 (issue 1373)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1373
+  local: resources/web/lower-bounds-1363-1373-review-2026-12-23/
+  source_key: '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
+  scope:
+    n_values:
+    - 29
+    - 41
+    - 42
+  reviewed: '2026-12-23'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-029.md
+  - frontier/n-041.md
+  - frontier/n-042.md
+  - resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+  evidence:
+  - E-yubin-kim-1373-lower-report
+  - E-yubin-kim-1373-review-audit
+  notes: >-
+    T-468 (V0/C1, S3, Yubin Kim, ybkim95/squares-lower-bounds@229359883bbc): reported
+    mark-cover strict lower bounds s(29) > 589/100 = 5.890, s(41) > 137/20 = 6.850, and
+    s(42) > 69/10 = 6.900. All three covers and orbit counts verified clean-room and
+    declared class samples passed with 0 defects; full 5.3 CPU-h replay and explicit
+    licence/attribution pending (F1, F2). Keeps verified lane at T-461, T-440, T-438. Zero
+    third-party source bytes retained in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
