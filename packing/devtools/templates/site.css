@@ -4415,6 +4415,21 @@ html[data-site-nav-enhanced="true"]
   font-size: 11px;
   font-weight: var(--site-font-weight-sans-light);
 }
+.site-asym-svg .asym-var {
+  font-style: italic;
+}
+.site-asym-svg .asym-sym {
+  font-family: "KPress Math Text Sans", KaTeX_Main, serif;
+  font-style: normal;
+}
+.site-asym-svg .asym-greek {
+  font-family: "KPress Math Text Sans", KaTeX_Math, serif;
+  font-style: italic;
+}
+.site-asym-svg .asym-sup,
+.site-asym-svg .asym-sub {
+  font-size: 8px;
+}
 .site-asym-svg .asym-label {
   fill: var(--kpress-doc-text);
 }

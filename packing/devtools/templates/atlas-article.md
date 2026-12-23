@@ -1,6 +1,6 @@
 <h1 id="the-atlas-of-square-packings" class="site-title">Visual Atlas<a id="the-atlas"></a></h1>
 
-The Visual Atlas shows the best-known packings for all 324 cases.
+{{SCOPE_PROSE}}
 For reported and verified bounds, see [Finite Frontier](frontier.html).
 
 <a id="packings"></a>

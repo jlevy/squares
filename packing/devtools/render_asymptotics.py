@@ -21,10 +21,11 @@ import itertools
 import math
 import re
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from devtools import overview_data, overview_sections
 from devtools.render_research_tables import load_cases
@@ -60,6 +61,14 @@ ASYMPTOTIC_SECTIONS: tuple[str, ...] = (
 #: Explicit plot-year placement for unpublished/undated register milestones.
 _UNDATED_PLOT_YEARS: dict[str, float] = {
     "A-002": 1977.0,
+}
+
+#: Verified (year, month) dates for 2025-2026 W(x) milestones in Figure 2's monthly panel.
+_MONTHLY_PLOT_DATES: dict[str, tuple[int, int]] = {
+    "A-006": (2025, 8),  # Bui (arXiv:2508.04603)
+    "A-007": (2026, 2),  # McClenagan (arXiv:2602.01484)
+    "A-015": (2026, 11),  # Bian (2026-11-29)
+    "A-013": (2026, 11),  # Karakuş (2026-11-29)
 }
 
 #: Certified Ryu v1.1 (A-023) Theorem 1.1 upper-envelope tiers: (k_min, C_i, a_i).
@@ -1389,6 +1398,58 @@ def _svg_circle(cls: str, cx: float, cy: float, r: float) -> str:
     return f'  <circle class="{cls}" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}"/>'
 
 
+_SUP_DY = -3.8
+_SUB_DY = 2.6
+_SVG_SYM_CHARS: frozenset[str] = frozenset("\u0398\u03a9\u2308\u2309")
+_SVG_GREEK_CHARS: frozenset[str] = frozenset("\u03b4")
+_CLOSING_DELIMS: frozenset[str] = frozenset(")]\u2309")
+
+
+@dataclass(frozen=True)
+class _SvgRun:
+    text: str
+    italic: bool = False
+    script: Literal["normal", "sup", "sub"] = "normal"
+
+
+def _var(text: str) -> _SvgRun:
+    return _SvgRun(text, italic=True)
+
+
+def _sup(text: str, *, italic: bool = False) -> _SvgRun:
+    return _SvgRun(text, italic=italic, script="sup")
+
+
+def _sub(text: str, *, italic: bool = False) -> _SvgRun:
+    return _SvgRun(text, italic=italic, script="sub")
+
+
+def _pow10(exp: int) -> tuple[str, _SvgRun]:
+    label = f"\u2212{-exp}" if exp < 0 else str(exp)
+    return ("10", _sup(label))
+
+
+def _split_svg_glyphs(text: str) -> list[tuple[Literal["plain", "sym", "greek"], str]]:
+    """Split text into contiguous runs separating shipped-math symbols and Greek glyphs."""
+    if not text:
+        return []
+    out: list[tuple[Literal["plain", "sym", "greek"], str]] = []
+    cur_kind: Literal["plain", "sym", "greek"] | None = None
+    start = 0
+    for idx, ch in enumerate(text):
+        kind: Literal["plain", "sym", "greek"] = (
+            "sym" if ch in _SVG_SYM_CHARS else "greek" if ch in _SVG_GREEK_CHARS else "plain"
+        )
+        if kind != cur_kind:
+            if cur_kind is not None:
+                out.append((cur_kind, text[start:idx]))
+            cur_kind = kind
+            start = idx
+    if cur_kind is not None:
+        out.append((cur_kind, text[start:]))
+    return out
+
+
 def _svg_text(
     cls: str,
     x: float,
@@ -1399,6 +1460,71 @@ def _svg_text(
 ) -> str:
     extra = f' text-anchor="{anchor}"' if anchor != "start" else ""
     return f'  <text class="{cls}" x="{x:.1f}" y="{y:.1f}"{extra}>{_esc(text)}</text>'
+
+
+def _svg_rich_text(
+    cls: str,
+    x: float,
+    y: float,
+    runs: Sequence[str | _SvgRun],
+    *,
+    anchor: str = "start",
+) -> str:
+    """Emit a pure-SVG ``<text>`` with ``<tspan>`` math runs and exact ``dy`` baseline reset."""
+    parts: list[str] = []
+    offset = 0.0
+    prev_italic = False
+    prev_script: Literal["normal", "sup", "sub"] = "normal"
+
+    for item in runs:
+        run = item if isinstance(item, _SvgRun) else _SvgRun(item)
+        if not run.text:
+            continue
+        target_offset = (
+            _SUP_DY if run.script == "sup" else _SUB_DY if run.script == "sub" else 0.0
+        )
+        for kind, seg in _split_svg_glyphs(run.text):
+            if not seg:
+                continue
+            classes: list[str] = []
+            if kind == "sym":
+                classes.append("asym-sym")
+            elif kind == "greek":
+                classes.append("asym-greek")
+            elif run.italic:
+                classes.append("asym-var")
+            if run.script == "sup":
+                classes.append("asym-sup")
+            elif run.script == "sub":
+                classes.append("asym-sub")
+
+            seg_italic = kind == "greek" or (kind == "plain" and run.italic)
+            needs_dx = prev_italic and (
+                (not seg_italic and seg[0] in _CLOSING_DELIMS)
+                or (run.script == "sup" and prev_script != "sup")
+            )
+            step = target_offset - offset
+            offset = target_offset
+
+            attrs: list[str] = []
+            if classes:
+                attrs.append(f'class="{" ".join(classes)}"')
+            if needs_dx:
+                attrs.append('dx="0.5"')
+            if abs(step) > 1e-9:
+                attrs.append(f'dy="{step:.1f}"')
+
+            escaped = _esc(seg)
+            if attrs:
+                parts.append(f"<tspan {' '.join(attrs)}>{escaped}</tspan>")
+            else:
+                parts.append(escaped)
+
+            prev_italic = seg_italic
+            prev_script = run.script
+
+    extra = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    return f'  <text class="{cls}" x="{x:.1f}" y="{y:.1f}"{extra}>{"".join(parts)}</text>'
 
 
 def _svg_path(cls: str, d: str, *, dash: str = "") -> str:
@@ -1672,121 +1798,269 @@ def _row_anatomy_points(
 
 
 def phase_diagram_svg() -> str:
-    """Figure 1: One-Cycle Phase Diagram across x in [k, k + 1] linking W, c*, and s."""
+    """Figure 1: Multi-k Phase Diagram across x in [k, k + 3] linking Regimes 1, 2, and 3."""
     x0, x1 = 76.0, 712.0
-    y0, y1 = 232.0, 42.0
+    y0, y1 = 248.0, 36.0
 
     def sx(t: float) -> float:
-        return x0 + t * (x1 - x0)
+        return x0 + (t / 3.0) * (x1 - x0)
 
     def sy(val: float) -> float:
         return y0 - val * (y0 - y1)
 
-    # Smooth normalized arch: val(0) = 0, val(0.08) = 0.14, val(0.5) = 0.88, val(1) = 0.36.
-    u_half = (0.5 - 0.08) / 0.92
-    base_half = 0.14 + 0.22 * u_half
-    amp = (0.88 - base_half) / (math.sin(math.pi * u_half) ** 0.85)
+    # Schematic evolution across three consecutive cycles [k, k+1], [k+1, k+2], [k+2, k+3]:
+    # Regime 3 grid shelves narrow; Regime 1 interior peaks rise fastest (k^{3/5});
+    # Regime 2 left-limit cliffs rise more gently (k^{3/8}) and reset to 0 at every integer.
+    deltas = (0.16, 0.11, 0.07)
+    shelf_heights = (0.15, 0.13, 0.11)
+    peaks = (0.56, 0.73, 0.89)
+    jumps = (0.28, 0.35, 0.41)
 
-    curve_pts: list[str] = []
-    for i in range(81):
-        t = i / 80
-        if t <= 0.08:
-            val = 0.14 * (t / 0.08)
-        else:
-            u = (t - 0.08) / 0.92
-            val = 0.14 + 0.22 * u + amp * (math.sin(math.pi * u) ** 0.85)
-        curve_pts.append(f"{sx(t):.1f},{sy(val):.1f}")
+    def _arch_val(idx: int, u: float) -> float:
+        d = deltas[idx]
+        sh = shelf_heights[idx]
+        pk = peaks[idx]
+        jp = jumps[idx]
+        if u <= d:
+            return sh * (u / d)
+        if u <= 0.5:
+            s = (u - d) / (0.5 - d)
+            return sh + (pk - sh) * (math.sin(0.5 * math.pi * s) ** 0.85)
+        s = (u - 0.5) / 0.5
+        return jp + (pk - jp) * (0.5 * (1.0 + math.cos(math.pi * s)))
 
-    shelf_x = sx(0.08)
-    half_x = sx(0.5)
-    half_y = sy(0.88)
-    jump_y = sy(0.36)
+    elems: list[str] = []
 
-    elems = [
-        _svg_rect("asym-zone-s", x0, y1, shelf_x - x0, y0 - y1),
-        _svg_rect("asym-zone-cstar", sx(0.88), y1, x1 - sx(0.88), y0 - y1),
-        _svg_line("asym-grid", half_x, y1, half_x, y0, dash="4 4"),
-        _svg_line("asym-grid", x0, jump_y, x1, jump_y, dash="3 4"),
-        _svg_line("asym-axis", x0, y0, x1, y0),
-        _svg_line("asym-axis", x0, y1, x0, y0),
-        _svg_path("asym-curve-accent", "M " + " L ".join(curve_pts)),
-        _svg_line("asym-jump", x1, jump_y, x1, y0),
-        _svg_circle("asym-dot-accent", x0, y0, 4.5),
-        _svg_circle("asym-dot-accent", x1, y0, 4.5),
-        _svg_circle("asym-dot-open", x1, jump_y, 4.5),
-        _svg_circle("asym-dot-lower", half_x, half_y, 5.0),
-        _svg_line("asym-brace", x0, y0 + 18, shelf_x, y0 + 18),
-        _svg_text("asym-label", x0, y0 + 36, "x = k", anchor="middle"),
-        _svg_text("asym-label", half_x, y0 + 36, "x = k + 1/2", anchor="middle"),
-        _svg_text("asym-label", x1, y0 + 36, "x = k + 1", anchor="middle"),
-        _svg_text("asym-label-muted", x0 - 12, y0 + 4, "0", anchor="end"),
-        _svg_text("asym-label-muted", x0 - 12, y1 + 6, "W(x)", anchor="end"),
-        _svg_text("asym-annot-s", shelf_x + 8, y0 - 22, "Actor 3: s(k\u00b2+1) \u2212 k"),
-        _svg_text("asym-annot-muted", shelf_x + 8, y0 - 6, "Grid optimal on [k, k + \u03b4_k)"),
-        _svg_text(
-            "asym-annot-lower",
-            half_x,
-            half_y - 24,
-            "Actor 1: W(k + 1/2) = \u0398(k^(3/5))",
-            anchor="middle",
-        ),
-        _svg_text(
-            "asym-annot-muted",
-            half_x,
-            half_y - 9,
-            "Worst waste away from integers",
-            anchor="middle",
-        ),
-        _svg_text(
-            "asym-annot-upper",
-            x1 - 12,
-            jump_y + 22,
-            "Actor 2: c*(k+1) + 1 = \u0398(k^(3/8))",
-            anchor="end",
-        ),
-        _svg_text(
-            "asym-annot-muted",
-            x1 - 12,
-            jump_y + 37,
-            "Left-limit jump as x \u2192 (k+1)\u207b",
-            anchor="end",
-        ),
-    ]
+    # Subtle shaded zones for Regime 3 (narrowing shelves) and Regime 2 (left-limit cliffs).
+    for idx in range(3):
+        shelf_x0 = sx(float(idx))
+        shelf_x1 = sx(idx + deltas[idx])
+        cstar_x0 = sx(idx + 0.89)
+        cstar_x1 = sx(float(idx + 1))
+        elems.append(_svg_rect("asym-zone-s", shelf_x0, y1, shelf_x1 - shelf_x0, y0 - y1))
+        elems.append(_svg_rect("asym-zone-cstar", cstar_x0, y1, cstar_x1 - cstar_x0, y0 - y1))
+
+    # Half-integer vertical guides and integer axes.
+    for idx in range(3):
+        hx = sx(idx + 0.5)
+        elems.append(_svg_line("asym-grid", hx, y1, hx, y0, dash="4 4"))
+    elems.extend(
+        [
+            _svg_line("asym-axis", x0, y0, x1, y0),
+            _svg_line("asym-axis", x0, y1, x0, y0),
+        ]
+    )
+
+    # Dashed growth envelopes: Regime 1 peaks (scarlet) and Regime 2 left-limit cliffs (green).
+    peak_env_d = "M " + " L ".join(
+        f"{sx(idx + 0.5):.1f},{sy(peaks[idx]):.1f}" for idx in range(3)
+    )
+    jump_env_d = "M " + " L ".join(
+        f"{sx(float(idx + 1)):.1f},{sy(jumps[idx]):.1f}" for idx in range(3)
+    )
+    elems.append(_svg_path("asym-curve-lower", peak_env_d, dash="5 4"))
+    elems.append(_svg_path("asym-curve-upper", jump_env_d, dash="5 4"))
+
+    # Three consecutive waste arches, vertical left-limit jumps, markers, and shrinking braces.
+    for idx in range(3):
+        arch_pts = [
+            f"{sx(idx + step / 40):.1f},{sy(_arch_val(idx, step / 40)):.1f}"
+            for step in range(41)
+        ]
+        elems.append(_svg_path("asym-curve-accent", "M " + " L ".join(arch_pts)))
+        jx = sx(float(idx + 1))
+        jy = sy(jumps[idx])
+        elems.append(_svg_line("asym-jump", jx, jy, jx, y0))
+        elems.append(_svg_circle("asym-dot-open", jx, jy, 4.0))
+        elems.append(_svg_circle("asym-dot-lower", sx(idx + 0.5), sy(peaks[idx]), 4.2))
+        elems.append(
+            _svg_line("asym-brace", sx(float(idx)), y0 + 10.0, sx(idx + deltas[idx]), y0 + 10.0)
+        )
+
+    elems.extend(_svg_circle("asym-dot-accent", sx(float(idx)), y0, 4.2) for idx in range(4))
+
+    # Leader targets on the three regimes.
+    r1_tx, r1_ty = sx(1.0), (sy(peaks[0]) + sy(peaks[1])) / 2.0
+    r2_tx = 640.0
+    r2_frac = (r2_tx - sx(2.0)) / (sx(3.0) - sx(2.0))
+    r2_ty = sy(jumps[1] + r2_frac * (jumps[2] - jumps[1]))
+    r3_tx, r3_ty = sx(deltas[0]), sy(shelf_heights[0])
+
+    elems.extend(
+        [
+            # Axis labels and consecutive integer ticks k, k + 1/2, k + 1, k + 2, k + 3.
+            _svg_rich_text(
+                "asym-label", sx(0.0), y0 + 28, (_var("x"), " = ", _var("k")), anchor="middle"
+            ),
+            _svg_rich_text(
+                "asym-label-muted",
+                sx(0.5),
+                y0 + 28,
+                (_var("k"), " + 1/2"),
+                anchor="middle",
+            ),
+            _svg_rich_text(
+                "asym-label", sx(1.0), y0 + 28, (_var("k"), " + 1"), anchor="middle"
+            ),
+            _svg_rich_text(
+                "asym-label", sx(2.0), y0 + 28, (_var("k"), " + 2"), anchor="middle"
+            ),
+            _svg_rich_text(
+                "asym-label", sx(3.0), y0 + 28, (_var("k"), " + 3"), anchor="middle"
+            ),
+            _svg_text("asym-label-muted", x0 - 12, y0 + 4, "0", anchor="end"),
+            _svg_rich_text(
+                "asym-label-muted",
+                x0 - 12,
+                y1 + 6,
+                (_var("W"), "(", _var("x"), ")"),
+                anchor="end",
+            ),
+            _svg_rich_text(
+                "asym-label-muted",
+                (x0 + x1) / 2,
+                y0 + 48,
+                (
+                    "Side length ",
+                    _var("x"),
+                    " across three consecutive integer cycles (schematic)",
+                ),
+                anchor="middle",
+            ),
+            # Regime 1 callout pointing to the rising scarlet peak envelope.
+            _svg_line("asym-leader-lower", 240.0, 77.0, r1_tx, r1_ty),
+            _svg_circle("asym-dot-lower", r1_tx, r1_ty, 2.6),
+            _svg_rich_text(
+                "asym-annot-lower",
+                90.0,
+                56.0,
+                (
+                    "Regime 1: ",
+                    _var("W"),
+                    "(",
+                    _var("k"),
+                    " + 1/2) = \u0398(",
+                    _var("k"),
+                    _sup("3/5"),
+                    ")",
+                ),
+            ),
+            _svg_text("asym-annot-muted", 90.0, 71.0, "Interior peaks rise fastest"),
+            # Regime 3 callout pointing to the narrowing teal grid shelf.
+            _svg_line("asym-leader-accent", 128.0, 214.0, r3_tx, r3_ty),
+            _svg_circle("asym-dot-accent", r3_tx, r3_ty, 2.6),
+            _svg_rich_text(
+                "asym-annot-s",
+                132.0,
+                217.0,
+                (
+                    "Regime 3: ",
+                    _var("s"),
+                    "(",
+                    _var("k"),
+                    _sup("2"),
+                    " + 1) \u2212 ",
+                    _var("k"),
+                ),
+            ),
+            _svg_rich_text(
+                "asym-annot-muted",
+                132.0,
+                232.0,
+                (
+                    "Shelf [",
+                    _var("k"),
+                    ", ",
+                    _var("k"),
+                    " + \u03b4",
+                    _sub("k", italic=True),
+                    ") narrows",
+                ),
+            ),
+            # Regime 2 callout pointing to the gentler rising green left-limit envelope.
+            _svg_line("asym-leader-upper", r2_tx, 198.0, r2_tx, r2_ty),
+            _svg_circle("asym-dot-upper", r2_tx, r2_ty, 2.6),
+            _svg_rich_text(
+                "asym-annot-upper",
+                704.0,
+                212.0,
+                ("Regime 2: ", _var("c"), _sup("*"), "(", _var("k"), " + 1) + 1"),
+                anchor="end",
+            ),
+            _svg_rich_text(
+                "asym-annot-muted",
+                704.0,
+                227.0,
+                (
+                    "= \u0398(",
+                    _var("k"),
+                    _sup("3/8"),
+                    ") as ",
+                    _var("x"),
+                    " \u2192 (",
+                    _var("k"),
+                    " + 1)",
+                    _sup("\u2212"),
+                ),
+                anchor="end",
+            ),
+        ]
+    )
     caption = (
-        f"<strong>Figure 1 \u2014 One integer cycle {_math('x \\in [k, k+1]')}.</strong> "
-        "Uniform waste lower bounds vanish at both integer endpoints, producing three "
-        f"distinct asymptotic regimes: the just-above-integer grid shelf "
-        f"{_math('\\delta_k = s(k^2 + 1) - k')} (Actor 3), the interior peak "
-        f"{_math('W(k + 1/2) = \\Theta(k^{3/5})')} (Actor 1), and the left-hand "
-        f"jump {_math('\\lim_{x \\to (k+1)^-} W(x) = c^*(k+1) + 1 = \\Theta(k^{3/8})')} "
-        "(Actor 2)."
+        f"<strong>Figure 1 \u2014 Three consecutive integer cycles "
+        f"{_math('x \\in [k, k+3]')} ({_math('k \\to k+1 \\to k+2 \\to k+3')}).</strong> "
+        "Waste resets to zero at every integer, exposing three distinct asymptotic "
+        f"regimes as {_math('k')} grows: the just-above-integer grid shelf "
+        f"{_math('[k, k + \\delta_k)')} ({_math('\\delta_k = s(k^2 + 1) - k')}, "
+        "<strong>Regime 3</strong>, teal) narrows; interior peaks "
+        f"{_math('W(k + 1/2) = \\Theta(k^{3/5})')} (<strong>Regime 1</strong>, dashed "
+        "scarlet envelope) rise fastest; and left-limit cliffs "
+        f"{_math('\\lim_{x \\to (k+1)^-} W(x) = c^*(k+1) + 1 = \\Theta(k^{3/8})')} "
+        "(<strong>Regime 2</strong>, dashed green envelope) rise more gently."
     )
     return _figure(
         "fig-one-cycle",
         760,
-        290,
-        "One integer cycle phase diagram showing W(x), c*(k), and s(k^2+1)-k on [k, k+1]",
+        310,
+        (
+            "Three-cycle schematic phase diagram across [k, k+3] showing Regime 1 interior "
+            "peaks, Regime 2 left-limit cliffs, and narrowing Regime 3 grid shelves"
+        ),
         elems=elems,
         caption=caption,
     )
 
 
 def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
-    """Figure 2: 51-Year W(x) Exponent Squeeze (1975-2026) driven from YAML."""
-    x0, x1 = 96.0, 714.0
-    y0, y1 = 248.0, 34.0
+    """Figure 2: Two-Panel Broken-Axis W(x) Exponent Squeeze (1975-2024 + Jul 2025-Dec 2026)."""
+    lx0, lx1 = 90.0, 430.0
+    rx0, rx1 = 454.0, 726.0
+    y0, y1 = 276.0, 42.0
     y_min, y_max = 0.48, 0.66
-    year_min, year_max = 1974.0, 2027.0
+    yr_min, yr_max = 1974.0, 2024.5
 
-    def sx(yr: float) -> float:
-        return x0 + (yr - year_min) / (year_max - year_min) * (x1 - x0)
+    def sx_l(yr: float) -> float:
+        return lx0 + (yr - yr_min) / (yr_max - yr_min) * (lx1 - lx0)
+
+    def sx_r(month_idx: float) -> float:
+        return rx0 + (month_idx + 0.5) / 18.0 * (rx1 - rx0)
 
     def sy(exp: float) -> float:
         return y0 - (exp - y_min) / (y_max - y_min) * (y0 - y1)
 
-    upper_points: list[tuple[str, float, float, bool]] = []
+    def _month_index(ym: tuple[int, int]) -> float:
+        return float((ym[0] - 2025) * 12 + (ym[1] - 7))
+
+    # Split YAML upper bounds into classical (left panel) and 2025-2026 monthly (right panel).
+    left_up: list[tuple[str, float, float, bool]] = []
+    right_up: list[tuple[str, float, float, bool]] = []
     for row in canonical_asymptotic_rows(asym, "upper_bounds"):
         rid = str(row["id"])
+        exp = float(row["exponent"])
+        erroneous = row.get("status") == "erroneous" or row.get("standing") == "erroneous"
+        if rid in _MONTHLY_PLOT_DATES:
+            right_up.append((rid, _month_index(_MONTHLY_PLOT_DATES[rid]), exp, erroneous))
+            continue
         raw_yr = row.get("year")
         if raw_yr is not None:
             yr = float(raw_yr)
@@ -1794,172 +2068,291 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
             yr = _UNDATED_PLOT_YEARS[rid]
         else:
             continue
-        exp = float(row["exponent"])
-        erroneous = row.get("status") == "erroneous" or row.get("standing") == "erroneous"
-        upper_points.append((rid, yr, exp, erroneous))
+        left_up.append((rid, yr, exp, erroneous))
 
-    # Monotone running-minimum upper envelope (ordered by year ascending, exp descending).
-    valid_up = sorted(
-        ((yr, exp) for _, yr, exp, err in upper_points if not err),
-        key=lambda item: (item[0], -item[1]),
-    )
-    up_step_pts: list[str] = []
-    best_up: float | None = None
-    for yr, exp in valid_up:
-        if best_up is None:
-            best_up = exp
-            up_step_pts.append(f"{sx(yr):.1f},{sy(best_up):.1f}")
-        else:
-            new_best = min(best_up, exp)
-            up_step_pts.append(f"{sx(yr):.1f},{sy(best_up):.1f}")
-            if new_best < best_up:
-                best_up = new_best
-                up_step_pts.append(f"{sx(yr):.1f},{sy(best_up):.1f}")
-
-    # Lower-bound curve and markers driven directly from YAML lower_bounds (actor == "W").
-    lower_points: list[tuple[str, float, float, str]] = []
+    # Separate YAML lower bounds (actor == "W") into classical and monthly zoom panels.
+    left_low: list[tuple[str, float, float]] = []
+    right_low: list[tuple[str, float, float]] = []
     for row in canonical_asymptotic_rows(asym, "lower_bounds"):
         if row.get("actor") != "W":
             continue
-        raw_yr = row.get("year")
+        rid = str(row["id"])
         raw_exp = row.get("exponent")
-        if raw_yr is None or not isinstance(raw_exp, (int, float)):
+        if not isinstance(raw_exp, (int, float)):
             continue
-        authors = row.get("authors") or []
-        short_author = (
-            "Roth\u2013Vaughan"
-            if len(authors) >= 2 and "Roth" in str(authors[0])
-            else str(authors[0]).split()[-1]
-            if authors
-            else str(row["id"])
-        )
-        lower_points.append((str(row["id"]), float(raw_yr), float(raw_exp), short_author))
-    lower_points.sort(key=lambda item: (item[1], item[2]))
+        exp = float(raw_exp)
+        if rid in _MONTHLY_PLOT_DATES:
+            right_low.append((rid, _month_index(_MONTHLY_PLOT_DATES[rid]), exp))
+            continue
+        raw_yr = row.get("year")
+        if raw_yr is not None:
+            left_low.append((rid, float(raw_yr), exp))
 
-    low_step_pts: list[str] = []
+    # Left panel running-minimum upper envelope extending to break edge lx1.
+    valid_left_up = sorted(
+        ((yr, exp) for _, yr, exp, err in left_up if not err),
+        key=lambda item: (item[0], -item[1]),
+    )
+    up_left_pts: list[str] = []
+    best_up: float | None = None
+    for yr, exp in valid_left_up:
+        if best_up is None:
+            best_up = exp
+            up_left_pts.append(f"{sx_l(yr):.1f},{sy(best_up):.1f}")
+        else:
+            new_best = min(best_up, exp)
+            up_left_pts.append(f"{sx_l(yr):.1f},{sy(best_up):.1f}")
+            if new_best < best_up:
+                best_up = new_best
+                up_left_pts.append(f"{sx_l(yr):.1f},{sy(best_up):.1f}")
+    assert best_up is not None
+    standing_up = best_up
+    up_left_pts.append(f"{lx1:.1f},{sy(standing_up):.1f}")
+
+    # Left panel running-maximum lower envelope extending to break edge lx1.
+    left_low.sort(key=lambda item: (item[1], item[2]))
+    low_left_pts: list[str] = []
     best_low: float | None = None
-    for _, yr, exp, _ in lower_points:
+    for _, yr, exp in left_low:
         if best_low is None:
             best_low = exp
-            low_step_pts.append(f"{sx(yr):.1f},{sy(best_low):.1f}")
+            low_left_pts.append(f"{sx_l(yr):.1f},{sy(best_low):.1f}")
         else:
             new_best = max(best_low, exp)
-            low_step_pts.append(f"{sx(yr):.1f},{sy(best_low):.1f}")
+            low_left_pts.append(f"{sx_l(yr):.1f},{sy(best_low):.1f}")
             if new_best > best_low:
                 best_low = new_best
-                low_step_pts.append(f"{sx(yr):.1f},{sy(best_low):.1f}")
+                low_left_pts.append(f"{sx_l(yr):.1f},{sy(best_low):.1f}")
+    assert best_low is not None
+    standing_low = best_low
+    low_left_pts.append(f"{lx1:.1f},{sy(standing_low):.1f}")
 
-    elems: list[str] = []
+    # Right monthly panel step curves continuing from standing bounds across the break.
+    right_low.sort(key=lambda item: (item[1], item[2]))
+    squeeze_m = max(
+        [m for _, m, _, err in right_up if not err] + [m for _, m, _ in right_low],
+        default=16.0,
+    )
+    up_right_pts: list[str] = [f"{rx0:.1f},{sy(standing_up):.1f}"]
+    cur_up = standing_up
+    for _, m_idx, exp, err in sorted(right_up, key=lambda item: (item[1], -item[2])):
+        if err:
+            continue
+        new_up = min(cur_up, exp)
+        up_right_pts.append(f"{sx_r(m_idx):.1f},{sy(cur_up):.1f}")
+        if new_up < cur_up:
+            cur_up = new_up
+            up_right_pts.append(f"{sx_r(m_idx):.1f},{sy(cur_up):.1f}")
+    up_right_pts.append(f"{sx_r(squeeze_m):.1f},{sy(cur_up):.1f}")
+
+    low_right_pts: list[str] = [f"{rx0:.1f},{sy(standing_low):.1f}"]
+    cur_low = standing_low
+    for _, m_idx, exp in right_low:
+        new_low = max(cur_low, exp)
+        low_right_pts.append(f"{sx_r(m_idx):.1f},{sy(cur_low):.1f}")
+        if new_low > cur_low:
+            cur_low = new_low
+            low_right_pts.append(f"{sx_r(m_idx):.1f},{sy(cur_low):.1f}")
+
+    elems: list[str] = [
+        _svg_text(
+            "asym-label-muted",
+            (lx0 + lx1) / 2,
+            24.0,
+            "1975\u20132024 (classical)",
+            anchor="middle",
+        ),
+        _svg_text(
+            "asym-label-muted",
+            (rx0 + rx1) / 2,
+            24.0,
+            "Jul 2025 \u2013 Dec 2026 (monthly)",
+            anchor="middle",
+        ),
+    ]
+
+    # Horizontal grid lines across both panels, interrupted cleanly at the axis break.
     for exp_tick, lbl, label_dy in (
         (0.50, "1/2 = 0.500", 0.0),
-        (5 / 9, "5/9 = 0.556", 0.0),
+        (5 / 9, "5/9 \u2248 0.556", 0.0),
         (0.60, "3/5 = 0.600", 0.0),
-        (0.625, "5/8 = 0.625", 2.0),
-        (7 / 11, "7/11 = 0.636", -2.0),
+        (0.625, "5/8 = 0.625", 3.0),
+        (7 / 11, "7/11 \u2248 0.636", -3.0),
     ):
         yy = sy(exp_tick)
-        elems.append(_svg_line("asym-grid", x0, yy, x1, yy))
+        elems.append(_svg_line("asym-grid", lx0, yy, lx1, yy))
+        elems.append(_svg_line("asym-grid", rx0, yy, rx1, yy))
         elems.append(
-            _svg_text("asym-label-muted", x0 - 8, yy + 4 + label_dy, lbl, anchor="end")
+            _svg_text("asym-label-muted", lx0 - 8, yy + 4 + label_dy, lbl, anchor="end")
         )
 
+    # Panel axes and diagonal axis-break slashes (//).
     elems.extend(
         [
-            _svg_line("asym-axis", x0, y0, x1, y0),
-            _svg_line("asym-axis", x0, y1, x0, y0),
+            _svg_line("asym-axis", lx0, y0, lx1, y0),
+            _svg_line("asym-axis", lx0, y1, lx0, y0),
+            _svg_line("asym-axis", rx0, y0, rx1, y0),
+            _svg_line("asym-axis", 438.0, y0 + 5.0, 444.0, y0 - 5.0),
+            _svg_line("asym-axis", 444.0, y0 + 5.0, 450.0, y0 - 5.0),
         ]
     )
-    for yr in (1975, 1985, 1995, 2005, 2015, 2026):
-        xx = sx(float(yr))
-        elems.append(_svg_line("asym-tick", xx, y0, xx, y0 + 5))
-        elems.append(_svg_text("asym-label", xx, y0 + 20, str(yr), anchor="middle"))
 
-    elems.append(_svg_path("asym-curve-upper", "M " + " L ".join(up_step_pts)))
-    elems.append(_svg_path("asym-curve-lower", "M " + " L ".join(low_step_pts)))
+    # Left panel ticks: minor every 5 years + 2024; labeled majors at 1975, 1985..2015, 2024.
+    major_years = {1975, 1985, 1995, 2005, 2015, 2024}
+    for yr in (1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024):
+        xx = sx_l(float(yr))
+        tick_h = 6.5 if yr in major_years else 3.5
+        elems.append(_svg_line("asym-tick", xx, y0, xx, y0 + tick_h))
+        if yr in major_years:
+            elems.append(_svg_text("asym-label", xx, y0 + 21, str(yr), anchor="middle"))
 
-    for _, yr, exp, err in upper_points:
-        xx, yy = sx(yr), sy(exp)
+    # Right panel ticks: all 18 months (Jul 2025..Dec 2026) with taller labeled/Jan ticks.
+    labeled_months: dict[int, str] = {
+        1: "Aug '25",
+        4: "Nov '25",
+        7: "Feb '26",
+        10: "May '26",
+        13: "Aug '26",
+        16: "Nov '26",
+    }
+    for m in range(18):
+        xx = sx_r(float(m))
+        tick_h = 6.5 if (m in labeled_months or m == 6) else 3.5
+        elems.append(_svg_line("asym-tick", xx, y0, xx, y0 + tick_h))
+        if m in labeled_months:
+            elems.append(
+                _svg_text("asym-label", xx, y0 + 21, labeled_months[m], anchor="middle")
+            )
+
+    # Step curves across both panels plus dotted standing-bound bridges across the break.
+    elems.extend(
+        [
+            _svg_path("asym-curve-upper", "M " + " L ".join(up_left_pts)),
+            _svg_path("asym-curve-lower", "M " + " L ".join(low_left_pts)),
+            _svg_line(
+                "asym-curve-upper", lx1, sy(standing_up), rx0, sy(standing_up), dash="3 3"
+            ),
+            _svg_line(
+                "asym-curve-lower", lx1, sy(standing_low), rx0, sy(standing_low), dash="3 3"
+            ),
+            _svg_path("asym-curve-upper", "M " + " L ".join(up_right_pts)),
+            _svg_path("asym-curve-lower", "M " + " L ".join(low_right_pts)),
+        ]
+    )
+
+    # Plot markers from YAML rows in both panels.
+    coords: dict[str, tuple[float, float]] = {}
+    for rid, yr, exp, err in left_up:
+        xx, yy = sx_l(yr), sy(exp)
+        coords[rid] = (xx, yy)
         if err:
             elems.append(_svg_circle("asym-dot-err", xx, yy, 5.5))
-            elems.append(
-                _svg_text(
-                    "asym-annot-err",
-                    xx - 8,
-                    yy + 34,
-                    "Chung\u2013Graham 2020 (erroneous)",
-                    anchor="end",
-                )
-            )
         else:
             elems.append(_svg_circle("asym-dot-upper", xx, yy, 4.5))
+    for rid, yr, exp in left_low:
+        xx, yy = sx_l(yr), sy(exp)
+        coords[rid] = (xx, yy)
+        elems.append(_svg_circle("asym-dot-lower", xx, yy, 4.8))
+    for rid, m_idx, exp, err in right_up:
+        xx, yy = sx_r(m_idx), sy(exp)
+        coords[rid] = (xx, yy)
+        elems.append(_svg_circle("asym-dot-err" if err else "asym-dot-upper", xx, yy, 4.5))
+    for rid, m_idx, exp in right_low:
+        xx, yy = sx_r(m_idx), sy(exp)
+        coords[rid] = (xx, yy)
+        elems.append(_svg_circle("asym-dot-lower", xx, yy, 4.8))
+
+    # Leader-linked milestone annotations verified for zero overlaps and zero curve hits.
+    eg_x, eg_y = coords["A-001"]
+    mont_x, mont_y = coords["A-002"]
+    cg09_x, cg09_y = coords["A-003"]
+    wdl_x, wdl_y = coords["A-004"]
+    cg20_x, cg20_y = coords["A-005"]
+    bui_x, bui_y = coords["A-006"]
+    mcc_x, mcc_y = coords["A-007"]
+    rv_x, rv_y = coords["A-008"]
+    kar_x, kar_y = coords["A-013"]
+    bian_x, bian_y = coords["A-015"]
 
     elems.extend(
         [
+            # Left classical panel annotations.
+            _svg_line("asym-leader-upper", 100.0, 60.0, eg_x, eg_y),
+            _svg_text("asym-annot-upper", eg_x, 56.0, "Erd\u0151s\u2013Graham (7/11)"),
+            _svg_line("asym-leader", 118.0, 95.0, mont_x, mont_y),
+            _svg_text("asym-annot-muted", 118.0, 108.0, "Montgomery (\u2264 1978)"),
+            _svg_text("asym-annot-lower", rv_x + 9.0, rv_y - 14.0, "Roth\u2013Vaughan (1/2)"),
+            _svg_line("asym-leader-upper", cg09_x, 105.0, cg09_x, cg09_y),
+            _svg_text("asym-annot-upper", 338.0, 118.0, "Chung\u2013Graham 2009", anchor="end"),
+            _svg_line("asym-leader-upper", wdl_x, 60.0, wdl_x, wdl_y),
             _svg_text(
                 "asym-annot-upper",
-                sx(1975) + 6,
-                sy(7 / 11) - 10,
-                "Erd\u0151s\u2013Graham (7/11)",
-            ),
-            _svg_text(
-                "asym-annot-muted",
-                sx(1977) + 8,
-                sy(0.63397) + 15,
-                "Montgomery (\u22641978)",
-            ),
-            _svg_text(
-                "asym-annot-upper",
-                sx(2009) - 8,
-                sy(0.6306) - 10,
-                "Chung\u2013Graham 2009",
+                428.0,
+                56.0,
+                "Wang\u2013Dong\u2013Li (5/8, explicit)",
                 anchor="end",
             ),
+            _svg_line("asym-leader", cg20_x, 139.0, cg20_x, cg20_y + 5.5),
+            _svg_text(
+                "asym-annot-err",
+                424.0,
+                152.0,
+                "Chung\u2013Graham 2020 (erroneous)",
+                anchor="end",
+            ),
+            # Right monthly zoom panel annotations.
+            _svg_line("asym-leader-upper", bui_x, 141.0, bui_x, bui_y),
+            _svg_text("asym-annot-upper", 472.0, 154.0, "Bui (Aug '25, 3/5)"),
+            _svg_line("asym-leader-upper", mcc_x, 72.0, mcc_x, mcc_y),
             _svg_text(
                 "asym-annot-upper",
-                sx(2016),
-                sy(0.625) - 12,
-                "Wang\u2013Dong\u2013Li (5/8, explicit)",
+                mcc_x,
+                68.0,
+                "McClenagan (Feb '26, 3/5)",
                 anchor="middle",
             ),
+            _svg_line("asym-leader-lower", kar_x, 100.0, kar_x, kar_y),
             _svg_text(
-                "asym-annot-upper",
-                sx(2025) - 10,
-                sy(0.60) - 10,
-                "Bui 2025 / McClenagan 2026 (3/5)",
+                "asym-annot-lower",
+                718.0,
+                96.0,
+                "Karaku\u015f (Nov '26, 3/5)",
+                anchor="end",
+            ),
+            _svg_line("asym-leader-lower", 690.0, 190.0, bian_x, bian_y),
+            _svg_text(
+                "asym-annot-lower",
+                688.0,
+                196.0,
+                "Bian (Nov '26, 5/9)",
                 anchor="end",
             ),
         ]
     )
-    frac_names = {0.5: "1/2", round(5 / 9, 5): "5/9", 0.6: "3/5"}
-    for _, yr, exp, author in lower_points:
-        xx, yy = sx(yr), sy(exp)
-        elems.append(_svg_circle("asym-dot-lower", xx, yy, 4.8))
-        exp_lbl = frac_names.get(round(exp, 5), f"{exp:.3f}")
-        dx = 8.0 if yr < 2000 else -10.0
-        anchor = "start" if yr < 2000 else "end"
-        dy = -9.0 if exp < 0.59 else 15.0
-        elems.append(
-            _svg_text(
-                "asym-annot-lower", xx + dx, yy + dy, f"{author} ({exp_lbl})", anchor=anchor
-            )
-        )
 
     caption = (
         f"<strong>Figure 2 \u2014 51-year exponent squeeze on "
-        f"{_math('W(k + 1/2)')} (1975\u20132026).</strong> Upper bounds (green) "
-        f"descend from {_math('7/11')} through Montgomery\u2019s unpublished "
-        f"{_math('(3-\\sqrt{3})/2')} ({_math('\\le 1978')}) to {_math('3/5')} (hollow "
-        f"marker: Chung\u2013Graham 2020 {_math('W_5')} flaw) and meet lower bounds "
-        f"(scarlet) jumping from Roth\u2013Vaughan\u2019s {_math('1/2')} through "
-        f"Bian\u2019s smooth-kernel {_math('5/9')} to Karaku\u015f\u2019s Lean-verified "
-        f"{_math('3/5')}. The exponents match, while effective constants and peer review "
-        "remain open."
+        f"{_math('W(k + 1/2)')} (1975\u20132026), two-panel timeline.</strong> "
+        "Left panel (1975\u20132024): classical upper bounds (green) descend from "
+        f"Erd\u0151s\u2013Graham ({_math('7/11')}) through Montgomery\u2019s unpublished "
+        f"{_math('(3-\\sqrt{3})/2')} ({_math('\\le 1978')}) and Chung\u2013Graham 2009 to "
+        f"Wang\u2013Dong\u2013Li\u2019s explicit {_math('5/8')} (hollow marker: "
+        f"Chung\u2013Graham 2020 {_math('W_5')} flaw), while Roth\u2013Vaughan\u2019s "
+        f"{_math('1/2')} lower bound (scarlet) stands unchanged. Dotted bridges carry "
+        f"standing bounds ({_math('5/8')} and {_math('1/2')}) across the axis break into "
+        "the monthly zoom panel (Jul 2025\u2013Dec 2026): Bui (Aug 2025) and McClenagan "
+        f"(Feb 2026) reach {_math('3/5')} from above, then Bian ({_math('5/9')}) and "
+        f"Karaku\u015f (Lean-verified {_math('3/5')}, both Nov 2026) close the exponent "
+        "squeeze; effective constants and peer review remain open."
     )
     return _figure(
         "fig-w-squeeze",
         760,
-        310,
-        "Fifty-one year history of upper and lower exponents for W(x) meeting at 3/5",
+        320,
+        (
+            "Two-panel broken-axis history of upper and lower exponents for W(x): "
+            "classical 1975-2024 panel and monthly Jul 2025-Dec 2026 zoom panel meeting at 3/5"
+        ),
         elems=elems,
         caption=caption,
     )
@@ -1974,6 +2367,9 @@ FANG_THEOREM_TWO_SAMPLES: dict[int, int] = {
     22: 20,
     27: 25,
     33: 30,
+    34: 31,
+    35: 32,
+    36: 32,
     38: 34,
     39: 35,
 }
@@ -1982,6 +2378,54 @@ FANG_THEOREM_TWO_SAMPLES: dict[int, int] = {
 def _ceil_sqrt(n: int) -> int:
     root = math.isqrt(n)
     return root if root * root == n else root + 1
+
+
+def _icbrt(n: int) -> int:
+    """Exact integer floor cube root floor(n^(1/3)) for n >= 0."""
+    if n < 0:
+        raise ValueError(f"_icbrt requires n >= 0, got {n}")
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 2) // 3)
+    while True:
+        nxt = (2 * x + n // (x * x)) // 3
+        if nxt >= x:
+            break
+        x = nxt
+    while (x + 1) ** 3 <= n:
+        x += 1
+    while x**3 > n:
+        x -= 1
+    return x
+
+
+def ryu_a011_cstar(k: int) -> int:
+    """Exact integer projection of Ryu A-011 strict lower bound ``k^2 - M(k) > f(k)``.
+
+    Because ``k^2 - M(k)`` is an integer, ``k^2 - M(k) > f(k)`` is equivalent to
+    ``c*(k) = k^2 - M(k) - 1 >= floor(f(k))``.
+    """
+    if k < 10**8:
+        raise ValueError(f"ryu_a011_cstar requires k >= 10**8, got {k}")
+    if k <= 25 * 10**14:
+        return math.isqrt(k) // 10_000
+    if k < 35 * 10**16:
+        return math.isqrt(49 * k) // 100_000
+    if k < 10**21:
+        return _icbrt(216 * k) // 100
+    if k < 10**24:
+        return _icbrt(k) // 16
+    return _icbrt((6285**3) * k) // 100_000
+
+
+def ryu_a010_cstar(k: int) -> int:
+    """Exact integer projection of Ryu A-010 ``k^2 - M(k) >= 0.1 k^(1/4)`` (k >= 4.62e12)."""
+    if k < 462 * 10**10:
+        raise ValueError(f"ryu_a010_cstar requires k >= 462 * 10**10, got {k}")
+    t = (k + 9_999) // 10_000
+    r = math.isqrt(math.isqrt(t))
+    ceil_val = r if r**4 == t else r + 1
+    return ceil_val - 1
 
 
 def daniel_layers(k: int) -> int:
@@ -2048,7 +2492,7 @@ def cstar_crossover_svg() -> str:
         annot_cls: str,
         target: tuple[float, float],
         label_pos: tuple[float, float],
-        text: str,
+        runs: Sequence[str | _SvgRun],
         anchor: str = "start",
         leader_start: tuple[float, float] | None = None,
     ) -> list[str]:
@@ -2058,10 +2502,10 @@ def cstar_crossover_svg() -> str:
         return [
             _svg_line(leader_cls, lx, ly, tx, ty),
             _svg_circle(dot_cls, tx, ty, 2.6),
-            _svg_text(annot_cls, label_x, label_y, text, anchor=anchor),
+            _svg_rich_text(annot_cls, label_x, label_y, runs, anchor=anchor),
         ]
 
-    # Upper envelope: exact integer values across every regime up to 10^27.
+    # Upper envelope: one continuous exact-integer path across every regime up to 10^27.
     # For k = 12..14 Arslanov's k - 1 (G-009) leads Daniel/Fang before Fang T-163 at k = 15.
     early_upper_pts = [
         (
@@ -2071,9 +2515,10 @@ def cstar_crossover_svg() -> str:
         for k in (10, 11, 12, 13, 14)
     ]
     fang_pts = [
-        (math.log10(k), math.log10(max(1, val))) for k, val in FANG_THEOREM_TWO_SAMPLES.items()
+        (math.log10(k), math.log10(max(1, min(val, daniel_layers(k)))))
+        for k, val in FANG_THEOREM_TWO_SAMPLES.items()
     ]
-    df_ks = (40, 100, 316, 1000, 3162, 10_000, 31_623, 100_000, 145_265)
+    df_ks = (40, 100, 316, 1000, 3162, 10_000, 31_623, 100_000, 145_264)
     daniel_fang_pts = [
         (math.log10(k), math.log10(min(daniel_layers(k), fang_theorem_a(k)))) for k in df_ks
     ]
@@ -2081,42 +2526,80 @@ def cstar_crossover_svg() -> str:
         (math.log10(k), math.log10(wand125_theorem_1(k)))
         for k in (145_265, *(10**e for e in range(6, 28)))
     ]
-    ryu_u_ks = (2.48e12, 2.95e12, 5.22e12, 1e16, 1e20, 1e24, 3.4e26, 1e27)
-    ryu_u_pts = [(math.log10(k), math.log10(ryu_v11_upper(k))) for k in ryu_u_ks]
+    upper_envelope_pts = early_upper_pts + fang_pts + daniel_fang_pts + hosono_pts
 
-    # Lower curves projected strictly onto c*(k) = k^2 - M(k) - 1 (no max(1.0) floor).
+    # Ryu v1.1 piecewise upper tiers with exact vertical tier steps and vertex at 1e20.
+    ryu_u_pts = [
+        (math.log10(2.48e12), math.log10(ryu_v11_upper(2.48e12))),
+        (math.log10(2.95e12), math.log10(42.09 * (2.95e12**0.375) + 0.05)),
+        (math.log10(2.95e12), math.log10(ryu_v11_upper(2.95e12))),
+        (math.log10(5.22e12), math.log10(41.78 * (5.22e12**0.375) + 0.047)),
+        (math.log10(5.22e12), math.log10(ryu_v11_upper(5.22e12))),
+        (16.0, math.log10(ryu_v11_upper(1e16))),
+        (20.0, math.log10(ryu_v11_upper(1e20))),
+        (24.0, math.log10(ryu_v11_upper(1e24))),
+        (math.log10(3.4e26), math.log10(41.19 * (3.4e26**0.375) + 0.04)),
+        (math.log10(3.4e26), math.log10(ryu_v11_upper(3.4e26))),
+        (27.0, math.log10(ryu_v11_upper(1e27))),
+    ]
+
+    # Ryu A-011: one continuous exact-integer curve from k = 10^8 (c* = 1) to 10^27.
+    ryu_a011_pts: list[tuple[float, float]] = []
+    for m in range(1, 10):
+        k_lo = (m * 10_000) ** 2
+        k_hi = ((m + 1) * 10_000) ** 2
+        ryu_a011_pts.append((math.log10(k_lo), math.log10(m)))
+        ryu_a011_pts.append((math.log10(k_hi), math.log10(m)))
+    ryu_a011_pts.extend(
+        [
+            (10.0, math.log10(ryu_a011_cstar(10**10))),
+            (12.0, math.log10(ryu_a011_cstar(10**12))),
+            (14.0, math.log10(ryu_a011_cstar(10**14))),
+            (math.log10(25 * 10**14), math.log10(ryu_a011_cstar(25 * 10**14))),
+            (math.log10(25 * 10**14), math.log10(ryu_a011_cstar(25 * 10**14 + 1))),
+            (16.0, math.log10(ryu_a011_cstar(10**16))),
+            (17.0, math.log10(ryu_a011_cstar(10**17))),
+            (math.log10(35 * 10**16), math.log10(ryu_a011_cstar(35 * 10**16 - 1))),
+            (math.log10(35 * 10**16), math.log10(ryu_a011_cstar(35 * 10**16))),
+            (19.0, math.log10(ryu_a011_cstar(10**19))),
+            (21.0, math.log10(600_000)),
+            (21.0, math.log10(ryu_a011_cstar(10**21))),
+            (24.0, math.log10(6_250_000)),
+            (24.0, math.log10(ryu_a011_cstar(10**24))),
+            (25.0, math.log10(ryu_a011_cstar(10**25))),
+            (27.0, math.log10(ryu_a011_cstar(10**27))),
+        ]
+    )
+
+    # Dominated effective lower curves projected strictly onto c*(k) = k^2 - M(k) - 1.
+    ryu_q_pts = [
+        (math.log10(k), math.log10(ryu_a010_cstar(k)))
+        for k in (
+            462 * 10**10,
+            10**14,
+            10**16,
+            10**18,
+            10**19,
+            10**20,
+            10**22,
+            10**24,
+            10**27,
+        )
+    ]
     lk_log1 = math.log10(math.exp(1.0 / 0.0353))
     lk_log2 = math.log10(math.exp(2.0 / 0.0353))
     ryu_log_pts = [
-        (lk_log1, math.log10(1.0)),
-        (lk_log2, math.log10(1.0)),
+        (lk_log1, 0.0),
+        (lk_log2, 0.0),
         (lk_log2, math.log10(2.0)),
         (27.0, math.log10(2.0)),
     ]
-    ryu_q_pts = [
-        (lk, math.log10(0.1 * (10.0 ** (0.25 * lk)) - 1.0))
-        for lk in (math.log10(4.62e12), 14.0, 16.0, 18.0, 20.0, 24.0, 27.0)
-    ]
-    ryu_sqrt_1 = [
-        (lk, math.log10(1e-4 * (10.0 ** (0.5 * lk)) - 1.0))
-        for lk in (math.log10(4e8), 9.0, 10.0, 12.0, 14.0, math.log10(2.5e15))
-    ]
-    ryu_sqrt_2 = [
-        (lk, math.log10(7e-5 * (10.0 ** (0.5 * lk)) - 1.0))
-        for lk in (math.log10(2.5e15), 16.0, 17.0, math.log10(3.5e17))
-    ]
-    ryu_c_pts = [
-        (math.log10(3.5e17), math.log10(0.06 * ((3.5e17) ** (1.0 / 3.0)) - 1.0)),
-        (19.0, math.log10(0.06 * (10.0 ** (19.0 / 3.0)) - 1.0)),
-        (21.0, math.log10(0.06 * (10.0**7.0) - 1.0)),
-        (21.0, math.log10(0.0625 * (10.0**7.0) - 1.0)),
-        (24.0, math.log10(0.0625 * (10.0**8.0) - 1.0)),
-        (24.0, math.log10(0.06285 * (10.0**8.0) - 1.0)),
-        (27.0, math.log10(0.06285 * (10.0**9.0) - 1.0)),
-    ]
+
     # Illustrative slope ray placed cleanly in the open band between upper and effective
     # lower bounds (constant is ineffective; vertical offset is illustrative only).
-    karakus_ray = [(lk, 3.0 + 0.375 * (lk - 10.0)) for lk in (10.0, 14.0, 18.0, 22.0, 27.0)]
+    karakus_ray = [
+        (lk, 3.0 + 0.375 * (lk - 10.0)) for lk in (10.0, 12.0, 14.0, 18.0, 22.0, 27.0)
+    ]
     ryu_certs = (
         (5.0, math.log10(1583)),
         (6.0, math.log10(3972)),
@@ -2134,26 +2617,32 @@ def cstar_crossover_svg() -> str:
         _svg_circle("asym-dot-accent", 442.0, 18.0, 3.5),
         _svg_text("asym-label", 451.0, 22.0, "Ryu Thm 1.6 certs (5)"),
         _svg_line("asym-grid", 590.0, 18.0, 610.0, 18.0, dash="3 3"),
-        _svg_text("asym-label-muted", 616.0, 22.0, "K = 145,265 crossover"),
+        _svg_rich_text("asym-label-muted", 616.0, 22.0, (_var("K"), " = 145,265 crossover")),
         _svg_line("asym-curve-lower", 76.0, 38.0, 98.0, 38.0),
-        _svg_text("asym-label", 104.0, 42.0, "Best effective lower bounds"),
+        _svg_text("asym-label", 104.0, 42.0, "Best effective lower bound"),
         _svg_line("asym-curve-lower", 278.0, 38.0, 300.0, 38.0, dash="6 4"),
-        _svg_text(
+        _svg_rich_text(
             "asym-label",
             306.0,
             42.0,
-            "Karaku\u015f \u03a9(k^(3/8)) slope ray "
-            "(constant ineffective; height illustrative)",
+            (
+                "Karaku\u015f \u03a9(",
+                _var("k"),
+                _sup("3/8"),
+                ") slope ray (constant ineffective; height illustrative)",
+            ),
         ),
     ]
     for lc in (0, 3, 6, 9, 12):
         yy = sy(float(lc))
         elems.append(_svg_line("asym-grid", x0, yy, x1, yy))
-        elems.append(_svg_text("asym-label-muted", x0 - 8, yy + 4, f"10^{lc}", anchor="end"))
+        elems.append(
+            _svg_rich_text("asym-label-muted", x0 - 8, yy + 4, _pow10(lc), anchor="end")
+        )
     for lk in (1, 5, 10, 15, 20, 25):
         xx = sx(float(lk))
         elems.append(_svg_line("asym-grid", xx, y1, xx, y0))
-        elems.append(_svg_text("asym-label", xx, y0 + 18, f"10^{lk}", anchor="middle"))
+        elems.append(_svg_rich_text("asym-label", xx, y0 + 18, _pow10(lk), anchor="middle"))
 
     cross_x = sx(math.log10(145_265))
     cross_y = sy(math.log10(wand125_theorem_1(145_265)))
@@ -2164,30 +2653,25 @@ def cstar_crossover_svg() -> str:
             _svg_line("asym-axis", x0, y1, x0, y0),
             _svg_path("asym-curve-muted", _d(ryu_u_pts), dash="5 4"),
             _svg_path("asym-curve-muted", _d(ryu_q_pts), dash="3 4"),
-            _svg_path("asym-curve-upper", _d(early_upper_pts)),
-            _svg_path("asym-curve-upper", _d(fang_pts)),
-            _svg_path("asym-curve-upper", _d(daniel_fang_pts)),
-            _svg_path("asym-curve-upper", _d(hosono_pts)),
-            _svg_path("asym-curve-lower", _d(ryu_log_pts)),
-            _svg_path("asym-curve-lower", _d(ryu_sqrt_1)),
-            _svg_path("asym-curve-lower", _d(ryu_sqrt_2)),
-            _svg_path("asym-curve-lower", _d(ryu_c_pts)),
+            _svg_path("asym-curve-muted", _d(ryu_log_pts), dash="3 4"),
+            _svg_path("asym-curve-upper", _d(upper_envelope_pts)),
+            _svg_path("asym-curve-lower", _d(ryu_a011_pts)),
             _svg_path("asym-curve-lower", _d(karakus_ray), dash="6 4"),
             _svg_circle("asym-dot-open", cross_x, cross_y, 3.2),
         ]
     )
     elems.extend(_svg_circle("asym-dot-accent", sx(lk), sy(lc), 3.5) for lk, lc in ryu_certs)
 
-    # Direct leader-linked callouts so every curve and dotted line is unambiguously named.
+    # Direct leader-linked callouts with exact on-curve anchors and verified clearances.
     elems.extend(
         _callout(
             leader_cls="asym-leader-upper",
             dot_cls="asym-dot-upper",
             annot_cls="asym-annot-upper",
             target=(3.0, math.log10(min(daniel_layers(1000), fang_theorem_a(1000)))),
-            label_pos=(sx(1.3), sy(7.2)),
-            text="Daniel / Fang (4\u221a2 \u221ak)",
-            leader_start=(sx(2.5), sy(6.9)),
+            label_pos=(82.0, 174.0),
+            runs=("Daniel / Fang (4\u221a2\u2009\u221a", _var("k"), ")"),
+            leader_start=(124.9, 179.0),
         )
     )
     elems.extend(
@@ -2195,10 +2679,10 @@ def cstar_crossover_svg() -> str:
             leader_cls="asym-leader-accent",
             dot_cls="asym-dot-accent",
             annot_cls="asym-annot-s",
-            target=(6.0, math.log10(3972)),
-            label_pos=(sx(1.4), sy(1.1)),
-            text="Ryu Thm 1.6 certs",
-            leader_start=(sx(5.0), sy(1.45)),
+            target=(5.0, math.log10(1583)),
+            label_pos=(124.0, 294.0),
+            runs=("Ryu Thm 1.6 certs",),
+            leader_start=(173.8, 281.0),
         )
     )
     elems.extend(
@@ -2207,10 +2691,10 @@ def cstar_crossover_svg() -> str:
             dot_cls="asym-dot-upper",
             annot_cls="asym-annot-upper",
             target=(12.0, math.log10(wand125_theorem_1(10**12))),
-            label_pos=(sx(11.8), sy(9.6)),
-            text="Hosono: \u230825 K^(3/8)\u2309 \u2212 2",
+            label_pos=(345.1, 124.0),
+            runs=("Hosono: \u230825\u2009", _var("K"), _sup("3/8"), "\u2309 \u2212 2"),
             anchor="end",
-            leader_start=(sx(11.2), sy(9.2)),
+            leader_start=(345.1, 129.0),
         )
     )
     elems.extend(
@@ -2219,10 +2703,10 @@ def cstar_crossover_svg() -> str:
             dot_cls="asym-dot-muted",
             annot_cls="asym-annot-muted",
             target=(20.0, math.log10(ryu_v11_upper(1e20))),
-            label_pos=(sx(20.0), sy(11.3)),
-            text="Ryu v1.1 (42.09 to 40.62 k^(3/8))",
+            label_pos=(540.8, 77.0),
+            runs=("Ryu v1.1 (42.09 to 40.62\u2009", _var("k"), _sup("3/8"), ")"),
             anchor="end",
-            leader_start=(sx(19.6), sy(10.95)),
+            leader_start=(540.8, 82.0),
         )
     )
     elems.extend(
@@ -2230,11 +2714,11 @@ def cstar_crossover_svg() -> str:
             leader_cls="asym-leader-lower",
             dot_cls="asym-dot-lower",
             annot_cls="asym-annot-lower",
-            target=(18.0, 3.0 + 0.375 * (18.0 - 10.0)),
-            label_pos=(sx(14.8), sy(6.25)),
-            text="Karaku\u015f \u03a9(k^(3/8))",
+            target=(12.0, 3.75),
+            label_pos=(298.0, 262.0),
+            runs=("Karaku\u015f \u03a9(", _var("k"), _sup("3/8"), ")"),
             anchor="end",
-            leader_start=(sx(15.2), sy(6.15)),
+            leader_start=(301.0, 256.0),
         )
     )
     elems.extend(
@@ -2242,11 +2726,29 @@ def cstar_crossover_svg() -> str:
             leader_cls="asym-leader-lower",
             dot_cls="asym-dot-lower",
             annot_cls="asym-annot-lower",
-            target=(15.0, math.log10(1e-4 * (10.0**7.5) - 1.0)),
-            label_pos=(sx(11.5), sy(4.35)),
-            text="Ryu A-011: \u221ak to 0.06285 k^(1/3)",
+            target=(12.0, math.log10(ryu_a011_cstar(10**12))),
+            label_pos=(338.0, 293.0),
+            runs=(
+                "Ryu A-011: 10",
+                _sup("\u22124"),
+                " to 7\u00d710",
+                _sup("\u22125"),
+                "\u2009\u221a",
+                _var("k"),
+            ),
+            leader_start=(345.1, 281.0),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-lower",
+            dot_cls="asym-dot-lower",
+            annot_cls="asym-annot-lower",
+            target=(25.0, math.log10(ryu_a011_cstar(10**25))),
+            label_pos=(706.0, 237.0),
+            runs=("Ryu A-011: 0.06285\u2009", _var("k"), _sup("1/3")),
             anchor="end",
-            leader_start=(sx(11.9), sy(4.2)),
+            leader_start=(663.1, 224.0),
         )
     )
     elems.extend(
@@ -2254,33 +2756,32 @@ def cstar_crossover_svg() -> str:
             leader_cls="asym-leader",
             dot_cls="asym-dot-muted",
             annot_cls="asym-annot-muted",
-            target=(22.0, math.log10(0.1 * (10.0**5.5) - 1.0)),
-            label_pos=(sx(26.7), sy(3.1)),
-            text="Ryu A-010: 0.1 k^(1/4) \u2212 1",
-            anchor="end",
-            leader_start=(sx(24.2), sy(3.45)),
+            target=(19.0, math.log10(ryu_a010_cstar(10**19))),
+            label_pos=(492.0, 262.0),
+            runs=("Ryu A-010: \u23080.1\u2009", _var("k"), _sup("1/4"), "\u2309 \u2212 1"),
+            leader_start=(516.3, 249.0),
         )
     )
     elems.extend(
         _callout(
-            leader_cls="asym-leader-lower",
-            dot_cls="asym-dot-lower",
-            annot_cls="asym-annot-lower",
-            target=(24.0, math.log10(2.0)),
-            label_pos=(sx(26.7), sy(1.45)),
-            text="Ryu A-012: \u23080.0353 ln k\u2309 \u2212 1",
+            leader_cls="asym-leader",
+            dot_cls="asym-dot-muted",
+            annot_cls="asym-annot-muted",
+            target=(25.8, math.log10(2.0)),
+            label_pos=(706.0, 285.0),
+            runs=("Ryu A-012: \u23080.0353 ln\u2009", _var("k"), "\u2309 \u2212 1"),
             anchor="end",
-            leader_start=(sx(24.4), sy(1.2)),
+            leader_start=(682.6, 290.0),
         )
     )
     elems.extend(
         [
-            _svg_text("asym-annot-muted", cross_x + 5, y1 + 13, "K = 145,265"),
-            _svg_text(
+            _svg_rich_text("asym-annot-muted", cross_x + 5, y1 + 13, (_var("K"), " = 145,265")),
+            _svg_rich_text(
                 "asym-label-muted",
                 (x0 + x1) / 2,
                 y0 + 38,
-                "Grid side k (log scale)",
+                ("Grid side ", _var("k"), " (log scale)"),
                 anchor="middle",
             ),
         ]
@@ -2297,17 +2798,25 @@ def cstar_crossover_svg() -> str:
         f"{_math('\\lceil 25 K^{3/8}\\rceil - 2')} (strictly leading for all "
         f"{_math('K \\ge 145{,}265')}; dashed grey: Ryu v1.1 piecewise tiers "
         f"{_math('42.09 \\to 40.62\\,k^{3/8}')}; teal dots: Ryu\u2019s 5 isolated Theorem 1.6 "
-        "certificates). Solid scarlet lower curves (projected to "
-        f"{_math('c^*(k) = k^2 - M(k) - 1')}): Ryu\u2019s active "
+        "certificates). Solid scarlet best effective lower bound (exact integer projection "
+        f"{_math('c^*(k) = k^2 - M(k) - 1')}): Ryu\u2019s continuous "
+        f'<a href="#A-011">A-011</a> curve starting at {_math("k = 10^8")} '
+        f"({_math('c^* = 1')}, exact integer staircase on {_math('[10^8, 10^{10}]')}), "
+        f"climbing along {_math('10^{-4}\\sqrt{k}')} to {_math('5{,}000')} at "
+        f"{_math('2.5\\times 10^{15}')}, stepping down to {_math('3{,}500')} at the genuine "
+        f"Proposition 5.1 {_math('\\tau_1')} bucket switch "
+        f"({_math('7\\times 10^{-5}\\sqrt{k}')} on "
+        f"{_math('(2.5\\times 10^{15}, 3.5\\times 10^{17})')}), and switching to "
+        f"{_math('0.06 / 0.0625 / 0.06285\\,k^{1/3}')} for "
+        f"{_math('k \\ge 3.5\\times 10^{17}')}. Dotted grey: dominated "
+        f'<a href="#A-010">A-010</a> {_math("\\lceil 0.1\\,k^{1/4}\\rceil - 1")} '
+        f"({_math('k \\ge 4.62\\times 10^{12}')}) and "
         f'<a href="#A-012">A-012</a> {_math("\\lceil 0.0353\\ln k\\rceil - 1")} '
-        f"({_math('k > 2\\times 10^{12}')}) and "
-        f'<a href="#A-011">A-011</a> piecewise {_math("\\sqrt{k}")} '
-        f"({_math('10^8 \\ldots 3.5\\times 10^{17}')}) to "
-        f"{_math('0.06 / 0.0625 / 0.06285\\,k^{1/3}')} ({_math('k \\ge 3.5\\times 10^{17}')}); "
-        f'dotted grey: dominated <a href="#A-010">A-010</a> '
-        f"{_math('0.1\\,k^{1/4} - 1')}; dashed scarlet: Karaku\u015f\u2019s "
-        f'<a href="#A-014">A-014</a> {_math("\\Omega(k^{3/8})")} slope ray (constant '
-        "ineffective; vertical placement illustrative)."
+        f"(even its sharper affine branch "
+        f"{_math('1.99954(\\ln k - 13.06675)/30.418')} reaches only {_math('c^* = 3')} by "
+        f"{_math('10^{27}')}, dominated everywhere by A-011). Dashed scarlet: "
+        f'Karaku\u015f\u2019s <a href="#A-014">A-014</a> {_math("\\Omega(k^{3/8})")} slope '
+        "ray (constant ineffective; vertical placement illustrative)."
     )
     return _figure(
         "fig-cstar-crossover",
@@ -2347,10 +2856,10 @@ def row_anatomy_svg(cases: Sequence[Mapping[str, Any]], k: int = 17) -> str:
 
     u1_val = next((u for d, u, _ in pts if d == 1), 5 / math.sqrt(2) - 3)
     plateau_y = sy(min(1.0, u1_val))
-    plateau_label = (
-        f"k\u00b2 + 1 G\u00f6bel plateau (~{u1_val:.3f})"
+    plateau_runs: tuple[str | _SvgRun, ...] = (
+        (_var("k"), _sup("2"), f" + 1 G\u00f6bel plateau (\u2248 {u1_val:.3f})")
         if 8 <= k <= 17
-        else f"k\u00b2 + 1 side (~{u1_val:.3f})"
+        else (_var("k"), _sup("2"), f" + 1 side (\u2248 {u1_val:.3f})")
     )
     elems.extend(
         [
@@ -2379,11 +2888,11 @@ def row_anatomy_svg(cases: Sequence[Mapping[str, Any]], k: int = 17) -> str:
             _svg_path("asym-curve-accent", "M " + " L ".join(asym_pts), dash="5 4"),
             _svg_path("asym-curve-upper", "M " + " L ".join(upper_pts)),
             _svg_path("asym-curve-lower", "M " + " L ".join(lower_pts)),
-            _svg_text(
+            _svg_rich_text(
                 "asym-annot-upper",
                 sx(0.04 * max_d),
                 sy(0.95),
-                f"Best known s(n) \u2212 {k} (finite atlas)",
+                ("Best known ", _var("s"), "(", _var("n"), f") \u2212 {k} (finite atlas)"),
             ),
             _svg_text(
                 "asym-annot-lower",
@@ -2391,19 +2900,29 @@ def row_anatomy_svg(cases: Sequence[Mapping[str, Any]], k: int = 17) -> str:
                 sy(0.72),
                 f"Verified lower bound \u2212 {k}",
             ),
-            _svg_text(
+            _svg_rich_text(
                 "asym-annot-s",
                 sx(0.96 * max_d),
                 sy(0.54),
-                "Asymptotic limit d / (2k)",
+                ("Asymptotic limit ", _var("d"), " / (2", _var("k"), ")"),
                 anchor="end",
             ),
-            _svg_text("asym-annot-muted", sx(0.04 * max_d), plateau_y + 13, plateau_label),
-            _svg_text(
+            _svg_rich_text("asym-annot-muted", sx(0.04 * max_d), plateau_y + 13, plateau_runs),
+            _svg_rich_text(
                 "asym-label-muted",
                 (x0 + x1) / 2,
                 y0 + 40,
-                f"Count n = {k}\u00b2 + d (n = {k * k} to {(k + 1) ** 2})",
+                (
+                    "Count ",
+                    _var("n"),
+                    f" = {k}",
+                    _sup("2"),
+                    " + ",
+                    _var("d"),
+                    " (",
+                    _var("n"),
+                    f" = {k * k} to {(k + 1) ** 2})",
+                ),
                 anchor="middle",
             ),
         ]
@@ -2436,7 +2955,7 @@ def executive_frontier_cards() -> str:
     """Three-card summary strip for W(x), c*(k), and s(n)."""
     cards = (
         (
-            "Actor 1 \u00b7 Wasted Space",
+            "Regime 1 \u00b7 Wasted Space",
             _math("W(k + 1/2) = \\Theta(k^{3/5})"),
             (
                 "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); upper "
@@ -2446,7 +2965,7 @@ def executive_frontier_cards() -> str:
             "#wasted-space",
         ),
         (
-            "Actor 2 \u00b7 Deficiency",
+            "Regime 2 \u00b7 Deficiency",
             _math("c^*(k) = \\Theta(k^{3/8})"),
             (
                 "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); best "
@@ -2456,7 +2975,7 @@ def executive_frontier_cards() -> str:
             "#deficiency",
         ),
         (
-            "Actor 3 \u00b7 Row Behavior of s(n)",
+            "Regime 3 \u00b7 Side Length s(n)",
             _math("\\Omega(k^{-1/2}) \\le \\delta_k \\le O(k^{-2/5})"),
             (
                 "Global <em>s</em>(<em>n</em>) \u2212 \u221a<em>n</em> = "
@@ -2519,7 +3038,7 @@ def _needs_popover_formula(rid: str, tex: str) -> bool:
 
 
 def waste_bounds_table(asym: Mapping[str, Any]) -> str:
-    """Section 1 sortable/filterable table for Actor 1: W(x) bounds."""
+    """Section 1 sortable/filterable table for Regime 1: W(x) bounds."""
     entries: list[tuple[str, Mapping[str, Any]]] = [
         ("upper", row) for row in canonical_asymptotic_rows(asym, "upper_bounds")
     ]
@@ -3323,8 +3842,8 @@ def open_questions_table(
     return (
         '<div class="site-wide">\n'
         '<div class="site-table-tools" hidden>\n'
-        '  <label>Actor <select data-filter="qactor">'
-        '<option value="">All actors</option>'
+        '  <label>Regime <select data-filter="qactor">'
+        '<option value="">All regimes</option>'
         '<option value="W">W(x)</option>'
         '<option value="c_star">c*(k)</option>'
         '<option value="s">s(n)</option>'
@@ -3346,7 +3865,7 @@ def open_questions_table(
         '<div class="site-table-wrap">\n'
         '<table class="kpress-table site-table site-asym-table">\n'
         "<thead><tr>"
-        '<th scope="col" data-sort="text">Actor</th>'
+        '<th scope="col" data-sort="text">Regime</th>'
         '<th scope="col" data-sort="text">Status and scope</th>'
         '<th scope="col" data-sort="text">Problem and brief statement</th>'
         "</tr></thead>\n"

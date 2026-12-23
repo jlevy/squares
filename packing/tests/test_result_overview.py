@@ -815,10 +815,10 @@ def test_beyond_horizon_results_render_without_dead_case_links(
     overview: overview_data.Overview, bodies: dict[str, str]
 ) -> None:
     """Beyond-horizon results (T-442..T-444) render a clean summary note and zero dead
-    cases/<n>.html links for counts above the 324-case materialized corpus."""
+    cases/<n>.html links for counts above the 324-case tracked proof-record corpus."""
     for result_id in ("T-442", "T-443", "T-444"):
         body = bodies[result_id]
-        assert "not yet materialized" in body
+        assert "not yet in the tracked corpus" in body
         assert "cases/354.html" not in body
         assert "cases/477.html" not in body
         assert 'href="frontier.html"' in body

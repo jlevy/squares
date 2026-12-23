@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the frontier atlas page: one table row for every case `n = 1…324`.
+"""Render the Finite Frontier page: rows for `n = 1…324` and optional `325…1,024` extension.
 
 Every row is read from the case's softschema record, the `packing:` envelope of
 `frontier/n-NNN.md` under the enforced `packing.squares:SquarePackingCase/v2` contract,

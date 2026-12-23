@@ -857,8 +857,8 @@ def case_section(result: Result, overview: Overview, cases: Sequence[int]) -> st
         parts.append(
             f'<p class="site-result-note">Beyond the {len(overview.cases)}-case corpus, '
             f"this result covers {len(beyond)} {plural} "
-            f"({math_html(f'n = {compress(beyond)}')}); individual case records above "
-            f"{horizon} are not yet materialized.</p>"
+            f"({math_html(f'n = {compress(beyond)}')}); individual formal case proof "
+            f"records (n-NNN.md) above {horizon} are not yet in the tracked corpus.</p>"
         )
     if not parts:
         raise SystemExit(f"{result.id}: scope has no cases")
