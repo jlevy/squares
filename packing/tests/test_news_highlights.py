@@ -660,21 +660,99 @@ def test_activity_chart_stacks_s5_to_s1_and_serializes_compact_daily_data() -> N
             week_total += count
     assert week_total == len(modern)
 
-    # Daily payload is compact JSON with exact totals and monotonic S5 -> S1 cell order.
+    # Daily payload is compact JSON with exact totals, monotonic S5 -> S1 cell order,
+    # week indices, and per-item credits ordered by significance descending then time.
     daily_match = re.search(
         r'<script type="application/json" data-activity-daily>(.*?)</script>', markup
     )
     assert daily_match is not None
     daily_payload = json.loads(daily_match.group(1))
+    names = daily_payload["names"]
+    assert names
     day_total = 0
-    for _, cells in daily_payload["days"]:
+    item_total = 0
+    for _, week_idx, cells, items in daily_payload["days"]:
+        assert 0 <= week_idx < len(activity_chart.bucket_points(modern, granularity="week"))
         prev_s = 6
+        cell_day_total = 0
         for sig, _, count in cells:
             assert sig <= prev_s
             assert count > 0
             prev_s = sig
-            day_total += count
+            cell_day_total += count
+        prev_item_s = 6
+        for sig, _, name_indices in items:
+            assert sig <= prev_item_s
+            assert name_indices
+            for idx in name_indices:
+                assert 0 <= idx < len(names)
+            prev_item_s = sig
+        assert len(items) == cell_day_total
+        day_total += cell_day_total
+        item_total += len(items)
     assert day_total == len(modern)
+    assert item_total == len(modern)
+
+
+def test_activity_chart_primary_credit_names_and_bar_ordering() -> None:
+    assert activity_chart.primary_credit_names("de Winter after Vachharajani") == ("de Winter",)
+    assert activity_chart.primary_credit_names(
+        "Chang, Ellsworth after Cantrell, Hajba; Chang after Ellsworth, Cantrell"
+    ) == ("Chang", "Ellsworth")
+    assert activity_chart.primary_credit_names(
+        "Daniel after Couzo; register seed data from Levy"
+    ) == ("Daniel",)
+    assert activity_chart.primary_credit_names(
+        "Ozden after Xu, Daniel; de Winter certificate"
+    ) == ("Ozden", "de Winter")
+    assert activity_chart.primary_credit_names("Park and de Winter") == ("Park", "de Winter")
+    assert activity_chart.primary_credit_names("Levy") == ("Levy",)
+
+    # Verify serialized payload carries exact primary credits in significance-then-time order.
+    points = activity_chart.load_register_points()
+    modern, _ = activity_chart.partition_points_by_era(points)
+    weekly = activity_chart.bucket_points(modern, granularity="week")
+    markup = activity_chart.render_activity_chart_from_register()
+    daily_match = re.search(
+        r'<script type="application/json" data-activity-daily>(.*?)</script>', markup
+    )
+    assert daily_match is not None
+    payload = json.loads(daily_match.group(1))
+    names = payload["names"]
+
+    def week_credits(monday: date) -> list[str]:
+        week_idx = next(i for i, b in enumerate(weekly) if b.start == monday)
+        matching: list[tuple[int, int, int, list[int]]] = []
+        for day_idx, (_, w_idx, _, items) in enumerate(payload["days"]):
+            if w_idx == week_idx:
+                for item_idx, (sig, _, name_indices) in enumerate(items):
+                    matching.append((sig, day_idx, item_idx, name_indices))
+        matching.sort(key=lambda entry: (-entry[0], entry[1], entry[2]))
+        seen: list[str] = []
+        for _, _, _, name_indices in matching:
+            for idx in name_indices:
+                name = names[idx]
+                if name not in seen:
+                    seen.append(name)
+        return seen
+
+    # Peak week 2026-10-05 has 17 distinct primary authors (triggers the 16-name cap).
+    oct5 = week_credits(date(2026, 10, 5))
+    assert len(oct5) == 17
+    assert oct5[:4] == ["Hosono", "Ryu", "Levy", "Chaoweeraprasit"]
+
+    # Week 2026-12-14 leads with its S5 breakthroughs in chronological order.
+    dec14 = week_credits(date(2026, 12, 14))
+    assert len(dec14) == 9
+    assert dec14[:6] == [
+        "DrTorkal",
+        "Vachharajani",
+        "Karakus",
+        "de Winter",
+        "Bystrov",
+        "Strydom",
+    ]
+    assert dec14[6:] == ["Gold14526", "Hosono", "Park"]
 
 
 def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:
