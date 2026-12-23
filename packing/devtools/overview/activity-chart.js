@@ -1,15 +1,24 @@
 // Progressive enhancement for the Results Activity stacked bar chart (news.html and homepage #news).
 //
-// Wires the By Week / By Day granularity toggle, the By Type / By Significance color and
-// key toggle, clickable legend filters (dynamically re-stacking segments S5 -> S1 from
-// the baseline and rescaling the y-axis), and an accessible hover/keyboard-focus tooltip
-// clamped inside the chart stage. Without scripts, the pre-rendered Weekly SVG and key
-// remain fully legible with identical layout geometry.
+// Wires the By Week / By Day granularity toggle (materializing the Daily SVG lazily from
+// its compact JSON data script to keep initial HTML light), the By Type / By Significance
+// color and key toggle, clickable legend filters (dynamically re-stacking segments S5 -> S1
+// from the baseline and rescaling the y-axis), and an accessible hover/keyboard-focus
+// tooltip clamped inside the chart stage. Without scripts, the pre-rendered Weekly SVG and
+// key remain fully legible with identical layout geometry.
 
 (() => {
   const SVG_NS = "http://www.w3.org/2000/svg";
   /** @type {readonly number[]} */
   const SIG_ORDER = [5, 4, 3, 2, 1];
+  /** @type {Readonly<Record<string, string>>} */
+  const CODE_TO_TYPE = {
+    o: "optimality",
+    f: "formalization",
+    l: "lower-bound",
+    u: "upper-bound",
+    s: "structure",
+  };
   /** @type {Readonly<Record<string, string>>} */
   const TYPE_LABELS = {
     optimality: "Optimality",
@@ -59,20 +68,158 @@
   }
 
   /**
-   * Parse the JSON bucket metadata stored on one bar column.
+   * Read bucket metadata directly from one `<g data-activity-col>` and its `<rect>` children.
    * @param {Element} col
-   * @returns {{ label: string, start: string, end: string, total: number, cells: [number, string, number][] } | null}
+   * @returns {{ label: string, cells: [number, string, number][] }}
    */
-  function parseBucket(col) {
-    const raw = col.getAttribute("data-activity-bucket");
-    if (!raw) {
-      return null;
+  function readBucket(col) {
+    const label = col.getAttribute("data-label") || "";
+    /** @type {[number, string, number][]} */
+    const cells = [];
+    for (const seg of col.querySelectorAll(".site-activity-seg")) {
+      const sig = Number(seg.getAttribute("data-s") || "0");
+      const typeKey = seg.getAttribute("data-type") || "";
+      const count = Number(seg.getAttribute("data-count") || "0");
+      if (sig > 0 && typeKey && count > 0) {
+        cells.push([sig, typeKey, count]);
+      }
     }
+    return { label, cells };
+  }
+
+  /**
+   * Build the Daily inline SVG lazily from `<script type="application/json" data-activity-daily>`.
+   * @param {HTMLElement} panel
+   * @param {(col: Element) => void} bindCol
+   */
+  function ensureDailySvg(panel, bindCol) {
+    if (panel.querySelector("svg")) {
+      return;
+    }
+    const dataEl = panel.querySelector("script[data-activity-daily]");
+    if (!dataEl?.textContent) {
+      return;
+    }
+    /** @type {{ view: [number, number, number, number, number, number], yMax: number, yTicks: number[], xTicks: [number, string][], days: [string, [number, string, number][]][] }} */
+    let payload;
     try {
-      return JSON.parse(raw);
+      payload = JSON.parse(dataEl.textContent);
     } catch {
-      return null;
+      return;
     }
+    const [vw, vh, padL, padR, padT, padB] = payload.view;
+    const plotW = vw - padL - padR;
+    const plotH = vh - padT - padB;
+    const plotBottom = padT + plotH;
+    const count = Math.max(1, payload.days.length);
+    const slot = plotW / count;
+    const gap = Math.max(0.5, slot * 0.18);
+    const barW = Math.max(1.4, slot - gap);
+    const scale = payload.yMax > 0 ? plotH / payload.yMax : 0;
+
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "site-activity-svg");
+    svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute(
+      "aria-label",
+      "Published results per day, stacked from S5 (most significant, darkest) at the bottom to S1 (lightest) at the top, color-coded by result type",
+    );
+    svg.setAttribute("data-activity-svg", "day");
+    svg.setAttribute("data-plot-top", String(padT));
+    svg.setAttribute("data-plot-bottom", String(plotBottom));
+    svg.setAttribute("data-plot-height", String(plotH));
+    svg.setAttribute("data-y-max", String(payload.yMax));
+
+    const grid = document.createElementNS(SVG_NS, "g");
+    grid.setAttribute("class", "site-activity-grid");
+    grid.setAttribute("data-activity-grid", "true");
+    for (const tick of payload.yTicks) {
+      const y = plotBottom - tick * scale;
+      const line = document.createElementNS(SVG_NS, "line");
+      line.setAttribute("class", tick === 0 ? "site-activity-axis" : "site-activity-gridline");
+      line.setAttribute("x1", String(padL));
+      line.setAttribute("x2", String(vw - padR));
+      line.setAttribute("y1", y.toFixed(2));
+      line.setAttribute("y2", y.toFixed(2));
+      grid.appendChild(line);
+
+      const text = document.createElementNS(SVG_NS, "text");
+      text.setAttribute("class", "site-activity-ylabel");
+      text.setAttribute("x", String(padL - 6));
+      text.setAttribute("y", (y + 3.5).toFixed(2));
+      text.setAttribute("text-anchor", "end");
+      text.textContent = String(tick);
+      grid.appendChild(text);
+    }
+    svg.appendChild(grid);
+
+    const xaxis = document.createElementNS(SVG_NS, "g");
+    xaxis.setAttribute("class", "site-activity-xaxis");
+    for (const [idx, label] of payload.xTicks) {
+      const cx = padL + (idx + 0.5) * slot;
+      const tickLine = document.createElementNS(SVG_NS, "line");
+      tickLine.setAttribute("class", "site-activity-xtick");
+      tickLine.setAttribute("x1", cx.toFixed(2));
+      tickLine.setAttribute("x2", cx.toFixed(2));
+      tickLine.setAttribute("y1", String(plotBottom));
+      tickLine.setAttribute("y2", String(plotBottom + 4));
+      xaxis.appendChild(tickLine);
+
+      const text = document.createElementNS(SVG_NS, "text");
+      text.setAttribute("class", "site-activity-xlabel");
+      text.setAttribute("x", cx.toFixed(2));
+      text.setAttribute("y", String(plotBottom + 17));
+      text.setAttribute("text-anchor", "middle");
+      text.textContent = label;
+      xaxis.appendChild(text);
+    }
+    svg.appendChild(xaxis);
+
+    const bars = document.createElementNS(SVG_NS, "g");
+    bars.setAttribute("class", "site-activity-bars");
+    payload.days.forEach(([label, cells], idx) => {
+      const slotX = padL + idx * slot;
+      const barX = slotX + gap / 2;
+      const total = cells.reduce((acc, [, , n]) => acc + n, 0);
+      const col = document.createElementNS(SVG_NS, "g");
+      col.setAttribute("class", "site-activity-col");
+      col.setAttribute("tabindex", "0");
+      col.setAttribute("role", "button");
+      col.setAttribute("aria-label", `${label}: ${total} result${total === 1 ? "" : "s"}`);
+      col.setAttribute("data-activity-col", String(idx));
+      col.setAttribute("data-label", label);
+
+      const hit = document.createElementNS(SVG_NS, "rect");
+      hit.setAttribute("class", "site-activity-hit");
+      hit.setAttribute("x", slotX.toFixed(2));
+      hit.setAttribute("y", String(padT));
+      hit.setAttribute("width", slot.toFixed(2));
+      hit.setAttribute("height", String(plotH));
+      col.appendChild(hit);
+
+      let yCursor = plotBottom;
+      for (const [sig, code, n] of cells) {
+        const typeKey = CODE_TO_TYPE[code] || code;
+        const h = n * scale;
+        const yTop = yCursor - h;
+        const rect = document.createElementNS(SVG_NS, "rect");
+        rect.setAttribute("class", "site-activity-seg");
+        rect.setAttribute("data-s", String(sig));
+        rect.setAttribute("data-type", typeKey);
+        rect.setAttribute("data-count", String(n));
+        rect.setAttribute("x", barX.toFixed(2));
+        rect.setAttribute("y", yTop.toFixed(2));
+        rect.setAttribute("width", barW.toFixed(2));
+        rect.setAttribute("height", h.toFixed(2));
+        col.appendChild(rect);
+        yCursor = yTop;
+      }
+      bindCol(col);
+      bars.appendChild(col);
+    });
+    svg.appendChild(bars);
+    panel.appendChild(svg);
   }
 
   /**
@@ -216,10 +363,7 @@
      * @param {Element} col
      */
     function showTooltip(col) {
-      const bucket = parseBucket(col);
-      if (!bucket) {
-        return;
-      }
+      const bucket = readBucket(col);
       activeCol = col;
       const filteredCells = bucket.cells.filter(([sig, typeKey]) => cellVisible(sig, typeKey));
       const total = filteredCells.reduce((acc, [, , n]) => acc + n, 0);
@@ -303,6 +447,13 @@
       tooltipEl.hidden = true;
     }
 
+    /** @param {Element} col */
+    function bindCol(col) {
+      col.addEventListener("mouseenter", () => showTooltip(col));
+      col.addEventListener("focus", () => showTooltip(col));
+      col.addEventListener("click", () => showTooltip(col));
+    }
+
     /**
      * Format a clear, unambiguous summary when a type or significance subset is selected.
      * @param {{ visibleTotal: number, peak: number, bins: number, activeBins: number }} stats
@@ -376,6 +527,9 @@
       }
 
       const activePanel = panels.find((p) => p.dataset.activityPanel === granularity);
+      if (activePanel && granularity === "day") {
+        ensureDailySvg(activePanel, bindCol);
+      }
       const svg = activePanel?.querySelector("svg");
       if (svg instanceof SVGSVGElement) {
         const stats = restackSvg(svg);
@@ -485,9 +639,7 @@
     }
 
     for (const col of root.querySelectorAll("[data-activity-col]")) {
-      col.addEventListener("mouseenter", () => showTooltip(col));
-      col.addEventListener("focus", () => showTooltip(col));
-      col.addEventListener("click", () => showTooltip(col));
+      bindCol(col);
     }
     stageEl.addEventListener("mouseleave", hideTooltip);
     root.addEventListener("keydown", (event) => {

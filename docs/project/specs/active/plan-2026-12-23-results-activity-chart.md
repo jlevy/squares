@@ -134,10 +134,11 @@ site import dates.
   `ACTIVITY_CHART_CSS`, and `ACTIVITY_CHART_SCRIPT` on `news.html` and `index.html`
   (removing all activity chart markup/scripts/CSS from `results.html` and
   `results.css`).
-- `packing/tests/test_activity_chart.py` — unit tests for official publication-date
+- `packing/tests/test_news_highlights.py` — unit tests for official publication-date
   bucketing, modern/classical era partitioning, stacking order (`S5` lowest `y`,
-  monotonic upward to `S1`), zero-gap calendar axis, type mapping coverage across all
-  `results.yaml` kinds, token-clean CSS verification, and page placement contract.
+  monotonic upward to `S1`), compact daily JSON payload, zero-gap calendar axis, type
+  mapping coverage across all `results.yaml` kinds, token-clean CSS verification, HTML
+  byte budget (`news.html < 700 KB`), and page placement contract.
 
 ## Implementation Plan
 

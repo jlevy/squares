@@ -88,6 +88,14 @@ _KIND_TO_GROUP: dict[str, TypeGroup] = {
     kind: group for group in TYPE_GROUPS for kind in group.kinds
 }
 
+_GROUP_TO_CODE: dict[str, str] = {
+    "optimality": "o",
+    "formalization": "f",
+    "lower-bound": "l",
+    "upper-bound": "u",
+    "structure": "s",
+}
+
 #: SVG coordinate geometry tuned to the `.site-news` column (~700px desktop) so text
 #: renders at crisp ~1:1 CSS pixels and toggling between Weekly and Daily never shifts.
 VIEW_WIDTH = 700
@@ -369,26 +377,18 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
     parts.append("</g>")
 
     # Stacked bar columns (one interactive <g> per bucket).
+    # Cell counts live directly on each <rect> (`data-s`, `data-type`, `data-count`),
+    # avoiding duplicated JSON payloads in the HTML.
     parts.append('<g class="site-activity-bars">')
     for idx, bucket in enumerate(buckets):
         slot_x = PAD_LEFT + idx * slot
         bar_x = slot_x + gap / 2.0
-        payload = json.dumps(
-            {
-                "label": bucket.label,
-                "start": bucket.start.isoformat(),
-                "end": bucket.end.isoformat(),
-                "total": bucket.total,
-                "cells": [[sig, gkey, n] for sig, gkey, n in bucket.cells],
-            },
-            separators=(",", ":"),
-        )
         aria = f"{bucket.label}: {bucket.total} result{'s' if bucket.total != 1 else ''}"
         parts.append(
             f'<g class="site-activity-col" tabindex="0" role="button" '
             f'aria-label="{html.escape(aria, quote=True)}" '
             f'data-activity-col="{idx}" '
-            f"data-activity-bucket='{html.escape(payload, quote=True)}'>"
+            f'data-label="{html.escape(bucket.label, quote=True)}">'
         )
         # Full-height hover/focus hit band so quiet or short bars are easy to inspect.
         parts.append(
@@ -411,6 +411,28 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
     parts.append("</g>")
     parts.append("</svg>")
     return "".join(parts)
+
+
+def _daily_payload_json(buckets: Sequence[ActivityBucket]) -> str:
+    """Compact JSON payload so `activity-chart.js` materializes the Daily SVG on toggle,
+    keeping `news.html` and `index.html` well within their HTML byte budgets."""
+    peak = max((bucket.total for bucket in buckets), default=0)
+    y_max, y_ticks = nice_y_max(peak)
+    payload = {
+        "view": [VIEW_WIDTH, VIEW_HEIGHT, PAD_LEFT, PAD_RIGHT, PAD_TOP, PAD_BOTTOM],
+        "yMax": y_max,
+        "yTicks": list(y_ticks),
+        "xTicks": [[idx, lbl] for idx, lbl in _x_axis_ticks(buckets, granularity="day")],
+        "days": [
+            [
+                bucket.label,
+                [[sig, _GROUP_TO_CODE[gkey], n] for sig, gkey, n in bucket.cells],
+            ]
+            for bucket in buckets
+        ],
+    }
+    # Escape `</` so the JSON stays safe inside `<script type="application/json">`.
+    return json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
 
 
 def render_activity_chart(overview: Overview) -> str:
@@ -475,7 +497,7 @@ def render_activity_chart(overview: Overview) -> str:
     )
 
     weekly_svg = _render_svg(weekly, granularity="week")
-    daily_svg = _render_svg(daily, granularity="day")
+    daily_json = _daily_payload_json(daily)
 
     return (
         '<figure class="site-activity" data-activity-chart '
@@ -508,7 +530,9 @@ def render_activity_chart(overview: Overview) -> str:
         "</div>\n"
         '<div class="site-activity-stage" data-activity-stage>\n'
         f'<div class="site-activity-panel" data-activity-panel="week">{weekly_svg}</div>\n'
-        f'<div class="site-activity-panel" data-activity-panel="day" hidden>{daily_svg}</div>\n'
+        '<div class="site-activity-panel" data-activity-panel="day" hidden>'
+        f'<script type="application/json" data-activity-daily>{daily_json}</script>'
+        "</div>\n"
         '<div class="site-activity-tooltip" data-activity-tooltip role="status" '
         'aria-live="polite" hidden></div>\n'
         "</div>\n"
