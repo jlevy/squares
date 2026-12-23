@@ -1,0 +1,29 @@
+{
+  "lane": "lane-r1375",
+  "bead": "think-h50i",
+  "issue": 1375,
+  "frozen": "2026-12-23, before the source repository was cloned",
+  "sample": {
+    "seed_string": "lane-r1375|think-h50i|issue-1375|49a0236ef76e743530e7176fc373e141ca311e1f",
+    "method": "sha256(seed_string) as int seeds random.Random; population = native-evaluation names of the author's receipt sorted bytewise; random.sample(population, 12)",
+    "use": "items taken in sample order until the budget is spent"
+  },
+  "self_controls": [
+    {"id": "K0a", "program": "r1375_gobel.py", "planted_defect": "one square of an accepted packing translated by 1/1000 toward a neighbour it touches", "expect": "refused: interior overlap"},
+    {"id": "K0b", "program": "r1375_gobel.py", "planted_defect": "container side lowered by 1/1000000 below 6 + sqrt(2)/2", "expect": "refused: containment"},
+    {"id": "K0c", "program": "r1375_gobel.py", "planted_defect": "one square duplicated in place of another", "expect": "refused: interior overlap"},
+    {"id": "K0d", "program": "r1375_gobel.py", "planted_defect": "a 39th square added in the largest gap of the grid part", "expect": "refused"},
+    {"id": "K0e", "program": "r1375_marks.py", "planted_defect": "one mark removed", "expect": "an uncovered pose is exhibited, or the cover is not proved"},
+    {"id": "K0f", "program": "r1375_marks.py", "planted_defect": "nearness radius lowered", "expect": "an uncovered pose is exhibited, or the cover is not proved"},
+    {"id": "K0g", "program": "r1375_orbits.py", "planted_defect": "group replaced by the trivial group and by a group that does not preserve the marks", "expect": "count 45379620 for the trivial group; refusal for the non-preserving map"},
+    {"id": "K0h", "program": "r1375_sample.py", "planted_defect": "a certificate or case with one number changed (only if the format has certificates)", "expect": "refused"}
+  ],
+  "subject_controls": [
+    {"id": "K1", "what": "axiom audit is live", "how": "a theorem of this lane closed by native_decide prints Lean.ofReduceBool (and Lean.trustCompiler where the toolchain reports it) under #print axioms; one closed by decide +kernel does not"},
+    {"id": "K2", "what": "every replayed theorem of the source", "how": "#print axioms; compared with the issue's statement for its claim"},
+    {"id": "K3", "what": "the statement is not vacuous or shifted", "how": "the source's theorem does not type-check as IsOptimal 38 (6 + Real.sqrt 2), IsOptimal 39 (6 + Real.sqrt 2 / 2), IsOptimal (k^2 - 5) k for 8 <= k, or IsOptimal (k^2 - 7) k for 21 <= k; run on the statements taken as hypotheses if the proofs cannot be built"},
+    {"id": "K4", "what": "word search is live", "how": "the frozen token list finds native_decide in the s38 folder (where the author says it is) before its absence elsewhere is counted"},
+    {"id": "K5", "what": "manifest check is live", "how": "a manifest line with one hex digit changed is reported as a mismatch"}
+  ],
+  "tokens": ["native_decide", "decide +native", "ofReduceBool", "trustCompiler", "reduceBool", "reduceNat", "sorry", "admit", "axiom", "implemented_by", "extern", "unsafe", "opaque", "partial", "csimp", "macro", "elab", "syntax", "#eval", "run_cmd", "run_meta", "set_option", "debug.skipKernelTC", "unsafeCast", "ptrAddrUnsafe"]
+}
