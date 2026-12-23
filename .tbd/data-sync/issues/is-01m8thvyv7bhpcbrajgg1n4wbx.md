@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 239
+version: 240
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -140,7 +140,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T09:31:41.650Z
+updated_at: 2026-12-23T09:33:58.746Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -241,3 +241,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~09:55Z: PR 1381 merged at head 6ea7b4d2 (issue 1379 in the record, import bead think-iu7p, main read through 6e1ee3c5; CI 16 success after merging main; the frontend hang did not recur; nothing re-run). think-pw1d closed.
 
 2026-12-23 ~10:10Z: PR 1383 merged at head 40e298f2 (review-2026-12-23-cyanseek-1379-contraction-bounds.md, lane-r1379, think-82os closed). Both claims verified here by exact rational arithmetic from T-443 (V3/C3) and the Section 7 contraction inequality audited for T-458 (V3/C2); inputs not re-audited, so nothing stands above V3/C2. Six bounds: every row meets every hypothesis, decimals are the exact witnesses. General theorem (k >= 32) reduces to two affine inequalities, both positive; corollary rows a and b checked to k = 400 (14,760 and 37,067 pairs). Nine negative controls rejected; T-458 reproduced. F7: row b exceeds T-180 only up to d about 0.31k (22,430 of 37,067 pairs). F1: all six bounds need the line reserve 31.06575. Source now MIT (commit 5ee4e414, same blobs); AI: OpenAI Codex. Owner questions: credit line, evidence class, whether the family and the five 1e-5 gains are recorded, baseline at 832, stating the Section 7 inequality on the record.
+
+2026-12-23 ~10:30Z: PR 1382 merged at head 59009a89 (review-2026-12-23-vachharajani-1375-s38-and-families-lean.md, lane-r1375, think-h50i closed). No defect found; pins v1.4.0 aec8b4a3, v1.5.0 49a0236e, Apache-2.0; SqPack/Basic.lean unchanged from the 1306/1331 pins. s(38): rests on 12,031 native_decide evaluations, NONE replayed (no stored certificates; cheapest single part needs a 37 core-hour stock; full run about 2,950 core-hours; F1 major). Verified here: Goebel's packing exact over Q(sqrt 2), the 45-mark cover (64,643 boxes), case counts 45,379,620 sets and 11,349,632 orbits, and a conditional Lean theorem from the evaluations on the three standard axioms against all 141 library modules (45 of 12,007 parts by reading only). Claims 2-4 are formalizations of results main holds; k^2-5 reduction builds; two k^2-7 modules stopped for memory. Reviewer and lead producer are the same model (F9). Owner questions: evidence class and closing n=38, which replay to ask for, credit against T-439/T-442/T-298/T-443, closing 1306 and 1331, reviewer of another system; four questions for the author are in the review, not posted.
