@@ -4914,3 +4914,62 @@ repositories:
       no issue newer than 1395 existed. The read above, of main through 84f21d8, named
       think-9exy as its bead; that bead is closed and the read held nothing to import, so
       the field is removed in this pass.
+  # The records pass of 23 December 2026 with the triage of issue 1399, lane-t1385
+  # (think-ddr6).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: cf7b2ad312eb8fae8da3c4e85b24ed43398de95e
+    read_on: '2026-12-23'
+    bead: think-c2ve
+    note: >-
+      One commit past the a7010df read: the head cf7b2ad (20:08:33Z on 23 December 2026,
+      "narrow rectangle"), 25 files, 14 added and 11 changed, 2,142 added lines. Its
+      message is that subject line alone. By the paths of `git show --stat` it adds a
+      paper, papers/unit-squares-in-strips-of-width-below-two (tex and pdf); nine Lean
+      modules, SquarePacking/Finite/Narrow.lean and Narrow/ Basic, Construction,
+      Layout, Minimum, Parity, Variation and Walk, with a line in
+      SquarePacking/Finite.lean; verification/external/narrow/ (README, examples.py,
+      verify.py); and docs/assets/narrow-strips.svg. It changes
+      results/square-packing.md (39 lines added), verification/Axioms.lean and
+      Signatures.lean, docs/lean.md and docs/verification.md, papers/README.md and
+      citations.bib, CITATION.cff, the README and the verification workflow. No file was
+      opened, so what the paper
+      states is not known here; by its file name it concerns unit squares in strips or
+      rectangles of width below two, a container the register of square containers
+      does not cover, and nothing here confirms that. It touches no path of the results
+      the record holds from this source: SquarePacking/Finite/SixDeletions and
+      SevenDeletions are unchanged. No issue reports it. It is the third commit past the
+      6e51f3b of the title of think-c2ve, after f51bc3f and a7010df, all held there
+      unreported, and the owner decides import or read. Read from a clone made
+      without a checkout, by `git log` and `git show --stat` alone. Not imported, nothing
+      retained, nothing checked, nothing run.
+  - url: https://github.com/JoostdeWinter/joostdewinter.github.io
+    read_through: 2f45475da4cda5701044869dee07fda580bfa6d1
+    read_on: '2026-12-23'
+    note: >-
+      Three commits of 23 December past the 6290d04 read, each with a Co-Authored-By
+      trailer naming Claude Opus 5.6: ae34f8e (20:24:52Z, "Update working paper:
+      Predicting gaze across six dials", six-dial-gaze/index.html), cab2faa (20:52:45Z,
+      "Add working paper to the preprints list", one line of index.html) and the head
+      2f45475 (20:54:41Z, "Add the decagon paper to the preprints list"), which adds
+      mirror-decagon.pdf (130,379 bytes) and one line of index.html. By the subject
+      lines and file names these are a gaze-prediction article and a paper on a decagon;
+      no file was opened, so whether the decagon paper touches packing is not known
+      here, and no page or attachment that the record cites changes. Nothing to import
+      on this reading. Read by `git log`, `git show --stat` and `git diff --stat`.
+  - url: https://github.com/jlevy/squares
+    read_through: 396ac234f6d6a6a1849eff4190fb88e8d6e11fd8
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1397: the 2 commits past the 3b8ed5d read, one merge of 23 December
+      (20:24:05Z). #1397 is the records pass of lane-t1385 that the read above
+      describes: the review note on the entry for 1395 and three watch reads. No
+      registry record and no rung; nothing under packing/frontier/ changes. Main retains
+      all of it. Nothing to import. This pass (think-ddr6) enters issue 1399 with triage
+      pending and the reads of Hakkush-07/square-packing and
+      JoostdeWinter/joostdewinter.github.io above. The issue's source,
+      asa20261224/squares-k2-minus-8, was read at its pin c393827 and has no read in this
+      file: the sweep watches only repositories that a packet or a register source
+      cites, and none cites it yet; the entry for 1399 holds what was read. This pass
+      changes no other triage state, no rung and no register field, and registers
+      nothing. Looked at on 23 December 2026 at 22:04Z: check_requests --github listed no
+      difference, and no issue newer than 1399 existed.

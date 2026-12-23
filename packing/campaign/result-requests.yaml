@@ -54133,3 +54133,153 @@ issues:
     issues, registration and its path, the acceptability of the licences, the witness's
     `claim` value, which AI statement the record carries, and whether its measurement of
     lineage across counts becomes a maintained tool.
+- number: 1399
+  title: 's(k² − 8) = k for every integer k ≥ 24 (Lean 4): registration request'
+  author: asa20261224
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    The account asa20261224 (credit name "asa.jp") reports s(k² − 8) = k for every integer
+    k ≥ 24, and so s(n) = k for k² − 8 ≤ n ≤ k², first at 568, 617 and 668, by a measure
+    certificate formalized in Lean 4.37.1 with 54 native_decide evaluations and checked
+    again by a separate exact C program, in asa20261224/squares-k2-minus-8 at
+    c393827610a703c1f017c534c4a9905e49971070 (MIT as stated), with Claude Opus 5.6
+    disclosed as the author of the mathematics and code. Triage is pending: nothing is
+    retained, checked or registered. Main holds only lower bounds below k for this family
+    (T-458, T-462) and the grid at each count, so the claim contradicts nothing on main.
+  read_through: '2026-12-23T21:03:31Z'
+  results:
+  - key: exact-family-k2-minus-8-k24-onwards-lean
+    claim: >-
+      s(k² − 8) = k for every integer k ≥ 24, and so s(n) = k for every n with k² − 8 ≤ n
+      ≤ k² (s(568) = 24, s(617) = 25, s(668) = 26 the first cases), as the Lean 4 theorems
+      SqCover.main and SqCover.main_range, by three measures on the k by k container with
+      total mass below k² − 8 (k = 24, k = 25, and one periodic pattern for every k ≥ 26),
+      checked by 54 native_decide evaluations and by a separate C program in exact
+      integers.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built, run or
+      checked here. The kind and rung of a Lean proof resting on compiled evaluations, the
+      replay, the credit, the scope of a family beyond 324 and the wording against the
+      reported asymptotic bounds are the owner's (think-bqrb).
+    queued: true
+    bead: think-bqrb
+  beads: [think-bqrb, think-v1dc]
+  answer_bead: think-bqrb
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body (think-ddr6, lane-t1385);
+    the issue had no comment and no label when read at 22:00Z, and this lane added the
+    intake label. The reporter is the account asa20261224, with the credit name "asa.jp"
+    given in the body. What the repository's API shows of the account, with no inference:
+    login asa20261224, id 372836275, type User, author association NONE on this
+    repository, and this issue as the only issue the account has opened here. The users
+    endpoint and the source repository's API record are refused to this session, so the
+    account's creation date and the repository's metadata were not read. Nothing else in
+    this repository names the account, the credit name or the source repository.
+
+    The pin is the issue's: https://github.com/asa20261224/squares-k2-minus-8 at
+    c393827610a703c1f017c534c4a9905e49971070, the head of main in a clone made without a
+    checkout at 21:59Z on 23 December 2026. By `git log`, `git ls-tree` and `git show
+    --stat` alone: 14 commits, all authored by asa20261224 under the account's noreply
+    address between 20:49:50Z and 21:00:35Z on 23 December 2026 (dated 24 December at
+    +09:00), none with a co-author trailer; the issue was opened at 21:03:31Z. The tree
+    holds 156 files, about 2.2 MB: LICENSE, PROOF.md, README.md, SHA256SUMS and
+    measure_k24_en.png at the root; lean/ (108 files: SqCover.lean and 84 files under
+    SqCover/, SqCheck, SqWall, certificates/, external/, Axioms.lean, axioms.txt,
+    build.log, the lakefile, manifest and toolchain); exact/ (11); k24_k25/ (9);
+    k26_and_up/ (9); and coq/ (14 files, committed as "Earlier partial formalization in
+    Coq", which the issue does not mention). The head commit adds the four nanoda files
+    under lean/external/. No file was opened, nothing is retained, nothing was built or
+    run, and the licence, stated as MIT, was not read.
+
+    The issue, as stated and not checked. The Lean theorems are SqCover.main (k : ℕ) (hk :
+    24 ≤ k) : IsLeast {L : ℝ | Packs (k ^ 2 - 8) L} k and SqCover.main_range, the same for
+    every n with k ^ 2 - 8 ≤ n ≤ k ^ 2, in Lean 4.37.1 with Mathlib v4.37.1. The
+    certificate is three non-negative measures on the open k by k container, area
+    densities on cells of side 1/12 and densities on integer lines, under which every
+    closed unit square has measure at least 1 and the total mass is below k² − 8: 576 −
+    8.00500… at k = 24, 625 − 8.00190… at k = 25, and one periodic pattern for every k ≥
+    26 with k² − 8.00400…. The checking is by 54 native_decide evaluations, 17 at k = 24
+    (8,357 s), 17 at k = 25 (7,876 s) and 20 for every k ≥ 26 (9,409 s), which sum to
+    25,642 s, the issue's "about 7.1 core-hours"; no sorry; the conditional theorems
+    isLeast_of_tests and isLeast_large on the standard axioms only; the checker nanoda
+    accepting the two conditional theorems and, with the 54 results as axioms, main; and a
+    separate C program, exact/verify_exact.c, checking the same certificates in exact
+    integers (5.24·10⁸, 5.81·10⁸ and 1.58·10⁹ bounds, no open box). A lemma strip_place
+    covers upright squares along the walls, and for 26 ≤ k ≤ 100 a further C run avoids
+    it. Stated as not done: the kernel alone has not checked the computations, the
+    compiler is trusted for the 54 evaluations, nobody else has rerun anything, and there
+    is no human line-by-line check; k ≤ 23 and the family k² − 9 are not treated. Stated
+    lineage: the idea of T-443 (Vachharajani, after Karakuş and chelokot), the measures
+    computed from scratch, no file of T-443, T-458 or T-467 used, suggested credit "asa.jp
+    after Vachharajani". Stated AI use: Claude Opus 5.6 chose the target, found the
+    measures and wrote the proofs, the programs and the report; the reporter checked
+    earlier double-precision programs with an independent program, found an error that did
+    not affect the result, and has not checked the proof or the code line by line.
+
+    The claim against T-458 and T-462, read from frontier/results.yaml on main at
+    396ac234f6: it contradicts neither. Both are of kind lower-bound and bound s(k² − 8)
+    from below by a number strictly less than k; neither is an upper bound, and neither
+    says the side is below k. T-458 (V3/C2, #1352, de Winter) states s(k² − 8) > k −
+    0.95/k for every integer k ≥ 10, and for k ≥ 32 and 8 ≤ d ≤ 7 + floor((k − 14)/6)
+    states s(k² − d) > k − (d − σ)/(2(k − 14)), which it specializes to s(k² − 8) > k −
+    0.875/k and s(k² − 9) > k − 1.75/k, with five finite bounds at 833, 891, 892, 952 and
+    953; its scope is those five counts. T-462 (V3/C2, #1379, cyanseek) states, for every
+    k ≥ 32, s(k² − d) > k − (d − σ)/(2(k − a)) on wider ranges of d, the families k² − 8
+    and beyond, with six finite bounds at 832, 833, 891, 892, 952 and 953. The upper side
+    of the same counts is the k by k grid with eight squares removed, s(k² − 8) ≤ k. So
+    main holds k − 0.95/k < s(k² − 8) ≤ k, and the issue of #1352 says of it "Whether the
+    side can shrink at all remains open." The claim s(k² − 8) = k lies inside that
+    bracket: it is the statement that the side cannot shrink, stronger than both lower
+    bounds at d = 8 for k ≥ 24, and it leaves their rows at d ≥ 9 and at k ≤ 23 untouched.
+    The issue's sentence "The record holds strict bounds below k for this family (T-458
+    for k ≥ 10, T-462 for k ≥ 32)" is accurate when read as lower bounds whose values are
+    below k.
+
+    What else the record holds, as facts. The family k² − 7 is settled for every k ≥ 11:
+    T-437 (11 to 14), T-439 (15 to 18), T-442 (19 to 33) and T-443 (every k ≥ 22), each
+    V3/C3; T-467 (V0/C1) is the Lean formalization of T-443, of s(317) and s(477), and of
+    s(k² − 5) = k for k ≥ 9, and T-466 (V0/C1) is s(38) in Lean by 12,031 native_decide
+    evaluations, held at V0/C1 because none was replayed here. By the grid and
+    monotonicity the values at k² − 7 give s(n) = k for k² − 7 ≤ n ≤ k², so the new
+    content of the claim is the single count k² − 8 for each k ≥ 24. In the 325 to 1024
+    partition those are nine counts, 568, 617, 668, 721, 776, 833, 892, 953 and 1016 (k =
+    24 to 32). By the manifest of corpus/n-325-1024/witnesses/v1 fetched on 23 December
+    2026 (SHA-256 f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5), the
+    standing side at every one of the 81 counts k² − 8 ≤ n ≤ k² for 24 ≤ k ≤ 32 is exactly
+    k, the integer grid: 24 at 568, 25 at 617, 26 at 668. None is below k, so no standing
+    packing contradicts the claim, and the claim would change no standing side; it would
+    make the nine grids optimal. The lower bounds held at the nine counts are T-441's
+    (V3/C3) at 568, 617, 668, 721, 776 and 833 (119803/5000 = 23.9606, 124811/5000 =
+    24.9622 and 259637/10000 = 25.9637 at the first three, by the review packet of #1330),
+    T-458's at 833, 892 and 953, T-462's at the same three, and the family bounds above;
+    results.yaml scopes no other result to any of the 81 counts than T-441, T-442, T-443,
+    T-458 and T-462. The issue does not treat k ≤ 23, where k² − 8 is at most 521.
+
+    The asymptotic record, frontier/asymptotic-waste-bounds.yaml, which holds no register
+    id for these. Ryu's cube-root preprint as #414 has it, status REPORTED: k² − M(k) >
+    10⁻⁴ sqrt(k) for integer k in [10⁸, 2.5·10¹⁵], where s(n) < k exactly when n ≤ M(k);
+    that exceeds 8 from k = 6.4·10⁹, the issue's threshold, by this lane's arithmetic. Its
+    stated side condition is unit squares pairwise disjoint as closed sets, not the
+    disjoint open interiors of the register. The quarter-power preprint's reported
+    corollary is s(k² − c) = k for k ≥ max(4.62·10¹², 10⁴c⁴ + 1). Karakuş's bound (#1117)
+    is c*(k) ≥ c k^(3/8) for all sufficiently large k, with neither c nor the threshold
+    explicit, as the issue says. Nothing in the record states s(k² − 8) = k at any k below
+    those ranges.
+
+    Open for the owner in think-bqrb, not decided: the kind and rung of an exact value
+    whose Lean proof rests on 54 compiled evaluations, with T-466 as the precedent on
+    main, and whether the evaluations (about 7.1 core-hours as stated) or the C checker
+    are replayed here; how a second checker by the same author and the same model counts;
+    the credit, "asa.jp after Vachharajani" as suggested, for work the issue says Claude
+    Opus 5.6 chose, found and wrote and the reporter has not checked line by line; the
+    scope in results.yaml of a family beyond 324 and the nine counts of the partition it
+    would close; what is said of T-458 and T-462 at d = 8 if the claim is registered; the
+    wording on novelty against Ryu's reported bounds in a different disjointness setting
+    and Karakuş's ineffective one; retention of the source and its licence; and the Coq
+    folder the issue does not mention. The stage 4 review is think-v1dc's (lane-r1399).
