@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 260
+version: 261
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -150,7 +150,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T14:49:10.738Z
+updated_at: 2026-12-23T14:55:24.530Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -273,3 +273,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~14:40Z: records lane reported draft PR 1389 at head 911ace71: stale notes corrected, closes and final replies of 1363/1372/1379 recorded, cyanseek 5ee4e414 read, 1373 replay line. CI red on a suite-c 900 s timeout (first commit was green on the same shard); not re-run. New issue 1390 (cubres, 13:57Z: five upper bounds at 603, 654, 707, 762, 819, batch 2026-12-23-astra). Lanes: think-yzpv (triage of 1390 as one more commit on PR 1389, which re-tests the head), think-2st4 lane-r1390 (blind review on the two exact routes of the 1359-1372 review).
 
 2026-12-23 ~15:20Z: PR 1389 head 5c542578 (adds entry 1390, import bead think-157g, pin cubres 2142d6b4). CI red again on a different job: suite-c passed, frontend failed in check_layout ("animate at n = 16 at 390 x 844: the controls scroll sideways: 398 px of content in 390"); the commit changes only YAML records and frontend passed on both earlier heads. Not re-run. Held: the next real commit (a main merge or the next sweep's records) re-tests it; asked the owner whether a re-run of failed jobs is allowed.
+
+2026-12-23 14:52Z cycle (earlier "~HH:MMZ" stamps today ran ahead of the clock): main unchanged at 11fee112. Sweep (intake1223l.log): everything listed is carried by held PR 1389 except a new commit in Hakkush-07/square-packing (f51bc3f4, "non optimality of Göbel packings, and general upper bound construction"); the records lane adds that read to PR 1389, which re-tests the head. Draft PR 1391 (review of 1385, lane-r1385) is open, lane still working. Running: 1357 replay, 1385 and 1390 reviews.
