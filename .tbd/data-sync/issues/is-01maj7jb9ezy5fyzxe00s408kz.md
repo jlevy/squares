@@ -3,9 +3,9 @@ type: is
 id: is-01maj7jb9ezy5fyzxe00s408kz
 title: "Records pass 23 Dec (e): review note on entry 1395; watch reads of Hakkush-07 a7010df7, joostdewinter.github.io 6290d043, main"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T19:55:34.573Z
-updated_at: 2026-12-23T20:23:16.938Z
+updated_at: 2026-12-23T20:24:16.154Z
 started_at: 2026-12-23T19:55:48.235Z
+closed_at: 2026-12-23T20:24:16.153Z
+close_reason: Merged in PR 1397
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
