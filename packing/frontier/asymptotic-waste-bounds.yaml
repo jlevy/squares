@@ -1579,19 +1579,21 @@ fixed_deficit_families:
 
   - id: A-040
     deficit: 5
-    theorem_range: "All k >= 7 plus k = 5 verified V3/C3 (small-k covers k = 5, 7..10 + monotonicity from c = 6 T-424..T-427 for k >= 9; direct T-298 periodic cover V0/C1)"
-    small_k_status: "k = 5 (T-397) and k = 7..18 all V3/C3 in corpus (T-252, T-066, T-184, T-191, T-426, T-427); only k = 6 (T-382 s(31) = 6, V0/C1) remains open"
+    theorem_range: "All k >= 5 verified V3/C3 (small-k covers k = 5..10 including T-382/T-459 s(31) = 6 + monotonicity from c = 6 T-424..T-427 for k >= 9; direct T-298 periodic cover V0/C1)"
+    small_k_status: "k >= 5 all V3/C3 in corpus (T-397 k = 5, T-382/T-459 k = 6, T-252, T-066, T-184, T-191, T-426, T-427); no small-k gap remains"
     standing: verified
     rungs: {V: 3, C: 3, S: 4}
-    proof_route: "Small-k covers k = 5, 7..10 (T-397, T-252, T-066, T-184, T-191) plus monotonicity from s(k^2 - 6) = k for all k >= 9 (T-424..T-427, V3/C3); Khalili and Gharabaghi's original R = 4 periodic cover + Tight-Tile Lemma T-298 remains V0/C1 pending independent replay (think-0h7r)."
-    result_ids: [T-298, T-397, T-382, T-252, T-066, T-184, T-191, T-424, T-425, T-426, T-427]
+    proof_route: "Small-k covers k = 5..10 (T-397 k = 5, wlo2's s(31) = 6 T-382 with de Winter's fast verification T-459 at k = 6, T-252, T-066, T-184, T-191) plus monotonicity from s(k^2 - 6) = k for all k >= 9 (T-424..T-427, V3/C3); Khalili and Gharabaghi's original R = 4 periodic cover + Tight-Tile Lemma T-298 remains V0/C1 pending independent replay (think-0h7r)."
+    result_ids: [T-298, T-397, T-382, T-459, T-252, T-066, T-184, T-191, T-424, T-425, T-426, T-427]
     review_artifacts:
       - docs/project/reviews/review-2026-11-14-khalili-gharabaghi-k2m5-973.md
+      - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
       - docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+      - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
     contributors: [joost-de-winter, hiroaki-hosono, benjamin-greff, hakan-karakus]
-    note: "Theorem-wide s(k^2 - 5) = k for all k >= 7 (and k = 5 via T-397) is now closed at V3/C3 by monotonicity from T-424..T-427 (19 Dec 2026); T-298 remains V0/C1 as an independent direct periodic-cover proof awaiting replay, and s(31) = 6 (k = 6, T-382) remains V0/C1."
+    note: "Theorem-wide s(k^2 - 5) = k for every integer k >= 5 is now closed at V3/C3: T-397 (k = 5), wlo2's s(31) = 6 (k = 6, T-382 promoted 20 Dec 2026 alongside de Winter's fast verification T-459), earlier small-k covers (k = 7..10), and monotonicity from T-424..T-427 (k >= 9); T-298 remains V0/C1 as an independent direct periodic-cover proof awaiting replay."
 
   - id: A-041
     deficit: 6
