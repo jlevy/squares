@@ -5,6 +5,7 @@ components:
   - paper:square-packing-methods-survey
 paths:
   - packing/campaign/result-requests.yaml
+  - packing/devtools/audit_ds7_lower_bounds.py
   - packing/devtools/select_houses.py
   - packing/devtools/site_resources.py
   - packing/devtools/site_urls.py
