@@ -144,10 +144,11 @@ The order is the blind protocol’s, and each step is a commit on this branch.
    then the earlier reviews at 28 for the
    [comparison](#comparison-with-earlier-reviews), then this document.
 
-No program of the source was executed.
-`lean/check.py` and `lean/finite.py` were read and their Lean flags copied into the
-lane’s driver; the C++ checkers, `verify.py` and `audit/run.py` were neither run nor
-read beyond their names.
+No script of the source was executed.
+Its Lean was elaborated, and for the evaluations compiled and run, by the lane’s own
+driver. `lean/check.py` and `lean/finite.py` were read and their Lean flags copied into
+that driver; the C++ checkers, `verify.py` and `audit/run.py` were neither run nor read
+beyond their names.
 
 ## The Statement
 
@@ -237,8 +238,8 @@ of forbidden words.
 - **`decide +native` occurs in exactly 27 modules**, `ReplayBridge`, `ReplayBand00` to
   `ReplayBand20`, `ReplayFocus`, `ReplayMedium`, `ReplayFine`, `ReplayMixed` and
   `ReplayExtra`. Each holds one theorem of the shape
-  `passedX : <closed Boolean expression> = true`, and the source’s `finite.py` refuses a
-  build in which any of those files differs from that template.
+  `passedX : <closed Boolean expression> = true`, and the source’s `check.py` refuses a
+  build in which any of those files differs from the template in `finite.py`.
 - **`decide +kernel` occurs 171 times in the Lean files**, 134 in the modules and 37 in
   the tests. It is evaluation by the kernel’s own reduction and adds no axiom.
   (The frozen findings say 173, which counted two mentions in files that are not Lean.)
@@ -270,13 +271,13 @@ generated ones, 30 names.
 
 ## The Proof Link by Link
 
-The argument has an exact upper half and a lower half in seven links.
+The table follows the argument from the root to the literal statement.
 “Kernel here” means the module was rebuilt on this machine and its axiom report read.
 
 | Link | What it says | Where | Status |
 | --- | --- | --- | --- |
 | Root and side | one root in the bracket; $L_\star$ between two 23-digit rationals | `Root`, `Parameters` | kernel here; K1 |
-| Upper bound | the 28-tile design in four sectors is a packing at $L_\star$ | `Design`, `Linear`, `Upper` | kernel here; K2 |
+| Upper bound | the 28-tile design is a packing at $L_\star$ | `Design`, `Linear`, `Upper` | kernel here; K2 |
 | Separation | two unit squares with disjoint interiors are separated by an edge normal of one of them | `Separation`, `Axes` | kernel here |
 | Covering | every unit square in a board of side at most $B = 5.82445$ has one of 32 marks within 0.4995 of its centre in the larger of its two frame coordinates | `Global.Sweep`, `Rack`, `Blocks`, `Return`, `Assignment` | kernel here, `Blocks` in 31 pieces; K9 |
 | Labels | a nearest mark lies strictly inside its tile, so the labels are distinct; 4 of 32 stay unused | `Global.Assignment` | kernel here |
