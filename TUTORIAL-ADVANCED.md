@@ -1771,13 +1771,15 @@ governed by distinct proof methods:
   (`T-425`) and $11 \le k \le 31$ (`T-426`)—settle $s(k^2 - 6) = k$ at `V3/C3` for every
   $k \ge 9$ (closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3` by
   monotonicity—joining earlier small-`k` `V3/C3` covers to settle $c = 4$ for all
-  $k \ge 5$ and $c = 5$ for all $k \ge 7$—while Poojan Vachharajani’s Lean 4.36.0
-  $k \ge 11$ formalization `T-428` stays `V0/C1` pending ~1,700 CPU-h replay under
-  `think-gyoy`). At $c = 7$, Wave 2B registered $s(k^2 - 7) = k$ at `V3/C3` for every
-  $k \ge 11$: Karakuş `T-437` ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$)
-  and `T-442` ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at
-  `V3/C3`, with unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`,
-  values cross-confirmed via `T-442`).
+  $k \ge 5$ and $c = 5$ for every $k \ge 5$ once `wlo2`’s $s(31) = 6$ (`T-382`, audited
+  in `T-459`) reached `V3/C3`, while Poojan Vachharajani’s Lean 4.36.0 $k \ge 11$
+  formalization `T-428` stays `V0/C1` pending ~1,700 CPU-h replay under `think-gyoy`).
+  At $c = 7$, Wave 2B registered $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$:
+  Karakuş `T-437` ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$) and `T-442`
+  ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at `V3/C3`, with
+  unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`, values
+  cross-confirmed via `T-442`), and Waves 3B/5A added uniform $c = 8$ contraction lower
+  bounds (`T-458`, `T-462`, `V3/C2`).
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s
