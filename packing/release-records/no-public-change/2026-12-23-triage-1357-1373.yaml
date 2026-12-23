@@ -1,0 +1,18 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issues 1357 to 1373 and 1375 (eighteen reports of 21 to 23 December 2026:
+  exact-value claims at n = 28, 30 and 38, lower bounds at 29, 30, 41 and 42, upper bounds
+  at 110 and at counts from 327 to 993, Lean formalizations of held families, and three
+  pointers) in packing/campaign/result-requests.yaml with triage pending, each result
+  queued under its import bead. Records the project replies of 20 December 2026 that
+  closed issues 1132 and 1355 with a note comparing each with main, and the comments of 21
+  December on issues 1279 and 1355. Records the watch reads of 23 December in
+  packing/campaign/intake-watch.yaml. Registers no result, changes no rung or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).
