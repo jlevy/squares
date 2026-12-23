@@ -1861,7 +1861,7 @@ def asymptotics_page() -> Page:
         strict_anchors=True,
         page_scripts=(TABLE_SCRIPT, POPOVER_SCRIPT, ROW_POPOVER_SCRIPT),
     )
-    return page._replace(html=compact_visual_math_classes(page.html, all_html_classes=True))
+    return page._replace(html=compact_visual_math_classes(page.html))
 
 
 def verification_page() -> Page:

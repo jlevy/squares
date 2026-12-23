@@ -246,7 +246,7 @@ body {
   .kpress-content-with-toc:has(.kpress-toc)
     .site-page
     .site-wide:is(.site-table-wrap, :has(> .site-table-wrap)) {
-    --site-table-grow: max(0px, 100vw - var(--site-table-bleed-from));
+    --site-table-grow: max(0px, 100cqw - var(--site-table-bleed-from));
     --site-table-wide: min(
       var(--site-table-max),
       var(--site-wide-room),
