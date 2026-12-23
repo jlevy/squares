@@ -115,6 +115,12 @@ A complete replay of #1363 is 90 CPU-seconds with the source’s program and 421
 lane’s, and both were done. A complete replay of #1373 is about 5.3 CPU-hours with the
 source’s `mark_prover` by the source’s own figures, and was not done.
 
+That replay was run later the same day by lane `lane-p1373` (bead `think-t99g`), with
+the source’s engine on every class and this lane’s engine on part of them.
+Its programs and receipts are in
+[`replay-1373-2026-12-23/`](replay-1373-2026-12-23/README.md), and its tables are the
+addendum of the review.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
