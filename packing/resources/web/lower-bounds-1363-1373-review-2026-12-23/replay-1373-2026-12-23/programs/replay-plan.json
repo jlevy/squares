@@ -1,0 +1,13 @@
+{
+ "claims": [
+  {"n": 29, "u": 4, "author_stride": 21, "review_sample": [64, 11], "source_order_stride": 21, "author_nodes": 2500,
+   "packet_own_receipts": ["exclude-B29-sample.json"],
+   "published": {"classes": 20535, "open": 0, "root_closed": 5467, "nodes": 162713, "max_nodes": 109, "max_depth": 10, "seconds_on_8_threads": 268.8}},
+  {"n": 41, "u": 4, "author_stride": 38, "review_sample": [128, 70], "author_nodes": 2500,
+   "packet_own_receipts": ["exclude-B41-sample.json"],
+   "published": {"classes": 37526, "open": 0, "root_closed": 4085, "nodes": 942542, "max_nodes": 555, "max_depth": 15, "seconds_on_8_threads": 1414.9}},
+  {"n": 42, "u": 3, "author_stride": 19, "review_sample": [12, 5], "author_nodes": 5000,
+   "packet_own_receipts": ["exclude-B42-sample.json", "exclude-B42-sample-continued.json"],
+   "published": {"classes": 3611, "open": 0, "nodes": 626279, "max_nodes": 1877, "max_depth": 17, "seconds_on_8_threads": 687.3}}
+ ]
+}
