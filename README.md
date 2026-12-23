@@ -99,7 +99,7 @@ The most significant since August 2026:
   of $c = 4$ and $c = 5$ at `V3/C3` by monotonicity alongside earlier small-`k` `V3/C3`
   covers ($c = 4$ for $k \ge 5$, and $c = 5$ for every $k \ge 5$ once `wlo2`’s
   $s(31) = 6$ [T-382](packing/frontier/RESULTS.md) reached `V3/C3` via
-  [T-459](packing/frontier/RESULTS.md)), while Vachharajani’s Lean 4.36.0 formalization
+  [T-459](packing/frontier/RESULTS.md)), while Vachharajani’s Lean formalization
   [T-428](packing/frontier/RESULTS.md) stays `V0/C1`. Wave 2B also registered
   $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$
   ([T-437, T-439, T-442, T-443](packing/frontier/RESULTS.md), with Vachharajani’s
