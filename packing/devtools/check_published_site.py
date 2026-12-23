@@ -166,7 +166,7 @@ SERVED = (
 )
 #: The 1..1,024 vector poster PDF served directly from GitHub Pages (zero runtime GCS).
 POSTER_1024_PDF = render_overview.POSTER_1024_FILES[0]
-#: Extended Frontier Survey JSON index served under `atlas-data/`.
+#: Extended Finite Frontier JSON index served under `atlas-data/`.
 EXTENDED_FRONTIER_JSON = f"{render_overview.ATLAS_DATA_DIR}/frontier-cases-325-1024.json"
 
 #: What a forwarder says about where its page is now: the address the script reads, the
@@ -2102,7 +2102,7 @@ def check(
     if bodies:
         links_main("the result overviews", "\n".join(bodies))
 
-    # Frontier Survey statically indexes every core case record (`1..324`) in register
+    # Finite Frontier statically indexes every core case record (`1..324`) in register
     # order, and serves `325..1024` via the static `atlas-data/frontier-cases-325-1024.json`
     # bundle copied into GitHub Pages at build time (zero runtime GCS dependency).
     results.append(

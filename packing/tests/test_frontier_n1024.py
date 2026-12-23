@@ -412,6 +412,18 @@ def test_extended_frontier_html_budget_and_json_schema(
         corpus_last_n=324,
     )
 
+    # 5. Extended case pages emit matching Results > Visual Atlas breadcrumbs and footer links.
+    case_325_html = (site_dir / "cases" / "325.html").read_text(encoding="utf-8")
+    assert (
+        '<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol>'
+        "<li><span>Results</span></li>"
+        '<li><a href="../atlas.html">Visual Atlas</a></li>'
+        '<li><span aria-current="page">'
+        "325 Unit Squares in a Square: Bounds and Best Packing</span></li></ol></nav>"
+    ) in case_325_html
+    assert '<a href="../atlas.html#atlas-n-325">In the Visual Atlas</a>' in case_325_html
+    assert '<a href="../frontier.html#n-325">In the Finite Frontier</a>' in case_325_html
+
 
 @pytest.mark.skipif(
     not STAGED_WITNESS_MANIFEST.is_file(),

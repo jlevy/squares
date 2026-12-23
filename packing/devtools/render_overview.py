@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the site's own pages: the overview, the frontier atlas and the tutorials.
+"""Render the site's own pages: overview, Visual Atlas, Finite Frontier, and tutorials.
 
 The published site used to have one top-level page, the n = 11 explainer. This renderer
 adds the front door and the pages around it, as the plan in
@@ -10,9 +10,11 @@ adds the front door and the pages around it, as the plan in
 - `recent-results.html`, a compatibility forwarder to the complete results table;
 - `results.html`, every registered result in one table, which the overview's cards
   and recent list point into by row (`#t-018`);
-- `atlas.html`, the graphical Atlas with every tracked packing;
-- `frontier.html`, the Frontier Survey: one row for every case from its
-  `SquarePackingCase/v2` record;
+- `atlas.html`, the graphical Visual Atlas with every tracked packing (`1..324` static
+  SVG fallback and up to `1..1,024` via compiled pose bundles);
+- `frontier.html`, the Finite Frontier: one row for every case (`1..324` from its
+  `SquarePackingCase/v2` record, plus `325..1,024` via the extended JSON index when
+  wired);
 - `cases/N.html`, each complete canonical case record (`case_records`). Atlas tiles
   and survey rows open the same pages in their case popover (`render_case_pages`).
   The old `cases/` and `cases.html` directories forward to Atlas;
@@ -508,8 +510,8 @@ SITE_PAGES: tuple[str, ...] = (
 #: Every page that moved or was withdrawn, by the path it was served at and where a
 #: visit to it is sent now: a path under the site's root, or the address of a file on
 #: `main`. Three generated views of the record were served as reader documents until
-#: 2026-10-01 (think-bk2e). The results register's page gave way to the results table
-#: and the status table's to the frontier atlas, each built from the same record; the
+#: 2026-10-01 (think-bk2e). The results register's page gave way to the Results Table
+#: and the status table's to the Visual Atlas, each built from the same record; the
 #: defect log is internal to the repository, so its old address opens the file on
 #: GitHub. The papers moved to `papers/<slug>.html` the same day (think-cmz6): the
 #: explainer from `explainer.html`, where it had been since the overview took the root,
@@ -770,8 +772,9 @@ class PageMeta(NamedTuple):
     extra_meta: tuple[tuple[str, str], ...] = ()
 
 
-#: The records the results page and the frontier atlas write their heads from, named
-#: here because a forwarder to either previews it (`forwarded_metas`).
+#: The records the Results Table, Posters, Visual Atlas and Finite Frontier write their
+#: heads from, named here because a forwarder to any of them previews it
+#: (`forwarded_metas`).
 RESULTS_META = PageMeta("Results Table", RESULTS_DESCRIPTION, RESULTS_PAGE)
 VERIFICATION_META = PageMeta(
     "Verification",
@@ -819,6 +822,43 @@ FRONTIER_META = PageMeta(
         },
     ),
 )
+
+
+def atlas_meta(available_max_n: int | None = None) -> PageMeta:
+    """Page metadata for `atlas.html`, widening the stated case horizon above 324."""
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    if available_max_n is None or available_max_n <= KNOWN_BEST_CORPUS.last_n:
+        return ATLAS_META
+    description = (
+        "The best known square packings and reported or verified bounds for 1 to "
+        f"{available_max_n:,} unit squares, with drawings, case records and the "
+        "complete Finite Frontier."
+    )
+    return ATLAS_META._replace(description=description)
+
+
+def frontier_meta(available_max_n: int | None = None) -> PageMeta:
+    """Page metadata for `frontier.html`, widening the stated case horizon above 324."""
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    if available_max_n is None or available_max_n <= KNOWN_BEST_CORPUS.last_n:
+        return FRONTIER_META
+    description = (
+        "Every tracked case of packing n unit squares in the smallest square, "
+        f"n = 1 to {available_max_n:,}: best known packing, reported and verified "
+        "bounds, and their records."
+    )
+    dataset = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Square packing frontier register",
+        "description": description,
+        "url": canonical_url("frontier.html"),
+        "license": repo_url("LICENSE"),
+        "creator": {"@type": "Organization", "name": PROJECT_NAME},
+    }
+    return FRONTIER_META._replace(description=description, structured_data=(dataset,))
 
 
 def breadcrumb_data(*items: tuple[str, str]) -> dict[str, Any]:
@@ -1659,6 +1699,25 @@ def atlas_page(
 ) -> Page:
     """Every tracked packing, with controls and links to its case record."""
     from devtools import overview_sections  # noqa: PLC0415
+    from devtools.site_horizons import resolve_page_horizon  # noqa: PLC0415
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    horizon = resolve_page_horizon("atlas", available_override=available_max_n)
+    effective_available = horizon.available_max_n
+    meta = atlas_meta(effective_available)
+    if effective_available > KNOWN_BEST_CORPUS.last_n:
+        available_math = f"{effective_available:,}".replace(",", "{,}")
+        scope_prose = (
+            f"The Visual Atlas shows the best-known packings for all {effective_available:,} "
+            f"cases (with formal case proof records for "
+            f"$n = 1\\ldots {KNOWN_BEST_CORPUS.last_n}$ "
+            f"and exact-verified witnesses through $n = {available_math}$)."
+        )
+    else:
+        scope_prose = (
+            f"The Visual Atlas shows the best-known packings for all "
+            f"{KNOWN_BEST_CORPUS.last_n} cases."
+        )
 
     use_canvas = _use_atlas_canvas(
         available_max_n=available_max_n,
@@ -1686,16 +1745,17 @@ def atlas_page(
     markdown = _template_markdown(
         ATLAS_ARTICLE,
         {
+            "SCOPE_PROSE": scope_prose,
             "ATLAS_GRID": atlas_markup,
         },
     )
     return kpress_page(
         markdown,
-        name=ATLAS_META.path,
+        name=meta.path,
         current="atlas",
-        title=ATLAS_META.name,
-        description=ATLAS_META.description,
-        structured_data=ATLAS_META.structured_data,
+        title=meta.name,
+        description=meta.description,
+        structured_data=meta.structured_data,
         toc=False,
         rewrite_body=lambda page: _case_links(_authored_profile_links(page)),
         page_scripts=(
@@ -1948,9 +2008,18 @@ def posters_page(
     """The packing-poster PDFs and their source links (plus optional 1..1,024 poster)."""
     from devtools import overview_sections  # noqa: PLC0415
 
+    posters_intro = (
+        "Download the first 100, 324, or 1,024 best-known packings as a printable PDF."
+        if include_1024
+        else (
+            "Download the first hundred packings or the complete 324-case Atlas "
+            "as a printable PDF."
+        )
+    )
     markdown = _template_markdown(
         POSTERS_ARTICLE,
         {
+            "POSTERS_INTRO": posters_intro,
             "PDF_CARDS": overview_sections.pdf_cards(
                 include_1024=include_1024,
                 poster_1024_dir=poster_1024_dir,
@@ -2072,15 +2141,19 @@ def frontier_page(
         frontier_extra_filename,
         frontier_markdown,
     )
+    from devtools.site_horizons import resolve_page_horizon  # noqa: PLC0415
     from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
 
     last_corpus_n = KNOWN_BEST_CORPUS.last_n
-    if available_max_n is not None and available_max_n > last_corpus_n:
-        extra_name = frontier_extra_filename(last_corpus_n + 1, available_max_n)
+    horizon = resolve_page_horizon("frontier", available_override=available_max_n)
+    effective_available = horizon.available_max_n
+    meta = frontier_meta(effective_available)
+    if effective_available > last_corpus_n:
+        extra_name = frontier_extra_filename(last_corpus_n + 1, effective_available)
         url = extra_data_url if extra_data_url is not None else f"{ATLAS_DATA_DIR}/{extra_name}"
         markdown = frontier_markdown(
             fill,
-            available_max_n=available_max_n,
+            available_max_n=effective_available,
             default_max_n=default_max_n,
             extra_data_url=url,
         )
@@ -2089,11 +2162,11 @@ def frontier_page(
 
     return kpress_page(
         markdown,
-        name=FRONTIER_META.path,
+        name=meta.path,
         current="frontier",
-        title=FRONTIER_META.name,
-        description=FRONTIER_META.description,
-        structured_data=FRONTIER_META.structured_data,
+        title=meta.name,
+        description=meta.description,
+        structured_data=meta.structured_data,
         toc=False,
         rewrite_body=lambda page: _case_links(_authored_profile_links(page)),
         page_scripts=(POPOVER_SCRIPT, CASE_POPOVER_SCRIPT, TABLE_SCRIPT),
@@ -2450,14 +2523,14 @@ def result_fragments() -> list[Page]:
     return list(iter_result_fragments())
 
 
-def forwarded_metas() -> dict[str, PageMeta]:
+def forwarded_metas(available_max_n: int | None = None) -> dict[str, PageMeta]:
     """Each page of the site a forwarder leads to (`MOVED_PAGES`), by its path, with the
-    record that page writes its own head from: the results page's and the frontier
-    Atlas's (`RESULTS_META`, `ATLAS_META`), each paper's `page_meta`, the explainer's as the
-    site publishes it, and the profile directory's and each profile's
-    (`render_contributors.page_metas`). They are read from the pages' own records and not
-    restated, so a forwarder cannot preview a page by another name, kind or description
-    than the page's own head gives it.
+    record that page writes its own head from: the Results Table's, Visual Atlas's, and
+    Finite Frontier's (`RESULTS_META`, `atlas_meta`, `frontier_meta`), each paper's
+    `page_meta`, the explainer's as the site publishes it, and the profile directory's
+    and each profile's (`render_contributors.page_metas`). They are read from the pages'
+    own records and not restated, so a forwarder cannot preview a page by another name,
+    kind or description than the page's own head gives it.
 
     The renderers are imported here rather than at the top, as in `inputs`, since each of
     them imports this module."""
@@ -2471,8 +2544,8 @@ def forwarded_metas() -> dict[str, PageMeta]:
     metas = (
         RESULTS_META,
         POSTERS_META,
-        ATLAS_META,
-        FRONTIER_META,
+        atlas_meta(available_max_n),
+        frontier_meta(available_max_n),
         DOCUMENTATION_META,
         RESOURCES_META,
         *site_documents.document_metas().values(),
@@ -2536,7 +2609,7 @@ def forwarder_pages(*, available_max_n: int | None = None) -> list[Page]:
 
     from devtools.profile_links import person_label  # noqa: PLC0415
 
-    metas = forwarded_metas()
+    metas = forwarded_metas(available_max_n=available_max_n)
     template = FORWARDER.read_text(encoding="utf-8")
     pages = []
     for old, new in MOVED_PAGES:

@@ -40,20 +40,23 @@ HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
     "asymptotics.html": (
-        900_000,
+        950_000,
         (
-            "The Asymptotic Frontier page combines four inline SVG figures (including "
-            "Figure 3's stroke legend and direct leader-linked curve callouts), live "
-            "small-k c*(k) staircase tables, and prepared KaTeX formulas across eight "
-            "structured register tables (W(x), c*(k), s(n), general theorems, 27 open "
-            "questions with live metrics, pending intake, and errata) with 88 full-measure "
+            "The Asymptotic Frontier page combines four inline SVG figures with "
+            "pure-SVG <tspan> formatted math (multi-k Figure 1, two-panel monthly "
+            "Figure 2, Figure 3's stroke legend and direct leader-linked exact Ryu "
+            "curves, and Figure 4's formatted small-k panels), live small-k c*(k) "
+            "staircase tables, and prepared KaTeX formulas across eight structured "
+            "register tables (W(x), c*(k), s(n), general theorems, 27 open questions "
+            "with live metrics, pending intake, and errata) with 88 full-measure "
             "native row popovers carrying full display-math equations and linked T-NNN, "
             "register, case, and GitHub issue citations across prose and notes; prepared "
-            "HTML measures 870,220 bytes on 23 December 2026 after integrating Waves "
-            "3B-5A (T-382/T-459, T-458/T-462) and the result-linking, Practical Prose, "
-            "and Figure 3 clarity pass (think-7nv2, think-7sjq, think-6gbx, think-chsy), "
-            "past the 850,000 ceiling. The ceiling moves to 900,000 as a measured choice "
-            "well inside the hard two-megabyte limit, leaving 29,780 bytes of headroom; "
+            "HTML measures 898,724 bytes on 23 December 2026 after integrating Waves "
+            "3B-5B and the math-typography, multi-k/monthly figure, and Figure 3 "
+            "exact-geometry pass (think-7nv2, think-7sjq, think-6gbx, think-chsy, "
+            "think-3orh, think-bsi8, think-23ec, think-s9c3), 1,276 bytes under the "
+            "900,000 ceiling. The ceiling moves to 950,000 as a measured choice well "
+            "inside the hard two-megabyte limit, leaving 51,276 bytes of headroom; "
             "byte measurement only, timing was not re-measured."
         ),
     ),

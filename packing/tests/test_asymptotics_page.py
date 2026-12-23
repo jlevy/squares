@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import itertools
+import math
 import re
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -515,11 +517,467 @@ def test_asymptotics_result_links_editorial_prose_chips_and_figure3_clarity() ->
     assert '<span class="site-chip site-asym-chip">Adjacent</span>' in body
     assert '<span class="site-chip site-asym-chip">Explicit constant</span>' in body
 
-    # think-chsy: Figure 3 carries stroke legend, leader lines, anchor dots, and A-010 label.
+    # think-chsy / think-3orh / think-bsi8: Figure 3 carries stroke legend, leader lines,
+    # anchor dots, and formatted A-010 label.
     fig3 = render_asymptotics.cstar_crossover_svg()
     assert "Best upper envelope" in fig3
+    assert "Best effective lower bound" in fig3
     assert "Dominated upper/lower (Ryu)" in fig3
-    assert "Ryu A-010: 0.1 k^(1/4)" in fig3
+    assert (
+        'Ryu A-010: <tspan class="asym-sym">\u2308</tspan>0.1\u2009'
+        '<tspan class="asym-var">k</tspan>'
+        '<tspan class="asym-sup" dx="0.5" dy="-3.8">1/4</tspan>'
+        '<tspan class="asym-sym" dy="3.8">\u2309</tspan> \u2212 1'
+    ) in fig3
     assert "asym-leader-upper" in fig3
     assert "asym-leader-lower" in fig3
     assert "asym-leader-accent" in fig3
+
+
+def test_ryu_a011_and_a010_exact_integer_projections_and_boundaries() -> None:
+    """Guard exact integer boundaries for Ryu A-011 (strict >) and A-010 (non-strict >=)."""
+    with pytest.raises(ValueError, match="10\\*\\*8"):
+        render_asymptotics.ryu_a011_cstar(10**8 - 1)
+    with pytest.raises(ValueError, match="462 \\* 10\\*\\*10"):
+        render_asymptotics.ryu_a010_cstar(462 * 10**10 - 1)
+
+    a011_cases = (
+        (10**8, 1),
+        (4 * 10**8 - 1, 1),
+        (4 * 10**8, 2),
+        (9 * 10**8 - 1, 2),
+        (9 * 10**8, 3),
+        (10**10 - 1, 9),
+        (10**10, 10),
+        (10**12, 100),
+        (25 * 10**14, 5_000),
+        (25 * 10**14 + 1, 3_500),
+        (35 * 10**16 - 1, 41_412),
+        (35 * 10**16, 42_283),
+        (10**21 - 1, 599_999),
+        (10**21, 625_000),
+        (10**24 - 1, 6_249_999),
+        (10**24, 6_285_000),
+        (10**25, 13_540_622),
+        (10**27, 62_850_000),
+    )
+    for k, expected in a011_cases:
+        val = render_asymptotics.ryu_a011_cstar(k)
+        assert val == expected, (k, val, expected)
+        if k <= 25 * 10**14:
+            assert (val * 10_000) ** 2 <= k < ((val + 1) * 10_000) ** 2
+        elif k < 35 * 10**16:
+            assert (val * 100_000) ** 2 <= 49 * k < ((val + 1) * 100_000) ** 2
+        elif k < 10**21:
+            assert (val * 100) ** 3 <= 216 * k < ((val + 1) * 100) ** 3
+        elif k < 10**24:
+            assert (val * 16) ** 3 <= k < ((val + 1) * 16) ** 3
+        else:
+            assert (val * 100_000) ** 3 <= (6285**3) * k < ((val + 1) * 100_000) ** 3
+
+    a010_cases = (
+        (462 * 10**10, 146),
+        (147**4 * 10**4, 146),
+        (147**4 * 10**4 + 1, 147),
+        (10**19, 5_623),
+        (10**20, 9_999),
+        (10**20 + 1, 10_000),
+        (10**27, 562_341),
+    )
+    for k, expected in a010_cases:
+        val = render_asymptotics.ryu_a010_cstar(k)
+        assert val == expected, (k, val, expected)
+        assert 10_000 * (val**4) < k <= 10_000 * ((val + 1) ** 4)
+
+
+def _extract_svg_root(figure_html: str) -> ET.Element:
+    match = re.search(r"<svg\b.*?</svg>", figure_html, flags=re.DOTALL)
+    assert match is not None
+    return ET.fromstring(match.group(0))
+
+
+def _parse_svg_polyline(d: str) -> list[tuple[float, float]]:
+    pts: list[tuple[float, float]] = []
+    for token in d.replace("M", " ").replace("L", " ").split():
+        x_s, y_s = token.split(",")
+        pts.append((float(x_s), float(y_s)))
+    return pts
+
+
+def _point_to_segment_distance(
+    p: tuple[float, float], a: tuple[float, float], b: tuple[float, float]
+) -> float:
+    ax, ay = a
+    bx, by = b
+    px, py = p
+    dx, dy = bx - ax, by - ay
+    len_sq = dx * dx + dy * dy
+    if len_sq == 0.0:
+        return math.hypot(px - ax, py - ay)
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / len_sq))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def _segment_intersection_params(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    p4: tuple[float, float],
+) -> tuple[float, float] | None:
+    x1, y1 = p1
+    x2, y2 = p2
+    x3, y3 = p3
+    x4, y4 = p4
+    denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+    if abs(denom) < 1e-12:
+        return None
+    t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom
+    u = -((x1 - x2) * (y1 - y3) - (y1 - y2) * (x1 - x3)) / denom
+    return t, u
+
+
+def _segments_intersect_strict(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    p4: tuple[float, float],
+) -> bool:
+    params = _segment_intersection_params(p1, p2, p3, p4)
+    if params is None:
+        return False
+    t, u = params
+    return 1e-4 < t < 1.0 - 1e-4 and -1e-4 <= u <= 1.0 + 1e-4
+
+
+def _segment_hits_box(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    box: tuple[float, float, float, float],
+) -> bool:
+    lx, ty, rx, by = box
+    if (lx <= p1[0] <= rx and ty <= p1[1] <= by) or (lx <= p2[0] <= rx and ty <= p2[1] <= by):
+        return True
+    edges = (
+        ((lx, ty), (rx, ty)),
+        ((rx, ty), (rx, by)),
+        ((rx, by), (lx, by)),
+        ((lx, by), (lx, ty)),
+    )
+    for e1, e2 in edges:
+        params = _segment_intersection_params(p1, p2, e1, e2)
+        if params is not None:
+            t, u = params
+            if 0.0 <= t <= 1.0 and 0.0 <= u <= 1.0:
+                return True
+    return False
+
+
+def _estimate_svg_text_box(text_el: ET.Element) -> tuple[float, float, float, float]:
+    width = 0.0
+    if text_el.text:
+        width += len(text_el.text) * 5.8
+    for child in text_el:
+        classes = set(child.attrib.get("class", "").split())
+        char_w = 4.2 if ("asym-sup" in classes or "asym-sub" in classes) else 5.8
+        if child.text:
+            width += len(child.text) * char_w
+        if child.tail:
+            width += len(child.tail) * 5.8
+    x = float(text_el.attrib["x"])
+    y = float(text_el.attrib["y"])
+    anchor = text_el.attrib.get("text-anchor", "start")
+    if anchor == "end":
+        lx = x - width
+    elif anchor == "middle":
+        lx = x - width / 2.0
+    else:
+        lx = x
+    return (lx, y - 10.5, lx + width, y + 2.5)
+
+
+def test_figure3_callout_geometry_and_clearances() -> None:
+    """Guard Figure 3 curve counts, exact on-curve anchor dots, and callout clearances."""
+    svg = _extract_svg_root(render_asymptotics.cstar_crossover_svg())
+
+    solid_upper: list[ET.Element] = []
+    solid_lower: list[ET.Element] = []
+    dashed_lower: list[ET.Element] = []
+    muted_paths: list[ET.Element] = []
+    curves: list[tuple[bool, list[tuple[float, float]]]] = []
+
+    for elem in svg.findall("path"):
+        cls = elem.attrib.get("class", "")
+        dash = elem.attrib.get("stroke-dasharray", "")
+        pts = _parse_svg_polyline(elem.attrib["d"])
+        if cls == "asym-curve-upper" and not dash:
+            solid_upper.append(elem)
+            curves.append((False, pts))
+        elif cls == "asym-curve-lower" and not dash:
+            solid_lower.append(elem)
+            curves.append((False, pts))
+        elif cls == "asym-curve-lower" and dash:
+            dashed_lower.append(elem)
+            curves.append((False, pts))
+        elif cls == "asym-curve-muted":
+            muted_paths.append(elem)
+            curves.append((True, pts))
+
+    assert len(solid_upper) == 1
+    assert len(solid_lower) == 1
+    assert solid_lower[0].attrib["d"].startswith("M 247.2,304.0 ")
+    assert len(dashed_lower) == 1
+    assert len(muted_paths) == 3
+
+    certs = [
+        (float(c.attrib["cx"]), float(c.attrib["cy"]))
+        for c in svg.findall("circle")
+        if c.attrib.get("class") == "asym-dot-accent"
+        and c.attrib.get("r") == "3.5"
+        and float(c.attrib["cx"]) >= 76.0
+        and float(c.attrib["cy"]) >= 62.0
+    ]
+    assert len(certs) == 5
+
+    anchors = [
+        (float(c.attrib["cx"]), float(c.attrib["cy"]))
+        for c in svg.findall("circle")
+        if c.attrib.get("r") == "2.6"
+    ]
+    assert len(anchors) == 9
+    for dot in anchors:
+        curve_dist = min(
+            _point_to_segment_distance(dot, a, b)
+            for _, pts in curves
+            for a, b in itertools.pairwise(pts)
+        )
+        cert_dist = min(math.hypot(dot[0] - cx, dot[1] - cy) for cx, cy in certs)
+        assert min(curve_dist, cert_dist) <= 0.05, (dot, curve_dist, cert_dist)
+
+    annot_boxes: list[tuple[str, tuple[float, float, float, float]]] = []
+    for text_el in svg.findall("text"):
+        cls = text_el.attrib.get("class", "")
+        if cls.startswith("asym-annot"):
+            label_text = "".join(text_el.itertext())
+            box = _estimate_svg_text_box(text_el)
+            lx, ty, rx, by = box
+            assert lx >= 76.0, (label_text, box)
+            assert rx <= 712.0, (label_text, box)
+            assert ty >= 62.0, (label_text, box)
+            assert by <= 304.0, (label_text, box)
+            annot_boxes.append((label_text, box))
+    assert len(annot_boxes) == 10
+
+    for (n1, b1), (n2, b2) in itertools.combinations(annot_boxes, 2):
+        l1, t1, r1, bot1 = b1
+        l2, t2, r2, bot2 = b2
+        overlaps = not (r1 < l2 or r2 < l1 or bot1 < t2 or bot2 < t1)
+        assert not overlaps, f"label overlap: {n1!r} vs {n2!r}"
+
+    for name, box in annot_boxes:
+        lx, ty, rx, by = box
+        for _, pts in curves:
+            for a, b in itertools.pairwise(pts):
+                assert not _segment_hits_box(a, b, box), f"label-curve hit: {name!r}"
+        for cx, cy in certs:
+            assert not (lx - 3.5 <= cx <= rx + 3.5 and ty - 3.5 <= cy <= by + 3.5), (
+                f"label-cert hit: {name!r} at {(cx, cy)}"
+            )
+
+    leaders = [
+        (
+            (float(line.attrib["x1"]), float(line.attrib["y1"])),
+            (float(line.attrib["x2"]), float(line.attrib["y2"])),
+        )
+        for line in svg.findall("line")
+        if line.attrib.get("class", "").startswith("asym-leader")
+    ]
+    assert len(leaders) == 9
+
+    for (a1, a2), (b1, b2) in itertools.combinations(leaders, 2):
+        assert not _segments_intersect_strict(a1, a2, b1, b2)
+
+    for p1, p2 in leaders:
+        for name, box in annot_boxes:
+            assert not _segment_hits_box(p1, p2, box), f"leader-label hit: {name!r}"
+
+    total_crossings = 0
+    non_muted_crossings = 0
+    for p1, p2 in leaders:
+        for is_muted, pts in curves:
+            for a, b in itertools.pairwise(pts):
+                if _segments_intersect_strict(p1, p2, a, b):
+                    total_crossings += 1
+                    if not is_muted:
+                        non_muted_crossings += 1
+    assert total_crossings <= 1
+    assert non_muted_crossings == 0
+
+
+def test_svg_figures_use_formatted_math_tspans() -> None:
+    """Guard pure-SVG <tspan> math formatting and shipped glyph classes across Figures 1-4."""
+    asym, _, _ = render_asymptotics.load_registers()
+    cases = render_asymptotics.load_cases()
+    fig1 = render_asymptotics.phase_diagram_svg()
+    fig2 = render_asymptotics.w_exponent_squeeze_svg(asym)
+    fig3 = render_asymptotics.cstar_crossover_svg()
+    fig4 = render_asymptotics.row_anatomy_svg(cases, k=17)
+
+    sym_chars = set("\u0398\u03a9\u2308\u2309")
+    greek_chars = {"\u03b4"}
+
+    for name, html_fig in (
+        ("fig1", fig1),
+        ("fig2", fig2),
+        ("fig3", fig3),
+        ("fig4", fig4),
+    ):
+        assert "\u207b" not in html_fig, f"unshipped U+207B in {name}"
+        svg = _extract_svg_root(html_fig)
+        for text_el in svg.findall("text"):
+            full_text = "".join(text_el.itertext())
+            assert "^" not in full_text, (name, full_text)
+            assert "_" not in full_text, (name, full_text)
+            if text_el.text:
+                assert not (sym_chars & set(text_el.text)), (name, text_el.text)
+                assert not (greek_chars & set(text_el.text)), (name, text_el.text)
+            for tspan in text_el.findall("tspan"):
+                body = tspan.text or ""
+                assert body != "", f"empty <tspan> in {name}: {full_text!r}"
+                classes = set(tspan.attrib.get("class", "").split())
+                if sym_chars & set(body):
+                    assert "asym-sym" in classes, (name, body, classes)
+                if greek_chars & set(body):
+                    assert "asym-greek" in classes, (name, body, classes)
+                if tspan.tail:
+                    assert not (sym_chars & set(tspan.tail)), (name, tspan.tail)
+                    assert not (greek_chars & set(tspan.tail)), (name, tspan.tail)
+
+    assert "10<tspan" in fig3
+    assert "5/9 \u2248 0.556" in fig2
+    assert "7/11 \u2248 0.636" in fig2
+    assert "Montgomery (\u2264 1978)" in fig2
+    assert '17<tspan class="asym-sup" dy="-3.8">2</tspan>' in fig4
+    assert '<tspan class="asym-var">n</tspan>' in fig4
+    assert '<tspan class="asym-var">d</tspan>' in fig4
+
+
+def test_regime_terminology_and_figure1_figure2_timelines_and_clearances() -> None:
+    """Guard think-23ec (Regime terminology + multi-k Figure 1) and think-s9c3 (Figure 2)."""
+    body = render_overview.asymptotics_page().html
+    for forbidden in ("Actor 1", "Actor 2", "Actor 3", ">Actor<", "All actors"):
+        assert forbidden not in body, f"stale terminology {forbidden!r} on asymptotics.html"
+    assert "Regime 1 \u00b7 Wasted Space" in body
+    assert "Regime 2 \u00b7 Deficiency" in body
+    assert "Regime 3 \u00b7 Side Length s(n)" in body
+    assert ">Regime<" in body
+    assert "All regimes" in body
+
+    # Figure 1 (think-23ec): three consecutive intervals [k, k+3], narrowing shelves,
+    # rising peak and cliff envelopes, Regime 1/2/3 labels, and zero overlaps/curve hits.
+    fig1_html = render_asymptotics.phase_diagram_svg()
+    svg1 = _extract_svg_root(fig1_html)
+    fig1_texts = ["".join(t.itertext()) for t in svg1.findall("text")]
+    for expected in ("Regime 1:", "Regime 2:", "Regime 3:", "k + 1", "k + 2", "k + 3"):
+        assert any(expected in txt for txt in fig1_texts), (expected, fig1_texts)
+    assert all("Actor" not in txt for txt in fig1_texts)
+
+    arches = [p for p in svg1.findall("path") if p.attrib.get("class") == "asym-curve-accent"]
+    assert len(arches) == 3
+    peak_envelopes = [
+        p
+        for p in svg1.findall("path")
+        if p.attrib.get("class") == "asym-curve-lower" and p.attrib.get("stroke-dasharray")
+    ]
+    jump_envelopes = [
+        p
+        for p in svg1.findall("path")
+        if p.attrib.get("class") == "asym-curve-upper" and p.attrib.get("stroke-dasharray")
+    ]
+    assert len(peak_envelopes) == 1
+    assert len(jump_envelopes) == 1
+    braces = [
+        float(line.attrib["x2"]) - float(line.attrib["x1"])
+        for line in svg1.findall("line")
+        if line.attrib.get("class") == "asym-brace"
+    ]
+    assert len(braces) == 3
+    assert braces[0] > braces[1] > braces[2]
+
+    fig1_boxes = [
+        ("".join(t.itertext()), _estimate_svg_text_box(t), t.attrib.get("class", ""))
+        for t in svg1.findall("text")
+    ]
+    for label_text, box, _ in fig1_boxes:
+        lx, ty, rx, by = box
+        assert lx >= 0.0, (label_text, box)
+        assert rx <= 760.0, (label_text, box)
+        assert ty >= 0.0, (label_text, box)
+        assert by <= 310.0, (label_text, box)
+    for (n1, b1, _), (n2, b2, _) in itertools.combinations(fig1_boxes, 2):
+        overlaps = not (b1[2] < b2[0] or b2[2] < b1[0] or b1[3] < b2[1] or b2[3] < b1[1])
+        assert not overlaps, f"Figure 1 label overlap: {n1!r} vs {n2!r}"
+
+    fig1_curves = [_parse_svg_polyline(p.attrib["d"]) for p in svg1.findall("path")]
+    for label_text, box, cls in fig1_boxes:
+        if not cls.startswith("asym-annot"):
+            continue
+        for pts in fig1_curves:
+            for a, b in itertools.pairwise(pts):
+                assert not _segment_hits_box(a, b, box), f"Figure 1 curve hit: {label_text!r}"
+
+    # Figure 2 (think-s9c3): two-panel broken axis with >= 18 monthly ticks, labeled months,
+    # standing-bound bridges, and zero label overlaps or curve/dot collisions.
+    asym, _, _ = render_asymptotics.load_registers()
+    fig2_html = render_asymptotics.w_exponent_squeeze_svg(asym)
+    svg2 = _extract_svg_root(fig2_html)
+    fig2_texts = ["".join(t.itertext()) for t in svg2.findall("text")]
+    for expected in (
+        "1975\u20132024 (classical)",
+        "Jul 2025 \u2013 Dec 2026 (monthly)",
+        "Aug '25",
+        "Feb '26",
+        "Nov '26",
+        "Bui (Aug '25, 3/5)",
+        "McClenagan (Feb '26, 3/5)",
+        "Bian (Nov '26, 5/9)",
+        "Karaku\u015f (Nov '26, 3/5)",
+    ):
+        assert expected in fig2_texts, (expected, fig2_texts)
+
+    monthly_ticks = [
+        line
+        for line in svg2.findall("line")
+        if line.attrib.get("class") == "asym-tick" and float(line.attrib["x1"]) >= 454.0
+    ]
+    assert len(monthly_ticks) >= 18
+
+    fig2_boxes = [
+        ("".join(t.itertext()), _estimate_svg_text_box(t), t.attrib.get("class", ""))
+        for t in svg2.findall("text")
+    ]
+    for label_text, box, _ in fig2_boxes:
+        lx, ty, rx, by = box
+        assert lx >= 0.0, (label_text, box)
+        assert rx <= 760.0, (label_text, box)
+        assert ty >= 0.0, (label_text, box)
+        assert by <= 320.0, (label_text, box)
+    for (n1, b1, _), (n2, b2, _) in itertools.combinations(fig2_boxes, 2):
+        overlaps = not (b1[2] < b2[0] or b2[2] < b1[0] or b1[3] < b2[1] or b2[3] < b1[1])
+        assert not overlaps, f"Figure 2 label overlap: {n1!r} vs {n2!r}"
+
+    fig2_curves = [_parse_svg_polyline(p.attrib["d"]) for p in svg2.findall("path")]
+    fig2_dots = [
+        (float(c.attrib["cx"]), float(c.attrib["cy"]), float(c.attrib["r"]))
+        for c in svg2.findall("circle")
+    ]
+    for label_text, box, cls in fig2_boxes:
+        if not cls.startswith("asym-annot"):
+            continue
+        lx, ty, rx, by = box
+        for pts in fig2_curves:
+            for a, b in itertools.pairwise(pts):
+                assert not _segment_hits_box(a, b, box), f"Figure 2 curve hit: {label_text!r}"
+        for cx, cy, r in fig2_dots:
+            assert not (lx - r <= cx <= rx + r and ty - r <= cy <= by + r), (
+                f"Figure 2 dot hit: {label_text!r} at {(cx, cy)}"
+            )

@@ -1346,7 +1346,7 @@ def day_label(day: date) -> str:
 #: The longest list of cases an entry writes whole (`added_cases`). A longer one, T-124's
 #: 178 counts among them, is written as how many and its first and last.
 ADDED_CASES = 40
-#: The anchor All Results' table opens on, where a filter link lands (`added_link`).
+#: The anchor Results Table opens on, where a filter link lands (`added_link`).
 ALL_RESULTS = "all-results"
 #: The lowest S rung an entry's score is set in the significance ink for: S4 and S5
 #: (`added_entry`); S3 and below stay plain.
@@ -1452,13 +1452,13 @@ def credit_link(finder: str, projects: Sequence[str], *, results: Sequence[Resul
 
 
 def added_link(query: str) -> str:
-    """All Results opened by a filter link (`overview/table.js`, `presetFilters`), landing
+    """Results Table opened by a filter link (`overview/table.js`, `presetFilters`), landing
     on its table: `results.html?added=2026-10-23#all-results`."""
     return f"{RESULTS_PAGE}?{query}#{ALL_RESULTS}"
 
 
 def added_day_link(day: date, count: int) -> str:
-    """A day's link to All Results on that day alone (`?added=`), closing its block."""
+    """A day's link to Results Table on that day alone (`?added=`), closing its block."""
     query = f"added={day.isoformat()}"
     return (
         f'<p><a href="{_esc(added_link(query))}">'
@@ -1517,7 +1517,7 @@ def backfill_summary_entry(day: date, results: Sequence[Result]) -> str:
 
 
 def added_entry(result: Result) -> str:
-    """One result in a day's block: its id, linking to its row in All Results
+    """One result in a day's block: its id, linking to its row in Results Table
     (`result_url`); its headline as plain text (`plain_text`), the math as written; then,
     on a quieter line, its cases (`added_cases`), its V and C rungs and its S score, and
     its credit
@@ -2499,7 +2499,7 @@ PAGES: tuple[tuple[str, str, str, str], ...] = (
     (
         "frontier.html",
         "Finite Frontier",
-        "Every Case from n = 1 to 324",
+        "Every Case from n = 1 to 1,024",
         "Reported and verified bounds side by side, with their sources.",
     ),
     *((paper.href, paper.label, paper.title, paper.description) for paper in PAPERS[:-2]),
@@ -4034,7 +4034,8 @@ def atlas_grid(
     available_max_n: int | None = None,
     pose_bundle: str | None = None,
 ) -> str:
-    """Every tracked case's known-best packing, n = 1 to 324, as a grid of drawings,
+    """Every tracked case's known-best packing (`n = 1` to `324` in the static fallback,
+    and up to `1,024` via compiled pose bundles), as a grid of drawings,
     each a link to its case record. With scripts, a cell opens the page's one case
     popover instead (`overview/case-popover.js`), which shows the case's record as its
     own page does: the visual summary, the drawing large and the bounds' number line,
@@ -4058,7 +4059,7 @@ def atlas_grid(
     `data-atlas-preview`, which keeps its controls out of the address. An expander, "Show
     More" and "Show Less" under the tiles with the cases after the first hundred in a
     hidden box, stood here until 2026-10-22 (the owner). Ordinary links give readers
-    without scripting all case records and the frontier survey. The atlas popover, filled
+    without scripting all case records and the Finite Frontier. The atlas popover, filled
     by the script from a JSON of the film's facts, stood after the block until 2026-10-03;
     the case popover took its place.
 

@@ -18,7 +18,7 @@ from dataclasses import dataclass
 
 from sqpack.known_best import KNOWN_BEST_CORPUS
 
-#: Conservative baseline horizon retained as the default pending owner decision `think-vm2u`.
+#: Baseline tracked case-record corpus horizon (`n = 1..324`); also the Workbench default.
 DEFAULT_HORIZON_MAX_N = 324
 #: Target extended horizon supported by the Phase 4 Canvas renderer and pose bundle.
 EXTENDED_HORIZON_MAX_N = 1024
