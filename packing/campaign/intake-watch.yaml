@@ -4982,3 +4982,17 @@ repositories:
       read here. Main had not moved past 301806f at 22:58Z. At 23:06Z check_requests
       --github listed one difference, issue 1405 (opened 22:59:56Z, an exact value
       claimed at 521), which this pass does not enter.
+  # The records pass of 23 December 2026 with the triage of issue 1405, lane-t1385
+  # (think-250h).
+  - url: https://github.com/jlevy/squares
+    read_through: bece1ebcb66f3debd90479b17d02e66b82835918
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1401: the 5 commits past the 301806f read, one merge of 23 December
+      (23:27:59Z). #1401 is the records pass of lane-t1385 that the read above describes,
+      with the triage of issues 1399 and 1402. No registry record and no rung; nothing
+      under packing/frontier/ changes. Main retains all of it. Nothing to import. This
+      pass (think-250h) enters issue 1405 with triage pending on think-quz9; its
+      material is two GitHub attachments with no repository, so it has no read here.
+      It changes no other triage state, no rung and no register field, and registers
+      nothing.

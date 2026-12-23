@@ -54429,3 +54429,142 @@ issues:
     measures against T-180 while T-458 and T-462 already exceed T-180 at 1014 and 1015;
     and the label of T-180 in the assembler (think-d68y). The stage 4 review is
     think-35ta's (lane-r1402).
+- number: 1405
+  title: 'Exact value s(521) = 23 via a finite covering certificate: registration request'
+  author: Tessera868
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    The account Tessera868 (credit name "Tessera, with the finite witness representation,
+    checker, and seed by asa.jp") reports s(521) = 23, the case k = 23 of s(k² − 8) = k,
+    by a rational covering measure of mass 40277894071985/77309411328 below 521, checked
+    on twelve start columns with the exact integer checker of
+    asa20261224/squares-k2-minus-8 at c393827610a703c1f017c534c4a9905e49971070, the source
+    of #1399. The witness and a later supplement are GitHub attachments, with no
+    repository; this session could not fetch them. Triage is pending: nothing is retained,
+    checked or registered. Main holds 22.9589 ≤ s(521) ≤ 23.
+  read_through: '2026-12-23T23:07:19Z'
+  results:
+  - key: n521-exact-value
+    claim: >-
+      s(521) = 23 for unrestricted packing: the 23 by 23 grid above, and below a symmetric
+      rational area-and-rail measure on the open square of side 23 with total mass
+      40277894071985/77309411328 = 520.9960001001471 and measure at least 1 on every
+      closed unit square, checked over twelve symmetry-reduced start columns by
+      457,914,638 interval-bound calls with zero unresolved boxes.
+    source: body
+    not_registered: >-
+      Triage is pending. The witness is a GitHub attachment that was not fetched; nothing
+      is retained and nothing has been run or checked here. Retrieval and retention, the
+      kind and rung, the dependence on the unreviewed checker of #1399, the credit and the
+      scope beyond 324 are the owner's (think-quz9).
+    queued: true
+    bead: think-quz9
+  beads: [think-quz9, think-85jv]
+  answer_bead: think-quz9
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body and its one comment, the
+    reporter's own of 23:07:19Z (issuecomment-8012381595), which read_through is; the
+    issue had no label when read at 23:30Z, and this lane added the intake label
+    (think-250h, lane-t1385). The reporter is the account Tessera868, credit name
+    "Tessera, with the finite witness representation, checker, and seed by asa.jp,
+    building on the covering-measure lineage of Vachharajani (T-443), Karakuş, and
+    chelokot". What the repository's API shows of the account: login Tessera868, id
+    372927397, type User, author association NONE, and two issues opened here, #1402
+    (22:37:37Z) and this one (22:59:56Z). The users endpoint is refused to this session,
+    so no creation date was read.
+
+    Where the witness is: only in GitHub attachments. The body links
+    https://github.com/user-attachments/files/36782659/Tessera_s521_exact_certificate.zip
+    with a stated archive SHA-256 of
+    d9797bfc24da89c9d21a5bc0925799c1518a99069d3eb10e00bc2ef4468709ac and a stated witness
+    SHA-256 of 7a2683e38540df7c468ca7922ec7ecceb2befd6b904173a56857e16438ceff2b; the
+    comment links
+    https://github.com/user-attachments/files/36782810/Tessera_s521_verification_supplement.zip
+    with a stated SHA-256 of
+    a0acebd647007a670d4f64d47251219c0789405cf7eba77a031d60d54fcbcbdd. The account names no
+    repository of its own. This session's proxy refuses that host, so neither archive was
+    fetched and no other route was tried; the digests, the witness side23-cover.txt,
+    quick_check.py, REPORT.md, README.md, LICENSES.md and the receipts are as stated and
+    unread. The checker is stated to be asa.jp's, "unmodified at asa.jp's pinned commit
+    c393827610a703c1f017c534c4a9905e49971070, as reported in #1399". By `git ls-tree` on a
+    clone of https://github.com/asa20261224/squares-k2-minus-8 made without a checkout,
+    that commit, still the head of its main at 23:31Z on 23 December 2026, holds
+    exact/verify_exact.c and k24_k25/verify_finite_b.c, the two programs the issue and the
+    comment name; it holds no file whose path names side 23, no side23-cover.txt and no
+    quick_check.py. Whether the archive's copies equal the pinned files was not checked,
+    since the archive was not read. Nothing is retained and nothing was run.
+
+    The issue, as stated and not checked. The claim is s(521) = 23 for unrestricted
+    packing: the grid gives the upper side, and "a nonnegative symmetric rational
+    area-and-rail measure" of total mass 40277894071985/77309411328 = 520.9960001001471 <
+    521 rules out any smaller side, by dilating into the open square of side 23 and taking
+    concentric closed unit subtiles. That fraction is 521 less about 0.0039998998529, by
+    this lane's arithmetic. It says the frontier "currently lists n=521 as open", calls
+    #1330 "relevant prior lower-bound work", and claims no new packing and no worldwide
+    priority. Stated totals: twelve symmetry-reduced start columns, all passed on the same
+    frozen witness in exact signed integer arithmetic with overflow and shift traps;
+    457,914,638 interval-bound calls; 197,590,909 accepted boxes; 245,714 geometric skips;
+    zero unresolved boxes; smallest accepted bound 12,071 ticks of 1/(144·2^44). The run
+    was split across workers and no single wall time is given. Stated as shared: every
+    full-column run uses the same upstream verifier, and the arithmetic, receipt and
+    geometry spot checks "do not constitute a second implementation of the full interval
+    proof". Stated as not done: no proof-assistant formalization, no human peer review.
+    Stated licences: the upstream MIT preserved, new text CC BY 4.0, new code MIT. Stated
+    AI use, in full: "AI agents generated and refined the candidate, ran the exact
+    computation and independent checks, and prepared the note. Public credit is Tessera."
+    It names no model or vendor, where #1402 from the same account names OpenAI ChatGPT
+    Dot and GPT-6.2 Astra.
+
+    The comment, as stated: the claim and attachment are unchanged; the same witness was
+    replayed in "a separately written upstream floating-interval verifier,
+    verify_finite_b.c", all 12 columns, about 450.3 million bounds, with "Both
+    implementations are by asa.jp; this is not external human review"; two further
+    rational pointwise-cover witnesses passed the unchanged integer checker on all 12
+    columns with 0 open boxes (464,070,495 and 457,497,130 bound calls); and an
+    alternative by "an exact spatial debit criterion", certified debit 0.00107754525…
+    against reserve 0.00499999032…, described as "an alternative proof rather than a
+    second numerical record". The supplement is called optional corroboration with "no
+    change to the requested registration or priority claim".
+
+    What main holds at 521, as facts. 521 = 23² − 8. The standing side in the 325 to 1024
+    partition is 23, the integer grid, by the manifest of corpus/n-325-1024/witnesses/v1
+    fetched on 23 December 2026. The one result results.yaml scopes to 521 is T-441 (de
+    Winter, #1330 Claim B, kind lower-bound, V3/C3), whose bound there is s(521) ≥
+    229589/10000 = 22.9589 by the review packet of #1330. T-458 (V3/C2) states s(k² − 8) >
+    k − 0.95/k for every k ≥ 10, which at k = 23 is s(521) > 22.958695…; T-462 starts at k
+    = 32 and says nothing here. T-442 and T-443 (V3/C3) hold s(522) = 23, the count k² −
+    7. So main holds 22.9589 ≤ s(521) ≤ 23 with no exact value and no upper bound below
+    23: the count is open on main in that sense, as the issue says, and the claim s(521) =
+    23 lies at the top of that bracket and contradicts nothing. It would change no
+    standing side.
+
+    Against #1399 and #1402, stating only what the issues say. #1399 (account asa20261224,
+    credit name "asa.jp", open, triage pending on think-bqrb) claims s(k² − 8) = k for
+    every k ≥ 24 and says "The cases k ≤ 23 and the family k² − 9 are not treated"; it
+    gives no reason for starting at 24. This issue is the case k = 23 of the same family,
+    one below that range, and says "The finite run does not assume #1399's proposed
+    infinite-family theorem; the original finite checking method and its mathematical
+    justification are relied on." So it rests on the checker and the proof of #1399's
+    source, which no stage 4 review has yet read (think-v1dc), and not on #1399's theorem.
+    On the two accounts: this issue's account, Tessera868, credits "asa.jp" for the
+    witness representation, the checker and the seed, and its comment says both verifier
+    implementations "are by asa.jp"; #1399 was opened by the account asa20261224 under the
+    credit name "asa.jp"; #1402 is Tessera868's own, credited to Tessera after
+    Vachharajani, de Winter and cyanseek, with no mention of asa.jp. Neither issue says
+    how the two accounts are related, #1399 does not mention Tessera, and nothing here
+    infers it. No count is shared with #1402 (1012 to 1015).
+
+    Open for the owner in think-quz9, not decided: how the two attachments are retrieved
+    and whether they are retained, with their stated digests and licences; the kind and
+    rung of an exact value at a count beyond 324 whose checker is another reporter's and
+    is itself unreviewed, and the order of this review (think-85jv) after that of #1399;
+    how the two verifiers, both stated to be by asa.jp, and the three further witnesses of
+    the comment count; the credit line, which names asa.jp for parts of the work and a
+    pseudonym for the rest, and the AI disclosure that names no model; the wording on
+    novelty against #1399, which stops at k = 24, and T-441 and T-458; and the scope in
+    results.yaml of a single count beyond 324.
