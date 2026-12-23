@@ -434,9 +434,11 @@ def render_activity_chart(overview: Overview) -> str:
     day_peak = max((b.total for b in daily), default=0)
     active_days = sum(1 for b in daily if b.total > 0)
     type_totals: Counter[str] = Counter()
+    sig_totals: Counter[int] = Counter()
     for bucket in weekly:
-        for _, gkey, n in bucket.cells:
+        for sig, gkey, n in bucket.cells:
             type_totals[gkey] += n
+            sig_totals[sig] += n
 
     week_summary = (
         f"{len(modern)} published since {since_label}{earlier_note} \u00b7 "
@@ -460,6 +462,18 @@ def render_activity_chart(overview: Overview) -> str:
         for group in TYPE_GROUPS
     )
 
+    sig_buttons = "".join(
+        f'<button type="button" class="site-activity-sig-btn" '
+        f'data-activity-sig="{sig}" aria-pressed="true" '
+        f'title="Significance S{sig}">'
+        f'<span class="site-activity-swatch" data-s="{sig}" aria-hidden="true"></span>'
+        f'<span class="site-activity-sig-name">S{sig}</span>'
+        f'<span class="site-activity-type-count" data-activity-sig-count="{sig}">'
+        f"{sig_totals[sig]}</span>"
+        f"</button>"
+        for sig in SIGNIFICANCE_ORDER
+    )
+
     ramp_swatches = "".join(
         f'<span class="site-activity-ramp-step" data-s="{sig}" title="S{sig}"></span>'
         for sig in SIGNIFICANCE_ORDER
@@ -469,17 +483,26 @@ def render_activity_chart(overview: Overview) -> str:
     daily_svg = _render_svg(daily, granularity="day")
 
     return (
-        '<figure class="site-activity" data-activity-chart data-granularity="week">\n'
+        '<figure class="site-activity" data-activity-chart '
+        'data-granularity="week" data-color-mode="type">\n'
         '<div class="site-activity-head">\n'
         '<div class="site-activity-title-group">\n'
         '<p class="site-activity-title">Published Results Over Time</p>\n'
         f'<p class="site-activity-summary" data-activity-summary '
         f'data-since-label="{html.escape(since_label, quote=True)}" '
+        f'data-total-modern="{len(modern)}" '
         f'data-week-summary="{html.escape(week_summary, quote=True)}" '
         f'data-day-summary="{html.escape(day_summary, quote=True)}">'
         f"{html.escape(week_summary)}</p>\n"
         "</div>\n"
         '<div class="site-activity-controls">\n'
+        '<div class="site-tabs site-chooser-small" role="group" '
+        'aria-label="Color and key mode">\n'
+        '<button type="button" data-activity-mode="type" aria-pressed="true">'
+        "By Type</button>\n"
+        '<button type="button" data-activity-mode="significance" aria-pressed="false">'
+        "By Significance</button>\n"
+        "</div>\n"
         '<div class="site-tabs site-chooser-small" role="group" '
         'aria-label="Chart granularity">\n'
         '<button type="button" data-activity-granularity="week" aria-pressed="true">'
@@ -496,9 +519,10 @@ def render_activity_chart(overview: Overview) -> str:
         'aria-live="polite" hidden></div>\n'
         "</div>\n"
         '<figcaption class="site-activity-footer">\n'
+        '<div class="site-activity-key" data-activity-key="type">\n'
         '<div class="site-activity-legend" role="group" aria-label="Filter by result type">\n'
         f"{legend_buttons}\n"
-        '<button type="button" class="site-activity-reset" data-activity-reset hidden>'
+        '<button type="button" class="site-activity-reset" data-activity-reset="type" hidden>'
         "All</button>\n"
         "</div>\n"
         '<div class="site-activity-ramp" aria-label="Shading from S5 darkest at bottom '
@@ -506,6 +530,17 @@ def render_activity_chart(overview: Overview) -> str:
         '<span class="site-activity-ramp-label">S5 (bottom)</span>\n'
         f'<span class="site-activity-ramp-bar" aria-hidden="true">{ramp_swatches}</span>'
         '<span class="site-activity-ramp-label">S1 (top)</span>\n'
+        "</div>\n"
+        "</div>\n"
+        '<div class="site-activity-key" data-activity-key="significance" hidden>\n'
+        '<div class="site-activity-legend" role="group" aria-label="Filter by significance">\n'
+        f"{sig_buttons}\n"
+        '<button type="button" class="site-activity-reset" '
+        'data-activity-reset="significance" hidden>All</button>\n'
+        "</div>\n"
+        '<div class="site-activity-ramp">\n'
+        '<span class="site-activity-ramp-label">S5 at bottom \u00b7 S1 at top</span>\n'
+        "</div>\n"
         "</div>\n"
         "</figcaption>\n"
         "</figure>\n"

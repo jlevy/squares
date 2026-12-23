@@ -98,11 +98,19 @@ site import dates.
 4. **Progressive enhancement (`packing/devtools/overview/activity-chart.js`):** Strict
    JSDoc-typed classic script (included in `tsconfig.overview.json`, checked by Biome
    and `tsc`) that wires:
+   - **By Type / By Significance** toggle buttons (`.site-tabs.site-chooser-small`,
+     default **By Type**), switching between five topic hues (`By Type`, with clickable
+     type-filter pills + `S5 -> S1` ramp) and the unified significance ramp
+     (`By Significance`, fusing each `S5..S1` tier into one solid band with clickable
+     `S5`–`S1` filter pills).
    - **By Week / By Day** toggle buttons (`.site-tabs.site-chooser-small`, matching
-     `news-filters.js`), switching between the pre-rendered Weekly and Daily SVG panels
-     and updating summary stats.
-   - **Clickable type legend chips** (single-click isolates, subsequent clicks toggle,
-     `All` resets) that dynamically re-stack bars `S5 -> S1` and rescale the y-axis.
+     `news-filters.js`, default **By Week**), switching between the pre-rendered Weekly
+     and Daily SVG panels and updating summary stats.
+   - **Clickable legend chips** (single-click isolates, subsequent clicks toggle, `All`
+     resets) that dynamically re-stack bars `S5 -> S1`, rescale the y-axis, and describe
+     the exact active subset in the subtitle (e.g.,
+     `46 Optimality results since Aug 2026` or
+     `415 of 461 results (excluding Optimality)`).
    - **Hover / keyboard-focus tooltip** positioned beside the active bar column (never
      covering the bar or legend) showing bucket date range, total count, `S5..S1` chips,
      and per-type counts.

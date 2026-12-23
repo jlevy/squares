@@ -55,6 +55,12 @@ def test_segments_stack_most_significant_at_bottom_to_lightest_at_top() -> None:
     assert "data-activity-chart" in markup
     assert 'data-activity-granularity="week"' in markup
     assert 'data-activity-granularity="day"' in markup
+    assert 'data-activity-mode="type"' in markup
+    assert 'data-activity-mode="significance"' in markup
+    assert 'data-activity-key="type"' in markup
+    assert 'data-activity-key="significance"' in markup
+    for sig in activity_chart.SIGNIFICANCE_ORDER:
+        assert f'data-activity-sig="{sig}"' in markup
     assert f"+ {len(earlier)} earlier" in markup
 
     # Parse both inline SVGs and confirm S5 sits lower (larger y) than S4..S1 in every bar.

@@ -3236,6 +3236,10 @@ Every segment fill resolves from named custom properties (`--site-activity-l-1` 
 `devtools.check_colour_tokens` holds in both themes, and the figure matches the
 `.site-news` column width and square-corner editorial framing so it aligns flush with
 the News cards below it.
+A second segmented toggle switches between **By Type** (five topic hues shaded
+`S5 -> S1` with clickable type-filter pills and the shading ramp) and **By
+Significance** (the unified significance palette `--site-activity-hue-neutral` fusing
+each `S5..S1` tier into one solid band with clickable `S5`–`S1` filter pills).
 
 ## Result Overview
 

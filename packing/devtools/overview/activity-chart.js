@@ -1,9 +1,10 @@
 // Progressive enhancement for the Results Activity stacked bar chart (news.html and homepage #news).
 //
-// Wires the By Week / By Day granularity toggle, clickable result-type legend filters
-// (dynamically re-stacking segments S5 -> S1 from the baseline and rescaling the y-axis),
-// and an accessible hover/keyboard-focus tooltip clamped inside the chart stage.
-// Without scripts, the pre-rendered Weekly SVG and legend remain fully legible.
+// Wires the By Week / By Day granularity toggle, the By Type / By Significance color and
+// key toggle, clickable legend filters (dynamically re-stacking segments S5 -> S1 from
+// the baseline and rescaling the y-axis), and an accessible hover/keyboard-focus tooltip
+// clamped inside the chart stage. Without scripts, the pre-rendered Weekly SVG and key
+// remain fully legible with identical layout geometry.
 
 (() => {
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -16,6 +17,14 @@
     "lower-bound": "Lower bounds",
     "upper-bound": "Upper bounds",
     structure: "Exact sides & structure",
+  };
+  /** @type {Readonly<Record<string, string>>} */
+  const TYPE_SHORT_LABELS = {
+    optimality: "Optimality",
+    formalization: "Formalization",
+    "lower-bound": "Lower bounds",
+    "upper-bound": "Upper bounds",
+    structure: "Exact & structure",
   };
   /** @type {readonly string[]} */
   const TYPE_ORDER = ["optimality", "formalization", "lower-bound", "upper-bound", "structure"];
@@ -72,11 +81,17 @@
    */
   function enhanceChart(root) {
     const granButtons = [...root.querySelectorAll("button[data-activity-granularity]")];
+    const modeButtons = [...root.querySelectorAll("button[data-activity-mode]")];
     const panels = [...root.querySelectorAll("[data-activity-panel]")].filter(
       (el) => el instanceof HTMLElement,
     );
+    const keyPanels = [...root.querySelectorAll("[data-activity-key]")].filter(
+      (el) => el instanceof HTMLElement,
+    );
     const typeButtons = [...root.querySelectorAll("button[data-activity-type]")];
-    const resetButton = root.querySelector("button[data-activity-reset]");
+    const sigButtons = [...root.querySelectorAll("button[data-activity-sig]")];
+    const resetTypeBtn = root.querySelector('button[data-activity-reset="type"]');
+    const resetSigBtn = root.querySelector('button[data-activity-reset="significance"]');
     const summaryEl = root.querySelector("[data-activity-summary]");
     const rawStage = root.querySelector("[data-activity-stage]");
     const rawTooltip = root.querySelector("[data-activity-tooltip]");
@@ -88,12 +103,29 @@
     const tooltipEl = rawTooltip;
 
     let granularity = root.dataset.granularity === "day" ? "day" : "week";
+    let colorMode = root.dataset.colorMode === "significance" ? "significance" : "type";
     const activeTypes = new Set(TYPE_ORDER);
+    const activeSigs = new Set(SIG_ORDER);
     /** @type {Element | null} */
     let activeCol = null;
 
     /**
-     * Re-stack all segments in one SVG panel for `activeTypes` and rescale its y-axis.
+     * Whether a `(sig, typeKey)` cell passes the active mode's legend filter.
+     * @param {number} sig
+     * @param {string} typeKey
+     */
+    function cellVisible(sig, typeKey) {
+      return colorMode === "significance" ? activeSigs.has(sig) : activeTypes.has(typeKey);
+    }
+
+    function isFiltered() {
+      return colorMode === "significance"
+        ? activeSigs.size < SIG_ORDER.length
+        : activeTypes.size < TYPE_ORDER.length;
+    }
+
+    /**
+     * Re-stack all segments in one SVG panel for the active filter and rescale its y-axis.
      * @param {SVGSVGElement} svg
      */
     function restackSvg(svg) {
@@ -107,9 +139,10 @@
       for (const col of cols) {
         let colSum = 0;
         for (const seg of col.querySelectorAll(".site-activity-seg")) {
+          const sig = Number(seg.getAttribute("data-s") || "0");
           const typeKey = seg.getAttribute("data-type") || "";
           const count = Number(seg.getAttribute("data-count") || "0");
-          if (activeTypes.has(typeKey)) {
+          if (cellVisible(sig, typeKey)) {
             colSum += count;
           }
         }
@@ -157,9 +190,10 @@
       for (const col of cols) {
         let yCursor = plotBottom;
         for (const seg of col.querySelectorAll(".site-activity-seg")) {
+          const sig = Number(seg.getAttribute("data-s") || "0");
           const typeKey = seg.getAttribute("data-type") || "";
           const count = Number(seg.getAttribute("data-count") || "0");
-          if (!activeTypes.has(typeKey) || count <= 0) {
+          if (!cellVisible(sig, typeKey) || count <= 0) {
             seg.setAttribute("height", "0");
             seg.setAttribute("y", yCursor.toFixed(2));
             seg.setAttribute("data-hidden", "true");
@@ -187,7 +221,7 @@
         return;
       }
       activeCol = col;
-      const filteredCells = bucket.cells.filter(([, typeKey]) => activeTypes.has(typeKey));
+      const filteredCells = bucket.cells.filter(([sig, typeKey]) => cellVisible(sig, typeKey));
       const total = filteredCells.reduce((acc, [, , n]) => acc + n, 0);
 
       /** @type {Record<number, number>} */
@@ -269,24 +303,76 @@
       tooltipEl.hidden = true;
     }
 
+    /**
+     * Format a clear, unambiguous summary when a type or significance subset is selected.
+     * @param {{ visibleTotal: number, peak: number, bins: number, activeBins: number }} stats
+     * @param {string} sinceLabel
+     * @param {number} totalModern
+     */
+    function filteredSummary(stats, sinceLabel, totalModern) {
+      const span =
+        granularity === "week"
+          ? `${stats.bins} weeks · peak ${stats.peak}/wk`
+          : `${stats.bins} days (${stats.activeBins} active) · peak ${stats.peak}/day`;
+
+      if (colorMode === "significance") {
+        const chosen = SIG_ORDER.filter((s) => activeSigs.has(s)).map((s) => `S${s}`);
+        const omitted = SIG_ORDER.filter((s) => !activeSigs.has(s)).map((s) => `S${s}`);
+        if (chosen.length === 1) {
+          return `${stats.visibleTotal} ${chosen[0]} results since ${sinceLabel} · ${span}`;
+        }
+        const scope = omitted.length === 1 ? `excluding ${omitted[0]}` : chosen.join(", ");
+        return `${stats.visibleTotal} of ${totalModern} results (${scope}) · ${span}`;
+      }
+
+      const chosen = TYPE_ORDER.filter((k) => activeTypes.has(k)).map(
+        (k) => TYPE_SHORT_LABELS[k] || k,
+      );
+      const omitted = TYPE_ORDER.filter((k) => !activeTypes.has(k)).map(
+        (k) => TYPE_SHORT_LABELS[k] || k,
+      );
+      if (chosen.length === 1) {
+        return `${stats.visibleTotal} ${chosen[0]} results since ${sinceLabel} · ${span}`;
+      }
+      const scope = omitted.length === 1 ? `excluding ${omitted[0]}` : chosen.join(", ");
+      return `${stats.visibleTotal} of ${totalModern} results (${scope}) · ${span}`;
+    }
+
     function sync() {
       root.dataset.granularity = granularity;
+      root.dataset.colorMode = colorMode;
+
       for (const btn of granButtons) {
         btn.setAttribute(
           "aria-pressed",
           String(btn.getAttribute("data-activity-granularity") === granularity),
         );
       }
+      for (const btn of modeButtons) {
+        btn.setAttribute(
+          "aria-pressed",
+          String(btn.getAttribute("data-activity-mode") === colorMode),
+        );
+      }
       for (const panel of panels) {
         panel.hidden = panel.dataset.activityPanel !== granularity;
+      }
+      for (const keyPanel of keyPanels) {
+        keyPanel.hidden = keyPanel.dataset.activityKey !== colorMode;
       }
       for (const btn of typeButtons) {
         const key = btn.getAttribute("data-activity-type") || "";
         btn.setAttribute("aria-pressed", String(activeTypes.has(key)));
       }
-      const isFiltered = activeTypes.size < TYPE_ORDER.length;
-      if (resetButton instanceof HTMLElement) {
-        resetButton.hidden = !isFiltered;
+      for (const btn of sigButtons) {
+        const sig = Number(btn.getAttribute("data-activity-sig") || "0");
+        btn.setAttribute("aria-pressed", String(activeSigs.has(sig)));
+      }
+      if (resetTypeBtn instanceof HTMLElement) {
+        resetTypeBtn.hidden = activeTypes.size === TYPE_ORDER.length;
+      }
+      if (resetSigBtn instanceof HTMLElement) {
+        resetSigBtn.hidden = activeSigs.size === SIG_ORDER.length;
       }
 
       const activePanel = panels.find((p) => p.dataset.activityPanel === granularity);
@@ -295,15 +381,14 @@
         const stats = restackSvg(svg);
         if (summaryEl instanceof HTMLElement) {
           const sinceLabel = summaryEl.dataset.sinceLabel || "2026";
-          if (!isFiltered) {
+          const totalModern = Number(summaryEl.dataset.totalModern || String(stats.visibleTotal));
+          if (!isFiltered()) {
             summaryEl.textContent =
               granularity === "week"
                 ? summaryEl.dataset.weekSummary || ""
                 : summaryEl.dataset.daySummary || "";
-          } else if (granularity === "week") {
-            summaryEl.textContent = `${stats.visibleTotal} filtered since ${sinceLabel} · ${stats.bins} weeks · peak ${stats.peak}/wk`;
           } else {
-            summaryEl.textContent = `${stats.visibleTotal} filtered since ${sinceLabel} · ${stats.bins} days (${stats.activeBins} active) · peak ${stats.peak}/day`;
+            summaryEl.textContent = filteredSummary(stats, sinceLabel, totalModern);
           }
         }
       }
@@ -325,14 +410,22 @@
       });
     }
 
+    for (const btn of modeButtons) {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-activity-mode");
+        if (next === "type" || next === "significance") {
+          colorMode = next;
+          sync();
+        }
+      });
+    }
+
     for (const btn of typeButtons) {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-activity-type");
         if (!key) {
           return;
         }
-        // If all types are currently active, clicking one isolates it for quick comparison;
-        // otherwise toggle it on/off (restoring all if the last active type is unchecked).
         if (activeTypes.size === TYPE_ORDER.length) {
           activeTypes.clear();
           activeTypes.add(key);
@@ -350,10 +443,42 @@
       });
     }
 
-    if (resetButton instanceof HTMLElement) {
-      resetButton.addEventListener("click", () => {
+    for (const btn of sigButtons) {
+      btn.addEventListener("click", () => {
+        const sig = Number(btn.getAttribute("data-activity-sig") || "0");
+        if (!SIG_ORDER.includes(sig)) {
+          return;
+        }
+        if (activeSigs.size === SIG_ORDER.length) {
+          activeSigs.clear();
+          activeSigs.add(sig);
+        } else if (activeSigs.has(sig)) {
+          activeSigs.delete(sig);
+          if (activeSigs.size === 0) {
+            for (const s of SIG_ORDER) {
+              activeSigs.add(s);
+            }
+          }
+        } else {
+          activeSigs.add(sig);
+        }
+        sync();
+      });
+    }
+
+    if (resetTypeBtn instanceof HTMLElement) {
+      resetTypeBtn.addEventListener("click", () => {
         for (const k of TYPE_ORDER) {
           activeTypes.add(k);
+        }
+        sync();
+      });
+    }
+
+    if (resetSigBtn instanceof HTMLElement) {
+      resetSigBtn.addEventListener("click", () => {
+        for (const s of SIG_ORDER) {
+          activeSigs.add(s);
         }
         sync();
       });

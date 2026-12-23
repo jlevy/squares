@@ -100,9 +100,11 @@
   align-items: center;
   display: flex;
   flex: none;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
   grid-column: 2;
   grid-row: 1;
+  justify-content: flex-end;
 }
 
 .kpress .site-activity-stage {
@@ -237,8 +239,16 @@
   stroke: var(--site-activity-surface);
   stroke-width: 0.5;
   transition:
+    fill 140ms ease,
     height 160ms ease,
     y 160ms ease;
+}
+
+/* In By Significance mode, fuse all types within each S5..S1 tier into one unified
+   monotonic ramp matching the site's significance palette. */
+.kpress .site-activity[data-color-mode="significance"] .site-activity-seg {
+  --activity-hue: var(--site-activity-hue-neutral);
+  stroke-width: 0;
 }
 
 .kpress .site-activity-seg[data-hidden="true"] {
@@ -246,14 +256,21 @@
 }
 
 .kpress .site-activity-footer {
-  align-items: center;
   border-block-start: 1px solid var(--kpress-doc-border);
+  margin-block-start: 0.55rem;
+  padding-block-start: 0.6rem;
+}
+
+.kpress .site-activity-key {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem 1rem;
   justify-content: space-between;
-  margin-block-start: 0.55rem;
-  padding-block-start: 0.6rem;
+}
+
+.kpress .site-activity-key[hidden] {
+  display: none;
 }
 
 .kpress .site-activity-legend {
@@ -264,6 +281,7 @@
 }
 
 .kpress .site-activity-type-btn,
+.kpress .site-activity-sig-btn,
 .kpress .site-activity-reset {
   align-items: center;
   background: var(--site-activity-pill-bg);
@@ -284,11 +302,13 @@
     border-color 120ms ease;
 }
 
-.kpress .site-activity-type-btn[aria-pressed="false"] {
+.kpress .site-activity-type-btn[aria-pressed="false"],
+.kpress .site-activity-sig-btn[aria-pressed="false"] {
   opacity: var(--site-activity-pill-muted-opacity);
 }
 
 .kpress .site-activity-type-btn:hover,
+.kpress .site-activity-sig-btn:hover,
 .kpress .site-activity-reset:hover {
   border-color: var(--kpress-doc-accent);
 }
@@ -411,6 +431,18 @@
 @media (max-width: 40rem) {
   .kpress .site-activity {
     padding: 0.75rem 0.75rem 0.7rem;
+  }
+  .kpress .site-activity-head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.35rem;
+  }
+  .kpress .site-activity-controls {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  .kpress .site-activity-summary {
+    grid-row: 3;
   }
   .kpress .site-activity-ylabel,
   .kpress .site-activity-xlabel {
