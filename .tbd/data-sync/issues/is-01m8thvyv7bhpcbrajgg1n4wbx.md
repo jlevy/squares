@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 199
+version: 200
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -115,7 +115,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T05:01:07.429Z
+updated_at: 2026-12-23T05:02:45.956Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -309,3 +309,7 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-17 20:52Z cycle: sweep (intake1217u.log) unchanged; nothing new.
 
 2026-12-17 21:52Z cycle: de Winter commented on 1318 at 21:36Z with three more counts (549, 847, 907; same folder, head d5599d1b2fa1). Records lane think-pdrs (reads the update into the entry on think-wyhb; watch reads de Winter, vitamoon, main); second-pass review lane think-pix6 (extends the 1318 review and packet, two exact routes). Sweep log intake1217v.log.
+
+2026-12-17 ~22Z to 2026-12-23 04:5xZ: STALLED. Both lanes of the 21:52Z cycle (think-pdrs, think-pix6) died on a usage limit; 127 hourly firings queued unread. Meanwhile the owner's other session ran waves 2A-4 on main (PRs 1334-1356, T-424..T-459: k^2-6, k^2-7, k^2-8 families, s(18), s(19), s(31) closed, issues 1325-1356 handled, 1318 comments recorded and addendum review).
+
+2026-12-23 04:53Z catch-up cycle: coordinator branch fast-forwarded to main 08087d5372 and pushed. Draft PR 1324 (1318 records, dirty) closed unmerged as superseded; think-pdrs and think-pix6 closed superseded (branch claude/review-1318-pass2-r8b4 kept). Sweep intake1223b.log: 17 issues not in the record (1357-1373, 21-23 Dec), closes/replies on 1132 and 1355, comments on 1279 and 1355, eight watch rows. Lanes launched: think-1h4i lane-t1223 (triage and records for all of it), think-9s5t lane-r1357 (FFMeat exact s(28), Lean 4), think-m0fe lane-r30 (de Winter s(30)=6 with 1360, 1364), think-ofdu lane-rlb (lower bounds 1363, 1373), think-zgzp lane-rub (upper bounds 1359, 1365, 1366, 1367, 1369, 1370, 1371, 1372). Not yet assigned: pointer issues 1358, 1361, 1362. Six closeable issues reported by the sweep left for the owner.
