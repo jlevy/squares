@@ -10,6 +10,7 @@ paths:
   - packing/devtools/adopt_houses.py
   - packing/devtools/default_drawings.py
   - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
   - packing/devtools/upper_bound_houses.py
   - packing/devtools/upper_bound_reports.py
   - packing/frontier/n-029.md

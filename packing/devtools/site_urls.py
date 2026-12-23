@@ -123,6 +123,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "timing was not re-measured."
         ),
     ),
+    "cases/29.html": (
+        340_000,
+        (
+            "Complete n=29 upper-bound and lower-bound verification history; prepared HTML "
+            "measures 313,019 bytes locally on 23 December 2026 once T-461 (#1363) raises "
+            "s(29) > 5849/1000 = 5.849, past the 300,000 record ceiling. The ceiling moves "
+            "to 340,000 as a measured choice, leaving 26,981 bytes of headroom; its timing "
+            "was not re-measured."
+        ),
+    ),
     "cases/20.html": (
         350_000,
         (
