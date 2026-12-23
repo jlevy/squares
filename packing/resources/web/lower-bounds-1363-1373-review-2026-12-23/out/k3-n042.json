@@ -1,0 +1,33 @@
+{
+ "control": "K3",
+ "witness": "n-042.yaml",
+ "tiles": 42,
+ "board_side_millionths": 7000010,
+ "expected": "OPEN",
+ "engine": "OPEN",
+ "pass": true,
+ "run": {
+  "classes_run": 1,
+  "excluded": 0,
+  "open": 1,
+  "stopped_undecided": 0,
+  "closed_at_root": 0,
+  "nodes_total": 61,
+  "nodes_max": 61,
+  "depth_max": 60,
+  "node_cap": 300,
+  "class_seconds_cap": 100000.0,
+  "wall_seconds_cap": 1500.0,
+  "wall_seconds": 4.8,
+  "cpu_seconds": 0.1,
+  "jobs": 1,
+  "ledger": [
+   [
+    "OPEN",
+    61,
+    60,
+    0.12
+   ]
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+Findings of lane-rlb (bead think-ofdu), frozen 2026-12-23 before the review prose was finished.
+Subjects: issue 1363 (claim A: s(29) > 5849/1000) and issue 1373 (B29: s(29) > 589/100,
+B41: s(41) > 137/20, B42: s(42) > 69/10).
+
+DECIDED BY THIS LANE'S FROZEN PROGRAMS
+- Cover (rlb_cover.py, exact): B29, B41, B42 accepted with area left exactly 0. A accepted
+  outside the two pockets, area left exactly 4ab, all eleven pocket constants true. Probe of
+  200,000 poses per claim: 0 exact misses for B29, B41, B42; 6 for A, all inside the pockets.
+- Classes: enumeration = Burnside = stated counts: 1,255; 20,535; 37,526; 3,611.
+- Exclusion (rlb_exclude.cpp, node cap 2,000):
+  A    1,255 of 1,255 excluded (sample 314, then the three other residues of stride 4: 941),
+       0 open, 14,361 nodes, largest tree 175, 420.7 CPU-s.
+  B29  321 of 321 sampled classes excluded, 0 open, 5,111 nodes, largest 129, 121.9 CPU-s.
+  B41  293 of 293 sampled classes excluded, 0 open, 16,209 nodes, largest 309, 496.9 CPU-s.
+  B42  107 of 301 sampled classes excluded, 0 open, 194 NOT REACHED (two runs stopped at the
+       25-minute wall cap), 31,695 nodes, largest 1,501, 1,204.8 CPU-s.
+
+THE SOURCES' PROGRAMS (read first; run with env -i, no credentials, python -I)
+- 1363 verify.py --compare, in full: PASS, 1,255 EMPTY, 5,691 nodes, depth 11, fresh ledger
+  byte-identical to expected.txt (sha256 bbb842de...), 89.7 CPU-s. Its representatives hit
+  each of this lane's classes exactly once.
+- 1373 verify_geometry_exact.py, in full: PASS for the three certificates.
+- 1373 mark_prover on this lane's declared samples, unmodified:
+  B29 PASS 321/321 (2,719 nodes, 24.6 CPU-s); B41 PASS 293/293 (6,873 nodes, 75.0 CPU-s);
+  B42 PASS 301/301 (54,301 nodes, largest 879, 497.0 CPU-s).
+- Not run: verify_all.py (--full is about 5.3 CPU-hours by the source's figures),
+  mark_prover_alt, MarkCoverReduction.lean (no Lean in the session).
+
+HYPOTHESES OF THE PLAN
+H1 strict interior hit, injective assignment: holds, re-derived; both sources.
+H2 pocket argument of claim A: holds, re-derived and checked exactly.
+H3 soundness of the search constraints: holds on reading exclude.cpp against this lane's own
+   derivation; mark_prover.cpp has the same structure.
+H4 the certificate is the mark set only; the search is recomputed: TRUE for both sources.
+   1363 retains a ledger of node counts (expected.txt), not a tree.
+H5 arithmetic: exact integers throughout both proof paths; floats only in 1373's controls.
+H6 half-planes valid over a whole angle interval, intervals cover the quarter turn, children
+   cover the parent: holds on reading.
+H7 symmetry group: A four symmetries after the transposition is spent; B29 one reflection;
+   B41, B42 four symmetries. Holds.
+H8 bounds below the standing upper bounds and gains as stated: holds (see the review).
+H9 pins: 1363 links a branch, pinned here at a6fbedaa3dac (MIT). 1373 pins 229359883bbc and
+   has NO licence. No attachments on either issue.
+
+CONTROLS
+K0 pass (7 of 7). K1: A refused, five witness tiles unhit; B29 and B41 cover accepted at the
+scaled board, witness class OPEN in both; B42 cover undecided (not accepted), three grid
+tiles unhit. K2: 12 of 12 refused with exact missed poses. K3: 4 of 4 open. K4a excluded;
+K4b skipped (square boards only). K5 agree. K6 recorded: both excluded.
+K1 and K3 used a node cap of 300.
+
+FINDINGS
+F1 (blocks V3/C3 of 1373; not a defect) no complete replay of B29, B41, B42: samples only.
+F2 (provenance, licence) mark_prover.cpp restates exclude.cpp of 1363 under a "100%
+   Clean-Room" header: token ratio 0.681, 29 common runs of 40+ tokens, 2,125 tokens;
+   mark_prover_alt.cpp 0.533, 15 runs, 817 tokens; this lane's own engine 0.199, 0 runs.
+   Same distinctive constants. No attribution; no licence in the 1373 repository.
+F3 (minor) 1363 links the branch main, not a commit.
+F4 (minor) 1363 AI-assistance statements disagree (issue: GPT-6.3 Astra; commit trailer:
+   Claude Opus 5.5).
+F5 (minor) 1373 assigns itself ranks and rungs and credits an affiliation; one stale
+   docstring (6.825).
+F6 (minor) the Lean file states four general lemmas and no certificate; not run.
+F7 (minor) 1373's second engine is exhaustive for n = 29 only.
+
+DEPARTURES FROM THE PLAN
+- The n = 42 sample was not completed: 107 of 301 classes in two capped runs on a host whose
+  load average was 19 to 38; rlb_continue.py re-submitted the unreached classes once.
+- Claim A's extension to every class ran as three residue runs instead of one stride-1 run.
+- rlb_author_map.py, rlb_perturb.py, rlb_continue.py, rlb_similarity.py were written after
+  the checker freeze; none decides a class or a cover.
+
+COST
+About 56 CPU-minutes of the 4 CPU-hour allowance. No computation ran past 30 minutes.
+
+VERDICT OF THIS LANE
+A: verified here (two complete replays, two engines without shared code).
+B29, B41, B42: not confirmed, sampled only; no defect found.

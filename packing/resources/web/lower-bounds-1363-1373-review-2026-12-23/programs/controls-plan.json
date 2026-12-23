@@ -1,0 +1,53 @@
+{
+  "lane": "lane-rlb",
+  "bead": "think-ofdu",
+  "frozen_with": "plan.md",
+  "rule": "A control passes only on its stated expected outcome. A control that cannot discriminate is recorded as such, not as a pass.",
+  "controls": [
+    {
+      "id": "K0",
+      "what": "Synthetic self-tests of each clean-room program, run without any source file.",
+      "cases": [
+        "hitting: a 1x1 grid of marks at unit spacing on a small board is accepted; the same with one mark removed is refused with an exact pose",
+        "orbits: enumeration and Burnside agree on synthetic symmetric mark sets",
+        "engine: K3 and K4 below on synthetic inputs"
+      ],
+      "expected": "all pass"
+    },
+    {
+      "id": "K1",
+      "what": "A bound just above the standing upper bound must not be certified.",
+      "how": "For each of n = 29, 41, 42: scale the claim's marks and board by lambda = L'/L1, where L' is the standing verified upper bound rounded up at six decimals plus 1e-6 (n = 42: 7.000001). (a) Run the hitting checker on the scaled marks. (b) Independently of the checker, place the standing witness packing on main (W-known-best-n029, -n041, -n042) centred in the scaled board and evaluate exactly which scaled marks each tile contains. (c) If every witness tile contains a mark, run the engine on the left-over class the witness induces.",
+      "expected": "(a) refused with an exact unhit pose, or (c) open. The pipeline never returns accepted hitting together with an excluded witness class. If (a) is accepted and (b) finds every tile hit, (c) decides; if (a) is accepted and (b) finds an unhit tile, the hitting checker is unsound and the lane stops."
+    },
+    {
+      "id": "K2",
+      "what": "A perturbed certificate must be rejected.",
+      "how": "For each mark set: (a) delete the mark nearest the board centre (ties: least index in (y, x) order); (b) move the mark of least index by +1/5 in x. Run the hitting checker.",
+      "expected": "refused with an exact unhit pose, re-verified by direct exact evaluation. If accepted, the perturbation did not break the statement: recorded as non-discriminating and replaced by deleting the mark of greatest index."
+    },
+    {
+      "id": "K3",
+      "what": "A real packing must stay open in the exclusion engine.",
+      "how": "Marks := tile centres of a real packing rounded to 1e-6, no left-over mark, board := the packing's side plus 1e-5. (a) the 6x7 grid of 42 unit tiles in side 7; (b) W-known-best-n029; (c) W-known-best-n041. Also (d): 25 unit tiles in a 5x5 grid in side 5.",
+      "expected": "never excluded (open at the node cap, or a consistent fixpoint). An exclusion here is a soundness defect of the engine and stops the lane."
+    },
+    {
+      "id": "K4",
+      "what": "The engine is not vacuous.",
+      "how": "(a) two assigned marks 1/10 apart on a board of side 6/5; (b) six assigned marks 49/50 apart on one line at height 1/2 on a board 5.89 wide and 1 high, expressed as a square board by adding the constraint through marks only if the engine supports rectangles, else skipped and recorded.",
+      "expected": "(a) excluded."
+    },
+    {
+      "id": "K5",
+      "what": "Orbit counts by enumeration and by Burnside's lemma agree, and are compared with the issues' stated counts (1,255; 20,535; 37,526; 3,611).",
+      "expected": "agreement of the two methods. A difference from a stated count is a finding, not a control failure."
+    },
+    {
+      "id": "K6",
+      "what": "Engine on a claim's own marks at an enlarged board.",
+      "how": "For claim A's and B29's first sampled class, run the engine with the board side replaced by the standing upper bound plus 1e-5 and the marks unscaled.",
+      "expected": "recorded only: open or excluded are both admissible, since enlarging the board without the marks is not a claim anyone makes. Kept as a sensitivity reading, not a pass/fail control."
+    }
+  ]
+}

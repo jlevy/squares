@@ -1,0 +1,77 @@
+Findings and deviations, lane-rub, issues 1359, 1365, 1366, 1367, 1369, 1370, 1371, 1372.
+Frozen 2026-12-23 UTC, after the receipts in out/ and before the review prose.
+
+VERDICT
+All 28 packings are valid on both exact routes, with exact agreement on side, least wall
+clearance and least pair gap, and each issue's 12-place side is the exact ceiling of the
+certified side. 8,436,666 pairs in all. 140 of 140 control documents behaved as planned.
+Each new side is strictly below the standing side of its count. Option D:
+within_margin false at the 27 counts devtools.contraction_margin measured; at 636 the
+standing packing is algebraic with 2,250 touching pairs, so its margin is 0 (derived).
+
+FINDINGS (all notes, none blocking)
+F1  number system: rational; pin format `n H D`, `x y t`, tan(theta/2) = t/D, as in the
+    1318 certificates; D from 10^19 to 10^45.
+F2  encodings and digests: pin and Witness/v2 hold the same corners in file order at 28
+    counts; SHA256SUMS listings match, 104 of 104 and 53 of 53.
+F3  witness files: all 28 load as submitted; claim coordinate_provenance verified, method
+    exact-algebraic; six files (548, 693, 593, 735, 924, 925) name no schema; 548 and 693
+    carry a source block whose url is a Kaggle dataset.
+F4  issue figures: each stated side is the exact 12-place ceiling. The SquareMath value
+    columns were not compared digit for digit.
+F5  slack: no touching pair in any of the 28. First source: least pair gaps 1.0e-40 to
+    2.8e-17; nine touch walls, 464, 509, 817, 861 clear them by 5e-41 to 5e-35. Issue 1369:
+    least pair gaps about 1e-12 at all 15 counts; 461 and 762 touch walls.
+F6  standing witnesses: 27 partition files match the receipt digests; 26 pass both routes;
+    636 is algebraic over Q(sqrt 2) and passes Route 1 only. 110: house T-174,
+    W-known-best-n110, passes both.
+F7  option D: within_margin false at 27 counts; least gain over margin 1.6e5 at 799. 636
+    derived from touching pairs.
+F8  identity: 548, 593, 693, 799, 812, 817, 911, 932 pair one to one with the standing
+    arrangement under a symmetry (4 to 40 squares moved beyond 0.1); 19 do not; 636 not
+    measured.
+F9  smallest gain: 799, 9.31e-7.
+F10 overlaps: no count in two of the eight issues. 735 and 912 in 1278; 911 in 1281; 762,
+    801, 861, 912 in pointer 1362; 19 counts in pointer 1279. Nothing on main already
+    improves any of the 28.
+F11 AI statements as written: 1359 GPT-6.3 Astra (commit trailer Claude Opus 5.5); 1365,
+    1367, 1370, 1371, 1372 Claude Opus 5.6; 1366 GPT-6.3 Astra and Claude Opus 5.6; 1369
+    Claude (Anthropic) with part of the LP code by GPT-6.3 Astra (commit trailer Claude
+    Code). This review ran on Claude.
+F12 accounts: 1365 and 1366 filed by JoostdeWinter641, the other five of that source by
+    JoostdeWinter; 1369 filed by cubres with credit name prvsiyan (Kaggle). Not checked.
+F13 controls: 28 unchanged rewritings accepted, 112 perturbed documents refused, by both
+    routes, among them the scale-down by 1e-9 and two planted overlaps per count.
+F14 neighbours: no neighbouring count moves.
+F15 not run: no program of a source was opened or run; parents, public sides and
+    leaderboard scores are as stated.
+F16 762: the issue says the site lists a smaller reported side without coordinates; the
+    standing verified witness is the 28 x 28 grid.
+
+DEVIATIONS FROM THE FROZEN PLAN
+D1  The driver was dry-run on count 110 before the checker freeze, and two faults found
+    there were fixed before the freeze: control documents now carry a neutral claim, and
+    the repository's own n-110.yaml is validated beside its own schema path.
+D2  frozen/checker-frozen-digests.txt was committed empty at c166cde760, because the
+    shell step that wrote it failed. The programs themselves are in that commit. The
+    list was rebuilt afterwards from the blobs of c166cde760 (`git show`), and the working
+    files still match it.
+D3  The driver adds K0, an unchanged rewriting that both routes must accept, to the four
+    controls of controls-plan.json. The unit-deform control K3 of the 1318 review is not
+    among this review's controls.
+D4  Route 2 reads the Witness/v2 files through PyYAML (they are block YAML), as the plan
+    allows. Its run on the pin shares no parser and no input with Route 1.
+D5  The standing witness at 636 is algebraic. Route 2 refused it, the driver's exit flag
+    is false for that count alone, and devtools.contraction_margin and measure_identity
+    refuse it. rub_n636_standing.py, written after the freeze, records Route 1's reading
+    and encloses the gain. Option D at 636 is a derivation, not a tool receipt.
+D6  rub_tables.py was written after the freeze. It reads receipts only.
+D7  The machine was shared and heavily loaded (load average 20 to 38 on 4 cores). The
+    harness's background time limit stopped the first four driver processes with 806
+    unfinished and 912 not begun. 812, 923 and 986 had already been started in separate
+    processes of the same frozen driver, and 806 and 912 were then run the same way.
+    Each count's receipts come from one complete run. Seconds in the receipts are wall
+    time under that load.
+D8  No program of a source was opened at any point, so no comparison with the authors'
+    checkers exists. The plan foresaw this.
+D9  CPU used: about 100 minutes of the 3-hour cap; no computation ran past 30 minutes.

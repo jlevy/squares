@@ -1,0 +1,23 @@
+{
+ "side_millionths": 5933836,
+ "marks": 33,
+ "mode": "full",
+ "triangles_with_all_edges_below_1": 45,
+ "largest_squared_edge_used": 986427637229,
+ "wall_pairs_tested": 19,
+ "wall_trapezoids_accepted": 19,
+ "corner_rectangles": 4,
+ "centre_domain_area": "24342737674896",
+ "area_left_after_triangles": "6826392036334",
+ "pieces_left": 0,
+ "area_left": "0",
+ "area_left_float": 0.0,
+ "verdict": "accepted",
+ "probe": {
+  "poses": 20000,
+  "seed": 20261223,
+  "exact_misses": 0,
+  "first_misses": []
+ },
+ "seconds": 2.66
+}

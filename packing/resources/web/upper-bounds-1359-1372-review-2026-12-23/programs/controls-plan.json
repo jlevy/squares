@@ -1,0 +1,14 @@
+{
+ "frozen": "2026-12-23, before any object of either source repository was fetched",
+ "applies_to": "every count whose Witness/v2 file both routes accept",
+ "routes": ["Route 1: sqpack.witness.exact_verify, GMP rationals, all pairs", "Route 2: r1318_exact.py, int and fractions.Fraction, reused unchanged from the 1318 packet"],
+ "pass_rule": "a control passes when BOTH routes refuse the mutated document; a control either route accepts is a finding",
+ "controls": {
+  "K1_tightest_pair_overlap": "planted overlap: one square of the tightest pair moved toward the other, along the pair's best separating axis, by the least pair gap plus 1e-30",
+  "K2_box_shrink": "side set to the greatest corner coordinate less 1e-30",
+  "K4_duplicate_square": "planted overlap: the last square given the first square's corners",
+  "K5_scale_1e-9": "the witness scaled down by 1e-9: every square's centre (the mean of its four corners) multiplied by 1 - 1e-9 with the square translated rigidly, so it stays an exact unit square, and the side multiplied by 1 - 1e-9"
+ },
+ "note_K5": "K5 is refused exactly when the packing's own uniform contraction margin is below 1e-9 of its side. If a route accepts K5 the witness carries more than that much padding, which is reported as a finding about the witness and not as a checker fault; the Route 2 least pair gap or wall clearance of the mutant is recorded either way.",
+ "representation": "controls are built on the corners form. A witness in center-basis form is first materialized to exact corners by Route 2's from_center_basis, and the mutant is written as a corners Witness/v2 document in JSON carrying only schema-required fields."
+}
