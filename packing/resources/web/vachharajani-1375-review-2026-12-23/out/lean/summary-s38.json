@@ -1,0 +1,35 @@
+{
+ "project": "s38",
+ "runs": 142,
+ "modules_built": 142,
+ "own_files_built": [
+  "R1375Conditional"
+ ],
+ "cpu_seconds_all_runs": 1324.7,
+ "largest_anonymous_kb_of_a_built_module": 557544,
+ "runs_not_built": [],
+ "axiom_reports": {
+  "propext, Classical.choice, Quot.sound": {
+   "count": 267,
+   "constants": [
+    "SqPack.T3.Anchor.broad_face",
+    "SqPack.T3.Anchor.diagonal_at_equality",
+    "SqPack.T3.Anchor.endpoint_stability",
+    "SqPack.T3.Anchor.support_surplus",
+    "SqPack.T3.Anchor.tilt_of_height",
+    "SqPack.T3.AngleCover.bin_cover",
+    "..."
+   ]
+  },
+  "propext, Quot.sound": {
+   "count": 3,
+   "constants": [
+    "SqPack.T3.ArgExtreme.attained",
+    "SqPack.T3.Opus.Engine.each_sound",
+    "SqPack.T3.Opus.Refine.refines_of"
+   ]
+  }
+ },
+ "errors_in_built_modules": 0,
+ "sorry_warnings": 0
+}

@@ -1,0 +1,58 @@
+{
+ "project": "k5",
+ "runs": 5,
+ "modules_built": 3,
+ "own_files_built": [
+  "R1375Controls",
+  "R1375SubFive"
+ ],
+ "cpu_seconds_all_runs": 30.8,
+ "largest_anonymous_kb_of_a_built_module": 315012,
+ "runs_not_built": [
+  {
+   "module": "R1375SubFive",
+   "rc": 1,
+   "cpu_s": 0.1,
+   "peak_anon_kb": 2632,
+   "stopped": "",
+   "errors": 0,
+   "extra_options": null,
+   "source_sha256": "d00433b9fd309fd6cd25cc28e889d354b4c694a8c9fb2a5af96347c18dd4aa0e"
+  },
+  {
+   "module": "R1375Reject",
+   "rc": 1,
+   "cpu_s": 6.5,
+   "peak_anon_kb": 306172,
+   "stopped": "",
+   "errors": 4,
+   "extra_options": null,
+   "source_sha256": "3f5c25074e321f9aec8cfeb74c451189739b4f9440fb9dd4779d0b9500cf6ea8"
+  }
+ ],
+ "axiom_reports": {
+  "propext": {
+   "count": 1,
+   "constants": [
+    "k1_kernel"
+   ]
+  },
+  "propext, Classical.choice, Quot.sound": {
+   "count": 4,
+   "constants": [
+    "SqPack.T2.sub_five_of_sub_six",
+    "SqPack.T2.sub_five_of_sub_six",
+    "k3_pins_side",
+    "r1375_sub_five"
+   ]
+  },
+  "propext, k1_native._native.native_decide.ax_1_1": {
+   "count": 1,
+   "constants": [
+    "k1_native"
+   ]
+  }
+ },
+ "errors_in_built_modules": 0,
+ "sorry_warnings": 0
+}

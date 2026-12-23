@@ -1,0 +1,115 @@
+{
+ "K0e_centre_mark_removed": {
+  "marks": 44,
+  "rho": "9999/20000",
+  "board_side": "83839/12500",
+  "marks_symmetric_under_both_reflections": true,
+  "angle_range": "theta in [0, 2 atan(p/2^40)] with (1 + p/2^40)^2 >= 2, so [0, pi/4] is covered",
+  "centre_range": "x <= B/2, every y",
+  "boxes": 27065,
+  "proved_by_one_mark": 13510,
+  "dropped_outside_centre_domain": 0,
+  "max_depth": 47,
+  "open_boxes": 2,
+  "first_open": [
+   {
+    "box": [
+     3.353516458129883,
+     3.3535600000011923,
+     3.837571428222656,
+     3.8376149700927735,
+     0.7853550046401868,
+     0.7853981633994086
+    ],
+    "reason": "minimum width"
+   },
+   {
+    "box": [
+     3.353516458129883,
+     3.3535600000011923,
+     3.837571428222656,
+     3.8376149700927735,
+     0.7853118451094517,
+     0.7853550046401868
+    ],
+    "reason": "minimum width"
+   }
+  ],
+  "uncovered_pose": {
+   "x": "10988874069/3276800000",
+   "y": "12574882717/3276800000",
+   "tan_half_theta": "56927341189/137438953472",
+   "meaning": "a unit square inside the board with every mark farther than rho, decided in integers"
+  },
+  "cover_proved": false,
+  "cpu_seconds": 0.3
+ },
+ "K0e_corner_orbit_removed": {
+  "marks": 41,
+  "rho": "9999/20000",
+  "board_side": "83839/12500",
+  "marks_symmetric_under_both_reflections": true,
+  "angle_range": "theta in [0, 2 atan(p/2^40)] with (1 + p/2^40)^2 >= 2, so [0, pi/4] is covered",
+  "centre_range": "x <= B/2, every y",
+  "boxes": 34729,
+  "proved_by_one_mark": 17343,
+  "dropped_outside_centre_domain": 0,
+  "max_depth": 46,
+  "open_boxes": 2,
+  "first_open": [
+   {
+    "box": [
+     1.4068900708007812,
+     1.4069336126708984,
+     5.999982340589762,
+     6.00001321947217,
+     0.7853550046401868,
+     0.7853981633994086
+    ],
+    "reason": "minimum width"
+   },
+   {
+    "box": [
+     1.4068900708007812,
+     1.4069336126708984,
+     5.999982340589762,
+     6.00001322144866,
+     0.7853118451094517,
+     0.7853550046401868
+    ],
+    "reason": "minimum width"
+   }
+  ],
+  "uncovered_pose": {
+   "x": "922005209/655360000",
+   "y": "1006632587551/167772160000",
+   "tan_half_theta": "56927341189/137438953472",
+   "meaning": "a unit square inside the board with every mark farther than rho, decided in integers"
+  },
+  "cover_proved": false,
+  "cpu_seconds": 0.4
+ },
+ "K0f_rho_9_20": {
+  "marks": 45,
+  "rho": "9/20",
+  "board_side": "83839/12500",
+  "marks_symmetric_under_both_reflections": true,
+  "angle_range": "theta in [0, 2 atan(p/2^40)] with (1 + p/2^40)^2 >= 2, so [0, pi/4] is covered",
+  "centre_range": "x <= B/2, every y",
+  "boxes": 47,
+  "proved_by_one_mark": 0,
+  "dropped_outside_centre_domain": 0,
+  "max_depth": 46,
+  "open_boxes": 0,
+  "first_open": [],
+  "uncovered_pose": {
+   "x": "10988874069/3276800000",
+   "y": "1006632587551/167772160000",
+   "tan_half_theta": "56927341189/137438953472",
+   "meaning": "a unit square inside the board with every mark farther than rho, decided in integers"
+  },
+  "cover_proved": false,
+  "cpu_seconds": 0.0
+ },
+ "all_as_expected": true
+}

@@ -1,0 +1,11 @@
+# Frozen 2026-12-23 before any program, proof file, script or evaluation file of the source was opened.
+# Read of the source before this freeze: the root tree listing, README.md and PROOF.md of s38/, the README of s38/receipts/,
+# the first lines of its three receipts (axioms.txt, stock.txt, parts.tsv) and head.txt, lakefile.toml, lean-toolchain and
+# lake-manifest.json of four folders. A trial of r1375_marks.py 'run' was made before this freeze to learn its cost
+# (cover proved, 129,285 boxes); the program was not changed after it and the run is repeated after the freeze.
+c57274bc50dc8df413cc50060d00bce1547de5242ea0db471d4865da26bd4134  programs/r1375_gobel.py
+0820ebc7972428e335117a23a2fe7f1c38ca024f50da5c893b4b6b9397f20a7d  programs/r1375_marks.py
+e4451606ab4e4a1d6a4aedb4e0228707c0925ca171d62e38517a330a122f4b31  programs/r1375_orbits.py
+98577de821e06f8fe0ac7d4fddedf79738664d1878e9135289bdaea6f74c8ac8  out/selftest-gobel.json
+af5b63b21b28cca56481f08a05ba9877383db09f9f41f7fad9ae4d583cfae95a  out/selftest-marks.json
+1ca08e747aa62a011f7ae9b20613f0edbfbb9eb491dcfe97a41fe4a9862bad2d  out/selftest-orbits.json

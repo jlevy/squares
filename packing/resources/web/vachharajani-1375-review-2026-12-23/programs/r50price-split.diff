@@ -1,0 +1,80 @@
+--- x/k2minus7-family-lean/lean/SqPack/SqPack/Draft/R50Price.lean
++++ variant/SqPack/Draft/R50Price.lean
+@@ -137,12 +137,76 @@
+   unfold tableNumerator
+   simp only [normalized_sum, normalized_add]
+ 
++/-! lane-r1375: the one kernel decision of the source, over all nine pairs of slots at once,
++passed this lane's memory limit.  Here it is nine decisions, one a pair, and a case split.
++The statement of `tableNumerator_eq` is the source's, unchanged. -/
++
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_ff : tableNumerator (Sum.inl false : Painted42.Slot 1) (Sum.inl false : Painted42.Slot 1) =
++    price (slotIndex (Sum.inl false)) (slotIndex (Sum.inl false)) := by decide +kernel
++#check r1375_tn_ff
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_ft : tableNumerator (Sum.inl false : Painted42.Slot 1) (Sum.inl true : Painted42.Slot 1) =
++    price (slotIndex (Sum.inl true)) (slotIndex (Sum.inl false)) := by decide +kernel
++#check r1375_tn_ft
+ set_option maxRecDepth 100000 in
+ set_option maxHeartbeats 0 in
++theorem r1375_tn_fm : tableNumerator (Sum.inl false : Painted42.Slot 1) (Sum.inr 0 : Painted42.Slot 1) =
++    price (slotIndex (Sum.inr 0)) (slotIndex (Sum.inl false)) := by decide +kernel
++#check r1375_tn_fm
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_tf : tableNumerator (Sum.inl true : Painted42.Slot 1) (Sum.inl false : Painted42.Slot 1) =
++    price (slotIndex (Sum.inl false)) (slotIndex (Sum.inl true)) := by decide +kernel
++#check r1375_tn_tf
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_tt : tableNumerator (Sum.inl true : Painted42.Slot 1) (Sum.inl true : Painted42.Slot 1) =
++    price (slotIndex (Sum.inl true)) (slotIndex (Sum.inl true)) := by decide +kernel
++#check r1375_tn_tt
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_tm : tableNumerator (Sum.inl true : Painted42.Slot 1) (Sum.inr 0 : Painted42.Slot 1) =
++    price (slotIndex (Sum.inr 0)) (slotIndex (Sum.inl true)) := by decide +kernel
++#check r1375_tn_tm
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_mf : tableNumerator (Sum.inr 0 : Painted42.Slot 1) (Sum.inl false : Painted42.Slot 1) =
++    price (slotIndex (Sum.inl false)) (slotIndex (Sum.inr 0)) := by decide +kernel
++#check r1375_tn_mf
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_mt : tableNumerator (Sum.inr 0 : Painted42.Slot 1) (Sum.inl true : Painted42.Slot 1) =
++    price (slotIndex (Sum.inl true)) (slotIndex (Sum.inr 0)) := by decide +kernel
++#check r1375_tn_mt
++set_option maxRecDepth 100000 in
++set_option maxHeartbeats 0 in
++theorem r1375_tn_mm : tableNumerator (Sum.inr 0 : Painted42.Slot 1) (Sum.inr 0 : Painted42.Slot 1) =
++    price (slotIndex (Sum.inr 0)) (slotIndex (Sum.inr 0)) := by decide +kernel
++#check r1375_tn_mm
++
++theorem r1375_slot (E : Painted42.Slot 1) : E = Sum.inl false ∨ E = Sum.inl true ∨ E = Sum.inr 0 := by
++  rcases E with (_ | _) | E
++  · exact Or.inl rfl
++  · exact Or.inr (Or.inl rfl)
++  · exact Or.inr (Or.inr (congrArg Sum.inr (Subsingleton.elim _ _)))
++
+ /-- The painted numerators are the nine prices of the board module (kernel evaluation). -/
+ theorem tableNumerator_eq :
+     ∀ E N : Painted42.Slot 1, tableNumerator E N = price (slotIndex N) (slotIndex E) := by
+-  decide +kernel
++  intro E N
++  rcases r1375_slot E with rfl | rfl | rfl <;> rcases r1375_slot N with rfl | rfl | rfl
++  · exact r1375_tn_ff
++  · exact r1375_tn_ft
++  · exact r1375_tn_fm
++  · exact r1375_tn_tf
++  · exact r1375_tn_tt
++  · exact r1375_tn_tm
++  · exact r1375_tn_mf
++  · exact r1375_tn_mt
++  · exact r1375_tn_mm
+ 
+ /-- THE NINE RECTANGLE INTEGRALS: hypothesis `integrals` of `deficit_of_cover_and_prices`. -/
+ theorem integrals : Painted42.massTable seed paint 10 = tapeTable := by

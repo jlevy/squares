@@ -1,0 +1,204 @@
+{
+ "root_name": "s38",
+ "suffixes": [
+  ".lean",
+  "Part.txt",
+  "Late.txt",
+  "Rest.txt"
+ ],
+ "files": 258,
+ "tokens": {
+  "native_decide": {
+   "code": 9,
+   "comments": 4,
+   "hits": [
+    "lean/SqPack/CellBase.lean:31",
+    "lean/SqPack/CellBase.lean:32",
+    "lean/SqPack/CellBase.lean:33",
+    "lean/SqPack/IsOptimal38.lean:75",
+    "parts/Late.txt:16",
+    "parts/Late.txt:21",
+    "parts/Part.txt:16",
+    "parts/Part.txt:21",
+    "parts/Rest.txt:15"
+   ]
+  },
+  "decide +native": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "ofReduceBool": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "trustCompiler": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "reduceBool": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "reduceNat": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "sorry": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "admit": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "axiom": {
+   "code": 2,
+   "comments": 3,
+   "hits": [
+    "lean/SqPack/IsOptimal38.lean:66",
+    "lean/SqPack/IsOptimal38.lean:75"
+   ]
+  },
+  "implemented_by": {
+   "code": 1,
+   "comments": 0,
+   "hits": [
+    "lean/SqPack/SqPack/T3/Opus/Engine/Sift.lean:29"
+   ]
+  },
+  "extern": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "unsafe": {
+   "code": 1,
+   "comments": 0,
+   "hits": [
+    "lean/SqPack/SqPack/T3/Opus/Engine/Sift.lean:28"
+   ]
+  },
+  "opaque": {
+   "code": 1,
+   "comments": 0,
+   "hits": [
+    "lean/SqPack/SqPack/T3/Opus/Engine/Sift.lean:29"
+   ]
+  },
+  "partial": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "csimp": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "macro": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "elab": {
+   "code": 4,
+   "comments": 0,
+   "hits": [
+    "lean/SqPack/SqPack/T3/Opus/Engine/Attempt.lean:19",
+    "lean/SqPack/SqPack/T3/Opus/Engine/Attempt.lean:35",
+    "lean/SqPack/SqPack/T3/Opus/Engine/Sift.lean:31",
+    "lean/SqPack/SqPack/T3/Opus/Engine/Sift.lean:42"
+   ]
+  },
+  "syntax": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "#eval": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "run_cmd": {
+   "code": 1,
+   "comments": 0,
+   "hits": [
+    "lean/SqPack/IsOptimal38.lean:82"
+   ]
+  },
+  "run_meta": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "set_option": {
+   "code": 517,
+   "comments": 1,
+   "hits": [
+    "lean/SqPack/CellBase.lean:11",
+    "lean/SqPack/CellBase.lean:12",
+    "lean/SqPack/CellBase.lean:13",
+    "lean/SqPack/Join000.lean:114",
+    "lean/SqPack/Join000.lean:115",
+    "lean/SqPack/Join000.lean:116",
+    "lean/SqPack/Join000.lean:117",
+    "lean/SqPack/Join001.lean:114",
+    "lean/SqPack/Join001.lean:115",
+    "lean/SqPack/Join001.lean:116",
+    "lean/SqPack/Join001.lean:117",
+    "lean/SqPack/Join002.lean:114",
+    "lean/SqPack/Join002.lean:115",
+    "lean/SqPack/Join002.lean:116",
+    "lean/SqPack/Join002.lean:117",
+    "lean/SqPack/Join003.lean:114",
+    "lean/SqPack/Join003.lean:115",
+    "lean/SqPack/Join003.lean:116",
+    "lean/SqPack/Join003.lean:117",
+    "lean/SqPack/Join004.lean:114",
+    "lean/SqPack/Join004.lean:115",
+    "lean/SqPack/Join004.lean:116",
+    "lean/SqPack/Join004.lean:117",
+    "lean/SqPack/Join007.lean:114",
+    "lean/SqPack/Join007.lean:115",
+    "lean/SqPack/Join007.lean:116",
+    "lean/SqPack/Join007.lean:117",
+    "lean/SqPack/Join008.lean:114",
+    "lean/SqPack/Join008.lean:115",
+    "lean/SqPack/Join008.lean:116",
+    "lean/SqPack/Join008.lean:117",
+    "lean/SqPack/Join010.lean:114",
+    "lean/SqPack/Join010.lean:115",
+    "lean/SqPack/Join010.lean:116",
+    "lean/SqPack/Join010.lean:117",
+    "lean/SqPack/Join011.lean:114",
+    "lean/SqPack/Join011.lean:115",
+    "lean/SqPack/Join011.lean:116",
+    "lean/SqPack/Join011.lean:117",
+    "lean/SqPack/Join012.lean:114"
+   ]
+  },
+  "debug.skipKernelTC": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "unsafeCast": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  },
+  "ptrAddrUnsafe": {
+   "code": 0,
+   "comments": 0,
+   "hits": []
+  }
+ }
+}

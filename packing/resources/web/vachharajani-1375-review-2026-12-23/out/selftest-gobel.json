@@ -1,0 +1,91 @@
+{
+ "gobel_38_at_6_plus_half_sqrt2": {
+  "squares": 38,
+  "pairs": 703,
+  "not_unit": [],
+  "outside": [],
+  "overlapping_pairs": [],
+  "accepted": true
+ },
+ "K0a_translated": {
+  "squares": 38,
+  "pairs": 703,
+  "not_unit": [],
+  "outside": [],
+  "overlapping_pairs": [
+   [
+    0,
+    10
+   ]
+  ],
+  "accepted": false
+ },
+ "K0b_side_lowered": {
+  "squares": 38,
+  "pairs": 703,
+  "not_unit": [],
+  "outside": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11,
+   19,
+   25,
+   29,
+   30,
+   31
+  ],
+  "overlapping_pairs": [],
+  "accepted": false
+ },
+ "K0c_duplicate": {
+  "squares": 38,
+  "pairs": 703,
+  "not_unit": [],
+  "outside": [],
+  "overlapping_pairs": [
+   [
+    0,
+    1
+   ]
+  ],
+  "accepted": false
+ },
+ "K0d_extra_diamond": {
+  "squares": 39,
+  "pairs": 741,
+  "not_unit": [],
+  "outside": [],
+  "overlapping_pairs": [
+   [
+    30,
+    38
+   ]
+  ],
+  "accepted": false
+ },
+ "K0d_extra_upright": {
+  "squares": 39,
+  "pairs": 741,
+  "not_unit": [],
+  "outside": [],
+  "overlapping_pairs": [
+   [
+    36,
+    38
+   ],
+   [
+    37,
+    38
+   ]
+  ],
+  "accepted": false
+ },
+ "sign_near_tie": [
+  1,
+  -1
+ ],
+ "all_as_expected": true
+}

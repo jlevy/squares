@@ -1,0 +1,100 @@
+{
+ "project": "fam",
+ "runs": 58,
+ "modules_built": 53,
+ "own_files_built": [
+  "R1375Family",
+  "R1375Family"
+ ],
+ "cpu_seconds_all_runs": 869.6,
+ "largest_anonymous_kb_of_a_built_module": 3136256,
+ "runs_not_built": [
+  {
+   "module": "SqPack.Draft.R50Price",
+   "rc": -15,
+   "cpu_s": 37.5,
+   "peak_anon_kb": 5357552,
+   "stopped": "memory limit: 5357552 kB",
+   "errors": 0,
+   "extra_options": null,
+   "source_sha256": "288cf7b9a511f5a62414529a76991602563c91514554b299ae23bec72540af6f"
+  },
+  {
+   "module": "SqPack.Draft.R50Price",
+   "rc": -9,
+   "cpu_s": 45.4,
+   "peak_anon_kb": 5122748,
+   "stopped": "",
+   "errors": 0,
+   "extra_options": "-DmaxHeartbeats=0",
+   "source_sha256": "288cf7b9a511f5a62414529a76991602563c91514554b299ae23bec72540af6f"
+  },
+  {
+   "module": "SqPack.Draft.R50Price",
+   "rc": -15,
+   "cpu_s": 77.1,
+   "peak_anon_kb": 3888580,
+   "stopped": "memory limit: 3888580 kB",
+   "errors": 0,
+   "extra_options": "-DmaxHeartbeats=0",
+   "source_sha256": "e1d9b34b75c5bf0e6eaa942d1022f0f8fc1b7a6ddaece9a068d77b5500758a85"
+  },
+  {
+   "module": "SqPack.Draft.R27TileMirrors",
+   "rc": -15,
+   "cpu_s": 187.5,
+   "peak_anon_kb": 4024596,
+   "stopped": "memory limit: 4024596 kB",
+   "errors": 0,
+   "extra_options": "-DmaxHeartbeats=0",
+   "source_sha256": "9f0cf27deb5fe8f651d6208bc0065d639414a147ed4eab6e96347806685c4366"
+  }
+ ],
+ "axiom_reports": {
+  "propext": {
+   "count": 12,
+   "constants": [
+    "SqPack.Board49.core_exact",
+    "SqPack.Board49.outside_lt",
+    "SqPack.Board49.walls_exact",
+    "SqPack.Flat51.pixel_reflect",
+    "SqPack.Flat51.pixel_swap",
+    "SqPack.Flat51.rail_normal",
+    "SqPack.Flat51.rail_segment",
+    "SqPack.Funded.Data.funded_half_weight",
+    "SqPack.Funded.Periodic.budget_exact",
+    "SqPack.Funded.Periodic.debits_funded",
+    "SqPack.Funded.Periodic.template_costs",
+    "SqPack.Funded.R25Axis.period_weight"
+   ]
+  },
+  "propext, Classical.choice, Quot.sound": {
+   "count": 111,
+   "constants": [
+    "SqPack.Bend50.csc_bend",
+    "SqPack.Bend50.csc_form",
+    "SqPack.Bend50.reciprocal_gap",
+    "SqPack.Bend50.sec_bend",
+    "SqPack.Bend50.sec_form",
+    "SqPack.Board49.area_volume",
+    "..."
+   ]
+  },
+  "propext, Classical.choice, Quot.sound, tableNumerator_eq": {
+   "count": 3,
+   "constants": [
+    "SqPack.Board49.deficit_of_cover",
+    "SqPack.Board49.integrals",
+    "SqPack.Board49.tableNumerator_eq"
+   ]
+  },
+  "propext, Quot.sound": {
+   "count": 1,
+   "constants": [
+    "SqPack.Funded.Periodic.budget"
+   ]
+  }
+ },
+ "errors_in_built_modules": 0,
+ "sorry_warnings": 0
+}

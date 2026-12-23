@@ -1,0 +1,63 @@
+Addendum of lane-r1375 to frozen/findings.txt: what the Lean replay reached.
+Written 2026-12-23 UTC after the builds ended and before the review prose was finished.
+No finding of findings.txt is changed. R1 to R6 are new; R4 becomes finding F10 of the review.
+
+All runs: Lean 4.36.0, one module at a time with `lean -o`, no network, empty environment,
+one thread, the compiled Mathlib fc4f59e5 of the 1306 lane read through LEAN_PATH and not
+written to. Options as the source's lakefiles give them.
+
+R1. s38: all 141 modules of the library below the evaluations built from the pin: the 138
+    imports of Engine.Ranges, Engine.Images and FamilyTable in one run, then Engine.Attempt,
+    Engine.Sift and Engine.Rest. 1,321 CPU-seconds, at most 0.56 GB of anonymous memory. No
+    error, no `sorry` warning. The source's own `#print axioms` commands printed 260 reports:
+    257 name exactly propext, Classical.choice, Quot.sound; 3 name propext and Quot.sound.
+    Not built, and not to be built without running an evaluation: CellBase.lean, RestBase.lean,
+    the 12,028 part files, the 110 joins, RCell38.lean, IsOptimal38.lean.
+R2. R1375Conditional.lean type-checks against that library. `conditional`:
+      CfgOk cfg48 mid48 -> CfgOk fine (midOf (finer (finer gridS))) ->
+      settles cfg48 61 302 stock = true ->
+      (forall p < 12007, blocks cfg48 61 302 stock last 12007 p (p+1) = true) ->
+      IsOptimal 38 (6 + sqrt 2 / 2),            for every stock,
+    on propext, Classical.choice, Quot.sound. The eight definitions it repeats from CellBase.lean
+    stand there character for character, and its four hypotheses are the statements of `tables`,
+    `fineTables`, `stockWon` and `won_<p>` (out/cellbase-copy.json). The same three axioms are
+    reported for FamilyTable.packable_38, Rack38.rack_property,
+    DeWinterCensus63.optimal_of_canonical, AngleWindow.bound_angle, Engine.strictBy_any and
+    Engine.paid_of_blocks.
+    Limit: the source derives 11,962 parts in exactly this way. 24 parts use the test
+    RestBase.strong in the place of `last`, and 21 use a list of exceptions and a second
+    evaluation; `conditional` asks for the plain evaluation of those 45 parts too, which the
+    source does not claim. For them the passage is by reading: `but_of_blocks` and
+    `PartsBut.close` are in Engine/Ranges.lean and `PartsBut.close_by` in Engine/Rest.lean, and
+    built; RestBase.lean, which proves `strongOk` and `againOk`, was not built.
+R3. k2minus5: SubFiveReduction.lean built from the pin against the four shared modules (same
+    blobs). `sub_five_of_sub_six` and this lane's `r1375_sub_five` on the three standard axioms.
+R4. k2minus7-family-lean, the transfer: 18 of the 19 modules under `Board49.deficit_of_cover`
+    built from the pin. The 19th, R50Price.lean, was stopped twice: by this lane's guard at 5.36 GB
+    of anonymous memory (limit 5 GiB), and at 5.2 GB by the machine's memory group, which killed
+    the process (the machine is shared; nothing of another lane was touched). Its weight is one
+    kernel decision, `tableNumerator_eq`. A copy with nine decisions, one a pair of slots, was
+    stopped at 3.89 GB under a guard of 3.7 GiB before the first of them ended.
+    What type-checks from the pin: `Board49.deficit_of_cover_and_prices`, and this lane's
+    `r1375_family`: IsMeasureCover 23 (the painted board) -> massTable = tapeTable ->
+    forall k >= 22, IsOptimal (k^2 - 7) k, on the three standard axioms.
+R5. k2minus7-family-lean, the cover from sections: on a copy of R50Price.lean in which
+    `tableNumerator_eq` is declared as an axiom (programs/r50price-assumed.diff; every report
+    below it names the axiom, three do), 33 of the 46 modules that are new since v1.3.0 built.
+    R27TileMirrors.lean was stopped at 4.02 GB after 188 CPU-seconds; the 12 modules after it,
+    `Atlas51.cover` among them, were not attempted. So `Atlas51.cover` is not type-checked here.
+R6. Lean cost: 1,325 + 870 + 31 = 2,226 CPU-seconds. Of the 870 for the family folder, 348 went
+    to the four stopped runs.
+
+Deviations from the frozen plan:
+D1. K1 expected `Lean.ofReduceBool` in the report of a native_decide. Lean 4.36.0 prints the
+    evaluation's own axiom, `k1_native._native.native_decide.ax_1_1`. The control separates the
+    two kinds of proof as intended.
+D2. K0h named a program r1375_sample.py for certificates. The format has none; the planted
+    stock set in the self-test of r1375_orbits.py took its place.
+D3. The sample of twelve evaluations was drawn as declared and none was replayed: the stock
+    comes first (37 core-hours by the README), then 3.67 core-hours for the twelve parts by the
+    author's receipt, against two CPU-hours for the lane.
+D4. About five CPU-minutes went to a `git archive` and a fetch on the blobless clone that
+    were stopped; files were then written out of fetched objects by r1375_extract.py.
+D5. A second kernel was not used.

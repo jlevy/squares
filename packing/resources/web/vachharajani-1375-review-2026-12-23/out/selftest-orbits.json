@@ -1,0 +1,25 @@
+{
+ "K0g_burnside_vs_direct_vs_numpy": {
+  "3": [
+   3611,
+   3611,
+   3611
+  ],
+  "4": [
+   37526,
+   37526,
+   37526
+  ]
+ },
+ "K0g_trivial_group": 45379620,
+ "K0g_non_preserving_map": "refused: the map flip_x=False flip_y=True does not carry mark (287053, 45000) to a mark",
+ "K0h_owners_of_own_gobel": {
+  "every_square_has_a_mark_within_rho": true,
+  "squares_with_tied_nearest_marks": 0,
+  "no_mark_of_one_square_inside_another": true,
+  "vacant_sets": 1
+ },
+ "K0h_honest_stock_flagged": false,
+ "K0h_planted_stock_flagged": true,
+ "all_as_expected": true
+}

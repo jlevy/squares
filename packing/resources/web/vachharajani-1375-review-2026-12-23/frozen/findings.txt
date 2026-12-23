@@ -1,0 +1,127 @@
+Findings of lane-r1375 on issue 1375, frozen 2026-12-23 UTC before the review prose.
+The Lean replay (the library of s38 below its evaluations, the transfer theorem of the
+k^2 - 7 family, the 14-line reduction of k^2 - 5) was still running when this was frozen;
+no finding below depends on its outcome. What it reached is in frozen/replay-addendum.txt.
+
+CUSTODY (H1)
+C1. v1.4.0 = tag object 4afe45e4 -> commit aec8b4a3f8841665944851c0e36f079c0c1041b9, tree
+    b1f75dba. v1.5.0 = tag object ba4a1152 -> commit 49a0236ef76e743530e7176fc373e141ca311e1f,
+    tree 2b24f91a. Both as the issue states. The trees of s38/, k2minus7-cells-317-477/ and
+    k2minus5/ are the same objects at both tags; v1.5.0 adds k2minus7-family-lean/ (1,145 files).
+    A later commit 3f9048c on the default branch changes one line of the root README.
+C2. Manifests against Git blobs at the pin: s38/MANIFEST.sha256 280 of 280, k2minus7-family-lean/
+    MANIFEST.sha256 1,144 of 1,144, k2minus5/SHA256SUMS 21 of 21. k2minus7-cells-317-477/
+    MANIFEST.sha256 not checked: 260,618 files, not fetched.
+C3. Licence Apache-2.0 (root LICENSE, SHA-256 b40930bb..., the file the 1331 review recorded;
+    CITATION.cff; .zenodo.json). s38/licenses/ holds an MIT text for J. de Winter's programs and
+    the Apache-2.0 text and NOTICE of square-packing-archive.
+C4. Zenodo 10.5281/zenodo.25553525 answered: version 1.5.0, created 2026-12-23T06:07:21Z, licence
+    apache2.0, one file of 8,337,183,561 bytes with md5 048a09cb7159e800493ac6f50203bfe2. The
+    archive was not downloaded and not compared with the commit.
+C5. AI assistance: issue, s38/README.md, k2minus5/README.md, k2minus7-family-lean/README.md and
+    .zenodo.json agree: Claude Fable 5.2 (prover and lead), Claude Opus 5.6 (prover), GPT-6.2 Astra
+    (reviewer and second prover). This lane runs on Claude Fable 5.2, the lead producer's model.
+
+STATEMENTS (H2)
+S1. SqPack/Basic.lean is one Git blob, 07c243288be5ba8b797507ea5de0eb4f3f2877a0 (SHA-256
+    57f3d149...a0a), at the 1306 pin (55900d3b, k2minus6/), at the 1331 pin (e544dcb0, s190/,
+    k2minus7-family/, k2minus7-cells/) and at this pin in s38/, k2minus7-cells-317-477/,
+    k2minus7-family-lean/ and k2minus6-k9/ (which k2minus5/ builds on). Every definition under
+    IsOptimal is in that file. The equivalence proved in the 1306 review against that file
+    (isOptimal_iff_refOptimal) therefore carries over unchanged. Squares.lean, Interior.lean and
+    Small.lean are likewise one blob each across those folders; MeasureCover.lean and Cover.lean
+    are one blob each in the two k^2 - 7 folders and in k2minus7-cells/ of v1.3.0.
+S2. The four statements are as the issue quotes them:
+    SqPack.isOptimal_38 : IsOptimal 38 (6 + Real.sqrt 2 / 2)                 (s38, IsOptimal38.lean)
+    SqPack.isOptimal_317 : IsOptimal 317 18, SqPack.isOptimal_477 : IsOptimal 477 22
+    SqPack.T2.isOptimal_sq_sub_five_from_nine {size : N} (lower : 9 <= size) : IsOptimal (size^2 - 5) size
+    SqPack.isOptimal_sq_sub_seven_from_twentytwo {k : N} (wide : 22 <= k) : IsOptimal (k^2 - 7) k
+    No hypothesis but the bound on k. The subtractions are natural and true at the lower limits.
+
+TRUST BASE (H4), counted from the source at the pin
+T1. Claim 1 is not a kernel-only proof and the author says so. In the Lean sources of s38/ the
+    word native_decide stands in code 3 times in CellBase.lean (tables, fineTables, stockWon) and 5
+    times in the three part templates (Part.txt 2, Late.txt 2, Rest.txt 1). Expanded over the
+    12,028 generated files and counted in the author's receipts/axioms.txt: 11,962 Part won_ + 24
+    Late won_ + 21 Part rest_ = 12,007 evaluations of `blocks`, 21 of `Array.all` (Rest closing), 2
+    of `CfgOk`, 1 of `settles`: 12,031, plus the three standard axioms: 12,034 names, as stated.
+    No sorry, no axiom declaration, no extern, no csimp, no #eval in the Lean sources. One
+    implemented_by (Engine/Sift.lean, the command `sift`); four custom commands (attempt, receipt,
+    sift, when_open); one run_cmd (the axiom check of IsOptimal38.lean).
+T2. Claims 2, 3, 4 are stated as kernel-only. In k2minus5/ and k2minus7-family-lean/ the Lean
+    sources hold no native_decide, sorry, axiom declaration, implemented_by, extern or csimp; the
+    family folder has one custom command that adds a kernel-checked definition (literal) and two
+    that only compare a declared type with a stated one (#exact_type, #other_type), and 6,948
+    `decide +kernel` in its 994 Lean files. The 20,439 generated modules of the family and the 260,557 files
+    of the two cells were not searched here: the first are not in the repository (a C program and
+    a Python script write them, digests in gen/BANDS.sha256), the second were not fetched.
+
+ARCHITECTURE OF CLAIM 1 (H5, H6)
+A1. No evaluation reads a certificate. `blocks cfg48 61 302 stock last 12007 p (p+1)` runs through
+    all C(45,7) sets itself and, for those whose number is p mod 12007 and least among their four
+    images, asks: stocked, or `refute` (first search), or `last` (second search). The completeness
+    of the case list is therefore inside Lean: PartsPaid 12007 p (p+1) for every p, joined by
+    PartsPaid.join to PartsPaid 12007 0 12007, then optimal_of_paid. Nothing is joined outside
+    Lean except that the 12,028 part files are written from three templates.
+A2. The stock is not a literal of the source. `sift stock from candidates by ...` runs the first
+    search on 16,107 candidates when CellBase.lean is elaborated and declares the survivors;
+    receipts/stock.txt lists the 15,588 of the recorded run. The same holds for the lists open_<p>
+    of the 21 parts with exceptions. Soundness does not rest on these lists (stockWon and closing
+    are evaluations of their own, about whatever the lists are), but the statements of the 12,007
+    part theorems mention `stock`, so they are statements about the build's own list.
+A3. The exit code of a part file says nothing (command `attempt`); the head file checks.
+A4. The recorded run is a join. README: it "was spread over several machines, and their compiled
+    files were put together in one folder", and "Nobody has yet run ./verify.sh all from the
+    sources alone on one machine." The time of the library and the stock, Lake's acceptance of the
+    compiled files, the byte comparison of 2,489 parts on a second machine and the answers of the
+    C++ program (11,345,934 of 11,349,632 cases excluded, 3,698 at its limits) are records of the
+    author that the folder cannot show (receipts/README.md says so).
+A5. Reduction re-derived by hand: 38 squares in [0, L]^2 with L < H = 6 + sqrt(2)/2 are shifted to
+    the middle of the board [0, B]^2, B = 83839/12500 > H. By the cover lemma each square has a
+    nearest mark within rho = 9999/20000 < 1/2 in its own frame, so inside its interior; interiors
+    are disjoint, so the 38 nearest marks are distinct and exactly 7 of 45 are vacant. The two
+    reflections of the board fix the centred container and permute the marks, so it is enough to
+    exclude one set of each orbit. C(45,7) = 45,379,620; orbits 11,349,632 (Burnside by hand:
+    (45,379,620 + 13,168 + 4,200 + 1,540)/4 with 7, 3 and 1 fixed marks).
+A6. This lane's own checks: the cover lemma proved in exact integers in 64,643 boxes (129,285
+    visited); the orbit count both by Burnside and by running through all sets; every part holds
+    between 845 and 1,041 least sets; the Lean packing checked exactly over Q(sqrt 2).
+A7. Control on the stock as data: for the Lean packing and its 8 images, centred in the board,
+    the nearest marks are unique, properties C, N, A hold exactly, and no image of the vacant set
+    lies in any of the 15,588 stock sets. A stock set that held one would be a false evaluation.
+A8. In the 12 sampled parts 714 to 790 of 879 to 978 least sets are settled by the stock alone and
+    165 to 216 are left to a search. No search was run here and none was written: an independent
+    exclusion program of this kind is not within this lane's budget.
+
+UPPER SIDE (H7)
+U1. FamilyTable.packable_38 is TwoCorners.packable_band 4 5: two staircases of 15, two corner
+    squares, six diamonds on the main diagonal with centres 1 + sqrt(2)/4 + idx*sqrt(2)/2. It is
+    not the repository's coordinates: under a reflection 32 squares coincide with
+    cases/gobel_strip/packing.py and the six diamonds are slid by (t, t), t = 2 - (5/4) sqrt 2,
+    to the end of the strip's slack. Both packings are accepted exactly; the slid one is identical.
+
+OTHER CLAIMS (H3, H8)
+O1. Claim 3 is a 14-line corollary: sub_five_of_sub_six : IsOptimal (k^2 - 6) k -> IsOptimal
+    (k^2 - 5) k (grid for the upper half, Packable.of_le for the lower). All its weight is on
+    isOptimal_sq_sub_six_from_nine of v1.1.1 (k2minus6-k9/, 231,887 files, not replayed by anyone
+    here; T-428 holds k >= 11 at V0/C1). On main: T-298 (Khalili and Gharabaghi, k >= 7, V0/C1),
+    T-184 (s(76) = 9), T-191 (s(95) = 10, Greff); and the hypothesis s(k^2 - 6) = k is held at
+    V3/C3 for k = 9 (T-424, Karakus), 10 (T-425, de Winter), 11 to 31 (T-426, de Winter) and
+    k >= 14 (T-427, Karakus).
+O2. Claim 2: s(317) = 18 is T-439 (de Winter, V3/C3); s(477) = 22 is T-442 (de Winter, V3/C3) and
+    T-443 (Vachharajani, family, V3/C3). The author's own NOTES.md: "This is not a cold build of
+    this source tree, and we have not run one."
+O3. Claim 4: T-443 holds the family at V3/C3 with the side-23 cover certified outside Lean. The
+    transfer modules of v1.3.0 are here again under SqPack/Draft/: 11 files differ from v1.3.0 only
+    in the module path (Family7 -> Draft) and in comment lines; R49Chord and R50Board are the same
+    blobs. New: the side-23 cover as 100 bands and a near part, 21,432 modules, 546 CPU-hours by
+    the author's BUILD.md, single modules up to 6.5 GB and one of 28.5 GB.
+
+ISSUE TEXT
+I1. "best lower bound 6.580002039, #1286" is not the standing value on main: n-038.md holds
+    1316013225591/200000000000 = 6.580066127955 (T-441, de Winter, #1330). T-449 is the 1286 value.
+
+NOT CHECKED
+N1. Any of the 12,031 native evaluations. N2. The generated modules of claims 2 and 4. N3. The
+    engine's soundness proofs by reading, beyond the statements named in the review. N4. The Zenodo
+    archive. N5. The author's C++ cross-check and the second-machine comparison.

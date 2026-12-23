@@ -1,0 +1,24 @@
+R1375Reject.lean:12:85: error: Type mismatch
+  h
+has type
+  IsOptimal 38 (6 + √2 / 2)
+but is expected to have type
+  IsOptimal 38 (6 + √2)
+R1375Reject.lean:13:89: error: Type mismatch
+  h
+has type
+  IsOptimal 38 (6 + √2 / 2)
+but is expected to have type
+  IsOptimal 39 (6 + √2 / 2)
+R1375Reject.lean:14:101: error: Type mismatch
+  h
+has type
+  ∀ (k : ℕ), 9 ≤ k → IsOptimal (k ^ 2 - 5) ↑k
+but is expected to have type
+  ∀ (k : ℕ), 8 ≤ k → IsOptimal (k ^ 2 - 5) ↑k
+R1375Reject.lean:15:103: error: Type mismatch
+  h
+has type
+  ∀ (k : ℕ), 22 ≤ k → IsOptimal (k ^ 2 - 7) ↑k
+but is expected to have type
+  ∀ (k : ℕ), 21 ≤ k → IsOptimal (k ^ 2 - 7) ↑k

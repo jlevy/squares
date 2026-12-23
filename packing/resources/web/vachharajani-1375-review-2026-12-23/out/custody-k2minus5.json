@@ -1,0 +1,1 @@
+{"manifest": "SHA256SUMS", "manifest_sha256": "229e387dfb4c203a2b4cbe26ec4d5e1efe866a20bcbd694410ce2783c30c8bba", "comparison": {"lines": 21, "equal": 21, "not_equal_or_missing": []}, "K5_one_digit_changed": {"lines": 21, "equal": 20, "not_equal_or_missing": ["./AUDIT.md"]}, "K5_detected": true}
