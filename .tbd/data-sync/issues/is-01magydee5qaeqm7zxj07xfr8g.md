@@ -3,9 +3,9 @@ type: is
 id: is-01magydee5qaeqm7zxj07xfr8g
 title: Triage issue 1379 (six strict lower bounds incl. s(832), wider contraction range for k^2-d) and watch read of main
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: lane-t1379
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T07:56:22.325Z
-updated_at: 2026-12-23T09:18:15.051Z
+updated_at: 2026-12-23T09:18:53.145Z
 started_at: 2026-12-23T07:56:35.612Z
+closed_at: 2026-12-23T09:18:53.144Z
+close_reason: "Merged in PR 1381: issue 1379 entered, import bead think-iu7p"
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
