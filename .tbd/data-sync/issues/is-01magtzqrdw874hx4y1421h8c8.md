@@ -5,7 +5,7 @@ title: "Blind stage-4 review of issue 1375 (Vachharajani: s(38) = 6 + sqrt 2/2, 
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1375
 labels:
   - intake
@@ -14,13 +14,13 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T06:56:27.405Z
-updated_at: 2026-12-23T08:46:25.287Z
+updated_at: 2026-12-23T09:32:42.973Z
 started_at: 2026-12-23T06:56:58.991Z
 ---
 
 ## Notes
 
-lane-r1375, 2026-12-23. Blind stage-4 review of issue 1375 delivered as draft PR 1382 (branch claude/review-1375-r1375, head 400d466a4c, merged with main at 5b04d6786f). Nothing registered; no registry file touched. Bead left open for the owner's decisions.
+lane-r1375, 2026-12-23. Blind stage-4 review of issue 1375 delivered as draft PR 1382 (branch claude/review-1375-r1375, head 59009a89a9, merged with main at 0fcbce8013; hosted CI green on that head, 16 checks. The earlier head 400d466a4c was red on one check only: suite-c timed out at 900 s past 99% with no test failed; not re-run, the merge of the moved main gave the new head). Nothing registered; no registry file touched. Bead left open for the owner's decisions.
 
 Review: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
 Packet: packing/resources/web/vachharajani-1375-review-2026-12-23/
