@@ -21,7 +21,7 @@ in `out/custody.json`, and each witness and certificate again in `out/summary.js
 | --- | --- | --- |
 | Plan, controls and issue text frozen before any object of either source was fetched | `7704a26700` | `frozen/plan-frozen-digests.txt` |
 | The driver, the bookkeeping program and the self-test receipt frozen before any program of a source was opened (none was opened afterwards either) | `c166cde760` | `frozen/checker-frozen-digests.txt` |
-| Receipts and findings frozen before the review prose | see the Git history of `frozen/findings-frozen-digests.txt` | `frozen/findings-frozen-digests.txt` |
+| Receipts and findings frozen before the review prose | `8a2611624c` | `frozen/findings-frozen-digests.txt` |
 
 `frozen/findings.txt` lists the findings and the deviations from the frozen plan.
 
