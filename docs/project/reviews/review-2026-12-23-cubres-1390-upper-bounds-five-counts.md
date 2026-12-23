@@ -282,7 +282,8 @@ both routes before their sides were used (`out/standing-comparison-nNNNN.json`).
 entry of `packing/frontier/results.yaml` holds an upper bound at any of the five counts,
 so the standing verified bound at each is the partition’s witness, `W-n1024-n0603` to
 `W-n1024-n0819`, and has no `T-` id.
-The issue has no intake row on `main`; a triage lane is entering it.
+When this review ran the issue had no intake row on `main`; the triage row entered
+`main` afterwards, with the owner’s questions on bead `think-157g`.
 
 ### Standing Holders, Option D and Identity
 
