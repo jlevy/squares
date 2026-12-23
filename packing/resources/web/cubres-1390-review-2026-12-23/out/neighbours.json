@@ -1,0 +1,95 @@
+{
+ "603": {
+  "issue": 1390,
+  "claimed12": "24.981007542938",
+  "manifest_author": "malyshevdanil",
+  "manifest_source_name": "Kaggle competition notebook",
+  "manifest_source_date": "2026-11-29",
+  "manifest_source_tier": "evand_seed",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-11-29",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/malyshevdanil/squares-in-squares-living-atlas-of-tight-packings",
+   "who": "malyshevdanil"
+  },
+  "manifest_side_float": 24.981477089162727,
+  "manifest_sha256": "d0b0fb78f573100eeb608e6f79c3f5f3baca2211bd354a89e6b5eb4c6af18c81",
+  "standing_at_n_minus_1_above_new": false,
+  "standing_at_n_plus_1_below_new": false,
+  "new_at_n_minus_1_in_these_issues": null,
+  "new_at_n_plus_1_in_these_issues": null
+ },
+ "654": {
+  "issue": 1390,
+  "claimed12": "25.986122340960",
+  "manifest_author": "avazaku",
+  "manifest_source_name": "Kaggle competition notebook",
+  "manifest_source_date": "2026-12-01",
+  "manifest_source_tier": "evand_seed",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-12-01",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/avazaku/squares-in-squares-contact-residual-search",
+   "who": "avazaku"
+  },
+  "manifest_side_float": 25.98749193331827,
+  "manifest_sha256": "94c41d372c0aedb3f7bf24ae2bc8aad634c0018b7b942edd35e8ec3fc820e2fb",
+  "standing_at_n_minus_1_above_new": false,
+  "standing_at_n_plus_1_below_new": false,
+  "new_at_n_minus_1_in_these_issues": null,
+  "new_at_n_plus_1_in_these_issues": null
+ },
+ "707": {
+  "issue": 1390,
+  "claimed12": "26.991645109444",
+  "manifest_author": "malyshevdanil",
+  "manifest_source_name": "Kaggle competition notebook",
+  "manifest_source_date": "2026-11-29",
+  "manifest_source_tier": "evand_seed",
+  "manifest_evand_credit": {
+   "catalog": "evand/square-packing@06d9a459",
+   "date": "2026-11-29",
+   "src": "Kaggle competition notebook",
+   "url": "https://www.kaggle.com/code/malyshevdanil/squares-in-squares-living-atlas-of-tight-packings",
+   "who": "malyshevdanil"
+  },
+  "manifest_side_float": 26.995125145432336,
+  "manifest_sha256": "de1a6d31d09b43deffb218ea475d80ce26aae9b7e10ce46b18136aa95e8c5aba",
+  "standing_at_n_minus_1_above_new": false,
+  "standing_at_n_plus_1_below_new": false,
+  "new_at_n_minus_1_in_these_issues": null,
+  "new_at_n_plus_1_in_these_issues": null
+ },
+ "762": {
+  "issue": 1390,
+  "claimed12": "27.995594884205",
+  "manifest_author": "Canonical integer square grid",
+  "manifest_source_name": "Integer square grid (row-major-y-up)",
+  "manifest_source_date": null,
+  "manifest_source_tier": "grid",
+  "manifest_evand_credit": null,
+  "manifest_side_float": 28.0,
+  "manifest_sha256": "b3902dacd6e6b17c88a395284486530de2cd51f53cc405bf70c974e0bf25dc8b",
+  "standing_at_n_minus_1_above_new": false,
+  "standing_at_n_plus_1_below_new": false,
+  "new_at_n_minus_1_in_these_issues": null,
+  "new_at_n_plus_1_in_these_issues": null
+ },
+ "819": {
+  "issue": 1390,
+  "claimed12": "28.999827218612",
+  "manifest_author": "Canonical integer square grid",
+  "manifest_source_name": "Integer square grid (row-major-y-up)",
+  "manifest_source_date": null,
+  "manifest_source_tier": "grid",
+  "manifest_evand_credit": null,
+  "manifest_side_float": 29.0,
+  "manifest_sha256": "6509e501dcc48f39fb80ff4a25d44daeef9899927b4f49181489e5c641e1b327",
+  "standing_at_n_minus_1_above_new": false,
+  "standing_at_n_plus_1_below_new": false,
+  "new_at_n_minus_1_in_these_issues": null,
+  "new_at_n_plus_1_in_these_issues": null
+ }
+}

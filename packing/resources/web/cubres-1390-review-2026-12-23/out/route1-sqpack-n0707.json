@@ -1,0 +1,33 @@
+{
+ "program": "rub_run.py",
+ "python": "3.14.7",
+ "n": 707,
+ "issue": 1390,
+ "valid": true,
+ "loader_as_submitted": "accepted",
+ "softschema_schema_named": "witness.schema.yaml",
+ "witness_id": "W-n707-20261223-prvsiyan-astra",
+ "claim_as_submitted": {
+  "coordinate_provenance": "verified",
+  "method": "exact-algebraic",
+  "limitations": "Exact feasibility only. This construction establishes an upper bound."
+ },
+ "source_as_submitted": null,
+ "representation": "center-basis",
+ "side": "26991645109443620498268501/1000000000000000000000000",
+ "pairs_tested": 249571,
+ "touching_pairs": 0,
+ "container_contacts": 150,
+ "minimum_containment_clearance": "0",
+ "minimum_best_pair_gap": "102449829617696122108989841720606288506431910910933872984133/1015005130528728924338383489415891763668087852681000000000000000000000000",
+ "failure_count": 0,
+ "failures_first": [],
+ "seconds": 20.51,
+ "bytes": 168618,
+ "sha256": "fdab840dc1122cbaaf6c705cbe36a16e7bcaa3f08ddbf26e6b780d953970ca93",
+ "claimed12": "26.991645109444",
+ "side_le_claimed": true,
+ "claimed_is_exact_ceil12": true,
+ "routes_agree_exactly": true,
+ "encodings_same_corners_in_file_order": true
+}

@@ -1,0 +1,195 @@
+{
+ "program": "r1318_exact.py",
+ "python": "3.14.7",
+ "selftests": [
+  {
+   "id": "K0a_grid",
+   "expected": "accepted",
+   "valid": true,
+   "problems": [],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 6,
+   "filter_d2_ge_2_gap_measured": 2,
+   "least_pair_gap": "0",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0a_grid_pin",
+   "expected": "accepted",
+   "valid": true,
+   "problems": [],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 6,
+   "filter_d2_ge_2_gap_measured": 2,
+   "least_pair_gap": "0",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0b_pin_rotation_datum",
+   "expected": "accepted",
+   "valid": true,
+   "problems": [],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 0,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": null,
+   "least_wall_clearance": "4/5"
+  },
+  {
+   "id": "K0b_rotated_touch",
+   "expected": "accepted",
+   "valid": true,
+   "problems": [],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 1,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": "0",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0c_tiny_overlap",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "1 overlapping pairs, first [[0, 1]]"
+   ],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 1,
+   "touching_pairs": 0,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": "-1/10000000000000000000000000000000000000000",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0d_rotated_overlap",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "1 overlapping pairs, first [[0, 1]]"
+   ],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 1,
+   "touching_pairs": 0,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": "-1/10000000000000000000000000000000000000000",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0e_outside",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "square 1 has a corner outside the container",
+    "square 1 has a corner outside the container"
+   ],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 0,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": "1/10000000000000000000000000000000000000000",
+   "least_wall_clearance": "-1/10000000000000000000000000000000000000000"
+  },
+  {
+   "id": "K0f_not_unit",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "square 0: an edge is not of unit length"
+   ],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 0,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": null,
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0f_rhombus",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "square 0: two edges are not perpendicular"
+   ],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 0,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": null,
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0g_count",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "stated count 5 is not the 4 squares present"
+   ],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 6,
+   "filter_d2_ge_2_gap_measured": 2,
+   "least_pair_gap": "0",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0h_identical",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "1 overlapping pairs, first [[0, 1]]"
+   ],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 1,
+   "touching_pairs": 0,
+   "filter_d2_ge_2_gap_measured": 0,
+   "least_pair_gap": "-1",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0i_far_filter",
+   "expected": "accepted",
+   "valid": true,
+   "problems": [],
+   "passed": true,
+   "method_ab_disagreements": 0,
+   "overlapping_pairs": 0,
+   "touching_pairs": 1,
+   "filter_d2_ge_2_gap_measured": 1,
+   "least_pair_gap": "0",
+   "least_wall_clearance": "0"
+  },
+  {
+   "id": "K0j_decimal_refused",
+   "expected": "refused",
+   "valid": false,
+   "problems": [
+    "refused at load: not a rational string: '2.0'"
+   ],
+   "passed": true,
+   "method_ab_disagreements": null,
+   "overlapping_pairs": null,
+   "touching_pairs": null,
+   "filter_d2_ge_2_gap_measured": null,
+   "least_pair_gap": null,
+   "least_wall_clearance": null
+  }
+ ],
+ "passed": 13,
+ "total": 13,
+ "all_passed": true
+}

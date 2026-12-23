@@ -1,0 +1,25 @@
+{
+ "sources": {
+  "cu": {
+   "repository": "https://github.com/cubres/unit-square-certificates",
+   "commit": "2142d6b4a4af13b909e199b91038d0f0ec356d8f",
+   "note": "the head of main when read; the whole tree, extracted with git archive. The files of issue 1369 at the root are byte-identical to those at d0551b8ae0ff71aa44204c25301cb3b13e2f30d6."
+  },
+  "dw": {
+   "repository": "https://github.com/JoostdeWinter/square-packing",
+   "commit": "4d837b7774be62fbf86707f1e17df99a9ce4fee7",
+   "note": "comparison only: pinwheels_dec16/witnesses/n0707.yaml and pinwheels_dec16/certificates/n707.pin, the latest version of issue 1278 at 707, last changed at 84c36205cc245aacaa4a47dc537f0715bb26b8ed"
+  }
+ },
+ "subjects": [
+  {"issue": 1390, "account": "cubres", "n": 603, "source": "cu", "witness": "batches/2026-12-23-astra/witnesses/n0603.yaml", "pin": "batches/2026-12-23-astra/certificates/n0603.pin", "claimed12": "24.981007542938", "stated_parent": "jazivxt"},
+  {"issue": 1390, "account": "cubres", "n": 654, "source": "cu", "witness": "batches/2026-12-23-astra/witnesses/n0654.yaml", "pin": "batches/2026-12-23-astra/certificates/n0654.pin", "claimed12": "25.986122340960", "stated_parent": "jazivxt"},
+  {"issue": 1390, "account": "cubres", "n": 707, "source": "cu", "witness": "batches/2026-12-23-astra/witnesses/n0707.yaml", "pin": "batches/2026-12-23-astra/certificates/n0707.pin", "claimed12": "26.991645109444", "stated_parent": "jazivxt"},
+  {"issue": 1390, "account": "cubres", "n": 762, "source": "cu", "witness": "batches/2026-12-23-astra/witnesses/n0762.yaml", "pin": "batches/2026-12-23-astra/certificates/n0762.pin", "claimed12": "27.995594884205", "stated_parent": "jazivxt"},
+  {"issue": 1390, "account": "cubres", "n": 819, "source": "cu", "witness": "batches/2026-12-23-astra/witnesses/n0819.yaml", "pin": "batches/2026-12-23-astra/certificates/n0819.pin", "claimed12": "28.999827218612", "stated_parent": "jazivxt"}
+ ],
+ "comparisons": [
+  {"n": 762, "label": "issue1369", "source": "cu", "witness": "witnesses/n0762.yaml", "pin": "certificates/n0762.pin", "witness_sha256": "4d010a2d8d53847b5caeef03c03d3a4be48eb54410fe709397a22276b7f5ab44", "pinned_by": "the review of issues 1359 to 1372, 23 December 2026"},
+  {"n": 707, "label": "issue1278", "source": "dw", "witness": "pinwheels_dec16/witnesses/n0707.yaml", "pin": "pinwheels_dec16/certificates/n707.pin", "witness_sha256": "26e6f682825e3c25c325a0ee11fdd59b597e8d712c72cd11342bb768e7708f4c", "pinned_by": "the review of issue 1278, second pass, 16 December 2026", "read_through": "r1390_derive.py, a copy with that review's claim block added"}
+ ]
+}
