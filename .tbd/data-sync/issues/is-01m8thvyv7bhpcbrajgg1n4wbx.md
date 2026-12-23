@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 200
+version: 220
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -112,10 +112,30 @@ child_order_hints:
   - is-01magmcgv0a5s50g163venfjeg
   - is-01magmchcx46a52ncpmgme52ew
   - is-01magmchz5552hk1gntvwby6fn
+  - is-01magmzg1nfac4an1gmbw2mnk8
+  - is-01magmzh115gs568166cz7eqaz
+  - is-01magmzhv973qss4jh3pt3ev1k
+  - is-01magmzjsdcz46k4d7s40tn5we
+  - is-01magmzkh9ga153808mn0t8c4z
+  - is-01magmzmahyvshmm9x6bp5sj3q
+  - is-01magmzn3s2f90s4adkwftxh5s
+  - is-01magmznthn8wne0cy8vvf8ha2
+  - is-01magmzpmh27vgqw59y6dqqf22
+  - is-01magmzqh1f10skktcy9z037hm
+  - is-01magmzranmmgmjwpqk7f3ar5v
+  - is-01magmzs3sehh1z8sv6yf2tk6w
+  - is-01magmzts9sx6grn2y8vzwsxzq
+  - is-01magmzvj5b7j9g7w4ybcg8350
+  - is-01magmzw89r9ab0eaadne41jfe
+  - is-01magmzx31pcegv5ttsbb0k614
+  - is-01magmzxvs3e39ztvz53m8vszn
+  - is-01magmzyhnmg9jh299qmpwt61d
+  - is-01magmzze5rdmy2g75fzq86n1x
+  - is-01magn00b5gz1vpnd1tj3vm5c3
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T05:02:45.956Z
+updated_at: 2026-12-23T05:11:44.741Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
