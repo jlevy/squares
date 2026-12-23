@@ -5,7 +5,7 @@ title: Blind stage-4 review of issues 1363 and 1373 (lower bounds at n=29, 41, 4
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-rlb
 labels:
   - intake
@@ -14,14 +14,14 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T05:01:06.845Z
-updated_at: 2026-12-23T07:15:54.719Z
+updated_at: 2026-12-23T08:15:48.766Z
 started_at: 2026-12-23T05:01:09.437Z
 ---
 
 ## Notes
 
 lane-rlb, 2026-12-23: blind stage 4 review of issues 1363 and 1373 delivered as draft PR 1378
-(branch claude/review-1363-1373-rlb, head fbdf415c75).
+(branch claude/review-1363-1373-rlb, head 57b0abf928 after a merge of main; hosted CI green on that head).
 
 Freezes: plan 82d7e06315 (before either repository was fetched), checkers 264e6d95c4 (before
 any source program was opened), findings df9f6efc93, review prose fbdf415c75.
