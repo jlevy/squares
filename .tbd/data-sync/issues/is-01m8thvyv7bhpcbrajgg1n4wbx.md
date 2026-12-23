@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 276
+version: 278
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -155,7 +155,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T19:55:48.721Z
+updated_at: 2026-12-23T20:55:21.298Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -300,3 +300,7 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 18:52Z cycle: main b0c4fafe (PR 1394). Sweep (intake1223p.log): no new issue, comment or reply; only main's own merge unread and two commits in JoostdeWinter/joostdewinter.github.io (6290d043, "Link the six-dial article ...", a website repository) left for the next records pass. No lane PR open. Running: review of 1395 (think-2gxj), 1357 replay (think-f2nh; 13 of 18 done at 18:26Z, all true, 8.9 CPU-hours; allowed two at a time while other lanes use one core).
 
 2026-12-23 19:52Z cycle: PR 1396 merged at head d0135a12 (review of issue 1395; think-2gxj closed; CI 16 success). All fourteen packings valid on both exact routes; each 12-place side is the exact ceiling; 70/70 controls; no padding; option D within_margin false at all 14; pin de Winter 8ae6f7c6. Gains over standing from 0.000263 (342) to 0.006194 (989). 605 contains the author's 556 from issue 1278; 371 is the new 411 less 40 squares; 461 is 0.002030649 below 1369's certificate, 999 is 0.001095163 below 1278's and a different packing. Not measured: 605 against issue 1362's public packing (attachment 403). Notes: F9 (461 "below best public" column cut not rounded, or an unheld shorter public packing), F12 (README's "nine squares moved" at 342 measures 20). Sweep (intake1223q.log): Hakkush-07 at a7010df7 ("more Göbel construction related results"), joostdewinter.github.io 6290d043, main: records lane think-utri carries them with the review note for 1395. 1357 replay still running.
+
+2026-12-23 ~20:35Z: PR 1397 merged at head aed7b4b2 (review note on entry 1395; reads of Hakkush-07 a7010df7, a third unreported commit: paper "changing-the-outer-layer-of-a-goebel-square", five Lean modules, data/centers668.csv; joostdewinter.github.io 6290d043, nothing about packing; main 3b8ed5d0). think-utri closed. Lesson: a watch read that names a lane bead fails the bead-tree step once that bead is closed (think-9exy on the 84f21d8 read; the lane removed the field). Name import beads or none in watch reads, not lane beads.
+
+2026-12-23 20:52Z cycle: main 396ac234. Sweep (intake1223r.log): no new issue, comment or reply. Only watch reads moved: Hakkush-07 at cf7b2ad3 ("narrow rectangle", a fourth unreported commit), joostdewinter.github.io at 2f45475d (a decagon paper on the preprint page), main. Batched for the next records pass that has real content rather than one PR per hour. Draft PR 1398 (feat/results-activity-chart) is not an intake PR and not this session's: untouched. 1357 replay: 16 of 18 at 20:32Z, all true, 11.7 CPU-hours; Extra's cap raised to 150 CPU-minutes.
