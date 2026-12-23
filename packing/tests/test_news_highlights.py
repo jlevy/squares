@@ -660,8 +660,8 @@ def test_activity_chart_stacks_s5_to_s1_and_serializes_compact_daily_data() -> N
             week_total += count
     assert week_total == len(modern)
 
-    # Daily payload is compact JSON with exact totals, monotonic S5 -> S1 cell order,
-    # week indices, and per-item credits ordered by significance descending then time.
+    # Daily payload is compact JSON carrying `d0`, `names`, and per-day item lists
+    # ordered by significance descending then time (cells and week indices derived in JS).
     daily_match = re.search(
         r'<script type="application/json" data-activity-daily>(.*?)</script>', markup
     )
@@ -669,28 +669,19 @@ def test_activity_chart_stacks_s5_to_s1_and_serializes_compact_daily_data() -> N
     daily_payload = json.loads(daily_match.group(1))
     names = daily_payload["names"]
     assert names
-    day_total = 0
+    first_day = date.fromisoformat(daily_payload["d0"])
+    assert first_day == min(p.day for p in modern)
     item_total = 0
-    for _, week_idx, cells, items in daily_payload["days"]:
-        assert 0 <= week_idx < len(activity_chart.bucket_points(modern, granularity="week"))
-        prev_s = 6
-        cell_day_total = 0
-        for sig, _, count in cells:
-            assert sig <= prev_s
-            assert count > 0
-            prev_s = sig
-            cell_day_total += count
+    for items in daily_payload["days"]:
         prev_item_s = 6
-        for sig, _, name_indices in items:
+        for sig, type_idx, *name_indices in items:
             assert sig <= prev_item_s
+            assert 0 <= type_idx < len(activity_chart.TYPE_GROUPS)
             assert name_indices
             for idx in name_indices:
                 assert 0 <= idx < len(names)
             prev_item_s = sig
-        assert len(items) == cell_day_total
-        day_total += cell_day_total
         item_total += len(items)
-    assert day_total == len(modern)
     assert item_total == len(modern)
 
 
@@ -719,13 +710,14 @@ def test_activity_chart_primary_credit_names_and_bar_ordering() -> None:
     assert daily_match is not None
     payload = json.loads(daily_match.group(1))
     names = payload["names"]
+    start_weekday = date.fromisoformat(payload["d0"]).weekday()
 
     def week_credits(monday: date) -> list[str]:
         week_idx = next(i for i, b in enumerate(weekly) if b.start == monday)
         matching: list[tuple[int, int, int, list[int]]] = []
-        for day_idx, (_, w_idx, _, items) in enumerate(payload["days"]):
-            if w_idx == week_idx:
-                for item_idx, (sig, _, name_indices) in enumerate(items):
+        for day_idx, items in enumerate(payload["days"]):
+            if (start_weekday + day_idx) // 7 == week_idx:
+                for item_idx, (sig, _, *name_indices) in enumerate(items):
                     matching.append((sig, day_idx, item_idx, name_indices))
         matching.sort(key=lambda entry: (-entry[0], entry[1], entry[2]))
         seen: list[str] = []

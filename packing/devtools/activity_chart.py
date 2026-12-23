@@ -94,13 +94,7 @@ _KIND_TO_GROUP: dict[str, TypeGroup] = {
     kind: group for group in TYPE_GROUPS for kind in group.kinds
 }
 
-_GROUP_TO_CODE: dict[str, str] = {
-    "optimality": "o",
-    "formalization": "f",
-    "lower-bound": "l",
-    "upper-bound": "u",
-    "structure": "s",
-}
+_GROUP_TO_INDEX: dict[str, int] = {group.key: idx for idx, group in enumerate(TYPE_GROUPS)}
 
 _SEED_DATA_NOTE = re.compile(r"(?:[;,]\s*)?register seed data\b[^;]*", re.IGNORECASE)
 _AFTER_CLAUSE = re.compile(r"\s+after\s+")
@@ -457,14 +451,17 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
 
 def _daily_payload_json(
     daily: Sequence[ActivityBucket],
-    weekly: Sequence[ActivityBucket],
     modern: Sequence[ResultPoint],
 ) -> str:
-    """Compact JSON payload driving both the lazy Daily SVG and bar tooltip credits,
-    keeping `news.html` and `index.html` well within their HTML byte budgets."""
+    """Compact JSON payload driving both the lazy Daily SVG and bar tooltip credits.
+
+    Stores only the start date (`d0`), a frequency-ordered `names` table, and per-day
+    item lists `[[sig, typeIdx, ...nameIndices], ...]`. `activity-chart.js` derives
+    day labels, ISO week indices, and stacked cell tallies on the fly so `news.html`
+    stays comfortably within its 700,000-byte published HTML budget.
+    """
     peak = max((bucket.total for bucket in daily), default=0)
     y_max, y_ticks = nice_y_max(peak)
-    start_monday = weekly[0].start if weekly else daily[0].start
 
     name_counts: Counter[str] = Counter()
     points_by_day: dict[date, list[ResultPoint]] = {}
@@ -478,10 +475,8 @@ def _daily_payload_json(
     names = [name for name, _ in sorted(name_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
     name_to_idx = {name: idx for idx, name in enumerate(names)}
 
-    days_payload: list[list[object]] = []
+    days_payload: list[list[list[int]]] = []
     for bucket in daily:
-        week_idx = (bucket.start - start_monday).days // 7
-        cells = [[sig, _GROUP_TO_CODE[gkey], n] for sig, gkey, n in bucket.cells]
         day_points = sorted(
             points_by_day.get(bucket.start, ()),
             key=lambda p: (-p.sig, _result_sort_key(p.result_id), p.order),
@@ -489,18 +484,19 @@ def _daily_payload_json(
         items = [
             [
                 p.sig,
-                _GROUP_TO_CODE[p.group_key],
-                [name_to_idx[name] for name in p.credits],
+                _GROUP_TO_INDEX[p.group_key],
+                *(name_to_idx[name] for name in p.credits),
             ]
             for p in day_points
         ]
-        days_payload.append([bucket.label, week_idx, cells, items])
+        days_payload.append(items)
 
     payload = {
         "view": [VIEW_WIDTH, VIEW_HEIGHT, PAD_LEFT, PAD_RIGHT, PAD_TOP, PAD_BOTTOM],
         "yMax": y_max,
         "yTicks": list(y_ticks),
         "xTicks": [[idx, lbl] for idx, lbl in _x_axis_ticks(daily, granularity="day")],
+        "d0": daily[0].start.isoformat() if daily else "",
         "names": names,
         "days": days_payload,
     }
@@ -739,7 +735,7 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
     )
 
     weekly_svg = _render_svg(weekly, granularity="week")
-    daily_json = _daily_payload_json(daily, weekly, modern)
+    daily_json = _daily_payload_json(daily, modern)
 
     return (
         '<figure class="site-activity" data-activity-chart '
