@@ -5412,11 +5412,12 @@ def test_card_headlines_take_the_page_titles_sans_face_and_weight() -> None:
 
 
 def test_every_heading_and_headline_shares_one_leading() -> None:
-    """One line height, 1.15, for every heading on screen: the text layer every page
-    carries sets it on `h1` to `h6`, and the site's stylesheet reads the same token for a
-    card's headline, a popover's, a case record's title, a page's subtitle and a column's
-    name in the rating ladders. Print is left to KPress, and a formula in any of them
-    takes no line of its own."""
+    """One line height, 1.15, for every heading and compact non-paragraph label on screen:
+    the text layer every page carries sets it on `h1` to `h6`, and the site's stylesheet
+    reads the same token for a card's headline, a popover's, a case record's title, a
+    page's subtitle, a column's name in the rating ladders, and wrapped asymptotics table
+    chips and theme labels. Print is left to KPress, and a formula in any heading takes no
+    line of its own."""
     text = render_overview.PAPER_TYPE_CSS.read_text(encoding="utf-8")
     assert text.count("--paper-heading-leading: 1.15;") == 1
     assert (
@@ -5431,10 +5432,12 @@ def test_every_heading_and_headline_shares_one_leading() -> None:
         ".kpress .site-hero .subtitle {",
         ".kpress .site-ladders .site-ladders-name {",
         ".kpress .site-popover :is(h1, h2, h3, h4, h5, h6),",
+        ".kpress .site-asym-table .site-asym-chip-wrap {",
+        ".kpress .site-asym-table td.site-asym-theme {",
     ):
         rule = css[css.index(selector) :]
         assert "line-height: var(--paper-heading-leading);" in rule[: rule.index("}")], selector
-    assert css.count("var(--paper-heading-leading)") == 5
+    assert css.count("var(--paper-heading-leading)") == 7
     assert "--paper-heading-leading:" not in css
     math = css[css.index(".site-page :is(h1, h2, h3, h4) :is(.kpress-math, .katex),\n") :]
     math = math[: math.index("}")]

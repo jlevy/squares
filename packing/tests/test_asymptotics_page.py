@@ -442,3 +442,62 @@ def test_inline_table_math_parenthesization_and_page_typography_invariants() -> 
     assert a025_row is not None
     assert "In computing the asymptotic growth" not in a025_row.group(0)
     assert "In computing the asymptotic growth" in body
+
+
+def test_asymptotics_result_links_editorial_prose_chips_and_figure3_clarity() -> None:
+    """Guard think-ng9l, think-6gbx, think-k494, and think-chsy on asymptotics.html."""
+    body = render_overview.asymptotics_page().html
+
+    # think-6gbx: Every registered T-NNN mention is linked to result/t-NNN.html.
+    no_links = re.sub(r"<a\b[^>]*>.*?</a>", "", body, flags=re.DOTALL)
+    unlinked_t = sorted(set(re.findall(r"\bT-\d{3}\b", no_links)))
+    assert unlinked_t == [], f"unlinked T-NNN references on asymptotics.html: {unlinked_t}"
+    expected_results = (
+        "t-421",
+        "t-424",
+        "t-427",
+        "t-382",
+        "t-459",
+        "t-458",
+        "t-462",
+        "t-083",
+        "t-180",
+    )
+    for rid in expected_results:
+        assert f'href="result/{rid}.html"' in body
+
+    # think-ng9l: No minor Lean toolchain versions in visible prose, captions, or table cells.
+    for block in re.findall(
+        r"<(?:p|tbody|figcaption|ul)\b[^>]*>.*?</(?:p|tbody|figcaption|ul)>",
+        body,
+        flags=re.DOTALL,
+    ):
+        assert not re.search(r"Lean 4\.\d+", block), (
+            f"minor Lean version in visible block: {block[:120]}"
+        )
+    assert 'href="#A-013"' in body
+    assert 'href="#A-014"' in body
+    assert 'href="#A-024"' in body
+
+    # think-k494: Themes are regular text; only long chips carry site-asym-chip-wrap.
+    assert '<td class="site-asym-theme">Universal Closed-Form Bounds</td>' in body
+    assert (
+        '<span class="site-chip site-asym-chip site-asym-chip-wrap" '
+        'data-asym-tone="accent">Effective in principle</span>'
+    ) in body
+    assert (
+        '<span class="site-chip site-asym-chip" data-asym-tone="neutral">Adjacent</span>'
+    ) in body
+    assert (
+        '<span class="site-chip site-asym-chip" '
+        'data-asym-tone="positive">Explicit constant</span>'
+    ) in body
+
+    # think-chsy: Figure 3 carries stroke legend, leader lines, anchor dots, and A-010 label.
+    fig3 = render_asymptotics.cstar_crossover_svg()
+    assert "Best upper envelope" in fig3
+    assert "Dominated upper/lower (Ryu)" in fig3
+    assert "Ryu A-010: 0.1 k^(1/4)" in fig3
+    assert "asym-leader-upper" in fig3
+    assert "asym-leader-lower" in fig3
+    assert "asym-leader-accent" in fig3
