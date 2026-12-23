@@ -474,28 +474,13 @@ def render_activity_chart(overview: Overview) -> str:
         for sig in SIGNIFICANCE_ORDER
     )
 
-    ramp_swatches = "".join(
-        f'<span class="site-activity-ramp-step" data-s="{sig}" title="S{sig}"></span>'
-        for sig in SIGNIFICANCE_ORDER
-    )
-
     weekly_svg = _render_svg(weekly, granularity="week")
     daily_svg = _render_svg(daily, granularity="day")
 
     return (
         '<figure class="site-activity" data-activity-chart '
         'data-granularity="week" data-color-mode="type">\n'
-        '<div class="site-activity-head">\n'
-        '<div class="site-activity-title-group">\n'
-        '<p class="site-activity-title">Published Results Over Time</p>\n'
-        f'<p class="site-activity-summary" data-activity-summary '
-        f'data-since-label="{html.escape(since_label, quote=True)}" '
-        f'data-total-modern="{len(modern)}" '
-        f'data-week-summary="{html.escape(week_summary, quote=True)}" '
-        f'data-day-summary="{html.escape(day_summary, quote=True)}">'
-        f"{html.escape(week_summary)}</p>\n"
-        "</div>\n"
-        '<div class="site-activity-controls">\n'
+        '<div class="site-activity-bar">\n'
         '<div class="site-tabs site-chooser-small" role="group" '
         'aria-label="Color and key mode">\n'
         '<button type="button" data-activity-mode="type" aria-pressed="true">'
@@ -511,12 +496,22 @@ def render_activity_chart(overview: Overview) -> str:
         "By Day</button>\n"
         "</div>\n"
         "</div>\n"
+        '<div class="site-activity-frame">\n'
+        '<div class="site-activity-head">\n'
+        '<p class="site-activity-title">Published Results Over Time</p>\n'
+        f'<p class="site-activity-summary" data-activity-summary '
+        f'data-since-label="{html.escape(since_label, quote=True)}" '
+        f'data-total-modern="{len(modern)}" '
+        f'data-week-summary="{html.escape(week_summary, quote=True)}" '
+        f'data-day-summary="{html.escape(day_summary, quote=True)}">'
+        f"{html.escape(week_summary)}</p>\n"
         "</div>\n"
         '<div class="site-activity-stage" data-activity-stage>\n'
         f'<div class="site-activity-panel" data-activity-panel="week">{weekly_svg}</div>\n'
         f'<div class="site-activity-panel" data-activity-panel="day" hidden>{daily_svg}</div>\n'
         '<div class="site-activity-tooltip" data-activity-tooltip role="status" '
         'aria-live="polite" hidden></div>\n'
+        "</div>\n"
         "</div>\n"
         '<figcaption class="site-activity-footer">\n'
         '<div class="site-activity-key" data-activity-key="type">\n'
@@ -525,21 +520,12 @@ def render_activity_chart(overview: Overview) -> str:
         '<button type="button" class="site-activity-reset" data-activity-reset="type" hidden>'
         "All</button>\n"
         "</div>\n"
-        '<div class="site-activity-ramp" aria-label="Shading from S5 darkest at bottom '
-        'to S1 lightest at top">\n'
-        '<span class="site-activity-ramp-label">S5 (bottom)</span>\n'
-        f'<span class="site-activity-ramp-bar" aria-hidden="true">{ramp_swatches}</span>'
-        '<span class="site-activity-ramp-label">S1 (top)</span>\n'
-        "</div>\n"
         "</div>\n"
         '<div class="site-activity-key" data-activity-key="significance" hidden>\n'
         '<div class="site-activity-legend" role="group" aria-label="Filter by significance">\n'
         f"{sig_buttons}\n"
         '<button type="button" class="site-activity-reset" '
         'data-activity-reset="significance" hidden>All</button>\n'
-        "</div>\n"
-        '<div class="site-activity-ramp">\n'
-        '<span class="site-activity-ramp-label">S5 at bottom \u00b7 S1 at top</span>\n'
         "</div>\n"
         "</div>\n"
         "</figcaption>\n"

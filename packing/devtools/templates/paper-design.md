@@ -3236,10 +3236,15 @@ Every segment fill resolves from named custom properties (`--site-activity-l-1` 
 `devtools.check_colour_tokens` holds in both themes, and the figure matches the
 `.site-news` column width and square-corner editorial framing so it aligns flush with
 the News cards below it.
-A second segmented toggle switches between **By Type** (five topic hues shaded
-`S5 -> S1` with clickable type-filter pills and the shading ramp) and **By
-Significance** (the unified significance palette `--site-activity-hue-neutral` fusing
-each `S5..S1` tier into one solid band with clickable `S5`–`S1` filter pills).
+The segmented control bar (**By Type | By Significance** and **By Week | By Day**,
+defaulting to **By Type** and **By Week**) sits cleanly outside above the bordered chart
+frame, **right-aligned** (`justify-content: flex-end`) as the site’s standard filter-bar
+placement above a framed card or figure.
+Titles, subtitles, and the interactive filter legend below the frame are **centered**,
+matching the site’s centered heading and caption grammar.
+**By Type** paints bars with the five topic hues shaded `S5 -> S1` with clickable
+type-filter pills; **By Significance** paints each `S5..S1` tier as one solid band in
+`--site-activity-hue-neutral` with clickable `S5`–`S1` filter pills.
 
 ## Result Overview
 
