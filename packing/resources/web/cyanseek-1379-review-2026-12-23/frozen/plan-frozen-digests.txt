@@ -1,0 +1,5 @@
+f279e1b2c0a10638d7da1fcf87d82c8d37c340fc36aa1c51a3b90d2c01de757e  programs/plan.md
+e5414b3b304e935915626fab794c4a1837a02a48e65f54a328b7f2f0746001e5  programs/controls-plan.json
+96c23ab5d00fc40dfa4523c15681249e015f8605b9fd5fc2cf94d0475d59a7cb  programs/issue-as-read.json
+b94dc6e0ef48cfa8cb27f64b39dc5c432fb9900da4248c2d1daafe4014c55082  ../vachharajani-1331-review-2026-12-19/programs/cleanroom_1331.py
+48445524c86fe3183507d48f77f3e9062c0bed2f54fb4f0c14deba1a2ad92253  ../de-winter-1352-review-2026-12-20/out/cleanroom_audit.json
