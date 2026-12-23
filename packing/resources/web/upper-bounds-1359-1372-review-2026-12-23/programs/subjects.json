@@ -1,0 +1,294 @@
+{
+ "sources": {
+  "dw": {
+   "repository": "https://github.com/JoostdeWinter/square-packing",
+   "commit": "c2621e8b51b328610b5322ca800105b0b1b5cdc6"
+  },
+  "cu": {
+   "repository": "https://github.com/cubres/unit-square-certificates",
+   "commit": "d0551b8ae0ff71aa44204c25301cb3b13e2f30d6"
+  }
+ },
+ "subjects": [
+  {
+   "issue": 1359,
+   "account": "JoostdeWinter",
+   "n": 548,
+   "source": "dw",
+   "witness": "kaggle_level_dec21/n548/witnesses/n548-basis.yaml",
+   "pin": "kaggle_level_dec21/n548/certificates/n548.pin",
+   "claimed12": "23.870793243329",
+   "stated_parent": "goodpjw2008 Union Register v234 (Malyshev Danil, dennis6886)"
+  },
+  {
+   "issue": 1359,
+   "account": "JoostdeWinter",
+   "n": 693,
+   "source": "dw",
+   "witness": "kaggle_level_dec21/n693/witnesses/n693-basis.yaml",
+   "pin": "kaggle_level_dec21/n693/certificates/n693.pin",
+   "claimed12": "26.792544383367",
+   "stated_parent": "goodpjw2008 Union Register v234 (jazivxt, JoeGun, venkateshwar jambula)"
+  },
+  {
+   "issue": 1365,
+   "account": "JoostdeWinter641",
+   "n": 593,
+   "source": "dw",
+   "witness": "kaggle_level_dec22/witnesses/n593-basis.yaml",
+   "pin": "kaggle_level_dec22/certificates/n593.pin",
+   "claimed12": "24.815407554092",
+   "stated_parent": "prvsiyan A Square Deal; piece of JoeGun's 335"
+  },
+  {
+   "issue": 1365,
+   "account": "JoostdeWinter641",
+   "n": 735,
+   "source": "dw",
+   "witness": "kaggle_level_dec22/witnesses/n735-basis.yaml",
+   "pin": "kaggle_level_dec22/certificates/n735.pin",
+   "claimed12": "27.596043116632",
+   "stated_parent": "the author's own packing of issue 1278; end pattern of JoeGun's 534"
+  },
+  {
+   "issue": 1365,
+   "account": "JoostdeWinter641",
+   "n": 924,
+   "source": "dw",
+   "witness": "kaggle_level_dec22/witnesses/n924-basis.yaml",
+   "pin": "kaggle_level_dec22/certificates/n924.pin",
+   "claimed12": "30.841618468929",
+   "stated_parent": "goodpjw2008 Union and Register Packings"
+  },
+  {
+   "issue": 1365,
+   "account": "JoostdeWinter641",
+   "n": 925,
+   "source": "dw",
+   "witness": "kaggle_level_dec22/witnesses/n925-basis.yaml",
+   "pin": "kaggle_level_dec22/certificates/n925.pin",
+   "claimed12": "30.854303993129",
+   "stated_parent": "cosmorin"
+  },
+  {
+   "issue": 1366,
+   "account": "JoostdeWinter641",
+   "n": 464,
+   "source": "dw",
+   "witness": "n464_n509_n817/witnesses/n464.yaml",
+   "pin": "n464_n509_n817/certificates/n464.pin",
+   "claimed12": "21.976800836198",
+   "stated_parent": "pinwheel after Evan Daniel's packings"
+  },
+  {
+   "issue": 1366,
+   "account": "JoostdeWinter641",
+   "n": 509,
+   "source": "dw",
+   "witness": "n464_n509_n817/witnesses/n509.yaml",
+   "pin": "n464_n509_n817/certificates/n509.pin",
+   "claimed12": "22.985368650718",
+   "stated_parent": "pinwheel after Evan Daniel's packings"
+  },
+  {
+   "issue": 1366,
+   "account": "JoostdeWinter641",
+   "n": 817,
+   "source": "dw",
+   "witness": "n464_n509_n817/witnesses/n817.yaml",
+   "pin": "n464_n509_n817/certificates/n817.pin",
+   "claimed12": "28.983614747965",
+   "stated_parent": "prvsiyan A Square Deal (JoeGun, Ross Wade, avazaku)"
+  },
+  {
+   "issue": 1367,
+   "account": "JoostdeWinter",
+   "n": 861,
+   "source": "dw",
+   "witness": "n861/n861.yaml",
+   "pin": "n861/n861.pin",
+   "claimed12": "29.795414630711",
+   "stated_parent": "cosmorin (upstream jazivxt)"
+  },
+  {
+   "issue": 1370,
+   "account": "JoostdeWinter",
+   "n": 862,
+   "source": "dw",
+   "witness": "n862/n862.yaml",
+   "pin": "n862/n862.pin",
+   "claimed12": "29.812086455883",
+   "stated_parent": "alessandrodaldossi"
+  },
+  {
+   "issue": 1371,
+   "account": "JoostdeWinter",
+   "n": 932,
+   "source": "dw",
+   "witness": "n932/n932.yaml",
+   "pin": "n932/n932.pin",
+   "claimed12": "30.932447667953",
+   "stated_parent": "akibshaikh07"
+  },
+  {
+   "issue": 1372,
+   "account": "JoostdeWinter",
+   "n": 110,
+   "source": "dw",
+   "witness": "n110/n110.yaml",
+   "pin": "n110/n110.pin",
+   "claimed12": "10.994566127503",
+   "stated_parent": "the 156-square packing of Doğa Özden, improved by Mishapolk, two layers removed"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 461,
+   "source": "cu",
+   "witness": "witnesses/n0461.yaml",
+   "pin": "certificates/n0461.pin",
+   "claimed12": "21.930562608129",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 636,
+   "source": "cu",
+   "witness": "witnesses/n0636.yaml",
+   "pin": "certificates/n0636.pin",
+   "claimed12": "25.727251868562",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 653,
+   "source": "cu",
+   "witness": "witnesses/n0653.yaml",
+   "pin": "certificates/n0653.pin",
+   "claimed12": "25.978486112956",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 762,
+   "source": "cu",
+   "witness": "witnesses/n0762.yaml",
+   "pin": "certificates/n0762.pin",
+   "claimed12": "27.996091747009",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 799,
+   "source": "cu",
+   "witness": "witnesses/n0799.yaml",
+   "pin": "certificates/n0799.pin",
+   "claimed12": "28.753897829464",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 801,
+   "source": "cu",
+   "witness": "witnesses/n0801.yaml",
+   "pin": "certificates/n0801.pin",
+   "claimed12": "28.778968181870",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 806,
+   "source": "cu",
+   "witness": "witnesses/n0806.yaml",
+   "pin": "certificates/n0806.pin",
+   "claimed12": "28.841212606012",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 812,
+   "source": "cu",
+   "witness": "witnesses/n0812.yaml",
+   "pin": "certificates/n0812.pin",
+   "claimed12": "28.917539686330",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 860,
+   "source": "cu",
+   "witness": "witnesses/n0860.yaml",
+   "pin": "certificates/n0860.pin",
+   "claimed12": "29.788369482698",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 866,
+   "source": "cu",
+   "witness": "witnesses/n0866.yaml",
+   "pin": "certificates/n0866.pin",
+   "claimed12": "29.866004552863",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 904,
+   "source": "cu",
+   "witness": "witnesses/n0904.yaml",
+   "pin": "certificates/n0904.pin",
+   "claimed12": "30.550277584101",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 911,
+   "source": "cu",
+   "witness": "witnesses/n0911.yaml",
+   "pin": "certificates/n0911.pin",
+   "claimed12": "30.661172113762",
+   "stated_parent": "akibshaikh07"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 912,
+   "source": "cu",
+   "witness": "witnesses/n0912.yaml",
+   "pin": "certificates/n0912.pin",
+   "claimed12": "30.687510516320",
+   "stated_parent": "avazaku"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 923,
+   "source": "cu",
+   "witness": "witnesses/n0923.yaml",
+   "pin": "certificates/n0923.pin",
+   "claimed12": "30.829085339785",
+   "stated_parent": "jazivxt"
+  },
+  {
+   "issue": 1369,
+   "account": "cubres",
+   "n": 986,
+   "source": "cu",
+   "witness": "witnesses/n0986.yaml",
+   "pin": "certificates/n0986.pin",
+   "claimed12": "31.841110341743",
+   "stated_parent": "jazivxt"
+  }
+ ]
+}
