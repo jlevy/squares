@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 269
+version: 270
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -153,7 +153,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T17:35:46.469Z
+updated_at: 2026-12-23T17:36:22.655Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -288,3 +288,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 15:52Z cycle: main 2d55be2d. Sweep (intake1223m.log): owner-account replies of today on 1359, 1365, 1366, 1367, 1369, 1370, 1371 and 1390 missing from the record; viftode4 commented on 1279 at 15:26Z; main unread. Records lane think-9exy (branch claude/intake-records-1223d) carries all of it plus review notes on entries 1390 and 1385. The other session's draft PR 1392 (wave 5b: promote T-121..T-123, register T-463..T-468 for 1385, 1368, 1357, 1375, 1373) is open and untouched. Running: 1357 replay (think-f2nh).
 
 2026-12-23 16:52Z cycle: main 84f21d8a. The other session merged PR 1392 (wave 5b): T-121..T-123 promoted, T-463..T-468 registered (issues 1361, 1385, 1368, 1357, 1375, 1373), four more reviews (pass-2 of 1385 and 1368, 1361 replay, 1358/1362 Kaggle 46 upper bounds), result-requests.yaml largely rewritten. Sweep (intake1223n.log): the eight owner replies and 1279's comment still unrecorded, a second reply on 1390, de Winter repo at 8ae6f7c6 (fourteen certified packings, 2 commits unread), FFMeat 701037a9 and ybkim95 22935988 now cited without a watch read. Records lane (think-9exy, draft PR 1394) told to rebuild on the new main and take the additions. 1357 replay lane told to state its addendum against what wave 5b recorded.
+
+2026-12-23 ~17:45Z: records lane reported PR 1394 at head dd493521 (rebuilt on wave 5b): eight owner replies (1359-1371, 1390 x2) recorded with fact notes, 1279's comment (viftode4 asks for the coordinates behind the Cats and boxes values at 730 and 785; no material), review notes for 1390 and 1385's findings, watch reads, stale sentences after wave 5b dated. CI red on a suite-c 900 s timeout again (two earlier heads green); not re-run. Mismatches recorded as facts: the replies say "ACCEPTED (V3/C3)" and "zero defects" while main holds no rung and the reviews list findings and owner questions; "all 15 pass option D" is wrong at 636 on 1369; licence wording on 1390. New since: issue 1395 (de Winter, 16:57Z, fourteen upper bounds 342..999), ten more owner replies and closes of 1360, 1361, 1364, 1385, a de Winter comment on 1278. Lanes: think-a5ew (triage of 1395 and the rest as the next commit on PR 1394), think-2gxj lane-r1395 (blind review). Main's head 84f21d8a has a failed slow-lane check (the other session's merge).
