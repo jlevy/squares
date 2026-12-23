@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 274
+version: 276
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -151,10 +151,11 @@ child_order_hints:
   - is-01mahzjazr6ecdhk3f3vczfskg
   - is-01mahzjbs56m072xzxhage5y87
   - is-01mahzpk6weyczecnwve7y0301
+  - is-01maj7jb9ezy5fyzxe00s408kz
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T18:55:22.367Z
+updated_at: 2026-12-23T19:55:48.721Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -297,3 +298,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~18:30Z: PR 1394 merged at head e92cc735 (CI 16 success, no re-run). On main: entry 1395 (import bead think-8c88, pin de Winter 8ae6f7c6, 14 counts mapped; overlaps 999 with 1278, 461 with 1369, 605 with 1362); 20 owner-account replies of today recorded with fact notes; closes of 1360, 1361, 1364, 1385; comments on 1278 (de Winter corrects pinwheel credit: first of the type Guilherme Dias da Fonseca's 109 of 6 Nov, his own 157 from issue 958) and 1279; review notes on 1390 and 1385; watch reads; stale sentences dated. think-9exy and think-a5ew closed. Reply-vs-main mismatches for the owner: 1358's reply names counts 934, 963, 998 where issue, entry and review hold 934, 982, 993; 1385's reply and T-463's claim say "all 324 counts" while PR 1391's review found count 259 has no exact description, and say feasibility and strict local minimality were verified in full where that review's F-4/F-5 say not at 211, 308 and about ten rows; 1361's reply says exact-side houses while results.yaml kind is upper-bound and its second result (41 quadratic forms) is still queued; "ACCEPTED (V3/C3)" on ten issues whose results are queued, not registered; "0 defects" beside major findings on 1357, 1368, 1375.
 
 2026-12-23 18:52Z cycle: main b0c4fafe (PR 1394). Sweep (intake1223p.log): no new issue, comment or reply; only main's own merge unread and two commits in JoostdeWinter/joostdewinter.github.io (6290d043, "Link the six-dial article ...", a website repository) left for the next records pass. No lane PR open. Running: review of 1395 (think-2gxj), 1357 replay (think-f2nh; 13 of 18 done at 18:26Z, all true, 8.9 CPU-hours; allowed two at a time while other lanes use one core).
+
+2026-12-23 19:52Z cycle: PR 1396 merged at head d0135a12 (review of issue 1395; think-2gxj closed; CI 16 success). All fourteen packings valid on both exact routes; each 12-place side is the exact ceiling; 70/70 controls; no padding; option D within_margin false at all 14; pin de Winter 8ae6f7c6. Gains over standing from 0.000263 (342) to 0.006194 (989). 605 contains the author's 556 from issue 1278; 371 is the new 411 less 40 squares; 461 is 0.002030649 below 1369's certificate, 999 is 0.001095163 below 1278's and a different packing. Not measured: 605 against issue 1362's public packing (attachment 403). Notes: F9 (461 "below best public" column cut not rounded, or an unheld shorter public packing), F12 (README's "nine squares moved" at 342 measures 20). Sweep (intake1223q.log): Hakkush-07 at a7010df7 ("more Göbel construction related results"), joostdewinter.github.io 6290d043, main: records lane think-utri carries them with the review note for 1395. 1357 replay still running.

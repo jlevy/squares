@@ -3,9 +3,9 @@ type: is
 id: is-01mahzjbs56m072xzxhage5y87
 title: "Stage-4 review of issue 1395 (de Winter: 14 upper bounds, 342..999)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1395
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T17:35:46.469Z
-updated_at: 2026-12-23T19:52:34.619Z
+updated_at: 2026-12-23T19:55:34.354Z
 started_at: 2026-12-23T17:36:11.696Z
+closed_at: 2026-12-23T19:55:34.353Z
+close_reason: Review merged in PR 1396
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
