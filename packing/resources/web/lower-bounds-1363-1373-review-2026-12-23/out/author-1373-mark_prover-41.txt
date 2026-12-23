@@ -1,0 +1,4 @@
+# g++ -O3 -std=c++20 -pthread mark_prover.cpp; env -i ... mark_prover < input written by rlb_author_map.py kim-input (node limit 2500, 4 threads)
+PASS M=45 L=6850200/1000000 u=4 empty=293/293 open=0 root_closed=34 nodes=6873 max_nodes=167 max_depth=12
+exit=0
+# bash time n=41: user=74.982 sys=0.114 wall=276.788

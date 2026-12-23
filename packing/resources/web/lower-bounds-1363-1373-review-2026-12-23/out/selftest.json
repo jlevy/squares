@@ -1,0 +1,171 @@
+{
+ "all_pass": true,
+ "tests": {
+  "K0a_cover_accepts_4x4_grid_at_spacing_0.7": true,
+  "K0b_cover_refuses_the_grid_with_one_mark_removed": true,
+  "K0c_sturm_rejects_a_quadratic_with_roots_in_the_interval": true,
+  "K0d_sturm_accepts_a_positive_quadratic": true,
+  "K0e_orbits_enumeration_equals_burnside_full_D4": true,
+  "K0f_engine_leaves_a_5x5_grid_open": true,
+  "K0g_engine_excludes_two_marks_0.1_apart": true
+ },
+ "cover_full": {
+  "side_millionths": 2800000,
+  "marks": 16,
+  "mode": "full",
+  "triangles_with_all_edges_below_1": 36,
+  "largest_squared_edge_used": 980000000000,
+  "wall_pairs_tested": 12,
+  "wall_trapezoids_accepted": 12,
+  "corner_rectangles": 4,
+  "centre_domain_area": "3240000000000",
+  "area_left_after_triangles": "0",
+  "pieces_left": 0,
+  "area_left": "0",
+  "area_left_float": 0.0,
+  "verdict": "accepted",
+  "probe": {
+   "poses": 20000,
+   "seed": 20261223,
+   "exact_misses": 0,
+   "first_misses": []
+  },
+  "seconds": 0.33
+ },
+ "cover_holed": {
+  "side_millionths": 2800000,
+  "marks": 15,
+  "mode": "full",
+  "triangles_with_all_edges_below_1": 24,
+  "largest_squared_edge_used": 980000000000,
+  "wall_pairs_tested": 12,
+  "wall_trapezoids_accepted": 12,
+  "corner_rectangles": 4,
+  "centre_domain_area": "3240000000000",
+  "area_left_after_triangles": "935000000000",
+  "pieces_left": 3,
+  "area_left": "935000000000",
+  "area_left_float": 0.935,
+  "verdict": "refused",
+  "left_pieces_float": [
+   [
+    [
+     0.9,
+     0.35
+    ],
+    [
+     0.9,
+     0.5
+    ],
+    [
+     0.5,
+     0.9
+    ],
+    [
+     0.2,
+     0.9
+    ],
+    [
+     -0.35,
+     0.35
+    ]
+   ],
+   [
+    [
+     0.9,
+     0.2
+    ],
+    [
+     0.9,
+     0.35
+    ],
+    [
+     0.35,
+     0.35
+    ],
+    [
+     0.35,
+     -0.35
+    ]
+   ],
+   [
+    [
+     0.35,
+     0.35
+    ],
+    [
+     -0.35,
+     0.35
+    ],
+    [
+     0.35,
+     -0.35
+    ]
+   ]
+  ],
+  "probe": {
+   "poses": 20000,
+   "seed": 20261223,
+   "exact_misses": 742,
+   "first_misses": [
+    {
+     "t": "2941/4096",
+     "cx": "223605",
+     "cy": "458821"
+    },
+    {
+     "t": "3691/4096",
+     "cx": "401565",
+     "cy": "417156"
+    },
+    {
+     "t": "143/1024",
+     "cx": "342105",
+     "cy": "329515"
+    },
+    {
+     "t": "681/1024",
+     "cx": "282929",
+     "cy": "398342"
+    },
+    {
+     "t": "185/1024",
+     "cx": "300839",
+     "cy": "439460"
+    }
+   ]
+  },
+  "seconds": 0.41
+ },
+ "orbits": {
+  "marks": 16,
+  "k": 2,
+  "symmetries": [
+   "e",
+   "ma",
+   "md",
+   "mx",
+   "my",
+   "r180",
+   "r270",
+   "r90"
+  ],
+  "subsets": 120,
+  "classes_by_enumeration": 21,
+  "classes_by_burnside": "21",
+  "orbit_sizes_sum": 120,
+  "class_list_sha256": "27a432be1fb201a8b4923fe58ab7e0db7bcc3ab55651b9c1eff2890383ce6744"
+ },
+ "synthetic": {
+  "K3d_5x5_grid_in_side_5.00001": {
+   "expected": "OPEN",
+   "engine": "OPEN",
+   "pass": true
+  },
+  "K4a_two_marks_0.1_apart_in_side_1.2": {
+   "expected": "EXCLUDED",
+   "engine": "EXCLUDED",
+   "pass": true
+  }
+ }
+}

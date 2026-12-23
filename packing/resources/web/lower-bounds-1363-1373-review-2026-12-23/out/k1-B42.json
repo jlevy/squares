@@ -1,0 +1,13 @@
+{
+ "control": "K1",
+ "claim_side_millionths": 6900200,
+ "scaled_board_side_millionths": 7000002,
+ "witness": "n-042.yaml",
+ "witness_tiles_without_a_scaled_mark_strictly_inside": [
+  3,
+  17,
+  31
+ ],
+ "least_margin_of_a_hit_float": 2.8999999999945736e-05,
+ "scaled_marks_file": "k1-scaled-marks.json"
+}
