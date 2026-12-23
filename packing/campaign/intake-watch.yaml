@@ -4681,22 +4681,43 @@ repositories:
       above. 1386 is the project's own pull request, 1387 is this pass's, and no issue
       newer than 1385 existed when main was read.
   # The records pass of 23 December 2026 after wave 5a, lane-t1385 (think-rrwq).
-  - url: https://github.com/jlevy/squares
-    read_through: bd7e6976396342426b049b30478dfbede552ac68
+  - url: https://github.com/cyanseek/square-contraction-bounds
+    read_through: 5ee4e41406d1ab39dd6e3eb5ea10294ce7fcd809
     read_on: '2026-12-23'
     note: >-
-      Main through #1387: the 3 commits past the 43b63f0 read, one merge of 23 December.
+      The first read of this repository, which T-462 cites since jlevy/squares#1386
+      registered it; no packet pins it, the registration retaining no bytes of the
+      source. Two commits, both of 23 December 2026 by cyanseek: 89fe5c6 (07:27:53Z,
+      "Extend the contraction range and certify six strict packing bounds"), the five
+      files the entry for jlevy/squares#1379 describes, and the head 5ee4e41 (08:09:36Z,
+      "Specify reuse terms and distinguish the two reference endpoints at 832"), which
+      adds LICENSE (1,065 bytes) and NOTICE.md (1,628 bytes) and changes no other file,
+      so README.md, proof.md, bounds.csv, check.py and board_check.py are the blobs of
+      the first commit. The stage 4 review of #1379 read both commits, found the licence
+      MIT and verified both claims at the first, and T-462 names the head. Nothing to
+      import. Read from a clone made without a checkout, by `git log`, `git show --stat`
+      and `git ls-tree` alone: no file was opened, so the licence and the notice are as
+      the review states them. Nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 11fee112f78cb2b9f21f1ab8dd4f1de86a270355
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1388: the 6 commits past the 43b63f0 read, two merges of 23 December.
       #1387 (13:42:47Z) is the triage of issue 1385 by lane-t1385, entered with triage
-      pending under think-rd2g, with two watch reads and one release record, on 3 changed
-      files; nothing under packing/frontier/ changes. Main retains all of it. Nothing to
-      import. This pass brings into line with #1386 the notes that earlier passes of 23
-      December wrote on the entries for issues 1363, 1372, 1373, 1375 and 1379 and on the
-      two reads of JoostdeWinter/square-packing owned by think-qx0o and think-iq86: a
-      statement of what the record held at a read or review is dated, and a statement of
-      the present names T-460, T-461 or T-462. It changes no triage state, rung, register
-      field or reply and registers nothing. Looked at on 23 December 2026 from 13:50Z: no
-      issue newer than 1385 existed, 1387 is the project's own pull request and 1388 an
-      open one of another lane. `check_requests --github` reported six differences: issues
-      1363, 1372 and 1379 were closed at 13:13Z, each after a reply by the owner's account
-      of the same minute. This pass records neither the closes nor the replies, which are
-      left to the pass that owns those entries' replies.
+      pending under think-rd2g, with two watch reads and one release record. #1388
+      (13:50:57Z) adds to the stage 4 review of issues 1363 and 1373 an addendum by
+      lane-p1373 (think-t99g), the complete replay of the three bounds of issue 1373
+      with the source's engine and a partial one with the review's clean-room engine, on
+      13 files of the review and its packet, with no registry record and no rung. Nothing
+      under packing/frontier/ changes. Main retains all of it. Nothing to import. This
+      pass brings into line with #1386 the notes that earlier passes of 23 December wrote
+      on the entries for issues 1363, 1372, 1373, 1375 and 1379 and on the two reads of
+      JoostdeWinter/square-packing owned by think-qx0o and think-iq86; records the closes
+      of issues 1363, 1372 and 1379 at 13:13Z, each with the owner's final reply; and
+      states the replay of #1388 in the entry for 1373. It changes no triage state, rung
+      or register field and registers nothing. Looked at on 23 December 2026 from 13:50Z
+      to 14:25Z: 1387 and 1388 are the project's own pull requests and 1389 this pass's.
+      Issue 1390, opened at 13:57:28Z by cubres ("s(n) upper bounds at five counts from
+      Astra arrangements: registration request"), is newer than this pass's scope and is
+      not entered here: `check_requests --github` reports it as its one difference
+      between the record and the repository.

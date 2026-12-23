@@ -51071,7 +51071,8 @@ issues:
   title: "s(29) > 5849/1000 = 5.849: a computer-assisted lower bound"
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-23'
   kind: result-report
   triage: done
   summary: >-
@@ -51082,7 +51083,7 @@ issues:
     Claude Fable 5.2: exact cover and pocket check plus two complete independent replays
     of all 1,255/1,255 classes by clean-room rlb_exclude.cpp and audited verify.py
     --compare, with K0-K5 controls) and registered at V3/C3 (S3) as T-461.
-  read_through: '2026-12-21T15:13:25Z'
+  read_through: '2026-12-23T13:13:17Z'
   results:
   - key: n29-lower-5849-over-1000
     claim: >-
@@ -51097,7 +51098,17 @@ issues:
     - T-461
   beads: [think-qx0o, think-ofdu]
   answer_bead: think-qx0o
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1363#issuecomment-7993907101
+    date: '2026-12-23'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n29-lower-5849-over-1000
+      id: T-461
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it
@@ -51158,6 +51169,13 @@ issues:
     findings F3 (branch link) and F4 (GPT-6.3 Astra statement vs Claude Opus 5.5 commit
     trailer) are recorded. Later issue #1373 claims 589/100 at 29 but remains unconfirmed
     (sampled only) and unlicensed.
+
+    The closing reply and the close, recorded on 23 December 2026 (think-rrwq). The
+    owner's account replied at 13:13:17Z and the issue was closed at 13:13:20Z. The reply
+    is recorded as final. It names T-461 as confirmed at V3/C3 (S3), the bound 5849/1000,
+    its distance 0.027756 above T-440, the two complete replays of all 1,255 classes and
+    both lower lanes at 29; each agrees with main. That the result is deployed on the site
+    was not checked here.
 - number: 1364
   title: "30 unit squares near the axes: side at least 6 − T²/4 for slopes up to 1/12, and side 6 below a fixed tilt"
   author: JoostdeWinter
@@ -52323,7 +52341,8 @@ issues:
   title: "s(110) ≤ 10.994566127503: smaller certified upper bound"
   author: JoostdeWinter
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-23'
   kind: result-report
   triage: done
   summary: >-
@@ -52337,7 +52356,7 @@ issues:
     n110.yaml and n110.pin, 5/5 controls, Option D within_margin: false) and maintained
     dual-route certification + sharp controls, registered at V3/C3 (S3) as T-460 and
     adopted as W-known-best-n110 with strong-generator regularization in Wave 5A.
-  read_through: '2026-12-22T21:06:22Z'
+  read_through: '2026-12-23T13:13:11Z'
   results:
   - key: n110-upper
     claim: >-
@@ -52351,7 +52370,17 @@ issues:
     - T-460
   beads: [think-iq86, think-zgzp]
   answer_bead: think-iq86
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1372#issuecomment-7993904050
+    date: '2026-12-23'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n110-upper
+      id: T-460
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it
@@ -52400,6 +52429,14 @@ issues:
     (regularize_grid_slack/3: 0 light, 0 uneven, 0 near-axis) and first-party derived fact
     packet packing/resources/web/de-winter-1372-n110-upper-2026-12-22/ (zero third-party
     source bytes in Git beyond the adopted house witness under OR-18).
+
+    The closing reply and the close, recorded on 23 December 2026 (think-rrwq). The
+    owner's account replied at 13:13:11Z and the issue was closed at 13:13:14Z. The reply
+    is recorded as final. It names T-460 as confirmed at V3/C3 (S3), the side
+    34358019148444756419912109/3125000000000000000000000, its 12-place ceiling, the gain
+    2.217269e-3 over T-174 with `within_margin: false`, the two exact routes, the adoption
+    as the house witness and the regularization; each agrees with main. That the result is
+    deployed on the site was not checked here.
 - number: 1373
   title: "s(29) > 589/100 = 5.890, s(41) > 137/20 = 6.850, and s(42) > 69/10 = 6.900: computer-assisted lower bounds — registration request"
   author: ybkim95
@@ -52559,9 +52596,14 @@ issues:
     overlap at 29 with #1363, whose smaller value is the one confirmed there and since
     registered as T-461; whether a complete replay is authorised and by which engine;
     whether the author is asked for a licence and an acknowledgement before anything is
-    imported; and the credit strings. Planned work and no result: a complete replay of the
-    three bounds with the source's engine is planned under think-t99g, as an addendum to
-    the review; nothing here rests on it.
+    imported; and the credit strings. The complete replay, run since under think-t99g
+    (lane-p1373) and on main as an addendum to the review, merged in #1388: the source's
+    engine excludes every class at each count, 20,535 at 29, 37,526 at 41 and 3,611 at 42,
+    with none open and none not reached; the review's clean-room engine is complete at 29
+    (20,535 of 20,535), covers 602 of 3,611 classes at 42 and the 293 sampled classes at
+    41, none open. The addendum was not blind, adds no registry record and assigns no
+    rung, and leaves to the owner whether one complete replay by the source's engine is
+    enough at 41 and 42.
 - number: 1375
   title: "s(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k >= 22 fully in Lean (Lean 4): registration request"
   author: pj-mathematician
@@ -52791,7 +52833,8 @@ issues:
   title: "Six strict lower bounds including s(832) > 28.9340142 and a wider contraction range for k² − d: registration request"
   author: cyanseek
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-23'
   kind: result-report
   triage: done
   summary: >-
@@ -52808,7 +52851,7 @@ issues:
     Joost de Winter's contraction argument and line estimate (#1352, T-458) as inputs,
     gives no matching packings, and says AI assisted the derivations, code, testing and
     writing.
-  read_through: '2026-12-23T09:31:21Z'
+  read_through: '2026-12-23T13:13:22Z'
   results:
   - key: six-strict-lower-bounds-832-to-953
     claim: >-
@@ -52831,7 +52874,22 @@ issues:
     register: [T-462]
   beads: [think-iu7p, think-82os]
   answer_bead: think-iu7p
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1379#issuecomment-7993909733
+    date: '2026-12-23'
+    by: jlevy
+    kind: final
+    reported:
+    - result: six-strict-lower-bounds-832-to-953
+      id: T-462
+      verification: V3
+      confirmation: C2
+      status: confirmed
+    - result: contraction-range-k2-minus-d-k32-onwards
+      id: T-462
+      verification: V3
+      confirmation: C2
+      status: confirmed
   close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-pw1d, lane-t1379); it
@@ -53006,6 +53064,15 @@ issues:
     the wider uniform k >= 32 contraction range, crediting cyanseek after Joost de Winter
     and Poojan Vachharajani (MIT licence at 5ee4e41406d1; zero third-party source bytes
     retained in Git under OR-18).
+
+    The closing reply and the close, recorded on 23 December 2026 (think-rrwq). The
+    owner's account replied at 13:13:22Z and the issue was closed at 13:13:25Z. The reply
+    is recorded as final. It names T-462 as registered at V3/C2 (S3), crediting cyanseek
+    after Joost de Winter and Poojan Vachharajani at the source's commit 5ee4e41406d1,
+    with the six bounds and the uniform range for k >= 32; each agrees with main. Its
+    51,827 evaluations are the pairs (k, d) to k = 400 of the review, and "zero blocking
+    findings" is the review's own statement. That the result is deployed on the site was
+    not checked here.
 - number: 1385
   title: "Exact sides for the current packings at 30 counts below 325"
   author: JoostdeWinter

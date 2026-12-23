@@ -11,6 +11,8 @@ reason: >-
   packing/campaign/intake-watch.yaml, into line with the registration of T-460, T-461
   and T-462 by pull request 1386: statements of what the record held at a read or review
   are dated, and statements of the present name the registered results. Records the
-  watch read of main of 23 December. Registers no result, changes no triage state, rung,
+  closes of issues 1363, 1372 and 1379 with the owner's final replies, the complete
+  replay of issue 1373 that pull request 1388 added to its review, and the watch reads
+  of cyanseek/square-contraction-bounds and of main of 23 December. Registers no result, changes no triage state, rung,
   register field or claim status, and modifies no paper content or layout. The paper
   keeps its current version (v0.2.7).
