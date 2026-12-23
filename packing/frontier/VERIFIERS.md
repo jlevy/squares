@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **442** programs: **93** external and **349** first-party; **314** decide claims and **128** check premises.
-- **969** of **1306** evidence entries name the programs that verified them: 495 independently re-implemented, 376 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 30 no relation: a proof, a derivation or a report.
+- **447** programs: **96** external and **351** first-party; **319** decide claims and **128** check premises.
+- **976** of **1321** evidence entries name the programs that verified them: 499 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -474,6 +474,11 @@ second implementation agrees.
 | [`V-de-winter-1363-source-verify`](#v-de-winter-1363-source-verify) | verify.py | Joost de Winter | external | decides | 0 | 0 |
 | [`V-cyanseek-1379-source-check`](#v-cyanseek-1379-source-check) | check.py and board_check.py | cyanseek | external | decides | 1 | 1 |
 | [`V-cyanseek-1379-review-cleanroom`](#v-cyanseek-1379-review-cleanroom) | r1379_board.py and r1379_theorem.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-de-winter-1361-fast-replay`](#v-de-winter-1361-fast-replay) | fast.py and replay.py | Joost de Winter | external | decides | 3 | 3 |
+| [`V-de-winter-1361-review-audit`](#v-de-winter-1361-review-audit) | devtools.check_algebraic_witness_independent and Stage 4 SymPy audit | Squares Project (Levy) | first-party | decides | 3 | 3 |
+| [`V-de-winter-1385-source-exact`](#v-de-winter-1385-source-exact) | check.py and second_check.py | Joost de Winter | external | decides | 1 | 1 |
+| [`V-de-winter-1385-review-independent`](#v-de-winter-1385-review-independent) | Stage 4 independent exact-interval Krawczyk and local-minimality verifier | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1368-source-solver`](#v-de-winter-1368-source-solver) | run.py | Joost de Winter | external | decides | 2 | 1 |
 
 ## By Program
 
@@ -8511,6 +8516,88 @@ First-party clean-room exact rational checkers for jlevy/squares#1379, frozen be
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-cyanseek-1379-contraction-proof` | audited here | not applicable | full, 6 of 6: Complete clean-room exact Fraction verification of all 6 finite bounds (832, 833, 891, 892, 952, 953), the uniform k >= 32 affine contraction theorem and both corollary rows (51,827 pairs to k = 400), the stronger line reserve 31.06575 + (k - 29)G_0 from Vachharajani’s T-443 board (76/76 checks), exact replay of source check.py and board_check.py, and 9/9 negative controls rejected, inheriting T-458’s audited prose contraction inequality (V3/C2) and T-443’s verified measure (V3/C3). | T-462 |
+
+### `V-de-winter-1361-fast-replay`
+
+**fast.py and replay.py** · Joost de Winter · external · decides · Python · exact-algebraic
+
+External standard-library outward-rounded dyadic integer checker fast.py (209 lines, scale 2^384) and harness replay.py in SquareMath-419-Replay.zip (jlevy/squares#1361, SHA-256 f19e3002...7cbfe65, 82/82 SHA256SUMS verified): audited line by line and replayed locally under CPython 3.14.7 across all 45 forms (939,200 pairs, 13.437 s wall) and focused on T-121..T-123 (5.162 s wall, 15/15 archive controls rejected, 15/15 independent reviewer mutants M1-M5 rejected).
+
+- Source: [`packing/resources/web/de-winter-1361-review-2026-12-23/README.md`](../../packing/resources/web/de-winter-1361-review-2026-12-23/README.md), [`packing/resources/web/de-winter-1361-review-2026-12-23/out/custody.json`](../../packing/resources/web/de-winter-1361-review-2026-12-23/out/custody.json), [`packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json`](../../packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json)
+- Versions run: SHA-256 `2fd3bac0ca62…`, revision `6bbae379d23b` (fast.py inside SquareMath-419-Replay.zip (SHA-256 f19e300238b33ed26c33ec48239b155fb9612125fd11b77ad0cbc82ee7cbfe65), alongside replay.py (a0a9c68b0a0e50045ce5f715a1f90ec72f677ee06790ea715ba88ef53a62023f) and Evan Daniel’s unchanged MIT verify_exact.py (a0f38ca87c13c7e1b1d6ca99d69adea47df6008a645e3b4dbb79e8e0af35bab4), pinning evand/square-packing@6bbae379d23bd4a1d893f33fb254489eeb2cc3c0, kept external under OR-18.)
+- Independence: its authors read mathematics, specification, producer-code; it shares none of the producer’s code; written by Joost de Winter; OpenAI Codex / GPT-6.3 Astra (Issue 1361 states GPT-6.3 Astra; README.md / REPLY.md state OpenAI Codex (finding F2)), with its own prompt and code; authorship in common with the producer’s: none, Independent replay by Joost de Winter of Evan Daniel’s #419 exact algebraic certificates (MIT), sharing zero code with verify_exact.py or devtools.check_algebraic_witness_independent.
+- Note: Receipts in packing/resources/web/de-winter-1361-review-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n106-de-winter-1361-exact-replay` | replayed here | independently re-implemented after reading the producer’s code | full, 5,565 of 5,565: All 106 squares, 5,565 unordered pairs, degree-32 primitive irreducible minimal polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M6 across three independent exact algebraic routes. | T-121 |
+| `E-n152-de-winter-1361-exact-replay` | replayed here | independently re-implemented after reading the producer’s code | full, 11,476 of 11,476: All 152 squares, 11,476 unordered pairs, degree-40 primitive irreducible minimal polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M5 across three independent exact algebraic routes. | T-122 |
+| `E-n177-de-winter-1361-exact-replay` | replayed here | independently re-implemented after reading the producer’s code | full, 15,576 of 15,576: All 177 squares, 15,576 unordered pairs, degree-32 primitive irreducible minimal polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M5 across three independent exact algebraic routes. | T-123 |
+
+### `V-de-winter-1361-review-audit`
+
+**devtools.check_algebraic_witness_independent and Stage 4 SymPy audit** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+First-party independent exact algebraic witness verification (packing/devtools/check_algebraic_witness_independent.py, square-free Sturm isolation, 160-bit bisection, exact rational mean-value enclosures, 221.98 s total across n = 106, 152, 177) paired with Stage 4 Gemini SymPy irreducibility, squarefreeness, Sturm isolation, conversion-rebinding, T-098 pose-lineage (<= 2.05e-14), and 37/37 adversarial mutant checks (M1-M6 across all three routes) for jlevy/squares#1361 (T-121, T-122, T-123).
+
+- Source: [`packing/devtools/check_algebraic_witness_independent.py`](../../packing/devtools/check_algebraic_witness_independent.py), [`packing/resources/web/de-winter-1361-review-2026-12-23/out/SUMMARY.json`](../../packing/resources/web/de-winter-1361-review-2026-12-23/out/SUMMARY.json), [`packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json`](../../packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json), [`packing/resources/web/de-winter-1361-review-2026-12-23/out/mutants_receipt.json`](../../packing/resources/web/de-winter-1361-review-2026-12-23/out/mutants_receipt.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md`](../../docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md)
+- Independence: its authors read mathematics, specification, producer-code; it shares none of the producer’s code; written by Joshua Levy; Gemini (Google) (blind Stage 4 verification subagent (distinct from OpenAI Codex/Astra and Anthropic Claude)), with its own prompt and code; authorship in common with the producer’s: none, Maintained first-party check_algebraic_witness_independent.py plus distinct-family Gemini SymPy and mutant verification sharing zero arithmetic or geometry code with verify_exact.py or fast.py.
+- Note: Receipts in packing/resources/web/de-winter-1361-review-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n106-de-winter-1361-exact-replay` | replayed here | independently re-implemented after reading the producer’s code | full, 5,565 of 5,565: All 106 squares, 5,565 unordered pairs, degree-32 primitive irreducible minimal polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M6 across three independent exact algebraic routes. | T-121 |
+| `E-n152-de-winter-1361-exact-replay` | replayed here | independently re-implemented after reading the producer’s code | full, 11,476 of 11,476: All 152 squares, 11,476 unordered pairs, degree-40 primitive irreducible minimal polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M5 across three independent exact algebraic routes. | T-122 |
+| `E-n177-de-winter-1361-exact-replay` | replayed here | independently re-implemented after reading the producer’s code | full, 15,576 of 15,576: All 177 squares, 15,576 unordered pairs, degree-32 primitive irreducible minimal polynomial P(s) and field polynomial f(t), unique Sturm root isolation, exact Witness/v2 conversion binding, T-098 pose lineage, and negative mutants M1-M5 across three independent exact algebraic routes. | T-123 |
+
+### `V-de-winter-1385-source-exact`
+
+**check.py and second_check.py** · Joost de Winter · external · decides · Python · exact-algebraic, interval-certified
+
+External exact integer Krawczyk, outward-rounded fixed-point geometry, Neumann-series and Sylvester local-minimality, and exact Cramer short-formula checkers in JoostdeWinter/square-packing@f6ec49eba070 (attachments/exact-sides-30.zip, MIT code / CC BY 4.0 data, jlevy/squares#1385): audited line by line across all 18 Python modules and replayed locally under CPython 3.14.7 -IB (check.py 9.74 s wall / 6.78 s CPU across 31/31 packings, 5,934 squares, 642,429 pairs, 23,736 walls; check.py --reject 8/8; second_check.py 2.15 s at >= 200 digits; 7/7 legacy standalone checkers passing).
+
+- Source: [`packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md`](../../packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md), [`packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/custody.json`](../../packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/custody.json), [`packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json`](../../packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json)
+- Versions run: SHA-256 `bd4ca7bc8ae5…`, revision `f6ec49eba070` (check.py alongside second_check.py (1b3b77a90ce15507eb4c485e5ebe0d983069f99a0e65cbe96d9c5e91c5d01c18) inside attachments/exact-sides-30.zip (SHA-256 adeb0fed762b70f1116187611df4e6ce9267aa89791064979a03ade65c8cb643), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) and Claude Opus 5.6 (Anthropic) (Disclosed in issue 1385 and README.md); authorship in common with the producer’s: people, Producer’s checkers audited line by line and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1385-exact-sides-30-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-463 |
+
+### `V-de-winter-1385-review-independent`
+
+**Stage 4 independent exact-interval Krawczyk and local-minimality verifier** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+First-party standalone Python exact integer [lo, hi] interval verifier written by Gemini for jlevy/squares#1385 (sharing zero code and zero trial preconditioners with the archive, computing independent numpy / 50-digit mpmath preconditioners): independently certified Krawczyk contraction (kappa <= 2.08e-9), outward-rounded interval geometry, strict reduced-model local minimality (26 first-order + 5 second-order including n = 306 curvature via (-B)_{118,118}), 31/31 symbolic FORMULAS.md matches, frontier ceiling comparisons (all 30 strictly below standing rational side), D4 witness matching, band gradient/Hessian norms, and 12/12 negative mutants rejected in 13.155 s.
+
+- Source: [`packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md`](../../packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md), [`packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/SUMMARY.json`](../../packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/SUMMARY.json), [`packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json`](../../packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json), [`packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/mutants_receipt.json`](../../packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/mutants_receipt.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md`](../../docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 mathematical review lane (third distinct AI family vs OpenAI GPT-6.3 Astra and Anthropic Claude Opus 5.6)), with its own prompt and code; authorship in common with the producer’s: none, Independently re-implemented after reading the producer’s code (clean_room: false), sharing zero code and zero trial*.json preconditioners with the archive.
+- Note: Receipts in packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1385-exact-sides-30-replay` | replayed here | independently re-implemented after reading the producer’s code | full, 31 of 31: All 31 packings across 30 counts below 325 (5,934 squares, 642,429 unordered pairs, 23,736 walls, 26 first-order + 5 second-order reduced-model local minima, 31 short rational formulas) independently certified in exact integer interval arithmetic with zero shared code or trial inverses, plus full producer replay and 12/12 negative mutants rejected. | T-463 |
+
+### `V-de-winter-1368-source-solver`
+
+**run.py, plus.cc, direct.cc, sight.cc, and moving.cpp** · Joost de Winter · external · decides · C++, Python · interval-certified, proof-audited
+
+External exact integer branching solvers (plus.cc, direct.cc, sight.cc, 8 headers, fast/route.h) and Group-Width Lemma finite checkers (moving.cpp, count.py, ninth.py, cover.py, initial.py) in JoostdeWinter/square-packing@1f416463539f (s30_proof/, MIT licence, jlevy/squares#1368): audited line by line by distinct-family Gemini Pass 2 across all 13 search rules and Group-Width Lemma docs (0 defects), replayed in full across all 2,751/2,751 zero-margin classes (5.2029 search CPU-h, 1,360,510 nodes, 5,470,722 terminals, bit-identical canonical SHA-256 b392db01...), checked under strict fatal UBSan across moving.cpp (1,666/1,666 cases) and all 11 active solver modes (0 trips), with 8/8 negative mutants passed.
+
+- Source: [`packing/resources/web/de-winter-1368-review-2026-12-23/README.md`](../../packing/resources/web/de-winter-1368-review-2026-12-23/README.md), [`packing/resources/web/de-winter-1368-pass2-review-2026-12-23/README.md`](../../packing/resources/web/de-winter-1368-pass2-review-2026-12-23/README.md), [`packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/replay_2751_receipt.json`](../../packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/replay_2751_receipt.json), [`packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/ubsan_receipt.json`](../../packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/ubsan_receipt.json), [`packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/mutants_receipt.json`](../../packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/mutants_receipt.json)
+- Versions run: SHA-256 `c9b520c1c12b…`, revision `1f416463539f` (s30_proof/run.py alongside plus.cc (bdc845a72a2472fc917fd5e5736995239cfa79bd11512cfe72c05ec173c44106), direct.cc (8c80f8f507ae6009c025010740e04251bb552dfbd8ada13b58d26c08c28b4362), sight.cc (de6fdd2c21e177a7e27d646a792d39f428c5a5e3d8f0752acabace8361d51b1f), and moving.cpp (f637da41160b911641f2df3edea1721102bc66b56b73f157bd442be7088f1956), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) and Claude Opus 5.6 (Anthropic) (Author GPT-6.3 Astra and checker Claude Opus 5.6 disclosed in s30_proof/README.md); authorship in common with the producer’s: people, Single-implementation counter solver audited line by line by distinct-family Gemini Pass 2 and replayed offline in full across all 2,751 classes.
+- Note: Receipts in packing/resources/web/de-winter-1368-review-2026-12-23/out/ and packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n030-de-winter-1368-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-464 |
+| `E-n030-de-winter-1368-pass2-proof-audit` | audited here | not applicable | full, 2,751 of 2,751: Full 2,751/2,751-class local replay with bit-identical canonical SHA-256 parity, strict fatal UBSan across moving.cpp (1,666/1,666) and all 11 active solver modes, 8/8 negative mutant controls, and distinct-family Gemini line-by-line audit of the Group-Width Lemma (Rays.md, SharpRays.md s1, Moving.md, ProofNinth.md, RankSpan.md) and all 13 C++ search rules. | T-464 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

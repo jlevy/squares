@@ -13146,26 +13146,24 @@ results:
     kind: upper-bound
     registered: '2026-10-07'
     landed: '2026-10-09'
-    headline: Reported `s(106) ≤ alpha_106` with a degree-32 exact side form
-    claim: >-
-      Evan Daniel reports s(106) <= alpha_106, where alpha_106 is the feasible side of the source
-      configuration and the selected root of the degree-32 integer polynomial in
-      reported-catalogue.json, new_form_claims.106, with its retained rational root interval,
-      whose ends agree to 24 places, so s(106) <= 10.822908044132847555086207… The same source asserts that
-      this polynomial is minimal; that additional algebraic assertion has not been
-      independently established here.
+    headline: Confirmed `s(106) ≤ alpha_106` with a degree-32 minimal side polynomial
+    claim: |
+      Evan Daniel’s exact algebraic characterization of Francisco Couzo’s 106-square packing (#419, reported-catalogue.json new_form_claims.106; replayed in #1361 by Joost de Winter) proves s(106) <= alpha_106, where alpha_106 is the unique isolated real root of a primitive irreducible degree-32 integer polynomial (height 35, leading coefficient 2401), so s(106) <= 10.8229080441328475550862078628886723275248…, 1.08229080442e-19 below T-098’s standing rational ceiling (relative gap 1.0e-20, max centre displacement 2.512e-15 against T-098’s exact rational certificate).
+
+      The blind Stage 4 Gemini review of 23 December 2026 verified all 106 squares and 5,565 unordered pairs across three independent exact algebraic routes (Evan Daniel’s unchanged MIT verify_exact.py, this repository’s devtools.check_algebraic_witness_independent, and audited fast.py), independently proved polynomial irreducibility, squarefreeness, unique Sturm root isolation, and exact Witness/v2 conversion binding in SymPy, and rejected all 5 archive controls plus independent adversarial mutants M1–M6.
     scope:
       n_values:
       - 106
-    verification: V0
-    confirmation: C0
+    verification: V3
+    confirmation: C3
     significance:
       score: 2
       rationale: >-
-        A reported exact algebraic form for an existing source configuration, without a new
-        verified bound: a citable detail of a packing the record already credits, S2 as
-        T-098's exact optima and T-139's more precise certificate are; a new arrangement in
-        exact form (T-126) is S3. Confirmed on 11 October.
+        Exact algebraic realization for an existing source configuration without a new
+        arrangement: a citable detail of a packing the record already credits (Francisco
+        Couzo and Evan Daniel), S2 as T-098's exact optima and T-139's more precise
+        certificate are; confirmed on 11 October and retained at S2 on V3/C3 promotion
+        (23 December 2026).
       scored: '2026-10-11'
       by: docs/project/reviews/review-2026-10-11-significance-scores.md (repository; confirms the think-8sm2 reported source intake's draft)
     novelty: previously-published
@@ -13173,53 +13171,79 @@ results:
       source_keys:
       - '[Daniel exact and local reports 2026]'
       published: '2026-10-07'
+    composition: >-
+      Not compound. V3/C3 is earned directly by E-n106-de-winter-1361-exact-replay across
+      three independent exact algebraic routes (V-evand-verify-exact,
+      V-de-winter-1361-fast-replay, and first-party V-de-winter-1361-review-audit running
+      devtools.check_algebraic_witness_independent plus SymPy polynomial/rebinding checks
+      and negative mutants M1–M6), paired with E-evand-exact-form-n106-report.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 verification subagent (distinct AI system family
+          from OpenAI Codex/GPT-6.3 Astra and Anthropic Claude)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Full three-route exact algebraic verification (verify_exact.py,
+          devtools.check_algebraic_witness_independent, and audited fast.py), SymPy
+          irreducibility/Sturm/conversion-binding audit, T-098 pose-lineage check
+          (2.512e-15), 47/47 upstream Git blob custody audit, and archive controls plus
+          independent mutants M1–M6.
+        verdict: accepted
+        covers:
+          - T-121
+          - T-122
+          - T-123
     evidence:
     - E-evand-exact-form-n106-report
+    - E-n106-de-winter-1361-exact-replay
     artifacts:
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/README.md
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/source/s12/search/exact/EXACT_FORMS.md
     - packing/devtools/evand_report_catalogue.py
+    - packing/resources/web/de-winter-1361-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/custody.json
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json
+    - docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+    controls:
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/mutants_receipt.json
     next_rung: >-
-      Acquire and bind the exact source geometry, check root identity and full feasibility
-      independently, and review any minimality claim separately.
-      Exact-value integration is tracked on jlevy/squares#811, since PR #403 closed
-      unmerged on 25 October 2026.
-    unfinished_confirmations:
-      - what: >-
-          the exact source geometry acquired and bound, and its root identity and full
-          feasibility checked independently; its price waits on the source's minpoly/data/
-          geometry, which the packet leaves out, and on an exact root-identity check
-        rung: C3
-        link: https://github.com/jlevy/squares/issues/811
-    notes: Source assertions only. No upstream checker or Lean build was executed here; retained checker
-      flags are not local verdicts. Polynomial irreducibility, minimality, published-expression equality
-      and exact geometry remain unverified. No global optimality or rigidity established. Source packings
-      are configuration-specific; later bounds at the same count receive no transferred proof.
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer family and a retained human oversight record.
+    notes: >-
+      Promoted from V0/C0 to V3/C3 on 23 December 2026 following Joost de Winter’s #1361
+      exact replay pointer and Gemini’s blind Stage 4 three-route verification. All packing
+      and exact algebraic form credits remain with Francisco Couzo and Evan Daniel (#419);
+      establishes finite feasibility and exact algebraic side identity only (no global
+      optimality, local minimality, or rigidity). Zero third-party bytes retained in Git
+      under OR-18.
   - id: T-122
     kind: upper-bound
     registered: '2026-10-07'
     landed: '2026-10-09'
-    headline: Reported `s(152) ≤ alpha_152` with a degree-40 exact side form
-    claim: >-
-      Evan Daniel reports s(152) <= alpha_152, where alpha_152 is the feasible side of the source
-      configuration and the selected root of the degree-40 integer polynomial in
-      reported-catalogue.json, new_form_claims.152, with its retained rational root interval,
-      whose ends agree to 24 places, so s(152) <= 12.830718800976609954865516… The same source asserts that
-      this polynomial is minimal; that additional algebraic assertion has not been
-      independently established here.
+    headline: Confirmed `s(152) ≤ alpha_152` with a degree-40 minimal side polynomial
+    claim: |
+      Evan Daniel’s exact algebraic characterization of Francisco Couzo’s 152-square packing (#419, reported-catalogue.json new_form_claims.152; replayed in #1361 by Joost de Winter) proves s(152) <= alpha_152, where alpha_152 is the unique isolated real root of a primitive irreducible degree-40 integer polynomial (height 52, leading coefficient 3603000625), so s(152) <= 12.8307188009766099548655164554012486973366…, 1.28307188011e-19 below T-098’s standing rational ceiling (relative gap 1.0e-20, max centre displacement 9.930e-16 against T-098’s exact rational certificate).
+
+      The blind Stage 4 Gemini review of 23 December 2026 verified all 152 squares and 11,476 unordered pairs across three independent exact algebraic routes (Evan Daniel’s unchanged MIT verify_exact.py, this repository’s devtools.check_algebraic_witness_independent, and audited fast.py), independently proved polynomial irreducibility, squarefreeness, unique Sturm root isolation, and exact Witness/v2 conversion binding in SymPy, and rejected all 5 archive controls plus independent adversarial mutants M1–M5.
     scope:
       n_values:
       - 152
-    verification: V0
-    confirmation: C0
+    verification: V3
+    confirmation: C3
     significance:
       score: 2
       rationale: >-
-        A reported exact algebraic form for an existing source configuration, without a new
-        verified bound: a citable detail of a packing the record already credits, S2 as
-        T-098's exact optima and T-139's more precise certificate are; a new arrangement in
-        exact form (T-126) is S3. Confirmed on 11 October.
+        Exact algebraic realization for an existing source configuration without a new
+        arrangement: a citable detail of a packing the record already credits (Francisco
+        Couzo and Evan Daniel), S2 as T-098's exact optima and T-139's more precise
+        certificate are; confirmed on 11 October and retained at S2 on V3/C3 promotion
+        (23 December 2026).
       scored: '2026-10-11'
       by: docs/project/reviews/review-2026-10-11-significance-scores.md (repository; confirms the think-8sm2 reported source intake's draft)
     novelty: previously-published
@@ -13227,53 +13251,79 @@ results:
       source_keys:
       - '[Daniel exact and local reports 2026]'
       published: '2026-10-07'
+    composition: >-
+      Not compound. V3/C3 is earned directly by E-n152-de-winter-1361-exact-replay across
+      three independent exact algebraic routes (V-evand-verify-exact,
+      V-de-winter-1361-fast-replay, and first-party V-de-winter-1361-review-audit running
+      devtools.check_algebraic_witness_independent plus SymPy polynomial/rebinding checks
+      and negative mutants M1–M5), paired with E-evand-exact-form-n152-report.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 verification subagent (distinct AI system family
+          from OpenAI Codex/GPT-6.3 Astra and Anthropic Claude)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Full three-route exact algebraic verification (verify_exact.py,
+          devtools.check_algebraic_witness_independent, and audited fast.py), SymPy
+          irreducibility/Sturm/conversion-binding audit, T-098 pose-lineage check
+          (9.930e-16), 47/47 upstream Git blob custody audit, and archive controls plus
+          independent mutants M1–M5.
+        verdict: accepted
+        covers:
+          - T-121
+          - T-122
+          - T-123
     evidence:
     - E-evand-exact-form-n152-report
+    - E-n152-de-winter-1361-exact-replay
     artifacts:
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/README.md
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/source/s12/search/exact/EXACT_FORMS.md
     - packing/devtools/evand_report_catalogue.py
+    - packing/resources/web/de-winter-1361-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/custody.json
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json
+    - docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+    controls:
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/mutants_receipt.json
     next_rung: >-
-      Acquire and bind the exact source geometry, check root identity and full feasibility
-      independently, and review any minimality claim separately.
-      Exact-value integration is tracked on jlevy/squares#811, since PR #403 closed
-      unmerged on 25 October 2026.
-    unfinished_confirmations:
-      - what: >-
-          the exact source geometry acquired and bound, and its root identity and full
-          feasibility checked independently; its price waits on the source's minpoly/data/
-          geometry, which the packet leaves out, and on an exact root-identity check
-        rung: C3
-        link: https://github.com/jlevy/squares/issues/811
-    notes: Source assertions only. No upstream checker or Lean build was executed here; retained checker
-      flags are not local verdicts. Polynomial irreducibility, minimality, published-expression equality
-      and exact geometry remain unverified. No global optimality or rigidity established. Source packings
-      are configuration-specific; later bounds at the same count receive no transferred proof.
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer family and a retained human oversight record.
+    notes: >-
+      Promoted from V0/C0 to V3/C3 on 23 December 2026 following Joost de Winter’s #1361
+      exact replay pointer and Gemini’s blind Stage 4 three-route verification. All packing
+      and exact algebraic form credits remain with Francisco Couzo and Evan Daniel (#419);
+      establishes finite feasibility and exact algebraic side identity only (no global
+      optimality, local minimality, or rigidity). Zero third-party bytes retained in Git
+      under OR-18.
   - id: T-123
     kind: upper-bound
     registered: '2026-10-07'
     landed: '2026-10-09'
-    headline: Reported `s(177) ≤ alpha_177` with a degree-32 exact side form
-    claim: >-
-      Evan Daniel reports s(177) <= alpha_177, where alpha_177 is the feasible side of the source
-      configuration and the selected root of the degree-32 integer polynomial in
-      reported-catalogue.json, new_form_claims.177, with its retained rational root interval,
-      whose ends agree to 23 places, so s(177) <= 13.82297973416944860009365… The same source asserts that
-      this polynomial is minimal; that additional algebraic assertion has not been
-      independently established here.
+    headline: Confirmed `s(177) ≤ alpha_177` with a degree-32 minimal side polynomial
+    claim: |
+      Evan Daniel’s exact algebraic characterization of Francisco Couzo’s 177-square packing (#419, reported-catalogue.json new_form_claims.177; replayed in #1361 by Joost de Winter) proves s(177) <= alpha_177, where alpha_177 is the unique isolated real root of a primitive irreducible degree-32 integer polynomial (height 40, leading coefficient 2401), so s(177) <= 13.8229797341694486000936530989389194393475…, 1.38229797342e-19 below T-098’s standing rational ceiling (relative gap 1.0e-20, max centre displacement 2.047e-14 against T-098’s exact rational certificate).
+
+      The blind Stage 4 Gemini review of 23 December 2026 verified all 177 squares and 15,576 unordered pairs across three independent exact algebraic routes (Evan Daniel’s unchanged MIT verify_exact.py, this repository’s devtools.check_algebraic_witness_independent, and audited fast.py), independently proved polynomial irreducibility, squarefreeness, unique Sturm root isolation, and exact Witness/v2 conversion binding in SymPy, and rejected all 5 archive controls plus independent adversarial mutants M1–M5.
     scope:
       n_values:
       - 177
-    verification: V0
-    confirmation: C0
+    verification: V3
+    confirmation: C3
     significance:
       score: 2
       rationale: >-
-        A reported exact algebraic form for an existing source configuration, without a new
-        verified bound: a citable detail of a packing the record already credits, S2 as
-        T-098's exact optima and T-139's more precise certificate are; a new arrangement in
-        exact form (T-126) is S3. Confirmed on 11 October.
+        Exact algebraic realization for an existing source configuration without a new
+        arrangement: a citable detail of a packing the record already credits (Francisco
+        Couzo and Evan Daniel), S2 as T-098's exact optima and T-139's more precise
+        certificate are; confirmed on 11 October and retained at S2 on V3/C3 promotion
+        (23 December 2026).
       scored: '2026-10-11'
       by: docs/project/reviews/review-2026-10-11-significance-scores.md (repository; confirms the think-8sm2 reported source intake's draft)
     novelty: previously-published
@@ -13281,29 +13331,57 @@ results:
       source_keys:
       - '[Daniel exact and local reports 2026]'
       published: '2026-10-07'
+    composition: >-
+      Not compound. V3/C3 is earned directly by E-n177-de-winter-1361-exact-replay across
+      three independent exact algebraic routes (V-evand-verify-exact,
+      V-de-winter-1361-fast-replay, and first-party V-de-winter-1361-review-audit running
+      devtools.check_algebraic_witness_independent plus SymPy polynomial/rebinding checks
+      and negative mutants M1–M5), paired with E-evand-exact-form-n177-report.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 verification subagent (distinct AI system family
+          from OpenAI Codex/GPT-6.3 Astra and Anthropic Claude)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Full three-route exact algebraic verification (verify_exact.py,
+          devtools.check_algebraic_witness_independent, and audited fast.py), SymPy
+          irreducibility/Sturm/conversion-binding audit, T-098 pose-lineage check
+          (2.047e-14), 47/47 upstream Git blob custody audit, and archive controls plus
+          independent mutants M1–M5.
+        verdict: accepted
+        covers:
+          - T-121
+          - T-122
+          - T-123
     evidence:
     - E-evand-exact-form-n177-report
+    - E-n177-de-winter-1361-exact-replay
     artifacts:
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/README.md
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json
     - packing/resources/web/evand-exact-and-local-reports-2026-10-07/source/s12/search/exact/EXACT_FORMS.md
     - packing/devtools/evand_report_catalogue.py
+    - packing/resources/web/de-winter-1361-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/custody.json
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/replay_receipts.json
+    - docs/project/reviews/review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md
+    controls:
+    - packing/resources/web/de-winter-1361-review-2026-12-23/out/mutants_receipt.json
     next_rung: >-
-      Acquire and bind the exact source geometry, check root identity and full feasibility
-      independently, and review any minimality claim separately.
-      Exact-value integration is tracked on jlevy/squares#811, since PR #403 closed
-      unmerged on 25 October 2026.
-    unfinished_confirmations:
-      - what: >-
-          the exact source geometry acquired and bound, and its root identity and full
-          feasibility checked independently; its price waits on the source's minpoly/data/
-          geometry, which the packet leaves out, and on an exact root-identity check
-        rung: C3
-        link: https://github.com/jlevy/squares/issues/811
-    notes: Source assertions only. No upstream checker or Lean build was executed here; retained checker
-      flags are not local verdicts. Polynomial irreducibility, minimality, published-expression equality
-      and exact geometry remain unverified. No global optimality or rigidity established. Source packings
-      are configuration-specific; later bounds at the same count receive no transferred proof.
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer family and a retained human oversight record.
+    notes: >-
+      Promoted from V0/C0 to V3/C3 on 23 December 2026 following Joost de Winter’s #1361
+      exact replay pointer and Gemini’s blind Stage 4 three-route verification. All packing
+      and exact algebraic form credits remain with Francisco Couzo and Evan Daniel (#419);
+      establishes finite feasibility and exact algebraic side identity only (no global
+      optimality, local minimality, or rigidity). Zero third-party bytes retained in Git
+      under OR-18.
   - id: T-124
     kind: restricted-optimality
     registered: '2026-10-07'
@@ -67787,6 +67865,619 @@ results:
       (Sections 2 to 7 of `T-458`’s note) or direct shrunk-board certificates would lift
       `T-462` to V3/C3; a second adversarial review with a retained human oversight record
       would reach V4/C4.
+  - id: T-463
+    kind: exact-side
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: Exact implicit/angle sides and local minimality for the last 30 counts below 325
+    claim: |
+      Joost de Winter’s exact-side corpus completion of 23 December 2026 (JoostdeWinter/square-packing, attachments/exact-sides-30.zip, MIT code / CC BY 4.0 data, issue 1385) certifies exact Krawczyk-isolated implicit/angle side descriptions, complete geometric feasibility (5,934 squares, 642,429 unordered pairs, 23,736 walls), strict pattern-preserving local minimality in the active coordinates of each reduced contact model (26 first-order positive-multiplier proofs and 5 second-order positive-curvature proofs), and short exact rational formulas in at most three half-angle tangents across all 30 remaining counts below 325 (31 packings including both standing 110listed and #1372 n = 110), completing exact side descriptions across all 324 counts n = 1..324.
+
+      Every one of the 30 listed exact sides lies strictly below its standing rational ceiling (max diff 4.1448e-15 at n = 306; <= 1.675e-19 across the other 29 counts) and matches the standing witness under D4 (<= 1.691e-6 at 306; <= 2.785e-11 elsewhere). Claims no new upper bounds and omits minimal polynomials.
+
+      The blind Stage 4 review (Gemini, third distinct AI family vs disclosed OpenAI GPT-6.3 Astra and Anthropic Claude Opus 5.6) replayed check.py (9.74 s), check.py --reject (8/8), second_check.py (2.15 s at >= 200 digits), and all 7 standalone checkers verbatim; independently re-implemented the exact integer [lo, hi] Krawczyk, geometry, and local-minimality verifier with zero shared code or trial inverses (13.155 s, kappa <= 2.08e-9, 31/31 symbolic FORMULAS.md matches); and rejected 12/12 negative mutants.
+    scope:
+      n_values:
+      - 68
+      - 90
+      - 103
+      - 105
+      - 108
+      - 110
+      - 127
+      - 131
+      - 132
+      - 155
+      - 156
+      - 176
+      - 180
+      - 181
+      - 182
+      - 204
+      - 208
+      - 211
+      - 229
+      - 232
+      - 234
+      - 238
+      - 239
+      - 264
+      - 271
+      - 272
+      - 299
+      - 305
+      - 306
+      - 308
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Substantive machine audit and exact-side corpus completion across all 30 remaining
+        counts below 325 (31 packings), completing exact side descriptions across all 324
+        counts n = 1..324 with independent exact-interval reimplementation and strict
+        reduced-model local-minimality proofs; claims no new bound or optimality value, so
+        S3 matches T-359..T-361.
+      scored: '2026-12-23'
+      by: Wave 5B Stage 5 registration, confirming S3 per docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter exact sides 30 counts 2026-12-23]'
+      published: '2026-12-23'
+    composition: >-
+      Not compound. V3/C3 is earned directly by E-de-winter-1385-exact-sides-30-replay via
+      V-de-winter-1385-review-independent (independent exact integer [lo, hi] interval
+      reimplementation with zero shared code or trial inverses, clean_room: false,
+      cross-family Gemini vs GPT-6.3 Astra and Claude Opus 5.6) corroborated by full local
+      replay of V-de-winter-1385-source-exact and 12/12 negative mutants rejected.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+        kind: adversarial
+        reviewer: >-
+          Claude Opus 5.6 (Anthropic), blind Stage 4 mathematical review lane (lane-r1385,
+          PR #1391)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Frozen clean-room source adapters and independent exact Krawczyk rebuild across
+          all 30 counts (31 packings including old and #1372 n = 110), source replay of
+          check.py, check.py --reject, and second_check.py, frontier comparisons, and
+          negative controls.
+        verdict: accepted
+        covers:
+          - T-463
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind Stage 4 mathematical review lane (third distinct AI system
+          family vs OpenAI GPT-6.3 Astra and Anthropic Claude Opus 5.6)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Line-by-line audit of PROOF.md, FORMULAS.md, and all 18 Python modules; full
+          local replay of check.py, check.py --reject, second_check.py, and 7 standalone
+          checkers; independent exact integer [lo, hi] interval reimplementation across all
+          31/31 packings (zero shared code or trial inverses); 31/31 symbolic formula
+          matches; frontier and D4 witness comparisons; and 12/12 negative mutants rejected.
+        verdict: accepted
+        covers:
+          - T-463
+    evidence:
+    - E-de-winter-1385-exact-sides-30-report
+    - E-de-winter-1385-exact-sides-30-replay
+    artifacts:
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/README.md
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/custody.json
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/replay_receipts.json
+    - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts.md
+    - docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
+    controls:
+    - packing/resources/web/de-winter-1385-review-pass2-2026-12-23/out/mutants_receipt.json
+    notes: >-
+      Registered on 23 December 2026 for jlevy/squares#1385 (Joost de Winter, MIT code /
+      CC BY 4.0 data) at V3/C3 (S3). Underlying arrangements remain credited to their
+      listed finders and improvers; minimal polynomials omitted (F4); non-blocking notes
+      F1–F5 recorded. Zero third-party source or witness bytes retained in Git under OR-18.
+    next_rung: >-
+      A second distinct adversarial review with a retained human oversight record would
+      elevate T-463 beyond V3/C3.
+  - id: T-464
+    kind: optimality
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: 's(30) = 6: de Winter’s audited computer-assisted proof across 2,751 classes (V3/C2)'
+    claim: |
+      Joost de Winter (after wlo2, Mira Cult, and Bentz; 22 December 2026, JoostdeWinter/square-packing, s30_proof/, MIT licence, issue 1368; GPT-6.3 Astra author and Claude Opus 5.6 checker disclosed) presents a computer-assisted optimality proof that s(30) = 6 for unrestricted unit-square packing with independent rotations and pairwise disjoint interiors, combining a 33-mark cover, 2,751 reflection classes, exact integer branching solvers (plus.cc, direct.cc, sight.cc), and the Group-Width Lemma closing the 164 conditional classes.
+
+      Pass 1 (Claude) independently proved the scaling reduction, 33-mark cover, 2,751-class enumeration, schedule partition, and 280 sampled classes with zero defects. Pass 2 (distinct-family Gemini, zero overlap with OpenAI or Anthropic) audited the Group-Width Lemma (Rays.md, SharpRays.md s1, Moving.md, ProofNinth.md, RankSpan.md) and all 13 C++ search rules line by line (0 defects).
+
+      Pass 2 completed the full 2,751/2,751-class local replay (5,412.1 s wall, 5.2029 search CPU-h, 1,360,510 nodes, 5,470,722 terminals, 0 wall margin, bit-identical canonical table parity with upstream evidence/full-run.csv), passed strict fatal UBSan across moving.cpp (1,666/1,666 cases) and all 11 active solver modes (0 trips), and passed 8/8 negative mutants (including an explicit strict 30-square packing at side 6.001 on class 1010).
+
+      Registered at V3/C2 (proof-audited for the prose Group-Width Lemma) under epistemics.md Scope and Composition; keeps n = 30 open on the verified C3 lane (verified_lower_bound remains T-441). Supersedes earlier #1360 and #1364 results.
+    scope:
+      n_values:
+      - 30
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open case: settles the classic open integer-optimum case
+        s(30) = 6 (first open case above 29, standing verified gap 0.10464 above T-441’s
+        5.89536), with full 2,751/2,751-class local replay and distinct-family Gemini
+        line-by-line audit of both the Group-Width Lemma and all 13 C++ search rules;
+        held at V3/C2 pending proof-assistant formalization of the prose Group-Width Lemma
+        or an independent certificate-exporting solver.
+      scored: '2026-12-23'
+      by: Wave 5B Stage 5 registration, confirming S5 per docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s30 optimality 2026-12-22]'
+      published: '2026-12-22'
+    composition: >-
+      One proof-audited entry (E-n030-de-winter-1368-pass2-proof-audit, claim: exact-value,
+      method: proof-audited, origin: audited-here, full proof block) backed by full
+      2,751/2,751-class local replay and UBSan verification of V-de-winter-1368-source-solver
+      and distinct-family Gemini line-by-line audit of the Group-Width Lemma and all 13
+      search rules, paired with E-n030-de-winter-1368-report. Under epistemics.md Scope and
+      Composition, the conditional implication (Group-Width Lemma implies s(30) = 6) is
+      replayed in full across all 2,751 classes (same-implementation), while the unconditional claim stands
+      at V3/C2 because the load-bearing Group-Width Lemma (~100 KB prose) is proof-audited
+      rather than proof-assistant-checked and the counter solver exports no proof trees.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md
+        kind: adversarial
+        reviewer: >-
+          Claude (Anthropic), blind Stage 4 review lane r30 (shares system family with
+          disclosed source checker Claude Opus 5.6; distinct from author GPT-6.3 Astra)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          First-principles re-derivation of scaling reduction, 33-mark cover, 2,751-class
+          count, schedule partition, four-view math, rankcut formula check, adversarial
+          numerical searches on Group-Width Lemma, and replay of 280 sampled classes
+          (including all 164 conditional classes).
+        verdict: accepted
+        covers:
+          - T-464
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), Pass-2 distinct-family Stage 4 mathematical and code auditor
+          (distinct from both OpenAI GPT-6.3 Astra and Anthropic Claude)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Line-by-line verification of Group-Width Lemma (Rays.md, SharpRays.md s1,
+          Moving.md, ProofNinth.md, RankSpan.md) and all 13 C++ search rules (0 defects),
+          full 2,751/2,751-class local replay (5.2029 search CPU-h, exact SHA-256
+          b392db01...), strict fatal UBSan across moving.cpp (1,666/1,666) and all 11
+          active solver modes (0 trips), and 8/8 negative mutants.
+        verdict: accepted
+        covers:
+          - T-464
+    evidence:
+    - E-n030-de-winter-1368-report
+    - E-n030-de-winter-1368-pass2-proof-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md
+    - packing/resources/web/de-winter-1368-review-2026-12-23/README.md
+    - docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+    - packing/resources/web/de-winter-1368-pass2-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/replay_2751_receipt.json
+    - packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/ubsan_receipt.json
+    - packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/lemma_audit.json
+    controls:
+    - packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/mutants_receipt.json
+    unfinished_confirmations:
+      - what: >-
+          Formalize the Group-Width Lemma prose reductions (Rays.md, SharpRays.md s1,
+          Moving.md, ProofNinth.md, RankSpan.md) in a proof assistant (or close the 164
+          conditional classes without it) and build an independent second implementation
+          or checkable proof-tree exporter for the 2,751-class search to lift T-464 to
+          unconditional V3/C3 and close n = 30 on the verified lane.
+        rung: C3
+        link: docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
+    notes: >-
+      Registered on 23 December 2026 for jlevy/squares#1368 (Joost de Winter after wlo2,
+      Mira Cult, and Bentz, MIT licence) at V3/C2 (S5). Updates packing/frontier/n-030.md
+      reported_status to proved and reported_lower_bound to 6 while keeping status: open
+      and verified_lower_bound at T-441 (21011063/3564000). Supersedes #1360 and #1364.
+      Zero third-party source bytes retained in Git under OR-18.
+    next_rung: >-
+      Formalizing the Group-Width Lemma in a proof assistant (or closing the 164
+      conditional classes without it) and adding a second independent implementation or
+      exported proof-tree checker would promote T-464 to unconditional V3/C3 (closing
+      n = 30 on the verified lane); a retained human oversight record would reach V4/C4.
+  - id: T-465
+    kind: optimality
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: FFMeat reports Lean 4 optimality and uniqueness proof for s(28) (Ellsworth)
+    claim: |
+      FFMeat (after David Ellsworth; 21 December 2026, FFMeat/packing-28-unit-squares, 121 Lean 4.36.0 files, OpenAI Codex disclosed, no open-source licence yet per F4, issue 1357) reports a Lean 4 formalization Sq28.squares_in_squares_28 proving exact optimality and uniqueness (up to board symmetry and relabeling) of David Ellsworth’s 2025 packing at n = 28, with exact algebraic side s(28) = L_* = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586… (where t in (0.27, 0.28) solves t^6 + 8t^5 - 13t^4 - 4t^3 + 3t^2 - 4t + 1 = 0), plus a stability bound up to side 5.82445.
+
+      The blind distinct-family Stage 4 Claude review (lane-r1357) found zero defects: proved statement fidelity via blind Mathlib bridge R1357.claim_of_checks, independently checked Ellsworth’s packing in Q(t) at exact L_*, scanned all 121 Lean files for 0 escape tokens, rebuilt all 86/86 proof modules and 5 test files in Lean’s kernel on standard axioms only, matched C-emission outputs on all 6 computational modules, checked the 9,094-class enumeration independently, and recomputed 9/27 decide +native evaluations returning true.
+
+      Because 18/27 decide +native evaluations (~11 to 15 CPU-h) remain unbuilt locally and no open-source licence is attached (F4), T-465 stands at V0/C1 and keeps n = 28 open on the verified lane.
+    scope:
+      n_values:
+      - 28
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open case: if confirmed, settles s(28) and uniqueness of
+        David Ellsworth’s 2025 degree-6 algebraic packing (closing the 0.077655 verified
+        gap above T-440’s 5.74678933893) in Lean 4, with all 86/86 kernel proof modules and
+        9/27 decide +native evaluations already reproduced locally.
+      scored: '2026-12-23'
+      by: Wave 5B Stage 5 registration, confirming S5 per docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[FFMeat s28 exact Lean 2026-12-21]'
+      published: '2026-12-21'
+    composition: >-
+      One reported Lean 4 optimality claim (E-n028-ffmeat-1357-lean-report,
+      reported_method: proof-assistant-checked) carrying the blind distinct-family Claude
+      Stage 4 review as its external_review (informally-verified), paired with the
+      86-module kernel rebuild and 9/27 evaluation audit
+      (E-n028-ffmeat-1357-lean-partial-replay, claim: derived-structure). Stands at V0/C1
+      because 18/27 decide +native evaluations (~11 to 15 CPU-h) have not yet been rebuilt
+      locally and an explicit open-source licence is requested (F4).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+        kind: adversarial
+        reviewer: >-
+          Claude (Anthropic), blind Stage 4 review lane lane-r1357 (bead think-9s5t,
+          distinct AI system family from OpenAI Codex)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Blind Mathlib statement bridge R1357.claim_of_checks, exact Q(t) verification of
+          Ellsworth’s packing, 121-file escape-token scan, Lean 4.36.0 kernel rebuild of
+          all 86/86 proof modules and 5 test files on standard axioms only, 9,094-class
+          independent census, C-emission digest parity, and local recomputation of 9/27
+          decide +native evaluations. Remaining 18/27 evaluations (~11 to 15 CPU-h) deferred.
+        verdict: accepted
+        covers:
+          - T-465
+    evidence:
+    - E-n028-ffmeat-1357-lean-report
+    - E-n028-ffmeat-1357-lean-partial-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+    - packing/resources/web/ffmeat-1357-review-2026-12-23/README.md
+    - packing/resources/web/ffmeat-1357-review-2026-12-23/out/selftest.json
+    - packing/resources/web/ffmeat-1357-review-2026-12-23/out/lean-controls.txt
+    unfinished_confirmations:
+      - what: >-
+          Complete local replay of the remaining 18/27 decide +native evaluations and
+          Sq28.Solution at FFMeat/packing-28-unit-squares@d0f86062a086 (with -M5800 on
+          Linux per F3) plus explicit open-source licence (F4) and owner disposition on
+          decide +native evaluation class for V3/C3 promotion.
+        rung: C3
+        link: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+        estimated_cost:
+          cpu_hours: 11
+          cpu_hours_high: 15
+          basis: >-
+            Scaled from the 8 first-pass evaluations completed locally (1.6 to 2.1x author
+            timings) across the remaining 18/27 evaluations in
+            docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md.
+          priced: '2026-12-23'
+    notes: >-
+      Registered on 23 December 2026 for jlevy/squares#1357 (FFMeat after David Ellsworth)
+      at V0/C1 (S5). Updates packing/frontier/n-028.md reported_status to proved and
+      reported_lower_bound to 5.82444461667405 while keeping status: open and
+      verified_lower_bound at T-440 (574678933893/100000000000). Explicit licence requested
+      (F4); zero third-party bytes retained in Git under OR-18.
+    next_rung: >-
+      Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h), resolving
+      licence terms (F4), and settling owner disposition on compiled decide +native
+      evaluations would lift T-465 toward V3/C3; a second adversarial review and human
+      oversight record would reach V4/C4.
+  - id: T-466
+    kind: optimality
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: Vachharajani reports Lean 4 proof of s(38) = 6 + √2/2 (Göbel)
+    claim: |
+      Poojan Vachharajani (23 December 2026, pj-mathematician/square-packing-proofs, tag v1.5.0, s38/, Apache-2.0, issue 1375 Claim 1; Claude Fable 5.2, Claude Opus 5.6, and GPT-6.2 Astra disclosed) reports a Lean 4.36.0 theorem SqPack.isOptimal_38 proving s(38) = 6 + sqrt(2)/2 = 6.7071067811865475… for unrestricted unit-square packing, meeting Frits Göbel’s 1979 diagonal-strip packing via a 45-mark cover, 11,349,632 reflection orbits, and 12,031 native_decide compiled evaluations (~2,950 core-hours recorded across multiple machines).
+
+      The blind Stage 4 Claude review (lane-r1375; same model family as lead producer Claude Fable 5.2 per finding F9) found zero defects: checked all 280 release manifest entries, verified shared SqPack/Basic.lean statement fidelity, independently checked Göbel’s 38-square packing in Q(sqrt 2), proved Lemma 1’s 45-mark cover clean-room in exact integers over 64,643 boxes, verified the 11,349,632-orbit census, and built all 141 non-evaluation library modules plus R1375Conditional.lean in Lean’s kernel on standard axioms only.
+
+      Because 0 of 12,031 native_decide evaluations (~2,950 core-hours) were replayed locally (F1) and F9 stands, T-466 stays at V0/C1 and keeps n = 38 open on the verified lane.
+    scope:
+      n_values:
+      - 38
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open case: if confirmed, settles s(38) = 6 + sqrt(2)/2,
+        open since Frits Göbel’s 1979 diagonal-strip packing (closing the 0.12704 verified
+        gap above T-441’s 6.580066127955), with the 45-mark cover, 11,349,632-orbit census,
+        and 141-module Lean 4 conditional reduction already verified locally.
+      scored: '2026-12-23'
+      by: Wave 5B Stage 5 registration, confirming S5 per docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Vachharajani s38 and families Lean 2026-12-23]'
+      published: '2026-12-23'
+    composition: >-
+      One reported Lean 4 optimality claim (E-n038-vachharajani-1375-s38-lean-report,
+      reported_method: proof-assistant-checked) carrying the blind Stage 4 review as its
+      external_review (informally-verified), paired with the 141-module kernel rebuild,
+      clean-room 45-mark cover, and orbit census
+      (E-n038-vachharajani-1375-s38-lean-partial-replay, claim: derived-structure). Stands
+      at V0/C1 because none of the 12,031 native_decide evaluations (~2,950 core-hours) has
+      been replayed locally (F1) and F9 (same model family) stands.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+        kind: adversarial
+        reviewer: >-
+          Claude Fable 5.2 (Anthropic), blind Stage 4 review lane lane-r1375 (bead
+          think-h50i; same model family as lead producer Claude Fable 5.2 per finding F9)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          280/280 manifest check, shared SqPack/Basic.lean statement bridge, clean-room
+          Q(sqrt 2) verification of Göbel’s 38-square packing, clean-room exact integer
+          45-mark cover proof (64,643 boxes), 11,349,632-orbit census, and Lean 4.36.0
+          kernel rebuild of all 141 library modules plus R1375Conditional.lean on standard
+          axioms only; 0 of 12,031 native_decide evaluations (~2,950 core-hours) replayed.
+        verdict: accepted
+        covers:
+          - T-466
+          - T-467
+    evidence:
+    - E-n038-vachharajani-1375-s38-lean-report
+    - E-n038-vachharajani-1375-s38-lean-partial-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/README.md
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/out/custody-s38.json
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/out/marks-cover.json
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/out/case-counts.json
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/out/lean-packing-38-check.json
+    unfinished_confirmations:
+      - what: >-
+          Full replay of all 12,031 native_decide evaluations (including 37 core-hours stock
+          and all 11,349,632 orbits) in s38/ at
+          pj-mathematician/square-packing-proofs@49a0236ef76e (tag v1.5.0) or an independent
+          checkable certificate replay, plus distinct-family review (F9), for V3/C3 promotion.
+        rung: C3
+        link: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+        estimated_cost:
+          cpu_hours: 2950
+          cpu_hours_high: 3500
+          basis: >-
+            Author’s recorded ~2,950 core-hours across the 37 core-hour stock and 12,031
+            native_decide part evaluations in
+            docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md.
+          priced: '2026-12-23'
+    notes: >-
+      Registered on 23 December 2026 for jlevy/squares#1375 Claim 1 (Poojan Vachharajani,
+      tag v1.5.0, Apache-2.0) at V0/C1 (S5). Updates packing/frontier/n-038.md
+      reported_status to proved and reported_lower_bound to 6 + (1/2)sqrt(2) while keeping
+      status: open and verified_lower_bound at T-441 (1316013225591/200000000000). Zero
+      third-party bytes retained in Git under OR-18.
+    next_rung: >-
+      Replaying the 12,031 native_decide evaluations (~2,950 core-hours) or exporting
+      smaller checkable certificates, together with a distinct-family review (closing F9),
+      would advance T-466 toward V3/C3; a human oversight record would reach V4/C4.
+  - id: T-467
+    kind: formalization
+    proves_kind: optimality
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: Vachharajani reports Lean 4 proofs for s(317)=18, s(477)=22, k²−5, k²−7
+    claim: |
+      Poojan Vachharajani (23 December 2026, pj-mathematician/square-packing-proofs, tag v1.5.0, Apache-2.0, issue 1375 Claims 2–4; Claude Fable 5.2, Claude Opus 5.6, and GPT-6.2 Astra disclosed) reports three Lean 4.36.0 optimality formalizations of held register results: Claim 2 formalizes s(317) = 18 (T-439) and s(477) = 22 (T-442, T-443) in k2minus7-cells-317-477/ (260,557 Lean files); Claim 3 formalizes s(k^2 - 5) = k for every k >= 9 (T-298) in k2minus5/ from the k^2 - 6 family; and Claim 4 formalizes s(k^2 - 7) = k for every k >= 22 (T-443) in k2minus7-family-lean/ with the side-23 reference board proved inside Lean.
+
+      The blind Stage 4 review (lane-r1375, Claude Fable 5.2, finding F9) verified shared SqPack/Basic.lean statement fidelity and complete k2minus5 and k2minus7-family-lean manifests, and rebuilt Claim 3’s sub_five_of_sub_six and Claim 4’s Board49.deficit_of_cover_and_prices in Lean’s kernel on standard axioms only.
+
+      Because Claim 2’s 260,557 files (not a cold build per author notes), Claim 3’s k2minus6 base, and Claim 4’s R50Price/R27TileMirrors plus 546 CPU-h small turns and 100 bands were not rebuilt locally, T-467 stands at V0/C1 while T-298, T-439, T-442, and T-443 continue to hold the underlying verified equalities.
+    scope:
+      n_values:
+      - 76
+      - 95
+      - 116
+      - 139
+      - 164
+      - 191
+      - 220
+      - 251
+      - 284
+      - 317
+      - 319
+      - 477
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: >-
+        Reports Lean 4.36.0 formalizations covering two infinite optimality families
+        (s(k^2 - 5) = k for k >= 9 and s(k^2 - 7) = k for k >= 22 with the side-23
+        reference board moved into Lean) plus bridge cases s(317) = 18 and s(477) = 22,
+        with both conditional family reductions already rebuilt in Lean’s kernel on
+        standard axioms only; matches T-444’s S4 tier.
+      scored: '2026-12-23'
+      by: Wave 5B Stage 5 registration, confirming S4 per docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Vachharajani s38 and families Lean 2026-12-23]'
+      published: '2026-12-23'
+    composition: >-
+      One reported Lean 4 formalization bundle (E-vachharajani-1375-families-lean-report,
+      reported_method: proof-assistant-checked) carrying the blind Stage 4 review as its
+      external_review (informally-verified), paired with the kernel replays of
+      sub_five_of_sub_six and Board49.deficit_of_cover_and_prices
+      (E-vachharajani-1375-families-lean-partial-replay, claim: derived-structure). Stands
+      at V0/C1 pending cold Lean replay of the 546 CPU-h small turns/100 bands, Claim 2’s
+      260,557 files, and Claim 3’s k2minus6 base.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+        kind: adversarial
+        reviewer: >-
+          Claude Fable 5.2 (Anthropic), blind Stage 4 review lane lane-r1375 (bead
+          think-h50i; same model family as lead producer Claude Fable 5.2 per finding F9)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Shared SqPack/Basic.lean statement bridge, full manifest checks on k2minus5/
+          (21/21) and k2minus7-family-lean/ (1,144/1,144), and Lean 4.36.0 kernel builds
+          of sub_five_of_sub_six and Board49.deficit_of_cover_and_prices on standard axioms
+          only; Claim 2 (260,557 files), Claim 3 k2minus6 base, and Claim 4 small turns/100
+          bands (546 CPU-h) deferred.
+        verdict: accepted
+        covers:
+          - T-466
+          - T-467
+    evidence:
+    - E-vachharajani-1375-families-lean-report
+    - E-vachharajani-1375-families-lean-partial-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/README.md
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/out/custody-k2minus5.json
+    - packing/resources/web/vachharajani-1375-review-2026-12-23/out/custody-k2minus7-family-lean.json
+    unfinished_confirmations:
+      - what: >-
+          Cold independent Lean 4.36.0 kernel replay of k2minus7-family-lean/ small turns
+          and 100 bands (~546 CPU-h plus high-RAM R50Price/R27TileMirrors), k2minus5/
+          k2minus6 base, and k2minus7-cells-317-477/ (260,557 files) at tag v1.5.0 for
+          V3/C3 formalization promotion.
+        rung: C3
+        link: docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md
+        estimated_cost:
+          cpu_hours: 546
+          cpu_hours_high: 4000
+          basis: >-
+            Author’s BUILD.md lists 546 CPU-h for k2minus7-family-lean/ small turns and
+            100 bands; Claim 2’s 260,557 Lean files scale comparably to T-444’s 283,807
+            files in docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md.
+          priced: '2026-12-23'
+    notes: >-
+      Registered on 23 December 2026 for jlevy/squares#1375 Claims 2–4 (Poojan Vachharajani,
+      tag v1.5.0, Apache-2.0) at V0/C1 (S4). Second-certificate formalizations leaving
+      verified C3 frontier bounds untouched. Zero third-party Lean files retained in Git
+      under OR-18.
+    next_rung: >-
+      Completing cold Lean 4.36.0 replays (starting with k2minus7-family-lean/ at ~546
+      CPU-h) with retained build and axiom receipts would promote T-467 to V3/C3; a
+      distinct-family review (closing F9) and human formalization reviews would reach
+      V4/C4 and V5/C5.
+  - id: T-468
+    kind: lower-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: Yubin Kim reports mark-cover lower bounds at n = 29, 41, 42 (V0/C1)
+    claim: |
+      Yubin Kim (23 December 2026, ybkim95/squares-lower-bounds, Antigravity / Gemini assistance disclosed, issue 1373) reports three computer-assisted mark-cover strict lower bounds for unrestricted unit-square packing: s(29) > 589/100 = 5.890 (33 marks, 4 omitted, 20,535 classes, +0.041 above T-461), s(41) > 137/20 = 6.850 (45 marks, 4 omitted, 37,526 classes, +0.046085 above T-440), and s(42) > 69/10 = 6.900 (45 marks, 3 omitted, 3,611 classes, +0.025 above T-438), with certificates constructed on boards 0.0002 larger.
+
+      The blind distinct-family Stage 4 Claude review (lane-rlb) verified all three mark covers and exact orbit class counts clean-room, read mark_prover.cpp for soundness, and replayed declared class samples with zero defects (321/20,535 at 29, 293/37,526 at 41, and 301/3,611 at 42 by source engine / 107 by clean-room engine).
+
+      The subsequent full-replay addendum (PR #1388) replayed all 20,535/20,535 classes at n = 29 on both engines plus all 37,526/37,526 at n = 41 and 3,611/3,611 at n = 42 on mark_prover with zero errors. Because the repository still carries no open-source licence and attribution to #1363 and #1357 was requested (F2/Q3), T-468 remains at V0/C1 and keeps the verified lane at T-461, T-440, and T-438.
+    scope:
+      n_values:
+      - 29
+      - 41
+      - 42
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: >-
+        Reports substantial strict lower-bound gains at three open small-n cases
+        (n = 29: +0.041 above T-461, n = 41: +0.046 above T-440, n = 42: +0.025 above
+        T-438) via mark-cover exclusion with verified covers, orbit counts, and zero-defect
+        sampled exclusions; leaves all three cases open, matching S3 lower-bound advances.
+      scored: '2026-12-23'
+      by: Wave 5B Stage 5 registration, confirming S3 per docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
+      published: '2026-12-23'
+    composition: >-
+      One reported lower-bound entry (E-yubin-kim-1373-lower-report,
+      reported_method: interval-certified) carrying the blind distinct-family Claude Stage
+      4 review as its external_review (informally-verified), paired with the clean-room
+      cover, orbit-count, and sampled-exclusion audit (E-yubin-kim-1373-review-audit,
+      claim: derived-structure). Stands at V0/C1 because full 5.3 CPU-h replay across all
+      61,672 classes and licence/attribution clarification (F1, F2) remain pending.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+        kind: adversarial
+        reviewer: >-
+          Claude (Fable 5.2), blind Stage 4 review lane lane-rlb (bead think-ofdu,
+          distinct AI system family from Antigravity / Gemini)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-23'
+        scope: >-
+          Clean-room exact rational cover checks (33, 45, 45 marks), dual-method orbit
+          counts (20,535, 37,526, 3,611), line-by-line reading of mark_prover.cpp, and
+          declared sampled exclusions (321 at 29, 293 at 41, 301 at 42) with 0 defects;
+          full 5.3 CPU-h replay and licence/attribution deferred (F1, F2).
+        verdict: accepted
+        covers:
+          - T-468
+    evidence:
+    - E-yubin-kim-1373-lower-report
+    - E-yubin-kim-1373-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-B29.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-B41.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-B42.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-B29-sample.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-B41-sample.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-B42-sample.json
+    unfinished_confirmations:
+      - what: >-
+          Full local replay of all 20,535 + 37,526 + 3,611 = 61,672 classes at
+          ybkim95/squares-lower-bounds@229359883bbc (~5.3 CPU-h) plus explicit open-source
+          licence and attribution to #1363/#1357 (F1, F2) for V3/C3 promotion.
+        rung: C3
+        link: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+        estimated_cost:
+          cpu_hours: 5.3
+          cpu_hours_high: 8
+          basis: >-
+            Author’s recorded 2,371 s on 8 threads (~5.3 CPU-h) across all three counts in
+            docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md.
+          priced: '2026-12-23'
+    notes: >-
+      Registered on 23 December 2026 for jlevy/squares#1373 (Yubin Kim) at V0/C1 (S3).
+      Updates reported_lower_bound on packing/frontier/n-{029,041,042}.md while keeping
+      verified_lower_bound unchanged at T-461 (5849/1000), T-440 (21262232997/3125000000),
+      and T-438 (55/8). Explicit licence and attribution to #1363/#1357 requested (F2);
+      zero third-party source bytes retained in Git under OR-18.
+    next_rung: >-
+      Completing the full 5.3 CPU-h local replay across all 61,672 classes and resolving
+      licence and attribution (F2) would promote T-468 to V3/C3; a second adversarial
+      review and human oversight record would reach V4/C4.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

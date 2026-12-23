@@ -253,10 +253,10 @@ def test_a_fraction_shows_its_decimal_and_a_name_stays_whole(
     # 10.2885.
     # Since 15 December 2026 T-403 (#1246) held both lanes at n = 149 (superseded by T-440
     # on 19 December 2026); n = 26 carries T-391's terminating 1113/200 = 5.565 verified
-    # lower bound beside T-384's reported optimality claim, and n = 42 carries T-438's
-    # terminating 55/8 = 6.875 on its reported lower bound.
+    # lower bound beside T-384's reported optimality claim, and n = 42 carries T-468's
+    # terminating 69/10 = 6.9 on its reported lower bound.
     assert rows["n-26"]["cells"][column("Verified lower")]["approx"] == ["= 5.565"]
-    assert rows["n-42"]["cells"][column("Reported lower")]["approx"] == ["= 6.875"]
+    assert rows["n-42"]["cells"][column("Reported lower")]["approx"] == ["= 6.9"]
     assert all(cell["approx"] == [] for cell in rows["n-1"]["cells"])
     assert rows["n-11"]["cells"][column("Reported lower")]["broken"] == []
     for width in WIDTHS:

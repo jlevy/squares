@@ -1,0 +1,85 @@
+{
+  "schema": "squares.review.summary/v1",
+  "review_date_utc": "2026-12-23",
+  "subject": "GitHub issue #1361 (SquareMath-419-Replay.zip): exact algebraic replay for T-121, T-122, T-123 (n = 106, 152, 177) and secondary comparison of 41 quadratic forms from #419",
+  "reviewed_head_commit": "50611d022ddbb274ae1bc9d7872b6ed7a1bee0ad",
+  "verdict": "ACCEPTED for finite feasibility and exact algebraic side identity",
+  "blocking_findings": 0,
+  "rungs": {
+    "T-121": {
+      "n": 106,
+      "current": "V0/C0",
+      "recommended": "V3/C3",
+      "significance": "S2",
+      "degree": 32,
+      "standing_minus_exact": "1.08229080442e-19",
+      "rel_gap": "1.0e-20"
+    },
+    "T-122": {
+      "n": 152,
+      "current": "V0/C0",
+      "recommended": "V3/C3",
+      "significance": "S2",
+      "degree": 40,
+      "standing_minus_exact": "1.28307188011e-19",
+      "rel_gap": "1.0e-20"
+    },
+    "T-123": {
+      "n": 177,
+      "current": "V0/C0",
+      "recommended": "V3/C3",
+      "significance": "S2",
+      "degree": 32,
+      "standing_minus_exact": "1.38229797342e-19",
+      "rel_gap": "1.0e-20"
+    },
+    "T-120": {
+      "n": 102,
+      "current": "V0/C0",
+      "recommended": "V3/C3 (superseded configuration; T-193 holds house by 1.34598e-3)",
+      "significance": "S2",
+      "degree": 8,
+      "standing_minus_exact": "-1.34598374447e-3"
+    },
+    "quadratic_41_secondary": {
+      "total": 41,
+      "tighter_vs_main": 27,
+      "superseded_vs_main": 14,
+      "recommended_action": "All 41 pass both fast.py and Evan Daniel's verify_exact.py (41/41 VALID locally in 540.32 s wall) plus SymPy irreducibility/isolation; 27 strictly tighten standing verified rational ceilings by 4.51e-36 to 7.23e-15 (max at n=150) and match reported radicals exactly. Adoption into exact-side-register.json / case records belongs to the exact-side adoption track (think-ot5c / #811) after pinning the MIT-licensed upstream archives."
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "minor",
+      "summary": "No licence file or header covers the 9 new scripts and 3 prose documents authored for Joost de Winter in SquareMath-419-Replay.zip; Evan Daniel's upstream witnesses and verify_exact.py carry MIT (LICENSE-Daniel.txt) and the Squares files carry MIT/CC BY 4.0 (LICENSE-Squares.txt). Non-blocking for T-121..T-123 promotion."
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "summary": "AI-disclosure discrepancy: issue #1361 states 'GPT-6.3 Astra did the work.' whereas README.md states 'Codex prepared the review and new scripts.' and REPLY.md states 'OpenAI Codex'. Recorded verbatim without inference."
+    },
+    {
+      "id": "F3",
+      "severity": "note",
+      "summary": "Converted witnesses witnesses/{106,152,177}.json.gz pass devtools.check_algebraic_witness_independent and rebind exactly to Evan Daniel's poses, but omit full Witness/v2 publication metadata (claim/provenance block), as METHOD.md explicitly notes."
+    },
+    {
+      "id": "F4",
+      "severity": "note",
+      "summary": "Archive pins jlevy/squares at 08087d53720f8e91101497bdc3f36a83ca5ba06f; audited against live main 50611d022ddbb274ae1bc9d7872b6ed7a1bee0ad with zero diff across all 48 tracked frontier and checker paths."
+    },
+    {
+      "id": "F5",
+      "severity": "note",
+      "summary": "In SquareMath-419-Replay.zip itself, the 41 quadratic forms were verified via fast.py and algebra.py only (not converted to Witness/v2); this review additionally replayed all 41 quadratic forms on Evan Daniel's unchanged verify_exact.py locally (41/41 VALID, 540.32 s wall), giving two independent exact routes on all 45 forms and three routes on T-121..T-123."
+    }
+  ],
+  "staged_artifacts": [
+    "review-2026-12-23-de-winter-1361-t121-t123-exact-replay.md",
+    "SUMMARY.json",
+    "custody.json",
+    "replay_receipts.json",
+    "mutants_receipt.json"
+  ]
+}

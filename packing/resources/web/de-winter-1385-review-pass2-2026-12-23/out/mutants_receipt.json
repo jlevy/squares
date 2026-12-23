@@ -1,0 +1,116 @@
+{
+  "date_utc": "2026-12-23",
+  "total_mutants": 12,
+  "rejected_count": 12,
+  "all_rejected": true,
+  "mutants": [
+    {
+      "id": "M1a",
+      "title": "Box midpoint perturbed by 1e-185 (breaks Krawczyk contraction)",
+      "target": "systems/root68.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "('not a strict contraction', 0)",
+      "wall_s": 0.0044
+    },
+    {
+      "id": "M1b",
+      "title": "Box radius inflated to 1e-5 (breaks derivative contraction)",
+      "target": "systems/root68.json",
+      "rejected": true,
+      "error_type": "AssertionError",
+      "error_msg": "coordinate enclosure",
+      "wall_s": 0.014
+    },
+    {
+      "id": "M2",
+      "title": "Contact equation constant perturbed by 1e-12 (exact scaled integer)",
+      "target": "systems/root103.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "('not a strict contraction', 0)",
+      "wall_s": 0.0044
+    },
+    {
+      "id": "M3a",
+      "title": "Negate contact eq & inverse column (contraction passes; local-min sign/multiplier must fail)",
+      "target": "systems/root68.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "('contact necessity', 68)",
+      "wall_s": 0.028
+    },
+    {
+      "id": "M3b",
+      "title": "Negate a Lagrange multiplier on 2nd-order case n=306",
+      "target": "three/root306.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "residual too large",
+      "wall_s": 0.0995
+    },
+    {
+      "id": "M4a",
+      "title": "Shrink side L by 1e-12 on pinwheel n=271",
+      "target": "three/root271.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "residual too large",
+      "wall_s": 0.045
+    },
+    {
+      "id": "M4b",
+      "title": "Shrink side L by 1e-12 on band n=127 (geometric wall & contraction failure)",
+      "target": "earlier/bands/n127.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "pair",
+      "wall_s": 0.0486
+    },
+    {
+      "id": "M5",
+      "title": "Tiny 1e-12 overlap between two non-touching free squares in n=211 (equations untouched!)",
+      "target": "earlier/pinwheels/root211.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "pair 92 89",
+      "wall_s": 0.0667
+    },
+    {
+      "id": "M6a",
+      "title": "Corrupt angle formula coefficient at n=132 (-12 -> -11)",
+      "target": "systems/formulas.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "('identity',)",
+      "wall_s": 0.045
+    },
+    {
+      "id": "M6b",
+      "title": "Corrupt angle formula constant at n=211 (+1)",
+      "target": "quick/formulas_all.py",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "Cramer identity",
+      "wall_s": 0.0368
+    },
+    {
+      "id": "M7",
+      "title": "Rounding direction check: floor vs ceiling on n=308 side_rounded_up_18",
+      "target": "sides.csv",
+      "rejected": true,
+      "error_type": "AssertionError",
+      "error_msg": "",
+      "wall_s": 0.0008
+    },
+    {
+      "id": "M8",
+      "title": "Negate Hessian inverse block on 2nd-order case n=208 (concave saddle must be rejected)",
+      "target": "systems/root208.json",
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_msg": "('curvature', 208)",
+      "wall_s": 0.3805
+    }
+  ]
+}

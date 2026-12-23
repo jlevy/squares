@@ -16919,10 +16919,10 @@ occurrences:
     path: packing/frontier/n-028.md
     record_key: '28'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: FFMeat
   start: 0
-  end: 9
-  label: de Winter
+  end: 6
+  label: FFMeat
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -16961,10 +16961,10 @@ occurrences:
     path: packing/frontier/n-029.md
     record_key: '29'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Yubin Kim
   start: 0
   end: 9
-  label: de Winter
+  label: Yubin Kim
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17146,10 +17146,10 @@ occurrences:
     path: packing/frontier/n-038.md
     record_key: '38'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Vachharajani
   start: 0
-  end: 9
-  label: de Winter
+  end: 12
+  label: Vachharajani
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17230,10 +17230,10 @@ occurrences:
     path: packing/frontier/n-041.md
     record_key: '41'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Yubin Kim
   start: 0
   end: 9
-  label: de Winter
+  label: Yubin Kim
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17242,10 +17242,10 @@ occurrences:
     path: packing/frontier/n-042.md
     record_key: '42'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Karakuş
+  expected_text: Yubin Kim
   start: 0
-  end: 7
-  label: Karakuş
+  end: 9
+  label: Yubin Kim
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -38408,6 +38408,198 @@ occurrences:
   end: 38
   label: Vachharajani
   role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact replay T121 T123 2026-12-21]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact replay T121 T123 2026-12-21]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact sides 30 counts 2026-12-23]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact sides 30 counts 2026-12-23]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s30 optimality 2026-12-22]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s30 optimality 2026-12-22]'
+    field: /credit
+  expected_text: de Winter after wlo2, Mira Cult, Bentz
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s30 optimality 2026-12-22]'
+    field: /credit
+  expected_text: de Winter after wlo2, Mira Cult, Bentz
+  start: 16
+  end: 20
+  label: wlo2
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s30 optimality 2026-12-22]'
+    field: /credit
+  expected_text: de Winter after wlo2, Mira Cult, Bentz
+  start: 22
+  end: 31
+  label: Mira Cult
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s30 optimality 2026-12-22]'
+    field: /credit
+  expected_text: de Winter after wlo2, Mira Cult, Bentz
+  start: 33
+  end: 38
+  label: Bentz
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s28 exact Lean 2026-12-21]'
+    field: /authors/0
+  expected_text: FFMeat
+  start: 0
+  end: 6
+  label: FFMeat
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s28 exact Lean 2026-12-21]'
+    field: /credit
+  expected_text: FFMeat after Ellsworth
+  start: 0
+  end: 6
+  label: FFMeat
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s28 exact Lean 2026-12-21]'
+    field: /credit
+  expected_text: FFMeat after Ellsworth
+  start: 13
+  end: 22
+  label: Ellsworth
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s38 and families Lean 2026-12-23]'
+    field: /authors/0
+  expected_text: Vachharajani
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s38 and families Lean 2026-12-23]'
+    field: /credit
+  expected_text: Vachharajani
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
+    field: /authors/0
+  expected_text: Yubin Kim
+  start: 0
+  end: 9
+  label: Yubin Kim
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
+    field: /credit
+  expected_text: Yubin Kim
+  start: 0
+  end: 9
+  label: Yubin Kim
+  role: credited-contributor
   disposition: unresolved
   evidence: []
   note: Identity review pending.

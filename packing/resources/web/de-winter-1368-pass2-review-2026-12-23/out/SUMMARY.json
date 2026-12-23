@@ -1,0 +1,77 @@
+{
+  "schema": "pass2_stage4_summary_v1",
+  "date": "2026-12-23",
+  "issue": 1368,
+  "claim": "s(30) = 6",
+  "significance": "S5",
+  "pinned_repo": "JoostdeWinter/square-packing",
+  "pinned_commit": "1f416463539f3f92fbbd0c2ed602846517ac54ee",
+  "folder": "s30_proof/",
+  "folder_tree": "f4324268aa2bef0a29e88869c65596ef1f174465",
+  "reviewer": {
+    "system_family": "Gemini",
+    "role": "independent distinct-family Pass-2 Stage 4 mathematical and code auditor",
+    "independence_note": "Distinct model family from both disclosed source author (OpenAI GPT-6.3 Astra) and source checker / Pass-1 reviewer (Anthropic Claude)."
+  },
+  "mathematical_verdict": "accepted_no_errors_found",
+  "epistemic_verdict": {
+    "recommended_unconditional_rung": "V3/C2 (or conservatively V3/C1 on the unconditional claim alongside V3/C3 reproduced with the producer's code on the conditional implication Group-Width Lemma implies s(30) = 6)",
+    "alternative_owner_policy_rung": "V3/C3 (reproduced with the producer's code) if the owner admits the line-by-line audited Group-Width Lemma as an audited geometric rule of an interval-certified suite rather than an unexecuted proof-audited premise",
+    "epistemics_md_citations": [
+      "epistemics.md Verification (V3 permits method: proof-audited with a proof block and interval-certified with passing replay)",
+      "epistemics.md Reported Formal Proofs and Source Builds (lines 107-118: a published or audited proof of a premise is read, not run, and discharges nothing for C3; until executed, a conditional theorem stands as the implication)",
+      "epistemics.md Confirmation (C2 vs C3 predicates) and Scope and Composition (line 379: compound claim takes minimum rung of load-bearing parts on both axes)",
+      "epistemics.md The Independence Ladder (reproduced with the producer's code vs independent-implementation; single-implementation counter solver without tree certificates remains same-implementation)"
+    ],
+    "remaining_blockers_for_unconditional_C3_or_C4": [
+      "Formalize the prose reductions of the Group-Width Lemma (Rays.md, SharpRays.md s1, Moving.md, ProofNinth.md, RankSpan.md) in a proof assistant, or close the 164 conditional classes without it.",
+      "Export checkable proof-tree certificates or build an independent second implementation of the 2,751-class search (F1), plus human oversight for rung 4."
+    ]
+  },
+  "replay_2751": {
+    "status": "FULL PASS",
+    "classes_passed": 2751,
+    "classes_total": 2751,
+    "total_nodes": 1360510,
+    "total_terminals": 5470722,
+    "max_wall_margin_ticks": 0,
+    "wall_sec": 5412.1,
+    "search_cpu_sec": 18730.268,
+    "search_cpu_hours": 5.2029,
+    "canonical_deterministic_sha256": "b392db01f90582a61799a3556fabb9be1d7068a13606ec48d47d035385f3122e",
+    "exact_parity_with_upstream": true
+  },
+  "ubsan": {
+    "moving_cpp_1666_cases": "PASS (0 UBSan trips, 0 unresolved)",
+    "solver_classes_checked": 13,
+    "distinct_active_modes_covered": 11,
+    "total_ubsan_trips": 0,
+    "exact_counter_parity": true
+  },
+  "mutants": {
+    "passed": 8,
+    "total": 8,
+    "highlights": [
+      "M1: 25- and 29-square strict packings retained under UBSan",
+      "M2: explicit strict 30-square packing at side 6.001 (gap = -500) on class 1010 refused to close in direct.cc (INCOMPLETE), resolving Pass-1 F5",
+      "M3: disabling rankcut on near-grid class 1010 fails to close at limit 1000 (>652 actual nodes), proving F2 is load-bearing",
+      "M4: 1-byte tamper in initial-64 rejected by initial.py",
+      "M5: inflated chord radius h[k]+50000 rejected by controls",
+      "M6: moving.cpp bad B rejected at compile time by static_assert and removed diagonal split leaves unresolved 1",
+      "M7: live fatal UBSan signed 64-bit overflow trap aborts with diagnostic",
+      "M8: perturbed rankcut W=450000 diverges from reference tree on class 1010 (627 vs 652 nodes, 666 vs 824 trims)"
+    ]
+  },
+  "audits": {
+    "f2_group_width_lemma": "verified line by line (Rays.md s1-4, SharpRays.md s1, Moving.md, ProofNinth.md s1-6, RankSpan.md s1-6, count.py, ninth.py, grid.py, patterns.py, moving.cpp); 0 mathematical or numerical gaps; F7/Q3 unpinned slope-1/10 citation has zero unproved carryover",
+    "f1_cpp_search_rules": "verified line by line across all 13 rules, all 11 active modes, plus.cc/direct.cc/sight.cc and all 8 headers + route.h; 0 soundness, rounding, sign, or overflow defects found; architectural single-implementation counter-output limitation remains"
+  },
+  "staged_files": [
+    "SUMMARY.json",
+    "replay_2751_receipt.json",
+    "ubsan_receipt.json",
+    "mutants_receipt.json",
+    "lemma_audit.json",
+    "review-2026-12-23-de-winter-1368-s30-pass2-audit.md"
+  ]
+}

@@ -417,6 +417,16 @@ poster_credits:
             - "[GeiserX issue 1040 2026-11-19]"
             - "[GeiserX/squares-in-squares]"
 
+    - label: "FFMeat"
+      entity_kind: "handle"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-21"
+          horizon_min_n: 28
+          sources:
+            - "[FFMeat s28 exact Lean 2026-12-21]"
+            - "T-465"
+
     - label: "Fitzharding"
       contributor_id: "oscar-fitzharding"
       entity_kind: "person"
@@ -848,6 +858,19 @@ poster_credits:
           sources:
             - "[Khalili Gharabaghi s44 cover 2026-10-29]"
             - "T-252"
+
+    - label: "Kim"
+      entity_kind: "person"
+      aliases:
+        - "Yubin Kim"
+        - "ybkim95"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-23"
+          horizon_min_n: 29
+          sources:
+            - "[Yubin Kim n29 n41 n42 lower 2026-12-23]"
+            - "T-468"
 
     - label: "Kodaj"
       entity_kind: "person"
@@ -1380,10 +1403,12 @@ poster_credits:
       credits:
         - category: "lower_bounds"
           first_date: "2026-12-15"
-          horizon_min_n: 190
+          horizon_min_n: 38
           sources:
             - "[Vachharajani s190 Lean 2026-12-15]"
+            - "[Vachharajani s38 and families Lean 2026-12-23]"
             - "T-421"
+            - "T-466"
         - category: "optimality"
           first_date: "2026-12-15"
           horizon_min_n: 190

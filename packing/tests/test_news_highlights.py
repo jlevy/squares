@@ -324,28 +324,41 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The three 20 December S5 items (Viktor Bystrov's Lean 4 formalization report T-451,
-    # Mira Cult / Gold14526's confirmed s(18) = (7 + sqrt(7))/2 optimality T-383 with
-    # companion audit T-455, and wlo2 / Joost de Winter's confirmed s(31) = 6 optimality
-    # T-382 with companion audit T-459) lead the box. Earlier S5 items stay in the archive.
+    # The three 23 December S5 items (Joost de Winter's audited s(30) = 6 proof T-464 at
+    # V3/C2, FFMeat's reported Lean 4 s(28) proof T-465 at V0/C1, and Poojan Vachharajani's
+    # reported Lean 4 s(38) and infinite-family proofs T-466/T-467 at V0/C1) lead the box.
+    # Earlier S5 items stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
-        "bystrov-s18-lean4-formalization-t451",
-        "mira-cult-gold14526-s18-optimality-confirmed",
-        "wlo2-de-winter-t382-s31-proved",
+        "de-winter-t464-s30-audited",
+        "ffmeat-t465-s28-lean-reported",
+        "vachharajani-t466-t467-s38-families-lean",
     ]
-    bystrov = cards["bystrov-s18-lean4-formalization-t451"]
+    s30 = cards["de-winter-t464-s30-audited"]
+    assert 'datetime="2026-12-23"' in s30
+    assert "T-464" in s30
+    assert "V3/C2" in s30
+    s28 = cards["ffmeat-t465-s28-lean-reported"]
+    assert 'datetime="2026-12-23"' in s28
+    assert "T-465" in s28
+    assert "V0/C1" in s28
+    s38 = cards["vachharajani-t466-t467-s38-families-lean"]
+    assert 'datetime="2026-12-23"' in s38
+    assert "T-466" in s38
+    assert "T-467" in s38
+    assert "V0/C1" in s38
+    bystrov = archive_cards["bystrov-s18-lean4-formalization-t451"]
     assert 'datetime="2026-12-20"' in bystrov
     assert "T-451" in bystrov
     assert "V0/C1" in bystrov
-    s18 = cards["mira-cult-gold14526-s18-optimality-confirmed"]
+    s18 = archive_cards["mira-cult-gold14526-s18-optimality-confirmed"]
     assert 'datetime="2026-12-20"' in s18
     assert "T-383" in s18
     assert "T-455" in s18
     assert "V3/C3" in s18
-    s31 = cards["wlo2-de-winter-t382-s31-proved"]
+    s31 = archive_cards["wlo2-de-winter-t382-s31-proved"]
     assert 'datetime="2026-12-20"' in s31
     assert "T-382" in s31
     assert "T-459" in s31
@@ -463,6 +476,10 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             ("Joshua Levy", "joshua-levy"),
             ("Marc Leonard Overbeck", "marc-leonard-overbeck"),
         ),
+        "de-winter-t464-s30-audited": (("Joost de Winter", "joost-de-winter"),),
+        "vachharajani-t466-t467-s38-families-lean": (
+            ("Poojan Vachharajani", "poojan-vachharajani"),
+        ),
     }
     home = news_highlights.render(document)
     archive = render_changelog.render_news(document)
@@ -477,9 +494,11 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
-        assert "bystrov-s18-lean4-formalization-t451" in cards
-        assert "wlo2-de-winter-t382-s31-proved" in cards
+        assert "de-winter-t464-s30-audited" in cards
+        assert "vachharajani-t466-t467-s38-families-lean" in cards
         if every:
+            assert "bystrov-s18-lean4-formalization-t451" in cards
+            assert "wlo2-de-winter-t382-s31-proved" in cards
             assert "wlo2-s27-exact-optimality" in cards
             assert "fitzharding-n19-reported-proof" in cards
         for identifier, people in expected.items():
