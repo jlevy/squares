@@ -1926,6 +1926,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+    role: review
+    authority: record
+    lifecycle: retained
 collections:
   - pattern: packing/contributors/people/*.md
     role: registry
