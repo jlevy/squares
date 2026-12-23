@@ -1303,13 +1303,17 @@ def test_home_news_box_opens_on_its_levels_and_its_compact_filter_widens_it(
         for score in sorted(widened):
             page.locator(f'[data-news-filters] button[data-news-score="{score}"]').focus()
             page.keyboard.press(" ")
+        # At least one significance level always stays selected (cannot deselect all).
+        last_score = max(widened)
         seen = page.evaluate(NEWS_FILTERS)
-        assert seen["scores"] == []
-        assert seen["count"] == "No news matches these filters"
-        assert seen["empty"]
-        assert not visible()
+        assert seen["scores"] == [str(last_score)]
+        assert seen["count"] == spoken({last_score})
+        assert not seen["empty"]
+        assert visible() == newest({last_score})
         page.locator('[data-news-filters] button[data-news-score="3"]').focus()
         page.keyboard.press("Enter")
+        page.locator(f'[data-news-filters] button[data-news-score="{last_score}"]').focus()
+        page.keyboard.press(" ")
         assert visible() == newest({3})
         assert urlsplit(page.url).query == ""
         page.locator("a[data-news-carry]").click()
@@ -1890,19 +1894,25 @@ def test_news_facets_history_bookmarks_and_shared_meters(
         page.locator("[data-news-reset]").click()
         check({4, 5})
         open_topics()
-        for topic in used_topics:
+        ordered_topics = [
+            button.get_attribute("data-news-topic") or ""
+            for button in page.locator("button[data-news-topic]").all()
+        ]
+        for topic in ordered_topics:
             page.locator(f'button[data-news-topic="{topic}"]').click()
-        check({4, 5}, set())
-        assert parse_qs(urlsplit(page.url).query)["news-topics"] == ["none"]
+        # At least one topic stays selected; the final click cannot clear the group.
+        check({4, 5}, {ordered_topics[-1]})
+        assert parse_qs(urlsplit(page.url).query)["news-topics"] == [ordered_topics[-1]]
         page.locator("[data-news-reset]").click()
         check({4, 5})
         assert "news-topics" not in parse_qs(urlsplit(page.url).query)
         for score in (4, 5):
             button = page.locator(f'button[data-news-score="{score}"]')
             button.tap() if width == 390 else button.click()
-        check(set())
-        assert parse_qs(urlsplit(page.url).query)["news-s"] == ["none"]
-        for score in (3, 4, 5):
+        # At least one significance level stays selected (S5 remains active).
+        check({5})
+        assert parse_qs(urlsplit(page.url).query)["news-s"] == ["5"]
+        for score in (3, 4):
             page.locator(f'button[data-news-score="{score}"]').click()
         check({3, 4, 5})
         page.locator("[data-news-reset]").click()
@@ -1911,6 +1921,11 @@ def test_news_facets_history_bookmarks_and_shared_meters(
         check({3, 4, 5})
         page.go_forward(wait_until="load")
         check({4, 5})
+        # An explicit empty URL still shows the empty-state notice, centered.
+        page.goto(f"{ORIGIN}news.html?reader=kept&news-topics=none", wait_until="load")
+        check({4, 5}, set())
+        sync_api.expect(page.locator("[data-news-empty]")).to_be_visible()
+        sync_api.expect(page.locator("[data-news-empty]")).to_have_css("text-align", "center")
         low = max(
             (entry for entry in entries if entry["significance"]["score"] < 4),
             key=lambda entry: len(entry["summary"]) + len(entry.get("details", "")),
