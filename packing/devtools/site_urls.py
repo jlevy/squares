@@ -387,14 +387,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-375.html": (
-        460_000,
+        500_000,
         (
             "Broad 95-count lower-bound scope history and prepared exact bounds measure "
             "367,140 bytes in hosted run 47907146488 on 7 December 2026, past the 300,000 "
             "default result ceiling; the ceiling moved to 420,000. On 19 December 2026, "
             "once T-424..T-429 join its counts, hosted CI on PR #1340 measures 425,500 "
-            "bytes, past 420,000, so the ceiling moves to 460,000 as a measured choice, "
-            "leaving 34,500 bytes of headroom. Byte measurement only; timing is owed under "
+            "bytes, past 420,000, so the ceiling moved to 460,000. On 23 December 2026, "
+            "once T-460..T-462 join, hosted CI on PR #1386 measures 460,064 bytes, past "
+            "460,000, so the ceiling moves to 500,000 as a measured choice, leaving "
+            "39,936 bytes of headroom. Byte measurement only; timing is owed under "
             "think-v4me."
         ),
     ),
