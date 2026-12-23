@@ -13,7 +13,7 @@ It assumes no background in the project’s methods.
 Continue with *Square Packing, Search, and Proof* for linear programs, exact
 certificates, search, regularization, global optimality proofs, and asymptotic proof
 methods. For the live asymptotic bounds, general theorems, and open questions discussed
-in both tutorials, see [Asymptotics](asymptotics.html).
+in both tutorials, see [Asymptotic Frontier](asymptotics.html).
 
 </div>
 

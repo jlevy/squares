@@ -1940,8 +1940,8 @@ of Karakuş’s `#1245` comment) and narrowing $7 \le n_2 \le 43$; deciding non-
 plateaus, algebraic degree growth, bounded-angle waste $W_m(s)$, tiling strictness
 $s(k^2 n) < k\thinspace s(n)$, and plateau-optimality with free motion; and closing the
 `V4/C4` human peer-review gap across all 2025–2026 asymptotic theorems.
-See [Asymptotics on squaremath.org](https://squaremath.org/asymptotics.html), Evan
-Daniel’s
+See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html),
+Evan Daniel’s
 [Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html),
 and
 [`Sqpack/Conjectures.lean`](https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean).
@@ -2285,7 +2285,7 @@ An optional system is used only to rederive one constant.
 | implementation methods and solver tooling | [Algorithms and Tooling](docs/project/research/research-2026-08-22-square-packing-algorithms-and-tooling.md) |
 | why pointing should beat scaling | [A Search Philosophy](docs/project/research/research-2026-08-23-search-philosophy-and-landscape-cartography.md) |
 | what is known for every $n \le 324$ | [`frontier/`](packing/frontier/README.md) |
-| large-`n` asymptotics, general theorems, open problems, and historical errata | [Asymptotics on squaremath.org](https://squaremath.org/asymptotics.html) and [`asymptotic-waste-bounds.yaml`](packing/frontier/asymptotic-waste-bounds.yaml) |
+| large-`n` asymptotics, general theorems, open problems, and historical errata | [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) and [`asymptotic-waste-bounds.yaml`](packing/frontier/asymptotic-waste-bounds.yaml) |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

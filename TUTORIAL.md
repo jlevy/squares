@@ -381,8 +381,8 @@ Two distinctions prevent misreading asymptotic results:
    linear area $\Omega(k)$ and eventually loses to multi-angle $O(k^{3/5})$
    constructions.
 
-See [Asymptotics on squaremath.org](https://squaremath.org/asymptotics.html) for the
-complete tables, crossover plots, general theorems, open problems, and documented
+See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) for
+the complete tables, crossover plots, general theorems, open problems, and documented
 historical errata.
 
 ## 8. Further Reading
@@ -424,7 +424,7 @@ historical errata.
 | --- | --- |
 | Linear programs, exact arithmetic, search and proofs | [Advanced Tutorial: Square Packing, Search, and Proof](TUTORIAL-ADVANCED.md) |
 | Current bounds, sources and witnesses for each size | [The frontier](packing/frontier/README.md) |
-| Large-`n` asymptotics, general theorems, open problems and errata | [Asymptotics on squaremath.org](https://squaremath.org/asymptotics.html) |
+| Large-`n` asymptotics, general theorems, open problems and errata | [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) |
 | How historical record packings were found | [How Record Square Packings Are Found](https://squaremath.org/papers/square-packing-methods-survey.html) |
 | The complete eleven-square argument | [Eleven-Square Optimality](https://squaremath.org/papers/n11-optimality-review.html) |
 | Evidence grades, confirmation and credit | [Epistemics](epistemics.md) |

@@ -12,10 +12,10 @@ All of it is generated from the record in this repository.
 
 **On the website:** [News](https://squaremath.org/news.html) ·
 [Changelog](https://squaremath.org/changelog.html) ·
-[Atlas](https://squaremath.org/atlas.html) ·
-[Frontier Survey](https://squaremath.org/frontier.html) ·
-[Results](https://squaremath.org/results.html) ·
-[Asymptotics](https://squaremath.org/asymptotics.html) ·
+[Visual Atlas](https://squaremath.org/atlas.html) ·
+[Finite Frontier](https://squaremath.org/frontier.html) ·
+[Asymptotic Frontier](https://squaremath.org/asymptotics.html) ·
+[Results Table](https://squaremath.org/results.html) ·
 [Explanations](https://squaremath.org/papers.html) ·
 [About](https://squaremath.org/about.html)
 
@@ -57,8 +57,8 @@ with its credit and
 The most significant since August 2026:
 
 - **Asymptotic and general-theorem frontier
-  ([Asymptotics](https://squaremath.org/asymptotics.html)):** complementing the finite
-  $n \le 324$ frontier, the site tracks large-`n` bounds on wasted space
+  ([Asymptotic Frontier](https://squaremath.org/asymptotics.html)):** complementing the
+  finite $n \le 324$ frontier, the site tracks large-`n` bounds on wasted space
   $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ (Karakuş Lean `V3/C3` lower bound with
   ineffective constant; Bui 2025 and McClenagan 2026 unrefereed, unformalized upper
   bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş

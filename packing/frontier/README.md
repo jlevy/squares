@@ -582,8 +582,8 @@ certificate’s replay command.
    gives: `validate_schemas` and `check_results` on the records, then
    `render_results --update`, `render_evidence_inventory --update`,
    `render_research_tables` and `render_results_headline`; never edit inside a generated
-   view’s markers. The site’s overview renders the results table, the recent results and
-   the frontier survey from the same records (`render_overview`).
+   view’s markers. The site’s overview renders the Results Table, the recent results and
+   the Finite Frontier from the same records (`render_overview`).
    `packing-validate --records` runs those checks and the related record checks; it does
    not replace certificate replay or the full checkpoint.
    Complete the remaining publication steps too: regenerate affected atlas exports,
@@ -766,7 +766,7 @@ among them.
   [`asymptotic-waste-bounds.yaml`](asymptotic-waste-bounds.yaml),
   [`general-theorems.yaml`](general-theorems.yaml),
   [`open-questions.yaml`](open-questions.yaml), and
-  [Asymptotics on squaremath.org](https://squaremath.org/asymptotics.html)
+  [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html)
 - The narrative and mathematics:
   [Square-Packing Research Report](../../docs/project/research/research-2026-08-22-packing-11-unit-squares.md)
 - Algorithms, verification, and tooling:
