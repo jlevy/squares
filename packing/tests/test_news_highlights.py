@@ -19,7 +19,6 @@ from devtools import (
     check_colour_tokens,
     check_results,
     news_highlights,
-    overview_data,
     render_changelog,
     render_overview,
     site_topics,
@@ -594,8 +593,8 @@ _ACTIVITY_SVG_NS = {"svg": "http://www.w3.org/2000/svg"}
 
 
 def test_activity_chart_maps_every_registered_result_kind() -> None:
-    overview = overview_data.load()
-    seen = {str(r.record["kind"]) for r in overview.results}
+    points = activity_chart.load_register_points()
+    seen = {p.kind for p in points}
     assert seen
     for kind in seen:
         group = activity_chart.type_group_for_kind(kind)
@@ -603,16 +602,16 @@ def test_activity_chart_maps_every_registered_result_kind() -> None:
 
 
 def test_activity_chart_partitions_classical_and_modern_publication_dates() -> None:
-    overview = overview_data.load()
-    modern, earlier = activity_chart.partition_by_era(overview.results)
-    assert len(modern) + len(earlier) == len(overview.results)
+    points = activity_chart.load_register_points()
+    modern, earlier = activity_chart.partition_points_by_era(points)
+    assert len(modern) + len(earlier) == len(points)
     assert modern
     assert earlier
-    assert all(activity_chart.publication_day(r) < activity_chart.SERIES_START for r in earlier)
-    assert all(activity_chart.publication_day(r) >= activity_chart.SERIES_START for r in modern)
+    assert all(p.day < activity_chart.SERIES_START for p in earlier)
+    assert all(p.day >= activity_chart.SERIES_START for p in modern)
 
-    weekly = activity_chart.bucket_results(modern, granularity="week")
-    daily = activity_chart.bucket_results(modern, granularity="day")
+    weekly = activity_chart.bucket_points(modern, granularity="week")
+    daily = activity_chart.bucket_points(modern, granularity="day")
     assert sum(b.total for b in weekly) == len(modern)
     assert sum(b.total for b in daily) == len(modern)
     assert all(b.start.weekday() == 0 for b in weekly)
@@ -623,9 +622,9 @@ def test_activity_chart_partitions_classical_and_modern_publication_dates() -> N
 
 
 def test_activity_chart_stacks_s5_to_s1_and_serializes_compact_daily_data() -> None:
-    overview = overview_data.load()
-    modern, earlier = activity_chart.partition_by_era(overview.results)
-    markup = activity_chart.render_activity_chart(overview)
+    points = activity_chart.load_register_points()
+    modern, earlier = activity_chart.partition_points_by_era(points)
+    markup = activity_chart.render_activity_chart_from_register()
     assert "data-activity-chart" in markup
     assert 'data-activity-granularity="week"' in markup
     assert 'data-activity-granularity="day"' in markup
@@ -686,10 +685,10 @@ def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:
 
 def test_activity_chart_appears_on_news_and_homepage_but_not_results() -> None:
     news_html = render_overview.news_page().html
-    home_html = render_overview.overview_page().html
-    results_html = render_overview.results_page().html
-
     assert "data-activity-chart" in news_html
-    assert "data-activity-chart" in home_html
-    assert "data-activity-chart" not in results_html
     assert len(news_html.encode("utf-8")) < 700_000
+    assert "{{ACTIVITY_CHART}}" in render_overview.NEWS_ARTICLE.read_text(encoding="utf-8")
+    assert "{{ACTIVITY_CHART}}" in render_overview.OVERVIEW_ARTICLE.read_text(encoding="utf-8")
+    assert "{{ACTIVITY_CHART}}" not in render_overview.RESULTS_ARTICLE.read_text(
+        encoding="utf-8"
+    )

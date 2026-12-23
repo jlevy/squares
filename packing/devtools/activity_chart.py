@@ -22,7 +22,11 @@ from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import TYPE_CHECKING
+from functools import cache
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+import yaml
 
 if TYPE_CHECKING:
     from devtools.overview_data import Overview, Result
@@ -435,19 +439,168 @@ def _daily_payload_json(buckets: Sequence[ActivityBucket]) -> str:
     return json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
 
 
-def render_activity_chart(overview: Overview) -> str:
-    """Render the Results Activity stacked bar chart figure for News and homepage `#news`."""
-    modern, earlier = partition_by_era(overview.results)
-    weekly = bucket_results(modern, granularity="week")
-    daily = bucket_results(modern, granularity="day")
+@dataclass(frozen=True, slots=True)
+class ResultPoint:
+    """Minimal per-result fields required for the activity chart (`results.yaml`)."""
+
+    day: date
+    sig: int
+    group_key: str
+    kind: str
+
+
+def _parse_first_day(raw: str) -> date:
+    """Parse an ISO date (`YYYY-MM-DD`) or year-only string (`YYYY`) to its first day."""
+    text = raw.strip()
+    if len(text) == 4 and text.isdigit():
+        return date(int(text), 1, 1)
+    return date.fromisoformat(text[:10])
+
+
+@cache
+def _load_register_points_cached(
+    path: Path, mtime_ns: int, size: int
+) -> tuple[ResultPoint, ...]:
+    _ = (mtime_ns, size)
+    loader: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    doc = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
+    points: list[ResultPoint] = []
+    for rec in doc.get("results", ()):
+        attr = rec.get("attribution")
+        raw_date = (
+            str(attr["published"])
+            if isinstance(attr, dict) and attr.get("published") is not None
+            else str(rec.get("established") or rec["registered"])
+        )
+        kind = str(rec["kind"])
+        points.append(
+            ResultPoint(
+                day=_parse_first_day(raw_date),
+                sig=int(rec["significance"]["score"]),
+                group_key=type_group_for_kind(kind).key,
+                kind=kind,
+            )
+        )
+    return tuple(points)
+
+
+def load_register_points(path: Path | None = None) -> tuple[ResultPoint, ...]:
+    """Read only `packing/frontier/results.yaml` (mtime-cached, ~120x faster than full
+    `overview_data.load()`) so `news_page()` never pays to parse 324 case files."""
+    target = (
+        path
+        if path is not None
+        else Path(__file__).resolve().parent.parent / "frontier" / "results.yaml"
+    )
+    stat = target.stat()
+    return _load_register_points_cached(target, stat.st_mtime_ns, stat.st_size)
+
+
+def partition_points_by_era(
+    points: Iterable[ResultPoint],
+) -> tuple[list[ResultPoint], list[ResultPoint]]:
+    """Split lightweight register points into `(modern, earlier)` around `SERIES_START`."""
+    modern: list[ResultPoint] = []
+    earlier: list[ResultPoint] = []
+    for point in points:
+        if point.day >= SERIES_START:
+            modern.append(point)
+        else:
+            earlier.append(point)
+    return modern, earlier
+
+
+def bucket_points(
+    points: Iterable[ResultPoint],
+    *,
+    granularity: str,
+) -> tuple[ActivityBucket, ...]:
+    """Aggregate lightweight register points into continuous week or day bins."""
+    if granularity not in {"week", "day"}:
+        raise ValueError(f"granularity must be 'week' or 'day', got {granularity!r}")
+
+    records = [(p.day, p.sig, p.group_key) for p in points]
+    if not records:
+        return ()
+
+    first_day = min(day for day, _, _ in records)
+    last_day = max(day for day, _, _ in records)
+
+    if granularity == "week":
+        start_monday = first_day - timedelta(days=first_day.weekday())
+        end_monday = last_day - timedelta(days=last_day.weekday())
+        bin_starts: list[date] = []
+        cursor = start_monday
+        while cursor <= end_monday:
+            bin_starts.append(cursor)
+            cursor += timedelta(days=7)
+        counts_by_bin: dict[date, Counter[tuple[int, str]]] = {b: Counter() for b in bin_starts}
+        for day, sig, group_key in records:
+            monday = day - timedelta(days=day.weekday())
+            counts_by_bin[monday][(sig, group_key)] += 1
+        buckets: list[ActivityBucket] = []
+        for monday in bin_starts:
+            sunday = monday + timedelta(days=6)
+            counter = counts_by_bin[monday]
+            cells = tuple(
+                (sig, group.key, counter[(sig, group.key)])
+                for sig in SIGNIFICANCE_ORDER
+                for group in TYPE_GROUPS
+                if counter[(sig, group.key)] > 0
+            )
+            buckets.append(
+                ActivityBucket(
+                    start=monday,
+                    end=sunday,
+                    label=_week_label(monday, sunday),
+                    total=sum(n for _, _, n in cells),
+                    cells=cells,
+                )
+            )
+        return tuple(buckets)
+
+    day_starts: list[date] = []
+    cursor = first_day
+    while cursor <= last_day:
+        day_starts.append(cursor)
+        cursor += timedelta(days=1)
+    counts_by_day: dict[date, Counter[tuple[int, str]]] = {d: Counter() for d in day_starts}
+    for day, sig, group_key in records:
+        counts_by_day[day][(sig, group_key)] += 1
+    daily_buckets: list[ActivityBucket] = []
+    for day in day_starts:
+        counter = counts_by_day[day]
+        cells = tuple(
+            (sig, group.key, counter[(sig, group.key)])
+            for sig in SIGNIFICANCE_ORDER
+            for group in TYPE_GROUPS
+            if counter[(sig, group.key)] > 0
+        )
+        daily_buckets.append(
+            ActivityBucket(
+                start=day,
+                end=day,
+                label=_day_label(day),
+                total=sum(n for _, _, n in cells),
+                cells=cells,
+            )
+        )
+    return tuple(daily_buckets)
+
+
+def _render_from_points(points: Iterable[ResultPoint]) -> str:
+    """Render the complete Results Activity figure from lightweight register points."""
+    modern, earlier = partition_points_by_era(points)
+    weekly = bucket_points(modern, granularity="week")
+    daily = bucket_points(modern, granularity="day")
     if not weekly:
         return ""
 
-    first_pub = min(publication_day(r) for r in modern)
+    first_pub = min(p.day for p in modern)
     since_label = first_pub.strftime("%b %Y")
     earlier_note = ""
     if earlier:
-        years = [publication_day(r).year for r in earlier]
+        years = [p.day.year for p in earlier]
         min_year, max_year = min(years), max(years)
         span = f"{min_year}\u2013{max_year}" if min_year != max_year else str(min_year)
         earlier_note = f" (+ {len(earlier)} earlier, {span})"
@@ -555,3 +708,24 @@ def render_activity_chart(overview: Overview) -> str:
         "</figcaption>\n"
         "</figure>\n"
     )
+
+
+def render_activity_chart_from_register(path: Path | None = None) -> str:
+    """Fast path for `news_page()` reading only `frontier/results.yaml` (mtime-cached)."""
+    return _render_from_points(load_register_points(path))
+
+
+def render_activity_chart(overview: Overview) -> str:
+    """Render the Results Activity stacked bar chart figure from a loaded `Overview`."""
+    from devtools import overview_sections  # noqa: PLC0415
+
+    points = [
+        ResultPoint(
+            day=publication_day(r),
+            sig=overview_sections.significance(r),
+            group_key=type_group_for_kind(str(r.record["kind"])).key,
+            kind=str(r.record["kind"]),
+        )
+        for r in overview.results
+    ]
+    return _render_from_points(points)

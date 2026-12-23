@@ -1660,14 +1660,14 @@ def atlas_page(
 
 def news_page() -> Page:
     """Public contribution and launch announcements, grouped by day."""
-    from devtools import activity_chart, overview_data, render_changelog  # noqa: PLC0415
+    from devtools import activity_chart, render_changelog  # noqa: PLC0415
 
-    overview = overview_data.load()
+    news_markup = render_changelog.render_news(render_changelog.load())
     markdown = _template_markdown(
         NEWS_ARTICLE,
         {
-            "ACTIVITY_CHART": activity_chart.render_activity_chart(overview),
-            "NEWS": render_changelog.render_news(render_changelog.load()),
+            "ACTIVITY_CHART": activity_chart.render_activity_chart_from_register(),
+            "NEWS": news_markup,
         },
     )
     return kpress_page(
