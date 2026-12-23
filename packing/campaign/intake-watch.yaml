@@ -4281,3 +4281,296 @@ repositories:
       their entries hold when they were looked at on 17 December at 15:57Z, and no
       issue newer than 1318 existed. JoostdeWinter/square-packing was still at its
       94b9193 read, and the sweep named no other watched repository without an owner.
+  # The triage and records pass of 23 December 2026, lane-t1223 (think-1h4i): issues 1357
+  # to 1373 entered, the closes of 1132 and 1355, and the reads the sweep of main 08087d5
+  # listed without an owner.
+  - url: https://github.com/evand/square-packing
+    read_through: 29682e12531023d646c6ca2e59dce8316f381f6f
+    read_on: '2026-12-23'
+    bead: think-xnuy
+    note: >-
+      Nineteen commits of 15 to 20 December (02:50:39Z on the 15th to 18:49:46Z on the
+      20th) past the c314477 read. Ten are notes. b55995f adds
+      notes/clean-band-2026-12-16.md with three programs: an explicit upper bound s(k^2 +
+      1) - k < 3/(2k)^(1/3) - k^(-2/3) for every k >= 1, which it labels
+      computer-assisted, against Kearney and Shiu's second-order term; the constant
+      3/2^(1/3) as sharp for a grid with one straight band with upright ends; and s(k^2 +
+      m) - k = (1 + o(1)) m/(2k) for k^(3/5) << m <= k. Its status update says Hakan
+      Karakuş has since closed the exponent gap at k^(-2/5) (Hakkush-07/square-packing at
+      8be3389, think-unl7), so that its sections 1 and 2 are what stands. 6ed44b5 to
+      4028ea2 add and repair notes/two-orientations-2026-12-16.md with four programs: for
+      k^2 + 1 squares at angle 0 or one common angle in a square of side k + eps, eps >= c
+      k^(-1/3) is proved for straight rows with a free end (Theorem 5), two crossing
+      straight bands (Corollary 8), tapered crossing bands under stated conditions
+      (Theorem 10) and, with no assumption on the arrangement, tilts of at most B k^(-1/2)
+      (Theorem 11); the general case is a stated conjecture that reduces to an open Lemma
+      L. Both notes say nothing is in Lean and no second person has reviewed them; referee
+      passes were by AI agents. 9c9139d adds a handoff under tasks/two-orientations/.
+      e85f472 adds a conjecture to site/www/problems.html and search/WISHLIST.md: no
+      optimal packing for n > 209 is both four-fold symmetric and single-tilt at an angle
+      other than 45 degrees. 3858c65 and 29682e1 revise the s(110) survey page
+      (site/www/landscape110.html and its data): a census of local minima at 110, by the
+      commit message 1,294 reduced to 1,228 after exact solves, 139 of 208 certified; it
+      states no side below the record's and claims no bound, and #1372 of 22 December
+      reports a smaller packing at 110 from another source. The other six (b614f95,
+      506660e, 8845dc9, 91c8771, 4023391 and d21b925) change the search tooling under
+      search/packer/ alone. No certificate, pose or lean-above-int file changes, so the
+      pins of the evand packets stand. No issue reports the two notes' statements. They
+      are asymptotic or restricted statements the record does not hold, by the source's
+      own labels unreviewed, so think-xnuy holds them and the owner decides import or
+      read. Read from a clone made without a checkout, by `git log --name-status` and `git
+      show`. Not imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 6e51f3b4fa4dfd233ae5b3d99cdba45ed1c8ac5a
+    read_on: '2026-12-23'
+    bead: think-c2ve
+    note: >-
+      Three commits past 27aca0c, the source of #1333: 0f2f47e (19:30:06Z on 20 December,
+      "orientations and tilt", 151 files), 570d273 (09:19:36Z on 21 December, "improve
+      formalization and math display in markdowns", 214 files) and the head 6e51f3b
+      (22:35:41Z on 22 December, "new orientation and tilt results", 122 files); 436 files
+      and about 52,000 added lines in all. They add results/orientations.md, a new results
+      page, with Lean modules under SquarePacking/WastedSpace/ (Chords, BoundedTilt,
+      FixedOrientations, OrientationThreshold, CompressionAngles, NonintegerOptima and
+      more) and six new papers under papers/, among them "Three orientations suffice for
+      optimal-order square packing", "Three orientations are necessary at large noninteger
+      optima", "How many orientations does strict compression need", "Two-orientation
+      square packing near integers", "Tilt scales and one extra square" and "Which tilt
+      thresholds can be sharp together". The page states, for packings limited to j
+      orientations at side L away from integers, minimum waste of order L with one
+      orientation, L^(2/3) with two and L^(3/5) with three or more; transition scales
+      k^(-1/3) above and k^(-1/2) below an integer for two orientations; that for all
+      sufficiently large n the two-orientation minimum side equals s(n) exactly when s(n)
+      is an integer, every noninteger optimum in that range using at least three
+      inclinations; the least number of deletions that lets a k by k grid shrink, of order
+      k^(1/2), k^(2/5) and k^(3/8) with two, three and four or more orientations; the
+      extra side for k^2 + 1 tiles, of order 1, k^(-1/3) and k^(-2/5); and counts of tiles
+      tilted by at least x when the waste is O(L^(3/5)). 570d273 also restructures Lean
+      files of results the record holds from this source,
+      SquarePacking/Finite/SixDeletions and SevenDeletions (#1309, #1333) and
+      Finite/Goebel, adds Finite/Patches and CubePacking/Sixteen modules, and changes
+      verification/external/; whether any statement the record cites changed was not
+      compared, and the packets' pins are by commit and stand. No issue reports the
+      orientation and tilt statements, and the asymptotic record holds none of them, so
+      think-c2ve holds them and the owner decides import or read. Apache-2.0 code and CC
+      BY 4.0 papers by the repository's licence files. Read from a clone made without a
+      checkout, by `git log --name-status` and `git show`. Not imported, nothing retained,
+      nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 08087d53720f8e91101497bdc3f36a83ca5ba06f
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1356: the 64 commits past the 1acaf03 read, thirteen merges from #1323
+      of 17 December to #1356 of 20 December (23:37:07Z). #1323 is the records pass of
+      lane rec1217p. #1334, #1341 and #1342 land stage 4 reviews (Gold14526's #1286, #1287
+      and #1314; upper bounds and the k^2 - 7 reports; #1325 and #1333), and #1340 the k^2
+      - 6 registrations. The owner's waves of 19 and 20 December follow: #1343 (2A, six
+      houses), #1345 (2B), #1346 (2C), #1347 (2D), #1349 (2E, T-383 at V3/C3 closing n =
+      18), #1353 (wave 3, T-180 at V3/C3 with T-456), #1354 (3B, T-457 and T-458 for #1351
+      and #1352) and #1356 (wave 4, T-382 at V3/C3 closing n = 31 with T-459). The
+      register grows from 423 to 459 results over the range, on 522 changed files. Main
+      retains all of it. Nothing to import. Looked at on 23 December 2026 from 05:00Z:
+      issues 1357 to 1373 were not in the record and are entered in this pass with triage
+      pending; the project replies of 20 December that closed #1132 and #1355, and the
+      author's comments of 21 December on #1279 and #1355, are recorded in this pass;
+      `check_requests --github` then reported no difference between the record and the
+      live issues. The seventeen new issues took the `intake` label and #1363 and #1373
+      `n-29`. No issue newer than 1373 existed.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-af3u
+    note: >-
+      Fifteen commits past 370c42d, from 73e7c01 (07:55:47Z on 20 December) to the head
+      c2621e8 (21:03:43Z on 22 December). 73e7c01 changes twelve files of
+      lower_bounds_dec19_area/ (the two line checkers, seven line logs, replay.py, README
+      and checksums): by its message the checkers now sort row segments by left end and
+      then right end and the logs come from a rerun; that folder, which 370c42d added, is
+      a source of #1344. fef99ce and f3e1105 add eight_deletions_dec20/, the source of
+      #1351 and #1352 (T-457, T-458), and a51d037 adds s31_chords_dec20/, the source of
+      #1355 (T-459); main's reviews of 20 December pin them and retain no source bytes.
+      5e11533 ("Correct credits: name the AI models that did the work") changes 22 files
+      by 40 insertions and 20 deletions: READMEs, notes and checksum files of
+      above324_from_n297, attachments, lower_bounds_2026_11_19, lower_bounds_dec18,
+      lower_bounds_dec19_area, n262, n295, s20_1227_verification, s20_proof and
+      s20_w1_independent, and the root README; some of those paths are retained by packets
+      of this record at earlier commits, whose pins are by commit and stand, and the
+      changed credit lines were not compared with the record's. The other ten each add one
+      folder that one issue of 21 or 22 December reports, each entered in
+      result-requests.yaml in this pass with triage pending and an import bead: bbd21c9
+      kaggle_level_dec21 (#1359, think-f1qt); 578a2f9 s30_598_dec21 (#1360, think-trmi);
+      a6fbeda s29_5849_dec21 and s30_small_rotations_dec21 (#1363, think-qx0o, and #1364,
+      think-xhkx); 4d8c219 kaggle_level_dec22 (#1365, think-zp5u); c14a9b1 n464_n509_n817
+      (#1366, think-bpb5); 5e64fda n861 (#1367, think-13u1); 1f41646 s30_proof (#1368,
+      think-af3u); 56464fc n862 (#1370, think-tunx); 0272b77 n932 (#1371, think-989c);
+      c2621e8 n110 (#1372, think-iq86). #1365 and #1366 were opened by the account
+      JoostdeWinter641; every commit carries one author identity. No packet retains any of
+      the ten folders. This read is think-af3u's, the import of #1368's candidate proof of
+      s(30) = 6; the ten reads below name the other beads. The sweep of 23 December also
+      lists nine commits that a pin contains and whose changed paths no packet retains,
+      from d5599d1 to 370c42d (17 to 19 December): d5599d1, 294c1eb, d5f316a, 1bc0993,
+      3448143, 8a1b4c4, d0c696d, abc2080 and 370c42d. Among them are the sources of #1325,
+      #1330 and #1332, reviewed on main with no source bytes retained; this pass builds no
+      packet and writes no read for them, and they stay listed for the owner. Read from a
+      clone made without a checkout, by `git log --name-status` and `git show`. Not
+      imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-f1qt
+    note: >-
+      Read through c2621e8, as above. bbd21c9 adds kaggle_level_dec21/, the certified
+      packings at 548 and 693 that jlevy/squares#1359 reports; no packet retains it, and
+      think-f1qt imports it once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-trmi
+    note: >-
+      Read through c2621e8, as above. 578a2f9 adds s30_598_dec21/, the lower bound s(30)
+      >= 299/50 that jlevy/squares#1360 reports; no packet retains it, and think-trmi
+      imports it once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-qx0o
+    note: >-
+      Read through c2621e8, as above. a6fbeda adds s29_5849_dec21/, the lower bound s(29)
+      > 5849/1000 that jlevy/squares#1363 reports; no packet retains it, and think-qx0o
+      imports it once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-xhkx
+    note: >-
+      Read through c2621e8, as above. a6fbeda adds s30_small_rotations_dec21/, the two
+      near-axis statements at 30 that jlevy/squares#1364 reports; no packet retains it,
+      and think-xhkx imports it once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-zp5u
+    note: >-
+      Read through c2621e8, as above. 4d8c219 adds kaggle_level_dec22/, the certified
+      packings at 593, 735, 924 and 925 that jlevy/squares#1365 reports; no packet retains
+      it, and think-zp5u imports it once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-bpb5
+    note: >-
+      Read through c2621e8, as above. c14a9b1 adds n464_n509_n817/, the certified packings
+      at 464, 509 and 817 that jlevy/squares#1366 reports; no packet retains it, and
+      think-bpb5 imports it once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-13u1
+    note: >-
+      Read through c2621e8, as above. 5e64fda adds n861/, the certified packing at 861
+      that jlevy/squares#1367 reports; no packet retains it, and think-13u1 imports it
+      once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-tunx
+    note: >-
+      Read through c2621e8, as above. 56464fc adds n862/, the certified packing at 862
+      that jlevy/squares#1370 reports; no packet retains it, and think-tunx imports it
+      once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-989c
+    note: >-
+      Read through c2621e8, as above. 0272b77 adds n932/, the certified packing at 932
+      that jlevy/squares#1371 reports; no packet retains it, and think-989c imports it
+      once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
+    read_on: '2026-12-23'
+    bead: think-iq86
+    note: >-
+      Read through c2621e8, as above. c2621e8 adds n110/, the certified packing at 110
+      that jlevy/squares#1372 reports; no packet retains it, and think-iq86 imports it
+      once the owner's questions in its entry are answered.
+  - url: https://github.com/MichaelLLi/packing-26-unit-squares
+    read_through: eb9815785e40585624ef3a09f673246af86a99d4
+    read_on: '2026-12-23'
+    note: >-
+      One commit of 18 December (14:40:25Z) past the c0386a1 read, "Add the diagnostic
+      compilations on the node to the record of the second build", on 20 files under
+      records/recorded_build_2026-12-12/ alone: its README, a new table
+      cluster/diagnostics.tsv, nine job logs under cluster/diagnostics/ and nine scripts
+      under cluster/scripts/. By its message the node ran 12 diagnostic compilations in 9
+      jobs outside the run's task list, two of TreeFacts.C_8_10_13_17_g0 and ten of the
+      index, and the logs have the home folder and the account replaced. It adds to the
+      record of the build of 12 to 14 December that #1114's queued ask about a complete
+      producer build concerns (think-h94p); it changes no proof source, tree or statement,
+      and no bound. Nothing to import. Read from a clone made without a checkout, by `git
+      log --name-status` and `git show`. Not imported, nothing retained, nothing checked,
+      nothing run.
+  - url: https://github.com/pj-mathematician/square-packing-proofs
+    read_through: aec8b4a3f8841665944851c0e36f079c0c1041b9
+    read_on: '2026-12-23'
+    bead: think-5xc6
+    note: >-
+      Twenty-six commits past e544dcb (v1.3.0): 73854e6 (19 December, a Zenodo DOI), 24
+      upload commits of 23 December (00:00:01Z to 00:00:24Z, "upload part N of 24 of the
+      v1.4.0 folder") and the head aec8b4a (03:48:12Z on 23 December), tagged v1.4.0,
+      "s(38) = 6 + sqrt 2 / 2, s(317) = 18, s(477) = 22, s(k^2 - 5) = k for every k >= 9",
+      by Poojan Vachharajani. By `git log --name-status` they add k2minus7-cells-317-477/
+      (about 260,600 Lean files with receipts and tools), s38/ (260 Lean files, parts,
+      receipts, PROOF.md, verify.sh, licences) and k2minus5/ (three Lean overlay modules
+      and receipts), and change the root README, CITATION.cff and .zenodo.json.
+      s38/README.md states the Lean 4 theorem SqPack.isOptimal_38, s(38) = 6 + sqrt 2 / 2:
+      Göbel's packing is optimal, by 11,349,632 cases excluded by a search program written
+      and proved correct in Lean and run as compiled code (native_decide, 12,031
+      evaluations, about 2,950 core-hours on 192-core machines), so that by its own words
+      the theorem rests on Lean's compiler and runtime and is not checked by the kernel
+      alone; it names AI assistance from Claude Fable 5.2, Claude Opus 5.6 and GPT-6.2
+      Astra. The commit message calls isOptimal_317 and isOptimal_477 kernel-checked on
+      the three standard axioms, and s(k^2 - 5) = k for k >= 9 a kernel-checked corollary
+      of the deficit-six theorem of k2minus6-k9/. Against the record: n = 38 is open,
+      between the verified lower bound 1316013225591/200000000000 = 6.580066127955 (T-441)
+      and the verified upper bound 6 + sqrt 2 / 2, so the s(38) theorem would close a case
+      and is new to the record. s(317) = 18 is proved in the record (T-439, de Winter,
+      #1325); 477 = 22^2 - 7 is covered by the k^2 - 7 reports of #1330 and of this
+      source's v1.3.0; and s(k^2 - 5) = k is in the record for k >= 7 (T-298, Khalili and
+      Gharabaghi) and at k = 6 (T-382), so those three are second proofs or
+      formalizations. No issue on jlevy/squares carries any of the four as of 23 December
+      (the newest is #1373), so think-5xc6 holds them. The stated cost of the s(38) run is
+      far above the owner's 40 CPU-hour item cap. Apache-2.0 by the earlier entries for
+      this source. Read from a clone made without a checkout, by `git log --name-status`
+      and `git show`. Not imported, nothing retained, nothing checked, nothing run. Only
+      README-level text and the commit messages were read; no Lean file was opened.
+  - url: https://github.com/ViktorBystrov72/math
+    read_through: e21b29198891f879234659aae904a12e63660175
+    read_on: '2026-12-23'
+    note: >-
+      The first read of this repository, which the entry for jlevy/squares#1293 cites at
+      b8287de (T-451's source, the bystrov-1293-review-2026-12-16 packet). Twenty-four
+      commits past that pin, of 13 to 15 December. Two touch the 18-square paths, f99ebf4
+      (one line of a follow-up report, correcting Pertti Hämäläinen's name) and 19d05a9
+      (research/pack-18-squares/formal/pack18.tex and pack18.pdf, a typeset account of the
+      Lean formalization, with the root README), both of 13 December and both already
+      described in the entry for #1293. The other 22 are other mathematics: OEIS A250351
+      (row and column theorems, a superlinear lower bound for column orders, limiting
+      spectrum) under research/oeis-a250351 and results/oeis-a250351 with ConjectureLab
+      Lean files, and partial results on attainment in O'Rourke's three-dimensional sofa
+      problem under research/orourke-3d-sofa; 365 files changed since 19d05a9. Nothing
+      under research/pack-18-squares changes after 19d05a9, no statement of the 18-square
+      theorem changes by the commit messages, and no bound changes. Nothing to import.
+      Read from a clone made without a checkout, by `git log --name-status` and `git
+      show`. Not imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/vitamoon/vitamoon
+    read_through: 25f5d73cb9ffd8285a0d08daba41a898bfdbdd2e
+    read_on: '2026-12-23'
+    note: >-
+      Two commits of 17 December (17:21:34Z and 17:23:32Z) past the d8b6574 read, "update
+      00" and "Update 000", on README.md alone: the profile text of the account (location,
+      education, a list of roles and interests reworded, a list of hackathon projects
+      removed). Nothing about square packing changes, and the n = 264 certificate the
+      d8b6574 read describes is untouched. Nothing to import. Read from a clone made
+      without a checkout, by `git log --name-status` and `git show`. Not imported, nothing
+      retained, nothing checked, nothing run.
