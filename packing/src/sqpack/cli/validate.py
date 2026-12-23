@@ -395,10 +395,14 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: 127, 211, 232, 271, 306 and 308, moving n=1..200 to 70 separating counts (514 squares)
 #: and 182 translating counts (2452 squares) and n=1..324 to 129 separating counts (2074
 #: squares) and 302 translating counts (7673 squares).
+#: T-460 (Wave 5A, issue #1372, 23 December 2026) updated the house at 110, moving
+#: n=1..200 to 70 separating counts (515 squares) and 182 translating counts (2461 squares)
+#: and n=1..324 to 129 separating counts (2075 squares) and 302 translating counts (7682
+#: squares).
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..100": (29, 112, 86, 584),
-    "n=1..200": (70, 514, 182, 2452),
-    "n=1..324": (129, 2074, 302, 7673),
+    "n=1..200": (70, 515, 182, 2461),
+    "n=1..324": (129, 2075, 302, 7682),
 }
 # T-409 (15 December 2026, #1243) replaced T-354 at 308 and has 65 movable squares, and
 # T-423 (15 December 2026, #1260) proved Ellsworth's n = 28 packing locally rigid, so no

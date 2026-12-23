@@ -1,0 +1,58 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-1372-n110-upper-2026-12-22",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "c2621e8b51b328610b5322ca800105b0b1b5cdc6",
+  "source_commit": "c2621e8b51b328610b5322ca800105b0b1b5cdc6",
+  "retrieved_at_utc": "2026-12-23T10:17Z",
+  "git_scope": "A sparse blobless clone of JoostdeWinter/square-packing at commit c2621e8b51b328610b5322ca800105b0b1b5cdc6 (committed 2026-12-22T21:03:43Z, 'Add a certified packing of 110 squares'), the commit pinned by Stage 4 review docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (PR #1376) for jlevy/squares#1372 (filed 2026-12-22T21:06:22Z by Joost de Winter, @JoostdeWinter; bead think-iq86). The scope is the root LICENSE (MIT, 1,072 bytes) and the n110/ folder. Under OR-18, zero third-party source bytes are retained in Git; every upstream file is pinned by digest only and the exact rational certificate is stored as the first-party derived fact facts/n-110.yaml.gz. No source program ran in writing this packet.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit c2621e8b51b328610b5322ca800105b0b1b5cdc6 (1,072 bytes). Under OR-18, no upstream file is copied into Git; the packet pins all upstream digests and retains only the first-party derived Witness/v2 fact and verification receipts.",
+  "claims": [
+    "n110/n110.yaml states an exact rational Witness/v2 center-basis packing of 110 unit squares with exact side 34358019148444756419912109/3125000000000000000000000 = 10.99456612750232205437187488 (12-place ceiling 10.994566127503), 0.002217269129269585... below standing T-174.",
+    "n110/n110.pin encodes the identical 110-square packing (verified exact ordered square-for-square match in Stage 4 review docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md).",
+    "Issue #1372 discloses that Claude Opus 5.6 did the work under Joost de Winter's direction, starting from the public 156-square packing found by Doğa Özden and improved by Mishapolk by removing two layers of squares in each direction and searching, and claims feasibility only (no priority or optimality claim). No source program ran in writing this packet."
+  ],
+  "scope": [
+    "LICENSE",
+    "n110"
+  ],
+  "pinned_only": [
+    {
+      "match": "LICENSE",
+      "reason": "MIT root license pinned by digest only under OR-18 (zero third-party source bytes in Git)."
+    },
+    {
+      "match": "n110/n110.yaml",
+      "reason": "Exact rational Witness/v2 center-basis certificate pinned by digest under OR-18; exact geometry retained as first-party derived fact facts/n-110.yaml.gz."
+    },
+    {
+      "match": "n110/n110.pin",
+      "reason": "Redundant integer half-angle encoding of the identical packing (verified exact ordered square-for-square match in Stage 4 review); pinned by digest only under OR-18."
+    },
+    {
+      "match": "n110/README.md",
+      "reason": "Source README pinned by digest only under OR-18."
+    },
+    {
+      "match": "n110/SHA256SUMS",
+      "reason": "Source digest listing (verified 104/104 in Stage 4 review); pinned by digest only under OR-18."
+    },
+    {
+      "match": "n110/verification.log",
+      "reason": "Author's own verification log, not relied on; pinned by digest only under OR-18."
+    },
+    {
+      "match": "n110/*.png",
+      "reason": "Raster figure of the packing, which decides nothing; pinned by digest only under OR-18."
+    },
+    {
+      "match": "n110/*.py",
+      "reason": "Author's own checker scripts, not relied on and never executed in writing this packet; pinned by digest only under OR-18."
+    },
+    {
+      "match": "n110/notices/*",
+      "reason": "Third-party license notices pinned by digest only under OR-18."
+    }
+  ]
+}

@@ -164,6 +164,8 @@ GOLDEN_UNSTABLE = {
         88,
         105,
         106,
+        # 110 joined on 23 December 2026 (Wave 5A, T-460, #1372).
+        110,
         # 127 joined on 16 November 2026 with JoeGun's certificate there (T-305,
         # think-0y9m), a near-contact arrangement opened by about 1.1e-11; 204, 232 and
         # 264 stayed with his certificates there (T-306 to T-308), and 305 joined with
@@ -204,6 +206,8 @@ GOLDEN_UNSTABLE = {
         88,
         105,
         106,
+        # 110 joined on 23 December 2026 (Wave 5A, T-460, #1372).
+        110,
         # 127 joined on 16 November 2026 with JoeGun's certificate there (T-305,
         # think-0y9m), a near-contact arrangement opened by about 1.1e-11; 204, 232 and
         # 264 stayed with his certificates there (T-306 to T-308), and 305 joined with

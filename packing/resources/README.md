@@ -2757,6 +2757,35 @@ review.
   independent controls and mutants receipts in
   [web/de-winter-1355-review-2026-12-20/](web/de-winter-1355-review-2026-12-20/README.md).
 
+- **[de Winter issue 1372 n110 2026-12-22]** pins Joost de Winter’s exact rational
+  bent-band packing of 110 unit squares (`T-460`, `V3/C3`, `S3`, adopted as
+  `W-known-best-n110`),
+  [jlevy/squares#1372](https://github.com/jlevy/squares/issues/1372)
+  (`JoostdeWinter/square-packing@c2621e8b51b3`, `n110/`, MIT licence, zero third-party
+  source bytes retained in Git beyond the adopted house witness under OR-18), with
+  first-party derived `Witness/v2` fact and maintained dual-route certification and
+  sharp controls in
+  [web/de-winter-1372-n110-upper-2026-12-22/](web/de-winter-1372-n110-upper-2026-12-22/README.md)
+  and blind Stage 4 clean-room receipts in
+  [web/upper-bounds-1359-1372-review-2026-12-23/](web/upper-bounds-1359-1372-review-2026-12-23/README.md).
+
+- **[de Winter n29 mark cover 2026-12-21]** pins Joost de Winter’s strict lower bound
+  $s(29) > 5849/1000 = 5.849$ (`T-461`, `V3/C3`, `S3`),
+  [jlevy/squares#1363](https://github.com/jlevy/squares/issues/1363)
+  (`JoostdeWinter/square-packing@a6fbedaa3dac`, `s29_5849_dec21/`, MIT licence, zero
+  third-party source bytes retained under OR-18), with Stage 4 clean-room exact cover
+  and dual complete 1,255/1,255 class-exclusion receipts and K0–K5 controls in
+  [web/lower-bounds-1363-1373-review-2026-12-23/](web/lower-bounds-1363-1373-review-2026-12-23/README.md).
+
+- **[cyanseek contraction bounds 2026-12-23]** pins `cyanseek`’s six strict
+  beyond-horizon lower bounds (`832, 833, 891, 892, 952, 953`) and wider uniform
+  $k \ge 32$ contraction range (`T-462`, `V3/C2`, `S3`, after Joost de Winter and Poojan
+  Vachharajani), [jlevy/squares#1379](https://github.com/jlevy/squares/issues/1379)
+  (`cyanseek/square-contraction-bounds@5ee4e41406d1`, MIT licence, zero third-party
+  source bytes retained under OR-18), with Stage 4 clean-room exact `Fraction` board,
+  theorem, witness, control, and `T-180` comparison receipts in
+  [web/cyanseek-1379-review-2026-12-23/](web/cyanseek-1379-review-2026-12-23/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

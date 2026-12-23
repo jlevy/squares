@@ -79982,5 +79982,308 @@ evidence:
       Gemini review (not a human oversight record).
     source_reviewed: '2026-12-20'
 
+  - id: E-de-winter-1372-n110-report
+    claim: upper-bound
+    scope:
+      n_values: [110]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1372 n110 2026-12-22]'
+    certificate: packing/resources/web/de-winter-1372-n110-upper-2026-12-22/facts/
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter’s publication on issue 1372 of MIT-licensed exact rational Witness/v2
+      center-basis certificate n110/n110.yaml (with identical integer pin twin n110/n110.pin)
+      at JoostdeWinter/square-packing@c2621e8b51b328610b5322ca800105b0b1b5cdc6. Issue 1372
+      discloses Claude Opus 5.6 assistance under Joost de Winter’s direction, notes the
+      156-square public seed packing by Doğa Özden and Mishapolk and an earlier non-public
+      Kaggle leaderboard score by bbarclay6, and claims finite feasibility only. No source
+      program ran here; independent exact verification is recorded in
+      E-de-winter-1372-n110-exact-feasibility. Zero third-party source bytes retained in
+      Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-de-winter-1372-n110-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [110]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1372 n110 2026-12-22]'
+    certificate: packing/resources/web/de-winter-1372-n110-upper-2026-12-22/facts/n-110.yaml.gz
+    replay: >-
+      With CPython 3.14.7 on 23 December 2026, devtools.upper_bound_reports
+      de-winter-1372-n110-upper-2026-12-22 derive built the first-party derived fact
+      facts/n-110.yaml.gz from the pinned checkout (SHA-256 d1520ecf171d3a46...5ece2),
+      certify ran 3 isolated child-process jobs (positive, duplicate-square, and
+      outside-container controls) on both maintained exact routes (sqpack.witness.exact_verify
+      and devtools.check_rational_witness_independent) across all 5,995 unordered pairs
+      (wall clearance 0, least pair gap 2.788e-17), and sharp-controls decided every
+      exact-contact and 1e-30-past-contact control on both routes as expected
+      (receipts/sharp-controls.json). Blind Stage 4 review
+      (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md, lane-rub)
+      independently decided both n110/n110.yaml and n110/n110.pin with clean-room
+      r1318_exact.py (Method A separating axes and Method B exact polygon clipping, 0
+      disagreements, exact agreement with sqpack on side, clearance, and pair gap, 5/5
+      controls K0/K1/K2/K4/K5 as expected) and confirmed Option D within_margin: false
+      (2.217e-3 below T-174; no symmetry pairs it one to one with T-174, 33 squares moved
+      beyond 0.1).
+    replay_status: passed
+    verifiers:
+      - V-sqpack-verify
+      - V-check-rational-witness-independent
+      - V-de-winter-1372-review-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+        - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: Maintained verification routes plus blind Stage 4 clean-room checker r1318_exact.py (lane-rub)
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The maintained routes and frozen r1318_exact.py predate issue 1372, execute no
+          source program, and share no code with the source; both the producer’s disclosed
+          Claude Opus 5.6 assistance and the Stage 4 review belong to the Claude system
+          family.
+      coverage:
+        extent: full
+        unit: >-
+          The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on
+          both maintained exact routes plus the Stage 4 clean-room verifier on both
+          n110.yaml and n110.pin.
+        checked: 1
+        of: 1
+    limitations: >-
+      Independently verified at V3/C3 across repository, independent, and clean-room exact
+      rational routes; decides finite packing feasibility at exact side
+      34358019148444756419912109/3125000000000000000000000 only and establishes no local
+      minimality, priority, or global optimality (not a human oversight record). Zero
+      third-party source bytes retained in Git beyond the adopted house witness under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-de-winter-1363-n29-report
+    claim: lower-bound
+    scope:
+      n_values: [29]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n29 mark cover 2026-12-21]'
+    certificate: packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Author report in jlevy/squares#1363 (JoostdeWinter/square-packing@a6fbedaa3dac,
+      s29_5849_dec21/, MIT licence) of s(29) > 5849/1000 = 5.849 by 32-mark transpose-pocket
+      cover and 1,255 reflection-class exclusion. Issue 1363, README.md, and paper state
+      GPT-6.3 Astra did the work while commit a6fbedaa3dac carries a Co-Authored-By Claude
+      Opus 5.5 trailer (finding F4). Independent verification is recorded in
+      E-de-winter-1363-n29-replay. Zero third-party source bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-de-winter-1363-n29-replay
+    claim: lower-bound
+    scope:
+      n_values: [29]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n29 mark cover 2026-12-21]'
+    certificate: packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-A.json
+    replay: >-
+      With JoostdeWinter/square-packing@a6fbedaa3dac1f0984576c662d3cb3785e82108d fetched
+      outside the repository (13/13 SHA256SUMS verified), blind Stage 4 review lane
+      lane-rlb (Claude Fable 5.2) re-derived the reduction, cover lemmas, transpose-pocket
+      argument, and 48-interval half-plane exclusion by hand; verified the 32-mark cover
+      and all 11 pocket constants exactly with clean-room rlb_cover.py (36 triangles, max
+      edge^2 0.999997222913, 18 wall trapezoids, 4 corners, area left exactly 4ab, 200,000
+      random poses with 6 misses all inside the pockets); verified 1,255 classes by
+      enumeration and Burnside’s lemma; excluded all 1,255/1,255 classes in full twice:
+      with clean-room rlb_exclude.cpp (14,361 nodes, 420.7 CPU-s, 0 open, sharing no code
+      with source) and with audited source verify.py --compare under env -i and Python -I
+      (5,691 nodes, max depth 11, 89.7 CPU-s, byte-identical ledger to expected.txt SHA-256
+      bbb842defcdf9396, exact bijection onto clean-room classes); and passed all controls
+      (K0 self-tests, K1 scaled-board refusal, K2 3/3 perturbed-mark refusals, K3 feasible
+      packings open, K4a synthetic exclusion, K5 class counts).
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1363-cleanroom-cover-exclude
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    independence:
+      read:
+        - mathematics
+        - proof-text
+        - specification
+        - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 review lane lane-rlb (Claude Fable 5.2, bead think-ofdu)
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Clean-room checkers rlb_cover.py and rlb_exclude.cpp were frozen before any
+          source program was opened and share no code with the source (0.199 token
+          similarity, 0 common 40-token runs); issue 1363 states GPT-6.3 Astra did the work
+          while commit a6fbedaa3dac carries a Co-Authored-By Claude Opus 5.5 trailer
+          (finding F4), so the Claude reviewer may share a system family with a producer
+          tool.
+      coverage:
+        extent: full
+        unit: >-
+          Complete exact cover and transpose-pocket check plus two full independent
+          exclusions of all 1,255/1,255 reflection classes (covering all 4,960 triples) for
+          s(29) > 5849/1000 = 5.849, together with K0-K5 negative and positive controls.
+        checked: 1255
+        of: 1255
+    limitations: >-
+      Confirmed at V3/C3 by two complete replays of all 1,255/1,255 classes (clean-room
+      engine plus audited producer engine) with full negative controls; proves strict lower
+      bound s(29) > 5849/1000 = 5.849 only (not optimality, and not a human oversight
+      record). Later issue #1373 claims s(29) > 5.890 but remains unconfirmed and unlicensed
+      pending complete replay and license resolution. MIT licence; zero third-party source
+      bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-cyanseek-1379-contraction-report
+    claim: lower-bound
+    scope:
+      n_values: [832, 833, 891, 892, 952, 953]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[cyanseek contraction bounds 2026-12-23]'
+    certificate: packing/resources/web/cyanseek-1379-review-2026-12-23/out/custody.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Author report in jlevy/squares#1379 (cyanseek/square-contraction-bounds@5ee4e41406d1,
+      same five blobs as 89fe5c63d4ce plus MIT LICENSE and NOTICE.md) of six strict
+      beyond-horizon lower bounds (832, 833, 891, 892, 952, 953) and a wider uniform
+      contraction range for k >= 32, building on Poojan Vachharajani’s T-443 periodic
+      measure and Joost de Winter’s T-458 contraction inequality. OpenAI Codex assistance
+      disclosed. Independent clean-room exact verification and audit are recorded in
+      E-cyanseek-1379-contraction-proof. Zero third-party source bytes retained in Git
+      under OR-18.
+    source_reviewed: '2026-12-23'
+
+  - id: E-cyanseek-1379-contraction-proof
+    claim: lower-bound
+    scope:
+      n_values: [832, 833, 891, 892, 952, 953]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[cyanseek contraction bounds 2026-12-23]'
+    certificate: packing/resources/web/cyanseek-1379-review-2026-12-23/out/witness.json
+    replay: >-
+      With cyanseek/square-contraction-bounds@5ee4e41406d1 (same five blobs as 89fe5c63d4ce
+      plus MIT LICENSE and NOTICE.md) and Vachharajani’s pinned T-443 board fetched outside
+      the repository, blind Stage 4 review lane lane-r1379 (Claude, distinct AI family from
+      OpenAI Codex) froze its plan, controls, and clean-room exact Fraction checkers before
+      opening any file of the source: r1379_board.py rebuilt the periodic measure on
+      [0, k]^2 for k = 29..34, 42, 52 by two independent routes (76/76 checks, confirming
+      the stronger line reserve 31.06575 + (k - 29)G_0 with 8.9e-6 slack); r1379_theorem.py
+      verified the uniform k >= 32 affine inequalities T_1(k) > 0 and T_2(k) >= 0, both
+      corollary rows (51,827 pairs to k = 400, 0 failures), all 6 rows of bounds.csv with
+      exact positive margins, exact T-458 reproduction, and 9/9 negative controls rejected;
+      and audited source check.py (0.10 s) and board_check.py (0.45 s) passed under env -i
+      with exact fraction agreement.
+    replay_status: passed
+    verifiers:
+      - V-cyanseek-1379-source-check
+      - V-cyanseek-1379-review-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete clean-room exact Fraction verification of all 6 finite bounds (832, 833,
+          891, 892, 952, 953), the uniform k >= 32 affine contraction theorem and both
+          corollary rows (51,827 pairs to k = 400), the stronger line reserve 31.06575 +
+          (k - 29)G_0 from Vachharajani’s T-443 board (76/76 checks), exact replay of
+          source check.py and board_check.py, and 9/9 negative controls rejected, inheriting
+          T-458’s audited prose contraction inequality (V3/C2) and T-443’s verified measure
+          (V3/C3).
+        checked: 6
+        of: 6
+    proof:
+      source: >-
+        docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+        (What the Proof Imports, Board Aggregates Recomputed, The General Statement
+        Re-Derived, and The Six Bounds).
+      theorem: >-
+        Six strict beyond-horizon lower bounds: s(832) > 144670071/5000000 = 28.9340142,
+        s(833) > 289676771/10000000 = 28.9676771, s(891) > 299385699/10000000 = 29.9385699,
+        s(892) > 149849431/5000000 = 29.9698862, s(952) > 2417379/78125 = 30.9424512, and
+        s(953) > 309717737/10000000 = 30.9717737; plus for every integer k >= 32 and
+        0 < x <= 0.015(1.0103k - 25.44), d <= sigma + 2(k - 13.864)x - x^2 implies
+        s(k^2 - d) > k - x with sigma = 2197817169088645079/312500000000000000, yielding
+        corollary rows s(k^2 - d) > k - (d - sigma)/(2(k - a)) for 8 <= d <= 7 +
+        floor((k - a)/r) at (k >= 32, a = 13.92, r = 5) and (k >= 42, a = 13.99, r = 2).
+      scope: >-
+        Unrestricted unit-square packings with independent rotations and disjoint
+        interiors, combining Vachharajani’s V3/C3 side-23 periodic measure (T-443) with
+        de Winter’s audited V3/C2 non-uniform C^1 contraction inequality (Sections 2 to 7
+        of the note behind T-458). Row b exceeds Hosono’s T-180 closed form up to about
+        d = 0.31k (finding F7).
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+        (Board Aggregates, The General Statement, The Two Rows, The Six Bounds, Finding F7);
+        packing/resources/web/cyanseek-1379-review-2026-12-23/out/{board-aggregates,theorem,witness,source-comparison,t180-comparison}.json.
+      assumptions:
+        - >-
+          Inherits de Winter’s audited prose contraction inequality from Sections 2 to 7
+          of SquareMath-Eight-Deletions.tex (T-458, V3/C2), which has no proof-assistant
+          formalization or direct shrunk-board geometric certificates, capping confirmation
+          at C2 (V3/C2) under epistemics.md Scope and Composition.
+      audit_record: docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+    limitations: >-
+      All new exact rational arithmetic, board line-integral recomputation (31.06575
+      reserve), uniform k >= 32 affine inequalities, both corollary rows, and all six
+      finite margins are independently verified clean-room in exact Fraction arithmetic by
+      a distinct AI family (Claude vs OpenAI Codex); the whole derived result takes V3/C2
+      by inheritance from T-458’s audited prose contraction inequality under epistemics.md
+      Scope and Composition (not a human oversight record). Note finding F7: corollary row
+      b exceeds Hosono’s V3/C3 closed form T-180 only up to d ~ 0.31k. MIT licence; zero
+      third-party source bytes retained in Git under OR-18.
+    source_reviewed: '2026-12-23'
+
+
 
 

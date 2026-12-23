@@ -4556,6 +4556,49 @@ RESULTS: dict[str, Prose] = {
         ),
         diversity="by a Stage 4 review sweep distinct from the producer’s GPT-6.3 Astra run",
     ),
+    "T-460": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1372](https://github.com/jlevy/squares/issues/1372), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "c2621e8b51b328610b5322ca800105b0b1b5cdc6/n110)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1372 states that Claude Opus 5.6 did the work under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "The first route, `sqpack`’s rational witness verifier, reproduces the "
+            "`packing-witness verify` check noted on issue 1372; the independent rational "
+            "corner checker (`devtools.check_rational_witness_independent`) shares no "
+            "geometry or verification code with `sqpack` or the source, and the 23 "
+            "December Stage 4 review’s clean-room verifier (`r1318_exact.py`) also "
+            "decided both `n110.yaml` and `n110.pin` with exact agreement."
+        ),
+        lineage=(
+            "The source builds a new bent-band arrangement (46 tilted squares along two "
+            "walls and 64 upright squares, seeded by removing two layers in each "
+            "direction from the public 156-square packing found by Doğa Özden and "
+            "improved by Mishapolk), lowering the side by $2.217 \\times 10^{-3}$ below "
+            "T-174 (noting an earlier non-public Kaggle leaderboard score by `bbarclay6`). "
+            "Measured by `devtools.measure_identity`, no symmetry pairs it one to one with "
+            "T-174 (33 squares moved beyond 0.1, max move $0.870$, max turn $40.46^\\circ$, "
+            "zero shared tilt angles), and `devtools.contraction_margin` reports "
+            "`within_margin: false` (T-174’s house margin is zero). MIT licensed."
+        ),
+        third_route=(
+            ", and the 23 December Stage 4 review’s clean-room checker (`r1318_exact.py`) "
+            "decided all 5,995 pairs on both `n110.yaml` and `n110.pin` by separating "
+            "axes and exact polygon clipping (0 disagreements) with 5/5 controls as expected"
+        ),
+        diversity=(
+            "by a Claude agent (lane-rub), sharing a system family with the producer’s "
+            "disclosed Claude Opus 5.6 assistance (finding F11)"
+        ),
+        retained="the exact fact derived from it",
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -5469,10 +5512,14 @@ CREDITS: dict[int, Credit] = {
     109: Credit(("Samanyu-dev",), (), "Samanyu-dev’s public 109-square pinwheel"),
     # T-174's regularization of T-098's packing, 5 squares moved beyond 1e-3, one to one;
     # that it is that packing is the source's statement (the 14 October review of PR 574).
+    # The pass of 23 December 2026 (Wave 5A): Joost de Winter's issue 1372 (T-460), a new
+    # bent-band arrangement at 110 (46 tilted squares along two walls and 64 upright
+    # squares), 2.217e-3 below T-174 (not one to one, 33 squares moved beyond 0.1, zero
+    # shared tilts), seeded from the 156-square public packing by Doğa Özden and Mishapolk.
     110: Credit(
-        (COUZO,),
-        (DANIEL, PINGYOU),
-        "PingYou Ltd’s refinement of Evan Daniel’s exact optimum of Francisco Couzo’s packing",
+        (DE_WINTER,),
+        (),
+        "Joost de Winter’s bent-band packing",
     ),
     123: _exact_form(XU, (DANIEL, PINGYOU), "his display regularization of Ryan Xu’s"),
     126: Credit(

@@ -664,19 +664,19 @@
       "url": "https://github.com/Samanyu-dev/squares_in_squares/blob/53551d77513a9f5c180a731f291baf7eda7c3009/best_fit_101_500.csv"
     },
     {
-      "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n110.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/c2621e8b51b328610b5322ca800105b0b1b5cdc6/n110/n110.yaml at c2621e8b51b328610b5322ca800105b0b1b5cdc6",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         110
       ],
       "n": 110,
-      "path": "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-110.yaml.gz",
+      "path": "resources/web/de-winter-1372-n110-upper-2026-12-22/facts/n-110.yaml.gz",
       "raw_asset_retained": false,
       "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-14",
+      "retrieved": "2026-12-23",
       "source_n": 110,
-      "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n110.cert.json"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/c2621e8b51b328610b5322ca800105b0b1b5cdc6/n110/n110.yaml"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",

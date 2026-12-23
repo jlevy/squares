@@ -19028,28 +19028,16 @@ occurrences:
     path: packing/frontier/n-110.md
     record_key: '110'
     field: /reported_upper_bound/found_by/0
-  expected_text: Francisco Couzo
+  expected_text: Joost de Winter
   start: 0
   end: 15
-  label: Francisco Couzo
+  label: Joost de Winter
   role: construction-finder
   disposition: resolved
   evidence:
-  - primary-byline
-  contributor_id: francisco-couzo
-- origin:
-    path: packing/frontier/n-110.md
-    record_key: '110'
-    field: /reported_upper_bound/improved_by/0
-  expected_text: Evan Daniel
-  start: 0
-  end: 11
-  label: Evan Daniel
-  role: construction-improver
-  disposition: resolved
-  evidence:
-  - repository-license
-  contributor_id: evan-daniel
+  - source-intake
+  - bibliography
+  contributor_id: joost-de-winter
 - origin:
     path: packing/frontier/n-110.md
     record_key: '110'
@@ -19062,20 +19050,6 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
-- origin:
-    path: packing/frontier/n-110.md
-    record_key: '110'
-    field: /reported_upper_bound/improved_by/1
-  expected_text: PingYou Ltd
-  start: 0
-  end: 11
-  label: PingYou Ltd
-  role: construction-improver
-  disposition: non-person
-  evidence: []
-  note: 'Corporate credit: the retained packing/resources/web/pingyou-pr574-certificates-2026-10-13/README.md
-    Credit section records the request to credit PingYou Ltd and identifies its unreleased
-    agentic AI offering. No individual identity is inferred from the company label.'
 - origin:
     path: packing/frontier/n-111.md
     record_key: '111'
@@ -38337,6 +38311,102 @@ occurrences:
   start: 16
   end: 20
   label: wlo2
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1372 n110 2026-12-22]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1372 n110 2026-12-22]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n29 mark cover 2026-12-21]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n29 mark cover 2026-12-21]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[cyanseek contraction bounds 2026-12-23]'
+    field: /authors/0
+  expected_text: cyanseek
+  start: 0
+  end: 8
+  label: cyanseek
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[cyanseek contraction bounds 2026-12-23]'
+    field: /credit
+  expected_text: cyanseek after de Winter, Vachharajani
+  start: 0
+  end: 8
+  label: cyanseek
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[cyanseek contraction bounds 2026-12-23]'
+    field: /credit
+  expected_text: cyanseek after de Winter, Vachharajani
+  start: 15
+  end: 24
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[cyanseek contraction bounds 2026-12-23]'
+    field: /credit
+  expected_text: cyanseek after de Winter, Vachharajani
+  start: 26
+  end: 38
+  label: Vachharajani
   role: prerequisite
   disposition: unresolved
   evidence: []

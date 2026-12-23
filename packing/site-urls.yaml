@@ -5635,7 +5635,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/111.html
   canonical: cases/111.html
@@ -7219,7 +7219,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-19'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/290.html
   canonical: cases/290.html
@@ -37957,6 +37957,96 @@ urls:
     - packing/resources/web/de-winter-1355-review-2026-12-20/out/SUMMARY.json
     - packing/resources/web/de-winter-1355-review-2026-12-20/out/custody.json
     - packing/resources/web/de-winter-1355-review-2026-12-20/out/replay_receipts.json
+- path: result/t-460.html
+  canonical: result/t-460.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 110
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1372 n110 2026-12-22]'
+      published: '2026-12-22'
+    builds_on: null
+    evidence:
+    - E-de-winter-1372-n110-report
+    - E-de-winter-1372-n110-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1372-n110-upper-2026-12-22/README.md
+    - packing/resources/web/de-winter-1372-n110-upper-2026-12-22/facts/n-110.yaml.gz
+    - packing/resources/web/de-winter-1372-n110-upper-2026-12-22/receipts/exact-certification.json.xz
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/README.md
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+- path: result/t-461.html
+  canonical: result/t-461.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 29
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n29 mark cover 2026-12-21]'
+      published: '2026-12-21'
+    builds_on: null
+    evidence:
+    - E-de-winter-1363-n29-report
+    - E-de-winter-1363-n29-replay
+    artifacts:
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-A.json
+    - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-A-sample.json
+    - docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+- path: result/t-462.html
+  canonical: result/t-462.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 832
+      - 833
+      - 891
+      - 892
+      - 952
+      - 953
+    established: null
+    attribution:
+      source_keys:
+      - '[cyanseek contraction bounds 2026-12-23]'
+      published: '2026-12-23'
+    builds_on: null
+    evidence:
+    - E-cyanseek-1379-contraction-report
+    - E-cyanseek-1379-contraction-proof
+    artifacts:
+    - packing/resources/web/cyanseek-1379-review-2026-12-23/README.md
+    - packing/resources/web/cyanseek-1379-review-2026-12-23/out/custody.json
+    - packing/resources/web/cyanseek-1379-review-2026-12-23/out/board-aggregates.json
+    - packing/resources/web/cyanseek-1379-review-2026-12-23/out/theorem.json
+    - packing/resources/web/cyanseek-1379-review-2026-12-23/out/witness.json
+    - docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
 - path: results.html
   canonical: results.html
   kind: page
