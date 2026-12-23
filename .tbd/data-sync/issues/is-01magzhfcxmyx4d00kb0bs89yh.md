@@ -3,9 +3,9 @@ type: is
 id: is-01magzhfcxmyx4d00kb0bs89yh
 title: "Blind stage-4 review of issue 1379 (cyanseek: six strict lower bounds incl. s(832), wider contraction range for k^2-d)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-r1379
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T08:16:02.973Z
-updated_at: 2026-12-23T09:30:19.772Z
+updated_at: 2026-12-23T09:31:26.094Z
 started_at: 2026-12-23T08:16:23.601Z
+closed_at: 2026-12-23T09:31:26.094Z
+close_reason: Review merged in PR 1383
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
