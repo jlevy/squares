@@ -72,8 +72,8 @@
 
 .kpress .site-activity-frame {
   background: var(--site-activity-surface);
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   padding: 0.9rem 1rem 0.7rem;
 }
 
@@ -275,8 +275,8 @@
 .kpress .site-activity-reset {
   align-items: center;
   background: var(--site-activity-pill-bg);
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 3px;
+  border: var(--site-surface-border);
+  border-radius: var(--kpress-radius-sm);
   color: var(--kpress-doc-text);
   cursor: pointer;
   display: inline-flex;
@@ -322,7 +322,7 @@
 
 .kpress .site-activity-swatch {
   background: oklch(var(--activity-l) var(--activity-c) var(--activity-hue));
-  border-radius: 2px;
+  border-radius: var(--site-surface-radius);
   display: inline-block;
   flex: 0 0 auto;
   height: 0.68rem;
@@ -331,8 +331,8 @@
 
 .kpress .site-activity-tooltip {
   background: var(--kpress-doc-bg);
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   box-shadow: var(--site-activity-tip-shadow);
   color: var(--kpress-doc-text);
   font-size: calc(var(--site-font-size-control) * 0.92);
@@ -368,9 +368,9 @@
 }
 
 .kpress .site-activity-tip-sig {
-  border: 1px solid var(--kpress-doc-border);
-  border-inline-start: 4px solid oklch(var(--activity-l) var(--activity-c) var(--activity-hue));
-  border-radius: 2px;
+  border: var(--site-surface-border);
+  border-inline-start: 2px solid oklch(var(--activity-l) var(--activity-c) var(--activity-hue));
+  border-radius: var(--kpress-radius-sm);
   padding: 0.04rem 0.28rem;
 }
 
