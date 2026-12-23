@@ -1,0 +1,253 @@
+{
+ "sources": {
+  "dw": {
+   "repository": "https://github.com/JoostdeWinter/square-packing",
+   "commit": "8ae6f7c627e5500e59639b306dc732707f4129f7",
+   "note": "the head of main when read (committed 2026-12-23T16:49:52Z). Extracted with git archive: the folder fourteen_packings_dec23, the root LICENSE, and for comparison pinwheels_dec16/witnesses/n0556.yaml and n0999.yaml with certificates n556.pin and n999.pin, whose blobs at this commit are the ones the review of issue 1278 pinned."
+  },
+  "cu": {
+   "repository": "https://github.com/cubres/unit-square-certificates",
+   "commit": "d0551b8ae0ff71aa44204c25301cb3b13e2f30d6",
+   "note": "comparison only: witnesses/n0461.yaml and certificates/n0461.pin, the 461 certificate of issue 1369"
+  }
+ },
+ "subjects": [
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 342,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n342.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n342.pin",
+   "claimed12": "18.964037704964",
+   "stated_parent": "342, prvsiyan"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 371,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n371.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n371.pin",
+   "claimed12": "19.773882395792",
+   "stated_parent": "the 411 of this folder"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 411,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n411.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n411.pin",
+   "claimed12": "20.774170851754",
+   "stated_parent": "parts of 454 (Sergio Fernández Rubio, GeiserX), 453 (lightningv08) and 542 (samanyu1808)"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 417,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n417.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n417.pin",
+   "claimed12": "20.893937590489",
+   "stated_parent": "377, windnict"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 461,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n461.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n461.pin",
+   "claimed12": "21.928531958759",
+   "stated_parent": "419, jazivxt"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 462,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n462.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n462.pin",
+   "claimed12": "21.945792127433",
+   "stated_parent": "419, jazivxt"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 542,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n542.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n542.pin",
+   "claimed12": "23.775215989681",
+   "stated_parent": "495, JoeGun (jonathan1506)"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 605,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n605.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n605.pin",
+   "claimed12": "24.999659985713",
+   "stated_parent": "556, the author's pinwheel of issue 1278"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 644,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n644.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n644.pin",
+   "claimed12": "25.840013067589",
+   "stated_parent": "697, Sargis Khachatryan (avazaku)"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 761,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n761.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n761.pin",
+   "claimed12": "27.989020776184",
+   "stated_parent": "706, jazivxt"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 868,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n868.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n868.pin",
+   "claimed12": "29.890822455157",
+   "stated_parent": "810, goodpjw2008 (Ross Wade's hopper)"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 903,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n903.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n903.pin",
+   "claimed12": "30.531702460814",
+   "stated_parent": "627, samanyu1808"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 989,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n989.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n989.pin",
+   "claimed12": "31.874982822594",
+   "stated_parent": "parts of 808 (areebbb), 866 (goodpjw2008, Ross Wade's hopper) and 755 (lightningv08)"
+  },
+  {
+   "issue": 1395,
+   "account": "JoostdeWinter",
+   "n": 999,
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n999.yaml",
+   "pin": "fourteen_packings_dec23/certificates/n999.pin",
+   "claimed12": "31.992688923495",
+   "stated_parent": "877, goodpjw2008 (Ross Wade's hopper)"
+  }
+ ],
+ "comparisons": [
+  {
+   "n": 999,
+   "label": "issue1278",
+   "source": "dw",
+   "witness": "pinwheels_dec16/witnesses/n0999.yaml",
+   "pin": "pinwheels_dec16/certificates/n999.pin",
+   "witness_sha256": "c6416298c7da044ea3ef8f417a9f81de58427ba2e4d7e5b0fee339251c750e80",
+   "pinned_by": "the review of issue 1278, third pass, 16 December 2026",
+   "read_through": "r1395_derive.py, a copy with that review's claim block added"
+  },
+  {
+   "n": 461,
+   "label": "issue1369",
+   "source": "cu",
+   "witness": "witnesses/n0461.yaml",
+   "pin": "certificates/n0461.pin",
+   "witness_sha256": "7fb2b9efa534e5ecd289d5ad85fc1dff32d83d86e183eb5f765dbba2aa38de72",
+   "pinned_by": "the review of issues 1359 to 1372, 23 December 2026"
+  },
+  {
+   "n": 605,
+   "label": "issue1362",
+   "source": "attachment Squares-43.1.zip of issue 1362",
+   "witness": "Squares-43/witnesses/n-0605.yaml",
+   "witness_sha256": "df064c49862e2538ad1098cde5d3f3f487f932e9221be277e145e51f270630ae",
+   "side_exact": "12499918759864702892300823/500000000000000000000000",
+   "pinned_by": "the review of issues 1358 and 1362, 23 December 2026",
+   "fetched": false,
+   "note": "the attachment URL answered HTTP 403 from this session at 17:43Z; under the frozen plan the gain is computed from the recorded exact side and option D and identity against it are not measured"
+  }
+ ],
+ "parents": [
+  {
+   "n": 605,
+   "start": 556,
+   "label": "issue1278-556",
+   "source": "dw",
+   "witness": "pinwheels_dec16/witnesses/n0556.yaml",
+   "witness_sha256": "c25c4236eb31a24dce9979b92702ae44b7a9becb9bcccf97d62bccd284140297",
+   "held": "pinned by the review of issue 1278, first pass"
+  },
+  {
+   "n": 371,
+   "start": 411,
+   "label": "issue1395-411",
+   "source": "dw",
+   "witness": "fourteen_packings_dec23/witnesses/n411.yaml",
+   "held": "this issue's own 411"
+  }
+ ],
+ "standing_starts": {
+  "342": [
+   342
+  ],
+  "411": [
+   454,
+   453,
+   542
+  ],
+  "417": [
+   377
+  ],
+  "461": [
+   419
+  ],
+  "462": [
+   419
+  ],
+  "542": [
+   495
+  ],
+  "605": [
+   556
+  ],
+  "644": [
+   697
+  ],
+  "761": [
+   706
+  ],
+  "868": [
+   810
+  ],
+  "903": [
+   627
+  ],
+  "989": [
+   808,
+   866,
+   755
+  ],
+  "999": [
+   877
+  ]
+ },
+ "standing_starts_note": "the partition's standing witness at each count the Starts-from column names; the source's credits.csv and NOTICE name this project's record copies as the source at 342 (prvsiyan), 454 (GeiserX) and 808 (areebbb) only. At 605 the standing 556 is not the named start (that is issue 1278's) and serves as a comparison."
+}
