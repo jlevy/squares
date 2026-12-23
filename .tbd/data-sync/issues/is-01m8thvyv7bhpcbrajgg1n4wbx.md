@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 265
+version: 266
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -151,7 +151,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T15:55:22.337Z
+updated_at: 2026-12-23T15:55:45.271Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -282,3 +282,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~15:35Z: PR 1389 merged at head 35e3364f (CI 16 success on the fourth commit, no re-run): stale notes after wave 5a corrected; closes and final replies of 1363, 1372, 1379; entry 1390 (import bead think-157g, pin cubres 2142d6b4); 1373 replay line; reads of cyanseek 5ee4e414, Hakkush-07 f51bc3f4 and main. think-rrwq and think-yzpv closed. Hakkush-07's new commit (47 files: Göbel non-optimality papers, twelve Lean modules, verification/external/goebel, figures goebel-1102/1309/1544) is unreported and unread beyond paths; main has Göbel's packing as standing witness at nine counts in 325..1024, so it may bear on those: held with think-c2ve for the owner.
 
 2026-12-23 ~16:35Z: PR 1393 merged at head caec47c1 (review of issue 1390; think-2st4 closed; CI 16 success). All five packings valid on both exact routes; each 12-place side is the exact ceiling; 25/25 controls; pin cubres 2142d6b4. Exact gains over the standing witnesses: 603 0.000469546, 654 0.001369592, 707 0.003480036, 762 0.004405116, 819 0.000172781; option D within_margin false at all five; certificates padded about 1e-13. 762 is 1369's arrangement refined (0.000496863 below it); 707 is 0.001632653 below 1278's latest and a different arrangement. Notes for the owner: the reporter says shorter public coordinates exist at all five (uncertified, not fetched); Kaggle claim-only scores below at 762 and 819; AI statement differs between issue and commit; cubres vs prvsiyan identity. The other session opened PR 1392 (wave 5b: s(30), s(28), s(38) exact) — its own, untouched.
+
+2026-12-23 15:52Z cycle: main 2d55be2d. Sweep (intake1223m.log): owner-account replies of today on 1359, 1365, 1366, 1367, 1369, 1370, 1371 and 1390 missing from the record; viftode4 commented on 1279 at 15:26Z; main unread. Records lane think-9exy (branch claude/intake-records-1223d) carries all of it plus review notes on entries 1390 and 1385. The other session's draft PR 1392 (wave 5b: promote T-121..T-123, register T-463..T-468 for 1385, 1368, 1357, 1375, 1373) is open and untouched. Running: 1357 replay (think-f2nh).
