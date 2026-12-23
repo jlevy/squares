@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 280
+version: 281
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -157,7 +157,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T21:55:49.128Z
+updated_at: 2026-12-23T21:56:52.797Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -306,3 +306,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~20:35Z: PR 1397 merged at head aed7b4b2 (review note on entry 1395; reads of Hakkush-07 a7010df7, a third unreported commit: paper "changing-the-outer-layer-of-a-goebel-square", five Lean modules, data/centers668.csv; joostdewinter.github.io 6290d043, nothing about packing; main 3b8ed5d0). think-utri closed. Lesson: a watch read that names a lane bead fails the bead-tree step once that bead is closed (think-9exy on the 84f21d8 read; the lane removed the field). Name import beads or none in watch reads, not lane beads.
 
 2026-12-23 20:52Z cycle: main 396ac234. Sweep (intake1223r.log): no new issue, comment or reply. Only watch reads moved: Hakkush-07 at cf7b2ad3 ("narrow rectangle", a fourth unreported commit), joostdewinter.github.io at 2f45475d (a decagon paper on the preprint page), main. Batched for the next records pass that has real content rather than one PR per hour. Draft PR 1398 (feat/results-activity-chart) is not an intake PR and not this session's: untouched. 1357 replay: 16 of 18 at 20:32Z, all true, 11.7 CPU-hours; Extra's cap raised to 150 CPU-minutes.
+
+2026-12-23 21:52Z cycle: main unchanged (396ac234). Sweep (intake1223s.log): new issue 1399 (asa20261224, 21:03Z, credit "asa.jp": s(k^2-8) = k for every k >= 24 in Lean 4.37.1, measure certificate, 54 native_decide evaluations about 7.1 core-hours, repo asa20261224/squares-k2-minus-8 at c3938276, MIT). Lanes: think-ddr6 (triage, branch claude/intake-1399-triage, with the batched watch reads: Hakkush-07 cf7b2ad3, joostdewinter.github.io 2f45475d, main), think-v1dc lane-r1399 (blind review, high effort, 10 CPU-hour cap; first finding to be consistency with T-458/T-462 for the same family). Draft PRs 1398 and 1400 are the other session's feature work, untouched. 1357 replay finishing.
