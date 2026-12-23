@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 261
+version: 262
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -150,7 +150,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T14:55:24.530Z
+updated_at: 2026-12-23T15:08:46.950Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -275,3 +275,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~15:20Z: PR 1389 head 5c542578 (adds entry 1390, import bead think-157g, pin cubres 2142d6b4). CI red again on a different job: suite-c passed, frontend failed in check_layout ("animate at n = 16 at 390 x 844: the controls scroll sideways: 398 px of content in 390"); the commit changes only YAML records and frontend passed on both earlier heads. Not re-run. Held: the next real commit (a main merge or the next sweep's records) re-tests it; asked the owner whether a re-run of failed jobs is allowed.
 
 2026-12-23 14:52Z cycle (earlier "~HH:MMZ" stamps today ran ahead of the clock): main unchanged at 11fee112. Sweep (intake1223l.log): everything listed is carried by held PR 1389 except a new commit in Hakkush-07/square-packing (f51bc3f4, "non optimality of Göbel packings, and general upper bound construction"); the records lane adds that read to PR 1389, which re-tests the head. Draft PR 1391 (review of 1385, lane-r1385) is open, lane still working. Running: 1357 replay, 1385 and 1390 reviews.
+
+2026-12-23 ~15:10Z: PR 1391 merged at head 0ff39177 (review of issue 1385, exact sides at 30 counts / 31 rows; think-t6qm closed; CI 16 success). Verified here at all 31 rows: one zero of the source's equations in the stated box (clean-room Krawczyk, outward-rounded integers), a contact system rebuilt from the configuration agrees with the source's side to 1e-100, the listed side is an upper bound of the exact side everywhere. Findings: F-1 count 259 (house T-337) has no exact description on main and is not among the 30, so the coverage claim is not confirmed there; F-2 at 127 and F-3 at 306 the source's solution is not the house witness's literal pattern (1.7e-19 and 4.1e-15 below the house); F-4 feasibility at 211 and 308 not proved here (7 and 14 contact rows undecided, none violated); F-5 the local-minimum claim is verified by multiplier signs at most rows, read only at about ten, strictness nowhere. Owner questions in the review: how recorded, credit, listed digits at 306 and 110, rung, a further pass, 259. Pin de Winter f6ec49eb, archive sha256 adeb0fed. 56 CPU-minutes.

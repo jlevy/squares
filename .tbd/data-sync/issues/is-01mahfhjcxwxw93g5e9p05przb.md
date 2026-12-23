@@ -3,9 +3,9 @@ type: is
 id: is-01mahfhjcxwxw93g5e9p05przb
 title: Stage-4 verification of issue 1385 (exact sides at 30 counts below 325)
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T12:55:43.261Z
-updated_at: 2026-12-23T14:53:29.774Z
+updated_at: 2026-12-23T15:08:46.536Z
 started_at: 2026-12-23T12:56:21.113Z
+closed_at: 2026-12-23T15:08:46.535Z
+close_reason: Review merged in PR 1391
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
