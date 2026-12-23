@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 224
+version: 225
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -136,7 +136,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T06:57:09.505Z
+updated_at: 2026-12-23T07:18:27.344Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -340,3 +340,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~06:20Z: lane-t1223 done: draft PR 1374 (head 4b442789, three files: result-requests.yaml with 17 new entries 1357-1373 and edits to 1132/1355/1279, intake-watch.yaml 18 reads, one no-public-change record). 20 beads created (17 imports think-94pq..think-l75h, watch finds think-5xc6 pj s(38), think-c2ve Hakkush-07, think-xnuy evand). CI on the head: 14 success, suite-c FAILED on the per-test wall rule only (test_render_poster_n1024 three-card wiring 50.18 s against 45 s on a slow runner; shard 889.6 s against a recorded 190 s), packing-required fails after it. Not merged: a re-run needs the owner's permission; otherwise the next merge of main into the branch re-tests it. Attachments on 1358, 1361, 1362, 1279 unreachable (403), so the three pointer issues cannot be reviewed here beyond their text; no lane assigned. think-1h4i stays open until 1374 lands.
 
 2026-12-23 06:52Z cycle: main unchanged. Sweep (intake1223d.log): new issue 1375 (pj-mathematician, 06:07Z: s(38) = 6 + sqrt 2/2, s(317), s(477), s(k^2-5)=k for k>=9, s(k^2-7)=k for k>=22 in Lean; v1.4.0 and v1.5.0). Triage lane resumed to add 1375 to PR 1374 (import bead think-5xc6; the new commit re-tests the PR). Review lane think-h50i lane-r1375 launched (2 CPU-hour replay budget on the shared machine). Review lanes for 1357, n=30, lower bounds, upper bounds still running.
+
+2026-12-23 ~07:20Z: PR 1376 merged (review-2026-12-23-upper-bounds-1359-to-1372.md, lane-rub, think-zgzp closed). All 28 counts of issues 1359, 1365, 1366, 1367, 1369, 1370, 1371, 1372 pass on two exact routes (sqpack exact_verify and the 1318 clean-room Fraction checker); pins JoostdeWinter/square-packing c2621e8b and cubres/unit-square-certificates d0551b8a; option D within_margin false at all 27 measured counts (636 standing is algebraic, derived by hand); 110 checked against house T-174, a different arrangement. 140/140 controls. Nothing registered or adopted. Owner questions: attribution to Kaggle parents, accounts JoostdeWinter641 and cubres/prvsiyan, licences, report order at 735/911/912 and pointer counts, registration into 325..1024 and adoption at 110, 1e-12 padding in 1369, AI statements that differ.
