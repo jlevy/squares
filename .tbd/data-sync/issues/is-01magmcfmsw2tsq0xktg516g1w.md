@@ -5,7 +5,7 @@ title: "Triage and records pass 23 Dec: issues 1357-1373 into result-requests.ya
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1223
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T05:01:05.049Z
-updated_at: 2026-12-23T05:54:04.115Z
+updated_at: 2026-12-23T06:15:59.035Z
 started_at: 2026-12-23T05:01:08.207Z
 ---
 
@@ -27,3 +27,4 @@ Watch reads of 23 December for the eight repositories; three found statements no
 GitHub: label intake on issues 1357 to 1373 and on PR 1374; n-29 on 1363 and 1373. No n-28 or n-30 label exists and none was created.
 Not done: attachments on 1358, 1361, 1362 and 1279 answered HTTP 403, no side mapped from them; the sweep's row of nine JoostdeWinter commits a pin contains (d5599d1 to 370c42d) is left as it is; nothing registered; no comment posted.
 Owner questions: whether JoostdeWinter641 is JoostdeWinter (1365 asks to replace the 735 packing of issue 1278); credit names (FFMeat; Yubin Kim (MIT); prvsiyan by way of cubres; third-party Kaggle packings); report order at 29, 30, 636, 735, 762, 801, 861, 911, 912, 978 and the counts of 1279; no licence file in FFMeat's and ybkim95's repositories; rungs for native-evaluation Lean and single-implementation searches; kinds of restricted statements and pointers; the 738 figure in the entry for 1327 (27.6540072009) against the manifest's 27.6730412038213288; whether the three no-issue finds are imported.
+lane-t1223: CI on 4b442789b4 concluded with suite-c and packing-required failing on the per-test wall rule alone (test_render_poster_n1024, 50.18 s against 45 s, shard 889.6 s against a recorded 190.24 s); 14 jobs pass. No workflow re-run. Worktree and scratch removed.
