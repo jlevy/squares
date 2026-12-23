@@ -1873,6 +1873,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md
+    role: review
+    authority: record
+    lifecycle: retained
 collections:
   - pattern: packing/contributors/people/*.md
     role: registry
