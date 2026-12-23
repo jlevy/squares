@@ -218,8 +218,9 @@ bounds taken at $e \le 0.015$ or depend on $a_0$, and each has to be re-derived.
 - **The constant $0.708$** needs $(0.708(1 - b))^2 > 1/2$. It holds for $b$ up to
   $0.05 \times 0.025$, so for every $\beta \le 0.014$.
 - **The slice length** below $2(a_0 - 10)$ becomes $1.5$ in place of $1.44$. The window
-  of 15 tenth-cells behind the line reserve survives only while the half-width bound
-  stays strict, so the reserve $31.06575$ has to be re-confirmed for the new inset.
+  of 15 tenth-cells behind the line reserve still covers a slice that long, with nothing
+  to spare where $1.44$ left $0.06$, and the boundary case of Section 6 moves from
+  $10.72$ to $10.75$. The reserve $31.06575$ has to be re-confirmed for the new inset.
 - **$W$ and $M$** fall by $0.06$, and $2a_0 + 2w \le k$ tightens by $0.06$. The wider
   inset costs reach wherever $e \le 0.015$ already suffices.
 
@@ -303,7 +304,9 @@ The lower end applies the reviewer’s reading of changes (a) and (b) and leaves
 rotation costs as de Winter has them.
 The upper end deletes every rotation cost: the turning-flux term, the chord-shortening
 line term and the $e$-part of the guard.
-No change of the kind the issue describes can exceed the upper end.
+It keeps the guard’s term $0.0325/w$, which comes from the variation of the ramp across
+a tile and not from the angle.
+On that assumption no change of the kind the issue describes can exceed the upper end.
 
 | $n$ | `main`’s inequality | With (a) | With (a) and (b), $e \le 0.05$ | Claimed | Ceiling, no rotation cost | Share of the rotation cost (c) must recover |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
