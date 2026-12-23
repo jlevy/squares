@@ -46598,7 +46598,7 @@ issues:
     attachments/exact-sides-30.zip, MIT code / CC BY 4.0 data), completing exact side descriptions across all
     324 counts n = 1..324. Confirmed at V3/C3 (S3) as T-463 by Gemini’s independent exact-interval reimplementation
     and full local replay.'
-  read_through: '2026-12-23T12:08:44Z'
+  read_through: '2026-12-23T12:13:38Z'
   results:
   - key: exact-sides-30-remaining-counts-below-325
     claim: 'Exact Krawczyk-isolated implicit/angle side descriptions, complete geometric feasibility, strict
