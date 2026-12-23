@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 254
+version: 255
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -147,7 +147,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T13:51:02.046Z
+updated_at: 2026-12-23T13:55:34.392Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -264,3 +264,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 after the 12:52Z cycle: PR 1387 merged at head 82628499 (issue 1385 in the record, import bead think-rd2g; reads of de Winter f6ec49e and main 43b63f08). think-i12x closed. The owner account had already replied on 1385 at 12:13Z ("triaged, Stage 4 review queued") and set the label. Mapping: 28 of 31 rows agree with the house's exact side to 18 places; house above the issue's value at 127 (+8.0e-21), 110 (T-460, +2.99e-16) and 306 (+4.14e-15). Wave 5a left stale sentences from PR 1384 in entries 1379, 1363, 1372, 1373, 1375 and two watch reads; records lane think-rrwq (the triage lane, resumed) brings them into line. 1357 replay caps raised to 120 CPU-min per evaluation, 17 CPU-h for the 18, plus 4 CPU-h for the top theorem (item about 24.5 of 40); three of 18 done, all true.
 
 2026-12-23 ~13:50Z: PR 1388 merged at head 20254b65 (addendum: complete replay of issue 1373; think-t99g closed). Source engine mark_prover: every class excluded, none open, none unreached: n=29 20,535 (1,569 CPU-s), n=41 37,526 (11,275 CPU-s), n=42 3,611 (5,801 CPU-s). Clean-room engine: all 20,535 at n=29 (8,710 CPU-s); n=42 602 of 3,611; n=41 the 293 sampled only. So s(29) > 5.890 has two complete replays by two engines; 41 and 42 have one complete replay by the source's engine, which restates 1363's (F2). Lane cost 10.9 CPU-hours. Open for the owner: whether that suffices at 41/42 or the clean-room engine finishes them (about 15 and 18-20 CPU-hours, each inside the 40 cap but the item is already at about 12).
+
+2026-12-23 13:52Z cycle: main 11fee112 (PRs 1387 and 1388 merged this hour). Sweep (intake1223k.log): the other session closed issues 1363, 1372, 1379 with replies of 23 Dec (not yet in the record); cyanseek repo at 5ee4e414 unpinned; main unread. All folded into the running records lane (think-rrwq, draft PR 1389). Running: 1357 replay (think-f2nh), 1385 verification (think-t6qm). Asked the owner whether the clean-room engine should finish n=42 for issue 1373 (about 15 CPU-hours; both 41 and 42 would pass the 40-hour cap).
