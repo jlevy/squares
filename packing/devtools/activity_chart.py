@@ -24,9 +24,9 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
-import yaml
+from sqpack.yamlio import safe_load
 
 if TYPE_CHECKING:
     from devtools.overview_data import Overview, Result
@@ -462,8 +462,7 @@ def _load_register_points_cached(
     path: Path, mtime_ns: int, size: int
 ) -> tuple[ResultPoint, ...]:
     _ = (mtime_ns, size)
-    loader: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-    doc = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
+    doc = safe_load(path.read_text(encoding="utf-8"))
     points: list[ResultPoint] = []
     for rec in doc.get("results", ()):
         attr = rec.get("attribution")
