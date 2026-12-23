@@ -3,9 +3,9 @@ type: is
 id: is-01mahmmp5p3bbddatw7p91j26h
 title: "Triage issue 1390 (cubres: upper bounds at five counts from Astra arrangements)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T14:24:48.309Z
-updated_at: 2026-12-23T15:17:17.255Z
+updated_at: 2026-12-23T15:18:13.703Z
 started_at: 2026-12-23T14:25:13.346Z
+closed_at: 2026-12-23T15:18:13.703Z
+close_reason: Merged in PR 1389
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
