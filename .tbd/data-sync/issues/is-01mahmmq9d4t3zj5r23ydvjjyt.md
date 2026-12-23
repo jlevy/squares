@@ -3,9 +3,9 @@ type: is
 id: is-01mahmmq9d4t3zj5r23ydvjjyt
 title: "Stage-4 review of issue 1390 (cubres: upper bounds at five counts)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-r1390
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T14:24:49.453Z
-updated_at: 2026-12-23T15:48:27.679Z
+updated_at: 2026-12-23T15:49:40.952Z
 started_at: 2026-12-23T14:25:14.026Z
+closed_at: 2026-12-23T15:49:40.952Z
+close_reason: Review merged in PR 1393
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
