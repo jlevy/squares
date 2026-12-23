@@ -3,9 +3,9 @@ type: is
 id: is-01majeeg1dw68zygnm924aqhne
 title: Triage issue 1399 (s(k^2-8) = k for k >= 24, Lean 4) and batched watch reads
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T21:55:48.396Z
-updated_at: 2026-12-23T22:27:16.328Z
+updated_at: 2026-12-23T23:28:42.459Z
 started_at: 2026-12-23T21:55:54.843Z
+closed_at: 2026-12-23T23:28:42.459Z
+close_reason: Merged in PR 1401
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
