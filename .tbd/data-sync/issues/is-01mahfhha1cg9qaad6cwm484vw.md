@@ -3,9 +3,9 @@ type: is
 id: is-01mahfhha1cg9qaad6cwm484vw
 title: Triage issue 1385 (exact sides for current packings at 30 counts below 325), watch reads of main and de Winter f6ec49e
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T12:55:42.145Z
-updated_at: 2026-12-23T13:41:36.930Z
+updated_at: 2026-12-23T13:42:52.866Z
 started_at: 2026-12-23T12:56:20.559Z
+closed_at: 2026-12-23T13:42:52.866Z
+close_reason: Merged in PR 1387
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

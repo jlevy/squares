@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 251
+version: 253
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -143,10 +143,11 @@ child_order_hints:
   - is-01mahfhha1cg9qaad6cwm484vw
   - is-01mahfhjcxwxw93g5e9p05przb
   - is-01mahfxbfd5gzg0erd9w9kqb2n
+  - is-01mahj7xwzvxhm0y2f21smgmbd
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T13:02:09.389Z
+updated_at: 2026-12-23T13:43:09.918Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -259,3 +260,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 11:52Z cycle: main unchanged (07e467f5); sweep (intake1223i.log) unchanged, nothing new. Both replay lanes still running (1373 think-t99g, 1357 think-f2nh); machine at load 4 on 4 cores; no lane PR open.
 
 2026-12-23 12:52Z cycle: main 43b63f08. The owner's other session merged PR 1386 (wave 5a): T-460 (issue 1372, n=110 house), T-461 (issue 1363, s(29) lower bound), T-462 (issue 1379, contraction bounds) registered, building on today's reviews. Sweep (intake1223j.log): new issue 1385 (de Winter, 12:08Z: exact sides for the listed packings at 30 counts below 325, no new bound; relates to 811); de Winter repo at f6ec49eb; main unread. Lanes launched: think-i12x lane-t1385 (triage, watch reads, and a list of any PR 1384 note that wave 5a made stale), think-t6qm lane-r1385 (blind verification: uniqueness in the box by rigorous interval test, feasibility, formula, local minimum, coverage). Replays still running (think-t99g, think-f2nh).
+
+2026-12-23 after the 12:52Z cycle: PR 1387 merged at head 82628499 (issue 1385 in the record, import bead think-rd2g; reads of de Winter f6ec49e and main 43b63f08). think-i12x closed. The owner account had already replied on 1385 at 12:13Z ("triaged, Stage 4 review queued") and set the label. Mapping: 28 of 31 rows agree with the house's exact side to 18 places; house above the issue's value at 127 (+8.0e-21), 110 (T-460, +2.99e-16) and 306 (+4.14e-15). Wave 5a left stale sentences from PR 1384 in entries 1379, 1363, 1372, 1373, 1375 and two watch reads; records lane think-rrwq (the triage lane, resumed) brings them into line. 1357 replay caps raised to 120 CPU-min per evaluation, 17 CPU-h for the 18, plus 4 CPU-h for the top theorem (item about 24.5 of 40); three of 18 done, all true.
