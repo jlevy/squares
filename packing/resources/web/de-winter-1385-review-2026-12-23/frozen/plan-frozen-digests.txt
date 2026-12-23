@@ -1,0 +1,13 @@
+# Lane r1385, first freeze: the plan, the controls and the rebuild programs.
+# Nothing of JoostdeWinter/square-packing had been cloned or opened. Check with: sha256sum -c (digest lines), from this packet's folder.
+1efb8418667a6c3bc63f962fda99b664a4a9c584edb2aed90a06be26d0c72d42  programs/plan.md
+93f71fe8dcf20525c333f0cf0eb77206d0729895a771d9103a0484e5307485ae  programs/issue-1385-table.json
+6b102a4a1a7dd525f5f5c7e21597ee0f2fc7cd66892dd302f6182d322d019f04  programs/options.txt
+f17c65cde699288f3885d935b47dc1225fa688b187d8feeded6b595fd4a0fb04  programs/run-rebuild.sh
+288cb92d4a181fc0b03f4c9bf18f8362eef60807893ac627e4abcf8d54e7156f  programs/r1385_controls.py
+e3ae60ee2c603b2fb26fbf4f4adc1285948fa6c8eddbd6d1dae00bbe333f309e  programs/r1385_fixed.py
+0410dd036ab30cab0917f62461f39ac593ea6b5a6e87ee18209daad607a0498f  programs/r1385_krawczyk.py
+c2578b3740673f9e89acd5bbd1578c8a22ff62cd8d95072c271a92d8f488a230  programs/r1385_rebuild.py
+b5f8d629c66ef145d446a7ef1dd112a1b8a01bce89f0667f775bbbd23a0189f7  programs/r1385_system.py
+b453a00ff807463298a28780c74fd3d8b2182da288462c770c73e8f01152222c  programs/r1385_tally.py
+a9f9cba9b846bed2c92467b1901ed898130f6baf55d4c56a6785b7df90d81375  programs/r1385_witness.py

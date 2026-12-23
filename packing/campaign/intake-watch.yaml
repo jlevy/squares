@@ -4438,8 +4438,10 @@ repositories:
     bead: think-qx0o
     note: >-
       Read through c2621e8, as above. a6fbeda adds s29_5849_dec21/, the lower bound s(29)
-      > 5849/1000 that jlevy/squares#1363 reports; no packet retains it, and think-qx0o
-      imports it once the owner's questions in its entry are answered.
+      > 5849/1000 that jlevy/squares#1363 reports; no packet retained it at this read, and
+      think-qx0o was to import it once the owner's questions in its entry were answered.
+      jlevy/squares#1386 has since registered the bound as T-461, retaining no bytes of
+      the source.
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
     read_on: '2026-12-23'
@@ -4494,8 +4496,11 @@ repositories:
     bead: think-iq86
     note: >-
       Read through c2621e8, as above. c2621e8 adds n110/, the certified packing at 110
-      that jlevy/squares#1372 reports; no packet retains it, and think-iq86 imports it
-      once the owner's questions in its entry are answered.
+      that jlevy/squares#1372 reports; no packet retained it at this read, and think-iq86
+      was to import it once the owner's questions in its entry were answered.
+      jlevy/squares#1386 has since registered it as T-460 and adopted it as the house at
+      110, with the derived packet
+      packing/resources/web/de-winter-1372-n110-upper-2026-12-22/.
   - url: https://github.com/MichaelLLi/packing-26-unit-squares
     read_through: eb9815785e40585624ef3a09f673246af86a99d4
     read_on: '2026-12-23'
@@ -4675,3 +4680,81 @@ repositories:
       recorded as an acknowledgement. Its source is the watched repository of the read
       above. 1386 is the project's own pull request, 1387 is this pass's, and no issue
       newer than 1385 existed when main was read.
+  # The records pass of 23 December 2026 after wave 5a, lane-t1385 (think-rrwq).
+  - url: https://github.com/cyanseek/square-contraction-bounds
+    read_through: 5ee4e41406d1ab39dd6e3eb5ea10294ce7fcd809
+    read_on: '2026-12-23'
+    note: >-
+      The first read of this repository, which T-462 cites since jlevy/squares#1386
+      registered it; no packet pins it, the registration retaining no bytes of the
+      source. Two commits, both of 23 December 2026 by cyanseek: 89fe5c6 (07:27:53Z,
+      "Extend the contraction range and certify six strict packing bounds"), the five
+      files the entry for jlevy/squares#1379 describes, and the head 5ee4e41 (08:09:36Z,
+      "Specify reuse terms and distinguish the two reference endpoints at 832"), which
+      adds LICENSE (1,065 bytes) and NOTICE.md (1,628 bytes) and changes no other file,
+      so README.md, proof.md, bounds.csv, check.py and board_check.py are the blobs of
+      the first commit. The stage 4 review of #1379 read both commits, found the licence
+      MIT and verified both claims at the first, and T-462 names the head. Nothing to
+      import. Read from a clone made without a checkout, by `git log`, `git show --stat`
+      and `git ls-tree` alone: no file was opened, so the licence and the notice are as
+      the review states them. Nothing retained, nothing checked, nothing run.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: f51bc3f420c87b158e55cb6780f9aebd0e0900e0
+    read_on: '2026-12-23'
+    bead: think-c2ve
+    note: >-
+      One commit past the 6e51f3b read: the head f51bc3f (14:39:38Z on 23 December 2026,
+      "non optimality of Göbel packings, and general upper bound construction"), 47
+      files, 33 added and 14 changed, 6,602 added lines. Its message is that subject line
+      alone. By the paths of `git show --stat` it adds results/goebel-packings.md; two
+      papers, papers/smaller-squares-for-goebel-packings and
+      papers/upright-squares-and-diamonds (tex and pdf); twelve Lean modules under
+      SquarePacking/Finite/Goebel/ (Assembly, Average, Bands, Comparison, Composition,
+      Cutoffs, Families, Savings, Sharp, Strips, Upper, Variable) and
+      SquarePacking/Finite/Diamonds.lean; WastedSpace/FixedOrientations/Improvement.lean;
+      verification/external/goebel/ with verify.py, unit_squares.py, figures.py,
+      witnesses.json, comparison.csv and data (packing.csv of 1,310 lines, credits.csv);
+      verification/Axioms.lean and Signatures.lean; and four figures, among them
+      docs/assets/goebel-1102.svg, goebel-1309.svg and goebel-1544.svg. It changes
+      results/orientations.md, results/square-packing.md, the README and the papers'
+      index. No file was opened, so what the new page and papers state, at which counts
+      and with which sides, is not known here. Against the record, by the paths alone:
+      the subject line speaks of packings of Göbel's that are not optimal and of an upper
+      bound construction, which would be upper bounds at counts where the best known
+      packing is Göbel's, and the three figure names are numbers above 1024; main's
+      register of upper bounds ends at 1024, where Göbel's packing is the standing
+      witness at 636 among others. It touches no path of the results the record holds
+      from this source: SquarePacking/Finite/SixDeletions and SevenDeletions (#1309,
+      #1333, T-437) are unchanged in this commit. T-298 and the families s(k^2 - 7) = k
+      of T-439, T-442 and T-443 are exact values attained by the grid, which an upper
+      bound cannot lower; and whether the count 38 of #1375, where Göbel's packing is
+      the upper bound whose optimality that issue claims, is among the commit's counts
+      could not be told from the paths. No issue reports any of it. think-c2ve, which
+      holds this source's unreported orientation and tilt results for the owner, holds
+      this commit too, and the owner decides import or read. Read from a clone made
+      without a checkout, by `git log` and `git show --stat` alone. Not imported, nothing
+      retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 11fee112f78cb2b9f21f1ab8dd4f1de86a270355
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1388: the 6 commits past the 43b63f0 read, two merges of 23 December.
+      #1387 (13:42:47Z) is the triage of issue 1385 by lane-t1385, entered with triage
+      pending under think-rd2g, with two watch reads and one release record. #1388
+      (13:50:57Z) adds to the stage 4 review of issues 1363 and 1373 an addendum by
+      lane-p1373 (think-t99g), the complete replay of the three bounds of issue 1373
+      with the source's engine and a partial one with the review's clean-room engine, on
+      13 files of the review and its packet, with no registry record and no rung. Nothing
+      under packing/frontier/ changes. Main retains all of it. Nothing to import. This
+      pass brings into line with #1386 the notes that earlier passes of 23 December wrote
+      on the entries for issues 1363, 1372, 1373, 1375 and 1379 and on the two reads of
+      JoostdeWinter/square-packing owned by think-qx0o and think-iq86; records the closes
+      of issues 1363, 1372 and 1379 at 13:13Z, each with the owner's final reply; and
+      states the replay of #1388 in the entry for 1373. It changes no triage state, rung
+      or register field and registers nothing. Looked at on 23 December 2026 from 13:50Z
+      and again from 15:05Z, when main was still at this commit: 1387 and 1388 are the
+      project's own pull requests and 1389 this pass's. Issue 1390, opened at 13:57:28Z
+      by cubres, was not in the record and is entered in this pass with triage pending
+      under think-157g; it took the `intake` label. Its source,
+      cubres/unit-square-certificates, is not a watched repository, so no read of it is
+      entered here; the issue's entry records the pin.

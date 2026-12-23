@@ -1,0 +1,46 @@
+{
+ "row": "306",
+ "data": "three/equations306.txt",
+ "kind": "pinwheel",
+ "equations": 233,
+ "variables": 233,
+ "stated_radius": "1.000e-160",
+ "side_block": null,
+ "condition_binary64": 6472019.24752001,
+ "S3": {
+  "passed": true,
+  "q": "1.693e-9",
+  "kx_radius": "1.712e-169",
+  "zero_in_stated_box": true,
+  "verdict": "exactly one zero in the stated box; Jacobian nonsingular on it"
+ },
+ "side_low": "17.96289789354209391575669585098567921425725052581459010863173995940164908886275617640042119430722133916343133788651273643402714210080015985130991676218961264132285172516382877845427425843004068329759737",
+ "side_high": "17.96289789354209391575669585098567921425725052581459010863173995940164908886275617640042119430722133916343133788651273643402714210080015985130991676218961264132285172516417122154572574156995931670240262",
+ "side_inside_sides_csv_interval": true,
+ "sides_csv_width": "2.000e-160",
+ "multiplier_variables": {
+  "count": 116,
+  "scale": "10^-170 (the power of ten with the least residual, 4.7e-169)",
+  "strictly_positive": 116,
+  "smallest_lower_bound": "5.465e-7"
+ },
+ "S4": {
+  "evaluated": true,
+  "how": "transcribed from the LaTeX of FORMULAS.md",
+  "formula_width": "2.448e-167",
+  "side_width": "3.424e-169",
+  "enclosures_meet": true,
+  "midpoint_difference": "9.256e-171"
+ },
+ "S5": {
+  "computed": true,
+  "side_block_rows": 233,
+  "circle_rows": 0,
+  "positive": 116,
+  "negative": 0,
+  "zero_or_undecided": 117,
+  "smallest_positive_lower_bound": "5.465e-7",
+  "error_bound_factor": "1.450e-12"
+ },
+ "cpu_seconds": 15.38
+}

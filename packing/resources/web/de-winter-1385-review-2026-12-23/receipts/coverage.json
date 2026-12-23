@@ -1,0 +1,5247 @@
+{
+ "counts": 324,
+ "classes": {
+  "closed": 227,
+  "algebraic": 25,
+  "rational": 72
+ },
+ "issue_counts": [
+  68,
+  90,
+  103,
+  105,
+  108,
+  110,
+  127,
+  131,
+  132,
+  155,
+  156,
+  176,
+  180,
+  181,
+  182,
+  204,
+  208,
+  211,
+  229,
+  232,
+  234,
+  238,
+  239,
+  264,
+  271,
+  272,
+  299,
+  305,
+  306,
+  308
+ ],
+ "not_described_on_main": [
+  29,
+  68,
+  90,
+  103,
+  105,
+  108,
+  110,
+  127,
+  131,
+  132,
+  155,
+  156,
+  176,
+  180,
+  181,
+  182,
+  208,
+  211,
+  229,
+  232,
+  234,
+  238,
+  239,
+  259,
+  264,
+  271,
+  272,
+  299,
+  305,
+  306,
+  308
+ ],
+ "not_described_and_not_in_issue": [
+  29,
+  259
+ ],
+ "in_issue_and_described_on_main": [
+  204
+ ],
+ "rows": [
+  {
+   "n": 1,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "1",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 2,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "2",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 3,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "2",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 4,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "2",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 5,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "2 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 6,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "3",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 7,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "3",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 8,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "3",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 9,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "3",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 10,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "3 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 11,
+   "status": "proved",
+   "class": "algebraic",
+   "degree": 8,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 12,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "4",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 13,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "4",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 14,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "4",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 15,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "4",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 16,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "4",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 17,
+   "status": "proved",
+   "class": "algebraic",
+   "degree": 18,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [
+    {
+     "id": "T-420",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-15",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 18,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-065",
+      "T-417"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 18,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "(7/2) + (1/2)sqrt(7)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 19,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "3 + (4/3)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 20,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 21,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 22,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 23,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 24,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 25,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 26,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "(7/2) + (3/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 27,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 28,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 6,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 29,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(4798 characters)",
+   "source_key": "[PingYou PR 622 certificate 2026-10-15]",
+   "house_source_date": "2026-10-15",
+   "exact_side_results": [
+    {
+     "id": "T-246",
+     "kind": "exact-side",
+     "rungs": "V0/C0",
+     "registered": "2026-10-11",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "undecided",
+     "degree": 7213,
+     "interval_basis": "reported",
+     "stated_by": [
+      "T-246"
+     ]
+    }
+   ],
+   "described": false,
+   "in_issue": false
+  },
+  {
+   "n": 30,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 31,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 32,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 33,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 34,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 35,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 36,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 37,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 8,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 38,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 39,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 5,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 40,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "4 + 2 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 41,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 42,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 42,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 43,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 44,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 45,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 46,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 47,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 48,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 49,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 50,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7 + (4/7)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 51,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 2,
+   "exact_form": "(16+5*sqrt(2))/3",
+   "source_key": "[ry-xu square packing 2026]",
+   "house_source_date": "2026-10-08",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 2,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-126"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 52,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 53,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "(13/2) + (1/2)sqrt(7)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 54,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7 - (1/2)sqrt(2) + sqrt(1 + sqrt(2))",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 55,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 56,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 57,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 58,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 59,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 60,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 61,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 62,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 63,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 64,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 65,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 66,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "3 + 4 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 67,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 68,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(573 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 69,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 38,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 70,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 5,
+   "exact_form": "(143 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 5,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-174"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 71,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-413",
+     "kind": "exact-side",
+     "rungs": "V3/C1",
+     "registered": "2026-12-14",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 72,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 73,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 74,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 75,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 76,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 77,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 78,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 79,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 80,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 81,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 82,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 83,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 672,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [
+    {
+     "id": "T-359",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "below",
+     "degree": 672,
+     "interval_basis": "measured",
+     "stated_by": []
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 84,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(570 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [
+    {
+     "id": "T-360",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 85,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "(11/2) + 3 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 86,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(950 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [
+    {
+     "id": "T-361",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 87,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 41,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 88,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(63 characters)",
+   "source_key": "[Gupta rational refinements 2026-10-08]",
+   "house_source_date": "2026-10-08",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "staged-house",
+     "relation": "below",
+     "degree": 7,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 89,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5 + (7/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 90,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(822 characters)",
+   "source_key": "[de Winter issue 997 follow-up 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 91,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 92,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 93,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 94,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 95,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 96,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 97,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 98,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 99,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 100,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 101,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 102,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 4,
+   "exact_form": "(123 characters)",
+   "source_key": "[Daniel exact current records 2026-10-16]",
+   "house_source_date": "2026-10-16",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 4,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 103,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(935 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 104,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 105,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(494 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 106,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "None",
+   "source_key": "[evand exact optima 2026-10-05]",
+   "house_source_date": "2026-10-05",
+   "exact_side_results": [
+    {
+     "id": "T-121",
+     "kind": "upper-bound",
+     "rungs": "V0/C0",
+     "registered": "2026-10-07",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 107,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10 - (1/2)sqrt(2) + sqrt(1 + sqrt(2))",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 108,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(570 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 109,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(430 characters)",
+   "source_key": "[Samanyu-dev square packing 2026-11-07]",
+   "house_source_date": "2026-11-07",
+   "exact_side_results": [
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 110,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(52 characters)",
+   "source_key": "[de Winter issue 1372 n110 2026-12-22]",
+   "house_source_date": "2026-12-22",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 111,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 112,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 113,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 114,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 115,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 116,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 117,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 118,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 119,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 120,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 121,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 122,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 123,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 6,
+   "exact_form": "(142 characters)",
+   "source_key": "[Daniel exact current records 2026-10-16]",
+   "house_source_date": "2026-10-16",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 6,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 124,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "6 + 4 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 125,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 126,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Daniel trio126 2026-10-09]",
+   "house_source_date": "2026-10-09",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "staged-house",
+     "relation": "below",
+     "degree": 2,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 127,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(152 characters)",
+   "source_key": "[de Winter issue 1277 five upper bounds 2026-12-16]",
+   "house_source_date": "2026-12-16",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 128,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 40,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 129,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(102 characters)",
+   "source_key": "[Mishapolk KKT refinements 2026-10-14]",
+   "house_source_date": "2026-10-14",
+   "exact_side_results": [
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 130,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(824 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 131,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(946 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 132,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(622 characters)",
+   "source_key": "[de Winter s132 upper bound 2026-11-11]",
+   "house_source_date": "2026-11-11",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 133,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 134,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 135,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 136,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 137,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 138,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 139,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 140,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 141,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 142,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 143,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 144,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 145,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 146,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Daniel n146 2026-10-14]",
+   "house_source_date": "2026-10-14",
+   "exact_side_results": [
+    {
+     "id": "T-376",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-08",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 147,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Mishapolk issue 1009 2026-11-16]",
+   "house_source_date": "2026-11-16",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 148,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7 + 4 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 149,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 150,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "5 + (11/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 151,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "(23/2) + (1/2)sqrt(7)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 152,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "None",
+   "source_key": "[evand exact optima 2026-10-05]",
+   "house_source_date": "2026-10-05",
+   "exact_side_results": [
+    {
+     "id": "T-122",
+     "kind": "upper-bound",
+     "rungs": "V0/C0",
+     "registered": "2026-10-07",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 153,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 7,
+   "exact_form": "(176 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 7,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-174"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 154,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel n154 sweep 2026-10-20]",
+   "house_source_date": "2026-10-20",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 155,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel issue 1243 2026-12-13]",
+   "house_source_date": "2026-12-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 156,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(1142 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 157,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(624 characters)",
+   "source_key": "[de Winter s157 upper bound 2026-11-11]",
+   "house_source_date": "2026-11-11",
+   "exact_side_results": [
+    {
+     "id": "T-357",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 158,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 159,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 160,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 161,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 162,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 163,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 164,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 165,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 166,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 167,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 168,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 169,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 170,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "10 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 171,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13 + (4/7)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 172,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(1342 characters)",
+   "source_key": "[de Winter s172 upper bound 2026-11-10]",
+   "house_source_date": "2026-11-10",
+   "exact_side_results": [
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 24,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-244"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 173,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8 + 4 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 174,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 175,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Daniel issue 914 n175 2026-11-05]",
+   "house_source_date": "2026-11-05",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 7,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 176,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(210 characters)",
+   "source_key": "[Mishapolk KKT refinements 2026-10-14]",
+   "house_source_date": "2026-10-14",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 177,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "None",
+   "source_key": "[evand exact optima 2026-10-05]",
+   "house_source_date": "2026-10-05",
+   "exact_side_results": [
+    {
+     "id": "T-123",
+     "kind": "upper-bound",
+     "rungs": "V0/C0",
+     "registered": "2026-10-07",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 178,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13 - (1/2)sqrt(2) + sqrt(1 + sqrt(2))",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 179,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 5,
+   "exact_form": "(148 characters)",
+   "source_key": "[de Winter n179 algebraic certificate 2026-11-20]",
+   "house_source_date": "2026-11-20",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 5,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-339"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 180,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(494 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 181,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(1324 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 182,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(816 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 183,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Daniel n183 subgrid 2026-10-19]",
+   "house_source_date": "2026-10-19",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 184,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 185,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 186,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 187,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 188,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 189,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 190,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 191,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 192,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 193,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 194,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 195,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 196,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 197,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "11 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 198,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14 + (4/7)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 199,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(172 characters)",
+   "source_key": "[de Winter issue 1218 n199 upper bound 2026-12-12]",
+   "house_source_date": "2026-12-12",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 16,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 200,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9 + 4 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 201,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 202,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 2,
+   "exact_form": "(1417-19*sqrt(3))/94",
+   "source_key": "[GeiserX issue 1037 2026-11-18]",
+   "house_source_date": "2026-11-18",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 2,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-344"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 203,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "7 + (11/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 204,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(156 characters)",
+   "source_key": "[GeiserX issue 1037 2026-11-18]",
+   "house_source_date": "2026-11-18",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-370",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-11-18",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 35,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": true
+  },
+  {
+   "n": 205,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 40,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 206,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(60 characters)",
+   "source_key": "[Daniel issue 1243 2026-12-13]",
+   "house_source_date": "2026-12-13",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-410",
+     "kind": "exact-side",
+     "rungs": "V3/C2",
+     "registered": "2026-12-14",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 207,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 5,
+   "exact_form": "(149 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 5,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-174"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 208,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(852 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 209,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel issue 1135 2026-12-05]",
+   "house_source_date": "2026-12-05",
+   "exact_side_results": [
+    {
+     "id": "T-389",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-11",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 210,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(200 characters)",
+   "source_key": "[de Winter issue 1214 n210 upper bound 2026-12-12]",
+   "house_source_date": "2026-12-12",
+   "exact_side_results": [
+    {
+     "id": "T-370",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-11-18",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 211,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(144 characters)",
+   "source_key": "[de Winter issue 1326 n211 2026-12-18]",
+   "house_source_date": "2026-12-18",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 212,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 213,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 214,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 215,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 216,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 217,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 218,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 219,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 220,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 221,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 222,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 223,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 224,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 225,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 226,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 227,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel regularized lists 2026-10-20]",
+   "house_source_date": "2026-10-20",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-378",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-08",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 228,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 7,
+   "exact_form": "(160 characters)",
+   "source_key": "[de Winter n228 algebraic certificate 2026-11-20]",
+   "house_source_date": "2026-11-20",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 7,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-368"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 229,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Daniel issue 1135 2026-12-05]",
+   "house_source_date": "2026-12-05",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 230,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15 + (28/41)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 231,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "15 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 232,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(152 characters)",
+   "source_key": "[de Winter issue 1277 five upper bounds 2026-12-16]",
+   "house_source_date": "2026-12-16",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 7,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 233,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "8 + (11/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 234,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel issue 1135 2026-12-05]",
+   "house_source_date": "2026-12-05",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 235,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 83,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 236,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel n236 2026-10-16]",
+   "house_source_date": "2026-10-16",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 237,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(374 characters)",
+   "source_key": "[\u00d6zden s237 upper bound 2026-11-11]",
+   "house_source_date": "2026-11-11",
+   "exact_side_results": [
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 238,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(946 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 239,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(1332 characters)",
+   "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 240,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel issue 1135 2026-12-05]",
+   "house_source_date": "2026-12-05",
+   "exact_side_results": [
+    {
+     "id": "T-411",
+     "kind": "exact-side",
+     "rungs": "V3/C1",
+     "registered": "2026-12-14",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 241,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Couzo certificates 2026-10-13]",
+   "house_source_date": "2026-10-13",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 242,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 243,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 244,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 245,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 246,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 247,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 248,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 249,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 250,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 251,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 252,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 253,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 254,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 255,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 256,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "16",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 257,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "13 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 258,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 8,
+   "exact_form": "(193 characters)",
+   "source_key": "[Daniel exact current records 2026-10-16]",
+   "house_source_date": "2026-10-16",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 8,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 259,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(254 characters)",
+   "source_key": "[GeiserX issue 1040 2026-11-19]",
+   "house_source_date": "2026-11-19",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 6,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": false,
+   "in_issue": false
+  },
+  {
+   "n": 260,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(1684 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 261,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(124 characters)",
+   "source_key": "[de Winter issue 1223 n261 upper bound 2026-12-12]",
+   "house_source_date": "2026-12-12",
+   "exact_side_results": [
+    {
+     "id": "T-363",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-02",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 262,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(60 characters)",
+   "source_key": "[Mishapolk issue 1009 2026-11-16]",
+   "house_source_date": "2026-11-16",
+   "exact_side_results": [
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 263,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 2,
+   "exact_form": "(1605-19*sqrt(3))/94",
+   "source_key": "[GeiserX issue 1037 2026-11-18]",
+   "house_source_date": "2026-11-18",
+   "exact_side_results": [],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 2,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-344"
+     ]
+    },
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 17,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-244"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 264,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(262 characters)",
+   "source_key": "[de Winter n298 n264 upper bounds 1198 2026-12-11]",
+   "house_source_date": "2026-12-11",
+   "exact_side_results": [
+    {
+     "id": "T-370",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-11-18",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 265,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "9 + (11/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 266,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Daniel new arrangements 2026-10-07]",
+   "house_source_date": "2026-10-07",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "staged-house",
+     "relation": "below",
+     "degree": 32,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 267,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(62 characters)",
+   "source_key": "[Couzo exact certificates 2026-10-09]",
+   "house_source_date": "2026-10-09",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "staged-house",
+     "relation": "below",
+     "degree": 41,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 268,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(122 characters)",
+   "source_key": "[de Winter s268 upper bound 2026-11-17]",
+   "house_source_date": "2026-11-17",
+   "exact_side_results": [
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 269,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(378 characters)",
+   "source_key": "[\u00d6zden s269 upper bound 2026-11-12]",
+   "house_source_date": "2026-11-12",
+   "exact_side_results": [
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 270,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(4138 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 271,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(152 characters)",
+   "source_key": "[de Winter issue 1277 five upper bounds 2026-12-16]",
+   "house_source_date": "2026-12-16",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 272,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(824 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 273,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(60 characters)",
+   "source_key": "[Daniel issue 1135 2026-12-05]",
+   "house_source_date": "2026-12-05",
+   "exact_side_results": [
+    {
+     "id": "T-414",
+     "kind": "exact-side",
+     "rungs": "V3/C1",
+     "registered": "2026-12-14",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 274,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 275,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 276,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 277,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 278,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 279,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 280,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 281,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 282,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 283,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 284,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 285,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 286,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 287,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 288,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 289,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 290,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 291,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "14 + (5/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 292,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Daniel issue 1243 2026-12-13]",
+   "house_source_date": "2026-12-13",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-412",
+     "kind": "exact-side",
+     "rungs": "V3/C2",
+     "registered": "2026-12-14",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 6,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 293,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(64 characters)",
+   "source_key": "[Daniel issue 914 2026-11-05]",
+   "house_source_date": "2026-11-05",
+   "exact_side_results": [
+    {
+     "id": "T-377",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-12-08",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 294,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "12 + 4 sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 295,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(156 characters)",
+   "source_key": "[GeiserX issue 1037 2026-11-18]",
+   "house_source_date": "2026-11-18",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-370",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-11-18",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-371",
+     "kind": "exact-side",
+     "rungs": "V3/C3",
+     "registered": "2026-11-21",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "configuration",
+     "relation": "above",
+     "degree": 2,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 296,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "17 + (1/2)sqrt(2)",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 297,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(158 characters)",
+   "source_key": "[GeiserX issue 1037 2026-11-18]",
+   "house_source_date": "2026-11-18",
+   "exact_side_results": [
+    {
+     "id": "T-247",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-25",
+     "before_house_source_date": true
+    },
+    {
+     "id": "T-370",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-11-18",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 298,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(262 characters)",
+   "source_key": "[de Winter n298 n264 upper bounds 1198 2026-12-11]",
+   "house_source_date": "2026-12-11",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 299,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(821 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 300,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 40,
+   "exact_form": "None",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 301,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "None",
+   "source_key": "[evand exact optima 2026-10-05]",
+   "house_source_date": "2026-10-05",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "staged-house",
+     "relation": "below",
+     "degree": 4,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 302,
+   "status": "open",
+   "class": "algebraic",
+   "degree": 7,
+   "exact_form": "(180 characters)",
+   "source_key": "[Daniel exact current records 2026-10-16]",
+   "house_source_date": "2026-10-16",
+   "exact_side_results": [
+    {
+     "id": "T-193",
+     "kind": "upper-bound",
+     "rungs": "V3/C3",
+     "registered": "2026-10-16",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [
+    {
+     "subject": "house",
+     "relation": "is",
+     "degree": 7,
+     "interval_basis": "decided",
+     "stated_by": [
+      "T-193"
+     ]
+    }
+   ],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 303,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(124 characters)",
+   "source_key": "[de Winter issue 1223 n303 upper bound 2026-12-12]",
+   "house_source_date": "2026-12-12",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 304,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(1477 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    },
+    {
+     "id": "T-415",
+     "kind": "exact-side",
+     "rungs": "V3/C1",
+     "registered": "2026-12-14",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 305,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(190 characters)",
+   "source_key": "[squares project regularized n305 2026-11-23]",
+   "house_source_date": "2026-11-23",
+   "exact_side_results": [],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 306,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(154 characters)",
+   "source_key": "[de Winter issue 1277 after Daniel 2026-12-16]",
+   "house_source_date": "2026-12-16",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 307,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(818 characters)",
+   "source_key": "[de Winter rational enclosures 1063 2026-11-21]",
+   "house_source_date": "2026-11-21",
+   "exact_side_results": [
+    {
+     "id": "T-402",
+     "kind": "restricted-optimality",
+     "rungs": "V3/C3",
+     "registered": "2026-12-12",
+     "before_house_source_date": false
+    }
+   ],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 308,
+   "status": "open",
+   "class": "rational",
+   "degree": 1,
+   "exact_form": "(152 characters)",
+   "source_key": "[de Winter issue 1277 after Daniel 2026-12-16]",
+   "house_source_date": "2026-12-16",
+   "exact_side_results": [
+    {
+     "id": "T-416",
+     "kind": "exact-side",
+     "rungs": "V3/C1",
+     "registered": "2026-12-14",
+     "before_house_source_date": true
+    }
+   ],
+   "register": [],
+   "described": false,
+   "in_issue": true
+  },
+  {
+   "n": 309,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 310,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 311,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 312,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 313,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 314,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 315,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 316,
+   "status": "open",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 317,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 318,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 319,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 320,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 321,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 322,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 323,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  },
+  {
+   "n": 324,
+   "status": "proved",
+   "class": "closed",
+   "degree": null,
+   "exact_form": "18",
+   "source_key": "[Kingbird]",
+   "house_source_date": "",
+   "exact_side_results": [],
+   "register": [],
+   "described": true,
+   "in_issue": false
+  }
+ ]
+}

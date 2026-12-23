@@ -1,0 +1,11 @@
+classes {'closed': 227, 'algebraic': 25, 'rational': 72}
+not described on main: 31 [29, 68, 90, 103, 105, 108, 110, 127, 131, 132, 155, 156, 176, 180, 181, 182, 208, 211, 229, 232, 234, 238, 239, 259, 264, 271, 272, 299, 305, 306, 308]
+of these, not in the issue: [29, 259]
+in the issue, described on main: [204]
+29 rational (4798 characters) [PingYou PR 622 certificate 2026-10-15] 2026-10-15 [('T-246', 'V0/C0', '2026-10-11', True)] [('configuration', 'undecided', 7213)]
+106 closed None [evand exact optima 2026-10-05] 2026-10-05 [('T-121', 'V0/C0', '2026-10-07', False)] []
+152 closed None [evand exact optima 2026-10-05] 2026-10-05 [('T-122', 'V0/C0', '2026-10-07', False)] []
+177 closed None [evand exact optima 2026-10-05] 2026-10-05 [('T-123', 'V0/C0', '2026-10-07', False)] []
+29 rational (4798 characters) [PingYou PR 622 certificate 2026-10-15] 2026-10-15 [('T-246', 'V0/C0', '2026-10-11', True)] [('configuration', 'undecided', 7213)]
+259 rational (254 characters) [GeiserX issue 1040 2026-11-19] 2026-11-19 [('T-193', 'V3/C3', '2026-10-16', True)] [('configuration', 'above', 6)]
+204 rational (156 characters) [GeiserX issue 1037 2026-11-18] 2026-11-18 [('T-193', 'V3/C3', '2026-10-16', True), ('T-370', 'V3/C3', '2026-11-18', False)] [('configuration', 'above', 35)]

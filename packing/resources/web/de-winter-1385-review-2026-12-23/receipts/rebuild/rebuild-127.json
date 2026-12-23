@@ -1,0 +1,241 @@
+{
+ "witness": "W-known-best-n127",
+ "n": 127,
+ "witness_side": "11.798204264378542",
+ "angle_classes": 26,
+ "axis_class": true,
+ "class_distance_apart": "3.383e-11",
+ "class_distance_joined": "1.481e-70",
+ "contact_threshold": "1.000e-41",
+ "spectrum_neighbours": [
+  "2.354e-70",
+  "5.345e-12"
+ ],
+ "near_contacts_left_out": [
+  [
+   "pair",
+   118,
+   79,
+   "5.345e-12"
+  ],
+  [
+   "pair",
+   88,
+   92,
+   "4.348e-7"
+  ]
+ ],
+ "flags": [
+  "pair 21-26: a second axis is within reach (10.000e-76)",
+  "pair 34-41: a second axis is within reach (4.000e-75)",
+  "pair 35-40: a second axis is within reach (-4.000e-75)",
+  "pair 36-41: a second axis is within reach (-4.000e-150)",
+  "pair 57-45: a second axis is within reach (-4.000e-75)",
+  "pair 46-56: a second axis is within reach (2.000e-75)",
+  "pair 58-46: a second axis is within reach (-1.000e-75)",
+  "pair 47-57: a second axis is within reach (5.000e-75)",
+  "pair 48-58: a second axis is within reach (3.000e-75)",
+  "pair 51-61: a second axis is within reach (3.000e-75)",
+  "pair 52-60: a second axis is within reach (2.000e-75)",
+  "pair 62-52: a second axis is within reach (-5.000e-150)",
+  "pair 53-61: a second axis is within reach (10.000e-76)",
+  "pair 60-67: a second axis is within reach (3.000e-75)",
+  "pair 61-66: a second axis is within reach (10.000e-76)",
+  "pair 62-67: a second axis is within reach (-1.000e-75)",
+  "pair 70-69: a second axis is within reach (-6.170e-71)"
+ ],
+ "contacts": {
+  "wall": 35,
+  "pair": 222
+ },
+ "variables": 305,
+ "circle_rows": 25,
+ "chosen_contact_rows": 208,
+ "implied_rows_proved": 49,
+ "unproved_rows": [],
+ "pivot_accepted_rejected": [
+  0.13486886221880456,
+  9.292009820555049e-16
+ ],
+ "proposed_support_rows": null,
+ "pins": [
+  "y1",
+  "y2",
+  "x12",
+  "y12",
+  "x13",
+  "x14",
+  "x15",
+  "x16",
+  "x17",
+  "x18",
+  "x19",
+  "y19",
+  "x27",
+  "x28",
+  "x29",
+  "x30",
+  "x31",
+  "y31",
+  "y33",
+  "y37",
+  "y39",
+  "x43",
+  "y43",
+  "y50",
+  "y54",
+  "y59",
+  "x63",
+  "x64",
+  "y65",
+  "x71",
+  "y71",
+  "x72",
+  "x73",
+  "y73",
+  "x79",
+  "x86",
+  "y87",
+  "x91",
+  "x92",
+  "y98",
+  "y101",
+  "y102",
+  "x103",
+  "x104",
+  "y104",
+  "x105",
+  "y105",
+  "x106",
+  "y106",
+  "x108",
+  "y108",
+  "x109",
+  "y109",
+  "x110",
+  "x111",
+  "x113",
+  "x122",
+  "x126",
+  "y126",
+  "s1",
+  "c4",
+  "c8",
+  "c10",
+  "c17",
+  "c18",
+  "c19",
+  "c20",
+  "c21",
+  "c22",
+  "c23",
+  "c24",
+  "c25"
+ ],
+ "side_motion_in_free_directions": 1.8055085216702037e-09,
+ "condition_binary64": 178.94628092124026,
+ "uniqueness_radius": "1.000e-6",
+ "uniqueness_q": "7.267e-4",
+ "enclosure_radius": "6.593e-152",
+ "enclosure_width": "1.319e-151",
+ "enclosure_q": "7.736e-14",
+ "side_low": "11.7982042643785428050079822248092163122820378330439093958388263882357273046056995663380459276768526116",
+ "side_high": "11.7982042643785428050079822248092163122820378330439093958388263882357273046056995663380459276768526116",
+ "witness_side_minus_side": [
+  "2.230e-74",
+  "2.230e-74"
+ ],
+ "witness_side_is_upper_bound": true,
+ "largest_move_from_witness": "2.217e-70",
+ "feasibility": {
+  "wall_contacts": 35,
+  "pair_contacts": 222,
+  "undecided": [],
+  "violated": [],
+  "sign_failures": [],
+  "unproved_found_apart": [],
+  "far_pairs": 7641,
+  "near_pairs_checked": 360,
+  "min_wall_clearance": [
+   "2.792e-5",
+   "wall1:13"
+  ],
+  "min_pair_gap": [
+   "5.345e-12",
+   "pair 79-118"
+  ],
+  "min_noncontact_lower_bound": "5.345e-12",
+  "feasible": true
+ },
+ "multipliers": {
+  "computed": true,
+  "positive": 169,
+  "negative": 10,
+  "zero_or_undecided": 29,
+  "proposed_support_rows": null,
+  "basis_is_main_basis": false,
+  "box_radius": "2.637e-151",
+  "error_bound_factor": "1.309e-14",
+  "smallest_positive_lower_bound": "2.118e-7",
+  "negative_rows": [
+   [
+    "pair:13>21:m1",
+    "-",
+    -0.03333585104146185
+   ],
+   [
+    "pair:27>21:m3",
+    "-",
+    -0.03333585104146185
+   ],
+   [
+    "pair:22>28:m1",
+    "-",
+    -0.03333585104146185
+   ],
+   [
+    "pair:28>35:m1",
+    "-",
+    -0.03333585104146185
+   ],
+   [
+    "pair:29>36:m1",
+    "-",
+    -0.14205082262630656
+   ],
+   [
+    "pair:34>41:m1",
+    "-",
+    -0.10764587062923237
+   ],
+   [
+    "pair:62>52:m1",
+    "-",
+    -0.009190458477713874
+   ],
+   [
+    "pair:58>64:m3",
+    "-",
+    -0.0015778609691852043
+   ],
+   [
+    "pair:64>69:m3",
+    "-",
+    -0.0015778609691852043
+   ],
+   [
+    "pair:92>97:m2",
+    "-",
+    -0.029006170019199418
+   ]
+  ]
+ },
+ "verdict": "unique zero enclosed; feasible",
+ "cpu_seconds": 2.65,
+ "witness_sha256": "79f7295b11f7f377fd6c64e5cb19ef0395227f2a5434bda3ea8de3e40608e78c",
+ "options": {
+  "angle_tol": "1e-15",
+  "contact_tol": null,
+  "bits": 512
+ }
+}

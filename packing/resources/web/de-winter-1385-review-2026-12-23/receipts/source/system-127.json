@@ -1,0 +1,36 @@
+{
+ "row": "127",
+ "data": "earlier/bands/n127-full.txt",
+ "kind": "band",
+ "equations": 52,
+ "variables": 52,
+ "stated_radius": "1.000e-242",
+ "side_block": null,
+ "condition_binary64": 5904.223499368318,
+ "S3": {
+  "passed": true,
+  "q": "8.704e-13",
+  "kx_radius": "4.888e-251",
+  "zero_in_stated_box": true,
+  "verdict": "exactly one zero in the stated box; Jacobian nonsingular on it"
+ },
+ "side_low": "11.79820426437854280484045308196731682743523435167812625031093524757056840016019127852565963531429227279222521953268028060975368787509522718324254972155697531215274809804542926869549248931662859599693678",
+ "side_high": "11.79820426437854280484045308196731682743523435167812625031093524757056840016019127852565963531429227279222521953268028060975368787509522718324254972155697531215274809804542926869549248931662859599693678",
+ "side_inside_sides_csv_interval": true,
+ "sides_csv_width": "2.000e-242",
+ "S4": {
+  "evaluated": false,
+  "note": "left in determinant form by the source; not evaluated here"
+ },
+ "S5": {
+  "computed": true,
+  "side_block_rows": 52,
+  "circle_rows": 0,
+  "positive": 52,
+  "negative": 0,
+  "zero_or_undecided": 0,
+  "smallest_positive_lower_bound": "2.073e-7",
+  "error_bound_factor": "2.795e-14"
+ },
+ "cpu_seconds": 0.35
+}

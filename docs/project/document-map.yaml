@@ -1905,6 +1905,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-23-de-winter-1385-exact-sides-30-counts-pass2.md
+    role: review
+    authority: record
+    lifecycle: retained
   - path: docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md
     role: review
     authority: record

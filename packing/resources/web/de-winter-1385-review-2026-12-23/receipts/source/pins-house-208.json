@@ -1,0 +1,15 @@
+{
+ "witness": "W-known-best-n208",
+ "verdict": "unique zero enclosed; feasible",
+ "side_low": "14.9245187720293558859186459665118069954911684094951310652628220053421190294256322519948392622568549371",
+ "side_motion_in_free_directions": 2.8639084673301337e-16,
+ "pin_derivatives": {
+  "computed": true,
+  "pins": 1,
+  "largest_bound": "9.918e-15",
+  "largest_bound_pin": "y8",
+  "decided_nonzero": 0,
+  "largest_decided_nonzero": []
+ },
+ "cpu_seconds": 17.04
+}
