@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 255
+version: 263
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -144,10 +144,13 @@ child_order_hints:
   - is-01mahfhjcxwxw93g5e9p05przb
   - is-01mahfxbfd5gzg0erd9w9kqb2n
   - is-01mahj7xwzvxhm0y2f21smgmbd
+  - is-01mahmmp5p3bbddatw7p91j26h
+  - is-01mahmmq9d4t3zj5r23ydvjjyt
+  - is-01mahmrf2n80thhf3d479rxagx
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T13:55:34.392Z
+updated_at: 2026-12-23T15:18:14.255Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -266,3 +269,13 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~13:50Z: PR 1388 merged at head 20254b65 (addendum: complete replay of issue 1373; think-t99g closed). Source engine mark_prover: every class excluded, none open, none unreached: n=29 20,535 (1,569 CPU-s), n=41 37,526 (11,275 CPU-s), n=42 3,611 (5,801 CPU-s). Clean-room engine: all 20,535 at n=29 (8,710 CPU-s); n=42 602 of 3,611; n=41 the 293 sampled only. So s(29) > 5.890 has two complete replays by two engines; 41 and 42 have one complete replay by the source's engine, which restates 1363's (F2). Lane cost 10.9 CPU-hours. Open for the owner: whether that suffices at 41/42 or the clean-room engine finishes them (about 15 and 18-20 CPU-hours, each inside the 40 cap but the item is already at about 12).
 
 2026-12-23 13:52Z cycle: main 11fee112 (PRs 1387 and 1388 merged this hour). Sweep (intake1223k.log): the other session closed issues 1363, 1372, 1379 with replies of 23 Dec (not yet in the record); cyanseek repo at 5ee4e414 unpinned; main unread. All folded into the running records lane (think-rrwq, draft PR 1389). Running: 1357 replay (think-f2nh), 1385 verification (think-t6qm). Asked the owner whether the clean-room engine should finish n=42 for issue 1373 (about 15 CPU-hours; both 41 and 42 would pass the 40-hour cap).
+
+2026-12-23 ~14:40Z: records lane reported draft PR 1389 at head 911ace71: stale notes corrected, closes and final replies of 1363/1372/1379 recorded, cyanseek 5ee4e414 read, 1373 replay line. CI red on a suite-c 900 s timeout (first commit was green on the same shard); not re-run. New issue 1390 (cubres, 13:57Z: five upper bounds at 603, 654, 707, 762, 819, batch 2026-12-23-astra). Lanes: think-yzpv (triage of 1390 as one more commit on PR 1389, which re-tests the head), think-2st4 lane-r1390 (blind review on the two exact routes of the 1359-1372 review).
+
+2026-12-23 ~15:20Z: PR 1389 head 5c542578 (adds entry 1390, import bead think-157g, pin cubres 2142d6b4). CI red again on a different job: suite-c passed, frontend failed in check_layout ("animate at n = 16 at 390 x 844: the controls scroll sideways: 398 px of content in 390"); the commit changes only YAML records and frontend passed on both earlier heads. Not re-run. Held: the next real commit (a main merge or the next sweep's records) re-tests it; asked the owner whether a re-run of failed jobs is allowed.
+
+2026-12-23 14:52Z cycle (earlier "~HH:MMZ" stamps today ran ahead of the clock): main unchanged at 11fee112. Sweep (intake1223l.log): everything listed is carried by held PR 1389 except a new commit in Hakkush-07/square-packing (f51bc3f4, "non optimality of Göbel packings, and general upper bound construction"); the records lane adds that read to PR 1389, which re-tests the head. Draft PR 1391 (review of 1385, lane-r1385) is open, lane still working. Running: 1357 replay, 1385 and 1390 reviews.
+
+2026-12-23 ~15:10Z: PR 1391 merged at head 0ff39177 (review of issue 1385, exact sides at 30 counts / 31 rows; think-t6qm closed; CI 16 success). Verified here at all 31 rows: one zero of the source's equations in the stated box (clean-room Krawczyk, outward-rounded integers), a contact system rebuilt from the configuration agrees with the source's side to 1e-100, the listed side is an upper bound of the exact side everywhere. Findings: F-1 count 259 (house T-337) has no exact description on main and is not among the 30, so the coverage claim is not confirmed there; F-2 at 127 and F-3 at 306 the source's solution is not the house witness's literal pattern (1.7e-19 and 4.1e-15 below the house); F-4 feasibility at 211 and 308 not proved here (7 and 14 contact rows undecided, none violated); F-5 the local-minimum claim is verified by multiplier signs at most rows, read only at about ten, strictness nowhere. Owner questions in the review: how recorded, credit, listed digits at 306 and 110, rung, a further pass, 259. Pin de Winter f6ec49eb, archive sha256 adeb0fed. 56 CPU-minutes.
+
+2026-12-23 ~15:35Z: PR 1389 merged at head 35e3364f (CI 16 success on the fourth commit, no re-run): stale notes after wave 5a corrected; closes and final replies of 1363, 1372, 1379; entry 1390 (import bead think-157g, pin cubres 2142d6b4); 1373 replay line; reads of cyanseek 5ee4e414, Hakkush-07 f51bc3f4 and main. think-rrwq and think-yzpv closed. Hakkush-07's new commit (47 files: Göbel non-optimality papers, twelve Lean modules, verification/external/goebel, figures goebel-1102/1309/1544) is unreported and unread beyond paths; main has Göbel's packing as standing witness at nine counts in 325..1024, so it may bear on those: held with think-c2ve for the owner.
