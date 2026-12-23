@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 221
+version: 222
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -135,7 +135,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T05:57:47.808Z
+updated_at: 2026-12-23T06:17:00.702Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -335,3 +335,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 04:53Z catch-up cycle: coordinator branch fast-forwarded to main 08087d5372 and pushed. Draft PR 1324 (1318 records, dirty) closed unmerged as superseded; think-pdrs and think-pix6 closed superseded (branch claude/review-1318-pass2-r8b4 kept). Sweep intake1223b.log: 17 issues not in the record (1357-1373, 21-23 Dec), closes/replies on 1132 and 1355, comments on 1279 and 1355, eight watch rows. Lanes launched: think-1h4i lane-t1223 (triage and records for all of it), think-9s5t lane-r1357 (FFMeat exact s(28), Lean 4), think-m0fe lane-r30 (de Winter s(30)=6 with 1360, 1364), think-ofdu lane-rlb (lower bounds 1363, 1373), think-zgzp lane-rub (upper bounds 1359, 1365, 1366, 1367, 1369, 1370, 1371, 1372). Not yet assigned: pointer issues 1358, 1361, 1362. Six closeable issues reported by the sweep left for the owner.
 
 2026-12-23 05:52Z cycle: main unchanged (08087d5372); sweep (intake1223c.log) same as 04:53Z except pj-mathematician/square-packing-proofs moved one commit to 49a0236ef76e. Five lanes still running, no lane PR open yet. Disk fell under 1 GB at 05:08Z; coordinator freed 9 GB of finished-review scratch (r1306 build output and sources, ext-bystrov-tree/packing18; built Mathlib kept for the 1357 replay). Pointer issues 1358, 1361, 1362 wait for a free lane slot.
+
+2026-12-23 ~06:20Z: lane-t1223 done: draft PR 1374 (head 4b442789, three files: result-requests.yaml with 17 new entries 1357-1373 and edits to 1132/1355/1279, intake-watch.yaml 18 reads, one no-public-change record). 20 beads created (17 imports think-94pq..think-l75h, watch finds think-5xc6 pj s(38), think-c2ve Hakkush-07, think-xnuy evand). CI on the head: 14 success, suite-c FAILED on the per-test wall rule only (test_render_poster_n1024 three-card wiring 50.18 s against 45 s on a slow runner; shard 889.6 s against a recorded 190 s), packing-required fails after it. Not merged: a re-run needs the owner's permission; otherwise the next merge of main into the branch re-tests it. Attachments on 1358, 1361, 1362, 1279 unreachable (403), so the three pointer issues cannot be reviewed here beyond their text; no lane assigned. think-1h4i stays open until 1374 lands.
