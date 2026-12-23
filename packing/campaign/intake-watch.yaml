@@ -4438,8 +4438,10 @@ repositories:
     bead: think-qx0o
     note: >-
       Read through c2621e8, as above. a6fbeda adds s29_5849_dec21/, the lower bound s(29)
-      > 5849/1000 that jlevy/squares#1363 reports; no packet retains it, and think-qx0o
-      imports it once the owner's questions in its entry are answered.
+      > 5849/1000 that jlevy/squares#1363 reports; no packet retained it at this read, and
+      think-qx0o was to import it once the owner's questions in its entry were answered.
+      jlevy/squares#1386 has since registered the bound as T-461, retaining no bytes of
+      the source.
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: c2621e8b51b328610b5322ca800105b0b1b5cdc6
     read_on: '2026-12-23'
@@ -4494,8 +4496,11 @@ repositories:
     bead: think-iq86
     note: >-
       Read through c2621e8, as above. c2621e8 adds n110/, the certified packing at 110
-      that jlevy/squares#1372 reports; no packet retains it, and think-iq86 imports it
-      once the owner's questions in its entry are answered.
+      that jlevy/squares#1372 reports; no packet retained it at this read, and think-iq86
+      was to import it once the owner's questions in its entry were answered.
+      jlevy/squares#1386 has since registered it as T-460 and adopted it as the house at
+      110, with the derived packet
+      packing/resources/web/de-winter-1372-n110-upper-2026-12-22/.
   - url: https://github.com/MichaelLLi/packing-26-unit-squares
     read_through: eb9815785e40585624ef3a09f673246af86a99d4
     read_on: '2026-12-23'
@@ -4675,3 +4680,23 @@ repositories:
       recorded as an acknowledgement. Its source is the watched repository of the read
       above. 1386 is the project's own pull request, 1387 is this pass's, and no issue
       newer than 1385 existed when main was read.
+  # The records pass of 23 December 2026 after wave 5a, lane-t1385 (think-rrwq).
+  - url: https://github.com/jlevy/squares
+    read_through: bd7e6976396342426b049b30478dfbede552ac68
+    read_on: '2026-12-23'
+    note: >-
+      Main through #1387: the 3 commits past the 43b63f0 read, one merge of 23 December.
+      #1387 (13:42:47Z) is the triage of issue 1385 by lane-t1385, entered with triage
+      pending under think-rd2g, with two watch reads and one release record, on 3 changed
+      files; nothing under packing/frontier/ changes. Main retains all of it. Nothing to
+      import. This pass brings into line with #1386 the notes that earlier passes of 23
+      December wrote on the entries for issues 1363, 1372, 1373, 1375 and 1379 and on the
+      two reads of JoostdeWinter/square-packing owned by think-qx0o and think-iq86: a
+      statement of what the record held at a read or review is dated, and a statement of
+      the present names T-460, T-461 or T-462. It changes no triage state, rung, register
+      field or reply and registers nothing. Looked at on 23 December 2026 from 13:50Z: no
+      issue newer than 1385 existed, 1387 is the project's own pull request and 1388 an
+      open one of another lane. `check_requests --github` reported six differences: issues
+      1363, 1372 and 1379 were closed at 13:13Z, each after a reply by the owner's account
+      of the same minute. This pass records neither the closes nor the replies, which are
+      left to the pass that owns those entries' replies.

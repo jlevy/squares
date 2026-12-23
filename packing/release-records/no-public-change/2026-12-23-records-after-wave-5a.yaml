@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Brings the notes of 23 December 2026 on the entries for issues 1363, 1372, 1373, 1375
+  and 1379 in packing/campaign/result-requests.yaml, and two watch notes in
+  packing/campaign/intake-watch.yaml, into line with the registration of T-460, T-461
+  and T-462 by pull request 1386: statements of what the record held at a read or review
+  are dated, and statements of the present name the registered results. Records the
+  watch read of main of 23 December. Registers no result, changes no triage state, rung,
+  register field or claim status, and modifies no paper content or layout. The paper
+  keeps its current version (v0.2.7).

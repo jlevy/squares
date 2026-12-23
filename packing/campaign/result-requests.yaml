@@ -51112,14 +51112,15 @@ issues:
     verify.py, cover.py, audit.py, exclude.cpp and a crosscheck folder. Its message
     carries a Co-Authored-By trailer naming Claude Opus 5.5.
 
-    What the record holds, as facts. n = 29 is open. The verified lower bound is
-    582124430693/100000000000 = 5.82124430693 (T-440, #1325), the value the issue names,
-    and the verified upper bound is 5.9338334626769292 (found by Thomas Schadt, improved
-    by David Ellsworth and PingYou Ltd). 5849/1000 less the standing bound is exactly
-    0.02775569307, which rounds to the issue's figure; if registered and confirmed, the
-    claim would raise both lower lanes at 29 to 5.849. #1373 claims 589/100 at 29, 0.041
-    above this claim; under the report-order rule both are reports in order, the later the
-    stronger. The issue carries the labels `intake` and `n-29`.
+    What the record held when the issue was read, as facts. n = 29 is open. The verified
+    lower bound was 582124430693/100000000000 = 5.82124430693 (T-440, #1325), the value
+    the issue names, and the verified upper bound is 5.9338334626769292 (found by Thomas
+    Schadt, improved by David Ellsworth and PingYou Ltd). 5849/1000 less that bound is
+    exactly 0.02775569307, which rounds to the issue's figure. The claim has since been
+    registered as T-461 by #1386, which raised both lower lanes at 29 to 5849/1000 =
+    5.849. #1373 claims 589/100 at 29, 0.041 above this claim; under the report-order rule
+    both are reports in order, the later the stronger. The issue carries the labels
+    `intake` and `n-29`.
 
     The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
     docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
@@ -52357,13 +52358,13 @@ issues:
     had no comment. The issue links the folder at the repository's main branch and names
     no commit. JoostdeWinter/square-packing was read on 23 December 2026 at its head
     c2621e8b51b328610b5322ca800105b0b1b5cdc6 from a clone made without a checkout, by `git
-    log` and `git ls-tree`; nothing is retained, no certificate was checked and no program
-    was run. The repository's licence file is MIT. One commit holds the folder, the head
-    c2621e8 (21:03:43Z on 22 December 2026, "Add a certified packing of 110 squares"): 11
-    files and 200,169 bytes, with n110.pin, n110.yaml (Witness/v2, id W-n110-20261222),
-    verify.py, verify_vertices.py, verification.log and notices for Apache-2.0 and this
-    project's licence. Its message carries no Co-Authored-By trailer. The witness file,
-    read with `git show`, states the side
+    log` and `git ls-tree`; at that read nothing was retained, no certificate was checked
+    and no program was run. The repository's licence file is MIT. One commit holds the
+    folder, the head c2621e8 (21:03:43Z on 22 December 2026, "Add a certified packing of
+    110 squares"): 11 files and 200,169 bytes, with n110.pin, n110.yaml (Witness/v2, id
+    W-n110-20261222), verify.py, verify_vertices.py, verification.log and notices for
+    Apache-2.0 and this project's licence. Its message carries no Co-Authored-By trailer.
+    The witness file, read with `git show`, states the side
     34358019148444756419912109/3125000000000000000000000 = 10.99456612750232205437...; its
     README says the tilted squares lean by 23.9 to 27.3 degrees, that the database lists
     the 156-square packing under Apache 2.0, and that both checkers test all walls and all
@@ -52387,8 +52388,9 @@ issues:
     control documents and accepted the unchanged one at each count. Verified there: the
     exact side 10.99456612750232205437187488, the side the witness file states, over all
     5,995 pairs; that the bound of the issue is the exact 12-place ceiling of that side;
-    and the gain against the house witness W-known-best-n110 (T-174), 0.002217269129...,
-    the standing side being a fraction whose decimal does not end. Option D
+    and the gain against the house witness of that review, W-known-best-n110 as T-174 held
+    it, 0.002217269129..., that standing side being a fraction whose decimal does not end;
+    #1386 has since made this packing the house witness as T-460. Option D
     devtools.contraction_margin gives within_margin false (standing margin 0, gain
     2.217e-3), and devtools.measure_identity confirms a new arrangement (33 of 110 squares
     moved beyond 0.1).
@@ -52427,9 +52429,10 @@ issues:
     source: body
     not_registered: >-
       Triage is pending. The source files are not retained, and no program of the source
-      has been run here. The standing verified lower bound at 29 is 5.82124430693 (T-440);
-      the claim is 0.06875569307 above it. The import is think-l75h's and the review
-      think-ofdu's.
+      has been run here. The standing verified lower bound at 29 is 5849/1000 = 5.849
+      (T-461, #1363, registered by #1386 on 23 December 2026); the claim is exactly 0.041
+      above it. When the issue was read the bound was 5.82124430693 (T-440), 0.06875569307
+      below the claim. The import is think-l75h's and the review think-ofdu's.
     queued: true
     bead: think-l75h
   - key: n41-lower-137-over-20
@@ -52490,22 +52493,26 @@ issues:
     minutes on 8 threads.
 
     What the record holds, as facts. 29, 41 and 42 are open. At 29 the verified lower
-    bound is 582124430693/100000000000 = 5.82124430693 (T-440) and the verified upper
-    bound 5.9338334626769292; at 41 they are 21262232997/3125000000 = 6.80391455904
-    (T-440) and 6.92669309446881; at 42 they are 55/8 = 6.875 (T-438, #1333, Karakuş) and
-    the grid's 7. The issue's three previous records are these, and its improvements
-    0.0687557, 0.0460854 and 0.025 are the exact differences 0.06875569307, 0.04608544096
-    and 0.025 rounded. If registered and confirmed the three would raise both lower lanes
-    at each count. At 29, #1363 (de Winter, 21 December) claims 5849/1000, which the issue
-    names and exceeds by 0.041; under the report-order rule both are reports in order, the
-    later the stronger. The issue carries the labels `intake` and `n-29`.
+    bound is 5849/1000 = 5.849 (T-461, #1363, registered by #1386 on 23 December 2026;
+    when the issue was read it was 582124430693/100000000000 = 5.82124430693, T-440) and
+    the verified upper bound 5.9338334626769292; at 41 they are 21262232997/3125000000 =
+    6.80391455904 (T-440) and 6.92669309446881; at 42 they are 55/8 = 6.875 (T-438, #1333,
+    Karakuş) and the grid's 7. The issue's three previous records are the bounds of that
+    read, T-440's at 29, and its improvements 0.0687557, 0.0460854 and 0.025 are the exact
+    differences 0.06875569307, 0.04608544096 and 0.025 rounded; against T-461 the claim at
+    29 is exactly 0.041 above. If registered and confirmed the three would raise both
+    lower lanes at each count. At 29, #1363 (de Winter, 21 December) claims 5849/1000,
+    since registered as T-461, which the issue names and exceeds by 0.041; under the
+    report-order rule both are reports in order, the later the stronger. The issue carries
+    the labels `intake` and `n-29`.
 
     Open for the owner in think-l75h, not decided: the credit line (the issue asks for an
     affiliation in it); what may be retained from a repository with no licence file; the
     rung reachable at 41 and 42 while the second implementation ran on samples; credit
-    after FFMeat, de Winter and wlo2 for the framework; and whether #1363's bound at 29 is
-    registered beside this one. The blind stage 4 review is think-ofdu's (lane-rlb); it is
-    on main, as the note below records.
+    after FFMeat, de Winter and wlo2 for the framework; and whether this bound at 29, if
+    confirmed, is recorded beside #1363's, which #1386 has since registered as T-461. The
+    blind stage 4 review is think-ofdu's (lane-rlb); it is on main, as the note below
+    records.
 
     The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
     docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
@@ -52549,12 +52556,12 @@ issues:
 
     It registers nothing. Triage stays pending, the three results stay queued on
     think-l75h, and every owner question stays open, the review's four among them: the
-    overlap at 29 with #1363, whose smaller value is the one confirmed there; whether a
-    complete replay is authorised and by which engine; whether the author is asked for a
-    licence and an acknowledgement before anything is imported; and the credit strings.
-    Planned work and no result: a complete replay of the three bounds with the source's
-    engine is planned under think-t99g, as an addendum to the review; nothing here rests
-    on it.
+    overlap at 29 with #1363, whose smaller value is the one confirmed there and since
+    registered as T-461; whether a complete replay is authorised and by which engine;
+    whether the author is asked for a licence and an acknowledgement before anything is
+    imported; and the credit strings. Planned work and no result: a complete replay of the
+    three bounds with the source's engine is planned under think-t99g, as an addendum to
+    the review; nothing here rests on it.
 - number: 1375
   title: "s(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k >= 22 fully in Lean (Lean 4): registration request"
   author: pj-mathematician
@@ -52699,10 +52706,10 @@ issues:
     builds: on main the entries for #1306 and #1331 are open with triage done, T-428 and
     T-444 stand at V0/C1, and think-gyoy holds the replay of #1306. Its request to close
     #1306 and #1331 as completed is an ask of the owner and is not acted on here. The
-    search for 38 follows the exclude.cpp of #1363, whose own entry is pending on
-    think-qx0o. The label list has no `n-38`; development.md gives a count a case label
-    once it has an optimality claim under review, and creating one was left to the
-    coordinator.
+    search for 38 follows the exclude.cpp of #1363, whose own entry was pending on
+    think-qx0o when this was written and whose bound #1386 has since registered as T-461.
+    The label list has no `n-38`; development.md gives a count a case label once it has an
+    optimality claim under review, and creating one was left to the coordinator.
 
     Open for the owner in think-5xc6, not decided: the rung a native-evaluation Lean
     theorem can reach and whether its run is replayed in full, in a sample, or not at all
@@ -52836,9 +52843,10 @@ issues:
     bounds"), which was the head of the only branch and the repository's only commit when
     it was read on 23 December from a clone made without a checkout, by `git log`, `git
     show --stat` and `git ls-tree`: 5 files and 16,053 bytes, README.md, proof.md (93
-    lines), bounds.csv (7 lines), check.py (103 lines) and board_check.py (127 lines). The
-    tree holds no licence file, and no file was opened, so a licence stated in the README
-    would not have been seen. The commit carries no trailer; the AI statement is the
+    lines), bounds.csv (7 lines), check.py (103 lines) and board_check.py (127 lines). At
+    that commit the tree holds no licence file, and no file was opened, so a licence
+    stated in the README would not have been seen; a later commit adds an MIT LICENSE, as
+    the review note below records. The commit carries no trailer; the AI statement is the
     issue's, which names no system. Nothing is retained, nothing was built and no program
     was run. cyanseek/square-contraction-bounds is not a watched repository: no source in
     the register, no packet's acquisition record and no entry of the site's other projects
@@ -52860,19 +52868,20 @@ issues:
     inequalities.
 
     What the record holds, as facts. The six counts are beyond the 324-case corpus and
-    open; each is at most k by monotonicity from s(k^2 - 7) = k (T-443), and this pass
-    did not look up the smaller sides the record's beyond-horizon rows hold. The
-    six claimed sides are 144670071/5000000, 289676771/10000000, 299385699/10000000,
+    open; each is at most k by monotonicity from s(k^2 - 7) = k (T-443), and this pass did
+    not look up the smaller sides the record's beyond-horizon rows hold. The six claimed
+    sides are 144670071/5000000, 289676771/10000000, 299385699/10000000,
     149849431/5000000, 2417379/78125 and 309717737/10000000. T-458 (de Winter, #1352,
     registered 20 December at V3/C2) holds 2896767/100000 at 833, 598771/20000 at 891,
     749247/25000 at 892, 773561/25000 at 952 and 3097177/100000 at 953: the issue's five
     previous values are these, and its increases 0.0000071, 0.0000199, 0.0000062,
     0.0000112 and 0.0000037 are the exact differences 71/10000000, 199/10000000,
-    31/5000000, 7/625000 and 37/10000000. At 832 = 29^2 - 9 no result is scoped to the
-    count: T-458's formula for d = 9 starts at k = 32, T-454 stops at 733 and T-457 at
-    316, so the record's bounds there are the general ones: Hosono's closed form a(832) =
-    28.896296516031... (T-180, every non-square N >= 49, at V3/C3 since 20 December) and,
-    below it, Karakuş's 1/2 + sqrt(832 - 28 + 1/4) = 28.8593018249 (T-083).
+    31/5000000, 7/625000 and 37/10000000. At 832 = 29^2 - 9 no result was scoped to the
+    count when the issue was read, T-462 being since registered by #1386: T-458's formula
+    for d = 9 starts at k = 32, T-454 stops at 733 and T-457 at 316, so the record's
+    bounds there were the general ones: Hosono's closed form a(832) = 28.896296516031...
+    (T-180, every non-square N >= 49, at V3/C3 since 20 December) and, below it, Karakuş's
+    1/2 + sqrt(832 - 28 + 1/4) = 28.8593018249 (T-083).
     `devtools.assemble_n1024_lower_bounds`, run here for the six counts, still labels the
     first of these reported at V0/C1 and the second the verified floor; that is noted and
     not changed. The issue's previous value at 832, 28.931751402, is a row of the table of
@@ -52889,37 +52898,41 @@ issues:
     is smaller wherever T-458 applies; the two ranges of d agree at k = 32 and 33 (d <=
     10) and the claim's is wider from k = 34 (d <= 11 against 10). Its second row, from k
     = 42, replaces 14 by 13.99 and reaches d <= 7 + floor((k - 13.99)/2): 21 against 11 at
-    k = 42, 50 against 21 at k = 100, which is the k/2 against k/6 the issue states. Within
-    the 1024 counts the record's assembly covers, the first row would raise T-458's bounds
-    at k = 32 by 0.000118852637, 0.000241763158 and 0.000364673679, at 1016, 1015 and 1014
-    (to 31.973258156556, 31.945603289299 and 31.917948422043); every other count it
-    reaches is above 1024. T-458 also holds s(k^2 - 8) > k - 0.95/k for every k >= 10;
-    below k = 32 the claim touches that only at 833, 892 and 953. The families
-    s(k^2 - 6) = k (T-424 to T-427) and s(k^2 - 7) = k (T-437, T-439, T-442, T-443) are
-    exact values at d <= 7 and are inputs here, not claims. #1375's Lean form of the
-    side-23 board is pending on think-5xc6; this issue uses the v1.3.0 board that T-443
-    pins. If registered and confirmed, the six bounds would raise the lower bound at 832
-    above T-180's general one and replace T-458's endpoints at the other five, and the
-    uniform statement would sharpen and widen T-458's for k >= 32.
+    k = 42, 50 against 21 at k = 100, which is the k/2 against k/6 the issue states.
+    Within the 1024 counts the record's assembly covers, the first row would raise T-458's
+    bounds at k = 32 by 0.000118852637, 0.000241763158 and 0.000364673679, at 1016, 1015
+    and 1014 (to 31.973258156556, 31.945603289299 and 31.917948422043); every other count
+    it reaches is above 1024. T-458 also holds s(k^2 - 8) > k - 0.95/k for every k >= 10;
+    below k = 32 the claim touches that only at 833, 892 and 953. The families s(k^2 - 6)
+    = k (T-424 to T-427) and s(k^2 - 7) = k (T-437, T-439, T-442, T-443) are exact values
+    at d <= 7 and are inputs here, not claims. #1375's Lean form of the side-23 board is
+    pending on think-5xc6; this issue uses the v1.3.0 board that T-443 pins. Written
+    before registration: if registered and confirmed, the six bounds would raise the lower
+    bound at 832 above T-180's general one and replace T-458's endpoints at the other
+    five, and the uniform statement would sharpen and widen T-458's for k >= 32. #1386 has
+    since registered both claims as T-462.
 
     The issue carries the label `intake`; no case label applies, since every count is
     above 324. No review bead was opened in this pass: think-iu7p holds the import, and a
     stage 4 lane is the coordinator's to open. It was opened afterwards as think-82os
     (lane-r1379), and the review is on main, as the note below records.
 
-    Open for the owner in think-iu7p, not decided: the credit line for an account that
-    gives no other name, and how it stands after de Winter and Vachharajani, whom the
-    issue credits for the cover, the contraction argument and the line estimate; what may
-    be retained from a repository with no licence file; whether five increases of
-    0.0000037 to 0.0000199 over T-458's endpoints, from the same measure and argument
-    with other parameters, are recorded as results of their own, and whether they
-    supersede T-458's endpoints at those counts; whether the uniform statement is a result
-    of its own or an extension recorded with T-458, and what its scope lists when all but
-    three of its counts are above 1024; the rung it can reach, since T-458's written
-    reduction stands at C2 and this adds a written proof whose two checkers share an
-    author; and whether the 832 row is compared with #1290's unreplayed table or with
-    main alone. Also for the owner or the coordinator: the assembler's stale label for
-    T-180 beyond the corpus, noted above.
+    Open for the owner in think-iu7p when the issue was entered, and not decided then: the
+    credit line for an account that gives no other name, and how it stands after de Winter
+    and Vachharajani, whom the issue credits for the cover, the contraction argument and
+    the line estimate; what may be retained from a repository with no licence file;
+    whether five increases of 0.0000037 to 0.0000199 over T-458's endpoints, from the same
+    measure and argument with other parameters, are recorded as results of their own, and
+    whether they supersede T-458's endpoints at those counts; whether the uniform
+    statement is a result of its own or an extension recorded with T-458, and what its
+    scope lists when all but three of its counts are above 1024; the rung it can reach,
+    since T-458's written reduction stands at C2 and this adds a written proof whose two
+    checkers share an author; and whether the 832 row is compared with #1290's unreplayed
+    table or with main alone. Also for the owner or the coordinator: the assembler's stale
+    label for T-180 beyond the corpus, noted above. Since then #1386 has registered both
+    claims as one result, T-462, at V3/C2, crediting cyanseek after Joost de Winter and
+    Poojan Vachharajani, as the last note below records; this note does not say which of
+    the other questions that settles.
 
     The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
     docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
@@ -52972,19 +52985,21 @@ issues:
     unneeded guard. F5, minor and outside the issue: the assembler's label for T-180,
     noted above and now tracked as think-d68y.
 
-    It registers nothing. Triage stays pending, the two results stay queued on think-iu7p,
-    and every owner question stays open, the review's six among them: the three-name
-    credit line; the evidence class and what counts as confirmation; whether the general
-    statement is recorded as a family, and with which scope given F7; whether the five
-    small gains are recorded; which comparison the record states at 832; and whether the
-    input inequality is stated on the record in its own right. The wait of the second
-    result, corrected in this pass: the sweep read it as waiting on #1352, closed on 20
-    December, from a sentence of its not_registered that cited #1352 as T-458's issue
-    beside the word "holds". Nothing here waited on #1352, which was the registration of
-    T-458. The sentence is reworded, and the result carries `blocked_on` think-iu7p, the
-    bead that holds the owner's decisions it does wait on: the review's questions on
-    credit, on the evidence class, on whether and with what scope the statement is
-    recorded as a family, and on whether the input inequality is stated on the record.
+    The review registers nothing. When this note was written, on 23 December 2026 before
+    #1386, triage was pending, the two results were queued on think-iu7p, and every owner
+    question was open, the review's six among them: the three-name credit line; the
+    evidence class and what counts as confirmation; whether the general statement is
+    recorded as a family, and with which scope given F7; whether the five small gains are
+    recorded; which comparison the record states at 832; and whether the input inequality
+    is stated on the record in its own right. The wait of the second result, corrected in
+    this pass: the sweep read it as waiting on #1352, closed on 20 December, from a
+    sentence of its not_registered that cited #1352 as T-458's issue beside the word
+    "holds". Nothing here waited on #1352, which was the registration of T-458. The
+    sentence was reworded, and the result then carried `blocked_on` think-iu7p, the bead
+    that held the owner's decisions it waited on, until #1386 registered it as T-462 and
+    removed the sentence and the wait: the review's questions on credit, on the evidence
+    class, on whether and with what scope the statement is recorded as a family, and on
+    whether the input inequality is stated on the record.
 
     Stage 5 registration (23 December 2026, Wave 5A): registered at V3/C2 (S3) as T-462,
     covering both the six beyond-horizon strict bounds (832, 833, 891, 892, 952, 953) and
