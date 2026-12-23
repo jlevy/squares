@@ -1,0 +1,14 @@
+'R1357.claim_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.least_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.stability_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.ranges_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.unique_at_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.match_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.local_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.label_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Global.to_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Discrete.CaseChecks.results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq28.Discrete.bridge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0
+peak_rss_mb=6495 peak_anon_mb=280

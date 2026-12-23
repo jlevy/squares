@@ -1,0 +1,130 @@
+{
+ "source_sha256": "16f25331b4c1cdafac62d024935ce6e1157138d75df630cae752750c7b2542e9",
+ "blocks": [
+  {
+   "module": "R1357Blocks.B00",
+   "statement": "Covers 0 36"
+  },
+  {
+   "module": "R1357Blocks.B01",
+   "statement": "Covers 36 176"
+  },
+  {
+   "module": "R1357Blocks.B02",
+   "statement": "Covers 176 444"
+  },
+  {
+   "module": "R1357Blocks.B03",
+   "statement": "Covers 444 488"
+  },
+  {
+   "module": "R1357Blocks.B04",
+   "statement": "Covers 488 511"
+  },
+  {
+   "module": "R1357Blocks.B05",
+   "statement": "Covers 511 526"
+  },
+  {
+   "module": "R1357Blocks.B06",
+   "statement": "Covers 526 541"
+  },
+  {
+   "module": "R1357Blocks.B07",
+   "statement": "Covers 541 570"
+  },
+  {
+   "module": "R1357Blocks.B08",
+   "statement": "Covers 570 640"
+  },
+  {
+   "module": "R1357Blocks.B09",
+   "statement": "Covers 640 724"
+  },
+  {
+   "module": "R1357Blocks.B10",
+   "statement": "Covers 724 774"
+  },
+  {
+   "module": "R1357Blocks.B11",
+   "statement": "Covers 774 804"
+  },
+  {
+   "module": "R1357Blocks.B12",
+   "statement": "Covers 804 834"
+  },
+  {
+   "module": "R1357Blocks.B13",
+   "statement": "Covers 834 864"
+  },
+  {
+   "module": "R1357Blocks.B14",
+   "statement": "Covers 864 894"
+  },
+  {
+   "module": "R1357Blocks.B15",
+   "statement": "Covers 894 924"
+  },
+  {
+   "module": "R1357Blocks.B16",
+   "statement": "Covers 924 972"
+  },
+  {
+   "module": "R1357Blocks.B17",
+   "statement": "Covers 972 1048"
+  },
+  {
+   "module": "R1357Blocks.B18",
+   "statement": "Covers 1048 1140"
+  },
+  {
+   "module": "R1357Blocks.B19",
+   "statement": "Covers 1140 1176"
+  },
+  {
+   "module": "R1357Blocks.B20",
+   "statement": "Covers 1176 1199"
+  },
+  {
+   "module": "R1357Blocks.B21",
+   "statement": "Covers 1199 1214"
+  },
+  {
+   "module": "R1357Blocks.B22",
+   "statement": "Covers 1214 1229"
+  },
+  {
+   "module": "R1357Blocks.B23",
+   "statement": "Covers 1229 1250"
+  },
+  {
+   "module": "R1357Blocks.B24",
+   "statement": "Covers 1250 1280"
+  },
+  {
+   "module": "R1357Blocks.B25",
+   "statement": "Covers 1280 1352"
+  },
+  {
+   "module": "R1357Blocks.B26",
+   "statement": "Covers 1352 1632"
+  },
+  {
+   "module": "R1357Blocks.B27",
+   "statement": "Covers 1632 1888"
+  },
+  {
+   "module": "R1357Blocks.B28",
+   "statement": "Covers 1888 1976"
+  },
+  {
+   "module": "R1357Blocks.B29",
+   "statement": "Covers 1976 2020"
+  },
+  {
+   "module": "R1357Blocks.B30",
+   "statement": "Covers 2020 2048"
+  }
+ ],
+ "assembled_sha256": "2692fc5a247a506debeb61a890f88c0e136ff3ec7ff8db23b6cd8ae4d3701a5a"
+}

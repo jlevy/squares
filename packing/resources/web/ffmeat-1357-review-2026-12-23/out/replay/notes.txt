@@ -1,0 +1,2 @@
+2026-12-23T06:10:51Z lane stopped ReplayBand19 and ReplayMedium by hand: at 18% of a core they could not finish inside the 30-minute wall cap
+2026-12-23T06:12:03Z coordinator: the 30-minute limit is CPU time; at most two evaluations at a time; stop at 3.5 CPU-hours for the lane

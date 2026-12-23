@@ -2163,6 +2163,7 @@ case or experiment separately.
 | [Joost de Winter’s Nine Strict Lower Bounds for Counts 112–188 and 316 (#1351): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-20-de-winter-1351-nine-lower-bounds.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Eight-Deletion Shrinkage Family $k - s(k^2 - 8) < 0.95/k$ ($k \ge 10$) and Five Raised Lower Bounds (#1352): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Short Second Computation for `wlo2`’s $s(31) = 6$ (`T-382`, #1355): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md) | dated review record | record | retained | — |
+| [FFMeat’s Lean 4 Proof That Ellsworth’s Packing of 28 Squares Is Optimal (#1357): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
