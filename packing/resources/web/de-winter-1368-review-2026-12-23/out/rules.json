@@ -1,0 +1,18 @@
+{
+ "samples": 400000,
+ "failures": {
+  "chord": 0,
+  "reach": 0,
+  "bands": 0,
+  "views": 0,
+  "bands_inactive_cases": 37544
+ },
+ "control_half_0_55": {
+  "chord": 0,
+  "reach": 0,
+  "bands": 4447,
+  "views": 0,
+  "bands_inactive_cases": 9344
+ },
+ "pass": true
+}
