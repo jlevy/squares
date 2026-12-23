@@ -53698,7 +53698,7 @@ issues:
     whether the listed digits change at 306 and at 110 for the packing of #1372, the rung,
     whether a further pass is wanted at 211 and 308 and for the read steps of the
     local-minimum claim, and count 259. This note states what main holds at 2d55be2db7.
-    Pull request 1392 of the owner's other session, open and not merged at 16:30Z on 23
+    Pull request 1392 of the owner's other session, open and not merged at 16:24Z on 23
     December, by its title registers T-463 for this issue; nothing of it is recorded here.
 - number: 1390
   title: "s(n) upper bounds at five counts from Astra arrangements: registration request"
@@ -53856,7 +53856,7 @@ issues:
     15:18:06Z with #1389, with triage pending, as it still is. "Queued dual-route exact
     verification alongside ... (`think-31o1`)": the verification was think-2st4's and is
     on main since 15:49:36Z, as the note below records; think-31o1 is open, and neither
-    its description nor its notes named this issue when read after 16:00Z. "Clear MIT /
+    its description nor its notes named this issue when read at 15:58Z. "Clear MIT /
     Apache 2.0 attribution": the review records the licences and the credit as stated,
     with neither identity checked (its finding F15), and leaves their acceptability to the
     owner (its question 3). The issue is open on GitHub.
@@ -53957,7 +53957,7 @@ issues:
     printed as "0.00046955…", "0.00348004…" and "0.00440512…"; the exact gains begin
     0.000469546225, 0.003480035988 and 0.004405115795, so the digits before the ellipsis
     are the gains rounded at eight places and not their leading digits. (5) think-31o1,
-    read at 16:40Z, is open and neither its description nor its notes name this issue. (6)
+    read at 16:06Z, is open and neither its description nor its notes name this issue. (6)
     close_when in this entry reads as triage wrote it, and the reply names the partition's
     publication as what the issue waits on. The reply does not mention the padding of
     about 1e-13 or the shorter public packings the issue itself names (the review's F5 and
