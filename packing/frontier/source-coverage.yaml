@@ -17091,6 +17091,101 @@ sources:
     cross-platform canonical table parity across Linux GCC 13.3, GCC 14.2, Clang 18.1,
     and macOS arm64 Apple clang 21.0.0 and 16/16 independent controls and mutants
     rejected. Zero third-party source bytes retained in Git under OR-18.
+- id: de-winter-1372-n110-upper-2026-12-22
+  title: >-
+    Joost de Winter’s bent-band packing certificate at 110 (issue 1372)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1372
+  local: resources/web/de-winter-1372-n110-upper-2026-12-22/
+  source_key: '[de Winter issue 1372 n110 2026-12-22]'
+  scope:
+    n_values:
+    - 110
+  reviewed: '2026-12-23'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-1372-n110-upper-2026-12-22/acquisition/claims.json
+  - resources/web/upper-bounds-1359-1372-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-de-winter-1372-n110-report
+  - E-de-winter-1372-n110-exact-feasibility
+  notes: >-
+    T-460 (n = 110, V3/C3, S3, new bent-band arrangement, 2.217e-3 below T-174,
+    within_margin: false), pinned at
+    JoostdeWinter/square-packing@c2621e8b51b328610b5322ca800105b0b1b5cdc6 (MIT licence)
+    and retained as a first-party derived Witness/v2 fact under OR-18 (zero third-party
+    source bytes in Git beyond the adopted house witness). Confirmed by maintained
+    dual-route replay, sharp controls, and Stage 4 clean-room verification
+    (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md).
+- id: de-winter-1363-n29-mark-cover-2026-12-21
+  title: >-
+    Joost de Winter’s mark-cover lower bound s(29) > 5849/1000 = 5.849 (issue 1363)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1363
+  local: resources/web/lower-bounds-1363-1373-review-2026-12-23/
+  source_key: '[de Winter n29 mark cover 2026-12-21]'
+  scope:
+    n_values:
+    - 29
+  reviewed: '2026-12-23'
+  source_date: '2026-12-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-029.md
+  - resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+  evidence:
+  - E-de-winter-1363-n29-report
+  - E-de-winter-1363-n29-replay
+  notes: >-
+    T-461 (V3/C3, S3, independent-implementation): strict lower bound s(29) > 5849/1000 =
+    5.849 (+0.027756 above T-440) via 32-mark transpose-pocket cover and 1,255
+    reflection-class exclusion (JoostdeWinter/square-packing@a6fbedaa3dac s29_5849_dec21/,
+    MIT licence). Verified in full twice across all 1,255/1,255 classes by clean-room
+    rlb_cover.py / rlb_exclude.cpp and audited source verify.py --compare with K0-K5
+    controls. Zero third-party source bytes retained in Git under OR-18.
+- id: cyanseek-1379-contraction-bounds-2026-12-23
+  title: >-
+    cyanseek’s six beyond-horizon lower bounds (832 to 953) and wider k^2 - d contraction
+    range (issue 1379)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1379
+  local: resources/web/cyanseek-1379-review-2026-12-23/
+  source_key: '[cyanseek contraction bounds 2026-12-23]'
+  scope:
+    n_values:
+    - 832
+    - 833
+    - 891
+    - 892
+    - 952
+    - 953
+  reviewed: '2026-12-23'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/cyanseek-1379-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+  evidence:
+  - E-cyanseek-1379-contraction-report
+  - E-cyanseek-1379-contraction-proof
+  notes: >-
+    T-462 (V3/C2, S3, proof-audited): six strict beyond-horizon lower bounds (832 >
+    28.9340142, 833 > 28.9676771, 891 > 29.9385699, 892 > 29.9698862, 952 > 30.9424512,
+    953 > 30.9717737) and wider uniform k >= 32 contraction range (corollary rows a and b)
+    building on Vachharajani’s T-443 periodic measure and de Winter’s T-458 contraction
+    inequality (cyanseek/square-contraction-bounds@5ee4e41406d1, MIT licence). Verified
+    clean-room in exact Fraction arithmetic (76/76 board checks, 51,827 pairs to k = 400,
+    9/9 negative controls, isolated source replay); inherits V3/C2 from T-458’s prose
+    contraction inequality. Zero third-party source bytes retained in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
@@ -17176,11 +17271,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-21 (T-335).
 - n: 110
-  source_id: pingyou-pr574-certificates-2026-10-13
-  value: '10.9967833966315916396'
-  evidence: E-pingyou-574-certificate-report
+  source_id: de-winter-1372-n110-upper-2026-12-22
+  value: '10.9945661275023221'
+  evidence: E-de-winter-1372-n110-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-17 (T-174).
+    a replay here and an accepted review, adopted on 2026-12-23 (T-460).
 - n: 123
   source_id: evand-exact-cur-2026-10-16
   value: '11.59137814549769816'
@@ -17888,13 +17983,13 @@ superseded_reports:
 - n: 110
   source_id: franciscouzo-square-packing-2026
   value: '10.996783396634358'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: de-winter-1372-n110-upper-2026-12-22
   reason: Superseded on 2026-10-05 by Evan Daniel's exact optimum of the same packing, certified here
     (T-098).
 - n: 110
   source_id: unitsquare-release1
   value: '10.996797773597706'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: de-winter-1372-n110-upper-2026-12-22
   reason: Superseded on 2026-09-29 by Francisco Couzo's smaller certified side; since 2026-10-05 the
     selected report is Evan Daniel's exact optimum of that packing (T-098).
 - n: 122
@@ -19665,9 +19760,9 @@ superseded_reports:
 - n: 110
   source_id: evand-square-packing-2026-10-05
   value: '10.996783396631591639612746267957'
-  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-174's exact
+  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-460's exact
     side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: de-winter-1372-n110-upper-2026-12-22
 - n: 127
   source_id: couzo-451-exact-refinements
   value: '11.8108787875891799'
@@ -20712,6 +20807,12 @@ superseded_reports:
   reason: The house from 2026-12-15 until 2026-12-19; its certificate stays retained and verified,
     and T-434's exact side is smaller.
   superseded_by: de-winter-1277-after-daniel-2026-12-16
+- n: 110
+  source_id: pingyou-pr574-certificates-2026-10-13
+  value: '10.9967833966315916396'
+  reason: The house from 2026-10-17 until 2026-12-23; its certificate stays retained and verified,
+    and T-460's exact side is smaller.
+  superseded_by: de-winter-1372-n110-upper-2026-12-22
 beyond_horizon_claims:
 - n: 327
   source_id: couzo-extended-range-reports-2026-10-08

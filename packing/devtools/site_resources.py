@@ -529,7 +529,19 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "and arc-pair alternative verifier (s31_chords_dec20/, 0.11 CPU-h fast / "
             "0.21 CPU-h UBSan, 127,123 end states, zero Mira-Cult dependency) confirms "
             "wlo2's s(31) = 6 optimality theorem at V3/C3 (T-382) alongside companion "
-            "audit T-459 (#1355)."
+            "audit T-459 (#1355). A new bent-band packing at 110 (T-460, #1372, adopted "
+            "as house) and the 32-mark transpose-pocket lower bound s(29) > 5849/1000 = "
+            "5.849 (T-461, #1363) are confirmed at V3/C3."
+        ),
+    ),
+    (
+        "https://github.com/cyanseek/square-contraction-bounds",
+        "cyanseek",
+        (
+            "Six strict beyond-horizon lower bounds at 832, 833, 891, 892, 952, and 953 "
+            "and a wider uniform k >= 32 contraction range for s(k^2 - d) building on "
+            "Vachharajani's T-443 periodic measure and de Winter's T-458 contraction "
+            "inequality (T-462, #1379, confirmed at V3/C2, MIT licence)."
         ),
     ),
     (
@@ -1121,6 +1133,30 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             " wlo2's s(31) = 6 across all 273 classes (127,123 end states, 0.11 CPU-h"
             " fast / 0.21 CPU-h UBSan, 10/10 cross-platform parity, zero Mira-Cult"
             " dependency), promoting T-382 to V3/C3 alongside companion audit T-459."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1363",
+        "Issue #1363: s(29) > 5849/1000 = 5.849 lower bound",
+        "Joost de Winter",
+        "32-mark transpose-pocket cover and 1,255-class exclusion at n = 29 (T-461, V3/C3).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1372",
+        "Issue #1372: n = 110 bent-band packing",
+        "Joost de Winter",
+        (
+            "Exact rational upper bound s(110) <= 10.994566127503, 2.22e-3 below T-174 "
+            "(T-460, V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1379",
+        "Issue #1379: six contraction bounds (832 to 953) and wider k >= 32 range",
+        "cyanseek",
+        (
+            "Six strict lower bounds at 832 to 953 and wider k^2 - d contraction range "
+            "after de Winter and Vachharajani (T-462, V3/C2)."
         ),
     ),
 )

@@ -1,0 +1,60 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1372",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter issue 1372 n110 2026-12-22]",
+  "report_evidence": "E-de-winter-1372-n110-report",
+  "receipt_format": "de-winter-1372-exact-replay-v1",
+  "witness_prefix": "W-de-winter-1372-n",
+  "claim_limitations": "Complete 2026-12-22 exact rational Witness/v2 center-basis certificate n110/n110.yaml at JoostdeWinter/square-packing@c2621e8b51b328610b5322ca800105b0b1b5cdc6 (MIT), reported in jlevy/squares#1372 and retained as a first-party derived fact under OR-18. Finite construction feasibility only; local optimality, rigidity, novelty, priority and global optimality are not replayed here.",
+  "read_on": "2026-12-23",
+  "read_at_main": "50611d022ddbb274ae1bc9d7872b6ed7a1bee0ad",
+  "certificates": [
+    {
+      "n": 110,
+      "path": "n110/n110.yaml",
+      "format": "witness-center-basis",
+      "offered": "10.994566127503",
+      "first_committed": "2026-12-22T21:03:43Z",
+      "fact": "facts/n-110.yaml"
+    }
+  ],
+  "requested": [
+    110
+  ],
+  "replayed": [
+    110
+  ],
+  "houses": [
+    {
+      "n": 110,
+      "reader": "[PingYou PR 574 certificates 2026-10-13]",
+      "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+      "holders": "Francisco Couzo, improved by Evan Daniel and PingYou Ltd",
+      "result": "T-174",
+      "reported_value": "10.9967833966315916396",
+      "verified_value": "10.9967833966315916396",
+      "evidence": [
+        "E-pingyou-574-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Joost de Winter's bent-band packing at 110 at c2621e8b, issue 1372",
+    "headline": "de Winter lowers s(110) to 10.994566127503 with a bent-band packing (2.22e-3 below T-174)",
+    "significance": 3,
+    "source_checks": "Issue #1372 reports that packing-witness verify, verify.py, and verify_vertices.py accepted n110.yaml and n110.pin across all 5,995 pairs. No source program ran here.",
+    "credit": "Credit Joost de Winter on a new bent-band arrangement at 110 (46 tilted squares along two walls and 64 upright squares, seeded by removing two layers from the public 156-square packing found by Doğa Özden and improved by Mishapolk), with Claude Opus 5.6 assistance disclosed. MIT licensed.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-iq86",
+    "bibliography": {
+      "authors": [
+        "de Winter"
+      ],
+      "lineage": "independent",
+      "credit": "de Winter",
+      "note": "Exact rational Witness/v2 center-basis certificate n110/n110.yaml at JoostdeWinter/square-packing@c2621e8b51b328610b5322ca800105b0b1b5cdc6 (committed 2026-12-22T21:03:43Z, MIT licence), reported in jlevy/squares#1372: new bent-band arrangement of 110 unit squares proving s(110) <= 34358019148444756419912109/3125000000000000000000000 = 10.99456612750232205437187488 (12-place ceiling 10.994566127503, 2.217269e-3 below T-174). Claude Opus 5.6 assistance disclosed. First-party derived fact and receipts in web/de-winter-1372-n110-upper-2026-12-22/ (zero third-party source bytes in Git under OR-18)."
+    }
+  }
+}

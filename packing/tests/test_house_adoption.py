@@ -325,8 +325,9 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     # 273 to Evan Daniel's issue-1135 certificates (T-347, T-350, T-351, T-353), below
     # T-174's sides there.
     # 17 since the pass of 15 December 2026 moved 206 and 306 to Evan Daniel's issue-1243
-    # certificates (T-405, T-408), below T-174's sides there.
-    assert len(held_counts) == 17
+    # certificates (T-405, T-408), below T-174's sides there. 16 since the pass of 23
+    # December 2026 moved 110 to Joost de Winter's issue-1372 certificate (T-460).
+    assert len(held_counts) == 16
     previous_t174 = {n for n in previous if houses.ADOPTED[n] == "T-174"}
     # T-193's adopted counts below T-174's held sides left the hold with their adoption.
     t193 = {n for n, house in ALGEBRAIC_ADOPTED.items() if house == "T-193"}
@@ -355,6 +356,7 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     assert {n: houses.ADOPTED[n] for n in previous if n not in previous_t174} == {
         29: "T-195",
         105: "T-369",
+        110: "T-460",
         127: "T-430",
         130: "T-369",
         132: "T-292",
@@ -1810,8 +1812,9 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # GeiserX's quadratic certificate (T-344); 13 since the pass of 7 December 2026 moved
     # 209, 240, 261 and 273 to Evan Daniel's issue-1135 certificates (T-347, T-350, T-351,
     # T-353); 11 since the pass of 15 December 2026 moved 206 and 306 to Evan Daniel's
-    # issue-1243 certificates (T-405, T-408).
-    assert len(adopted) == 11
+    # issue-1243 certificates (T-405, T-408); 10 since the pass of 23 December 2026 moved
+    # 110 to Joost de Winter's issue-1372 certificate (T-460).
+    assert len(adopted) == 10
     assert not adopted & set(select.PENDING_ADOPTION)
     # The pass of 23 October 2026 took the writer's twelve off once it wrote an algebraic
     # side, at the nine counts a derived number-field fact holds (think-ot5c); the pass of
@@ -1980,6 +1983,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         273: "T-353",
         298: "T-390",
         211: "T-435",
+        110: "T-460",
     }
     before = {
         **houses.ADOPTED,
@@ -2031,6 +2035,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         206: "T-174",
         306: "T-174",
         211: "T-188",
+        110: "T-174",
     }
     # 199 was first adopted on 9 November 2026 (T-284), 157 on 11 November 2026 (T-293) and
     # 147 and 90 on 15 November 2026 (T-302, T-303) and 262 on 18 November 2026 (T-319),
@@ -2047,6 +2052,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         set(houses.numbers_of("T-174")) - {70, 153, 207}
         | {
             105,
+            110,
             127,
             130,
             132,
@@ -2284,6 +2290,8 @@ def test_each_pass_keeps_the_records_it_moved_as_that_pass_read_them(
                 allowed_sr.add("2026-12-15")
             if day == "2026-12-19" and n in {127, 211, 232}:
                 allowed_sr.add("2026-12-15")
+            if day == "2026-12-23" and n == 110:
+                allowed_sr.add("2026-12-19")
             assert packing["source_reviewed"] in allowed_sr
             assert f"**House adoption, {adopt.words(earlier[-1])}.**" in archives[day][n]
             assert prior[n] == archives[earlier[0]][n] != archives[day][n]
@@ -3376,84 +3384,8 @@ REVIEW_7_DECEMBER_1116_LINK = (
 T365_LOWER_BY_N: dict[
     int, tuple[dict[str, Any], str | None, tuple[str, ...], tuple[tuple[str, str], ...]]
 ] = {
-    110: (
-        {
-            "value": "10.630037940829",
-            "exact_form": "1700799526134255846599/159999384348528500000",
-            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
-        },
-        "1700799526134255846599/159999384348528500000",
-        (
-            """**Derived lower bound, 7 December 2026 (T-365).** Jiahao He (`Grotex`,
-[issue #1116](https://github.com/jlevy/squares/issues/1116), 28 November 2026) derives
-$s(110) \\ge 1700799526134255846599/159999384348528500000 = 10.6300379408297\\ldots$ by
-deletion monotonicity from Joost de Winter’s `T-327` bound at $n = 108$
-(`E-de-winter-1018-n108-sqverify-fast-replay`, `V3/C3`). This raises both lower lanes
-here — above Karakuş’s verified strip bound ($10.512492$) by $+0.1175$ and above
-Hosono’s unverified closed form $a(110) = 10.60$ (`T-180`) by $+0.0300$. The blind
-"""
-            + REVIEW_7_DECEMBER_1116_LINK
-            + """
-verified the derivation and exact comparisons (`verify_1116.py`, $6/6$ negative controls
-refused); `T-365` stands at `V3/C3`, confirmed, reproduced with the producer’s code via
-`T-327`.""",
-            """The verified lower bound is
-$s(110) \\ge 1700799526134255846599/159999384348528500000 = 10.6300379408297\\ldots$
-([`E-grotex-1116-derived-lower-exact-verify`](evidence.yaml), `V3/C3`, `T-365`),
-derived by deletion monotonicity from Joost de Winter’s `T-327` bound at $n = 108$ and
-confirmed, reproduced with the producer’s code via `T-327`.""",
-        ),
-        (
-            (
-                (
-                    "which held the reported lower lane until `T-365` superseded it on"
-                    " 7 December 2026, rounded down, above Nagamochi’s closed form,"
-                    " $10.53939201416$. The source replayed its certificate with its own"
-                    " checker; no record of it has been replayed here, and it remains a"
-                    " historical reported bound."
-                ),
-                (
-                    "so the reported lower bound here is now"
-                    " $s(110) \\ge 10.600000000000$, rounded down, above Nagamochi’s"
-                    " closed form, $10.53939201416$. The source replayed its certificate"
-                    " with its own checker; no record of it has been replayed here, so"
-                    " the verified lower bound is unchanged."
-                ),
-            ),
-            (
-                (
-                    "Open. The current house packing (`T-174`) gives"
-                    " $s(110) \\le 10.9967833966315916396$, and the verified lower bound"
-                    " is $s(110) \\ge 1700799526134255846599/159999384348528500000"
-                    " = 10.6300379408297\\ldots$ (`T-365`, by monotonicity from"
-                    " `T-327`), leaving a gap of about $0.3667$. Previously, the"
-                    " strongest lower bound verified here was $10.512492$ from"
-                    " Karakuş’s general theorem,"
-                    " $s(N) \\ge 1/2 + \\sqrt{N - \\lfloor\\sqrt{N}\\rfloor + 1/4}$."
-                ),
-                (
-                    "Open. Previously, the best known published packing, Francisco"
-                    " Couzo’s at Evan Daniel’s exact optimum (T-098), gives"
-                    " $s(110) \\le 10.9967833966315916397\\ldots$, and the strongest"
-                    " lower bound independently verified here is $10.512492$ from"
-                    " Karakuş’s general theorem, leaving a gap of $0.4843$. General"
-                    " bound: s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4)."
-                ),
-            ),
-            (
-                (
-                    "Until 7 December 2026, the strongest lower bound independently"
-                    " verified in this record was Karakuş’s general bound, which applies"
-                    " to every nonsquare $N \\ge 8$:"
-                ),
-                (
-                    "The strongest lower bound independently verified in this record is"
-                    " Karakuş’s general bound, which applies to every nonsquare"
-                    " $N \\ge 8$:"
-                ),
-            ),
-        ),
-    ),
+    # 110 was re-adopted on 23 December 2026 (T-460), so T-365 is already in its 2026-12-23
+    # prior archive.
     123: (
         {
             "value": "11.24",
@@ -3823,31 +3755,8 @@ T375_LOWER_BY_N: dict[
             ),
         ),
     ),
-    110: (
-        "10.750902",
-        "5375451/500000",
-        "2026-12-07",
-        {
-            "value": "10.630037940829",
-            "exact_form": N108_DE_WINTER_EXACT,
-            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
-        },
-        N108_DE_WINTER_EXACT,
-        (
-            (
-                "1116), 28 November 2026) previously derived $s(110) \\ge 170079952613",
-                "1116), 28 November 2026) derives $s(110) \\ge 170079952613",
-            ),
-            (
-                "the verified lower bound was previously $s(110) \\ge 170079952613",
-                "the verified lower bound is $s(110) \\ge 170079952613",
-            ),
-            (
-                "The verified lower bound was previously $s(110) \\ge 170079952613",
-                "The verified lower bound is $s(110) \\ge 170079952613",
-            ),
-        ),
-    ),
+    # 110 was re-adopted on 23 December 2026 (T-460), so T-375 is already in its 2026-12-23
+    # prior archive.
     123: (
         "11.28455",
         "225691/20000",
@@ -4262,7 +4171,8 @@ T403_PRIOR_SR: dict[int, str] = {
     105: "2026-12-07",
     108: "2026-12-07",
     109: "2026-12-07",
-    110: "2026-12-07",
+    # 110 was re-adopted on 23 December 2026 (T-460), so T-403 is already in its 2026-12-23
+    # prior archive.
     123: "2026-12-07",
     126: "2026-12-13",
     # 127, 211, 232 were re-adopted on 19 December 2026 (T-430, T-435, T-431), so T-403
@@ -4347,6 +4257,46 @@ WAVE2B_PARAGRAPH_RE = re.compile(
     r"review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds\.md\)\."
     r"(?:\s*Issue 1325 states that [^\n]+?trailer\.)?"
 )
+
+
+WAVE5A_N29_RESOURCE = {
+    "key": "[de Winter n29 mark cover 2026-12-21]",
+    "role": "lower-bound-proof",
+    "local": "web/lower-bounds-1363-1373-review-2026-12-23",
+    "url": "https://github.com/jlevy/squares/issues/1363",
+    "retrieved": True,
+}
+WAVE5A_N29_PARAGRAPH_RE = re.compile(
+    r"\*\*Lower bound raised, 23 December 2026 \(T-461, #1363\)\.\*\*.*?"
+    r"trailer \(finding F4\)\."
+)
+
+
+def _wave5a_n29_lower_front_projection(held: dict[str, Any]) -> None:
+    """Check Wave 5A's (23 Dec 2026, T-461) n = 29 lower adoption and project it back."""
+    assert held["source_reviewed"] == "2026-12-23", "n=29"
+    held["source_reviewed"] = "2026-12-19"
+    assert held["verified_lower_bound"]["evidence"] == ["E-de-winter-1363-n29-replay"], "n=29"
+    assert held["reported_lower_bound"]["source_key"] == WAVE5A_N29_RESOURCE["key"], "n=29"
+    assert held["reported_lower_bound"]["evidence"] == ["E-de-winter-1363-n29-report"], "n=29"
+    wave5a_evs = ("E-de-winter-1363-n29-report", "E-de-winter-1363-n29-replay")
+    held["evidence"] = [e for e in held["evidence"] if e not in wave5a_evs]
+    held["resources"] = [r for r in held["resources"] if r != WAVE5A_N29_RESOURCE]
+    held["verified_lower_bound"] = {
+        **held["verified_lower_bound"],
+        "evidence": ["E-de-winter-1325-lower-replay"],
+    }
+    held["reported_lower_bound"] = {
+        **held["reported_lower_bound"],
+        "source_key": WAVE2B_RESOURCE["key"],
+        "evidence": ["E-de-winter-1325-lower-report"],
+    }
+
+
+def _wave5a_n29_lower_body_projection(body: str) -> str:
+    """Strip Wave 5A's T-461 paragraph from n-029's body."""
+    assert len(WAVE5A_N29_PARAGRAPH_RE.findall(body)) == 1, "n=29"
+    return _flat(WAVE5A_N29_PARAGRAPH_RE.sub("", body, count=1))
 
 
 def _wave2b_lower_front_projection(n: int, held: dict[str, Any], wrote: dict[str, Any]) -> None:
@@ -4521,7 +4471,10 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         for old, new in LATER_FINDERS:
             written = written.replace(old, new)
         held, wrote = _front(committed), _front(written)
-        _wave2b_lower_front_projection(move.n, held, wrote)
+        if move.n == 29:
+            _wave5a_n29_lower_front_projection(held)
+        if move.n != 110:
+            _wave2b_lower_front_projection(move.n, held, wrote)
         if move.n in T403_PRIOR_SR:
             _t403_lower_front_projection(move.n, held, wrote)
         if move.n in WAVE2A_PRIOR_SR:
@@ -4535,7 +4488,10 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if (move.n, move.house.result) in LATER_CITATIONS:
             _later_citation_projection((move.n, move.house.result), held)
         historical_body = _body(committed)
-        historical_body = _wave2b_lower_body_projection(move.n, historical_body)
+        if move.n == 29:
+            historical_body = _wave5a_n29_lower_body_projection(historical_body)
+        if move.n != 110:
+            historical_body = _wave2b_lower_body_projection(move.n, historical_body)
         if move.n in T403_PRIOR_SR:
             historical_body = _t403_lower_body_projection(move.n, historical_body)
         if move.n in WAVE2A_PRIOR_SR:

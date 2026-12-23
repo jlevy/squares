@@ -1013,9 +1013,10 @@ def test_the_recorded_register_gives_these_lines(n: int) -> None:
         # Both rose again on 7 December 2026 under Joost de Winter's issue-1060 suite (T-375),
         # n = 26 rose on 12 December 2026 under Michael Lingzhi Li's board 1113/200
         # replay (T-391), and n = 29 rose on 15 December 2026 under de Winter's issue-1246
-        # suite (T-403), and on 19 December 2026 under his issue-1325 suite (T-440).
+        # suite (T-403), on 19 December 2026 under his issue-1325 suite (T-440), and on
+        # 23 December 2026 under his issue-1363 mark-cover exclusion (T-461).
         (26, "Michael Lingzhi Li", "GitHub", "T-391"),
-        (29, "de Winter after Hosono, Karakus, Park", "GitHub", "T-440"),
+        (29, "de Winter", "GitHub", "T-461"),
     ],
 )
 def test_promoted_external_bounds_keep_the_sources_credit(
@@ -1032,18 +1033,11 @@ def test_promoted_external_bounds_keep_the_sources_credit(
     prints the whole credit.
     """
     lower = _entry(n)["lower"]
-    if n == 29:
-        assert _line(lower) == (
-            f"{author} 2026 (confirmed {entry})",
-            "external",
-            "verified",
-        )
-    else:
-        assert _line(lower) == (
-            f"{author} 2026, {venue} (confirmed {entry})",
-            "external",
-            "verified",
-        )
+    assert _line(lower) == (
+        f"{author} 2026, {venue} (confirmed {entry})",
+        "external",
+        "verified",
+    )
     assert lower["result"] is None
     assert lower["confirmed_by"] == [entry]
     source = _register().sources[lower["source_key"]]

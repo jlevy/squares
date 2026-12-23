@@ -123,6 +123,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "timing was not re-measured."
         ),
     ),
+    "cases/29.html": (
+        340_000,
+        (
+            "Complete n=29 upper-bound and lower-bound verification history; prepared HTML "
+            "measures 313,019 bytes locally on 23 December 2026 once T-461 (#1363) raises "
+            "s(29) > 5849/1000 = 5.849, past the 300,000 record ceiling. The ceiling moves "
+            "to 340,000 as a measured choice, leaving 26,981 bytes of headroom; its timing "
+            "was not re-measured."
+        ),
+    ),
     "cases/20.html": (
         350_000,
         (
@@ -377,14 +387,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-375.html": (
-        460_000,
+        500_000,
         (
             "Broad 95-count lower-bound scope history and prepared exact bounds measure "
             "367,140 bytes in hosted run 47907146488 on 7 December 2026, past the 300,000 "
             "default result ceiling; the ceiling moved to 420,000. On 19 December 2026, "
             "once T-424..T-429 join its counts, hosted CI on PR #1340 measures 425,500 "
-            "bytes, past 420,000, so the ceiling moves to 460,000 as a measured choice, "
-            "leaving 34,500 bytes of headroom. Byte measurement only; timing is owed under "
+            "bytes, past 420,000, so the ceiling moved to 460,000. On 23 December 2026, "
+            "once T-460..T-462 join, hosted CI on PR #1386 measures 460,064 bytes, past "
+            "460,000, so the ceiling moves to 500,000 as a measured choice, leaving "
+            "39,936 bytes of headroom. Byte measurement only; timing is owed under "
             "think-v4me."
         ),
     ),

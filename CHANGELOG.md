@@ -9,6 +9,22 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-23"></a>
+
+### 2026-12-23
+
+<a id="changelog-entry-de-winter-cyanseek-wave-5a-n110-n29-contraction"></a>
+
+#### New Record Packing at n = 110, Mark-Cover Lower Bound at n = 29, and Wider Contraction Bounds (T-460, T-461, T-462)
+
+Significance S3: Adopts Joost de Winter’s new bent-band packing for n = 110 (T-460, V3/C3, issue 1372, s(110) at most 10.994566127503, lowering the standing T-174 bound by 0.00221727), raises the verified lower bound at n = 29 to s(29) strictly greater than 5849/1000 = 5.849 (T-461, V3/C3, issue 1363, independently verified across all 1,255 classes by two engines), and registers cyanseek’s six strict beyond-horizon bounds at 832, 833, 891, 892, 952, and 953 plus wider uniform contraction range for k at least 32 (T-462, V3/C2, issue 1379, after de Winter and Vachharajani).
+
+Three Stage 4 reviewed MIT-licensed contributions are registered together: [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s new bent-band packing for **n = 110** (`T-460`, `V3/C3`, issue 1372, s(110) ≤ 10.994566127503, improving `T-174` by 0.00221727 and adopted as the house witness), de Winter’s mark-cover lower bound **s(29) > 5849/1000 = 5.849** (`T-461`, `V3/C3`, issue 1363), and `cyanseek`’s six strict beyond-horizon bounds at 832, 833, 891, 892, 952, and 953 with a wider uniform contraction range for k ≥ 32 (`T-462`, `V3/C2`, issue 1379, after de Winter and [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md)).
+
+**Exact dual-route certification, clean-room mark-cover verification, and contraction proof audit.** At `n = 110` (`T-460`, `V3/C3`, `S3`), de Winter’s rational `Witness/v2` packing (`s = 34358019148444756419912109/3125000000000000000000000`, 0.00221727 below `T-174`) passed both exact rational verification routes (`sqpack.witness.exact_verify` and the independent checker), all sharp negative controls, and strong regularization with zero light, uneven, or near-axis squares. At `n = 29` (`T-461`, `V3/C3`, `S3`), de Winter’s `s29_5849_dec21` certificate raised both lower-bound lanes from `T-440`’s `5.82124430693` to `5849/1000 = 5.849` (`+0.02775569307`) and was verified in full across all 1,255 classes by both the author’s engine and a clean-room independent verifier with all negative controls rejected. Beyond the 324-case horizon (`T-462`, `V3/C2`, `S3`), `cyanseek`’s MIT-licensed contraction refinement raises `s(832) > 28.9340142` (0.0377177 above `T-180`’s closed form) and sharpens five `T-458` endpoints (`833, 891, 892, 952, 953`) while widening the uniform `k ≥ 32` deletion range with exact rational replays and independent clean-room verification, inheriting `T-458`’s `V3/C2` ceiling for its audited prose reduction.
+
+Issues, PRs and supporting records: [Issue \#1363](https://github.com/jlevy/squares/issues/1363) · [Issue \#1372](https://github.com/jlevy/squares/issues/1372) · [Issue \#1379](https://github.com/jlevy/squares/issues/1379) · [PR \#1356](https://github.com/jlevy/squares/pull/1356) · [PR \#1376](https://github.com/jlevy/squares/pull/1376) · [PR \#1378](https://github.com/jlevy/squares/pull/1378) · [PR \#1383](https://github.com/jlevy/squares/pull/1383) · [PR \#1384](https://github.com/jlevy/squares/pull/1384) · [Stage 4 review of upper-bound issues 1359 to 1372 (including issue 1372 at n = 110)](docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) · [Stage 4 review of mark-cover lower bounds at 29, 41, and 42 (issues 1363 and 1373)](docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md) · [Stage 4 review of issue 1379 (cyanseek six lower bounds and wider contraction range)](docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md).
+
 <a id="changelog-date-2026-12-20"></a>
 
 ### 2026-12-20

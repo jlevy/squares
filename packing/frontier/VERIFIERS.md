@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **437** programs: **91** external and **346** first-party; **310** decide claims and **127** check premises.
-- **966** of **1300** evidence entries name the programs that verified them: 493 independently re-implemented, 376 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 29 no relation: a proof, a derivation or a report.
+- **442** programs: **93** external and **349** first-party; **314** decide claims and **128** check premises.
+- **969** of **1306** evidence entries name the programs that verified them: 495 independently re-implemented, 376 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 30 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 20 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 177 | 200 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 166 | 196 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 178 | 201 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 167 | 197 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -469,6 +469,11 @@ second implementation agrees.
 | [`V-de-winter-1352-review-exact`](#v-de-winter-1352-review-exact) | Stage 4 clean-room exact Fraction audit | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-de-winter-1355-chords-verify`](#v-de-winter-1355-chords-verify) | verify.py | Joost de Winter | external | decides | 3 | 2 |
 | [`V-de-winter-1355-review-cleanroom`](#v-de-winter-1355-review-cleanroom) | Stage 4 custody parity audit | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-de-winter-1372-review-cleanroom`](#v-de-winter-1372-review-cleanroom) | r1318_exact.py and rub_run.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1363-cleanroom-cover-exclude`](#v-de-winter-1363-cleanroom-cover-exclude) | rlb_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1363-source-verify`](#v-de-winter-1363-source-verify) | verify.py | Joost de Winter | external | decides | 0 | 0 |
+| [`V-cyanseek-1379-source-check`](#v-cyanseek-1379-source-check) | check.py and board_check.py | cyanseek | external | decides | 1 | 1 |
+| [`V-cyanseek-1379-review-cleanroom`](#v-cyanseek-1379-review-cleanroom) | r1379_board.py and r1379_theorem.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -1826,6 +1831,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1277-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All three new-arrangement certificates at 127, 232, and 271, every square, wall, and pair on both maintained routes. | T-430, T-431, T-432 |
 | `E-de-winter-1277-after-daniel-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and pair on both maintained routes. | T-433, T-434 |
 | `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
+| `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
 
 ### `V-check-rational-witness-independent`
 
@@ -2006,6 +2012,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-de-winter-1277-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All three new-arrangement certificates at 127, 232, and 271, every square, wall, and pair on both maintained routes. | T-430, T-431, T-432 |
 | `E-de-winter-1277-after-daniel-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and pair on both maintained routes. | T-433, T-434 |
 | `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
+| `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -8428,6 +8435,82 @@ First-party Stage 4 custody verifier, clean-room chord-depth and root mirror-cut
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1355-s31-replay` | replayed here | re-implemented, sharing named components | full, 273 of 273: All 273 mirror-orbit vacancy classes of wlo2’s s(31) = 6 theorem (T-382) closed locally on macOS arm64 / Apple clang 21.0.0 in 127,123 end states (17,067 line branchings, 694 coordinate splits, max depth 18) across optimized (0.1095 CPU-h), --plain (0.1552 CPU-h), and strict fatal UBSan (0.2097 CPU-h, 0 trips), together with exact rational 33-mark cover (cover6.py), exact arbitrary-precision Farkas verification of all 2,112 starting polygons (start.py, 221,738 implications), 10/10 cross-platform canonical table parity, audit.py + 2,989 random packing tests, and 16/16 independent reviewer controls and mutants rejected. | T-382 |
 | `E-de-winter-1355-s31-audit` | replayed here | reproduced with the producer’s code | full, 273 of 273: Complete local replay and line-by-line audit of Joost de Winter’s s31_chords_dec20 verification package across all 273 classes (127,123 end states, optimized / --plain / strict fatal UBSan with 0 trips, 10/10 cross-platform canonical table parity), start.py exact Farkas check (2,112 polygons, 221,738 implications), audit.py (16,384 supports, 128 midpoints, 64 chord depths), 2,989 random packings (0 violations), and 16/16 independent controls and mutants rejected. | T-459 |
+
+### `V-de-winter-1372-review-cleanroom`
+
+**r1318_exact.py and rub_run.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+First-party clean-room exact standard-library verifier (r1318_exact.py, reused unchanged from the #1318 packet and driven by rub_run.py) deciding Joost de Winter’s n = 110 packing (#1372, T-460) in int and fractions.Fraction on both the integer certificate (n110/n110.pin) and the Witness/v2 center-basis file (n110/n110.yaml), testing all 5,995 unordered pairs by separating axes (Method A) and exact polygon clipping (Method B, 0 disagreements) with exact agreement against sqpack.witness.exact_verify, 13/13 synthetic self-tests, and 5/5 whole-document controls (K0, K1, K2, K4, K5).
+
+- Source: [`packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py`](../../packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py), [`packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/programs/rub_run.py`](../../packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/programs/rub_run.py), [`packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route2-cleanroom-n0110.json`](../../packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route2-cleanroom-n0110.json), [`packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0110.json`](../../packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0110.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md`](../../docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md)
+- Independence: its authors read mathematics, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 verification lane lane-rub (think-zgzp), reusing frozen r1318_exact.py), with its own prompt and code; authorship in common with the producer’s: system-family, Issue 1372 states Claude Opus 5.6 did the work under Joost de Winter’s direction; r1318_exact.py was frozen on 17 December before any program of the source was opened and shares no code with sqpack or the source.
+- Note: Receipts in packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
+
+### `V-de-winter-1363-cleanroom-cover-exclude`
+
+**rlb_cover.py, rlb_exclude.cpp, rlb_run.py, rlb_marks.py, rlb_selftest.py** · Squares Project (Levy) · first-party · decides · C++, Python · exact-algebraic
+
+First-party clean-room exact rational cover verifier (rlb_cover.py, Sturm quartic positivity and exact polygon subtraction with pocket-constant verification) and exact int64/__int128 48-interval mark-exclusion engine (rlb_exclude.cpp, own angle grid, own propagation and split rules), frozen before any source program was opened. Decides the 32-mark transpose-pocket cover of Joost de Winter’s s(29) > 5849/1000 proof (#1363, T-461), verifies 1,255 reflection classes by enumeration and Burnside’s lemma, excludes all 1,255/1,255 classes in full (14,361 nodes, 420.7 CPU-s, 0 open), and passes all planned controls (K0 self-tests, K1 enlarged-board witness refusal, K2 perturbed-mark refusal, K3 feasible packing open, K4a synthetic exclusion, K5 class counts).
+
+- Source: [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_cover.py`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_cover.py), [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_exclude.cpp`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_exclude.cpp), [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_run.py`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_run.py), [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-A.json`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-A.json), [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-A-sample.json`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-A-sample.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md`](../../docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md)
+- Independence: its authors read mathematics, proof-text, specification, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 review lane lane-rlb (Claude Fable 5.2, bead think-ofdu)), with its own prompt and code; authorship in common with the producer’s: system-family, Issue 1363 states GPT-6.3 Astra did the work while commit a6fbedaa3dac carries a Co-Authored-By Claude Opus 5.5 trailer (finding F4); written clean-room from the prose and mark coordinates before any source program was opened (token similarity 0.199 with 0 common 40-token runs against exclude.cpp).
+- Note: Receipts in packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1363-n29-replay` | replayed here | independently re-implemented, clean-room | full, 1,255 of 1,255: Complete exact cover and transpose-pocket check plus two full independent exclusions of all 1,255/1,255 reflection classes (covering all 4,960 triples) for s(29) > 5849/1000 = 5.849, together with K0-K5 negative and positive controls. | T-461 |
+
+### `V-de-winter-1363-source-verify`
+
+**verify.py, cover.py, exclude.cpp** · Joost de Winter · external · decides · C++, Python · exact-algebraic
+
+External exact integer C++17 and Python mark-cover and class-exclusion verifier in JoostdeWinter/square-packing@a6fbedaa3dac (s29_5849_dec21/, MIT licence, jlevy/squares#1363): audited in full against the first-principles mathematical derivation and replayed locally via verify.py --compare under env -i and Python -I, passing all built-in controls and excluding all 1,255/1,255 reflection classes (4,960 triples, 5,691 nodes, max depth 11, 89.7 CPU-s) with byte-identical ledger parity against retained expected.txt (SHA-256 bbb842defcdf9396) and 1-to-1 bijection with the clean-room class list.
+
+- Source: [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md), [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json), [`packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/author-1363-verify.log`](../../packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/author-1363-verify.log)
+- Versions run: SHA-256 `efdf72292df9…`, revision `a6fbedaa3dac` (s29_5849_dec21/exclude.cpp alongside verify.py (9c383c18eccf3a1682865db382c2880b88e777ec167d5e0b846bf831cf324ac5) and cover.py (02a338f8c5adaff1702028a177d716a4db5d3a05dbd3300267a696c423f58abc), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; GPT-6.3 Astra (OpenAI) (Issue 1363, README.md, and paper state GPT-6.3 Astra did the work while commit a6fbedaa3dac carries a Co-Authored-By Claude Opus 5.5 trailer (finding F4)); authorship in common with the producer’s: people, Producer’s verifier audited in full and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/.
+
+No evidence entry names it yet.
+
+### `V-cyanseek-1379-source-check`
+
+**check.py and board_check.py** · cyanseek · external · decides · Python · exact-algebraic
+
+External standard-library exact rational contraction checkers in cyanseek/square-contraction-bounds@5ee4e41406d1 (same five blobs as 89fe5c63d4ce, MIT licence, jlevy/squares#1379): audited in full and replayed locally under env -i with CPython 3.14.7 -I -B (check.py 0.10 s, board_check.py 0.45 s), confirming all six finite bounds (832, 833, 891, 892, 952, 953) and the uniform k >= 32 affine inequalities from Vachharajani’s T-443 board and de Winter’s T-458 contraction inequality.
+
+- Source: [`packing/resources/web/cyanseek-1379-review-2026-12-23/README.md`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/README.md), [`packing/resources/web/cyanseek-1379-review-2026-12-23/out/custody.json`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/out/custody.json), [`packing/resources/web/cyanseek-1379-review-2026-12-23/out/source-comparison.json`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/out/source-comparison.json)
+- Versions run: SHA-256 `4dd23a978ea1…`, revision `5ee4e41406d1` (check.py alongside board_check.py (a1121c1a52a27b9ec3d764d7e471fbf0afe1f5a3fa69ab62ee07b51f750abace) and bounds.csv (ec972380a1752d1c8d9e14a241da3419efb54db6bf622b83cf9064fcdba2ed7d), kept external under OR-18.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by cyanseek; Codex (OpenAI) (Issue 1379 addendum and NOTICE.md disclose OpenAI Codex assistance); authorship in common with the producer’s: people, Producer’s exact checkers audited in full and replayed offline unchanged.
+- Note: Receipts in packing/resources/web/cyanseek-1379-review-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-cyanseek-1379-contraction-proof` | audited here | not applicable | full, 6 of 6: Complete clean-room exact Fraction verification of all 6 finite bounds (832, 833, 891, 892, 952, 953), the uniform k >= 32 affine contraction theorem and both corollary rows (51,827 pairs to k = 400), the stronger line reserve 31.06575 + (k - 29)G_0 from Vachharajani’s T-443 board (76/76 checks), exact replay of source check.py and board_check.py, and 9/9 negative controls rejected, inheriting T-458’s audited prose contraction inequality (V3/C2) and T-443’s verified measure (V3/C3). | T-462 |
+
+### `V-cyanseek-1379-review-cleanroom`
+
+**r1379_board.py and r1379_theorem.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic, proof-audited
+
+First-party clean-room exact rational checkers for jlevy/squares#1379, frozen before any source proof, witness table, or program was opened: r1379_board.py rebuilds Vachharajani’s T-443 periodic measure at k = 29..34, 42, 52 by two independent constructions (76/76 checks passing, confirming line reserve 31.06575 + (k - 29)G_0 with 8.9e-6 slack); r1379_theorem.py verifies the k >= 32 affine inequalities T_1(k) > 0 and T_2(k) >= 0, both corollary rows (51,827 pairs to k = 400, 0 failures), all 6 rows of bounds.csv with exact positive margins, exact reproduction of T-458, and rejection of 9/9 negative controls.
+
+- Source: [`packing/resources/web/cyanseek-1379-review-2026-12-23/programs/r1379_board.py`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/programs/r1379_board.py), [`packing/resources/web/cyanseek-1379-review-2026-12-23/programs/r1379_theorem.py`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/programs/r1379_theorem.py), [`packing/resources/web/cyanseek-1379-review-2026-12-23/out/board-aggregates.json`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/out/board-aggregates.json), [`packing/resources/web/cyanseek-1379-review-2026-12-23/out/theorem.json`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/out/theorem.json), [`packing/resources/web/cyanseek-1379-review-2026-12-23/out/witness.json`](../../packing/resources/web/cyanseek-1379-review-2026-12-23/out/witness.json)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md`](../../docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md)
+- Independence: its authors read mathematics, proof-text, specification; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane lane-r1379), with its own prompt and code; authorship in common with the producer’s: none, Distinct AI system family (Claude vs OpenAI Codex disclosed by cyanseek); written and frozen before any file of the source was opened.
+- Note: Receipts in packing/resources/web/cyanseek-1379-review-2026-12-23/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-cyanseek-1379-contraction-proof` | audited here | not applicable | full, 6 of 6: Complete clean-room exact Fraction verification of all 6 finite bounds (832, 833, 891, 892, 952, 953), the uniform k >= 32 affine contraction theorem and both corollary rows (51,827 pairs to k = 400), the stronger line reserve 31.06575 + (k - 29)G_0 from Vachharajani’s T-443 board (76/76 checks), exact replay of source check.py and board_check.py, and 9/9 negative controls rejected, inheriting T-458’s audited prose contraction inequality (V3/C2) and T-443’s verified measure (V3/C3). | T-462 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

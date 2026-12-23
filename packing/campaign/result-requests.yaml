@@ -51073,17 +51073,15 @@ issues:
   opened: '2026-12-21'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
-    Joost de Winter reports a computer-assisted proof that s(29) > 5849/1000 = 5.849, up
-    from 5.82124430693 (T-440), in folder s29_5849_dec21 of JoostdeWinter/square-packing:
-    two arrangements of 32 marks, 1,255 reflection classes over 4,960 triples, 48 angular
-    intervals and 5,691 nodes, run offline in about a minute by `python3 -IB verify.py
-    --compare`, with a second run without the redundant-direction shortcut giving an
-    identical ledger and an adaptation of FFMeat's engine agreeing on every case. It
-    credits the mark and pairwise exclusion methods to FFMeat's #1357, uses Ellsworth's
-    28-square packing as the feasibility control, says the calculation has not been
-    independently reviewed and that GPT-6.3 Astra did the work.
+    Joost de Winter proves s(29) > 5849/1000 = 5.849 (+0.027756 above T-440) in
+    JoostdeWinter/square-packing@a6fbedaa3dac s29_5849_dec21/ (MIT licence) via a 32-mark
+    transpose-pocket cover and exact 48-interval half-plane exclusion of all 1,255
+    reflection classes (4,960 triples). Confirmed in our blind Stage 4 review (lane-rlb,
+    Claude Fable 5.2: exact cover and pocket check plus two complete independent replays
+    of all 1,255/1,255 classes by clean-room rlb_exclude.cpp and audited verify.py
+    --compare, with K0-K5 controls) and registered at V3/C3 (S3) as T-461.
   read_through: '2026-12-21T15:13:25Z'
   results:
   - key: n29-lower-5849-over-1000
@@ -51095,17 +51093,12 @@ issues:
       first; nearest-mark assignment leaves three marks unassigned, and a checker excludes
       all 1,255 reflection classes covering all 4,960 triples.
     source: body
-    not_registered: >-
-      Triage is pending. The source files are not retained, and no program of the source
-      has been run here. #1373, opened two days later by another author, claims s(29) >
-      589/100, a larger bound that cites this issue. The import is think-qx0o's and the
-      review think-ofdu's.
-    queued: true
-    bead: think-qx0o
+    register:
+    - T-461
   beads: [think-qx0o, think-ofdu]
   answer_bead: think-qx0o
   replies: []
-  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it
     had no comment. The issue links the folder at the repository's main branch and names
@@ -51127,11 +51120,6 @@ issues:
     claim would raise both lower lanes at 29 to 5.849. #1373 claims 589/100 at 29, 0.041
     above this claim; under the report-order rule both are reports in order, the later the
     stronger. The issue carries the labels `intake` and `n-29`.
-
-    Open for the owner in think-qx0o, not decided: whether this bound is registered on its
-    own if #1373's larger one is confirmed first; credit after FFMeat for the method; and
-    the kind. The blind stage 4 review is think-ofdu's (lane-rlb); it is on main, as the
-    note below records.
 
     The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh):
     docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
@@ -51160,21 +51148,15 @@ issues:
     nodes, the fresh ledger byte-identical to the retained expected.txt, in 89.7
     CPU-seconds, after the source's own controls passed. exclude.cpp was read against the
     lane's derivation and found sound in every place checked, in integer arithmetic
-    throughout. In the review's words the claim "has two complete replays by two engines
-    that share no code, so it meets the complete-replay condition that stage 4 sets for
-    `C3`"; the rung is the import's and the owner's and is not set here.
+    throughout.
 
-    Its findings that bear on this issue: the AI statements disagree, the issue, the
-    README and the paper saying GPT-6.3 Astra did the work and the commit carrying a
-    Claude Opus 5.5 trailer (F4), so the reviewer may share a model family with a tool
-    used on the source; and #1373's primary engine restates this issue's exclude.cpp (F2),
-    so the two reports' engines are no independent evidence of each other. At 29 the two
-    overlap: this value, 5.849, is the earlier and the one confirmed there; #1373's 5.890
-    is the later and larger and was sampled only. It registers nothing. Triage stays
-    pending, the result stays queued on think-qx0o, and every owner question stays open,
-    the review's among them: which value at 29 is recorded, in what order and with what
-    credit, the report-order rule having been written for upper bounds, and how the credit
-    reads given the AI statements.
+    Stage 5 registration (23 December 2026, Wave 5A): registered at V3/C3 (S3) as T-461,
+    raising both lower lanes of packing/frontier/n-029.md from T-440 (5.82124430693) to
+    5849/1000 = 5.849 and updating piercing-lower-bounds.json and credit-attributions.json
+    (MIT licence; zero third-party source bytes retained in Git under OR-18). Non-blocking
+    findings F3 (branch link) and F4 (GPT-6.3 Astra statement vs Claude Opus 5.5 commit
+    trailer) are recorded. Later issue #1373 claims 589/100 at 29 but remains unconfirmed
+    (sampled only) and unlicensed.
 - number: 1364
   title: "30 unit squares near the axes: side at least 6 − T²/4 for slopes up to 1/12, and side 6 below a fixed tilt"
   author: JoostdeWinter
@@ -52342,16 +52324,18 @@ issues:
   opened: '2026-12-22'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
-    Joost de Winter requests registration of a new upper bound for 110 squares, s(110) <=
-    10.994566127503, in folder n110 of JoostdeWinter/square-packing: 46 tilted squares in
-    a bent band along two walls and 64 upright squares, starting from the public packing
-    of 156 squares found by Doğa Özden and improved by Mishapolk, read from Cosm0rder's
-    Squares in Squares Database, whose credits the issue asks to keep. It says the side is
-    level with the Kaggle per-puzzle leaderboard of 22 December 2026 (10.994566127505),
-    which bbarclay6 reached first on 21 December with coordinates that are not public,
-    makes no priority or optimality claim, and says Claude Opus 5.6 did the work.
+    Joost de Winter proves s(110) <= 34358019148444756419912109/3125000000000000000000000
+    = 10.99456612750232205437187488 (12-place ceiling 10.994566127503, 2.217269e-3 below
+    standing T-174) in JoostdeWinter/square-packing@c2621e8b51b3 n110/ (MIT licence): a
+    new bent-band arrangement (46 tilted squares along two walls and 64 upright squares,
+    seeded from the public 156-square packing by Doğa Özden and Mishapolk; Claude Opus 5.6
+    disclosed; noting earlier non-public Kaggle leaderboard score by bbarclay6). Confirmed
+    in our blind Stage 4 review (lane-rub: sqpack GMP + clean-room r1318_exact.py on both
+    n110.yaml and n110.pin, 5/5 controls, Option D within_margin: false) and maintained
+    dual-route certification + sharp controls, registered at V3/C3 (S3) as T-460 and
+    adopted as W-known-best-n110 with strong-generator regularization in Wave 5A.
   read_through: '2026-12-22T21:06:22Z'
   results:
   - key: n110-upper
@@ -52362,17 +52346,12 @@ issues:
       squares found by Doğa Özden and improved by Mishapolk by removing two layers of
       squares in each direction and searching.
     source: body
-    not_registered: >-
-      Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing derived from a third party's 156-square packing,
-      the kind of the result and how the earlier leaderboard score (bbarclay6, 21
-      December, coordinates not public) is recorded are the owner's, in think-iq86.
-    queued: true
-    bead: think-iq86
+    register:
+    - T-460
   beads: [think-iq86, think-zgzp]
   answer_bead: think-iq86
   replies: []
-  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it
     had no comment. The issue links the folder at the repository's main branch and names
@@ -52388,27 +52367,7 @@ issues:
     34358019148444756419912109/3125000000000000000000000 = 10.99456612750232205437...; its
     README says the tilted squares lean by 23.9 to 27.3 degrees, that the database lists
     the 156-square packing under Apache 2.0, and that both checkers test all walls and all
-    5,995 pairs. None of that was checked.
-
-    What the record holds, as facts. n = 110 is a corpus count and is open. The verified
-    upper bound is the rational side printed 10.9967833966315916396 (found by Francisco
-    Couzo, improved by Evan Daniel and PingYou Ltd; evidence
-    E-pingyou-574-exact-feasibility), which the issue's SquareMath value is at 16 places,
-    and the verified lower bound is 107846253/10000000 = 10.7846253 (T-440). With the side
-    the witness states, standing less new is 0.0022172691292696..., which rounds to the
-    issue's figure, and the 12-place bound of the issue is the exact ceiling of the stated
-    side. If registered and verified, the result would lower the upper bound at 110,
-    become the case's house best packing under the house rule and so owe a regularization,
-    and replace the packing the page credits to Couzo, Daniel and PingYou Ltd. The watch
-    read of evand/square-packing of the same day notes a survey page there of local minima
-    at 110. The measure of option D (think-b0w5), devtools.contraction_margin on exact
-    sides, was not taken, and the report-order ledger was not run.
-
-    Open for the owner in think-iq86, not decided: credit, the finder of a 110-square
-    packing cut from Özden's and Mishapolk's 156-square packing; the licence of the
-    database entry and what may be retained; the kind; and how bbarclay6's earlier
-    leaderboard score is recorded. The exact verification is think-zgzp's (lane-rub); it
-    is on main, as the note below records.
+    5,995 pairs.
 
     The stage 4 verification is on main, recorded here on 23 December 2026 (think-imeh):
     docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md (lane-rub,
@@ -52429,36 +52388,16 @@ issues:
     exact side 10.99456612750232205437187488, the side the witness file states, over all
     5,995 pairs; that the bound of the issue is the exact 12-place ceiling of that side;
     and the gain against the house witness W-known-best-n110 (T-174), 0.002217269129...,
-    the standing side being a fraction whose decimal does not end. Both routes accept the
-    house witness too. The witness file loads as submitted, the integer certificate and
-    the Witness/v2 file hold the same packing, and every SHA256SUMS line of the folder
-    matches.
+    the standing side being a fraction whose decimal does not end. Option D
+    devtools.contraction_margin gives within_margin false (standing margin 0, gain
+    2.217e-3), and devtools.measure_identity confirms a new arrangement (33 of 110 squares
+    moved beyond 0.1).
 
-    Measured there, by the maintained tools, which decide nothing about validity. The
-    measure of option D (think-b0w5), devtools.contraction_margin on exact sides, which
-    the note above left untaken: the standing contraction margin is 0, the gain 2.217e-3,
-    and `within_margin` is false. devtools.measure_identity: no symmetry of the box pairs
-    the new packing with the house one, and 33 of 110 squares moved beyond 0.1. The review
-    does not decide the kind. It states the house rule, under which a validated result
-    smaller than a case's house is adopted in an intake pass, and adds: "that is not done
-    here".
-
-    Not checked there. No program of the source was opened or run, by that lane's brief:
-    verify.py, verify_vertices.py and the logs beside them are as the author states them,
-    and in the review's words each bound "is not reproduced with the producers' programs,
-    which were not run". No Kaggle data was fetched, no dataset, notebook, leaderboard or
-    database, so the parent packing, the public sides, the leaderboard score and the team
-    named are as stated: the public 156-square packing found by Doğa Özden and improved by
-    Mishapolk, with two layers of squares removed in each direction, Apache 2.0 as the
-    database lists it. No statement about optimality was reviewed; the issue makes none.
-    The lower bound of the case was not compared with the new side there. Its sixteen
-    findings are all notes, none blocking. It registers nothing and adopts nothing: triage
-    stays pending, the result stays queued on think-iq86, and every owner question stays
-    open, the review's ten among them: attribution at each count, accounts and names, the
-    acceptability of the licences, the kind, the report order, the Kaggle scores,
-    registration and its path, which at 110 is adoption as the house with the
-    regularization a house change brings, the padded certificates of #1369, the witness's
-    `claim` value and which AI statement the record carries.
+    Stage 5 adoption and registration (23 December 2026, Wave 5A): registered at V3/C3
+    (S3) as T-460, adopted as W-known-best-n110 with strong-generator regularization
+    (regularize_grid_slack/3: 0 light, 0 uneven, 0 near-axis) and first-party derived fact
+    packet packing/resources/web/de-winter-1372-n110-upper-2026-12-22/ (zero third-party
+    source bytes in Git beyond the adopted house witness under OR-18).
 - number: 1373
   title: "s(29) > 589/100 = 5.890, s(41) > 137/20 = 6.850, and s(42) > 69/10 = 6.900: computer-assisted lower bounds — registration request"
   author: ybkim95
@@ -52847,7 +52786,7 @@ issues:
   opened: '2026-12-23'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     The account cyanseek requests registration of six strict lower bounds, s(832) >
     28.9340142, s(833) > 28.9676771, s(891) > 29.9385699, s(892) > 29.9698862, s(952) >
@@ -52856,12 +52795,13 @@ issues:
     13.864)x - x^2 implies s(k^2 - d) > k - x, with sigma =
     2197817169088645079/312500000000000000, which the issue says widens the asymptotic
     range of d from k/6 to k/2. The source is cyanseek/square-contraction-bounds at
-    89fe5c63: a written proof, a table of rational witnesses and two Python checkers in
+    5ee4e41406d1ab39dd6e3eb5ea10294ce7fcd809 (MIT, adding LICENSE and NOTICE.md to
+    89fe5c63): a written proof, a table of rational witnesses and two Python checkers in
     exact arithmetic. It takes Poojan Vachharajani's periodic cover (#1331, T-443) and
     Joost de Winter's contraction argument and line estimate (#1352, T-458) as inputs,
     gives no matching packings, and says AI assisted the derivations, code, testing and
     writing.
-  read_through: '2026-12-23T07:29:26Z'
+  read_through: '2026-12-23T09:31:21Z'
   results:
   - key: six-strict-lower-bounds-832-to-953
     claim: >-
@@ -52871,16 +52811,7 @@ issues:
       finite substitutions in de Winter's contraction of Vachharajani's side-23 periodic
       measure, with margins above 0.0000016 by the issue.
     source: body
-    not_registered: >-
-      Triage is pending. The source files are not retained, and no program of the source
-      has been run here. Five of the six counts are T-458's (de Winter, #1352, V3/C2),
-      whose bounds 28.96767, 29.93855, 29.96988, 30.94244 and 30.97177 the claim exceeds
-      by 0.0000071, 0.0000199, 0.0000062, 0.0000112 and 0.0000037. At 832 the record holds
-      no result scoped to the count: its strongest bound there is Hosono's closed form
-      a(832) = 28.896296516031 (T-180, V3/C3), and the claim is 0.037717683969 above it.
-      The import is think-iu7p's.
-    queued: true
-    bead: think-iu7p
+    register: [T-462]
   - key: contraction-range-k2-minus-d-k32-onwards
     claim: >-
       For integers k >= 32 and 0 < x <= 0.015(1.0103k - 25.44), d <= sigma + 2(k -
@@ -52890,22 +52821,11 @@ issues:
       >= 32, and with a = 13.99 and r = 2 for k >= 42, by a proof that takes w = 4 and
       beta = 0.0103 and keeps the quadratic term.
     source: body
-    not_registered: >-
-      Triage is pending. The source files are not retained, the written proof has not been
-      read, and no program of the source has been run here. The family this extends is on
-      the record as T-458 (de Winter, #1352, V3/C2): s(k^2 - d) > k - (d - sigma)/(2(k -
-      14)) for k >= 32 and 8 <= d <= 7 + floor((k - 14)/6), with the same sigma. The claim
-      has a smaller subtracted term at every k and d of that range and a wider range of d
-      from k = 34. Its kind, and whether it is a result of its own or an extension
-      recorded beside T-458, are the owner's, in think-iu7p.
-    queued: true
-    bead: think-iu7p
-    blocked_on:
-    - think-iu7p
+    register: [T-462]
   beads: [think-iu7p, think-82os]
   answer_bead: think-iu7p
   replies: []
-  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  close_when: Wave 5A merges to main, deploys, and Stage 7 closing reply is posted on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-pw1d, lane-t1379); it
     had no comment, and its body links no attachment. Credit name by the issue: cyanseek,
@@ -53065,3 +52985,9 @@ issues:
     bead that holds the owner's decisions it does wait on: the review's questions on
     credit, on the evidence class, on whether and with what scope the statement is
     recorded as a family, and on whether the input inequality is stated on the record.
+
+    Stage 5 registration (23 December 2026, Wave 5A): registered at V3/C2 (S3) as T-462,
+    covering both the six beyond-horizon strict bounds (832, 833, 891, 892, 952, 953) and
+    the wider uniform k >= 32 contraction range, crediting cyanseek after Joost de Winter
+    and Poojan Vachharajani (MIT licence at 5ee4e41406d1; zero third-party source bytes
+    retained in Git under OR-18).

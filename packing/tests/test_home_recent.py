@@ -86,10 +86,12 @@ ROWS = re.compile(
 #: the 23,651 bytes the seven-day section weighed on 22 October, when the ceiling was set
 #: to 200,000 (~35% headroom). On 7 December 2026, after 19 more days of arrivals (54 day
 #: blocks total, with T-347..T-354 adding 4,197 bytes), the complete log measures 201,896
-#: bytes; the ceiling moves to 260,000 as a measured choice (~29% headroom). Past it the
-#: remedy is still a shorter line, not a higher number: a line is one item, and a story
-#: belongs to News.
-RECENT_BYTES = 260_000
+#: bytes; the ceiling moved to 260,000 (~29% headroom). On 23 December 2026, after 16 more
+#: days of arrivals through Wave 5A (T-460..T-462), the complete log measures 260,157 bytes;
+#: the ceiling moves to 320,000 as a measured choice (~23% headroom). Past it the remedy is
+#: still a shorter line, not a higher number: a line is one item, and a story belongs to
+#: News.
+RECENT_BYTES = 320_000
 #: The most bytes the News box may weigh: the newest three News articles of each level,
 #: nine cards, three shown and six behind the filter. It measured 42,550 bytes on 22
 #: October 2026 and 55,692 on 24 October, after #787's two S3 stories, when the three S3

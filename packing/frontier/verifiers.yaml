@@ -16067,5 +16067,220 @@ verifiers:
           shares no producer code.
     note: Receipts in packing/resources/web/de-winter-1355-review-2026-12-20/out/.
 
+  - id: V-de-winter-1372-review-cleanroom
+    program: r1318_exact.py and rub_run.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      First-party clean-room exact standard-library verifier (r1318_exact.py, reused
+      unchanged from the #1318 packet and driven by rub_run.py) deciding Joost de Winter’s
+      n = 110 packing (#1372, T-460) in int and fractions.Fraction on both the integer
+      certificate (n110/n110.pin) and the Witness/v2 center-basis file (n110/n110.yaml),
+      testing all 5,995 unordered pairs by separating axes (Method A) and exact polygon
+      clipping (Method B, 0 disagreements) with exact agreement against sqpack.witness.exact_verify,
+      13/13 synthetic self-tests, and 5/5 whole-document controls (K0, K1, K2, K4, K5).
+    source:
+      - packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py
+      - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/programs/rub_run.py
+      - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route2-cleanroom-n0110.json
+      - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0110.json
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read: [mathematics, certificate-format, producer-output]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 verification lane lane-rub (think-zgzp), reusing frozen r1318_exact.py
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Issue 1372 states Claude Opus 5.6 did the work under Joost de Winter’s direction;
+          r1318_exact.py was frozen on 17 December before any program of the source was
+          opened and shares no code with sqpack or the source.
+    note: Receipts in packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/.
+
+  - id: V-de-winter-1363-cleanroom-cover-exclude
+    program: rlb_cover.py, rlb_exclude.cpp, rlb_run.py, rlb_marks.py, rlb_selftest.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      First-party clean-room exact rational cover verifier (rlb_cover.py, Sturm quartic
+      positivity and exact polygon subtraction with pocket-constant verification) and
+      exact int64/__int128 48-interval mark-exclusion engine (rlb_exclude.cpp, own angle
+      grid, own propagation and split rules), frozen before any source program was opened.
+      Decides the 32-mark transpose-pocket cover of Joost de Winter’s s(29) > 5849/1000
+      proof (#1363, T-461), verifies 1,255 reflection classes by enumeration and Burnside’s
+      lemma, excludes all 1,255/1,255 classes in full (14,361 nodes, 420.7 CPU-s, 0 open),
+      and passes all planned controls (K0 self-tests, K1 enlarged-board witness refusal,
+      K2 perturbed-mark refusal, K3 feasible packing open, K4a synthetic exclusion, K5 class
+      counts).
+    source:
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_cover.py
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_exclude.cpp
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/programs/rlb_run.py
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/cover-A.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-A-sample.json
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+    independence:
+      read: [mathematics, proof-text, specification, producer-output]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 review lane lane-rlb (Claude Fable 5.2, bead think-ofdu)
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Issue 1363 states GPT-6.3 Astra did the work while commit a6fbedaa3dac carries
+          a Co-Authored-By Claude Opus 5.5 trailer (finding F4); written clean-room from
+          the prose and mark coordinates before any source program was opened (token
+          similarity 0.199 with 0 common 40-token runs against exclude.cpp).
+    note: Receipts in packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/.
+
+  - id: V-de-winter-1363-source-verify
+    program: verify.py, cover.py, exclude.cpp
+    author: Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External exact integer C++17 and Python mark-cover and class-exclusion verifier in
+      JoostdeWinter/square-packing@a6fbedaa3dac (s29_5849_dec21/, MIT licence,
+      jlevy/squares#1363): audited in full against the first-principles mathematical
+      derivation and replayed locally via verify.py --compare under env -i and Python -I,
+      passing all built-in controls and excluding all 1,255/1,255 reflection classes
+      (4,960 triples, 5,691 nodes, max depth 11, 89.7 CPU-s) with byte-identical ledger
+      parity against retained expected.txt (SHA-256 bbb842defcdf9396) and 1-to-1 bijection
+      with the clean-room class list.
+    source:
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/README.md
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/pins.json
+      - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/author-1363-verify.log
+    versions:
+      - sha256: efdf72292df9c33c0121049a207ac532ca479c0413535f40ce9defa45d7e2f0a
+        revision: a6fbedaa3dac1f0984576c662d3cb3785e82108d
+        note: >-
+          s29_5849_dec21/exclude.cpp alongside verify.py
+          (9c383c18eccf3a1682865db382c2880b88e777ec167d5e0b846bf831cf324ac5) and cover.py
+          (02a338f8c5adaff1702028a177d716a4db5d3a05dbd3300267a696c423f58abc), kept
+          external under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: Joost de Winter
+        - kind: ai
+          system: GPT-6.3 Astra (OpenAI)
+          setting: >-
+            Issue 1363, README.md, and paper state GPT-6.3 Astra did the work while
+            commit a6fbedaa3dac carries a Co-Authored-By Claude Opus 5.5 trailer (finding F4)
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer’s verifier audited in full and replayed offline unchanged.
+    note: Receipts in packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/.
+
+  - id: V-cyanseek-1379-source-check
+    program: check.py and board_check.py
+    author: cyanseek
+    provenance: external
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      External standard-library exact rational contraction checkers in
+      cyanseek/square-contraction-bounds@5ee4e41406d1 (same five blobs as 89fe5c63d4ce,
+      MIT licence, jlevy/squares#1379): audited in full and replayed locally under env -i
+      with CPython 3.14.7 -I -B (check.py 0.10 s, board_check.py 0.45 s), confirming all
+      six finite bounds (832, 833, 891, 892, 952, 953) and the uniform k >= 32 affine
+      inequalities from Vachharajani’s T-443 board and de Winter’s T-458 contraction
+      inequality.
+    source:
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/README.md
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/custody.json
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/source-comparison.json
+    versions:
+      - sha256: 4dd23a978ea18100bde1286450d5718421c10028183a3d19d1af1e567f4fd96c
+        revision: 5ee4e41406d1ab39dd6e3eb5ea10294ce7fcd809
+        note: >-
+          check.py alongside board_check.py
+          (a1121c1a52a27b9ec3d764d7e471fbf0afe1f5a3fa69ab62ee07b51f750abace) and
+          bounds.csv (ec972380a1752d1c8d9e14a241da3419efb54db6bf622b83cf9064fcdba2ed7d),
+          kept external under OR-18.
+    independence:
+      read: [mathematics, proof-text, producer-code]
+      clean_room: false
+      shares: [producer-code]
+      written_by:
+        - kind: person
+          name: cyanseek
+        - kind: ai
+          system: Codex (OpenAI)
+          setting: Issue 1379 addendum and NOTICE.md disclose OpenAI Codex assistance
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer’s exact checkers audited in full and replayed offline unchanged.
+    note: Receipts in packing/resources/web/cyanseek-1379-review-2026-12-23/out/.
+
+  - id: V-cyanseek-1379-review-cleanroom
+    program: r1379_board.py and r1379_theorem.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic, proof-audited]
+    role: premises
+    summary: >-
+      First-party clean-room exact rational checkers for jlevy/squares#1379, frozen before
+      any source proof, witness table, or program was opened: r1379_board.py rebuilds
+      Vachharajani’s T-443 periodic measure at k = 29..34, 42, 52 by two independent
+      constructions (76/76 checks passing, confirming line reserve 31.06575 + (k - 29)G_0
+      with 8.9e-6 slack); r1379_theorem.py verifies the k >= 32 affine inequalities
+      T_1(k) > 0 and T_2(k) >= 0, both corollary rows (51,827 pairs to k = 400, 0
+      failures), all 6 rows of bounds.csv with exact positive margins, exact reproduction
+      of T-458, and rejection of 9/9 negative controls.
+    source:
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/programs/r1379_board.py
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/programs/r1379_theorem.py
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/board-aggregates.json
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/theorem.json
+      - packing/resources/web/cyanseek-1379-review-2026-12-23/out/witness.json
+    independence_record: docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+    independence:
+      read: [mathematics, proof-text, specification]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: blind Stage 4 mathematical review lane lane-r1379
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Distinct AI system family (Claude vs OpenAI Codex disclosed by cyanseek);
+          written and frozen before any file of the source was opened.
+    note: Receipts in packing/resources/web/cyanseek-1379-review-2026-12-23/out/.
+
+
 
 
