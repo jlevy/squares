@@ -806,7 +806,7 @@ _TABLE_FORMULA_OVERRIDES: dict[str, str] = {
     "Q-012": r"c^*(k + 1) \le c^*(k) + 1 \ (\forall k \ge 1)",
     "Q-013": r"\text{Which } k \in \{4, 6, 7, 8, 9\} \text{ satisfy } s(k^2 - k) = k?",
     "Q-014": (
-        r"\text{Decide } s(12), s(31)\text{, small-}k\text{ cases } c = 6, 7"
+        r"\text{Decide } s(12)\text{, small-}k\text{ cases } c = 6, 7"
         r"\text{; attack } c = 8\text{; replay backlog.}"
     ),
     "Q-015": (
