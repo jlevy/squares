@@ -1,0 +1,47 @@
+{
+ "program": "r1357_cover.py",
+ "N": 4096,
+ "radius": "312/625",
+ "cover": {
+  "directions": 1698,
+  "gaps_tested": 157718,
+  "failures": [],
+  "covered": true
+ },
+ "control_without_mark_0": {
+  "directions": 1698,
+  "gaps_tested": 1,
+  "failures": [
+   [
+    0,
+    "-96489/40000",
+    "-19347/10000",
+    "-96489/40000",
+    "-64097/40000"
+   ]
+  ],
+  "covered": false
+ },
+ "control_radius_0.45": {
+  "directions": 1698,
+  "gaps_tested": 1,
+  "failures": [
+   [
+    0,
+    "-96489/40000",
+    "-591/250",
+    "-96489/40000",
+    "-62129/40000"
+   ]
+  ],
+  "covered": false
+ },
+ "checks": {
+  "1,698 directions": true,
+  "every gap of every direction is outside the centre domain": true,
+  "0.4992 (1 + 1/N) < 0.4995 < 1/2": true,
+  "control: without mark 0 the cover is refused": true,
+  "control: with radius 0.45 the cover is refused": true
+ },
+ "verdict": "ACCEPTED"
+}
