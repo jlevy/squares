@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 282
+version: 283
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -158,7 +158,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T22:00:43.170Z
+updated_at: 2026-12-23T22:38:13.121Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -309,3 +309,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 20:52Z cycle: main 396ac234. Sweep (intake1223r.log): no new issue, comment or reply. Only watch reads moved: Hakkush-07 at cf7b2ad3 ("narrow rectangle", a fourth unreported commit), joostdewinter.github.io at 2f45475d (a decagon paper on the preprint page), main. Batched for the next records pass that has real content rather than one PR per hour. Draft PR 1398 (feat/results-activity-chart) is not an intake PR and not this session's: untouched. 1357 replay: 16 of 18 at 20:32Z, all true, 11.7 CPU-hours; Extra's cap raised to 150 CPU-minutes.
 
 2026-12-23 21:52Z cycle: main unchanged (396ac234). Sweep (intake1223s.log): new issue 1399 (asa20261224, 21:03Z, credit "asa.jp": s(k^2-8) = k for every k >= 24 in Lean 4.37.1, measure certificate, 54 native_decide evaluations about 7.1 core-hours, repo asa20261224/squares-k2-minus-8 at c3938276, MIT). Lanes: think-ddr6 (triage, branch claude/intake-1399-triage, with the batched watch reads: Hakkush-07 cf7b2ad3, joostdewinter.github.io 2f45475d, main), think-v1dc lane-r1399 (blind review, high effort, 10 CPU-hour cap; first finding to be consistency with T-458/T-462 for the same family). Draft PRs 1398 and 1400 are the other session's feature work, untouched. 1357 replay finishing.
+
+2026-12-23 ~22:40Z: triage lane reported draft PR 1401 at head 8a2a88bb (entry 1399, import bead think-bqrb; reads of Hakkush-07 cf7b2ad3, joostdewinter.github.io 2f45475d, main 301806fc). CI red on a per-test wall ceiling in suite-c (tests/test_render_poster_n1024.py::test_site_posters_three_card_wiring_and_default_invariance 51.35 s against 45 s; shard 895 s), a test this branch does not touch; main had just taken PR 1398 (results activity chart, the other session's). Not re-run; held for the next real commit. Key triage fact: no contradiction on main. T-458 and T-462 are lower bounds (k - 0.95/k < s(k^2-8)), the upper side is the grid at k, all 81 counts k^2-8..k^2 for k = 24..32 stand at exactly k; the claim lies inside the bracket and is new only at k^2-8 (nine partition counts: 568, 617, 668, 721, 776, 833, 892, 953, 1016). The source has an unmentioned coq/ folder; the issue says Claude Opus 5.6 chose, found and wrote the proof and the reporter has not checked it line by line.
