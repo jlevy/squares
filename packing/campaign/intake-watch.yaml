@@ -4716,8 +4716,9 @@ repositories:
       of issues 1363, 1372 and 1379 at 13:13Z, each with the owner's final reply; and
       states the replay of #1388 in the entry for 1373. It changes no triage state, rung
       or register field and registers nothing. Looked at on 23 December 2026 from 13:50Z
-      to 14:25Z: 1387 and 1388 are the project's own pull requests and 1389 this pass's.
-      Issue 1390, opened at 13:57:28Z by cubres ("s(n) upper bounds at five counts from
-      Astra arrangements: registration request"), is newer than this pass's scope and is
-      not entered here: `check_requests --github` reports it as its one difference
-      between the record and the repository.
+      and again from 15:05Z, when main was still at this commit: 1387 and 1388 are the
+      project's own pull requests and 1389 this pass's. Issue 1390, opened at 13:57:28Z
+      by cubres, was not in the record and is entered in this pass with triage pending
+      under think-157g; it took the `intake` label. Its source,
+      cubres/unit-square-certificates, is not a watched repository, so no read of it is
+      entered here; the issue's entry records the pin.

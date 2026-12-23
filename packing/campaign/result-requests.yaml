@@ -53246,3 +53246,127 @@ issues:
     page is restated at an exact side, at 110, 127 and 306 in particular; whether the
     coverage statement is checked and stated anywhere; and the credit line for work the
     issue assigns to two AI systems on packings found by others.
+- number: 1390
+  title: "s(n) upper bounds at five counts from Astra arrangements: registration request"
+  author: cubres
+  opened: '2026-12-23'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    The account cubres requests registration of five exact upper bounds, at 603, 654, 707,
+    762 and 819, as exact rational certificates in cubres/unit-square-certificates under
+    batches/2026-12-23-astra, with the credit line "Packings: prvsiyan (Kaggle).
+    Arrangements found with GPT-6.3 Astra. Starting packings: jazivxt (Apache 2.0)". It
+    says the arrangements appeared in version 236 of prvsiyan's public Kaggle notebook,
+    that the 762 certificate improves the same reporter's of #1369 and that the 707 one is
+    below the bound of #1278; that a later snapshot of jazivxt's public coordinates has
+    shorter packings at all five counts and a Kaggle table lists shorter sides without
+    public coordinates, so that no record is claimed; and that the repository's integer
+    checker and this project's packing-witness verify at 43b63f08 passed all five
+    certificates over 1,269,517 pairs. Feasibility is claimed and optimality is not. The
+    batch is offered under MIT, with the Apache 2.0 terms of the starting packings kept.
+  read_through: '2026-12-23T13:57:28Z'
+  results:
+  - key: upper-bounds-five-counts-astra
+    claim: >-
+      Upper bounds at five counts, each side rounded up at 12 places: s(603) <=
+      24.981007542938, s(654) <= 25.986122340960, s(707) <= 26.991645109444, s(762) <=
+      27.995594884205 and s(819) <= 28.999827218612, stated as 0.0004695462,
+      0.0013695924, 0.0034800360, 0.0044051158 and 0.0001727814 below the verified bounds
+      of the SquareMath case pages read on 23 December 2026, by exact rational
+      certificates of arrangements found with GPT-6.3 Astra from starting packings of
+      jazivxt. No record and no optimality is claimed.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no certificate has been
+      checked here. All five counts are beyond the n <= 324 corpus. Credit between the
+      Kaggle name the issue gives, the account that posted it, the AI system it names and
+      the author of the starting packings, the licences and retention, the kind of each
+      result, and the report order at 707 against #1278 and at 762 against #1369 and
+      #1362 are the owner's, in think-157g. The exact verification is think-2st4's.
+    queued: true
+    bead: think-157g
+  beads: [think-157g, think-2st4]
+  answer_bead: think-157g
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 23 December 2026 from the issue body (think-yzpv, lane-t1385); it
+    had no comment. The issue was opened by the account cubres and gives the credit name
+    prvsiyan (Kaggle), as #1369 did; it does not say that the two are one person, and the
+    record does not decide it. It links the five certificates at the repository's main
+    branch and names no commit. cubres/unit-square-certificates was read on 23 December
+    2026 at its head 2142d6b4a4af13b909e199b91038d0f0ec356d8f from a clone made without a
+    checkout, by `git log`, `git show --stat` and `git ls-tree`: that commit (13:57:22Z on
+    23 December, six seconds before the issue, "Add exact certificates for five Astra
+    arrangements (603, 654, 707, 762, 819)") is the second of the repository, after
+    d0551b8, the pin of #1369. It changes README.md and SHA256SUMS at the root and adds 20
+    files and 1,093,422 bytes under batches/2026-12-23-astra/: LICENSE-MIT, NOTICE,
+    README.md, check_batch.py, five certificates (n0603.pin to n0819.pin), five Witness/v2
+    files, logs/integer.log and five logs squares-n0603.json to squares-n0819.json. The
+    files of #1369 are not touched. Its message carries a Co-Authored-By trailer naming
+    Claude Code; the issue names GPT-6.3 Astra for the arrangements. Nothing is retained,
+    no file was opened, no certificate was checked and no program was run. The Kaggle
+    notebooks the issue links, prvsiyan's and jazivxt's, were not read. The repository is
+    not a watched one: no source in the register, no packet's acquisition record and no
+    entry of the site's other projects names it, and the sweep refuses a read of a
+    repository no record cites, so no read of it is entered in intake-watch.yaml. The
+    issue took the label `intake` in this pass; no case label applies.
+
+    What the record holds, as facts. The five counts are beyond 324, so none has a
+    register row or a T-id: results.yaml holds no result scoped to 603, 654, 707, 762 or
+    819. The standing packing at each is the published witness of the n = 325 to 1024
+    partition (corpus/n-325-1024/witnesses/v1, which
+    packing/storage/published-partitions.yaml pins by tree digest). Its manifest.json was
+    fetched on 23 December 2026 (749,613 bytes, SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5, the digest the entry
+    for #1318 records; the tree digest not recomputed) and gives: at 603 the side
+    49962954178325453/2000000000000000 = 24.9814770891627265 (malyshevdanil, source date
+    2026-11-29); at 654 the side 129937459666591363/5000000000000000 =
+    25.9874919333182726 (avazaku, source date 2026-12-01); at 707 the side
+    16871953215895211/625000000000000 = 26.9951251454323376 (malyshevdanil, source date
+    2026-11-29); at 762 the integer grid of side 28, with a claim-only note of the Kaggle
+    score 27.995547022329074 by Cats and boxes; and at 819 the integer grid of side 29,
+    with a claim-only note of the Kaggle score 28.99974838857453 by the same team. These
+    are the verified bounds the issue's table quotes, at the precision it prints.
+    Standing less the issue's 12-place bounds: 0.000469546225 at 603, 0.001369592358 at
+    654, 0.003480035988 at 707, 0.004405115795 at 762 and 0.000172781388 at 819, which
+    agree with the issue's column. The claims at 762 and 819 are above the two claim-only
+    Kaggle scores, by 0.000047861876 and 0.000078830037.
+
+    Against other entries of this file. At 707 the entry for #1278 (de Winter, open,
+    triage pending on think-8f45) holds 26.993335579635 from the issue body and
+    26.993277762041 from its second version, the one its stage 4 review decided; this
+    claim is 0.001632652597 below the second. "The accepted bound in #1278" is this
+    issue's wording: the owner's reply of 17 December on #1278 states V3/C3, and main
+    holds no registration of it. At 762 the entry for #1369 (the same reporter, open,
+    triage pending on think-odhd) holds 27.996091747009, verified in the stage 4 review of
+    #1359 to #1372 as the exact side 27.996091747008558..., and this claim is
+    0.000496862804 below it; the table of #1369 attributes 27.999312454409 at 762 to the
+    pointer #1362 (de Winter, open, triage pending), 0.003717570204 above this claim. At
+    603, 654 and 819 no open entry with pending triage holds a side: the sweep of this
+    file found 603 and 654 only in the dated rows of #666, #675, #678, #686 and #715, all
+    above the standing sides, and 819 in none. #1279's 183 counts are on record only as
+    other entries quote them and were not searched. None of the five is a count of Wave
+    5A (T-460 at 110, T-461 at 29, T-462 from 832 up) or of an earlier wave's results.
+    Against the public coordinates the issue itself names, its sides are above the later
+    snapshot of jazivxt's by 0.000036936549 at 603, 3.32e-10 at 654, 0.000046150425 at
+    707, 0.000010156501 at 762 and 0.000008179106 at 819, by its own figures. The measure
+    of option D (think-b0w5), devtools.contraction_margin on exact sides, was not taken,
+    and the report-order ledger was not run.
+
+    Stated by the issue and not checked: that both checkers passed all five certificates
+    over 1,269,517 pairs, that the two implementations share the input rationals and the
+    separating-axis test, that the files include equivalent Witness/v2 data and logs, and
+    the Kaggle provenance.
+
+    Open for the owner in think-157g, not decided: the credit line (prvsiyan, as asked,
+    the account cubres, or both; whether an AI system is named in it; and the credit of
+    jazivxt and of those whose packings that notebook collected); the licences and what
+    may be retained; the kind of each result; whether, under the report-order rule, a
+    side the reporter says is above public coordinates of a later snapshot is recorded,
+    and against which earlier report; the order at 707 against #1278 and at 762 against
+    #1369 and #1362, and whether the 762 claim replaces the same reporter's in #1369; and
+    the path into the n = 325 to 1024 register. The exact verification is think-2st4's
+    (lane-r1390).
