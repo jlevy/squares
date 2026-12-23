@@ -4673,5 +4673,5 @@ repositories:
       not in the record and is entered in this pass with triage pending under think-rd2g;
       it carried the `intake` label and one reply by the owner's account (12:13:38Z),
       recorded as an acknowledgement. Its source is the watched repository of the read
-      above. 1386 is the project's own pull request, and no issue newer than 1385 existed
-      when main was read.
+      above. 1386 is the project's own pull request, 1387 is this pass's, and no issue
+      newer than 1385 existed when main was read.
