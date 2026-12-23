@@ -6,15 +6,21 @@ from __future__ import annotations
 import copy
 import html
 import inspect
+import json
 import re
+import xml.etree.ElementTree as ET
 from datetime import date, timedelta
+from itertools import pairwise
 
 import pytest
 
 from devtools import (
+    activity_chart,
+    check_colour_tokens,
     check_results,
     news_highlights,
     render_changelog,
+    render_overview,
     site_topics,
 )
 from devtools.profile_links import public_names
@@ -581,3 +587,108 @@ def test_news_schema_uses_the_shared_topic_vocabulary() -> None:
         assert f'data-news-topic="{topic}"' not in filters
         with pytest.raises(ValueError, match="unknown News topic"):
             render_changelog.news_topics([topic])
+
+
+_ACTIVITY_SVG_NS = {"svg": "http://www.w3.org/2000/svg"}
+
+
+def test_activity_chart_maps_every_registered_result_kind() -> None:
+    points = activity_chart.load_register_points()
+    seen = {p.kind for p in points}
+    assert seen
+    for kind in seen:
+        group = activity_chart.type_group_for_kind(kind)
+        assert group in activity_chart.TYPE_GROUPS
+
+
+def test_activity_chart_partitions_classical_and_modern_publication_dates() -> None:
+    points = activity_chart.load_register_points()
+    modern, earlier = activity_chart.partition_points_by_era(points)
+    assert len(modern) + len(earlier) == len(points)
+    assert modern
+    assert earlier
+    assert all(p.day < activity_chart.SERIES_START for p in earlier)
+    assert all(p.day >= activity_chart.SERIES_START for p in modern)
+
+    weekly = activity_chart.bucket_points(modern, granularity="week")
+    daily = activity_chart.bucket_points(modern, granularity="day")
+    assert sum(b.total for b in weekly) == len(modern)
+    assert sum(b.total for b in daily) == len(modern)
+    assert all(b.start.weekday() == 0 for b in weekly)
+    for prev, curr in pairwise(weekly):
+        assert curr.start == prev.start + timedelta(days=7)
+    for prev, curr in pairwise(daily):
+        assert curr.start == prev.start + timedelta(days=1)
+
+
+def test_activity_chart_stacks_s5_to_s1_and_serializes_compact_daily_data() -> None:
+    points = activity_chart.load_register_points()
+    modern, earlier = activity_chart.partition_points_by_era(points)
+    markup = activity_chart.render_activity_chart_from_register()
+    assert "data-activity-chart" in markup
+    assert 'data-activity-granularity="week"' in markup
+    assert 'data-activity-granularity="day"' in markup
+    assert 'data-activity-mode="type"' in markup
+    assert 'data-activity-mode="significance"' in markup
+    assert 'data-activity-key="type"' in markup
+    assert 'data-activity-key="significance"' in markup
+    for sig in activity_chart.SIGNIFICANCE_ORDER:
+        assert f'data-activity-sig="{sig}"' in markup
+    assert f"+ {len(earlier)} earlier" in markup
+
+    # Weekly SVG renders server-side and stacks strictly S5 -> S1 bottom-to-top.
+    week_start = markup.index('data-activity-panel="week"')
+    svg_start = markup.index("<svg ", week_start)
+    svg_end = markup.index("</svg>", svg_start) + len("</svg>")
+    root = ET.fromstring(markup[svg_start:svg_end])
+
+    week_total = 0
+    for col in root.findall(".//svg:g[@data-activity-col]", _ACTIVITY_SVG_NS):
+        rects = col.findall("./svg:rect[@data-s]", _ACTIVITY_SVG_NS)
+        prev_s = 6
+        prev_y_top = float(activity_chart.PLOT_BOTTOM)
+        for rect in rects:
+            s = int(rect.attrib["data-s"])
+            count = int(rect.attrib["data-count"])
+            y_top = float(rect.attrib["y"])
+            height = float(rect.attrib["height"])
+            assert s <= prev_s, "segments must stack S5 -> S1 from bottom to top"
+            assert y_top + height == pytest.approx(prev_y_top, abs=0.05)
+            assert height > 0
+            prev_s = s
+            prev_y_top = y_top
+            week_total += count
+    assert week_total == len(modern)
+
+    # Daily payload is compact JSON with exact totals and monotonic S5 -> S1 cell order.
+    daily_match = re.search(
+        r'<script type="application/json" data-activity-daily>(.*?)</script>', markup
+    )
+    assert daily_match is not None
+    daily_payload = json.loads(daily_match.group(1))
+    day_total = 0
+    for _, cells in daily_payload["days"]:
+        prev_s = 6
+        for sig, _, count in cells:
+            assert sig <= prev_s
+            assert count > 0
+            prev_s = sig
+            day_total += count
+    assert day_total == len(modern)
+
+
+def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:
+    css = render_overview.ACTIVITY_CHART_CSS.read_text(encoding="utf-8")
+    findings = check_colour_tokens.stylesheet_findings(css, render_overview.ACTIVITY_CHART_CSS)
+    assert findings == []
+
+
+def test_activity_chart_appears_on_news_and_homepage_but_not_results() -> None:
+    news_html = render_overview.news_page().html
+    assert "data-activity-chart" in news_html
+    assert len(news_html.encode("utf-8")) < 700_000
+    assert "{{ACTIVITY_CHART}}" in render_overview.NEWS_ARTICLE.read_text(encoding="utf-8")
+    assert "{{ACTIVITY_CHART}}" in render_overview.OVERVIEW_ARTICLE.read_text(encoding="utf-8")
+    assert "{{ACTIVITY_CHART}}" not in render_overview.RESULTS_ARTICLE.read_text(
+        encoding="utf-8"
+    )

@@ -161,6 +161,9 @@
   const toggle = (kind, value) => {
     const chosen = kind === "data-news-score" ? scores : topics;
     if (chosen.has(value)) {
+      if (chosen.size <= 1) {
+        return;
+      }
       chosen.delete(value);
     } else {
       chosen.add(value);

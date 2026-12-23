@@ -4166,10 +4166,12 @@ html[data-site-nav-enhanced="true"]
 .site-news-filters-compact .site-tabs.site-chooser-small button {
   font-weight: var(--site-font-weight-sans-light);
 }
+.site-news-filters [data-news-empty],
 .site-news-filters-compact [data-news-empty] {
+  color: var(--site-support-color);
   flex-basis: 100%;
-  margin: 0;
-  text-align: end;
+  margin: 1rem 0 0.25rem;
+  text-align: center;
 }
 
 /* The archive's default first paint already shows S4/S5. Readers without scripting

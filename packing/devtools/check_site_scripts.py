@@ -51,6 +51,10 @@ FAMILIES = {
         "input-response",
         "Filter complete News articles by importance and subject, preserving address state.",
     ),
+    "activity-chart": (
+        "input-response",
+        "Toggle weekly/daily and type/significance views and tooltips over static SVG bars.",
+    ),
     "news-forward": (
         "registered-forwarder",
         "Forward only retained About history anchors to their declared News destinations.",
