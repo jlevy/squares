@@ -1,0 +1,31 @@
+{
+ "units_run": 190,
+ "distinct_units": 182,
+ "classes_replayed": 280,
+ "classes_matching_every_counter": 280,
+ "classes_not_matching": {},
+ "by_kind": {
+  "ordinary": 49,
+  "extra": 67,
+  "conditional": 164
+ },
+ "S1": {
+  "size": 121,
+  "replayed": 121,
+  "missing": []
+ },
+ "S2": {
+  "size": 164,
+  "replayed": 164,
+  "batches": 66,
+  "batches_replayed": 66
+ },
+ "outside_the_sample": [],
+ "cpu_seconds_all_runs": 5538.2,
+ "largest_single_process_cpu_seconds": 193.9,
+ "cpu_seconds_distinct_units": 5409.2,
+ "archived_cpu_seconds_same_units": 7307.8,
+ "speed_ratio_here_over_archive": 0.74,
+ "archived_cpu_seconds_all_2751": 23108.4,
+ "estimated_full_replay_cpu_hours_here": 4.75
+}

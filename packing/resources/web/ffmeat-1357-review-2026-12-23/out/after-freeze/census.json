@@ -1,0 +1,83 @@
+{
+ "program": "r1357_census.py",
+ "orbit_sizes": {
+  "1": 8,
+  "2": 196,
+  "4": 8890
+ },
+ "reference_orbit": [
+  [
+   7,
+   12,
+   19,
+   24
+  ],
+  [
+   8,
+   14,
+   17,
+   23
+  ]
+ ],
+ "classes_per_grid_from_routes": {
+  "focus": 78,
+  "medium": 11,
+  "fine": 14,
+  "mixed": 6,
+  "extra": 4,
+  "coarse": 8981
+ },
+ "classes_per_grid_in_second_ledger": {
+  "coarse": 8939,
+  "focus": 116,
+  "medium": 22,
+  "fine": 6,
+  "mixed": 11
+ },
+ "ids_with_different_node_counts": 3584,
+ "reference_case_grid": "coarse",
+ "reference_case_rows": {
+  "primary": [
+   "8958",
+   "LOCAL",
+   "37",
+   "12",
+   "1",
+   "360",
+   "4151985",
+   "233707",
+   "10858"
+  ],
+  "second": [
+   "8958",
+   "LOCAL",
+   "93",
+   "coarse",
+   "221",
+   "12"
+  ]
+ },
+ "checks": {
+  "32 marks, all distinct": true,
+  "four symmetries, each a permutation of the labels": true,
+  "35,960 four-element sets": true,
+  "9,094 orbits by enumeration": true,
+  "9,094 orbits by Burnside": true,
+  "the reference set is the least of its orbit": true,
+  "its place among the sorted least members is 8958": true,
+  "primary ledger: ids 0 to 9093, each once, in order": true,
+  "second ledger: ids 0 to 9093, each once, in order": true,
+  "primary: 9,093 EMPTY, one LOCAL at 8958, nothing else": true,
+  "second: 9,093 EMPTY, one LOCAL at 8958, nothing else": true,
+  "the two ledgers agree on every verdict": true,
+  "primary node total 118,946": true,
+  "second node total 92,460": true,
+  "primary leaves 64,020 from full binary trees": true,
+  "primary: one captured leaf in all": true,
+  "primary greatest depth 22": true,
+  "routes: listed ids distinct and in range": true,
+  "routes: classes per grid as the exposition tabulates": true,
+  "routes: the reference case 8958 is on the coarse grid or listed once": true
+ },
+ "verdict": "ACCEPTED"
+}

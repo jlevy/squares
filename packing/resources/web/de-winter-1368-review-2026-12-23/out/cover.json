@@ -1,0 +1,30 @@
+{
+ "marks": 33,
+ "facts": {
+  "max_squared_diameter_of_strip_triangles": "1",
+  "diameters_at_most_one": true,
+  "max_gap_on_a_row_including_walls_units_1_40": 40,
+  "row_gaps_at_most_one": true,
+  "bottom_row_height": "7/8",
+  "top_row_distance_to_wall": "7/8",
+  "sqrt2_minus_half_exceeds_7_8": true,
+  "f_decreasing_on_1_sqrt2": "f(w) = w - (w*w - 1)/2 has f'(w) = 1 - w <= 0 for w >= 1"
+ },
+ "sample": {
+  "poses_strictly_inside": 1186545,
+  "uncovered": 0
+ },
+ "full_set_axis_search": null,
+ "K1_single_deletions_uncovered": 33,
+ "K1_side_99_100": [
+  200,
+  487,
+  400
+ ],
+ "K1_board_61_10": [
+  2203,
+  247,
+  400
+ ],
+ "controls_pass": true
+}

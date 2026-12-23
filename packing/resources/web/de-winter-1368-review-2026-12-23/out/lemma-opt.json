@@ -1,0 +1,21 @@
+{
+ "K3_grid_at_side_6_energy": 0.0,
+ "K3_coincident_tiles_energy": 1.3431457505076196,
+ "K3_side_6_plus_1_100": {
+  "side": 6.01,
+  "restarts": 4,
+  "least_energy": 0.0
+ },
+ "test_side_6_minus_1_1000": {
+  "side": 5.999,
+  "restarts": 4,
+  "least_energy": 2.209745732193916e-06
+ },
+ "test_side_6_minus_1_100": {
+  "side": 5.99,
+  "restarts": 4,
+  "least_energy": 0.00010341450976342132
+ },
+ "controls_pass": true,
+ "zero_found_below_6": false
+}

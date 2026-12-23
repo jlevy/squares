@@ -2165,7 +2165,9 @@ case or experiment separately.
 | [Joost de Winter’s Short Second Computation for `wlo2`’s $s(31) = 6$ (`T-382`, #1355): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md) | dated review record | record | retained | — |
 | [cyanseek’s Six Lower Bounds at 832 to 953 and a Wider Contraction Range for $k^2 - d$ (#1379): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md) | dated review record | record | retained | — |
 | [Mark-Cover Lower Bounds at 29, 41 and 42 (#1363 de Winter, #1373 Kim): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Candidate Proof of $s(30) = 6$, the Bound $s(30) \ge 5.98$ and the Near-Axis Results (#1368, #1360, #1364): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-de-winter-1368-1360-1364-s30.md) | dated review record | record | retained | — |
 | [Upper Bounds at 28 Counts in Issues #1359, #1365, #1366, #1367, #1369, #1370, #1371 and #1372: Stage 4 Verification](docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) | dated review record | record | retained | — |
+| [FFMeat’s Lean 4 Proof That Ellsworth’s Packing of 28 Squares Is Optimal (#1357): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
