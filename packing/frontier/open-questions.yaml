@@ -255,23 +255,28 @@ questions:
   - id: Q-014
     actor: c_star
     title: Fixed-deficit frontier and replay backlog (c = 4..7 small k, c = 8+)
-    statement: "\\text{Decide small } k \\ (s(12), s(31), c = 6 \\text{ at } k = 6..8, c = 7 \\text{ at } k = 7..10); \\text{ attack } c = 8; \\text{ replay direct covers T-081, T-298 and Lean T-428, T-444.}"
+    statement: "\\text{Decide small } k \\ (s(12), c = 6 \\text{ at } k = 6..8, c = 7 \\text{ at } k = 7..10); \\text{ attack } c = 8; \\text{ replay direct covers T-081, T-298 and Lean T-428, T-444.}"
     status: open_question
     scope: family
     attributed_to: Squares Project (2026)
     current_state: >
       c = 0..7 are now verified V3/C3 above threshold: 19 Dec 2026 registrations T-424..T-427
       completed c = 6 for all k >= 9 (closing the k >= 9 tails of c = 4 and c = 5 by
-      monotonicity alongside earlier small-k covers), and Wave 2B registrations T-437 (11 <= k
+      monotonicity alongside earlier small-k covers), Wave 2B registrations T-437 (11 <= k
       <= 14), T-439 (15 <= k <= 18), T-442 (19 <= k <= 33), and T-443 (uniform k >= 22) closed
-      c = 7 for every k >= 11 at V3/C3. Direct periodic covers T-081 (c = 4, 226 CPU-h), T-298
+      c = 7 for every k >= 11 at V3/C3, and Wave 4 promotion of wlo2's s(31) = 6 (T-382 with
+      de Winter's fast verification T-459, 20 Dec 2026) closed the last c = 5 gap so c = 5
+      holds at V3/C3 for every k >= 5. Direct periodic covers T-081 (c = 4, 226 CPU-h), T-298
       (c = 5, 145-180 CPU-h), and Vachharajani's Lean formalizations T-428 (c = 6, k >= 11,
       ~1,700 CPU-h, think-gyoy) and T-444 (c = 7 Lean cells k = 19..21) remain V0/C1 as
-      independent-route replays; small cases s(12) = 4, s(31) = 6, c = 6 at k = 6..8, and
-      c = 7 at k = 7..10 remain open in the verified lane, and c = 8 is the next family
-      frontier.
-    related_ids: [T-064, T-081, T-298, T-397, T-421, T-424, T-425, T-426, T-427, T-428, T-437, T-439, T-442, T-443, T-444, A-039, A-040, A-041, A-042]
+      independent-route replays; small cases s(12) = 4, c = 6 at k = 6..8, and c = 7 at
+      k = 7..10 remain open in the verified lane. At c = 8, de Winter's T-458 (20 Dec 2026,
+      V3/C2) establishes the first uniform infinite shrinkage family s(k^2 - 8) > k - 0.95/k
+      for all k >= 10 (sharpening to 0.875/k for k >= 32, further widened in cyanseek's T-462,
+      23 Dec 2026, V3/C2), leaving exact s(k^2 - 8) = k the next family frontier.
+    related_ids: [T-064, T-081, T-298, T-382, T-397, T-421, T-424, T-425, T-426, T-427, T-428, T-437, T-439, T-442, T-443, T-444, T-458, T-459, T-462, A-039, A-040, A-041, A-042]
     review_artifacts:
+      - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
       - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
@@ -279,6 +284,9 @@ questions:
       - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
       - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
       - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+      - docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+      - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+      - docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
 
   # --- Actor 3 (s): Row Behavior & Plateaus ---
   - id: Q-015
