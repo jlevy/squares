@@ -1,0 +1,10 @@
+{
+ "frozen_before": "any file of the source was opened",
+ "controls": [
+  {"id": "K1", "target": "r1368_cover.py", "plant": ["each single mark removed (33 runs)", "tile side 99/100", "board side 61/10"], "required": "an uncovered pose is reported in every case"},
+  {"id": "K2", "target": "r1368_classes.py", "plant": ["one axis mark moved off x = 3"], "required": "orbit count by enumeration equals Burnside, and differs from 2751 for the mutated set"},
+  {"id": "K3", "target": "grouping-lemma search", "plant": ["board side 6 + 1/100", "closed board of side 6 with contact (grid, one hole per row and column)", "two overlapping tiles"], "required": "a configuration with all twelve group widths <= sqrt(2) - 1 is found in the first two; the third is rejected as not a packing"},
+  {"id": "K4", "target": "clean-room class checker", "plant": ["board side 6 + 1/50 with a strict 30-tile packing", "exact poses of that packing and of a 29-tile packing below 6", "pair rule with tile side 101/100"], "required": "class not closed; no rule excludes a feasible pose; the unsound rule is caught by the pose test"},
+  {"id": "K5", "target": "author's programs", "designed": "after they are opened (disclosed)", "plant": ["widened board or negative wall margin where admitted", "mutated input row"], "required": "no class holding a real packing is closed; the mutated input is refused"}
+ ]
+}

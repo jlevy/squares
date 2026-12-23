@@ -1,0 +1,12 @@
+# Frozen by lane-r30 before any program of the source was opened (only prose had been
+# read: paper.tex, the READMEs and the Markdown notes).  sha256  path
+aa147ae16d8014791f3ca61c1a8b3b8e0b8a46f48e7d597a4fbcae9f392d8a46  programs/r1368_classes.py
+1ba154afdb3a9470d246c7172da9f1620bba20c44c6c3f52955314f35a0003ac  programs/r1368_cover.py
+4cfd996858a570fccee4fa8af189667ce562ae5796b49a192f1900738f8473f6  programs/r1368_inequalities.py
+c389c7ad9473df0d8d091eb0074de65b91ed66497adbfc0fd20fa0e4696b1751  programs/r1368_rays.py
+6bdd024c51ca9589fb49ad8661b5c95edf33cfd3dbc59876a29bd9dae41aaa73  programs/r1368_lemma_opt.py
+7f6eec2a3dfd89315aabe96a51cc23cf10af0ca9ca43bd44f9edacd738ef0143  programs/r1368_rankcut.py
+0157a6c7f4f9e39b2c3e1d4c7f6ed89c5bb8de6c4da087a08e735e4091e17754  out/classes.json
+d590f07d4e12682ee145c1f25837093247d70d2037246c29ce832d90233825bd  out/cover.json
+c1f93fafed814fe97991c8fd53513f747eee849a29f4387cdaf0c251b98d9e4c  out/inequalities.json
+73cdfcad9c5857049d15dda05318c932870e9bf576fa5c725a1ea74fd06b181a  out/rankcut.json

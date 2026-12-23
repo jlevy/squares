@@ -1,0 +1,16 @@
+{
+ "W": 414213,
+ "rule": {
+  "instances": 20000,
+  "nonempty_intervals": 15401,
+  "exactness_failures": 0,
+  "soundness_failures": 0
+ },
+ "control_shifted_index": {
+  "instances": 20000,
+  "nonempty_intervals": 18698,
+  "exactness_failures": 0,
+  "soundness_failures": 177501
+ },
+ "pass": true
+}

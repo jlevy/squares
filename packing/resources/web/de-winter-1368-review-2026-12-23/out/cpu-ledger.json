@@ -1,0 +1,128 @@
+{
+ "unit": "CPU seconds (user + system) on a shared four-core machine",
+ "budget_cpu_seconds": 21600,
+ "rows": [
+  {
+   "group": "clean-room programs",
+   "what": "r1368_classes.py, r1368_schedules.py, r1368_replay_control.py, r1368_summary.py",
+   "cpu_seconds": 5,
+   "how": "estimated"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_cover.py, two runs",
+   "cpu_seconds": 62,
+   "how": "measured"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_inequalities.py",
+   "cpu_seconds": 3,
+   "how": "measured"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_rays.py, trial of 3 starts",
+   "cpu_seconds": 39,
+   "how": "measured"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_rays.py, frozen run of 40 starts",
+   "cpu_seconds": 538.2,
+   "how": "measured"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_lemma_opt.py, two trials",
+   "cpu_seconds": 237,
+   "how": "measured"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_lemma_opt.py, frozen run of 4 restarts",
+   "cpu_seconds": 91.7,
+   "how": "measured"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_rankcut.py",
+   "cpu_seconds": 15,
+   "how": "measured"
+  },
+  {
+   "group": "clean-room programs",
+   "what": "r1368_rules.py, two runs",
+   "cpu_seconds": 60,
+   "how": "estimated"
+  },
+  {
+   "group": "source controls and lemma programs",
+   "what": "verify.py preliminaries and lemma programs, run stopped after they passed",
+   "cpu_seconds": 300,
+   "how": "estimated"
+  },
+  {
+   "group": "source controls and lemma programs",
+   "what": "three conditional batches in flight when that run was stopped",
+   "cpu_seconds": 174,
+   "how": "measured"
+  },
+  {
+   "group": "source controls and lemma programs",
+   "what": "five solver builds for r1368_replay.py",
+   "cpu_seconds": 150,
+   "how": "estimated"
+  },
+  {
+   "group": "source controls and lemma programs",
+   "what": "second_check/check.py",
+   "cpu_seconds": 469.7,
+   "how": "measured"
+  },
+  {
+   "group": "source controls and lemma programs",
+   "what": "second_check/search_test/run.py",
+   "cpu_seconds": 482.7,
+   "how": "measured"
+  },
+  {
+   "group": "replay of the 1368 classes",
+   "what": "r1368_replay.py, every completed unit",
+   "cpu_seconds": 5538.2,
+   "how": "measured"
+  },
+  {
+   "group": "replay of the 1368 classes",
+   "what": "batches in flight when pools were stopped or regrouped, discarded",
+   "cpu_seconds": 700.0,
+   "how": "estimated from ps"
+  },
+  {
+   "group": "issues 1360 and 1364",
+   "what": "1364: seven scripts",
+   "cpu_seconds": 31.2,
+   "how": "measured"
+  },
+  {
+   "group": "issues 1360 and 1364",
+   "what": "1360: replay.py --bench, 64 classes with setup",
+   "cpu_seconds": 81.7,
+   "how": "measured"
+  },
+  {
+   "group": "issues 1360 and 1364",
+   "what": "1360: full replay stopped after six classes, with setup and two classes in flight",
+   "cpu_seconds": 262,
+   "how": "estimated"
+  }
+ ],
+ "groups": {
+  "clean-room programs": 1050.9,
+  "source controls and lemma programs": 1576.4,
+  "replay of the 1368 classes": 6238.2,
+  "issues 1360 and 1364": 374.9
+ },
+ "total_cpu_seconds": 9240.4,
+ "note": "Validation of the repository (packing-validate) is not a research computation and is not counted."
+}
