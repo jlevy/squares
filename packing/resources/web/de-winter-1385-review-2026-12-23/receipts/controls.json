@@ -1,0 +1,135 @@
+{
+ "count": 132,
+ "K1": {
+  "interval_failures": 0,
+  "one_root_box_passes": true,
+  "two_root_box_fails": true,
+  "no_root_box_fails": true,
+  "ok": true
+ },
+ "K2": {
+  "unplanted_at_1e-8": "unique zero enclosed; feasible",
+  "planted_at_1e-10": "unique zero enclosed; feasible",
+  "planted_at_1e-8": "failed: no listed radius passes the Krawczyk test",
+  "planted_variable": "x6",
+  "ok": true
+ },
+ "K3": {
+  "removed_from_the_contact_list": [
+   [
+    "wall1:37",
+    0.41166263854499974,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:26>37:m0",
+    0.41166263854499974,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "wall0:39",
+    0.3352126812362543,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:1>39:m2",
+    0.3352126812362543,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:1>53:m0",
+    0.3286864973061278,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:17>129:m2",
+    0.3286677957644251,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "wall0:71",
+    0.328667795764425,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:38>50:m0",
+    0.328667795764425,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:38>71:m2",
+    0.328667795764425,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:50>129:m0",
+    0.328667795764425,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:26>60:m2",
+    0.26817289904637504,
+    "unique zero enclosed; feasibility NOT decided"
+   ],
+   [
+    "pair:60>101:m2",
+    0.26817289904637504,
+    "refused: the chosen contacts leave the side free"
+   ]
+  ],
+  "removed_with_pins_held": [
+   "wall1:37",
+   "refused: 292 rows for 293 variables"
+  ],
+  "ok": true
+ },
+ "K4": {
+  "false_pair": "34-30",
+  "witness_gap": "4.520e-4",
+  "verdict": "unique zero enclosed; feasibility NOT decided",
+  "unproved_rows": [
+   "pair:111>119:m2"
+  ],
+  "found_apart": [],
+  "undecided": [],
+  "violated": [
+   "pair 5-29",
+   "pair 6-29",
+   "pair 111-119"
+  ],
+  "ok": true
+ },
+ "K5": {
+  "ok": true,
+  "counts": {
+   "88": {
+    "degree": 7,
+    "register_low": "9.8824510304812468193284571556918969668693",
+    "register_high": "9.8824510304812468193284571556918969668694",
+    "rebuilt_low": "9.8824510304812468193284571556918969668693702437234137968363184972205350935714714895569122445624428089",
+    "width": "1.969e-152",
+    "verdict": "unique zero enclosed; feasible",
+    "inside_register_interval": true
+   },
+   "126": {
+    "degree": 2,
+    "register_low": "11.7426406871192851464050661726290942357090",
+    "register_high": "11.7426406871192851464050661726290942357091",
+    "rebuilt_low": "11.7426406871192851464050661726290942357090156261308442195300392139721974353863211165511626029829247182",
+    "width": "3.103e-152",
+    "verdict": "unique zero enclosed; feasibility NOT decided",
+    "inside_register_interval": true
+   },
+   "267": {
+    "degree": 41,
+    "register_low": "16.8388152699482622602660931895036575396753",
+    "register_high": "16.8388152699482622602660931895036575396754",
+    "rebuilt_low": "16.8388152699482622602660931895036575396753051725107247449199591483369715704728334749609606634427111611",
+    "width": "2.000e-148",
+    "verdict": "unique zero enclosed; feasible",
+    "inside_register_interval": true
+   }
+  }
+ },
+ "all_ok": true
+}

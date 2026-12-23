@@ -1,0 +1,67 @@
+68 cosine 47 S3 exactly one zero in the stated box; Jacobian nonsingular on it 5.112e-13 | S4 True 4.857e-201 | S5 {'circle_rows': 8, 'positive': 33, 'negative': 0, 'zero_or_undecided': 0} cpu 0.14
+68 S1 identity 2.165e-51 moved 0 | S2 unique zero enclosed; feasible 8.7987952372182839025766809670 True pins 5.249e-15 0 cpu 1.71
+90 cosine 82 S3 exactly one zero in the stated box; Jacobian nonsingular on it 6.925e-12 | S4 True 2.180e-201 | S5 {'circle_rows': 11, 'positive': 51, 'negative': 0, 'zero_or_undecided': 0} cpu 0.22
+90 S1 identity 3.512e-34 moved 0 | S2 unique zero enclosed; feasible 9.9940387665828705515629922681 True pins 8.835e-15 0 cpu 2.0
+103 cosine 48 S3 exactly one zero in the stated box; Jacobian nonsingular on it 4.551e-12 | S4 True 3.336e-201 | S5 {'circle_rows': 7, 'positive': 32, 'negative': 0, 'zero_or_undecided': 0} cpu 0.1
+103 S1 identity 2.787e-52 moved 0 | S2 unique zero enclosed; feasible 10.679232047361306442574143959 True pins 0 0 cpu 2.91
+105 cosine 97 S3 exactly one zero in the stated box; Jacobian nonsingular on it 2.241e-12 | S4 True 5.881e-201 | S5 {'circle_rows': 8, 'positive': 41, 'negative': 0, 'zero_or_undecided': 0} cpu 0.23
+105 S1 identity 1.958e-50 moved 0 | S2 unique zero enclosed; feasible 10.789303783742975392376674283 True pins 1.682e-14 0 cpu 2.15
+108 cosine 59 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.048e-12 | S4 True 2.013e-201 | S5 {'circle_rows': 8, 'positive': 42, 'negative': 0, 'zero_or_undecided': 0} cpu 0.16
+108 S1 identity 3.566e-26 moved 0 | S2 unique zero enclosed; feasible 10.904821012320356428946580494 True pins 0 0 cpu 2.59
+110listed cosine 84 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.592e-11 | S4 True 1.031e-200 | S5 {'circle_rows': 15, 'positive': 66, 'negative': 0, 'zero_or_undecided': 0} cpu 0.39
+110listed S1 identity 1.078e-94 moved 0 | S2 unique zero enclosed; feasible 10.996783396631591639502778433 True pins 0 0 cpu 4.37
+110 cosine 82 S3 exactly one zero in the stated box; Jacobian nonsingular on it 3.149e-12 | S4 True 1.590e-240 | S5 {'circle_rows': 10, 'positive': 53, 'negative': 0, 'zero_or_undecided': 0} cpu 0.23
+110 S1 identity 8.397e-10 moved 0 | S2 unique zero enclosed; feasible 10.994566127502321754534891058 True pins 5.978e-15 0 cpu 3.11
+127 band 52 S3 exactly one zero in the stated box; Jacobian nonsingular on it 8.704e-13 | S4 None None | S5 {'circle_rows': 0, 'positive': 52, 'negative': 0, 'zero_or_undecided': 0} cpu 0.35
+127 S1 identity 2.507e-11 moved 0 | S2 unique zero enclosed; feasible 11.798204264378542804840453081 True pins 1.099e-14 0 cpu 4.27
+131 cosine 84 S3 exactly one zero in the stated box; Jacobian nonsingular on it 6.519e-12 | S4 True 7.695e-202 | S5 {'circle_rows': 12, 'positive': 60, 'negative': 0, 'zero_or_undecided': 0} cpu 0.3
+131 S1 identity 1.469e-51 moved 0 | S2 unique zero enclosed; feasible 11.949659588035860396613436046 True pins 9.957e-15 0 cpu 5.31
+132 cosine 98 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.263e-11 | S4 True 4.603e-341 | S5 {'circle_rows': 12, 'positive': 63, 'negative': 0, 'zero_or_undecided': 0} cpu 0.37
+132 S1 identity 2.056e-50 moved 0 | S2 unique zero enclosed; feasible 11.976048383603407523728716952 True pins 1.388e-14 0 cpu 5.0
+155 pinwheel 67 S3 exactly one zero in the stated box; Jacobian nonsingular on it 4.895e-13 | S4 True 6.922e-173 | S5 {'circle_rows': 0, 'positive': 67, 'negative': 0, 'zero_or_undecided': 0} cpu 0.32
+155 S1 identity 1.245e-19 moved 0 | S2 unique zero enclosed; feasible 12.951440609831853747218348345 True pins 7.571e-15 0 cpu 6.35
+156 cosine 121 S3 exactly one zero in the stated box; Jacobian nonsingular on it 5.849e-11 | S4 True 5.269e-201 | S5 {'circle_rows': 17, 'positive': 85, 'negative': 0, 'zero_or_undecided': 0} cpu 0.51
+156 S1 identity 4.590e-33 moved 0 | S2 unique zero enclosed; feasible 12.977053087494616205652876710 True pins 4.105e-14 0 cpu 8.06
+176 cosine 194 S3 exactly one zero in the stated box; Jacobian nonsingular on it 4.797e-11 | S4 True 9.015e-202 | S5 {'circle_rows': 9, 'positive': 42, 'negative': 0, 'zero_or_undecided': 53} cpu 1.15
+176 S1 identity 4.883e-30 moved 0 | S2 unique zero enclosed; feasible 13.795872318436407263173895330 True pins 1.175e-14 0 cpu 7.31
+180 cosine 165 S3 exactly one zero in the stated box; Jacobian nonsingular on it 3.824e-13 | S4 True 2.668e-201 | S5 {'circle_rows': 6, 'positive': 29, 'negative': 1, 'zero_or_undecided': 0} cpu 0.14
+180 S1 identity 1.489e-25 moved 0 | S2 unique zero enclosed; feasible 13.915618502787316117970633604 True pins 1.849e-15 0 cpu 6.75
+181 cosine 105 S3 exactly one zero in the stated box; Jacobian nonsingular on it 3.997e-11 | S4 True 4.447e-201 | S5 {'circle_rows': 17, 'positive': 78, 'negative': 1, 'zero_or_undecided': 0} cpu 0.49
+181 S1 identity 2.278e-51 moved 0 | S2 unique zero enclosed; feasible 13.950819531022924061065093457 True pins 1.515e-14 0 cpu 10.81
+182 cosine 229 S3 exactly one zero in the stated box; Jacobian nonsingular on it 4.684e-10 | S4 True 4.144e-201 | S5 {'circle_rows': 13, 'positive': 67, 'negative': 0, 'zero_or_undecided': 82} cpu 2.04
+182 S1 identity 1.762e-50 moved 0 | S2 unique zero enclosed; feasible 13.970916436214678735246016689 True pins 1.972e-14 0 cpu 6.76
+204 cosine 218 S3 exactly one zero in the stated box; Jacobian nonsingular on it 9.524e-12 | S4 True 7.062e-199 | S5 {'circle_rows': 7, 'positive': 33, 'negative': 0, 'zero_or_undecided': 0} cpu 0.21
+204 S1 identity 3.177e-50 moved 0 | S2 unique zero enclosed; feasible 14.802436041461354223146747464 True pins 2.589e-14 0 cpu 9.53
+208 cosine 209 S3 exactly one zero in the stated box; Jacobian nonsingular on it 2.328e-10 | S4 True 8.366e-203 | S5 {'circle_rows': 18, 'positive': 81, 'negative': 0, 'zero_or_undecided': 100} cpu 3.08
+208 S1 identity 1.355e-52 moved 0 | S2 unique zero enclosed; feasible 14.924518772029355885918645966 True pins 9.918e-15 0 cpu 15.29
+211 pinwheel 30 S3 exactly one zero in the stated box; Jacobian nonsingular on it 8.274e-13 | S4 True 6.938e-171 | S5 {'circle_rows': 0, 'positive': 28, 'negative': 0, 'zero_or_undecided': 2} cpu 0.09
+211 S1 identity 2.780e-13 moved 0 | S2 unique zero enclosed; feasibility NOT decided 14.993269684393674760942554835 True pins 1.605e-14 0 cpu 9.59
+229 cosine 277 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.039e-12 | S4 True 1.409e-201 | S5 {'circle_rows': 11, 'positive': 45, 'negative': 0, 'zero_or_undecided': 0} cpu 0.33
+229 S1 identity 1.515e-19 moved 0 | S2 unique zero enclosed; feasible 15.649818082209987009599372277 True pins 7.648e-15 0 cpu 7.84
+232 cosine 191 S3 exactly one zero in the stated box; Jacobian nonsingular on it 3.312e-11 | S4 True 2.720e-241 | S5 {'circle_rows': 14, 'positive': 62, 'negative': 0, 'zero_or_undecided': 0} cpu 0.36
+232 S1 identity 3.554e-50 moved 0 | S2 unique zero enclosed; feasible 15.758852775262987712868391496 True pins 1.270e-14 0 cpu 12.71
+234 cosine 345 S3 exactly one zero in the stated box; Jacobian nonsingular on it 2.381e-10 | S4 True 1.490e-201 | S5 {'circle_rows': 7, 'positive': 39, 'negative': 0, 'zero_or_undecided': 47} cpu 1.04
+234 S1 identity 1.530e-19 moved 0 | S2 unique zero enclosed; feasible 15.804554977481781041154409010 True pins 5.338e-15 0 cpu 9.03
+238 cosine 94 S3 exactly one zero in the stated box; Jacobian nonsingular on it 5.543e-12 | S4 True 2.802e-201 | S5 {'circle_rows': 10, 'positive': 58, 'negative': 2, 'zero_or_undecided': 0} cpu 0.34
+238 S1 identity 9.157e-26 moved 0 | S2 unique zero enclosed; feasible 15.924106785321494655151303443 True pins 7.976e-15 0 cpu 22.19
+239 cosine 133 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.314e-11 | S4 True 1.204e-201 | S5 {'circle_rows': 14, 'positive': 77, 'negative': 0, 'zero_or_undecided': 0} cpu 0.65
+239 S1 identity 3.224e-34 moved 0 | S2 unique zero enclosed; feasible 15.948443327300499905088168298 True pins 2.208e-14 0 cpu 21.78
+264 cosine 186 S3 exactly one zero in the stated box; Jacobian nonsingular on it 3.209e-11 | S4 True 5.889e-201 | S5 {'circle_rows': 18, 'positive': 98, 'negative': 0, 'zero_or_undecided': 0} cpu 0.76
+264 S1 identity 8.838e-51 moved 0 | S2 unique zero enclosed; feasible 16.770288527715173136239141558 True pins 2.680e-14 0 cpu 22.8
+271 pinwheel 84 S3 exactly one zero in the stated box; Jacobian nonsingular on it 3.090e-12 | S4 True 7.160e-171 | S5 {'circle_rows': 0, 'positive': 84, 'negative': 0, 'zero_or_undecided': 0} cpu 0.43
+271 S1 identity 2.263e-73 moved 0 | S2 unique zero enclosed; feasible 16.945502780445282082292936982 True pins 2.679e-14 0 cpu 29.2
+272 cosine 193 S3 exactly one zero in the stated box; Jacobian nonsingular on it 8.942e-11 | S4 True 9.797e-203 | S5 {'circle_rows': 23, 'positive': 114, 'negative': 0, 'zero_or_undecided': 0} cpu 1.06
+272 S1 identity 8.653e-14 moved 0 | S2 unique zero enclosed; feasible 16.965501175830215016867927876 True pins 1.287e-14 0 cpu 37.27
+299 band 109 S3 exactly one zero in the stated box; Jacobian nonsingular on it 9.700e-12 | S4 None None | S5 {'circle_rows': 0, 'positive': 106, 'negative': 2, 'zero_or_undecided': 1} cpu 0.99
+299 S1 identity 4.744e-14 moved 0 | S2 unique zero enclosed; feasible 17.793636991743040580325825384 True pins 9.222e-14 0 cpu 44.86
+305 cosine 131 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.635e-10 | S4 True 1.774e-201 | S5 {'circle_rows': 8, 'positive': 41, 'negative': 0, 'zero_or_undecided': 0} cpu 0.45
+305 S1 identity 1.024e-49 moved 0 | S2 unique zero enclosed; feasible 17.945755838741588671058398336 True pins 1.234e-14 0 cpu 47.15
+306 pinwheel 233 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.693e-9 | S4 True 9.256e-171 | S5 {'circle_rows': 0, 'positive': 116, 'negative': 0, 'zero_or_undecided': 117} cpu 15.38
+306 S1 identity 1.602e-6 moved 0 | S2 unique zero enclosed; feasible 17.962897893542093915756695850 True pins 2.653e-14 0 cpu 44.01
+308 pinwheel 61 S3 exactly one zero in the stated box; Jacobian nonsingular on it 1.888e-12 | S4 True 7.822e-171 | S5 {'circle_rows': 0, 'positive': 61, 'negative': 0, 'zero_or_undecided': 0} cpu 0.42
+308 S1 identity 3.426e-74 moved 0 | S2 unique zero enclosed; feasibility NOT decided 17.993248956823998909207508461 True pins 3.050e-14 0 cpu 38.1
+W-known-best-n176 unique zero enclosed; feasible {'computed': True, 'pins': 70, 'largest_bound': '1.441e-14', 'largest_bound_pin': 'y6', 'decided_nonzero': 0, 'largest_decided_nonzero': []}
+W-known-best-n182 unique zero enclosed; feasible {'computed': True, 'pins': 63, 'largest_bound': '1.319e-14', 'largest_bound_pin': 'c2', 'decided_nonzero': 0, 'largest_decided_nonzero': []}
+W-known-best-n208 unique zero enclosed; feasible {'computed': True, 'pins': 1, 'largest_bound': '9.918e-15', 'largest_bound_pin': 'y8', 'decided_nonzero': 0, 'largest_decided_nonzero': []}
+W-known-best-n234 unique zero enclosed; feasible {'computed': True, 'pins': 215, 'largest_bound': '5.338e-15', 'largest_bound_pin': 'y204', 'decided_nonzero': 0, 'largest_decided_nonzero': []}
+W-known-best-n306 unique zero enclosed; feasible {'computed': True, 'pins': 97, 'largest_bound': '1.079e-8', 'largest_bound_pin': 's28', 'decided_nonzero': 1, 'largest_decided_nonzero': [['s28', '1.079e-8']]}
