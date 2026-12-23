@@ -17,10 +17,10 @@ pushed before the next step began.
 | 2 | `frozen/checker-frozen-digests.txt` | The six clean-room programs `r1368_classes.py`, `r1368_cover.py`, `r1368_inequalities.py`, `r1368_rays.py`, `r1368_lemma_opt.py`, `r1368_rankcut.py` | The proof notes (Markdown); no program and no data file of the source |
 | 3 | `frozen/findings-frozen-digests.txt` | `frozen/findings.txt` and every receipt under `out/` | Everything used |
 
-Four programs were written after step 2 and are not blind: `r1368_rules.py` (after the
+Five programs were written after step 2 and are not blind: `r1368_rules.py` (after the
 notes, before the headers implementing those rules), `r1368_schedules.py`,
 `r1368_replay.py` and `r1368_replay_control.py` (after the source's driver and data
-files).
+files), and `r1368_summary.py` (after the first replay receipts existed).
 
 ## Programs
 
