@@ -866,8 +866,11 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
             "verified",
         ),
     ),
+    # Göbel's 1979 packing, checked exactly here (E-n010-gobel-upper), is T-470's upper
+    # half since 2026-12-23, so the upper line names T-470; the lower line is Stromquist's
+    # published proof (E-n010-stromquist-proof, not replayed here).
     10: (
-        ("Göbel 1979, Squares in Squares", "external", "verified"),
+        ("Göbel 1979, Squares in Squares (confirmed T-470)", "external", "verified"),
         ("Stromquist 2003, Electron. J. Combin. 10, #R8", "external", "verified"),
     ),
     # T-060 confirms the exact Trump lower bound; Ahmed's name leaves room for the
@@ -1086,8 +1089,9 @@ RECORDED_LINKS: dict[tuple[int, str], tuple[list[str], list[str]]] = {
     # printed. Since 2026-10-06 the lane also cites T-006's replays of Daniel's case-free
     # cover, so T-006 confirms the bound and T-005, which replays nothing, does not.
     (13, "lower"): (["T-005", "T-006"], ["T-006"]),
-    # Bentz's s(33) = 6, which no result registers, beside T-064's replays since then.
-    (33, "lower"): (["T-064"], ["T-064"]),
+    # Bentz's s(33) = 6 (T-471, citing the published proof only, so listed in results
+    # without confirming), beside T-064's replays since 2026-10-06.
+    (33, "lower"): (["T-064", "T-471"], ["T-064"]),
     # chelokot's Lean proof, replayed here with its axiom receipt, since 2026-10-02.
     (7, "lower"): (["T-086"], ["T-086"]),
     # Karakuş's general bound since 2026-10-02, read here; its Proposition 5.1 machine-checked
