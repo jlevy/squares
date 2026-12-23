@@ -213,12 +213,16 @@ table to its output and every ratio to 4.5:1.
 | `open` | `oklch(84.0% 0.083 95)` `#dbcb8c` | 10.9:1 | `oklch(34.2% 0.070 95)` `#443800` | 9.9:1 |
 | `recorded` | `oklch(84.0% 0.063 95)` `#d7cb9c` | 10.9:1 | `oklch(34.2% 0.050 95)` `#413818` | 9.9:1 |
 
-Result-kind tags in All Results and News topic tags share the same neutral background
-and corresponding colored topic ink.
-Verification, confirmation, status and significance keep their separate palettes.
-Topic backgrounds intentionally match; the shared label and colored ink identify each
-topic. `devtools.rung_scale` checks gamut and at least 4.5:1 text contrast in both
-themes.
+Result-kind tags in Results Table, bound-direction chips in Asymptotic Frontier, and
+News topic tags share the same neutral background and corresponding colored topic ink
+(`data-kind` and `data-news-topic`). Verification, confirmation, status and significance
+keep their separate palettes.
+No page may invent a local chip colour palette or `data-*-tone` fill: every `.site-chip`
+across the site reuses `data-kind`, `data-news-topic`, `data-status`,
+`data-case-status`, `.site-rung-fill`, or the default neutral chip fill, enforced across
+every site stylesheet by `tests/test_site_glyphs.py` (`think-ynwt`). Topic backgrounds
+intentionally match; the shared label and colored ink identify each topic.
+`devtools.rung_scale` checks gamut and at least 4.5:1 text contrast in both themes.
 
 | Topic | Light fill | Text contrast | Dark fill | Text contrast |
 | --- | --- | --- | --- | --- |

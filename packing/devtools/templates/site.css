@@ -4494,46 +4494,6 @@ html[data-site-nav-enhanced="true"]
   flex-wrap: wrap;
   gap: 0.25rem;
 }
-.site-asym-chip[data-asym-tone="positive"] {
-  background: color-mix(
-    in oklch,
-    var(--site-bound-upper) var(--site-chip-tint),
-    var(--kpress-doc-bg)
-  );
-  color: var(--kpress-doc-text);
-}
-.site-asym-chip[data-asym-tone="alert"] {
-  background: color-mix(
-    in oklch,
-    var(--site-bound-lower) var(--site-chip-tint),
-    var(--kpress-doc-bg)
-  );
-  color: var(--kpress-doc-text);
-}
-.site-asym-chip[data-asym-tone="caution"] {
-  background: color-mix(
-    in oklch,
-    var(--site-significance) var(--site-chip-tint),
-    var(--kpress-doc-bg)
-  );
-  color: var(--kpress-doc-text);
-}
-.site-asym-chip[data-asym-tone="accent"] {
-  background: color-mix(
-    in oklch,
-    var(--kpress-doc-accent) var(--site-chip-tint),
-    var(--kpress-doc-bg)
-  );
-  color: var(--kpress-doc-text);
-}
-.site-asym-chip[data-asym-tone="neutral"] {
-  background: color-mix(
-    in oklch,
-    var(--kpress-doc-muted) var(--site-chip-tint),
-    var(--kpress-doc-bg)
-  );
-  color: var(--kpress-doc-text);
-}
 .site-asym-notes-row {
   align-items: baseline;
   display: flex;

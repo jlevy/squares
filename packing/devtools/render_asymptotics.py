@@ -1298,32 +1298,43 @@ def _rungs_html(rungs: Mapping[str, Any] | None) -> str:
     return f'<span class="site-asym-rungs">{" ".join(parts)}</span>'
 
 
-def _chip(label: str, *, kind: str = "neutral") -> str:
-    wrap = " site-asym-chip-wrap" if len(label) >= _CHIP_WRAP_MIN_CHARS else ""
-    return (
-        f'<span class="site-chip site-asym-chip{wrap}" '
-        f'data-asym-tone="{_esc(kind)}">{_esc(label)}</span>'
-    )
+def _chip_wrap_class(label: str) -> str:
+    return " site-asym-chip-wrap" if len(label) >= _CHIP_WRAP_MIN_CHARS else ""
 
 
-def _standing_tone(standing: str) -> str:
-    if standing in ("current", "verified", "settled"):
-        return "positive"
-    if standing in ("erroneous", "disproved", "refuted"):
-        return "alert"
-    if standing in ("pending_intake", "pending_review", "partial", "reported"):
-        return "caution"
-    return "neutral"
+def _chip(label: str) -> str:
+    """Plain neutral site chip (`.site-chip`), wrapping only for long multi-word labels."""
+    wrap = _chip_wrap_class(label)
+    return f'<span class="site-chip site-asym-chip{wrap}">{_esc(label)}</span>'
 
 
-def _eff_tone(eff: str) -> str:
-    if eff == "explicit":
-        return "positive"
-    if eff == "effective_in_principle":
-        return "accent"
-    if eff == "ineffective":
-        return "caution"
-    return "neutral"
+def _direction_chip(direction: str) -> str:
+    """Bound direction chip reusing the site's shared `data-kind` topic tokens (`site.css`)."""
+    label, kind = {
+        "upper": ("Upper", "upper-bound"),
+        "lower": ("Lower", "lower-bound"),
+        "structural": ("Structural", "structural"),
+    }[direction]
+    return f'<span class="site-chip site-asym-chip" data-kind="{kind}">{_esc(label)}</span>'
+
+
+def _status_chip(status: str, label: str) -> str:
+    """Standing/status chip reusing only the site's shared `data-status` and
+    `data-case-status` tokens (`site.css`, `paper-design.md`)."""
+    wrap = _chip_wrap_class(label)
+    if status == "verified":
+        attr = ' data-status="confirmed"'
+    elif status == "settled":
+        attr = ' data-case-status="proved"'
+    elif status in ("open_question", "open_conjecture"):
+        attr = ' data-case-status="open"'
+    elif status in ("pending_intake", "pending_review", "partial", "reported"):
+        attr = ' data-status="recorded"'
+    elif status in ("erroneous", "disproved", "refuted"):
+        attr = ' data-status="incomplete"'
+    else:
+        attr = ""
+    return f'<span class="site-chip site-asym-chip{wrap}"{attr}>{_esc(label)}</span>'
 
 
 def _result_links(result_ids: Sequence[str] | None) -> str:
@@ -2540,7 +2551,6 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         regime = str(row.get("regime") or row.get("side_condition") or "Good-squares reduction")
         authors_str = _authors_year(row["authors"], row.get("year"))
         dir_label = {"upper": "Upper", "lower": "Lower", "structural": "Structural"}[direction]
-        dir_tone = {"upper": "positive", "lower": "alert", "structural": "accent"}[direction]
         raw_bound = str(row.get("bound") or row.get("result") or rid).strip()
         detail_rows: list[tuple[str, str]] = []
         if disp and _needs_popover_formula(rid, str(disp)):
@@ -2591,15 +2601,15 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
             f'<tr id="{_esc(rid)}" data-wdirection="{_esc(direction)}" '
             f'data-wstanding="{_esc(standing)}" data-weffectiveness="{_esc(eff)}"'
             f"{row_pop_attr}>"
-            f"<td>{_chip(dir_label, kind=dir_tone)}</td>"
+            f"<td>{_direction_chip(direction)}</td>"
             f'<td><div class="site-asym-formula">{bound_cell}</div>'
             f'<div class="site-cell-quiet">{_format_plain_scripts(regime)}</div>'
             f"{trigger_html}</td>"
             f'<td class="num" data-value="{_esc(exp_sort)}">{_esc(exp_display)}</td>'
-            f"<td>{_chip(_EFFECTIVENESS_LABELS[eff], kind=_eff_tone(eff))}</td>"
+            f"<td>{_chip(_EFFECTIVENESS_LABELS[eff])}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
-            f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
+            f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
         )
 
@@ -2687,7 +2697,6 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         regime = str(row.get("regime") or row.get("side_condition") or "")
         authors_str = _authors_year(row["authors"], row.get("year"))
         dir_label = "Upper" if direction == "upper" else "Lower"
-        dir_tone = "positive" if direction == "upper" else "alert"
         raw_bound = str(row["bound"]).strip()
         detail_rows: list[tuple[str, str]] = []
         if disp and _needs_popover_formula(rid, str(disp)):
@@ -2732,15 +2741,15 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
             f'<tr id="{_esc(rid)}" data-cdirection="{_esc(direction)}" '
             f'data-cstanding="{_esc(standing)}" data-ceffectiveness="{_esc(eff)}"'
             f"{row_pop_attr}>"
-            f"<td>{_chip(dir_label, kind=dir_tone)}</td>"
+            f"<td>{_direction_chip(direction)}</td>"
             f'<td><div class="site-asym-formula">{bound_cell}</div>'
             f'<div class="site-cell-quiet">{_format_plain_scripts(regime)}</div>'
             f"{trigger_html}</td>"
             f'<td class="num" data-value="{_esc(exp_sort)}">{_esc(exp_display)}</td>'
-            f"<td>{_chip(_EFFECTIVENESS_LABELS[eff], kind=_eff_tone(eff))}</td>"
+            f"<td>{_chip(_EFFECTIVENESS_LABELS[eff])}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
-            f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
+            f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
         )
 
@@ -2865,7 +2874,7 @@ def fixed_deficit_table(asym: Mapping[str, Any]) -> str:
             f"<td>{_format_plain_scripts(_short_lead_clause(theorem_range))}{trigger_html}</td>"
             f"<td>{_format_plain_scripts(_short_lead_clause(small_k_status, limit=85))}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
-            f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
+            f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
         )
     body = "".join(rows_html)
@@ -2895,7 +2904,6 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
         standing = str(row["standing"])
         eff = str(row["effectiveness"])
         dir_label = "Upper" if direction == "upper" else "Lower"
-        dir_tone = "positive" if direction == "upper" else "alert"
         authors_str = _authors_year(row["authors"], row.get("year"))
         disp = str(row["display_bound"])
         links: list[str] = []
@@ -2932,14 +2940,14 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
             popovers_html.append(detail.popover)
         rows_html.append(
             f'<tr id="{_esc(rid)}"{row_pop_attr}>'
-            f"<td>{_chip(dir_label, kind=dir_tone)}</td>"
+            f"<td>{_direction_chip(direction)}</td>"
             f'<td><div class="site-asym-formula">{_table_formula_html(rid, disp)}</div>'
             f'<div class="site-cell-quiet">{_format_plain_scripts(str(row["regime"]))}</div>'
             f"{trigger_html}</td>"
-            f"<td>{_chip(_EFFECTIVENESS_LABELS[eff], kind=_eff_tone(eff))}</td>"
+            f"<td>{_chip(_EFFECTIVENESS_LABELS[eff])}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
-            f"<td>{_chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))}</td>"
+            f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
         )
     body = "".join(rows_html)
@@ -2976,8 +2984,8 @@ def pending_intake_block(asym: Mapping[str, Any]) -> str:
         if row.get("bead"):
             meta += f" \u00b7 bead <code>{_esc(row['bead'])}</code>"
         lis.append(
-            f'<li id="{_esc(rid)}">{_chip("Pending intake", kind="caution")} '
-            f"{_chip(actor, kind='neutral')} "
+            f'<li id="{_esc(rid)}">{_status_chip("pending_intake", "Pending intake")} '
+            f"{_chip(actor)} "
             f"<strong>{_format_plain_scripts(str(row['claim']))}</strong><br>"
             f'<span class="site-cell-quiet">{meta}. '
             f"{_format_plain_scripts(str(row['status_note']))}</span></li>"
@@ -3006,10 +3014,10 @@ def adjacent_related_block(asym: Mapping[str, Any]) -> str:
         standing = str(row.get("standing", "adjacent"))
         authors_str = _authors_year(row["authors"], row.get("year"))
         note = str(row.get("note", ""))
-        standing_chip = _chip(_STANDING_LABELS[standing], kind=_standing_tone(standing))
+        standing_chip = _status_chip(standing, _STANDING_LABELS[standing])
         lis.append(
             f'<li id="{_esc(rid)}">{standing_chip} '
-            f"{_chip(actor, kind='neutral')} "
+            f"{_chip(actor)} "
             f"<strong>{_format_plain_scripts(str(row['result']))}</strong><br>"
             f'<span class="site-cell-quiet">{_esc(authors_str)}'
             + (f" \u00b7 {_format_plain_scripts(note)}" if note else "")
@@ -3089,7 +3097,7 @@ def _render_theorems_table(
             f"{trigger_html}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
-            f"<td>{_chip(_STANDING_LABELS[status], kind=_standing_tone(status))}</td>"
+            f"<td>{_status_chip(status, _STANDING_LABELS[status])}</td>"
             "</tr>"
         )
 
@@ -3300,9 +3308,9 @@ def open_questions_table(
         rows_html.append(
             f'<tr id="{_esc(qid)}" data-qactor="{_esc(actor)}" data-qstatus="{_esc(status)}" '
             f'data-qscope="{_esc(scope)}"{row_pop_attr}>'
-            f"<td>{_chip(_ACTOR_LABELS[actor], kind='neutral')}</td>"
-            f"<td>{_chip(_QUESTION_STATUS_LABELS[status], kind=_standing_tone(status))} "
-            f"{_chip(_SCOPE_LABELS[scope], kind='neutral')}</td>"
+            f"<td>{_chip(_ACTOR_LABELS[actor])}</td>"
+            f"<td>{_status_chip(status, _QUESTION_STATUS_LABELS[status])} "
+            f"{_chip(_SCOPE_LABELS[scope])}</td>"
             f"<td><strong>{_format_plain_scripts(str(row['title']))}</strong>"
             f'<div class="site-asym-formula">{_table_formula_html(qid, statement)}</div>'
             f'<div class="site-cell-quiet">{" \u00b7 ".join(summary_bits)}</div>'
@@ -3365,7 +3373,7 @@ def errata_table(gen: Mapping[str, Any]) -> str:
         claim_html = _format_plain_scripts(str(row["claim"]), self_id=eid)
         rows_html.append(
             f'<tr id="{_esc(eid)}">'
-            f"<td>{_chip(_ERRATUM_LABELS[status], kind=_standing_tone(status))}</td>"
+            f"<td>{_status_chip(status, _ERRATUM_LABELS[status])}</td>"
             f"<td><strong>{_format_plain_scripts(str(row['subject']), self_id=eid)}</strong>"
             f'<div class="site-cell-quiet">{claim_html}</div></td>'
             f"<td>{_format_plain_scripts(str(row['finding']), self_id=eid)}{ref_html}</td>"

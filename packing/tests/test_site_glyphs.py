@@ -612,6 +612,48 @@ def test_every_site_stylesheet_honors_the_square_corner_and_border_system() -> N
         assert "border-left" not in block
 
 
+def test_every_site_stylesheet_keeps_one_shared_chip_palette() -> None:
+    """Enforce the strict single-chip-palette contract (`paper-design.md`, Color;
+    `think-ynwt`): no page may introduce ad-hoc chip color rules or `data-*-tone` palettes.
+    Every `.site-chip` paints through the shared chip rules in `site.css` (`data-kind`,
+    `data-news-topic`, `data-status`, `data-case-status`, `.site-rung-fill`, or neutral)."""
+    overview_dir = TEMPLATES.parent / "overview"
+    sheets = sorted(TEMPLATES.glob("*.css")) + sorted(overview_dir.glob("*.css"))
+    allowed_chip_paint_selectors = {
+        ".site-chip",
+        (
+            ".site-chip:is([data-case-status], "
+            '[data-status="confirmed"], [data-status="reviewed"])'
+        ),
+        '.site-chip[data-status="incomplete"]',
+        ".site-chip:is([data-news-topic], [data-kind])",
+        '.site-chip[data-status="recorded"]',
+        ".site-filter-options button.site-chip",
+        '.site-filter-options button.site-chip[aria-pressed="true"]',
+    }
+    paint_prop = re.compile(r"\b(?:background|background-color|color|--site-chip-fill)\s*:")
+    tone_attr = re.compile(r"\[data-[a-z0-9-]*tone\b")
+
+    for sheet in sheets:
+        css = re.sub(r"/\*.*?\*/", "", sheet.read_text(encoding="utf-8"), flags=re.DOTALL)
+        assert not tone_attr.search(css), (
+            f"{sheet.name}: ad-hoc data-*-tone attribute forbidden"
+        )
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            sel = " ".join(selector.split())
+            cleaned = sel.replace(":not(.site-chip)", "")
+            if ".site-chip" not in cleaned and ".site-asym-chip" not in cleaned:
+                continue
+            if not paint_prop.search(body):
+                continue
+            assert sheet.name == "site.css", (
+                f"{sheet.name} ({sel}): non-system chip color override violates shared palette"
+            )
+            assert sel in allowed_chip_paint_selectors, (
+                f"{sheet.name} ({sel}): non-system chip color override violates shared palette"
+            )
+
+
 def figure_row(**changes: Any) -> dict[str, Any]:
     """One figure as the probe reports it: a diagram of labels, centred, with a caption."""
     row: dict[str, Any] = {
