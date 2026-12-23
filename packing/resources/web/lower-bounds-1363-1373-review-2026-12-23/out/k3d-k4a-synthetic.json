@@ -1,0 +1,12 @@
+{
+ "K3d_5x5_grid_in_side_5.00001": {
+  "expected": "OPEN",
+  "engine": "OPEN",
+  "pass": true
+ },
+ "K4a_two_marks_0.1_apart_in_side_1.2": {
+  "expected": "EXCLUDED",
+  "engine": "EXCLUDED",
+  "pass": true
+ }
+}

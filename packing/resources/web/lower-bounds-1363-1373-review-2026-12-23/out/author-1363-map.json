@@ -1,0 +1,14 @@
+{
+ "source_rows": 1255,
+ "source_marks_are_this_reviews_marks": true,
+ "index_orders_agree": false,
+ "source_representatives_hit_every_class_once": true,
+ "source_statuses": [
+  "EMPTY"
+ ],
+ "source_nodes_total": 5691,
+ "source_depth_max": 11,
+ "source_closed_at_root": 661,
+ "sampled_classes": 314,
+ "sampled_classes_empty_in_source": 314
+}
