@@ -210,10 +210,6 @@ _SEMANTIC_TOKENS: dict[str, str] = {
     "lesssim": "\u2272",
     "ll": "\u226a",
     "gg": "\u226b",
-    "to": "\u2192",
-    "rightarrow": "\u2192",
-    "implies": "\u21d2",
-    "iff": "\u21d4",
     "in": "\u2208",
     "notin": "\u2209",
     "exists": "\u2203",
@@ -968,7 +964,10 @@ _POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
         "",
     ),
     "G-025": (
-        r"s(30) < 6 \implies \ge 13 \text{ unit-square centres lie within distance}",
+        (
+            r"\text{If } s(30) < 6\text{, then } \ge 13 "
+            r"\text{ unit-square centres lie within distance}"
+        ),
         r"< \frac{497}{400}",
         r"\text{of a container wall.}",
     ),
@@ -1052,8 +1051,38 @@ def _table_formula_html(rid: str, raw_tex: str) -> str:
     return _split_text_math_html(tex, inline_fracs=True)
 
 
+#: Plain-English popover restatements for non-fraction rows whose YAML ``statement`` uses
+#: arrow notation (avoiding redundant inline KaTeX duplication while keeping zero typed arrows
+#: outside KaTeX per ``test_no_arrow_on_a_site_page_is_a_typed_character``).
+_POPOVER_PROSE_OVERRIDES: dict[str, str] = {
+    "Q-003": (
+        "As <em>k</em> grows without bound, <em>c</em>*(<em>k</em>) diverges: for every "
+        "<em>c</em> \u2265 1, <em>s</em>(<em>k</em><sup>2</sup> \u2212 <em>c</em>) = "
+        "<em>k</em> for all sufficiently large <em>k</em>."
+    ),
+    "Q-011": (
+        "For all <em>k</em> \u2265 1, <em>c</em>*(<em>k</em> + 1) \u2265 "
+        "<em>c</em>*(<em>k</em>); equivalently, "
+        "<em>s</em>(<em>k</em><sup>2</sup> \u2212 <em>c</em>) = <em>k</em> implies "
+        "<em>s</em>((<em>k</em> + 1)<sup>2</sup> \u2212 <em>c</em>) = <em>k</em> + 1."
+    ),
+    "Q-020": (
+        "Does the algebraic degree deg<sub>\u211a</sub>(<em>s</em>(<em>n</em>)) grow without "
+        "bound along <em>s</em>(<em>n</em>) \u2209 \u2124? Is there a last square-root-only "
+        "optimum or any rational non-integer optimum?"
+    ),
+    "Q-022": (
+        "Whenever <em>s</em>(<em>n</em>) \u2209 \u2124, strict sub-multiplicativity "
+        "<em>s</em>(<em>k</em><sup>2</sup>\u2009<em>n</em>) < <em>k</em>\u2009"
+        "<em>s</em>(<em>n</em>) holds for every <em>k</em> \u2265 2."
+    ),
+}
+
+
 def _popover_statement_html(rid: str, raw_tex: str) -> str:
     """Render a full statement inside a popover using display math for stacked-fraction rows."""
+    if (prose := _POPOVER_PROSE_OVERRIDES.get(rid)) is not None:
+        return prose
     override = _POPOVER_DISPLAY_OVERRIDES.get(rid)
     if override is not None:
         prefix, display_tex, suffix = override
@@ -2619,7 +2648,7 @@ def fixed_deficit_table(asym: Mapping[str, Any]) -> str:
             popovers_html.append(detail.popover)
         rows_html.append(
             f'<tr id="{_esc(rid)}"{row_pop_attr}>'
-            f'<td class="num" data-value="{deficit}">{_math(f"c = {deficit}")}</td>'
+            f'<td class="num" data-value="{deficit}"><em>c</em> = {deficit}</td>'
             f"<td>{_format_plain_scripts(_short_lead_clause(theorem_range))}{trigger_html}</td>"
             f"<td>{_format_plain_scripts(_short_lead_clause(small_k_status, limit=85))}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
@@ -2802,7 +2831,9 @@ def _render_theorems_table(
             )
         statement = str(row["statement"])
         detail_rows: list[tuple[str, str]] = []
-        if _needs_popover_formula(rid, statement) or rid in _TABLE_FORMULA_OVERRIDES:
+        if _needs_popover_formula(rid, statement) or (
+            rid in _TABLE_FORMULA_OVERRIDES and rid != "G-006"
+        ):
             detail_rows.append(("Full statement", _popover_statement_html(rid, statement)))
         detail_rows.extend(
             [
