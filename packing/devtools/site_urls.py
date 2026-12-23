@@ -47,12 +47,13 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "structured register tables (W(x), c*(k), s(n), general theorems, 27 open "
             "questions with live metrics, pending intake, and errata) with 88 full-measure "
             "native row popovers carrying full display-math equations; prepared HTML "
-            "measures 842,395 bytes on 20 December 2026 after integrating Waves 2B-2E "
-            "(T-383, T-436..T-455, registered c = 7 for k >= 11, G-024/G-025) and the "
-            "row-popover + inline-table-math polish pass (think-7nv2), past the 600,000 "
-            "page ceiling and the earlier 800,000 draft ceiling. The ceiling stays at "
-            "850,000 as a measured choice well inside the hard two-megabyte limit, leaving "
-            "7,605 bytes of headroom; byte measurement only, timing was not re-measured."
+            "measures 842,463 bytes on 23 December 2026 after integrating Waves 2B-2E "
+            "(T-383, T-436..T-455, registered c = 7 for k >= 11, G-024/G-025), the "
+            "row-popover + inline-table-math polish pass, and the Results rename/reorder "
+            "(think-7nv2, think-7sjq), past the 600,000 page ceiling and the earlier "
+            "800,000 draft ceiling. The ceiling stays at 850,000 as a measured choice "
+            "well inside the hard two-megabyte limit, leaving 7,537 bytes of headroom; "
+            "byte measurement only, timing was not re-measured."
         ),
     ),
     "news.html": (

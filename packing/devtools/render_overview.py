@@ -213,7 +213,7 @@ RESULTS_DESCRIPTION = (
 )
 ATLAS_DESCRIPTION = (
     "The best known square packings and reported or verified bounds for 1 to 324 unit "
-    "squares, with drawings, case records and the complete Frontier Survey."
+    "squares, with drawings, case records and the complete Finite Frontier."
 )
 PAPERS_DESCRIPTION = (
     "Research papers on square packing: the eleven-square proof series and the "
@@ -772,7 +772,7 @@ class PageMeta(NamedTuple):
 
 #: The records the results page and the frontier atlas write their heads from, named
 #: here because a forwarder to either previews it (`forwarded_metas`).
-RESULTS_META = PageMeta("All Results", RESULTS_DESCRIPTION, RESULTS_PAGE)
+RESULTS_META = PageMeta("Results Table", RESULTS_DESCRIPTION, RESULTS_PAGE)
 VERIFICATION_META = PageMeta(
     "Verification",
     "How to read result ratings, evidence, credits, and supersession "
@@ -804,7 +804,7 @@ ATLAS_META = PageMeta(
     "atlas.html",
 )
 FRONTIER_META = PageMeta(
-    "Frontier Survey",
+    "Finite Frontier",
     FRONTIER_DESCRIPTION,
     "frontier.html",
     structured_data=(
@@ -1855,7 +1855,7 @@ def asymptotics_page() -> Page:
         markdown,
         name=ASYMPTOTICS_PAGE,
         current="asymptotics",
-        title="Asymptotics",
+        title="Asymptotic Frontier",
         description=ASYMPTOTICS_DESCRIPTION,
         toc=True,
         strict_anchors=True,

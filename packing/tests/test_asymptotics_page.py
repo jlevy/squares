@@ -14,7 +14,7 @@ def test_asymptotics_page_renders_three_actors_four_svgs_and_all_canonical_ancho
     page = render_overview.asymptotics_page()
     assert page.name == "asymptotics.html"
     body = page.html
-    assert "Asymptotics" in body
+    assert "Asymptotic Frontier" in body
     assert 'id="fig-one-cycle"' in body
     assert 'id="fig-w-squeeze"' in body
     assert 'id="fig-cstar-crossover"' in body
@@ -236,9 +236,9 @@ def test_html_escaping_and_external_url_scheme_validation() -> None:
 
 
 def test_asymptotics_navigation_and_breadcrumbs() -> None:
-    crumbs = site_navigation.breadcrumbs_html("asymptotics.html", "Asymptotics")
+    crumbs = site_navigation.breadcrumbs_html("asymptotics.html", "Asymptotic Frontier")
     assert "<span>Results</span>" in crumbs
-    assert '<span aria-current="page">Asymptotics</span>' in crumbs
+    assert '<span aria-current="page">Asymptotic Frontier</span>' in crumbs
 
 
 def test_plotted_deficiency_helpers_match_cases_asymptotic_and_guard_domains() -> None:

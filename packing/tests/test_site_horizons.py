@@ -15,11 +15,11 @@ PACKING_ROOT = Path(__file__).resolve().parents[1]
 ATLAS_VIEW_NODE_TEST = PACKING_ROOT / "tests/node/overview_atlas_view/atlas-view.test.mjs"
 
 
-def test_page_horizons_default_homepage_and_atlas_to_1024_and_others_to_324() -> None:
+def test_page_horizons_default_site_surfaces_to_1024_and_workbench_to_324() -> None:
     expected_defaults = {
         "homepage": 1024,
         "atlas": 1024,
-        "frontier": 324,
+        "frontier": 1024,
         "workbench": 324,
     }
     assert set(site_horizons.PAGE_HORIZONS) == set(expected_defaults)
@@ -37,7 +37,7 @@ def test_resolve_page_horizon_clamps_and_computes_toggle_visibility() -> None:
     expected_defaults = {
         "homepage": 1024,
         "atlas": 1024,
-        "frontier": 324,
+        "frontier": 1024,
         "workbench": 324,
     }
     for page, config_default in expected_defaults.items():
@@ -81,10 +81,16 @@ def test_resolve_page_horizon_clamps_and_computes_toggle_visibility() -> None:
     assert intermediate_atlas.toggle_visible is True
 
     intermediate_frontier = site_horizons.resolve_page_horizon("frontier", corpus_max_n=600)
-    assert intermediate_frontier.default_max_n == 324
+    assert intermediate_frontier.default_max_n == 600
     assert intermediate_frontier.available_max_n == 600
     assert intermediate_frontier.range_stops == (324, 600)
     assert intermediate_frontier.toggle_visible is True
+
+    intermediate_workbench = site_horizons.resolve_page_horizon("workbench", corpus_max_n=600)
+    assert intermediate_workbench.default_max_n == 324
+    assert intermediate_workbench.available_max_n == 600
+    assert intermediate_workbench.range_stops == (324, 600)
+    assert intermediate_workbench.toggle_visible is True
 
     with pytest.raises(KeyError):
         site_horizons.resolve_page_horizon("unknown-page")

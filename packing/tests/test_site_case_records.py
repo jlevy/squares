@@ -328,7 +328,7 @@ def test_case_page_survey_links_resolve_from_the_site_root_and_distinguish_rows_
 ) -> None:
     with _page(browser) as page:
         page.goto(f"{served}cases/13.html", wait_until="load")
-        link = page.locator('.site-case-links a:has-text("In the frontier survey")')
+        link = page.locator('.site-case-links a:has-text("In the Finite Frontier")')
         assert link.get_attribute("href") == "../frontier.html#n-13"
         link.click()
         page.wait_for_url(f"{served}frontier.html#n-13", wait_until="load")
@@ -600,7 +600,7 @@ def test_a_record_file_serves_its_complete_page_and_navigates_ordinary_links(
         assert page.url == address
         _canonical_case(page, 11)
         assert page.locator("article.site-case a[data-case-index]").count() == 0
-        page.locator('.site-case-links a:has-text("In the frontier survey")').click()
+        page.locator('.site-case-links a:has-text("In the Finite Frontier")').click()
         page.wait_for_url(f"{served}frontier.html#n-11", wait_until="load")
         assert page.locator("tr[data-case-row]").count() == 324
         assert page.locator('link[rel="canonical"]').get_attribute("href") == (

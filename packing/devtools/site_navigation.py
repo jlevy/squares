@@ -38,9 +38,9 @@ NAVIGATION = (
         "",
         (
             NavigationItem("atlas", "Visual Atlas", "atlas.html"),
-            NavigationItem("frontier", "Frontier Survey", "frontier.html"),
-            NavigationItem("all-results", "All Results", "results.html"),
-            NavigationItem("asymptotics", "Asymptotics", "asymptotics.html"),
+            NavigationItem("frontier", "Finite Frontier", "frontier.html"),
+            NavigationItem("asymptotics", "Asymptotic Frontier", "asymptotics.html"),
+            NavigationItem("all-results", "Results Table", "results.html"),
             NavigationItem("verification", "Verification", "verification.html"),
             NavigationItem("report", "Report a Result", "report.html"),
         ),

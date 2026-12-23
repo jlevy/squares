@@ -503,7 +503,7 @@ def test_the_popover_fetches_the_record_and_opens_its_address() -> None:
     assert "data-case-popover" in markup
     assert "data-case-body" in markup
     assert 'data-case-open href="atlas.html"' in markup
-    assert 'data-case-frontier href="frontier.html">Frontier Survey row</a>' in markup
+    assert 'data-case-frontier href="frontier.html">Finite Frontier row</a>' in markup
     assert 'data-case-atlas href="atlas.html">Atlas diagram</a>' in markup
     assert markup.count('data-go="page"') == 3
     assert "site-card-label" not in markup

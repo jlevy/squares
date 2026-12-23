@@ -1312,7 +1312,7 @@ def test_view_all_results_and_view_visual_atlas_are_one_button(
         assert action["icon"]["arrow"] == "right"
         assert action["icon"]["after_text"]
     assert see_all["icon"]["width"] == pytest.approx(atlas_action["icon"]["width"], abs=0.5)
-    assert see_all["label"] == "All Results"
+    assert see_all["label"] == "Results Table"
     assert atlas_action["label"] == "Visual Atlas"
 
 

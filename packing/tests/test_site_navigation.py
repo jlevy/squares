@@ -64,7 +64,7 @@ def test_navigation_marks_ancestors_without_claiming_the_parent_page() -> None:
 def test_visible_and_structured_ancestry_share_paths_and_escape_titles() -> None:
     families = {
         "cases/11.html": ["Results", "Visual Atlas", "Current <title>"],
-        "result/t-060.html": ["Results", "All Results", "Current <title>"],
+        "result/t-060.html": ["Results", "Results Table", "Current <title>"],
         "results.html": ["Results", "Current <title>"],
         "profiles/person.html": ["About", navigation_title("profiles/"), "Current <title>"],
         "about.html": ["About", "Current <title>"],
@@ -216,7 +216,7 @@ def test_disclosures_work_with_keyboard_outside_click_and_mobile_menu() -> None:
         site_browser.api().expect(results).to_be_hidden()
         menu.click()
         results.click()
-        assert page.get_by_role("link", name="All Results", exact=True).is_visible()
+        assert page.get_by_role("link", name="Results Table", exact=True).is_visible()
         page.keyboard.press("Escape")
         assert results.get_attribute("aria-expanded") == "false"
         page.keyboard.press("Escape")
@@ -239,9 +239,10 @@ def test_navigation_remains_reachable_without_script() -> None:
         for label in (
             "Overview",
             "News",
-            "All Results",
+            "Results Table",
             "Visual Atlas",
-            "Frontier Survey",
+            "Finite Frontier",
+            "Asymptotic Frontier",
             "Tutorials",
             "Resources",
             "Project Documentation",
@@ -322,7 +323,7 @@ def test_open_navigation_protects_the_sticky_header_without_keyboard_focus() -> 
         page.evaluate(blur)
         page.evaluate(scroll, 700)
         assert page.evaluate(layout)["headerTop"] >= 0
-        assert page.get_by_role("link", name="All Results", exact=True).is_visible()
+        assert page.get_by_role("link", name="Results Table", exact=True).is_visible()
         page.get_by_role("button", name="Results", exact=True).click()
         page.evaluate(blur)
         page.evaluate(scroll, 900)

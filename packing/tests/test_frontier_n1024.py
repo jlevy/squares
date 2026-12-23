@@ -353,11 +353,11 @@ def test_extended_frontier_html_budget_and_json_schema(
 
     # 2. Range tabs and data attributes are stamped onto the frontier tools bar.
     assert 'data-frontier-extra="atlas-data/frontier-cases-325-1024.json"' in frontier_html
-    assert 'data-default-max-n="324"' in frontier_html
+    assert 'data-default-max-n="1024"' in frontier_html
     assert 'data-available-max-n="1024"' in frontier_html
     assert "data-frontier-ranges" in frontier_html
-    assert 'data-frontier-range="324" aria-selected="true"' in frontier_html
-    assert 'data-frontier-range="1024" aria-selected="false"' in frontier_html
+    assert 'data-frontier-range="324" aria-selected="false"' in frontier_html
+    assert 'data-frontier-range="1024" aria-selected="true"' in frontier_html
     assert ">1\u2013324</button>" in frontier_html
     assert ">1\u20131024</button>" in frontier_html
 
@@ -372,7 +372,7 @@ def test_extended_frontier_html_budget_and_json_schema(
     assert 50_000 < len(raw_json) < 350_000, f"unexpected JSON size: {len(raw_json):,} bytes"
 
     parsed = json.loads(raw_json.decode("utf-8"))
-    assert parsed["defaultMaxN"] == 324
+    assert parsed["defaultMaxN"] == 1024
     assert parsed["availableMaxN"] == 1024
     cases = parsed["cases"]
     assert len(cases) == 700
@@ -431,7 +431,7 @@ def test_live_700_staged_frontier_json_payload() -> None:
     assert b"<" not in raw
     assert 100_000 <= len(raw) <= 350_000, f"live JSON size: {len(raw):,} bytes"
     parsed = json.loads(raw.decode("utf-8"))
-    assert parsed["defaultMaxN"] == 324
+    assert parsed["defaultMaxN"] == 1024
     assert parsed["availableMaxN"] == 1024
     cases = parsed["cases"]
     assert len(cases) == 700
@@ -480,8 +480,12 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
         page.on("request", on_request)
 
         try:
-            # 1. Initial load: 324 rows, zero extra fetch, Web Vitals within budget.
+            # 1. Initial load: defaults to 1..1024, fetches JSON once, Web Vitals within budget.
             page.goto(f"{base}/frontier.html", wait_until="load")
+            page.locator("tr#n-1024").wait_for(state="attached", timeout=10_000)
+            page.locator('.site-table-tools[data-frontier-max-n="1024"]').wait_for(
+                state="attached", timeout=10_000
+            )
             page.wait_for_timeout(200)
             vitals = page.evaluate(VITALS_READ)
             assert vitals is not None
@@ -494,25 +498,8 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
                 f"blockingMs={vitals['blockingMs']:.1f}ms"
             )
 
-            state_324 = page.evaluate(TABLE_STATE)
-            assert state_324["visibleRows"] == 324
-            assert state_324["totalRows"] == 324
-            assert state_324["extendedRows"] == 0
-            assert state_324["countText"] == "324 cases"
-            assert state_324["selectedRange"] == "324"
-            assert state_324["nMaxMaxAttr"] == "324"
-            assert state_324["nMaxPlaceholder"] == "324"
-            assert json_requests == []
-
-            # 2. Click `1-1024` Range tab -> lazily loads JSON once and shows 1,024 rows.
             tab_1024 = page.locator('button[data-frontier-range="1024"]')
             tab_324 = page.locator('button[data-frontier-range="324"]')
-            tab_1024.click()
-            page.locator("tr#n-1024").wait_for(state="attached", timeout=10_000)
-            page.locator('.site-table-tools[data-frontier-max-n="1024"]').wait_for(
-                state="attached", timeout=10_000
-            )
-            page.wait_for_timeout(100)
 
             state_1024 = page.evaluate(TABLE_STATE)
             assert len(json_requests) == 1
@@ -525,7 +512,7 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             assert state_1024["nMinMaxAttr"] == "1024"
             assert state_1024["nMaxMaxAttr"] == "1024"
             assert state_1024["nMaxPlaceholder"] == "1024"
-            assert "max-n=1024" in state_1024["urlSearch"]
+            assert "max-n" not in state_1024["urlSearch"]
 
             # 3. Status filter (`proved` / `open`) works across extended rows.
             status_select = page.locator('.site-table-tools select[data-filter="status"]')
@@ -588,7 +575,7 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             page.keyboard.press("Escape")
             page.wait_for_timeout(100)
 
-            # 6. Toggle back to `1-324` -> hides extended rows immediately & resets bounds.
+            # 6. Toggle down to `1-324` -> hides extended rows immediately & sets ?max-n=324.
             tab_324.click()
             page.wait_for_timeout(100)
             state_back = page.evaluate(TABLE_STATE)
@@ -598,7 +585,7 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             assert state_back["selectedRange"] == "324"
             assert state_back["nMaxMaxAttr"] == "324"
             assert state_back["nMaxPlaceholder"] == "324"
-            assert "max-n" not in state_back["urlSearch"]
+            assert "max-n=324" in state_back["urlSearch"]
 
             # 7. Re-expanding to `1-1024` uses memory cache without re-fetching JSON.
             tab_1024.click()
@@ -606,20 +593,30 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             state_cached = page.evaluate(TABLE_STATE)
             assert state_cached["visibleRows"] == 1024
             assert state_cached["countText"] == "1024 cases"
+            assert "max-n" not in state_cached["urlSearch"]
             assert len(json_requests) == 1
 
-            # 8. Direct `?max-n=1024` navigation loads extended rows automatically.
+            # 8. Direct `?max-n=324` navigation opens at 324 without fetching extended JSON.
+            direct_json_requests: list[str] = []
             direct_page = context.new_page()
             direct_page.on("console", on_console)
             direct_page.on("pageerror", on_pageerror)
+            direct_page.on(
+                "request",
+                lambda req: (
+                    direct_json_requests.append(req.url)
+                    if "frontier-cases-325-1024.json" in req.url
+                    else None
+                ),
+            )
             try:
-                direct_page.goto(f"{base}/frontier.html?max-n=1024", wait_until="load")
-                direct_page.locator("tr#n-1024").wait_for(state="attached", timeout=10_000)
-                direct_page.wait_for_timeout(100)
+                direct_page.goto(f"{base}/frontier.html?max-n=324", wait_until="load")
+                direct_page.wait_for_timeout(150)
                 direct_state = direct_page.evaluate(TABLE_STATE)
-                assert direct_state["visibleRows"] == 1024
-                assert direct_state["countText"] == "1024 cases"
-                assert direct_state["selectedRange"] == "1024"
+                assert direct_state["visibleRows"] == 324
+                assert direct_state["countText"] == "324 cases"
+                assert direct_state["selectedRange"] == "324"
+                assert direct_json_requests == []
             finally:
                 direct_page.close()
 

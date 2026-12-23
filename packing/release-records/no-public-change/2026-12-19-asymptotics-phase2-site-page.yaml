@@ -6,7 +6,11 @@ components:
 paths:
   - packing/devtools/overview_sections.py
   - packing/devtools/render_asymptotics.py
+  - packing/devtools/render_case_pages.py
+  - packing/devtools/render_frontier_page.py
   - packing/devtools/render_overview.py
+  - packing/devtools/result_overview.py
+  - packing/devtools/site_horizons.py
   - packing/devtools/site_navigation.py
   - packing/devtools/site_urls.py
 outputs:
@@ -26,9 +30,11 @@ reason: >-
   Adds the standalone site page asymptotics.html (render_asymptotics.py,
   render_overview.py, site_urls.py), adds an optional sprite=True keyword
   argument on overview_sections.row_detail() for strict-anchor row popovers,
-  and adds Results -> Asymptotics to the shared site navigation bar
-  (site_navigation.py) (think-7nv2, PR #1336). Modifies no paper manuscript,
-  mathematical claim, figure, citation, or scholarly paper content (only the
-  shared top-level site navigation chrome gains the Asymptotics link); all
-  four papers keep their current versions (v0.4.36, v0.1.11, v0.1.4, and
-  v0.2.7).
+  renames and reorders the shared Results navigation items to Visual Atlas ->
+  Finite Frontier -> Asymptotic Frontier -> Results Table (site_navigation.py,
+  render_case_pages.py, render_frontier_page.py, result_overview.py, think-7sjq),
+  and defaults Finite Frontier (frontier.html) to the n = 1..1024 horizon in
+  site_horizons.py (think-ogmm) (think-7nv2, PR #1336). Modifies no paper
+  manuscript, mathematical claim, figure, citation, or scholarly paper content
+  (only the shared top-level site navigation chrome updates); all four papers
+  keep their current versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).
