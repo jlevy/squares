@@ -479,19 +479,41 @@ def test_asymptotics_result_links_editorial_prose_chips_and_figure3_clarity() ->
     assert 'href="#A-014"' in body
     assert 'href="#A-024"' in body
 
-    # think-k494: Themes are regular text; only long chips carry site-asym-chip-wrap.
+    # think-k494 & think-ynwt: Themes are regular text; only long chips carry
+    # site-asym-chip-wrap; zero ad-hoc data-asym-tone palettes (strict shared site chips).
+    assert "data-asym-tone" not in body
     assert '<td class="site-asym-theme">Universal Closed-Form Bounds</td>' in body
+    assert '<span class="site-chip site-asym-chip" data-kind="upper-bound">Upper</span>' in body
+    assert '<span class="site-chip site-asym-chip" data-kind="lower-bound">Lower</span>' in body
     assert (
-        '<span class="site-chip site-asym-chip site-asym-chip-wrap" '
-        'data-asym-tone="accent">Effective in principle</span>'
-    ) in body
+        '<span class="site-chip site-asym-chip" data-kind="structural">Structural</span>'
+        in body
+    )
     assert (
-        '<span class="site-chip site-asym-chip" data-asym-tone="neutral">Adjacent</span>'
-    ) in body
+        '<span class="site-chip site-asym-chip" data-status="confirmed">Verified</span>' in body
+    )
     assert (
-        '<span class="site-chip site-asym-chip" '
-        'data-asym-tone="positive">Explicit constant</span>'
+        '<span class="site-chip site-asym-chip" data-case-status="proved">Settled</span>'
+        in body
+    )
+    assert (
+        '<span class="site-chip site-asym-chip" data-case-status="open">Open question</span>'
+        in body
+    )
+    assert (
+        '<span class="site-chip site-asym-chip" data-status="recorded">Pending intake</span>'
+        in body
+    )
+    assert (
+        '<span class="site-chip site-asym-chip" data-status="incomplete">Erroneous</span>'
+        in body
+    )
+    assert (
+        '<span class="site-chip site-asym-chip site-asym-chip-wrap">'
+        "Effective in principle</span>"
     ) in body
+    assert '<span class="site-chip site-asym-chip">Adjacent</span>' in body
+    assert '<span class="site-chip site-asym-chip">Explicit constant</span>' in body
 
     # think-chsy: Figure 3 carries stroke legend, leader lines, anchor dots, and A-010 label.
     fig3 = render_asymptotics.cstar_crossover_svg()

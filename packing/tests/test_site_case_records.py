@@ -246,7 +246,7 @@ def test_a_frontier_row_opens_its_record_and_steps_to_the_next(
         assert popover.locator(".site-case-summary .site-atlas-gap").count() == 1
         _case_actions(popover, served, 12)
         # The record's links were written from its own directory and are rebased here.
-        frontier_link = popover.locator('.site-case-links a:has-text("In the frontier")')
+        frontier_link = popover.locator('.site-case-links a:has-text("In the Finite Frontier")')
         assert (frontier_link.get_attribute("href") or "").endswith("frontier.html#n-12")
         page.keyboard.press("ArrowRight")
         popover.locator('[data-case-body] article.site-case[data-case="13"]').wait_for()
