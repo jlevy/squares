@@ -3,9 +3,9 @@ type: is
 id: is-01magmcgv0a5s50g163venfjeg
 title: "Blind stage-4 review of issues 1368, 1360, 1364 (de Winter: s(30)=6, s(30)>=299/50, near-axis bound)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r30
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T05:01:06.272Z
-updated_at: 2026-12-23T08:01:11.502Z
+updated_at: 2026-12-23T09:02:05.924Z
 started_at: 2026-12-23T05:01:09.006Z
+closed_at: 2026-12-23T09:02:05.924Z
+close_reason: "Review merged in PR 1380: no error located, s(30)=6 not confirmed"
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

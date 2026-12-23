@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 235
+version: 236
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -140,7 +140,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T08:55:26.932Z
+updated_at: 2026-12-23T09:02:06.379Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -358,3 +358,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~09:15Z: lane-t1379 reported: draft PR 1381 (issue 1379 entered, import bead think-iu7p, main read through 5b04d678; three files). Its first head was green; after merging main the head 29209464 failed `frontend` on a 901 s hang in "site table layout in Chromium" (test_site_result_columns at 1280, setup past 60 s), packing-required after it; 14 other checks pass. Not re-run (owner permission needed); plan: merge main into the branch once PR 1380 lands, which re-tests it. Mapping: 832 claim 28.9340142 against main's 28.896296516031 (T-180; the issue's "previous" 28.931751402 is from 1290's unreplayed table, not on main); other five exceed T-458 by 3.7e-6 to 2.0e-5; uniform claim would move only 1014, 1015, 1016 within n <= 1024. cyanseek/square-contraction-bounds 89fe5c63 has no licence file. PR 1380 (n=30 review) correction commit 8ab0c8a8 in CI.
 
 2026-12-23 08:52Z cycle (earlier entries today marked "~08:25Z" to "~09:15Z" were estimates; all preceded this cycle): main 5b04d678. Sweep (intake1223f.log) nothing new; 1379 and main's merges unowned only until PR 1381 lands. Open lane PRs: 1380 (n=30 review, correction commit in CI), 1381 (triage 1379, red on a frontend hang, waits for a merge of main), 1377 (review 1357, in CI, lane not reported), 1382 (review 1375, lane not reported). Replay lane think-t99g lane-p1373 launched: complete replay of 1373's three bounds with the source's engine plus clean-room n=29, cap 12 CPU-hours, addendum to the merged review.
+
+2026-12-23 ~09:20Z: PR 1380 merged at head 8ab0c8a8 (review-2026-12-23-de-winter-1368-1360-1364-s30.md; CI 16 success; deviations D2 and D6 completed before merge). think-m0fe closed. Triage lane for 1379 resumed to merge main into PR 1381.
