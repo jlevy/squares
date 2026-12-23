@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 245
+version: 246
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -143,7 +143,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T10:55:20.869Z
+updated_at: 2026-12-23T10:55:43.510Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -250,3 +250,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 09:52Z cycle (the "~09:20Z" to "~10:30Z" stamps above are estimates that ran ahead of the clock; all precede this cycle): main 50611d02; eight PRs merged today (1374, 1376, 1377, 1378, 1380, 1381, 1382, 1383); no lane PR open. Sweep (intake1223g.log): no new issue or comment; unowned only main's own merges; one resolved blocker (1379's queued result named 1352 as its wait). Records lane think-imeh lane-rec1223b launched: review notes on entries 1357-1379, that blocker, main read. Running: 1373 replay (think-t99g). Queued behind it: replay of the remaining 18 evaluations of 1357.
 
 2026-12-23 after the 09:52Z cycle: PR 1384 merged at head 75512c79 (review notes on entries 1357, 1359-1373, 1375, 1379; main read through 50611d02; CI 16 success). think-imeh closed. Entry 1379's result now carries blocked_on: [think-iu7p], its own import bead (the sweep had read a wait on 1352 from a sentence; reworded): owner may prefer a separate decision bead. Bug bead think-d68y created: devtools.assemble_n1024_lower_bounds labels T-180 V0/C1 while results.yaml has V3/C3; no code changed.
+
+2026-12-23 10:52Z cycle: main 07e467f5; sweep (intake1223h.log) nothing new, only main's merge of PR 1384 unread. No lane PR open. Running: 1373 replay (think-t99g). Launched: replay of the remaining 18 evaluations of 1357 (think-f2nh, lane-r1357 resumed; caps 14 CPU-hours for the lane, 90 CPU-minutes per evaluation, one at a time while the 1373 replay runs).
