@@ -1,4 +1,4 @@
-"""Render the Asymptotics and General Theorems page (`asymptotics.html`).
+"""Render the Asymptotic Frontier page (`asymptotics.html`).
 
 Reads strictly from:
 - ``packing/frontier/asymptotic-waste-bounds.yaml``

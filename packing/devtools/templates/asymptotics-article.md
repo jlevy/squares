@@ -1,7 +1,7 @@
-<h1 id="asymptotics" class="site-title">Asymptotics</h1>
+<h1 id="asymptotics" class="site-title">Asymptotic Frontier</h1>
 
 The knowledge frontier of square packing has two halves.
-The [Frontier Survey](frontier.html) and [Visual Atlas](atlas.html) track the **finite
+The [Finite Frontier](frontier.html) and [Visual Atlas](atlas.html) track the **finite
 frontier**, asking for exact values and verified bounds on $s(n)$ one count at a time.
 This page tracks the **asymptotic and general-theorem frontier**: how packings behave as
 $n$ and the container side $x$ grow without bound, which structural theorems hold for
@@ -166,7 +166,7 @@ nor automated tools repeat them as standing bounds.
 
 {{ERRATA_TABLE}}
 
-<p class="site-action-row site-more"><a class="site-action" href="frontier.html">Frontier Survey{{ARROW_RIGHT}}</a><a class="site-action" href="results.html">All Results{{ARROW_RIGHT}}</a><a class="site-action" href="atlas.html">Visual Atlas{{ARROW_RIGHT}}</a><a class="site-action" href="verification.html">Verification{{ARROW_RIGHT}}</a></p>
+<p class="site-action-row site-more"><a class="site-action" href="atlas.html">Visual Atlas{{ARROW_RIGHT}}</a><a class="site-action" href="frontier.html">Finite Frontier{{ARROW_RIGHT}}</a><a class="site-action" href="results.html">Results Table{{ARROW_RIGHT}}</a><a class="site-action" href="verification.html">Verification{{ARROW_RIGHT}}</a></p>
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

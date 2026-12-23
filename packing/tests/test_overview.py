@@ -268,7 +268,7 @@ def test_the_results_table_has_its_own_page_and_the_overview_points_to_it(
     assert (
         '<p class="site-action-row site-more">'
         f'<a class="site-action" href="results.html#all-results" {attributes}>'
-        f"All Results{overview_sections.arrow_icon('right')}</a></p>"
+        f"Results Table{overview_sections.arrow_icon('right')}</a></p>"
     ) in recent
 
 
@@ -1788,7 +1788,7 @@ def test_the_atlas_grid_opens_each_case_in_the_case_popover(atlas_page: str) -> 
     )
     assert actions == [
         ("data-case-open", "atlas.html", "Open the Case Record"),
-        ("data-case-frontier", "frontier.html", "Frontier Survey row"),
+        ("data-case-frontier", "frontier.html", "Finite Frontier row"),
         ("data-case-atlas", "atlas.html", "Atlas diagram"),
     ]
     assert "All cases" not in popover
@@ -4465,7 +4465,7 @@ SITE_STATEMENT = (
     ),
     "Contributions include:",
     (
-        "Other new results are tabulated on the Results page. "
+        "Other new results are tabulated on the Results Table. "
         "See the Contributor Profiles for credited contributors and authors."
     ),
     (
@@ -4570,7 +4570,7 @@ def test_the_sites_own_statement_follows_readmes_introduction(
         ("cases/11.html", "eleven squares"),
         ("results.html#t-064", "an infinite family"),
         ("verification.html#verification-ladders", "AI-assisted verification"),
-        ("results.html", "Results page"),
+        ("results.html", "Results Table"),
         (
             "news.html#changelog-entry-overbeck-n17-candidate-proof",
             "candidate proof for seventeen squares",
@@ -6455,7 +6455,7 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
             assert f'href="{html.escape(link.url, quote=True)}"' in full, result.id
             label = html.escape(link.label)
             if link.url == "frontier.html":
-                label = "Frontier Survey"
+                label = "Finite Frontier"
             elif match := re.fullmatch(r"cases/(\d+)\.html", link.url):
                 label = "Case record, " + overview_data.math_html(f"n = {match.group(1)}")
             elif match := re.fullmatch(r"evidence (\d+)", link.label):
@@ -8006,7 +8006,8 @@ def test_all_results_places_collection_actions_after_the_table(
     table_end = article.index("</table>", table)
     for destination, label in (
         ("atlas.html", "Visual Atlas"),
-        ("frontier.html", "Frontier Survey"),
+        ("frontier.html", "Finite Frontier"),
+        ("asymptotics.html", "Asymptotic Frontier"),
         ("verification.html", "Verification"),
     ):
         action = f'class="site-action" href="{destination}">{label}'
@@ -8080,7 +8081,7 @@ def test_all_results_is_one_canonical_collection_with_a_recent_compatibility_rou
     assert "recent-results.html" not in render_overview.PAGES
     assert not hasattr(render_overview, "recent_results_page")
     assert dict(render_overview.MOVED_PAGES)["recent-results.html"] == "results.html"
-    assert '<h1 id="every-result">All Results</h1>' in results
+    assert '<h1 id="every-result">Results Table</h1>' in results
     assert 'data-moved-to="results.html"' in recent_results
     assert 'rel="canonical" href="https://squaremath.org/results.html"' in recent_results
     assert "data-site-table" in results
@@ -8090,7 +8091,7 @@ def test_all_results_is_one_canonical_collection_with_a_recent_compatibility_rou
     assert "data-recent-results" not in results
     assert "data-recent-toggle" not in results
     assert 'href="recent-results.html"' not in page
-    assert page.count(f"All Results{overview_sections.arrow_icon('right')}") == 1
+    assert page.count(f"Results Table{overview_sections.arrow_icon('right')}") == 1
     assert 'href="results.html#all-results" data-all-results' in page
 
 

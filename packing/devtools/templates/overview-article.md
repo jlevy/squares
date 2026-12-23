@@ -42,7 +42,7 @@ proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
 
 {{RECENT}}
 
-<p class="site-action-row site-more"><a class="site-action" href="results.html#all-results" {{RESULTS_LINK_ATTRIBUTES}}>All Results{{ARROW_RIGHT}}</a></p>
+<p class="site-action-row site-more"><a class="site-action" href="results.html#all-results" {{RESULTS_LINK_ATTRIBUTES}}>Results Table{{ARROW_RIGHT}}</a></p>
 
 <h2 id="papers" class="site-title">Learn<a id="learn-more"></a></h2>
 

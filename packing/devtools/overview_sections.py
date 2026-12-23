@@ -2498,7 +2498,7 @@ def homepage_paper_cards() -> str:
 PAGES: tuple[tuple[str, str, str, str], ...] = (
     (
         "frontier.html",
-        "Frontier Survey",
+        "Finite Frontier",
         "Every Case from n = 1 to 324",
         "Reported and verified bounds side by side, with their sources.",
     ),
@@ -4117,8 +4117,8 @@ def atlas_grid(
     fallback = (
         ""
         if homepage
-        else '<noscript><p><a href="frontier.html">Every packing and bound in the frontier '
-        "survey</a></p></noscript>"
+        else '<noscript><p><a href="frontier.html">Every packing and bound in the finite '
+        "frontier</a></p></noscript>"
     )
     return (
         f'<div class="site-wide site-atlas-grid{home_class}" data-atlas-view="{ATLAS_VIEW}" '

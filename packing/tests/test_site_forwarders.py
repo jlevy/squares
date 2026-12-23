@@ -150,7 +150,7 @@ def _arrives(
             survey = "frontier.html" in expected
             if survey:
                 assert (
-                    page.locator("h1#the-frontier-survey").text_content() == "Frontier Survey"
+                    page.locator("h1#the-frontier-survey").text_content() == "Finite Frontier"
                 )
                 assert page.locator('tr#n-17 a[data-case="17"]').first.get_attribute(
                     "href"

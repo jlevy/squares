@@ -1124,7 +1124,7 @@ def links_section(result: Result, overview: Overview, cases: Sequence[int]) -> s
     record = result.record
     site: list[str] = []
     if not in_corpus or is_broad(in_corpus):
-        site.append(_link("frontier.html", "Frontier Survey"))
+        site.append(_link("frontier.html", "Finite Frontier"))
     else:
         for n in in_corpus:
             site.append(_link(case_url(n), f"Case record, {math_html(f'n = {n}')}"))
