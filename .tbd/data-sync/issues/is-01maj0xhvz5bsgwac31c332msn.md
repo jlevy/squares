@@ -3,9 +3,9 @@ type: is
 id: is-01maj0xhvz5bsgwac31c332msn
 title: Results activity stacked bar chart (day/week toggle, significance shading, type hue)
 kind: epic
-status: in_progress
+status: closed
 priority: 2
-version: 7
+version: 8
 spec_path: docs/project/specs/active/plan-2026-12-23-results-activity-chart.md
 delegate: gemini-activity-chart
 labels: []
@@ -18,7 +18,12 @@ child_order_hints:
   - is-01maj45p5twd72gfe6e1sj552p
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-23T17:59:21.726Z
-updated_at: 2026-12-23T18:56:14.009Z
+updated_at: 2026-12-23T22:10:56.975Z
 started_at: 2026-12-23T17:59:25.191Z
+closed_at: 2026-12-23T22:10:56.975Z
+close_reason: "PR #1398 passed 31/31 hosted CI checks and merged to main with a merge commit (Published Results Over Time chart on news.html and homepage #news preview + think-czeq News filter fix)"
+resolution: null
+duplicate_of: null
 ---
