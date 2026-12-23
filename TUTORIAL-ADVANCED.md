@@ -1930,7 +1930,7 @@ machinery in general, and
 earlier suspended route’s numbers and status.
 
 **8. Asymptotic and general-theorem open questions.** Beyond individual finite counts,
-open problems span all three asymptotic actors and structural theorems: finding
+open problems span all three asymptotic regimes and structural theorems: finding
 effective constants for $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
 $c^{\ast}(k) \ge c\thinspace k^{3/8}$; formalizing an explicit-constant upper bound
 $W(x) \le C\thinspace x^{3/5}$; settling whether covering waste satisfies

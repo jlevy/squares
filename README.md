@@ -4,7 +4,8 @@
 known result on the square packing problem**, including the many new results since
 August 2026, several of them first found here and since built on by many others.
 Its atlas lists the best known packing and the current upper and lower bounds for every
-case $n = 1\ldots324$, each with its source and credit.
+case $n = 1\ldots1{,}024$ (with formal case proof records for $n = 1\ldots324$), each
+with its source and credit.
 It also includes documentation, papers, tools, and agent-based third-party validation
 that rates how far each new result has been verified.
 Its homepage links every other major resource on square packing.
@@ -16,7 +17,7 @@ All of it is generated from the record in this repository.
 [Finite Frontier](https://squaremath.org/frontier.html) ·
 [Asymptotic Frontier](https://squaremath.org/asymptotics.html) ·
 [Results Table](https://squaremath.org/results.html) ·
-[Explanations](https://squaremath.org/papers.html) ·
+[Papers](https://squaremath.org/papers.html) ·
 [About](https://squaremath.org/about.html)
 
 [![The best known packings of n = 1 to 324 unit squares, one row for each perfect square, from the atlas on The Squares Project website](docs/images/atlas-triangle-1-324.png)](https://squaremath.org/)
@@ -53,12 +54,13 @@ proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
 The website lists the [recent results](https://squaremath.org/#recent-results) and
 [every result](https://squaremath.org/results.html), this project’s and others’, each
 with its credit and
-[verification rating](https://squaremath.org/results.html#verification-ladders).
+[verification rating](https://squaremath.org/verification.html#verification-ladders).
 The most significant since August 2026:
 
 - **Asymptotic and general-theorem frontier
   ([Asymptotic Frontier](https://squaremath.org/asymptotics.html)):** complementing the
-  finite $n \le 324$ frontier, the site tracks large-`n` bounds on wasted space
+  finite $n \le 1{,}024$ frontier (with formal case proof records through $n = 324$),
+  the site tracks large-`n` bounds on wasted space
   $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ (Karakuş Lean `V3/C3` lower bound with
   ineffective constant; Bui 2025 and McClenagan 2026 unrefereed, unformalized upper
   bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş
