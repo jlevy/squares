@@ -22,6 +22,7 @@ import math
 import re
 from collections.abc import Mapping, Sequence
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -36,12 +37,14 @@ FRONTIER = PACKING / "frontier"
 ASYMPTOTIC_YAML = FRONTIER / "asymptotic-waste-bounds.yaml"
 GENERAL_YAML = FRONTIER / "general-theorems.yaml"
 QUESTIONS_YAML = FRONTIER / "open-questions.yaml"
+RESULTS_YAML = overview_data.RESULTS
 
 INPUTS: tuple[Path, ...] = (
     Path(__file__).resolve(),
     ASYMPTOTIC_YAML,
     GENERAL_YAML,
     QUESTIONS_YAML,
+    RESULTS_YAML,
 )
 
 ASYMPTOTIC_SECTIONS: tuple[str, ...] = (
@@ -425,13 +428,98 @@ def _try_semantic_math_html(
     return "".join(out)
 
 
-def _format_plain_scripts(text: str) -> str:
-    """HTML-escape plain prose and convert ASCII TeX scripts (^{...}, _{...}, x^2, n_2)."""
+_GITHUB_ISSUES_BASE = "https://github.com/jlevy/squares/issues/"
+_CHIP_WRAP_MIN_CHARS = 18
+_HTML_TAG_SPLIT_RE = re.compile(r"(<[^>]+>)")
+_PROSE_REF_RE = re.compile(
+    r"(?P<result>\bT-\d{3}\b)"
+    r"|(?P<reg>\b[AGEQ]-\d{3}\b)"
+    r"|(?P<case>\bn-0*(?P<case_n>[1-9]\d{0,3})\.md\b)"
+    r"|(?P<issue>(?<!\w)#(?P<issue_n>\d{3,4})\b)"
+)
+
+
+@lru_cache(maxsize=1)
+def _registered_result_ids() -> frozenset[str]:
+    """Return every registered ``T-NNN`` ID in ``packing/frontier/results.yaml``."""
+    data = safe_load(RESULTS_YAML.read_text(encoding="utf-8"))
+    if not isinstance(data, Mapping):
+        return frozenset()
+    rows = data.get("results", ())
+    return frozenset(
+        str(row["id"]) for row in rows if isinstance(row, Mapping) and row.get("id")
+    )
+
+
+@lru_cache(maxsize=1)
+def _canonical_anchor_ids() -> frozenset[str]:
+    """Return every canonical ``A-/G-/E-/Q-NNN`` anchor rendered on ``asymptotics.html``."""
+    asym, gen, questions_doc = load_registers()
+    return frozenset(anchored_register_ids(asym, gen, questions_doc))
+
+
+def _link_prose_refs(fragment: str, *, self_id: str | None = None) -> str:
+    """Link ``T-NNN``, canonical ``A-/G-/E-/Q-NNN``, ``n-NNN.md``, and ``#NNNN`` refs."""
+    registered = _registered_result_ids()
+    anchors = _canonical_anchor_ids()
+    parts = _HTML_TAG_SPLIT_RE.split(fragment)
+    in_anchor = 0
+    in_code = 0
+    out: list[str] = []
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("<"):
+            lower = part.lower()
+            if lower.startswith("<a ") or lower == "<a>":
+                in_anchor += 1
+            elif lower.startswith("</a"):
+                in_anchor = max(0, in_anchor - 1)
+            elif lower.startswith("<code ") or lower == "<code>":
+                in_code += 1
+            elif lower.startswith("</code"):
+                in_code = max(0, in_code - 1)
+            out.append(part)
+            continue
+        if in_anchor or in_code:
+            out.append(part)
+            continue
+
+        def _replace(match: re.Match[str], text: str = part) -> str:
+            out_token = match.group(0)
+            res = match.group("result")
+            reg = match.group("reg")
+            case = match.group("case")
+            issue = match.group("issue")
+            if res is not None and res in registered:
+                out_token = f'<a href="result/{res.lower()}.html">{res}</a>'
+            elif reg is not None and reg != self_id and reg in anchors:
+                out_token = f'<a href="#{reg}">{reg}</a>'
+            elif case is not None:
+                n_val = int(match.group("case_n"))
+                if 1 <= n_val <= 1024:
+                    out_token = f'<a href="cases/{n_val}.html">{case}</a>'
+            elif issue is not None:
+                num = int(match.group("issue_n"))
+                prefix = text[max(0, match.start() - 16) : match.start()]
+                if num >= 200 and not re.search(r"(?:Erd\u0151s|Problem)\s*$", prefix):
+                    out_token = f'<a href="{_GITHUB_ISSUES_BASE}{num}">{issue}</a>'
+            return out_token
+
+        out.append(_PROSE_REF_RE.sub(_replace, part))
+    return "".join(out)
+
+
+def _format_plain_scripts(
+    text: str, *, link_refs: bool = True, self_id: str | None = None
+) -> str:
+    """HTML-escape plain prose, convert ASCII TeX scripts, and auto-link site references."""
     escaped = _esc(text)
     escaped = _BRACED_SUP_RE.sub(r"<sup>\1</sup>", escaped)
     escaped = _BRACED_SUB_RE.sub(r"<sub>\1</sub>", escaped)
     escaped = _SIMPLE_EXP_RE.sub(r"\1<sup>\2</sup>", escaped)
-    return _SIMPLE_SUB_RE.sub(r"\1<sub>\2</sub>", escaped)
+    formatted = _SIMPLE_SUB_RE.sub(r"\1<sub>\2</sub>", escaped)
+    return _link_prose_refs(formatted, self_id=self_id) if link_refs else formatted
 
 
 def _read_braced(text: str, pos: int) -> tuple[str, int] | None:
@@ -1211,8 +1299,9 @@ def _rungs_html(rungs: Mapping[str, Any] | None) -> str:
 
 
 def _chip(label: str, *, kind: str = "neutral") -> str:
+    wrap = " site-asym-chip-wrap" if len(label) >= _CHIP_WRAP_MIN_CHARS else ""
     return (
-        f'<span class="site-chip site-asym-chip" '
+        f'<span class="site-chip site-asym-chip{wrap}" '
         f'data-asym-tone="{_esc(kind)}">{_esc(label)}</span>'
     )
 
@@ -1242,6 +1331,17 @@ def _result_links(result_ids: Sequence[str] | None) -> str:
         return ""
     links = [f'<a href="result/{_esc(rid.lower())}.html">{_esc(rid)}</a>' for rid in result_ids]
     return "Results: " + ", ".join(links)
+
+
+def _inline_result_links(result_ids: Sequence[str] | None, *, limit: int = 4) -> str:
+    """Compact linked ``T-NNN`` badges shown beside a table row's ``Notes`` trigger."""
+    if not result_ids:
+        return ""
+    shown = list(result_ids[:limit])
+    links = [f'<a href="result/{_esc(rid.lower())}.html">{_esc(rid)}</a>' for rid in shown]
+    extra = len(result_ids) - len(shown)
+    suffix = f" (+{extra} in notes)" if extra > 0 else ""
+    return f'<span class="site-asym-row-links">{", ".join(links)}{suffix}</span>'
 
 
 def _repo_link(rel: str, label: str | None = None) -> str:
@@ -1912,7 +2012,7 @@ def ryu_v11_upper(k_float: float) -> float:
 def cstar_crossover_svg() -> str:
     """Figure 3: Log-Log Crossover Map of c*(k) over k = 10^1..10^27."""
     x0, x1 = 76.0, 712.0
-    y0, y1 = 278.0, 32.0
+    y0, y1 = 304.0, 62.0
     lx_min, lx_max = 1.0, 27.0
     ly_min, ly_max = 0.0, 12.0
 
@@ -1929,6 +2029,26 @@ def cstar_crossover_svg() -> str:
             if lx_min <= lk <= lx_max and ly_min <= lc <= ly_max
         ]
         return "M " + " L ".join(pts) if pts else ""
+
+    def _callout(
+        *,
+        leader_cls: str,
+        dot_cls: str,
+        annot_cls: str,
+        target: tuple[float, float],
+        label_pos: tuple[float, float],
+        text: str,
+        anchor: str = "start",
+        leader_start: tuple[float, float] | None = None,
+    ) -> list[str]:
+        tx, ty = sx(target[0]), sy(target[1])
+        label_x, label_y = label_pos
+        lx, ly = label_pos if leader_start is None else leader_start
+        return [
+            _svg_line(leader_cls, lx, ly, tx, ty),
+            _svg_circle(dot_cls, tx, ty, 2.6),
+            _svg_text(annot_cls, label_x, label_y, text, anchor=anchor),
+        ]
 
     # Upper envelope: exact integer values across every regime up to 10^27.
     # For k = 12..14 Arslanov's k - 1 (G-009) leads Daniel/Fang before Fang T-163 at k = 15.
@@ -1954,7 +2074,6 @@ def cstar_crossover_svg() -> str:
     ryu_u_pts = [(math.log10(k), math.log10(ryu_v11_upper(k))) for k in ryu_u_ks]
 
     # Lower curves projected strictly onto c*(k) = k^2 - M(k) - 1 (no max(1.0) floor).
-    # A-012 integer ceiling: c*(k) >= ceil(0.0353 ln k) - 1, active (>= 1) for k > e^(1/0.0353).
     lk_log1 = math.log10(math.exp(1.0 / 0.0353))
     lk_log2 = math.log10(math.exp(2.0 / 0.0353))
     ryu_log_pts = [
@@ -1963,13 +2082,10 @@ def cstar_crossover_svg() -> str:
         (lk_log2, math.log10(2.0)),
         (27.0, math.log10(2.0)),
     ]
-    # A-010 quarter-root reference: 0.1 k^{1/4} - 1 on [4.62e12, 10^27] (dominated by A-011).
     ryu_q_pts = [
         (lk, math.log10(0.1 * (10.0 ** (0.25 * lk)) - 1.0))
         for lk in (math.log10(4.62e12), 14.0, 16.0, 18.0, 20.0, 24.0, 27.0)
     ]
-    # A-011 best effective frontier: theorem starts at 10^8 where 1e-4 sqrt(k) - 1 = 0;
-    # plotted from k = 4e8 where c*(k) >= 1 crosses the 10^0 baseline.
     ryu_sqrt_1 = [
         (lk, math.log10(1e-4 * (10.0 ** (0.5 * lk)) - 1.0))
         for lk in (math.log10(4e8), 9.0, 10.0, 12.0, 14.0, math.log10(2.5e15))
@@ -1987,8 +2103,9 @@ def cstar_crossover_svg() -> str:
         (24.0, math.log10(0.06285 * (10.0**8.0) - 1.0)),
         (27.0, math.log10(0.06285 * (10.0**9.0) - 1.0)),
     ]
-    # Illustrative slope ray (constant ineffective; offset chosen for legibility).
-    karakus_ray = [(lk, 1.5 + 0.375 * (lk - 10.0)) for lk in (10.0, 14.0, 18.0, 22.0, 27.0)]
+    # Illustrative slope ray placed cleanly in the open band between upper and effective
+    # lower bounds (constant is ineffective; vertical offset is illustrative only).
+    karakus_ray = [(lk, 3.0 + 0.375 * (lk - 10.0)) for lk in (10.0, 14.0, 18.0, 22.0, 27.0)]
     ryu_certs = (
         (5.0, math.log10(1583)),
         (6.0, math.log10(3972)),
@@ -1997,7 +2114,27 @@ def cstar_crossover_svg() -> str:
         (8.0, math.log10(24790)),
     )
 
-    elems: list[str] = []
+    elems: list[str] = [
+        # Two-row compact legend above the plot frame clarifying every stroke style.
+        _svg_line("asym-curve-upper", 76.0, 18.0, 98.0, 18.0),
+        _svg_text("asym-label", 104.0, 22.0, "Best upper envelope"),
+        _svg_line("asym-curve-muted", 232.0, 18.0, 254.0, 18.0, dash="5 4"),
+        _svg_text("asym-label-muted", 260.0, 22.0, "Dominated upper/lower (Ryu)"),
+        _svg_circle("asym-dot-accent", 442.0, 18.0, 3.5),
+        _svg_text("asym-label", 451.0, 22.0, "Ryu Thm 1.6 certs (5)"),
+        _svg_line("asym-grid", 590.0, 18.0, 610.0, 18.0, dash="3 3"),
+        _svg_text("asym-label-muted", 616.0, 22.0, "K = 145,265 crossover"),
+        _svg_line("asym-curve-lower", 76.0, 38.0, 98.0, 38.0),
+        _svg_text("asym-label", 104.0, 42.0, "Best effective lower bounds"),
+        _svg_line("asym-curve-lower", 278.0, 38.0, 300.0, 38.0, dash="6 4"),
+        _svg_text(
+            "asym-label",
+            306.0,
+            42.0,
+            "Karaku\u015f \u03a9(k^(3/8)) slope ray "
+            "(constant ineffective; height illustrative)",
+        ),
+    ]
     for lc in (0, 3, 6, 9, 12):
         yy = sy(float(lc))
         elems.append(_svg_line("asym-grid", x0, yy, x1, yy))
@@ -2011,7 +2148,7 @@ def cstar_crossover_svg() -> str:
     cross_y = sy(math.log10(wand125_theorem_1(145_265)))
     elems.extend(
         [
-            _svg_line("asym-grid", cross_x, y1, cross_x, cross_y, dash="4 4"),
+            _svg_line("asym-grid", cross_x, y1, cross_x, cross_y, dash="3 3"),
             _svg_line("asym-axis", x0, y0, x1, y0),
             _svg_line("asym-axis", x0, y1, x0, y0),
             _svg_path("asym-curve-muted", _d(ryu_u_pts), dash="5 4"),
@@ -2025,53 +2162,109 @@ def cstar_crossover_svg() -> str:
             _svg_path("asym-curve-lower", _d(ryu_sqrt_2)),
             _svg_path("asym-curve-lower", _d(ryu_c_pts)),
             _svg_path("asym-curve-lower", _d(karakus_ray), dash="6 4"),
+            _svg_circle("asym-dot-open", cross_x, cross_y, 3.2),
         ]
     )
     elems.extend(_svg_circle("asym-dot-accent", sx(lk), sy(lc), 3.5) for lk, lc in ryu_certs)
+
+    # Direct leader-linked callouts so every curve and dotted line is unambiguously named.
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-upper",
+            dot_cls="asym-dot-upper",
+            annot_cls="asym-annot-upper",
+            target=(3.0, math.log10(min(daniel_layers(1000), fang_theorem_a(1000)))),
+            label_pos=(sx(1.3), sy(7.2)),
+            text="Daniel / Fang (4\u221a2 \u221ak)",
+            leader_start=(sx(2.5), sy(6.9)),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-accent",
+            dot_cls="asym-dot-accent",
+            annot_cls="asym-annot-s",
+            target=(6.0, math.log10(3972)),
+            label_pos=(sx(1.4), sy(1.1)),
+            text="Ryu Thm 1.6 certs",
+            leader_start=(sx(5.0), sy(1.45)),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-upper",
+            dot_cls="asym-dot-upper",
+            annot_cls="asym-annot-upper",
+            target=(12.0, math.log10(wand125_theorem_1(10**12))),
+            label_pos=(sx(11.8), sy(9.6)),
+            text="Hosono: \u230825 K^(3/8)\u2309 \u2212 2",
+            anchor="end",
+            leader_start=(sx(11.2), sy(9.2)),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader",
+            dot_cls="asym-dot-muted",
+            annot_cls="asym-annot-muted",
+            target=(20.0, math.log10(ryu_v11_upper(1e20))),
+            label_pos=(sx(20.0), sy(11.3)),
+            text="Ryu v1.1 (42.09 to 40.62 k^(3/8))",
+            anchor="end",
+            leader_start=(sx(19.6), sy(10.95)),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-lower",
+            dot_cls="asym-dot-lower",
+            annot_cls="asym-annot-lower",
+            target=(18.0, 3.0 + 0.375 * (18.0 - 10.0)),
+            label_pos=(sx(14.8), sy(6.25)),
+            text="Karaku\u015f \u03a9(k^(3/8))",
+            anchor="end",
+            leader_start=(sx(15.2), sy(6.15)),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-lower",
+            dot_cls="asym-dot-lower",
+            annot_cls="asym-annot-lower",
+            target=(15.0, math.log10(1e-4 * (10.0**7.5) - 1.0)),
+            label_pos=(sx(11.5), sy(4.35)),
+            text="Ryu A-011: \u221ak to 0.06285 k^(1/3)",
+            anchor="end",
+            leader_start=(sx(11.9), sy(4.2)),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader",
+            dot_cls="asym-dot-muted",
+            annot_cls="asym-annot-muted",
+            target=(22.0, math.log10(0.1 * (10.0**5.5) - 1.0)),
+            label_pos=(sx(26.7), sy(3.1)),
+            text="Ryu A-010: 0.1 k^(1/4) \u2212 1",
+            anchor="end",
+            leader_start=(sx(24.2), sy(3.45)),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-lower",
+            dot_cls="asym-dot-lower",
+            annot_cls="asym-annot-lower",
+            target=(24.0, math.log10(2.0)),
+            label_pos=(sx(26.7), sy(1.45)),
+            text="Ryu A-012: \u23080.0353 ln k\u2309 \u2212 1",
+            anchor="end",
+            leader_start=(sx(24.4), sy(1.2)),
+        )
+    )
     elems.extend(
         [
-            _svg_text(
-                "asym-annot-upper",
-                sx(1.9),
-                sy(0.30),
-                "Daniel / Fang (4\u221a2 \u221ak)",
-            ),
-            _svg_text(
-                "asym-annot-muted",
-                sx(21.2),
-                sy(11.45),
-                "Ryu v1.1 (42.09\u219240.62 k^(3/8))",
-                anchor="end",
-            ),
-            _svg_text(
-                "asym-annot-upper",
-                sx(15.2),
-                sy(9.55),
-                "Hosono #1249: \u230825 K^(3/8)\u2309 \u2212 2",
-                anchor="end",
-            ),
-            _svg_text("asym-annot-muted", cross_x + 6, sy(11.45), "K = 145,265 crossover"),
-            _svg_text(
-                "asym-annot-lower",
-                sx(26.8),
-                sy(8.45),
-                "Karaku\u015f \u03a9(k^(3/8))",
-                anchor="end",
-            ),
-            _svg_text(
-                "asym-annot-lower",
-                sx(26.8),
-                sy(2.35),
-                "Ryu A-011: \u221ak \u2192 0.06285 k^(1/3)",
-                anchor="end",
-            ),
-            _svg_text(
-                "asym-annot-muted",
-                sx(26.8),
-                sy(0.85),
-                "Ryu \u23080.0353 ln k\u2309 \u2212 1 (k > 2\u00d710^12)",
-                anchor="end",
-            ),
+            _svg_text("asym-annot-muted", cross_x + 5, y1 + 13, "K = 145,265"),
             _svg_text(
                 "asym-label-muted",
                 (x0 + x1) / 2,
@@ -2083,28 +2276,32 @@ def cstar_crossover_svg() -> str:
     )
     caption = (
         f"<strong>Figure 3 \u2014 Log-log crossover map of {_math('c^*(k)')} for "
-        f"{_math('k = 10^1 \\ldots 10^{27}')}.</strong> Upper envelope (green, exact "
+        f"{_math('k = 10^1 \\ldots 10^{27}')}.</strong> Solid green upper envelope (exact "
         "integers matching <code>deficiency_family.py</code>): Fang "
-        f"{_math('T\\text{-}163')} ({_math('15 \\le k \\le 39')}, tied with Daniel at "
+        '<a href="result/t-163.html">T-163</a> '
+        f"({_math('15 \\le k \\le 39')}, tied with Daniel at "
         f"{_math('34, 39')}; Daniel leads at {_math('35')}), Evan Daniel / Kevin Fang Thm A "
         f"({_math('40 \\le k \\le 145{,}264')}, alternating with Hosono from "
         f"{_math('143{,}652')}), and Hiroaki Hosono\u2019s uniform "
         f"{_math('\\lceil 25 K^{3/8}\\rceil - 2')} (strictly leading for all "
         f"{_math('K \\ge 145{,}265')}; dashed grey: Ryu v1.1 piecewise tiers "
         f"{_math('42.09 \\to 40.62\\,k^{3/8}')}; teal dots: Ryu\u2019s 5 isolated Theorem 1.6 "
-        "certificates). Lower curves (scarlet, projected to "
+        "certificates). Solid scarlet lower curves (projected to "
         f"{_math('c^*(k) = k^2 - M(k) - 1')}): Ryu\u2019s active "
-        f"{_math('\\lceil 0.0353\\ln k\\rceil - 1')} ({_math('k > 2\\times 10^{12}')}) and "
-        f"<code>A-011</code> piecewise {_math('\\sqrt{k}')} "
+        f'<a href="#A-012">A-012</a> {_math("\\lceil 0.0353\\ln k\\rceil - 1")} '
+        f"({_math('k > 2\\times 10^{12}')}) and "
+        f'<a href="#A-011">A-011</a> piecewise {_math("\\sqrt{k}")} '
         f"({_math('10^8 \\ldots 3.5\\times 10^{17}')}) to "
-        f"{_math('0.06 / 0.0625 / 0.06285\\,k^{1/3}')} ({_math('k \\ge 3.5\\times 10^{17}')}), "
-        f"against Karaku\u015f\u2019s dashed {_math('\\Omega(k^{3/8})')} slope ray whose "
-        "constant is ineffective."
+        f"{_math('0.06 / 0.0625 / 0.06285\\,k^{1/3}')} ({_math('k \\ge 3.5\\times 10^{17}')}); "
+        f'dotted grey: dominated <a href="#A-010">A-010</a> '
+        f"{_math('0.1\\,k^{1/4} - 1')}; dashed scarlet: Karaku\u015f\u2019s "
+        f'<a href="#A-014">A-014</a> {_math("\\Omega(k^{3/8})")} slope ray (constant '
+        "ineffective; vertical placement illustrative)."
     )
     return _figure(
         "fig-cstar-crossover",
         760,
-        340,
+        364,
         "Log-log crossover map of upper and lower bounds on deficiency c*(k) from 10 to 10^27",
         elems=elems,
         caption=caption,
@@ -2255,7 +2452,7 @@ def executive_frontier_cards() -> str:
                 "O(<em>n</em><sup>\u22121/5</sup>), mid-row "
                 "\u0398(<em>k</em><sup>\u22122/5</sup>), proved "
                 "7 \u2264 <em>n</em><sub>2</sub> \u2264 43. "
-                "Karaku\u015f #1245 comment awaits review."
+                "Karaku\u015f above-integer claim awaits review."
             ),
             "#behavior-of-sn",
         ),
@@ -2349,14 +2546,20 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         if disp and _needs_popover_formula(rid, str(disp)):
             detail_rows.append(("Full formula", _popover_statement_html(rid, str(disp))))
         if rid in _POPOVER_BOUND_TITLES and row.get("bound"):
-            detail_rows.append(("Full statement", _format_plain_scripts(str(row["bound"]))))
-        detail_rows.append(("Regime", _format_plain_scripts(regime)))
+            detail_rows.append(
+                ("Full statement", _format_plain_scripts(str(row["bound"]), self_id=rid))
+            )
+        detail_rows.append(("Regime", _format_plain_scripts(regime, self_id=rid)))
         if row.get("constant"):
-            detail_rows.append(("Constant", _format_plain_scripts(str(row["constant"]))))
+            detail_rows.append(
+                ("Constant", _format_plain_scripts(str(row["constant"]), self_id=rid))
+            )
         if row.get("note"):
-            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]))))
+            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]), self_id=rid)))
         elif row.get("result"):
-            detail_rows.append(("Notes", _format_plain_scripts(str(row["result"]))))
+            detail_rows.append(
+                ("Notes", _format_plain_scripts(str(row["result"]), self_id=rid))
+            )
         links: list[str] = []
         if row.get("review_artifact"):
             links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
@@ -2375,8 +2578,12 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
             detail_rows=detail_rows,
         )
         row_pop_attr = f" {detail.attributes}" if detail else ""
+        row_links_html = _inline_result_links(row.get("result_ids"))
+        trigger_parts = [p for p in (detail.trigger if detail else "", row_links_html) if p]
         trigger_html = (
-            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+            f'<div class="site-asym-notes-row">{" ".join(trigger_parts)}</div>'
+            if trigger_parts
+            else ""
         )
         if detail:
             popovers_html.append(detail.popover)
@@ -2485,13 +2692,15 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         detail_rows: list[tuple[str, str]] = []
         if disp and _needs_popover_formula(rid, str(disp)):
             detail_rows.append(("Full formula", _popover_statement_html(rid, str(disp))))
-        detail_rows.append(("Full statement", _format_plain_scripts(raw_bound)))
+        detail_rows.append(("Full statement", _format_plain_scripts(raw_bound, self_id=rid)))
         if regime:
-            detail_rows.append(("Range", _format_plain_scripts(regime)))
+            detail_rows.append(("Range", _format_plain_scripts(regime, self_id=rid)))
         if row.get("constant"):
-            detail_rows.append(("Constant", _format_plain_scripts(str(row["constant"]))))
+            detail_rows.append(
+                ("Constant", _format_plain_scripts(str(row["constant"]), self_id=rid))
+            )
         if row.get("note"):
-            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]))))
+            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]), self_id=rid)))
         links: list[str] = []
         if row.get("review_artifact"):
             links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
@@ -2510,8 +2719,12 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
             detail_rows=detail_rows,
         )
         row_pop_attr = f" {detail.attributes}" if detail else ""
+        row_links_html = _inline_result_links(row.get("result_ids"))
+        trigger_parts = [p for p in (detail.trigger if detail else "", row_links_html) if p]
         trigger_html = (
-            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+            f'<div class="site-asym-notes-row">{" ".join(trigger_parts)}</div>'
+            if trigger_parts
+            else ""
         )
         if detail:
             popovers_html.append(detail.popover)
@@ -2620,12 +2833,12 @@ def fixed_deficit_table(asym: Mapping[str, Any]) -> str:
         theorem_range = str(row["theorem_range"])
         small_k_status = str(row["small_k_status"])
         detail_rows: list[tuple[str, str]] = [
-            ("Theorem-wide range", _format_plain_scripts(theorem_range)),
-            ("Small-k status", _format_plain_scripts(small_k_status)),
-            ("Proof route", _format_plain_scripts(str(row["proof_route"]))),
+            ("Theorem-wide range", _format_plain_scripts(theorem_range, self_id=rid)),
+            ("Small-k status", _format_plain_scripts(small_k_status, self_id=rid)),
+            ("Proof route", _format_plain_scripts(str(row["proof_route"]), self_id=rid)),
         ]
         if row.get("note"):
-            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]))))
+            detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]), self_id=rid)))
         if links:
             detail_rows.append(("Sources", " \u00b7 ".join(links)))
         eq_plain = "s(k^2) = k" if deficit == 0 else f"s(k^2 - {deficit}) = k"
@@ -2694,8 +2907,8 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
             links.append(_result_links(row["result_ids"]))
         detail_rows: list[tuple[str, str]] = [
             ("Full formula", _popover_statement_html(rid, disp)),
-            ("Regime", _format_plain_scripts(str(row["regime"]))),
-            ("Notes", _format_plain_scripts(str(row["note"]))),
+            ("Regime", _format_plain_scripts(str(row["regime"]), self_id=rid)),
+            ("Notes", _format_plain_scripts(str(row["note"]), self_id=rid)),
         ]
         if links:
             detail_rows.append(("Sources", " \u00b7 ".join(links)))
@@ -2708,8 +2921,12 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
             detail_rows=detail_rows,
         )
         row_pop_attr = f" {detail.attributes}" if detail else ""
+        row_links_html = _inline_result_links(row.get("result_ids"))
+        trigger_parts = [p for p in (detail.trigger if detail else "", row_links_html) if p]
         trigger_html = (
-            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+            f'<div class="site-asym-notes-row">{" ".join(trigger_parts)}</div>'
+            if trigger_parts
+            else ""
         )
         if detail:
             popovers_html.append(detail.popover)
@@ -2837,8 +3054,8 @@ def _render_theorems_table(
             detail_rows.append(("Full statement", _popover_statement_html(rid, statement)))
         detail_rows.extend(
             [
-                ("Scope", _format_plain_scripts(str(row["scope"]))),
-                ("Notes", _format_plain_scripts(str(row["note"]))),
+                ("Scope", _format_plain_scripts(str(row["scope"]), self_id=rid)),
+                ("Notes", _format_plain_scripts(str(row["note"]), self_id=rid)),
             ]
         )
         if links:
@@ -2847,23 +3064,28 @@ def _render_theorems_table(
             rid,
             trigger_label="Notes and sources",
             kicker=f"{rid} \u00b7 {theme_labels[theme]} \u00b7 {authors_str}",
-            title_html=_format_plain_scripts(str(row["title"])),
+            title_html=_format_plain_scripts(str(row["title"]), link_refs=False),
             aria_name=f"{rid}: {row['title']}",
             detail_rows=detail_rows,
         )
         row_pop_attr = f" {detail.attributes}" if detail else ""
+        row_links_html = _inline_result_links(row.get("result_ids"))
+        trigger_parts = [p for p in (detail.trigger if detail else "", row_links_html) if p]
         trigger_html = (
-            f'<div class="site-asym-notes-row">{detail.trigger}</div>' if detail else ""
+            f'<div class="site-asym-notes-row">{" ".join(trigger_parts)}</div>'
+            if trigger_parts
+            else ""
         )
         if detail:
             popovers_html.append(detail.popover)
         rows_html.append(
             f'<tr id="{_esc(rid)}" data-gtheme="{_esc(theme)}" data-gstatus="{_esc(status)}"'
             f"{row_pop_attr}>"
-            f"<td>{_chip(theme_labels[theme], kind='neutral')}</td>"
-            f"<td><strong>{_format_plain_scripts(str(row['title']))}</strong>"
+            f'<td class="site-asym-theme">{_esc(theme_labels[theme])}</td>'
+            f"<td><strong>{_format_plain_scripts(str(row['title']), self_id=rid)}</strong>"
             f'<div class="site-asym-formula">{_table_formula_html(rid, statement)}</div>'
-            f'<div class="site-cell-quiet">{_format_plain_scripts(str(row["scope"]))}</div>'
+            f'<div class="site-cell-quiet">'
+            f"{_format_plain_scripts(str(row['scope']), self_id=rid)}</div>"
             f"{trigger_html}</td>"
             f"<td>{_rungs_html(row.get('rungs'))}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
@@ -3045,7 +3267,7 @@ def open_questions_table(
 
         detail_rows: list[tuple[str, str]] = [
             ("Statement", _popover_statement_html(qid, statement)),
-            ("Current state", _format_plain_scripts(state_text)),
+            ("Current state", _format_plain_scripts(state_text, self_id=qid)),
             ("Attributed to", " \u00b7 ".join(summary_bits)),
         ]
         if row.get("lean_conjecture"):
@@ -3064,7 +3286,7 @@ def open_questions_table(
             kicker=(
                 f"{qid} \u00b7 {_ACTOR_LABELS[actor]} \u00b7 {_QUESTION_STATUS_LABELS[status]}"
             ),
-            title_html=_format_plain_scripts(str(row["title"])),
+            title_html=_format_plain_scripts(str(row["title"]), link_refs=False),
             aria_name=f"{qid}: {row['title']}",
             detail_rows=detail_rows,
         )
@@ -3140,13 +3362,13 @@ def errata_table(gen: Mapping[str, Any]) -> str:
             refs.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
         refs.extend(_repo_link(str(ref)) for ref in row.get("repo_refs", []))
         ref_html = f'<div class="site-cell-quiet">{" \u00b7 ".join(refs)}</div>' if refs else ""
-        claim_html = _format_plain_scripts(str(row["claim"]))
+        claim_html = _format_plain_scripts(str(row["claim"]), self_id=eid)
         rows_html.append(
             f'<tr id="{_esc(eid)}">'
             f"<td>{_chip(_ERRATUM_LABELS[status], kind=_standing_tone(status))}</td>"
-            f"<td><strong>{_format_plain_scripts(str(row['subject']))}</strong>"
+            f"<td><strong>{_format_plain_scripts(str(row['subject']), self_id=eid)}</strong>"
             f'<div class="site-cell-quiet">{claim_html}</div></td>'
-            f"<td>{_format_plain_scripts(str(row['finding']))}{ref_html}</td>"
+            f"<td>{_format_plain_scripts(str(row['finding']), self_id=eid)}{ref_html}</td>"
             f'<td class="site-asym-authors">'
             f"{_esc(_authors_year(row['corrected_by'], row.get('year')))}</td>"
             "</tr>"

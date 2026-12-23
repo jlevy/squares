@@ -1398,6 +1398,17 @@ contributor articles use their component sheets and the same text tokens.
   Darker colors mean more common shared faces.”
   The introduction and project card follow the hero.
 
+- **Borders and corners.** Every framed surface on the site—cards, figures, panels,
+  popovers, legends, and callout notices—uses square corners and one hairline border
+  through `--site-surface-radius` (`0`) and `--site-surface-border`
+  (`1px solid var(--kpress-doc-border)`). Rounded corners are restricted to interactive
+  form controls (`--kpress-radius-sm`), circular play controls (`50%`), and scrollbar
+  thumbs (`999px`); arbitrary pixel or `rem` radii on boxes or figures are prohibited.
+  Left borders (`border-inline-start` / `border-left`) mark selection or current-item
+  state, navigation dividers, or tooltips (`<= 2px`), never decorative emphasis stripes
+  on callout boxes. `tests/test_site_glyphs.py` enforces both rules across every site
+  stylesheet (`think-af9z`).
+
 - **Cards.** A card is a summary with square corners, a thin border, a caps label, a
   value and a supporting note.
   A card section is one wrapping row inside the prose track, in a `.site-cards-frame`

@@ -125,6 +125,12 @@ body {
   --site-font-size-sans-base: calc(var(--kpress-font-size-base) * var(--site-font-scale-sans));
   --site-font-size-support: calc(var(--site-font-size-sans-base) * var(--paper-support-scale));
   --site-font-size-note: calc(var(--site-font-size-sans-base) * var(--paper-note-scale));
+  /* Shared frame and corner tokens (`paper-design.md`, Borders and corners):
+     cards, figures, panels, popovers, legends and notices all share square corners
+     and one hairline border. Non-zero radii are reserved for interactive controls
+     (`--kpress-radius-sm`), circular play controls (`50%`), and scrollbar thumbs. */
+  --site-surface-radius: 0;
+  --site-surface-border: 1px solid var(--kpress-doc-border);
   --site-tag-font-size: var(--site-font-size-note);
   --site-tag-leading: 1.45;
   --site-tag-height: calc(var(--site-tag-font-size) * var(--site-tag-leading));
@@ -476,8 +482,8 @@ body {
   --site-card-pad-block: 0.9rem;
   --site-card-pad-start: 1rem;
   --site-card-pad-end: 1rem;
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -736,8 +742,8 @@ body {
    cross, Escape, or a click outside. */
 .site-popover {
   background: var(--kpress-doc-bg);
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   box-shadow: 0 0.5rem 2rem var(--site-shadow);
   color: var(--kpress-doc-text);
   font-family: var(--kpress-font-sans);
@@ -1613,8 +1619,8 @@ body {
    framed as a card or a case's note is, so it reads as a key and not as more of the bar
    above the table, where it stood until 2026-10-04 (the owner). */
 .site-rung-legend {
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   color: var(--site-support-color);
   display: grid;
   font-family: var(--kpress-font-sans);
@@ -4037,8 +4043,8 @@ html[data-site-nav-enhanced="true"]
 .site-filter-trigger,
 .site-filter-options button {
   align-items: center;
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   color: var(--kpress-doc-text);
   cursor: pointer;
   display: flex;
@@ -4302,8 +4308,8 @@ html[data-site-nav-enhanced="true"]
 }
 .site-asym-svg {
   background: var(--kpress-doc-bg);
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0.35rem;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   display: block;
   height: auto;
   width: 100%;
@@ -4371,6 +4377,29 @@ html[data-site-nav-enhanced="true"]
 .site-asym-svg .asym-dot-lower {
   fill: var(--site-bound-lower);
 }
+.site-asym-svg .asym-dot-muted {
+  fill: var(--kpress-doc-muted);
+}
+.site-asym-svg .asym-leader {
+  fill: none;
+  stroke: var(--kpress-doc-muted);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-leader-upper {
+  fill: none;
+  stroke: var(--site-bound-upper);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-leader-lower {
+  fill: none;
+  stroke: var(--site-bound-lower);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-leader-accent {
+  fill: none;
+  stroke: var(--kpress-doc-accent);
+  stroke-width: 1;
+}
 .site-asym-svg .asym-dot-open {
   fill: var(--kpress-doc-bg);
   stroke: var(--site-bound-upper);
@@ -4418,8 +4447,26 @@ html[data-site-nav-enhanced="true"]
   padding-inline: 0.4rem;
 }
 .kpress .site-asym-table .site-asym-chip {
+  overflow-wrap: normal;
+  white-space: nowrap;
+  word-break: normal;
+}
+.kpress .site-asym-table .site-asym-chip-wrap {
+  line-height: var(--paper-heading-leading);
+  overflow-wrap: normal;
+  padding-block: 0.15em;
   text-align: left;
   white-space: normal;
+  word-break: normal;
+}
+.kpress .site-asym-table td.site-asym-theme {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-tag-font-size);
+  font-weight: var(--site-font-weight-sans-medium);
+  line-height: var(--paper-heading-leading);
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .kpress .site-table td.site-asym-authors {
   overflow-wrap: normal;
@@ -4488,7 +4535,17 @@ html[data-site-nav-enhanced="true"]
   color: var(--kpress-doc-text);
 }
 .site-asym-notes-row {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
   margin-block-start: 0.35rem;
+}
+.site-asym-row-links {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-font-size-control);
+  font-weight: var(--site-font-weight-sans-light);
 }
 .site-asym-notes-trigger {
   color: var(--site-support-color);
@@ -4504,12 +4561,11 @@ html[data-site-nav-enhanced="true"]
   color: var(--kpress-doc-accent);
 }
 .site-asym-callout {
-  background: var(--kpress-doc-surface-bg);
-  border: 1px solid var(--kpress-doc-border);
-  border-inline-start: 3px solid var(--kpress-doc-accent);
-  border-radius: 0.35rem;
-  margin-block: 1.25rem;
-  padding: 0.9rem 1.1rem;
+  background: var(--kpress-doc-bg);
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
 }
 .kpress .site-asym-callout > h3 {
   font-family: var(--kpress-font-sans);
