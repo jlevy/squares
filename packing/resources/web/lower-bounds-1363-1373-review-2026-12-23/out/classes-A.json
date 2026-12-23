@@ -1,0 +1,42 @@
+{
+ "marks": 32,
+ "k": 3,
+ "symmetries": [
+  "e",
+  "mx",
+  "my",
+  "r180"
+ ],
+ "subsets": 4960,
+ "classes_by_enumeration": 1255,
+ "classes_by_burnside": "1255",
+ "orbit_sizes_sum": 4960,
+ "class_list_sha256": "20e68e3068ea049d8f44ea603032f7f01ed78eeb7ceb144c24134f0211257c17",
+ "first_reps": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   0,
+   1,
+   5
+  ],
+  [
+   0,
+   1,
+   7
+  ],
+  [
+   0,
+   1,
+   9
+  ]
+ ]
+}

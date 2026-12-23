@@ -1,0 +1,40 @@
+{
+ "program": "rub_run.py",
+ "python": "3.14.7",
+ "n": 548,
+ "issue": 1359,
+ "valid": true,
+ "loader_as_submitted": "accepted",
+ "softschema_schema_named": null,
+ "witness_id": "W-n548-refinement-20261221",
+ "claim_as_submitted": {
+  "coordinate_provenance": "verified",
+  "method": "exact-algebraic",
+  "limitations": "Verifies this packing and its upper bound only. Optimality is open."
+ },
+ "source_as_submitted": {
+  "key": "n=548, square_id=0..547, id=149878..150425",
+  "path": "submission.csv",
+  "url": "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/234",
+  "retrieved": "2026-12-21",
+  "revision": "goodpjw2008/squares-in-squares-union-register-packings \u2022 Kaggle dataset version 234 \u2022 submission.csv",
+  "revision_sha256": "bf0c04df58246932fb9a43db9ee875ec22e8c0408643006cbda0db2c5e44d152"
+ },
+ "representation": "center-basis",
+ "side": "238707932433280947091/10000000000000000000",
+ "pairs_tested": 149878,
+ "touching_pairs": 0,
+ "container_contacts": 136,
+ "minimum_containment_clearance": "0",
+ "minimum_best_pair_gap": "10618210036087749864376094895681792926038238457902383267341896634767/25050105512468436892055498996856578233807221811503374553489235811290000000000000000000",
+ "failure_count": 0,
+ "failures_first": [],
+ "seconds": 6.03,
+ "bytes": 109975,
+ "sha256": "e2c1f1951cbf168976af4b10ed281ccb7a669f5e6116c2e654389cf2673697f0",
+ "claimed12": "23.870793243329",
+ "side_le_claimed": true,
+ "claimed_is_exact_ceil12": true,
+ "routes_agree_exactly": true,
+ "encodings_same_corners_in_file_order": true
+}

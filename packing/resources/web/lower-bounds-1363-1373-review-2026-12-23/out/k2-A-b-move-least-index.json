@@ -1,0 +1,88 @@
+{
+ "side_millionths": 5849000,
+ "marks": 32,
+ "mode": "pocket",
+ "triangles_with_all_edges_below_1": 35,
+ "largest_squared_edge_used": 999997222913,
+ "wall_pairs_tested": 17,
+ "wall_trapezoids_accepted": 17,
+ "corner_rectangles": 3,
+ "centre_domain_area": "23512801000000",
+ "area_left_after_triangles": "17788954323207/2",
+ "pieces_left": 29,
+ "area_left": "5781126583479/2",
+ "area_left_float": 2.8905632917395003,
+ "pocket": {
+  "lemma_Q": {
+   "a": 999998,
+   "b": 239714,
+   "outer_mark": [
+    1924502,
+    249994
+   ],
+   "d": 924504,
+   "g": 489708,
+   "marks_present": true,
+   "sides_squared_below_U2": true,
+   "1_gt_d_gt_g_gt_0": true,
+   "(d+g)^2_lt_2": true,
+   "(d+g)^2": 1999995580944
+  },
+  "left_after_quadrilaterals": {
+   "pieces": 13,
+   "area": "3970178564151/2",
+   "area_float": 1.9850892820755002,
+   "inside_central_rectangles": false,
+   "expected_area_4ab": "958854082288"
+  },
+  "localization_constants": {
+   "b_lt_1/4": true,
+   "a_lt_1": true,
+   "0.43^2+0.25^2_lt_1/4": true,
+   "a-0.43_lt_0.57": true,
+   "b-0.10_lt_0.15": true,
+   "0.47^2+0.15^2_lt_1/4": true,
+   "a-0.47_lt_0.53": true,
+   "(0.53+0.15)^2_lt_1/2": true,
+   "0.47_gt_0.15": true,
+   "2*(0.57+0.10)^2_lt_1": true,
+   "pockets_disjoint_0.43_gt_0.10": true
+  },
+  "ok": false
+ },
+ "verdict": "refused",
+ "probe": {
+  "poses": 20000,
+  "seed": 20261223,
+  "exact_misses": 45,
+  "first_misses": [
+   {
+    "t": "11/1024",
+    "cx": "-2298969",
+    "cy": "-1775495"
+   },
+   {
+    "t": "967/2048",
+    "cx": "-1894293",
+    "cy": "-1427634"
+   },
+   {
+    "t": "953/4096",
+    "cx": "-2170279",
+    "cy": "-1623040"
+   },
+   {
+    "t": "1207/2048",
+    "cx": "-2132729",
+    "cy": "-1696178"
+   },
+   {
+    "t": "3685/4096",
+    "cx": "-2316521",
+    "cy": "-1713029"
+   }
+  ],
+  "exact_misses_outside_pockets": 45
+ },
+ "seconds": 0.82
+}

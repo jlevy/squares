@@ -27,8 +27,9 @@ and was read as an extraordinary one.
 | Licence | none: no licence file and no licence statement in either revision (F4) |
 | Toolchain | Lean 4.36.0 (commit `611c117bfaf7`), Mathlib at `fc4f59e577fe` |
 
-**Reviewed at:** `main` at `08087d5372`, which had not moved when the branch was last
-pushed.
+**Reviewed at:** `main` at `5b04d6786f`, merged into the branch before its last push.
+The plan and the programs were frozen at `08087d5372`. Between the two, `main` gained
+the triage of this issue and two reviews, and no frontier case changed.
 
 **Reviewer:** Claude, at the tier and reasoning setting its coordinator assigned, run as
 the blind Stage 4 review lane `lane-r1357` (bead `think-9s5t`). The issue says OpenAI
@@ -575,6 +576,16 @@ uniqueness up to all eight symmetries by the exact symmetry check above.
 **A consequence by monotonicity.** $s(29) \ge s(28)$, so an accepted claim would raise
 the verified lower bound at 29 from 5.82124430693 to $L_\star$ (F9).
 
+**Later reports that cite this one.** Issues 1363 (Joost de Winter, $s(29) > 5.849$) and
+1373 (Yubin Kim, $s(29) > 5.890$ and bounds at 41 and 42) say they use the mark method
+of this source; `main` reviews both in
+[one document](review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md)
+and registers neither.
+Both bounds are above $L_\star$ and below the verified upper bound at 29, so they are
+consistent with the claim.
+This lane read that review’s first screen and the three lines that name this source, and
+no more.
+
 ## Stated Provenance
 
 - **Credit name:** FFMeat, with the request “Please retain David Ellsworth’s credit for
@@ -764,6 +775,9 @@ The reviews of issues 1260 and 1314 were read after the findings were frozen.
 ## Relation to the Import
 
 This is the stage 4 record for issue 1357. It adds no registry row.
+On `main` the triage row for the issue in `packing/campaign/result-requests.yaml` queues
+its two results, the exact value and the uniqueness with stability, under bead
+`think-94pq`, where the owner’s decisions are held.
 What would follow, if the owner decides to import, is for the import lane: an entry for
 the exact value with the evidence class the owner chooses, the fate of the lower bounds
 it supersedes, the consequence at 29, and the credit line.
