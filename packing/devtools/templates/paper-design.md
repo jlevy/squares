@@ -3205,11 +3205,17 @@ pointer and by keyboard, and measures its label at 1280, 768 and 390 pixels.
 
 ### Results Activity Chart
 
-`results.html` opens above the results table with a server-rendered stacked bar chart
-(`devtools.activity_chart`, styled in `devtools/overview/results.css` and enhanced by
-`devtools/overview/activity-chart.js`). Each column aggregates registered results by
-`landed_day` over a continuous calendar axis, toggled between **By Week** (default,
-Monday-anchored weeks) and **By Day** without layout shift.
+`news.html` and the homepage `#news` preview (`index.html`) open above the News cards
+with a server-rendered stacked bar chart (`devtools.activity_chart`, styled in
+`devtools/overview/activity-chart.css` and enhanced by
+`devtools/overview/activity-chart.js`). `results.html` stays focused on the full
+detailed table and does not carry the chart.
+Each column aggregates registered results by their **official publication or
+announcement date** (`result.dated`, rather than the website import date recorded in the
+Changelog) across the continuous modern research series (`>= 2026-01-01`), toggled
+between **By Week** (default, Monday-anchored weeks) and **By Day** without layout
+shift; earlier classical literature results (`1979–2018`) are stated transparently in
+the chart subtitle rather than distorting the uniform calendar axis.
 
 Within every bar, segments stack strictly from `S5` at the baseline (darkest and most
 saturated in light mode; strongest chroma anchor in dark mode) up to `S1` at the top
@@ -3227,7 +3233,9 @@ palette (`--site-activity-hue-*`):
 
 Every segment fill resolves from named custom properties (`--site-activity-l-1` through
 `--site-activity-l-5` and `--site-activity-c-1` through `--site-activity-c-5`) so
-`devtools.check_colour_tokens` holds in both themes.
+`devtools.check_colour_tokens` holds in both themes, and the figure matches the
+`.site-news` column width and square-corner editorial framing so it aligns flush with
+the News cards below it.
 
 ## Result Overview
 

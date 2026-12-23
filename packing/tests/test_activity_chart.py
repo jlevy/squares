@@ -8,7 +8,7 @@ from itertools import pairwise
 
 import pytest
 
-from devtools import activity_chart, overview_data
+from devtools import activity_chart, check_colour_tokens, overview_data, render_overview
 
 SVG_NS = {"svg": "http://www.w3.org/2000/svg"}
 
@@ -22,13 +22,21 @@ def test_every_registered_result_kind_maps_to_a_type_group() -> None:
         assert group in activity_chart.TYPE_GROUPS
 
 
-def test_weekly_and_daily_buckets_cover_every_result_on_a_continuous_calendar() -> None:
+def test_publication_dates_partition_classical_and_modern_series() -> None:
     overview = overview_data.load()
-    weekly = activity_chart.bucket_results(overview.results, granularity="week")
-    daily = activity_chart.bucket_results(overview.results, granularity="day")
+    modern, earlier = activity_chart.partition_by_era(overview.results)
+    assert len(modern) + len(earlier) == len(overview.results)
+    assert modern
+    # Classical literature results (e.g. 1979/2010) use official publication dates, not
+    # 2026 repository import dates, so they partition cleanly into `earlier`.
+    assert earlier
+    assert all(activity_chart.publication_day(r) < activity_chart.SERIES_START for r in earlier)
+    assert all(activity_chart.publication_day(r) >= activity_chart.SERIES_START for r in modern)
 
-    assert sum(b.total for b in weekly) == len(overview.results)
-    assert sum(b.total for b in daily) == len(overview.results)
+    weekly = activity_chart.bucket_results(modern, granularity="week")
+    daily = activity_chart.bucket_results(modern, granularity="day")
+    assert sum(b.total for b in weekly) == len(modern)
+    assert sum(b.total for b in daily) == len(modern)
 
     # Continuous week axis with Monday anchors and no gaps.
     assert all(b.start.weekday() == 0 for b in weekly)
@@ -42,10 +50,12 @@ def test_weekly_and_daily_buckets_cover_every_result_on_a_continuous_calendar() 
 
 def test_segments_stack_most_significant_at_bottom_to_lightest_at_top() -> None:
     overview = overview_data.load()
+    modern, earlier = activity_chart.partition_by_era(overview.results)
     markup = activity_chart.render_activity_chart(overview)
     assert "data-activity-chart" in markup
     assert 'data-activity-granularity="week"' in markup
     assert 'data-activity-granularity="day"' in markup
+    assert f"+ {len(earlier)} earlier" in markup
 
     # Parse both inline SVGs and confirm S5 sits lower (larger y) than S4..S1 in every bar.
     for granularity in ("week", "day"):
@@ -71,4 +81,20 @@ def test_segments_stack_most_significant_at_bottom_to_lightest_at_top() -> None:
                 prev_s = s
                 prev_y_top = y_top
                 total_segments_count += count
-        assert total_segments_count == len(overview.results)
+        assert total_segments_count == len(modern)
+
+
+def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:
+    css = render_overview.ACTIVITY_CHART_CSS.read_text(encoding="utf-8")
+    findings = check_colour_tokens.stylesheet_findings(css, render_overview.ACTIVITY_CHART_CSS)
+    assert findings == []
+
+
+def test_activity_chart_appears_on_news_and_homepage_but_not_results() -> None:
+    news_html = render_overview.news_page().html
+    home_html = render_overview.overview_page().html
+    results_html = render_overview.results_page().html
+
+    assert "data-activity-chart" in news_html
+    assert "data-activity-chart" in home_html
+    assert "data-activity-chart" not in results_html

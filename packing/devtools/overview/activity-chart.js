@@ -1,4 +1,4 @@
-// Progressive enhancement for the Results Activity stacked bar chart on results.html.
+// Progressive enhancement for the Results Activity stacked bar chart (news.html and homepage #news).
 //
 // Wires the By Week / By Day granularity toggle, clickable result-type legend filters
 // (dynamically re-stacking segments S5 -> S1 from the baseline and rescaling the y-axis),
@@ -97,8 +97,8 @@
      * @param {SVGSVGElement} svg
      */
     function restackSvg(svg) {
-      const plotBottom = Number(svg.getAttribute("data-plot-bottom") || "216");
-      const plotHeight = Number(svg.getAttribute("data-plot-height") || "200");
+      const plotBottom = Number(svg.getAttribute("data-plot-bottom") || "170");
+      const plotHeight = Number(svg.getAttribute("data-plot-height") || "158");
       const cols = [...svg.querySelectorAll("[data-activity-col]")];
 
       let peak = 0;
@@ -129,9 +129,9 @@
       const grid = svg.querySelector("[data-activity-grid]");
       if (grid) {
         const lineRef = grid.querySelector("line");
-        const x1 = lineRef?.getAttribute("x1") || "40";
-        const x2 = lineRef?.getAttribute("x2") || "906";
-        const labelX = String(Number(x1) - 7);
+        const x1 = lineRef?.getAttribute("x1") || "32";
+        const x2 = lineRef?.getAttribute("x2") || "690";
+        const labelX = String(Number(x1) - 6);
         grid.textContent = "";
         for (const tick of ticks) {
           const y = plotBottom - tick * scale;
@@ -294,15 +294,16 @@
       if (svg instanceof SVGSVGElement) {
         const stats = restackSvg(svg);
         if (summaryEl instanceof HTMLElement) {
+          const sinceLabel = summaryEl.dataset.sinceLabel || "2026";
           if (!isFiltered) {
             summaryEl.textContent =
               granularity === "week"
                 ? summaryEl.dataset.weekSummary || ""
                 : summaryEl.dataset.daySummary || "";
           } else if (granularity === "week") {
-            summaryEl.textContent = `${stats.visibleTotal} filtered results · ${stats.bins} weeks · peak ${stats.peak} / week`;
+            summaryEl.textContent = `${stats.visibleTotal} filtered since ${sinceLabel} · ${stats.bins} weeks · peak ${stats.peak}/wk`;
           } else {
-            summaryEl.textContent = `${stats.visibleTotal} filtered results · ${stats.bins} days (${stats.activeBins} active) · peak ${stats.peak} / day`;
+            summaryEl.textContent = `${stats.visibleTotal} filtered since ${sinceLabel} · ${stats.bins} days (${stats.activeBins} active) · peak ${stats.peak}/day`;
           }
         }
       }

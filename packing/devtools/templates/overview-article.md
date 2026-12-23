@@ -26,6 +26,8 @@ proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
 
 <h2 id="news" class="site-title">News</h2>
 
+{{ACTIVITY_CHART}}
+
 {{NEWS_PREVIEW}}
 
 <p class="site-action-row site-more"><a class="site-action" href="news.html" data-news-carry>All News{{ARROW_RIGHT}}</a></p>

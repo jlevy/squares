@@ -1,15 +1,16 @@
-"""Server-rendered Results Activity stacked bar chart (`results.html`).
+"""Server-rendered Results Activity stacked bar chart (`news.html` and homepage `#news`).
 
-Renders a continuous timeline of registered results in both Weekly (Monday-anchored) and
-Daily granularities as inline SVGs. Within each bar, segments stack monotonically by
-significance from S5 (darkest, most saturated) at the baseline up to S1 (lightest) at the
-top, color-coded by five semantic result-type groups drawn from the site's OKLCH hue
-tokens (`paper-design.md`, Results Activity Chart).
+Renders a continuous timeline of registered results grouped by their **official
+publication or announcement date** (`result.dated`, not website import date) in both
+Weekly (Monday-anchored) and Daily granularities as inline SVGs. Within each bar,
+segments stack monotonically by significance from S5 (darkest, most saturated) at the
+baseline up to S1 (lightest) at the top, color-coded by five semantic result-type groups
+drawn from the site's OKLCH hue tokens (`paper-design.md`, Results Activity Chart).
 
 With JavaScript disabled, the initial Weekly chart and legend render cleanly with zero
-layout shift. `packing/devtools/overview/activity-chart.js` enhances the figure with the
-By Week / By Day toggle, clickable type legend filters (with dynamic re-stacking and
-y-axis rescaling), and an accessible hover/focus tooltip.
+layout shift and identical geometry. `packing/devtools/overview/activity-chart.js`
+enhances the figure with the By Week / By Day toggle, clickable type legend filters
+(with dynamic re-stacking and y-axis rescaling), and an accessible hover/focus tooltip.
 """
 
 from __future__ import annotations
@@ -28,6 +29,11 @@ if TYPE_CHECKING:
 
 #: Significance scores ordered from baseline (bottom, darkest) to top (lightest).
 SIGNIFICANCE_ORDER: tuple[int, ...] = (5, 4, 3, 2, 1)
+
+#: Start of the continuous modern research series. Earlier classical literature results
+#: (e.g., 1979-2018) are stated transparently in the subtitle rather than distorting a
+#: uniform weekly/daily calendar axis across nearly five decades.
+SERIES_START = date(2026, 1, 1)
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,13 +88,14 @@ _KIND_TO_GROUP: dict[str, TypeGroup] = {
     kind: group for group in TYPE_GROUPS for kind in group.kinds
 }
 
-#: SVG coordinate geometry shared by both Weekly and Daily views so toggling never shifts.
-VIEW_WIDTH = 1040
-VIEW_HEIGHT = 228
-PAD_LEFT = 36
-PAD_RIGHT = 14
-PAD_TOP = 14
-PAD_BOTTOM = 28
+#: SVG coordinate geometry tuned to the `.site-news` column (~700px desktop) so text
+#: renders at crisp ~1:1 CSS pixels and toggling between Weekly and Daily never shifts.
+VIEW_WIDTH = 700
+VIEW_HEIGHT = 196
+PAD_LEFT = 32
+PAD_RIGHT = 10
+PAD_TOP = 12
+PAD_BOTTOM = 26
 PLOT_WIDTH = VIEW_WIDTH - PAD_LEFT - PAD_RIGHT
 PLOT_HEIGHT = VIEW_HEIGHT - PAD_TOP - PAD_BOTTOM
 PLOT_BOTTOM = PAD_TOP + PLOT_HEIGHT
@@ -126,6 +133,26 @@ def type_group_for_kind(kind: str) -> TypeGroup:
     return group
 
 
+def publication_day(result: Result) -> date:
+    """Official publication or announcement date (`result.dated`), not import date."""
+    from devtools import overview_sections  # noqa: PLC0415
+
+    _, raw = result.dated
+    return date.fromisoformat(overview_sections.first_day(raw))
+
+
+def partition_by_era(results: Iterable[Result]) -> tuple[list[Result], list[Result]]:
+    """Split results into `(modern, earlier)` around `SERIES_START`."""
+    modern: list[Result] = []
+    earlier: list[Result] = []
+    for result in results:
+        if publication_day(result) >= SERIES_START:
+            modern.append(result)
+        else:
+            earlier.append(result)
+    return modern, earlier
+
+
 def _short_date(day: date) -> str:
     return f"{day.day} {day.strftime('%b')}"
 
@@ -154,9 +181,6 @@ def nice_y_max(peak: int) -> tuple[int, tuple[int, ...]]:
             break
     step = max(1, step)
     top = int(math.ceil(peak / step) * step)
-    if top == peak and peak >= 4:
-        # Leave slight breathing room above the tallest bar only when it sits flush.
-        top = peak
     ticks = tuple(range(0, top + 1, step))
     return top, ticks
 
@@ -166,7 +190,7 @@ def bucket_results(
     *,
     granularity: str,
 ) -> tuple[ActivityBucket, ...]:
-    """Aggregate registered results into continuous `'week'` or `'day'` calendar buckets."""
+    """Aggregate results by official publication date into continuous week or day bins."""
     from devtools import overview_sections  # noqa: PLC0415
 
     if granularity not in {"week", "day"}:
@@ -174,7 +198,7 @@ def bucket_results(
 
     records: list[tuple[date, int, str]] = []
     for result in results:
-        day = overview_sections.landed_day(result)
+        day = publication_day(result)
         sig = overview_sections.significance(result)
         group = type_group_for_kind(str(result.record["kind"]))
         records.append((day, sig, group.key))
@@ -257,33 +281,36 @@ def _x_axis_ticks(
     ticks: list[tuple[int, str]] = []
     seen_months: set[tuple[int, int]] = set()
     if granularity == "week":
+        min_gap = 3 if len(buckets) > 16 else 2
         for index, bucket in enumerate(buckets):
-            # Mark the first week containing a new month (or every 2nd week if <= 8 weeks).
             anchor_date = bucket.end if bucket.start.month != bucket.end.month else bucket.start
             ym = (anchor_date.year, anchor_date.month)
             if ym not in seen_months:
                 seen_months.add(ym)
                 label = f"{anchor_date.strftime('%b')} {anchor_date.day}"
                 ticks.append((index, label))
-            elif len(buckets) <= 20 and index % 2 == 0:
+            elif len(buckets) <= 24 and index % min_gap == 0:
                 ticks.append((index, f"{bucket.start.strftime('%b')} {bucket.start.day}"))
-        # Deduplicate ticks that sit too close together (within 1 index when >12 weeks).
-        if len(buckets) > 12:
+        if len(buckets) > 10:
             pruned: list[tuple[int, str]] = []
             for idx, lbl in ticks:
-                if not pruned or idx - pruned[-1][0] >= 2:
+                if not pruned or idx - pruned[-1][0] >= min_gap:
                     pruned.append((idx, lbl))
             ticks = pruned
+        if ticks and len(buckets) - 1 - ticks[-1][0] >= min_gap:
+            last = buckets[-1].start
+            ticks.append((len(buckets) - 1, f"{last.strftime('%b')} {last.day}"))
         return ticks
 
-    # Daily: place ticks on the 1st of each month, plus the first and last days if far enough.
+    # Daily: place ticks on the 1st and 15th of each month with comfortable spacing.
+    min_day_gap = max(12, len(buckets) // 9)
     for index, bucket in enumerate(buckets):
         day = bucket.start
         if index == 0 or day.day in {1, 15}:
             label = f"{day.strftime('%b')} {day.day}"
-            if not ticks or index - ticks[-1][0] >= 10:
+            if not ticks or index - ticks[-1][0] >= min_day_gap:
                 ticks.append((index, label))
-    if ticks and len(buckets) - 1 - ticks[-1][0] >= 8:
+    if ticks and len(buckets) - 1 - ticks[-1][0] >= min_day_gap:
         last = buckets[-1].start
         ticks.append((len(buckets) - 1, f"{last.strftime('%b')} {last.day}"))
     return ticks
@@ -295,15 +322,15 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
     y_max, y_ticks = nice_y_max(peak)
     count = max(1, len(buckets))
     slot = PLOT_WIDTH / count
-    gap = max(1.0, min(8.0, slot * 0.24)) if granularity == "week" else max(0.6, slot * 0.18)
-    bar_width = max(1.5, slot - gap)
+    gap = max(1.0, min(7.0, slot * 0.24)) if granularity == "week" else max(0.5, slot * 0.18)
+    bar_width = max(1.4, slot - gap)
     scale = PLOT_HEIGHT / y_max if y_max > 0 else 0.0
 
     parts: list[str] = [
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" class="site-activity-svg" '
             f'viewBox="0 0 {VIEW_WIDTH} {VIEW_HEIGHT}" '
-            f'role="img" aria-label="Registered results per {granularity}, stacked from S5 '
+            f'role="img" aria-label="Published results per {granularity}, stacked from S5 '
             f"(most significant, darkest) at the bottom to S1 (lightest) at the top, "
             f'color-coded by result type" '
             f'data-activity-svg="{granularity}" '
@@ -322,7 +349,7 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
             f'x2="{VIEW_WIDTH - PAD_RIGHT}" y2="{y:.2f}"/>'
         )
         parts.append(
-            f'<text class="site-activity-ylabel" x="{PAD_LEFT - 7}" '
+            f'<text class="site-activity-ylabel" x="{PAD_LEFT - 6}" '
             f'y="{y + 3.5:.2f}" text-anchor="end">{tick}</text>'
         )
     parts.append("</g>")
@@ -337,7 +364,7 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
         )
         parts.append(
             f'<text class="site-activity-xlabel" x="{cx:.2f}" '
-            f'y="{PLOT_BOTTOM + 18}" text-anchor="middle">{html.escape(label)}</text>'
+            f'y="{PLOT_BOTTOM + 17}" text-anchor="middle">{html.escape(label)}</text>'
         )
     parts.append("</g>")
 
@@ -387,13 +414,22 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
 
 
 def render_activity_chart(overview: Overview) -> str:
-    """Render the complete Results Activity stacked bar chart figure for `results.html`."""
-    weekly = bucket_results(overview.results, granularity="week")
-    daily = bucket_results(overview.results, granularity="day")
+    """Render the Results Activity stacked bar chart figure for News and homepage `#news`."""
+    modern, earlier = partition_by_era(overview.results)
+    weekly = bucket_results(modern, granularity="week")
+    daily = bucket_results(modern, granularity="day")
     if not weekly:
         return ""
 
-    total = len(overview.results)
+    first_pub = min(publication_day(r) for r in modern)
+    since_label = first_pub.strftime("%b %Y")
+    earlier_note = ""
+    if earlier:
+        years = [publication_day(r).year for r in earlier]
+        min_year, max_year = min(years), max(years)
+        span = f"{min_year}\u2013{max_year}" if min_year != max_year else str(min_year)
+        earlier_note = f" (+ {len(earlier)} earlier, {span})"
+
     week_peak = max((b.total for b in weekly), default=0)
     day_peak = max((b.total for b in daily), default=0)
     active_days = sum(1 for b in daily if b.total > 0)
@@ -402,17 +438,22 @@ def render_activity_chart(overview: Overview) -> str:
         for _, gkey, n in bucket.cells:
             type_totals[gkey] += n
 
-    week_summary = f"{total} results · {len(weekly)} weeks · peak {week_peak} / week"
+    week_summary = (
+        f"{len(modern)} published since {since_label}{earlier_note} \u00b7 "
+        f"{len(weekly)} weeks \u00b7 peak {week_peak}/wk"
+    )
     day_summary = (
-        f"{total} results · {len(daily)} days ({active_days} active) · peak {day_peak} / day"
+        f"{len(modern)} published since {since_label}{earlier_note} \u00b7 "
+        f"{len(daily)} days ({active_days} active) \u00b7 peak {day_peak}/day"
     )
 
     legend_buttons = "".join(
         f'<button type="button" class="site-activity-type-btn" '
-        f'data-activity-type="{group.key}" aria-pressed="true">'
+        f'data-activity-type="{group.key}" aria-pressed="true" '
+        f'title="{html.escape(group.label, quote=True)}">'
         f'<span class="site-activity-swatch" data-type="{group.key}" data-s="4" '
         f'aria-hidden="true"></span>'
-        f'<span class="site-activity-type-name">{html.escape(group.label)}</span>'
+        f'<span class="site-activity-type-name">{html.escape(group.short_label)}</span>'
         f'<span class="site-activity-type-count" data-activity-type-count="{group.key}">'
         f"{type_totals[group.key]}</span>"
         f"</button>"
@@ -428,11 +469,12 @@ def render_activity_chart(overview: Overview) -> str:
     daily_svg = _render_svg(daily, granularity="day")
 
     return (
-        '<figure class="site-activity site-wide" data-activity-chart data-granularity="week">\n'
+        '<figure class="site-activity" data-activity-chart data-granularity="week">\n'
         '<div class="site-activity-head">\n'
         '<div class="site-activity-title-group">\n'
-        '<h2 class="site-activity-title">Results Over Time</h2>\n'
+        '<p class="site-activity-title">Published Results Over Time</p>\n'
         f'<p class="site-activity-summary" data-activity-summary '
+        f'data-since-label="{html.escape(since_label, quote=True)}" '
         f'data-week-summary="{html.escape(week_summary, quote=True)}" '
         f'data-day-summary="{html.escape(day_summary, quote=True)}">'
         f"{html.escape(week_summary)}</p>\n"
@@ -462,7 +504,7 @@ def render_activity_chart(overview: Overview) -> str:
         '<div class="site-activity-ramp" aria-label="Shading from S5 darkest at bottom '
         'to S1 lightest at top">\n'
         '<span class="site-activity-ramp-label">S5 (bottom)</span>\n'
-        f'<span class="site-activity-ramp-bar" aria-hidden="true">{ramp_swatches}</span>\n'
+        f'<span class="site-activity-ramp-bar" aria-hidden="true">{ramp_swatches}</span>'
         '<span class="site-activity-ramp-label">S1 (top)</span>\n'
         "</div>\n"
         "</figcaption>\n"
