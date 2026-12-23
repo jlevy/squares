@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 232
+version: 233
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -139,7 +139,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T08:17:04.896Z
+updated_at: 2026-12-23T08:46:30.229Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -353,3 +353,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 ~08:25Z: lane-r30 reported: draft PR 1380 (review of 1368, 1360, 1364; head 4d6ee71c, CI green). Verdict: no error located, s(30) = 6 NOT confirmed. Verified here: pins, the reduction (33-mark cover proved independently, 2,751 classes recomputed and equal). Reproduced with the producer's solvers: 280 of 2,751 classes incl. all 164 conditional ones. Not verified: the group-width lemma's proof (F2 major, about 100 KB of estimates, false for closed tiles at side 6), and no clean-room class checker (F1 major: one implementation, no certificates; full replay about 4.8 CPU-hours). Lane resumed to list one post-freeze program and one ordering deviation its report named but the review omitted; merge after CI on that commit. Review lane think-82os lane-r1379 launched for issue 1379 (cyanseek).
 
 2026-12-23 ~08:40Z: PR 1378 merged (review of 1363 and 1373, lane-rlb, think-ofdu closed). 1363 s(29) > 5.849: verified here on two engines that share no code (source's verify.py 1,255/1,255 classes, ledger byte-identical; clean-room engine 1,255/1,255, 421 CPU-s), pin a6fbedaa. 1373 (s(29) > 5.890, s(41) > 6.850, s(42) > 6.900, pin 22935988): covers exact and complete, exclusion sampled only (321/20,535, 293/37,526, 301/3,611; clean-room engine reached 107 of the 301 at n=42); no defect found; full replay about 5 CPU-hours with the source's engine. F2: 1373's mark_prover.cpp overlaps 1363's MIT exclude.cpp (token ratio 0.681, 29 common runs of 40+ tokens; baseline 0.199 and 0 runs) under a clean-room header with no attribution, repository unlicensed. Owner questions: record order and credit at n=29, authorise the 5 CPU-hour replay, ask 1373's author for licence and acknowledgement, credit strings.
+
+2026-12-23 ~09:15Z: lane-t1379 reported: draft PR 1381 (issue 1379 entered, import bead think-iu7p, main read through 5b04d678; three files). Its first head was green; after merging main the head 29209464 failed `frontend` on a 901 s hang in "site table layout in Chromium" (test_site_result_columns at 1280, setup past 60 s), packing-required after it; 14 other checks pass. Not re-run (owner permission needed); plan: merge main into the branch once PR 1380 lands, which re-tests it. Mapping: 832 claim 28.9340142 against main's 28.896296516031 (T-180; the issue's "previous" 28.931751402 is from 1290's unreplayed table, not on main); other five exceed T-458 by 3.7e-6 to 2.0e-5; uniform claim would move only 1014, 1015, 1016 within n <= 1024. cyanseek/square-contraction-bounds 89fe5c63 has no licence file. PR 1380 (n=30 review) correction commit 8ab0c8a8 in CI.
