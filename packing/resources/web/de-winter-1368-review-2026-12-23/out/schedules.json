@@ -1,0 +1,44 @@
+{
+ "counts": {
+  "schedule": 1034,
+  "extra": 1553,
+  "views-rank": 164,
+  "views": 0,
+  "remaining": 0
+ },
+ "mask_mismatches": 0,
+ "partition_ok": true,
+ "order_is_permutation": true,
+ "first_164_of_order_are_the_conditional_classes": true,
+ "six_row_family": {
+  "classes": 108,
+  "all_conditional": true,
+  "equal_to_first_108_of_order": true
+ },
+ "reference_rows": 2751,
+ "reference_rows_pass_and_closed": 2751,
+ "nodes": 1360510,
+ "terminals": 5470722,
+ "recorded_cpu_seconds": 23108.4,
+ "recorded_cpu_seconds_conditional": 6678.8,
+ "largest_recorded_cpu_seconds": 247.6,
+ "distinct_modes": [
+  3989,
+  12037,
+  28421,
+  61189,
+  454405,
+  978693,
+  1044229,
+  2027269,
+  4124421,
+  26144517,
+  26210053
+ ],
+ "classes_using_the_width_cut": {
+  "schedule": 0,
+  "extra": 0,
+  "views-rank": 164
+ },
+ "pass": true
+}

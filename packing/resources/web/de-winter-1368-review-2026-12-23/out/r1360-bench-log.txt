@@ -1,0 +1,55 @@
+5.98 replay, bench 64 classes, 1 workers. Output r1360-bench.csv
+g++ -std=c++17 -O3 -DNDEBUG -DBINS=56 -march=native -mprefer-vector-width=512 co1360/s30_598_dec21/driver.cc -o tmp/tmpan52fqp4/s30_56
+PASS zero-budget negative control on mesh 56
+Mesh 56 controls 
+PASS 2751 classes, including 45 extra reflection cuts
+PASS 25 feasible centres retained through propagation and four line restrictions
+PASS strict chord bounds, tied endpoints and one-unit overlap
+PASS rational exit, boundary segment and empty polygon
+PASS signed excursions, common height and exchanged axes
+PASS 8 rigid motions of a strict 29-square packing retained in the coarse, fine, wall and slab tests plus both chains
+Mesh 56 audit 
+Angle and endpoint checks 4152, supports 930048, reach bounds 24912
+Direct vs optimized clipping 179256, changed 29187, emptied 2221
+Occupied rectangle and wall controls in four directions
+PASS additional checks on mesh 56
+PASS original vs optimized fine updates on 392 pairs, 156 positive scores
+g++ -std=c++17 -O3 -DNDEBUG -DBINS=64 -march=native -mprefer-vector-width=512 co1360/s30_598_dec21/driver.cc -o tmp/tmpan52fqp4/s30_64
+PASS zero-budget negative control on mesh 64
+Mesh 64 controls 
+PASS 2751 classes, including 45 extra reflection cuts
+PASS 25 feasible centres retained through propagation and four line restrictions
+PASS strict chord bounds, tied endpoints and one-unit overlap
+PASS rational exit, boundary segment and empty polygon
+PASS signed excursions, common height and exchanged axes
+PASS 8 rigid motions of a strict 29-square packing retained in the coarse, fine, wall and slab tests plus both chains
+Mesh 64 audit 
+Angle and endpoint checks 4160, supports 1064960, reach bounds 24960
+Direct vs optimized clipping 204864, changed 33688, emptied 2537
+Occupied rectangle and wall controls in four directions
+PASS additional checks on mesh 64
+PASS original vs optimized fine updates on 392 pairs, 156 positive scores
+PASS 2112 initial polygons. Implications, contradictions, nearest-mark splits 221738 9450 42716
+Initialization certificates took 1.171 CPU seconds
+cover of t in [0, 5/12]: PASS {'pieces': 30, 'sweeps': 4, 'strips': 26, 'first': ['0', '1/256', 'sweep'], 'failed': []}
+Bernstein tests 4380 subdivisions 0
+CLOSED COVER AT SIDE 6 PROVED (marks 33, modified: drop [] shift [])
+Setup and controls passed in 47.0 s
+1/64 classes complete in 23.6 s
+3/64 classes complete in 47.6 s
+5/64 classes complete in 59.8 s
+7/64 classes complete in 78.2 s
+9/64 classes complete in 90.4 s
+13/64 classes complete in 104.5 s
+16/64 classes complete in 119.7 s
+20/64 classes complete in 134.4 s
+25/64 classes complete in 146.7 s
+31/64 classes complete in 159.7 s
+39/64 classes complete in 172.3 s
+48/64 classes complete in 185.0 s
+64/64 classes complete in 195.3 s
+MATCH 64 classes. Times, memory and node budgets omitted.
+Nodes 6393 terminals 39988 stalled 0 failed 0
+Class CPU 65.881 s, class wall 195.292 s, end-to-end 242.379 s, largest search process 28784 KiB
+Estimated full time at this throughput including setup 145.4 minutes. This is a sample estimate.
+SUBSET PASS 64 classes. No global bound inferred.

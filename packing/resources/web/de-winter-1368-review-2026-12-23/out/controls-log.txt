@@ -1,0 +1,74 @@
+PASS file hashes
+PASS marks=33 intervals=73 max_depth=9
+PASS polygons=2112 edges=47334 splits=312166 max_depth=6
+Ordinary 1034 extra 1553 conditional 164 open 0
+Checking 56 bins
+PASS 2751 classes, including 45 extra reflection cuts
+PASS 25 feasible centres retained through propagation and four line restrictions
+PASS strict chord bounds, tied endpoints and one-unit overlap
+PASS rational exit, boundary segment and empty polygon
+PASS signed excursions, common height and exchanged axes
+PASS 8 rigid motions of a strict 29-square packing retained in the coarse, fine, wall and slab tests plus both chains
+Angle and endpoint checks 4152, supports 930048, reach bounds 24912
+Direct vs optimized clipping 179256, changed 29187, emptied 2221
+Occupied rectangle and wall controls in four directions
+PASS additional checks on mesh 56
+PASS original vs optimized fine updates on 392 pairs, 156 positive scores
+Checking 64 bins
+PASS 2751 classes, including 45 extra reflection cuts
+PASS 25 feasible centres retained through propagation and four line restrictions
+PASS strict chord bounds, tied endpoints and one-unit overlap
+PASS rational exit, boundary segment and empty polygon
+PASS signed excursions, common height and exchanged axes
+PASS 8 rigid motions of a strict 29-square packing retained in the coarse, fine, wall and slab tests plus both chains
+Angle and endpoint checks 4160, supports 1064960, reach bounds 24960
+Direct vs optimized clipping 204864, changed 33688, emptied 2537
+Occupied rectangle and wall controls in four directions
+PASS additional checks on mesh 64
+PASS original vs optimized fine updates on 392 pairs, 156 positive scores
+PASS 20000 outward crossing enclosures
+PASS 24 two-arm boundary checks, 4968 signed-path comparisons across axes and height reflections
+PASS 64 bin bounds, 48 boundary decisions, 8 mode comparisons
+PASS 3801 exact envelope comparisons, 2959 strict overestimates, 1479 negative mandatory areas, 2134 positive optional areas, 159 empty, 136 declined
+PASS 6468 mandatory decisions in all
+PASS preliminary checks
+PASS 4096 point sets and all four quarter-turn steps
+PASS 12473 exact angular exclusions and 2680 far pairs
+PASS 65536 embedded graphs, 37823 matchable
+PASS 120 full graphs, 24557 forced-edge checks, 98 matchable
+PASS 32768 exact rational intersection checks
+PASS all 16 four-view patterns
+PASS 16384 interval groups 9805 universal 1492 excluded 5087 mixed 6585 reversed
+PASS 2751 classes, including 45 extra reflection cuts
+PASS 25 feasible centres retained through propagation and four line restrictions
+PASS strict chord bounds, tied endpoints and one-unit overlap
+PASS rational exit, boundary segment and empty polygon
+PASS signed excursions, common height and exchanged axes
+PASS 8 rigid motions of a strict 29-square packing retained in the coarse, fine, wall and slab tests plus the old and new chain tests
+Angle and endpoint checks 4160, supports 1064960, reach bounds 24960
+Direct vs optimized clipping 204864, changed 33688, emptied 2537
+Occupied rectangle and wall controls in four directions
+PASS additional checks on mesh 64
+PASS original vs optimized fine updates on 392 pairs, 156 positive scores
+PASS rational estimates for slope 1/9
+{'words': 115, 'assignments': 6656, 'sign or gap': 4990, 'branches': 54, 'direct': 1655, 'split': 11}
+PASS
+135024 0000000, high-slope trials 16, closed
+145023 000000, high-slope trials 13, closed
+145032 001000, high-slope trials 12, closed
+Cases 1666, closed directly at n=30,54,99: 1626, 32, 5, diagonal splits 1, high-slope trials 41, unresolved 0
+PASS
+PASS 33078 rank interval checks against full sorting, 13653 narrow
+PASS 2751 classes, including 45 extra reflection cuts
+PASS 25 feasible centres retained through propagation and four line restrictions
+PASS strict chord bounds, tied endpoints and one-unit overlap
+PASS rational exit, boundary segment and empty polygon
+PASS signed excursions, common height and exchanged axes
+PASS 549120 projected widths and 2084160 mark radii at rational angles
+PASS 8 rigid motions of a strict 29-square packing retained in the coarse, fine, wall and slab tests plus the old and new chain tests
+PASS 33078 rank interval checks against full sorting, 13653 narrow
+Angle and endpoint checks 4160, supports 1064960, reach bounds 24960
+Direct vs optimized clipping 204864, changed 33688, emptied 2537
+Occupied rectangle and wall controls in four directions
+PASS additional checks on mesh 64
+PASS original vs optimized fine updates on 392 pairs, 156 positive scores

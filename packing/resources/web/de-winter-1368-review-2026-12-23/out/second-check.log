@@ -1,0 +1,7 @@
+40384 axis choices, 9056 left over 202 vacancy patterns
+small_tilt: 9056 cases, 0 open
+groups: 9056 cases, 0 open
+pair rule unit test: 4919472 separated pairs (closest 1.7e-07), true position lost 0 times
+rows: smallest value 6.5e-10 (must not be negative)
+1235 s
+SECOND CHECK PASS
