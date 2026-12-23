@@ -3,9 +3,9 @@ type: is
 id: is-01magmchcx46a52ncpmgme52ew
 title: Blind stage-4 review of issues 1363 and 1373 (lower bounds at n=29, 41, 42)
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-rlb
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T05:01:06.845Z
-updated_at: 2026-12-23T08:15:48.766Z
+updated_at: 2026-12-23T08:17:03.942Z
 started_at: 2026-12-23T05:01:09.437Z
+closed_at: 2026-12-23T08:17:03.942Z
+close_reason: Review merged in PR 1378
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 231
+version: 232
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -139,7 +139,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T08:16:34.334Z
+updated_at: 2026-12-23T08:17:04.896Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -351,3 +351,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 07:52Z cycle: main ac282685 (PRs 1376 and 1374 merged this hour). Sweep (intake1223e.log): 23 unowned (from 54); new issue 1379 (cyanseek, 07:29Z: six strict lower bounds incl. s(832) > 28.9340142, wider contraction range for k^2-d) and main's own merges unread. Triage lane think-pw1d lane-t1379 launched; its stage-4 review waits for a free review slot. Draft PRs open from running review lanes: 1377 (1357), 1378 (1363/1373); n=30 and 1375 lanes have no PR yet.
 
 2026-12-23 ~08:25Z: lane-r30 reported: draft PR 1380 (review of 1368, 1360, 1364; head 4d6ee71c, CI green). Verdict: no error located, s(30) = 6 NOT confirmed. Verified here: pins, the reduction (33-mark cover proved independently, 2,751 classes recomputed and equal). Reproduced with the producer's solvers: 280 of 2,751 classes incl. all 164 conditional ones. Not verified: the group-width lemma's proof (F2 major, about 100 KB of estimates, false for closed tiles at side 6), and no clean-room class checker (F1 major: one implementation, no certificates; full replay about 4.8 CPU-hours). Lane resumed to list one post-freeze program and one ordering deviation its report named but the review omitted; merge after CI on that commit. Review lane think-82os lane-r1379 launched for issue 1379 (cyanseek).
+
+2026-12-23 ~08:40Z: PR 1378 merged (review of 1363 and 1373, lane-rlb, think-ofdu closed). 1363 s(29) > 5.849: verified here on two engines that share no code (source's verify.py 1,255/1,255 classes, ledger byte-identical; clean-room engine 1,255/1,255, 421 CPU-s), pin a6fbedaa. 1373 (s(29) > 5.890, s(41) > 6.850, s(42) > 6.900, pin 22935988): covers exact and complete, exclusion sampled only (321/20,535, 293/37,526, 301/3,611; clean-room engine reached 107 of the 301 at n=42); no defect found; full replay about 5 CPU-hours with the source's engine. F2: 1373's mark_prover.cpp overlaps 1363's MIT exclude.cpp (token ratio 0.681, 29 common runs of 40+ tokens; baseline 0.199 and 0 runs) under a clean-room header with no attribution, repository unlicensed. Owner questions: record order and credit at n=29, authorise the 5 CPU-hour replay, ask 1373's author for licence and acknowledgement, credit strings.
