@@ -5,7 +5,7 @@ title: "Blind stage-4 review of issue 1379 (cyanseek: six strict lower bounds in
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1379
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T08:16:02.973Z
-updated_at: 2026-12-23T09:02:20.287Z
+updated_at: 2026-12-23T09:30:19.772Z
 started_at: 2026-12-23T08:16:23.601Z
 ---
 
@@ -37,3 +37,5 @@ Standing on main: 832 T-180 a(832) = 28.896296516031...; 833, 891, 892, 952, 953
 For the owner, not decided: credit for the three-name line; evidence class; whether the general statement is recorded as a family and with what scope (F7); whether the five small gains are recorded; which baseline is stated at 832; whether the input inequality is stated on the record.
 
 Cost: about 17 CPU-minutes. packing-validate --edit passed locally (71 of 71, type floor 379.5 s over its 240 s ceiling under load, reported not failed).
+
+Final state, 2026-12-23: main was merged into the branch once more after two other reviews landed (rows of both sides kept; render_document_map --check passes). PR 1383 head 40e298f2b2fe1b28fb50250be0cc55838f9dfaa0; hosted CI green on that head (16 of 16 non-skipped checks, among them validate, typecheck, suite-a to suite-d, frontend, merges-into-base, packing-required, pages-required). Main then moved again with the triage of this issue (pull request 1381, disjoint files; merge-tree clean). Draft, not marked ready, not merged; no issue comment posted. Worktree removed.
