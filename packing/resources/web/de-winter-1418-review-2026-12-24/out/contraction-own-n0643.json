@@ -1,0 +1,22 @@
+{
+ "format": "contraction-margin-v1",
+ "n": 643,
+ "certificate": {
+  "label": "issue1418",
+  "input": "witness-center-basis",
+  "path": "n-0643.yaml",
+  "outside_repository": true,
+  "sha256": "17a5f5fc9e046ccaac8143c6447d6c6d79bf5ee952d9271758d160e914f663e7"
+ },
+ "side": "2582627026661096394353/100000000000000000000",
+ "lambda_star": "25000000000000000000/25000000000000152977",
+ "one_minus_lambda_star": "6.119080e-15",
+ "binding_pair": [
+  512,
+  532
+ ],
+ "contracted_side": "1291313513330548078149/50000000000000305954",
+ "margin": "401033909657534543118938881/2500000000000015297700000000000000000000",
+ "margin_float": "1.604136e-13",
+ "cpu_seconds": 5.21
+}

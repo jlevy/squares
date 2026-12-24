@@ -1,0 +1,143 @@
+{
+ "program": "r1395_parent.py",
+ "python": "3.14.7",
+ "bounds": [
+  0.01,
+  0.05,
+  0.1,
+  0.25,
+  0.5
+ ],
+ "cap": 0.5,
+ "inputs": [
+  {
+   "label": "issue1418-461",
+   "file": "n-0461.yaml",
+   "sha256": "a24d700806e573928e19580fa53226c59d2f6838f321f4b2296cecfa64c7ddd9",
+   "id": "W-n461-20261224",
+   "n": 461,
+   "side": 21.927120788305732
+  },
+  {
+   "label": "standing-381",
+   "file": "n-0381.yaml",
+   "sha256": "2fe6e2b43b10bca1235a91280ca2735ca14f8161cac230d1c14c1f611208c195",
+   "id": "W-n1024-n0381",
+   "n": 381,
+   "side": 19.974739818807407
+  }
+ ],
+ "small": "standing-381",
+ "large": "issue1418-461",
+ "m": 381,
+ "n": 461,
+ "side_small": 19.974739818807407,
+ "side_large": 21.927120788305732,
+ "side_difference": 1.952380969498325,
+ "k": 2,
+ "shifts_per_axis": [
+  0.0,
+  0.9761904847491625,
+  1.952380969498325
+ ],
+ "tilted_of_small": 129,
+ "tilted_of_large": 201,
+ "best_symmetry": "anti-transpose",
+ "best": {
+  "within": {
+   "0.01": 191,
+   "0.05": 214,
+   "0.1": 264,
+   "0.25": 364,
+   "0.5": 381
+  },
+  "median": 0.009699442544343299,
+  "largest": 0.44548035300140576,
+  "total_squared": 4.68748373617518,
+  "within_0.1_and_1_degree": 217,
+  "within_0.1_and_5_degrees": 249,
+  "tilted_of_small": 129,
+  "tilted_within_0.1": 38,
+  "tilted_within_0.1_and_1_degree": 3,
+  "tilted_within_0.1_and_5_degrees": 35,
+  "capped": {
+   "within": {
+    "0.01": 191,
+    "0.05": 214,
+    "0.1": 264,
+    "0.25": 364,
+    "0.5": 381
+   },
+   "median": 0.009699442544343299,
+   "largest": 0.44548035300140576,
+   "total_squared": 4.68748373617518,
+   "within_0.1_and_1_degree": 217,
+   "within_0.1_and_5_degrees": 249,
+   "tilted_of_small": 129,
+   "tilted_within_0.1": 38,
+   "tilted_within_0.1_and_1_degree": 3,
+   "tilted_within_0.1_and_5_degrees": 35
+  },
+  "shared_shift": {
+   "within": {
+    "0.01": 8,
+    "0.05": 185,
+    "0.1": 214,
+    "0.25": 299,
+    "0.5": 368
+   },
+   "median": 0.05340601931926,
+   "largest": 19.950946294703346,
+   "total_squared": 2417.8700583778896,
+   "within_0.1_and_1_degree": 190,
+   "within_0.1_and_5_degrees": 207,
+   "tilted_of_small": 129,
+   "tilted_within_0.1": 18,
+   "tilted_within_0.1_and_1_degree": 0,
+   "tilted_within_0.1_and_5_degrees": 17,
+   "shift": [
+    0.9761904847491625,
+    0.0
+   ]
+  }
+ },
+ "best_symmetry_capped": "anti-transpose",
+ "best_capped": {
+  "within": {
+   "0.01": 191,
+   "0.05": 214,
+   "0.1": 264,
+   "0.25": 364,
+   "0.5": 381
+  },
+  "median": 0.009699442544343299,
+  "largest": 0.44548035300140576,
+  "total_squared": 4.68748373617518,
+  "within_0.1_and_1_degree": 217,
+  "within_0.1_and_5_degrees": 249,
+  "tilted_of_small": 129,
+  "tilted_within_0.1": 38,
+  "tilted_within_0.1_and_1_degree": 3,
+  "tilted_within_0.1_and_5_degrees": 35
+ },
+ "per_symmetry_within_0.1": {
+  "identity": 174,
+  "flip-x": 223,
+  "flip-y": 182,
+  "rotate-180": 251,
+  "transpose": 172,
+  "transpose-flip-x": 177,
+  "transpose-flip-y": 243,
+  "anti-transpose": 264
+ },
+ "per_symmetry_within_0.1_capped": {
+  "identity": 173,
+  "flip-x": 223,
+  "flip-y": 183,
+  "rotate-180": 251,
+  "transpose": 171,
+  "transpose-flip-x": 178,
+  "transpose-flip-y": 243,
+  "anti-transpose": 264
+ }
+}

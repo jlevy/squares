@@ -1,0 +1,95 @@
+{
+ "program": "r1418_parent_tilted.py",
+ "python": "3.14.7",
+ "inputs": [
+  {
+   "label": "issue1418-759",
+   "file": "n-0759.yaml",
+   "sha256": "5b1c8d4f1c1fa969b5717504c5a5e8616c299f5a0cbe0e059360f32de03c869d",
+   "id": "W-n759-20261224",
+   "n": 759,
+   "side": 27.965809428793154
+  },
+  {
+   "label": "standing-815",
+   "file": "n-0815.yaml",
+   "sha256": "f0469f5ac62844bb4baf01acc0f033a8ef6cdd3c8c0904d7a278f19175532b14",
+   "id": "W-n1024-n0815",
+   "n": 815,
+   "side": 28.960502311160784
+  }
+ ],
+ "small": "issue1418-759",
+ "large": "standing-815",
+ "m": 759,
+ "n": 815,
+ "side_difference": 0.9946928823676302,
+ "k": 1,
+ "tilted_of_small": 272,
+ "symmetry_with_most_tilted_found": "transpose-flip-x",
+ "most_tilted_found": {
+  "within_0.01": 483,
+  "within_0.1": 693,
+  "tilted_within_0.1": 209,
+  "tilted_within_0.1_and_1_degree": 121,
+  "tilted_within_0.1_and_5_degrees": 209
+ },
+ "per_symmetry": {
+  "identity": {
+   "within_0.01": 27,
+   "within_0.1": 414,
+   "tilted_within_0.1": 44,
+   "tilted_within_0.1_and_1_degree": 0,
+   "tilted_within_0.1_and_5_degrees": 0
+  },
+  "flip-x": {
+   "within_0.01": 58,
+   "within_0.1": 342,
+   "tilted_within_0.1": 25,
+   "tilted_within_0.1_and_1_degree": 0,
+   "tilted_within_0.1_and_5_degrees": 0
+  },
+  "flip-y": {
+   "within_0.01": 476,
+   "within_0.1": 688,
+   "tilted_within_0.1": 206,
+   "tilted_within_0.1_and_1_degree": 121,
+   "tilted_within_0.1_and_5_degrees": 203
+  },
+  "rotate-180": {
+   "within_0.01": 26,
+   "within_0.1": 421,
+   "tilted_within_0.1": 46,
+   "tilted_within_0.1_and_1_degree": 0,
+   "tilted_within_0.1_and_5_degrees": 0
+  },
+  "transpose": {
+   "within_0.01": 26,
+   "within_0.1": 424,
+   "tilted_within_0.1": 48,
+   "tilted_within_0.1_and_1_degree": 0,
+   "tilted_within_0.1_and_5_degrees": 0
+  },
+  "transpose-flip-x": {
+   "within_0.01": 483,
+   "within_0.1": 693,
+   "tilted_within_0.1": 209,
+   "tilted_within_0.1_and_1_degree": 121,
+   "tilted_within_0.1_and_5_degrees": 209
+  },
+  "transpose-flip-y": {
+   "within_0.01": 58,
+   "within_0.1": 342,
+   "tilted_within_0.1": 25,
+   "tilted_within_0.1_and_1_degree": 0,
+   "tilted_within_0.1_and_5_degrees": 0
+  },
+  "anti-transpose": {
+   "within_0.01": 24,
+   "within_0.1": 412,
+   "tilted_within_0.1": 42,
+   "tilted_within_0.1_and_1_degree": 0,
+   "tilted_within_0.1_and_5_degrees": 0
+  }
+ }
+}
