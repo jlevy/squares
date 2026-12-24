@@ -1,0 +1,17 @@
+---
+type: is
+id: is-01mam1nmdnsca6r788epf6934j
+title: Require verified witnesses when the deficiency staircase labels an exact value
+kind: bug
+status: open
+priority: 1
+version: 1
+spec_path: docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md
+labels:
+  - review
+dependencies: []
+parent_id: is-01mam1m6918gybpavj6t2q00x9
+created_at: 2026-12-24T12:50:59.636Z
+updated_at: 2026-12-24T12:50:59.636Z
+---
+Separate the exact flag's verified ceiling from the combined reported/verified best-packing ceiling in compute_cstar_staircase and its consumers. Add the reported-only n=43 control from think-10om: setting reported s(43) upper to 6.99999999999999 can narrow the best-packing interval but must leave the verified c*(7) interval at 5..7. Preserve the exact verified rows k=2,3,5 and grid fallback. Run the targeted renderer tests.
