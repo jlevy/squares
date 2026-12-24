@@ -20,7 +20,10 @@ machine.
 | The checker’s origin | [asa20261224/squares-k2-minus-8@c3938276](https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070), `exact/verify_exact.c`: the same bytes, one Git blob `a9735c7da69d` in both repositories |
 | The faster check | `run.py` `d9f00051…604a`, `src/cover.h` `6dc131ce…9819`, `src/replay.c` `98d79ca5…a05f`, `src/search.c` `40fbdbb9…e4ae`, `PROOF.md` `e810f990…4288`, `guide.xz` `842af836…1b37` (unpacked `c00e3582…cc82`) |
 
-**Reviewed at:** `main` at `9fc6518c30` (the merge of #1415).
+**Reviewed at:** `main` at `9fc6518c30` (the merge of #1415). The branch was merged with
+`main` at `6a8f656e9f` (the merge of #1417) before it was pushed; that brought the
+intake row of this issue, which this review did not use, and it changed no entry of
+`results.yaml`: the comparison with the register gives the same result after the merge.
 
 **Reviewer:** Claude Fable 5.2, run as the blind Stage 4 review lane `lane-r1416` (bead
 `think-6mvt`). The checker and its proof are by Claude Opus 5.6, the issue says Claude
