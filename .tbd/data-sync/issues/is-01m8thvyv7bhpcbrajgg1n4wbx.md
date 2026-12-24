@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 341
+version: 342
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -185,7 +185,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T12:55:54.470Z
+updated_at: 2026-12-24T12:56:45.848Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -304,3 +304,5 @@ New at 10:52Z: issue 1421 (JoostdeWinter, 10:36Z: strict lower bounds at 775, 83
 New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) = 21, i.e. s(k^2-8) = k for k = 19, 20, 21; own verifier derived from de Winter's faster check, finer mesh 1/48 at side 19, pin 182e9237; asks for review of PROOF.md section 5). Lanes: records think-h3g7 (lane-t1385, branch claude/intake-records-1224f), blind review think-s34h (lane-r1424, high effort, 5 CPU-hours; first asks whether the tables load in the audited checker). The other session opened stacked PRs 1425 to 1427 (document map by globs, retire SYNOPSIS.md, pre-push gate): review lanes were told to follow main's form if it changes. Running besides: review of 1421 (think-djhy), suite-c diagnosis (think-9wlv).
 
 2026-12-24 ~12:30Z: PR 1429 merged at head 3acaa567 (CI 16 success incl. packing-required; suite-c 854 s): entry 1424 (import bead think-6vw5), reads of Hakkush-07 182e9237 and main. think-h3g7 closed. Brackets on main: 18.971 <= s(353) <= 19, 19.975 <= s(392) <= 20, 20.974 <= s(433) <= 21 (T-441); no exact result there.
+
+2026-12-24 12:52Z cycle: main f3f7cc0a. Sweep (intake1224m.log): three new issues by JoostdeWinter: 1432 (12:20Z, pointer: 34 more public Kaggle packings, v275, archive attached), 1434 (12:51Z: 1290's lower bounds at 457 counts 442..1000 unregistered, gain 0.0055 to 0.1101; replay command, 58 CPU-min), 1435 (12:51Z: case pages 325..1024 do not show registered exact values at 27 counts nor several raised lower bounds: a site defect report); comment on 1279 (12:51Z: asks that the archives on 1279, 1422, 1432 be read as 1362's was, or another place named). Lanes: records think-52ca (lane-t1385, branch claude/intake-records-1224g), review and replay of 1434 think-nbqv (lane-r1434, 2 cores, 5 CPU-hours). Review of 1421: no defect; PR 1431 red once on suite-c (901 s), lane merged main, new head b3bf19c7 in CI. Draft PR 1433 (claude/ci-site-head-timing) open from the diagnosis lane, in CI. Review of 1424 running. Disk 19 GB free.
