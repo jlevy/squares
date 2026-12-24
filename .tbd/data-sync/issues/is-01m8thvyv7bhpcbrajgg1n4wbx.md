@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 346
+version: 347
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -188,7 +188,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T13:11:10.284Z
+updated_at: 2026-12-24T13:12:15.170Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -311,3 +311,5 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
 2026-12-24 12:52Z cycle: main f3f7cc0a. Sweep (intake1224m.log): three new issues by JoostdeWinter: 1432 (12:20Z, pointer: 34 more public Kaggle packings, v275, archive attached), 1434 (12:51Z: 1290's lower bounds at 457 counts 442..1000 unregistered, gain 0.0055 to 0.1101; replay command, 58 CPU-min), 1435 (12:51Z: case pages 325..1024 do not show registered exact values at 27 counts nor several raised lower bounds: a site defect report); comment on 1279 (12:51Z: asks that the archives on 1279, 1422, 1432 be read as 1362's was, or another place named). Lanes: records think-52ca (lane-t1385, branch claude/intake-records-1224g), review and replay of 1434 think-nbqv (lane-r1434, 2 cores, 5 CPU-hours). Review of 1421: no defect; PR 1431 red once on suite-c (901 s), lane merged main, new head b3bf19c7 in CI. Draft PR 1433 (claude/ci-site-head-timing) open from the diagnosis lane, in CI. Review of 1424 running. Disk 19 GB free.
 
 2026-12-24 ~13:15Z: PR 1431 merged at head b3bf19c7 (review of issue 1421; think-djhy closed; CI 16 success incl. packing-required, suite-c 689 s after a 901 s timeout on the earlier head). No defect found; all bounds conditional on the unregistered 1399 inequality. Verified: custody, the table as the note reads it, the hand proof by reading (ten unstated steps supplied), the seven bounds and both general bounds by exact recomputation (stated sides rounded down, 2.9e-5 to 4.5e-5 below what the criterion certifies). Not a theorem here: the cost table of the turn (proved by the source's one program; 992,947 sampled poses, no violation). Margins 2.4e-4 to 3.8e-4. Gains over main 0.0073 to 0.044. Review note for entry 1421 owed at the next records pass.
+
+2026-12-24 ~13:30Z: PR 1433 merged at head 66561b82 (CI 31 success incl. packing-required and pages-required): a memo of render_recent_results.held per case (asked 84,649 times for 324 cases per render); 476 result pages byte-identical by one SHA-256, four papers byte-identical; result-pages render 175 -> 127 CPU-s. Diagnosis (think-9wlv, left open for the owner's options): suite-c does not depend on what a PR changes (selection identical on every PR); it fails when its job draws a slow hosted runner (speed classes 1.45 to 1.6 apart); shard C is the heaviest and is cut on a stale cost for tests/test_site_head.py (recorded 236.5 s, now 355 s fast / about 600 s slow), whose time is three site renders that grow with the register (476 result pages). With the memo a slow runner passed at 899.7 s of 900: a mitigation, not a cure. Owner's options: re-record suite-file-costs.json from a hosted cohort or split the file (rebalance), or raise the limit to about 1100 s.
