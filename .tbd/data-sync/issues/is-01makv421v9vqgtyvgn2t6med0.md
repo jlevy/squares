@@ -3,9 +3,9 @@ type: is
 id: is-01makv421v9vqgtyvgn2t6med0
 title: "Records pass 24 Dec (f): triage issues 1421 (seven lower bounds 775..1015) and 1422 (pointer: 53 public Kaggle packings), reads of Hakkush-07 e00f2f5c, de Winter 2236f8f6, main"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T10:56:32.315Z
-updated_at: 2026-12-24T11:28:12.572Z
+updated_at: 2026-12-24T11:48:09.480Z
 started_at: 2026-12-24T10:56:37.521Z
+closed_at: 2026-12-24T11:48:09.479Z
+close_reason: Merged in PR 1420
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

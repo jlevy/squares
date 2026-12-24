@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 333
+version: 334
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -180,7 +180,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T11:29:46.193Z
+updated_at: 2026-12-24T11:48:10.340Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -292,3 +292,5 @@ New at 10:52Z: issue 1421 (JoostdeWinter, 10:36Z: strict lower bounds at 775, 83
 2026-12-24 ~11:45Z: PR 1423 merged at head ec5c06fb (review of issue 1418; think-1zns closed; CI 16 success incl. packing-required, suite-c 630 s). All seventeen packings valid on both exact routes (3,992,205 pairs, 85 of 85 controls); every stated side is the exact 12-place ceiling; gains against standing 0.00036 (370) to 0.0097 (794). 342, 582, 794, 975 unpadded (1e92 denominators); the other thirteen carry margins of 1e-14 to 1e-13. Lower than every other report on record at 342, 461, 970, 975. The 582/736 and 794/738 digit coincidences are exact to 1e-10 and 4e-13 but are not row-added constructions (counts do not match); each count has its own certificate. Not checked: columns against public coordinates at nine counts and against Kaggle at all; the 1362 attachment (403). Licence facts: 794 and 919 stated under CC BY-SA 4.0; Donart's 683 (used in 405, 970) has no licence file. Review note for entry 1418 owed once PR 1420 lands.
 
 2026-12-24 ~12:05Z: PR 1420 failed suite-c a third time (head 3be17000, 904 s; the fourth xdist worker held by tests/test_site_head.py: 293 s + 105 s + a third test unfinished). The branch now holds entries 1418, 1421 (import bead think-pryh), 1422 (think-dil7; archive refused 403, not in his repository), the 1416 review note, a comment on 1416 (de Winter answers the review's three questions; says he also made a side-23 table), comments on 1410, and reads. Hakkush-07 e00f2f5c states two lower bounds above main's inside the 324 cases: s(43) >= 868/125 = 6.944 (main 6.94363) and s(58) >= 19951/2500 = 7.9804 (main 7.98035, T-441), unchecked, no issue: a no-issue find for the owner (think-c2ve), plus further asymptotic claims. Launched: diagnosis lane for the suite-c timing (think-9wlv, lane-ci9wlv; a pure performance fix only if assertion-preserving; rebalancing and limits stay the owner's); records lane adds the 1418 review note (think-40kf) as the branch's next commit. Review of 1421 (think-djhy) running.
+
+2026-12-24 ~12:20Z: PR 1420 merged at head c4c74e95 (CI 16 success incl. packing-required; suite-c 689 s on the fourth head after three 904 s timeouts; nothing re-run): entries 1418, 1421, 1422, review notes on 1416 and 1418, comments on 1410 and 1416, reads incl. Hakkush-07 e00f2f5c. think-usv6, think-40kf closed. Diagnosis of the suite-c timing continues (think-9wlv); review of 1421 running (think-djhy).

@@ -3,9 +3,9 @@ type: is
 id: is-01makwztawnj7w6k181km5g4ps
 title: "Records pass 24 Dec (g): review note on entry 1418 (PR 1423), on PR 1420's branch"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T11:29:10.492Z
-updated_at: 2026-12-24T11:47:23.855Z
+updated_at: 2026-12-24T11:48:09.917Z
 started_at: 2026-12-24T11:29:11.399Z
+closed_at: 2026-12-24T11:48:09.917Z
+close_reason: Merged in PR 1420
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
