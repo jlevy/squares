@@ -384,10 +384,10 @@ declared scope.
 - A derived claim takes the minimum rung of its inputs and the derivation itself.
 - A construction’s feasibility, the sharpness of its parameter, and global optimality
   are separate claims.
-- **Asymptotic scope.** A theorem about $W(x)$, the deficiency $c^*(k)$, or the
+- **Asymptotic scope.** A theorem about $W(x)$, the deficiency $c^{\ast}(k)$, or the
   above-integer excess $\delta_n = s(n^2+1)-n$ carries `scope: {asymptotic: true}` (with
   optional `quantity: W | c_star | delta_n | general`) rather than a finite set of $n$
-  values. Because finite-$n$ case records cannot derive supersession between asymptotic
+  values. Because finite-`n` case records cannot derive supersession between asymptotic
   theorems, an asymptotic result declares its own `superseded_by` when a later
   asymptotic result strictly dominates it.
 - `C` never exceeds `V` from `C2` up: a replay, a rebuild or a review record is also

@@ -93,14 +93,20 @@ def test_standing_is_one_of_the_derived_words(records: view.Records) -> None:
 
 
 def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) -> None:
-    """Standing is about bounds. An entry whose evidence claims none has no standing, and
-    its kind is never one of the three bounds; no standing says only what an entry is
-    not."""
+    """Standing is about finite-case bounds. An entry whose evidence claims no finite bound
+    has no standing: either its kind is not one of the three bounds, or its scope is
+    asymptotic (think-pz9e); no standing says only what an entry is not."""
     without = {}
+    asymptotic = {}
     for record in records.register.results:
         if view.standing(record, records) == view.NO_STANDING:
-            assert record["kind"] not in check_results.BOUND_KINDS, record["id"]
-            without[record["id"]] = record["kind"]
+            if check_results.is_asymptotic(record["scope"]):
+                asymptotic[record["id"]] = record["kind"]
+            else:
+                assert record["kind"] not in check_results.BOUND_KINDS, record["id"]
+                without[record["id"]] = record["kind"]
+    assert asymptotic, "asymptotic historical results carry no finite-case standing"
+    assert set(asymptotic.values()) & set(check_results.BOUND_KINDS)
     assert view.NO_STANDING not in view.STANDINGS
     assert not any("bound" in standing for standing in view.STANDINGS)
     assert set(without.values()) == {
@@ -200,7 +206,10 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # minimality across the last 30 counts below 325 (#1385, Joost de Winter); exact-side
     # entry claiming no new bound on s(n).
     assert without["T-463"] == "exact-side"
-    assert len(without) == 49
+    # T-480, from 2026-12-24 (think-pz9e): Stromquist 1984 Memo III 0°/45° restricted
+    # optimality at n = 11 (Gardner conjecture), claiming no unrestricted bound on s(11).
+    assert without["T-480"] == "restricted-optimality"
+    assert len(without) == 50
 
 
 def test_standing_agrees_with_the_recent_rows(

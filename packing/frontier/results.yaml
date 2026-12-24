@@ -69072,10 +69072,10 @@ results:
     kind: restricted-optimality
     registered: '2026-12-24'
     landed: '2026-12-24'
-    headline: Optimal `0°/45°` packing of 11 squares has side `2 + 4√2/3` (Gardner conjecture)
+    headline: Optimal `0°/45°` packing of 11 squares has side `2 + (4/3)√2` (Gardner conjecture)
     claim: Walter Stromquist’s 15 November 1984 memorandum (Memo III, pp. 6–10; later published as
       Theorem 3 of Stromquist 2003) proves that every packing of 11 unit squares restricted to 0°
-      or 45° orientations requires side at least 2 + 4√2/3 = 3.885618…, confirming Martin Gardner’s
+      or 45° orientations requires side at least 2 + (4/3)√2 = 3.885618…, confirming Martin Gardner’s
       conjecture (paired with Trump’s 1979 packing at 3.8771) that n = 11 is the smallest count requiring
       non-45° tilts.
     scope:
@@ -69399,8 +69399,8 @@ results:
     kind: lower-bound
     registered: '2026-12-24'
     landed: '2026-12-24'
-    headline: MacIver reports `s(17), s(18) > (40√2 + 19)/17 + 1/200 = 4.4502…`
-    claim: David R. MacIver (8 August 2026 manuscript) reports s(17), s(18) > (40√2 + 19)/17 + 1/200
+    headline: MacIver reports `s(17), s(18) > (40√2 + 19)/17 + 0.005 = 4.4502…`
+    claim: David R. MacIver (8 August 2026 manuscript) reports s(17), s(18) > (40√2 + 19)/17 + 0.005
       = 4.450208… via deformation of Green’s 16-point configuration; inventoried here on 7 September
       2026 without retained computational certificates.
     scope:
@@ -69853,10 +69853,10 @@ results:
     kind: upper-bound
     registered: '2026-12-24'
     landed: '2026-12-24'
-    headline: 'Cottingham 1979 width-2 diagonal-strip records: `s(19) ≤ 7/2+√2`, `s(41) ≤ 2+7√2/2`'
+    headline: 'Cottingham 1979 width-2 diagonal-strip records: `s(19) ≤ 7/2+√2`, `s(41) ≤ 2+(7/2)√2`'
     claim: Charles F. Cottingham (1979, documented by Martin Gardner in Scientific American October
       1979 and Friedman DS7 §2) introduces width-2 diagonal strips, setting records s(19) <= 7/2 +
-      √2 = 4.9142… and s(41) <= 2 + 7√2/2 = 6.9497… (standing for 26 years until Cantrell 2005).
+      √2 = 4.9142… and s(41) <= 2 + (7/2)√2 = 6.9497… (standing for 26 years until Cantrell 2005).
     scope:
       n_values:
       - 19
@@ -69885,10 +69885,10 @@ results:
     kind: upper-bound
     registered: '2026-12-24'
     landed: '2026-12-24'
-    headline: Hämäläinen 1980 `s(17) ≤ 7/3 + 5√2/3 = 4.6903…` (plus optimal 45° `n = 11`)
+    headline: Hämäläinen 1980 `s(17) ≤ (7 + 5√2)/3 = 4.6903…` (plus optimal 45° `n = 11`)
     claim: Pertti Hämäläinen (1980, documented by Martin Gardner and Friedman DS7 §3) improves Göbel’s
-      1979 packing of 17 unit squares to s(17) <= 7/3 + 5√2/3 = 4.690355… (standing until Bidwell
-      1998) and constructs the optimal 45° packing of 11 unit squares at 2 + 4√2/3.
+      1979 packing of 17 unit squares to s(17) <= (7 + 5√2)/3 = 4.690355… (standing until Bidwell
+      1998) and constructs the optimal 45° packing of 11 unit squares at 2 + (4/3)√2.
     scope:
       n_values:
       - 17

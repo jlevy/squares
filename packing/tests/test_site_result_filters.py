@@ -290,9 +290,11 @@ def test_it_composes_with_status_and_neither_sets_the_other(
     # report read with a defect (C-1, repaired in that review) and gradec.py's replay of
     # all 233 not yet run (think-mtah); T-397 joined on 13 December 2026 at V0/C1 with F7
     # open and left on 15 December 2026 when Wave 4's clean-room W1-W4 addendum promoted
-    # it to V3/C3. Status offers only the statuses some result has.
+    # it to V3/C3; T-485, T-487 and T-497 joined on 24 December 2026 as historical
+    # pre-project records with documented defects (think-pz9e). Status offers only the
+    # statuses some result has.
     assert set(by_status) == set(result_status.STATUSES)
-    assert by_status[result_status.INCOMPLETE] == ["t-261", "t-007"]
+    assert by_status[result_status.INCOMPLETE] == ["t-261", "t-007", "t-485", "t-487", "t-497"]
     offered = [status for status in result_status.STATUSES if status in by_status]
     # Some confirmed results are superseded and some are not, so the two controls differ.
     assert set(by_status["confirmed"]) & superseded

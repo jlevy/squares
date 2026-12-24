@@ -38603,6 +38603,222 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Erdős–Graham 1975]'
+    field: /authors/0
+  expected_text: Erdős
+  start: 0
+  end: 5
+  label: Erdős
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Erdős–Graham 1975]'
+    field: /authors/1
+  expected_text: Graham
+  start: 0
+  end: 6
+  label: Graham
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Stromquist Memo I]'
+    field: /authors/0
+  expected_text: Stromquist
+  start: 0
+  end: 10
+  label: Stromquist
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Stromquist Memo II]'
+    field: /authors/0
+  expected_text: Stromquist
+  start: 0
+  end: 10
+  label: Stromquist
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Stromquist Memo III]'
+    field: /authors/0
+  expected_text: Stromquist
+  start: 0
+  end: 10
+  label: Stromquist
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[El Moumni 1999]'
+    field: /authors/0
+  expected_text: El Moumni
+  start: 0
+  end: 9
+  label: El Moumni
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Chung–Graham 2009]'
+    field: /authors/0
+  expected_text: Chung
+  start: 0
+  end: 5
+  label: Chung
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Chung–Graham 2009]'
+    field: /authors/1
+  expected_text: Graham
+  start: 0
+  end: 6
+  label: Graham
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Wang–Dong–Li 2016]'
+    field: /authors/0
+  expected_text: Wang
+  start: 0
+  end: 4
+  label: Wang
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Wang–Dong–Li 2016]'
+    field: /authors/1
+  expected_text: Dong
+  start: 0
+  end: 4
+  label: Dong
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Wang–Dong–Li 2016]'
+    field: /authors/2
+  expected_text: Li
+  start: 0
+  end: 2
+  label: Li
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Chung–Graham 2020]'
+    field: /authors/0
+  expected_text: Chung
+  start: 0
+  end: 5
+  label: Chung
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Chung–Graham 2020]'
+    field: /authors/1
+  expected_text: Graham
+  start: 0
+  end: 6
+  label: Graham
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Good-Squares 2025]'
+    field: /authors/0
+  expected_text: Bui
+  start: 0
+  end: 3
+  label: Bui
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Waste-0.6 2025]'
+    field: /authors/0
+  expected_text: Bui
+  start: 0
+  end: 3
+  label: Bui
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[McClenagan 2026]'
+    field: /authors/0
+  expected_text: McClenagan
+  start: 0
+  end: 10
+  label: McClenagan
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Burns n17 2026-08-06]'
+    field: /authors/0
+  expected_text: Burns
+  start: 0
+  end: 5
+  label: Burns
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[GitHub n17 certificates 2026]'
+    field: /authors/0
+  expected_text: Mira
+  start: 0
+  end: 4
+  label: Mira
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

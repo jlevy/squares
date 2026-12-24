@@ -3995,11 +3995,12 @@ def test_every_result_shows_its_kind(
             assert f' data-kind="{kind}" ' in row.split(">", 1)[0], result.id
             assert f">{under}</td>" in row, result.id
             assert row.count(chip) == 1, result.id
+        asymptotic = check_results.is_asymptotic(result.record["scope"])
         if result.standing == render_recent_results.NO_STANDING:
-            assert kind not in check_results.BOUND_KINDS, result.id
-        if kind not in check_results.BOUND_KINDS:
+            assert kind not in check_results.BOUND_KINDS or asymptotic, result.id
+        if kind not in check_results.BOUND_KINDS or asymptotic:
             # Superseded only where the entry declares a later result that implies the
-            # whole of it (`superseded_by`, think-nlo0).
+            # whole of it (`superseded_by`, think-nlo0, think-pz9e).
             declared = result.record.get("superseded_by") or []
             whole = any(item["extent"] == "whole" for item in declared)
             assert overview_sections.is_superseded(result) is whole, result.id
@@ -6547,7 +6548,11 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: bytes). The measured ceiling tightens to 1,700,000 bytes (300,000 below
 #: `HARD_HTML_LIMIT`), leaving 374,276 bytes (82 more rows with 5,030 to spare, room
 #: through 473 results; 149 rows through 540 to the 2,000,000 hard limit).
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_700_000}
+#: On 24 December 2026 (`think-pz9e`), backfilling 53 historical literature results
+#: (`T-477..T-529`, 529 total) takes `results.html` to 1,875,017 bytes; the measured
+#: ceiling moves to 1,950,000 bytes (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
+#: leaving room through 540 results.
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_950_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6568,8 +6573,10 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_700_00
 #: at 2,000,000 bytes, 375 on 7 December and 16 more (4,495 bytes each, in the 75,845 bytes
 #: left, 3,925 to spare), timing not re-measured; after the 13 December lightening
 #: (`think-v1qe`), at 1,700,000 bytes, 391 results (1,325,724 bytes) and 82 more (4,503
-#: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured.
-RESULTS_ROOM_THROUGH = 473
+#: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured; on 24
+#: December 2026 (`think-pz9e`), at 1,950,000 bytes, 529 results (1,875,017 bytes) and 11
+#: more through 540.
+RESULTS_ROOM_THROUGH = 540
 
 
 def test_no_page_carries_a_result_overview(
@@ -7098,7 +7105,10 @@ def test_every_facet_a_result_row_carries_has_a_filter_and_every_filter_a_facet(
             assert _facets(html.unescape(tag)) == expected, result.id
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expected["date"]), result.id
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expected["added"]), result.id
-        assert re.fullmatch(r"\d+(?:-\d+)?(?: \d+(?:-\d+)?)*", expected["n"]), result.id
+        if check_results.is_asymptotic(record["scope"]):
+            assert expected["n"] in {"W(x)", "c*(k)", "δ_n", "asymptotic"}, result.id
+        else:
+            assert re.fullmatch(r"\d+(?:-\d+)?(?: \d+(?:-\d+)?)*", expected["n"]), result.id
 
 
 def test_a_results_cases_and_date_are_written_for_the_filters() -> None:
