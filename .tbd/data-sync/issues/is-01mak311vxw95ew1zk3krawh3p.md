@@ -3,9 +3,9 @@ type: is
 id: is-01mak311vxw95ew1zk3krawh3p
 title: "Records pass 24 Dec (b): entry 1399 all 54 replayed, review note on entry 1405, reads of evand 9f549542 and main"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T03:55:27.995Z
-updated_at: 2026-12-24T04:10:16.643Z
+updated_at: 2026-12-24T04:15:11.149Z
 started_at: 2026-12-24T03:55:41.790Z
+closed_at: 2026-12-24T04:15:11.146Z
+close_reason: Merged in PR 1414
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

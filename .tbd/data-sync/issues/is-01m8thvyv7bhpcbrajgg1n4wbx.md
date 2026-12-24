@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 306
+version: 307
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -168,7 +168,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T03:55:42.234Z
+updated_at: 2026-12-24T04:15:11.539Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -347,3 +347,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-24 ~04:05Z: PR 1413 merged at head 0af40374 (addendum: complete replay of issue 1399; CI 15 success incl. packing-required). All 54 compiled evaluations true on this machine (40 searches in 19,817 CPU-s against the author's 25,642; 14 tests), none failed or stopped; SqCover.main and main_range built here; axioms = three standard + 54 native_decide, equal to the source's axioms.txt. Lane cost about 8.5 CPU-hours. think-v1dc left open for the owner questions (evidence class for a theorem formal modulo 54 replayed evaluations; second method; credit; novelty vs Karakuş and Ryu; scope; another-system reviewer). Not checked: a second kernel over the evaluation axioms, a rigorous clean-room tilted check. Owed at the next records pass: entry 1399's note from "28 of 54" to all 54, and the review note for entry 1405.
 
 2026-12-24 03:52Z cycle: main 884f4ad9. Sweep (intake1224d.log): no new issue, comment or reply; evand/square-packing at 9f549542 (4 commits, "s(110) survey page: census v4 ...") and main unread. No lane PR open; no lane was running. Launched records lane think-z6y2 (branch claude/intake-records-1224b): entry 1399 note to all 54 replayed (PR 1413), review note on entry 1405 (PR 1411), the two reads. Disk 26 GB free.
+
+2026-12-24 ~04:25Z: PR 1414 merged at head ba214628 (CI 16 success incl. packing-required): entry 1399 note brought to all 54 replayed, review note on entry 1405, reads of evand/square-packing 9f549542 (the 110 survey page now includes de Winter's record, 1,421 minima by its subject line; nothing on 738 or the leaderboard data) and of main. think-z6y2 closed. No lane running; no intake PR open.
