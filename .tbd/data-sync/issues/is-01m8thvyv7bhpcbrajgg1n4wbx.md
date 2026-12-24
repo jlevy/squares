@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 330
+version: 331
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -179,7 +179,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T11:01:04.442Z
+updated_at: 2026-12-24T11:20:19.384Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -287,3 +287,5 @@ New at 09:52Z: issue 1418 (JoostdeWinter, 09:22Z: upper bounds at 17 counts 342.
 
 2026-12-24 10:52Z cycle: sweep intake1224k.log. Draft PR 1420 (entry 1418, comment on 1410) went red on a suite-c 900 s timeout at head 45633070 (records files only; not re-run; think-9wlv); the records lane adds the owed review note for entry 1416 as the next commit. Review of 1418 (think-1zns) running.
 New at 10:52Z: issue 1421 (JoostdeWinter, 10:36Z: strict lower bounds at 775, 832, 891, 951, 952, 1014, 1015 and two general bounds, by strip contraction from the 1399 table; public folder seven_lower_bounds_dec24); issue 1422 (10:44Z: pointer to 53 public Kaggle packings as Witness/v2 files, archive is a GitHub attachment); Hakkush-07/square-packing e00f2f5c "some more new findings"; main moved to 56ee56a2 (other session's PR 1400). PR 1420 red twice on suite-c at 904 s (another PR's shard passed in 653 s the same hour): not re-run; the records lane continues on that branch under think-usv6 with 1421, 1422 and the reads as the next real commit. Blind review of 1421 launched (think-djhy, lane-r1421). Review of 1422 waits for whether its archive is reachable.
+
+2026-12-24 ~11:45Z: PR 1423 merged at head ec5c06fb (review of issue 1418; think-1zns closed; CI 16 success incl. packing-required, suite-c 630 s). All seventeen packings valid on both exact routes (3,992,205 pairs, 85 of 85 controls); every stated side is the exact 12-place ceiling; gains against standing 0.00036 (370) to 0.0097 (794). 342, 582, 794, 975 unpadded (1e92 denominators); the other thirteen carry margins of 1e-14 to 1e-13. Lower than every other report on record at 342, 461, 970, 975. The 582/736 and 794/738 digit coincidences are exact to 1e-10 and 4e-13 but are not row-added constructions (counts do not match); each count has its own certificate. Not checked: columns against public coordinates at nine counts and against Kaggle at all; the 1362 attachment (403). Licence facts: 794 and 919 stated under CC BY-SA 4.0; Donart's 683 (used in 405, 970) has no licence file. Review note for entry 1418 owed once PR 1420 lands.

@@ -3,9 +3,9 @@ type: is
 id: is-01makqmj4481h7qzwhj3tp3myz
 title: "Blind review of issue 1418: upper bounds for 17 counts between 342 and 975 (de Winter)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-r1418
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T09:55:38.756Z
-updated_at: 2026-12-24T11:18:46.933Z
+updated_at: 2026-12-24T11:20:18.937Z
 started_at: 2026-12-24T09:55:40.134Z
+closed_at: 2026-12-24T11:20:18.937Z
+close_reason: Review merged in PR 1423
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
