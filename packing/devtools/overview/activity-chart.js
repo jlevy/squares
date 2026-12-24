@@ -11,14 +11,21 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   /** @type {readonly number[]} */
   const SIG_ORDER = [5, 4, 3, 2, 1];
-  /** @type {Readonly<Record<string, string>>} */
-  const CODE_TO_TYPE = {
-    o: "optimality",
-    f: "formalization",
-    l: "lower-bound",
-    u: "upper-bound",
-    s: "structure",
-  };
+  /** @type {readonly string[]} */
+  const MONTHS = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
   /** @type {Readonly<Record<string, string>>} */
   const TYPE_LABELS = {
     optimality: "Optimality",
@@ -37,6 +44,21 @@
   };
   /** @type {readonly string[]} */
   const TYPE_ORDER = ["optimality", "formalization", "lower-bound", "upper-bound", "structure"];
+  const MAX_TOOLTIP_CREDITS = 16;
+
+  /**
+   * @typedef {[number, number, ...number[]]} ActivityItem
+   * @typedef {{
+   *   view: [number, number, number, number, number, number],
+   *   yMax: number,
+   *   yTicks: number[],
+   *   xTicks: [number, string][],
+   *   d0: string,
+   *   names: string[],
+   *   days: ActivityItem[][],
+   * }} ActivityPayload
+   * @typedef {{ year: number, month: number, day: number, startWeekday: number }} SeriesOrigin
+   */
 
   /**
    * Choose a clean integer y-axis ceiling and 3-5 tick positions matching activity_chart.py.
@@ -88,23 +110,150 @@
   }
 
   /**
-   * Build the Daily inline SVG lazily from `<script type="application/json" data-activity-daily>`.
+   * Parse the compact JSON payload carrying both daily SVG data and bar credit items.
+   * @param {HTMLElement} root
+   * @returns {ActivityPayload | null}
+   */
+  function readPayload(root) {
+    const dataEl = root.querySelector("script[data-activity-daily]");
+    if (!dataEl?.textContent) {
+      return null;
+    }
+    try {
+      /** @type {ActivityPayload} */
+      const parsed = JSON.parse(dataEl.textContent);
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Parse `YYYY-MM-DD` start date into UTC parts and Monday=0..Sunday=6 weekday.
+   * @param {string} iso
+   * @returns {SeriesOrigin}
+   */
+  function parseOrigin(iso) {
+    const [y = 2026, m = 1, d = 1] = iso.split("-").map((part) => Number.parseInt(part, 10));
+    const startWeekday = (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
+    return { year: y, month: m, day: d, startWeekday };
+  }
+
+  /**
+   * Format calendar day `origin + dayIdx` matching Python's `_day_label` (`16 Dec 2026`).
+   * @param {SeriesOrigin} origin
+   * @param {number} dayIdx
+   * @returns {string}
+   */
+  function formatDayLabel(origin, dayIdx) {
+    const dt = new Date(Date.UTC(origin.year, origin.month - 1, origin.day + dayIdx));
+    const mon = MONTHS[dt.getUTCMonth()] || "";
+    return `${dt.getUTCDate()} ${mon} ${dt.getUTCFullYear()}`;
+  }
+
+  /**
+   * Aggregate per-result items for one day into `(sig, typeKey, count)` cells in
+   * deterministic `SIG_ORDER` × `TYPE_ORDER` stacking order.
+   * @param {ActivityItem[]} items
+   * @returns {[number, string, number][]}
+   */
+  function cellsFromItems(items) {
+    /** @type {Map<string, number>} */
+    const counts = new Map();
+    for (const item of items) {
+      const [sig, typeIdx] = item;
+      const typeKey = TYPE_ORDER[typeIdx];
+      if (!typeKey) {
+        continue;
+      }
+      const key = `${sig}:${typeKey}`;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    /** @type {[number, string, number][]} */
+    const cells = [];
+    for (const sig of SIG_ORDER) {
+      for (const typeKey of TYPE_ORDER) {
+        const n = counts.get(`${sig}:${typeKey}`) || 0;
+        if (n > 0) {
+          cells.push([sig, typeKey, n]);
+        }
+      }
+    }
+    return cells;
+  }
+
+  /**
+   * Collect primary contributor credits for one bar, filtered by the active legend state,
+   * sorted by significance descending (S5 -> S1) then time ascending, and deduplicated
+   * preserving first-seen priority.
+   * @param {ActivityPayload | null} payload
+   * @param {SeriesOrigin | null} origin
+   * @param {"week" | "day"} gran
+   * @param {number} colIdx
+   * @param {(sig: number, typeKey: string) => boolean} isVisible
+   * @returns {{ name: string, count: number }[]}
+   */
+  function collectBarCredits(payload, origin, gran, colIdx, isVisible) {
+    if (!payload || !origin || !Array.isArray(payload.names) || !Array.isArray(payload.days)) {
+      return [];
+    }
+    /** @type {{ sig: number, dayIdx: number, itemIdx: number, nameIndices: number[] }[]} */
+    const matching = [];
+    const startDay = gran === "day" ? colIdx : Math.max(0, colIdx * 7 - origin.startWeekday);
+    const endDay =
+      gran === "day"
+        ? Math.min(payload.days.length - 1, colIdx)
+        : Math.min(payload.days.length - 1, (colIdx + 1) * 7 - origin.startWeekday - 1);
+
+    for (let d = startDay; d <= endDay; d += 1) {
+      const items = payload.days[d];
+      if (!items) {
+        continue;
+      }
+      for (let i = 0; i < items.length; i += 1) {
+        const item = items[i];
+        if (!item) {
+          continue;
+        }
+        const [sig, typeIdx, ...nameIndices] = item;
+        const typeKey = TYPE_ORDER[typeIdx] || "";
+        if (typeKey && isVisible(sig, typeKey)) {
+          matching.push({ sig, dayIdx: d, itemIdx: i, nameIndices });
+        }
+      }
+    }
+
+    matching.sort((a, b) => b.sig - a.sig || a.dayIdx - b.dayIdx || a.itemIdx - b.itemIdx);
+
+    /** @type {Map<string, number>} */
+    const counts = new Map();
+    for (const entry of matching) {
+      for (const nameIdx of entry.nameIndices) {
+        const name = payload.names[nameIdx];
+        if (!name) {
+          continue;
+        }
+        counts.set(name, (counts.get(name) || 0) + 1);
+      }
+    }
+
+    /** @type {{ name: string, count: number }[]} */
+    const result = [];
+    for (const [name, count] of counts) {
+      result.push({ name, count });
+    }
+    return result;
+  }
+
+  /**
+   * Build the Daily inline SVG lazily from the parsed activity payload.
    * @param {HTMLElement} panel
+   * @param {ActivityPayload | null} payload
+   * @param {SeriesOrigin | null} origin
    * @param {(col: Element) => void} bindCol
    */
-  function ensureDailySvg(panel, bindCol) {
-    if (panel.querySelector("svg")) {
-      return;
-    }
-    const dataEl = panel.querySelector("script[data-activity-daily]");
-    if (!dataEl?.textContent) {
-      return;
-    }
-    /** @type {{ view: [number, number, number, number, number, number], yMax: number, yTicks: number[], xTicks: [number, string][], days: [string, [number, string, number][]][] }} */
-    let payload;
-    try {
-      payload = JSON.parse(dataEl.textContent);
-    } catch {
+  function ensureDailySvg(panel, payload, origin, bindCol) {
+    if (panel.querySelector("svg") || !payload || !origin) {
       return;
     }
     const [vw, vh, padL, padR, padT, padB] = payload.view;
@@ -178,10 +327,12 @@
 
     const bars = document.createElementNS(SVG_NS, "g");
     bars.setAttribute("class", "site-activity-bars");
-    payload.days.forEach(([label, cells], idx) => {
+    payload.days.forEach((items, idx) => {
+      const label = formatDayLabel(origin, idx);
+      const cells = cellsFromItems(items);
       const slotX = padL + idx * slot;
       const barX = slotX + gap / 2;
-      const total = cells.reduce((acc, [, , n]) => acc + n, 0);
+      const total = items.length;
       const col = document.createElementNS(SVG_NS, "g");
       col.setAttribute("class", "site-activity-col");
       col.setAttribute("tabindex", "0");
@@ -199,8 +350,7 @@
       col.appendChild(hit);
 
       let yCursor = plotBottom;
-      for (const [sig, code, n] of cells) {
-        const typeKey = CODE_TO_TYPE[code] || code;
+      for (const [sig, typeKey, n] of cells) {
         const h = n * scale;
         const yTop = yCursor - h;
         const rect = document.createElementNS(SVG_NS, "rect");
@@ -248,7 +398,10 @@
     }
     const stageEl = rawStage;
     const tooltipEl = rawTooltip;
+    const payload = readPayload(root);
+    const origin = payload?.d0 ? parseOrigin(payload.d0) : null;
 
+    /** @type {"week" | "day"} */
     let granularity = root.dataset.granularity === "day" ? "day" : "week";
     let colorMode = root.dataset.colorMode === "significance" ? "significance" : "type";
     const activeTypes = new Set(TYPE_ORDER);
@@ -423,6 +576,44 @@
           }
         }
         tooltipEl.appendChild(typeList);
+
+        const colIdx = Number(col.getAttribute("data-activity-col") || "-1");
+        const credits =
+          colIdx >= 0 ? collectBarCredits(payload, origin, granularity, colIdx, cellVisible) : [];
+        if (credits.length > 0) {
+          const creditsBox = document.createElement("div");
+          creditsBox.className = "site-activity-tip-credits";
+          const creditsLabel = document.createElement("span");
+          creditsLabel.className = "site-activity-tip-credits-label";
+          creditsLabel.textContent = "Credits: ";
+          creditsBox.appendChild(creditsLabel);
+
+          const shown = credits.slice(0, MAX_TOOLTIP_CREDITS);
+          shown.forEach(({ name, count }, index) => {
+            if (index > 0) {
+              creditsBox.appendChild(document.createTextNode(", "));
+            }
+            const itemSpan = document.createElement("span");
+            itemSpan.className = "site-activity-tip-credit";
+            itemSpan.textContent = name;
+            if (count > 1) {
+              const mult = document.createElement("span");
+              mult.className = "site-activity-tip-mult";
+              mult.textContent = `\u00a0\u00d7${count}`;
+              itemSpan.appendChild(mult);
+            }
+            creditsBox.appendChild(itemSpan);
+          });
+
+          if (credits.length > MAX_TOOLTIP_CREDITS) {
+            const remaining = credits.length - MAX_TOOLTIP_CREDITS;
+            const others = document.createElement("span");
+            others.className = "site-activity-tip-others";
+            others.textContent = ` and ${remaining} other${remaining === 1 ? "" : "s"}`;
+            creditsBox.appendChild(others);
+          }
+          tooltipEl.appendChild(creditsBox);
+        }
       }
 
       tooltipEl.hidden = false;
@@ -434,7 +625,7 @@
       const colLeft = hitRect.left - stageRect.left;
       const colRight = hitRect.right - stageRect.left;
       const gap = 12;
-      const placeLeft = colLeft > stageRect.width * 0.55;
+      const placeLeft = colLeft > stageRect.width - colRight;
       const desiredLeft = placeLeft ? colLeft - tipRect.width - gap : colRight + gap;
       const clampedLeft = Math.max(8, Math.min(desiredLeft, stageRect.width - tipRect.width - 8));
       const clampedTop = Math.max(4, Math.min(10, stageRect.height - tipRect.height - 4));
@@ -528,7 +719,7 @@
 
       const activePanel = panels.find((p) => p.dataset.activityPanel === granularity);
       if (activePanel && granularity === "day") {
-        ensureDailySvg(activePanel, bindCol);
+        ensureDailySvg(activePanel, payload, origin, bindCol);
       }
       const svg = activePanel?.querySelector("svg");
       if (svg instanceof SVGSVGElement) {

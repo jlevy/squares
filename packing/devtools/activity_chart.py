@@ -18,6 +18,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import re
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
@@ -26,6 +27,7 @@ from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from devtools import result_credit
 from sqpack.yamlio import safe_load
 
 if TYPE_CHECKING:
@@ -92,13 +94,43 @@ _KIND_TO_GROUP: dict[str, TypeGroup] = {
     kind: group for group in TYPE_GROUPS for kind in group.kinds
 }
 
-_GROUP_TO_CODE: dict[str, str] = {
-    "optimality": "o",
-    "formalization": "f",
-    "lower-bound": "l",
-    "upper-bound": "u",
-    "structure": "s",
-}
+_GROUP_TO_INDEX: dict[str, int] = {group.key: idx for idx, group in enumerate(TYPE_GROUPS)}
+
+_SEED_DATA_NOTE = re.compile(r"(?:[;,]\s*)?register seed data\b[^;]*", re.IGNORECASE)
+_AFTER_CLAUSE = re.compile(r"\s+after\s+")
+_CERT_SUFFIX = re.compile(r"\s+certificate$", re.IGNORECASE)
+_AUTHOR_SPLIT = re.compile(r"(?:\s*,\s*|\s+and\s+)")
+_RESULT_ID_NUM = re.compile(r"^([A-Za-z]+)-(\d+)$")
+
+
+def primary_credit_names(credit: str) -> tuple[str, ...]:
+    """Extract primary credited author surname(s)/handle(s) from a canonical credit line.
+
+    Strips `after ...` lineage tails, trailing `certificate` role suffixes, and
+    `register seed data ...` provenance notes, then splits `;`, `,`, and ` and ` clauses
+    with first-seen deduplication.
+    """
+    cleaned = _SEED_DATA_NOTE.sub("", credit.replace(r"\|", "|"))
+    names: list[str] = []
+    for clause in cleaned.split(";"):
+        head = _AFTER_CLAUSE.split(clause.strip(), maxsplit=1)[0].strip()
+        if not head:
+            continue
+        head = _CERT_SUFFIX.sub("", head).strip()
+        for part in _AUTHOR_SPLIT.split(head):
+            name = part.strip()
+            if name:
+                names.append(name)
+    return tuple(dict.fromkeys(names))
+
+
+def _result_sort_key(result_id: str) -> tuple[int, str, int]:
+    """Deterministic within-day tie-breaker matching numeric `T-NNN` register order."""
+    match = _RESULT_ID_NUM.match(result_id)
+    if match is not None:
+        return (0, match.group(1), int(match.group(2)))
+    return (1, result_id, 0)
+
 
 #: SVG coordinate geometry tuned to the `.site-news` column (~700px desktop) so text
 #: renders at crisp ~1:1 CSS pixels and toggling between Weekly and Daily never shifts.
@@ -417,23 +449,56 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
     return "".join(parts)
 
 
-def _daily_payload_json(buckets: Sequence[ActivityBucket]) -> str:
-    """Compact JSON payload so `activity-chart.js` materializes the Daily SVG on toggle,
-    keeping `news.html` and `index.html` well within their HTML byte budgets."""
-    peak = max((bucket.total for bucket in buckets), default=0)
+def _daily_payload_json(
+    daily: Sequence[ActivityBucket],
+    modern: Sequence[ResultPoint],
+) -> str:
+    """Compact JSON payload driving both the lazy Daily SVG and bar tooltip credits.
+
+    Stores only the start date (`d0`), a frequency-ordered `names` table, and per-day
+    item lists `[[sig, typeIdx, ...nameIndices], ...]`. `activity-chart.js` derives
+    day labels, ISO week indices, and stacked cell tallies on the fly so `news.html`
+    stays comfortably within its 700,000-byte published HTML budget.
+    """
+    peak = max((bucket.total for bucket in daily), default=0)
     y_max, y_ticks = nice_y_max(peak)
+
+    name_counts: Counter[str] = Counter()
+    points_by_day: dict[date, list[ResultPoint]] = {}
+    for point in modern:
+        points_by_day.setdefault(point.day, []).append(point)
+        for name in point.credits:
+            name_counts[name] += 1
+
+    # Order the deduplicated name table by descending frequency (ties broken
+    # alphabetically) so the most common contributors take 1-digit indices in JSON.
+    names = [name for name, _ in sorted(name_counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+    name_to_idx = {name: idx for idx, name in enumerate(names)}
+
+    days_payload: list[list[list[int]]] = []
+    for bucket in daily:
+        day_points = sorted(
+            points_by_day.get(bucket.start, ()),
+            key=lambda p: (-p.sig, _result_sort_key(p.result_id), p.order),
+        )
+        items = [
+            [
+                p.sig,
+                _GROUP_TO_INDEX[p.group_key],
+                *(name_to_idx[name] for name in p.credits),
+            ]
+            for p in day_points
+        ]
+        days_payload.append(items)
+
     payload = {
         "view": [VIEW_WIDTH, VIEW_HEIGHT, PAD_LEFT, PAD_RIGHT, PAD_TOP, PAD_BOTTOM],
         "yMax": y_max,
         "yTicks": list(y_ticks),
-        "xTicks": [[idx, lbl] for idx, lbl in _x_axis_ticks(buckets, granularity="day")],
-        "days": [
-            [
-                bucket.label,
-                [[sig, _GROUP_TO_CODE[gkey], n] for sig, gkey, n in bucket.cells],
-            ]
-            for bucket in buckets
-        ],
+        "xTicks": [[idx, lbl] for idx, lbl in _x_axis_ticks(daily, granularity="day")],
+        "d0": daily[0].start.isoformat() if daily else "",
+        "names": names,
+        "days": days_payload,
     }
     # Escape `</` so the JSON stays safe inside `<script type="application/json">`.
     return json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
@@ -447,6 +512,9 @@ class ResultPoint:
     sig: int
     group_key: str
     kind: str
+    credits: tuple[str, ...] = ()
+    order: int = 0
+    result_id: str = ""
 
 
 def _parse_first_day(raw: str) -> date:
@@ -459,12 +527,16 @@ def _parse_first_day(raw: str) -> date:
 
 @cache
 def _load_register_points_cached(
-    path: Path, mtime_ns: int, size: int
+    results_key: tuple[Path, int, int],
+    bib_key: tuple[Path, int, int],
 ) -> tuple[ResultPoint, ...]:
-    _ = (mtime_ns, size)
-    doc = safe_load(path.read_text(encoding="utf-8"))
+    results_path, _, _ = results_key
+    bib_path, _, _ = bib_key
+    doc = safe_load(results_path.read_text(encoding="utf-8"))
+    bib = safe_load(bib_path.read_text(encoding="utf-8"))
+    sources = {entry["key"]: entry for entry in bib.get("sources", ())}
     points: list[ResultPoint] = []
-    for rec in doc.get("results", ()):
+    for order, rec in enumerate(doc.get("results", ())):
         attr = rec.get("attribution")
         raw_date = (
             str(attr["published"])
@@ -472,27 +544,41 @@ def _load_register_points_cached(
             else str(rec.get("established") or rec["registered"])
         )
         kind = str(rec["kind"])
+        credit = result_credit.credit_line(rec, sources)
         points.append(
             ResultPoint(
                 day=_parse_first_day(raw_date),
                 sig=int(rec["significance"]["score"]),
                 group_key=type_group_for_kind(kind).key,
                 kind=kind,
+                credits=primary_credit_names(credit),
+                order=order,
+                result_id=str(rec.get("id", "")),
             )
         )
     return tuple(points)
 
 
-def load_register_points(path: Path | None = None) -> tuple[ResultPoint, ...]:
-    """Read only `packing/frontier/results.yaml` (mtime-cached, ~120x faster than full
-    `overview_data.load()`) so `news_page()` never pays to parse 324 case files."""
-    target = (
-        path
-        if path is not None
-        else Path(__file__).resolve().parent.parent / "frontier" / "results.yaml"
+def load_register_points(
+    path: Path | None = None,
+    *,
+    bibliography_path: Path | None = None,
+) -> tuple[ResultPoint, ...]:
+    """Read `frontier/results.yaml` and `resources/bibliography.yaml` (mtime-cached) so
+    `news_page()` stays fast without parsing all 324 case files."""
+    packing_root = Path(__file__).resolve().parent.parent
+    target = path if path is not None else packing_root / "frontier" / "results.yaml"
+    bib_target = (
+        bibliography_path
+        if bibliography_path is not None
+        else packing_root / "resources" / "bibliography.yaml"
     )
-    stat = target.stat()
-    return _load_register_points_cached(target, stat.st_mtime_ns, stat.st_size)
+    reg_stat = target.stat()
+    bib_stat = bib_target.stat()
+    return _load_register_points_cached(
+        (target, reg_stat.st_mtime_ns, reg_stat.st_size),
+        (bib_target, bib_stat.st_mtime_ns, bib_stat.st_size),
+    )
 
 
 def partition_points_by_era(
@@ -649,7 +735,7 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
     )
 
     weekly_svg = _render_svg(weekly, granularity="week")
-    daily_json = _daily_payload_json(daily)
+    daily_json = _daily_payload_json(daily, modern)
 
     return (
         '<figure class="site-activity" data-activity-chart '
@@ -724,7 +810,10 @@ def render_activity_chart(overview: Overview) -> str:
             sig=overview_sections.significance(r),
             group_key=type_group_for_kind(str(r.record["kind"])).key,
             kind=str(r.record["kind"]),
+            credits=primary_credit_names(r.credit),
+            order=idx,
+            result_id=r.id,
         )
-        for r in overview.results
+        for idx, r in enumerate(overview.results)
     ]
     return _render_from_points(points)
