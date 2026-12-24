@@ -3,10 +3,11 @@ type: is
 id: is-01mam1m6918gybpavj6t2q00x9
 title: "Address the mathematical correctness review of stack #1339"
 kind: epic
-status: open
+status: in_progress
 priority: 1
-version: 12
+version: 13
 spec_path: docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md
+delegate: coord-remediate-1339
 labels:
   - review
 dependencies: []
@@ -23,7 +24,10 @@ child_order_hints:
   - is-01mam1npvpyb1txbvpk2kx04x2
   - is-01mam1nqbkxf7819j7fj6ztqwg
   - is-01mam1nqv2wa9p25vk8v6wswzv
+hold: null
+hold_until: null
 created_at: 2026-12-24T12:50:12.384Z
-updated_at: 2026-12-24T12:51:03.137Z
+updated_at: 2026-12-24T16:41:45.597Z
+started_at: 2026-12-24T16:41:45.596Z
 ---
 Address the mathematical correctness review of stack #1339, pinned at 0ef19a91a4 over 301806fcfb. The complete review, counterexamples, source links, and verification are in think-10om (included document). Work the open child beads, coordinate shared register and renderer edits, and keep proof status consistent across the site, tutorials, survey, and profiles. Reconcile main drift and rerun the math/register checks on the corrected stack. Close this epic after every finding has a recorded disposition.
