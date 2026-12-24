@@ -5162,14 +5162,17 @@ repositories:
       without a checkout, by `git log`, `git show --stat` and `git ls-tree -l`; no file
       opened. Not imported, nothing retained, nothing checked, nothing run.
   - url: https://github.com/jlevy/squares
-    read_through: 6a8f656e9fb0ad919f999b245dca2b1cc4ee3c5f
+    read_through: d3f703d4499f290a426640a94125610ca614923d
     read_on: '2026-12-24'
     note: >-
-      Main through #1417: the 2 commits past the 9fc6518 read, one merge of 24 December
-      (09:22:31Z). #1417 is the records pass of lane-t1385 that the read above the
-      previous one describes, with the triage of issue 1416 and the comments on issues
-      1410 and 1279. No registry record and no rung; nothing under packing/frontier/
-      changes. Nothing to import. This pass (think-1lj1) enters issue 1418 with triage
-      pending on think-d0nk, the asker's comment of 24 December on issue 1410 as a note
-      on its entry, and the read of JoostdeWinter/square-packing above. It changes no
-      other triage state, no rung and no register field, and registers nothing.
+      Main through #1419: the 9 commits past the 9fc6518 read, two merges of 24 December
+      (09:22:31Z and 10:01:12Z). #1417 is the records pass of lane-t1385 that the read
+      above the previous one describes, with the triage of issue 1416 and the comments on
+      issues 1410 and 1279. #1419 is the stage 4 review of issue 1416 by lane-r1416, a
+      review document and the packet packing/resources/web/de-winter-1416-review-2026-12-24
+      (62 files, 5,826 added lines); the note for it on entry 1416 is not in this pass.
+      No registry record and no rung; nothing under packing/frontier/ changes. Nothing to
+      import. This pass (think-1lj1) enters issue 1418 with triage pending on think-d0nk,
+      the asker's comment of 24 December on issue 1410 as a note on its entry, and the
+      read of JoostdeWinter/square-packing above. It changes no other triage state, no
+      rung and no register field, and registers nothing.
