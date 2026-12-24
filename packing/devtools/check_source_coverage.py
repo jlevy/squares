@@ -123,6 +123,8 @@ def source_by_id(coverage: dict, source_id: str) -> dict:
 
 def scope_contains(scope: dict, n: int) -> bool:
     """Return whether a source's declared scope includes one case."""
+    if scope.get("asymptotic"):
+        return False
     if "n_values" in scope:
         return n in scope["n_values"]
     return scope["n_min"] <= n <= scope["n_max"]

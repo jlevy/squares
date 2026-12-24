@@ -790,6 +790,8 @@ def _results_by_case() -> dict[int, list[Any]]:
     found: dict[int, list[Any]] = {}
     for result in overview_data.load().results:
         scope = result.record["scope"]
+        if scope.get("asymptotic"):
+            continue
         members = (
             scope["n_values"]
             if "n_values" in scope

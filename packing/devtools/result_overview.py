@@ -108,8 +108,10 @@ def _esc(text: object) -> str:
 
 
 def scope(result: Result) -> list[int]:
-    """Every case a result concerns, in order."""
+    """Every case a result concerns, in order (empty for an asymptotic theorem)."""
     record_scope = result.record["scope"]
+    if record_scope.get("asymptotic"):
+        return []
     if "n_values" in record_scope:
         return sorted(record_scope["n_values"])
     return list(range(record_scope["n_min"], record_scope["n_max"] + 1))
@@ -730,7 +732,9 @@ def case_list(cases: Sequence[int], overview: Overview) -> str:
 
 
 def where(cases: Sequence[int]) -> str:
-    """A result's cases as the head states them: `n = 11`, or a range and a count."""
+    """A result's cases as the head states them: `n = 11`, a range, or `asymptotic`."""
+    if not cases:
+        return "asymptotic"
     if len(cases) == 1:
         return math_html(f"n = {cases[0]}")
     if len(cases) <= CASES_NAMED:
@@ -828,7 +832,17 @@ def case_section(result: Result, overview: Overview, cases: Sequence[int]) -> st
     """The case drawn and its number line, or, for a broad result, the compact list.
 
     Counts beyond the materialized case corpus (above `max(overview.cases)`) render a
-    summary note rather than failing or emitting dead links."""
+    summary note rather than failing or emitting dead links. Asymptotic theorems render a
+    short asymptotic-scope note pointing to the frontier survey and register."""
+    if result.record["scope"].get("asymptotic"):
+        return (
+            '<section class="site-result-section">'
+            '<h3 class="site-result-heading">Asymptotic scope</h3>'
+            '<p class="site-result-note">This result states an asymptotic theorem rather '
+            "than a bound at a finite set of counts; see the "
+            '<a href="frontier.html">frontier survey</a> and '
+            f"{_path_link(FRONTIER / 'asymptotic-waste-bounds.yaml')}.</p></section>"
+        )
     in_corpus = [n for n in cases if n in overview.cases]
     beyond = [n for n in cases if n not in overview.cases]
     parts: list[str] = []
@@ -968,10 +982,11 @@ def step(other: Result, current: Result, cases: Sequence[int]) -> str:
         superseded,
     )
 
+    is_asym = bool(other.record["scope"].get("asymptotic"))
     wanted = set(cases)
     shared = [n for n in scope(other) if n in wanted]
     on = ""
-    if len(cases) > 1:
+    if not is_asym and len(cases) > 1:
         if len(shared) > CASES_NAMED:
             on = DOT + f"{len(shared)} of these cases"
         elif is_broad(cases):
@@ -983,8 +998,12 @@ def step(other: Result, current: Result, cases: Sequence[int]) -> str:
     if other.id == current.id:
         current_mark = ' data-current=""'
         this = ' <span class="site-result-this">this result</span>'
-    here = standing_on(other, shared)
-    marks = supersessions_on(other, shared)
+    if is_asym:
+        here = other.standing
+        marks = other.supersessions
+    else:
+        here = standing_on(other, shared)
+        marks = supersessions_on(other, shared)
     # Where the result stands here as it does as a whole, its marks name only the
     # results on these cases; where it stands differently, its chips are the whole
     # result's, as its row's are, and a note says how it stands here.
@@ -1035,6 +1054,24 @@ def chain(overview: Overview, cases: Sequence[int]) -> list[Result]:
 
 def chain_section(result: Result, overview: Overview, cases: Sequence[int]) -> str:
     """The proofs and results for the case as a chain, oldest first."""
+    if result.record["scope"].get("asymptotic"):
+        members = sorted(
+            (other for other in overview.results if other.record["scope"].get("asymptotic")),
+            key=lambda other: (other.dated[1], other.id),
+        )
+        items = "".join(step(other, result, ()) for other in members)
+        listing = f'<ol class="site-result-chain">{items}</ol>'
+        count = len(members)
+        results = f"{count} asymptotic result{'s' if count != 1 else ''} in the register"
+        note = (
+            f'<p class="site-result-note">{results}, oldest first, each with what it '
+            "established and how it stands now.</p>"
+        )
+        return (
+            '<section class="site-result-section">'
+            '<h3 class="site-result-heading">Asymptotic results</h3>'
+            f"{note}{listing}</section>"
+        )
     members = chain(overview, cases)
     items = "".join(step(other, result, cases) for other in members)
     listing = f'<ol class="site-result-chain">{items}</ol>'

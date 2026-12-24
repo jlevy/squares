@@ -1468,12 +1468,51 @@ def added_day_link(day: date, count: int) -> str:
 def added_cases(result: Result) -> str:
     """An entry's cases: the row's own list (`Result.scope`) after `n =`, or, where that
     runs past `ADDED_CASES` characters, how many and the first and last, `178 counts
-    from 1 to 324`."""
+    from 1 to 324`. Asymptotic results print `asymptotic` rather than `n = ...`."""
+    scope = result.record["scope"]
+    if scope.get("asymptotic"):
+        return "asymptotic" if result.scope == "asymptotic" else f"asymptotic ({result.scope})"
     if len(result.scope) <= ADDED_CASES:
         return f"n = {result.scope}"
-    scope = result.record["scope"]
     values = scope.get("n_values") or range(scope["n_min"], scope["n_max"] + 1)
     return f"{len(values)} counts from {min(values)} to {max(values)}"
+
+
+#: Minimum number of pre-project historical backfill rows landing on one day before
+#: collapsing them into a single concise summary line in the Changelog / homepage log.
+BACKFILL_COLLAPSE_MIN = 3
+
+
+def partition_day_results(results: Sequence[Result]) -> tuple[list[Result], list[Result]]:
+    """Split one day's landed results into `(modern, historical_backfill)` around
+    `RECENT_SINCE` (`2026-08-22`) by publication/establishment date."""
+    from devtools.build_bound_citations import RECENT_SINCE  # noqa: PLC0415
+
+    cutoff = RECENT_SINCE.isoformat()
+    modern: list[Result] = []
+    historical: list[Result] = []
+    for result in results:
+        _, raw = result.dated
+        if first_day(raw) < cutoff:
+            historical.append(result)
+        else:
+            modern.append(result)
+    return modern, historical
+
+
+def backfill_summary_entry(day: date, results: Sequence[Result]) -> str:
+    """One collapsed summary line for a day's pre-project historical backfill batch."""
+    years = [int(first_day(result.dated[1])[:4]) for result in results]
+    min_year, max_year = min(years), max(years)
+    span = f"{min_year}{EN_DASH}{max_year}" if min_year != max_year else str(min_year)
+    count = len(results)
+    query = f"added={day.isoformat()}"
+    return (
+        f'<li class="site-rollup-backfill" data-backfill-count="{count}">'
+        f"Historical literature backfill: <b>{count}</b> pre-project milestones ({span}) "
+        f"added to the register · "
+        f'<a href="{_esc(added_link(query))}">Show in All Results</a></li>'
+    )
 
 
 def added_entry(result: Result) -> str:
@@ -1855,7 +1894,12 @@ def _changelog_log(overview: Overview, document: ChangelogDocument, *, preview: 
         today = changes.get(day, [])
         entries: list[str] = []
         if recent is not None:
-            entries.extend(added_entry(result) for result in recent.results)
+            modern, historical = partition_day_results(recent.results)
+            if len(historical) >= BACKFILL_COLLAPSE_MIN:
+                entries.extend(added_entry(result) for result in modern)
+                entries.append(backfill_summary_entry(day, historical))
+            else:
+                entries.extend(added_entry(result) for result in recent.results)
             entries.extend(house_entry(move) for move in recent.houses)
             entries.extend(beyond_entry(found, sources) for found in recent.rows)
         entries.extend(
@@ -1880,11 +1924,16 @@ def _changelog_log(overview: Overview, document: ChangelogDocument, *, preview: 
 
 
 def day_lines(recent: RecentDay | None, changes: int) -> int:
-    """How many lines a day's block holds: a line a result, a record packing's move, a
-    source's rows and a change, as `_changelog_log` writes them."""
+    """How many lines a day's block holds: a line a result (or one collapsed line for
+    `>= BACKFILL_COLLAPSE_MIN` pre-project historical backfill rows), a record packing's
+    move, a source's rows and a change, as `_changelog_log` writes them."""
     if recent is None:
         return changes
-    return len(recent.results) + len(recent.houses) + len(recent.rows) + changes
+    modern, historical = partition_day_results(recent.results)
+    result_lines = (
+        len(modern) + 1 if len(historical) >= BACKFILL_COLLAPSE_MIN else len(recent.results)
+    )
+    return result_lines + len(recent.houses) + len(recent.rows) + changes
 
 
 #: The rubric's three scored dimensions, in the site's order, significance first: the
@@ -2803,7 +2852,7 @@ def project_order(tallies: dict[str, ProjectTally], names: dict[str, str]) -> li
     it comes after all the others, by name."""
 
     def newest_first(dated: str) -> int:
-        return -date.fromisoformat(dated).toordinal() if dated else 0
+        return -date.fromisoformat(first_day(dated)).toordinal() if dated else 0
 
     return sorted(
         tallies,

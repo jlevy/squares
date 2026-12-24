@@ -79,7 +79,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         "Complete n=11 proof/certificate record and prepared bounds measure 416,870 bytes.",
     ),
     "cases/17.html": (
-        575_000,
+        650_000,
         (
             "Complete n=17 proof/certificate record and prepared bounds measure 560,811 "
             "bytes on 15 December 2026 after T-417..T-420 closed n = 17 at Bidwell's "
@@ -87,7 +87,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/18.html": (
-        520_000,
+        570_000,
         (
             "Complete n=18 certificate record; prepared HTML measured 326,548 bytes before "
             "T-356 and T-358 were registered, 360,136 bytes in hosted run 47785501977 on 7 "
@@ -99,7 +99,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/19.html": (
-        410_000,
+        445_000,
         (
             "Complete n=19 certificate and lower-bound history; prepared HTML measures "
             "312,999 bytes locally on 15 December 2026 once T-403 (#1246) joins the lower "
@@ -119,7 +119,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/29.html": (
-        340_000,
+        385_000,
         (
             "Complete n=29 upper-bound and lower-bound verification history; prepared HTML "
             "measures 313,019 bytes locally on 23 December 2026 once T-461 (#1363) raises "
@@ -212,7 +212,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/237.html": (
-        340_000,
+        365_000,
         (
             "Full house history plus the exact algebraic realization section from T-371 "
             "(#1061, think-l9fk); prepared HTML measures 301,546 bytes on 7 December 2026, "
@@ -337,7 +337,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-007.html": (
-        1_150_000,
+        1_340_000,
         (
             "Complete broad scope history and prepared exact bounds measure 711,115 bytes. "
             "Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run "
@@ -364,7 +364,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-372.html": (
-        490_000,
+        560_000,
         (
             "Broad 56-count lower-bound scope history and prepared exact bounds measure "
             "351,510 bytes in hosted run 47907146488 on 7 December 2026 (ceiling 400,000), "
@@ -376,7 +376,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-374.html": (
-        395_000,
+        445_000,
         (
             "Broad scope history and prepared exact bounds measure 307,443 bytes in hosted "
             "CI on PR #1340 on 19 December 2026 once T-424..T-429 join the register "
@@ -387,7 +387,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-375.html": (
-        500_000,
+        590_000,
         (
             "Broad 95-count lower-bound scope history and prepared exact bounds measure "
             "367,140 bytes in hosted run 47907146488 on 7 December 2026, past the 300,000 "
@@ -401,7 +401,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-233.html": (
-        350_000,
+        385_000,
         (
             "Broad lower-bound scope history and prepared exact bounds measure 301,045 "
             "bytes locally on 15 December 2026 once T-403 (#1246) joins its counts, past "
@@ -411,7 +411,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-440.html": (
-        775_000,
+        860_000,
         (
             "Broad 205-count lower-bound scope history and prepared exact bounds measure "
             "678,321 bytes locally on 19 December 2026 at Wave 2B registration (#1325, "
@@ -422,7 +422,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-403.html": (
-        855_000,
+        950_000,
         (
             "Broad 220-count lower-bound scope history and prepared exact bounds measure "
             "666,102 bytes locally on 15 December 2026 at registration (#1246), moving the "
@@ -436,7 +436,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-056.html": (
-        350_000,
+        410_000,
         (
             "Broad scope history and prepared exact bounds measure 300,713 bytes on 10 "
             "December 2026 once T-387 and T-388 join the register, past the 300,000 default "
@@ -445,7 +445,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-085.html": (
-        1_155_000,
+        1_310_000,
         (
             "Complete broad scope history and prepared exact bounds measure 694,374 bytes. "
             "Hosted run 44700685021 measures 796,607 bytes on main 935e79c36 on 20 November "
@@ -471,7 +471,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-083.html": (
-        1_155_000,
+        1_310_000,
         (
             "Complete broad scope history and prepared exact bounds measure 688,505 bytes. "
             "Hosted run 44700685021 measures 794,733 bytes on main 935e79c36 on 20 November "
@@ -497,7 +497,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-388.html": (
-        350_000,
+        395_000,
         (
             "Broad scope history and prepared exact bounds measure 304,904 bytes on 15 "
             "December 2026 (PR #1267) once T-404 through T-416 join the register, past the "
@@ -507,7 +507,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-098.html": (
-        350_000,
+        405_000,
         (
             "Broad scope history and prepared exact bounds measure 300,447 bytes locally on "
             "11 December 2026 once T-389 joins the register at n = 209, past the 300,000 "
@@ -517,7 +517,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-045.html": (
-        390_000,
+        430_000,
         (
             "Broad lower-bound scope history and prepared exact bounds measure 302,367 "
             "bytes in hosted CI on 15 December 2026 (PR #1268) once Wave 4 registers "
@@ -529,7 +529,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-058.html": (
-        750_000,
+        880_000,
         (
             "Complete broad scope history and prepared exact bounds measure 509,332 bytes; "
             "hosted CI on 15 December 2026 (PR #1268) measures 602,854 bytes once Wave 4 "
@@ -542,7 +542,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-046.html": (
-        595_000,
+        700_000,
         (
             "Complete broad scope history and prepared exact bounds measure 355,078 bytes. "
             "On 31 October 2026 the page measures 401,561 bytes, past the 400,000 ceiling "
@@ -558,7 +558,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-124.html": (
-        545_000,
+        590_000,
         (
             "Complete 178-case broad scope history and prepared exact bounds measured "
             "304,237 bytes on 10 October 2026. On 10 December 2026, once T-379 (n = 31), "
@@ -573,7 +573,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-019.html": (
-        390_000,
+        455_000,
         (
             "Complete broad scope history and prepared exact bounds measure 299,697 bytes "
             "on main on 4 November 2026, 303 under the 300,000 result budget, and 300,264 "
@@ -585,7 +585,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-155.html": (
-        450_000,
+        505_000,
         (
             "Fifty-nine counts' exact regularized sides, their regularizations and "
             "prepared math measure 303,829 bytes initially and 405,633 bytes locally on 19 "
@@ -613,7 +613,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "results.html": (
-        1_700_000,
+        1_950_000,
         (
             "On 13 December 2026 (think-v1qe) replacing the 391 per-row result popovers "
             "on results.html with one shared result popover (`pop-result`, mirroring "
@@ -694,7 +694,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-174.html": (
-        500_000,
+        570_000,
         (
             "The complete 68-case result and its 89-step history with prepared math "
             "measure 305,917 bytes. Three-run desktop/mobile, light/dark and no-JS "
@@ -722,7 +722,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-180.html": (
-        750_000,
+        850_000,
         (
             "The closed form's result, its scope of 264 counts and prepared math measure "
             "341,524 bytes, and 402,418 on 22 October 2026, when its register list on those "
@@ -766,7 +766,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-456.html": (
-        750_000,
+        840_000,
         (
             "Companion audit to T-180 covering the same 264 non-square counts (n = 50..323) "
             "and their complete result chain measures 704,783 bytes locally on 20 December "
@@ -776,7 +776,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-395.html": (
-        350_000,
+        405_000,
         (
             "Broad 41-count half-integer lower-bound scope history and prepared exact "
             "bounds measure 304,804 bytes locally on 13 December 2026, past the 300,000 "
@@ -786,7 +786,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-068.html": (
-        455_000,
+        560_000,
         (
             "The rectangle-density result's 34 counts, each with every register result on "
             "it, and prepared math measure 300,689 bytes on 2 November 2026, after T-184 and "
@@ -799,7 +799,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-074.html": (
-        445_000,
+        505_000,
         (
             "Broad lower-bound scope history and prepared exact bounds measure 302,527 bytes "
             "locally on 12 December 2026 once T-391 joins the register at n = 26 (moving to "
@@ -811,7 +811,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-261.html": (
-        725_000,
+        850_000,
         (
             "The grade-C local minima at 233 counts, the scopes of its three evidence "
             "entries and prepared math measure 470,189 bytes on 31 October 2026, as T-124's "
@@ -845,7 +845,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-101.html": (
-        425_000,
+        485_000,
         (
             "The exact certificate at 109, its register list there and prepared math "
             "measure 300,939 bytes on 18 November 2026 at PR #1029's db76300d2 (hosted run "
@@ -873,6 +873,150 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         (
             "Four prepared font preferences and the authored paper content "
             "measure 1,417,498 bytes."
+        ),
+    ),
+    "cases/26.html": (
+        330_000,
+        (
+            "Measured 309,151 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 330,000 (20,849 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "cases/305.html": (
+        320_000,
+        (
+            "Measured 300,234 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 320,000 (19,766 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-003.html": (
+        325_000,
+        (
+            "Measured 302,633 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 325,000 (22,367 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-070.html": (
+        370_000,
+        (
+            "Measured 347,361 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 370,000 (22,639 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-071.html": (
+        345_000,
+        (
+            "Measured 322,254 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 345,000 (22,746 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-082.html": (
+        325_000,
+        (
+            "Measured 303,875 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 325,000 (21,125 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-161.html": (
+        335_000,
+        (
+            "Measured 314,454 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 335,000 (20,546 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-162.html": (
+        335_000,
+        (
+            "Measured 313,380 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 335,000 (21,620 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-225.html": (
+        325_000,
+        (
+            "Measured 304,551 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 325,000 (20,449 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-257.html": (
+        330_000,
+        (
+            "Measured 308,092 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 330,000 (21,908 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-387.html": (
+        325_000,
+        (
+            "Measured 304,545 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 325,000 (20,455 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-445.html": (
+        345_000,
+        (
+            "Measured 324,100 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 345,000 (20,900 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-485.html": (
+        1_220_000,
+        (
+            "Measured 1,143,031 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 1,220,000 "
+            "(76,969 bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-488.html": (
+        425_000,
+        (
+            "Measured 400,331 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 425,000 (24,669 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-489.html": (
+        330_000,
+        (
+            "Measured 308,020 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 330,000 (21,980 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-501.html": (
+        430_000,
+        (
+            "Measured 403,922 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 430,000 (26,078 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-525.html": (
+        325_000,
+        (
+            "Measured 304,057 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 325,000 (20,943 "
+            "bytes headroom, well below the two-megabyte hard limit)."
+        ),
+    ),
+    "result/t-528.html": (
+        375_000,
+        (
+            "Measured 352,887 bytes locally on 24 December 2026 after the T-477..T-529 "
+            "historical literature backfill (think-pz9e); ceiling set to 375,000 (22,113 "
+            "bytes headroom, well below the two-megabyte hard limit)."
         ),
     ),
 }

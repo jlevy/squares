@@ -402,15 +402,31 @@ class Result:
     @property
     def scope(self) -> str:
         """The result's `n`, with runs of three or more consecutive counts as ranges."""
-        scope = self.record["scope"]
-        if "n_values" not in scope:
-            return f"{scope['n_min']}{EN_DASH}{scope['n_max']}"
-        return compress(scope["n_values"])
+        return _scope_label_for_result(self.record["scope"])
 
     @property
     def first_n(self) -> int:
         scope = self.record["scope"]
+        if scope.get("asymptotic"):
+            return 10**9
         return min(scope["n_values"]) if "n_values" in scope else scope["n_min"]
+
+
+def _asymptotic_label(scope: Mapping[str, Any]) -> str:
+    quantity = scope.get("quantity")
+    return {
+        "W": "W(x)",
+        "c_star": "c*(k)",
+        "delta_n": "δ_n",
+    }.get(str(quantity), "asymptotic")
+
+
+def _scope_label_for_result(scope: Mapping[str, Any]) -> str:
+    if scope.get("asymptotic"):
+        return _asymptotic_label(scope)
+    if "n_values" not in scope:
+        return f"{scope['n_min']}{EN_DASH}{scope['n_max']}"
+    return compress(scope["n_values"])
 
 
 def compress(values: list[int]) -> str:
@@ -475,7 +491,9 @@ def _records(
     """The places a reader checks a result: case files, evidence, sources, reviews."""
     links: list[Link] = []
     scope = record["scope"]
-    if "n_values" in scope:
+    if scope.get("asymptotic"):
+        links.append(Link(_asymptotic_label(scope), "frontier.html"))
+    elif "n_values" in scope:
         n_values = scope["n_values"]
         in_corpus = (
             [n for n in n_values if n in case_ids]

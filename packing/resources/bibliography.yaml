@@ -8431,6 +8431,123 @@ sources:
       5.3 CPU-h replay and licence/attribution clarification pending. Registered as T-468
       (V0/C1, S3; keeps verified lane at T-461, T-440, T-438). First-party receipts in
       web/lower-bounds-1363-1373-review-2026-12-23/ (zero third-party bytes in Git under OR-18).
+  - key: '[Erdős–Graham 1975]'
+    authors: [Erdős, Graham]
+    year: 1975
+    venue: J. Combin. Theory Ser. A 19
+    note: >-
+      Paul Erdős and Ronald L. Graham, "On packing squares with equal squares",
+      STAN-CS-75-483 (March 1975) / J. Combin. Theory Ser. A 19 (1975), 119–123.
+      Primary PDF and raw extraction retained in
+      papers/erdos-graham-1975-on-packing-squares-with-equal-squares.
+  - key: '[Stromquist Memo I]'
+    authors: [Stromquist]
+    year: 1984
+    venue: Wagner Associates Memo I
+    dated: '1984-09-11'
+    note: >-
+      Walter Stromquist, "Packing Unit Squares Inside Squares, I (Six Unit Squares)",
+      Daniel H. Wagner, Associates internal memorandum, 11 September 1984. Primary PDF
+      retained in papers/stromquist-1984-packing-unit-squares-inside-squares-i-six-unit-squares.pdf.
+  - key: '[Stromquist Memo II]'
+    authors: [Stromquist]
+    year: 1984
+    venue: Wagner Associates Memo II
+    dated: '1984-10-15'
+    note: >-
+      Walter Stromquist, "Packing Unit Squares Inside Squares, II (Ten Unit Squares)",
+      Daniel H. Wagner, Associates internal memorandum, 15 October 1984. Primary PDF
+      retained in papers/stromquist-1984-packing-unit-squares-inside-squares-ii-ten-unit-squares.pdf.
+  - key: '[Stromquist Memo III]'
+    authors: [Stromquist]
+    year: 1984
+    venue: Wagner Associates Memo III
+    dated: '1984-11-15'
+    note: >-
+      Walter Stromquist, "Packing Unit Squares Inside Squares, III (Cases with n <= 65 and
+      Martin Gardner's Conjecture for n = 11)", Daniel H. Wagner, Associates internal
+      memorandum, 15 November 1984. Primary PDF retained in
+      papers/stromquist-1984-packing-unit-squares-inside-squares-iii-cases-through-65-and-gardner-conjecture.pdf.
+  - key: '[El Moumni 1999]'
+    authors: [El Moumni]
+    year: 1999
+    venue: Studia Sci. Math. Hungar. 35
+    note: >-
+      Said El Moumni, "Optimal Packings of Unit Squares in a Square", Studia Sci. Math.
+      Hungar. 35 (1999), 281–290 (received 24 January 1996). Primary PDF and raw
+      extraction retained in papers/el-moumni-1999-optimal-packings-unit-squares.
+  - key: '[Chung–Graham 2009]'
+    authors: [Chung, Graham]
+    year: 2009
+    venue: J. Combin. Theory Ser. A 116
+    note: >-
+      Fan Chung and Ronald L. Graham, "Packing equal squares into a large square",
+      J. Combin. Theory Ser. A 116 (2009), 1167–1175. Authors' 14-page copy retained in
+      papers/chung-graham-2009-packing-equal-squares-into-a-large-square.
+  - key: '[Wang–Dong–Li 2016]'
+    authors: [Wang, Dong, Li]
+    year: 2016
+    venue: arXiv:1603.02368
+    dated: '2016-04-09'
+    note: >-
+      Shuang Wang, Tian Dong, and Jiamin Li, "A New Result on Packing Unit Squares into a
+      Large Square", arXiv:1603.02368v2 (9 April 2016). Primary PDF and raw extraction
+      retained in papers/wang-dong-li-2016-new-result-packing-unit-squares.
+  - key: '[Chung–Graham 2020]'
+    authors: [Chung, Graham]
+    year: 2020
+    venue: Discrete Comput. Geom.
+    note: >-
+      Fan Chung and Ronald L. Graham, "Efficient packings of unit squares in a large
+      square", Discrete Comput. Geom. (2020). Authors' 13-page copy retained in
+      papers/chung-graham-2020-efficient-packings-unit-squares-large-square.
+  - key: '[Good-Squares 2025]'
+    authors: [Bui]
+    year: 2025
+    venue: arXiv:2504.09489
+    dated: '2025-04-13'
+    note: >-
+      Hong Duc Bui, "Square Packing with Asymptotically Smallest Waste Only Needs Good
+      Squares", arXiv:2504.09489 (13 April 2025). Primary PDF and transcription retained
+      in papers/square-packing-good-squares-2504.09489.
+  - key: '[Waste-0.6 2025]'
+    authors: [Bui]
+    year: 2025
+    venue: arXiv:2508.04603
+    dated: '2025-08-06'
+    note: >-
+      Hong Duc Bui, "Square packing with O(x^0.6) wasted area", arXiv:2508.04603 (v1
+      6 August 2025; v2 March 2026). Primary PDF and transcription retained in
+      papers/square-packing-x06-wasted-area-2508.04603.
+  - key: '[McClenagan 2026]'
+    authors: [McClenagan]
+    year: 2026
+    venue: arXiv:2602.01484
+    dated: '2026-02-01'
+    note: >-
+      Rory McClenagan, "Optimally Packing a Large Square by Unit Squares",
+      arXiv:2602.01484 (1 February 2026). Primary PDF and transcription retained in
+      papers/mcclenagan-2026-optimally-packing-large-square.
+  - key: '[Burns n17 2026-08-06]'
+    authors: [Burns]
+    year: 2026
+    venue: blog
+    dated: '2026-08-06'
+    lineage: independent
+    note: >-
+      Sam Burns's 6 August 2026 blog post and retained exact-rational 268-atom verifier
+      proving s(17) >= 44811/10000 = 4.4811, retained under web/n17-lower-bounds-2026/.
+  - key: '[GitHub n17 certificates 2026]'
+    authors: [Mira]
+    year: 2026
+    venue: GitHub
+    dated: '2026-08-11'
+    lineage: independent
+    note: >-
+      Three August 2026 GitHub certificate repositories for s(17) retained under
+      web/n17-github-certificates-2026/; Mira's Mira-acc/17squares v1.1.0 (commit
+      0872d3ac, 11 August 2026, CITATION.cff author "Mira") proves s(17) > 4.468292 via
+      a 122,626,747-node exact 16-point subdivision certificate, replayed here in full.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

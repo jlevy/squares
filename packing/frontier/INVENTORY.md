@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1321** evidence records. **777** are formal; **752** of those were established here. **29** are samples, counted separately.
-- **518** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1360** evidence records. **795** are formal; **753** of those were established here. **29** are samples, counted separately.
+- **556** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1344,13 +1344,52 @@ results, it is a statement about what this repository has itself examined.
 | `E-vachharajani-1375-families-lean-partial-replay` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
 | `E-yubin-kim-1373-lower-report` | 3 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-yubin-kim-1373-review-audit` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
+| `E-n007-bajmoczy-unpublished-claim` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
+| `E-n006-stromquist-memo1-proof` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-n010-stromquist-memo2-proof` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-n011-stromquist-memo3-45deg-restricted` | 0 | derived-structure | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-friedman-ds7-theorems-3-6-proof` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | not-reviewed | previously-published | no code | not recorded | - |
+| `E-friedman-ds7-theorems-7-8-proof` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | not-reviewed | previously-published | no code | not recorded | - |
+| `E-friedman-ds7-n19-n20-lower` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
+| `E-el-moumni-1999-proof` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-n007-kearney-shiu-duality-proof` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | not-reviewed | previously-published | no code | not recorded | - |
+| `E-n011-stromquist-2003-theorem2-reported` | 0 | lower-bound | reported | - | elsewhere | defect-found | previously-published | no code | not recorded | - |
+| `E-asymptotic-erdos-graham-1975` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-asymptotic-montgomery-1978` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
+| `E-asymptotic-roth-vaughan-1978` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-asymptotic-kearney-shiu-2002-delta` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-asymptotic-chung-graham-2009` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | not-reviewed | previously-published | no code | not recorded | - |
+| `E-asymptotic-wang-dong-li-2016` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-asymptotic-chung-graham-2020` | 0 | upper-bound | reported | - | elsewhere | defect-found | previously-published | no code | not recorded | - |
+| `E-asymptotic-bui-2025-good-squares` | 0 | derived-structure | verified | whatever its theorem states | elsewhere | not-reviewed | previously-published | no code | not recorded | - |
+| `E-asymptotic-bui-2025-x06` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-asymptotic-mcclenagan-2026` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-gobel-1979-table1-superseded-upper` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | not-reviewed | previously-published | no code | not recorded | - |
+| `E-cottingham-1979-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-hamalainen-1980-n17-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-stenlund-1980-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-n026-stromquist-memo3-exact-upper` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full: all 325 square pairs and 104 wall inequalities for n = 26 | `V-sqpack-verify` |
+| `E-cleemann-n272-squeezable-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-friedman-1997-superseded-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-bidwell-1998-n17-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-bidwell-1998-n29-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-cantrell-2002-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-gensane-ryckelynck-2005-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-cantrell-2005-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-hajba-2009-n51-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-morandi-2010-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-devincentis-2014-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-hajba-2015-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-arslanov-2021-k2-minus-k-upper` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-brendberg-2023-n68-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-cantrell-2023-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 507, verified 802
-- **method**: exact-algebraic 491, interval-certified 267, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 17, published-proof 21, reported 507
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1255
-- **relationship to the producer's code**: generator 7, independent-implementation 499, not-applicable 67, same-implementation 674, shared-components 68, unknown-historical 6
+- **assurance**: numerically-checked 12, reported 528, verified 820
+- **method**: exact-algebraic 492, interval-certified 267, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 17, published-proof 38, reported 528
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1294
+- **relationship to the producer's code**: generator 8, independent-implementation 500, not-applicable 89, same-implementation 674, shared-components 68, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

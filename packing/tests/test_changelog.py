@@ -1270,6 +1270,28 @@ def test_a_news_item_at_the_result_score_satisfies_the_gate() -> None:
 
 
 @pytest.mark.usefixtures("no_exemptions")
+def test_pre_project_historical_s4_s5_results_do_not_owe_news_announcements() -> None:
+    """Historical literature milestones published before 22 August 2026 do not owe
+    backdated News announcements (`epistemics.md`, Results by Others)."""
+    historical = [
+        {
+            **_result("T-980", 5),
+            "attribution": {"published": "1975", "source_keys": ["[Erdős\u2013Graham 1975]"]},
+        },
+        {
+            **_result("T-981", 4),
+            "attribution": {"published": "2026-02-01", "source_keys": ["[McClenagan 2026]"]},
+        },
+    ]
+    modern = {
+        **_result("T-982", 4),
+        "attribution": {"published": "2026-08-22", "source_keys": ["[Kearney\u2013Shiu 2002]"]},
+    }
+    owed = render_changelog.owed_announcements({"entries": []}, [*historical, modern])
+    assert [r["id"] for r in owed] == ["T-982"]
+
+
+@pytest.mark.usefixtures("no_exemptions")
 def test_a_raise_to_s4_is_owed_after_its_merge_and_fails_once_on_main() -> None:
     before = [_result("T-904", 3)]
     raised = [_result("T-904", 4)]

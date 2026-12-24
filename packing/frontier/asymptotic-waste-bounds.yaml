@@ -104,13 +104,13 @@ upper_bounds:
     authors: [Fan Chung, Ronald Graham]
     year: 2009
     source_key: "[Chung–Graham 2009]"
-    local: null
-    retrieved: false
+    local: papers/chung-graham-2009-packing-equal-squares-into-a-large-square
+    retrieved: true
     note: >
-      Not read in the primary. The form is as Wang-Dong-Li 2016 and McClenagan 2026
-      (PDF page 1) print it, with the factor log x. The square root over log x that
-      this archive's cleaned McClenagan transcription carried until 2026-10-02
-      (D-515) is not in its PDF.
+      Retrieved on 2026-10-05 as the authors' 14-page copy. The form is as
+      Wang-Dong-Li 2016 and McClenagan 2026 (PDF page 1) print it, with the factor
+      log x. The square root over log x that this archive's cleaned McClenagan
+      transcription carried until 2026-10-02 (D-515) is not in its PDF.
   - bound: O(x^{5/8})
     exponent: 0.62500
     authors: [Shuang Wang, Tian Dong, Jiamin Li]
@@ -131,8 +131,8 @@ upper_bounds:
     authors: [Fan Chung, Ronald Graham]
     year: 2020
     source_key: "[Chung–Graham 2020]"
-    local: null
-    retrieved: false
+    local: papers/chung-graham-2020-efficient-packings-unit-squares-large-square
+    retrieved: true
     status: erroneous
     note: >
       McClenagan states the proof "has an error in it, which brings the best known

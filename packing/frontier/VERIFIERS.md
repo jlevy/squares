@@ -26,7 +26,7 @@ second implementation agrees.
 ## The Short Version
 
 - **447** programs: **96** external and **351** first-party; **319** decide claims and **128** check premises.
-- **976** of **1321** evidence entries name the programs that verified them: 499 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
+- **977** of **1360** evidence entries name the programs that verified them: 500 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -65,16 +65,16 @@ second implementation agrees.
 | [`V-guzhou-n40-finite-py`](#v-guzhou-n40-finite-py) | verifier/run.py | Guzhou0806 | external | decides | 1 | 1 |
 | [`V-guzhou-n40-continuous-pose`](#v-guzhou-n40-continuous-pose) | verifier/continuous_pose.cpp | Guzhou0806 | external | decides | 4 | 2 |
 | [`V-guzhou-n40-axis-integer-grid`](#v-guzhou-n40-axis-integer-grid) | verifier/axis_integer_grid.cpp | Guzhou0806 | external | decides | 5 | 2 |
-| [`V-burns-n17-verify-py`](#v-burns-n17-verify-py) | verify-n17-lower-bound-4_4811.py | Burns | external | decides | 1 | 0 |
+| [`V-burns-n17-verify-py`](#v-burns-n17-verify-py) | verify-n17-lower-bound-4_4811.py | Burns | external | decides | 1 | 1 |
 | [`V-massaccesi-n17-verify-py`](#v-massaccesi-n17-verify-py) | verify-n17-lower-bound-4_5058.py | Massaccesi | external | decides | 1 | 2 |
-| [`V-mira-17squares-point-checker`](#v-mira-17squares-point-checker) | verify_certificate.py | Mira | external | decides | 1 | 0 |
+| [`V-mira-17squares-point-checker`](#v-mira-17squares-point-checker) | verify_certificate.py | Mira | external | decides | 1 | 1 |
 | [`V-stanislavfort-17squares-point-checker`](#v-stanislavfort-17squares-point-checker) | verify_certificate.py | Stanislav Fort | external | decides | 1 | 0 |
 | [`V-queuingtheory-n11-verify`](#v-queuingtheory-n11-verify) | VERIFY.py | Ahmed | external | decides | 1 | 1 |
 | [`V-queuingtheory-n11-lean`](#v-queuingtheory-n11-lean) | The 11SquaresFormalized Lean 4 development (ElevenSquare and Sqpack) | Ahmed, Hosono, Guzhou0806, Benjamin Gurevitch, Julian-JJ, EvolvingPrograms and ctjlewis | external | decides | 2 | 1 |
 | [`V-wand125-tools`](#v-wand125-tools) | Hiroaki Hosono's square-packing-tools repository's transfer/l_cap.py and general_pose_tree | Hosono | external | decides | 3 | 2 |
 | [`V-squarepacker-indep-check-cpp`](#v-squarepacker-indep-check-cpp) | indep_check.cpp | squarepacker | external | decides | 4 | 2 |
 | [`V-squarepacker-indep-scan-cpp`](#v-squarepacker-indep-scan-cpp) | indep_scan.cpp | squarepacker | external | decides | 2 | 1 |
-| [`V-schadt-n29-check-py`](#v-schadt-n29-check-py) | check.py | Schadt | external | decides | 1 | 0 |
+| [`V-schadt-n29-check-py`](#v-schadt-n29-check-py) | check.py | Schadt | external | decides | 1 | 1 |
 | [`V-anabologyco-n17-checker`](#v-anabologyco-n17-checker) | scripts/check_certificate.py and its event pipeline | anabologyco-maker | external | decides | 1 | 0 |
 | [`V-overbeck-n17-check-py`](#v-overbeck-n17-check-py) | check.py | Overbeck | external | decides | 2 | 1 |
 | [`V-overbeck-n17-capture-checkers`](#v-overbeck-n17-capture-checkers) | recompute_slice.py | Overbeck | external | decides | 2 | 1 |
@@ -90,10 +90,10 @@ second implementation agrees.
 | [`V-ozden-910-review-bnb`](#v-ozden-910-review-bnb) | bnb.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-exact`](#v-ozden-910-review-exact) | bnb_exact.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
-| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 22 |
+| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 178 | 207 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 167 | 197 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 179 | 209 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 167 | 198 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -111,7 +111,7 @@ second implementation agrees.
 | [`V-trump11-isolation-radius`](#v-trump11-isolation-radius) | cases.trump11.isolation_radius | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-trump11-fixed-angle-tree-check`](#v-trump11-fixed-angle-tree-check) | cases.trump11.fixed_angle_tree_check | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-review-trump-local-theorem`](#v-review-trump-local-theorem) | devtools.review_trump_local_theorem | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-fractional-exact`](#v-sqpack-fractional-exact) | sqpack.fractional.certificate | Squares Project (Levy) | first-party | decides | 20 | 15 |
+| [`V-sqpack-fractional-exact`](#v-sqpack-fractional-exact) | sqpack.fractional.certificate | Squares Project (Levy) | first-party | decides | 20 | 16 |
 | [`V-sqpack-fractional-interval`](#v-sqpack-fractional-interval) | sqpack.fractional.interval | Squares Project (Levy) | first-party | decides | 5 | 14 |
 | [`V-sqpack-threshold-exact`](#v-sqpack-threshold-exact) | sqpack.fractional.threshold | Squares Project (Levy) | first-party | decides | 4 | 3 |
 | [`V-sqpack-threshold-interval`](#v-sqpack-threshold-interval) | sqpack.fractional.threshold_interval | Squares Project (Levy) | first-party | decides | 3 | 3 |
@@ -1269,7 +1269,7 @@ Burns's exact-rational verifier of his 268-atom n = 17 certificate at 181 direct
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n017-burns-source-replay` | replayed here | reproduced with the producer’s code | not recorded | - |
+| `E-n017-burns-source-replay` | replayed here | reproduced with the producer’s code | not recorded | T-488 |
 
 ### `V-massaccesi-n17-verify-py`
 
@@ -1295,7 +1295,7 @@ Mira's pure-Python integer checker of a point-and-triangle pose-space subdivisio
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n017-mira-point-certificate-replay` | replayed here | reproduced with the producer’s code | not recorded | - |
+| `E-n017-mira-point-certificate-replay` | replayed here | reproduced with the producer’s code | not recorded | T-490 |
 
 ### `V-stanislavfort-17squares-point-checker`
 
@@ -1395,7 +1395,7 @@ The source's checker of its n = 29 packing, which accepts an epsilon overlap and
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n029-schadt-report` | the source’s own run | reproduced with the producer’s code | not recorded | - |
+| `E-n029-schadt-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-523 |
 
 ### `V-anabologyco-n17-checker`
 
@@ -1630,7 +1630,7 @@ Derives and checks the elementary bounds exactly: the grid upper bound, the area
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298, T-427, T-469, T-471 |
+| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298, T-427, T-469, T-471, T-477, T-478, T-481, T-482, T-484, T-486 |
 | `E-basic-area-lower` | replayed here | independently re-implemented | not recorded | T-237 |
 | `E-n012-monotonicity-lower` | replayed here | independently re-implemented | not recorded | - |
 
@@ -1660,7 +1660,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n005-gobel-upper` | replayed here | independently re-implemented | not recorded | T-237 |
-| `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | T-470 |
+| `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | T-470, T-479 |
 | `E-n040-gobel-upper` | replayed here | independently re-implemented | not recorded | T-472 |
 | `E-gobel-family-upper` | replayed here | independently re-implemented | not recorded | T-472, T-475 |
 | `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | T-367, T-472, T-475 |
@@ -1837,6 +1837,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1277-after-daniel-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and pair on both maintained routes. | T-433, T-434 |
 | `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
+| `E-n026-stromquist-memo3-exact-upper` | replayed here | independently re-implemented, clean-room | full: all 325 square pairs and 104 wall inequalities for n = 26 | T-505 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1852,7 +1853,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n017-kleddamag-rational-upper` | replayed here | independently re-implemented | not recorded | T-065 |
-| `E-n029-schadt-rational-upper` | replayed here | independently re-implemented | not recorded | - |
+| `E-n029-schadt-rational-upper` | replayed here | independently re-implemented | not recorded | T-523 |
 | `E-franciscouzo-2026-09-27-exact-replay` | replayed here | independently re-implemented | not recorded | T-056 |
 | `E-franciscouzo-2026-10-03-exact-replay` | replayed here | independently re-implemented | not recorded | T-092 |
 | `E-n211-de-winter-exact-replay` | replayed here | independently re-implemented | not recorded | T-057 |
@@ -2280,7 +2281,7 @@ Decides a weighted point certificate's five conditions in exact rational arithme
 | `E-wand125-n052-derived-lower` | audited here | reproduced with the producer’s code | not recorded | T-044 |
 | `E-wand125-point-bounds-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-044 |
 | `E-wand125-point-monotone-report` | audited here | no code | not recorded | T-044 |
-| `E-n017-burns-control-decision` | replayed here | independently re-implemented | not recorded | - |
+| `E-n017-burns-control-decision` | replayed here | independently re-implemented | not recorded | T-488 |
 | `E-n017-mira-4613-exact-replay` | replayed here | independently re-implemented | not recorded | T-032 |
 | `E-n012-fractional-certificate` | audited here | reproduced with the producer’s code | not recorded | T-017 |
 | `E-n011-fractional-certificate` | audited here | reproduced with the producer’s code | not recorded | T-018, T-022 |

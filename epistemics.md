@@ -384,6 +384,12 @@ declared scope.
 - A derived claim takes the minimum rung of its inputs and the derivation itself.
 - A construction’s feasibility, the sharpness of its parameter, and global optimality
   are separate claims.
+- **Asymptotic scope.** A theorem about $W(x)$, the deficiency $c^*(k)$, or the
+  above-integer excess $\delta_n = s(n^2+1)-n$ carries `scope: {asymptotic: true}` (with
+  optional `quantity: W | c_star | delta_n | general`) rather than a finite set of $n$
+  values. Because finite-$n$ case records cannot derive supersession between asymptotic
+  theorems, an asymptotic result declares its own `superseded_by` when a later
+  asymptotic result strictly dominates it.
 - `C` never exceeds `V` from `C2` up: a replay, a rebuild or a review record is also
   verification evidence, so the checker refuses a confirmation rung above the
   verification rung. A read (`C1`) of a recorded claim (`V0`) is the one exception,
@@ -674,17 +680,32 @@ rests on, in either lane.
 ## Results by Others
 
 The register holds others’ results beside this project’s, under the same `T-NNN`
-identifiers and the same derived rungs, because the work this repository does on them is
-the same work: register the claim, replay its certificate, review its mathematics.
-It holds every result of this project, and every result by others published on or after
-22 August 2026, the day this project’s square-packing work began, that the record acts
-on: its bound is or was a case’s reported or verified lower or upper bound, or it has
-been or is queued to be replayed or reviewed here.
-Older results enter only when they hold or held a verified field here or are machine
-audits of the literature.
-Rungs of a ladder that the same release supersedes, publication records never replayed,
-and results below the standing bound that ask for no work stay in their case records and
-packets.
+identifiers and the same derived rungs, because the record’s job is the same for both:
+name the claim, credit its authors accurately, and state the verification it carries.
+Three classes of results enter the register:
+
+1. **Every result of this project**, established on or after 22 August 2026.
+2. **Every modern result by others** published on or after 22 August 2026 that the
+   record acts on: its bound is or was a case’s reported or verified lower or upper
+   bound, it establishes an asymptotic waste or deficiency theorem tracked in
+   [`asymptotic-waste-bounds.yaml`](packing/frontier/asymptotic-waste-bounds.yaml), or
+   it has been or is queued to be replayed or reviewed here.
+3. **Historical literature milestones** published before 22 August 2026 that advanced
+   the field’s knowledge of $s(n)$ or $W(x)$: classical optimality and lower-bound
+   proofs (including unpublished assertions properly marked `V2`, and defective
+   published proofs properly marked `V0/C1`), asymptotic waste and deficiency theorems
+   (`scope: {asymptotic: true}`), and dated record-setting upper-bound packings
+   documented in the primary literature or the Kingbird catalogue.
+
+Historical milestones are grouped by publication or dated author release rather than
+split into one row per superseded count, and they keep honest rungs: an unverified
+catalogue record enters at `V0/C0`, a published numerical packing at `V1/C0`, a
+published proof at `V3/C0` (or `V3/C1` once read here), and an exact replay performed
+here at `V3/C3`. Superseded historical milestones remain visible in the register and on
+the All-Time results timeline; they do not flood recent-activity surfaces or owe
+backdated News posts.
+Rungs of a ladder that the same release immediately supersedes, unattributable folklore,
+and packings that never set a record stay in their case records and source packets.
 
 Two things are tracked apart for such a result.
 **Credit** belongs to the original result: the entry’s `attribution` names its source
