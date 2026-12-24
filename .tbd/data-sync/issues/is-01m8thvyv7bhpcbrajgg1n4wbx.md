@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 321
+version: 322
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -174,7 +174,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T09:55:38.756Z
+updated_at: 2026-12-24T09:56:14.321Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -276,3 +276,4 @@ New: issue 1416 (JoostdeWinter, 08:14Z: s(476) = 22, the case k = 22 of s(k^2-8)
 2026-12-24 ~09:25Z: PR 1417 merged at head 24ab055b (CI 16 success incl. packing-required): entry 1416 (import bead think-5gtf; both named files exist at 97b89e9a with the stated SHA-256, the checker's digest equal to the one the 1405 review recorded), comments on 1410 and 1279, watch reads. think-c1a0 closed. Standing bracket at 476: 21.957 (T-441) <= s(476) <= 22; no exact result on main includes 476. No-issue finds for the owner (pointers only, Kaggle not read): public layouts in goodpjw2008's dataset v271 at 738 (27.668002546272, 0.00504 below standing), 730 (27.509202427746, 0.00319 below) and 785 (28.509094881576, 0.00016 below). Review of 1416 running (think-6mvt).
 
 2026-12-24 09:52Z cycle: sweep intake1224j.log; review of 1416 (think-6mvt) running.
+New at 09:52Z: issue 1418 (JoostdeWinter, 09:22Z: upper bounds at 17 counts 342..975, public folder seventeen_packings_dec24 at 91e42d40); comment on 1410 by viftode4 (09:28Z: confirms the v271 layout at 738, side 27.668002546272, and will use it). Lanes: records think-1lj1 (lane-t1385, branch claude/intake-records-1224e), blind review think-1zns (lane-r1418). Draft PR 1419 (review of 1416) open, its lane still working.
