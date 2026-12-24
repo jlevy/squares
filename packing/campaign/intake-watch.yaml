@@ -5177,3 +5177,75 @@ repositories:
       comment of 24 December on issue 1410 as a note on its entry, and the read of
       JoostdeWinter/square-packing above. It changes no other triage state, no rung and no
       register field, and registers nothing.
+  # The records pass of 24 December 2026 with the triage of issues 1421 and 1422,
+  # lane-t1385 (think-usv6).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: e00f2f5c7b7fa3924c8d628f318e2586b1ad5581
+    read_on: '2026-12-24'
+    bead: think-c2ve
+    note: >-
+      One commit past the cf7b2ad read: the head e00f2f5 (09:57:10Z on 24 December 2026,
+      "some more new findings"), 124 files, 81 added and 43 changed, 24,806 added lines.
+      Its message is that subject line alone. Unlike the three commits before it, it
+      touches the paths of results the record holds from this source:
+      SquarePacking/Finite/SixDeletions/Directions.lean and Nine.lean change,
+      Shortened.lean is new, and verification/external/six-deletions/shortened/ is new,
+      with claims.csv, data for 43 and 58, and an upstream/ folder with a credit file
+      named for Joost de Winter. The two rows of claims.csv read k = 7, n = 43, side
+      868/125, relation >=, and k = 8, n = 58, side 19951/2500, relation >=; the diff of
+      results/square-packing.md adds a section "Lower bounds for 43 and 58 squares" with
+      868/125 = 6.944 <= s(43) <= 7 and 19951/2500 = 7.9804 <= s(58) <= 8, and says the
+      construction starts from de Winter's line weights, selectors and checkers of
+      jlevy/squares#1330. Both counts are inside the 324 cases, and both figures are above
+      the lower bounds main holds there, 694363044577/100000000000 = 6.94363044577 at 43
+      and 159607/20000 = 7.98035 at 58 (T-441), by 0.00036955423 and 0.00005: by the
+      page's own words two new lower bounds, which nothing here has checked. The same diff
+      adds, as that page states them: working manuscripts on deficiency coefficients,
+      liminf D(k)/k^(3/8) >= 8.21721907 and D(k) <= (64/18^(3/8)) k^(3/8) + O(k^(1/3)),
+      citing Hosono's jlevy/squares#1249 for the upper coefficient; an explicit deletion
+      bound, s(k² − d) = k whenever 23³ d⁸ <= (2k)³; a section "Twelve steps and a
+      reusable corner"; a uniform estimate s(k² + m) = k + m/(2k) + Θ(k^(-2/5)) for 1 <= m
+      <= k; and tilted rows below side k + 3/5. By the paths it adds eight papers under
+      papers/ (tex and pdf: extra-squares-and-a-fixed-tilt,
+      middle-angles-in-square-packing, separating-the-two-directions-in-square-packing,
+      square-packing-just-below-an-integer, tilted-rows-above-a-square-grid,
+      twelve-steps-and-a-reusable-corner, two-angle-thresholds-for-square-deficiency, and
+      a changed twenty-squares-from-114-cubes); Lean modules under
+      SquarePacking/Deficiency/ (Coefficients, Effective, Steps), SquarePacking/Finite/
+      (TiltedRows, GridCutoffs, UniformGap, Goebel/FixedTilt) and
+      SquarePacking/WastedSpace/AboveGridWaste.lean; and verification/external/
+      coefficients, effective, steps (data files 157.txt, 308.txt and 423.txt, of 157, 308
+      and 423 lines), tilted-rows and orientations/fixed_tilt.py. No issue reports any of
+      it. think-c2ve holds this commit with the three before it, and the owner decides
+      import or read. Read from a clone made without a checkout, by `git log`, `git diff
+      --stat`, the diff of results/square-packing.md and the three lines of claims.csv; no
+      paper, proof or program opened. Not imported, nothing retained, nothing checked,
+      nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 2236f8f613735057a82aeb81a700e8d48ab3f61f
+    read_on: '2026-12-24'
+    bead: think-pryh
+    note: >-
+      One commit past the 91e42d4 read: the head 2236f8f (10:30:27Z on 24 December 2026,
+      "Add lower bounds for seven counts between 775 and 1015"), with a Co-Authored-By
+      trailer naming Claude Opus 5.6; 38 files, 3,609 added lines. It adds the folder
+      seven_lower_bounds_dec24, 37 files and 587,762 bytes, and two lines to the root
+      README: README.md, SHA256SUMS and Verify.cmd; certificates/ (LICENSE, PROOF.md,
+      cover_c8.txt of 137,693 bytes, verify_exact.c); strip/ (Strip-Contraction.pdf of
+      290,764 bytes and its tex, cases.tsv and six Python programs); second_check/
+      (run.py, tiles.c, turning.c, log.txt); and evidence/, 17 logs. Issue 1421, opened
+      six minutes later, reports it; triage is pending on think-pryh. The archive of issue
+      1422, Squares-53.zip, is not in this repository at this head. Read from a clone made
+      without a checkout, by `git log`, `git diff --stat`, `git ls-tree -l` and two
+      digests by `git cat-file`; no file opened. Not imported, nothing retained, nothing
+      checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 56ee56a22e925b0c0d5155279bae1dbc64c1d72a
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1400: the commits past the d3f703d read, ending in one merge of 24
+      December, #1400, a backfill of historical literature by another session. Nothing to
+      import from it in this pass. This pass (think-usv6) enters issues 1421 and 1422 with
+      triage pending on think-pryh and think-dil7 and the reads of
+      Hakkush-07/square-packing and JoostdeWinter/square-packing above. It changes no
+      other triage state, no rung and no register field, and registers nothing.
