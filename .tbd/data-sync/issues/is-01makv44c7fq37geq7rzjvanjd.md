@@ -5,7 +5,7 @@ title: "Blind review of issue 1421: strict lower bounds at seven counts by strip
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1421
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T10:56:34.695Z
-updated_at: 2026-12-24T12:21:35.593Z
+updated_at: 2026-12-24T12:41:38.313Z
 started_at: 2026-12-24T10:56:38.673Z
 ---
 
@@ -33,3 +33,7 @@ Findings: M1 unregistered input; M2 cost table proved by one program against mar
 Owner questions (listed in the review): conditional status on 1399; evidence class; credit; order against issue 1402 at 1014/1015; second review from another family; what is recorded (first general bound, by-product at 951).
 
 Cost: about 8 CPU-minutes of review computation, plus local validation (--records, --edit pass).
+
+Hosted CI on head 5be3f41d5d19ca9f0dd3fe6f6bba5c89264e0f35 (read with per_page=100, 69 check runs): 14 success, 53 skipped, 2 failure. The failures are suite-c and, through it, packing-required: "fast behavioral tests, shard C" was stopped at 900 s (901.0 s; recorded 190.24 s) after printing progress past 99% with no failing test; the job step ran 904 s, the job 979 s. This is the timing failure of bead think-9wlv. Not re-run, not cancelled, no further push. suite-a 547 s, suite-b 564 s, suite-d 665 s passed. main moved after the push (to f3f7cc0ae2, a records-only merge); the PR is still mergeable without conflict.
+
+Trees removed: worktree wt-r1421 and the scratch clone directory.
