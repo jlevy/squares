@@ -1,0 +1,9 @@
+# 2026-12-24T09:06:52Z verify_exact k22-mass-569.txt 0 0
+# sha256 e662689d9f9c7adf062565aca5110d8b33736a01e308bb407310bdb021d8c36d
+# binary sha256 968190eaa34ac470a0746c57f4d12400753d98a2775ed74200e625354d0165ae, limit 1200 CPU-s
+K^2 - total mass = 4767498578144 / 618475290624 = 7.708470573390109..., so c = 7
+start column  0 done: bounds 22496710, accepted boxes 9442487, special 5720, open 0, 57 s
+smallest accepted bound: 1094742 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 0 to 0 accepted, no claim
+# user 56.425 s, sys 0.127 s, wall 56.749 s
+# exit 0

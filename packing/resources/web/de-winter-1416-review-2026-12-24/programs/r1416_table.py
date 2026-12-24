@@ -135,6 +135,7 @@ def relate(path: Path, other: Path) -> dict[str, object]:
     half = 6 * side
     bands: dict[int, list[int]] = {}
     equal = 0
+    equal_nonzero = 0  # added after the freeze: most equal cells are zero in both tables
     largest = 0
     total_abs = 0
     for i in range(half):
@@ -145,6 +146,7 @@ def relate(path: Path, other: Path) -> dict[str, object]:
             if d == 0:
                 equal += 1
                 band[0] += 1
+                equal_nonzero += cells[i][j] != 0
             largest = max(largest, abs(d))
             total_abs += abs(d)
     line_rows = []
@@ -168,6 +170,7 @@ def relate(path: Path, other: Path) -> dict[str, object]:
         "other_side": other_side,
         "cells": half * half,
         "cells_equal": equal,
+        "cells_equal_and_not_zero": equal_nonzero,
         "largest_cell_difference_as_density": largest / SCALE,
         "mean_cell_difference_as_density": total_abs / (half * half) / SCALE,
         "cells_equal_by_unit_block_distance_from_the_corner": {

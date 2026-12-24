@@ -1,0 +1,146 @@
+[
+ {
+  "k": 4,
+  "n": 8,
+  "status": "proved",
+  "upper": "3",
+  "lower": "3",
+  "grid_stands": false
+ },
+ {
+  "k": 5,
+  "n": 17,
+  "status": "proved",
+  "upper": "4.6755300936045509516341112704831466487672",
+  "lower": "4.6755300936045509516341112704831466487672",
+  "grid_stands": false
+ },
+ {
+  "k": 6,
+  "n": 28,
+  "status": "open",
+  "upper": "5.82444461667406",
+  "lower": "5.74678933893",
+  "grid_stands": false
+ },
+ {
+  "k": 7,
+  "n": 41,
+  "status": "open",
+  "upper": "6.92669309446881",
+  "lower": "6.80391455904",
+  "grid_stands": false
+ },
+ {
+  "k": 8,
+  "n": 56,
+  "status": "open",
+  "upper": "8",
+  "lower": "7.84593232",
+  "grid_stands": true
+ },
+ {
+  "k": 9,
+  "n": 73,
+  "status": "open",
+  "upper": "9",
+  "lower": "8.88943193",
+  "grid_stands": true
+ },
+ {
+  "k": 10,
+  "n": 92,
+  "status": "open",
+  "upper": "10",
+  "lower": "9.90734568",
+  "grid_stands": true
+ },
+ {
+  "k": 11,
+  "n": 113,
+  "status": "open",
+  "upper": "11",
+  "lower": "10.915",
+  "grid_stands": true
+ },
+ {
+  "k": 12,
+  "n": 136,
+  "status": "open",
+  "upper": "12",
+  "lower": "11.933",
+  "grid_stands": true
+ },
+ {
+  "k": 13,
+  "n": 161,
+  "status": "open",
+  "upper": "13",
+  "lower": "12.9434",
+  "grid_stands": true
+ },
+ {
+  "k": 14,
+  "n": 188,
+  "status": "open",
+  "upper": "14",
+  "lower": "13.9523",
+  "grid_stands": true
+ },
+ {
+  "k": 15,
+  "n": 217,
+  "status": "open",
+  "upper": "15",
+  "lower": "14.96",
+  "grid_stands": true
+ },
+ {
+  "k": 16,
+  "n": 248,
+  "status": "open",
+  "upper": "16",
+  "lower": "15.9645",
+  "grid_stands": true
+ },
+ {
+  "k": 17,
+  "n": 281,
+  "status": "open",
+  "upper": "17",
+  "lower": "16.97",
+  "grid_stands": true
+ },
+ {
+  "k": 18,
+  "n": 316,
+  "status": "open",
+  "upper": "18",
+  "lower": "17.975",
+  "grid_stands": true
+ },
+ {
+  "k": 19,
+  "n": 353,
+  "status": "partition 325-1024",
+  "upper": "19",
+  "lower": null,
+  "grid_stands": true
+ },
+ {
+  "k": 20,
+  "n": 392,
+  "status": "partition 325-1024",
+  "upper": "20",
+  "lower": null,
+  "grid_stands": true
+ },
+ {
+  "k": 21,
+  "n": 433,
+  "status": "partition 325-1024",
+  "upper": "21",
+  "lower": null,
+  "grid_stands": true
+ }
+]

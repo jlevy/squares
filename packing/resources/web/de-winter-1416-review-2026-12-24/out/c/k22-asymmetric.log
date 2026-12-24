@@ -1,0 +1,6 @@
+# 2026-12-24T09:06:46Z verify_exact k22-asymmetric.txt 0 0
+# sha256 8270d7c5146ace3f719b6eff796b4e191a49837c31d6525d6b47228bb50b27a9
+# binary sha256 968190eaa34ac470a0746c57f4d12400753d98a2775ed74200e625354d0165ae, limit 1200 CPU-s
+REJECTED: diagonal symmetry
+# user 0.003 s, sys 0.003 s, wall 0.006 s
+# exit 1

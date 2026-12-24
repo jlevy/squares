@@ -1,0 +1,5 @@
+{"mode": "zero-corner", "source_sha256": "55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed", "sha256": "a74c4d74fd6ebf3e2e32f69f93b54217d9536c386acb241ad8f0595081d3ae2c", "largest_entry": 26335589807}
+{"mode": "asymmetric", "source_sha256": "55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed", "sha256": "8270d7c5146ace3f719b6eff796b4e191a49837c31d6525d6b47228bb50b27a9", "largest_entry": 26335589807}
+{"mode": "too-large", "source_sha256": "55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed", "sha256": "7074be53b04f1ee105f86833d59f55f768c50eda6d9ef6d63ec253f5f3ddb12e", "largest_entry": 34359738369}
+{"mode": "negative", "source_sha256": "55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed", "sha256": "3f9640f5a04c44755b834617ede4084f6ddd4fef1beed6303c445c36353363b2", "largest_entry": 26335589807}
+{"mode": "mass-569", "source_sha256": "55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed", "sha256": "e662689d9f9c7adf062565aca5110d8b33736a01e308bb407310bdb021d8c36d", "largest_entry": 26361925397}
