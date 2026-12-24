@@ -1,0 +1,4 @@
+163c163
+< #define TRY(W) { i64 w_ = (W); if (w_ >= w0 && w_ <= w1) { i64 v_ = (la < 0 ? 0 : philo(la, Hi(p, w_))) - (lb < 0 ? 0 : phihi(lb, Lo(p, w_))); if (v_ < m) m = v_; } }
+---
+> #define TRY(W) { i64 w_ = (W); if (w_ >= w0 && w_ <= w1) { i64 v_ = (la < 0 ? 0 : philo(la, Hi(p, w_))) - (lb < 0 ? 0 : phihi(lb, Lo(p, w_))); if (m == INT64_MAX) m = v_; } }

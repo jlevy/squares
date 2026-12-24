@@ -1,0 +1,4 @@
+K^2 - total mass = 4950900578776 / 618475290624 = 8.005009502935637..., so c = 8
+{"seed": 1405, "side": 24, "c": 8, "start_columns": 12, "random_boxes": {"boxes": 400, "with_a_bound": 400, "bound_positive": 386, "small_tilt_bound_is_the_larger": 180, "first_order_bound_is_the_larger": 220, "violations": 38, "least_exact_minus_bound_ticks": -11877942808775.057, "cpu_seconds": 27.2}, "accepted_boxes": {"boxes": 404, "start_boxes_left_out_because_the_search_left_a_box_open": 0, "violations": 0, "least_exact_minus_bound_ticks": 1877442046791.6567, "cpu_seconds": 21.9}}
+# user 49.073 s, sys 0.084 s, wall 75.448 s
+# exit 1

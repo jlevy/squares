@@ -1,0 +1,5 @@
+# 2026-12-24T01:39:46Z verify_exact k24-too-large.txt 0 0
+# sha256 421b9856998a8ed041c6ab048f73bb950fe4416fee1c5351fc5e3726b6d44a01
+REJECTED: entry missing, negative or too large
+# user 0.004 s, sys 0.000 s, wall 0.006 s
+# exit 1

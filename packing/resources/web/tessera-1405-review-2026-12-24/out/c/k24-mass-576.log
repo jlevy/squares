@@ -1,0 +1,5 @@
+# 2026-12-24T01:39:46Z verify_exact k24-mass-576.txt 0 0
+# sha256 73bab0d5cfdd9f91bc126642fb9578e84fc302878d6cf18d51a99319c785bf87
+REJECTED: total mass is not below K^2
+# user 0.006 s, sys 0.000 s, wall 0.008 s
+# exit 1

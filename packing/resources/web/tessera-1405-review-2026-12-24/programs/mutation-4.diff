@@ -1,0 +1,4 @@
+253c253
+<       i128 a0 = hterm(k->hx, abs128(G[0]) + 1, F), a1 = hterm(k->hy, abs128(G[1]) + 1, F), a2 = hterm(k->ht, abs128(G[2]) + 1, R), lb = base + val - err - a0 - a1 - a2;
+---
+>       i128 a0 = hterm(k->hx, abs128(G[0]) + 1, F), a1 = hterm(k->hy, abs128(G[1]) + 1, F), a2 = hterm(k->ht, abs128(G[2]) + 1, R), lb = base + val - err;

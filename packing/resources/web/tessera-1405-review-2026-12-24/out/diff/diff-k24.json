@@ -1,0 +1,23 @@
+{
+ "seed": 1405,
+ "side": 24,
+ "c": 8,
+ "start_columns": 12,
+ "random_boxes": {
+  "boxes": 2500,
+  "with_a_bound": 2500,
+  "bound_positive": 2423,
+  "small_tilt_bound_is_the_larger": 906,
+  "first_order_bound_is_the_larger": 1594,
+  "violations": 0,
+  "least_exact_minus_bound_ticks": 16422.04664429274,
+  "cpu_seconds": 190.0
+ },
+ "accepted_boxes": {
+  "boxes": 2510,
+  "violations": 0,
+  "least_exact_minus_bound_ticks": 1276259292553.336,
+  "cpu_seconds": 144.6
+ },
+ "first_violations": []
+}

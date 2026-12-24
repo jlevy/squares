@@ -1,0 +1,8 @@
+# 2026-12-24T01:48:10Z verify_exact_notrap cover_k24.txt 0 0
+# sha256 8c2e7c319c57a6a060763c1ffe484814070b20c487d353c2b1818572209935ce
+K^2 - total mass = 4950900578776 / 618475290624 = 8.005009502935637..., so c = 8
+start column  0 done: bounds 27147279, accepted boxes 11496839, special 5829, open 0, 51 s
+smallest accepted bound: 135068 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 0 to 0 accepted, no claim
+# user 50.597 s, sys 0.008 s, wall 50.727 s
+# exit 0

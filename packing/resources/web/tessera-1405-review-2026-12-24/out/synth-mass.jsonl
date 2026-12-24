@@ -1,0 +1,3 @@
+{ "side": 23, "table": [  138,  138 ], "line_rows": 11, "diagonal_symmetric": true, "side_squared_less_mass": "529/4096", "side_squared_less_mass_over_144_scale": "79876325376/618475290624", "side_squared_less_mass_float": 0.129150390625}
+{ "side": 23, "table": [  138,  138 ], "line_rows": 11, "diagonal_symmetric": true, "side_squared_less_mass": "223/256", "side_squared_less_mass_over_144_scale": "538749960192/618475290624", "side_squared_less_mass_float": 0.87109375}
+{ "side": 23, "table": [  138,  138 ], "line_rows": 11, "diagonal_symmetric": true, "side_squared_less_mass": "413083054393/51539607552", "side_squared_less_mass_over_144_scale": "4956996652716/618475290624", "side_squared_less_mass_float": 8.01486611973572}
