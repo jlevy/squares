@@ -220,6 +220,8 @@ def _cases_text(record: Mapping[str, Any]) -> str:
     from devtools.result_overview import CASES_NAMED  # noqa: PLC0415
 
     scope = record["scope"]
+    if scope.get("asymptotic"):
+        return "asymptotic"
     cases = (
         sorted(scope["n_values"])
         if "n_values" in scope

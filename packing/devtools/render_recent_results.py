@@ -98,6 +98,7 @@ from devtools.build_bound_citations import (
 from devtools.check_results import (
     BOUND_KINDS,
     SECOND_PROOF_KINDS,
+    is_asymptotic,
     recent_evidence,
     scope_values,
 )
@@ -597,9 +598,19 @@ def lane_holders(n: int, records: Records, direction: str, lanes: Iterable[str])
     return found
 
 
+def _is_historical_upper(record: Mapping[str, Any]) -> bool:
+    """A pre-project historical upper-bound entry (`attribution.published < RECENT_SINCE`)."""
+    attribution = record.get("attribution")
+    return (
+        str(record.get("kind")) == "upper-bound"
+        and isinstance(attribution, Mapping)
+        and str(attribution.get("published") or "") < RECENT_SINCE.isoformat()
+    )
+
+
 def standing(record: Mapping[str, Any], records: Records) -> str:
     """Whether an entry holds a case bound now, and if not, why not. An entry whose
-    evidence claims no bound has no standing, `NO_STANDING`.
+    evidence claims no bound (or whose scope is asymptotic) has no standing, `NO_STANDING`.
 
     A bound that holds none is superseded only where nothing it states is strictly better
     than its case records' bounds; where something is, it is `PENDING_ADOPTION`. An entry
@@ -607,15 +618,15 @@ def standing(record: Mapping[str, Any], records: Records) -> str:
     an entry that still holds one case of several is the current best; asked of the
     beaten cases alone (`result_overview.standing_on`), it is superseded there."""
     entry = str(record["id"])
+    cited = {str(item) for item in record["evidence"]}
+    claims = {records.register.evidence[item].get("claim") for item in cited}
+    if is_asymptotic(record.get("scope") or {}) or not claims & BOUND_CLAIMS:
+        return NO_STANDING
     cases = [held(n, records) for n in _scope(record) if n in records.cases]
     if any(entry in case.verified for case in cases):
         return HOLDS
     if any(entry in case.reported for case in cases):
         return HOLDS_REPORTED
-    cited = {str(item) for item in record["evidence"]}
-    claims = {records.register.evidence[item].get("claim") for item in cited}
-    if not claims & BOUND_CLAIMS:
-        return NO_STANDING
     if not cases:
         reported = str(record["confirmation"]) in UNREPLAYED
         second_kind = str(record.get("kind")) in SECOND_PROOF_KINDS
@@ -627,12 +638,23 @@ def standing(record: Mapping[str, Any], records: Records) -> str:
     # `check_standing` reads this module, so its reader of stated bounds is imported here.
     from devtools.check_standing import improvements, restates  # noqa: PLC0415
 
-    # A second proof: of a proved case's value, or a simplification or a formalization
-    # that restates the value its case records hold in the lane it can hold.
+    # A second proof: of a proved case's value, a simplification or a formalization
+    # that restates the value its case records hold in the lane it can hold, or a
+    # pre-project historical upper-bound record whose value equals the case record's
+    # current re-certified bound.
     second = (
-        "lower-bound" in claims
-        and any(case.proved and cited & case.upper_evidence for case in cases)
-    ) or (str(record.get("kind")) in SECOND_PROOF_KINDS and restates(record, records))
+        (
+            "lower-bound" in claims
+            and any(case.proved and cited & case.upper_evidence for case in cases)
+        )
+        or (
+            "exact-value" in claims
+            and any(case.proved for case in cases)
+            and restates(record, records)
+        )
+        or (str(record.get("kind")) in SECOND_PROOF_KINDS and restates(record, records))
+        or (_is_historical_upper(record) and restates(record, records))
+    )
     if second:
         reported = str(record["confirmation"]) in UNREPLAYED
         return SECOND_CERTIFICATE_REPORTED if reported else SECOND_CERTIFICATE
@@ -667,7 +689,7 @@ def superseded(record: Mapping[str, Any], held: str) -> bool:
     register entry declares a later result that implies the whole of it
     (`superseded_by`, extent `whole`), which `devtools.check_results` holds to the
     register."""
-    if str(record.get("kind")) in BOUND_KINDS:
+    if str(record.get("kind")) in BOUND_KINDS and not is_asymptotic(record.get("scope") or {}):
         return held == SUPERSEDED
     return bool(_declared(record, WHOLE))
 
@@ -763,7 +785,9 @@ def supersessions(
     now for a bound (`superseding`), or by those its entry declares for a result of
     another kind; and `superseded in part` by those its entry declares, which only a
     result of another kind can (`superseded_by`, extent `part`)."""
-    bound = str(record.get("kind")) in BOUND_KINDS
+    bound = str(record.get("kind")) in BOUND_KINDS and not is_asymptotic(
+        record.get("scope") or {}
+    )
     marks: list[Supersession] = []
     if superseded(record, stands):
         by = superseding(record, records) if bound else _declared(record, WHOLE)

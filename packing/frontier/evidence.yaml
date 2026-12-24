@@ -81018,7 +81018,922 @@ evidence:
       2026; establishes no verified lower bound on s(29), s(41), or s(42). Zero third-party
       bytes retained in Git under OR-18.
     source_reviewed: '2026-12-23'
-
-
-
-
+  - id: E-n007-bajmoczy-unpublished-claim
+    claim: lower-bound
+    scope:
+      n_values:
+      - 7
+    assurance: reported
+    reported_method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Göbel 1979]'
+    replay_status: public-certificate-missing
+    limitations: Recorded only in a footnote of Göbel 1979 (p. 180, via A. Schrijver) attributing
+      a proof of s(7) = 3 to E. Bajmóczy of Budapest; the manuscript was never published and is not
+      publicly recoverable.
+    source_reviewed: '2026-12-24'
+  - id: E-n006-stromquist-memo1-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 6
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Stromquist Memo I]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/stromquist-1984-packing-unit-squares-inside-squares-i-six-unit-squares.pdf
+      theorem: Main theorem, s(6) = 3
+      scope: Six pairwise interior-disjoint unit squares in a square with arbitrary rotations.
+      pinpoints: 'Pages 1-19: 8-point cover, Lemma 8 (9-point isolation helper), and second 8-point
+        cover.'
+      assumptions:
+      - Packings permit arbitrary orientations and boundary contact.
+      - Open-box formulation converts to closed unit squares by standard shrinking.
+    external_review:
+      state: informally-verified
+      date: '2026-09-07'
+      reviewed_by: repository
+      note: All 19 pages read visually on 2026-09-07 with reading aid retained in docs/project/research/research-2026-09-07-stromquist-memos-and-helper-arguments.md;
+        no machine check has been performed.
+    limitations: Unpublished internal memorandum; visually read here without machine formalization.
+    source_reviewed: '2026-12-24'
+  - id: E-n010-stromquist-memo2-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 10
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Stromquist Memo II]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/stromquist-1984-packing-unit-squares-inside-squares-ii-ten-unit-squares.pdf
+      theorem: Main theorem, s(10) = 3 + 1/sqrt(2)
+      scope: Ten pairwise interior-disjoint unit squares in a square with arbitrary rotations.
+      pinpoints: 'Pages 1-15: 10-point cover, forced segment incidences, and 13-point contradiction.'
+      assumptions:
+      - Packings permit arbitrary orientations and boundary contact.
+      - Open-box formulation converts to closed unit squares by standard shrinking.
+    external_review:
+      state: informally-verified
+      date: '2026-09-07'
+      reviewed_by: repository
+      note: All 15 pages read visually on 2026-09-07 with reading aid retained in docs/project/research/research-2026-09-07-stromquist-memos-and-helper-arguments.md;
+        no machine check has been performed here.
+    limitations: Unpublished internal memorandum; visually read here without machine formalization.
+    source_reviewed: '2026-12-24'
+  - id: E-n011-stromquist-memo3-45deg-restricted
+    claim: derived-structure
+    scope:
+      n_values:
+      - 11
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Stromquist Memo III]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/stromquist-1984-packing-unit-squares-inside-squares-iii-cases-through-65-and-gardner-conjecture.pdf
+      theorem: Optimal 0-degree / 45-degree packing of 11 unit squares has side 2 + 4*sqrt(2)/3
+      scope: Eleven unit squares restricted to orientations 0 degrees or 45 degrees.
+      pinpoints: Pages 6-10 (later published as Theorem 3 of Stromquist 2003).
+      assumptions:
+      - Orientations are restricted to multiples of 45 degrees.
+    external_review:
+      state: informally-verified
+      date: '2026-09-07'
+      reviewed_by: repository
+      note: All 13 pages read visually on 2026-09-07 with reading aid retained in docs/project/research/research-2026-09-07-stromquist-memos-and-helper-arguments.md.
+    limitations: Restricted orientation family (0 and 45 degrees); says nothing about unrestricted
+      packings.
+    source_reviewed: '2026-12-24'
+  - id: E-friedman-ds7-theorems-3-6-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 8
+      - 15
+      - 24
+      - 35
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+      theorem: 'Theorems 3, 4, 5 and 6: s(8) = 3, s(15) = 4, s(24) = 5, s(35) = 6'
+      scope: Unrestricted packings of k^2 - 1 unit squares for k = 3, 4, 5, 6.
+      pinpoints: Section 4, Lemmas 1-4 and Theorems 3-6 (Figures 18-24).
+      assumptions:
+      - Packings permit arbitrary orientations and boundary contact.
+    external_review:
+      state: not-reviewed
+      date: '2026-12-24'
+      note: Transcribed with theorem statements and pinpoints; not audited line by line here.
+    limitations: Published proofs in Friedman DS7; not audited line by line or replayed here.
+    source_reviewed: '2026-12-24'
+  - id: E-friedman-ds7-theorems-7-8-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 7
+      - 14
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+      theorem: 'Theorems 7 and 8: s(7) = 3 and s(14) = 4'
+      scope: Unrestricted packings of 7 or 14 unit squares in a square.
+      pinpoints: Section 4, Lemmas 5-7 and Theorems 7-8 (almost-unavoidable point sets).
+      assumptions:
+      - Packings permit arbitrary orientations and boundary contact.
+    external_review:
+      state: not-reviewed
+      date: '2026-12-24'
+      note: Transcribed with theorem statements and pinpoints; not audited line by line here.
+    limitations: Published proofs in Friedman DS7; not audited line by line or replayed here.
+    source_reviewed: '2026-12-24'
+  - id: E-friedman-ds7-n19-n20-lower
+    claim: lower-bound
+    scope:
+      n_values:
+      - 19
+      - 20
+    assurance: reported
+    reported_method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Table 2 and Figure 34 of Friedman DS7 report s(19), s(20) >= 6*sqrt(2) - 4 via an
+      unavoidable point set; not replayed here and superseded by later bounds.
+    source_reviewed: '2026-12-24'
+  - id: E-el-moumni-1999-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 7
+      - 8
+      - 15
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[El Moumni 1999]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/el-moumni-1999-optimal-packings-unit-squares.pdf
+      theorem: 'Theorems 1 and 2: s(7) = 3, s(8) = 3, and s(15) = 4'
+      scope: Unrestricted packings of 7, 8, or 15 unit squares in a square.
+      pinpoints: Propositions 2-3 (line-intersection measure) and Theorems 1-2, pp. 281-290.
+      assumptions:
+      - Packings permit arbitrary orientations and boundary contact.
+    external_review:
+      state: informally-verified
+      date: '2026-12-24'
+      reviewed_by: repository
+      note: Read in primary PDF and raw extraction; cited in frontier/n-007.md, n-008.md, and n-015.md.
+    limitations: Published proof read here; no machine check or formalization.
+    source_reviewed: '2026-12-24'
+  - id: E-n007-kearney-shiu-duality-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 7
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Kearney–Shiu 2002]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.pdf
+      theorem: Section 2 proof of s(7) = 3 by orthogonal two-lattice duality
+      scope: Seven pairwise interior-disjoint unit squares in a square.
+      pinpoints: Section 2, Lemmas 1-3 and the duality proof of s(7) = 3.
+      assumptions:
+      - Packings permit arbitrary orientations and boundary contact.
+    external_review:
+      state: not-reviewed
+      date: '2026-12-24'
+      note: Transcribed with pinpoints from the primary PDF; not audited line by line here.
+    limitations: Published simplification of s(7) = 3; not independently machine-checked here.
+    source_reviewed: '2026-12-24'
+  - id: E-n011-stromquist-2003-theorem2-reported
+    claim: lower-bound
+    scope:
+      n_values:
+      - 11
+    assurance: reported
+    reported_method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Stromquist 2003]'
+    replay_status: failed
+    external_review:
+      state: defect-found
+      date: '2026-08-24'
+      reviewed_by: repository
+      note: Figure 14's printed point G = (0.8, 1.85) admits an escaping unit square (defect D-152);
+        subsequently repaired by a source-distinct cover in E-n011-repaired-lower (T-001/T-010).
+    limitations: Published Figure 14 point G = (0.8, 1.85) is defective (D-152); bound holds via repaired
+      cover.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-erdos-graham-1975
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Erdős–Graham 1975]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/erdos-graham-1975-on-packing-squares-with-equal-squares.pdf
+      theorem: 'Theorem (1): W(x) = O(x^{7/11})'
+      scope: Asymptotic minimum wasted area W(x) for unit squares in a square of side x.
+      pinpoints: STAN-CS-75-483 (March 1975) / JCTA 19 (1975), 119-123, Theorem (1).
+      assumptions:
+      - Asymptotic regime as x -> infinity.
+    external_review:
+      state: informally-verified
+      date: '2026-10-02'
+      reviewed_by: repository
+      note: Checked against primary PDF on 2026-10-02 (D-514 confirmed O(x^{7/11}) upper bound only).
+    limitations: Published asymptotic theorem; no machine formalization here.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-montgomery-1978
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: reported
+    reported_method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Roth–Vaughan 1978]'
+    replay_status: public-certificate-missing
+    limitations: Unpublished construction by Hugh Montgomery cited in Roth & Vaughan 1978 (p. 170)
+      and Göbel 1979 (p. 180) with exponent (3 - sqrt(3))/2 + eps; proof never published.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-roth-vaughan-1978
+    claim: lower-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Roth–Vaughan 1978]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/roth-vaughan-1978-inefficiency-packing-squares.pdf
+      theorem: 'Main theorem: W(x) >> (||x|| * x)^{1/2} whenever x(x - floor(x)) > 1/6'
+      scope: Asymptotic wasted area W(x) for unit squares in a square of side x.
+      pinpoints: JCTA 24 (1978), 170-186, main theorem and half-integer corollary.
+      assumptions:
+      - Implied absolute constant is unevaluated (Vinogradov >>).
+    external_review:
+      state: informally-verified
+      date: '2026-08-22'
+      reviewed_by: repository
+      note: Checked against primary PDF on 2026-08-22 (verified side condition and unevaluated constant).
+    limitations: Published asymptotic theorem read against primary PDF; no machine formalization here.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-kearney-shiu-2002-delta
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: delta_n
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Kearney–Shiu 2002]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.pdf
+      theorem: 'Theorem 2 and Sections 4-6: delta_n = s(n^2 + 1) - n < 3/(2n)^{1/3} + 3/(2n)^{2/3}
+        and delta_43 < 1/2'
+      scope: All integers n >= 1 for s(n^2 + 1) - n.
+      pinpoints: 'Electron. J. Combin. 9 (2002), #R14, Theorem 2 and Sections 4-6.'
+      assumptions:
+      - Explicit tilted-strip construction for all n >= 1.
+    external_review:
+      state: informally-verified
+      date: '2026-12-24'
+      reviewed_by: repository
+      note: Theorem statement and construction checked in primary PDF and transcription.
+    limitations: Published asymptotic upper bound; not formally replayed here.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-chung-graham-2009
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Chung–Graham 2009]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/chung-graham-2009-packing-equal-squares-into-a-large-square.pdf
+      theorem: 'Main theorem: W(x) = O(x^{(3 + sqrt(2))/7} log x)'
+      scope: Asymptotic wasted area W(x) for unit squares in a square of side x.
+      pinpoints: JCTA 116 (2009), 1167-1175, main theorem and covering-waste counterpart.
+      assumptions:
+      - Asymptotic regime as x -> infinity.
+    external_review:
+      state: not-reviewed
+      date: '2026-12-24'
+      note: Primary 14-page copy retrieved 2026-10-05; theorem statement transcribed without line-by-line
+        audit.
+    limitations: Published asymptotic proof; not audited line by line here.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-wang-dong-li-2016
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Wang–Dong–Li 2016]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/wang-dong-li-2016-new-result-packing-unit-squares.pdf
+      theorem: 'Theorem 1: W(x) <= (16*sqrt(2) + 38) x^{5/8} = O(x^{5/8})'
+      scope: Asymptotic wasted area W(x) (and covering waste) for side x.
+      pinpoints: arXiv:1603.02368v2 (9 April 2016), Theorem 1, PDF p. 5.
+      assumptions:
+      - Asymptotic regime as x -> infinity; no explicit x_0 threshold printed.
+    external_review:
+      state: informally-verified
+      date: '2026-10-02'
+      reviewed_by: repository
+      note: Checked against primary PDF p. 5 (explicit constant 16*sqrt(2) + 38 verified).
+    limitations: Preprint proof read against primary PDF; no machine check.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-chung-graham-2020
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: reported
+    reported_method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Chung–Graham 2020]'
+    replay_status: not-attempted
+    external_review:
+      state: defect-found
+      date: '2026-10-02'
+      reviewed_by: repository
+      note: Technical error in the W_5 estimate (documented by Bui 2025 and McClenagan 2026) leaves
+        O(x^{3/5}) unproved by this paper.
+    limitations: Erroneous proof in the W_5 estimate; O(x^{3/5}) was established independently in
+      2025 by Bui.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-bui-2025-good-squares
+    claim: derived-structure
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Good-Squares 2025]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/square-packing-good-squares-2504.09489.pdf
+      theorem: 'Main reduction: computing asymptotic W(x) needs only good squares (inclination <=
+        10^{-10})'
+      scope: Asymptotic wasted area W(x) as x -> infinity.
+      pinpoints: arXiv:2504.09489 (13 April 2025), main theorem.
+      assumptions:
+      - Asymptotic regime as x -> infinity.
+    external_review:
+      state: not-reviewed
+      date: '2026-12-24'
+      note: Transcribed from arXiv:2504.09489; not audited line by line here.
+    limitations: Unrefereed arXiv preprint; not independently audited line by line here.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-bui-2025-x06
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Waste-0.6 2025]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/square-packing-x06-wasted-area-2508.04603.pdf
+      theorem: 'Main theorem: W(x) = O(x^{3/5})'
+      scope: Asymptotic wasted area W(x) for unit squares in a square of side x.
+      pinpoints: arXiv:2508.04603 (v1 August 2025, v2 March 2026), quadrilateral and trapezoid construction.
+      assumptions:
+      - Asymptotic regime as x -> infinity.
+    external_review:
+      state: informally-verified
+      date: '2026-10-10'
+      reviewed_by: repository
+      note: Read in primary PDF and transcription during the asymptotic waste reviews.
+    limitations: Unrefereed arXiv preprint; no formal proof-assistant check here.
+    source_reviewed: '2026-12-24'
+  - id: E-asymptotic-mcclenagan-2026
+    claim: upper-bound
+    scope:
+      asymptotic: true
+      quantity: W
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[McClenagan 2026]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/mcclenagan-2026-optimally-packing-large-square.pdf
+      theorem: 'Theorem 1: W(x) = O(x^{3/5})'
+      scope: Asymptotic wasted area W(x) for unit squares in a square of side x.
+      pinpoints: arXiv:2602.01484 (1 February 2026), Theorem 1 (two-subalgorithm trapezoid construction).
+      assumptions:
+      - Asymptotic regime as x -> infinity.
+    external_review:
+      state: informally-verified
+      date: '2026-10-02'
+      reviewed_by: repository
+      note: Checked against primary PDF on 2026-10-02 (D-515 transcription audit).
+    limitations: Unrefereed arXiv preprint; no formal proof-assistant check here.
+    source_reviewed: '2026-12-24'
+  - id: E-gobel-1979-table1-superseded-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 11
+      - 17
+      - 18
+      - 19
+      - 26
+      - 28
+      - 37
+      - 39
+      - 50
+      - 51
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Göbel 1979]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/gobel-1979-geometrical-packing-and-covering-problems.pdf
+      theorem: Table 1 explicit diagonal-strip and block packings for n = 11, 17, 18, 19, 26, 28,
+        37, 39, 50, 51
+      scope: Ten historical upper-bound packings from Göbel 1979 Table 1 (all later improved).
+      pinpoints: Math. Centre Tracts 106 (1979), Section 3 and Table 1, p. 180.
+      assumptions:
+      - Explicit closed-form constructions with 0-degree and 45-degree squares.
+    external_review:
+      state: not-reviewed
+      date: '2026-12-24'
+      note: Transcribed from primary PDF Table 1; all ten counts are strictly superseded.
+    limitations: Published classical constructions; superseded at every listed count and not individually
+      replayed here.
+    source_reviewed: '2026-12-24'
+  - id: E-cottingham-1979-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 19
+      - 41
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Historical width-2 diagonal-strip records attributed to C. F. Cottingham (1979) in
+      Friedman DS7 Section 2; superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-hamalainen-1980-n17-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 17
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Historical upper-bound record s(17) <= 7/3 + 5*sqrt(2)/3 attributed to P. Hämäläinen
+      (1980) in Friedman DS7 Section 3; superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-stenlund-1980-records-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 26
+      - 37
+      - 50
+      - 53
+      - 54
+      - 68
+      - 70
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Twelve historical diagonal-strip records attributed to E. Stenlund (1980) in Friedman
+      DS7 Section 2; all strictly superseded (standing 66, 67, 89 are in T-475).
+    source_reviewed: '2026-12-24'
+  - id: E-n026-stromquist-memo3-exact-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 26
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    novelty: previously-published
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    source_key: '[Stromquist Memo III]'
+    certificate: cases/stromquist/memo3_n26.py
+    replay: uv run --frozen python -m cases.stromquist.memo3_n26
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    independence_record: packing/cases/stromquist/memo3_n26.py
+    independence:
+      coverage:
+        extent: full
+        unit: all 325 square pairs and 104 wall inequalities for n = 26
+      read:
+      - mathematics
+      - specification
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: person
+        name: Joshua Levy
+      overlaps_producer:
+        extent: none
+        separate_prompt: null
+        separate_code: true
+        note: >-
+          Reconstructed here in sqpack's exact algebraic number-field engine from
+          Stromquist's 1984 paper diagram and David Ellsworth's 2023 SVG; shares no
+          code with either historical source.
+    limitations: Exact algebraic replay over the cubic root field Q(s) of Stromquist's 1984 Memo III
+      Figure 4(b) packing; superseded by Friedman 1997 (T-476).
+    source_reviewed: '2026-12-24'
+  - id: E-cleemann-n272-squeezable-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 272
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Historical squeezable packing s(272) < 17 attributed to L. Cleemann in Friedman DS7
+      Section 2, Figure 8; superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-friedman-1997-superseded-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 29
+      - 37
+      - 39
+      - 50
+      - 54
+      - 69
+      - 70
+      - 88
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Eight superseded 1997 upper-bound records reported in Friedman DS7 Section 3 (standing
+      n = 26, 85 are in T-476).
+    source_reviewed: '2026-12-24'
+  - id: E-bidwell-1998-n17-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 17
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Historical report of John Bidwell's 1998 three-angle packing of 17 unit squares in
+      Friedman DS7 Section 3, Figure 12; exact algebraic certification lives in T-065 (E-n017-certified-endpoint).
+    source_reviewed: '2026-12-24'
+  - id: E-bidwell-1998-n29-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 29
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Historical 1998 upper-bound record s(29) <= 5.96480246... attributed to J. Bidwell
+      in Friedman DS7 Section 3; superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-cantrell-2002-records-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 37
+      - 39
+      - 50
+      - 53
+      - 55
+      - 68
+      - 69
+      - 70
+      - 87
+      - 88
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Ten historical 2002 records attributed to D. W. Cantrell in Friedman DS7 Section
+      3 and Kingbird; n = 37 remains best known (later certified exactly).
+    source_reviewed: '2026-12-24'
+  - id: E-gensane-ryckelynck-2005-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 29
+      - 37
+    assurance: reported
+    reported_method: numerical-f64
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: generator
+    origin: external
+    source_key: '[Gensane–Ryckelynck 2005]'
+    verifiers: []
+    replay_status: public-certificate-missing
+    limitations: Published numerical billiard-inflation packings for n = 29 and n = 37 (DCG 34, 2005);
+      author code not retained and both bounds are superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-cantrell-2005-records-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 41
+      - 54
+      - 71
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Three historical 2005 records (n = 41, 54, 71) attributed to D. W. Cantrell in Friedman
+      DS7 Section 3; all superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-hajba-2009-n51-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 51
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Friedman DS7]'
+    replay_status: not-attempted
+    limitations: Historical 2009 record s(51) <= 7.7043627... attributed to K. Hajba in Friedman DS7
+      Section 3 and Kingbird; superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-morandi-2010-records-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 69
+      - 152
+      - 235
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Kingbird]'
+    replay_status: not-attempted
+    limitations: Three historical 2010 records (n = 69, 152, 235) attributed to M. Morandi in Kingbird;
+      superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-devincentis-2014-records-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 41
+      - 54
+      - 55
+      - 70
+      - 71
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Kingbird]'
+    replay_status: not-attempted
+    limitations: Five historical 2014 records (n = 41, 54, 55, 70, 71) attributed to J. DeVincentis
+      in Kingbird; superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-hajba-2015-records-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 240
+      - 272
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Kingbird]'
+    replay_status: not-attempted
+    limitations: Two historical 2015 squeezable records (n = 240, 272) attributed to K. Hajba in Kingbird;
+      superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-arslanov-2021-k2-minus-k-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 132
+      - 156
+      - 182
+      - 210
+      - 241
+      - 273
+      - 307
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[Arslanov et al.]'
+    replay_status: not-attempted
+    proof:
+      source: resources/papers/arslanov-improved-packings-n-n-1.pdf
+      theorem: 'Main theorem: s(k^2 - k) < k for all k >= 12 and explicit packings at n = 132, 156,
+        182, 210, 241, 273, 307'
+      scope: Explicit squeezable packings for k = 12..18 (and all k >= 12).
+      pinpoints: 'Electron. J. Combin. 28(4) (2021), #P4.22, main theorem and Table 1.'
+      assumptions:
+      - Explicit rotated-band construction.
+    external_review:
+      state: informally-verified
+      date: '2026-12-24'
+      reviewed_by: repository
+      note: Read in primary PDF and raw extraction; cited in asymptotic-waste-bounds.yaml and frontier
+        records.
+    limitations: Published proof read here; explicit bounds at n = 132..307 are superseded by later
+      packings.
+    source_reviewed: '2026-12-24'
+  - id: E-brendberg-2023-n68-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 68
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Kingbird]'
+    replay_status: not-attempted
+    limitations: Historical 2023 record packing for n = 68 attributed to S. Brendberg in Kingbird;
+      superseded.
+    source_reviewed: '2026-12-24'
+  - id: E-cantrell-2023-records-upper
+    claim: upper-bound
+    scope:
+      n_values:
+      - 55
+      - 69
+    assurance: reported
+    reported_method: source-unspecified
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: unknown-historical
+    origin: external
+    source_key: '[Kingbird]'
+    replay_status: not-attempted
+    limitations: Historical 2023 record packings for n = 55 and n = 69 attributed to D. W. Cantrell
+      in Kingbird; superseded.
+    source_reviewed: '2026-12-24'

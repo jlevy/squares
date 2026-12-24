@@ -754,6 +754,49 @@ def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:
     assert findings == []
 
 
+def test_activity_chart_by_year_covers_full_1975_to_2026_span_and_preserves_totals() -> None:
+    assert date(2026, 8, 1) == activity_chart.SERIES_START
+    points = activity_chart.load_register_points()
+    modern, earlier = activity_chart.partition_points_by_era(points)
+    markup = activity_chart.render_activity_chart_from_register()
+
+    assert 'data-granularity="week"' in markup
+    assert 'data-activity-granularity="year"' in markup
+    assert 'data-activity-panel="year"' in markup
+
+    daily_match = re.search(
+        r'<script type="application/json" data-activity-daily>(.*?)</script>', markup
+    )
+    assert daily_match is not None
+    payload = json.loads(daily_match.group(1))
+    assert payload["y0"] == 1975
+    assert payload["yEnd"] >= 2026
+    earlier_years = payload["earlierYears"]
+    assert isinstance(earlier_years, dict)
+    assert len(json.dumps(earlier_years, separators=(",", ":"))) < 4096
+
+    earlier_total = sum(len(items) for items in earlier_years.values())
+    modern_total = sum(len(items) for items in payload["days"])
+    assert earlier_total == len(earlier)
+    assert modern_total == len(modern)
+    assert earlier_total + modern_total == len(points)
+    assert "1975" in earlier_years
+
+    # Legend counts expose both modern-series totals and all-time totals cleanly.
+    type_counts = re.findall(
+        r'data-activity-type-count="[^"]+" data-modern-count="(\d+)" data-all-count="(\d+)"',
+        markup,
+    )
+    assert sum(int(m) for m, _ in type_counts) == len(modern)
+    assert sum(int(a) for _, a in type_counts) == len(points)
+    sig_counts = re.findall(
+        r'data-activity-sig-count="\d+" data-modern-count="(\d+)" data-all-count="(\d+)"',
+        markup,
+    )
+    assert sum(int(m) for m, _ in sig_counts) == len(modern)
+    assert sum(int(a) for _, a in sig_counts) == len(points)
+
+
 def test_activity_chart_appears_on_news_and_homepage_but_not_results() -> None:
     news_html = render_overview.news_page().html
     assert "data-activity-chart" in news_html

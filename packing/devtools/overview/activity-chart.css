@@ -127,6 +127,32 @@
   stroke-width: 1;
 }
 
+.kpress .site-activity-break-line {
+  stroke: var(--site-activity-axis);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+
+.kpress .site-activity-break-mask {
+  fill: var(--site-activity-surface);
+  pointer-events: none;
+}
+
+.kpress .site-activity-break-slash {
+  pointer-events: none;
+  stroke: var(--site-activity-axis);
+  stroke-width: 1.1;
+}
+
+.kpress .site-activity-cap-label {
+  fill: var(--kpress-doc-text);
+  font-family: var(--kpress-font-sans);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--site-font-weight-sans-medium);
+  pointer-events: none;
+}
+
 .kpress .site-activity-ylabel,
 .kpress .site-activity-xlabel {
   fill: var(--site-support-color);

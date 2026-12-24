@@ -1118,18 +1118,30 @@ def news_announced_scores(document: Document) -> dict[str, int]:
     return announced
 
 
+def _is_historical_literature(result: Mapping[str, Any]) -> bool:
+    """A pre-project historical literature entry (`attribution.published < 2026-08-22`)."""
+    attribution = result.get("attribution")
+    return (
+        isinstance(attribution, Mapping)
+        and str(attribution.get("published") or "") < "2026-08-22"
+    )
+
+
 def owed_announcements(document: Document, results: Sequence[Document]) -> list[Document]:
     """Registered S4 and S5 results that no News entry announces at their own score.
 
     A result and its announcement share a score (`result-import.md`, "Label the PR and
     Prepare News"), so an S5 result announced only at S4 is still owed. Exempt results
-    are owed only once raised above their exempt score.
+    are owed only once raised above their exempt score. Pre-project historical
+    literature milestones (`attribution.published < 2026-08-22`) do not owe backdated
+    News announcements (`epistemics.md`, Results by Others).
     """
     announced = news_announced_scores(document)
     return [
         result
         for result in results
         if (score := result["significance"]["score"]) >= ANNOUNCED_FROM
+        and not _is_historical_literature(result)
         and announced.get(result["id"], 0) < score
         and ANNOUNCEMENT_EXEMPT.get(result["id"], 0) < score
     ]

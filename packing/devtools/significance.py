@@ -77,8 +77,10 @@ def load() -> list[dict]:
 
 
 def scope_label(record: dict) -> str:
-    """The `n` a result speaks about, in the register's own two shapes."""
+    """The `n` a result speaks about, or `asymptotic` for an asymptotic theorem."""
     scope = record["scope"]
+    if scope.get("asymptotic"):
+        return "asymptotic"
     if "n_values" in scope:
         return ", ".join(str(n) for n in scope["n_values"])
     return f"{scope['n_min']}-{scope['n_max']}"

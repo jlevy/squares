@@ -1695,6 +1695,7 @@
     "canonical_citations": [
       {"source_key":"[Bentz 2010]","authors":["Bentz"],"year":2010,"venue":"Electron. J. Combin. 17, #R126","credit":null,"dated":null},
       {"source_key":"[Bentz 2016]","authors":["Bentz"],"year":2016,"venue":"arXiv:1606.03746","credit":null,"dated":null},
+      {"source_key":"[El Moumni 1999]","authors":["El Moumni"],"year":1999,"venue":"Studia Sci. Math. Hungar. 35","credit":null,"dated":null},
       {"source_key":"[Göbel 1979]","authors":["Göbel"],"year":1979,"venue":"Math. Centre Tracts 106","credit":null,"dated":null},
       {"source_key":"[Karakuş 2026]","authors":["Karakuş"],"year":2026,"venue":"arXiv:2609.37410","credit":null,"dated":"2026-09-29"},
       {"source_key":"[Kearney–Shiu 2002]","authors":["Kearney","Shiu"],"year":2002,"venue":"Electron. J. Combin. 9, #R14","credit":null,"dated":null},
@@ -1725,6 +1726,6 @@
       {"source_key":"[Mira Cult n18 exact proof 2026-11-20]","authors":["Mira Cult"],"year":2026,"venue":"GitHub","dated":"2026-11-20","credit":null},
       {"source_key":"[wlo2 s31 exact proof 2026-12-03]","authors":["wlo2"],"year":2026,"venue":"GitHub","credit":"wlo2 after Bentz, Mira Cult, de Winter, chelokot","dated":"2026-12-03"}
     ],
-    "audit_only_citation_labels": ["[El Moumni 1999]"]
+    "audit_only_citation_labels": []
   }
 }

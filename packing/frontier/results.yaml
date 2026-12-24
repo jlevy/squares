@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-23'
+last_reviewed: '2026-12-24'
 results:
   - id: T-001
     kind: lower-bound
@@ -68955,6 +68955,1950 @@ results:
       V4 and C4 need two adversarial AI reviews by distinct reviewers and a retained human
       oversight record; V5 and C5 need a proof-assistant formalization reviewed by human
       experts.
+
+  - id: T-477
+    kind: optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Bajmóczy’s unpublished proof claim `s(7) = 3` (recorded in Göbel 1979)
+    claim: Göbel (1979, p. 180, footnote, via A. Schrijver) records that E. Bajmóczy of Budapest proved
+      s(7) = 3; the proof was never published and is not publicly recoverable, paired here with the
+      3 x 3 grid packing for the upper half.
+    scope:
+      n_values:
+      - 7
+    verification: V2
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Documents the earliest recorded optimality claim for n = 7 in the literature (1979),
+        preserved transparently as an unrecoverable unpublished proof.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Göbel 1979]'
+      published: '1979'
+    composition: Compound across the two halves of the equality. The lower half rests on an unpublished
+      proof cited only in a footnote (E-n007-bajmoczy-unpublished-claim); the upper half is the 3
+      x 3 grid packing (E-basic-grid-upper). The equality takes the weaker half.
+    evidence:
+    - E-n007-bajmoczy-unpublished-claim
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/gobel-1979-geometrical-packing-and-covering-problems.pdf
+    - packing/devtools/check_basic_bounds.py
+    notes: V2 applies because Göbel (1979, p. 180) records an unpublished proof by E. Bajmóczy whose
+      manuscript was never published and is not publicly recoverable.
+    next_rung: No public manuscript exists; recovering the original proof would be needed to advance
+      past an unavailable-proof record.
+  - id: T-478
+    kind: optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(6) = 3` (Stromquist 1984 Memo I, first complete proof)'
+    claim: Walter Stromquist’s 11 September 1984 memorandum (Packing Unit Squares Inside Squares,
+      I) proves s(6) = 3 by combining an 8-point cover, a 9-point isolation helper argument (Lemma
+      8), and a second 8-point cover, paired with the 3 x 3 grid packing.
+    scope:
+      n_values:
+      - 6
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: First complete proof of s(6) = 3, predating Kearney and Shiu’s 2002 journal publication
+        (T-469) by eighteen years and introducing Stromquist’s geometric helper-point technique.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Stromquist Memo I]'
+      published: '1984-09-11'
+    composition: Compound across the two halves of the equality. The lower half rests on Stromquist’s
+      1984 memorandum, visually read here (E-n006-stromquist-memo1-proof); the upper half is the 3
+      x 3 grid packing replayed exactly here (E-basic-grid-upper). The lower half sets the minimum.
+    evidence:
+    - E-n006-stromquist-memo1-proof
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-i-six-unit-squares.pdf
+    - docs/project/research/research-2026-09-07-stromquist-memos-and-helper-arguments.md
+    - packing/devtools/check_basic_bounds.py
+    next_rung: An independent machine-checked audit or proof-assistant formalization of Memo I’s helper
+      argument would confirm the lower half computationally.
+  - id: T-479
+    kind: optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(10) = 3 + 1/√2` (Stromquist 1984 Memo II, first proof)'
+    claim: Walter Stromquist’s 15 October 1984 memorandum (Packing Unit Squares Inside Squares, II)
+      proves s(10) = 3 + 1/√2 = 3.70710678… via a 10-point cover, forced segment incidences, and a
+      13-point contradiction (later published in Stromquist 2003, Theorem 1, T-470), paired with Göbel’s
+      1979 diagonal-strip packing.
+    scope:
+      n_values:
+      - 10
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: First proof of the classical non-integer exact value s(10) = 3 + 1/√2, predating
+        its 2003 journal publication by nineteen years and containing the rotated inner-pair step
+        later restored in HOL Light formalization work.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Stromquist Memo II]'
+      published: '1984-10-15'
+    composition: Compound across the two halves of the equality. The lower half rests on Stromquist’s
+      Memo II, visually read here (E-n010-stromquist-memo2-proof); the upper half is Göbel’s 1979
+      diagonal-strip packing replayed exactly over Q(√2) (E-n010-gobel-upper). The lower half sets
+      the minimum.
+    evidence:
+    - E-n010-stromquist-memo2-proof
+    - E-n010-gobel-upper
+    artifacts:
+    - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-ii-ten-unit-squares.pdf
+    - docs/project/research/research-2026-09-07-stromquist-memos-and-helper-arguments.md
+    - packing/cases/gobel10/exact.py
+    next_rung: An independent machine-checked replay or local proof-assistant rebuild of Memo II’s
+      lower-bound proof would confirm the lower half computationally.
+  - id: T-480
+    kind: restricted-optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Optimal `0°/45°` packing of 11 squares has side `2 + (4/3)√2` (Gardner conjecture)
+    claim: Walter Stromquist’s 15 November 1984 memorandum (Memo III, pp. 6–10; later published as
+      Theorem 3 of Stromquist 2003) proves that every packing of 11 unit squares restricted to 0°
+      or 45° orientations requires side at least 2 + (4/3)√2 = 3.885618…, confirming Martin Gardner’s
+      conjecture (paired with Trump’s 1979 packing at 3.8771) that n = 11 is the smallest count requiring
+      non-45° tilts.
+    scope:
+      n_values:
+      - 11
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: Settles Martin Gardner’s conjecture for n = 11 under 0°/45° orientations, explaining
+        why oblique tilts first become necessary at eleven unit squares.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Stromquist Memo III]'
+      published: '1984-11-15'
+    evidence:
+    - E-n011-stromquist-memo3-45deg-restricted
+    artifacts:
+    - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-iii-cases-through-65-and-gardner-conjecture.pdf
+    - docs/project/research/research-2026-09-07-stromquist-memos-and-helper-arguments.md
+    next_rung: A machine-checked audit or proof-assistant formalization of the restricted 0°/45° lower
+      bound would confirm the proof computationally.
+  - id: T-481
+    kind: optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(8) = 3`, `s(15) = 4`, `s(24) = 5`, `s(35) = 6` (Friedman DS7, Theorems 3–6)'
+    claim: Erich Friedman’s Dynamic Survey DS7 (first published 6 March 1998, Theorems 3–6) proves
+      s(8) = 3, s(15) = 4, s(24) = 5, and s(35) = 6 by explicit unavoidable point sets using Lemmas
+      1–4, paired with the k x k grid packings, establishing s(k^2 - 1) = k for k = 3, 4, 5, 6 in
+      print.
+    scope:
+      n_values:
+      - 8
+      - 15
+      - 24
+      - 35
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: First published proofs of the classical k^2 - 1 optimality cases for k = 3, 4, 5,
+        6 via explicit unavoidable point sets, establishing the template for subsequent point-cover
+        proofs.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1998-03-06'
+    composition: Compound across the two halves of each equality. The lower half rests on Friedman’s
+      published proofs in DS7 (E-friedman-ds7-theorems-3-6-proof); the upper half is the k x k grid
+      packing replayed exactly here (E-basic-grid-upper). The lower half sets the minimum.
+    evidence:
+    - E-friedman-ds7-theorems-3-6-proof
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/devtools/check_basic_bounds.py
+    next_rung: A recorded mathematical read of DS7 Theorems 3–6 would advance confirmation to C1;
+      an independent machine check would reach C3.
+  - id: T-482
+    kind: optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(7) = 3` and `s(14) = 4` (Friedman DS7, Theorems 7–8)'
+    claim: Erich Friedman’s Dynamic Survey DS7 (6 March 1998, Theorems 7–8) gives the first published
+      proofs of s(7) = 3 and s(14) = 4 using almost-unavoidable point sets (5 and 12 points) and line-intersection
+      Lemmas 5–7, paired with the 3 x 3 and 4 x 4 grid packings.
+    scope:
+      n_values:
+      - 7
+      - 14
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: First published proofs of the k^2 - 2 optimality cases s(7) = 3 and s(14) = 4, introducing
+        almost-unavoidable point sets paired with line-intersection bounds.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1998-03-06'
+    composition: Compound across the two halves of each equality. The lower half rests on Friedman’s
+      published proofs in DS7 (E-friedman-ds7-theorems-7-8-proof); the upper half is the grid packing
+      replayed exactly here (E-basic-grid-upper). The lower half sets the minimum.
+    evidence:
+    - E-friedman-ds7-theorems-7-8-proof
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/devtools/check_basic_bounds.py
+    next_rung: A recorded mathematical read of DS7 Theorems 7–8 would advance confirmation to C1;
+      an independent machine check would reach C3.
+  - id: T-483
+    kind: lower-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Friedman DS7 Table 2 lower bounds (`n = 13, 19, 20, 21`): `s(19), s(20) ≥ 6√2 − 4`'
+    claim: Erich Friedman’s Dynamic Survey DS7 (Table 2 and Figure 34) states the unavoidable-point
+      lower bound s(19), s(20) >= 6√2 - 4 = 4.48528… and reports decimal lower bounds s(13) >= 3.8437
+      and s(21) >= 4.7438.
+    scope:
+      n_values:
+      - 13
+      - 19
+      - 20
+      - 21
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Records Friedman’s classical DS7 Table 2 lower bounds for four intermediate cases,
+        all strictly superseded by subsequent proofs and computer-assisted bounds.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1998-03-06'
+    evidence:
+    - E-friedman-ds7-table2-opaque-lower
+    - E-friedman-ds7-n19-n20-lower
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    notes: V0 applies because DS7 Table 2 reports these superseded bounds without full machine-checked
+      certificates or audited proofs here.
+    next_rung: All four bounds are strictly superseded; no independent replay is queued.
+  - id: T-484
+    kind: optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(7) = 3`, `s(8) = 3`, `s(15) = 4` (El Moumni 1999, line-intersection method)'
+    claim: Said El Moumni (Studia Sci. Math. Hungar. 35, 1999, pp. 281–290, received 24 January 1996)
+      independently proves s(7) = 3 (Theorem 1), s(15) = 4 (Theorem 2), and s(8) = 3 via parallel-line
+      intersection length (Propositions 2–3), paired with the 3 x 3 and 4 x 4 grid packings.
+    scope:
+      n_values:
+      - 7
+      - 8
+      - 15
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: Independent classical proof of s(7) = 3, s(8) = 3, and s(15) = 4 introducing the
+        parallel-line intersection measure later adapted in Nagamochi 2005 and subsequent lower-bound
+        work.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[El Moumni 1999]'
+      published: '1999'
+    composition: Compound across the two halves of each equality. The lower half rests on El Moumni’s
+      published proof read here (E-el-moumni-1999-proof); the upper half is the grid packing replayed
+      exactly here (E-basic-grid-upper). The lower half sets the minimum.
+    evidence:
+    - E-el-moumni-1999-proof
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/el-moumni-1999-optimal-packings-unit-squares.pdf
+    - packing/devtools/check_basic_bounds.py
+    next_rung: A formalization or machine check of El Moumni’s line-intersection proof would confirm
+      the lower half computationally.
+  - id: T-485
+    kind: lower-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Green 2000 lower-bound families (DS7 Theorems 9–10): `s(k²+1)` and `s(k²+⌊k/2⌋+1)`'
+    claim: Trevor Green (2000, reported in Friedman DS7 Theorems 9–10 and Table 2) gives closed-form
+      lower-bound families s(k^2 + 1) >= 2√2 - 1 + (k(k - 1)^2 + (k - 1)√(2k))/(k^2 + 1) and s(k^2
+      + ⌊k/2⌋ + 1) >= 2√2 + 2(k - 2)/√5, reporting s(17) >= (40√2 + 19)/17 = 4.4452…, s(22) >= 2 +
+      2√2, and non-trivial lower bounds through n = 324; the published Figure 34 pattern fails for
+      k >= 4 on audit here (review-2026-10-02-green-ds7-theorem9.md).
+    scope:
+      n_min: 17
+      n_max: 324
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: Held the best-known reported lower bound for n = 17 for twenty-six years (until August
+        2026) and supplied the classical lower-bound families across n = 17..324.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '2000'
+    evidence:
+    - E-green-ds7-theorem9-reported-lower
+    - E-green-ds7-theorem10-reported-lower
+    - E-green26-reported-lower
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - docs/project/reviews/review-2026-10-02-green-ds7-theorem9.md
+    notes: V0 applies because DS7 Theorems 9–10 are reported without full proof text and our 2026-10-02
+      audit found the printed Figure 34 pattern fails for k >= 4.
+    next_rung: Strictly superseded at every case in n = 17..324; original unpublished proof text for
+      Theorem 9 at k >= 4 is not publicly recoverable.
+  - id: T-486
+    kind: simplification
+    proves_kind: optimality
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(7) = 3` by orthogonal two-lattice duality (Kearney–Shiu 2002, §2)'
+    claim: Kearney and Shiu (2002, Section 2) simplify the published proofs of s(7) = 3 (T-482 and
+      T-484) to a one-page duality argument intersecting two orthogonal 7-point unavoidable lattices,
+      paired with the 3 x 3 grid packing.
+    scope:
+      n_values:
+      - 7
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Distills s(7) = 3 to a one-page orthogonal two-lattice duality argument that also
+        serves as the setup for Kearney and Shiu’s s(6) = 3 theorem (T-469).
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kearney–Shiu 2002]'
+      published: '2002-02-11'
+    composition: Compound across the two halves of the equality. The lower half rests on Kearney and
+      Shiu’s Section 2 duality proof (E-n007-kearney-shiu-duality-proof); the upper half is the 3
+      x 3 grid packing replayed exactly here (E-basic-grid-upper). The lower half sets the minimum.
+    evidence:
+    - E-n007-kearney-shiu-duality-proof
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.pdf
+    - packing/devtools/check_basic_bounds.py
+    next_rung: A recorded mathematical read of Section 2 would advance confirmation to C1; a machine-checked
+      audit or formalization would reach C3.
+  - id: T-487
+    kind: lower-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Stromquist 2003 Theorem 2: `s(11) ≥ 2 + 4/√5 = 3.7888…` (Figure 14 slip, repaired)'
+    claim: 'Walter Stromquist (Electron. J. Combin. 10, 2003, #R8, Theorem 2) claims s(11) >= 2 +
+      4/√5 = 3.788854… by an 11-point cover with helper localization; audited here on 24 August 2026
+      (D-152), where Figure 14’s printed point G = (0.8, 1.85) admits an escaping unit square, subsequently
+      repaired by a source-distinct cover (T-010).'
+    scope:
+      n_values:
+      - 11
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: Held the classical lower bound for n = 11 for twenty-three years and motivated this
+        repository’s audit (D-152), repair (T-010), and subsequent optimality campaign for s(11).
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Stromquist 2003]'
+      published: '2003-03-18'
+    evidence:
+    - E-n011-stromquist-2003-theorem2-reported
+    artifacts:
+    - packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.pdf
+    - packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.md
+    notes: V0 applies because our 2026-08-24 audit (D-152) found a defect in Figure 14's printed
+      point G = (0.8, 1.85), leaving the published proof incomplete; the bound was repaired in T-010.
+    next_rung: The printed Figure 14 point is defective (D-152) and the bound is superseded by T-010
+      and T-060; retained as the historical record of the published claim.
+  - id: T-488
+    kind: lower-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(17) ≥ 44811/10000 = 4.4811` (Burns 2026, first computer beat on Green 2000)'
+    claim: Sam Burns (6 August 2026 blog note and retained verifier) proves s(17) >= 44811/10000 =
+      4.4811 (and hence s(18), s(19) >= 44811/10000 = 4.4811 by monotonicity) via a 268-atom exact
+      rational weighted measure, the first improvement on Green’s 2000 lower bound for n = 17, independently
+      replayed here with negative controls.
+    scope:
+      n_values:
+      - 17
+      - 18
+      - 19
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: First computer-assisted improvement on Green’s 2000 lower bound for n = 17 and the
+        architectural starting point for Massaccesi (T-015) and the weighted fractional-certificate
+        campaign.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Burns n17 2026-08-06]'
+      published: '2026-08-06'
+    evidence:
+    - E-n017-burns-source-replay
+    - E-n017-burns-control-decision
+    artifacts:
+    - packing/resources/web/n17-lower-bounds-2026/burns-proposing-lower-bound.html
+    - packing/resources/web/n17-lower-bounds-2026/burns-verify-n17-lower-bound-4_4811.py
+    controls:
+    - packing/tests/test_n17_external_weighted_certificates.py
+    next_rung: Strictly superseded at n = 17, 18, 19; adversarial reviews and human oversight would
+      be required only if elevating a superseded historical milestone to V4/C4.
+  - id: T-489
+    kind: lower-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: MacIver reports `s(17), s(18) > (40√2 + 19)/17 + 0.005 = 4.4502…`
+    claim: David R. MacIver (8 August 2026 manuscript) reports s(17), s(18) > (40√2 + 19)/17 + 0.005
+      = 4.450208… via deformation of Green’s 16-point configuration; inventoried here on 7 September
+      2026 without retained computational certificates.
+    scope:
+      n_values:
+      - 17
+      - 18
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Documents an independent August 2026 pre-project n = 17 lower-bound report ahead
+        of the September 2026 certificate wave.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[MacIver 2026 n17]'
+      published: '2026-08-08'
+    evidence:
+    - E-n017-maciver-reported-lower
+    artifacts:
+    - packing/resources/web/maciver-square-packing-2026-09-07/README.md
+    notes: V0 applies because the 8 August 2026 manuscript reports the bound without releasing a
+      public certificate for independent replay.
+    next_rung: Strictly superseded at n = 17, 18; no public certificate was released for local replay.
+  - id: T-490
+    kind: lower-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(17) > 4468292/1000000 = 4.468292` (Mira 2026 exact 16-point subdivision tree)'
+    claim: Mira (11 August 2026, Mira-acc/17squares) proves s(17) > 4468292/1000000 = 4.468292 via
+      a 122,626,747-node exact subdivision certificate on 16 rational points and 18 triangles, replayed
+      here in full (the strongest integral 16-point lower-bound certificate on record for n = 17).
+    scope:
+      n_values:
+      - 17
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: Strongest integral 16-point subdivision certificate on record for n = 17, independently
+        replayed here across all 122,626,747 nodes.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[GitHub n17 certificates 2026]'
+      published: '2026-08-11'
+    evidence:
+    - E-n017-mira-point-certificate-replay
+    artifacts:
+    - packing/resources/web/n17-github-certificates-2026/README.md
+    - packing/resources/web/n17-github-certificates-2026/mira-17squares/CITATION.cff
+    - packing/resources/web/n17-github-certificates-2026/replay_mira_python.py
+    controls:
+    - packing/tests/test_n17_external_weighted_certificates.py
+    next_rung: Strictly superseded as an s(17) bound; an independent clean-room checker and full audit
+      of the compactness lemma would further strengthen the integral-point record.
+  - id: T-491
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`W(x) = O(x^{7/11})`: Erdős–Graham founding tilted-band waste bound'
+    claim: Paul Erdős and Ronald L. Graham (March 1975, STAN-CS-75-483 / J. Combin. Theory Ser. A
+      19, 119–123, Theorem 1) prove that the minimum wasted area W(x) in packing unit squares into
+      a square of side x satisfies W(x) = O(x^{7/11}) (exponent 0.63636…), demonstrating that tilted
+      squares beat the naive O(x) axis-aligned waste.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: Founding paper of the congruent unit-square packing problem, proving that tilted
+        bands beat axis-aligned grids asymptotically and launching fifty years of work on W(x) and
+        s(n).
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Erdős–Graham 1975]'
+      published: '1975'
+    evidence:
+    - E-asymptotic-erdos-graham-1975
+    artifacts:
+    - packing/resources/papers/erdos-graham-1975-on-packing-squares-with-equal-squares.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    superseded_by:
+    - result: T-495
+      extent: whole
+      what: Chung and Graham (2009) lower the exponent from 7/11 to (3 + sqrt(2))/7.
+    - result: T-496
+      extent: whole
+      what: Wang, Dong, and Li (2016) lower the exponent to 5/8.
+    - result: T-499
+      extent: whole
+      what: Bui (2025) lowers the exponent to 3/5.
+    next_rung: Superseded asymptotically by T-495, T-496, and T-499; no formalization is queued.
+  - id: T-492
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`W(x) = O(x^{(3−√3)/2 + ε})` (Montgomery, unpublished, cited in Roth–Vaughan 1978)'
+    claim: Hugh Montgomery’s unpublished construction (reported in Roth and Vaughan 1978, p. 170,
+      and Göbel 1979, p. 180) improves the Erdős–Graham asymptotic waste upper bound to W(x) = O(x^{(3
+      − √3)/2 + ε}) (exponent 0.63397…).
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V2
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: First improvement on Erdős and Graham’s 7/11 exponent, holding the best cited upper-bound
+        exponent on W(x) for thirty-one years despite remaining unpublished.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Roth–Vaughan 1978]'
+      - '[Göbel 1979]'
+      published: '1978'
+    evidence:
+    - E-asymptotic-montgomery-1978
+    artifacts:
+    - packing/resources/papers/roth-vaughan-1978-inefficiency-packing-squares.pdf
+    - packing/resources/papers/gobel-1979-geometrical-packing-and-covering-problems.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    superseded_by:
+    - result: T-495
+      extent: whole
+      what: Chung and Graham (2009) lower the exponent to (3 + sqrt(2))/7.
+    - result: T-496
+      extent: whole
+      what: Wang, Dong, and Li (2016) lower the exponent to 5/8.
+    - result: T-499
+      extent: whole
+      what: Bui (2025) lowers the exponent to 3/5.
+    notes: V2 applies because Hugh Montgomery's construction is cited in Roth and Vaughan (1978)
+      and Göbel (1979) as an unpublished proof that is not publicly recoverable.
+    next_rung: Unpublished proof superseded by T-495, T-496, and T-499; no manuscript is publicly
+      available.
+  - id: T-493
+    kind: lower-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`W(x) ≫ (‖x‖ x)^{1/2}`: Roth–Vaughan asymptotic waste lower bound'
+    claim: Klaus F. Roth and Robert C. Vaughan (J. Combin. Theory Ser. A 24, 1978, pp. 170–186) prove
+      that whenever x(x − ⌊x⌋) > 1/6, W(x) ≫ (‖x‖ x)^{1/2} (with an unevaluated absolute constant),
+      so W(k + 1/2) = Ω(k^{1/2}) and W(x) is not O(x^α) for any α < 1/2.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: Foundational asymptotic lower bound on wasted area, standing as the best worst-case
+        lower exponent for forty-eight years until November 2026 and introducing the bad-pair rectangle
+        method used across modern asymptotic work.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Roth–Vaughan 1978]'
+      published: '1978'
+    evidence:
+    - E-asymptotic-roth-vaughan-1978
+    artifacts:
+    - packing/resources/papers/roth-vaughan-1978-inefficiency-packing-squares.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    notes: Later strengthened at half-integer sides to W(k + 1/2) = Omega(k^{3/5}) in Hakan Karakuş’s
+      November 2026 Lean 4 theorem (tracked in packing/frontier/asymptotic-waste-bounds.yaml).
+    next_rung: A proof-assistant formalization of the Roth–Vaughan lower bound would confirm it computationally.
+  - id: T-494
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`δ_n = s(n²+1) − n < 3/(2n)^{1/3} + 3/(2n)^{2/3}` and `δ_43 < 1/2` (Kearney–Shiu)'
+    claim: Kearney and Shiu (2002, Theorem 2 and §§4–6) prove the explicit all-n upper bound δ_n =
+      s(n^2 + 1) − n < 3/(2n)^{1/3} + 3/(2n)^{2/3} for every n >= 1, n_r <= 27r^3/2 + O(r^2), and
+      via simultaneous Diophantine approximation δ_43 < 1/2 (n_2 <= 43).
+    scope:
+      asymptotic: true
+      quantity: delta_n
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: First explicit all-n upper bound on the above-integer excess δ_n = s(n^2 + 1) − n
+        and explicit demonstration that s(n^2 + 1) − n drops below 1/2 by n = 43.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kearney–Shiu 2002]'
+      published: '2002-02-11'
+    evidence:
+    - E-asymptotic-kearney-shiu-2002-delta
+    artifacts:
+    - packing/resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.pdf
+    next_rung: A formalization of the explicit tilted-strip construction would confirm the all-n inequality
+      computationally.
+  - id: T-495
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`W(x) = O(x^{(3+√2)/7} log x)` (Chung–Graham 2009, exponent `0.6306…`)'
+    claim: Fan Chung and Ronald L. Graham (J. Combin. Theory Ser. A 116, 2009, pp. 1167–1175) improve
+      the asymptotic wasted-area upper bound to W(x) = O(x^{(3 + √2)/7} log x) (exponent 0.63060…)
+      and establish the same exponent for covering waste.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: First published improvement on Erdős–Graham’s 1975 and Montgomery’s 1978 asymptotic
+        waste exponents, cutting the exponent to (3 + √2)/7 ≈ 0.63060.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Chung–Graham 2009]'
+      published: '2009'
+    evidence:
+    - E-asymptotic-chung-graham-2009
+    artifacts:
+    - packing/resources/papers/chung-graham-2009-packing-equal-squares-into-a-large-square.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    superseded_by:
+    - result: T-496
+      extent: whole
+      what: Wang, Dong, and Li (2016) lower the exponent from (3 + sqrt(2))/7 to 5/8.
+    - result: T-499
+      extent: whole
+      what: Bui (2025) lowers the exponent to 3/5.
+    next_rung: Superseded asymptotically by T-496 and T-499; a recorded read of the retrieved 14-page
+      paper would reach C1.
+  - id: T-496
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`W(x) ≤ (16√2 + 38) x^{5/8} = O(x^{5/8})` (Wang–Dong–Li 2016)'
+    claim: Shuang Wang, Tian Dong, and Jiamin Li (arXiv:1603.02368v2, 9 April 2016, Theorem 1) prove
+      W(x) <= (16√2 + 38) x^{5/8} = O(x^{0.625}), improving both packing waste and covering waste
+      from (3 + √2)/7 to 5/8 with an explicit leading constant.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: Held the best valid asymptotic waste upper bound O(x^{5/8}) for nine years (2016–2025),
+        bridging the gap between Chung–Graham 2009 and Bui 2025.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Wang–Dong–Li 2016]'
+      published: '2016-04-09'
+    evidence:
+    - E-asymptotic-wang-dong-li-2016
+    artifacts:
+    - packing/resources/papers/wang-dong-li-2016-new-result-packing-unit-squares.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    superseded_by:
+    - result: T-499
+      extent: whole
+      what: Bui (2025) lowers the asymptotic waste upper-bound exponent from 5/8 to 3/5.
+    next_rung: Superseded asymptotically by T-499; no formalization is queued.
+  - id: T-497
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Chung–Graham 2020 `W(x) = O(x^{3/5})` claim (error in `W_5`; posed 3 challenges)
+    claim: Fan Chung and Ronald L. Graham (Discrete Comput. Geom. 2020) claimed W(x) = O(x^{3/5})
+      and formulated three asymptotic waste challenges; an error in the W_5 estimate (documented by
+      Bui 2025 and McClenagan 2026) left the 3/5 bound unproved until 2025.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: Formulated the three Chung–Graham asymptotic waste challenges and targeted the 3/5
+        exponent; recorded as defective so the chronology credits 3/5 accurately to 2025.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Chung–Graham 2020]'
+      published: '2020'
+    evidence:
+    - E-asymptotic-chung-graham-2020
+    artifacts:
+    - packing/resources/papers/chung-graham-2020-efficient-packings-unit-squares-large-square.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    superseded_by:
+    - result: T-499
+      extent: whole
+      what: Bui (2025) establishes W(x) = O(x^{3/5}) via a new construction.
+    notes: V0 applies because a technical error in the W_5 estimate leaves the 2020 paper's O(x^{3/5})
+      claim unproved; valid proofs appeared in 2025 (T-499) and 2026 (T-500).
+    next_rung: Defective W_5 proof superseded by T-499 and T-500; retained as the historical record
+      of the 2020 paper and its three challenges.
+  - id: T-498
+    kind: case-exclusion
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Asymptotic waste `W(x)` requires only ‘good’ squares (inclination `≤ 10^{-10}`)
+    claim: Hong Duc Bui (arXiv:2504.09489, 13 April 2025) proves that computing the asymptotic growth
+      of W(x) reduces to packings containing only Roth–Vaughan ‘good’ squares with inclination at
+      most 10^{-10}.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Structural reduction for asymptotic waste W(x), eliminating large-tilt squares from
+        asymptotic optimality analysis.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Good-Squares 2025]'
+      published: '2025-04-13'
+    evidence:
+    - E-asymptotic-bui-2025-good-squares
+    artifacts:
+    - packing/resources/papers/square-packing-good-squares-2504.09489.pdf
+    next_rung: A recorded line-by-line mathematical read of arXiv:2504.09489 would advance confirmation
+      to C1.
+  - id: T-499
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`W(x) = O(x^{3/5})`: Bui 2025 tightly-packed quadrilateral construction'
+    claim: Hong Duc Bui (arXiv:2508.04603, v1 6 August 2025; v2 March 2026) establishes W(x) = O(x^{3/5})
+      by a new tightly-packed quadrilateral and trapezoid construction, first proving the 3/5 upper
+      exponent.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: First valid proof of the best-known asymptotic waste upper bound W(x) = O(x^{3/5}),
+        matching the later half-integer lower bound to determine W(k + 1/2) = Θ(k^{3/5}).
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Waste-0.6 2025]'
+      published: '2025-08-06'
+    evidence:
+    - E-asymptotic-bui-2025-x06
+    artifacts:
+    - packing/resources/papers/square-packing-x06-wasted-area-2508.04603.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    next_rung: A proof-assistant formalization of Bui’s quadrilateral construction would confirm W(x)
+      = O(x^{3/5}) computationally.
+  - id: T-500
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`W(x) = O(x^{3/5})`: McClenagan 2026 independent two-algorithm construction'
+    claim: Rory McClenagan (arXiv:2602.01484, 1 February 2026, Theorem 1) independently proves W(x)
+      = O(x^{3/5}) via a two-subalgorithm trapezoid packing construction.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: Independent confirmation of the O(x^{3/5}) asymptotic waste upper bound via a distinct
+        two-subalgorithm trapezoid packing construction.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[McClenagan 2026]'
+      published: '2026-02-01'
+    evidence:
+    - E-asymptotic-mcclenagan-2026
+    artifacts:
+    - packing/resources/papers/mcclenagan-2026-optimally-packing-large-square.pdf
+    - packing/frontier/asymptotic-waste-bounds.yaml
+    next_rung: A proof-assistant formalization of McClenagan’s construction would confirm it computationally.
+  - id: T-501
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Göbel 1979 Table 1 classical upper bounds (`10` counts, `n = 11..51`)
+    claim: Frits Göbel (Math. Centre Tracts 106, 1979, Table 1, p. 180) establishes the first nontrivial
+      packings below ⌈√n⌉ at 10 counts — n = 11, 17, 18, 19, 26, 28, 37, 39, 50, and 51 (all later
+      improved by subsequent packings) — alongside his still-standing strip and block records (T-472).
+    scope:
+      n_values:
+      - 11
+      - 17
+      - 18
+      - 19
+      - 26
+      - 28
+      - 37
+      - 39
+      - 50
+      - 51
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: Landmark 1979 paper launching the finite-n s(n) upper-bound table with the first
+        nontrivial tilted packings across n = 11..51.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Göbel 1979]'
+      published: '1979'
+    evidence:
+    - E-gobel-1979-table1-superseded-upper
+    artifacts:
+    - packing/resources/papers/gobel-1979-geometrical-packing-and-covering-problems.pdf
+    next_rung: All ten counts are strictly superseded by later verified packings; no individual replay
+      is queued.
+  - id: T-502
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Cottingham 1979 width-2 diagonal-strip records: `s(19) ≤ 7/2+√2`, `s(41) ≤ 2+(7/2)√2`'
+    claim: Charles F. Cottingham (1979, documented by Martin Gardner in Scientific American October
+      1979 and Friedman DS7 §2) introduces width-2 diagonal strips, setting records s(19) <= 7/2 +
+      √2 = 4.9142… and s(41) <= 2 + (7/2)√2 = 6.9497… (standing for 26 years until Cantrell 2005).
+    scope:
+      n_values:
+      - 19
+      - 41
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Introduced width-2 diagonal strips and held the n = 41 record for twenty-six years.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1979'
+    evidence:
+    - E-cottingham-1979-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because these historical 1979 records are transcribed from Friedman DS7 without
+      independent coordinate replay here.
+    next_rung: Both counts are strictly superseded; no historical replay is queued.
+  - id: T-503
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Hämäläinen 1980 `s(17) ≤ (7 + 5√2)/3 = 4.6903…` (plus optimal 45° `n = 11`)
+    claim: Pertti Hämäläinen (1980, documented by Martin Gardner and Friedman DS7 §3) improves Göbel’s
+      1979 packing of 17 unit squares to s(17) <= (7 + 5√2)/3 = 4.690355… (standing until Bidwell
+      1998) and constructs the optimal 45° packing of 11 unit squares at 2 + (4/3)√2.
+    scope:
+      n_values:
+      - 17
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Held the s(17) upper-bound record for eighteen years (1980–1998) alongside Hämäläinen’s
+        exact n = 18 packing (T-474).
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1980'
+    evidence:
+    - E-hamalainen-1980-n17-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Hämäläinen's superseded 1980 n = 17 record is transcribed from Friedman
+      DS7 without independent coordinate replay here.
+    next_rung: Strictly superseded by Bidwell 1998 / T-065; no historical replay is queued.
+  - id: T-504
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Stenlund 1980 diagonal-strip packings across `12` counts (`n = 26..87`)
+    claim: Evert Stenlund (1980, documented by Martin Gardner and Friedman DS7 §2) sets 12 historical
+      upper-bound records across n = 26, 37, 50, 53, 54, 68, 70, 83, 84, 85, 86, and 87 (in addition
+      to his standing n = 66, 67, 89 packings in T-475), introducing width-3 and width-4 diagonal
+      strips.
+    scope:
+      n_values:
+      - 26
+      - 37
+      - 50
+      - 53
+      - 54
+      - 68
+      - 70
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Major 1980 wave of diagonal-strip packings introducing width-3 and width-4 bands
+        across n = 26..87.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1980'
+    evidence:
+    - E-stenlund-1980-records-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Stenlund's twelve superseded 1980 records are transcribed from Friedman
+      DS7 without independent coordinate replay here.
+    next_rung: All twelve counts are strictly superseded (standing 66, 67, 89 are verified in T-475);
+      no replay is queued.
+  - id: T-505
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Stromquist 1984 Memo III: `s(26) ≤ 5.650629…` (exact cubic, verified here)'
+    claim: Walter Stromquist (Memo III, 15 November 1984, Table 1 and Figure 4) improves Stenlund’s
+      1980 packing of 26 unit squares to the unique real root of s^3 − 14s^2 + 67s − 112 = 0 (s(26)
+      <= 5.65062919…), verified here in exact cubic-field arithmetic across all 325 pairs and 104
+      wall inequalities (superseded by Friedman 1997, T-476).
+    scope:
+      n_values:
+      - 26
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: First exact cubic-field upper bound for n = 26, independently reconstructed and verified
+        here with negative controls.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Stromquist Memo III]'
+      published: '1984-11-15'
+    evidence:
+    - E-n026-stromquist-memo3-exact-upper
+    artifacts:
+    - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-iii-cases-through-65-and-gardner-conjecture.pdf
+    - packing/cases/stromquist/memo3_n26.py
+    controls:
+    - packing/tests/test_stromquist_memo3_n26.py
+    next_rung: Strictly superseded by Friedman 1997 (T-476); no higher rung is queued.
+  - id: T-506
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Cleemann’s squeezable `n = 272` packing: `s(17² − 17) < 17`'
+    claim: Lars Cleemann (recorded in Friedman DS7 §2, Figure 8) constructs a squeezable packing of
+      272 = 17^2 − 17 unit squares inside a square of side strictly less than 17 (s(272) < 17) using
+      tilts 45° and arctan(8/15), the smallest counterexample to the conjecture s(k^2 − k) = k until
+      Arslanov et al. (2021).
+    scope:
+      n_values:
+      - 272
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: Refuted the longstanding s(k^2 − k) = k conjecture at k = 17 and stood as the smallest
+        known k^2 − k counterexample for twenty-four years.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1997'
+    evidence:
+    - E-cleemann-n272-squeezable-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    notes: V0 applies because Cleemann's superseded n = 272 construction is recorded from Friedman
+      DS7 Figure 8 without independent coordinate replay here.
+    next_rung: Strictly superseded by later n = 272 packings; no historical replay is queued.
+  - id: T-507
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Friedman 1997 modified-strip records (`8` counts, `n = 29..88`, first `s(29) < 6`)
+    claim: Erich Friedman (1997, reported in DS7 §3) sets 8 historical upper-bound records at n =
+      29 (first nontrivial s(29) <= 8/3 + 7√2/3 < 6), 37, 39, 50, 54, 69, 70, and 88 (in addition
+      to his still-standing n = 26, 85 packings verified in T-476).
+    scope:
+      n_values:
+      - 29
+      - 37
+      - 39
+      - 50
+      - 54
+      - 69
+      - 70
+      - 88
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: First nontrivial packing of 29 unit squares below side 6 together with seven further
+        1997 records across n = 29..88.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1997'
+    evidence:
+    - E-friedman-1997-superseded-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    notes: V0 applies because Friedman's eight superseded 1997 records are transcribed from Friedman
+      DS7 without independent coordinate replay here.
+    next_rung: All eight counts are strictly superseded (standing n = 26, 85 are in T-476); no replay
+      is queued.
+  - id: T-508
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Bidwell 1998 three-angle packing `s(17) ≤ 4.67553009…` (optimal, deg-18 root)
+    claim: John Bidwell (1998, Friedman DS7 §3 and Figure 12) discovers the three-angle packing of
+      17 unit squares at the degree-18 algebraic root s(17) <= 4.67553009360455…, later certified
+      exactly in T-065 and proved globally optimal in December 2026 (T-417).
+    scope:
+      n_values:
+      - 17
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: Discovered the globally optimal three-angle packing of 17 unit squares, holding the
+        record for twenty-eight years before optimality was proved in December 2026.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1998'
+    evidence:
+    - E-bidwell-1998-n17-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    notes: V0 applies to the 1998 survey discovery record itself (no certificate accompanied DS7);
+      exact algebraic verification of Bidwell's packing is separately registered in T-065.
+    next_rung: Exact algebraic certification and optimality are already registered in T-065 and T-417.
+  - id: T-509
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Bidwell 1998 improved packing `s(29) ≤ 5.964802…`
+    claim: John Bidwell (1998, Friedman DS7 §3 and Kingbird) improves Friedman’s 1997 packing of 29
+      unit squares to s(29) <= 5.96480246… (degree-6 root), standing until Gensane and Ryckelynck’s
+      2004 computer discovery.
+    scope:
+      n_values:
+      - 29
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Held the s(29) upper-bound record for six years (1998–2004).
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1998'
+    evidence:
+    - E-bidwell-1998-n29-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Bidwell's superseded 1998 n = 29 record is transcribed from Friedman
+      DS7 and Kingbird without independent coordinate replay here.
+    next_rung: Strictly superseded by Gensane–Ryckelynck 2004 and later n = 29 packings; no replay
+      is queued.
+  - id: T-510
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Cantrell 2002 records (`10` counts, `n = 37..88`; first `s(55) < 8`, standing `n = 37`)
+    claim: David W. Cantrell (August–September 2002, Friedman DS7 §3 Ref. [14] and Kingbird) sets
+      10 record packings at n = 37 (still best known), 39, 50, 53, 55 (first nontrivial s(55) < 8),
+      68, 69, 70, 87, and 88.
+    scope:
+      n_values:
+      - 37
+      - 39
+      - 50
+      - 53
+      - 55
+      - 68
+      - 69
+      - 70
+      - 87
+      - 88
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Ten-count record wave including the first nontrivial packing of 55 unit squares below
+        8 and the still-standing n = 37 packing.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '2002'
+    evidence:
+    - E-cantrell-2002-records-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Cantrell's 2002 records are transcribed from Friedman DS7 and Kingbird
+      without replaying the original 2002 reports here.
+    next_rung: Standing n = 37 is certified exactly under the modern house record; the other nine
+      counts are strictly superseded.
+  - id: T-511
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Gensane–Ryckelynck 2004/2005 billiard-inflation records: `s(29) ≤ 5.93434…`'
+    claim: Thierry Gensane and Philippe Ryckelynck (April 2004; Discrete Comput. Geom. 34, 2005, pp.
+      97–109) introduce the billiard-inflation algorithm for squares, finding the first computer-discovered
+      record packing s(29) <= 5.934342 (standing for 21 years until Schadt 2025), improving Friedman’s
+      s(37) to 6.603236, and deriving polynomial equations for n = 11 and n = 17.
+    scope:
+      n_values:
+      - 29
+      - 37
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: Introduced billiard-inflation search for square packing, held the n = 29 record for
+        twenty-one years, and derived exact algebraic systems for n = 11 and n = 17.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Gensane–Ryckelynck 2005]'
+      published: '2004'
+    evidence:
+    - E-gensane-ryckelynck-2005-upper
+    artifacts:
+    - packing/resources/papers/gensane-ryckelynck-2005-improved-dense-packings.pdf
+    notes: V0 applies because Gensane and Ryckelynck's 2004/2005 billiard-inflation code and coordinate
+      files were not retained for replay and both bounds are superseded.
+    next_rung: Both bounds are strictly superseded and author code is not retained; no replay is queued.
+  - id: T-512
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Cantrell 2005 records (`n = 41, 54, 71`; first `s(71) < 9`)
+    claim: David W. Cantrell (October 2005, Friedman DS7 §3 Ref. [17]) breaks Cottingham’s 26-year
+      record at n = 41 (6.94725…), improves n = 54 (7.84879…), and finds the first nontrivial packing
+      of 71 unit squares below 9 (s(71) < 9, at 8.9633…).
+    scope:
+      n_values:
+      - 41
+      - 54
+      - 71
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Broke Cottingham’s 26-year n = 41 record and found the first nontrivial packing of
+        71 unit squares below side 9.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '2005'
+    evidence:
+    - E-cantrell-2005-records-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    notes: V0 applies because Cantrell's superseded 2005 records are transcribed from Friedman DS7
+      without independent coordinate replay here.
+    next_rung: All three counts are strictly superseded; no replay is queued.
+  - id: T-513
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Hajba 2009 breaks Göbel’s 1979 `n = 51` bound: `s(51) ≤ 7.70436…`'
+    claim: Károly Hajba (July 2009, Friedman DS7 §3 Ref. [16] and Kingbird) constructs the first packing
+      of 51 unit squares smaller than Göbel’s 1979 bound 7 + 1/√2, reaching s(51) <= 7.7043627… (standing
+      until 2026).
+    scope:
+      n_values:
+      - 51
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Broke Göbel’s 30-year n = 51 record and held it for seventeen years.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '2009'
+    evidence:
+    - E-hajba-2009-n51-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.pdf
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Hajba's superseded 2009 n = 51 record is transcribed from Friedman
+      DS7 and Kingbird without independent coordinate replay here.
+    next_rung: Strictly superseded in 2026; no historical replay is queued.
+  - id: T-514
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Morandi 2010 record packings at `n = 69, 152, 235`
+    claim: Maurizio Morandi (June 2010, recorded in Kingbird) discovers record packings at n = 69,
+      152, and 235 (his n = 69 topology remained the base packing for over a decade).
+    scope:
+      n_values:
+      - 69
+      - 152
+      - 235
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Three historical 2010 records including the long-standing n = 69 topology.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2010'
+    evidence:
+    - E-morandi-2010-records-upper
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Morandi's superseded 2010 records are transcribed from the Kingbird
+      catalogue without independent coordinate replay here.
+    next_rung: All three counts are strictly superseded; no replay is queued.
+  - id: T-515
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: DeVincentis 2014 `k²−k−1` family & five records (`n = 41, 54, 55, 70, 71`)
+    claim: Joe DeVincentis (April 2014, recorded in Kingbird) introduces a computer-discovered s(k^2
+      − k − 1) packing family and sets five records at n = 41 (6.93786…), 54 (7 − √2/2 + √(1 + √2)),
+      55 (7.95479…), 70, and 71.
+    scope:
+      n_values:
+      - 41
+      - 54
+      - 55
+      - 70
+      - 71
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Introduced a computer-discovered k^2 − k − 1 packing family and set five records
+        across n = 41..71.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2014'
+    evidence:
+    - E-devincentis-2014-records-upper
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because DeVincentis's superseded 2014 records are transcribed from the Kingbird
+      catalogue without independent coordinate replay here.
+    next_rung: All five counts are strictly superseded; no replay is queued.
+  - id: T-516
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Hajba 2015 large-`n` squeezable records at `n = 240, 272`
+    claim: Károly Hajba (2015, recorded in Kingbird) discovers a squeezable record packing at n =
+      240 (16^2 − 16) and improves Cleemann’s packing at n = 272 (17^2 − 17).
+    scope:
+      n_values:
+      - 240
+      - 272
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Lowered the k^2 − k counterexample threshold from k = 17 to k = 16.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2015'
+    evidence:
+    - E-hajba-2015-records-upper
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared3.md
+    notes: V0 applies because Hajba's superseded 2015 records are transcribed from the Kingbird
+      catalogue without independent coordinate replay here.
+    next_rung: Both counts are strictly superseded; no replay is queued.
+  - id: T-517
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: '`s(k² − k) < k` for all `k ≥ 12` & 7 explicit packings (`n = 132..307`)'
+    claim: 'M. Z. Arslanov, S. A. Mustafin, and Z. K. Shangitbayev (Electron. J. Combin. 28(4), 5
+      November 2021, #P4.22) prove s(k^2 − k) < k for every integer k >= 12 (hence c*(k) <= k − 1),
+      disproving s(k^2 − k) = k down to k = 12, and establish explicit squeezable upper bounds at
+      7 counts: n = 132, 156, 182, 210, 241, 273, and 307.'
+    scope:
+      n_values:
+      - 132
+      - 156
+      - 182
+      - 210
+      - 241
+      - 273
+      - 307
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: Disproved s(k^2 − k) = k for every k >= 12 with an explicit rotated-band construction,
+        establishing c*(k) <= k − 1 for all k >= 12.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Arslanov et al.]'
+      published: '2021-11-05'
+    evidence:
+    - E-arslanov-2021-k2-minus-k-upper
+    artifacts:
+    - packing/resources/papers/arslanov-improved-packings-n-n-1.pdf
+    next_rung: All seven explicit counts are superseded by later packings; a formalization would confirm
+      the all-k >= 12 theorem computationally.
+  - id: T-518
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Brendberg 2023 record packing at `n = 68`
+    claim: Sigvart Brendberg (2023, recorded in Kingbird) improves the best-known upper bound for
+      packing 68 unit squares in a square.
+    scope:
+      n_values:
+      - 68
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Historical 2023 upper-bound improvement at n = 68 recorded in Kingbird.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2023'
+    evidence:
+    - E-brendberg-2023-n68-upper
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Brendberg's superseded 2023 n = 68 record is transcribed from the
+      Kingbird catalogue without independent coordinate replay here.
+    next_rung: Strictly superseded at n = 68; no replay is queued.
+  - id: T-519
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Cantrell 2023 improved packings at `n = 55, 69`
+    claim: David W. Cantrell (2023, recorded in Kingbird) improves best-known upper bounds at n =
+      55 and n = 69 (and finds the best symmetric n = 17 packing).
+    scope:
+      n_values:
+      - 55
+      - 69
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Historical 2023 upper-bound improvements at n = 55 and n = 69.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2023'
+    evidence:
+    - E-cantrell-2023-records-upper
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Cantrell's superseded 2023 records are transcribed from the Kingbird
+      catalogue without independent coordinate replay here.
+    next_rung: Both counts are strictly superseded; no replay is queued.
+  - id: T-520
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Ellsworth 2024 Kingbird catalogue & high-precision records (`32` counts, `n = 55..307`)
+    claim: David Ellsworth (2024, Kingbird catalogue) launches high-precision SVG and algebraic-root
+      cataloging across n <= 324 and sets or improves record packings at 32 counts from n = 55 through
+      n = 307 (including n = 307 jointly with Károly Hajba).
+    scope:
+      n_values:
+      - 55
+      - 87
+      - 88
+      - 102
+      - 103
+      - 106
+      - 108
+      - 123
+      - 126
+      - 128
+      - 129
+      - 130
+      - 151
+      - 152
+      - 153
+      - 154
+      - 156
+      - 171
+      - 172
+      - 175
+      - 178
+      - 180
+      - 181
+      - 198
+      - 202
+      - 205
+      - 206
+      - 207
+      - 228
+      - 234
+      - 236
+      - 307
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Launched the high-precision Kingbird catalogue and algebraic-root record wave across
+        32 counts in n = 55..307.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2024'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared2.md
+    notes: V0 applies because this 2024 Kingbird catalogue batch is recorded from E-kingbird-upper-register
+      without replaying the historical batch directly here.
+    next_rung: Catalogue batch superseded by later verified houses; individual standing packings carry
+      their own exact-certification results.
+  - id: T-521
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Cantrell 2024 improved packings across `8` counts (`n = 53..175`)
+    claim: 'David W. Cantrell (2024, recorded in Kingbird) improves best-known upper bounds at 8 counts:
+      n = 53, 83, 102, 106, 126, 130, 151, and 175.'
+    scope:
+      n_values:
+      - 53
+      - 83
+      - 102
+      - 106
+      - 126
+      - 130
+      - 151
+      - 175
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Eight-count 2024 record wave recorded in Kingbird.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2024'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared2.md
+    notes: V0 applies because Cantrell's 2024 Kingbird catalogue batch is recorded from E-kingbird-upper-register
+      without replaying the historical batch directly here.
+    next_rung: Catalogue batch superseded by later verified houses; no separate replay is queued.
+  - id: T-522
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Hajba 2024 record packings across `8` counts (`n = 83..205`)
+    claim: 'Károly Hajba (2024, recorded in Kingbird) discovers or improves record packings at 8 counts:
+      n = 83, 102, 107, 108, 131, 152, 172, and 205.'
+    scope:
+      n_values:
+      - 83
+      - 102
+      - 107
+      - 108
+      - 131
+      - 152
+      - 172
+      - 205
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Eight-count 2024 record wave recorded in Kingbird.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2024'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared2.md
+    notes: V0 applies because Hajba's 2024 Kingbird catalogue batch is recorded from E-kingbird-upper-register
+      without replaying the historical batch directly here.
+    next_rung: Catalogue batch superseded by later verified houses; no separate replay is queued.
+  - id: T-523
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Schadt 2025 simulated annealing breaks 21-year `n = 29` record: `s(29) ≤ 5.933885…`'
+    claim: Thomas Schadt (December 2025, GitHub schadt-s29-2025) beats Gensane and Ryckelynck’s 21-year
+      record for 29 unit squares via C++ simulated annealing from randomness to 100-digit relaxation
+      (s(29) <= 5.9338857998…), independently certified here in exact rational arithmetic (E-n029-schadt-rational-upper;
+      later refined by Ellsworth to 5.933833…).
+    scope:
+      n_values:
+      - 29
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: Broke Gensane and Ryckelynck’s 21-year n = 29 record from random starts via simulated
+        annealing, independently certified here in exact rational arithmetic.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Schadt n=29 repository]'
+      published: '2025'
+    evidence:
+    - E-n029-schadt-rational-upper
+    - E-n029-schadt-report
+    artifacts:
+    - packing/resources/web/schadt-s29-2025/README.md
+    - packing/witnesses/schadt-n029-2025-rational.yaml
+    - packing/devtools/check_rational_witness_independent.py
+    controls:
+    - packing/tests/test_witness_contract.py
+    next_rung: Strictly superseded at n = 29 by Ellsworth’s refinement; no higher rung is queued.
+  - id: T-524
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Schadt 2025 simulated-annealing wave (`13` records, `n = 39..271`)
+    claim: Thomas Schadt (December 2025, recorded in Kingbird) finds or improves 13 additional record
+      packings from randomness via simulated annealing at n = 39, 41, 50, 68, 71, 103, 105, 126, 131,
+      155, 181, 239, and 271.
+    scope:
+      n_values:
+      - 39
+      - 41
+      - 50
+      - 68
+      - 71
+      - 103
+      - 105
+      - 126
+      - 131
+      - 155
+      - 181
+      - 239
+      - 271
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Thirteen-count simulated-annealing record wave demonstrating broad modern search
+        gains across n = 39..271.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2025'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Schadt's 2025 Kingbird catalogue batch is recorded from E-kingbird-upper-register
+      without replaying the historical batch directly here.
+    next_rung: Catalogue batch superseded by later verified houses; no separate replay is queued.
+  - id: T-525
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: 'Ellsworth 2025 records (`23` counts): breaks 46-year `n = 28` (`5.8244…`) & `s(50)
+      ≤ 53/7`'
+    claim: David Ellsworth (2025, recorded in Kingbird) breaks Göbel’s 46-year-old n = 28 record with
+      a rigid degree-6 packing (5.8244446…, later reported optimal in T-465), optimizes Schadt’s n
+      = 50 packing to exact rational s(50) <= 53/7, refines n = 29 to 5.933833…, and sets or improves
+      20 further records across 23 counts through n = 301.
+    scope:
+      n_values:
+      - 28
+      - 29
+      - 39
+      - 41
+      - 50
+      - 55
+      - 68
+      - 128
+      - 129
+      - 131
+      - 147
+      - 150
+      - 171
+      - 179
+      - 205
+      - 206
+      - 227
+      - 230
+      - 234
+      - 261
+      - 264
+      - 300
+      - 301
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: Broke Göbel’s 46-year-old n = 28 record, found the exact rational 53/7 packing at
+        n = 50, and set 23 total records across n = 28..301.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2025'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Ellsworth's 2025 Kingbird catalogue batch is recorded from E-kingbird-upper-register;
+      individual standing packings carry separate exact-certification entries.
+    next_rung: Standing packings from this batch are certified exactly under modern houses; remaining
+      counts are superseded.
+  - id: T-526
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Cantrell 2025 record & improved packings (`13` counts, `n = 87..293`)
+    claim: David W. Cantrell (2025, recorded in Kingbird) discovers or improves 13 record packings
+      across n = 87, 102, 110, 123, 132, 146, 152, 154, 156, 198, 235, 268, and 293.
+    scope:
+      n_values:
+      - 87
+      - 102
+      - 110
+      - 123
+      - 132
+      - 146
+      - 152
+      - 154
+      - 156
+      - 198
+      - 235
+      - 268
+      - 293
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Thirteen-count 2025 record wave recorded in Kingbird.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2025'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared2.md
+    notes: V0 applies because Cantrell's 2025 Kingbird catalogue batch is recorded from E-kingbird-upper-register
+      without replaying the historical batch directly here.
+    next_rung: Catalogue batch superseded by later verified houses; no separate replay is queued.
+  - id: T-527
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Schadt Jan 2026 simulated-annealing records (`n = 39, 51, 55`)
+    claim: Thomas Schadt (January 2026, recorded in Kingbird) breaks Hajba’s 2009 record at n = 51
+      (7.70080…) and sets new simulated-annealing records at n = 39 (6.81137…) and n = 55.
+    scope:
+      n_values:
+      - 39
+      - 51
+      - 55
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: Broke Hajba’s 17-year n = 51 record and improved n = 39 and n = 55.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2026'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Schadt's January 2026 Kingbird catalogue batch is recorded from E-kingbird-upper-register
+      without replaying the historical batch directly here.
+    next_rung: All three counts are strictly superseded; no separate replay is queued.
+  - id: T-528
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: Ellsworth Jan–Aug 2026 pre-project Kingbird records (`35` counts, `n = 39..304`)
+    claim: David Ellsworth (January–August 2026, recorded in Kingbird) discovers, refines, and solves
+      exact algebraic sides for 35 record packings from n = 39 (degree-5 root 6.81072…) and n = 53
+      (13/2 + √7/2) through n = 304.
+    scope:
+      n_values:
+      - 39
+      - 41
+      - 51
+      - 53
+      - 55
+      - 71
+      - 83
+      - 87
+      - 89
+      - 103
+      - 105
+      - 110
+      - 126
+      - 129
+      - 131
+      - 132
+      - 154
+      - 155
+      - 156
+      - 179
+      - 180
+      - 181
+      - 182
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 238
+      - 239
+      - 240
+      - 270
+      - 271
+      - 303
+      - 304
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Pre-project 2026 Kingbird wave solving exact algebraic sides across 35 counts from
+        n = 39 through n = 304.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kingbird]'
+      published: '2026'
+    evidence:
+    - E-kingbird-upper-register
+    artifacts:
+    - packing/resources/web/kingbird-squares-in-squares-compared.md
+    notes: V0 applies because Ellsworth's pre-project 2026 Kingbird catalogue batch is recorded
+      from E-kingbird-upper-register; standing packings carry separate exact-certification entries.
+    next_rung: Standing packings from this batch are certified under modern verified houses; remaining
+      counts are superseded.
+  - id: T-529
+    kind: upper-bound
+    registered: '2026-12-24'
+    landed: '2026-12-24'
+    headline: UnitSquare Release 1 upper bounds (`n = 68, 69, 103, 105, 110, 131`)
+    claim: UnitSquare Project (Results Release 1, 29 July 2026) reports six improved upper bounds
+      at n = 68, 69, 103, 105, 110, and 131 with 300-digit recomputation (interval receipts not published;
+      recorded as reported).
+    scope:
+      n_values:
+      - 68
+      - 69
+      - 103
+      - 105
+      - 110
+      - 131
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: Six-count pre-project upper-bound release immediately preceding the August 2026 launch
+        of this repository.
+      scored: '2026-12-24'
+      by: think-pz9e historical literature backfill (gemini-stack-4-history)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[UnitSquare 2026]'
+      published: '2026-07-29'
+    evidence:
+    - E-unitsquare-release1-report
+    artifacts:
+    - packing/resources/web/unitsquare-release1-2026/README.md
+    notes: V0 applies because UnitSquare Release 1 published 300-digit summaries without interval
+      receipts or public replayable certificates.
+    next_rung: All six counts are strictly superseded; no interval receipts were published.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

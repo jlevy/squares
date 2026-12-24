@@ -23,7 +23,7 @@ import pytest
 
 from devtools import check_standing, exact_sides
 from devtools import render_recent_results as view
-from devtools.check_results import BOUND_KINDS, SECOND_PROOF_KINDS
+from devtools.check_results import BOUND_KINDS, SECOND_PROOF_KINDS, is_asymptotic
 from devtools.check_standing import BEATEN, EQUAL, EXCEEDS, LOWER, UPPER, Stated
 
 EXACT = Fraction(0)
@@ -65,7 +65,9 @@ def test_the_check_reads_the_bound_of_nearly_every_entry_that_claims_one(
         standing = view.standing(record, records)
         stated = check_standing.stated_bounds(record)
         if standing == view.NO_STANDING:
-            assert record["kind"] not in BOUND_KINDS, record["id"]
+            assert record["kind"] not in BOUND_KINDS or is_asymptotic(record["scope"]), record[
+                "id"
+            ]
             assert not stated, record["id"]
         if standing == view.SUPERSEDED:
             superseded.append(record["id"])
@@ -634,6 +636,12 @@ def test_a_bound_no_case_record_cites_states_what_it_bounds(records: view.Record
         str(record["id"])
         for record in records.register.results
         if record["kind"] in BOUND_KINDS
+        and not is_asymptotic(record["scope"])
+        and not (
+            isinstance(record.get("attribution"), Mapping)
+            and str((record.get("attribution") or {}).get("published") or "")
+            < view.RECENT_SINCE.isoformat()
+        )
         and not {str(item) for item in record["evidence"]} & cited
         and not check_standing.stated_bounds(record)
     ]
@@ -743,3 +751,33 @@ def test_a_stated_bound_is_held_to_an_algebraic_house_exactly(records: view.Reco
     assert check_standing.relation(Stated(start, unit), bound, UPPER) == EQUAL
     assert check_standing.relation(Stated(start + unit, unit), bound, UPPER) == BEATEN
     assert check_standing.relation(Stated(start - unit, unit), bound, UPPER) == EXCEEDS
+
+
+def test_asymptotic_bounds_have_no_standing_and_use_declared_supersession(
+    records: view.Records,
+) -> None:
+    """Asymptotic-scoped theorems take `NO_STANDING` and derive supersession from their
+    declared `superseded_by` links rather than finite-`n` case records."""
+    erdos = records.results["T-491"]
+    bui = records.results["T-499"]
+    assert view.standing(erdos, records) == view.NO_STANDING
+    assert view.superseded(erdos, view.NO_STANDING) is True
+    marks = view.supersessions(erdos, view.NO_STANDING, records)
+    assert len(marks) == 1
+    assert marks[0].by == ("T-495", "T-496", "T-499")
+    assert check_standing.problems(erdos, view.NO_STANDING, records) == []
+
+    assert view.standing(bui, records) == view.NO_STANDING
+    assert view.superseded(bui, view.NO_STANDING) is False
+    assert check_standing.problems(bui, view.NO_STANDING, records) == []
+
+
+def test_historical_upper_bound_tie_derives_second_certificate(
+    records: view.Records,
+) -> None:
+    """A pre-project historical upper bound whose stated value equals the case record's
+    re-certified bound derives `SECOND_CERTIFICATE_REPORTED` and passes standing checks."""
+    bidwell = records.results["T-508"]
+    held = view.standing(bidwell, records)
+    assert held == view.SECOND_CERTIFICATE_REPORTED
+    assert check_standing.problems(bidwell, held, records) == []
