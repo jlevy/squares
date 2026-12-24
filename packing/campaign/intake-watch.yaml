@@ -5140,3 +5140,36 @@ repositories:
       on issues 1410 and 1279 as notes on their entries, and the read of
       JoostdeWinter/square-packing above. It changes no other triage state, no rung and
       no register field, and registers nothing.
+  # The records pass of 24 December 2026 with the triage of issue 1418, lane-t1385
+  # (think-1lj1).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 91e42d4063328cdf33bc66b3e1a76f2c9587a198
+    read_on: '2026-12-24'
+    bead: think-d0nk
+    note: >-
+      One commit past the 97b89e9 read: the head 91e42d4 (09:19:14Z on 24 December 2026,
+      "Add seventeen certified packings between 342 and 975 squares"), with a
+      Co-Authored-By trailer naming Claude Opus 5.6; 79 files, 13,293 added lines. Its
+      message says each side is below the project's value and the best public
+      coordinates of 24 December, that the packings of 409 and 461 equal the best Kaggle
+      score, and that sources and licences are listed in the folder. It adds the folder
+      seventeen_packings_dec24, 78 files and 7,525,942 bytes, and changes the root
+      README. In the folder: README.md (9,891 bytes), SHA256SUMS (6,635), credits.csv
+      (16,126), verify.py (1,001), verify_vertices.py (1,424); certificates/, 17 files,
+      1,088,722 bytes; witnesses/, 17 files, 3,260,526; verification/, 17 files, 16,836;
+      figures/, 17 files, 3,050,434; notices/, 5 files, 74,347. Issue 1418, opened three
+      minutes later, reports it; triage is pending on think-d0nk. Read from a clone made
+      without a checkout, by `git log`, `git show --stat` and `git ls-tree -l`; no file
+      opened. Not imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 6a8f656e9fb0ad919f999b245dca2b1cc4ee3c5f
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1417: the 2 commits past the 9fc6518 read, one merge of 24 December
+      (09:22:31Z). #1417 is the records pass of lane-t1385 that the read above the
+      previous one describes, with the triage of issue 1416 and the comments on issues
+      1410 and 1279. No registry record and no rung; nothing under packing/frontier/
+      changes. Nothing to import. This pass (think-1lj1) enters issue 1418 with triage
+      pending on think-d0nk, the asker's comment of 24 December on issue 1410 as a note
+      on its entry, and the read of JoostdeWinter/square-packing above. It changes no
+      other triage state, no rung and no register field, and registers nothing.
