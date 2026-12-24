@@ -43,8 +43,14 @@ What did not go as the rules of the moment said
   every later evaluation ran under 120, and Extra under 150.
 - The kernel-only rebuild and two of the nine re-runs (Bridge, Band16) were run beside
   Focus, before Extra, so that Extra could run with nothing of the lane's beside it.
+- Extra ran under its cap of 150 CPU-minutes and ended at 113, inside the 120 of the
+  others.
+- 2026-12-24 02:22, top.sh was started by hand with a cap of 2,600 CPU-seconds for each
+  of its three modules, the room then left under 21 CPU-hours; they took 6 CPU-seconds.
 
 What was not stopped, and what was
-- No evaluation was stopped by the driver or by hand, none failed, none returned false.
+- No evaluation was stopped by the driver or by hand, none failed, none returned false:
+  27 evaluations (the 18 and the nine run again) and 89 other `lean` runs, 66,923
+  CPU-seconds in the driver's logs.
 - No process of the lane passed 6 GiB resident; the largest was Sq28.Global.AllMasks at
   4,752 MB, under Lean's own -M5800 as in the first replay.

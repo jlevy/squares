@@ -2,26 +2,30 @@
  "program": "tally2.py",
  "cpu_ratio_to_first_replay": {
   "Sq28.ReplayBand11": 1.26,
+  "Sq28.ReplayBand15": 1.28,
   "Sq28.ReplayBand16": 1.54,
+  "Sq28.ReplayBand17": 1.26,
+  "Sq28.ReplayBand18": 1.12,
   "Sq28.ReplayBand19": 1.49,
+  "Sq28.ReplayBand20": 1.29,
   "Sq28.ReplayMedium": 1.39
  },
  "evaluations_total": 27,
- "true_in_this_replay": 23,
+ "true_in_this_replay": 27,
  "true_in_either_replay": 27,
- "true_in_both_replays": 5,
- "same_olean_digest_in_both": 5,
+ "true_in_both_replays": 9,
+ "same_olean_digest_in_both": 9,
  "never_true_here": [],
  "runs_that_did_not_complete": 0,
  "classes_decided_in_either_replay": 9094,
  "classes_total": 9094,
- "cpu_seconds_of_completed_evaluations": 58935.3,
- "producer_seconds_of_completed_evaluations": 22840,
+ "cpu_seconds_of_completed_evaluations": 65798.2,
+ "producer_seconds_of_completed_evaluations": 25576,
  "cpu_seconds_of_runs_that_did_not_complete": 0,
- "cpu_seconds_of_other_lean_runs": 1118.1,
- "other_lean_runs": 86,
+ "cpu_seconds_of_other_lean_runs": 1124.4,
+ "other_lean_runs": 89,
  "other_lean_runs_failed": [],
- "cpu_seconds_logged": 60053.4,
+ "cpu_seconds_logged": 66922.6,
  "peak_resident_mb": 4752,
  "evaluations": [
   {
@@ -394,8 +398,8 @@
   },
   {
    "module": "Sq28.ReplayBand15",
-   "load_mean_of_minute_samples": 5.34,
-   "load_minute_samples": 27,
+   "load_mean_of_minute_samples": 6.89,
+   "load_minute_samples": 52,
    "load_at_start": 1.9,
    "masks": 126,
    "producer_seconds": 663,
@@ -405,13 +409,13 @@
     "olean_sha256": "95a5d3277f04d839bf9ad5062b35e78525f687de1927fab728c5b03ce0dd914f"
    },
    "this_replay": {
-    "runs": 0,
-    "true": false,
-    "cpu_seconds": null,
-    "wall_seconds": null,
-    "peak_resident_mb": null,
-    "olean_sha256": null,
-    "axiom_report": "",
+    "runs": 1,
+    "true": true,
+    "cpu_seconds": 1763.5,
+    "wall_seconds": 3086.6,
+    "peak_resident_mb": 1743,
+    "olean_sha256": "95a5d3277f04d839bf9ad5062b35e78525f687de1927fab728c5b03ce0dd914f",
+    "axiom_report": "depends on axioms: [propext, Classical.choice, Quot.sound, Sq28.Discrete.passedBand15._native.decide.ax_1_1]",
     "runs_that_did_not_complete": []
    }
   },
@@ -440,9 +444,9 @@
   },
   {
    "module": "Sq28.ReplayBand17",
-   "load_mean_of_minute_samples": null,
-   "load_minute_samples": 0,
-   "load_at_start": null,
+   "load_mean_of_minute_samples": 3.06,
+   "load_minute_samples": 30,
+   "load_at_start": 5.07,
    "masks": 114,
    "producer_seconds": 664,
    "first_replay": {
@@ -451,21 +455,21 @@
     "olean_sha256": "2441f88e5e364803416b13bfbf1c26946bfb9df1420d4fb1b7cadc178413d235"
    },
    "this_replay": {
-    "runs": 0,
-    "true": false,
-    "cpu_seconds": null,
-    "wall_seconds": null,
-    "peak_resident_mb": null,
-    "olean_sha256": null,
-    "axiom_report": "",
+    "runs": 1,
+    "true": true,
+    "cpu_seconds": 1789.2,
+    "wall_seconds": 1804.9,
+    "peak_resident_mb": 1808,
+    "olean_sha256": "2441f88e5e364803416b13bfbf1c26946bfb9df1420d4fb1b7cadc178413d235",
+    "axiom_report": "depends on axioms: [propext, Classical.choice, Quot.sound, Sq28.Discrete.passedBand17._native.decide.ax_1_1]",
     "runs_that_did_not_complete": []
    }
   },
   {
    "module": "Sq28.ReplayBand18",
-   "load_mean_of_minute_samples": null,
-   "load_minute_samples": 0,
-   "load_at_start": null,
+   "load_mean_of_minute_samples": 3.26,
+   "load_minute_samples": 25,
+   "load_at_start": 3.14,
    "masks": 120,
    "producer_seconds": 681,
    "first_replay": {
@@ -474,13 +478,13 @@
     "olean_sha256": "1da3119128662d8b75fb664bcdf5db4d3c9f5ef48f90f0b0ec68010b57e18a9d"
    },
    "this_replay": {
-    "runs": 0,
-    "true": false,
-    "cpu_seconds": null,
-    "wall_seconds": null,
-    "peak_resident_mb": null,
-    "olean_sha256": null,
-    "axiom_report": "",
+    "runs": 1,
+    "true": true,
+    "cpu_seconds": 1499.7,
+    "wall_seconds": 1507.7,
+    "peak_resident_mb": 1824,
+    "olean_sha256": "1da3119128662d8b75fb664bcdf5db4d3c9f5ef48f90f0b0ec68010b57e18a9d",
+    "axiom_report": "depends on axioms: [propext, Classical.choice, Quot.sound, Sq28.Discrete.passedBand18._native.decide.ax_1_1]",
     "runs_that_did_not_complete": []
    }
   },
@@ -509,9 +513,9 @@
   },
   {
    "module": "Sq28.ReplayBand20",
-   "load_mean_of_minute_samples": null,
-   "load_minute_samples": 0,
-   "load_at_start": null,
+   "load_mean_of_minute_samples": 3.74,
+   "load_minute_samples": 31,
+   "load_at_start": 2.93,
    "masks": 98,
    "producer_seconds": 728,
    "first_replay": {
@@ -520,13 +524,13 @@
     "olean_sha256": "d156db440056b85496836d2006b37c9e1f551a141caecc157c1a06488fcc28c6"
    },
    "this_replay": {
-    "runs": 0,
-    "true": false,
-    "cpu_seconds": null,
-    "wall_seconds": null,
-    "peak_resident_mb": null,
-    "olean_sha256": null,
-    "axiom_report": "",
+    "runs": 1,
+    "true": true,
+    "cpu_seconds": 1810.5,
+    "wall_seconds": 1842.5,
+    "peak_resident_mb": 1824,
+    "olean_sha256": "d156db440056b85496836d2006b37c9e1f551a141caecc157c1a06488fcc28c6",
+    "axiom_report": "depends on axioms: [propext, Classical.choice, Quot.sound, Sq28.Discrete.passedBand20._native.decide.ax_1_1]",
     "runs_that_did_not_complete": []
    }
   },
@@ -2935,6 +2939,153 @@
    "utc": "2026-12-24T00:19:48Z",
    "output_tail": "'Sq28.Discrete.passedBand11' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Sq28.Discrete.passedBand11._native.decide.ax_1_1]\n",
    "log": "eval-Band11.jsonl"
+  },
+  {
+   "module": "Sq28.ReplayBand15",
+   "source_sha256": "c3bcdb95a7ab4d19588ec8798a063c370357ffd73ae83e165433d1df4cb38a0e",
+   "native": true,
+   "lean_memory_mb": 2200,
+   "rc": 0,
+   "stopped": "",
+   "caps": {
+    "wall_s": 0,
+    "cpu_s": 7200,
+    "memory_gib": 6.0
+   },
+   "wall_s": 3086.6,
+   "cpu_s": 1763.5,
+   "peak_rss_mb": 1743,
+   "peak_anon_mb": 150,
+   "olean_sha256": "95a5d3277f04d839bf9ad5062b35e78525f687de1927fab728c5b03ce0dd914f",
+   "utc": "2026-12-24T00:56:13Z",
+   "output_tail": "'Sq28.Discrete.passedBand15' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Sq28.Discrete.passedBand15._native.decide.ax_1_1]\n",
+   "log": "eval-Band15.jsonl"
+  },
+  {
+   "module": "Sq28.ReplayBand17",
+   "source_sha256": "9ebaf1078638be155f279fb67c3afae9a9334e2678b93e3d30b0a75a4d0d79c7",
+   "native": true,
+   "lean_memory_mb": 2200,
+   "rc": 0,
+   "stopped": "",
+   "caps": {
+    "wall_s": 0,
+    "cpu_s": 7200,
+    "memory_gib": 6.0
+   },
+   "wall_s": 1804.9,
+   "cpu_s": 1789.2,
+   "peak_rss_mb": 1808,
+   "peak_anon_mb": 148,
+   "olean_sha256": "2441f88e5e364803416b13bfbf1c26946bfb9df1420d4fb1b7cadc178413d235",
+   "utc": "2026-12-24T01:26:29Z",
+   "output_tail": "'Sq28.Discrete.passedBand17' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Sq28.Discrete.passedBand17._native.decide.ax_1_1]\n",
+   "log": "eval-Band17.jsonl"
+  },
+  {
+   "module": "Sq28.ReplayBand18",
+   "source_sha256": "de0232fb18ea01b57182ce45d31a9004a581f98ee736abd9d802fc94f7353b03",
+   "native": true,
+   "lean_memory_mb": 2200,
+   "rc": 0,
+   "stopped": "",
+   "caps": {
+    "wall_s": 0,
+    "cpu_s": 7200,
+    "memory_gib": 6.0
+   },
+   "wall_s": 1507.7,
+   "cpu_s": 1499.7,
+   "peak_rss_mb": 1824,
+   "peak_anon_mb": 150,
+   "olean_sha256": "1da3119128662d8b75fb664bcdf5db4d3c9f5ef48f90f0b0ec68010b57e18a9d",
+   "utc": "2026-12-24T01:51:37Z",
+   "output_tail": "'Sq28.Discrete.passedBand18' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Sq28.Discrete.passedBand18._native.decide.ax_1_1]\n",
+   "log": "eval-Band18.jsonl"
+  },
+  {
+   "module": "Sq28.ReplayBand20",
+   "source_sha256": "118a9429d50d9e38f7e51d9e394f0440d11bed9ad46babc0f3f2295c2cb0f673",
+   "native": true,
+   "lean_memory_mb": 2200,
+   "rc": 0,
+   "stopped": "",
+   "caps": {
+    "wall_s": 0,
+    "cpu_s": 7200,
+    "memory_gib": 6.0
+   },
+   "wall_s": 1842.5,
+   "cpu_s": 1810.5,
+   "peak_rss_mb": 1824,
+   "peak_anon_mb": 150,
+   "olean_sha256": "d156db440056b85496836d2006b37c9e1f551a141caecc157c1a06488fcc28c6",
+   "utc": "2026-12-24T02:22:34Z",
+   "output_tail": "'Sq28.Discrete.passedBand20' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n Sq28.Discrete.passedBand20._native.decide.ax_1_1]\n",
+   "log": "eval-Band20.jsonl"
+  },
+  {
+   "module": "Sq28.Results",
+   "source_sha256": "c0df56eab4e8abbeb512b64c10db2d515234bf1684d7a4e3e13e1864a2ad4cec",
+   "native": false,
+   "lean_memory_mb": 5800,
+   "rc": 0,
+   "stopped": "",
+   "caps": {
+    "wall_s": 0,
+    "cpu_s": 2600,
+    "memory_gib": 6.0
+   },
+   "wall_s": 2.0,
+   "cpu_s": 1.2,
+   "peak_rss_mb": 1718,
+   "peak_anon_mb": 101,
+   "olean_sha256": "ea4eef77d455da2eb150b56af99930581fd4d09cddb61df160440d9d00df4a69",
+   "utc": "2026-12-24T02:22:52Z",
+   "output_tail": "",
+   "log": "top.jsonl"
+  },
+  {
+   "module": "Sq28.Solution",
+   "source_sha256": "2c91a7339a25ff9f56454281724df334b35046b01a7bf3620c7e03d842538da5",
+   "native": false,
+   "lean_memory_mb": 5800,
+   "rc": 0,
+   "stopped": "",
+   "caps": {
+    "wall_s": 0,
+    "cpu_s": 2600,
+    "memory_gib": 6.0
+   },
+   "wall_s": 9.0,
+   "cpu_s": 3.3,
+   "peak_rss_mb": 2836,
+   "peak_anon_mb": 159,
+   "olean_sha256": "3898ee9d34c93c165e7b848defa4c4d86d345b75d157ec7f4f88226de0c0559a",
+   "utc": "2026-12-24T02:23:01Z",
+   "output_tail": "",
+   "log": "top.jsonl"
+  },
+  {
+   "module": "Sq28",
+   "source_sha256": "3da5891e6724f4df47410025041fee6a48bdf8d3ca6532f9d3bfdebcc04039ae",
+   "native": false,
+   "lean_memory_mb": 5800,
+   "rc": 0,
+   "stopped": "",
+   "caps": {
+    "wall_s": 0,
+    "cpu_s": 2600,
+    "memory_gib": 6.0
+   },
+   "wall_s": 2.0,
+   "cpu_s": 1.8,
+   "peak_rss_mb": 2606,
+   "peak_anon_mb": 117,
+   "olean_sha256": "80c504aebb1a6ae6cbb2c2f975d6bd09dc53e26932a4461290c19df4097a66cf",
+   "utc": "2026-12-24T02:23:03Z",
+   "output_tail": "iscrete.passedBand15._native.decide.ax_1_1,\n Sq28.Discrete.passedBand16._native.decide.ax_1_1,\n Sq28.Discrete.passedBand17._native.decide.ax_1_1,\n Sq28.Discrete.passedBand18._native.decide.ax_1_1,\n Sq28.Discrete.passedBand19._native.decide.ax_1_1,\n Sq28.Discrete.passedBand20._native.decide.ax_1_1,\n Sq28.Discrete.passedBridge._native.decide.ax_1_1,\n Sq28.Discrete.passedExtra._native.decide.ax_1_1,\n Sq28.Discrete.passedFine._native.decide.ax_1_1,\n Sq28.Discrete.passedFocus._native.decide.ax_1_1,\n Sq28.Discrete.passedMedium._native.decide.ax_1_1,\n Sq28.Discrete.passedMixed._native.decide.ax_1_1]\n",
+   "log": "top.jsonl"
   }
  ]
 }

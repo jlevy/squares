@@ -148,6 +148,7 @@ The driver is `programs/replay/replay.py` of this packet, unchanged.
 | `out/setup.txt`, `out/native-lib.txt` | the clone, the pin, the manifest check and the toolchain; digests of the emitted C and the library |
 | `out/eval-*.jsonl` | the driver's log of each evaluation, with Lean's output and the digest of the compiled module |
 | `out/kernel-routes.jsonl`, `out/kernel-a.jsonl`, `out/kernel-b.jsonl` | the driver's log of the 86 kernel-only modules |
+| `out/top.jsonl`, `out/axioms.txt` | the driver's log of `Sq28.Results`, `Sq28.Solution` and the root file; the axiom report of the top theorem and its comparison with the producer's file |
 | `out/queue2.txt`, `out/load.txt` | every start, end, pause, resume and restart; the load once a minute from 13:33Z |
 | `out/notes.txt` | the limits as they were set, the lane's readings of the load before the sampling began, and what did not go as the rules said |
 | `out/summary.json` | the tally |

@@ -18,7 +18,8 @@ and was read as an extraordinary one.
 
 > **2026-12-24 update:** the 18 evaluations this review did not run were replayed after
 > it merged, and all 18 returned `true`, so each of the 27 has now returned `true` on
-> this machine. See
+> this machine. `Sq28.Solution` was then compiled here, and Lean’s axiom report for the
+> top theorem equals the producer’s. See
 > [Addendum (2026-12-24)](#addendum-2026-12-24-replay-of-the-remaining-18-evaluations).
 > The text between here and the addendum is the review as merged and still says 9 of 27.
 
@@ -797,16 +798,19 @@ returned `true`. None was stopped and none failed.** With the 9 of
 [The Replay](#the-replay), each of the 27 compiled evaluations of the pinned source has
 now returned `true` on this machine, and all 9,094 classes are decided here: 1,211 by
 the first replay and 7,883 by this one.
-Five of the nine evaluations of the first replay have also been run again and returned
-`true` again; the other four, and the build of `Sq28.Solution`, were still to come when
-this text was committed, and a later commit of the same pull request completes them.
-This addendum records what was run and what came out.
-It states no rung and changes no registry record, and the sections above stand as they
-were merged on 23 December, with their count of 9 of 27.
+The nine of the first replay were then run again and returned `true` again, each with a
+compiled module byte-identical to the first replay’s. With all 27 compiled,
+`Sq28.Results`, `Sq28.Solution` and the source’s root file were built here, and Lean’s
+axiom report for `Sq28.squares_in_squares_28` names `propext`, `Classical.choice`,
+`Quot.sound` and the 27 generated assertions: the same 30 names, in the same order, as
+the producer’s `results/theorem-axioms.txt`. This addendum records what was run and what
+came out. It states no rung and changes no registry record.
+But for a pointer under the opening paragraph, the sections above stand as they were
+merged on 23 December, with their count of 9 of 27.
 
-**Run:** 2026-12-23T10:56Z to 2026-12-23T23:04Z for the 18, the re-runs continuing
-after, by the same lane, `lane-r1357`, under bead `think-f2nh`, on the same shared
-four-core machine. Receipts, programs and digests are in
+**Run:** 2026-12-23T10:56Z to 2026-12-24T02:23Z by the same lane, `lane-r1357`, under
+bead `think-f2nh`, on the same shared four-core machine.
+Receipts, programs and digests are in
 [`replay-remaining-2026-12-23/`](../../../packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/)
 of the packet; `sha256sum -c digests.txt` from that directory checks them.
 
@@ -814,7 +818,7 @@ of the packet; `sha256sum -c digests.txt` from that directory checks them.
 
 Between the review and this addendum `main` registered the claim as T-465, with the
 evidence entries `E-n028-ffmeat-1357-lean-report` and
-`E-n028-ffmeat-1357-lean-partial-replay`. As read at `main` `5092fe2fd3`, those entries
+`E-n028-ffmeat-1357-lean-partial-replay`. As read at `main` `85f32eaf16`, those entries
 say that this lane recomputed 9 of the 27 evaluations and that the other 18 had not been
 rebuilt here, at an estimated 11 to 15 CPU-hours.
 They record no replay of the evaluations by anyone else.
@@ -841,7 +845,7 @@ lane.
   At first 90 CPU-minutes for one evaluation and 14 CPU-hours for the lane; from 13:30Z,
   after the first ratios were reported, 120 CPU-minutes and 17 CPU-hours for the 18; a
   further 4 CPU-hours for the nine re-runs and the top theorem; 150 CPU-minutes for
-  `Extra`, which did not need them.
+  `Extra`, which ended inside 120.
 - **Scheduling.** Cheapest first by the producer’s seconds.
   One evaluation at a time while other lanes were computing, two when they left room,
   three for four minutes by a fault of the lane’s scheduler; `Extra` with nothing of the
@@ -874,20 +878,21 @@ value at the start. The last column is the first replay, from [The Replay](#the-
 | `Band12` | 249 | 1,069 | `true` | 2,985 | 2.79 | 2.8 | none | not run |
 | `Band13` | 122 | 886 | `true` | 1,887 | 2.13 | 3.4 at start | none | not run |
 | `Band14` | 114 | 1,038 | `true` | 2,673 | 2.57 | 2.8 | none | not run |
-| `Band15` | 126 | 663 | not run again | n/a | n/a | n/a | none | `true`, 1,374 |
+| `Band15` | 126 | 663 | `true` | 1,764 | 2.66 | 6.9 | none | `true`, 1,374 |
 | `Band16` | 255 | 411 | `true` | 1,164 | 2.83 | 2.0 | none | `true`, 754 |
-| `Band17` | 114 | 664 | not run again | n/a | n/a | n/a | none | `true`, 1,420 |
-| `Band18` | 120 | 681 | not run again | n/a | n/a | n/a | none | `true`, 1,344 |
+| `Band17` | 114 | 664 | `true` | 1,789 | 2.69 | 3.1 | none | `true`, 1,420 |
+| `Band18` | 120 | 681 | `true` | 1,500 | 2.20 | 3.3 | none | `true`, 1,344 |
 | `Band19` | 115 | 488 | `true` | 1,354 | 2.77 | 7.5 | none | `true`, 910 |
-| `Band20` | 98 | 728 | not run again | n/a | n/a | n/a | none | `true`, 1,406 |
+| `Band20` | 98 | 728 | `true` | 1,810 | 2.49 | 3.7 | none | `true`, 1,406 |
 | `Focus` | 78 | 2,066 | `true` | 5,056 | 2.45 | 2.5 | none | not run |
 | `Medium` | 11 | 504 | `true` | 1,095 | 2.17 | 3.7 | none | `true`, 790 |
 | `Fine` | 14 | 1,391 | `true` | 4,068 | 2.92 | 3.0 | none | not run |
 | `Mixed` | 6 | 925 | `true` | 2,804 | 3.03 | 1.9 at start | none | not run |
 | `Extra` | 4 | 2,239 | `true` | 6,793 | 3.03 | 2.4 | none | not run |
 
-- **All 18 returned `true`**, each printing its axiom report: `propext`,
-  `Classical.choice`, `Quot.sound` and its own `…._native.decide.ax_1_1`.
+- **All 18 returned `true`, and so did the nine run again**, each printing its axiom
+  report: `propext`, `Classical.choice`, `Quot.sound` and its own
+  `…._native.decide.ax_1_1`.
 - **No run was stopped, by the driver or by hand, and none failed.**
 - **CPU.** The 18 took 53,906 CPU-seconds, 14.97 CPU-hours, against 20,789 producer
   seconds: 2.59 times, from 2.02 (`Band00`) to 3.03 (`Mixed`, `Extra`). `Extra` took
@@ -895,44 +900,67 @@ value at the start. The last column is the first replay, from [The Replay](#the-
 - **The ratio is higher than in the first replay**, which measured 1.57 to 2.14. It does
   not follow the load: `Band13` cost 2.13 times at a load near 4 and `Extra` 3.03 times
   at 2.4 with nothing of the lane’s beside it.
-  The four first-pass evaluations run in both replays cost 1.26 to 1.54 times their own
+  The eight first-pass evaluations run in both replays cost 1.12 to 1.54 times their own
   first-replay CPU, from the same C and the same library, so the difference lies in the
   machine as it was during this run, not in the evaluations.
   The cause was not found; no step of this replay depends on it.
-- **Memory.** Each evaluation peaked between 1,826 and 1,977 MB resident.
+- **Memory.** Each of the 27 evaluations peaked between 1,741 and 1,977 MB resident.
 
 ### The Nine of the First Replay, Run Again
 
 `Sq28.Solution` imports all 27 evaluation modules, and the nine compiled in the first
-replay were deleted with its scratch tree, so they are being run again.
-Five have finished, `Bridge`, `Band16`, `Band19`, `Medium` and `Band11`, all `true`, and
-each compiled module has the SHA-256 of the first replay’s. `Band15`, `Band17`, `Band18`
-and `Band20` were running or queued when this text was committed.
+replay were deleted with its scratch tree, so the nine were run again.
+All nine returned `true`, in 11,892 CPU-seconds against 9,120 in the first replay.
+Each compiled module has the SHA-256 the first replay recorded for it: two runs of the
+same nine evaluations, twelve hours or more apart, wrote the same nine files.
+So all 27 evaluations were also computed within this one run, in 65,798 CPU-seconds,
+18.28 CPU-hours, against the 25,576 seconds of the producer’s log.
 
-### The Kernel-Only Part, Again
+### The Kernel-Only Part and the Top Theorem
 
-All 86 modules that import no evaluation were rebuilt from the pinned files unchanged:
-86 `lean` runs, 1,118 CPU-seconds, largest resident set 4,752 MB (`Sq28.Global.AllMasks`
-under `-M5800`, as before).
-`Sq28.Global.Blocks` was compiled whole this time, in 385 CPU-seconds and 3,088 MB
-resident, so no module of this build is a piece cut by the lane.
-`Sq28.Results`, `Sq28.Solution` and the root file `Sq28`, which prints the axiom report
-of the top theorem, are not compiled yet: they need the four evaluations above.
+- **All 86 modules that import no evaluation were rebuilt from the pinned files
+  unchanged:** 86 `lean` runs, 1,118 CPU-seconds, largest resident set 4,752 MB
+  (`Sq28.Global.AllMasks` under `-M5800`, as before).
+  `Sq28.Global.Blocks` was compiled whole this time, in 385 CPU-seconds and 3,088 MB
+  resident, so no module of this build is a piece cut by the lane.
+- **The three modules that import the evaluations were then compiled:** `Sq28.Results`
+  (1.2 CPU-seconds), `Sq28.Solution` (3.3 CPU-seconds, 2,836 MB resident) and the root
+  file `Sq28` (1.8 CPU-seconds, 2,606 MB), from the pinned files, under `-M5800` and the
+  stop at 6 GiB resident, which no process reached.
+  With them all 116 modules of the source have been compiled on this machine in one
+  build.
+- **The axiom report of the top theorem.** The root file ends with
+  `#print axioms Sq28.squares_in_squares_28`. Lean printed 30 names here: `propext`,
+  `Classical.choice`, `Quot.sound`, and one
+  `Sq28.Discrete.passedX._native.decide.ax_1_1` for each of the 27 evaluations.
+  The list equals the producer’s `results/theorem-axioms.txt` name for name and in
+  order; `out/axioms.txt` holds it.
+- **What was retained of the other reports.** The root file prints 16 axiom reports and
+  the driver keeps the last 6,000 characters of Lean’s output.
+  Those hold the last four reports whole, for `Sq28.Original.optimum`,
+  `Sq28.Original.criterion`, `Sq28.Original.minimum` and the top theorem, and the four
+  lists are equal. The first 12 were printed and not kept.
 
 ### What This Changes in the Review Above
 
 - **[Claims by Status](#claims-by-status).** “The 27 evaluations return `true`” is now
-  verified here for all 27. The axiom report of the final theorem is still verified by
-  reading only. Uniqueness and stability were verified conditional on the evaluations,
-  which are the 27 that have now all returned `true` here.
+  verified here for all 27. “The final theorem depends on the three standard axioms and
+  27 generated assertions” was verified by reading; Lean has now printed that report on
+  this machine. Of the row on the producer’s build, the 116 modules have been built here;
+  `leanchecker` has still not been run.
+  Uniqueness and stability were verified conditional on the evaluations, which are the
+  27 that have now all returned `true` here.
 - **[What Was Not Checked](#what-was-not-checked).** The first item is done.
-  The second, the build and axiom report of `Sq28.Results`, `Sq28.Solution` and `Sq28`,
-  is open until the re-runs end.
-  The other items stand: no `leanchecker`, no second kernel, no type audit as the source
-  runs it, neither C++ checker, and no search written independently.
-- **[Open Questions for the Owner](#open-questions-for-the-owner).** The estimate in
-  question 2 is replaced by a measurement, and the replay it asks about has been run.
-  Its second half stands, and so do the other six questions.
+  So is the second, the build and axiom report of `Sq28.Results`, `Sq28.Solution` and
+  `Sq28`. The other items stand: no `leanchecker`, no second kernel, no type audit as
+  the source runs it, neither C++ checker, and no search written independently.
+- **[Findings](#findings).** F2 recorded that nobody but the producer had run all 27
+  evaluations; this lane has now run them.
+  F1 stands as written, and so do the other findings.
+- **[Open Questions for the Owner](#open-questions-for-the-owner).** Question 1 was put
+  with 9 of the 27 evaluations returned `true` here and now stands with all 27. The
+  estimate in question 2 is replaced by a measurement, and the replay it asks about has
+  been run; its second half stands, and so do the other five questions.
 - **What a replay shows is unchanged.** The 27 Booleans were computed here from C that
   is byte-identical to the producer’s, on a second machine, operating system and C
   toolchain. Each is still recorded as an axiom, and Lean’s kernel checked none of them.
@@ -946,6 +974,9 @@ of the top theorem, are not compiled yet: they need the four evaluations above.
   No restart touched an evaluation in flight.
 - **Two re-runs and the kernel-only rebuild ran before `Extra`**, beside `Focus`, so
   that `Extra` could run with nothing of the lane’s beside it.
+- **`top.sh` was started by hand**, with a cap of 2,600 CPU-seconds for each of its
+  three modules, so that the lane stayed inside its 21 CPU-hours whatever they cost.
+  They took 6 CPU-seconds together.
 - **Load was sampled once a minute from 13:33Z only.** For `Band13`, `Band06`, `Band10`
   and most of `Mixed` the lane has its own readings of `uptime`, about every ten
   minutes, in `out/notes.txt`.
@@ -959,8 +990,10 @@ of the top theorem, are not compiled yet: they need the four evaluations above.
 | Shared library | `replay/native.sh` | seven digests equal to the first replay’s | seconds |
 | The 18 evaluations | `queue2.sh` with `governor.sh`, each one `replay/replay.py --dynlib` | 18 of 18 `true` | 53,906 s |
 | Kernel-only part | `kernel.sh` | 74 more modules, 86 in all | 1,100 s |
-| Re-runs of the first nine | `queue2.sh` | 5 of 9 so far, `true`, same compiled modules | 5,029 s so far |
+| Re-runs of the first nine | `queue2.sh` | 9 of 9 `true`, compiled modules byte-identical to the first replay’s | 11,892 s |
+| Top theorem | `top.sh` | `Sq28.Results`, `Sq28.Solution` and `Sq28` compiled; axiom report equal to the producer’s | 6 s |
 | Tally | `tally2.py` | `out/summary.json` and the table above | seconds |
+| Whole lane, in the driver’s logs |  | 116 `lean` runs, none stopped, none failed | 66,923 s, 18.59 CPU-hours of 21 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing. -->
