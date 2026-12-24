@@ -827,32 +827,62 @@ def _display_popover_math(tex: str) -> str:
 #: display-math equations live in each row's native full-measure detail popover.
 _TABLE_FORMULA_OVERRIDES: dict[str, str] = {
     "A-005": r"W(x) = O(x^{3/5})",
+    "A-011": (
+        r"k^2 - M(k) > 0.06285\,k^{1/3} \implies c^*(k) \ge \lfloor 0.06285\,k^{1/3}\rfloor "
+        r"\ (k \ge 10^{24})"
+    ),
     "A-013": r"W(k + 1/2) \ge c\,k^{3/5}",
     "A-017": r"c^*(k) \le k - 1 - F(k) \approx (19/21)k \ (k \ge 15)",
-    "A-023": r"c^*(k) < 40.62\,k^{3/8} + 1.4\times 10^{-5}",
+    "A-023": (
+        r"c^*(k) < 40.62\,k^{3/8} + 1.4\times 10^{-5} "
+        r"\ (\text{tier A5, } k \ge 3.4\times 10^{26})"
+    ),
     "A-024": r"c^*(K) \le \lceil 25 K^{3/8}\rceil - 2 \ (\forall K \ge 2)",
     "A-025": r"W(x) = \Theta(W^*(x))",
-    "A-028": r"\delta_k < 3/(2k)^{1/3} + 3/(2k)^{2/3} \ (n_2 \le 43)",
+    "A-028": (
+        r"\delta_k < 3/(2k)^{1/3} + 3/(2k)^{2/3} "
+        r"\ (\forall k \ge 1;\; n_2 \le 43\text{ pub.})"
+    ),
     "A-029": r"\delta_k = O(k^{-2/5})",
-    "A-030": r"\delta_k \ge 1/(2k - 1) - O(k^{-3})",
+    "A-030": r"\delta_k \ge 2/(\sqrt{(2k - 1)^2 + 4} + 2k - 1) \ (\forall k \ge 3)",
     "A-031": r"\delta_k \ge c\,k^{-1/2}",
     "G-001": r"s(N) \ge 1/2 + \sqrt{N - \lfloor\sqrt{N}\rfloor + 1/4} > \sqrt{N}",
     "G-002": r"s(N) \ge k + \sup\{\delta \in (0, 1] : (k + \delta)^2 - 4S^*(\delta) < N\}",
-    "G-003": r"W(k + 1/2) \ge 25/4,\; s(k^2 + k - 5) > k + 1/2",
+    "G-003": r"W(k + 1/2) \ge 25/4,\; s(k^2 + k - 5) > k + 1/2 \ (k \ge 6)",
     "G-004": (
+        r"s(n) < \lceil\sqrt{n}\rceil \implies "
         r"s(n) \ge \min\bigl(n/\lfloor\sqrt{n}\rfloor,\, "
         r"2\sqrt{2}\,n/(2n/\lceil\sqrt{n}\rceil + \lfloor\sqrt{n}\rfloor)\bigr)"
     ),
-    "G-005": r"s(k^2 + \lceil ck\rceil) - k \to c/2; \ s(n) - \sqrt{n} = O(n^{-1/5})",
-    "G-006": r"m \le n \implies s(m) \le s(n); \ s(n) > \sqrt{n}",
+    "G-005": (
+        r"s(k^2 + \lceil ck\rceil) - k \to c/2 \ (0 < c < 2); "
+        r"\ s(n) - \sqrt{n} = O(n^{-1/5})"
+    ),
+    "G-006": (
+        r"m \le n \implies s(m) \le s(n); "
+        r"\ s(n) > \sqrt{n} \ (\text{non-square } n \ge 2)"
+    ),
     "G-007": r"s(n + 2\lfloor s(n)\rfloor + 1) \le s(n) + 1",
-    "G-009": r"\delta((R_x + 1, R_y), m + R_y - 1) \ge \delta((R_x, R_y), m)",
-    "G-010": r"s(a^2 + a + 3 + \lfloor(a-1)\sqrt{2}\rfloor) \le a + 1 + 1/\sqrt{2}",
-    "G-011": r"s(2a^2 + 4a + b^2 + 1) \le a + 3/2 + b/\sqrt{2}",
+    "G-009": (
+        r"\text{Int. } R_x, R_y,\, \delta < 1:\; "
+        r"\delta((R_x + 1, R_y), m + R_y - 1) \ge \delta((R_x, R_y), m); \ "
+        r"\text{4-block } (C, D\text{ int.}; A, B\text{ sq.}):\; "
+        r"\delta(S, \cdot) \ge \min(\delta(A, \cdot), \delta(B, \cdot))"
+    ),
+    "G-010": r"s(a^2 + a + 3 + \lfloor(a-1)\sqrt{2}\rfloor) \le a + 1 + 1/\sqrt{2} \ (a \ge 1)",
+    "G-011": (
+        r"s(2a^2 + 4a + b^2 + 1) \le a + 3/2 + b/\sqrt{2} "
+        r"\ (a - 1/2 \le b/\sqrt{2} \le a + 1/2)"
+    ),
     "G-012": r"\text{Feasible space closed; } s(n) \text{ attained for all } n \ge 1.",
-    "G-013": r"s(n) \in \overline{\mathbb{Q}}\text{; finitely many local minima at fixed } n.",
+    "G-013": (
+        r"s(n) \in \overline{\mathbb{Q}}\text{; finitely many "
+        r"local-minimum side values at fixed } n."
+    ),
     "G-014": (
-        r"\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}\text{; records reach } "
+        r"\text{Splitting field of } s(17)\text{"
+        "\u2019"
+        r"s minimal polynomial has group } S_{18}\text{; records reach } "
         r"S_{26910} \ (n = 304)."
     ),
     "G-015": r"\text{Second-order rigidity at } n = 5, 40\text{; local isolation at } n = 28.",
@@ -861,7 +891,8 @@ _TABLE_FORMULA_OVERRIDES: dict[str, str] = {
         r"\mathcal{M}_{17}/(D_4 \times S_{17}) \cong D^6"
     ),
     "G-017": (
-        r"\text{Contacts } \le 2n - 2 \text{ (homothetic), } 2n - 1 \text{ (rotated); } "
+        r"\text{Generic contacts } \le 2n - 2 \text{ (homothetic), } "
+        r"2n - 1 \text{ (rotated); } "
         r"H_j[C(n;p,q)] = 0 \text{ above threshold.}"
     ),
     "G-018": (
@@ -870,19 +901,22 @@ _TABLE_FORMULA_OVERRIDES: dict[str, str] = {
     ),
     "G-019": r"L_*(11) \approx 3.8288 < s(11); \ s_{\mathrm{torus}}(11) \le 11/3 < s(11)",
     "G-020": (
-        r"\text{Fixed angles reduce packing to an LP; } "
+        r"\text{Fixed angles + fixed separating-axis choices reduce packing to one LP; } "
         r"s_{0,45}(11) = 2 + (4/3)\sqrt{2} > s(11)."
     ),
     "G-021": r"C(x) \le (16\sqrt{2} + 38)\,x^{5/8}",
     "G-022": r"\pi(U_n) \lesssim (2/\sqrt{3})\,n^2; \ \tau \le 6\nu, \ \chi \le 6\Delta",
     "G-023": (
-        r"\text{Rectangles: 64-rectangle counterexample (gap } 5/2\text{); squares: } "
-        r"\tau \le 2\nu - 1 \text{ open.}"
+        r"\text{Rectangles: 64-rect example (}\nu = 16, \tau \ge 32\text{, gap } 2\text{) + "
+        r"family with gap } \to 5/2\text{; squares: } \tau \le 2\nu - 1 \text{ open.}"
     ),
-    "G-024": r"\nu(a, b) \le ab - 7 \ (a, b \ge 14)",
+    "G-024": r"\nu(s_1, s_2) \le ab - 7 \ (s_1 < a,\; s_2 < b;\; a, b \ge 14)",
     "G-025": r"s(30) < 6 \implies \ge 13 \text{ centres within } < 497/400 \text{ of a wall}",
     "Q-001": r"W(x) = O(x^{1/2})",
-    "Q-002": r"W(x) = o(x^{3/5}), \; O(x^{3/5-c}), \; W(N + 1/2) \gg N^{1/2+c}",
+    "Q-002": (
+        r"W(x) = o(x^{3/5}), \; O(x^{3/5-c}), \; W(N + 1/2) \gg N^{1/2+c} "
+        r"\ (\text{some fixed } c > 0)"
+    ),
     "Q-003": r"c^*(k) \to \infty \text{ (} s(k^2 - c) = k \text{ for large } k\text{)}",
     "Q-004": (
         r"\text{Explicit } c > 0, k_0 \text{ with } W(k + 1/2) \ge c\,k^{3/5} \ (k \ge k_0)"
@@ -890,21 +924,24 @@ _TABLE_FORMULA_OVERRIDES: dict[str, str] = {
     "Q-005": r"\text{Explicit, verified } W(x) \le C\,x^{3/5} \ (x \ge x_0)",
     "Q-006": r"\text{Does } W(k + r)/k^{3/5} \text{ converge for } r \in (0, 1)?",
     "Q-007": (
-        r"\text{Trapezoid waste } O(x^{1-\gamma/2})\text{, path-waste, tilt } "
-        r"10^{-10} \to o(1)"
+        r"\text{No } o(x^{1-\gamma/2}) \text{ right-trapezoid waste } (0 < \gamma < 1)\text{, "
+        r"path-waste, tilt } 10^{-10} \to o(1)"
     ),
-    "Q-008": r"C(x) = O(x^{3/5}) \text{ and } C(x) = \Theta(W(x))?",
+    "Q-008": (
+        r"C(x) = O(x^{3/5}) \text{ (all } x\text{), and } C(x) = \Theta(W(x)) "
+        r"\text{ away from integers (e.g. } k + 1/2\text{)}?"
+    ),
     "Q-009": r"\nu(a, b) < ab - \Delta(a) - \Delta(b) \text{ for large } a, b?",
     "Q-010": (
         r"\text{Explicit } c^*(k) \ge c\,k^{3/8}\text{; does } "
         r"c^*(k)/k^{3/8} \text{ converge?}"
     ),
     "Q-011": r"c^*(k + 1) \ge c^*(k) \ (\forall k \ge 1)",
-    "Q-012": r"c^*(k + 1) \le c^*(k) + 1 \ (\forall k \ge 1)",
+    "Q-012": r"c^*(k + 1) \le c^*(k) + 1 \ (\forall k \ge 2)",
     "Q-013": r"\text{Which } k \in \{4, 6, 7, 8, 9\} \text{ satisfy } s(k^2 - k) = k?",
     "Q-014": (
         r"\text{Decide } s(12)\text{, small-}k\text{ cases } c = 6, 7"
-        r"\text{; attack } c = 8\text{; replay backlog.}"
+        r"\text{; verify } c = 8\text{; replay backlog.}"
     ),
     "Q-015": (
         r"\text{Exponent } \beta \text{ in } \delta_k = \Theta(k^{-\beta}) "
@@ -921,10 +958,13 @@ _TABLE_FORMULA_OVERRIDES: dict[str, str] = {
         r"\text{ beating Göbel below } n = 2043?"
     ),
     "Q-020": (
-        r"\text{Does } \deg_{\mathbb{Q}}(s(n)) \to \infty?"
-        r"\text{ Any rational non-integer optimum?}"
+        r"\text{Does } \deg_{\mathbb{Q}}(s(n)) \to \infty \text{ along } "
+        r"s(n) \notin \mathbb{Z}?\text{ Any rational non-integer optimum?}"
     ),
-    "Q-021": r"\text{With } \le m \text{ angles, is } W_m(k + \beta) = \Omega(k)?",
+    "Q-021": (
+        r"\text{For fixed } \beta \in (0, 1) \text{ and } \le m \text{ orientations, is } "
+        r"W_m(k + \beta) = \Omega(k)?"
+    ),
     "Q-022": r"s(n) \notin \mathbb{Z} \implies s(k^2 n) < k\,s(n) \ (k \ge 2)",
     "Q-023": r"\text{Free-motion plateau optima, alternative growth, asymmetry/stability?}",
     "Q-024": (
@@ -969,7 +1009,7 @@ _POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
         "",
         (
             r"\delta_k < \frac{3}{(2k)^{1/3}} + \frac{3}{(2k)^{2/3}} "
-            r"\quad (\forall k \ge 1), \qquad n_2 \le 43"
+            r"\quad (\forall k \ge 1), \qquad n_2 \le 43 \text{ (published)}"
         ),
         "",
     ),
@@ -981,7 +1021,11 @@ _POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
         ),
         "",
     ),
-    "A-030": ("", r"\delta_k \ge \frac{1}{2k - 1} - O(k^{-3})", ""),
+    "A-030": (
+        "",
+        r"\delta_k \ge \frac{2}{\sqrt{(2k - 1)^2 + 4} + 2k - 1} \qquad (\forall k \ge 3)",
+        "",
+    ),
     "G-001": (
         "",
         r"s(N) \ge \frac{1}{2} + \sqrt{N - \lfloor\sqrt{N}\rfloor + \frac{1}{4}} > \sqrt{N}",
@@ -1044,7 +1088,10 @@ _POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
         "",
     ),
     "G-020": (
-        r"\text{Fixed angles + separating axes reduce side minimization to an LP:}",
+        (
+            r"\text{Fixed angles + fixed separating-axis choices reduce "
+            r"side minimization to one LP:}"
+        ),
         r"s_{0,45}(11) = 2 + \frac{4}{3}\sqrt{2} > s(11).",
         "",
     ),
@@ -1073,8 +1120,9 @@ _POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
         (
             r"\begin{aligned} "
             r"W(x) &= o(x^{3/5}) \ \text{(Ch. 1)}, \qquad "
-            r"W(x) = O(x^{3/5-c}) \ \text{(Ch. 2)}, \\ "
-            r"W\!\left(N + \frac{1}{2}\right) &\gg N^{1/2+c} \ \text{(Ch. 3)}."
+            r"W(x) = O(x^{3/5-c}) \ \text{for some fixed } c > 0 \ \text{(Ch. 2)}, \\ "
+            r"W\!\left(N + \frac{1}{2}\right) &\gg N^{1/2+c} "
+            r"\ \text{for some fixed } c > 0 \ \text{(Ch. 3)}."
             r"\end{aligned}"
         ),
         "",
@@ -1118,7 +1166,10 @@ _POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
 _POPOVER_BOUND_TITLES: dict[str, str] = {
     "A-009": "k<sup>2</sup> \u2212 M(k) \u2265 0.033 ln k",
     "A-010": "k<sup>2</sup> \u2212 M(k) \u2265 0.1 k<sup>1/4</sup>",
-    "A-011": "k<sup>2</sup> \u2212 M(k) \u2265 0.06285 k<sup>1/3</sup> (piecewise)",
+    "A-011": (
+        "k<sup>2</sup> \u2212 M(k) > 0.06285 k<sup>1/3</sup> "
+        "(k \u2265 10<sup>24</sup>, review-checked)"
+    ),
     "A-012": "k<sup>2</sup> \u2212 M(k) \u2265 0.0353 ln k",
     "A-013": "W(k + 1/2) \u2265 c k<sup>3/5</sup>",
     "A-014": "c*(k) \u2265 c k<sup>3/8</sup>",
@@ -1134,10 +1185,13 @@ _POPOVER_BOUND_TITLES: dict[str, str] = {
     "A-025": "Good-squares reduction: W(x) = \u0398(W*(x))",
     "A-028": (
         "\u03b4<sub>k</sub> < 3/(2k)<sup>1/3</sup> + 3/(2k)<sup>2/3</sup> "
-        "(n<sub>2</sub> \u2264 43)"
+        "(n<sub>2</sub> \u2264 43 published)"
     ),
     "A-029": "\u03b4<sub>k</sub> = O(k<sup>\u22122/5</sup>)",
-    "A-030": "\u03b4<sub>k</sub> \u2265 1/(2k \u2212 1) \u2212 O(k<sup>\u22123</sup>)",
+    "A-030": (
+        "\u03b4<sub>k</sub> \u2265 2/(\u221a((2k \u2212 1)<sup>2</sup> + 4) + 2k \u2212 1) "
+        "(k \u2265 3)"
+    ),
     "A-031": "\u03b4<sub>k</sub> \u2265 c k<sup>\u22121/2</sup>",
 }
 
@@ -1585,6 +1639,20 @@ def compute_cstar_staircase(cases: Sequence[Mapping[str, Any]]) -> list[dict[str
             if vl is not None and vl >= k_dec:
                 proved_c = c
         # s((k - 1)^2) = k - 1 < k holds unconditionally, so c*(k) <= 2k - 2 always.
+        # Keep the verified-only ceiling (decides exactness) separate from the combined
+        # best-known (reported + verified) packing ceiling so a reported-only witness
+        # never falsely promotes an open case to verified exactness (think-4fqk).
+        verified_upper_c = 2 * k - 2
+        verified_boundary_n = (k - 1) ** 2
+        for c in range(1, 2 * k):
+            case = by_n.get(k2 - c)
+            if not case:
+                continue
+            vu = _decimal_val(case.get("verified_upper_bound"))
+            if vu is not None and vu < k_dec:
+                verified_upper_c = c - 1
+                verified_boundary_n = k2 - c
+                break
         upper_c = 2 * k - 2
         for c in range(1, 2 * k):
             case = by_n.get(k2 - c)
@@ -1602,9 +1670,11 @@ def compute_cstar_staircase(cases: Sequence[Mapping[str, Any]]) -> list[dict[str
             {
                 "k": k,
                 "proved_ge": proved_c,
+                "verified_le": verified_upper_c,
                 "packing_le": upper_c,
-                "exact": proved_c == upper_c,
+                "exact": proved_c == verified_upper_c,
                 "boundary_n": boundary_n,
+                "verified_boundary_n": verified_boundary_n,
                 "boundary_in_corpus": boundary_n in by_n,
             }
         )
@@ -1945,7 +2015,7 @@ def phase_diagram_svg() -> str:
                     ")",
                 ),
             ),
-            _svg_text("asym-annot-muted", 90.0, 71.0, "Interior peaks rise fastest"),
+            _svg_text("asym-annot-muted", 90.0, 71.0, "Half-integer samples rise fastest"),
             # Regime 3 callout pointing to the narrowing teal grid shelf.
             _svg_line("asym-leader-accent", 128.0, 214.0, r3_tx, r3_ty),
             _svg_circle("asym-dot-accent", r3_tx, r3_ty, 2.6),
@@ -2007,14 +2077,21 @@ def phase_diagram_svg() -> str:
         ]
     )
     caption = (
-        f"<strong>Figure 1 \u2014 Three consecutive integer cycles "
-        f"{_math('x \\in [k, k+3]')} ({_math('k \\to k+1 \\to k+2 \\to k+3')}).</strong> "
-        "Waste resets to zero at every integer, exposing three distinct asymptotic "
-        f"regimes as {_math('k')} grows: the just-above-integer grid shelf "
-        f"{_math('[k, k + \\delta_k)')} ({_math('\\delta_k = s(k^2 + 1) - k')}, "
-        "<strong>Regime 3</strong>, teal) narrows; interior peaks "
-        f"{_math('W(k + 1/2) = \\Theta(k^{3/5})')} (<strong>Regime 1</strong>, dashed "
-        "scarlet envelope) rise fastest; and left-limit cliffs "
+        f"<strong>Figure 1 \u2014 Schematic phase diagram across three consecutive "
+        f"integer cycles {_math('x \\in [k, k+3]')} "
+        f"({_math('k \\to k+1 \\to k+2 \\to k+3')}).</strong> "
+        "The drawn curve is schematic: at every "
+        f"{_math('x_0 > 0')}, {_math('N(x)')} stays constant immediately to the right "
+        f"until the next packing threshold, so {_math('W(x)')} strictly increases there "
+        "rather than peaking smoothly at half-integers. Waste resets to zero at every "
+        f"integer, exposing three distinct asymptotic regimes as {_math('k')} grows: "
+        f"the just-above-integer grid shelf {_math('[k, k + \\delta_k)')} "
+        f"({_math('\\delta_k = s(k^2 + 1) - k')}, <strong>Regime 3</strong>, teal) "
+        "narrows; half-integer samples attaining the worst-case order "
+        f"{_math('W(k + 1/2) = \\Theta(k^{3/5})')} (which holds at every fixed "
+        f"{_math('k + r')} with {_math('0 < r < 1')}, constants depending on "
+        f"{_math('r')}; <strong>Regime 1</strong>, dashed scarlet envelope) rise "
+        "fastest; and left-limit cliffs "
         f"{_math('\\lim_{x \\to (k+1)^-} W(x) = c^*(k+1) + 1 = \\Theta(k^{3/8})')} "
         "(<strong>Regime 2</strong>, dashed green envelope) rise more gently."
     )
@@ -2023,8 +2100,9 @@ def phase_diagram_svg() -> str:
         760,
         310,
         (
-            "Three-cycle schematic phase diagram across [k, k+3] showing Regime 1 interior "
-            "peaks, Regime 2 left-limit cliffs, and narrowing Regime 3 grid shelves"
+            "Three-cycle schematic phase diagram across [k, k+3] showing Regime 1 "
+            "half-integer samples attaining the worst-case order, Regime 2 left-limit "
+            "cliffs, and narrowing Regime 3 grid shelves"
         ),
         elems=elems,
         caption=caption,
@@ -2335,15 +2413,20 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
         f"{_math('W(k + 1/2)')} (1975\u20132026), two-panel timeline.</strong> "
         "Left panel (1975\u20132024): classical upper bounds (green) descend from "
         f"Erd\u0151s\u2013Graham ({_math('7/11')}) through Montgomery\u2019s unpublished "
-        f"{_math('(3-\\sqrt{3})/2')} ({_math('\\le 1978')}) and Chung\u2013Graham 2009 to "
-        f"Wang\u2013Dong\u2013Li\u2019s explicit {_math('5/8')} (hollow marker: "
-        f"Chung\u2013Graham 2020 {_math('W_5')} flaw), while Roth\u2013Vaughan\u2019s "
-        f"{_math('1/2')} lower bound (scarlet) stands unchanged. Dotted bridges carry "
-        f"standing bounds ({_math('5/8')} and {_math('1/2')}) across the axis break into "
-        "the monthly zoom panel (Jul 2025\u2013Dec 2026): Bui (Aug 2025) and McClenagan "
-        f"(Feb 2026) reach {_math('3/5')} from above, then Bian ({_math('5/9')}) and "
-        f"Karaku\u015f (Lean-verified {_math('3/5')}, both Nov 2026) close the exponent "
-        "squeeze; effective constants and peer review remain open."
+        f"{_math('(3-\\sqrt{3})/2 + \\varepsilon')} ({_math('\\le 1978')}) and "
+        f"Chung\u2013Graham 2009 to Wang\u2013Dong\u2013Li\u2019s explicit {_math('5/8')} "
+        "(hollow marker: Chung\u2013Graham 2020 "
+        f"{_math('W_5')} flaw), while Roth\u2013Vaughan\u2019s {_math('1/2')} lower bound "
+        "(scarlet) stands unchanged. Dotted bridges carry standing bounds "
+        f"({_math('5/8')} and {_math('1/2')}) across the axis break into the monthly zoom "
+        "panel (Jul 2025\u2013Dec 2026, plotted by public arXiv/release date): Bui "
+        "(Aug 2025) and McClenagan (Feb 2026 arXiv preprint from his 2024 thesis) reach "
+        f"{_math('3/5')} from above, then Bian ({_math('5/9')}) and Karaku\u015f "
+        f"(Lean-verified {_math('3/5')}, both Nov 2026) close the exponent squeeze; "
+        "published explicit constants at "
+        f"{_math('3/5')} (pending Karaku\u015f\u2019s unreviewed "
+        '<a href="#A-045">A-045</a> claim '
+        f"{_math('W(L) \\le 1800 L^{3/5}')}) and peer review remain open."
     )
     return _figure(
         "fig-w-squeeze",
@@ -2464,7 +2547,7 @@ def ryu_v11_upper(k_float: float) -> float:
     return min(active)
 
 
-def cstar_crossover_svg() -> str:
+def cstar_crossover_svg(cases: Sequence[Mapping[str, Any]] | None = None) -> str:
     """Figure 3: Log-Log Crossover Map of c*(k) over k = 10^1..10^27."""
     x0, x1 = 76.0, 712.0
     y0, y1 = 304.0, 62.0
@@ -2505,18 +2588,25 @@ def cstar_crossover_svg() -> str:
             _svg_rich_text(annot_cls, label_x, label_y, runs, anchor=anchor),
         ]
 
-    # Upper envelope: one continuous exact-integer path across every regime up to 10^27.
-    # For k = 12..14 Arslanov's k - 1 (G-009) leads Daniel/Fang before Fang T-163 at k = 15.
-    early_upper_pts = [
-        (
-            math.log10(k),
-            math.log10(min(k - 1 if k >= 12 else 999, daniel_layers(k), fang_theorem_a(k))),
+    # Upper envelope: verified finite atlas ceilings for k = 10..18 (e.g. 9, 10, 15 at
+    # k = 10, 11, 18 from n = 90, 110, 308) joined to exact theorem-wide sample points
+    # up to 10^27 (think-2erc).
+    staircase_rows = compute_cstar_staircase(load_cases() if cases is None else cases)
+    verified_by_k = {int(r["k"]): int(r["verified_le"]) for r in staircase_rows}
+    finite_upper_pts: list[tuple[float, float]] = []
+    for k in range(10, 19):
+        thm_val = min(
+            k - 1 if k >= 12 else 999,
+            FANG_THEOREM_TWO_SAMPLES.get(k, 999),
+            daniel_layers(k),
+            fang_theorem_a(k),
         )
-        for k in (10, 11, 12, 13, 14)
-    ]
+        best_val = min(verified_by_k.get(k, thm_val), thm_val)
+        finite_upper_pts.append((math.log10(k), math.log10(max(1, best_val))))
     fang_pts = [
         (math.log10(k), math.log10(max(1, min(val, daniel_layers(k)))))
         for k, val in FANG_THEOREM_TWO_SAMPLES.items()
+        if k > 18
     ]
     df_ks = (40, 100, 316, 1000, 3162, 10_000, 31_623, 100_000, 145_264)
     daniel_fang_pts = [
@@ -2526,7 +2616,7 @@ def cstar_crossover_svg() -> str:
         (math.log10(k), math.log10(wand125_theorem_1(k)))
         for k in (145_265, *(10**e for e in range(6, 28)))
     ]
-    upper_envelope_pts = early_upper_pts + fang_pts + daniel_fang_pts + hosono_pts
+    upper_envelope_pts = finite_upper_pts + fang_pts + daniel_fang_pts + hosono_pts
 
     # Ryu v1.1 piecewise upper tiers with exact vertical tier steps and vertex at 1e20.
     ryu_u_pts = [
@@ -2543,14 +2633,28 @@ def cstar_crossover_svg() -> str:
         (27.0, math.log10(ryu_v11_upper(1e27))),
     ]
 
-    # Ryu A-011: one continuous exact-integer curve from k = 10^8 (c* = 1) to 10^27.
-    ryu_a011_pts: list[tuple[float, float]] = []
-    for m in range(1, 10):
+    # Dominated sub-7 Ryu A-011 staircase on [10^8, 6.4e9) (below A-042's c*(k) >= 7 floor).
+    ryu_a011_sub7_pts: list[tuple[float, float]] = []
+    for m in range(1, 8):
         k_lo = (m * 10_000) ** 2
         k_hi = ((m + 1) * 10_000) ** 2
-        ryu_a011_pts.append((math.log10(k_lo), math.log10(m)))
-        ryu_a011_pts.append((math.log10(k_hi), math.log10(m)))
-    ryu_a011_pts.extend(
+        ryu_a011_sub7_pts.append((math.log10(k_lo), math.log10(m)))
+        ryu_a011_sub7_pts.append((math.log10(k_hi), math.log10(m)))
+
+    # Best effective lower envelope: A-041 (c* >= 6 at k = 10) + A-042 (c* >= 7 for
+    # 11 <= k < 6.4e9), then Ryu A-011 once it strictly overtakes 7 at k = 6.4e9 (c* >= 8).
+    lower_envelope_pts: list[tuple[float, float]] = [
+        (1.0, math.log10(6.0)),
+        (math.log10(11.0), math.log10(6.0)),
+        (math.log10(11.0), math.log10(7.0)),
+        (math.log10(64 * 10**8), math.log10(7.0)),
+    ]
+    for m in (8, 9):
+        k_lo = (m * 10_000) ** 2
+        k_hi = ((m + 1) * 10_000) ** 2
+        lower_envelope_pts.append((math.log10(k_lo), math.log10(m)))
+        lower_envelope_pts.append((math.log10(k_hi), math.log10(m)))
+    lower_envelope_pts.extend(
         [
             (10.0, math.log10(ryu_a011_cstar(10**10))),
             (12.0, math.log10(ryu_a011_cstar(10**12))),
@@ -2619,11 +2723,11 @@ def cstar_crossover_svg() -> str:
         _svg_line("asym-grid", 590.0, 18.0, 610.0, 18.0, dash="3 3"),
         _svg_rich_text("asym-label-muted", 616.0, 22.0, (_var("K"), " = 145,265 crossover")),
         _svg_line("asym-curve-lower", 76.0, 38.0, 98.0, 38.0),
-        _svg_text("asym-label", 104.0, 42.0, "Best effective lower bound"),
-        _svg_line("asym-curve-lower", 278.0, 38.0, 300.0, 38.0, dash="6 4"),
+        _svg_text("asym-label", 104.0, 42.0, "Best effective lower envelope"),
+        _svg_line("asym-curve-lower", 290.0, 38.0, 312.0, 38.0, dash="6 4"),
         _svg_rich_text(
             "asym-label",
-            306.0,
+            318.0,
             42.0,
             (
                 "Karaku\u015f \u03a9(",
@@ -2652,10 +2756,11 @@ def cstar_crossover_svg() -> str:
             _svg_line("asym-axis", x0, y0, x1, y0),
             _svg_line("asym-axis", x0, y1, x0, y0),
             _svg_path("asym-curve-muted", _d(ryu_u_pts), dash="5 4"),
+            _svg_path("asym-curve-muted", _d(ryu_a011_sub7_pts), dash="3 4"),
             _svg_path("asym-curve-muted", _d(ryu_q_pts), dash="3 4"),
             _svg_path("asym-curve-muted", _d(ryu_log_pts), dash="3 4"),
             _svg_path("asym-curve-upper", _d(upper_envelope_pts)),
-            _svg_path("asym-curve-lower", _d(ryu_a011_pts)),
+            _svg_path("asym-curve-lower", _d(lower_envelope_pts)),
             _svg_path("asym-curve-lower", _d(karakus_ray), dash="6 4"),
             _svg_circle("asym-dot-open", cross_x, cross_y, 3.2),
         ]
@@ -2680,9 +2785,29 @@ def cstar_crossover_svg() -> str:
             dot_cls="asym-dot-accent",
             annot_cls="asym-annot-s",
             target=(5.0, math.log10(1583)),
-            label_pos=(124.0, 294.0),
+            label_pos=(144.0, 276.0),
             runs=("Ryu Thm 1.6 certs",),
-            leader_start=(173.8, 281.0),
+            leader_start=(173.8, 264.5),
+        )
+    )
+    elems.extend(
+        _callout(
+            leader_cls="asym-leader-lower",
+            dot_cls="asym-dot-lower",
+            annot_cls="asym-annot-lower",
+            target=(3.5, math.log10(7.0)),
+            label_pos=(102.0, 300.5),
+            runs=(
+                "A-042: ",
+                _var("c"),
+                _sup("*"),
+                "(",
+                _var("k"),
+                ") \u2265 7 (",
+                _var("k"),
+                " \u2265 11)",
+            ),
+            leader_start=(137.2, 289.5),
         )
     )
     elems.extend(
@@ -2715,10 +2840,10 @@ def cstar_crossover_svg() -> str:
             dot_cls="asym-dot-lower",
             annot_cls="asym-annot-lower",
             target=(12.0, 3.75),
-            label_pos=(298.0, 262.0),
+            label_pos=(314.0, 260.0),
             runs=("Karaku\u015f \u03a9(", _var("k"), _sup("3/8"), ")"),
             anchor="end",
-            leader_start=(301.0, 256.0),
+            leader_start=(317.0, 254.0),
         )
     )
     elems.extend(
@@ -2788,35 +2913,42 @@ def cstar_crossover_svg() -> str:
     )
     caption = (
         f"<strong>Figure 3 \u2014 Log-log crossover map of {_math('c^*(k)')} for "
-        f"{_math('k = 10^1 \\ldots 10^{27}')}.</strong> Solid green upper envelope (exact "
-        "integers matching <code>deficiency_family.py</code>): Fang "
-        '<a href="result/t-163.html">T-163</a> '
-        f"({_math('15 \\le k \\le 39')}, tied with Daniel at "
+        f"{_math('k = 10^1 \\ldots 10^{27}')}.</strong> Curves connect exact integer "
+        "sample points with straight log-log segments between samples. Solid green upper "
+        f"envelope: verified finite atlas ceilings for {_math('10 \\le k \\le 18')} "
+        f"(including {_math('9, 10, 15')} at {_math('k = 10, 11, 18')} from "
+        f"{_math('n = 90, 110, 308')}), followed by theorem-wide winners matching "
+        '<code>deficiency_family.py</code>: Fang <a href="result/t-163.html">T-163</a> '
+        f"({_math('19 \\le k \\le 39')}, tied with Daniel at "
         f"{_math('34, 39')}; Daniel leads at {_math('35')}), Evan Daniel / Kevin Fang Thm A "
-        f"({_math('40 \\le k \\le 145{,}264')}, alternating with Hosono from "
-        f"{_math('143{,}652')}), and Hiroaki Hosono\u2019s uniform "
-        f"{_math('\\lceil 25 K^{3/8}\\rceil - 2')} (strictly leading for all "
-        f"{_math('K \\ge 145{,}265')}; dashed grey: Ryu v1.1 piecewise tiers "
+        f"({_math('40 \\le k \\le 145{,}264')}; Hosono first undercuts Daniel alone at "
+        f"{_math('143{,}652')}, first ties the global minimum at {_math('143{,}917')}, and "
+        f"first strictly leads globally at {_math('144{,}454')}), and Hiroaki Hosono\u2019s "
+        f"uniform {_math('\\lceil 25 K^{3/8}\\rceil - 2')} (permanently strictly leading "
+        f"for all {_math('K \\ge 145{,}265')}; dashed grey: Ryu v1.1 piecewise tiers "
         f"{_math('42.09 \\to 40.62\\,k^{3/8}')}; teal dots: Ryu\u2019s 5 isolated Theorem 1.6 "
-        "certificates). Solid scarlet best effective lower bound (exact integer projection "
-        f"{_math('c^*(k) = k^2 - M(k) - 1')}): Ryu\u2019s continuous "
-        f'<a href="#A-011">A-011</a> curve starting at {_math("k = 10^8")} '
-        f"({_math('c^* = 1')}, exact integer staircase on {_math('[10^8, 10^{10}]')}), "
-        f"climbing along {_math('10^{-4}\\sqrt{k}')} to {_math('5{,}000')} at "
-        f"{_math('2.5\\times 10^{15}')}, stepping down to {_math('3{,}500')} at the genuine "
-        f"Proposition 5.1 {_math('\\tau_1')} bucket switch "
-        f"({_math('7\\times 10^{-5}\\sqrt{k}')} on "
-        f"{_math('(2.5\\times 10^{15}, 3.5\\times 10^{17})')}), and switching to "
+        "certificates). Solid scarlet best effective lower envelope: fixed-deficit floor "
+        f'<a href="#A-041">A-041</a> ({_math("c^*(10) \\ge 6")}) and '
+        f'<a href="#A-042">A-042</a> ({_math("c^*(k) \\ge 7")} for all '
+        f"{_math('k \\ge 11')}, holding the lead until {_math('k = 6.4\\times 10^9')}), "
+        f'then Ryu\u2019s <a href="#A-011">A-011</a> projected integer lower bound '
+        f"{_math('\\lfloor f(k)\\rfloor')} (climbing along {_math('10^{-4}\\sqrt{k}')} to "
+        f"projected bound {_math('5{,}000')} at {_math('2.5\\times 10^{15}')}, stepping down "
+        f"to {_math('3{,}500')} at the Proposition 5.1 {_math('\\tau_1')} bucket switch "
+        f"({_math('7\\times 10^{-5}\\sqrt{k}')}), and switching to "
         f"{_math('0.06 / 0.0625 / 0.06285\\,k^{1/3}')} for "
-        f"{_math('k \\ge 3.5\\times 10^{17}')}. Dotted grey: dominated "
+        f"{_math('k \\ge 3.5\\times 10^{17}')}, reaching projected lower bound "
+        f"{_math('62{,}850{,}000')} at {_math('10^{27}')}). Dotted grey: dominated lower "
+        f'bounds \u2014 <a href="#A-011">A-011</a> on {_math("[10^8, 6.4\\times 10^9)")} '
+        f"(projected values {_math('1 \\ldots 7')}, below A-042\u2019s floor {_math('7')}), "
         f'<a href="#A-010">A-010</a> {_math("\\lceil 0.1\\,k^{1/4}\\rceil - 1")} '
-        f"({_math('k \\ge 4.62\\times 10^{12}')}) and "
+        f"({_math('k \\ge 4.62\\times 10^{12}')}), and "
         f'<a href="#A-012">A-012</a> {_math("\\lceil 0.0353\\ln k\\rceil - 1")} '
-        f"(even its sharper affine branch "
-        f"{_math('1.99954(\\ln k - 13.06675)/30.418')} reaches only {_math('c^* = 3')} by "
-        f"{_math('10^{27}')}, dominated everywhere by A-011). Dashed scarlet: "
-        f'Karaku\u015f\u2019s <a href="#A-014">A-014</a> {_math("\\Omega(k^{3/8})")} slope '
-        "ray (constant ineffective; vertical placement illustrative)."
+        "(whose sharper affine branch reaches only projected lower bound "
+        f"{_math('3')} by {_math('10^{27}')}, dominated everywhere by A-042 and A-011). "
+        f'Dashed scarlet: Karaku\u015f\u2019s <a href="#A-014">A-014</a> '
+        f"{_math('\\Omega(k^{3/8})')} slope ray (constant ineffective; vertical placement "
+        "illustrative)."
     )
     return _figure(
         "fig-cstar-crossover",
@@ -2959,8 +3091,9 @@ def executive_frontier_cards() -> str:
             _math("W(k + 1/2) = \\Theta(k^{3/5})"),
             (
                 "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); upper "
-                "O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed. Best explicit "
-                "upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup>."
+                "O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed. Best published "
+                "explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> (pending "
+                "Karaku\u015f 1800\u2009<em>L</em><sup>3/5</sup>)."
             ),
             "#wasted-space",
         ),
@@ -2969,7 +3102,8 @@ def executive_frontier_cards() -> str:
             _math("c^*(k) = \\Theta(k^{3/8})"),
             (
                 "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); best "
-                "effective lower: 0.06285\u2009<em>k</em><sup>1/3</sup>. Uniform upper: "
+                "effective lower: \u230a0.06285\u2009<em>k</em><sup>1/3</sup>\u230b "
+                "(<em>k</em> \u2265 10<sup>24</sup>, review-checked). Uniform upper: "
                 "\u230825\u2009<em>K</em><sup>3/8</sup>\u2309 \u2212 2 (<em>K</em> \u2265 2)."
             ),
             "#deficiency",
@@ -2980,9 +3114,9 @@ def executive_frontier_cards() -> str:
             (
                 "Global <em>s</em>(<em>n</em>) \u2212 \u221a<em>n</em> = "
                 "O(<em>n</em><sup>\u22121/5</sup>), mid-row "
-                "\u0398(<em>k</em><sup>\u22122/5</sup>), proved "
-                "7 \u2264 <em>n</em><sub>2</sub> \u2264 43. "
-                "Karaku\u015f above-integer claim awaits review."
+                "\u0398(<em>k</em><sup>\u22122/5</sup>), published "
+                "7 \u2264 <em>n</em><sub>2</sub> \u2264 43 (\u2264 42 via checked Couzo "
+                "<em>n</em> = 1765 cert). Karaku\u015f claim awaits review."
             ),
             "#behavior-of-sn",
         ),
@@ -3923,7 +4057,7 @@ def template_values() -> dict[str, str]:
         "PHASE_DIAGRAM": phase_diagram_svg(),
         "W_SQUEEZE_PLOT": w_exponent_squeeze_svg(asym),
         "W_TABLE": waste_bounds_table(asym),
-        "CSTAR_CROSSOVER_PLOT": cstar_crossover_svg(),
+        "CSTAR_CROSSOVER_PLOT": cstar_crossover_svg(cases),
         "CSTAR_STAIRCASE": cstar_staircase_table(cases),
         "CSTAR_TABLE": deficiency_bounds_table(asym),
         "FIXED_DEFICIT_TABLE": fixed_deficit_table(asym),
