@@ -47849,7 +47849,7 @@ issues:
     the original authors. The sides were computed in floating point from the published
     coordinates, so by the issue's own words each layout still needs an exact
     certificate before registration; it offers none.
-  read_through: '2026-12-23T15:26:55Z'
+  read_through: '2026-12-24T08:37:33Z'
   results:
   - key: kaggle-183-public-packings
     claim: >-
@@ -48003,6 +48003,29 @@ issues:
     leaderboard values, are noted anywhere without coordinates; and whether a question
     from a third party belongs on this thread or on an issue of its own, as the same
     account's #1327 was. Triage is unchanged and no project reply follows the comment.
+
+    The author's comment of 24 December 2026 (08:37:33Z, issuecomment-8026815613), read
+    that day (think-c1a0, lane-t1385); read_through moves to it. It answers the question
+    of 23 December from the account viftode4, and reads in full: "I know of no public
+    coordinates for these two Kaggle values. The shortest public layouts that I know of
+    have sides 27.509202427746 for n = 730 and 28.509094881576 for n = 785. They are in
+    the Kaggle dataset "Squares in Squares Union and Register Packings" by goodpjw2008,
+    version 271:" with the dataset's address,
+    https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/271.
+    Against main, as facts: the standing sides are 27.5123908741525225 at 730 (avazaku)
+    and 28.5092566732613441 at 785 (prvsiyan), by the same manifest as above, so the two
+    sides the comment states are below them by 0.0031884464065 and 0.0001617916853, and
+    below the two sides viftode4's comment gave as its own, 27.50925718102471 and
+    28.5091327833265, by 0.0000547532787 and 0.0000379017505. Neither value occurs
+    elsewhere in this repository, and this repository holds no coordinates for either: the
+    comment names a dataset version and attaches nothing, and Kaggle was not read from
+    this session. Whether version 271 holds those layouts, and who the dataset credits for
+    them, is as stated and not checked. So two shorter public layouts are reported here by
+    a pointer, as this issue's 183 counts were, without a witness file. The question is
+    thereby answered on the thread by the issue's author and not by the project. Open for
+    the owner in think-224f, not decided: whether a project reply still follows; whether
+    the two layouts are fetched and verified, under this entry's queued result or as a new
+    one; and the credit the dataset gives. Triage is unchanged.
 - number: 1281
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light
     refinements at 805, 911 and 980'
@@ -54760,7 +54783,7 @@ issues:
     only by its gap of 0.016071 to the standing witness, 27.673041203821327 (GeiserX).
     Triage is pending and no answer is posted; the same account asked about the same
     figure in #1327.
-  read_through: '2026-12-24T01:55:14Z'
+  read_through: '2026-12-24T08:36:50Z'
   results: []
   beads: [think-1aod]
   answer_bead: think-1aod
@@ -54841,3 +54864,162 @@ issues:
     summary of the entry for #1327 is corrected; and whether a second question on one
     figure from the same account is answered on this issue or by reference to #1327.
     Nothing was posted.
+
+    A comment of 24 December 2026 (08:18:32Z, edited 08:36:50Z, issuecomment-8026308528)
+    by the account JoostdeWinter, which is not the issue's author, read that day
+    (think-c1a0, lane-t1385); read_through moves to its edit time. It answers the question, and reads
+    in full: "27.6569702 is a score on the Kaggle per-puzzle leaderboard. I know of no
+    public coordinates for it, and I do not know which method gave it. See also the answer
+    in #1327." It goes on: "There is a public layout that is better than your 27.673041.
+    It has side 27.668002546272 and is in the Kaggle dataset "Squares in Squares Union and
+    Register Packings" by goodpjw2008, version 271, under n = 738:" with the address
+    https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/271,
+    and "The dataset credits sigmaborov, cosmorin and jazivxt for this layout. My
+    certificate in #1362 is for the layout in version 245, with side 27.671404250907."
+    Against main, as facts. The first paragraph agrees with this entry's triage note and
+    with the project's reply on #1327. The standing witness at 738 is 27.673041203821327
+    (Sergio Fernández Rubio); the entry for #1362 holds 27.671404250907 at 738, from
+    version 245 of the same dataset, verified in the stage 4 review of #1358 and #1362 and
+    queued on think-31o1 for the corpus batch, not yet published as the standing side. The
+    side the comment states, 27.668002546272, is 0.005038657549 below the standing witness
+    and 0.003401704635 below the side of #1362. It occurs nowhere else in this repository,
+    no coordinates for it are held here, the comment attaches none, and Kaggle was not
+    read from this session; that version 271 holds the layout and credits those three
+    names is as stated and not checked. So a public layout shorter than everything the
+    record holds at 738 is reported here by a pointer only, in a comment on another
+    account's question and in no issue of its own: a find without an issue, for the owner.
+    The leaderboard figure 27.6569702 is still 0.011032346272 below it. Open for the owner
+    in think-1aod, in addition to the questions above and not decided: whether the project
+    still answers the question, the thread now holding an answer from a third party;
+    whether the layout of version 271 is fetched and verified, and under which entry or
+    bead, since #1362 is pinned to version 245; and the credit to sigmaborov, cosmorin and
+    jazivxt that the dataset is said to give. Triage is unchanged and nothing was posted.
+- number: 1416
+  title: Exact value s(476) = 22, the case k = 22 of s(k² − 8) = k
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports s(476) = 22, the case k = 22 of s(k² − 8) = k, by a table for
+    side 22 of total weight 475.98950 checked in two complete runs with asa.jp's exact
+    checker, unchanged from the source of #1399, in folder s476_proof of
+    JoostdeWinter/square-packing at 97b89e9a519832ac046898290b77a35e8565c92a; GPT-6.3
+    Astra is disclosed as the maker of the table and Claude Opus 5.6 as repeating the
+    runs. The two named files exist at the pin with the stated SHA-256 values. Triage is
+    pending: nothing is retained, run or registered. Main holds 21.957 ≤ s(476) ≤ 22.
+  read_through: '2026-12-24T08:14:43Z'
+  results:
+  - key: n476-exact-value
+    claim: >-
+      s(476) = 22 for freely rotated unit squares: the 22 by 22 grid without eight squares
+      above, and below a finite table on the open board of side 22 with total weight
+      475.98950 under which every closed unit square weighs at least 1, confirmed by the
+      exact integer checker of #1399's source over 538,222,840 regions with none left
+      open.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built, run or
+      checked here beyond two file digests. The kind and rung, the credit, the order
+      against #1399 and #1405 and the scope beyond 324 are the owner's (think-5gtf).
+    queued: true
+    bead: think-5gtf
+  beads: [think-5gtf, think-6mvt]
+  answer_bead: think-5gtf
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-c1a0, lane-t1385);
+    the issue had no comment and no label when read at 08:57Z, and this lane added the
+    intake label. The reporter is Joost de Winter (JoostdeWinter, author association
+    NONE). The issue states the claim as "the case k = 22 of s(k² − 8) = k", after #1399
+    (k ≥ 24) and #1405 (k = 23), and gives 21.957 from its author's #1330 as the best
+    earlier lower bound.
+
+    The material is public, at a commit. The issue links the folder s476_proof on the main
+    branch of JoostdeWinter/square-packing and names no commit; the pin is this lane's,
+    https://github.com/JoostdeWinter/square-packing at
+    97b89e9a519832ac046898290b77a35e8565c92a, the head of main in a clone made without a
+    checkout at 08:58Z on 24 December 2026: one commit past the 8ae6f7c read, by Joost de
+    Winter at 08:06:48Z that day, "Add a proof that s(476) = 22", with a Co-Authored-By
+    trailer naming Claude Opus 5.6; 330 files, 10,246 added lines, all under s476_proof
+    but two lines of the root README. The two files the issue names exist there with the
+    stated digests, computed here by `git cat-file blob` piped to sha256sum:
+    s476_proof/original/certificates/cover_k22.txt (174,710 bytes), SHA-256
+    55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed, and
+    s476_proof/original/certificates/verify_exact.c (34,127 bytes), SHA-256
+    b6b4fd2e05813b34abff773b9c907656f91541847c5e6ef86c1dc896221a6efc. The second is the
+    digest the review of #1405 records for exact/verify_exact.c of
+    asa20261224/squares-k2-minus-8 at c393827610a703c1f017c534c4a9905e49971070, so the
+    issue's "byte for byte" holds as far as SHA-256 shows. The folder holds 329 files,
+    10,660,931 bytes: at its top PROOF.md, DETAILS.md, README.md, LICENSE, SHA256SUMS,
+    SquareMath-476-Fast.pdf and .tex, diagnostics.py, two .cmd files and guide.xz
+    (8,968,648 bytes); evidence/ (13 files, among them second_machine/verify_exact.log and
+    replay.log); src/ (5 files); and original/ (the rest: its own PROOF.md, README.md,
+    LICENSE, SHA256SUMS and Certificate-476.pdf, certificates/ with the table,
+    verify_exact.c and verify_finite_b.c, a Lean project of 110 files, 174 evidence files
+    of which 146 are under evidence/lean, and one trials file). Only the two digests were
+    computed; no file was opened, nothing is retained and nothing was built or run.
+
+    The issue, as stated and not checked. Upper side: the 22 by 22 grid without eight
+    squares. Lower side: "a finite table in asa.jp's format puts weight on the open board
+    of side 22. The whole board weighs 475.98950, and every closed unit square inside it
+    weighs at least 1, at every position and angle", confirmed by asa.jp's checker in
+    exact integer arithmetic, with the argument in Sections 2, 3.1 and 5 of asa.jp's
+    PROOF.md; "The checker accepts any side from 6 to 30." 484 less 475.98950 is 8.01050.
+    Complete runs: "The unchanged checker went through the whole table in one run on each
+    of two machines. Both runs tested 538,222,840 regions, left none open and ended in
+    `PROVED: s(22^2-8) = s(476) = 22`", in 20 and 41 CPU minutes, with the logs in the
+    folder. A "faster check", python3 -B run.py, is said to cover every position in 1 to 2
+    CPU minutes by "a sharper estimate, which is proved in the folder's PROOF.md", with
+    "The result also follows without it." Lean: the folder holds asa.jp's Lean project
+    with the data for side 22, and "The theorem for 476 squares compiled on one machine,
+    with native_decide as in #1399." Stated credit: "The method, the checker and its proof
+    are by asa.jp and build on the area-and-line measures of Poojan Vachharajani. The
+    search for the table started from a corner of asa.jp's table for side 24. Tessera's
+    table was not used. GPT-6.3 Astra made the new table, the faster check and the Lean
+    data. Claude Opus 5.6 repeated the complete runs on the second machine." The faster
+    check with its own PROOF.md and the Lean folder are stated and not checked here; the
+    issue states no licence, and the folder's LICENSE files were not read.
+
+    What main holds at 476, as facts, at 9fc6518c30. 476 = 22² − 8. The standing side in
+    the 325 to 1024 partition is 22, the integer grid, by the manifest of
+    corpus/n-325-1024/witnesses/v1 fetched on 23 December 2026. The one result
+    results.yaml scopes to 476 is T-441 (de Winter, #1330 Claim B, kind lower-bound,
+    V3/C3), whose bound there is s(476) ≥ 21957/1000 = 21.957 by the review packet of
+    #1330, the issue's 21.957. T-458 (V3/C2) states s(k² − 8) > k − 0.95/k for every k ≥
+    10, which at k = 22 is s(476) > 21.956818…, below T-441's; T-462 starts at k = 32. No
+    exact result on main includes 476: T-442 (19 ≤ k ≤ 33) and T-443 (k ≥ 22), both V3/C3,
+    are the offset k² − 7 and hold s(477) = 22, which with the grid gives 477 to 484 and
+    nothing at 476; T-467 formalizes 477. So main holds 21.957 ≤ s(476) ≤ 22 with no exact
+    value, and the claim lies at the top of that bracket, contradicts nothing and changes
+    no standing side.
+
+    Against #1399 and #1405. #1399 (asa20261224, open, triage pending on think-bqrb)
+    claims the family for k ≥ 24 and says k ≤ 23 is not treated; #1405 (Tessera868, open,
+    triage pending on think-quz9) claims k = 23, at 521, with a witness this record has
+    not read. This issue is k = 22, a third count of the same family from a third account,
+    and no count is shared. All three rest on one program, exact/verify_exact.c at the pin
+    c3938276. That program was audited in the stage 4 review of #1405,
+    docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md, with the limits it
+    states: general in the side for 6 ≤ K ≤ 30 and no defect found by reading, "not
+    formally", by one reader of the same model family as its author; its bounds below
+    exact values on 7,014 boxes, with a dropped second-order remainder among four planted
+    errors not detected; planted bad certificates not accepted; and no run under OpenMP,
+    which this issue's command uses. That review did not see a certificate for side 22.
+    For side 22, as for 23, there is no Lean theorem on main's record of #1399, whose
+    theorem starts at 24; the issue states one compiled in its folder with native_decide.
+    The issue says Tessera's table was not used and that the search started from asa.jp's
+    table for side 24.
+
+    Open for the owner in think-5gtf, not decided: the kind and rung of an exact value at
+    one count beyond 324 that rests on a C checker by another reporter, audited once with
+    stated limits, and on a stated Lean build by compiled evaluation; whether the faster
+    check and its own proof count for anything, the issue saying the result does not need
+    them; the credit, with the method, checker and proof asa.jp's, the measures
+    Vachharajani's, the table made by GPT-6.3 Astra and the reporter the submitter; the
+    order and grouping against #1399 and #1405, three reports of one family; retention of
+    the source and its licence; and the scope in results.yaml of a single count beyond
+    324. The stage 4 review is think-6mvt's (lane-r1416), run separately and blind; this
+    lane reviewed nothing.
