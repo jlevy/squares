@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 312
+version: 313
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -169,7 +169,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T07:55:26.765Z
+updated_at: 2026-12-24T08:15:31.529Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -358,3 +358,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-24 06:52Z cycle: main c8d397bd, unchanged. Sweep (intake1224g.log): nothing new. No lane running, no intake PR open.
 
 2026-12-24 07:52Z cycle: main c8d397bd, unchanged. Sweep (intake1224h.log): one new upstream commit, JoostdeWinter/joostdewinter.github.io 3eb1b22c "Update working paper". Records lane think-ambu reads it. No intake PR open.
+
+2026-12-24 ~08:15Z: PR 1415 merged at head c386ad9f (CI 15 success incl. packing-required): watch reads of joostdewinter.github.io 3eb1b22c and main. The commit changes only six-dial-gaze/index.html, an unrelated gaze-prediction article; nothing about packing, no find. think-ambu closed.

@@ -3,9 +3,9 @@ type: is
 id: is-01makgrdrf0ns2sc40mdmx0weh
 title: "Records pass 24 Dec (c): read of joostdewinter.github.io 3eb1b22c (working paper update) and main"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T07:55:25.325Z
-updated_at: 2026-12-24T08:00:21.222Z
+updated_at: 2026-12-24T08:15:31.051Z
 started_at: 2026-12-24T07:55:26.311Z
+closed_at: 2026-12-24T08:15:31.045Z
+close_reason: Merged in PR 1415
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
