@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 345
+version: 346
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -188,7 +188,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T13:00:05.442Z
+updated_at: 2026-12-24T13:11:10.284Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -309,3 +309,5 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
 2026-12-24 ~12:30Z: PR 1429 merged at head 3acaa567 (CI 16 success incl. packing-required; suite-c 854 s): entry 1424 (import bead think-6vw5), reads of Hakkush-07 182e9237 and main. think-h3g7 closed. Brackets on main: 18.971 <= s(353) <= 19, 19.975 <= s(392) <= 20, 20.974 <= s(433) <= 21 (T-441); no exact result there.
 
 2026-12-24 12:52Z cycle: main f3f7cc0a. Sweep (intake1224m.log): three new issues by JoostdeWinter: 1432 (12:20Z, pointer: 34 more public Kaggle packings, v275, archive attached), 1434 (12:51Z: 1290's lower bounds at 457 counts 442..1000 unregistered, gain 0.0055 to 0.1101; replay command, 58 CPU-min), 1435 (12:51Z: case pages 325..1024 do not show registered exact values at 27 counts nor several raised lower bounds: a site defect report); comment on 1279 (12:51Z: asks that the archives on 1279, 1422, 1432 be read as 1362's was, or another place named). Lanes: records think-52ca (lane-t1385, branch claude/intake-records-1224g), review and replay of 1434 think-nbqv (lane-r1434, 2 cores, 5 CPU-hours). Review of 1421: no defect; PR 1431 red once on suite-c (901 s), lane merged main, new head b3bf19c7 in CI. Draft PR 1433 (claude/ci-site-head-timing) open from the diagnosis lane, in CI. Review of 1424 running. Disk 19 GB free.
+
+2026-12-24 ~13:15Z: PR 1431 merged at head b3bf19c7 (review of issue 1421; think-djhy closed; CI 16 success incl. packing-required, suite-c 689 s after a 901 s timeout on the earlier head). No defect found; all bounds conditional on the unregistered 1399 inequality. Verified: custody, the table as the note reads it, the hand proof by reading (ten unstated steps supplied), the seven bounds and both general bounds by exact recomputation (stated sides rounded down, 2.9e-5 to 4.5e-5 below what the criterion certifies). Not a theorem here: the cost table of the turn (proved by the source's one program; 992,947 sampled poses, no violation). Margins 2.4e-4 to 3.8e-4. Gains over main 0.0073 to 0.044. Review note for entry 1421 owed at the next records pass.
