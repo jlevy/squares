@@ -1,0 +1,469 @@
+{
+ "searches_true": 40,
+ "searches_of": 40,
+ "by_certificate": {
+  "K24": {
+   "searches": 13,
+   "cpu_seconds": 6468.4,
+   "author_seconds": 8357,
+   "ratio": 0.774
+  },
+  "K25": {
+   "searches": 13,
+   "cpu_seconds": 6598.9,
+   "author_seconds": 7876,
+   "ratio": 0.838
+  },
+  "K27": {
+   "searches": 14,
+   "cpu_seconds": 6749.8,
+   "author_seconds": 9409,
+   "ratio": 0.717
+  }
+ },
+ "cpu_seconds_of_the_searches": 19817.1,
+ "author_seconds_of_the_searches": 25642,
+ "largest_search_cpu_seconds": 760.3,
+ "lines_in_the_replay_log": 60,
+ "cpu_seconds_of_every_line_in_the_replay_log": 19841.7,
+ "lines_that_are_not_searches": 20,
+ "lines_with_a_nonzero_exit": [
+  {
+   "target": "R1399T.FalseK24",
+   "exit": 1,
+   "cpu_seconds": 1.3
+  },
+  {
+   "target": "R1399T.FalseMass24",
+   "exit": 1,
+   "cpu_seconds": 1.2
+  },
+  {
+   "target": "R1399T.Per27",
+   "exit": 1,
+   "cpu_seconds": 1.4
+  },
+  {
+   "target": "R1399T.Mid27",
+   "exit": 1,
+   "cpu_seconds": 1.2
+  },
+  {
+   "target": "R1399T.Tot27",
+   "exit": 1,
+   "cpu_seconds": 1.0
+  },
+  {
+   "target": "R1399T.Near27",
+   "exit": 1,
+   "cpu_seconds": 1.4
+  }
+ ],
+ "final_steps": [
+  {
+   "step": "build-main",
+   "command": "lake build SqCover.Main",
+   "exit": 0,
+   "cpu_seconds": 13.2,
+   "wall_seconds": 55.7,
+   "finished_utc": "2026-12-24T03:13:11Z"
+  },
+  {
+   "step": "build-final",
+   "command": "lake build R1399Final",
+   "exit": 0,
+   "cpu_seconds": 3.1,
+   "wall_seconds": 3.1,
+   "finished_utc": "2026-12-24T03:13:14Z"
+  },
+  {
+   "step": "axioms",
+   "command": "lake env lean Axioms.lean",
+   "exit": 0,
+   "cpu_seconds": 2.0,
+   "wall_seconds": 2.1,
+   "finished_utc": "2026-12-24T03:13:16Z"
+  }
+ ],
+ "axioms_of_the_theorems": {
+  "SqCover.main": {
+   "standard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "evaluations": 54,
+   "other": []
+  },
+  "SqCover.main_range": {
+   "standard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "evaluations": 54,
+   "other": []
+  },
+  "R1399.claim": {
+   "standard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "evaluations": 54,
+   "other": []
+  },
+  "R1399.claimRange": {
+   "standard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "evaluations": 54,
+   "other": []
+  },
+  "R1399.claimCore": {
+   "standard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "evaluations": 54,
+   "other": []
+  },
+  "R1399.first": {
+   "standard": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "evaluations": 54,
+   "other": []
+  }
+ },
+ "axioms_report_lines": 239,
+ "axioms_report_equals_the_source's_axioms_txt": true,
+ "problems": [],
+ "searches": [
+  {
+   "target": "SqCover.K27.Row0",
+   "author_seconds": 267,
+   "cpu_seconds": 120.2,
+   "wall_seconds": 120.5,
+   "finished_utc": "2026-12-23T22:34:39Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row0",
+   "author_seconds": 304,
+   "cpu_seconds": 114.7,
+   "wall_seconds": 115.1,
+   "finished_utc": "2026-12-23T22:36:34Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row0",
+   "author_seconds": 319,
+   "cpu_seconds": 109.1,
+   "wall_seconds": 109.6,
+   "finished_utc": "2026-12-23T22:38:24Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row4",
+   "author_seconds": 463,
+   "cpu_seconds": 538.4,
+   "wall_seconds": 540.2,
+   "finished_utc": "2026-12-23T22:47:39Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row3",
+   "author_seconds": 473,
+   "cpu_seconds": 539.9,
+   "wall_seconds": 587.1,
+   "finished_utc": "2026-12-23T22:49:41Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row3",
+   "author_seconds": 473,
+   "cpu_seconds": 476.4,
+   "wall_seconds": 482.5,
+   "finished_utc": "2026-12-23T22:57:01Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row4",
+   "author_seconds": 473,
+   "cpu_seconds": 514.7,
+   "wall_seconds": 522.6,
+   "finished_utc": "2026-12-23T22:58:56Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row5",
+   "author_seconds": 490,
+   "cpu_seconds": 490.0,
+   "wall_seconds": 616.4,
+   "finished_utc": "2026-12-23T23:09:26Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row5",
+   "author_seconds": 490,
+   "cpu_seconds": 491.8,
+   "wall_seconds": 1157.7,
+   "finished_utc": "2026-12-23T23:28:45Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row7",
+   "author_seconds": 509,
+   "cpu_seconds": 522.0,
+   "wall_seconds": 2651.3,
+   "finished_utc": "2026-12-24T00:04:03Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row6",
+   "author_seconds": 511,
+   "cpu_seconds": 436.9,
+   "wall_seconds": 524.8,
+   "finished_utc": "2026-12-24T00:12:55Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row6",
+   "author_seconds": 514,
+   "cpu_seconds": 448.7,
+   "wall_seconds": 449.8,
+   "finished_utc": "2026-12-24T00:20:25Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row2",
+   "author_seconds": 569,
+   "cpu_seconds": 393.0,
+   "wall_seconds": 394.5,
+   "finished_utc": "2026-12-24T00:22:05Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row2",
+   "author_seconds": 613,
+   "cpu_seconds": 467.8,
+   "wall_seconds": 530.1,
+   "finished_utc": "2026-12-24T00:29:16Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row8",
+   "author_seconds": 622,
+   "cpu_seconds": 540.1,
+   "wall_seconds": 657.0,
+   "finished_utc": "2026-12-24T00:33:23Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row4",
+   "author_seconds": 623,
+   "cpu_seconds": 482.7,
+   "wall_seconds": 761.4,
+   "finished_utc": "2026-12-24T00:46:07Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row7",
+   "author_seconds": 636,
+   "cpu_seconds": 600.7,
+   "wall_seconds": 614.7,
+   "finished_utc": "2026-12-24T00:56:26Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row5",
+   "author_seconds": 639,
+   "cpu_seconds": 529.2,
+   "wall_seconds": 534.4,
+   "finished_utc": "2026-12-24T01:02:50Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row12",
+   "author_seconds": 646,
+   "cpu_seconds": 640.2,
+   "wall_seconds": 641.7,
+   "finished_utc": "2026-12-24T01:08:13Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row1",
+   "author_seconds": 658,
+   "cpu_seconds": 344.4,
+   "wall_seconds": 345.5,
+   "finished_utc": "2026-12-24T01:08:42Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row11",
+   "author_seconds": 678,
+   "cpu_seconds": 686.5,
+   "wall_seconds": 688.0,
+   "finished_utc": "2026-12-24T01:19:44Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row6",
+   "author_seconds": 680,
+   "cpu_seconds": 514.6,
+   "wall_seconds": 515.5,
+   "finished_utc": "2026-12-24T01:18:07Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row9",
+   "author_seconds": 689,
+   "cpu_seconds": 665.7,
+   "wall_seconds": 670.8,
+   "finished_utc": "2026-12-24T01:29:32Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row3",
+   "author_seconds": 693,
+   "cpu_seconds": 443.6,
+   "wall_seconds": 445.9,
+   "finished_utc": "2026-12-24T01:27:17Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row9",
+   "author_seconds": 698,
+   "cpu_seconds": 613.5,
+   "wall_seconds": 618.0,
+   "finished_utc": "2026-12-24T01:37:49Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row9",
+   "author_seconds": 702,
+   "cpu_seconds": 534.2,
+   "wall_seconds": 537.7,
+   "finished_utc": "2026-12-24T01:39:59Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row10",
+   "author_seconds": 706,
+   "cpu_seconds": 527.6,
+   "wall_seconds": 528.4,
+   "finished_utc": "2026-12-24T01:47:00Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row7",
+   "author_seconds": 722,
+   "cpu_seconds": 572.6,
+   "wall_seconds": 596.4,
+   "finished_utc": "2026-12-24T01:56:58Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row10",
+   "author_seconds": 736,
+   "cpu_seconds": 760.3,
+   "wall_seconds": 784.2,
+   "finished_utc": "2026-12-24T02:04:46Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row1",
+   "author_seconds": 738,
+   "cpu_seconds": 286.8,
+   "wall_seconds": 287.6,
+   "finished_utc": "2026-12-24T02:09:34Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row10",
+   "author_seconds": 740,
+   "cpu_seconds": 588.4,
+   "wall_seconds": 590.7,
+   "finished_utc": "2026-12-24T02:19:27Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row12",
+   "author_seconds": 764,
+   "cpu_seconds": 633.7,
+   "wall_seconds": 638.2,
+   "finished_utc": "2026-12-24T02:21:30Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row2",
+   "author_seconds": 786,
+   "cpu_seconds": 341.3,
+   "wall_seconds": 397.5,
+   "finished_utc": "2026-12-24T02:28:09Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row11",
+   "author_seconds": 809,
+   "cpu_seconds": 580.7,
+   "wall_seconds": 681.4,
+   "finished_utc": "2026-12-24T02:34:08Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row1",
+   "author_seconds": 822,
+   "cpu_seconds": 302.8,
+   "wall_seconds": 385.7,
+   "finished_utc": "2026-12-24T02:39:33Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row8",
+   "author_seconds": 823,
+   "cpu_seconds": 578.9,
+   "wall_seconds": 584.4,
+   "finished_utc": "2026-12-24T02:49:22Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K25.Row8",
+   "author_seconds": 835,
+   "cpu_seconds": 599.7,
+   "wall_seconds": 600.7,
+   "finished_utc": "2026-12-24T02:52:23Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row12",
+   "author_seconds": 901,
+   "cpu_seconds": 615.8,
+   "wall_seconds": 630.8,
+   "finished_utc": "2026-12-24T02:59:53Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K24.Row11",
+   "author_seconds": 911,
+   "cpu_seconds": 594.8,
+   "wall_seconds": 623.4,
+   "finished_utc": "2026-12-24T03:02:51Z",
+   "attempts": 1
+  },
+  {
+   "target": "SqCover.K27.Row13",
+   "author_seconds": 917,
+   "cpu_seconds": 574.7,
+   "wall_seconds": 575.5,
+   "finished_utc": "2026-12-24T03:12:03Z",
+   "attempts": 1
+  }
+ ]
+}
