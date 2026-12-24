@@ -1,0 +1,19 @@
+# Frozen before PROOF.md, any C file, verify.py, audit.py, README.md or the Lean files of
+# Hakkush-07/square-packing were opened (lane-r1424, issue 1424).
+# Done before this freeze: the repository cloned without checkout at
+# 182e923753df4b49286f67a5726b23400e8812ce (tree 6ed5a5bc6a6cb1f149fb387afcb28343ca5a6055; folder
+# verification/external/eight-deletions tree 2d30df8f144257af979f15645f97c16f3aa53660); the file
+# list of the folder read (names and sizes); the three tables written out of Git and their
+# first line, line count, words per line and character set read (FINITE 19 48 4294967296,
+# 466 lines; FINITE 20 24 4294967296, 251 lines; FINITE 21 24 4294967296, 263 lines);
+# asa.jp's verify_exact.c at c3938276 searched for its mesh number (enum q = 12; the header's
+# third number must equal q). r1424_spot.py was run only on de Winter's table for side 22
+# (modes shape, same, upright), where it returns the mass, the 985 squares and the upright
+# scan of the 1405 and 1416 lanes. It had not been run on any of the three tables.
+# 2026-12-24T12:05:45Z
+e5371e447688e9b33a0dbd9aed042ac45bab67e403f5b91412caea1a43cc1f26  programs/r1424_spot.py
+14d2f7f10787c7ccb645fdb309f7d5e7b60f9984f15ee919f5728c4e62a0497a  programs/r1424_run_c.sh
+# the three tables, by SHA-256
+f2fd1c1bed682773db83b279fa4e107ca5d8b8949c2ce12384c2b5df85cabf58  cover_k19.txt
+49e035fd26a5aed6b96421d79c6671b73d11fbcbfb4bc140f6820af75f326616  cover_k20.txt
+97b49e87619689de6b9cfce2bae725a2488dbd318c16880e75588c4d99fd7365  cover_k21.txt
