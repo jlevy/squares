@@ -5102,3 +5102,41 @@ repositories:
       reads. No registry record and no rung; nothing under packing/frontier/ changes.
       Main retains all of it. Nothing to import. This pass (think-ambu) adds the read of
       JoostdeWinter/joostdewinter.github.io above and changes nothing else.
+  # The records pass of 24 December 2026 with the triage of issue 1416, lane-t1385
+  # (think-c1a0).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 97b89e9a519832ac046898290b77a35e8565c92a
+    read_on: '2026-12-24'
+    bead: think-5gtf
+    note: >-
+      One commit past the 8ae6f7c read: the head 97b89e9 (08:06:48Z on 24 December 2026,
+      "Add a proof that s(476) = 22"), with a Co-Authored-By trailer naming Claude Opus
+      5.6; 330 files, 10,246 added lines, all under the new folder s476_proof but two
+      lines of the root README. Issue 1416, opened eight minutes later, reports it;
+      triage is pending on think-5gtf. The folder holds 329 files, 10,660,931 bytes. At
+      its top: PROOF.md (12,269 bytes), DETAILS.md (8,134), README.md (4,202), LICENSE
+      (1,063), SHA256SUMS (35,099), SquareMath-476-Fast.pdf (160,624) and .tex (14,098),
+      diagnostics.py (6,703), Tests.cmd, Verify.cmd and guide.xz (8,968,648). evidence/:
+      13 files, 13,169 bytes, logs and two JSON receipts, two of them under
+      second_machine/. src/: 5 files, 37,105 bytes. original/: 299 files, about 1.39 MB:
+      PROOF.md (39,364), README.md, LICENSE, SHA256SUMS, Certificate-476.pdf (118,665),
+      check.py and check.cmd; certificates/ with cover_k22.txt (174,710), verify_exact.c
+      (34,127) and verify_finite_b.c (14,057); a Lean project of 110 files (447,774
+      bytes); 174 evidence files; and one trials file (173,561). The two files the
+      issue names have the SHA-256 values it states, computed by `git cat-file blob`
+      piped to sha256sum; the entry for 1416 gives them. Read from a clone made without
+      a checkout, by `git log`, `git show --stat` and `git ls-tree -l`; no file opened.
+      Not imported, nothing retained, nothing checked beyond the two digests, nothing
+      run.
+  - url: https://github.com/jlevy/squares
+    read_through: 9fc6518c3079ab8917bb2ab3c618164fc6540ce3
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1415: the 2 commits past the c8d397b read, one merge of 24 December
+      (08:15:19Z). #1415 is the records pass of lane-t1385 with the reads of
+      JoostdeWinter/joostdewinter.github.io and of main; it changes intake-watch.yaml
+      alone. No registry record and no rung. Nothing to import. This pass (think-c1a0)
+      enters issue 1416 with triage pending on think-5gtf, the comments of 24 December
+      on issues 1410 and 1279 as notes on their entries, and the read of
+      JoostdeWinter/square-packing above. It changes no other triage state, no rung and
+      no register field, and registers nothing.
