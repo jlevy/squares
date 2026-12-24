@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 327
+version: 328
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -177,7 +177,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T10:56:34.695Z
+updated_at: 2026-12-24T10:57:50.271Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -284,3 +284,4 @@ New at 09:52Z: issue 1418 (JoostdeWinter, 09:22Z: upper bounds at 17 counts 342.
 2026-12-24 ~10:25Z: PR 1419 merged at head 29cf9e8c (review of issue 1416, s(476) = 22; think-6mvt closed; CI 16 success incl. packing-required). The complete run of the unmodified checker reproduced here: 11 start columns, 538,222,840 bounds, 237,279,648 accepted, 0 open, PROVED, 1,163 CPU-s, every line equal to both author logs. Identity verified (table and checker digests; checker one blob with asa.jp's pin). Mass 36798468062413/77309411328 by three independent programs; c = 8. Controls: damaged copies all refused. Limits: rests on the checker's soundness (1405 audit: not a proof, one mutation undetected); point checks shown weak (they also pass the folder's invalid trial table); one model family for reviewer, checker author and auditor. Faster check reproduced, reported apart; Lean for side 22 not replayed (about 4.5 CPU-hours, no toolchain kept). The family would stay open for 8 <= k <= 21. Review note for entry 1416 owed at the next records pass.
 
 2026-12-24 10:52Z cycle: sweep intake1224k.log. Draft PR 1420 (entry 1418, comment on 1410) went red on a suite-c 900 s timeout at head 45633070 (records files only; not re-run; think-9wlv); the records lane adds the owed review note for entry 1416 as the next commit. Review of 1418 (think-1zns) running.
+New at 10:52Z: issue 1421 (JoostdeWinter, 10:36Z: strict lower bounds at 775, 832, 891, 951, 952, 1014, 1015 and two general bounds, by strip contraction from the 1399 table; public folder seven_lower_bounds_dec24); issue 1422 (10:44Z: pointer to 53 public Kaggle packings as Witness/v2 files, archive is a GitHub attachment); Hakkush-07/square-packing e00f2f5c "some more new findings"; main moved to 56ee56a2 (other session's PR 1400). PR 1420 red twice on suite-c at 904 s (another PR's shard passed in 653 s the same hour): not re-run; the records lane continues on that branch under think-usv6 with 1421, 1422 and the reads as the next real commit. Blind review of 1421 launched (think-djhy, lane-r1421). Review of 1422 waits for whether its archive is reachable.
