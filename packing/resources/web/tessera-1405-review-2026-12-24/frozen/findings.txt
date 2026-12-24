@@ -1,0 +1,93 @@
+Findings of lane-r1405 on issue 1405, frozen before the review document was written.
+2026-12-24, about 02:35Z. Source pin: asa20261224/squares-k2-minus-8 at c3938276.
+
+F1  The witness of issue 1405 was not read. Both attachments: HTTP 403 from the session's
+    proxy, one attempt each, 01:20:38Z; no other route tried. Nothing here checks the
+    claim s(521) = 23.
+F2  The claim contradicts nothing on main: standing side 23 at 521 to 529 (grid); T-441
+    gives 22.9589 at 521, T-458 gives 10561/460 at k = 23. One count would be new.
+F3  The stated numbers are consistent: mass 40277894071985/77309411328 in lowest terms,
+    a whole number of the checker's units 1/(144*2^32); 521 - mass =
+    309229903/77309411328; 529 - mass = 8.0039998998..., so the checker would print
+    c = 8 and s(521); 12 start columns for side 23; tick 1/(144*2^44) as printed.
+F4  exact/verify_exact.c (SHA-256 b6b4fd2e...6efc) is general in the side: FINITE takes
+    6 <= K <= 30, and neither it nor PROOF.md sections 2 and 5 uses K >= 24. Side 23 is
+    inside every stated hypothesis. Run here on two synthetic files of side 23:
+    S2 (all cells 1 + 2^-12, centre block 0), column 0: 42,384 start boxes accepted,
+    4,272 skipped, open 0, PARTIAL RUN ... no claim.
+    S1 (all cells 1 - 2^-12), column 0: 42,384 lines open:, bounds 40,682,419, accepted
+    0, open 6,000,667, REJECTED: open boxes, exit 1, 89.7 CPU-s.
+F5  No defect found in the checker by reading all 381 lines against PROOF.md: the chain
+    from PROVED to the covering inequality, the symmetry reduction and start boxes, the
+    skipped boxes, the area part and its three derivatives, the small-tilt line bound,
+    the first-order line bound (eight expressions, gradients, second-derivative
+    constants: each allowed constant at least the needed one), the directed roundings,
+    the overflow guards. Not a formal proof. The rounding budget of PROOF 5.6 was not
+    derived again beyond the arithmetic of two rows.
+F6  The checker rejects planted certificates:
+    C2 mass above 576: REJECTED: total mass is not below K^2.
+    C5 asymmetric: REJECTED: diagonal symmetry.
+    C6 entry 2^35 + 1, entry -1: REJECTED: entry missing, negative or too large.
+    C7 header 23 on the data for 24: REJECTED: diagonal symmetry.
+    C4 corner block zero, column 0: 85 lines open:, then bounds 305,896,971, accepted
+       92,739,026, special 5,829, open 4,105, REJECTED: open boxes, exit 1, 444.3 CPU-s.
+    C3 all densities times 999/1000, column 0: 43 lines open: within 84 s of the start,
+       none after; no column line and no REJECTED before the limit of 1,200 CPU-s;
+       killed by the limit at 1,191.6 CPU-s, exit 137. So: open boxes reported, the
+       column not accepted, the word REJECTED not reached within the cap.
+    C1 mass 568.365: mass line says c = 7; column 0 accepted (bounds 22,572,536,
+       accepted 9,427,940, special 5,406, open 0), PARTIAL RUN ... no claim. A complete
+       run could only print a claim about 569.
+    C0 unchanged, column 0: bounds 27,147,279, accepted 11,496,839, special 5,829,
+       open 0: equal to the author's log for that column; smallest accepted bound
+       135,068 ticks; 48.1 CPU-s.
+    C8 the same without the sanitizer options: the same counts and smallest bound.
+    C9 clean-room evaluator: 0 of 9,446 squares below 1 for the certificate; 286 for
+       C3's file, 61 for C4's.
+F7  Bounds against exact values (differential test, designed after reading; the
+    largest of the checker's three bounds for a box against the exact value at five
+    points of the box):
+    k = 24: 2,500 random boxes, 0 violations, least exact minus bound 16,422.05 ticks
+    (the program subtracts 16,384); 2,510 accepted boxes, 0 violations.
+    Side 23 (the certificate for 24 cut down to 138 by 138 and 11 line rows; not a valid
+    certificate: 104 of 9,296 sampled squares below 1): 1,000 random boxes, 0
+    violations, least 16,422.23 ticks; 1,004 accepted boxes, 0 violations; 2 start
+    boxes left out because the search left a box open.
+    The test's own controls, 400 + 400 boxes each on a mutated copy of the checker:
+    M1 variation terms V of the area set to 0: 3 + 1 violations.
+    M2 the remainder and density-change term of a line end dropped: 0 violations, NOT
+       detected.
+    M3 pairmin takes the first value tried in place of the minimum: 38 + 0 violations.
+    M4 the first-order terms of the three variables dropped from the first-order
+       bound: 192 + 0 violations.
+    So the test sees errors of first order and does not see a missing second-order
+    remainder; the remainder constants rest on the reading.
+F8  The checker is slow and silent before a rejection: an open box is printed when its
+    start box ends, REJECTED after the last column asked for, the mass line is not
+    flushed before the first of these. C4 took 9.2 times the CPU of C0; C3 did not
+    finish column 0 in 24.8 times the CPU of C0. This explains the planted control of
+    the 1399 lane that gave no output in 10.5 CPU-minutes.
+F9  k24_k25/verify_finite_b.c (113 lines): the same inequalities in IEEE double
+    precision with estimated tolerances; general in the side; not interval arithmetic
+    and not a second method. Read, not run.
+F10 Without -fsanitize=signed-integer-overflow,shift a few 64-bit sums are unguarded;
+    the argument covers only a build with the options. C8 saw no difference on one
+    column.
+F11 Minor: the loader reads a stream of numbers (no check of line structure or of
+    trailing data); single-column runs print no claim; malloc unchecked.
+F12 Disclosure: reviewer Claude Fable 5.2; the pinned tree says Claude Opus 5.6 wrote
+    the checker, proof and tests: one model family. Issue 1405 names no model.
+F13 This lane's slips: the factor of C2 raised from 51/50 to 41/40 before the freeze; a
+    stray variable repaired before the freeze; the first start of C1 was stopped by
+    the session's limit on background tasks before it wrote a line, and was run again;
+    the differential test was first started with relative paths from another directory
+    and failed to load the library, then run again; its start-box rule for an open
+    search was added after the run on k = 24 had started (that receipt lacks the key;
+    the run would have stopped on such a start box, so the count there is 0).
+F4 to F8 and F10, F11 are about the checker at the pin and bear on issue 1399.
+
+Not checked: the witness and all that depends on it; a formal proof of the checker;
+the path of the pattern certificate (load_cover, settled, the edge lemma); a full run
+of the checker (the 1399 lane made one on k = 24); OpenMP; priority.
+
+Computation: about 51 CPU-minutes in all, no single run above 20.

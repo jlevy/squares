@@ -1,0 +1,8 @@
+# 2026-12-24T02:10:54Z verify_exact k24-mass-569.txt 0 0
+# sha256 e9290c81b1fe075321f5f61871ea060eb3a10e2c6a91b7dfc6f1f0b9d6649829
+K^2 - total mass = 4722105179208 / 618475290624 = 7.635074918585208..., so c = 7
+start column  0 done: bounds 22572536, accepted boxes 9427940, special 5406, open 0, 47 s
+smallest accepted bound: 158227 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 0 to 0 accepted, no claim
+# user 46.789 s, sys 0.000 s, wall 47.373 s
+# exit 0

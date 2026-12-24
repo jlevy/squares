@@ -1,0 +1,5 @@
+# 2026-12-24T01:39:46Z verify_exact k24-asymmetric.txt 0 0
+# sha256 e28a5cd79d7b8c2d7b8d7ee0fb2e47dd291c7645ea21c94f710cca3976756e6e
+REJECTED: diagonal symmetry
+# user 0.000 s, sys 0.004 s, wall 0.004 s
+# exit 1

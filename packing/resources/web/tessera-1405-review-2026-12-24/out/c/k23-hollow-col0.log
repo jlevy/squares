@@ -1,0 +1,8 @@
+# 2026-12-24T02:11:41Z verify_exact k23-hollow.txt 0 0
+# sha256 88c87865808a65cdeca84480de2cf96dfdb96e3f5a9c8e16164354bf100fe61f
+K^2 - total mass = 538749960192 / 618475290624 = 0.871093750000000..., so c = 0
+start column  0 done: bounds 42384, accepted boxes 42384, special 4272, open 0, 0 s
+smallest accepted bound: 614650068986 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 0 to 0 accepted, no claim
+# user 0.062 s, sys 0.004 s, wall 0.067 s
+# exit 0

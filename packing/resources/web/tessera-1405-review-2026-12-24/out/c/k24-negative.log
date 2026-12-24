@@ -1,0 +1,5 @@
+# 2026-12-24T01:39:46Z verify_exact k24-negative.txt 0 0
+# sha256 c5af5993fcf7de27c49578e584883668925fb98e1e555d577b7c18c05c704347
+REJECTED: entry missing, negative or too large
+# user 0.003 s, sys 0.000 s, wall 0.003 s
+# exit 1

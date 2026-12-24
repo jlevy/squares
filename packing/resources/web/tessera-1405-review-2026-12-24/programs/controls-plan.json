@@ -1,0 +1,18 @@
+{
+ "frozen_before": "any file of the pinned tree was opened by this lane",
+ "cap_cpu_minutes_each": 20,
+ "positive_case": "k24_k25/cover_k24.txt at the pin, SHA-256 8c2e7c31...35ce",
+ "controls": [
+  {"id": "C0", "what": "the unmodified k = 24 certificate, start column 0 only (arguments 0 0)", "must_show": "a partial run that accepts, with counts equal to the author's log for that column if the log has them; no claim printed"},
+  {"id": "C1", "what": "mass only: every area density of the k = 24 certificate raised by a common factor so that the mass is at least 24^2 - 8 and below 24^2 - 7", "must_show": "the program must not print a claim about 568; whatever it prints about 569 is recorded. Decided by the mass report alone, before any search"},
+  {"id": "C2", "what": "mass only: densities raised so that the mass is at least 24^2", "must_show": "no PROVED line of any kind; a refusal"},
+  {"id": "C3", "what": "every density of the k = 24 certificate scaled by 999/1000, start column 0 only", "must_show": "an open or unresolved box, REJECTED, or at least no acceptance of the column, within the cap. The 1399 lane's clean-room scan found 1,064 upright limits below 1 for this scaling"},
+  {"id": "C4", "what": "the area densities of the unit cell at the corner (0,0) set to zero, start column 0 only", "must_show": "as C3. A square in the corner then has far less than measure 1, so the violation is large and is in the first start box"},
+  {"id": "C5", "what": "the certificate made asymmetric: one density changed in one cell and not in its mirror images", "must_show": "the symmetry check refuses the file before any search, or the format cannot express it (then say so)"},
+  {"id": "C6", "what": "a density equal to 2^35 or negative", "must_show": "the range check refuses the file"},
+  {"id": "C7", "what": "the k = 24 certificate with its header changed to K = 23 and nothing else", "must_show": "refused as malformed (wrong table size), not searched"},
+  {"id": "C8", "what": "the program built without the trap flags and with them, on C0", "must_show": "the same counts; a difference would mean an overflow that only the flags catch"},
+  {"id": "C9", "what": "clean-room: exact measure of sampled and adversarial unit squares under the k = 24 certificate (r1405_spot.py), and the same under the planted certificates of C3 and C4", "must_show": "no square below 1 for the certificate; squares below 1 found for C3 and C4, so the planted errors are real violations and not artefacts of the file format"}
+ ],
+ "after_reading_the_code": "further controls may be added and are labelled as designed after reading"
+}
