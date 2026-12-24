@@ -5,16 +5,19 @@ title: Review whether SYNOPSIS.md and its maintenance ceremony are still justifi
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 4
 delegate: gemini-synopsis-review
 labels:
   - process
   - docs
 dependencies: []
+child_order_hints:
+  - is-01makr92x1483jvmtsxtfa0nqg
+  - is-01makr93ggzn0svr07m31496v2
 hold: null
 hold_until: null
 created_at: 2026-12-24T00:22:49.961Z
-updated_at: 2026-12-24T09:19:21.462Z
+updated_at: 2026-12-24T10:06:51.919Z
 started_at: 2026-12-24T09:19:21.452Z
 ---
 Evaluate whether SYNOPSIS.md (currently 8,899 lines, last dated 2026-10-01) and the surrounding maintenance/gating process are still justified or have become needless historic ceremony that burns engineering and CI time better spent on high-value work.
