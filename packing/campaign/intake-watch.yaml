@@ -5070,3 +5070,35 @@ repositories:
       as a note on the entry for 1399, the review of #1411 as a note on the entry for
       1405, and the read of evand/square-packing above. It changes no triage state, no
       rung and no register field, and registers nothing.
+  # The records pass of 24 December 2026 for the read of joostdewinter.github.io,
+  # lane-t1385 (think-ambu).
+  - url: https://github.com/JoostdeWinter/joostdewinter.github.io
+    read_through: 3eb1b22c63ca306f5caec3e3f82d39de29cd0ae9
+    read_on: '2026-12-24'
+    note: >-
+      One commit past the 2f45475 read: the head 3eb1b22 (07:29:29Z on 24 December 2026,
+      "Update working paper"), with a Co-Authored-By trailer naming Claude Opus 5.6. It
+      changes one file, six-dial-gaze/index.html, 65 lines added and 60 removed, and no
+      other path. The working paper is that HTML page, not a PDF; its title element is
+      "Predicting gaze across six dials · De Winter & Eisma". The changed lines were
+      read as text from `git diff`, nothing of the repository run or checked out: they
+      are prose of a gaze-prediction article (dial areas in pixels, estimation by least
+      squares, figure captions with non-breaking spaces before units). None is about
+      packing: the only matches for "square" are "least squares" and none of the changed
+      lines names a pinwheel, Kaggle, a credit, a count or a side. So the commit changes
+      no claim, number, count or credit line that bears on any entry of
+      result-requests.yaml, on the credit correction the author raised on issue 1278,
+      or on T-460 to T-463, and it holds no result that an issue has not reported. The
+      preprint list (index.html) and mirror-decagon.pdf of the previous read are
+      unchanged. Nothing to import, and no bead: no read of this repository in this
+      file names one.
+  - url: https://github.com/jlevy/squares
+    read_through: c8d397bdcb7d69a1c3d1474d3cb7aa0188217b57
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1414: the 2 commits past the 884f4ad read, one merge of 24 December
+      (04:15:05Z). #1414 is the records pass of lane-t1385 that the read above the
+      previous one describes: the notes on the entries for 1399 and 1405 and two watch
+      reads. No registry record and no rung; nothing under packing/frontier/ changes.
+      Main retains all of it. Nothing to import. This pass (think-ambu) adds the read of
+      JoostdeWinter/joostdewinter.github.io above and changes nothing else.
