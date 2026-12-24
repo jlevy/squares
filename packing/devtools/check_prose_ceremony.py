@@ -106,15 +106,6 @@ DOCUMENTS: tuple[Document, ...] = (
     Document("README.md"),
     Document("TUTORIAL.md"),
     Document("TUTORIAL-ADVANCED.md"),
-    Document(
-        "SYNOPSIS.md",
-        # The reader's account: the opening and the results, then the mathematics. What
-        # lies between and after is the program's working record.
-        spans=(
-            ("# Synopsis: The `s(n)` Program", "### Research Program Status and Roadmap"),
-            ("## The Problem", "## The Cell Decomposition"),
-        ),
-    ),
     Document("conventions.md"),
     Document("epistemics.md"),
     Document("docs/project/policies/regularization-policy.md"),

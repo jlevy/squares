@@ -36,9 +36,7 @@ from tests import site_renders
 #: Every repository link on the site names the default branch, never a commit.
 BRANCH = "main"
 TREE = RepositoryTree(
-    files=frozenset(
-        {"README.md", "SYNOPSIS.md", "conventions.md", "packing/atlas/n5.svg", "docs/a b.md"}
-    ),
+    files=frozenset({"README.md", "conventions.md", "packing/atlas/n5.svg", "docs/a b.md"}),
     directories=frozenset({"", "packing", "packing/atlas", "docs", "vendor/kpress"}),
     submodules={"vendor/kpress": ("https://github.com/jlevy/kpress", "1" * 40)},
 )
@@ -66,7 +64,7 @@ def rewrite(
         ("packing", f"{REPO_URL}/tree/{BRANCH}/packing"),
         ("docs/a%20b.md?plain=1#L3", f"{REPO_URL}/blob/{BRANCH}/docs/a%20b.md?plain=1#L3"),
         ("docs/a%20b.md", f"{REPO_URL}/blob/{BRANCH}/docs/a%20b.md"),
-        ("SYNOPSIS.md#terminology", "synopsis.html#terminology"),
+        ("conventions.md#terminology", "conventions.html#terminology"),
         (
             "vendor/kpress/docs/x.md",
             f"https://github.com/jlevy/kpress/blob/{'1' * 40}/docs/x.md",
@@ -157,7 +155,7 @@ RECORD_TREE = RepositoryTree(
 def _record_context(base: str = "") -> LinkContext:
     """A reader document's context, as `render_document` builds one."""
     return LinkContext(
-        "synopsis.html",
+        "conventions.html",
         RECORD_TREE,
         base,
         served=frozenset(render_overview.SITE_PAGES),
@@ -285,7 +283,6 @@ def test_the_documents_are_the_cards_in_their_order_and_three_views_are_not_page
     assert render_overview.DOCUMENT_PAGES == (
         "readme.html",
         "epistemics.html",
-        "synopsis.html",
         "conventions.html",
         "development.html",
     )

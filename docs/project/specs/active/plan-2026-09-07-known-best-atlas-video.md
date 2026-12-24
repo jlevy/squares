@@ -10,7 +10,8 @@ Epic `think-hsdj` is created by this plan.
 It runs beside the atlas expansion (`think-0juv`,
 [session-099](../../../../packing/campaign/agent-sessions/session-099-atlas-expansion-to-324.md),
 PR 111), whose poster and per-`n` renderings it consumes, and it does not preempt the
-research selection in the [current handoff](../../../../SYNOPSIS.md#current-handoff).
+research selection in the
+[current handoff](../../research/research-2026-10-01-s-n-program-chronicle.md#current-handoff).
 Two spikes ran under the `coding-spike` shortcut as Phase 0; their findings are folded
 into this document below.
 

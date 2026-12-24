@@ -1,7 +1,7 @@
 # Review: The Mathematical Frontier, Its Gaps, and How to Search It Fast
 
 > **Lifecycle:** Superseded for current guidance by the
-> [synopsis](../../../SYNOPSIS.md).
+> [synopsis](../research/research-2026-10-01-s-n-program-chronicle.md).
 > Retained as a dated review record.
 
 **Date:** 2026-08-23
@@ -784,8 +784,8 @@ existing spine.
 
 Internal:
 
-- [SYNOPSIS.md](../../../SYNOPSIS.md) — results T-1–T-3, the terminology, the defect
-  record, and the roll-up this review reads from.
+- [SYNOPSIS.md](../research/research-2026-10-01-s-n-program-chronicle.md) — results
+  T-1–T-3, the terminology, the defect record, and the roll-up this review reads from.
 - [Packing 11 Unit Squares in a Square](../research/research-2026-08-22-packing-11-unit-squares.md)
   — the mathematics, the open-frontier table, the research program, and the open
   questions G-3 and G-8 respond to.

@@ -59,7 +59,8 @@ No result or policy was edited.
    It also gives the separate current result: T-012 proves a second-order obstruction
    for Göbel’s optimum, and T-014 proves local isolation at fixed side, both `V3/C3`.
    Sources: the
-   [synopsis’s exact-geometry inventory](../../../SYNOPSIS.md#what-is-built) and
+   [synopsis’s exact-geometry inventory](../research/research-2026-10-01-s-n-program-chronicle.md#what-is-built)
+   and
    [X-012 proof](../../../packing/campaign/explorations/X-012-one-chart-four-hundred-inequalities-and-an-order-2m-contradiction.md).
    No classification of every five-square optimum is inferred.
 2. **Eleven-square optimality and uniqueness have separate statuses.** T-060 remains

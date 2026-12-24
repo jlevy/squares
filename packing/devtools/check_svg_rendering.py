@@ -875,7 +875,7 @@ def run_gallery_controls() -> dict[str, bool]:
     surface_expectations = {
         "TUTORIAL.md": ("n11-trump-overview",),
         "TUTORIAL-ADVANCED.md": ("n3-optimal-moduli", "n29-kingbird-overview"),
-        "SYNOPSIS.md": (
+        "docs/project/research/research-2026-10-01-s-n-program-chronicle.md": (
             "n5-exact-face-trajectory",
             "n11-trump-overview",
             "n29-kingbird-overview",

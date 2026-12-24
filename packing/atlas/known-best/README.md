@@ -2,7 +2,7 @@
 
 This atlas retains one complete geometry record for every frontier case from $n = 1$
 through $n = 324$, the witness of the count’s
-[house best packing](../../../SYNOPSIS.md#the-measurements), and renders every record
+[house best packing](../../../conventions.md#the-measurements), and renders every record
 with the repository’s deterministic house renderer.
 The machine-readable discovery layer is [`manifest.json`](manifest.json).
 The range widened from 100 on 2026-09-07 under

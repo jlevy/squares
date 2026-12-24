@@ -77,8 +77,8 @@ $+39.80496^\circ$ and $-36.62379^\circ$.
    Bidwell’s record is annotated as based on Hämäläinen’s 1980 packing.
    But Stromquist’s Theorem 3 proves no $0^\circ/45^\circ$ packing reaches Trump’s side,
    so the $n = 11$ “perturbation” crosses a proved structural boundary; and
-   [T-3](../../../SYNOPSIS.md#the-corner-and-the-method-it-forced) shows the
-   perturbation endpoint is a nonsmooth corner, not a smooth critical point.
+   [T-3](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#the-corner-and-the-method-it-forced)
+   shows the perturbation endpoint is a nonsmooth corner, not a smooth critical point.
 4. **Perturbing a regular packing beats cold search.** Plausible and registered three
    ways ([H-004](../hypotheses/H-004-neighbor-transfer-seeding.md),
    [H-013](../hypotheses/H-013-delta-continuation.md),
@@ -111,9 +111,10 @@ tilt, and a contact hypothesis on the graph of chunks plus the four container wa
 Three facts from the built record make the division of labor exact:
 
 - **Slides are free.** At fixed angles the optimal placement is one LP solve at the
-  measured `1.28 ms` ([T-2](../../../SYNOPSIS.md#the-cell-decomposition)); brickwork
-  offsets and row compressions are outputs, not search dimensions, so stage 1 enumerates
-  lattice skeletons only.
+  measured `1.28 ms`
+  ([T-2](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#the-cell-decomposition));
+  brickwork offsets and row compressions are outputs, not search dimensions, so stage 1
+  enumerates lattice skeletons only.
 - **The cell is the pairwise constraint.** A stratum compiles to a cell by realizing a
   placement and reading the cell off it; the fixed-point loop then repairs imperfect
   hypotheses by migrating one arrangement at a time.

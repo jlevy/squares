@@ -2676,14 +2676,12 @@ def test_the_document_cards_lead_with_readme_and_epistemics(
     ) == [
         "readme",
         "epistemics",
-        "synopsis",
         "conventions",
         "development",
     ]
     assert re.findall(r">Expand ([A-Za-z.]+)<", documentation) == [
         "README.md",
         "epistemics.md",
-        "SYNOPSIS.md",
         "conventions.md",
         "development.md",
     ]
@@ -7408,7 +7406,8 @@ def test_reviewed_external_paper_titles_check_authored_references(tmp_path: Path
         render_overview.TEMPLATES / "n11-lower-bounds-explainer-article.md",
         render_overview.REPO / "TUTORIAL.md",
         render_overview.REPO / "TUTORIAL-ADVANCED.md",
-        render_overview.REPO / "SYNOPSIS.md",
+        render_overview.REPO
+        / "docs/project/research/research-2026-10-01-s-n-program-chronicle.md",
     )
     assert render_overview.paper_title_problems(sources=sources) == []
     text = " ".join("\n".join(path.read_text() for path in sources).split())

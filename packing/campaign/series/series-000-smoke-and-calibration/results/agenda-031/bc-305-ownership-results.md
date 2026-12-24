@@ -104,7 +104,8 @@ These capacity, support, angle, counterexample, and fixed-pattern results do not
 into a global exclusion at $q = 96/25$. Capacity is a local ownership count, and a
 surviving fixed-angle screen branch is an unresolved relaxation branch.
 The certified packing bracket remains unchanged; its canonical values and provenance
-remain in [SYNOPSIS](../../../../../../SYNOPSIS.md).
+remain in
+[SYNOPSIS](../../../../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md).
 As approximate orientation only, its endpoints are about $3.81003$ and $3.87708$.
 
 <!-- This document follows common-doc-guidelines.md.

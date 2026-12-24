@@ -373,7 +373,7 @@ possible packing.
 | How historical record packings were found | [How Record Square Packings Are Found](https://squaremath.org/papers/square-packing-methods-survey.html) |
 | The complete eleven-square argument | [Eleven-Square Optimality](https://squaremath.org/papers/n11-optimality-review.html) |
 | Evidence grades, confirmation and credit | [Epistemics](epistemics.md) |
-| The program, tools and retained research | [Synopsis](SYNOPSIS.md) and [development guide](development.md) |
+| The program, tools and retained research | [Results register](packing/frontier/RESULTS.md) and [development guide](development.md) |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

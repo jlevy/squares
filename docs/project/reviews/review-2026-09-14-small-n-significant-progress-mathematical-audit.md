@@ -8,7 +8,7 @@ changed.
 
 **Scientific evidence cutoff:** The record through revision
 80bcdbb0819504354e1278c37f211dd8cc2158fb, as reconciled in the
-[synopsis](../../../SYNOPSIS.md#research-program-status-and-roadmap).
+[synopsis](../research/research-2026-10-01-s-n-program-chronicle.md#research-program-status-and-roadmap).
 The
 [active strategy plan](../specs/archive/plan-2026-09-10-n11-daytime-strategy-and-explainer.md)
 and

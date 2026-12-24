@@ -3968,7 +3968,7 @@ def _skills_mirrored(context: Context) -> str:
     return _run(context, (make, "--no-print-directory", "skills-check"), cwd=REPOSITORY_ROOT)
 
 
-def _synopsis(context: Context) -> str:
+def _documentation_and_release(context: Context) -> str:
     # Each dependent layer owns its immediate parent-to-child publication cut.
     pull_request_base = context.environment.get("GITHUB_BASE_REF")
     release_base = context.environment.get("PACKING_RELEASE_BASE_REF") or (
@@ -3985,7 +3985,6 @@ def _synopsis(context: Context) -> str:
         context,
         (
             (sys.executable, "-m", "devtools.check_documentation"),
-            (sys.executable, "-m", "devtools.check_synopsis"),
             (
                 sys.executable,
                 "-m",
@@ -4385,14 +4384,6 @@ def _refinement_custody(context: Context) -> str:
     # Admit the complete retained input/result bindings from the reviewed replay;
     # publication and this offline check do not repeat a scientific decision.
     return _module(context, "devtools.refinement_custody", "check")
-
-
-def _results_headline(context: Context) -> str:
-    # Sub-second: one register, one document, one rubric. Records tier because it checks
-    # presentation of the record -- that every registered result reaches the section a
-    # reader arrives at, in the register's own order. Agenda 016 scored three results and
-    # published a synopsis naming none of them, which no other step here would notice.
-    return _module(context, "devtools.render_results_headline", "--check")
 
 
 def _certificate_citations(context: Context) -> str:
@@ -5845,8 +5836,8 @@ STEPS: tuple[Step, ...] = (
         ),
     ),
     Step(
-        "synopsis agrees with the artifacts",
-        _synopsis,
+        "documentation and release impact agree",
+        _documentation_and_release,
         fast=True,
         records=True,
         known_inputs=("packing/site-changelog.yaml", "packing/site-changelog.schema.yaml"),
@@ -6048,9 +6039,6 @@ STEPS: tuple[Step, ...] = (
             "packing/campaign/resource-usage/*.yaml",
             "packing/campaign/schemas/codex-task-tree-delta.schema.yaml",
             "packing/campaign/schemas/session-close-report.schema.yaml",
-            # The step now also checks the reader-facing view spliced into the synopsis,
-            # so editing that section has to be able to fail it.
-            "SYNOPSIS.md",
         ),
     ),
     Step(
@@ -6309,7 +6297,6 @@ STEPS: tuple[Step, ...] = (
             "packing/devtools/generate_frontier_case.py",
             "packing/devtools/render_overview.py",
             "docs/project/research/*",
-            "SYNOPSIS.md",
             "README.md",
             "TUTORIAL.md",
             "TUTORIAL-ADVANCED.md",
@@ -6343,23 +6330,6 @@ STEPS: tuple[Step, ...] = (
         # attribution selects this subsecond step for every change, so a rename or
         # deletion cannot evade its existence checks.
         touches=(),
-    ),
-    Step(
-        "the synopsis headline carries every result",
-        _results_headline,
-        fast=True,
-        records=True,
-        touches=(
-            *_CORE,
-            "SYNOPSIS.md",
-            "epistemics.md",
-            "packing/frontier/results.yaml",
-            "packing/devtools/render_results_headline.py",
-            "packing/devtools/render_research_tables.py",
-            "packing/devtools/significance.py",
-            # Through the tables renderer, as `generated tables` above.
-            *_RENDERER_HUB,
-        ),
     ),
     Step(
         "exact certificates are named by their records",
@@ -6519,7 +6489,6 @@ STEPS: tuple[Step, ...] = (
             "packing/frontier/STATUS.md",
             "README.md",
             "TUTORIAL.md",
-            "SYNOPSIS.md",
             "conventions.md",
             "epistemics.md",
         ),

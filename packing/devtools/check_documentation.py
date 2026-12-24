@@ -78,7 +78,6 @@ IDENTIFIER_NAME = re.compile(rf"(?:H|X|VE)-\d+-{SLUG}\.md")
 #: was not on the list when it was made, so the list only shrinks.
 LAYOUT_PENDING = frozenset(
     {
-        "SYNOPSIS.md",
         "TUTORIAL.md",
         "docs/project/site-urls.md",
         "packing/frontier/CERTIFICATE-REACH.md",

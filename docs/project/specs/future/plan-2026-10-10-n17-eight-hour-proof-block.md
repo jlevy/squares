@@ -30,7 +30,8 @@ experiment, goal or automation.
 The [three-block session plan](plan-2026-10-10-n17-three-block-session.md) maps two
 conditional further eight-hour blocks, each replanned from this block’s evidence.
 It also supplies the AgentSession-format launch and closeout fields.
-Read the [handoff](../../../../SYNOPSIS.md#current-handoff),
+Read the
+[handoff](../../research/research-2026-10-01-s-n-program-chronicle.md#current-handoff),
 [operating rules](../../../../operating-rules.md),
 [session contract](../../../../packing/campaign/agent-sessions/README.md) and
 [validation tiers](../../../../development.md#validation-tiers) on recovery.

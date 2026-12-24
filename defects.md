@@ -340,7 +340,7 @@ This is the actionable list.
 | [D-079](docs/project/handoffs/handoff-2026-08-23-basin-identity-and-two-reviews.md) | 2026-08-23 | docs | soundness | flattering | `review` | medium | fixed | The handoff retained an invalid implication from record rigidity to non-record behavior |
 | [D-080](packing/campaign/hypotheses/H-004-neighbor-transfer-seeding.md) | 2026-08-24 | docs | validity | flattering | `review` | high | fixed | The original neighbor-transfer criterion was satisfied by the cold-start grid |
 | [D-081](docs/project/specs/active/plan-2026-08-23-overnight-cartography-run.md) | 2026-08-24 | tooling | validity | flattering | `review` | high | outstanding | Runner preflight treats any nonempty queue as enough unattended work |
-| [D-082](SYNOPSIS.md) | 2026-08-24 | docs | validity | conservative | `review` | high | fixed | The synopsis again generalized one n=17 regime to oblique-search blindness |
+| [D-082](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | validity | conservative | `review` | high | fixed | The synopsis again generalized one n=17 regime to oblique-search blindness |
 | [D-083](packing/campaign/series/series-000-smoke-and-calibration/experiments/exp-005-basin-entry-n11.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | A finite-quench residual was called evidence of attraction through epsilon 0.1 |
 | [D-084](packing/frontier/n-011.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The n=11 frontier artifact asserted rigidity and the wrong gap rank |
 | [D-085](packing/campaign/README.md) | 2026-08-24 | tooling | bookkeeping |  | `inspection` | medium | fixed | Living run commands could rewrite the locked dependency state |
@@ -365,7 +365,7 @@ This is the actionable list.
 | [D-104](packing/campaign/series/series-000-smoke-and-calibration/experiments/exp-009-quench-bracket-n11.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | Living artifacts still promoted local refinement failure into a wrong-basin claim |
 | [D-105](packing/campaign/hypotheses/H-014-superdisk-continuation.md) | 2026-08-24 | docs | validity | flattering | `review` | medium | fixed | Superdisk continuation lacked a shape normalization and branch rules |
 | [D-106](packing/devtools/controls.yaml) | 2026-08-24 | tooling | bookkeeping |  | `gate` | medium | fixed | A living negative-control anchor still targeted corrected hypothesis prose |
-| [D-107](SYNOPSIS.md) | 2026-08-24 | docs | bookkeeping |  | `gate` | high | fixed | Generated campaign views and next-work state lagged their corrected sources |
+| [D-107](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping |  | `gate` | high | fixed | Generated campaign views and next-work state lagged their corrected sources |
 | [D-108](docs/project/reviews/review-2026-08-23-mathematical-frontier-strategy.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | A direct piercing-number application was missing from the method history |
 | [D-109](docs/project/reviews/review-2026-08-23-mathematical-frontier-strategy.md) | 2026-08-24 | docs | soundness | flattering | `review` | critical | fixed | Boundary corner coordinates were double-counted as independent wall equations |
 | [D-110](docs/project/reviews/review-2026-08-23-mathematical-frontier-strategy.md) | 2026-08-24 | docs | validity | flattering | `review` | high | fixed | A fixed-cell LP dual was mislabeled a free-framework self-stress |
@@ -393,7 +393,7 @@ This is the actionable list.
 | [D-132](docs/project/reviews/review-2026-08-23-engineering-loops-and-efficiency.md) | 2026-08-24 | quench | validity | flattering | `review` | high | fixed | Fixed-cell iteration returns capped states without a settlement result |
 | [D-133](packing/campaign/schemas/experiment.schema.yaml) | 2026-08-24 | record | validity | neutral | `pre_registered_rule` | high | fixed | Determination results could encode only search-specific basin outcomes |
 | [D-134](packing/frontier/n-029.md) | 2026-08-24 | docs | bookkeeping |  | `inspection` | medium | fixed | The n = 29 frontier row omitted its analytic improver and verified angles |
-| [D-135](SYNOPSIS.md) | 2026-08-24 | docs | bookkeeping |  | `inspection` | low | fixed | The experiment roll-up forbade the record-source evidence it displayed |
+| [D-135](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping |  | `inspection` | low | fixed | The experiment roll-up forbade the record-source evidence it displayed |
 | [D-136](packing/campaign/hypotheses/H-026-trump-first-order-rigidity.md) | 2026-08-24 | record | soundness | flattering | `review` | high | fixed | A branch linearization was mislabeled as the true Bouligand tangent |
 | [D-137](packing/cases/trump11/tangent_cones.py) | 2026-08-24 | tooling | validity | flattering | `review` | high | fixed | Trump certificate replay did not require one-to-one branch coverage |
 | [D-138](packing/src/sqpack/cli/validate.py) | 2026-08-24 | tooling | validity | flattering | `anomaly` | high | fixed | The provenance gate skipped schema-valid unquoted commit hashes |
@@ -419,7 +419,7 @@ This is the actionable list.
 | [D-158](packing/cases/stromquist/repaired_cover.py) | 2026-08-24 | record | validity | flattering | `review` | medium | fixed | The first H-041 record blurred runtime source checks with unattached extraction hashes |
 | [D-159](packing/resources/README.md) | 2026-08-24 | tooling | robustness |  | `drift_check` | medium | fixed | Scanned archive PDFs were misclassified as text by Git |
 | [D-160](packing/defects.yaml) | 2026-08-24 | record | bookkeeping |  | `drift_check` | medium | fixed | A broad H-010 integration patch updated D-002 instead of D-151 |
-| [D-161](SYNOPSIS.md) | 2026-08-24 | docs | bookkeeping | conservative | `drift_check` | medium | fixed | The synopsis did not track the live hypothesis count |
+| [D-161](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping | conservative | `drift_check` | medium | fixed | The synopsis did not track the live hypothesis count |
 | [D-162](packing/golden/basin-maps.yaml) | 2026-08-24 | record | validity | flattering | `control_cell` | high | outstanding | The small-n golden convergence labels hid unsettled fixed-cell evaluations |
 | [D-163](packing/src/sqpack/cli/validate.py) | 2026-08-24 | tooling | validity | flattering | `gate` | critical | fixed | The historical-regression gate masked a failing checker |
 | [D-164](packing/golden/basin-maps.yaml) | 2026-08-24 | quench | validity | conservative | `control_cell` | high | fixed | The fixed-cell solver mislabeled a numerical rejection as mathematical infeasibility |
@@ -433,17 +433,17 @@ This is the actionable list.
 | [D-172](TUTORIAL.md) | 2026-08-24 | docs | validity | flattering | `review` | high | fixed | The orientation tutorial said a configuration-space cell fixes the angles |
 | [D-173](TUTORIAL.md) | 2026-08-24 | docs | soundness | conservative | `review` | high | fixed | The orientation docs ruled out equality certification by all interval methods |
 | [D-174](docs/project/research/research-2026-08-22-square-packing-algorithms-and-tooling.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The recovery narrative silently eliminated centres and universalized rational LPs |
-| [D-175](SYNOPSIS.md) | 2026-08-24 | docs | bookkeeping | conservative | `drift_check` | high | fixed | The stacked orientation branch lagged the current basin calibration and agenda |
+| [D-175](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping | conservative | `drift_check` | high | fixed | The stacked orientation branch lagged the current basin calibration and agenda |
 | [D-176](TUTORIAL.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The orientation tutorial promoted special-case angle evidence into general structure |
-| [D-177](SYNOPSIS.md) | 2026-08-24 | docs | performance | neutral | `review` | medium | fixed | The orientation docs asserted unmeasured continuity and language-independent cost |
+| [D-177](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | performance | neutral | `review` | medium | fixed | The orientation docs asserted unmeasured continuity and language-independent cost |
 | [D-178](TUTORIAL.md) | 2026-08-24 | docs | bookkeeping | flattering | `review` | medium | fixed | The orientation tutorial left project-specific theorem claims unbound to evidence |
 | [D-179](TUTORIAL.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The orientation tutorial treated undefined hardness and s(11) tractability as settled |
 | [D-180](README.md) | 2026-08-24 | docs | bookkeeping | conservative | `review` | high | fixed | Current orientation links sent agents to an explicitly superseded handoff |
-| [D-181](SYNOPSIS.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The basin definition called a deterministic quench endpoint a non-point |
+| [D-181](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The basin definition called a deterministic quench endpoint a non-point |
 | [D-182](TUTORIAL.md) | 2026-08-24 | docs | validity | conservative | `review` | medium | fixed | The strategy tutorial excluded safe loss shaping and all repeated endpoint hits |
 | [D-183](packing/cases/campaign_smoke/basin_events.py) | 2026-08-24 | record | robustness | flattering | `control_cell` | high | fixed | The basin-event batch crashed before retaining an independently invalid endpoint |
-| [D-184](packing/devtools/check_synopsis.py) | 2026-08-24 | tooling | validity | conservative | `inspection` | low | fixed | Overlapping synopsis excerpts were mistaken for a duplicate experiment row |
-| [D-185](packing/devtools/check_synopsis.py) | 2026-08-24 | docs | bookkeeping |  | `inspection` | medium | fixed | The synopsis carried stale defect-direction and gate-detector aggregates |
+| [D-184](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | tooling | validity | conservative | `inspection` | low | fixed | Overlapping synopsis excerpts were mistaken for a duplicate experiment row |
+| [D-185](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping |  | `inspection` | medium | fixed | The synopsis carried stale defect-direction and gate-detector aggregates |
 | [D-186](packing/cases/n5/angle_sheet.py) | 2026-08-24 | tooling | soundness | flattering | `review` | high | fixed | The first angle-sheet bound omitted slide motion from one projection |
 | [D-187](packing/devtools/controls.yaml) | 2026-08-24 | tooling | bookkeeping | conservative | `gate` | medium | fixed | Two synopsis mutation controls retained the pre-D-186 aggregates |
 | [D-188](conventions.md) | 2026-08-24 | docs | validity | flattering | `review` | high | fixed | The conventions authorized multi-hypothesis rounds after the schema prohibited them |
@@ -458,7 +458,7 @@ This is the actionable list.
 | [D-197](packing/defects.yaml) | 2026-08-24 | record | bookkeeping | neutral | `anomaly` | medium | fixed | A concurrent checkout moved the exp-036 instrument commit to the wrong branch |
 | [D-198](packing/devtools/controls.yaml) | 2026-08-24 | tooling | bookkeeping | conservative | `gate` | medium | fixed | Two numeric negative-control anchors lagged the D-197 aggregates |
 | [D-199](packing/src/sqpack/research/quench.py) | 2026-08-24 | quench | robustness | conservative | `gate` | high | fixed | A frozen residual-repair set rejected a valid n=10 cell |
-| [D-200](SYNOPSIS.md) | 2026-08-24 | docs | bookkeeping | conservative | `inspection` | medium | fixed | The synopsis gate-defect enumeration omitted D-198 |
+| [D-200](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping | conservative | `inspection` | medium | fixed | The synopsis gate-defect enumeration omitted D-198 |
 | [D-201](packing/devtools/controls.yaml) | 2026-08-24 | tooling | bookkeeping | conservative | `review` | medium | fixed | Two mutation controls retained pre-integration expected diagnostics |
 | [D-202](packing/campaign/agent-sessions/session-009-autonomous-basin-map.md) | 2026-08-24 | record | bookkeeping | conservative | `anomaly` | medium | contained | A delegated long-running validation lost its final receipt |
 | [D-203](packing/campaign/agent-sessions/session-010-eight-hour-mixed-research.md) | 2026-08-24 | quench | robustness | conservative | `gate` | high | fixed | The n=4 seed-0 quench ends on a HiGHS solve error |
@@ -466,10 +466,10 @@ This is the actionable list.
 | [D-205](packing/campaign/agent-sessions/session-009-autonomous-basin-map.md) | 2026-08-24 | record | bookkeeping | conservative | `review` | high | fixed | The stacked workflow PR retained a superseded scientific checkpoint |
 | [D-206](packing/campaign/schemas/agent-session.schema.yaml) | 2026-08-24 | record | robustness | flattering | `review` | high | fixed | The phase schema could not express the resumable contract promised by the docs |
 | [D-207](README.md) | 2026-08-24 | docs | validity | neutral | `review` | medium | fixed | The workflow map handed repairs to an undefined implementation workflow |
-| [D-208](SYNOPSIS.md) | 2026-08-24 | docs | validity | neutral | `review` | medium | fixed | The new campaign definition excluded work already stored in the campaign |
+| [D-208](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | validity | neutral | `review` | medium | fixed | The new campaign definition excluded work already stored in the campaign |
 | [D-209](packing/campaign/series/series-000-smoke-and-calibration/README.md) | 2026-08-24 | docs | bookkeeping | conservative | `review` | medium | fixed | The legacy-series summary stopped at 35 of 36 experiments |
 | [D-210](packing/src/sqpack/campaign/ledger.py) | 2026-08-24 | record | validity | flattering | `review` | high | fixed | Retrospective workflow labels were counted as contemporaneous declarations |
-| [D-211](SYNOPSIS.md) | 2026-08-24 | docs | performance | neutral | `review` | medium | fixed | The workflow cadence mandated review phases after routine guarded rounds |
+| [D-211](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | performance | neutral | `review` | medium | fixed | The workflow cadence mandated review phases after routine guarded rounds |
 | [D-212](README.md) | 2026-08-24 | docs | validity | neutral | `review` | medium | fixed | The workflow prose turned a primary focus into an exclusive focus |
 | [D-213](packing/devtools/check_readme.py) | 2026-08-24 | tooling | bookkeeping | neutral | `review` | medium | fixed | Workflow vocabulary and entry state had several machine authorities |
 | [D-214](packing/src/sqpack/campaign/ledger.py) | 2026-08-24 | tooling | validity | flattering | `review` | high | fixed | The v2 loader ignored its declared contract and envelope identity |
@@ -481,22 +481,22 @@ This is the actionable list.
 | [D-220](docs/project/reviews/review-2026-08-23-square-packing-program-and-pr14.md) | 2026-08-24 | record | bookkeeping | flattering | `review` | high | fixed | The durable resume order was not encoded in the ready-work graph |
 | [D-221](docs/project/reviews/review-2026-08-23-square-packing-program-and-pr14.md) | 2026-08-24 | record | bookkeeping | neutral | `review` | medium | fixed | The campaign bead retained the superseded eight-hour horizon |
 | [D-222](docs/project/reviews/review-2026-08-23-square-packing-program-and-pr14.md) | 2026-08-24 | record | robustness | conservative | `anomaly` | medium | contained | A delegated read-only audit launched an explicitly excluded deep gate |
-| [D-223](SYNOPSIS.md) | 2026-08-24 | docs | bookkeeping | neutral | `review` | medium | fixed | The synopsis retained superseded normal-gate timing and control counts |
+| [D-223](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping | neutral | `review` | medium | fixed | The synopsis retained superseded normal-gate timing and control counts |
 | [D-224](docs/project/reviews/review-2026-08-23-square-packing-program-and-pr14.md) | 2026-08-24 | record | validity | conservative | `anomaly` | medium | fixed | A focused negative-control replay omitted the gate-managed Python environment |
 | [D-225](conventions.md) | 2026-08-24 | record | validity | conservative | `review` | high | fixed | Checkpoint merge readiness was conflated with unattended launch readiness |
 | [D-226](.github/workflows/packing-validation.yml) | 2026-08-24 | tooling | robustness | conservative | `gate` | medium | fixed | CI discarded the history required by its own provenance gate |
 | [D-227](.github/workflows/packing-validation.yml) | 2026-08-24 | tooling | performance | neutral | `inspection` | low | fixed | The uv cache key prefixed its working directory twice |
 | [D-228](packing/tests/test_module_boundaries.py) | 2026-08-24 | tooling | robustness | conservative | `gate` | low | fixed | The workflow regression assumed every YAML key was a string |
-| [D-229](SYNOPSIS.md) | 2026-08-24 | record | bookkeeping | neutral | `review` | medium | fixed | The synopsis hypothesis-status aggregate drifted behind the generated ledger |
-| [D-230](SYNOPSIS.md) | 2026-08-24 | record | validity | flattering | `review` | high | fixed | Top-level synopsis claims exceeded the scope of the detailed lane evidence |
-| [D-231](packing/devtools/check_synopsis.py) | 2026-08-24 | tooling | bookkeeping | neutral | `drift_check` | high | fixed | The synopsis checker omitted hypotheses with multiword statuses |
+| [D-229](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | record | bookkeeping | neutral | `review` | medium | fixed | The synopsis hypothesis-status aggregate drifted behind the generated ledger |
+| [D-230](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | record | validity | flattering | `review` | high | fixed | Top-level synopsis claims exceeded the scope of the detailed lane evidence |
+| [D-231](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | tooling | bookkeeping | neutral | `drift_check` | high | fixed | The synopsis checker omitted hypotheses with multiword statuses |
 | [D-232](packing/defects.yaml) | 2026-08-24 | tooling | bookkeeping | neutral | `inspection` | medium | fixed | An unfrozen lint command rewrote the packing dependency lockfile |
 | [D-233](packing/devtools/check_readme.py) | 2026-08-24 | tooling | robustness | conservative | `gate` | medium | fixed | README layout validation treated ignored migration caches as project content |
 | [D-234](docs/project/specs/active/plan-2026-08-24-packing-engineering-maturity.md) | 2026-08-24 | docs | bookkeeping | neutral | `review` | medium | fixed | The implemented engineering plan carried stale inventory and defect references |
-| [D-235](SYNOPSIS.md) | 2026-08-24 | docs | bookkeeping | neutral | `review` | high | fixed | Current reproducibility instructions still named deleted command paths |
+| [D-235](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | bookkeeping | neutral | `review` | high | fixed | Current reproducibility instructions still named deleted command paths |
 | [D-236](packing/defects.yaml) | 2026-08-24 | record | bookkeeping | neutral | `review` | high | fixed | A completed timeout fix remained outstanding in the defect and launch records |
 | [D-237](packing/devtools/run_negative_controls.py) | 2026-08-24 | tooling | robustness | neutral | `inspection` | high | fixed | Mutation-control target paths could escape their private snapshot |
-| [D-238](SYNOPSIS.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The synopsis called quench endpoints discrete basins with a well-defined census |
+| [D-238](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-24 | docs | soundness | flattering | `review` | high | fixed | The synopsis called quench endpoints discrete basins with a well-defined census |
 | [D-239](packing/src/sqpack/cli/validate.py) | 2026-08-24 | tooling | robustness | neutral | `inspection` | medium | outstanding | Validation steps have no outer deadline or process-group cleanup |
 | [D-240](packing/src/sqpack/campaign/ledger.py) | 2026-08-24 | tooling | robustness | neutral | `review` | high | fixed | The autonomous-session wall budget could be reset indefinitely |
 | [D-241](packing/src/sqpack/campaign/ledger.py) | 2026-08-24 | record | bookkeeping | conservative | `review` | high | fixed | The session checker rejected a legitimate renewed slice |
@@ -563,7 +563,7 @@ This is the actionable list.
 | [D-302](packing/resources/papers/square-packing-x06-wasted-area-2508.04603.md) | 2026-08-25 | docs | soundness | conservative | `review` | high | fixed | Bui transcription changed the square-reduction divisor into a product |
 | [D-303](packing/resources/papers/square-packing-x06-wasted-area-2508.04603.md) | 2026-08-25 | docs | soundness | flattering | `review` | high | fixed | Bui transcription omitted the quantified width hypothesis |
 | [D-304](packing/campaign/hypotheses/H-037-asymptotic-waste-exponent.md) | 2026-08-25 | docs | soundness | flattering | `review` | high | contained | McClenagan's Section 3 proof uses a contradictory inequality chain |
-| [D-305](SYNOPSIS.md) | 2026-08-25 | docs | bookkeeping | flattering | `gate` | medium | fixed | The source checkpoint undercounted fixes without regression checks |
+| [D-305](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | docs | bookkeeping | flattering | `gate` | medium | fixed | The source checkpoint undercounted fixes without regression checks |
 | [D-306](packing/devtools/controls.yaml) | 2026-08-25 | tooling | bookkeeping | neutral | `gate` | medium | fixed | Four aggregate mutation controls retained stale exact anchors |
 | [D-307](packing/defects.yaml) | 2026-08-25 | tooling | validity | conservative | `gate` | medium | fixed | Host Python misdiagnosed valid Python 3.14 exception syntax |
 | [D-308](packing/devtools/controls.yaml) | 2026-08-25 | tooling | bookkeeping | neutral | `control_cell` | medium | fixed | Two synchronized mutation controls expected the canonical rather than mutated count |
@@ -577,26 +577,26 @@ This is the actionable list.
 | [D-316](packing/src/sqpack/cli/validate.py) | 2026-08-25 | tooling | robustness | neutral | `review` | high | fixed | Quiet provenance probing lacked a Windows fail-closed guard |
 | [D-317](packing/tests/test_validation_cli.py) | 2026-08-25 | tooling | validity | conservative | `gate` | medium | fixed | The SIGINT timeout regression ceiling was too tight for the focused suite |
 | [D-318](packing/devtools/controls.yaml) | 2026-08-25 | tooling | bookkeeping | conservative | `control_cell` | low | fixed | The unprotected-fix mutation control retained a stale expected count |
-| [D-319](SYNOPSIS.md) | 2026-08-25 | record | bookkeeping | conservative | `review` | high | fixed | The cold-start handoff pointed to a closed BC-010 bead |
+| [D-319](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | record | bookkeeping | conservative | `review` | high | fixed | The cold-start handoff pointed to a closed BC-010 bead |
 | [D-320](packing/devtools/check_golden_basins.py) | 2026-08-25 | tooling | robustness | conservative | `gate` | medium | fixed | Deep golden validation treated YAML line wrapping as scientific drift |
 | [D-321](packing/tests/test_validation_cli.py) | 2026-08-25 | tooling | validity | conservative | `gate` | medium | fixed | The SIGINT cleanup regression signaled before its child start condition |
-| [D-322](SYNOPSIS.md) | 2026-08-25 | docs | bookkeeping | neutral | `review` | low | fixed | The synopsis overstated which defect classes the gate had caught |
+| [D-322](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | docs | bookkeeping | neutral | `review` | low | fixed | The synopsis overstated which defect classes the gate had caught |
 | [D-323](packing/devtools/render_research_tables.py) | 2026-08-25 | docs | soundness | flattering | `review` | high | fixed | The reader-first frontier view discarded long exact forms |
 | [D-324](packing/devtools/check_golden_basins.py) | 2026-08-25 | tooling | soundness | flattering | `review` | medium | fixed | Semantic golden comparison accepted ambiguous YAML identities |
-| [D-325](packing/devtools/check_synopsis.py) | 2026-08-25 | tooling | robustness | conservative | `review` | low | fixed | The current-handoff validator embedded one live agenda cell |
-| [D-326](packing/devtools/check_synopsis.py) | 2026-08-25 | docs | bookkeeping | flattering | `review` | medium | fixed | A second unprotected-fix aggregate escaped the single-match drift check |
+| [D-325](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | tooling | robustness | conservative | `review` | low | fixed | The current-handoff validator embedded one live agenda cell |
+| [D-326](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | docs | bookkeeping | flattering | `review` | medium | fixed | A second unprotected-fix aggregate escaped the single-match drift check |
 | [D-327](development.md) | 2026-08-25 | docs | bookkeeping | neutral | `review` | low | fixed | The timeout documentation split another compound adjective after its hyphen |
 | [D-328](packing/campaign/series/series-000-smoke-and-calibration/experiments/exp-038-h-023-n5-tangent-inventory.md) | 2026-08-25 | record | bookkeeping | neutral | `gate` | medium | fixed | Concurrent-branch rounds were authored to a superseded experiment schema |
 | [D-329](TUTORIAL.md) | 2026-08-25 | record | soundness | neutral | `review` | medium | fixed | The tutorial's promotion example asserted an unattested separation value |
 | [D-330](TUTORIAL.md) | 2026-08-25 | record | soundness | neutral | `review` | medium | fixed | The tutorial identified the side floor with the feasibility tolerance |
 | [D-331](TUTORIAL.md) | 2026-08-25 | record | soundness | neutral | `review` | low | fixed | A benchmark ratio was relabeled across implementations |
 | [D-332](TUTORIAL.md) | 2026-08-25 | record | bookkeeping | flattering | `review` | low | fixed | The tutorial overstated archive coverage of the record constructions |
-| [D-333](SYNOPSIS.md) | 2026-08-25 | record | bookkeeping | conservative | `review` | medium | fixed | The registry's rounds column drifted from the ledger under no stated rule |
-| [D-334](SYNOPSIS.md) | 2026-08-25 | record | bookkeeping | flattering | `review` | low | fixed | A hand-copied no-regression count drifted beside a sentence promising no drift |
+| [D-333](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | record | bookkeeping | conservative | `review` | medium | fixed | The registry's rounds column drifted from the ledger under no stated rule |
+| [D-334](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | record | bookkeeping | flattering | `review` | low | fixed | A hand-copied no-regression count drifted beside a sentence promising no drift |
 | [D-335](TUTORIAL.md) | 2026-08-25 | docs | bookkeeping | neutral | `review` | medium | fixed | The tutorial's moduli figure went unexplained and its axis collided with the text |
 | [D-336](packing/frontier/frontier-evidence.schema.yaml) | 2026-08-25 | docs | bookkeeping | flattering | `review` | medium | fixed | Verified claims carried no provenance axis, blurring confirmations and new results |
-| [D-337](SYNOPSIS.md) | 2026-08-25 | docs | bookkeeping | neutral | `review` | medium | fixed | An upstream merge restored stale synopsis totals and an incorrect H-024 disposition |
-| [D-338](SYNOPSIS.md) | 2026-08-26 | docs | bookkeeping | neutral | `gate` | medium | fixed | The atlas handoff bypassed the declared SVG exposition gallery |
+| [D-337](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-25 | docs | bookkeeping | neutral | `review` | medium | fixed | An upstream merge restored stale synopsis totals and an incorrect H-024 disposition |
+| [D-338](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-26 | docs | bookkeeping | neutral | `gate` | medium | fixed | The atlas handoff bypassed the declared SVG exposition gallery |
 | [D-339](packing/src/sqpack/chunks.py) | 2026-08-26 | tooling | robustness | neutral | `gate` | high | fixed | The retained chunk census depended on platform libm rounding |
 | [D-340](packing/src/sqpack/cli/validate.py) | 2026-08-26 | tooling | validity | flattering | `review` | critical | fixed | The Bash gate suppressed errexit inside multi-command steps |
 | [D-341](packing/campaign/schemas/experiment.schema.yaml) | 2026-08-26 | tooling | validity | neutral | `review` | high | fixed | In-progress experiments were forced to invent scientific results |
@@ -630,7 +630,7 @@ This is the actionable list.
 | [D-369](packing/src/sqpack/cli/validate.py) | 2026-08-29 | tooling | performance |  | `review` | medium | fixed | The gate's cheap checks were hostage to its expensive one, so drift reached CI |
 | [D-370](packing/src/sqpack/yamlio.py) | 2026-08-29 | tooling | performance |  | `review` | medium | fixed | The registry checks were slow because they were not registry checks |
 | [D-371](packing/devtools/run_negative_controls.py) | 2026-08-29 | tooling | robustness |  | `review` | low | fixed | The control snapshot guard was one artifact from refusing to run at all |
-| [D-372](SYNOPSIS.md) | 2026-08-30 | docs | bookkeeping |  | `review` | medium | fixed | The reader-facing tier said four built capabilities were unbuilt, for four days |
+| [D-372](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-08-30 | docs | bookkeeping |  | `review` | medium | fixed | The reader-facing tier said four built capabilities were unbuilt, for four days |
 | [D-373](packing/campaign/explorations/X-005-identity-relation-and-its-controls.md) | 2026-08-30 | record | validity | flattering | `control_cell` | medium | fixed | The identity acceptance rule named only controls whose answer was one |
 | [D-374](packing/campaign/agendas/agenda-008-queue-repair-and-the-discriminating-control.md) | 2026-08-30 | record | validity | flattering | `inspection` | medium | fixed | The agenda queue offered four finished commitments as takeable |
 | [D-375](packing/campaign/explorations/X-005-identity-relation-and-its-controls.md) | 2026-08-30 | record | validity | flattering | `control_cell` | medium | fixed | The atlas relation was scored at the wrong level, and the n=4 control separates nothing |
@@ -710,7 +710,7 @@ This is the actionable list.
 | [D-449](packing/src/sqpack/fractional/sweep.py) | 2026-09-04 | verifier | validity | neutral | `review` | low | fixed | The exact sweep's reported witness centre lies outside the admissible domain on most directions |
 | [D-450](packing/frontier/evidence.yaml) | 2026-09-05 | record | bookkeeping |  | `review` | high | fixed | The introducing commit named the wrong SHA-256 for the retained 381/100 certificate |
 | [D-451](packing/frontier/evidence.yaml) | 2026-09-05 | record | bookkeeping |  | `review` | medium | fixed | Three n = 12 records described rungs the retained pointer had already climbed past |
-| [D-452](SYNOPSIS.md) | 2026-09-05 | docs | bookkeeping |  | `inspection` | medium | fixed | The documents a reader opens first still described the pre-T-018 n = 11 rung |
+| [D-452](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | 2026-09-05 | docs | bookkeeping |  | `inspection` | medium | fixed | The documents a reader opens first still described the pre-T-018 n = 11 rung |
 | [D-453](packing/devtools/check_case_prose.py) | 2026-09-05 | record | soundness | flattering | `review` | low | fixed | Every open case body rounded its bound to nearest, and so stated one stronger than is proved |
 | [D-454](packing/frontier/results.yaml) | 2026-09-05 | record | bookkeeping |  | `review` | medium | fixed | Four durable records described a rung, a ladder and a count that had already moved |
 | [D-455](packing/devtools/check_svg_rendering.py) | 2026-09-05 | tooling | robustness |  | `gate` | medium | fixed | The inline-SVG ownership check swept the vendored submodule's own fixtures |

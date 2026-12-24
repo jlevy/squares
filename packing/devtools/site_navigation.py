@@ -121,7 +121,6 @@ _PARENTS = {
     "documentation.html": ("about",),
     "report.html": ("results",),
     "readme.html": ("about",),
-    "synopsis.html": ("about",),
     "conventions.html": ("about",),
     "development.html": ("about",),
 }
@@ -130,12 +129,10 @@ _COLLECTIONS = {
     "result/": ("results", "all-results"),
     "papers/": ("learn", "papers"),
     "profiles/": ("about", "profiles"),
-    "synopsis/": ("about", "synopsis"),
 }
 _ANCESTORS = {
     **{item.key: (item.label, item.path) for item in NAVIGATION},
     **{child.key: (child.label, child.path) for item in NAVIGATION for child in item.children},
-    "synopsis": ("Research Synopsis", "synopsis.html"),
 }
 _CHEVRON = (
     '<svg class="site-nav-icon" viewBox="0 0 24 24" fill="none" '

@@ -9,8 +9,9 @@ No edit has been made to [`TUTORIAL.md`](../../../TUTORIAL.md); each finding nam
 proposal and leaves the wording open.
 
 **Scope:** the tutorial’s own job — the conceptual on-ramp.
-[`SYNOPSIS.md`](../../../SYNOPSIS.md) remains authoritative for every result, status,
-count, and verdict, and nothing here proposes moving status prose into the tutorial.
+[`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md) remains
+authoritative for every result, status, count, and verdict, and nothing here proposes
+moving status prose into the tutorial.
 
 **Basis:** re-verified twice — after merging the deterministic SVG rendering toolkit,
 and again after merging the frontier-assurance and witness branch of
@@ -39,7 +40,8 @@ followed by the reader it names.
 Stated first so the scope of the checking is clear, and because most of the document
 survives it.
 
-Verified against [`SYNOPSIS.md`](../../../SYNOPSIS.md),
+Verified against
+[`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md),
 [`conventions.md`](../../../conventions.md), the frontier artifacts, and the source: the
 $n = 11$ bounds, the gap of $0.088229208023$, and the degree-8 minimal polynomial; the
 14-of-55 exactly-zero pair separations and 20 boundary corner coordinates;
@@ -82,7 +84,7 @@ moved with it:
 | Source | Says |
 | --- | ---: |
 | `TUTORIAL.md` §6 | thirty-one |
-| [`SYNOPSIS.md`](../../../SYNOPSIS.md) (“Reading the gate”) | thirty-one |
+| [`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md) (“Reading the gate”) | thirty-one |
 | [`conventions.md`](../../../conventions.md) §10 | thirty-one |
 | `STEPS` in `src/sqpack/cli/validate.py` | **thirty-two** |
 
@@ -140,8 +142,9 @@ the same way, so fixing one should fix both.
 
 §2 says “Two convex polygons are **disjoint** exactly when some line separates them.”
 
-[`SYNOPSIS.md`](../../../SYNOPSIS.md) writes it correctly: “Two squares have **disjoint
-interiors** exactly when some line separates them.”
+[`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md) writes it
+correctly: “Two squares have **disjoint interiors** exactly when some line separates
+them.”
 
 The distinction is the tutorial’s own §1 headline.
 Touching is legal, 14 of 55 pairs touch, and the separation that matters is therefore
@@ -178,8 +181,9 @@ picture while the non-toy case still has no mention, and the retained
 
 §1 defines $s(n)$ as “the side of the **smallest** square that contains $n$
 non-overlapping unit squares.”
-[`SYNOPSIS.md`](../../../SYNOPSIS.md) defines it as “the **infimum** of the $s$ for
-which one exists.” [`README.md`](../../../README.md) uses “smallest.”
+[`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md) defines it as
+“the **infimum** of the $s$ for which one exists.”
+[`README.md`](../../../README.md) uses “smallest.”
 
 Both readings are in use and they agree only because the infimum is attained, which
 follows from compactness and has an archived primary source
@@ -584,8 +588,9 @@ depends on a CAS, and it does not.
 
 ### TR-14. §9’s vocabulary card has no stated discipline
 
-§9 says “[`SYNOPSIS.md`](../../../SYNOPSIS.md#terminology) is the authority; this is the
-short form.” It has fourteen rows chosen by no stated rule, and the omissions are not
+§9 says “[`SYNOPSIS.md`](../../../conventions.md#terminology) is the authority; this is
+the short form.”
+It has fourteen rows chosen by no stated rule, and the omissions are not
 marginal terms.
 
 **Six terms are used in the body and absent from the card**, with body occurrence

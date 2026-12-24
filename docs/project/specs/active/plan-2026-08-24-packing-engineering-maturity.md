@@ -298,7 +298,7 @@ algorithms or claims.
 
 - [Development guide](../../../../development.md)
 - [Packing README](../../../../README.md)
-- [Packing synopsis](../../../../SYNOPSIS.md)
+- [Packing synopsis](../../research/research-2026-10-01-s-n-program-chronicle.md)
 - [Packing conventions](../../../../conventions.md)
 - [Campaign runbook](../../../../packing/campaign/README.md)
 - [Minimal Packing Toolkit](../paused/plan-2026-08-22-minimal-packing-toolkit.md)

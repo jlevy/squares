@@ -14,8 +14,9 @@ tooling and a complete atlas.
 **Does not own:** The bounded commitments, which live in
 [agenda-005](../../../../packing/campaign/agendas/agenda-005-symbolic-promotion-and-identity.md);
 the scientific claims, which live in the hypothesis registry; or the component-status
-vocabulary, which [SYNOPSIS’s What Is Built](../../../../SYNOPSIS.md#what-is-built) owns
-and this plan only reads.
+vocabulary, which
+[SYNOPSIS’s What Is Built](../../research/research-2026-10-01-s-n-program-chronicle.md#what-is-built)
+owns and this plan only reads.
 
 ## Objective
 

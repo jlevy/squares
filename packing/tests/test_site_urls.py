@@ -14,7 +14,6 @@ from devtools import (
     paper_front,
     render_overview,
     render_research_tables,
-    site_documents,
     site_urls,
 )
 
@@ -390,7 +389,6 @@ def test_case_lastmod_follows_amended_results_within_declared_scope(
     monkeypatch.setattr(render_overview, "MOVED_PAGES", ())
     monkeypatch.setattr(render_overview, "MOVED_FILES", ())
     monkeypatch.setattr(render_overview, "support_file_paths", lambda: ())
-    monkeypatch.setattr(site_documents, "chapter_names", lambda: ())
     rows = {row.path: row for row in site_urls.derive_registry()}
     assert rows["result/t-007.html"].lastmod == amended
     for n in range(3, 8):

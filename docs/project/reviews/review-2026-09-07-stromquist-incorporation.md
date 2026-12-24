@@ -160,7 +160,7 @@ chosen a distinguished square’s location.
 The current record contains continuous-angle helper work beyond the accepted T-010
 repair. The following dispositions are fixed in
 [H-124](../../../packing/campaign/hypotheses/H-124-full-distinguished-square-compatibility.md)
-and [SYNOPSIS](../../../SYNOPSIS.md), lines 623–671.
+and [SYNOPSIS](../research/research-2026-10-01-s-n-program-chronicle.md), lines 623–671.
 
 | Mechanism | Retained evidence | Remaining limit |
 | --- | --- | --- |

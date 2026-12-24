@@ -54,7 +54,7 @@ Everything needed is in those five documents.
 
 Switch workflows as the work demands rather than forcing everything through one; declare
 the switch at a checkpoint and record it as an ordered phase.
-The [entry contracts](../../../../SYNOPSIS.md#workflow-entry-contracts) are
+The [entry contracts](../../../../operating-rules.md#workflow-entry-contracts) are
 authoritative. Expected rough shape for this session:
 
 | Priority | Workflow | Use it for | Expected share |

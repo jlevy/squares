@@ -162,8 +162,9 @@ rollup is one field lookup away.
 
 ## OR-4: Take the next slice from the handoff, not from the backlog
 
-The [current handoff](SYNOPSIS.md#current-handoff) names the active agenda, the next
-bounded slice, and the owning bead, and that agenda’s queue owns priority ordering.
+The active agenda in [`packing/campaign/agenda-map.md`](packing/campaign/agenda-map.md)
+(and the latest handoff under `docs/project/handoffs/`) names the next bounded slice and
+owning bead, and that agenda’s queue owns priority ordering.
 `tbd ready` mixes in the historical backlog, so it informs a coordinator checkpoint but
 is never the queue.
 
@@ -173,7 +174,7 @@ Independently tracked work picks W1–W10 from
 [`README.md`](README.md#workflow-entry-points) before the session or phase starts, with
 `general-improvement` reserved for maintenance outside those workflows.
 Bounded delegated work inherits the parent phase unless it opens its own tracked
-session. [`SYNOPSIS.md`](SYNOPSIS.md#workflow-entry-contracts) owns the full contracts.
+session. [Workflow Entry Contracts](#workflow-entry-contracts) owns the full contracts.
 
 ## OR-6: Plan multi-hour work in slices before starting it, as parallel lanes with disjoint deliverables
 
@@ -390,9 +391,8 @@ one that just ran:
 
 1. every agenda item is terminal and every attempted scope has an outcome, stop-reason
    classification, evidence, disposition, and named follow-up when one remains;
-2. generated views are refreshed, `SYNOPSIS.md` is reconciled, and README, tutorial,
-   conventions, operating rules, and development guidance each receive an explicit
-   update-or-current decision;
+2. generated views are refreshed, and README, tutorial, conventions, operating rules,
+   and development guidance each receive an explicit update-or-current decision;
 3. live tbd status and priority are reconciled, retained candidates are ranked, and
    operator input is recorded as confirmed, revised, or unavailable; and
 4. exactly one next entry is selected and published without being executed inside the
@@ -428,7 +428,7 @@ measuring; over eight is where regressions start hiding.
 runner, and no session that lives long enough to remember.
 What there is instead is the record: `OR-11`’s closeout publishes the count — blocks
 terminal since the last block whose cells declared `efficiency-loop`, and whether one is
-now due — into the `SYNOPSIS.md` handoff beside the selected next entry.
+now due — into the handoff record beside the selected next entry.
 **An agent that wakes up reads what has been done and what comes next, because both are
 written down**, and that is the whole mechanism.
 
@@ -945,6 +945,210 @@ worked in one PR worktree at once, each read the other’s uncommitted edits as
 corruption, and the surviving pre-push gate certified a reverted cap.
 Whether claim and checkpoint discipline is enough is measured, not assumed: the
 ten-slice sample under `think-kc9d` runs at the next `OR-12` efficiency block.
+
+## Workflow Entry Contracts
+
+A workflow is the purpose-and-output contract for one contiguous phase of agent work.
+It is independent of the operating focus: a focus identifies the phase’s primary quality
+emphasis, not the only principle that applies.
+W6 may run under a Correctness focus while an exact certificate is checked, then enter
+another W6 phase under Insight when the same registered question needs a creative
+construction. The focus changed; the workflow did not.
+
+Workflow selection should reduce context, not create paperwork.
+Routine single-purpose work records four facts where the work is already tracked: the
+workflow, bounded objective or question, intended artifact, and focused check.
+No `session-NNN` artifact is required.
+
+Use the fuller session contract only when the work crosses multiple workflow or
+material-focus phases, continues autonomously beyond an ordinary checkpoint, coordinates
+independently tracked delegates, supervises an expensive experiment or proof search, or
+needs durable recovery and handoff state.
+Each phase in that escalated record begins with its workflow and primary focus;
+objective and required inputs; expected durable output and validation command; stopping
+condition and fallback; and start and deadline.
+Actual outcome and evidence are terminal fields recorded when the phase closes, not
+placeholders invented when it opens.
+The generated ledger summarizes those versioned sessions; it is not a census of every
+routine task.
+
+| ID | Workflow | Enter with | Work boundary | Durable exit | Default handoff |
+| --- | --- | --- | --- | --- | --- |
+| W1 | `research-survey` | A bounded question, source corpus, and identified coverage gap; or a result reported by others | Survey and source the state of knowledge, and record a reported result as reported; do not run a new experiment or turn untested connections into campaign verdicts | A pinned source packet, stable claim IDs, proof obligations, source notes, explicit conflicts, and unresolved gaps; for a reported result, its register entry at the rungs its evidence derives | W2 audits the claims; W3 may mine supported gaps |
+| W2 | `factual-review` | A fixed artifact set, its sources, and the claims to audit | Correctness only; it never changes what the source claims, and writes only the confirmation it produces (replay evidence, the review, the rungs and score they support, and the register entry’s account of them) and an authorized, obvious bounded correction whose evidence and scope are unchanged; do not invent successor theory or redesign the process inside the review | Claim-by-claim dispositions, focused confirmation receipts, unresolved coverage, measured cost, authorized corrections, or defects with exact evidence; for an imported result, its derived rungs and the verified lane | W5 for measured confirmation bottlenecks; required before promoted, novel, disputed, or high-risk claims; otherwise W3 for new hypotheses or W4 for a process failure |
+| W3 | `insight-iteration` | Current frontier, results register, idea board, ledger, negative results, and a sharp frontier | Generate explanations and hypotheses freely; do not certify them or spend an undeclared experiment budget | `X-NNN` reports and candidate `H-NNN` items with mechanism, falsifier, expected information, and limits | Codification, then W6 |
+| W4 | `process-review` | Artifacts, beads, logs, checks, and a reconstructability or discipline question | Inspect ownership, handoffs, refusals, and controls; do not substitute process polish for a scientific result | Review findings, beads, and narrowly scoped contract or checker changes | W5 for a measured bottleneck or the next workflow that owns the result |
+| W5 | `efficiency-loop` | A measured baseline, profile, target metric, and equivalence or validity guard | Improve time, cost, or throughput under the same regime; never relax correctness or provenance to win | Benchmark record, change or rejection, measured delta, and preserved guards | Return to the originating workflow (W2, W6 or W7) with the measured improvement or rejection; W4 if the process contract is wrong |
+| W6 | `research-loop` | A registered hypothesis, fixed criterion, regime, budget, stop rule, and instrument contract | Build or repair the bounded instrument, freeze it before measurement, then use creative effort inside the registered scope to execute the smallest fair test; never change the criterion, suppress a failure, or improvise a replacement hypothesis mid-round | Frozen instrument, `exp-NNN`, raw data or proof record, verdict, regenerated views, and the next bounded question | W2 before promoted or high-risk claims; otherwise W3 or another W6 slice |
+| W7 | `pipeline-improvement` | Named packing-research consumers, the smallest reusable capability or cleanup they need, controls or an independent oracle, a budget, and expected comparability impact | Add, strengthen, simplify, or repair only the bounded packing pipeline surface; do not collect a target verdict while it is mutable, optimize an unchanged implementation without a W5 baseline, or generalize beyond named consumers | Code, entry point or refactor; replayable positive and negative controls; exact validation command; cost and complexity receipt; evidence limits; and a readiness or retained-blocker decision | W2 before a new or materially changed trust boundary reaches W6; W5 if measured throughput remains the blocker; otherwise W6 |
+| W8 | `documentation-pass` | A period of research that closed several commitments, the artifacts it left, and the reader-facing documents that have not caught up; or a confirmed result that warrants a review paper | Reconcile the root tier — README, tutorials, operating rules, and the conventions they cite — against the artifacts and against each other, or explain a registered result in a paper; correct, cut, reorder and clarify, but never introduce a claim the record does not already carry, and never soften a claim boundary to make a document read better | A checklist run over each root document, every drift either fixed or filed as a defect, generated views regenerated, and an explicit statement of what was checked and what was left; or a review paper with its exposition review | W2 for any claim the pass could not verify against an artifact; otherwise the next owning workflow |
+| W9 | `remediation` | A confirmed defect or issue inventory, risk ordering, owning beads, and a bounded repair wave | Triage and repair defects systematically without changing scientific criteria or hiding unresolved evidence; group only compatible work and preserve each item’s independent disposition | Fixed items with regressions, contained items with evidence, rerouted evidence work, explicit blockers, regenerated defect views, and validation receipts | W10 reviews the wave and selects what follows |
+| W10 | `review-planning-oversight` | A launch or checkpoint scope, source ideas and H-items, stable evidence, agenda and beads; all writers terminal for full closeout | Assess mathematical directions, codify questions, and select bounded parallel work; at terminal closeout also reconcile every outcome and document impact. Do not execute the selected successors here. | H-linked agenda commitments, priorities, prerequisites, owners and one coordinating next entry; a linked tbd plan may retain rationale. Terminal work additionally records outcomes, dispositions and documentation decisions. | The selected coordinating entry dispatches the owning workflows, including independent BCs in parallel |
+
+### Result Import and Efficient Confirmation
+
+A result published by others enters the record through the
+[result import process](packing/campaign/result-import.md), a standard sequence of
+phases and not a workflow of its own, from whichever source delivers it: an issue or a
+comment, an owner’s message, the Kingbird catalogue or another catalogue, or a watched
+repository. An intake pass, run when the owner asks, sweeps every source at once, and
+whatever the record defers names the open bead that owns it.
+That runbook owns the stages and their exits; this section says what W1 and W2 each
+contribute.
+
+W1 turns an incoming result into a reviewable source packet: maintained repository and
+license, immutable source identity, precise claim and assumptions, certificate format,
+and any supplied verifier.
+Check the current register before assigning claim IDs; record explicit mappings when
+provisional IDs collide.
+Separate source assertions from results already independently confirmed.
+Every imported result within the register’s scope receives a claim ID, explicit
+verification (`V`), confirmation (`C`), significance (`S`) and novelty assignments under
+[Epistemics](epistemics.md).
+Record the significance rationale, assessment date and scorer, and explain the evidence
+and limitations supporting the verification and confirmation levels.
+These assignments are required at import, including when the result remains `V0/C0`;
+useful tooling or a promising claim does not earn a higher verification level.
+Keep each assignment attached to its precise claim, not to an entire repository or
+provider. Its W2 handoff names the proof obligations, existing evidence, missing checks,
+and the smallest useful next confirmation.
+
+W2 owns correctness and efficient confirmation.
+For each obligation, declare the exact acceptance condition and domain, then use the
+smallest relevant check: premise audit, exact control, bounded diagnostic, or complete
+replay. Keep independent mathematical review and disjoint tool work in parallel.
+Reuse evidence only when its input, source, assumptions and checked scope still apply.
+Report what passed, what failed or remains unresolved, which implementation was
+independent, and the precise conclusion supported.
+A sampled replay, diagnostic frontier, or green software test is not complete coverage.
+
+General slow repository testing is batched at integration or release checkpoints; it is
+not part of every W2 iteration.
+During confirmation, run checks for the proof, changed verifier, and affected contracts.
+Record broader integration debt separately without relabeling a proof-specific result as
+repository certification.
+Required hosted checks remain in force, but unrelated checks do not block the next
+independent review.
+
+At each W2 checkpoint, inspect the cost of obtaining the next useful result.
+Separate observed analysis and coordination intervals from validation setup, exact
+computation, serialization and worker idle time.
+Record elapsed time and CPU or runner cost with source, workload and timing boundaries;
+overlapping agent intervals cannot be added to explain wall time.
+Missing timings remain unknown.
+Retained receipts come before new benchmarks, and profiling overhead is distinguished
+from ordinary execution cost.
+
+Delegate a bounded W5 efficiency slice when a declared wall ceiling is missed, repeated
+setup or reruns dominate, workers sit idle with queued work, or the cost of a complete
+check is unknown and prevents choosing the next slice.
+Keep the regular W5 cadence in
+[OR-12](operating-rules.md#or-12-one-block-in-four-to-eight-is-an-efficiency-block-and-the-record-says-which);
+these triggers need not wait for that cadence.
+W2 retains ownership of the claim and can continue independent obligations while W5
+measures the bottleneck.
+The handoff names a bead, frozen workload, baseline or missing measurement, cost target,
+exact correctness guards, wall ceiling, and the owning consumer to return to.
+W7 can delegate this measurement while retaining ownership of pipeline readiness.
+
+W5 chooses among less orchestration, stronger bounds, compiled exact kernels, caching,
+and bounded parallelism from measurements.
+Preserve the exact reference, refusals, provenance and complete-domain acceptance.
+Benchmark comparable workloads with repeat samples and spread before claiming a speedup;
+report negative results too.
+Return a reviewed change or rejection and a reproducible measurement to the owning
+workflow. Tool improvements and mathematical confirmation have separate dispositions;
+neither silently closes the other’s bead.
+
+The current W5
+[validation efficiency and checkpoints plan](docs/project/specs/active/plan-2026-09-06-validation-efficiency-and-checkpoints.md)
+reviews ordinary PR feedback, full final checkpoints, detailed timing records, and
+coverage-preserving cost reductions.
+The [development guide](development.md#validation-loops) owns the current commands,
+names, and budget semantics; historical benchmark records remain linked from the plan.
+
+Implementation is an action inside the workflow that owns its promised result, not an
+undefined handoff: W1 and W2 can make bounded research corrections, W3 can implement a
+bounded exploratory derivation or visualization without spending an undeclared
+experiment budget, W4 can make a narrow accepted process correction, W5 can implement a
+measured optimization, and W6 can build a one-round instrument that freezes before
+measurement. W7 owns reusable packing-pipeline capabilities, targeted refactors,
+robustness, visualization infrastructure, and cleanup for named consumers.
+W8 owns the reader-facing tier when research has moved past it, and it is a
+*reconciliation* workflow rather than an authoring one — its edits answer to the record,
+not to taste. Two boundaries make that real.
+It may not introduce a claim the artifacts do not already carry: a document that wants
+to say something new is asking for W1 or W6, not for a documentation pass.
+And it may not resolve a disagreement by choosing the more readable side — where a
+document and an artifact conflict and the artifact is not obviously right, the output is
+a defect, because a documentation pass that quietly picks a winner is how a wrong claim
+becomes the tidy one.
+Schedule it after a run that closed several commitments rather than continuously; the
+documents are meant to trail the record slightly, and a pass with nothing to reconcile
+is a pass that should not have been opened.
+Registering a result does not open one: the change that moves the record runs
+[New Result Publication](packing/campaign/documentation-pass.md#new-result-publication)
+itself. W8 also owns a review paper that explains a confirmed result; the paper states
+nothing the register does not hold, and its exposition gets a W2 review.
+
+W9 owns bounded repair waves over confirmed defects and issues.
+It does not turn a large backlog into one undifferentiated implementation phase: risk is
+ordered first, compatible defects are batched only when they share a trust surface, and
+every selected item exits fixed, contained, rerouted, blocked, or obsolete.
+W10 owns mathematical portfolio planning at launch and checkpoints, and full closeout
+after an agenda or remediation wave.
+Its [planning process](packing/campaign/review-planning-oversight.md#one-planning-block)
+distills source assessments into H-items, agenda commitments, and beads.
+At terminal closeout, the documentation review is a mandatory impact check over the root
+documents; W8 owns substantive reconciliation when that check finds real drift.
+W10 selects one coordinating entry, which can dispatch independent commitments in
+parallel after the planning block closes.
+
+`general-improvement` remains only for repository maintenance outside the packing
+pipeline whose output fits none of W1–W10. It must not hide core work or a session
+alternating among research, review, and infrastructure; those are separate phases.
+
+### Switching Workflows in One Session
+
+One phase is active at a time per versioned agent session.
+Start a new phase when its purpose, primary focus, or bounded slice objective changes.
+A focus-only change repeats the workflow name and is a phase boundary, not a workflow
+switch. A momentary shift in emphasis is not a phase.
+A renewed slice may repeat both workflow and focus, but it must close the prior slice,
+change the objective, and state the new fact that justifies another clock.
+An orchestrator may switch or renew at a planned checkpoint, after a concrete evidence
+checkpoint, on a user request, or because the active premise was falsified.
+It closes the old phase first with status, evidence, stop reason, and next action; then
+it declares the new workflow, primary focus, objective, expected output, validation,
+kill condition, fallback, start, and deadline.
+It does not relabel mixed work after the fact.
+
+Sessions 001–008 predate this workflow vocabulary.
+Their v2 phase rows are explicit retrospective reconstructions from the durable session
+record, not evidence that those workflows, focuses, clocks, or transitions were declared
+contemporaneously. Current and future phases are declared before work begins.
+
+The normal research cadence is not a mandate to traverse every workflow:
+
+```
+W1 research-survey ──> W2 factual-review ──> W3 insight-iteration
+                                               │
+                         missing reusable tool v
+W4 process-review ──> W7 pipeline-improvement ──> W2 ──> W6 research-loop
+        │                    │                              │
+        └─ accepted repair ──┘        W5 efficiency-loop ──┘
+                         promoted/high-risk result ──> W2 ──> W3
+
+launch/checkpoint ────> W10 review/planning/oversight ──> coordinated parallel work
+W1–W9 terminal work ──> W10 terminal closeout ──────────> selected coordinator
+confirmed defect wave ──> W9 remediation ────────────────┘
+
+result by others ──> W1 import ──> W2 validate ──> publish ──> answer the author
+```
+
+At any checkpoint, the human operator may choose the next phase, narrow the question, or
+stop. Long autonomous sessions use the same rule; autonomy changes the duration and
+controller, not permission to blur contracts.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

@@ -28,7 +28,9 @@ About 93% of recorded model-stream time used max or xhigh reasoning.
 The receipts do not identify how many of those tokens bought mathematics versus
 bookkeeping, so an exact waste percentage would be invented.
 
-The [session cost table](../../../SYNOPSIS.md#sessions-conducted) links the intervals.
+The
+[session cost table](../research/research-2026-10-01-s-n-program-chronicle.md#sessions-conducted)
+links the intervals.
 The totals above sum their `rollup.delta` fields, never their cumulative `before` or
 `after` snapshots. All eight receipts are live lower bounds with completion-attributed
 tokens. They exclude gaps, other task trees, and later work; they are not campaign

@@ -38658,157 +38658,176 @@ urls:
   status: forwarded
   target: atlas.html
 - path: synopsis.html
-  canonical: synopsis.html
-  kind: page
-  generator: devtools.render_overview:render_all
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-09-29'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: synopsis/experiments-conducted.html
-  canonical: synopsis/experiments-conducted.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: synopsis/handoff-record.html
-  canonical: synopsis/handoff-record.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: synopsis/n-11-end-to-end.html
-  canonical: synopsis/n-11-end-to-end.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: tutorial-advanced.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: tutorial-advanced.html
 - path: synopsis/references.html
-  canonical: synopsis/references.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: resources.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: resources.html
 - path: synopsis/sessions-conducted.html
-  canonical: synopsis/sessions-conducted.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: synopsis/terminology.html
-  canonical: synopsis/terminology.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: conventions.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: conventions.html
 - path: synopsis/the-cell-decomposition.html
-  canonical: synopsis/the-cell-decomposition.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: tutorial-advanced.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: tutorial-advanced.html
 - path: synopsis/the-corner-and-the-method-it-forced.html
-  canonical: synopsis/the-corner-and-the-method-it-forced.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: tutorial-advanced.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: tutorial-advanced.html
 - path: synopsis/the-defect-record.html
-  canonical: synopsis/the-defect-record.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: synopsis/the-hypothesis-registry.html
-  canonical: synopsis/the-hypothesis-registry.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: synopsis/the-lay-of-the-land-by-n.html
-  canonical: synopsis/the-lay-of-the-land-by-n.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: frontier.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: frontier.html
 - path: synopsis/the-problem.html
-  canonical: synopsis/the-problem.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: tutorial.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: tutorial.html
 - path: synopsis/the-program-at-a-glance.html
-  canonical: synopsis/the-program-at-a-glance.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: results.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: results.html
 - path: synopsis/the-program-so-far.html
-  canonical: synopsis/the-program-so-far.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: synopsis/theoretical-results.html
-  canonical: synopsis/theoretical-results.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: results.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: results.html
 - path: synopsis/what-is-built.html
-  canonical: synopsis/what-is-built.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: development.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: development.html
 - path: synopsis/where-this-stands.html
-  canonical: synopsis/where-this-stands.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: frontier.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: frontier.html
 - path: synopsis/workflow-entry-contracts.html
-  canonical: synopsis/workflow-entry-contracts.html
-  kind: page
-  generator: devtools.site_documents:chapter_pages
+  canonical: documentation.html
+  kind: forwarder
+  generator: devtools.render_overview:forwarder_pages
   producer: overview
   first_published: '2026-10-07'
   lastmod: '2026-10-22'
-  status: live
+  status: forwarded
+  target: documentation.html
 - path: t-018-explainer.md
   canonical: papers/n11-lower-bounds-explainer.md
   kind: copy

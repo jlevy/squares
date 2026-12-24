@@ -22,7 +22,7 @@ implementation status, or the validation instructions a contributor follows.
 | Source | Coverage |
 | --- | --- |
 | [TUTORIAL.md](../../../TUTORIAL.md) | All section headings and whole-file lexical/structural checks; close reading of the introduction, bounds, weighted-proof setup, fixed-angle LP argument, exactness and field discussion, capability limits, search strategy, current/open claims, and optimality-proof framework. Detailed later proof steps, notation tables, and references were inspected selectively. |
-| [SYNOPSIS.md](../../../SYNOPSIS.md) | Whole-file metrics and lexical checks; every section’s heading and opening assessed for structure and claim calibration. Close reading concentrated on current results, freshness labels, capability declarations, and the promotion pipeline. Long historical handoffs, generated tables, experiment histories, and individual proof claims received selective checks. |
+| [SYNOPSIS.md](../research/research-2026-10-01-s-n-program-chronicle.md) | Whole-file metrics and lexical checks; every section’s heading and opening assessed for structure and claim calibration. Close reading concentrated on current results, freshness labels, capability declarations, and the promotion pipeline. Long historical handoffs, generated tables, experiment histories, and individual proof claims received selective checks. |
 | [conventions.md](../../../conventions.md) | Close reading throughout, including evidence vocabulary, ownership, identifiers, provenance, and validation instructions. |
 | [development.md](../../../development.md) | All section headings and openings, whole-file checks, and close reading of setup, code placement, command semantics, validation tiers, and published-site guidance. Long timing histories, release procedures, and individual command recipes were inspected selectively. |
 | [operating-rules.md](../../../operating-rules.md) | Close reading of the rules and their evidence, with emphasis on current instructions versus dated measurements. Individual historical timings were not independently replayed. |
@@ -109,11 +109,13 @@ local/global/capture is the approach used for the oblique cases discussed here.
 Do not present it as necessary for every optimality proof.
 
 **TP-02 — High: reconcile current capability declarations.** Dimensions: P1, E2, R3, G2.
-Location: [SYNOPSIS.md, “What Is Built”](../../../SYNOPSIS.md#what-is-built), especially
-“Verification Capability Ladder,” “The proof lane,” and “Compiled acceleration.”
-The capability ladder says native point and threshold gates have complete distinct
-coverage methods. The following proof-lane list still says the interval branch-and-bound
-hook, LP duals as unavoidable-set generators, and any Lean formalization are unbuilt.
+Location:
+[SYNOPSIS.md, “What Is Built”](../research/research-2026-10-01-s-n-program-chronicle.md#what-is-built),
+especially “Verification Capability Ladder,” “The proof lane,” and “Compiled
+acceleration.” The capability ladder says native point and threshold gates have complete
+distinct coverage methods.
+The following proof-lane list still says the interval branch-and-bound hook, LP duals as
+unavoidable-set generators, and any Lean formalization are unbuilt.
 Elsewhere, the same document describes the weighted-certificate generator and the
 confirmed certificate methods.
 T-060’s current register entry also retains an October 6 Lean statement audit, with the
@@ -124,8 +126,9 @@ Reconcile each against its owning module or record, preserving genuine unexposed
 interfaces and incomplete replay work; date historical declarations explicitly.
 
 **TP-04 — Medium: separate current state from dated history.** Dimensions: P1, E2, E3,
-F1, G2, G3. Location: the [synopsis opening](../../../SYNOPSIS.md), “Current Handoff,”
-“Handoff Record,” and “Where This Stands.”
+F1, G2, G3. Location: the
+[synopsis opening](../research/research-2026-10-01-s-n-program-chronicle.md), “Current
+Handoff,” “Handoff Record,” and “Where This Stands.”
 The opening says Date 2026-10-01 and names an October 1 evidence cutoff, while the
 opening results account includes an October 5 replay and the current handoff links an
 October 10 plan. The closing “Where This Stands” opens with a September 22 state.

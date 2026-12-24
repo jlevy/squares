@@ -68,7 +68,6 @@ def test_visible_and_structured_ancestry_share_paths_and_escape_titles() -> None
         "results.html": ["Results", "Current <title>"],
         "profiles/person.html": ["About", navigation_title("profiles/"), "Current <title>"],
         "about.html": ["About", "Current <title>"],
-        "synopsis/problem.html": ["About", "Research Synopsis", "Current <title>"],
         "epistemics.html": [
             "Results",
             navigation_title("verification.html"),

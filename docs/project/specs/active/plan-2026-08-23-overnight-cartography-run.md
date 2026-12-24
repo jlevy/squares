@@ -71,8 +71,8 @@ decides which views expose mechanisms rather than decorate a report.
 
 A focus is a quality dimension, not a workflow.
 Before taking work, choose W1–W10 from the
-[workflow entry contracts](../../../../SYNOPSIS.md#workflow-entry-contracts), then
-declare the primary focus inside that phase.
+[workflow entry contracts](../../../../operating-rules.md#workflow-entry-contracts),
+then declare the primary focus inside that phase.
 A focus-only change starts another phase under the same workflow; a changed purpose
 starts a different workflow.
 W7, `pipeline-improvement`, owns reusable packing-pipeline capabilities, targeted
@@ -392,7 +392,7 @@ BC-354 stopped at Route A’s representation boundary, and BC-341 remains tentat
 a future W10 reselection and the complete Route A representation it still lacks.
 The current evidence, candidate dispositions, and post-W5 scientific order are in the
 synopsis’s
-[Research Program Status and Roadmap](../../../../SYNOPSIS.md#research-program-status-and-roadmap),
+[Research Program Status and Roadmap](../../research/research-2026-10-01-s-n-program-chronicle.md#research-program-status-and-roadmap),
 and
 [agenda-036](../../../../packing/campaign/agendas/agenda-036-n11-strategy-reset-roadmap.md)
 owns the disposition and scientific selection.
@@ -475,8 +475,9 @@ discharge Session 184’s certification debt on a qualifying frozen source, pres
 failed full checkpoint and scoped additive checks.
 The selected mathematical continuation is complete partner-pose coupling with matched
 replay profiling; run certification beside the separately registered proof work rather
-than waiting on CI. See [Current Handoff](../../../../SYNOPSIS.md#current-handoff) for
-the accepted evidence, exact scope and allocation boundaries.
+than waiting on CI. See
+[Current Handoff](../../research/research-2026-10-01-s-n-program-chronicle.md#current-handoff)
+for the accepted evidence, exact scope and allocation boundaries.
 
 ## The numeric runner launch gate
 

@@ -893,7 +893,6 @@ def published(
             *(render_overview.Page(name, text) for name, text in records.items()),
             *render_overview.forwarder_pages(),
             *(render_overview.Page(name, text) for name, text in result_pages.items()),
-            *site_documents.chapter_pages(),
         ]
         render_overview.write_site(root, files)
         (root / SOCIAL_CARD).write_bytes(card)
@@ -916,10 +915,9 @@ def test_every_page_the_site_publishes_carries_its_preview_by_its_kind(
         f"case records: each of {len(records)} carries one of each identity and card tag, "
         "agreeing with its address"
     ) in lines
-    chapters = site_documents.chapter_names()
-    for name in (*render_overview.PAGES, *result_pages, *chapters):
+    for name in (*render_overview.PAGES, *result_pages):
         assert f"{name}: one of each identity and card tag, agreeing with its address" in lines
-    pages = len(render_overview.PAGES) + len(records) + len(result_pages) + len(chapters)
+    pages = len(render_overview.PAGES) + len(records) + len(result_pages)
     assert f"each of {pages} pages has a description of its own" in lines
     # A forwarder to a page this build writes is held to that page's head; the papers'
     # are other builds' pages, held to theirs where the site is assembled.
@@ -942,7 +940,6 @@ def test_every_page_the_site_publishes_carries_its_preview_by_its_kind(
         *records,
         *(old for old, _ in render_overview.MOVED_PAGES),
         *result_pages,
-        *chapters,
         *(name for name in crawl_html if name.endswith(".html")),
     }
     assert {

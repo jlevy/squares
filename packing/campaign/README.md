@@ -5,9 +5,9 @@ This runbook defines the
 square-packing research program.
 It owns W6, `research-loop`: the contract every experiment round runs under—the
 question, metric vector, accept rule, and budget.
-The [synopsis](../../SYNOPSIS.md#workflow-entry-contracts) owns the ten workflow entry
-points and the distinction among campaign, series, session, experiment, round, and run.
-This runbook is frozen while rounds are running; see
+The [synopsis](../../operating-rules.md#workflow-entry-contracts) owns the ten workflow
+entry points and the distinction among campaign, series, session, experiment, round, and
+run. This runbook is frozen while rounds are running; see
 [what a runner may not do](#what-a-runner-may-not-do).
 
 The [research loop logbook](research-loop-logbook/README.md) gives each bounded

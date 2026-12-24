@@ -2802,7 +2802,7 @@ def shared_substitutions(facts: list[Facts], headline: Facts, default: Facts) ->
         "STROMQUIST_N26_REVIEW_URL": repo_url(
             REPO / "docs/project/research/research-2026-09-07-stromquist-n26-verification.md"
         ),
-        "WORKFLOWS_URL": repo_url(repo_links.SYNOPSIS, "#workflow-entry-contracts"),
+        "WORKFLOWS_URL": repo_url(repo_links.OPERATING_RULES, "#workflow-entry-contracts"),
         "PRINCIPLES_URL": repo_url(repo_links.README, "#operating-principles"),
         "EPISTEMICS_URL": repo_url(repo_links.EPISTEMICS),
         "TRUMP_SVG": best_packing_svg(),
