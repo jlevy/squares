@@ -1,0 +1,26 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/render_recent_results.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Lane ci9wlv (think-9wlv) keeps what render_recent_results.held answers for a case on the
+  Records it was asked of, so one render computes each case's holders once and not once
+  for every result that asks; held reads the records alone and its answers are unchanged.
+  Against main 466a11a5d3: devtools.compare_paper_renders --baseline origin/main with
+  render_recent_results.py swapped in, SQPACK_CHROMIUM /usr/bin/google-chrome: 55, 43, 43
+  and 43 files, byte-identical across its three renders of each paper. The 476 result
+  pages of the site, rendered with and without the change, have one SHA-256 over all their
+  names and text. No PDF was printed; each prints from that HTML. Every paper keeps its
+  version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

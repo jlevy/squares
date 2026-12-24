@@ -383,6 +383,13 @@ class Records:
     results: Mapping[str, Mapping[str, Any]]
     sources: Mapping[str, Mapping[str, Any]]
     cases: Mapping[int, Mapping[str, Any]]
+    answered: dict[int, Held] = field(
+        init=False, default_factory=dict, compare=False, repr=False
+    )
+    """What `held` has answered for these records, by case. `held` reads the records and
+    nothing else, so its answer for a case lasts as long as they do; a copy made with
+    `dataclasses.replace` starts empty, since this is no argument of the constructor.
+    One render of the result pages asked for the 324 cases 84,649 times (think-9wlv)."""
 
 
 def _scope(record: Mapping[str, Any]) -> list[int]:
@@ -550,7 +557,15 @@ def _upper_holders(n: int, bound: Mapping[str, Any] | None, records: Records) ->
 
 
 def held(n: int, records: Records) -> Held:
-    """Which entries case `n`'s four bounds rest on."""
+    """Which entries case `n`'s four bounds rest on, answered once for each of `records`'
+    cases (`Records.answered`)."""
+    kept = records.answered.get(n)
+    if kept is None:
+        kept = records.answered[n] = _held(n, records)
+    return kept
+
+
+def _held(n: int, records: Records) -> Held:
     case = records.cases[n]
     upper = case.get("verified_upper_bound")
     lower = _lower_holders(n, case["verified_lower_bound"], records, "lower")
