@@ -96,7 +96,7 @@ def test_synopsis_selects_release_parent_without_moving_changelog_baseline(
     context = validate.Context(
         deep=False, strict=False, jobs=1, inner_jobs=1, environment=environment
     )
-    assert validate._synopsis(context) == "checked"  # noqa: SLF001
+    assert validate._documentation_and_release(context) == "checked"  # noqa: SLF001
     assert tuple(commands[-1]) == (
         sys.executable,
         "-m",

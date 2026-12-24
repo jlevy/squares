@@ -110,7 +110,7 @@ increments. The current objective is either a material improvement to the $n = 1
 or a substantially simpler proof of `s(11) >= 3.82`.
 [Agenda 036](../../../../packing/campaign/agendas/agenda-036-n11-strategy-reset-roadmap.md)
 is the live controller, and the synopsis’s
-[Research Program Status and Roadmap](../../../../SYNOPSIS.md#research-program-status-and-roadmap)
+[Research Program Status and Roadmap](../../research/research-2026-10-01-s-n-program-chronicle.md#research-program-status-and-roadmap)
 is the reader-facing account.
 
 The transition has three separate blocks.

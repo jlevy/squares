@@ -62,7 +62,11 @@ def browser() -> Iterator[Any]:
 def _stand_ins(root: Path) -> None:
     """A stand-in page at each address of the site a forwarder sends a reader to."""
     for _, new in render_overview.MOVED_PAGES:
-        if not new.startswith("https://") and new not in {"atlas.html", "results.html"}:
+        if not new.startswith("https://") and new not in {
+            "atlas.html",
+            "frontier.html",
+            "results.html",
+        }:
             (root / new).parent.mkdir(parents=True, exist_ok=True)
             (root / new).write_text(STAND_IN, encoding="utf-8")
     # A registered individual-case target exercises selector forwarding separately
@@ -174,6 +178,7 @@ def _arrives(
 #: profile forwarder is written by one rule (`render_overview.forwarder_pages`), and
 #: `tests/test_render_contributors.py` holds each one's targets without a browser.
 PROFILE_SAMPLE = ("contributors/index.html", "contributors/walter-stromquist.html")
+SYNOPSIS_SAMPLE = ("synopsis.html", "synopsis/terminology.html")
 
 
 def _arrivals(root: str, *, canonical: bool = False) -> dict[str, str]:
@@ -185,8 +190,10 @@ def _arrivals(root: str, *, canonical: bool = False) -> dict[str, str]:
         old: f"{root}/{site_urls.canonical_path(moved[old]) if canonical else moved[old]}"
         for old in PROFILE_SAMPLE
     }
+    synopsis = {old: f"{root}/{moved[old]}" for old in SYNOPSIS_SAMPLE}
     return {
         **profiles,
+        **synopsis,
         "downloads.html": f"{root}/posters.html",
         "all-results.html": f"{root}/results.html",
         "recent-results.html": f"{root}/results.html",
@@ -212,7 +219,10 @@ def test_each_old_address_arrives_with_its_query_and_fragment(browser: Any, site
     unvisited = set(moved) - set(arrivals)
     assert set(arrivals) <= set(moved)
     assert unvisited
-    assert all(old.startswith(f"{render_overview.LEGACY_PROFILES_DIR}/") for old in unvisited)
+    assert all(
+        old.startswith((f"{render_overview.LEGACY_PROFILES_DIR}/", "synopsis/"))
+        for old in unvisited
+    )
     for old, target in arrivals.items():
         assert (
             _arrives(

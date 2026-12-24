@@ -2342,6 +2342,7 @@ def test_check_requires_a_forwarder_at_every_address_a_page_used_to_have(
         "n11-optimality/index.html",
         "cases.html",
         "cases/index.html",
+        *dict(render_overview.LEGACY_SYNOPSIS_PAGES),
         *profiles,
     }
     assert {old: moved[old] for old in profiles} == profiles

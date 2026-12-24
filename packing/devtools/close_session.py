@@ -66,7 +66,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SESSIONS = ROOT / "campaign" / "agent-sessions"
 USAGE = ROOT / "campaign" / "resource-usage"
 REPORT = ROOT / "campaign" / "session-close-report.yaml"
-SYNOPSIS = ROOT.parent / "SYNOPSIS.md"
 
 TERMINAL = {"completed", "stopped"}
 CLAUDE_CONTRACT = "packing.squares:ClaudeEfficiencyRollup/v1"
@@ -529,144 +528,6 @@ def render_report() -> str:
     return "\n".join(lines) + "\n"
 
 
-BEGIN = "<!-- BEGIN GENERATED: session-close-report (devtools.close_session) -->"
-END = "<!-- END GENERATED: session-close-report -->"
-
-
-def render_synopsis_block() -> str:
-    """The reader-facing view of the same join, for `SYNOPSIS.md`.
-
-    The dataset is the full report and this is not a second copy of it: it carries the
-    campaign totals, the sessions that actually have a measurement, and the size of the gap.
-    Forty-four rows of dashes would be the full report and would not be worth reading, which
-    is the distinction between complete and clean.
-
-    Tables only, and deliberately. Flowmark formats this repository's prose and rewraps any
-    paragraph it finds, so a paragraph emitted here would have two owners: the formatter
-    would rewrap it on commit and the drift check would then demand it back. That is not
-    hypothetical -- `make format-check` reported `SYNOPSIS.md` would be reformatted on the
-    first render that included prose. Everything explanatory lives in the hand-written
-    section around this block, where flowmark owns it outright.
-    """
-    sessions = load_sessions()
-    owners: dict[str, set[str]] = {}
-    for ident, payload in sessions.items():
-        for ref in unique_resource_rollups(payload):
-            owners.setdefault(ref, set()).add(ident)
-    attributed = {
-        reference
-        for reference in owners
-        if (path := receipt_path(reference)) is not None and path.exists()
-    }
-    orphaned = usage_references() - attributed
-    measured_ids = sorted({ident for ids in owners.values() for ident in ids})
-    codex_names = {
-        receipt_reference(path)
-        for path in USAGE.glob("*.yaml")
-        if contract_of(path) == CODEX_CONTRACT
-    }
-    claude_names = usage_references() - codex_names
-
-    def row(label: str, figures: dict[str, int | float], *, bold: bool = False) -> str:
-        mark = "**" if bold else ""
-        cells = [
-            f"{figures['rollups']:,}",
-            f"{figures['turns']:,}",
-            f"{figures['tool_calls']:,}",
-            f"{figures['tool_errors']:,}",
-            f"{figures['one_off_code']:,}",
-            f"{figures['wall_hours']:,} h",
-        ]
-        return (
-            f"| {mark}{label}{mark} | " + " | ".join(f"{mark}{c}{mark}" for c in cells) + " |"
-        )
-
-    lines = [
-        BEGIN,
-        "",
-        "| Rollups | count | turns | tool calls | errors | one-off code | wall |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-        row("claimed by a session", sum_rollups(attributed)),
-        row("claimed by none", sum_rollups(orphaned)),
-        row("measured", sum_rollups(attributed | orphaned), bold=True),
-        "",
-        "| Session | Phases | Rollups | Turns | Tool calls | Errors | Wall |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    # A rollup declared by several sessions is charged to none of them. Charging it to each
-    # is what turned 43.7 hours into 117.9; charging it to the first would be arbitrary. It
-    # gets its own row, so the column adds up to the campaign figure above rather than
-    # needing a footnote saying why it does not.
-    shared = {name for name, ids in owners.items() if len(ids) > 1} & attributed & claude_names
-    claude_measured_ids = sorted(
-        {ident for name, ids in owners.items() if name in claude_names for ident in ids}
-    )
-    for ident in claude_measured_ids:
-        payload = sessions[ident]
-        declared = set(unique_resource_rollups(payload))
-        figures = sum_rollups(declared - shared)
-        lines.append(
-            f"| [{ident}]({link(ident)}) "
-            f"| {len(payload.get('workflow_phases') or [])} "
-            f"| {figures['rollups']} | {figures['turns']:,} | {figures['tool_calls']:,} "
-            f"| {figures['tool_errors']:,} | {figures['wall_hours']} h |"
-        )
-    if shared:
-        figures = sum_rollups(shared)
-        lines.append(
-            f"| *shared by {len(claude_measured_ids)} sessions* | — "
-            f"| {figures['rollups']} | {figures['turns']:,} | {figures['tool_calls']:,} "
-            f"| {figures['tool_errors']:,} | {figures['wall_hours']} h |"
-        )
-    declared_codex = sorted(codex_names & set(owners))
-    orphaned_codex = sorted(codex_names - set(owners))
-    lines += [
-        "",
-        (
-            "| Codex interval receipt | declaring sessions | model responses | agent time "
-            "| active union | wall window | live lower bound |"
-        ),
-        "| --- | --- | ---: | ---: | ---: | ---: | --- |",
-    ]
-    for reference in [*declared_codex, *orphaned_codex]:
-        path = receipt_path(reference)
-        assert path is not None
-        receipt = codex_receipt_summary(path)
-        claimants = ", ".join(sorted(owners.get(reference, set()))) or "unattributed"
-        lines.append(
-            f"| `{Path(reference).name}` | {claimants} | {receipt['model_responses']:,} "
-            f"| {receipt['agent_hours']} h | {receipt['active_union_hours']} h "
-            f"| {receipt['wall_hours']} h "
-            f"| {'yes' if receipt['snapshot_incomplete'] else 'no'} |"
-        )
-    lines += [
-        "",
-        "| Coverage | sessions |",
-        "| --- | ---: |",
-        f"| measured | {len(measured_ids)} |",
-        f"| unmeasured | {len(sessions) - len(measured_ids)} |",
-        f"| **total** | **{len(sessions)}** |",
-        "",
-        END,
-    ]
-    return "\n".join(lines)
-
-
-def link(ident: str) -> str:
-    """The session record's path, found rather than assumed: filenames carry a slug."""
-    matches = sorted(SESSIONS.glob(f"{ident}-*.md"))
-    target = matches[0] if matches else SESSIONS / f"{ident}.md"
-    return target.relative_to(ROOT.parent).as_posix()
-
-
-def splice_synopsis(text: str) -> str:
-    """Replace the generated block in place, refusing rather than guessing if it is absent."""
-    start, stop = text.find(BEGIN), text.find(END)
-    if start < 0 or stop < 0:
-        raise SystemExit(f"{SYNOPSIS.name} has no session-close-report block to fill")
-    return text[:start] + render_synopsis_block() + text[stop + len(END) :]
-
-
 def finalize_agenda_views(agenda_id: str) -> None:
     """Regenerate every derived campaign and reader view at a W10 boundary."""
     subprocess.run(
@@ -748,10 +609,8 @@ def _run(options: argparse.Namespace) -> int:
         if options.agenda:
             finalize_agenda_views(options.agenda)
         report_text = render_report()
-        synopsis_text = splice_synopsis(SYNOPSIS.read_text(encoding="utf-8"))
         REPORT.write_text(report_text, encoding="utf-8")
-        SYNOPSIS.write_text(synopsis_text, encoding="utf-8")
-        print(f"wrote {REPORT.relative_to(ROOT.parent)} and the {SYNOPSIS.name} view")
+        print(f"wrote {REPORT.relative_to(ROOT.parent)}")
         status = report(options.session)
         # Printed here rather than left to a second command anyone can forget. `OR-9` says
         # the pull request leads with what the branch cost, and the moment that block is
@@ -789,11 +648,6 @@ def _run(options: argparse.Namespace) -> int:
                     REPORT.read_text(encoding="utf-8") if REPORT.exists() else "",
                     render_report(),
                 ),
-                (
-                    SYNOPSIS.relative_to(ROOT.parent).as_posix(),
-                    SYNOPSIS.read_text(encoding="utf-8"),
-                    splice_synopsis(SYNOPSIS.read_text(encoding="utf-8")),
-                ),
             )
             if current != wanted
         ]
@@ -802,7 +656,7 @@ def _run(options: argparse.Namespace) -> int:
                 print(f"{name} has drifted; run devtools.close_session --render")
             return 1
         count = len(load_sessions())
-        print(f"  the close report and its synopsis view agree with {count} sessions")
+        print(f"  the close report agrees with {count} sessions")
 
     return report(options.session)
 

@@ -516,7 +516,7 @@ Settings changes and other open PRs remain separately attributable work.
 
 ## References
 
-- [W5 contract](../../../../SYNOPSIS.md#workflow-entry-contracts) and
+- [W5 contract](../../../../operating-rules.md#workflow-entry-contracts) and
   [workflow overview](../../../../README.md#workflow-entry-points).
 - [Validation loops](../../../../development.md#validation-loops),
   [gate budgets](../../../../packing/devtools/gate-budgets.yaml), and

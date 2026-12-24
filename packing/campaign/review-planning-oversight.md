@@ -60,8 +60,8 @@ writers stop at the existing
    frozen criteria. Publish the checkpoint and name its next entry.
    Do not create an experiment just to count planning as research.
 
-These steps use the existing [work units](../../SYNOPSIS.md#work-units-and-records) and
-[control records](../../SYNOPSIS.md#identifiers-and-control-records).
+These steps use the existing [work units](../../conventions.md#work-units-and-records)
+and [control records](../../conventions.md#identifiers-and-control-records).
 Programs and parallel groups are labels on BC items; they need no separate registry.
 The plan supplies rationale, not another live queue.
 Sessions record execution, not a second copy of the agenda.

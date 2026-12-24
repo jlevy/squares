@@ -2126,7 +2126,7 @@ def test_workflow_evidence_selection_keeps_only_existing_referenced_files(
     outside = tmp_path / "outside.yml"
     outside.write_text("name: outside the workflow root\n")
     (workflows / "escape.yml").symlink_to(outside)
-    document = tmp_path / "SYNOPSIS.md"
+    document = tmp_path / "README.md"
     document.write_text(
         "[needed](.github/workflows/needed.yml)\n"
         "[again](.github/workflows/needed.yml)\n"
@@ -2243,7 +2243,7 @@ def test_research_outputs_are_pruned_but_linked_evidence_still_counts(
     needed = output / "required.json"
     needed.write_text('{"retained":true}\n')
     (output / "unreferenced-checkpoint.json").write_text("0" * 100_000)
-    document = tmp_path / "SYNOPSIS.md"
+    document = tmp_path / "README.md"
     document.write_text("[required](packing/results/exp-268/required.json)\n")
     monkeypatch.setattr(controls, "REPO", tmp_path)
     monkeypatch.setattr(controls, "ROOT", packing)
@@ -2280,7 +2280,7 @@ def test_session185_selected_output_prune_is_exact_and_keeps_declared_inputs(
     sibling.mkdir()
     sibling_evidence = sibling / "unique.json"
     sibling_evidence.write_text('{"unique":true}\n')
-    document = tmp_path / "SYNOPSIS.md"
+    document = tmp_path / "README.md"
     document.write_text(f"[required](packing/results/{name}/required.json)\n")
     monkeypatch.setattr(controls, "REPO", tmp_path)
     monkeypatch.setattr(controls, "ROOT", packing)
@@ -2355,7 +2355,7 @@ def test_session186_regional_receipt_prune_is_exact_and_copyback_survives(
     sibling.write_text("unique sibling evidence\n")
     descriptor = output / "descriptor.json"
     descriptor.write_text('{"premise":true}\n')
-    document = tmp_path / "SYNOPSIS.md"
+    document = tmp_path / "README.md"
     document.write_text(f"[declared input](packing/results/{output.name}/{name})\n")
     monkeypatch.setattr(controls, "REPO", tmp_path)
     monkeypatch.setattr(controls, "ROOT", packing)
@@ -2431,7 +2431,7 @@ def test_session186_diagnostic_output_prune_preserves_declared_copyback(
     receipt.write_text('{"diagnostic":true}\n')
     sibling = receipt.with_name(receipt.name + ".other")
     sibling.write_text("retained sibling\n")
-    document = tmp_path / "SYNOPSIS.md"
+    document = tmp_path / "README.md"
     document.write_text(f"[declared input](packing/{relative})\n")
     monkeypatch.setattr(controls, "REPO", tmp_path)
     monkeypatch.setattr(controls, "ROOT", packing)
@@ -2881,72 +2881,6 @@ def test_unmutated_results_checker_is_green_inside_a_worker(
         check=False,
     )
     assert completed.returncode == 0, completed.stdout + completed.stderr
-
-
-def test_synopsis_snapshot_is_clean_before_its_registered_mutation(
-    control_snapshot: tuple[Path, set[Path]], monkeypatch: pytest.MonkeyPatch
-) -> None:
-    # Main measured this call at 14.44s against the 12s quick-lane ceiling. The snapshot
-    # and its selection are shared setup; the real clean check, mutation and restoration
-    # remain measured here, with no relaxed ceiling or slow-lane deferral.
-    tree, copied_targets = control_snapshot
-    work = tree / HERE
-    synopsis = tree / "SYNOPSIS.md"
-    original = synopsis.read_bytes()
-    environment = controls.control_environment(tree, tree / "synopsis-baseline-pycache")
-    baseline = subprocess.run(
-        [sys.executable, "-m", "devtools.check_synopsis"],
-        cwd=work,
-        env=environment,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert baseline.returncode == 0, baseline.stdout + baseline.stderr
-
-    for name in ("deep-gate.yml", "branch-mergeability.yml"):
-        relative = Path(".github/workflows") / name
-        assert (tree / relative).read_bytes() == (controls.REPO / relative).read_bytes()
-    copied_workflows = {
-        path.relative_to(tree)
-        for path in (tree / ".github/workflows").rglob("*")
-        if path.is_file()
-    }
-    # The workflows a checked document links, and the wall workflows declared outright.
-    declared = {
-        path.relative_to(controls.REPO)
-        for path in COPY_SEPARATELY
-        if path.is_relative_to(controls.REPO / ".github/workflows")
-    }
-    assert copied_workflows == declared | {
-        path for path in copied_targets if path.is_relative_to(".github/workflows")
-    }
-
-    spec = safe_load((ROOT / "devtools/controls.yaml").read_text())
-    control = next(
-        item
-        for item in spec["controls"]
-        if item["name"] == "synopsis - dateline duplicates volatile campaign progress"
-    )
-    outcomes: list[controls.CommandOutcome] = []
-
-    def capture(
-        command: str, *, cwd: Path, environment: dict[str, str], timeout_seconds: float
-    ) -> controls.CommandOutcome:
-        outcome = run_control_command(
-            command,
-            cwd=cwd,
-            environment=environment,
-            timeout_seconds=timeout_seconds,
-        )
-        outcomes.append(outcome)
-        return outcome
-
-    monkeypatch.setattr(controls, "run_control_command", capture)
-    assert controls.run_one(control, tree) == (True, "")
-    assert len(outcomes) == 1
-    assert "dead link" not in outcomes[0].stdout + outcomes[0].stderr
-    assert synopsis.read_bytes() == original
 
 
 def test_control_targets_cannot_escape_the_private_snapshot(tmp_path: Path) -> None:
@@ -3779,7 +3713,7 @@ def test_duplicate_stdout_prune_preserves_canonical_and_declared_input(
     receipt.write_text('{"duplicate":true}\n')
     scientific = receipt.with_name(retained.name)
     scientific.write_bytes(receipt.read_bytes())
-    document = tmp_path / "SYNOPSIS.md"
+    document = tmp_path / "README.md"
     document.write_text(f"[declared input](packing/{relative}/{receipt.name})\n")
     monkeypatch.setattr(controls, "REPO", tmp_path)
     monkeypatch.setattr(controls, "ROOT", packing)

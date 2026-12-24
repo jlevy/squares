@@ -193,7 +193,6 @@ name: Certificate page
       - TUTORIAL.md
       - TUTORIAL-ADVANCED.md
       - README.md
-      - SYNOPSIS.md
       - conventions.md
       - attribution.md
       - development.md

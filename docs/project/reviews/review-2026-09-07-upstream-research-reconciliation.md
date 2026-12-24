@@ -441,7 +441,8 @@ and
 ## Agenda Status and Parallel Work
 
 These are recorded agenda statuses, not inferred completion from PR titles.
-The [agenda map](../../../SYNOPSIS.md) is the generated inventory.
+The [agenda map](../research/research-2026-10-01-s-n-program-chronicle.md) is the
+generated inventory.
 
 | Agendas | Recorded status | Retained result or remaining commitment |
 | --- | --- | --- |

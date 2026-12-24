@@ -99,8 +99,8 @@ No normal workflow may need to cite this file.
 The project already has the right broad architecture:
 
 - [`README.md`](../../../../README.md) is the compact operating charter and entry point;
-- [`SYNOPSIS.md`](../../../../SYNOPSIS.md) owns detailed current state, workflow
-  contracts, terminology, and capability boundaries;
+- [`SYNOPSIS.md`](../../research/research-2026-10-01-s-n-program-chronicle.md) owns
+  detailed current state, workflow contracts, terminology, and capability boundaries;
 - [`frontier/`](../../../../packing/frontier/README.md) holds one structured case per
   $n$;
 - [`campaign/`](../../../../packing/campaign/README.md) records hypotheses, experiments,
@@ -446,8 +446,9 @@ This plan is a `general-improvement` framework redesign, not a W4 process review
 It changes mathematical assurance, data contracts, reader surfaces, tools, and only the
 process needed to keep those parts coherent.
 
-The [workflow entry points](../../../../SYNOPSIS.md#workflow-entry-contracts) remain the
-routing layer. W1 is a research survey: it assembles and sources the state of knowledge.
+The [workflow entry points](../../../../operating-rules.md#workflow-entry-contracts)
+remain the routing layer.
+W1 is a research survey: it assembles and sources the state of knowledge.
 W6 runs preregistered experiments and proof searches.
 For routine single-purpose work, choosing an entry point is a lightweight routing
 decision: record the workflow, objective, intended artifact, and focused check where the
@@ -796,7 +797,7 @@ promotion while it is unresolved.
 ## References
 
 - [Packing exploration README](../../../../README.md)
-- [Packing synopsis](../../../../SYNOPSIS.md)
+- [Packing synopsis](../../research/research-2026-10-01-s-n-program-chronicle.md)
 - [Packing conventions](../../../../conventions.md)
 - [Frontier map](../../../../packing/frontier/README.md)
 - [Campaign runbook](../../../../packing/campaign/README.md)

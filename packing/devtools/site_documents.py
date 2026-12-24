@@ -167,13 +167,6 @@ DOCUMENTS: tuple[SiteDocument, ...] = (
         "with the evidence and significance levels used in the result register.",
     ),
     _document(
-        repo_links.SYNOPSIS,
-        "synopsis.html",
-        "Synopsis",
-        "The square packing research record, organized in chapters: methods, "
-        "theoretical results, experiments, defects, and current research priorities.",
-    ),
-    _document(
         repo_links.CONVENTIONS,
         "conventions.html",
         "Conventions",
@@ -537,7 +530,7 @@ def render_document(
         ),
         # A long report gets the contents rail and a short one does not, by kpress's
         # own length rule, so every report keeps one layout either way.
-        toc=False if document.name == "synopsis.html" else "auto",
+        toc="auto",
         trust_mode="sanitized",
         strict_anchors=True,
         rewrite_body=rewrite,
@@ -674,9 +667,6 @@ def site_documents() -> dict[str, Page]:
     tree = repository_tree()
     report = LinkReport()
     pages = {doc.name: render_document(doc, tree=tree, report=report) for doc in DOCUMENTS}
-    synopsis, chapters = synopsis_parts(pages["synopsis.html"])
-    pages["synopsis.html"] = synopsis
-    pages.update({page.name: page for page in chapters})
     problems = unresolved(pages, report)
     if problems:
         listing = "\n  ".join(problems)
@@ -686,136 +676,24 @@ def site_documents() -> dict[str, Page]:
     return pages
 
 
-def chapter_names() -> tuple[str, ...]:
-    """Stable chapter declarations, derived from the synopsis's section names."""
-    text = (REPO / repo_links.SYNOPSIS).read_text(encoding="utf-8")
-    headings = re.findall(r"^## (.+)$", text, re.MULTILINE)
-    return tuple(
-        "synopsis/" + re.sub(r"[^a-z0-9]+", "-", heading.lower()).strip("-") + ".html"
-        for heading in headings
-    )
+def document_metas() -> dict[str, render_overview.PageMeta]:
+    """Page metadata for reader documents, matching what `kpress_page` writes."""
+    from devtools import site_navigation  # noqa: PLC0415
 
-
-def synopsis_parts(full: Page) -> tuple[Page, list[Page]]:
-    """Static thematic chapters and exact visible landings for all published fragments.
-
-    Splitting rendered HTML preserves kpress's heading and footnote identifiers. Each
-    historic anchor on synopsis.html names its chapter link, so it works without script.
-    """
-    from devtools.paper_front import source_actions  # noqa: PLC0415
-
-    article = _ARTICLE.search(full.html)
-    if article is None:
-        raise SystemExit("synopsis.html has no article")
-    opened = re.search(r'<div class="kpress-prose[^"]*">', article[0])
-    if opened is None:
-        raise SystemExit("synopsis.html has no prose column")
-    prose = article[0][opened.end() :].removesuffix("</div></div></article>")
-    headings = list(re.finditer(r"<h2\b[^>]*>.*?</h2>", prose, re.DOTALL))
-    names = chapter_names()
-    if len(names) != len(headings):
-        raise SystemExit("synopsis chapter declarations differ from rendered sections")
-    chapters = []
-    links = []
-    introduction = prose[: headings[0].start()]
-    used: set[str] = set()
-    for index, (name, heading) in enumerate(zip(names, headings, strict=True)):
-        end = headings[index + 1].start() if index + 1 < len(headings) else len(prose)
-        content = prose[heading.start() : end]
-        title = html.unescape(re.sub(r"<[^>]+>", "", heading[0])).strip()
-        ids = element_ids("<article>" + content + "</article>")
-        links.append(f'<li><a href="{name}">{html.escape(title)}</a></li>')
-        labels = {
-            match[1]: html.unescape(re.sub(r"<[^>]+>", "", match[2]))
-            for match in re.finditer(
-                r'<h[1-6]\b[^>]*id="([^"]+)"[^>]*>(.*?)</h[1-6]>', content, re.DOTALL
-            )
-        }
-        for anchor in sorted(ids - used):
-            escaped = html.escape(anchor, quote=True)
-            label = html.escape(labels.get(anchor, anchor))
-            links.append(
-                f'<li id="{escaped}"><a href="{name}#{escaped}">'
-                f"{html.escape(title)}: {label}</a></li>"
-            )
-        used.update(ids)
-        previous = (
-            f'<a rel="prev" href="{names[index - 1]}">Previous chapter</a>' if index else ""
+    return {
+        doc.name: render_overview.PageMeta(
+            site_navigation.navigation_title(doc.name, doc.title),
+            doc.description,
+            doc.name,
+            kind=doc.kind,
         )
-        following = (
-            f'<a rel="next" href="{names[index + 1]}">Next chapter</a>'
-            if index + 1 < len(names)
-            else ""
-        )
-        nav = (
-            f'<nav aria-label="Synopsis chapters">{previous} '
-            f'<a href="synopsis.html">All chapters</a> {following}</nav>'
-        )
-        # Footnotes keep their body in the last source section. A cross-chapter target
-        # is resolved after every chapter's anchor map has been collected below.
-        body = (
-            f"<article>{source_actions(REPO / repo_links.SYNOPSIS)}"
-            f"<h1>{html.escape(title)}</h1>{nav}{content}{nav}</article>"
-        )
-        meta = render_overview.PageMeta(
-            f"Synopsis: {title}",
-            (
-                f"Square packing research synopsis: {title.lower()}. "
-                "Methods, evidence and the recorded state of the research program."
-            )[:160],
-            name,
-            structured_data=(
-                render_overview.breadcrumb_data(
-                    ("Home", "index.html"), ("Synopsis", "synopsis.html"), (title, name)
-                ),
-            ),
-        )
-        chapters.append(render_overview.static_content_page(body, meta=meta, current="github"))
-    targets = {anchor: page.name for page in chapters for anchor in element_ids(page.html)}
-    moved = []
-    for page in chapters:
-
-        def target(match: re.Match[str], name: str = page.name) -> str:
-            anchor = html.unescape(match[1])
-            destination = targets.get(anchor)
-            if destination is None or destination == name:
-                return match[0]
-            path = posixpath.relpath(destination, posixpath.dirname(name))
-            return f'href="{path}#{html.escape(anchor, quote=True)}"'
-
-        moved.append(Page(page.name, re.sub(r'href="#([^"]+)"', target, page.html)))
-    landing = (
-        introduction + "<p>The research synopsis is organized in chapters. "
-        "A link to an earlier section lands on its chapter below; open the "
-        "chapter to read the section.</p><ol>" + "".join(links) + "</ol>"
-    )
-    meta = next(doc for doc in DOCUMENTS if doc.name == "synopsis.html")
-    index = render_overview.static_content_page(
-        "<article>" + landing + "</article>",
-        meta=render_overview.PageMeta(
-            meta.title,
-            meta.description,
-            meta.name,
-            structured_data=(
-                render_overview.breadcrumb_data(
-                    ("Home", "index.html"), ("Synopsis", "synopsis.html")
-                ),
-            ),
-        ),
-        current="github",
-    )
-    return index, moved
+        for doc in DOCUMENTS
+    }
 
 
 def document_files() -> dict[str, bytes]:
-    """Reader documents require no model files; chapter HTML holds complete content."""
+    """Reader documents require no model files."""
     return {}
-
-
-def chapter_pages() -> list[Page]:
-    """The declared synopsis chapters as complete pages."""
-    pages = site_documents()
-    return [pages[name] for name in chapter_names()]
 
 
 def tutorial_page() -> Page:

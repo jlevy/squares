@@ -87,18 +87,23 @@ BANNER = (
 POST_AGENDA_CLOSEOUT_FROM = "agenda-015"
 POST_AGENDA_DOCUMENTS = {
     "README.md",
-    "SYNOPSIS.md",
     "TUTORIAL.md",
     "conventions.md",
     "development.md",
     "operating-rules.md",
 }
+HISTORICAL_POST_AGENDA_DOCUMENTS = POST_AGENDA_DOCUMENTS | {"SYNOPSIS.md"}
 #: Paths that closed historical agendas legitimately recorded in `closeout.changes`
-#: before those checkers were retired (think-e0pd).
+#: before those documents and checkers were retired (think-e0pd, think-6o6w).
 RETIRED_HISTORICAL_PATHS = frozenset(
     {
+        "SYNOPSIS.md",
         "packing/devtools/render_document_map.py",
+        "packing/devtools/check_synopsis.py",
+        "packing/devtools/render_results_headline.py",
         "packing/tests/test_render_document_map.py",
+        "packing/tests/test_results_headline.py",
+        "packing/tests/test_synopsis_handoff.py",
     }
 )
 OUTCOME_DISPOSITIONS = {
@@ -705,7 +710,10 @@ def check(  # noqa: C901 - a flat list of record invariants, each a few lines; s
             )
             if duplicates:
                 problems.append(f"{name}: documentation review repeats {duplicates}")
-            if set(documented) != POST_AGENDA_DOCUMENTS:
+            if set(documented) not in (
+                POST_AGENDA_DOCUMENTS,
+                HISTORICAL_POST_AGENDA_DOCUMENTS,
+            ):
                 problems.append(
                     f"{name}: documentation review covers {sorted(set(documented))}, "
                     f"expected {sorted(POST_AGENDA_DOCUMENTS)}"

@@ -85,8 +85,8 @@ Three things can happen, and all three are results:
 ## Why the per-step cell record is the point
 
 The value curve alone would only re-measure
-[T-3](../../../SYNOPSIS.md#the-corner-and-the-method-it-forced), whose corner at
-$a^{\ast}$ is already confirmed by
+[T-3](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#the-corner-and-the-method-it-forced),
+whose corner at $a^{\ast}$ is already confirmed by
 [exp-010](../series/series-000-smoke-and-calibration/experiments/exp-010-angle-kink-n11.md).
 What is new is the sequence of active cells along the path.
 A path crossing few canonical cell events says this continuation used few serialized

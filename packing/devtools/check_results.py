@@ -112,7 +112,6 @@ FRONTIER = ROOT / "frontier"
 #: account of the same progress.
 READER_TIER = (
     REPO / "README.md",
-    REPO / "SYNOPSIS.md",
     ROOT / "devtools" / "templates" / "overview-article.md",
     ROOT / "devtools" / "templates" / "about-article.md",
     ROOT / "devtools" / "templates" / "atlas-article.md",

@@ -17,8 +17,8 @@ The rest has an owner, and is not repeated here:
   lineage credit, project and tool attribution, and case-specific exceptions.
 - [The frontier README](../frontier/README.md#adding-or-reviewing-a-result) owns the
   rules and fields of the records.
-- [The synopsis](../../SYNOPSIS.md#result-import-and-efficient-confirmation) owns the
-  workflow contracts, and how a W2 phase chooses and prices a check.
+- [The synopsis](../../operating-rules.md#result-import-and-efficient-confirmation) owns
+  the workflow contracts, and how a W2 phase chooses and prices a check.
 - [New Result Publication](documentation-pass.md#new-result-publication) owns the
   commands that render and check a changed record.
 
@@ -1082,7 +1082,7 @@ refuses one in either.
 
 A case record’s two upper lanes hold one certificate, that of the case’s **house best
 packing**, which the synopsis defines under
-[The measurements](../../SYNOPSIS.md#the-measurements).
+[The measurements](../../conventions.md#the-measurements).
 At every count the house best packing is the smallest of the current one and every
 packing whose certificate has passed [stage 4](#stage-4-validate), whoever found it: a
 validated packing smaller than the house best packing replaces it, and a larger one

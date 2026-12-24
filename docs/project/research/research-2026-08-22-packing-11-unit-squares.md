@@ -173,9 +173,9 @@ checked.
 **What had not changed by 2026-08-30.** `s(11)` was still unsolved.
 The upper bound was Trump’s 1979 packing, the lower bound was still `2 + 4/√5`, and
 roughly `0.088` still separated them.
-The [synopsis](../../../SYNOPSIS.md#what-is-built) carries the current state of every
-capability named here; this section records only which of this report’s open items the
-project has since answered for itself.
+The [synopsis](research-2026-10-01-s-n-program-chronicle.md#what-is-built) carries the
+current state of every capability named here; this section records only which of this
+report’s open items the project has since answered for itself.
 
 ## Historical Report Body (2026-08-25)
 

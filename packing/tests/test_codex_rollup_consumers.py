@@ -446,34 +446,16 @@ def test_close_report_refuses_missing_or_malformed_unmeasured_terminal_states(
         closer.render_report()
 
 
-def test_live_session_without_a_rollup_is_not_labeled_as_historically_closed(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
-    sessions = {"session-088": {"status": "in_progress", "resource_rollups": []}}
-    monkeypatch.setattr(closer, "load_sessions", lambda: sessions)
-    monkeypatch.setattr(closer, "USAGE", tmp_path)
-    rendered = closer.render_synopsis_block()
-    assert "| measured | 0 |" in rendered
-    assert "| unmeasured | 1 |" in rendered
-    assert "| **total** | **1** |" in rendered
-    assert "closed before" not in rendered
-    assert sessions["session-088"]["status"] == "in_progress"
-
-
 def test_close_render_uses_cumulative_branch_cost_even_with_session_detail(
     monkeypatch, tmp_path: Path
 ) -> None:
     packing = tmp_path / "packing"
     packing.mkdir()
     report_path = packing / "report.yaml"
-    synopsis_path = tmp_path / "SYNOPSIS.md"
-    synopsis_path.write_text("synopsis", encoding="utf-8")
     calls: list[tuple[str, str | None]] = []
     monkeypatch.setattr(closer, "ROOT", packing)
     monkeypatch.setattr(closer, "REPORT", report_path)
-    monkeypatch.setattr(closer, "SYNOPSIS", synopsis_path)
     monkeypatch.setattr(closer, "render_report", lambda: "report\n")
-    monkeypatch.setattr(closer, "splice_synopsis", lambda text: text)
     monkeypatch.setattr(closer, "report", lambda _session_id: 0)
     monkeypatch.setattr(closer, "current_branch", lambda: "codex/example")
     monkeypatch.setattr(
@@ -519,14 +501,10 @@ def test_close_render_validates_branch_cost_before_writing_views(
     packing = tmp_path / "packing"
     packing.mkdir()
     report_path = packing / "report.yaml"
-    synopsis_path = tmp_path / "SYNOPSIS.md"
     report_path.write_text("old report\n", encoding="utf-8")
-    synopsis_path.write_text("old synopsis\n", encoding="utf-8")
     monkeypatch.setattr(closer, "ROOT", packing)
     monkeypatch.setattr(closer, "REPORT", report_path)
-    monkeypatch.setattr(closer, "SYNOPSIS", synopsis_path)
     monkeypatch.setattr(closer, "render_report", lambda: "new report\n")
-    monkeypatch.setattr(closer, "splice_synopsis", lambda _text: "new synopsis\n")
     monkeypatch.setattr(closer, "current_branch", lambda: "codex/example")
     monkeypatch.setattr(
         closer,
@@ -536,7 +514,6 @@ def test_close_render_validates_branch_cost_before_writing_views(
 
     assert closer.main(["--render"]) == 1
     assert report_path.read_text(encoding="utf-8") == "old report\n"
-    assert synopsis_path.read_text(encoding="utf-8") == "old synopsis\n"
 
 
 def test_agenda_closeout_renders_results_files_and_one_successor() -> None:

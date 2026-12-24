@@ -39,20 +39,6 @@ REGISTRATION_DATE = "2026-10-26"
 HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
-    "synopsis/the-program-at-a-glance.html": (
-        950_000,
-        (
-            "Main measures 749,619 bytes on 13 December 2026 with the reviews of #1218 "
-            "and #1227, 381 under the earlier ceiling of 750,000, and the two reviews "
-            "of #1224 and #1225 bring it to 750,294: about 340 bytes for one review "
-            "row. Wave 2D (#1344 review and T-454) measures 852,681 bytes in hosted CI "
-            "on 20 December 2026 (ceiling 900,000), and on 24 December 2026 after "
-            "merging main (d3f703d449) and registering T-469..T-476 (think-0qvx) it "
-            "measures 899,480 bytes locally (520 bytes under 900,000), so the ceiling "
-            "moves to 950,000 as a measured choice leaving 50,520 bytes of headroom, "
-            "well inside the hard limit. How the page scales is think-3d9e."
-        ),
-    ),
     "news.html": (
         900_000,
         (
@@ -1074,7 +1060,6 @@ def derive_registry(previous: Sequence[SiteURL] | None = None) -> list[SiteURL]:
         paper_front,
         render_contributors,
         render_overview,
-        site_documents,
     )
     from devtools.check_source_coverage import scope_contains  # noqa: PLC0415
     from devtools.render_n11_lower_bounds_explainer import COMPOSITE_ASSETS  # noqa: PLC0415
@@ -1289,13 +1274,6 @@ def derive_registry(previous: Sequence[SiteURL] | None = None) -> list[SiteURL]:
                 lastmod=day,
             )
             for path in paths()
-        ]
-    if chapters := getattr(site_documents, "chapter_names", None):
-        rows += [
-            _new_row(
-                path, "page", "overview", "devtools.site_documents:chapter_pages", lastmod=day
-            )
-            for path in chapters()
         ]
     retained = {row.path: row for row in previous or ()}
     current: dict[str, SiteURL] = {}

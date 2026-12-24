@@ -30,8 +30,10 @@ reverse: a pass that starts from the prose inherits the prose’s mistakes.
   Does it teach the problem before the tooling?
   Does a reader who finishes it know what this project can and cannot certify, and can
   they say why the reported and verified bounds differ?
-- [`SYNOPSIS.md`](../../SYNOPSIS.md): the technical account.
-  Does the readiness table match [What Is Built](../../SYNOPSIS.md#what-is-built)?
+- [`SYNOPSIS.md`](../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md):
+  the technical account.
+  Does the readiness table match
+  [What Is Built](../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#what-is-built)?
   Does the handoff point at work that exists, on beads that exist?
   Are the defect aggregates the generated ones?
 - [`conventions.md`](../../conventions.md): Is every `[checked]` claim still checked by

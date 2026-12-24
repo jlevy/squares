@@ -353,7 +353,7 @@ The angle-and-slide sheet containing that face has side $1+5\sqrt2/4$, above
 $s(5)=2+\sqrt2/2$. It describes a different configuration from Göbel’s global optimum.
 An exact second-order obstruction rules out one proposed escape direction from that
 sheet; the complete nonlinear component remains unclassified
-([the retained account](SYNOPSIS.md#terminology)).
+([the retained account](conventions.md#terminology)).
 
 Göbel’s optimum has a separate result: **T-012** proves that its only infinitesimal
 motion, rotation of the middle square, is obstructed at second order; **T-014** proves
@@ -759,8 +759,8 @@ every support branch, including ties, abnormal Fritz–John cases, zero multipli
 inactive inequalities, and rattlers, followed by a global completeness argument.
 Describing that proof object does not establish it.
 
-The [synopsis capability ladder](SYNOPSIS.md#verification-capability-ladder) owns the
-current implementation status and separates built paths, ordinary engineering, and
+The [verification capability ladder](conventions.md#verification-capability-ladder) owns
+the current implementation status and separates built paths, ordinary engineering, and
 mathematically contingent steps.
 `packing-validate --list`, run from `packing/`, is the live command inventory.
 [Section 8](#8-results-and-open-questions) records the claims actually established, with
@@ -1419,8 +1419,8 @@ The
 records how the five dots were found; the exact replay and transfer review establish the
 covering claim.
 
-To follow $n = 11$ past this tutorial’s scope, read the synopsis’s
-[`n = 11`, End to End](SYNOPSIS.md#n--11-end-to-end).
+To follow $n = 11$ past this tutorial’s scope, read the archived chronicle’s
+[`n = 11`, End to End](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#n--11-end-to-end).
 That section is a dated account of the case before T-060 settled it.
 It covers the ceilings these certificate languages reach, the external certificate that
 held the verified lower bound before T-060, and why the strict-core counting
@@ -1446,8 +1446,9 @@ route’s numbers, records and status, and nothing below is a result about the c
 The strict-core counting certificates developed above prove $s(n) \ge L$ below the known
 side.
 Their strict shrink and budget mechanism cannot reach that side, for the reason the
-synopsis’s [`n = 11` account](SYNOPSIS.md#n--11-end-to-end) gives.
-The exclusion-and-capture route to proving optimality has three parts.
+chronicle’s
+[`n = 11` account](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#n--11-end-to-end)
+gives. The exclusion-and-capture route to proving optimality has three parts.
 
 - **The local half.** Nothing near the known packing is smaller: every packing whose
   coordinates lie within an explicit radius of it, in a sense the theorem makes precise,
@@ -1735,13 +1736,13 @@ A result first established here may be **apparently novel**: new to the best of 
 project’s knowledge from its retained source search.
 That is an assessment of the search done, not an assertion of priority.
 External review is a separate attribute and must be supported by its own record.
-The synopsis’s
-[Assurance, Methods, and Claims](SYNOPSIS.md#assurance-methods-and-claims) owns the
+[Assurance, Methods, and Claims](conventions.md#assurance-methods-and-claims) owns the
 definition and the one-place list of apparently novel results.
-For $n = 11$ in particular, [`n = 11`, End to End](SYNOPSIS.md#n--11-end-to-end) keeps,
-as a dated account from before T-060 settled the case, the bracket as it then stood,
-what each result does and does not prove, and the hypotheses and ideas then open, under
-the same distinctions.
+For $n = 11$ in particular,
+[`n = 11`, End to End](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#n--11-end-to-end)
+keeps, as a dated account from before T-060 settled the case, the bracket as it then
+stood, what each result does and does not prove, and the hypotheses and ideas then open,
+under the same distinctions.
 
 ### Established
 
@@ -1868,8 +1869,8 @@ Item 7 awaits the complete replays named in the register for each report.
 
 Every word below is used narrowly here, and each earns a row by being one a general
 reader would otherwise read loosely.
-Symbols are in [§10](#10-notation), and [`SYNOPSIS.md`](SYNOPSIS.md#terminology) is the
-authority for everything it defines.
+Symbols are in [§10](#10-notation), and [`conventions.md`](conventions.md#terminology)
+is the authority for everything it defines.
 Several rows below are local to this document: the covering-LP terms introduced above,
 **terminal set**, which the synopsis uses without defining, and **feasibility
 tolerance**, which belongs to the solver rather than to the project.
@@ -2154,7 +2155,7 @@ An optional system is used only to rederive one constant.
 
 | If you want | Read |
 | --- | --- |
-| the state of the program, and every result with its status | [`SYNOPSIS.md`](SYNOPSIS.md) |
+| the state of the program, and every result with its status | [`RESULTS.md`](packing/frontier/RESULTS.md) and [`STATUS.md`](packing/frontier/STATUS.md) |
 | the two reported proofs of $s(17)$ and what each still waits on | [The `n = 17` case record](packing/frontier/n-017.md) |
 | this project’s own route to an $n = 17$ optimality proof, suspended on 13 October 2026, with its numbers, records and status | [The `n = 17` explainer](docs/project/guides/n17-optimality-explainer.md) |
 | what is in the directory and how to run it | [`README.md`](README.md) |
@@ -2162,7 +2163,7 @@ An optional system is used only to rederive one constant.
 | the mutable size-by-size experiment priority queue | [Basin confidence ladder](packing/campaign/agendas/agenda-001-basin-confidence-ladder.md) |
 | what has gone wrong and what now stops it recurring | [`defects.md`](defects.md) |
 | the mathematics of $s(11)$ in depth | [Packing 11 Unit Squares](docs/project/research/research-2026-08-22-packing-11-unit-squares.md) |
-| the whole $n = 11$ story before T-060, from what a proof must do to what was left | [`n = 11`, End to End](SYNOPSIS.md#n--11-end-to-end) |
+| the whole $n = 11$ story before T-060, from what a proof must do to what was left | [`n = 11`, End to End](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#n--11-end-to-end) |
 | how record packings are constructed, searched, refined and certified | [How Record Square Packings Are Found](https://squaremath.org/papers/square-packing-methods-survey.html) |
 | implementation methods and solver tooling | [Algorithms and Tooling](docs/project/research/research-2026-08-22-square-packing-algorithms-and-tooling.md) |
 | why pointing should beat scaling | [A Search Philosophy](docs/project/research/research-2026-08-23-search-philosophy-and-landscape-cartography.md) |

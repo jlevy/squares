@@ -2291,7 +2291,7 @@ defects:
     and explicitly leaves trajectory orientations and larger-budget behavior open.
   regression: none
   recurrence_of: D-057
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-083
   title: A finite-quench residual was called evidence of attraction through epsilon 0.1
   date: '2026-08-24'
@@ -2860,7 +2860,7 @@ defects:
     ledger after source formatting was complete.
   regression: tools/check_synopsis.py derives registry, defect, class, open and unprotected counts from source artifacts
   bead: think-f82b
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-108
   title: A direct piercing-number application was missing from the method history
   date: '2026-08-24'
@@ -3561,7 +3561,7 @@ defects:
     their sources; review still checks the prose evidence boundary when a new result
     kind is introduced.
   bead: think-uxj5
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-136
   title: A branch linearization was mislabeled as the true Bouligand tangent
   date: '2026-08-24'
@@ -4261,7 +4261,7 @@ defects:
     scalar.
   regression: The synopsis consistency check rejects a stated hypothesis count that disagrees with the registry.
   bead: think-j8tv
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-162
   title: The small-n golden convergence labels hid unsettled fixed-cell evaluations
   date: '2026-08-24'
@@ -4692,7 +4692,7 @@ defects:
     The ledger and synopsis checks derive 24 rounds, one agenda, and the exp-024 roll-up;
     the basin-event gate replays the current n=3 and n=4 controls.
   bead: think-lghr
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-176
   title: The orientation tutorial promoted special-case angle evidence into general structure
   date: '2026-08-24'
@@ -4743,7 +4743,7 @@ defects:
     remove the measured LP and wrapper cost, and require profiling before acceleration.
   regression: none
   bead: think-frq1
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-178
   title: The orientation tutorial left project-specific theorem claims unbound to evidence
   date: '2026-08-24'
@@ -4850,7 +4850,7 @@ defects:
   regression: none
   recurrence_of: D-034
   bead: think-balp
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-182
   title: The strategy tutorial excluded safe loss shaping and all repeated endpoint hits
   date: '2026-08-24'
@@ -4933,7 +4933,7 @@ defects:
     tools/check_synopsis.py counts both tables independently; a negative control
     duplicates one cost row and requires the check to fail.
   bead: think-h1wm
-  recorded_in: packing/devtools/check_synopsis.py
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-185
   title: The synopsis carried stale defect-direction and gate-detector aggregates
   date: '2026-08-24'
@@ -4957,7 +4957,7 @@ defects:
     Focused negative controls change each displayed aggregate and require
     tools/check_synopsis.py to report the derived mismatch.
   bead: think-m3io
-  recorded_in: packing/devtools/check_synopsis.py
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-186
   title: The first angle-sheet bound omitted slide motion from one projection
   date: '2026-08-24'
@@ -5367,7 +5367,7 @@ defects:
     check_synopsis.py derives the total and gate count from defects.yaml; the mutation
     control changes the rendered aggregate and requires that checker to reject it.
   bead: think-ur1q
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-201
   title: Two mutation controls retained pre-integration expected diagnostics
   date: '2026-08-24'
@@ -5584,7 +5584,7 @@ defects:
     objective rather than the campaign's only question.
   regression: none
   bead: think-bl42
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-209
   title: The legacy-series summary stopped at 35 of 36 experiments
   date: '2026-08-24'
@@ -5658,7 +5658,7 @@ defects:
     factual corrections while keeping review read-only by default.
   regression: none
   bead: think-h0wf
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-212
   title: The workflow prose turned a primary focus into an exclusive focus
   date: '2026-08-24'
@@ -5959,7 +5959,7 @@ defects:
     the earlier independently observed receipts in the merge-review evidence.
   regression: none
   bead: think-r10n
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-224
   title: A focused negative-control replay omitted the gate-managed Python environment
   date: '2026-08-24'
@@ -6108,7 +6108,7 @@ defects:
   regression: devtools/check_synopsis.py derives and checks all five status aggregates
   recurrence_of: D-028
   bead: think-qzik
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-230
   title: Top-level synopsis claims exceeded the scope of the detailed lane evidence
   date: '2026-08-24'
@@ -6135,7 +6135,7 @@ defects:
     that states the safe use and named boundary of each layer and links to its owner.
   regression: none
   bead: think-47fc
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-231
   title: The synopsis checker omitted hypotheses with multiword statuses
   date: '2026-08-24'
@@ -6162,7 +6162,7 @@ defects:
     devtools/check_synopsis.py checks the seven ledger-derived open-question rows and
     aggregate.
   bead: think-kbmb
-  recorded_in: packing/devtools/check_synopsis.py
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-232
   title: An unfrozen lint command rewrote the packing dependency lockfile
   date: '2026-08-24'
@@ -6260,7 +6260,7 @@ defects:
     devtools.check_synopsis rejects the removed operational paths from the living
     synopsis, and the canonical packing-validate command exercises their replacements.
   bead: think-gk2b
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-236
   title: A completed timeout fix remained outstanding in the defect and launch records
   date: '2026-08-24'
@@ -6332,7 +6332,7 @@ defects:
     while component identity and every census-derived claim remain inadmissible.
   regression: none
   bead: think-1pf9
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-239
   title: Validation steps have no outer deadline or process-group cleanup
   date: '2026-08-24'
@@ -8069,7 +8069,7 @@ defects:
     and require the complete validation surface at the repair checkpoint.
   regression: uv run --frozen python -m devtools.check_synopsis
   bead: think-u6pz
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-306
   title: Four aggregate mutation controls retained stale exact anchors
   date: '2026-08-25'
@@ -8403,7 +8403,7 @@ defects:
     evidence head, README cold-start link, active launch paragraph, and retired D-203
     guidance; the README-link mutation control rehearses the failure.
   bead: think-m8kv
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-320
   title: Deep golden validation treated YAML line wrapping as scientific drift
   date: '2026-08-25'
@@ -8476,7 +8476,7 @@ defects:
     soundness error.
   regression: none
   bead: think-7qck
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-323
   title: The reader-first frontier view discarded long exact forms
   date: '2026-08-25'
@@ -8551,7 +8551,7 @@ defects:
   regression: test_handoff_cell_is_selected_from_the_latest_session_action
   recurrence_of: D-319
   bead: think-z96r
-  recorded_in: packing/devtools/check_synopsis.py
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-326
   title: A second unprotected-fix aggregate escaped the single-match drift check
   date: '2026-08-25'
@@ -8576,7 +8576,7 @@ defects:
     every occurrence of the aggregate phrase instead of accepting the first match.
   regression: test_unprotected_fix_claims_rejects_stale_duplicate
   bead: think-8mkk
-  recorded_in: packing/devtools/check_synopsis.py
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-327
   title: The timeout documentation split another compound adjective after its hyphen
   date: '2026-08-25'
@@ -8748,7 +8748,7 @@ defects:
     devtools.check_synopsis rounds comparison, plus a controls.yaml cell that mutates
     one row and expects the checker to name it.
   bead: think-ojgc
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-334
   title: A hand-copied no-regression count drifted beside a sentence promising no drift
   date: '2026-08-25'
@@ -8774,7 +8774,7 @@ defects:
     none automated for prose restatements; the computed aggregates around it stay
     checker-enforced.
   bead: think-aihj
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-335
   title: The tutorial's moduli figure went unexplained and its axis collided with the text
   date: '2026-08-25'
@@ -8878,7 +8878,7 @@ defects:
     mutation for each; the existing per-hypothesis round-count check covers H-023.
   recurrence_of: D-107
   bead: think-mu50
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-338
   title: The atlas handoff bypassed the declared SVG exposition gallery
   date: '2026-08-26'
@@ -8905,7 +8905,7 @@ defects:
     devtools.check_svg_rendering enforces both the inline-gallery subset and the
     per-surface exposition examples; all 83 controls pass.
   bead: think-eyix
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-339
   title: The retained chunk census depended on platform libm rounding
   date: '2026-08-26'
@@ -10212,7 +10212,7 @@ defects:
     artifacts first and the documents second, because a pass that starts from the prose
     inherits the prose's mistakes. `BC-078` is the first pass run that way.
   bead: think-eb29
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-373
   title: The identity acceptance rule named only controls whose answer was one
   date: '2026-08-30'
@@ -14519,7 +14519,7 @@ defects:
     difference at the precision it is written to.
   regression: packing/tests/test_synopsis_handoff.py
   status: fixed
-  recorded_in: SYNOPSIS.md
+  recorded_in: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - id: D-453
   title: Every open case body rounded its bound to nearest, and so stated one stronger than is proved
   date: '2026-09-05'

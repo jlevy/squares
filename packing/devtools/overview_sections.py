@@ -2245,11 +2245,6 @@ DOCUMENTS: tuple[tuple[str, str, str], ...] = (
         "What the project is, how it works, and where to start.",
     ),
     (repo_links.EPISTEMICS, "Epistemics", "How each result is verified, confirmed and scored."),
-    (
-        repo_links.SYNOPSIS,
-        "The Synopsis",
-        "The full research record: methods, claims and status.",
-    ),
     (repo_links.CONVENTIONS, "Conventions", "Record formats, identifiers and naming."),
     (repo_links.DEVELOPMENT, "Development", "Building, testing and validating the code."),
 )

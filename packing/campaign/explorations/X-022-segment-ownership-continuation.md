@@ -37,7 +37,8 @@ Their preparation is included in session 110’s usage; session 112 measures int
 and subsequent work from 2026-09-08T23:23:55Z, without charging that preparation twice.
 
 The certified bracket remains unchanged, approximately 3.8100257236 to 3.8770835900;
-[SYNOPSIS](../../../SYNOPSIS.md#the-problem) carries the exact source-backed bounds.
+[SYNOPSIS](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#the-problem)
+carries the exact source-backed bounds.
 The working side is q = 96/25. No local result here decides whether eleven squares fit.
 
 ## What the local proofs establish

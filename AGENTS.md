@@ -324,10 +324,10 @@ The repository is split by audience rather than by topic.
 
 **The root holds what a reader wants**, where it is visible on arrival:
 [`README.md`](README.md) as the front door, then [`TUTORIAL.md`](TUTORIAL.md),
-[`SYNOPSIS.md`](SYNOPSIS.md), [`conventions.md`](conventions.md),
-[`development.md`](development.md), the generated [`defects.md`](defects.md), and
-`docs/project/`, one directory per kind: guides, handoffs, postmortems, research,
-reviews and specs.
+[`TUTORIAL-ADVANCED.md`](TUTORIAL-ADVANCED.md), [`conventions.md`](conventions.md),
+[`operating-rules.md`](operating-rules.md), [`development.md`](development.md), the
+generated [`defects.md`](defects.md), and `docs/project/`, one directory per kind:
+guides, handoffs, postmortems, research, reviews and specs.
 
 **[`packing/`](packing/) holds the general library, data, and research record**: the
 `sqpack` package and its tests, the developer tools, the Rust search engine, the

@@ -178,91 +178,6 @@ controls:
   run: python3 -m devtools.render_operating_rules --check
   expect: "rule ids are not contiguous from OR-1"
 
-- name: synopsis - dateline duplicates volatile campaign progress
-  file: ../SYNOPSIS.md
-  replace: ["**Date:**", "**Date:** after a campaign checkpoint;"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "Date dateline repeats campaign progress"
-
-# The registry table repeats the ledger's per-hypothesis totals verbatim. H-023
-# silently lagged exp-039 this way (D-333), so the rounds column is now compared
-# row by row and this control rehearses one row going stale.
-- name: synopsis - registry rounds column lagging the ledger
-  file: ../SYNOPSIS.md
-  replace: ["classifiable | 14 | 106m agent", "classifiable | 13 | 106m agent"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "H-021 shows 13 rounds, ledger counts 14"
-
-# `expect` deliberately stops before the count. This control encoded the live round
-# total twice -- once in `replace`, once in `expect` -- and the two rot differently: a
-# stale `replace` fails loudly, because its search string no longer matches and the
-# mutation cannot be applied, while a stale `expect` degrades quietly into "failed, but
-# not with the expected message", which reads as a broken control rather than a moved
-# corpus. That is what happened when the count went 59 -> 64; the same anchor now moves
-# with the registered corpus. One place tracking the corpus is enough, and it should be
-# the one that announces itself.
-- name: synopsis - narrative round aggregate lagging the ledger
-  file: ../SYNOPSIS.md
-  replace: ["There are 246 rounds", "There are 999 rounds"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "registered-round aggregate is not"
-
-- name: synopsis - numerical result promoted past a formal prerequisite
-  file: ../SYNOPSIS.md
-  replace: ["leaves H-024 unresolved", "refutes H-024"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "exp-012 must leave H-024 unresolved"
-
-- name: synopsis - README cold-start link drifts from current handoff
-  file: ../README.md
-  replace: ["SYNOPSIS.md#current-handoff", "SYNOPSIS.md#workflow-entry-contracts"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "README.md: does not route cold starts to SYNOPSIS current handoff"
-
-- name: synopsis - duplicate experiment cost row
-  file: ../SYNOPSIS.md
-  replace:
-    - "| exp-030 | 1 seed, 20 s | 20.062 s | 5 m | criterion | `56bf66c` |"
-    - |-
-      | exp-030 | 1 seed, 20 s | 20.062 s | 5 m | criterion | `56bf66c` |
-      | exp-030 | 1 seed, 20 s | 20.062 s | 5 m | criterion | `56bf66c` |
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "exp-030 appears 2 times in the cost table"
-
-- name: synopsis - soundness direction aggregate drifting from the log
-  file: ../SYNOPSIS.md
-  replace: ["soundness defects pointed in the *flattering*", "soundness defects pointed in the *conservative*"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "soundness-direction aggregate is not"
-
-- name: synopsis - gate detector aggregate drifting from the log
-  file: ../SYNOPSIS.md
-  replace: ["automated gate has caught", "automated gate has missed"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "gate-detector aggregate is not"
-
-- name: synopsis - hypothesis status row drifting from the ledger
-  file: ../SYNOPSIS.md
-  # Count-free, so registering a hypothesis does not silently disarm the control.
-  replace: ["| Hypotheses | ", "| Hypotheses | 9"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "research-status row 'Hypotheses'"
-
-- name: synopsis - readiness dashboard detached from a canonical owner
-  file: ../SYNOPSIS.md
-  replace:
-    - "[Where This Stands](#where-this-stands), then run"
-    - "[Where This Stands](#what-is-built), then run"
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "readiness dashboard is detached from canonical source '#where-this-stands'"
-
-- name: synopsis - unprotected-fix count drifting from the log
-  file: defects.yaml
-  replace: ["    to coincide with an in-progress round.\n  regression: none\n  bead: think-5zwm\n",
-            "    to coincide with an in-progress round.\n  regression: 'a check that does not exist'\n  bead: think-5zwm\n"]
-  run: uv run --frozen --quiet python -m devtools.check_synopsis
-  expect: "does not state the unprotected-fix count ("
-
 - name: gate - strict handover skips deep golden regeneration
   file: src/sqpack/cli/validate.py
   replace:
@@ -1346,12 +1261,6 @@ controls:
   replace: ["      classification: time-limited", "      classification: bounded-negative"]
   run: python3 -m sqpack.campaign.ledger check
   expect: "bounded-negative but gives disposition continue"
-
-- name: synopsis handoff - selected entry is replaced by another bead
-  file: ../SYNOPSIS.md
-  replace: ["**Selected next entry:** `think-7hy3`", "**Selected next entry:** `think-cyko`"]
-  run: python3 -m devtools.check_synopsis
-  expect: "exactly one canonical Selected next entry marker for think-7hy3"
 
 - name: session handoff - observed end precedes its start
   file: campaign/agent-sessions/session-128-research-state-rollup.md

@@ -13,7 +13,6 @@ scope: >
 documents:
   # Standalone root, guide, runbook, and component documents
   - {path: README.md, role: orientation, authority: definitive, lifecycle: maintained}
-  - {path: SYNOPSIS.md, role: technical-synthesis, authority: definitive, lifecycle: maintained}
   - {path: TUTORIAL-ADVANCED.md, role: tutorial, authority: supporting, lifecycle: maintained}
   - {path: TUTORIAL.md, role: tutorial, authority: supporting, lifecycle: maintained}
   - {path: attribution.md, role: conventions, authority: definitive, lifecycle: maintained}
@@ -107,14 +106,14 @@ documents:
   - {path: packing/frontier/STATUS.md, role: generated-view, authority: generated, lifecycle: generated}
   - {path: packing/frontier/VERIFIERS.md, role: generated-view, authority: generated, lifecycle: generated}
   # Explicit supersession overrides (override matching collection defaults)
-  - {path: docs/project/handoffs/handoff-2026-08-23-basin-identity-and-two-reviews.md, role: handoff, authority: record, lifecycle: superseded, superseded_by: SYNOPSIS.md}
-  - {path: docs/project/handoffs/handoff-2026-08-23-quench-spine.md, role: handoff, authority: record, lifecycle: superseded, superseded_by: SYNOPSIS.md}
-  - {path: docs/project/handoffs/handoff-2026-09-06-post-381-t2-t10-continuation.md, role: handoff, authority: record, lifecycle: superseded, superseded_by: SYNOPSIS.md}
+  - {path: docs/project/handoffs/handoff-2026-08-23-basin-identity-and-two-reviews.md, role: handoff, authority: record, lifecycle: superseded, superseded_by: docs/project/research/research-2026-10-01-s-n-program-chronicle.md}
+  - {path: docs/project/handoffs/handoff-2026-08-23-quench-spine.md, role: handoff, authority: record, lifecycle: superseded, superseded_by: docs/project/research/research-2026-10-01-s-n-program-chronicle.md}
+  - {path: docs/project/handoffs/handoff-2026-09-06-post-381-t2-t10-continuation.md, role: handoff, authority: record, lifecycle: superseded, superseded_by: docs/project/research/research-2026-10-01-s-n-program-chronicle.md}
   - {path: docs/project/reviews/review-2026-08-23-engineering-loops-and-efficiency.md, role: review, authority: record, lifecycle: superseded, superseded_by: development.md}
   - {path: docs/project/reviews/review-2026-08-23-experiment-loop-and-campaign.md, role: review, authority: record, lifecycle: superseded, superseded_by: packing/campaign/README.md}
-  - {path: docs/project/reviews/review-2026-08-23-mathematical-frontier-strategy.md, role: review, authority: record, lifecycle: superseded, superseded_by: SYNOPSIS.md}
-  - {path: docs/project/reviews/review-2026-08-23-response-to-pr15-review.md, role: review, authority: record, lifecycle: superseded, superseded_by: SYNOPSIS.md}
-  - {path: docs/project/reviews/review-2026-08-23-square-packing-program-and-pr14.md, role: review, authority: record, lifecycle: superseded, superseded_by: SYNOPSIS.md}
+  - {path: docs/project/reviews/review-2026-08-23-mathematical-frontier-strategy.md, role: review, authority: record, lifecycle: superseded, superseded_by: docs/project/research/research-2026-10-01-s-n-program-chronicle.md}
+  - {path: docs/project/reviews/review-2026-08-23-response-to-pr15-review.md, role: review, authority: record, lifecycle: superseded, superseded_by: docs/project/research/research-2026-10-01-s-n-program-chronicle.md}
+  - {path: docs/project/reviews/review-2026-08-23-square-packing-program-and-pr14.md, role: review, authority: record, lifecycle: superseded, superseded_by: docs/project/research/research-2026-10-01-s-n-program-chronicle.md}
   - {path: docs/project/reviews/review-2026-08-23-tooling-layout.md, role: review, authority: record, lifecycle: superseded, superseded_by: development.md}
   - {path: docs/project/reviews/review-2026-08-23-toolkit-docs-and-first-experiments.md, role: review, authority: record, lifecycle: superseded, superseded_by: packing/campaign/ledger.md}
   - {path: docs/project/reviews/review-2026-09-05-strategy-gpt-56-pro-gemini-grok.md, role: review, authority: record, lifecycle: superseded, superseded_by: packing/campaign/explorations/X-016-after-381-two-managers-one-proof-boundary.md}

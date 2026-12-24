@@ -406,8 +406,9 @@ At Session095’s handoff, the selected coordinating entry was BC-264 under `thi
 price one H114 feature family and its missing kernel-specific contract within a
 30-minute slice. This is the historical selection; the owner’s live session097 has since
 completed pricing and begun source-free implementation.
-The current [SYNOPSIS handoff](../../../SYNOPSIS.md#current-handoff) and owner record
-govern further dispatch; do not restart that original slice.
+The current
+[SYNOPSIS handoff](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#current-handoff)
+and owner record govern further dispatch; do not restart that original slice.
 BC265’s independent design is complete; a calibration falsifier has less direct value
 than this bound-capable mechanism and is not selected automatically.
 H101’s stronger common-support obstruction remains a conditional fallback without a

@@ -164,7 +164,7 @@ The ones that carry the most weight:
   `(16+5*sqrt(2))/3` and n = 295’s `(22+22*sqrt(2))/3` are.
   n = 11’s `root(P_trump11, …)`, which names its polynomial, is not this form.
 - Both upper lanes hold the certificate of the case’s **house best packing**, as the
-  [synopsis](../../SYNOPSIS.md#the-measurements) defines it.
+  [synopsis](../../conventions.md#the-measurements) defines it.
   By the import runbook’s [house rule](../campaign/result-import.md#the-house-rule), the
   pass that validates a smaller packing, whoever found it, adopts it as the house best
   packing and regularizes it in the same pull request.

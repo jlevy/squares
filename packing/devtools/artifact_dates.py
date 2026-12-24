@@ -46,7 +46,6 @@ deploy and never committed.
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -65,11 +64,9 @@ THRESHOLD_ARTICLE = TEMPLATES / "n11-threshold-bound-review-article.md"
 OPTIMALITY_ARTICLE = TEMPLATES / "n11-optimality-review-article.md"
 PACKING_METHODS_ARTICLE = TEMPLATES / "packing-methods-article.md"
 RESULTS = PACKING / "frontier/results.yaml"
-SYNOPSIS = REPO / "SYNOPSIS.md"
 #: The result each review reviews, whose publication is its "Original proof".
 THRESHOLD_RESULT = "T-037"
 OPTIMALITY_RESULT = "T-060"
-SYNOPSIS_DATE = re.compile(r"^\*\*Date:\*\* (\d{4}-\d{2}-\d{2})$", re.MULTILINE)
 
 
 def long_date(day: date | str) -> str:
@@ -314,7 +311,6 @@ def _record_rows() -> list[Row]:
     from devtools import render_overview  # noqa: PLC0415
 
     register = safe_load(RESULTS.read_text(encoding="utf-8"))
-    stated = SYNOPSIS_DATE.search(SYNOPSIS.read_text(encoding="utf-8"))
     film = next(
         entry
         for entry in release.PUBLICATION_HISTORY
@@ -335,16 +331,6 @@ def _record_rows() -> list[Row]:
             "results.yaml last_reviewed",
             "the day a reviewer says; no entry may be dated after it",
             held_by="typed; check_results refuses a later entry",
-        ),
-        Row(
-            "SYNOPSIS.md, Date",
-            stated.group(1) if stated else "none",
-            "typed in SYNOPSIS.md",
-            "the day its author says; one ISO date and nothing else",
-            held_by=(
-                "typed; check_synopsis holds its shape; the file last changed "
-                f"{last_change(SYNOPSIS) or 'on a day git cannot give here'}"
-            ),
         ),
     ]
 

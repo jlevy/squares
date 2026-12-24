@@ -59,7 +59,6 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
-from devtools.check_synopsis import check_links
 from devtools.repo_scope import tracked_files, vendored_directories
 from devtools.site_documents import shared_blocks
 from sqpack.yamlio import safe_load
@@ -68,10 +67,44 @@ ROOT = Path(__file__).resolve().parent.parent
 # The repository root. The reader-facing documents live there, not under packing/.
 REPO = ROOT.parent
 README = REPO / "README.md"
-SYNOPSIS = REPO / "SYNOPSIS.md"
+OPERATING_RULES = REPO / "operating-rules.md"
+CONVENTIONS = REPO / "conventions.md"
 RESEARCH = REPO / "docs/project/research"
 DEFECTS = ROOT / "defects.yaml"
 SESSION_SCHEMA = ROOT / "campaign/schemas/agent-session.schema.yaml"
+#: A Markdown link's target as `check_links` reads it, fragment included. The
+#: negative-control copier is tested against this pattern, not a copy of it.
+LINK_TARGET = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+
+
+def slugs(text: str) -> set[str]:
+    """GitHub-style heading anchors, plus any explicit `id="..."`."""
+    out = {
+        re.sub(r"[^a-z0-9\- ]", "", re.sub(r"<[^>]+>", "", h).lower()).strip().replace(" ", "-")
+        for h in re.findall(r"^#{1,6}\s+(.*)$", text, re.MULTILINE)
+    }
+    return out | set(re.findall(r'id="([^"]+)"', text))
+
+
+def check_links(text: str, doc: Path = README) -> list[str]:
+    """Relative links resolve, and fragments name a real heading."""
+    label = doc.name
+    problems = []
+    for target in LINK_TARGET.findall(text):
+        if target.startswith(("http://", "https://", "mailto:")):
+            continue
+        path, _, frag = target.partition("#")
+        if not path:  # in-document anchor
+            if frag not in slugs(text):
+                problems.append(f"{label}: no such section '#{frag}'")
+            continue
+        resolved = (doc.parent / path).resolve()
+        if not resolved.exists():
+            problems.append(f"{label}: dead link -> {target}")
+        elif frag and resolved.suffix == ".md" and frag not in slugs(resolved.read_text()):
+            problems.append(f"{label}: dead anchor -> {target}")
+    return problems
+
 
 WORK_UNITS = (
     "Packing exploration",
@@ -441,7 +474,8 @@ def scan_retired_workflow_identifiers(root: Path = REPO) -> TextScan:
 
 def check_work_model(text: str) -> list[str]:
     """Keep the human workflow entry points and machine contract in lockstep."""
-    synopsis = SYNOPSIS.read_text(encoding="utf-8")
+    operating_rules = OPERATING_RULES.read_text(encoding="utf-8")
+    conventions = CONVENTIONS.read_text(encoding="utf-8")
     schema = safe_load(SESSION_SCHEMA.read_text(encoding="utf-8"))
     properties = schema.get("properties", {})
     schema_workflows = (schema.get("$defs") or {}).get("workflow", {}).get("enum", [])
@@ -480,13 +514,13 @@ def check_work_model(text: str) -> list[str]:
         )
     for label, rows in (
         ("README.md", workflow_rows(text)),
-        ("SYNOPSIS.md", workflow_rows(synopsis)),
+        ("operating-rules.md", workflow_rows(operating_rules)),
     ):
         if rows != expected_rows:
             problems.append(
                 f"{label}: workflow table is {rows or 'missing'}, expected {expected_rows}"
             )
-        if fallback and fallback not in (text if label == "README.md" else synopsis):
+        if fallback and fallback not in (text if label == "README.md" else operating_rules):
             problems.append(f"{label}: does not name the {fallback} fallback")
     if phase_workflow.get("$ref") != "#/$defs/workflow":
         problems.append(
@@ -500,15 +534,15 @@ def check_work_model(text: str) -> list[str]:
 
     terminology = re.search(
         r"^### Work Units and Records\s*$\n(?P<body>.*?)(?=^###\s)",
-        synopsis,
+        conventions,
         re.MULTILINE | re.DOTALL,
     )
     if terminology is None:
-        problems.append("SYNOPSIS.md: has no Work Units and Records section")
+        problems.append("conventions.md: has no Work Units and Records section")
     else:
         body = terminology.group("body")
         problems.extend(
-            f"SYNOPSIS.md: does not define {term}"
+            f"conventions.md: does not define {term}"
             for term in WORK_UNITS
             if not re.search(rf"\*\*{re.escape(term)}(?:\.|\s|\()", body)
         )

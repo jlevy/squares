@@ -134,7 +134,6 @@ every claim is graded, and every defect is logged
 | [**Changelog**](CHANGELOG.md) | Noteworthy merged contributions and launched papers, PDFs, results and site features; also on [Changelog](https://squaremath.org/changelog.html), whose stories rated S3 and above are [News](https://squaremath.org/news.html) |
 | [**Basic tutorial**](TUTORIAL.md) | First-principles introduction to packings, bounds, rotation, overlap, and proof versus best-known results |
 | [**Advanced tutorial**](TUTORIAL-ADVANCED.md) | Linear programs, exact arithmetic, certificates, regularization, search, and global proofs |
-| [**Synopsis**](SYNOPSIS.md) | Current research status and roadmap, established results, terminology, workflow contracts, and handoff |
 | [**Results register**](packing/frontier/RESULTS.md) | Whole-result bounds, audits, structural theorems, and errata graded under [`epistemics.md`](epistemics.md) |
 | [**Frontier**](packing/frontier/STATUS.md) | One record per case for $n = 1\ldots324$, with reported and verified bounds kept separate |
 | [**Atlas**](packing/atlas/README.md) | Known-best and prospective packings, contact-scaffold enumeration, and deterministic renderings |
@@ -144,27 +143,26 @@ every claim is graded, and every defect is logged
 | [**Campaign record**](packing/campaign/README.md) | Hypotheses, preregistered experiments, session records, agendas, and generated ledger |
 | [**Defect log**](defects.md) | Generated record of defects, detection methods, fixes, and regressions |
 
-[`SYNOPSIS.md`](SYNOPSIS.md) is the technical root.
-Its [research-status roll-up](SYNOPSIS.md#research-program-status-and-roadmap)
-synthesizes the generated status table, results register,
+Current program status lives in the generated views: the
+[results register](packing/frontier/RESULTS.md),
+[frontier status table](packing/frontier/STATUS.md),
 [campaign ledger](packing/campaign/ledger.md),
 [agenda map](packing/campaign/agenda-map.md), and
 [session close report](packing/campaign/session-close-report.yaml).
-To resume work, use its [current handoff](SYNOPSIS.md#current-handoff), which names the
-owning work item and next bounded slice.
+For the historical August–October 2026 program chronicle (formerly `SYNOPSIS.md`), see
+[The `s(n)` Program Chronicle](docs/project/research/research-2026-10-01-s-n-program-chronicle.md).
 
 ## Getting Started
 
 Read [`TUTORIAL.md`](TUTORIAL.md) once for the mathematical orientation, then the
-synopsis’s
-[research status and roadmap](SYNOPSIS.md#research-program-status-and-roadmap) for
-current results and open work.
+[results register](packing/frontier/RESULTS.md) and
+[frontier status](packing/frontier/STATUS.md) for current results and open work.
 Run commands from `packing/`; the project uses Python 3.14 through `uv`.
 
 ### Essential Terminology
 
 These are the terms a reader encounters most often.
-The [synopsis terminology](SYNOPSIS.md#terminology) gives the full definitions.
+[`conventions.md`](conventions.md#terminology) gives the full definitions.
 
 | Term | Meaning |
 | --- | --- |
@@ -277,7 +275,7 @@ The Motion Lab is an exploratory instrument, not a citable research result.
 
 ## Reports
 
-These 45 research reports are the durable topical syntheses:
+These 46 research reports are the durable topical syntheses:
 
 | Report | Scope |
 | --- | --- |
@@ -306,6 +304,7 @@ These 45 research reports are the durable topical syntheses:
 | [s(12) Beyond Rescaling](docs/project/research/research-2026-10-02-s12-beyond-rescaling.md) | Daniel’s s(12) certificate scaled past #309 at a finer angle net, then re-weighted by linear programming to a candidate s(12) ≥ 15680000/3949423, with source-verifier receipts and controls |
 | [Where the Authors’ Measure Checkers Spend Their Time](docs/project/research/research-2026-10-02-author-checker-profile.md) | Function-level profiles of Tokoharu’s and Hiroaki Hosono’s outward-rounded checkers on one certificate per family, and what they imply for an independent verifier; withheld from that verifier’s clean-room implementers |
 | [Exact Arithmetic for Independent Verifiers](docs/project/research/research-2026-09-30-exact-arithmetic-verifier-performance.md) | Source-level comparison of Python and Rust rational arithmetic, native-library options, sampled profiles, and a controlled experiment measuring redundant normalization |
+| [The `s(n)` Program Chronicle (August–October 2026)](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | Frozen August–October 2026 technical chronicle formerly maintained at `SYNOPSIS.md` through the $n = 11$ global optimality settlement and early $n = 17$ intake |
 | [Fractional Packing, Duality, and the Next N11 Discriminators](docs/project/research/research-2026-09-10-x027-fractional-duality.md) | Exact full-unit transport, interior duality and density equivalence, finite witnesses, and the limits of fractional obstructions |
 | [Seven Corner Marks, Contact Components, and Relational Helpers](docs/project/research/research-2026-09-10-x027-structural-helpers.md) | New ownership and contact-component deductions, shared-owner consistency, and bounded segment-helper comparisons |
 | [Certificate Mechanisms After the N11 Fractional Ceilings](docs/project/research/research-2026-09-10-x027-certificate-mechanisms.md) | Recent bound gains, weighted and floor charges, geometric expressiveness tests, and the finite optimal-dual-face criterion |
@@ -328,14 +327,14 @@ These 45 research reports are the durable topical syntheses:
 | [The Best-Known n = 26 Packing](docs/project/research/research-2026-09-07-n26-best-known-audit.md) | Dated literature and source search, exact score normalization, and the limits of the best-known claim |
 
 The reports distinguish formal proof, finite numerical checks, and source reports.
-The [document map](SYNOPSIS.md#document-map) identifies every maintained guide, dated
-record, generated view, and superseded document.
+The [document map](docs/project/document-map.yaml) identifies every maintained guide,
+dated record, generated view, and superseded document.
 
 ## Autonomous Research Process
 
 The repository supports autonomous research without making process a substitute for
 evidence. The [operating rules](operating-rules.md),
-[workflow contracts](SYNOPSIS.md#workflow-entry-contracts), and
+[workflow contracts](operating-rules.md#workflow-entry-contracts), and
 [campaign runbook](packing/campaign/README.md) own the full rules.
 
 ### Assurance and Verification
@@ -357,8 +356,9 @@ Floating-point arithmetic can establish a strict positive gap, but a tolerance t
 accepts a true zero-gap contact also accepts a smaller overlap.
 Exact algebraic signs or outward-rounded intervals are therefore required before a
 contact-heavy witness becomes formally verified.
-The synopsis explains the full argument in
-[Why Exactness Is Not Optional](SYNOPSIS.md#why-exactness-is-not-optional).
+[`conventions.md`](conventions.md#why-exactness-is-not-optional) explains the full
+argument in
+[Why Exactness Is Not Optional](conventions.md#why-exactness-is-not-optional).
 
 Two retained witnesses illustrate these assurance levels.
 The Schadt $n = 29$ decimal pose passes its declared 300-digit numerical check, while
@@ -370,7 +370,7 @@ The per-case records ([`n = 29`](packing/frontier/n-029.md),
 
 Verification answers whether a proposed packing is valid.
 Proving it optimal is a different problem and requires a matching lower bound.
-The synopsis’s [capability ladder](SYNOPSIS.md#verification-capability-ladder)
+The [verification capability ladder](conventions.md#verification-capability-ladder)
 distinguishes what is built, what is ordinary engineering, and what remains
 mathematically contingent.
 
@@ -429,7 +429,7 @@ A bounded commitment says what would count as settling one attempt.
 A workflow phase says what kind of move is being executed now.
 One bead may require several commitments, one commitment may span several phases, and
 one phase may produce zero or several scientific records.
-The [work-unit definitions](SYNOPSIS.md#work-units-and-records),
+The [work-unit definitions](conventions.md#work-units-and-records),
 [campaign runbook](packing/campaign/README.md), and
 [agent-session guide](packing/campaign/agent-sessions/README.md) own the exact
 contracts.
@@ -437,8 +437,8 @@ contracts.
 ### Workflow Entry Points
 
 Choose the workflow whose durable result matches the task.
-The [synopsis](SYNOPSIS.md#workflow-entry-contracts) owns the complete entry, exit, and
-transition contracts.
+[`operating-rules.md`](operating-rules.md#workflow-entry-contracts) owns the complete
+entry, exit, and transition contracts.
 
 | ID | Workflow | Enter when | Durable result | Usual handoff |
 | --- | --- | --- | --- | --- |
@@ -478,11 +478,11 @@ Two lessons govern review:
 - The automated gate checks only rules someone encoded.
   No soundness defect in the log was caught by it.
 
-Current counts and detector statistics belong only in the generated defect log and the
-[synopsis defect section](SYNOPSIS.md#the-defect-record).
-Corrections follow [`conventions.md` §7](conventions.md#7-corrections): preserve the
-original record, add a dated correction that states what remains valid, and route any
-changed conclusion to the artifact that owns it.
+Current counts and detector statistics belong only in the generated defect log
+([`defects.md`](defects.md)). Corrections follow
+[`conventions.md` §7](conventions.md#7-corrections): preserve the original record, add a
+dated correction that states what remains valid, and route any changed conclusion to the
+artifact that owns it.
 
 ### The Autonomous Work Loop
 
@@ -515,12 +515,11 @@ Changing agents changes the driver, not the record or the evidence required for 
 | Document | Owns |
 | --- | --- |
 | This README | High-level orientation and the relationship among the layers |
-| [`SYNOPSIS.md`](SYNOPSIS.md) | Current research status and roadmap, technical state, workflow contracts, work-unit vocabulary, and handoff |
 | [`epistemics.md`](epistemics.md) | Whole-result V/C/S/N classifications, their executable boundary, and the policy for results by others: scope, import, and reply |
 | [`docs/project/policies/regularization-policy.md`](docs/project/policies/regularization-policy.md) | What a regularized drawing or register regularization must satisfy, how it is reviewed and adjusted, and how it is credited |
-| [`conventions.md`](conventions.md) | IDs, filenames, artifact shape, evidence fields, provenance, corrections, and the boundary between machine checks and review |
+| [`conventions.md`](conventions.md) | IDs, filenames, artifact shape, evidence fields, terminology, verification capability ladder, provenance, corrections, and the boundary between machine checks and review |
 | [`attribution.md`](attribution.md) | Contributor identities, personal and project credits, credit text and lineage, PDF bylines, and exceptions |
-| [`operating-rules.md`](operating-rules.md) | How sessions choose, divide, validate, and hand off work |
+| [`operating-rules.md`](operating-rules.md) | How sessions choose, divide, validate, and hand off work, and the complete W1–W10 workflow entry contracts |
 | [Campaign runbook](packing/campaign/README.md) | Hypothesis and experiment mechanics, clocks, budgets, verdicts, and routing |
 | [Result import process](packing/campaign/result-import.md) | Importing, recording, validating, rating and publishing a result by others, and answering its author |
 | [W8 documentation pass](packing/campaign/documentation-pass.md) | Source-first reader-document reconciliation and the checked synopsis roll-up |
@@ -537,8 +536,7 @@ Changing agents changes the driver, not the record or the evidence required for 
 ├── CHANGELOG.md            Noteworthy contributions and public launches
 ├── TUTORIAL.md             First-principles orientation for a newcomer
 ├── TUTORIAL-ADVANCED.md    Advanced companion on search, certificates, and proof
-├── SYNOPSIS.md             Current research status, roadmap, results, and handoff
-├── conventions.md          Artifact, identifier, evidence, and correction rules
+├── conventions.md          Artifact, identifier, evidence, terminology, and correction rules
 ├── attribution.md          Contributor identities, credit policy, and exceptions
 ├── epistemics.md           Whole-result verification and confirmation rubric
 ├── operating-rules.md      Session conduct and workflow rules

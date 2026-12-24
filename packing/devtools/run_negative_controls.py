@@ -1711,7 +1711,6 @@ ROOT_DOCUMENTS = (
     # red exactly this way on 2026-08-31).
     REPO / ".agents",
     REPO / "README.md",
-    REPO / "SYNOPSIS.md",
     REPO / "TUTORIAL.md",
     REPO / "TUTORIAL-ADVANCED.md",
     REPO / "conventions.md",
@@ -1983,11 +1982,10 @@ def registered_mentions(
 
 
 #: The documents outside the campaign record whose links a registered control resolves in
-#: a worker, relative to `REPO`: `check_readme` and `check_synopsis` run
-#: `check_synopsis.check_links` over these two, and `ledger check`'s `dead_links` covers
-#: `campaign/`. Nothing a control runs follows a link out of any other document, so no
-#: other document's links are rescued.
-LINK_CHECKED_DOCUMENTS = (Path("README.md"), Path("SYNOPSIS.md"))
+#: a worker, relative to `REPO`: `check_readme` runs `check_readme.check_links` over
+#: `README.md`, and `ledger check`'s `dead_links` covers `campaign/`. Nothing a control
+#: runs follows a link out of any other document, so no other document's links are rescued.
+LINK_CHECKED_DOCUMENTS = (Path("README.md"),)
 
 
 def _linked_documents() -> list[Path]:
@@ -2153,8 +2151,8 @@ def document_map_pruned_targets(*, roots: Sequence[Path] | None = None) -> list[
 
     `check_results.record_links` opens every mapped document to read its title, and
     `sqpack.campaign.ledger check` checks that closed agendas' mapped result READMEs exist.
-    After removing the rendered document-map table from `SYNOPSIS.md` (`think-e0pd`),
-    reading the map directly keeps both checkers green inside pruned workers.
+    Until `SYNOPSIS.md` was retired (`think-6o6w`), those files rode into every worker via
+    the synopsis's document-map links; reading the map directly keeps both checkers green.
     """
     map_path = REPO / "docs/project/document-map.yaml"
     if not map_path.is_file():

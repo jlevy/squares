@@ -6,8 +6,9 @@ This page governs the *shape of what is produced*; how a session is conducted is
 [`operating-rules.md`](operating-rules.md), and a rule about agent conduct belongs there
 rather than here. Person names, credit text and attribution exceptions are owned by
 [Attribution Policy](attribution.md).
-Changing program status remains owned by `SYNOPSIS.md`, and schemas and source artifacts
-remain authoritative for their own fields and evidence.
+Changing program status is owned by the generated frontier and campaign views
+(`RESULTS.md`, `STATUS.md`, `ledger.md`), and schemas and source artifacts remain
+authoritative for their own fields and evidence.
 Read this before adding an artifact, workflow phase, round, series, or tool.
 
 Each rule is marked **[checked]** when something fails on a violation, or
@@ -37,7 +38,7 @@ The prefix says what kind of thing it is.
 | Search/proof strategy | `search:N`, `proof:N` | the frontier catalogues | `search:12` |
 | Defect | `D-NNN` | the directory, logged in `defects.yaml` | `D-014` |
 | Bead | `think-xxxx` | the repository’s `tbd` queue (prefix set in `.tbd/config.yml`) | `think-1s0h` |
-| Theoretical result | `T-NNN` | the results register, [`packing/frontier/results.yaml`](packing/frontier/results.yaml), under [`epistemics.md`](epistemics.md); `SYNOPSIS.md`’s legacy single-digit `T-N` ids remain that document’s declared shorthand | `T-001` |
+| Theoretical result | `T-NNN` | the results register, [`packing/frontier/results.yaml`](packing/frontier/results.yaml), under [`epistemics.md`](epistemics.md); the archived chronicle’s legacy single-digit `T-N` ids remain that record’s declared shorthand | `T-001` |
 | Review finding | `R-N`, `F-NN` | the review document that declares them | `R-2`, `F-07` |
 | Basin (planned) | canonical key, plus a `B-NNN` alias | campaign, spans series | — |
 
@@ -226,7 +227,7 @@ cannot survive.
 
 **Workflow names purpose and output; focus names the primary quality emphasis.**
 [checked for agent sessions] The ten numbered workflows and their full contracts live in
-[`SYNOPSIS.md`](SYNOPSIS.md#workflow-entry-contracts).
+[`operating-rules.md`](operating-rules.md#workflow-entry-contracts).
 Routine work declares its workflow, objective, artifact, and focused check where the
 work is already tracked.
 It does not create a session artifact merely to duplicate those facts.
@@ -278,15 +279,10 @@ Its procedure is the
 
 **A registered result is presented, not just recorded.** [checked] Every result whose
 significance was scored inside an agenda’s wall appears, with its `V`/`C`/`S` rungs and
-the rubric’s own words for that score, in two places a reader meets first: the synopsis
-headline block and the pull request, above the commitment-keyed dispositions.
-The clause exists because Agenda 016 did the assessment and skipped the presentation --
-`T-014`, `T-015` and `T-016` were registered, reviewed and scored `S3`, and the
-published synopsis then mentioned no score until 400 lines in while the pull request
-carried none at all for two of the three.
+the rubric’s own words for that score, in the generated results register (`RESULTS.md`),
+the site’s results table, and the pull request above the commitment-keyed dispositions.
 Both surfaces are generated from `results.yaml` through `devtools/significance.py`, so
-the obligation is discharged by rendering rather than by remembering, and
-`devtools.render_results_headline --check` fails when it is not.
+the obligation is discharged by rendering rather than by remembering.
 
 **A phase is contiguous; a slice is bounded.** [checked for phase history] Start a new
 phase when workflow, focus, or the bounded slice objective changes.
@@ -395,16 +391,17 @@ Wall clock is reported alongside as a courtesy, never as the budget.
 **One document owns each vocabulary, and the rest are short forms.** [convention]
 [Assurance and method](#4-evidence) are defined here, and the schemas enforce them; the
 result-level epistemic vocabulary is owned by [`epistemics.md`](epistemics.md).
-Mathematical terminology is defined in [`SYNOPSIS.md`](SYNOPSIS.md#terminology);
+Mathematical terminology is defined in [Terminology](#terminology) below;
 [the tutorial’s vocabulary card](TUTORIAL.md#10-a-vocabulary-card) and
 [`README.md`](README.md)’s Essential Terms are short forms that may abbreviate but must
-not contradict it, and a term either appears in the synopsis or is marked local where it
-is used. Both restatements have drifted from it before.
+not contradict it, and a term either appears in [Terminology](#terminology) or is marked
+local where it is used.
+Both restatements have drifted from it before.
 
-**Project terms are plain descriptive phrases, each defined in the synopsis.**
+**Project terms are plain descriptive phrases, each defined in Terminology.**
 [convention] A term this project introduces is a phrase a reader can parse without a
-glossary, such as *house best packing*, and it enters
-[the synopsis’s terminology](SYNOPSIS.md#terminology) before other documents use it.
+glossary, such as *house best packing*, and it enters [Terminology](#terminology) before
+other documents use it.
 *House* is only a modifier meaning the project’s own, as in *house best packing* (short
 form *house best*: “the house best at 204”), *house drawing* and *house renderer*. It is
 never a bare noun (“the house”, “houses”) and never part of a coined compound
@@ -559,12 +556,12 @@ canonicalizes, decides validity, or writes the atlas, so a new strategy cannot c
 what a basin means.
 
 **The vocabulary is fixed, and controlled collisions are explicit.** [convention]
-[`SYNOPSIS.md`](SYNOPSIS.md#terminology) defines every term this directory uses in a
-narrow sense—campaign, session, experiment, round, run, quench, basin, polish,
-exploration, gap, assurance, method, pair-test and the rest—and those definitions apply
-in artifacts, beads and reviews.
-Write **packing exploration** for the project directory, **exploration report** for
-`X-NNN`, and bare **exploration** for reaching another basin.
+[Terminology](#terminology) defines every term this directory uses in a narrow
+sense—campaign, session, experiment, round, run, quench, basin, polish, exploration,
+gap, assurance, method, pair-test and the rest—and those definitions apply in artifacts,
+beads and reviews.
+Write **packing exploration** for the project directory, **exploration
+report** for `X-NNN`, and bare **exploration** for reaching another basin.
 Write **cell** alone for a cell of configuration space—a choice of separating axis and
 order for each pair—**instance cell**, never bare “cell”, for a position in a sweep, and
 **event cell**, never bare “cell”, for a region of centres on which a certificate’s
@@ -660,12 +657,12 @@ earlier defect fix left behind.
 coverage, and soft-schema validation; generated status and research tables in sync with
 the frontier data; both strategy catalogues; the document map and local links; the
 defect log (schema, contiguous ids, open defects carrying beads, links resolving, the
-generated view in sync); `SYNOPSIS.md` and `README.md` reconciled against the artifacts
-and the directory; reader-facing prose free of commit ids, digests and clocks, with the
-register’s long fields in paragraphs; the campaign record (schema validation, id
-uniqueness, dangling references, verdict rules, idea-board reconciliation, ledger
-freshness); provenance (every round’s recorded engine commit reachable, or annotated);
-the bead tree; and the skills mirrored between `.agents` and `.claude`.
+generated view in sync); `README.md` reconciled against the directory and work model;
+reader-facing prose free of commit ids, digests and clocks, with the register’s long
+fields in paragraphs; the campaign record (schema validation, id uniqueness, dangling
+references, verdict rules, idea-board reconciliation, ledger freshness); provenance
+(every round’s recorded engine commit reachable, or annotated); the bead tree; and the
+skills mirrored between `.agents` and `.claude`.
 
 **Hygiene.** The lint floor (ruff, ruff-format and basedpyright on the Python; clippy
 pedantic and rustfmt on the Rust); the soundness perimeter (every component that emits a
@@ -776,6 +773,563 @@ Open defects must carry a bead, soundness and validity defects must state whethe
 error flattered or understated the result, and every row must point at the artifact
 carrying its narrative.
 [checked]
+
+## Terminology
+
+These words are used in a narrow sense throughout this directory, the campaign
+artifacts, and the beads.
+Three carry controlled multiple senses—**exploration**, **cell**, and **quench**—and for
+each, the rule for which form to write is stated with the definition.
+Nothing below is a synonym for anything else below.
+
+### Assurance, Methods, and Claims
+
+**Verified means formal throughout this project.** An exact check, rigorous certificate,
+or complete proof must decide the scoped claim and discharge its preconditions.
+Every finite-precision calculation is **numerically checked**, regardless of its digit
+count or tolerance. A source statement not established through either path is
+**reported**.
+
+| Assurance | Meaning | Formal conclusion? |
+| --- | --- | --- |
+| `reported` | A named source states the claim; the record preserves it without endorsement | no |
+| `numerically-checked` | A finite calculation checked the declared predicates under recorded arithmetic, precision, rounding, and tolerance | no |
+| `verified` | An exact check, rigorous certificate, or complete proof decides the claim and all assumptions are discharged | yes |
+
+Assurance does not encode the method:
+
+| Method | Required record | Assurance it can support |
+| --- | --- | --- |
+| `numerical-f64` | implementation and tolerance; binary precision is 53 bits | `numerically-checked` |
+| `numerical-multiprecision` | implementation, actual decimal digits or binary bits, rounding, and tolerance | `numerically-checked` |
+| `interval-certified` | outward-rounding implementation, input boxes, certificate, and replay | `verified` |
+| `exact-algebraic` | rational or algebraic representation, field preconditions, certificate, and replay | `verified` |
+| `published-proof` | complete source, theorem, scope, pinpoints, and assumptions | external `verified` |
+| `proof-audited` | the published-proof record plus an independent audit | `verified` |
+| `proof-assistant-checked` | proof object, theorem statement, kernel and toolchain, and replay | `verified`, with the smaller trust kernel named |
+
+“Arbitrary precision” may describe a library; a result states the precision actually
+used. `numerical-multiprecision` at 30, 100, or 300 digits remains numerical, and a
+tolerance of $10^{-100}$ remains a tolerance.
+Conversely, a rigorous interval certificate can be formal without listing one symbolic
+coordinate, because outward rounding proves the claim for every point in its enclosure.
+
+Reader views also name **origin** and **independence**. A complete published proof may
+be formally valid without a local audit.
+Whether anyone here has *read* it is a separate fact and is recorded separately, in
+`external_review`: `not-reviewed` when the claim is transcribed and nobody here has
+worked through the argument, `informally-verified` when someone here read it and found
+no error, `defect-found` when someone here read it and it was wrong.
+
+That field changes no assurance and promotes no method — a published proof proves its
+claim whether or not we read it, and reading one is a careful human act, not the machine
+check `proof-assistant-checked` names.
+What it changes is whether a reader can tell the two apart.
+Four of the six external proofs the register carries are `not-reviewed`. The two that
+have been read are [Nagamochi 2005], the register’s most load-bearing external argument,
+read on 2026-08-30 and recorded `informally-verified`, and [Bentz 2010], recorded
+`defect-found` after the machine audit found Lemma 10’s replacement point transposed in
+print. The distinction is not hypothetical: [Stromquist 2003]'s $n = 11$ argument needed
+a source-distinct repair, which `E-n011-repaired-lower` supplies without repairing the
+printed proof. An external certificate and a repository replay remain separate evidence
+records. Running the generator’s own checker is not an independent implementation.
+A page that says “interval verified” but publishes no certificate or replayable checker
+stays reported with a `public-certificate-missing` blocker.
+
+The [evidence inventory](packing/frontier/INVENTORY.md) is the generated roll-up of all
+four facts across the register, including which evidence the hundred cases actually lean
+on.
+That last column is the one worth reading, and it needs its qualifier: the most-cited
+record overall is the Kingbird register at 98, which is the catalogue everyone reports
+from and is labelled `reported`. The dependency that matters is the most-cited argument
+this repository did not produce — `E-nagamochi-lower`, cited by 88 of the hundred cases
+and carrying the verified lower bound in 83 of them, the difference being the cases this
+project’s own certificates have since taken off it: $n = 11$, $n = 12$, and $n = 17$
+through $n = 21$. Being cited that heavily is a reason to open an argument, not a reason
+to trust it, so it was read here on 2026-08-30; its record carries what was re-derived
+and the four things that were not.
+
+Novelty—whose result this is—is a further separate fact.
+Its values differ in what they oblige, which is why each is recorded explicitly rather
+than inferred from an absence:
+
+| Novelty | Meaning | What it obliges |
+| --- | --- | --- |
+| `common-knowledge` | Elementary or folklore, like the area and grid bounds; nobody claims it | No citation is owed |
+| `previously-published` | A named prior source established it; this entry reports, confirms, or replays it | Must name `source_key`; any public attributable artifact counts—paper, preprint, record table, or repository |
+| `apparently-novel` | First established here and, to the best of this project’s knowledge from the archived corpus and the sources reviewed, not previously published | Must carry `source_reviewed`, dating the assessment. A statement about the search performed, never an assertion of priority |
+| `confirmed-novel` | Priority independently established | Reserved; no entry carries it yet |
+
+An entry without the field makes no novelty statement: not yet assessed, or the record
+declines one, as exp-014 does for the quotient refinements.
+Absence never means “not novel”.
+`check_evidence_semantics` enforces the two obligations a machine can check.
+
+Every formal conclusion names its object:
+
+| Claim | Verification establishes | It does not establish |
+| --- | --- | --- |
+| witness feasibility | The supplied placement contains $n$ non-overlapping unit squares | best-known status or optimality |
+| upper bound | $s(n) \le u$, normally from a verified feasible witness | a matching lower bound |
+| lower bound | $s(n) \ge l$ under the proof’s stated scope | a construction at $l$ |
+| exact value | verified upper and lower bounds coincide exactly | uniqueness or rigidity |
+| derived structure | the named property, such as an orientation-class count | feasibility unless that is an explicit prerequisite |
+
+Thus a verified feasible placement is a formal upper bound, not a verified record
+optimum. The frontier may call the optimum proved only when its verified lower and upper
+lanes meet. “Exact” should qualify the object—exact coordinates, predicate, bound, or
+proof step. An exact formulation passed to a floating solver still produces a numerical
+result.
+
+### Work Units and Records
+
+**Packing exploration.** The complete self-contained project at `packing/`: research
+documents, sources, code, tests, plans, and campaign record.
+Write the full phrase when this directory is meant.
+Bare *exploration* retains the mathematical meaning under
+[The Operations](#the-operations).
+
+**Campaign.** The durable, multi-session square-packing research program under one
+registry, evidence contract, and generated record.
+This campaign lives in `campaign/` and contains bounded search, proof, validation, and
+infrastructure questions.
+Basin cartography is its current search objective, not the definition of the whole
+program.
+A campaign can span many series and agent sessions; neither is a synonym for it.
+
+**Series.** One campaign-wide tooling generation and comparability boundary.
+Open a new series when an instrument or regime change makes earlier conclusions unsafe
+to compare or carry forward.
+Each experiment still records its narrower subject, instrument, and provenance, so
+sharing a series does not make unlike result shapes comparable.
+The open `series-000` predates strict application of this rule; its
+[series note](packing/campaign/series/series-000-smoke-and-calibration/README.md#current-scope-and-safe-reading)
+states the safe reading, and `think-i08r` owns the persisted-record migration.
+
+**Agent session.** One bounded interval of orchestrated work.
+It may produce zero, one, or many experiments.
+Most routine sessions need no separate record; `session-NNN` is the versioned recovery
+and handoff artifact used when the escalation criteria apply, not a scientific
+measurement.
+
+**Workflow phase.** One contiguous interval inside a versioned agent session with one
+workflow, one primary focus, one objective, and one clock.
+A focus-only change starts another phase with the same workflow; a changed purpose
+starts a phase under a different workflow.
+
+**Focus.** The primary quality dimension emphasized during a phase: correctness,
+process, insight, or efficiency.
+The other principles still constrain and may contribute to the work.
+Focus answers *what quality is being privileged*, while workflow answers *what kind of
+result the phase promises*.
+
+**Slice.** The smallest time-bounded action inside a phase.
+It ends at a concrete evidence checkpoint and may be renewed only by stating the next
+bounded question. A slice is not automatically an experiment; source inspection, a
+checker repair, or one proof derivation can each be a slice.
+A delegated mechanical slice inherits the coordinating phase unless it opens its own
+independently tracked session.
+
+**Hypothesis.** One registered claim stated so it could be wrong, with a criterion,
+regime, and instrument.
+It persists across sessions and series and may be tested by several experiments.
+An open question that cannot yet carry a falsifiable criterion is recorded honestly as
+such.
+
+**Experiment.** One durable `exp-NNN` artifact recording one preregistered research
+round in exactly one series.
+It contains the method, typed results, effort, verdict, and links to raw evidence.
+An experiment can aggregate several lower-level runs and is not an agent session.
+
+**Round.** The bounded research work recorded by one experiment.
+Use *round* for the act or its place in a sequence and *experiment* for the durable
+`exp-NNN` record. They are one-to-one in this campaign; neither means one solver
+invocation.
+
+**Run.** One invocation or trial of a tool, solver, or proof checker.
+Several seeds or conditions can produce several runs inside one experiment.
+`runner.py run` is a command name that sequences experiments; it does not change this
+definition.
+
+**Result.** One typed observation inside an experiment—a record score, categorical
+determination, paired comparison, or condition comparison.
+The verdict applies the preregistered rule to the results; it is not another result
+shape.
+
+**Ledger.** A generated view over session, agenda, series, hypothesis, experiment, and
+effort artifacts. It summarizes authoritative sources and is never edited by hand.
+
+**Exploration report.** One free-form `X-NNN` idea record from which hypotheses may be
+mined. Write the full phrase for the artifact.
+It is distinct from both the packing exploration directory and the basin-exploration
+operation below.
+
+### The objects
+
+**Configuration.** A placement of all $n$ squares: a centre $(x_i, y_i)$ and an angle
+$\theta_i \in [0, \pi/2)$ for each, together with a container side $s$. That is $3n + 1$
+real coordinates, 34 at $n = 11$. A configuration is *valid* when the interiors are
+pairwise disjoint and all squares lie in $[0, s]^2$; touching is valid.
+
+**Cell**—always a *cell of configuration space*: a choice, for each of the $C(n,2)$
+pairs, of one candidate separating axis together with an order (which square is on the
+low side). A configuration *lies in* a cell when those choices genuinely separate those
+pairs in that order.
+Fixing the angles and a cell turns the problem into a linear program; that is
+[T-2](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#the-cell-decomposition).
+
+**Instance cell**—an $n$ carrying a declared role in the sweep: $n = 10$ positive
+control, $n = 11$ target, $n = 12$ open-case calibration, $n = 17$ mechanism-matched
+calibration.
+A **control cell** is an instance cell whose answer is known before the run,
+and a breach of one rejects the round regardless of outcome.
+
+> Three senses collide, and all three appear in this document.
+> **Write “cell” for the configuration-space object, “instance cell” for a sweep
+> position, and “event cell” for a region of admissible centres—never bare “cell” for
+> either of the last two.** In running prose about a round, prefer naming the $n$. The
+> three are unrelated objects: one is where the LP is solved, one is what a round is run
+> on, and one is where a certificate’s covered mass is constant.
+
+**Basin (point-basin where the distinction matters).** The preimage of one pose returned
+by a deterministic quench: the set of configurations the refiner carries to that
+numerical endpoint. A point-basin is therefore defined *relative to a specific quench*,
+which is why basin identity may not inherit the search’s tuning parameters—a quench that
+merged nearby angles would make the word depend on the merge tolerance
+([D-020](defects.md)). The current quench gives each terminal pose a reproducible
+numerical candidate, but that does not make the terminal set discrete or decide whether
+two candidates belong to one connected component.
+D-021 bounds error in the scalar side only; it is not a pose- or component-resolution
+theorem ([D-039](defects.md)).
+
+**The point-basin exists, but it can be the wrong counted object.** A deterministic
+quench returns a pose even when that pose lies on a connected terminal family.
+Different neutral coordinates then produce different point-preimages and keys inside one
+terminal component. D-034 records why a component census must quotient that family using
+independently validated connectivity rather than declare the quench map undefined.
+
+**The ladder.** The proved instances used as controls—`n = 5` and $n = 10$, both
+$45^{\circ}$ mechanisms with closed-form optima.
+The ladder validates *machinery*: no proved case exercises an irrational oblique angle,
+so passing it says nothing about strategy at $n = 11$.
+
+### The weighted-certificate objects
+
+The lower-bound lane has its own vocabulary, and it is narrow in the same way the rest
+of this section is. Each term is defined where the conditions themselves are stated, and
+[`TUTORIAL.md`](TUTORIAL.md#how-a-weighted-atomic-lower-bound-proof-works) develops all
+five from first principles.
+
+| Term | Controlled meaning | Where it is defined |
+| --- | --- | --- |
+| **atom** / **weight** | An exact point of a candidate container $[0, L]^2$, and the nonnegative rational bookkeeping mass assigned to it. An atom has no area, blocks nothing, and is never a packed square | [`fractional.certificate`](packing/src/sqpack/fractional/certificate.py), [tutorial](TUTORIAL.md#how-a-weighted-atomic-lower-bound-proof-works) |
+| **atomic measure** / **mass** | The rule assigning a region the sum of the weights of the atoms lying in it, boundary atoms included; a region’s *mass* is what that rule returns. *Atomic* because all of it sits at finitely many points rather than spread over the container | [tutorial](TUTORIAL.md#how-a-weighted-atomic-lower-bound-proof-works) |
+| **direction net** | The finite set of exact square orientations a certificate checks, carried as rational half-angle tangents and reaching $\pi/4$. The strict shrink condition is what lets a nearby net direction stand in for an unchecked orientation, so the net is not a sample | [`fractional.certificate`](packing/src/sqpack/fractional/certificate.py), [tutorial](TUTORIAL.md#how-a-weighted-atomic-lower-bound-proof-works) |
+| **event cell** | One open region of admissible centres, at one net direction, on which the set of atoms a shrunken square covers is constant. A third sense of *cell*, unrelated to the two under [The objects](#the-objects), and never written bare | [`fractional.sweep`](packing/src/sqpack/fractional/sweep.py), [tutorial](TUTORIAL.md#how-a-weighted-atomic-lower-bound-proof-works) |
+| **weighted fractional unavoidable-set certificate** | A finite weighted atom set whose total mass is below $n$ (`Condition 2`) but whose mass is at least one in every admissible shrunken square (`Condition 5`); with the symmetry, net and shrink conditions it proves $s(n) \ge L$. Burns’s and Massaccesi’s object; the instances here are this project’s | [`fractional.certificate`](packing/src/sqpack/fractional/certificate.py), [tutorial](TUTORIAL.md#how-a-weighted-atomic-lower-bound-proof-works) |
+
+`Condition 1` to `Condition 5` name the five conditions a certificate must satisfy and
+are stated in the module above; they are not the confirmation rungs `C0` to `C5`, which
+[`epistemics.md`](epistemics.md) owns.
+
+### The operations
+
+**Quench.** Two senses, both in use, and they do not conflict.
+As a *map*, in Stillinger and Weber’s sense: the function sending a configuration to the
+local optimum a deterministic refinement carries it to.
+As a *component*, [`sqpack.research.quench`](packing/src/sqpack/research/quench.py):
+this project’s implementation of that map—solve the LP in the current cell, move the
+angles, re-solve, until fixed.
+Say “the quench map” where the distinction matters.
+
+**Polish.** Refinement *within* the basin a configuration is already in—driving the side
+down to the local optimum without changing which local optimum that is.
+This is what the quench does, and all it does.
+
+**Exploration**—without a qualifier, the operation of reaching a different basin.
+No amount of polish performs it, and nothing currently in the toolkit does it reliably
+at $n = 11$. Write **packing exploration** for the project directory and **exploration
+report** for an `X-NNN` artifact.
+
+**Proposer** and **refiner**. The two halves of the loop, named separately because the
+measurement that matters is which one is failing.
+The proposer emits candidate configurations (today: the `sqsearch` annealer); the
+refiner is the quench.
+Building a better refiner cannot fix a proposer failure.
+
+**Angle class.** A set of squares constrained to share one angle.
+Trump’s packing has two classes at $n = 11$: six squares at $0^{\circ}$, five at
+$a^{\ast}$. **Class bracketing** is the angle search that optimises over merged classes
+by bracketing rather than by gradient, which is what a corner requires; `class_tol` is
+the tolerance that decides which angles merge into one class.
+
+**Corner** (equivalently *kink*). A point where the LP optimum as a function of the
+angles has distinct one-sided derivatives, so no method assuming a smooth local model
+converges to it. Measured at $n = 11$: $0.1747$ and $0.384$ per radian, through two
+independent implementations
+([T-3](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#the-corner-and-the-method-it-forced)).
+Not a synonym for “sharp minimum”—the derivative does not become large, it fails to
+exist.
+
+**Rigidity.** A packing that has no non-trivial feasible infinitesimal or local motion
+under the declared quotient and container condition.
+Contact counts and visual pinning are candidates for this property, not proofs; they
+require an active-constraint rank or stronger local certificate.
+Exp-013 supplies that stronger certificate for Trump’s packing: every complete
+branchwise fixed-side linearized cone is zero, and a finite-branch argument proves local
+isolation. It does not quantify the neighborhood or prove global optimality.
+
+**Terminal family** (called a *flat basin* in older campaign prose).
+A local-optimal terminal set that is not an isolated point.
+Its local dimension is the nullity of the appropriate independent active-constraint
+Jacobian after quotienting symmetries and accounting for inequalities and stratum
+changes. Raw contact counts cannot supply that rank: contacts may be dependent, one
+contact description may encode several scalar conditions, and angles and separating
+cells may change along a motion.
+
+At $n = 3$, the exact family with centres $(1/2,1/2)$, $(3/2,1/2)$, and $(t,3/2)$ for
+$t \in [1/2,3/2]$ proves that terminal continua occur and that the current endpoint key
+splits one connected optimum component.
+At $n = 5$, exp-033 proves that the two equal-side rows with different geometric keys
+share one exact connected fixed-angle LP optimal face.
+Its fixed-side active nullity is one in the interior and zero at the two boundary
+strata. Exp-034 proves that face lies in a two-parameter angle-and-slide sheet of
+orientation-indexed LP optima.
+Exp-035 derives the full active first-order systems at both endpoints and one interior
+point; every owner branch admits one exact direction outside that sheet.
+Exp-036 proves that displayed direction is not a true Bouligand tangent: both possible
+nearby owner axes have strict exact second-order obstructions.
+Exp-038 certifies the complete branchwise linearization inventory: endpoint quotients
+have eight rays, interior quotients have six, and both owner branches coincide.
+Transverse and mixed nonlinear realization remains unclassified.
+This is not a local-isolation theorem, a proof of a five-dimensional family, or a
+classification of the complete nonsmooth stationary component ([D-034](defects.md),
+[D-041](defects.md)).
+
+**This distinction should have existed from the first day.** “Rigidity” was treated as
+an informal visual property of the target while the census silently assumed every
+terminal was isolated.
+The exact $n = 3$ control falsifies that assumption directly.
+That is a documentation failure before it is a code one, and it is why
+[D-034](defects.md) was found by reading a census output rather than by reading the
+plan.
+
+### The measurements
+
+**Gap.** Always `best_side − standing_best`, in units of the container side, and always
+signed. A *negative* gap from a numerical method is solver noise, never a discovery.
+
+**Standing best.** The best side ever published for that $n$, read from
+[`frontier/`](packing/frontier/README.md)—an upper bound, and for the open cases not
+known to be optimal.
+Distinct from the **analytic optimum**, which exists only where the case is proved.
+At $n = 5$ and $n = 10$ they coincide; at $n = 11$ the standing best is Trump’s
+construction and the optimum is unknown.
+
+**House best packing**, or *house best* for short (“the house best packing at 204”, “the
+house best at 204”). Either form names the packing this project chooses to stand for a
+count. Both upper lanes of the case record hold its certificate, its witness is
+`packing/witnesses/known-best/n-NNN.yaml`, and the case page, the atlas and every
+picture published as the count’s packing show it, regularized where a view improves on
+it. By the import runbook’s
+[house rule](packing/campaign/result-import.md#the-house-rule), the pass that validates
+a smaller packing adopts it, whoever found it, so the house best packing is the smallest
+validated packing. The one exception is a count staged in
+`select_houses.PENDING_ADOPTION`, where a smaller validated packing waits for one of the
+three `STAGING_REASONS`: the pass’s next pull request, regularization runs over the item
+cap, or no writer yet for its algebraic side.
+On 20 October 2026 nineteen counts are staged, all for want of a writer, 204 among them.
+The house best packing also trails the standing best wherever a smaller reported packing
+has no certificate through stage 4 yet.
+In code and record keys the term is spelled *house*: `devtools.select_houses` derives
+each count’s house best packing from the register, `devtools.upper_bound_houses`
+rebuilds its witness from the retained certificate, `devtools.adopt_houses` writes it
+into the case record, and `select_houses.PENDING_ADOPTION` names each staged count with
+the bead that adopts it.
+Elsewhere *house* has the same modifier sense of “the project’s own”: the house renderer
+(`sqpack.render`) draws every witness.
+A **house drawing** is that renderer’s picture of the house best packing as published;
+the count’s **default picture** is its regularized view where the
+[regularization policy](docs/project/policies/regularization-policy.md#12-the-default-picture)
+draws one, and the house drawing everywhere else, turned into its canonical pose by
+[flip regularization](docs/project/policies/regularization-policy.md#13-flip-regularization).
+The regularization policy’s contact-shading *house rule* (gap $2 \times 10^{-6}$, beside
+the workbench’s stage rule) belongs to that renderer and is unrelated to the adoption
+rule.
+
+**Polish failure** and **exploration failure.** The decomposition of a gap, and the
+campaign’s central diagnostic.
+A **polish failure** is a gap that the declared refiner closes, as $n = 10$ was, from
+$4.19 \times 10^{-4}$ to $1.33 \times 10^{-15}$. An **exploration-or-model failure** is
+a gap that remains after that local procedure, as the tested $n = 11$ starts did, from
+$8.85 \times 10^{-2}$ to $6.29 \times 10^{-2}$. Neither numerical behavior proves a
+terminal-component relation.
+“Right basin” and “wrong basin” require the component evidence tracked by H-021 through
+H-023.
+
+**`reached_basin`.** A recorded outcome meaning `best_side − standing_best < 1e-4`. It
+is a **numerical proxy** for “found the right combinatorial class”, not evidence of
+it—establishing the class means comparing contact graphs.
+A round claiming `reached_basin` must say which it means.
+
+**Pair-test.** The budget currency: one evaluation of one pair of squares for overlap.
+Machine-independent, unlike wall clock or moves, which is why proposer comparisons are
+denominated in it. Tiers S/M/L are $10^9$/`1e11`/`1e13`.
+
+**Assurance.** What the evidence may conclude: reported, numerically checked, or
+verified. Assurance is separate from method, actual precision, tolerance, and origin.
+The full contract is under
+[Assurance, Methods, and Claims](#assurance-methods-and-claims).
+**`beat_record: true` requires verified assurance.** A floating LP endpoint is
+numerically checked and remains subject to the $10^{-11}$ side floor in
+[D-021](defects.md).
+
+### Not used here
+
+Two coinages appear in side work and are deliberately **not** adopted, because the
+project already has clearer words for both.
+
+- **“polish gap” / “exploration gap.”** Write **polish failure** and **exploration-or-
+  model failure** for the scoped procedure outcome.
+  Reserve *right basin* / *wrong basin* for a state supported by a declared
+  terminal-component relation.
+  A gap is a number; whether it is polish or exploration is a *conclusion about* that
+  number, and the two-word compound hides the inference.
+  Neither compound occurs anywhere in this directory and neither should start.
+- **“the quench” for a fixed-angle solve.** A quench includes its angle half.
+  See
+  [A cell is not a basin](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#a-cell-is-not-a-basin-and-this-trap-has-been-walked-into)—the
+  conflation cost a correct finding ([D-029](defects.md)).
+
+### The deliverables, and what each one currently is
+
+These four words name the cartography strategy’s intended outputs.
+Two now have code behind them and two do not, and neither pair has yet produced the
+object the word promises.
+[What Is Built](docs/project/research/research-2026-10-01-s-n-program-chronicle.md#what-is-built)
+is the component-level view.
+
+**Atlas.** The deduplicated store of known basins for an $n$, keyed by canonical basin
+identity. The stated deliverable of the cartography strategy.
+*Code exists; it stores endpoint keys, which are not certified terminal components.* The
+atlas is also the flagship cross-focus instrument: Insight specifies views that could
+expose mathematical structure—symmetry orbits, terminal components, contact types,
+transitions, continuation across $n$, proposer-conditioned frequency with uncertainty;
+Efficiency makes those views responsive and reproducible; Process owns the event and
+provenance contract; and Correctness decides which relations are observed, inferred, or
+certified.
+A visual embedding is never evidence by itself that two basins are adjacent or
+that a sampled cluster is a connected component.
+
+**Census.** An enumeration of the basins at one $n$, run to saturation.
+*Code exists; saturation is unreachable while the thing being counted is undefined.*
+
+**Descriptors.** Structural coordinates of a packing—contact counts, angle classes,
+symmetry—used to steer search toward diversity rather than toward loss.
+*Unbuilt, and every steering strategy waits on them.*
+
+**Meter.** The instrument that counts pair-tests, so two proposers can be compared at
+equal budget.
+*The stock annealer’s search paths are metered; pair-budget enforcement and
+campaign-wide stage receipts are unbuilt, so no two proposers have been compared at
+equal budget.*
+
+### Identifiers and Control Records
+
+Round and series are defined once under
+[Work Units and Records](#work-units-and-records).
+Under the current experiment contract, every round tests exactly one registered
+hypothesis. The field remains an array for format compatibility; one verdict is never
+applied to several claims.
+
+**Agenda.** A mutable priority queue of cells (`BC-001`, …) ordering upcoming work by
+dependency and readiness, rendered into the ledger.
+It is a coordination artifact, not a second hypothesis registry and not a scheduler.
+
+**Block commitment (`BC`).** One bounded question or deliverable in an agenda, with
+entry and exit conditions, an effort estimate, dependencies, and an accountable bead.
+Its `hypotheses` field links the scientific questions it serves.
+A planning or tool commitment can produce no experiment; a research commitment may
+produce several, each with its own registered claim.
+Completing a BC settles its declared scope, not the whole H-item or agenda.
+
+**Program and parallel group.** Labels on BC items.
+A program groups a continuing research direction; a parallel group identifies work that
+can have a separate owner.
+A strategic lane is such an assignment, not a new record type.
+Actual capacity, dependencies, and shared writes determine which groups run together.
+
+**Planning block.** A W10 commitment that assesses the current questions and selects
+future work.
+A linked tbd plan retains rationale and alternatives; the H-items and agenda
+receive its operational decisions before it closes.
+Sessions then record how that work actually ran.
+
+**Defect.** One record in [`defects.yaml`](packing/defects.yaml)—what went wrong, what
+caught it, and what now stops it recurring—rendered to [`defects.md`](defects.md).
+
+**Bead.** One tracked work item (`think-xxxx`) in the `tbd` queue; every open defect
+carries one.
+
+**Soundness perimeter.** The rule that every component emitting a configuration is
+checked by `sqpack` through code it does not share, enforced by
+`devtools.check_soundness_perimeter`. A component joins it in the same change that
+introduces it—not doing so is how [D-014](defects.md) was possible.
+
+## Why Exactness Is Not Optional
+
+Disjoint *interiors* means touching is legal, and record packings touch a great deal.
+In Trump’s packing 14 of the 55 pairs are separated by exactly zero, and 20 corner
+coordinates lie exactly on the container boundary.
+
+Floating-point evaluation can certify a strict inequality when a sound error bound stays
+away from zero. It cannot infer that an unrecognised near-contact is exactly equal to
+zero merely because a computed residual is small.
+A tolerance-based f64 verifier therefore needs a tolerance to accept Trump’s rounded
+algebraic contacts, and that tolerance is a blind spot that also accepts overlaps
+smaller than itself; setting it to zero rejects this true packing instead.
+Both failure modes are demonstrated by
+[`cases.trump11.verifier_limits`](packing/cases/trump11/verifier_limits.py).
+
+The fix is representational rather than numerical: express the configuration in the real
+algebraic number field it actually lives in, where equality is decidable.
+That is what the exact `sqpack` path does.
+A rigorous outward-rounded interval certificate can also be formal; a finite point
+evaluation cannot. This is why the campaign permits `beat_record: true` only under
+verified assurance.
+
+This is not an abstract concern.
+The same failure reappeared *inside the refiner* eight rounds later: an LP solver at its
+default tolerance returned a packing violating its own separation constraint, and so a
+side below Trump’s ([D-014](defects.md), critical, caught by the pre-registered rule
+that beating the record means you have a bug).
+
+## Verification Capability Ladder
+
+The [verification tooling overview](docs/project/guides/verification-tooling.md) maps
+feasible witnesses, point and threshold certificates, adaptive parent cores, rectangle
+densities, and mixed covers to their actual checkers and remaining gaps.
+Native point and threshold gates have complete distinct coverage methods.
+The native rectangle prototype passes a complete analytic control; existing retained
+rectangle-bound replays still use Tokoharu’s checker, with independent exact premises
+and input binding. Complete native coverage of a retained external rectangle certificate
+remains open under
+[W7 / think-bmf3](docs/project/specs/active/plan-2026-09-29-native-rectangle-verification.md).
+The overview also separates the newer zero-margin mixed covers and modified n50 bundle
+from those formats, and distinguishes full replay, partial samples, receipt audits and
+formal-kernel evidence.
+
+| Capability | Current state | Boundary |
+| --- | --- | --- |
+| Inspect or render a supported witness | built and sound | Makes no assurance claim |
+| Check decimal geometry with binary64 or multiprecision | built, numerical only | Requires actual precision and tolerance; output is always numerically checked |
+| Verify rational witness geometry | built and sound | Proves feasibility and an upper bound, not optimality |
+| Verify algebraic-number-field geometry | built and sound for accepted metadata | Constructor proves irreducibility and one isolated real root; caller must still supply the correct field and geometry |
+| Import center-angle, center-basis, or corner data | built at `Witness/v2` | A source-specific adapter must resolve the source’s units and coordinate convention without guessing |
+| Robustify a suitable decimal center-angle pose | built | May require an explicit side increase and certifies the new rational pose only |
+| Certify existence around a well-posed contact solution | generic library components built; arbitrary-`Witness/v2` CLI unexposed | Needs outward-rounded boxes and a well-posed contact system; not guaranteed to succeed or to reach the reported value |
+| Infer the correct contact model from arbitrary serialized geometry | mathematically contingent | Ambiguous near-contacts and underdetermined models must remain explicit failures |
+| Prove global optimality from a feasible witness | separate mathematics | Requires a matching verified lower bound; no generic witness conversion supplies it |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

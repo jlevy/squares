@@ -30,7 +30,6 @@
 
 migrated:
 - README.md
-- SYNOPSIS.md
 - TUTORIAL-ADVANCED.md
 - TUTORIAL.md
 - conventions.md
@@ -63,6 +62,7 @@ migrated:
 - docs/project/research/research-2026-09-13-bc303-literal-parent-union-result.md
 - docs/project/research/research-2026-09-13-bc303-t2-charge-bridge.md
 - docs/project/research/research-2026-09-30-exact-arithmetic-verifier-performance.md
+- docs/project/research/research-2026-10-01-s-n-program-chronicle.md
 - docs/project/research/research-2026-10-11-evand-regularization-assessment.md
 - docs/project/reviews/review-2026-08-23-engineering-loops-and-efficiency.md
 - docs/project/reviews/review-2026-08-23-experiment-loop-and-campaign.md
@@ -1561,11 +1561,11 @@ migrated:
 - packing/strategies/preview/README.md
 
 keep:
-- path: SYNOPSIS.md
+- path: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
   span: +W
   reason: names a coefficient direction, paired with the `-W` bridge, which stays
     code
-- path: SYNOPSIS.md
+- path: docs/project/research/research-2026-10-01-s-n-program-chronicle.md
   span: 2966942899906512939318226046481160904289990651293931822604648091421/500000000000000000000000000000000000000000000000000000000000000000
   reason: 'a 67-digit exact side: typeset math cannot break it, so it ran 1142px wide
     on the site and pushed the page sideways; a code span wraps'

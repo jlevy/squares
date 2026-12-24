@@ -1,7 +1,8 @@
 # Packing Development Guide
 
 This is the engineering entry point for `packing/`. Read [`TUTORIAL.md`](TUTORIAL.md)
-for the mathematics, [`SYNOPSIS.md`](SYNOPSIS.md) for research status, and
+for the mathematics, [`RESULTS.md`](packing/frontier/RESULTS.md) and
+[`STATUS.md`](packing/frontier/STATUS.md) for research status, and
 [`campaign/README.md`](packing/campaign/README.md) before operating the research loop.
 This guide owns runtime support, code placement, validation, and refactoring practice.
 
@@ -2910,7 +2911,6 @@ uv run --frozen packing-ledger render
 uv run --frozen python -m devtools.render_defects --check
 uv run --frozen python -m devtools.render_research_tables --check
 uv run --frozen python -m devtools.render_results --update
-uv run --frozen python -m devtools.render_results_headline
 ```
 
 README carries no results tables; the site’s overview renders the results from the

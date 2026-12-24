@@ -250,7 +250,6 @@ VERIFICATION_PAGE = "verification.html"
 DOCUMENT_PAGES: tuple[str, ...] = (
     "readme.html",
     "epistemics.html",
-    "synopsis.html",
     "conventions.html",
     "development.html",
 )
@@ -515,6 +514,31 @@ SITE_PAGES: tuple[str, ...] = (
 #: on 2026-10-13 (think-0v2c), since the directory lists cited paper authors beside the
 #: project's contributors; the directory and each profile the reviewed preview served
 #: there keep a forwarder at the earlier address (`LEGACY_PROFILES`).
+#: Retired synopsis addresses, retired on 2026-12-24 (`think-6o6w`) when `SYNOPSIS.md` was
+#: archived to `docs/project/research/research-2026-10-01-s-n-program-chronicle.md` and its
+#: live reference sections moved to `operating-rules.md` and `conventions.md`. Every
+#: historical synopsis URL forwards to its live on-site destination.
+LEGACY_SYNOPSIS_PAGES: tuple[tuple[str, str], ...] = (
+    ("synopsis.html", "documentation.html"),
+    ("synopsis/the-program-at-a-glance.html", RESULTS_PAGE),
+    ("synopsis/workflow-entry-contracts.html", "documentation.html"),
+    ("synopsis/handoff-record.html", "documentation.html"),
+    ("synopsis/what-is-built.html", "development.html"),
+    ("synopsis/terminology.html", "conventions.html"),
+    ("synopsis/the-problem.html", "tutorial.html"),
+    ("synopsis/the-lay-of-the-land-by-n.html", "frontier.html"),
+    ("synopsis/n-11-end-to-end.html", "tutorial-advanced.html"),
+    ("synopsis/theoretical-results.html", RESULTS_PAGE),
+    ("synopsis/the-cell-decomposition.html", "tutorial-advanced.html"),
+    ("synopsis/the-corner-and-the-method-it-forced.html", "tutorial-advanced.html"),
+    ("synopsis/the-program-so-far.html", "documentation.html"),
+    ("synopsis/the-hypothesis-registry.html", "documentation.html"),
+    ("synopsis/sessions-conducted.html", "documentation.html"),
+    ("synopsis/experiments-conducted.html", "documentation.html"),
+    ("synopsis/the-defect-record.html", "documentation.html"),
+    ("synopsis/where-this-stands.html", "frontier.html"),
+    ("synopsis/references.html", "resources.html"),
+)
 MOVED_PAGES: tuple[tuple[str, str], ...] = (
     ("downloads.html", "posters.html"),
     ("all-results.html", RESULTS_PAGE),
@@ -527,6 +551,7 @@ MOVED_PAGES: tuple[tuple[str, str], ...] = (
     # Atlas owns case browsing; the retired directories keep incoming selectors.
     ("cases.html", "atlas.html"),
     ("cases/index.html", "atlas.html"),
+    *LEGACY_SYNOPSIS_PAGES,
     (f"{LEGACY_PROFILES_DIR}/index.html", f"{PROFILES_DIR}/index.html"),
     *(
         (f"{LEGACY_PROFILES_DIR}/{old}.html", f"{PROFILES_DIR}/{new}.html")
@@ -644,7 +669,6 @@ RENDER_INPUTS: tuple[Path, ...] = (
     REPO / repo_links.TUTORIAL,
     REPO / repo_links.TUTORIAL_ADVANCED,
     REPO / repo_links.README,
-    REPO / repo_links.SYNOPSIS,
     REPO / repo_links.CONVENTIONS,
     REPO / repo_links.DEVELOPMENT,
     PACKING / "devtools" / "repo_links.py",
@@ -748,6 +772,19 @@ POSTERS_META = PageMeta(
     "Printable PDF posters of the first 100, 324, or 1,024 best-known square packings, "
     "with bounds and linked source records.",
     "posters.html",
+)
+DOCUMENTATION_META = PageMeta(
+    "Project Documentation",
+    "Project guides, research records, verification policy, and development.",
+    "documentation.html",
+)
+RESOURCES_META = PageMeta(
+    "Resources",
+    (
+        "Square-packing projects, repositories, and references, "
+        "linked to their authors and registered results."
+    ),
+    "resources.html",
 )
 ATLAS_META = PageMeta(
     "Visual Atlas",
@@ -1904,10 +1941,10 @@ def documentation_page() -> Page:
             DOCUMENTATION_ARTICLE,
             {"DOCUMENTATION_BLOCK": overview_sections.documentation_block()},
         ),
-        name="documentation.html",
-        current="documentation.html",
-        title="Documentation",
-        description="Project guides, research records, verification policy, and development.",
+        name=DOCUMENTATION_META.path,
+        current=DOCUMENTATION_META.path,
+        title=DOCUMENTATION_META.name,
+        description=DOCUMENTATION_META.description,
         toc=False,
     )
 
@@ -1937,13 +1974,10 @@ def resources_page() -> Page:
     )
     return kpress_page(
         markdown,
-        name="resources.html",
+        name=RESOURCES_META.path,
         current="learn",
-        title="Resources",
-        description=(
-            "Square-packing projects, repositories, and references, "
-            "linked to their authors and registered results."
-        ),
+        title=RESOURCES_META.name,
+        description=RESOURCES_META.description,
         toc=False,
         rewrite_body=lambda page: _authored_profile_links(page, full_names=True),
     )
@@ -2250,8 +2284,6 @@ def render_all(
     poster_1024_dir: Path | None = None,
 ) -> list[Page]:
     """Every page, in a fixed order."""
-    from devtools.site_documents import chapter_pages  # noqa: PLC0415
-
     if (
         available_max_n is None
         and default_max_n is None
@@ -2259,7 +2291,7 @@ def render_all(
         and not include_1024
         and poster_1024_dir is None
     ):
-        return [*[build() for build in PAGES.values()], *chapter_pages()]
+        return [build() for build in PAGES.values()]
     rendered: list[Page] = []
     for name, build in PAGES.items():
         if name == "index.html":
@@ -2296,7 +2328,7 @@ def render_all(
             )
         else:
             rendered.append(build())
-    return [*rendered, *chapter_pages()]
+    return rendered
 
 
 def iter_result_fragments(*, result_ids: frozenset[str] | None = None) -> Iterator[Page]:
@@ -2392,7 +2424,11 @@ def forwarded_metas() -> dict[str, PageMeta]:
 
     The renderers are imported here rather than at the top, as in `inputs`, since each of
     them imports this module."""
-    from devtools import render_contributors, render_n11_optimality_review  # noqa: PLC0415
+    from devtools import (  # noqa: PLC0415
+        render_contributors,
+        render_n11_optimality_review,
+        site_documents,
+    )
     from devtools import render_n11_lower_bounds_explainer as explainer  # noqa: PLC0415
 
     metas = (
@@ -2400,6 +2436,9 @@ def forwarded_metas() -> dict[str, PageMeta]:
         POSTERS_META,
         ATLAS_META,
         FRONTIER_META,
+        DOCUMENTATION_META,
+        RESOURCES_META,
+        *site_documents.document_metas().values(),
         explainer.published_page_meta(),
         render_n11_optimality_review.page_meta(),
         *render_contributors.page_metas().values(),
