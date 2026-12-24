@@ -3,9 +3,9 @@ type: is
 id: is-01majkrwv68fn2z34g5120phnd
 title: "Triage issue 1405 (Tessera: s(521) = 23 via a finite covering certificate)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-t1385
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T23:28:52.070Z
-updated_at: 2026-12-24T00:39:13.818Z
+updated_at: 2026-12-24T00:48:04.237Z
 started_at: 2026-12-23T23:29:16.630Z
+closed_at: 2026-12-24T00:48:04.236Z
+close_reason: Merged in PR 1407
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
