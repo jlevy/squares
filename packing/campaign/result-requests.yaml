@@ -55040,6 +55040,43 @@ issues:
     the source and its licence; and the scope in results.yaml of a single count beyond
     324. The stage 4 review is think-6mvt's (lane-r1416), run separately and blind; this
     lane reviewed nothing.
+
+    The stage 4 review is on main, recorded here on 24 December 2026 (think-1lj1,
+    lane-t1385): docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
+    (lane-r1416, think-6mvt; receipts in
+    packing/resources/web/de-winter-1416-review-2026-12-24/), merged in #1419 and made
+    against main at 9fc6518c30 on the source at JoostdeWinter/square-packing,
+    97b89e9a519832ac046898290b77a35e8565c92a. Its verdict, as it states it: "The
+    computation the claim rests on reproduces here in full." and "What the claim then
+    rests on is the soundness of that C checker". Verified there: the complete run of the
+    unmodified checker, compiled on the reviewing machine and run once in one process over
+    the whole table (F1): 11 start columns, 538,222,840 bounds, 237,279,648 accepted
+    boxes, 0 open, the last line "PROVED: s(22^2-8) = s(476) = 22", 1,163 CPU-seconds,
+    every line equal to both of the author's logs apart from the seconds; the identity of
+    the files, the table and the checker by SHA-256 and the checker byte for byte the file
+    at asa.jp's pin, which is the one the review of #1405 read (F2); the mass,
+    36798468062413/77309411328 = 475.9895..., below 476 by three programs that share no
+    code with the checker, and c = 8 (F3); controls, five damaged copies of the table of
+    side 22 all refused or not proving 476, three on reading, one as "REJECTED: open
+    boxes" and one giving c = 7 (F6); a differential test, 2,001 boxes with no bound of
+    the checker above an exact value (F7); consistency with main, standing side 22 at 476
+    to 484 and the registered lower bounds 21.957 (T-441) and 21.9568 (T-458) at 476 (F8);
+    and that the table is not a cut of asa.jp's table for side 24, no non-zero cell being
+    equal (F9). Its limits, as it states them: F4, the claim rests on the soundness of the
+    C checker and a hand proof of its bounds, and the audit in the review of #1405 is a
+    reading and a test and not a proof, one of whose mutations, a dropped second-order
+    remainder, went undetected; F5, the lane's own point checks also pass the folder's
+    earlier trial table, which is invalid, so they exclude gross errors only; F12, the
+    reviewer, the author of the checker and its auditor are of one model family. Reported
+    apart: F10, the faster check was reproduced with the author's counts and no defect was
+    found by reading and by test, two of three planted errors detected; the claim does not
+    use it. Not replayed: F11, the Lean theorem for side 22. It registers nothing; triage
+    stays pending, the result stays queued on think-5gtf, and every owner question stays
+    open, the review's eight among them: the evidence class; whether the open point of the
+    audit of the checker is closed first; whether a Lean replay is wanted for side 22;
+    credit; the relation to #1405 and #1399; whether the faster check is recorded at all;
+    how T-441 and T-458 are marked at 476 if the exact value is registered; and whether a
+    reviewer of another system is wanted.
 - number: 1418
   title: Smaller certified upper bounds for 17 counts between 342 and 975
   author: JoostdeWinter

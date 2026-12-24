@@ -5169,10 +5169,11 @@ repositories:
       (09:22:31Z and 10:01:12Z). #1417 is the records pass of lane-t1385 that the read
       above the previous one describes, with the triage of issue 1416 and the comments on
       issues 1410 and 1279. #1419 is the stage 4 review of issue 1416 by lane-r1416, a
-      review document and the packet packing/resources/web/de-winter-1416-review-2026-12-24
-      (62 files, 5,826 added lines); the note for it on entry 1416 is not in this pass.
-      No registry record and no rung; nothing under packing/frontier/ changes. Nothing to
-      import. This pass (think-1lj1) enters issue 1418 with triage pending on think-d0nk,
-      the asker's comment of 24 December on issue 1410 as a note on its entry, and the
-      read of JoostdeWinter/square-packing above. It changes no other triage state, no
-      rung and no register field, and registers nothing.
+      review document and the packet
+      packing/resources/web/de-winter-1416-review-2026-12-24 (62 files, 5,826 added
+      lines); this pass records it as a note on entry 1416. No registry record and no
+      rung; nothing under packing/frontier/ changes. Nothing to import. This pass
+      (think-1lj1) enters issue 1418 with triage pending on think-d0nk, the asker's
+      comment of 24 December on issue 1410 as a note on its entry, and the read of
+      JoostdeWinter/square-packing above. It changes no other triage state, no rung and no
+      register field, and registers nothing.
