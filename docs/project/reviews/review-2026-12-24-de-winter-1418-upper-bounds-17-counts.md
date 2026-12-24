@@ -962,7 +962,10 @@ as they apply here.
 - A commit to the source after the pinned one is not covered, nor is a comment on the
   issue after it was read.
 - The comparison is with `main` at `6a8f656e9f` and the partition pinned there.
-  `main` moved while the review ran; the two registers read did not change.
+  `main` moved to `56ee56a22e` while the review ran: `result-requests.yaml` did not
+  change, and `results.yaml` gained eight entries from the literature, `T-469` to
+  `T-476`, none scoped above 89 squares.
+  The register search gives the same result on that tree.
 - Neighbour monotonicity was read from the manifest’s sides and the issue’s 12-place
   figures.
 - The lower bounds of the seventeen cases were not compared with the new sides.
