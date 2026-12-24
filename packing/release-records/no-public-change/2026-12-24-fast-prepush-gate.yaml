@@ -5,7 +5,6 @@ components:
   - paper:square-packing-methods-survey
 paths:
   - packing/devtools/overview_data.py
-  - packing/devtools/render_recent_results.py
   - packing/src/sqpack/cli/validate.py
   - packing/src/sqpack/project.py
 outputs:
