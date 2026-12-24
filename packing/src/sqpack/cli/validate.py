@@ -1422,13 +1422,10 @@ def _run(
         context = replace(context, environment={**context.environment, **extra_environment})
     directory = _artifact_directory(context)
     if directory is None:
-        arguments = list(command)
-        is_pytest = len(arguments) >= 3 and arguments[1:3] == ["-m", "pytest"]
-        if is_pytest and not any(argument.startswith("--durations") for argument in arguments):
-            arguments.append("--durations=5")
+        is_pytest = len(command) >= 3 and list(command[1:3]) == ["-m", "pytest"]
         output = _run_command(
             context,
-            arguments,
+            command,
             cwd=cwd,
             timeout_seconds=timeout_seconds,
             output_tail=output_tail,
