@@ -1,0 +1,20 @@
+{
+ "frozen_before": "any file of Hakkush-07/square-packing was cloned or opened by this lane",
+ "cap_cpu_minutes_each": 20,
+ "exception": "a complete run of a checker on one side: up to 75 CPU-minutes, by the coordinator",
+ "positive_cases": "the three tables of verification/external/eight-deletions at commit 182e923753df4b49286f67a5726b23400e8812ce",
+ "controls": [
+  {"id": "E0", "what": "the source's verifier, built and run here as the issue says (python3 -IBu verify.py --all, or per side), after it is read", "must_show": "acceptance of each side; primary bounds 198,747,289 / 113,299,292 / 111,098,624 and alternate 194,730,052 / 110,498,548 / 108,293,164 for sides 19 / 20 / 21; none unresolved"},
+  {"id": "E1", "what": "the audited checker (asa.jp verify_exact.c at c3938276, unmodified) on each table, if the table is in its format or can be written in it without changing any density", "must_show": "PROVED: s(k^2-8) = s(n) = k, or exactly why the table cannot be given to it"},
+  {"id": "E2", "what": "exact mass of each table by this lane's program, as a rational", "must_show": "k^2 - 8 - mass > 0, exactly, and the issue's decimal"},
+  {"id": "E3", "what": "shape, range, non-negativity and symmetry of each table", "must_show": "as B2"},
+  {"id": "E4", "what": "exact measure of squares at points by the 1405 packet's evaluator with the mesh as a parameter: its adversarial set (corner, walls, edges on integer lines, vertices on crossings, near 45 degrees), 6,000 random and 2,000 random near a wall, and a set for nearly upright squares: u = 2^-j for j = 4, 8, 12, 16, 20, 30, 40 with the bounding-box corner on points of the mesh and just off them", "must_show": "no square below 1; the least excess of each kind. This excludes gross errors only (review of 1416, F5)"},
+  {"id": "E5", "what": "every upright square, exactly: all one-sided limits on the lattice of the mesh, if the 1399 packet's scan can be given the mesh", "must_show": "no limit below 1"},
+  {"id": "E6", "what": "planted tables through the source's verifier: (a) the cells of the corner unit block set to 0; (b) one cell changed so that a stored symmetry fails; (c) one negative entry, one entry above the range; (d) cell densities scaled up until the mass is at least k^2 - 8; (e) a table whose digest differs from the one the driver expects, unchanged otherwise if possible", "must_show": "none accepted; which message; how fast; for (a) the exact evaluator confirms squares below 1"},
+  {"id": "E7", "what": "differential test: the compiled verifier's bound for a box against the exact value of the measure at five points of the box, on at least 2,000 boxes per side, random boxes and boxes the search accepts", "must_show": "no bound above an exact value; the least difference against the rounding allowance"},
+  {"id": "E8", "what": "mutated copies of the verifier's bound code through E7 and, where cheap, through a run of one start column: (M1) a remainder term dropped; (M2) the per-crossing allowance tau multiplied by a wrong factor (0, and one half); (M3) the variation terms of the area part set to 0; more as the code suggests", "must_show": "which mutations E7 detects and which it does not; a mutation that is not detected is a limit of E7, said plainly"},
+  {"id": "E9", "what": "the crossing count: the largest number of mesh lines the boundary of a unit square crosses, by this lane's enumeration over angles and positions, against the count the proof's absolute error estimate sums over", "must_show": "the proof's count is at least the true maximum at every angle of every box, near 0 degrees included"},
+  {"id": "E10", "what": "the three tables against de Winter's side-22 table (issue 1416) cut to the side: equal entries, and whether the plain cut is below the mass limit", "must_show": "nothing is required; the issue says the tables were cropped and reoptimized from it"}
+ ],
+ "after_reading_the_source": "controls that depend on the verifier's structure (which function is mutated, how a box is passed) are fixed after PROOF.md and the code are read, and are labelled so"
+}
