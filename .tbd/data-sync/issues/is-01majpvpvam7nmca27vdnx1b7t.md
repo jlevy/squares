@@ -3,9 +3,9 @@ type: is
 id: is-01majpvpvam7nmca27vdnx1b7t
 title: Review whether SYNOPSIS.md and its maintenance ceremony are still justified
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: gemini-synopsis-review
 labels:
   - process
@@ -16,9 +16,14 @@ child_order_hints:
   - is-01makr93ggzn0svr07m31496v2
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-24T00:22:49.961Z
-updated_at: 2026-12-24T10:06:51.919Z
+updated_at: 2026-12-24T13:55:25.515Z
 started_at: 2026-12-24T09:19:21.452Z
+closed_at: 2026-12-24T13:55:25.515Z
+close_reason: "Merged PR #1425 (stack/1-glob-document-map) and PR #1426 (stack/2-retire-synopsis) into main at 27e7b19 via gh stack merge (both 31/31 hosted CI green): document-map.yaml converted to glob collections, Aug-Oct 2026 SYNOPSIS chronicle archived, 3 live reference sections relocated, SYNOPSIS.md & check_synopsis.py retired with 19 MOVED_PAGES forwarders."
+resolution: null
+duplicate_of: null
 ---
 Evaluate whether SYNOPSIS.md (currently 8,899 lines, last dated 2026-10-01) and the surrounding maintenance/gating process are still justified or have become needless historic ceremony that burns engineering and CI time better spent on high-value work.
 
