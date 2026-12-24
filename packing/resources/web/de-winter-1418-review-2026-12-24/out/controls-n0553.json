@@ -1,0 +1,134 @@
+{
+ "program": "rub_run.py",
+ "python": "3.14.7",
+ "n": 553,
+ "issue": 1418,
+ "controls_total": 5,
+ "as_expected": 5,
+ "controls": {
+  "K0_unchanged_corners": {
+   "perturbation": "the subject rewritten as corners, unchanged",
+   "must_be_refused": false,
+   "route1_refused": false,
+   "route1_reason": [],
+   "route1_failure_count": 0,
+   "route2_refused": false,
+   "route2_reason": [],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "169017/50000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K1_tightest_pair_overlap": {
+   "perturbation": "square 498 moved gap + 1e-30 toward square 448 (0-based)",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 448 and 498 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[448, 498]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K2_box_shrink": {
+   "perturbation": "side set to the greatest corner coordinate - 1e-30",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 113 violates x<=s"
+    ],
+    [
+     "container",
+     "square 113 violates x<=s"
+    ],
+    [
+     "container",
+     "square 132 violates x<=s"
+    ],
+    [
+     "container",
+     "square 132 violates x<=s"
+    ]
+   ],
+   "route1_failure_count": 80,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 113 has a corner outside the container",
+    "square 113 has a corner outside the container",
+    "square 132 has a corner outside the container",
+    "square 132 has a corner outside the container"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "169017/50000000000000000000",
+   "route2_least_wall_clearance": "-1/1000000000000000000000000000000",
+   "as_expected": true
+  },
+  "K4_duplicate_square": {
+   "perturbation": "last square given the first square's corners",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 0 and 552 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[0, 552]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K5_scale_1e-9": {
+   "perturbation": "every centre and the side multiplied by 1 - 1e-9, each square translated rigidly",
+   "must_be_refused": true,
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 0 violates x>=0"
+    ],
+    [
+     "container",
+     "square 0 violates x>=0"
+    ],
+    [
+     "container",
+     "square 22 violates x>=0"
+    ],
+    [
+     "container",
+     "square 22 violates x>=0"
+    ]
+   ],
+   "route1_failure_count": 1567,
+   "route2_refused": true,
+   "route2_reason": [
+    "square 0 has a corner outside the container",
+    "square 0 has a corner outside the container",
+    "square 22 has a corner outside the container",
+    "square 22 has a corner outside the container",
+    "1423 overlapping pairs, first [[0, 326], [1, 10], [1, 11], [1, 191], [1, 209], [2, 11]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-6364197122046778435746435857746673004137222816282065211078613199891959119794942336506900171340556861/5292952704900749031115737508556485320415921884628494734997823120817985016787066450000000000000000000000000000",
+   "route2_least_wall_clearance": "-334406003404915182916993053560858687905386880499979452942477/517324794869813132217130126263226376554450000000000000000000000000000",
+   "as_expected": true
+  }
+ }
+}

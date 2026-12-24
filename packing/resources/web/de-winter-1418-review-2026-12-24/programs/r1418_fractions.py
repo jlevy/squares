@@ -47,7 +47,9 @@ def recorded(packets: Path) -> list[tuple[str, int, F]]:
     summary = json.loads(
         (packets / "de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json").read_text()
     )
-    rows = next(v for v in summary.values() if isinstance(v, list) and v and "n" in v[0])
+    rows = next(
+        v for v in summary.values() if isinstance(v, list) and v and isinstance(v[0], dict)
+    )
     out += [(f"issue {r['issue']}", r["n"], F(r["side_exact"])) for r in rows]
     for name in (
         "upper-bounds-1359-1372-review-2026-12-23",

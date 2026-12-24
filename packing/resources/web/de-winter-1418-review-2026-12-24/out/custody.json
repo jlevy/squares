@@ -1,0 +1,380 @@
+{
+ "sources": {
+  "dw": {
+   "repository": "https://github.com/JoostdeWinter/square-packing",
+   "commit": "91e42d4063328cdf33bc66b3e1a76f2c9587a198",
+   "note": "the head of main when read (committed 2026-12-24T09:19:14Z, three minutes before the issue). Extracted with git archive: the folder seventeen_packings_dec24, the root LICENSE, and for comparison fourteen_packings_dec23/witnesses/n342.yaml, n461.yaml and n542.yaml with certificates n342.pin, n461.pin and n542.pin, whose witness blobs at this commit have the SHA-256 the review of issue 1395 pinned."
+  },
+  "cu": {
+   "repository": "https://github.com/cubres/unit-square-certificates",
+   "commit": "d0551b8ae0ff71aa44204c25301cb3b13e2f30d6",
+   "note": "comparison only: witnesses/n0461.yaml and certificates/n0461.pin, the 461 certificate of issue 1369"
+  }
+ },
+ "dw": {
+  "file_count": 85,
+  "files": {
+   "LICENSE": {
+    "bytes": 1072,
+    "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+   },
+   "fourteen_packings_dec23/certificates/n342.pin": {
+    "bytes": 60661,
+    "sha256": "47c5826a82e0131b8c894dbb4596650edc81cc68398ee848390ccf6a63b17ef0"
+   },
+   "fourteen_packings_dec23/certificates/n461.pin": {
+    "bytes": 110239,
+    "sha256": "82103ed89528de7543caca7716d218bfd029e8e8f0d208d4525219f4887d26df"
+   },
+   "fourteen_packings_dec23/certificates/n542.pin": {
+    "bytes": 127074,
+    "sha256": "8e1f2114d83e28f98966eb2d82bbdff3f19630b496d52cb0603e67d99d143380"
+   },
+   "fourteen_packings_dec23/witnesses/n342.yaml": {
+    "bytes": 247431,
+    "sha256": "14f2675691f80d10a9df6489561efd086aaaa1738717e32364cc6116cd771771"
+   },
+   "fourteen_packings_dec23/witnesses/n461.yaml": {
+    "bytes": 228958,
+    "sha256": "38af4b83392cdf0d16ddb8e71a6188e614f0a331e63b406869718faf99507d5b"
+   },
+   "fourteen_packings_dec23/witnesses/n542.yaml": {
+    "bytes": 343176,
+    "sha256": "e63a3e89f9f277d6f8d202d86e2ae16805a08b913165889a4343d0e9b8776be9"
+   },
+   "seventeen_packings_dec24/README.md": {
+    "bytes": 9891,
+    "sha256": "6ea26849bbf2d77772d0744c61e34016686a2ae5f91cfc31ce37b86e9935a7bf"
+   },
+   "seventeen_packings_dec24/SHA256SUMS": {
+    "bytes": 6635,
+    "sha256": "7d70c4043298139bc477d9c314cec51c2857e966ac2e25193f70ab3d8ebae25c"
+   },
+   "seventeen_packings_dec24/certificates/n342.pin": {
+    "bytes": 75244,
+    "sha256": "810744fd85d042b2d2039ea194c42044085fa3774623c8bbc11e3c741d7abada"
+   },
+   "seventeen_packings_dec24/certificates/n370.pin": {
+    "bytes": 19592,
+    "sha256": "d9fe72b76a542f22cf16ca5ce8b78bcaae164be5d9c95ef4ae46836110d762fa"
+   },
+   "seventeen_packings_dec24/certificates/n405.pin": {
+    "bytes": 21951,
+    "sha256": "b78e6ba69fe79e690acf7e99ce205581fb5b4a55afec528c5759659b3f7dab19"
+   },
+   "seventeen_packings_dec24/certificates/n409.pin": {
+    "bytes": 21930,
+    "sha256": "96c4c42c70bb11d710ddb9917fe0aaa0aaea1322a44cb517cb18fbfb21cf47dd"
+   },
+   "seventeen_packings_dec24/certificates/n461.pin": {
+    "bytes": 26235,
+    "sha256": "f21a36c9b1ca3e1be707148f815544c8d37c54eb0a797ceec02231b02967b3c7"
+   },
+   "seventeen_packings_dec24/certificates/n553.pin": {
+    "bytes": 30426,
+    "sha256": "63fb25793c6f2144892128e743678b2903a4e43c26cb582b7ff9b872d23c3ea4"
+   },
+   "seventeen_packings_dec24/certificates/n582.pin": {
+    "bytes": 145401,
+    "sha256": "06392387c97b7816c06c770c7bbf706936870e07d58671be554bacd5387ebb7c"
+   },
+   "seventeen_packings_dec24/certificates/n635.pin": {
+    "bytes": 34806,
+    "sha256": "b23921bc54ee4607fbc02a4b7e081469e73e182cc4b868804d43d882a3a3e691"
+   },
+   "seventeen_packings_dec24/certificates/n640.pin": {
+    "bytes": 33547,
+    "sha256": "340dd152a83f7f9f972aee33cb9cf08075d0d35d9c09bf2bf50c2999d3cfd75f"
+   },
+   "seventeen_packings_dec24/certificates/n643.pin": {
+    "bytes": 34460,
+    "sha256": "1f280ff0fa244f50eab3802484014a21e205a0a7d395362bfd2f87e62c8ffec8"
+   },
+   "seventeen_packings_dec24/certificates/n736.pin": {
+    "bytes": 43348,
+    "sha256": "8f388bf553cde46e4a2dd0e4a347b6807ce0aba14171fb5a2a2e8ac3e724efa2"
+   },
+   "seventeen_packings_dec24/certificates/n759.pin": {
+    "bytes": 41663,
+    "sha256": "2fd34c098936af2762d8aafa6a7fb5b59f0362e495109fdc7d8d8c152ca407c0"
+   },
+   "seventeen_packings_dec24/certificates/n794.pin": {
+    "bytes": 185799,
+    "sha256": "a91ac9c83ebd297904ba956e97e2f698b56caeb754227480c69ec6c3ec3d9c8b"
+   },
+   "seventeen_packings_dec24/certificates/n918.pin": {
+    "bytes": 49449,
+    "sha256": "f3a363548f123f3ba4e677ff578d651e082a6060e2c6eacda3e40397583a1cc5"
+   },
+   "seventeen_packings_dec24/certificates/n919.pin": {
+    "bytes": 50228,
+    "sha256": "31dc5eb40910fa70f9652705b97c4fa9826bd2523212df3ee107184f205ba2b0"
+   },
+   "seventeen_packings_dec24/certificates/n970.pin": {
+    "bytes": 51753,
+    "sha256": "2d5b68d5489a9f6beda6d59a0ae795d4eeff7a833c527d057bc268649cb1e9f2"
+   },
+   "seventeen_packings_dec24/certificates/n975.pin": {
+    "bytes": 222890,
+    "sha256": "e1b4c03a48d31962511e1cbd67a34f879b6caf381a61023405cf97e521128a56"
+   },
+   "seventeen_packings_dec24/credits.csv": {
+    "bytes": 16126,
+    "sha256": "12a73ec2a15d8f8102160dd97ebe93a47e9cf7f10a3fba7f4adf64bcd17eff35"
+   },
+   "seventeen_packings_dec24/figures/n342.png": {
+    "bytes": 154670,
+    "sha256": "44e3d9627d4cf8b582412768596aaa07201582550c2b90164bd37afdb0181728"
+   },
+   "seventeen_packings_dec24/figures/n370.png": {
+    "bytes": 155814,
+    "sha256": "4f1a3296762675ef40e9a5ff7d09374d938311c8d5c0803451cee7d4f70d277d"
+   },
+   "seventeen_packings_dec24/figures/n405.png": {
+    "bytes": 163280,
+    "sha256": "03adfb3c6e7293e92789f94c3367ecae6c14b8eeee7b5ecd72321145f7f1edb2"
+   },
+   "seventeen_packings_dec24/figures/n409.png": {
+    "bytes": 148355,
+    "sha256": "82fdbb1a7c8103051418d83e73969951fc4ab269f046049078c452cdee2d5637"
+   },
+   "seventeen_packings_dec24/figures/n461.png": {
+    "bytes": 198237,
+    "sha256": "ffc5c1ba0322e12f849796d44517982ef648d4de52a67116c92eba6de7d457aa"
+   },
+   "seventeen_packings_dec24/figures/n553.png": {
+    "bytes": 184962,
+    "sha256": "6c76f217b5a722b032a9a06cf458b4aa9180e267d11b694bc0fed2dd2d988007"
+   },
+   "seventeen_packings_dec24/figures/n582.png": {
+    "bytes": 167447,
+    "sha256": "b11359d7bebf2b666a8894eeec0d66df43df68ac84a077f11dc0b831a7827e5b"
+   },
+   "seventeen_packings_dec24/figures/n635.png": {
+    "bytes": 199610,
+    "sha256": "89ecfb4ce92e701168eb229fe2e65990db4fc76ea0846041d0a5d7477fe6e10e"
+   },
+   "seventeen_packings_dec24/figures/n640.png": {
+    "bytes": 168493,
+    "sha256": "3f6e26a8343b85c7c98771c72368414af2dbd0f9774bef693fc33dd320201d5e"
+   },
+   "seventeen_packings_dec24/figures/n643.png": {
+    "bytes": 178913,
+    "sha256": "056e0503c50c021f066370ca6018b21967e253567a6872481393372d50800f56"
+   },
+   "seventeen_packings_dec24/figures/n736.png": {
+    "bytes": 189431,
+    "sha256": "42cf1b53a510d6c2863ae1f531428ccf594d5a5e09fbe194787f5c7484504778"
+   },
+   "seventeen_packings_dec24/figures/n759.png": {
+    "bytes": 185722,
+    "sha256": "40e23a19ca2324d37d5e9d2e854ea027d466d60f83ea1ae8975db948de807543"
+   },
+   "seventeen_packings_dec24/figures/n794.png": {
+    "bytes": 198941,
+    "sha256": "d42699ba94fdb9701e36fe28bcbae7972bd74d3f25f7c8b409dd3db2d05197ec"
+   },
+   "seventeen_packings_dec24/figures/n918.png": {
+    "bytes": 178108,
+    "sha256": "856b3f74551082668098a662c48a8bb52331df914a97ed8850f70a4882cb3149"
+   },
+   "seventeen_packings_dec24/figures/n919.png": {
+    "bytes": 202870,
+    "sha256": "fa06bfe230c968e405e58925e11225c5022dd564a07574a2235eaf8d327943ee"
+   },
+   "seventeen_packings_dec24/figures/n970.png": {
+    "bytes": 168018,
+    "sha256": "10a7f644148408a5f052b66a8bd897159ce0f57890e572c735e3f9b0376af7e8"
+   },
+   "seventeen_packings_dec24/figures/n975.png": {
+    "bytes": 207563,
+    "sha256": "961793d67e64310f179e7a5c92109dd01fcf9130eb60eda2713d2a64dc2ac8d6"
+   },
+   "seventeen_packings_dec24/notices/Apache-2.0.txt": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   "seventeen_packings_dec24/notices/CC-BY-4.0.txt": {
+    "bytes": 18657,
+    "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+   },
+   "seventeen_packings_dec24/notices/CC-BY-SA-4.0.txt": {
+    "bytes": 20138,
+    "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+   },
+   "seventeen_packings_dec24/notices/NOTICE.txt": {
+    "bytes": 2149,
+    "sha256": "130c579f972b07fa847b96507a1207e71a44a53788f5b60c388d7397b4c2d3c5"
+   },
+   "seventeen_packings_dec24/notices/Squares-Project-LICENSE.txt": {
+    "bytes": 22045,
+    "sha256": "37e843e6f72de34505f3d361b4c74f2556dcf634610672ec270b0cff77ebeb21"
+   },
+   "seventeen_packings_dec24/verification/n342.log": {
+    "bytes": 1298,
+    "sha256": "21d343c6631cb947a4055913471056f9a0e3598a7021806288613e6eea9264f8"
+   },
+   "seventeen_packings_dec24/verification/n370.log": {
+    "bytes": 970,
+    "sha256": "1c756f9a9e02f72b1f1ee855894bdfbb56088b95d5f6c65b444dc30ad2aa51fc"
+   },
+   "seventeen_packings_dec24/verification/n405.log": {
+    "bytes": 880,
+    "sha256": "15662e5f42c51ad61bbde6a4ea2a5a817772f0b4509d590bed766e2be03fad6a"
+   },
+   "seventeen_packings_dec24/verification/n409.log": {
+    "bytes": 982,
+    "sha256": "2b4a420aee5c0d3360644d412ae78c62197da915784cf95dc03e696f956e813c"
+   },
+   "seventeen_packings_dec24/verification/n461.log": {
+    "bytes": 981,
+    "sha256": "bda0872895a19089fb240b498515e9f7077454f4074b4e4da71f9d0b1f957603"
+   },
+   "seventeen_packings_dec24/verification/n553.log": {
+    "bytes": 726,
+    "sha256": "aa12d706af734cd25707d3b32ec49d892df7ba8195e16f8aba701fc92d1627b7"
+   },
+   "seventeen_packings_dec24/verification/n582.log": {
+    "bytes": 1665,
+    "sha256": "c8c9f0a8610a800e5b14cb701b999a13196de37c5c0692b9e254932c5c534f25"
+   },
+   "seventeen_packings_dec24/verification/n635.log": {
+    "bytes": 982,
+    "sha256": "02b87832e95ca2c84ca02b94780b03df4381346e6855ffe47c27b72d3ae15779"
+   },
+   "seventeen_packings_dec24/verification/n640.log": {
+    "bytes": 876,
+    "sha256": "52beabef44d90ff47ed8454a13bf6099534f54daf8533da9418154bb39517308"
+   },
+   "seventeen_packings_dec24/verification/n643.log": {
+    "bytes": 726,
+    "sha256": "06e104d34f3f56d258305a3c86c7632f6f0af21060492954164a07bae1b55202"
+   },
+   "seventeen_packings_dec24/verification/n736.log": {
+    "bytes": 819,
+    "sha256": "719a80a34f93b79cebd35189bad03678cb8a6c90f4625983e56a933f84aa5e20"
+   },
+   "seventeen_packings_dec24/verification/n759.log": {
+    "bytes": 799,
+    "sha256": "da0910657d3e7ae3b53a8f659d50f30495ee60e0a32c0158db701549b2155e84"
+   },
+   "seventeen_packings_dec24/verification/n794.log": {
+    "bytes": 1303,
+    "sha256": "da07499a3b87790c4682e0783a9cf59ed9624ad77c37d7b0b42066c45e8252ca"
+   },
+   "seventeen_packings_dec24/verification/n918.log": {
+    "bytes": 974,
+    "sha256": "af80af28287f68500e0677a79dec8ce9dd762aab9571c4d6d1e5d505f186248c"
+   },
+   "seventeen_packings_dec24/verification/n919.log": {
+    "bytes": 825,
+    "sha256": "48216e2af12b1a84972f9475fe936c6d37665db7d5e28ab944d0f8cb86acea3c"
+   },
+   "seventeen_packings_dec24/verification/n970.log": {
+    "bytes": 727,
+    "sha256": "b552224fa1532b453d657d53ad7ea396f7785bd0d07ac686336329e2a71ae7d2"
+   },
+   "seventeen_packings_dec24/verification/n975.log": {
+    "bytes": 1303,
+    "sha256": "6344a69b7d8392b48a083d5a7e478de321faf57f5b6beb82600eca69f56e02e8"
+   },
+   "seventeen_packings_dec24/verify.py": {
+    "bytes": 1001,
+    "sha256": "3a0ad92797b70458938f3106612f8a537b8d3c05756d0292fa2112601a5c5cc3"
+   },
+   "seventeen_packings_dec24/verify_vertices.py": {
+    "bytes": 1424,
+    "sha256": "0b5917d9a8c35e504b090225157529a4689a50fcd5a33db43730c2de9ebb451c"
+   },
+   "seventeen_packings_dec24/witnesses/n342.yaml": {
+    "bytes": 215352,
+    "sha256": "b2087c879c6c255422b2bf21c315e9dbbf4b0aaf677ab12869404700a0d220e1"
+   },
+   "seventeen_packings_dec24/witnesses/n370.yaml": {
+    "bytes": 66574,
+    "sha256": "84a555e67ee09fc10a7f4f760678e57d347bd99fbe8aee268eb06e5057bccd96"
+   },
+   "seventeen_packings_dec24/witnesses/n405.yaml": {
+    "bytes": 77865,
+    "sha256": "078329944671ace872c726e8d62022f48d42932ea3eb2bfb5d7d090d4085e357"
+   },
+   "seventeen_packings_dec24/witnesses/n409.yaml": {
+    "bytes": 88192,
+    "sha256": "2e6550aea47bfa4583667ec9078dca7e04ae3b3bbc6aee99160f478f6de94fdf"
+   },
+   "seventeen_packings_dec24/witnesses/n461.yaml": {
+    "bytes": 114818,
+    "sha256": "a24d700806e573928e19580fa53226c59d2f6838f321f4b2296cecfa64c7ddd9"
+   },
+   "seventeen_packings_dec24/witnesses/n553.yaml": {
+    "bytes": 108895,
+    "sha256": "9844adefcd87cbf5f7007e40bc5791dec4745488dc4407f45076d270d8178a10"
+   },
+   "seventeen_packings_dec24/witnesses/n582.yaml": {
+    "bytes": 412371,
+    "sha256": "3d06a49a92859d7a816d8184bd9cb0a48dca4b6c5f5400926dbe009581156215"
+   },
+   "seventeen_packings_dec24/witnesses/n635.yaml": {
+    "bytes": 124203,
+    "sha256": "9da878bd2add40cfd19483dd9199a896216ebf4912a080fe1e51070f9139c183"
+   },
+   "seventeen_packings_dec24/witnesses/n640.yaml": {
+    "bytes": 109226,
+    "sha256": "f8c812b414a8e5191776090ac27b9477a71b81b088db0a1b53d78fc3e4143053"
+   },
+   "seventeen_packings_dec24/witnesses/n643.yaml": {
+    "bytes": 119518,
+    "sha256": "17a5f5fc9e046ccaac8143c6447d6c6d79bf5ee952d9271758d160e914f663e7"
+   },
+   "seventeen_packings_dec24/witnesses/n736.yaml": {
+    "bytes": 171183,
+    "sha256": "cfed74550dfa79c59ee3e406ae2c38b446f7dc49c89cb5d50b226c1bf6068b3f"
+   },
+   "seventeen_packings_dec24/witnesses/n759.yaml": {
+    "bytes": 147560,
+    "sha256": "5b1c8d4f1c1fa969b5717504c5a5e8616c299f5a0cbe0e059360f32de03c869d"
+   },
+   "seventeen_packings_dec24/witnesses/n794.yaml": {
+    "bytes": 422396,
+    "sha256": "d7f44fc87b99c91de7d2ca91a80aaed67aed0b09892b860ee39db1ed91fd7c73"
+   },
+   "seventeen_packings_dec24/witnesses/n918.yaml": {
+    "bytes": 168851,
+    "sha256": "5da5808b9454698d2ac8e7eb1377e9c72ef3aedac05b4e720361a77c6a1289ef"
+   },
+   "seventeen_packings_dec24/witnesses/n919.yaml": {
+    "bytes": 178232,
+    "sha256": "c02d5dcecfdcc234fece749557cdfbca9f6eaf8d50578e23c7c54677bcd24676"
+   },
+   "seventeen_packings_dec24/witnesses/n970.yaml": {
+    "bytes": 180065,
+    "sha256": "3289b3204f130d21acfa78a270e1a31ef2692c704af4c7ee3ad6c858beb58e50"
+   },
+   "seventeen_packings_dec24/witnesses/n975.yaml": {
+    "bytes": 555225,
+    "sha256": "6b5fa0fc39172005eb8041877a23b6b5f6eb6d41f22129590832f37ac82581b2"
+   }
+  },
+  "sha256sums": {
+   "seventeen_packings_dec24/SHA256SUMS": {
+    "listed": 77,
+    "matched": 77,
+    "bad": []
+   }
+  }
+ },
+ "cu": {
+  "file_count": 2,
+  "files": {
+   "certificates/n0461.pin": {
+    "bytes": 32052,
+    "sha256": "043a6e57400f188e4a617b6e56c568a4ff066b80e27ea35921dd707f9e1807ac"
+   },
+   "witnesses/n0461.yaml": {
+    "bytes": 149708,
+    "sha256": "7fb2b9efa534e5ecd289d5ad85fc1dff32d83d86e183eb5f765dbba2aa38de72"
+   }
+  },
+  "sha256sums": {}
+ }
+}
