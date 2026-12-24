@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 303
+version: 304
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -167,7 +167,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T03:17:09.078Z
+updated_at: 2026-12-24T03:38:00.409Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -342,3 +342,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-24 ~03:35Z: PR 1411 merged at head 22c3b977 (review of issue 1405, s(521) = 23; think-85jv closed; CI 16 success incl. packing-required). The claim is NOT CHECKED: both attachments refused (403). Verified: stated numbers consistent with the checker's units and rule (mass in lowest terms, c = 8, n = 521, 12 start columns for K = 23); consistent with main. Checker audit (bears on issue 1399 too): exact/verify_exact.c at pin c3938276 is general in K (6..30), nothing assumes K >= 24; all 381 lines read against PROOF.md, no defect found; differential test on 7,014 boxes, zero bounds above an exact value (least gap 16,422 ticks against 16,384 subtracted); controls: bad mass, asymmetry, bad entries, zeroed corner block all REJECTED; scaled densities gave open boxes but no REJECTED line before the 20-minute cap. Limits: one of four mutated checkers (a dropped second-order remainder term) was NOT caught, so the remainder constants rest on the reviewer's derivation; the argument needs the sanitizer flags; same model family as the checker's author. The 1399 lane's silent control is explained: the checker prints nothing until a start box ends.
 
 2026-12-24 ~03:50Z: PR 1412 merged at head 27f89b22 (CI 16 success): entry 1410 (answer bead think-1aod), review note on entry 1399, dated note on entry 1357, main read. think-1yc7 closed. The 738 facts: no coordinates are held for 27.6569702 anywhere; the standing witness at 738 is 27.673041203821327 (GeiserX), which is the asker's own figure; "James Press" is a Kaggle per-puzzle leaderboard team name read from evand/square-packing's site data, a claimed score with no public packing (gap 0.016071 in the n1024 source inventory). Entry 1327's summary wrongly says the question was answered with 27.6540072009; its recorded reply gives 27.673041203821327. Whether any published page shows the James Press figure was not checked on the live site. Entry 1405's review note (PR 1411) is owed at the next records pass.
+
+2026-12-24 ~04:05Z: PR 1413 merged at head 0af40374 (addendum: complete replay of issue 1399; CI 15 success incl. packing-required). All 54 compiled evaluations true on this machine (40 searches in 19,817 CPU-s against the author's 25,642; 14 tests), none failed or stopped; SqCover.main and main_range built here; axioms = three standard + 54 native_decide, equal to the source's axioms.txt. Lane cost about 8.5 CPU-hours. think-v1dc left open for the owner questions (evidence class for a theorem formal modulo 54 replayed evaluations; second method; credit; novelty vs Karakuş and Ryu; scope; another-system reviewer). Not checked: a second kernel over the evaluation axioms, a rigorous clean-room tilted check. Owed at the next records pass: entry 1399's note from "28 of 54" to all 54, and the review note for entry 1405.
