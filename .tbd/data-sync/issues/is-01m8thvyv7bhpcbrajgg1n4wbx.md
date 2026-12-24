@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 317
+version: 318
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -172,7 +172,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T08:57:55.822Z
+updated_at: 2026-12-24T09:22:36.588Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -270,3 +270,5 @@ Notes before the first entry below were trimmed on 2026-12-24 for the 50,000-cha
 
 2026-12-24 08:52Z cycle: sweep intake1224i.log; see report.
 New: issue 1416 (JoostdeWinter, 08:14Z: s(476) = 22, the case k = 22 of s(k^2-8) = k; table cover_k22.txt for asa.jp's unmodified checker, material PUBLIC in JoostdeWinter/square-packing s476_proof at 97b89e9a; stated 538,222,840 regions, none open; a faster check and Lean data too; table made by GPT-6.3 Astra, runs repeated by Claude Opus 5.6). Comments by de Winter on 1410 (08:18Z: 27.6569702 is a leaderboard score without public coordinates; a public layout at 738 with side 27.668002546272 exists in a Kaggle dataset by goodpjw2008 v271, shorter than main's 27.673041) and on 1279 (08:37Z: shortest public layouts he knows at 730 and 785). Lanes: records think-c1a0 (lane-t1385, branch claude/intake-records-1224d), blind review think-6mvt (lane-r1416, high effort; one complete checker run allowed up to 75 CPU-min, 4 CPU-hours total).
+
+2026-12-24 ~09:25Z: PR 1417 merged at head 24ab055b (CI 16 success incl. packing-required): entry 1416 (import bead think-5gtf; both named files exist at 97b89e9a with the stated SHA-256, the checker's digest equal to the one the 1405 review recorded), comments on 1410 and 1279, watch reads. think-c1a0 closed. Standing bracket at 476: 21.957 (T-441) <= s(476) <= 22; no exact result on main includes 476. No-issue finds for the owner (pointers only, Kaggle not read): public layouts in goodpjw2008's dataset v271 at 738 (27.668002546272, 0.00504 below standing), 730 (27.509202427746, 0.00319 below) and 785 (28.509094881576, 0.00016 below). Review of 1416 running (think-6mvt).
