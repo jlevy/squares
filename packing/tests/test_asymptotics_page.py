@@ -117,8 +117,45 @@ def test_live_staircase_respects_monotonicity_exact_decimal_and_empty_input() ->
     syn_row = render_asymptotics.compute_cstar_staircase(synthetic)[0]
     assert syn_row["k"] == 2
     assert syn_row["proved_ge"] == 0
+    assert syn_row["verified_le"] == 1
     assert syn_row["packing_le"] == 1
+    assert syn_row["exact"] is False
     assert syn_row["boundary_n"] == 2
+
+    # think-4fqk: Reported-only packing at n = 43 (s(43) < 7) may narrow packing_le for
+    # k = 7 from 7 to 5, but MUST NOT promote c*(7) to verified exactness (verified_le
+    # remains 7 and exact stays False).
+    patched = [dict(c) for c in cases]
+    for c in patched:
+        if int(c["n"]) == 43:
+            c["reported_upper_bound"] = {"value": "6.99999999999999"}
+            break
+    patched_by_k = {r["k"]: r for r in render_asymptotics.compute_cstar_staircase(patched)}
+    assert patched_by_k[7]["proved_ge"] == 5
+    assert patched_by_k[7]["packing_le"] == 5
+    assert patched_by_k[7]["verified_le"] == 7
+    assert patched_by_k[7]["exact"] is False
+    assert patched_by_k[2]["exact"] is True
+    assert patched_by_k[3]["exact"] is True
+    assert patched_by_k[5]["exact"] is True
+    q_doc_stair = {
+        "questions": [
+            {
+                "id": "Q-011",
+                "actor": "c_star",
+                "title": "Monotonicity",
+                "statement": "c*(k+1)>=c*(k)",
+                "status": "open_conjecture",
+                "scope": "all_k",
+                "attributed_to": "Friedman",
+                "current_state": "Base.",
+                "dynamic_metric": "c_star_staircase",
+            }
+        ]
+    }
+    stair_html = render_asymptotics.open_questions_table(q_doc_stair, patched)
+    assert "exact c*(k) verified at k = 2, 3, 5;" in stair_html
+    assert "exact c*(k) verified at k = 2, 3, 5, 7" not in stair_html
 
     # Missing cases never emit broken cases/0.html links.
     minimal = [{"n": 4, "verified_lower_bound": {"value": "2"}}]
@@ -517,12 +554,19 @@ def test_asymptotics_result_links_editorial_prose_chips_and_figure3_clarity() ->
     assert '<span class="site-chip site-asym-chip">Adjacent</span>' in body
     assert '<span class="site-chip site-asym-chip">Explicit constant</span>' in body
 
-    # think-chsy / think-3orh / think-bsi8: Figure 3 carries stroke legend, leader lines,
-    # anchor dots, and formatted A-010 label.
+    # think-chsy / think-3orh / think-bsi8 / think-2erc: Figure 3 carries stroke legend,
+    # A-042 fixed-deficit floor, verified finite atlas winners, leader lines, anchor dots,
+    # and formatted A-010 label.
     fig3 = render_asymptotics.cstar_crossover_svg()
     assert "Best upper envelope" in fig3
-    assert "Best effective lower bound" in fig3
+    assert "Best effective lower envelope" in fig3
     assert "Dominated upper/lower (Ryu)" in fig3
+    assert "A-042:" in fig3
+    assert "143{,}917" in fig3
+    assert "144{,}454" in fig3
+    assert "145{,}265" in fig3
+    assert "c^* = 1" not in fig3
+    assert "c^* = 3" not in fig3
     assert (
         'Ryu A-010: <tspan class="asym-sym">\u2308</tspan>0.1\u2009'
         '<tspan class="asym-var">k</tspan>'
@@ -724,9 +768,9 @@ def test_figure3_callout_geometry_and_clearances() -> None:
 
     assert len(solid_upper) == 1
     assert len(solid_lower) == 1
-    assert solid_lower[0].attrib["d"].startswith("M 247.2,304.0 ")
+    assert solid_lower[0].attrib["d"].startswith("M 76.0,288.3 ")
     assert len(dashed_lower) == 1
-    assert len(muted_paths) == 3
+    assert len(muted_paths) == 4
 
     certs = [
         (float(c.attrib["cx"]), float(c.attrib["cy"]))
@@ -743,7 +787,7 @@ def test_figure3_callout_geometry_and_clearances() -> None:
         for c in svg.findall("circle")
         if c.attrib.get("r") == "2.6"
     ]
-    assert len(anchors) == 9
+    assert len(anchors) == 10
     for dot in anchors:
         curve_dist = min(
             _point_to_segment_distance(dot, a, b)
@@ -765,7 +809,7 @@ def test_figure3_callout_geometry_and_clearances() -> None:
             assert ty >= 62.0, (label_text, box)
             assert by <= 304.0, (label_text, box)
             annot_boxes.append((label_text, box))
-    assert len(annot_boxes) == 10
+    assert len(annot_boxes) == 11
 
     for (n1, b1), (n2, b2) in itertools.combinations(annot_boxes, 2):
         l1, t1, r1, bot1 = b1
@@ -791,7 +835,7 @@ def test_figure3_callout_geometry_and_clearances() -> None:
         for line in svg.findall("line")
         if line.attrib.get("class", "").startswith("asym-leader")
     ]
-    assert len(leaders) == 9
+    assert len(leaders) == 10
 
     for (a1, a2), (b1, b2) in itertools.combinations(leaders, 2):
         assert not _segments_intersect_strict(a1, a2, b1, b2)

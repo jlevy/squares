@@ -24,10 +24,14 @@ $c^*(k) := \max\{c \ge 0 : s(k^2 - c) = k\}$ at the left-hand limit $x \to k^-$,
 ## 1. Wasted Space
 
 At integer container sides $x = k$, the axis-parallel grid wastes zero area, $W(k) = 0$.
-Away from integers, worst near half-integers $x = k + 1/2$, tilting squares cuts the
-grid’s $O(x)$ waste down to $O(x^{3/5})$. Fifty-one years of upper bounds descending
-from [Erdős and Graham’s $O(x^{7/11})$ (1975)](#A-001) to [Bui (2025)](#A-006) and
-[McClenagan (2026)](#A-007) $O(x^{3/5})$ met
+Away from integers, half-integer samples $x = k + 1/2$ attain the worst-case order (the
+same $\Theta(k^{3/5})$ order holds at every fixed $x = k + r$ with $0 < r < 1$,
+constants allowed to depend on $r$; note that $W(x)$ strictly increases immediately to
+the right of any $x_0 > 0$ until the next packing threshold rather than peaking smoothly
+at half-integers). Tilting squares cuts the grid’s $O(x)$ waste down to $O(x^{3/5})$.
+Fifty-one years of upper bounds descending from
+[Erdős and Graham’s $O(x^{7/11})$ (1975)](#A-001) to [Bui (2025)](#A-006) and
+[McClenagan (2024 thesis / February 2026 arXiv)](#A-007) $O(x^{3/5})$ met
 [Hakan Karakuş’s November 2026 Lean lower bound](#A-013) $W(k + 1/2) \ge c\,k^{3/5}$
 (`V3/C3`), establishing $W(k + 1/2) = \Theta(k^{3/5})$ and settling all three
 [Chung–Graham 2020 challenges](#Q-002).
@@ -36,11 +40,13 @@ Two gaps remain: [Karakuş’s Lean constant](#A-013) is **ineffective** (proved
 compactness), while [Bui’s](#A-006) and [McClenagan’s](#A-007) upper bounds are
 **unrefereed, unformalized, and carry no explicit constant**
 ([Wang, Dong, and Li’s $(16\sqrt{2} + 38)\,x^{5/8}$](#A-004) remains the sharpest
-explicit upper bound).
-For the companion [covering waste](#G-021) $C(x) = N_{\mathrm{cov}}(x) - x^2$ (where
-$N_{\mathrm{cov}}(x)$ is the minimum number of unit squares covering $[0, x]^2$), Wang,
-Dong, and Li’s $O(x^{5/8})$ also remains the best valid upper bound because
-[Chung and Graham (2020) Theorem 2](#E-002) inherited their flawed $W_5$ recursion.
+published explicit upper bound; Karakuş’s pending unreviewed commit [`A-045`](#A-045)
+reports explicit bounds $W_2(L) \le 36 L^{2/3}$, $W_3(L) \le 1800 L^{3/5}$, and
+unrestricted $W(L) \le 1800 L^{3/5}$). For the companion [covering waste](#G-021)
+$C(x) = N_{\mathrm{cov}}(x) - x^2$ (where $N_{\mathrm{cov}}(x)$ is the minimum number of
+unit squares covering $[0, x]^2$), Wang, Dong, and Li’s $O(x^{5/8})$ also remains the
+best valid upper bound because [Chung and Graham (2020) Theorem 2](#E-002) inherited
+their flawed $W_5$ recursion.
 
 {{W_SQUEEZE_PLOT}}
 
@@ -52,19 +58,27 @@ Dong, and Li’s $O(x^{5/8})$ also remains the best valid upper bound because
 
 Uniform waste lower bounds keyed to
 $\lVert x \rVert = \operatorname{dist}(x, \mathbb{Z})$ vanish as $x \to k^-$.
-Approaching an integer side from below produces a jump discontinuity of exact height
+Approaching an integer side $k \ge 2$ from below produces a jump discontinuity of exact
+height
 
-$$\lim_{x \to k^-} W(x) = k^2 - M(k) = c^*(k) + 1,$$
+$$\lim_{x \to k^-} W(x) = k^2 - M(k) = c^*(k) + 1 \qquad (k \ge 2),$$
 
 where $c^*(k) = \max\{c \ge 0 : s(k^2 - c) = k\}$ counts how many unit squares can be
-removed from the $k \times k$ grid before tilting allows a strictly smaller container.
+removed from the $k \times k$ grid before tilting allows a strictly smaller container
+and $M(k)$ denotes Ryu’s maximum number of closed unit squares in $[0, k]^2$ that are
+pairwise disjoint *as closed sets* (at the boundary $k = 1$, $M(1) = 1$ and $c^*(1) = 0$
+while $\lim_{x \to 1^-} W(x) = c^*(1) + 1 = 1$).
 [Karakuş’s Lean proof of $c^*(k) \ge c\,k^{3/8}$](#A-014) (`V3/C3`, ineffective
 constant) and
 [Hiroaki Hosono’s uniform $c^*(K) \le \lceil 25 K^{3/8}\rceil - 2$](#A-024) for every
 $K \ge 2$ ([`#1249`](https://github.com/jlevy/squares/issues/1249), `V3/C1` with
 `C3`-grade clean-room checks) pin the order at $c^*(k) = \Theta(k^{3/8})$.
-[Sungjoon Ryu’s $0.06285\,k^{1/3}$ ($k \ge 10^{24}$)](#A-011) remains the sharpest
-**effective** lower bound.
+[Sungjoon Ryu’s cube-root bound](#A-011) remains the sharpest **effective** lower bound:
+the preprint states finite thresholds at $0.06\,k^{1/3}$ ($k \ge 3.5\times 10^{17}$),
+$0.0625\,k^{1/3}$ ($k \ge 10^{21}$), and $\liminf (k^2 - M(k))/k^{1/3} \ge 0.06285$,
+while the project review verified the finite cutoff $k \ge 10^{24}$ for strict
+$k^2 - M(k) > 0.06285\,k^{1/3}$, giving the integer projection
+$c^*(k) \ge \lfloor 0.06285\,k^{1/3}\rfloor$ for all $k \ge 10^{24}$.
 
 {{CSTAR_CROSSOVER_PLOT}}
 
@@ -90,9 +104,14 @@ $c = 5$ for every $k \ge 5$. At [$c = 7$](#A-042), [T-437](result/t-437.html),
 [T-439](result/t-439.html), [T-442](result/t-442.html), and [T-443](result/t-443.html)
 close every $k \ge 11$ at `V3/C3` (with Vachharajani’s Lean cells $k = 19\ldots 21$
 registered as [T-444](result/t-444.html) at `V0/C1`, cross-confirmed via
-[T-442](result/t-442.html)). At $c = 8$, [T-458](result/t-458.html) and
-[T-462](result/t-462.html) (`V3/C2`) give the first uniform infinite shrinkage bounds
-below $k$ ([Q-014](#Q-014)).
+[T-442](result/t-442.html)); at $c = 6, k = 6$, [T-464](result/t-464.html) registers
+[$s(30) = 6$](cases/30.html) at `V3/C2/S5` distinct from the `C3`-open small-$k$ cases.
+At $c = 8$, [T-458](result/t-458.html) and [T-462](result/t-462.html) (`V3/C2`) give the
+first uniform infinite shrinkage bounds below $k$, joined by post-base unregistered
+exact reviews for `#1399` ($k \ge 24$, all 54 native Lean evaluations replayed locally,
+retaining compiler trust and assigning no new rung), `#1416` ($k = 22$, complete local C
+checker replay), and `#1405` (reported $k = 23$, witness unavailable to that review)
+([Q-014](#Q-014)).
 
 {{FIXED_DEFICIT_TABLE}}
 
@@ -106,10 +125,12 @@ $N(x) = k^2$ on $[k, k + \delta_k)$. Across the interior of a row
 $n = k^2 + \lceil c k\rceil$ ($0 < c < 2$), any $W(x) = o(x)$ bound forces
 $\lim_{k \to \infty}[s(k^2 + \lceil c k\rceil) - k] = c/2$, with global envelope
 $s(n) - \sqrt{n} = O(n^{-1/5})$ and mid-row fluctuation $\Theta(k^{-2/5})$
-([G-005](#G-005)). As a result, every fixed-angle finite atlas
-family—[Göbel’s strips and centered tilted squares](#G-010), plus
-[Friedman’s off-centre constructions and Karimi’s L-families](#G-011)—wastes $\Omega(k)$
-area and loses to multi-angle packings as $k$ grows.
+([G-005](#G-005)). As a result, the named nonintegral classical fixed-angle atlas
+families—[Göbel’s strips and centered tilted squares](#G-010), plus
+[Friedman’s off-centre constructions and Karimi’s L-families](#G-011)—waste $\Omega(k)$
+area and lose to multi-angle packings as $k$ grows (see [Q-021](#Q-021) for the general
+bounded-orientation question and Karakuş’s pending [`A-045`](#A-045) bounds for two and
+three orientations).
 
 {{ROW_ANATOMY_PLOT}}
 
@@ -117,8 +138,9 @@ area and loses to multi-angle packings as $k$ grows.
 
 {{ABOVE_INTEGER_TABLE}}
 
-Unreviewed claims on $\delta_k = s(k^2 + 1) - k$ and $s(k^2 + m) - k$, including
-[Karakuş’s claimed $\delta_k \asymp k^{-2/5}$](#A-032) and
+Unreviewed claims on $\delta_k = s(k^2 + 1) - k$, $s(k^2 + m) - k$, and bounded-angle
+waste, including [Karakuş’s claimed $\delta_k \asymp k^{-2/5}$](#A-032),
+[Karakuş’s pending $W_2$, $W_3$, and $1800\,L^{3/5}$ claims](#A-045), and
 [Daniel’s compactness-free `ExplicitCoarse.lean` bounds](#A-043), appear in the
 [Pending Intake](#pending-intake) list below.
 
@@ -169,14 +191,16 @@ Short local Lean replays can promote [Daniel’s above-integer proof](#A-031)
 [T-439](result/t-439.html), [T-442](result/t-442.html), [T-443](result/t-443.html)
 closed $c = 4\ldots 7$ at `V3/C3` above threshold and
 [T-383](result/t-383.html)/[T-455](result/t-455.html) closed [$n = 18$](cases/18.html)
-at `V3/C3`, heavy independent replays remain pending for direct covers
-[T-081](result/t-081.html) and [T-298](result/t-298.html), Hosono
-[T-180](result/t-180.html), Vachharajani [T-428](result/t-428.html)
-([`#1306`](https://github.com/jlevy/squares/issues/1306) Lean $c = 6$) and
-[T-444](result/t-444.html) ([`#1331`](https://github.com/jlevy/squares/issues/1331) Lean
-$c = 7$ cells), Lee [T-385](result/t-385.html)
-([`#1142`](https://github.com/jlevy/squares/issues/1142) HOL Light
-[$s(12) = 4$](cases/12.html)), Bystrov [T-451](result/t-451.html)
+at `V3/C3` and Joost de Winter’s fast verifier [T-456](result/t-456.html) promoted
+Hosono’s 34-interval closed-form bound [T-180](result/t-180.html) to `V3/C3` (retaining
+Hosono’s 4,294 CPU-hour route as an alternate proof path and raising zero standing
+verified floors within $n \le 324$), heavy independent replays remain pending for direct
+covers [T-081](result/t-081.html) and [T-298](result/t-298.html), Vachharajani
+[T-428](result/t-428.html) ([`#1306`](https://github.com/jlevy/squares/issues/1306) Lean
+$c = 6$) and [T-444](result/t-444.html)
+([`#1331`](https://github.com/jlevy/squares/issues/1331) Lean $c = 7$ cells), Lee
+[T-385](result/t-385.html) ([`#1142`](https://github.com/jlevy/squares/issues/1142) HOL
+Light [$s(12) = 4$](cases/12.html)), Bystrov [T-451](result/t-451.html)
 ([`#1293`](https://github.com/jlevy/squares/issues/1293) Lean [$s(18)$](cases/18.html)),
 and Hosono [T-452](result/t-452.html)
 ([`#1297`](https://github.com/jlevy/squares/issues/1297) Lean [$n = 11$](cases/11.html)

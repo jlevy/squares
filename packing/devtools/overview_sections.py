@@ -1512,7 +1512,7 @@ def backfill_summary_entry(day: date, results: Sequence[Result]) -> str:
         f'<li class="site-rollup-backfill" data-backfill-count="{count}">'
         f"Historical literature backfill: <b>{count}</b> pre-project milestones ({span}) "
         f"added to the register · "
-        f'<a href="{_esc(added_link(query))}">Show in All Results</a></li>'
+        f'<a href="{_esc(added_link(query))}">Show in Results Table</a></li>'
     )
 
 
