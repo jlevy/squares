@@ -3,9 +3,9 @@ type: is
 id: is-01majhxc6560cqhxez65j1gnvv
 title: Stage-4 review of issue 1402 (lower bounds at 1012-1015, contraction budgets)
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-r1402
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T22:56:21.701Z
-updated_at: 2026-12-24T00:21:45.581Z
+updated_at: 2026-12-24T00:23:04.030Z
 started_at: 2026-12-23T22:56:53.733Z
+closed_at: 2026-12-24T00:23:04.030Z
+close_reason: Review merged in PR 1408
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
