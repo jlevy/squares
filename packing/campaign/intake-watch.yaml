@@ -5003,3 +5003,24 @@ repositories:
       the entry for 1402. It changes no other triage state, no rung and no register
       field, and registers nothing. Looked at on 24 December 2026 at 00:26Z:
       check_requests --github listed no difference.
+  # The records pass of 24 December 2026 with the entry of issue 1410, lane-t1385
+  # (think-1yc7).
+  - url: https://github.com/jlevy/squares
+    read_through: 1edc9d9b36d65fe0d9ab5a4e095fc645755ab0da
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1409: the 22 commits past the 5092fe2 read, three merges of 24
+      December. #1407 (00:47:58Z) is the records pass of lane-t1385 that the read above
+      describes, with the triage of issue 1405 and the review note on the entry for
+      1402. #1406 (01:19:32Z) is the stage 4 review of issue 1399 by lane-r1399
+      (think-v1dc): a review document and a packet under
+      packing/resources/web/asa-1399-review-2026-12-23/. #1409 (02:52:43Z) is an
+      addendum to the review of issue 1357 by lane-r1357 (think-f2nh), the replay of the
+      18 evaluations the review had left unrun, with a packet under
+      packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/.
+      None adds a registry record or a rung; nothing under packing/frontier/ changes.
+      Main retains all of it. Nothing to import. This pass (think-1yc7) enters the
+      question of issue 1410 with triage pending on think-1aod, the review of #1406 as a
+      note on the entry for 1399 and the addendum of #1409 as a note on the entry for
+      1357. It changes no other triage state, no rung and no register field, and
+      registers nothing.
