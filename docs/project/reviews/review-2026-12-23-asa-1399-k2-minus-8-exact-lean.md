@@ -20,7 +20,9 @@ it $s(n) = k$ for $k^2 - 8 \le n \le k^2$, as the Lean 4 theorems `SqCover.main`
 | Toolchain | Lean 4.37.1 (`6be762c4573d`), Mathlib `v4.37.1` at `58f6e1abecd1` |
 
 **Reviewed at:** `main` at `301806fcfb`, merged into the branch before the review was
-written.
+written. The branch was merged with `main` again at `22c8bafe75`; that merge brought the
+intake row of this issue, which this review did not use, and no change to
+`results.yaml`.
 
 **Reviewer:** Claude Fable 5.2, run as the blind Stage 4 review lane `lane-r1399` (bead
 `think-v1dc`). The source says that Claude Opus 5.6 chose the target, found the measures
@@ -45,9 +47,9 @@ It assigns no evidence class and decides no question of credit or novelty.
 The statement is the claimed one, the claim contradicts nothing on `main`, and the
 passage from the 54 compiled evaluations to the theorem is checked here by Lean’s kernel
 and by a second checker.
-Of the 54 evaluations, 24 were replayed here and returned `true`: the 14 tests and 10 of
-the 40 searches when this document was last changed, at 00:05 UTC on 24 December.
-The other 30 searches were not run here.** Thank you for a repository that says in plain
+Of the 54 evaluations, 25 were replayed here and returned `true`: the 14 tests and 11 of
+the 40 searches when this document was last changed, at 00:14 UTC on 24 December.
+The other 29 searches were not run here.** Thank you for a repository that says in plain
 words what it trusts, keeps the certificates out of the trust base, and reports the
 error its owner found in the earlier checkers.
 
@@ -72,10 +74,10 @@ error its owner found in the earlier checkers.
   $k^2$ less the mass is $8.00500950\ldots$, $8.00190158\ldots$ and $8.00400899\ldots$.
   The same program proves the covering inequality for every upright square, exactly, and
   finds no tilted square below 1 among 1.8 million sampled (F6).
-- **24 of the 54 evaluations return `true` here**: the 14 tests, in under 2 s each, and
-  10 of the 40 searches, in 1.09 CPU-hours when this document was last changed, at 00:05
+- **25 of the 54 evaluations return `true` here**: the 14 tests, in under 2 s each, and
+  11 of the 40 searches, in 1.21 CPU-hours when this document was last changed, at 00:14
   UTC on 24 December. None failed.
-  The 30 searches not run are priced at 21,381 s, about 5.9 core-hours, by your log
+  The 29 searches not run are priced at 20,870 s, about 5.8 core-hours, by your log
   (F4).
 - **What stays open is the kind of evidence**, which is the owner’s question: the lower
   bound is formal modulo 54 evaluations by compiled code, as you say (F4).
@@ -101,10 +103,10 @@ here. *Not checked* means stated by the author and not examined beyond that.
 | The edge lemma (Lemma 2) | verified by reading, not re-derived; probed here | least $(\mu - 1)/\tan\theta$ in exact rationals $2.97 \cdot 10^{-3}$, above the proved $1.64 \cdot 10^{-3}$; the Lean route uses `strip_place`, which type-checks |
 | No `sorry`, no declared axiom | verified here | word search over 95 files; axiom reports |
 | 54 evaluations by `native_decide` | verified here as to number and place | 4 + 4 + 6 in `Main24`, `Main25`, `Main27` and one in each of 40 search modules |
-| The 54 evaluations return `true` | verified here for 24; not checked for 30 | the 14 tests and 10 of the 40 searches replayed, one at a time, all `true`; two planted false statements refused |
+| The 54 evaluations return `true` | verified here for 25; not checked for 29 | the 14 tests and 11 of the 40 searches replayed, one at a time, all `true`; two planted false statements refused |
 | `isLeast_of_tests`, `isLeast_large` on the three standard axioms | verified here | built from the pin without any evaluation; `#print axioms` |
 | `nanoda` accepts the two conditional theorems | verified here | 39,035 declarations, no error, printed statements equal to the author’s log |
-| The searches took about 7.1 core-hours | verified here in part | 1.09 CPU-hours here for searches the author’s log prices at 1.18 |
+| The searches took about 7.1 core-hours | verified here in part | 1.21 CPU-hours here for searches the author’s log prices at 1.33 |
 | The exact C checker accepts the certificate for $k = 24$ | verified here as a run; its bounds not audited | compiled and run here: `PROVED`, every count equal to the author’s log. See [The Checkers at the Pin](#the-checkers-at-the-pin-and-whether-they-are-general) |
 | The exact C checker on the other two certificates; the double-precision checkers; their logs | not checked |  |
 | The partial Coq formalization | not checked |  |
@@ -180,7 +182,8 @@ What `main` holds about these counts:
 
 `r1399_register.py` makes the comparison and refuses if any standing side is below $k$
 or any registered lower bound above it; `out/register.json` has the 81 rows.
-The same run after the merge of `main` at `301806fcfb` gives the same result.
+The same run after the merges of `main` at `301806fcfb` and at `22c8bafe75` gives the
+same result.
 
 ## The Statements
 
@@ -355,7 +358,7 @@ They share the certificate files and nothing else.
 | --- | --- | --- |
 | C checker, one thread | 1,144 CPU-seconds (19 min 3 s) on a loaded machine; `PROVED`, output equal to the author’s log | 464 s on 2 cores |
 | Lean, 4 tests | under 2 CPU-seconds each |  |
-| Lean, 13 search rows | 4 of 13 run when this document was last changed, at 00:05 UTC on 24 December: 1,677 CPU-seconds for 1,745 s of the author’s log | 8,357 s on one core |
+| Lean, 13 search rows | 5 of 13 run when this document was last changed, at 00:14 UTC on 24 December: 2,114 CPU-seconds for 2,256 s of the author’s log | 8,357 s on one core |
 
 A side of 23 has 12 start columns in C and 12 rows in Lean, so its cost would be of the
 same order. Run alone on one core, a Lean search here took the author’s seconds almost
@@ -552,7 +555,7 @@ The order was cheapest first by the author’s recorded times.
 | 3 | 473 | 540, `true` | 473 | 476, `true` | 693 | not run |
 | 4 | 463 | 538, `true` | 473 | 515, `true` | 623 | not run |
 | 5 | 490 | 490, `true` | 490 | 492, `true` | 639 | not run |
-| 6 | 511 | not run | 514 | not run | 680 | not run |
+| 6 | 511 | 437, `true` | 514 | not run | 680 | not run |
 | 7 | 636 | not run | 722 | not run | 509 | 522, `true` |
 | 8 | 823 | not run | 835 | not run | 622 | not run |
 | 9 | 689 | not run | 698 | not run | 702 | not run |
@@ -560,20 +563,20 @@ The order was cheapest first by the author’s recorded times.
 | 11 | 911 | not run | 678 | not run | 809 | not run |
 | 12 | 901 | not run | 646 | not run | 764 | not run |
 | 13 |  |  |  |  | 917 | not run |
-| rows run | 1745 | 1677 in 4 | 1740 | 1598 in 4 | 776 | 642 in 2 |
+| rows run | 2256 | 2114 in 5 | 1740 | 1598 in 4 | 776 | 642 in 2 |
 
-Totals when this document was last changed, at 00:05 UTC on 24 December: 10 of 40
-searches returned `true` in 3,917 CPU-seconds, for 4,261 s of the author’s log (ratio
-0.919). 0 failed or were stopped.
+Totals when this document was last changed, at 00:14 UTC on 24 December: 11 of 40
+searches returned `true` in 4,354 CPU-seconds, for 4,772 s of the author’s log (ratio
+0.912). 0 failed or were stopped.
 No search process held more than 700 MB, the longest took under 20 minutes, and every
-line of the log together cost 3,942 CPU-seconds.
+line of the log together cost 4,379 CPU-seconds.
 
-**What remains.** 30 searches: `K24.Row1`, `K25.Row1`, `K27.Row1`, `K24.Row2`,
-`K25.Row2`, `K27.Row2`, `K27.Row3`, `K27.Row4`, `K27.Row5`, `K24.Row6`, `K25.Row6`,
-`K27.Row6`, `K24.Row7`, `K25.Row7`, `K24.Row8`, `K25.Row8`, `K27.Row8`, `K24.Row9`,
-`K25.Row9`, `K27.Row9`, `K24.Row10`, `K25.Row10`, `K27.Row10`, `K24.Row11`, `K25.Row11`,
+**What remains.** 29 searches: `K24.Row1`, `K25.Row1`, `K27.Row1`, `K24.Row2`,
+`K25.Row2`, `K27.Row2`, `K27.Row3`, `K27.Row4`, `K27.Row5`, `K25.Row6`, `K27.Row6`,
+`K24.Row7`, `K25.Row7`, `K24.Row8`, `K25.Row8`, `K27.Row8`, `K24.Row9`, `K25.Row9`,
+`K27.Row9`, `K24.Row10`, `K25.Row10`, `K27.Row10`, `K24.Row11`, `K25.Row11`,
 `K27.Row11`, `K24.Row12`, `K25.Row12`, `K27.Row12`, `K27.Row13`. By the author’s log
-they cost 21,381 s, about 5.9 core-hours; at the ratio seen here, about 5.5 to 6.9.
+they cost 20,870 s, about 5.8 core-hours; at the ratio seen here, about 5.3 to 6.7.
 After them, `lake build SqCover.Main` and `R1399Final.lean` take under a minute.
 
 The replay continues after this document, one or two searches at a time on a shared
@@ -603,9 +606,9 @@ conditional theorem reaches its blind statement from 54 hypotheses about arbitra
 tables.
 
 **F4. The lower bound rests on 54 evaluations by compiled code (verified here as to
-number and place).** Replayed here when this document was last changed, at 00:05 UTC on
-24 December: the 14 tests and 10 of the 40 searches, all `true`, none failed.
-Not run: 30 searches (9 of $k = 24$, 9 of $k = 25$, 12 of the pattern), priced at 21,381
+number and place).** Replayed here when this document was last changed, at 00:14 UTC on
+24 December: the 14 tests and 11 of the 40 searches, all `true`, none failed.
+Not run: 29 searches (8 of $k = 24$, 9 of $k = 25$, 12 of the pattern), priced at 20,870
 s by the author’s log.
 The kernel has not run the searches, and the source says so.
 What that earns is the owner’s question 1.
@@ -648,7 +651,7 @@ kernel and to `nanoda`, which are neither.
 - The Mathlib cache was fetched in part, as said above; a full fetch was started and
   stopped before any download.
 - The plan expected that a full replay would not fit.
-  The searches cost 1.09 CPU-hours here for 1.18 hours of the author’s log; the machine
+  The searches cost 1.21 CPU-hours here for 1.33 hours of the author’s log; the machine
   was shared, and the other lanes’ load held this one to a single stream for most of the
   time.
 - A planted control for the C checker cost 10.5 CPU-minutes and was stopped without a
@@ -672,7 +675,7 @@ Recorded for the coordinator; this lane posted nothing on the issue.
    lane had to infer them from the data.
 2. How were the times in `lean/build.log` taken?
    Here the three `Row0` searches took 0.34 to 0.45 of your recorded seconds and the
-   other rows 1.00 to 1.16, on a processor of the same description, so the `Row0` times
+   other rows 0.85 to 1.16, on a processor of the same description, so the `Row0` times
    in your log seem to include something else.
 3. Is a kernel-checked version of even one search row within reach, for instance with
    `decide +kernel` on a smaller start cell, to show the size of the gap between the
@@ -685,8 +688,8 @@ Recorded for the coordinator; this lane posted nothing on the issue.
 This review decides none of these.
 
 1. **The evidence class.** The theorem is formal modulo 54 evaluations by compiled code.
-   Of these, 24 were replayed here and returned `true`; 30 searches were not, and a full
-   replay would take about 5.9 more core-hours on a machine like this one.
+   Of these, 25 were replayed here and returned `true`; 29 searches were not, and a full
+   replay would take about 5.8 more core-hours on a machine like this one.
    The kernel-checked part, the statement and the bridge to this project’s definition
    are verified here. What class and rung that earns for a new exact value at infinitely
    many counts is the owner’s to say.
@@ -719,13 +722,13 @@ This review decides none of these.
 
 ## What Was Not Checked
 
-- **30 of the 40 search evaluations**: `K24.Row1`, `K25.Row1`, `K27.Row1`, `K24.Row2`,
-  `K25.Row2`, `K27.Row2`, `K27.Row3`, `K27.Row4`, `K27.Row5`, `K24.Row6`, `K25.Row6`,
-  `K27.Row6`, `K24.Row7`, `K25.Row7`, `K24.Row8`, `K25.Row8`, `K27.Row8`, `K24.Row9`,
-  `K25.Row9`, `K27.Row9`, `K24.Row10`, `K25.Row10`, `K27.Row10`, `K24.Row11`,
-  `K25.Row11`, `K27.Row11`, `K24.Row12`, `K25.Row12`, `K27.Row12`, `K27.Row13`. For none
-  of the three certificates is the set of searches complete here, so no case of the
-  theorem was rebuilt as a whole.
+- **29 of the 40 search evaluations**: `K24.Row1`, `K25.Row1`, `K27.Row1`, `K24.Row2`,
+  `K25.Row2`, `K27.Row2`, `K27.Row3`, `K27.Row4`, `K27.Row5`, `K25.Row6`, `K27.Row6`,
+  `K24.Row7`, `K25.Row7`, `K24.Row8`, `K25.Row8`, `K27.Row8`, `K24.Row9`, `K25.Row9`,
+  `K27.Row9`, `K24.Row10`, `K25.Row10`, `K27.Row10`, `K24.Row11`, `K25.Row11`,
+  `K27.Row11`, `K24.Row12`, `K25.Row12`, `K27.Row12`, `K27.Row13`. For none of the three
+  certificates is the set of searches complete here, so no case of the theorem was
+  rebuilt as a whole.
 - **Tilted squares by a rigorous method of this lane’s own.** Sampled only.
 - **Issue #1405**, which cites this pin for another side.
 - **The bounds of the exact C checker**, and its runs on the certificates for $k = 25$
@@ -761,12 +764,12 @@ This review decides none of these.
 | Lean: `R1399Bridge`, `R1399Conditional`, `R1399Controls`; `R1399Reject` | type-check, reports as stated; refused | 0.5 min |
 | `leanexport` and `nanoda_bin`, with the refused control | 39,035 declarations, no error | 1.2 min |
 | Lean: the 14 tests, two planted false ones, four first attempts without the import | as in [The Replay](#the-replay) | 0.4 min |
-| Lean: 10 searches | all `true` | 1.09 h |
+| Lean: 11 searches | all `true` | 1.21 h |
 | C: `exact/verify_exact.c` compiled here, on the certificate for $k = 24$; a planted control, stopped | `PROVED`, output equal to the author’s log; the control showed nothing | 19.1 min; 10.5 min |
 | `packing-validate --edit`, twice | 71 of 71 steps | 20 min each |
 
 Python 3.14.7, standard library only, for the checkers; the readers of source files run
-under `python3 -I`. The lane had used about 3.3 CPU-hours of its 10 when this document
+under `python3 -I`. The lane had used about 3.8 CPU-hours of its 10 when this document
 was last changed; the replay that continues after it is accounted in its addendum.
 No single computation came near the 60-minute limit, and no process held more than 2 GB.
 
@@ -775,7 +778,7 @@ No single computation came near the 60-minute limit, and no process held more th
 **Beside the review of #1375** (Vachharajani, $s(38)$ and the $k^2 - 7$ family in Lean),
 of the same day. There the exact value rests on 12,031 compiled evaluations priced at
 about 2,950 core-hours, and none was replayed.
-Here there are 54, priced at 7.1 core-hours, and 24 were replayed.
+Here there are 54, priced at 7.1 core-hours, and 25 were replayed.
 
 **Beside the review of #1357** (FFMeat, $s(28)$ in Lean).
 By its account that proof rests on 27 compiled evaluations, of which that lane
