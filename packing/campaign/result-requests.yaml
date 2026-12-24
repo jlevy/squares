@@ -50674,7 +50674,26 @@ issues:
     defect of the proof by the review''s account; and the reply names no bead for the queued replay
     of the 18 evaluations, none being recorded in this entry. The licence request is a question to
     the reporter; no answer is on the thread. The reply stands as posted and nothing here corrects
-    it.'
+    it.
+
+    Recorded on 24 December 2026 (think-1yc7, lane-t1385), changing nothing of the registration: the
+    review document of this issue carries an addendum since #1409, "Addendum (2026-12-24): Replay of
+    the Remaining 18 Evaluations", with its packet under
+    packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/ (lane-r1357,
+    think-f2nh). As it states: the 18 evaluations the review left unrun were replayed and all 18
+    returned true, at a measured 14.97 CPU-hours, so each of the 27 compiled evaluations has
+    returned true on the reviewing machine; the nine of the first replay were run again and returned
+    true again, each with a compiled module byte-identical to the first replay''s; Sq28.Solution was
+    then compiled, and Lean''s axiom report for Sq28.squares_in_squares_28 names the same 30 names
+    in the same order as the producer''s; the whole lane used 18.59 CPU-hours in 116 lean runs, none
+    stopped and none failed. The addendum "states no rung and changes no registry record". As facts
+    against main at 1edc9d9b36: the claim and evidence text of T-465, and the evidence entries
+    E-n028-ffmeat-1357-lean-report and E-n028-ffmeat-1357-lean-partial-replay, still say that 9 of
+    27 evaluations were recomputed and that 18 of 27 "have not yet been rebuilt locally", which the
+    addendum supersedes as a statement of what has been run; and they say the review "scanned all
+    121 Lean files for 0 escape tokens", where the review''s own table has "one hit in the Lean
+    files, a comment" from a search of all 158 files at the pin. T-465 stays at V0/C1; whether its
+    text or its rung changes is the owner''s and the import lane''s, and this note decides neither.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -54283,6 +54302,49 @@ issues:
     wording on novelty against Ryu's reported bounds in a different disjointness setting
     and Karakuş's ineffective one; retention of the source and its licence; and the Coq
     folder the issue does not mention. The stage 4 review is think-v1dc's (lane-r1399).
+    The stage 4 review is on main, recorded here on 24 December 2026 (think-1yc7,
+    lane-t1385): docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+    (lane-r1399, think-v1dc; receipts in
+    packing/resources/web/asa-1399-review-2026-12-23/), merged in #1406 and made against
+    main at 301806fcfb on the source at c393827610a703c1f017c534c4a9905e49971070. Its
+    verdict, as it states it: "no defect found. The statement is the claimed one, the
+    claim contradicts nothing on `main`, and the passage from the 54 compiled evaluations
+    to the theorem is checked here by Lean's kernel and by a second checker. Of the 54
+    evaluations, 28 were replayed here and returned `true`: the 14 tests and 14 of the 40
+    searches when this document was last changed, at 00:29 UTC on 24 December. The other
+    26 searches were not run here." Verified there: the pin, 155 of 155 checksum lines and
+    the MIT licence; that Packs equals the reviewer's blind predicate and that main and
+    main_range are equivalent to its blind statements, in Lean (F2); consistency with the
+    register at all 81 counts (F1), which agrees with this entry's triage note; that
+    isLeast_of_tests and isLeast_large type-check on the three standard axioms and in
+    nanoda with 39,035 declarations (F3); the three masses as exact rationals by a program
+    of its own, the covering inequality for every upright square, and no tilted square
+    below 1 among 1.8 million sampled (F6); and the number and place of the 54
+    native_decide evaluations. Replayed there at the merged head: 28 of the 54, all true;
+    the 26 searches not replayed (7 of k = 24, 7 of k = 25, 12 of the pattern) are priced
+    at 19,174 s by the author's log, and the replay continues under think-v1dc. On the C
+    checker, exact/verify_exact.c: it was compiled and run there on the certificate for k
+    = 24 and printed PROVED with every count equal to the author's log; a planted bad
+    certificate was stopped after 10.5 CPU-minutes without output, so, in the review's
+    words, "this review has no evidence of its own that the program rejects a bad
+    certificate" (F10); and its bound functions, about 200 lines, and the direction of
+    every rounding were not audited. On whether the checkers are general, a section
+    written at the coordinator's request because #1405 uses them at this pin (F11): both
+    read the side K from a FINITE certificate and neither names 24, 25 or 8; the C checker
+    requires 6 ≤ K ≤ 30, so a certificate for K = 23 runs through it unmodified, with 12
+    start columns; the Lean soundness theorem holds for an arbitrary table and is
+    kernel-checked, and another side needs new data and search modules and new compiled
+    evaluations. The review does not examine #1405. Not checked there: the C checker on
+    the other two certificates, the double-precision checkers and their logs, the Coq
+    folder, and the author's statement that no file of T-443 or T-458 was used. F9 is
+    disclosure: the reviewer, Claude Fable 5.2, and the producer, Claude Opus 5.6, are of
+    one model family. It registers nothing; triage stays pending, the result stays queued
+    on think-bqrb, and every owner question stays open, the review's seven among them: the
+    evidence class, whether a replay on a second machine is enough for native_decide or an
+    independent implementation is wanted, credit, novelty against Karakuş and Ryu, what
+    the entry covers, what to ask the author, and whether a reviewer of another system is
+    wanted.
+
 - number: 1402
   title: 'Four strict lower bounds at 1012–1015 and sharper uniform contraction budgets: registration
     request'
@@ -54605,3 +54667,99 @@ issues:
     pseudonym for the rest, and the AI disclosure that names no model; the wording on
     novelty against #1399, which stops at k = 24, and T-441 and T-458; and the scope in
     results.yaml of a single count beyond 324.
+- number: 1410
+  title: Where is the n=738 layout behind 27.6569702?
+  author: viftode4
+  opened: '2026-12-24'
+  state: open
+  kind: other
+  triage: pending
+  summary: >-
+    Question from viftode4 (signed "Made by SLIME") asking where the layout of 738 squares
+    at side 27.6569702 is, a figure it says the survey lists under James Press; its own
+    best is 27.673041. The record holds no coordinates for that figure: it is a Kaggle
+    per-puzzle leaderboard score of the team James Press, named in the source inventory
+    only by its gap of 0.016071 to the standing witness, 27.673041203821327 (GeiserX).
+    Triage is pending and no answer is posted; the same account asked about the same
+    figure in #1327.
+  read_through: '2026-12-24T01:55:14Z'
+  results: []
+  beads: [think-1aod]
+  answer_bead: think-1aod
+  replies: []
+  close_when: The question is answered on GitHub and the issue is closed.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-1yc7, lane-t1385);
+    the issue had no comment and no label when read at 02:56Z, and this lane added the
+    intake label. It is a question and reports no result: the account viftode4 (id
+    37593074, author association NONE; signed "Made by SLIME") asks "where is the n=738
+    layout behind 27.6569702?", says "Your survey lists 27.6569702 for n=738 under James
+    Press, and we could not find a coordinate file for it", gives its own best side at 738
+    as 27.673041, describes a window repair from its layout scaled to side 27.665 that
+    ended infeasible on all 6 seeds, and asks for the layout file, the page that has it,
+    or, "if it is not public, a note on what kind of method gave it". The same account
+    opened #1327 on 18 December 2026 about the same figure and commented on #1279 on 23
+    December (think-224f).
+
+    What main holds at 738, as facts, at 1edc9d9b36. No coordinates for a packing of 738
+    squares at side 27.6569702 are in this repository or in the published corpus. The
+    standing packing is the witness n-0738.yaml of corpus/n-325-1024/witnesses/v1, which
+    is published outside Git and listed in its manifest.json (fetched on 23 December 2026,
+    SHA-256 f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5): side
+    34591301504776661/1250000000000000 = 27.673041203821327, held by Sergio Fernández
+    Rubio (GeiserX), from GeiserX/squares-in-squares at 71e8a1c9
+    (data/submission-best.csv.gz, source date 18 November 2026), verified on both exact
+    routes, with no claim-only note. That is the asker's own 27.673041 to its six places.
+    results.yaml scopes no result to 738. The figure 27.6569702 appears in no file of this
+    repository other than this entry: the entry for #1327 carries it as 27.65697 in the
+    issue's title, and
+    docs/project/research/research-2026-12-08-n1024-source-inventory.md, the one document
+    that names "James Press" at 738, gives only the gap, "n = 738 (0.016071, James
+    Press)", in its paragraph on "Leaderboard claims without public packings".
+    27.673041203821327 less 0.016071 is 27.656970, so the document and the asker's figure
+    agree.
+
+    What "James Press" refers to in the record: a team name on the Kaggle per-puzzle
+    leaderboard of the competition Squares in Squares, which states a side and publishes
+    no coordinates. The inventory counts 340 of the 406 public non-grid packings between
+    325 and 1024 as "behind" such a leaderboard claim, 738 with the largest gap;
+    devtools/audit_n1024_sources.py reads those claims from the site data of
+    evand/square-packing, a third party's catalogue that is not retained here. The same
+    team name is in
+    packing/resources/web/couzo-issue763-2026-10-23/receipts/claim-map.json at another
+    count. The record holds no person, method or source behind the name. So the figure is
+    a claimed score with no public packing, by the record's own description, and this
+    repository cannot point to a layout or to a method.
+
+    Where the asker may have seen it, as far as this lane can tell without viewing the
+    live site: the issue says "your survey". The survey paper is not a tracked file of
+    this repository, and no tracked text names James Press at 738 apart from the inventory
+    document and the entry for #1327. By the code of devtools/render_n1024_cases.py, a
+    case page beyond 324 shows a claimed side only where the manifest entry carries a
+    claim_only_note, which five counts do (605, 762, 819, 877 and 1000) and 738 does not;
+    so by that reading the page for 738 shows 27.673041203821327 and not the leaderboard
+    figure. Whether any published page displays 27.6569702 under James Press was not
+    checked here. If one does, it displays a side for which no coordinates are published,
+    and that is a question about what the site shows as well as about the answer. The
+    project's reply on #1327 of 19 December 2026 already said this of the same figure: "an
+    unverified Kaggle per-puzzle leaderboard score without public coordinates", with the
+    inventory document linked, and "we cannot verify it and do not hold a certified n =
+    738 packing below 27.673041203821327".
+
+    The entry for #1327, as a fact against that reply: its summary says the question was
+    "answered with the current SquareMath corpus value (27.6540072009)". The reply it
+    records gives 27.673041203821327, and no file of this repository holds 27.6540072009
+    outside that summary and the note on the entry for #1362, written on 23 December 2026,
+    which found the standing side at 738 to be 27.6730412038213288 and called the
+    summary's figure "neither of these and is not reconciled here". The two values are
+    27.6540072009 in the summary of #1327 and 27.673041203821327 in the published manifest
+    and in the reply; this entry does not change the entry for #1327.
+
+    Open for the owner in think-1aod, not decided: what to answer and who answers, the
+    substance being that no layout is held and that the reply on #1327 already says so;
+    whether the answer names the leaderboard as the only source and says that no method is
+    known here; whether any published page shows the figure under James Press and, if so,
+    whether a side without coordinates should be shown there or marked; whether the
+    summary of the entry for #1327 is corrected; and whether a second question on one
+    figure from the same account is answered on this issue or by reference to #1327.
+    Nothing was posted.
