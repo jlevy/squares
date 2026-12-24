@@ -48,6 +48,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
+from devtools.check_documentation import resolved_documents
 from devtools.migrate_math import (
     UnsafeMath,
     github_unsafe_math,
@@ -151,9 +152,10 @@ def _document_map(repo: Path) -> tuple[frozenset[str], list[str]]:
     if not source.is_file():
         return frozenset(), []
     document = safe_load(source.read_text(encoding="utf-8"))
+    resolved = resolved_documents(document, repo)
     generated = frozenset(
-        entry["path"]
-        for entry in document.get("documents", [])
+        path
+        for path, entry in resolved.items()
         if entry.get("role") == "generated-view" or entry.get("authority") == "generated"
     )
     return generated, [entry["pattern"] for entry in document.get("exclusions", [])]

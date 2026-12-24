@@ -751,14 +751,6 @@ def _run(options: argparse.Namespace) -> int:
         synopsis_text = splice_synopsis(SYNOPSIS.read_text(encoding="utf-8"))
         REPORT.write_text(report_text, encoding="utf-8")
         SYNOPSIS.write_text(synopsis_text, encoding="utf-8")
-        if options.agenda:
-            subprocess.run(
-                [sys.executable, "-m", "devtools.render_document_map"],
-                cwd=ROOT,
-                check=True,
-                capture_output=True,
-                text=True,
-            )
         print(f"wrote {REPORT.relative_to(ROOT.parent)} and the {SYNOPSIS.name} view")
         status = report(options.session)
         # Printed here rather than left to a second command anyone can forget. `OR-9` says

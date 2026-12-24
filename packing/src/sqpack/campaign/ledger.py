@@ -93,6 +93,14 @@ POST_AGENDA_DOCUMENTS = {
     "development.md",
     "operating-rules.md",
 }
+#: Paths that closed historical agendas legitimately recorded in `closeout.changes`
+#: before those checkers were retired (think-e0pd).
+RETIRED_HISTORICAL_PATHS = frozenset(
+    {
+        "packing/devtools/render_document_map.py",
+        "packing/tests/test_render_document_map.py",
+    }
+)
 OUTCOME_DISPOSITIONS = {
     "achieved": {"retire-success"},
     "bounded-negative": {"retire-negative"},
@@ -420,7 +428,10 @@ def check_logbook_entries(logbook_entries, sessions, experiments) -> list[str]:
             problems.append(f"{name}: duplicate pipeline changes {duplicate_changes}")
         for change in entry["pipeline_changes"]:
             for relative_path in change["paths"]:
-                if not (PROJECT_ROOT.parent / relative_path).exists():
+                if (
+                    relative_path not in RETIRED_HISTORICAL_PATHS
+                    and not (PROJECT_ROOT.parent / relative_path).exists()
+                ):
                     problems.append(
                         f"{name}: pipeline change {change['name']} references missing "
                         f"path {relative_path}"
@@ -702,7 +713,10 @@ def check(  # noqa: C901 - a flat list of record invariants, each a few lines; s
 
             for change in closeout.get("changes") or []:
                 for relative_path in change["paths"]:
-                    if not (PROJECT_ROOT.parent / relative_path).exists():
+                    if (
+                        relative_path not in RETIRED_HISTORICAL_PATHS
+                        and not (PROJECT_ROOT.parent / relative_path).exists()
+                    ):
                         problems.append(
                             f"{name}: closeout change {change['name']} references "
                             f"missing path {relative_path}"

@@ -84,21 +84,57 @@ def test_the_uniqueness_reviews_title_keeps_its_provisional_id() -> None:
     assert any(item["path"] == review for item in record["reviews"])
 
 
-def test_the_check2_reviews_title_keeps_the_provisional_range() -> None:
+def test_the_check2_reviews_title_keeps_the_provisional_range(tmp_path: Path) -> None:
     """T-102 to T-111 were registered as the provisional T-108 to T-117, and the review of
-    the ten, stored as its reviewer wrote it, names that range in its title. The synopsis
-    quotes the title, and the quoted link is left out of the mention check, so the
-    provisional T-113 to T-117, ids the register does not hold, are not refused there;
-    T-112, which the register now holds, is the uniqueness of the eleven-square optimum
-    and not the review's provisional id for T-106."""
+    the ten, stored as its reviewer wrote it, names that range in its title. A quoted link
+    to that record is left out of the reader-tier mention check, so the provisional T-113
+    to T-117, ids the register does not hold, are not refused there; T-112, which the
+    register now holds, is the uniqueness of the eleven-square optimum and not the review's
+    provisional id for T-106."""
     document_map = safe_load(check_results.DOCUMENT_MAP.read_text(encoding="utf-8"))
     links = check_results.record_links(document_map)
     review = "docs/project/reviews/review-2026-10-06-wand125-check2-ten-certificates.md"
     (quoted,) = [link for link in links if link.endswith(f"({review})")]
     assert "(T-108 to T-117)" in quoted
-    synopsis = check_results.REPO / "SYNOPSIS.md"
-    assert quoted in synopsis.read_text(encoding="utf-8")
-    assert quoted not in check_results.reader_tier_text(synopsis, links)
+    page = tmp_path / "page.md"
+    page.write_text(f"| {quoted} | review |\n", encoding="utf-8")
+    assert quoted not in check_results.reader_tier_text(page, links)
+
+
+def test_glob_review_passes_and_superseded_override_is_refused() -> None:
+    """Reviews matched by a glob collection pass `review_problems`; an explicit superseded
+    override in `documents` still overrides the collection default and is refused."""
+    document_map = safe_load(check_results.DOCUMENT_MAP.read_text(encoding="utf-8"))
+    live_review = "docs/project/reviews/review-2026-10-06-wand125-check2-ten-certificates.md"
+    superseded_review = (
+        "docs/project/reviews/review-2026-08-23-engineering-loops-and-efficiency.md"
+    )
+    live_record = {
+        "id": "T-999",
+        "reviews": [
+            {
+                "path": live_review,
+                "kind": "confirming",
+                "date": "2026-10-06",
+                "reviewer_kind": "ai",
+            }
+        ],
+    }
+    superseded_record = {
+        "id": "T-999",
+        "reviews": [
+            {
+                "path": superseded_review,
+                "kind": "confirming",
+                "date": "2026-08-23",
+                "reviewer_kind": "ai",
+            }
+        ],
+    }
+    assert check_results.review_problems(live_record, document_map) == []
+    assert check_results.review_problems(superseded_record, document_map) == [
+        f"T-999: review is not a non-superseded review in the document map: {superseded_review}"
+    ]
 
 
 def test_confirmation_ladder_on_synthetic_atoms() -> None:

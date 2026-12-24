@@ -1064,17 +1064,19 @@ def test_agenda_039_bulk_is_pruned_while_record_and_w3_inputs_survive(
     )
     assert all(packing_relative not in control["run"] for control in specification["controls"])
 
-    document_map = safe_load((controls.REPO / "docs/project/document-map.yaml").read_text())
-    mapped = {
-        controls.REPO / row["path"]
-        for row in document_map["documents"]
-        if row["path"].startswith(f"packing/{packing_relative}/")
-    }
-    assert mapped
-    for source in mapped:
+    sources = [path for path in directory.rglob("*") if path.is_file()]
+    assert sources
+    carried = [
+        source for source in sources if source.relative_to(controls.REPO) in copied_targets
+    ]
+    assert carried
+    for source in sources:
         relative = source.relative_to(controls.REPO)
-        assert relative in copied_targets
-        assert (tree / relative).read_bytes() == source.read_bytes()
+        copied = tree / relative
+        if relative in copied_targets:
+            assert copied.read_bytes() == source.read_bytes()
+        else:
+            assert not copied.exists()
 
     unused_bulk = directory / "n18-4679-1000-t029-auto-windows5-certificate.json"
     assert unused_bulk.is_file()
