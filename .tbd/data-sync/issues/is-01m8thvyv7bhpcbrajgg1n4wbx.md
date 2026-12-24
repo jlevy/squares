@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 297
+version: 298
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -165,7 +165,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T01:20:24.924Z
+updated_at: 2026-12-24T01:57:02.406Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -332,3 +332,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-24 00:52Z cycle: main 34128975 (PR 1407). Sweep (intake1224a.log): nothing new; only main's own merges unread. Lane PRs in draft, lanes still working: 1406 (review of 1399; must merge main and finish required checks), 1409 (addendum for the 1357 replay, just opened). Queued: review of 1405 (think-85jv) after 1406 merges. PR 1400 is the other session's.
 
 2026-12-24 ~01:30Z: PR 1406 merged at head 8b8c2304 (review of issue 1399, s(k^2-8) = k for k >= 24; CI 16 success incl. packing-required; verified by me with per_page=100). No defect found. Verified here: consistency with main (81 counts), statement fidelity against a blind statement, conditional theorems kernel-only and by nanoda, exact masses, every upright square, about 6M tilted samples; 28 of 54 evaluations replayed true at the merged head; 26 searches remain (replay continues under think-v1dc, addendum on claude/replay-1399-r1399b). F10: no evidence here that the C checker rejects a bad certificate (planted control stopped at 10.5 CPU-min without output); its bound functions and rounding unaudited. Launched lane-r1405 (think-85jv): attachments tried once; the lane's main value is the audit of the shared checker at pin c3938276 (soundness against PROOF.md, rounding, K-specific assumptions for K = 23, fast-failing controls). Draft PR 1409 (1357 addendum) waits for its second commit (top theorem and axioms). Noted for the owner: T-465's text on main says "0 escape tokens" in 121 Lean files where the review's table has one hit, a comment.
+
+2026-12-24 01:52Z cycle: main 85f32eaf (PR 1406). Sweep (intake1224b.log): nothing new; only main's own merges unread (next records pass, with the review note for entry 1399). Draft PR 1409 (1357 addendum) waits for its second commit. Running: 1399 replay (think-v1dc), 1405 review and checker audit (think-85jv), 1357 top-theorem step (think-f2nh). Disk 13 GB free.
