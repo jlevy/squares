@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 298
+version: 300
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -162,10 +162,11 @@ child_order_hints:
   - is-01majkrz95zrqegm2czstpb2s9
   - is-01majkwca158tsrvv0kxc40pgt
   - is-01majpgbfzg43mrs2jc8evz1bj
+  - is-01majzkwkq4828v5n8enn815nn
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T01:57:02.406Z
+updated_at: 2026-12-24T02:56:10.387Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -334,3 +335,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-24 ~01:30Z: PR 1406 merged at head 8b8c2304 (review of issue 1399, s(k^2-8) = k for k >= 24; CI 16 success incl. packing-required; verified by me with per_page=100). No defect found. Verified here: consistency with main (81 counts), statement fidelity against a blind statement, conditional theorems kernel-only and by nanoda, exact masses, every upright square, about 6M tilted samples; 28 of 54 evaluations replayed true at the merged head; 26 searches remain (replay continues under think-v1dc, addendum on claude/replay-1399-r1399b). F10: no evidence here that the C checker rejects a bad certificate (planted control stopped at 10.5 CPU-min without output); its bound functions and rounding unaudited. Launched lane-r1405 (think-85jv): attachments tried once; the lane's main value is the audit of the shared checker at pin c3938276 (soundness against PROOF.md, rounding, K-specific assumptions for K = 23, fast-failing controls). Draft PR 1409 (1357 addendum) waits for its second commit (top theorem and axioms). Noted for the owner: T-465's text on main says "0 escape tokens" in 121 Lean files where the review's table has one hit, a comment.
 
 2026-12-24 01:52Z cycle: main 85f32eaf (PR 1406). Sweep (intake1224b.log): nothing new; only main's own merges unread (next records pass, with the review note for entry 1399). Draft PR 1409 (1357 addendum) waits for its second commit. Running: 1399 replay (think-v1dc), 1405 review and checker audit (think-85jv), 1357 top-theorem step (think-f2nh). Disk 13 GB free.
+
+2026-12-24 02:52Z cycle: PR 1409 merged at head b7cdd5b5 (addendum: full replay of issue 1357; think-f2nh closed; CI 15 success incl. packing-required). All 27 compiled evaluations true on this machine (9,094 classes), the first nine re-run byte-identical, Sq28.Solution compiled, axiom report = three standard axioms + the 27 generated assertions, equal to the producer's file. 18.59 CPU-hours for the lane; item about 22 of 40. Not checked: leanchecker, a second kernel, the source's type audit of the generated axioms, its C++ checkers, an independent search. T-465's evidence text on main still says 18 of 27 not rebuilt: for the owner or an import lane. Sweep (intake1224c.log): new issue 1410 (viftode4, 01:55Z: asks where the n=738 layout behind 27.6569702 "under James Press" is; a question, no result; relates to entry 1327's 738 value, which an earlier lane noted differs from the published manifest). Records lane think-1yc7: triage 1410 with the facts about 738, review note on entry 1399, replay line on entry 1357, main read. Draft PR 1411 (review of 1405) open, lane working. 1399 replay continues.

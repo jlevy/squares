@@ -3,9 +3,9 @@ type: is
 id: is-01mah8n595sz1gv0hh146cftnb
 title: Replay the remaining 18 compiled evaluations of issue 1357 (FFMeat s(28)), addendum to the 23 Dec review
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1357
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T10:55:20.869Z
-updated_at: 2026-12-24T02:37:46.615Z
+updated_at: 2026-12-24T02:52:49.283Z
 started_at: 2026-12-23T10:55:35.501Z
+closed_at: 2026-12-24T02:52:49.283Z
+close_reason: Replay merged in PR 1409
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
