@@ -54783,7 +54783,7 @@ issues:
     only by its gap of 0.016071 to the standing witness, 27.673041203821327 (GeiserX).
     Triage is pending and no answer is posted; the same account asked about the same
     figure in #1327.
-  read_through: '2026-12-24T08:36:50Z'
+  read_through: '2026-12-24T09:28:30Z'
   results: []
   beads: [think-1aod]
   answer_bead: think-1aod
@@ -54894,6 +54894,23 @@ issues:
     whether the layout of version 271 is fetched and verified, and under which entry or
     bead, since #1362 is pinned to version 245; and the credit to sigmaborov, cosmorin and
     jazivxt that the dataset is said to give. Triage is unchanged and nothing was posted.
+
+    The asker's comment of 24 December 2026 (09:28:30Z, issuecomment-8028175681), read
+    that day (think-1lj1, lane-t1385); read_through moves to it. It is signed "Made by
+    SLIME" and reads: "First line: the n=738 public layout in version 271 is lower than
+    ours, and we will use it. We checked version 271 of goodpjw2008's dataset. Its n = 738
+    layout has side 27.668002546272 and our scorer gives the same number. Our layout is
+    27.673041, so this one is lower by 0.005039. Swapped into our full submission, it
+    moves the sum by 0.000185 (22.0815329 to 22.0813475). The 27.6569702 on the per-puzzle
+    board still has no coordinates we can find." As facts: the asker confirms, by its own
+    scorer and not by any check here, the side that the comment of 08:18:32Z stated for
+    the layout of version 271; the question of this issue now reads as answered on the
+    thread by a third party, Joost de Winter, with the asker's acknowledgement, and
+    without a project reply; and both parties say that no coordinates are known for
+    27.6569702, which is what this entry's triage note and the reply on #1327 say. The
+    record still holds no coordinates for the layout of version 271 and has not read
+    Kaggle. Closing the issue and any project reply are the owner's (think-1aod); triage
+    is unchanged and nothing was posted.
 - number: 1416
   title: Exact value s(476) = 22, the case k = 22 of s(k² − 8) = k
   author: JoostdeWinter
@@ -54909,7 +54926,7 @@ issues:
     Astra is disclosed as the maker of the table and Claude Opus 5.6 as repeating the
     runs. The two named files exist at the pin with the stated SHA-256 values. Triage is
     pending: nothing is retained, run or registered. Main holds 21.957 ≤ s(476) ≤ 22.
-  read_through: '2026-12-24T08:14:43Z'
+  read_through: '2026-12-24T10:59:49Z'
   results:
   - key: n476-exact-value
     claim: >-
@@ -55023,3 +55040,555 @@ issues:
     the source and its licence; and the scope in results.yaml of a single count beyond
     324. The stage 4 review is think-6mvt's (lane-r1416), run separately and blind; this
     lane reviewed nothing.
+
+    The stage 4 review is on main, recorded here on 24 December 2026 (think-1lj1,
+    lane-t1385): docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
+    (lane-r1416, think-6mvt; receipts in
+    packing/resources/web/de-winter-1416-review-2026-12-24/), merged in #1419 and made
+    against main at 9fc6518c30 on the source at JoostdeWinter/square-packing,
+    97b89e9a519832ac046898290b77a35e8565c92a. Its verdict, as it states it: "The
+    computation the claim rests on reproduces here in full." and "What the claim then
+    rests on is the soundness of that C checker". Verified there: the complete run of the
+    unmodified checker, compiled on the reviewing machine and run once in one process over
+    the whole table (F1): 11 start columns, 538,222,840 bounds, 237,279,648 accepted
+    boxes, 0 open, the last line "PROVED: s(22^2-8) = s(476) = 22", 1,163 CPU-seconds,
+    every line equal to both of the author's logs apart from the seconds; the identity of
+    the files, the table and the checker by SHA-256 and the checker byte for byte the file
+    at asa.jp's pin, which is the one the review of #1405 read (F2); the mass,
+    36798468062413/77309411328 = 475.9895..., below 476 by three programs that share no
+    code with the checker, and c = 8 (F3); controls, five damaged copies of the table of
+    side 22 all refused or not proving 476, three on reading, one as "REJECTED: open
+    boxes" and one giving c = 7 (F6); a differential test, 2,001 boxes with no bound of
+    the checker above an exact value (F7); consistency with main, standing side 22 at 476
+    to 484 and the registered lower bounds 21.957 (T-441) and 21.9568 (T-458) at 476 (F8);
+    and that the table is not a cut of asa.jp's table for side 24, no non-zero cell being
+    equal (F9). Its limits, as it states them: F4, the claim rests on the soundness of the
+    C checker and a hand proof of its bounds, and the audit in the review of #1405 is a
+    reading and a test and not a proof, one of whose mutations, a dropped second-order
+    remainder, went undetected; F5, the lane's own point checks also pass the folder's
+    earlier trial table, which is invalid, so they exclude gross errors only; F12, the
+    reviewer, the author of the checker and its auditor are of one model family. Reported
+    apart: F10, the faster check was reproduced with the author's counts and no defect was
+    found by reading and by test, two of three planted errors detected; the claim does not
+    use it. Not replayed: F11, the Lean theorem for side 22. It registers nothing; triage
+    stays pending, the result stays queued on think-5gtf, and every owner question stays
+    open, the review's eight among them: the evidence class; whether the open point of the
+    audit of the checker is closed first; whether a Lean replay is wanted for side 22;
+    credit; the relation to #1405 and #1399; whether the faster check is recorded at all;
+    how T-441 and T-458 are marked at 476 if the exact value is registered; and whether a
+    reviewer of another system is wanted.
+
+    The reporter's comment of 24 December 2026 (10:59:49Z, issuecomment-8030575918), read
+    that day (think-usv6, lane-t1385); read_through moves to it. It answers the three
+    questions the review puts to the reporter, as stated and not checked. First, the four
+    unit squares that showed the earlier table of the folder
+    (original/trials/side22-before.txt) to fail, with weights there of 1 − 5.33e-4, 1 −
+    1.90e-4, 1 − 1.16e-5 and 1 − 9.63e-6 and in the final table of 1 + 2.69e-5, 1 +
+    1.16e-4, 1 + 2.61e-5 and 1 + 2.60e-5; it adds that the square the review found, of
+    weight 1 − 1.37e-9, "lies close to the fourth square in the table", and that "The
+    proof uses the final table." Second, the Lean proof: "The folder records one build, on
+    the first of the two machines in the README", as 72 separate modules from which the
+    theorem for 476 was built, and "The Lean proof was not built on the second machine."
+    Third, the search: "For side 23 it started from the first 138 rows and columns of
+    asa.jp's quarter table for side 24. This gave a new table for side 23. For side 22 it
+    started from the first 132 rows and columns of that new table. The line weights were
+    cut in the same way." As facts against the record: the review's F9 measured that the
+    final table is not a plain cut of the side-24 table, which this account, a search
+    started from cuts, does not contradict; the comment speaks of a table for side 23 made
+    by the reporter's search, and the issue says Tessera's table for side 23 of #1405 was
+    not used; no table for side 23 is among the claims of this issue. The comment claims
+    nothing new and asks nothing. Nothing was posted; triage stays pending on think-5gtf.
+- number: 1418
+  title: Smaller certified upper bounds for 17 counts between 342 and 975
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports seventeen exactly certified packings, at 342, 370, 405, 409,
+    461, 553, 582, 635, 640, 643, 736, 759, 794, 918, 919, 970 and 975, each with a side
+    below the SquareMath value and below the best public coordinates he could find, in
+    folder seventeen_packings_dec24 of JoostdeWinter/square-packing at
+    91e42d4063328cdf33bc66b3e1a76f2c9587a198, as an exact integer certificate and a
+    Witness/v2 file per count with two offline checkers; GPT-6.3 Astra and Claude Opus 5.6
+    are disclosed. Every claim is below the standing side. Triage is pending: nothing is
+    retained, checked or registered.
+  read_through: '2026-12-24T09:22:16Z'
+  results:
+  - key: upper-bounds-seventeen-counts
+    claim: >-
+      Upper bounds at 17 counts, each side rounded up at 12 places: s(342) <=
+      18.962243983265, s(370) <= 19.752844576020, s(405) <= 20.631306590447, s(409) <=
+      20.738057206721, s(461) <= 21.927120788306, s(553) <= 23.957949945649, s(582) <=
+      24.626691599796, s(635) <= 25.699799606300, s(640) <= 25.780790716786, s(643) <=
+      25.826270266611, s(736) <= 27.626691599702, s(759) <= 27.965809428794, s(794) <=
+      28.671404250907, s(918) <= 30.771144338627, s(919) <= 30.782312773527, s(970) <=
+      31.633924391608, s(975) <= 31.701723298754, stated as below the SquareMath values by
+      0.00036028 to 0.00970289 and below the best public coordinates by 0.00017786 to
+      0.00352535, as equal to the best Kaggle score at 409 and 461, and as above the best
+      Kaggle scores, whose coordinates are not public, at the other 15 counts.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no certificate has been
+      checked here. Credit for packings that start from third parties' public packings,
+      the sources' licences and retention, the kind of each result, the report order
+      against #1395, #1369, #1281, #1362 and #1279 and against the Kaggle scores without
+      coordinates, and the path into the n = 325 to 1024 partition are the owner's
+      (think-d0nk).
+    queued: true
+    bead: think-d0nk
+  beads: [think-d0nk, think-1zns]
+  answer_bead: think-d0nk
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-1lj1, lane-t1385);
+    the issue had no comment and no label when read at 09:56Z, and this lane added the
+    intake label. The issue links
+    https://github.com/JoostdeWinter/square-packing/tree/main/seventeen_packings_dec24, a
+    branch and no commit; the pin is this lane's, JoostdeWinter/square-packing at
+    91e42d4063328cdf33bc66b3e1a76f2c9587a198 (09:19:14Z on 24 December 2026, "Add
+    seventeen certified packings between 342 and 975 squares", with a Co-Authored-By
+    trailer naming Claude Opus 5.6), one commit past the 97b89e9 read and the head of main
+    when cloned without a checkout: 79 files, 13,293 added lines, 78 of them in the folder
+    and the other the root README. By `git ls-tree -l`, the folder is 7,525,942 bytes:
+    README.md (9,891), SHA256SUMS (6,635), credits.csv (16,126), verify.py (1,001),
+    verify_vertices.py (1,424); certificates/ (17 files, 1,088,722 bytes); witnesses/ (17
+    files, 3,260,526); verification/ (17 files, 16,836); figures/ (17 files, 3,050,434);
+    and notices/ (5 files, 74,347, among them Squares-Project-LICENSE.txt). No file was
+    opened, nothing is retained and nothing was run.
+
+    The issue's table, as stated and not checked, gives for each count the new side
+    rounded up, the SquareMath value, and three differences: below the SquareMath value
+    by; below the best public coordinates the author found by; above the best Kaggle score
+    by. 342: 0.00205688; 0.00179372; 0.00000330. 370: 0.00036028; 0.00036028; 0.00276887.
+    405: 0.00263948; 0.00040056; 0.00113869. 409: 0.00139831; 0.00139831; equal. 461:
+    0.00488117; 0.00141117; equal. 553: 0.00352535; 0.00352535; 0.00085366. 582:
+    0.00232750; 0.00068322; 0.00454164. 635: 0.00130968; 0.00130968; 0.00334204. 640:
+    0.00330639; 0.00330639; 0.00263840. 643: 0.00319217; 0.00142430; 0.00249109. 736:
+    0.00492724; 0.00068322; 0.00322969. 759: 0.00415150; 0.00141206; 0.00346666. 794:
+    0.00970289; 0.00242278; 0.00451468. 918: 0.00062266; 0.00062266; 0.00310156. 919:
+    0.00510425; 0.00347842; 0.00220411. 970: 0.00090339; 0.00024462; 0.00797756. 975:
+    0.00313989; 0.00017786; 0.00213258. It says that on the Kaggle per-puzzle leaderboard
+    of 24 December 2026 the team CUDA out of memory has the same side at 409 and inspector
+    gadget at 461, that teams have shorter sides at the other 15 counts, and that "None of
+    those coordinates are public. No priority or optimality claim is made."
+
+    The starting packings, as the issue's last column names them, which is the credit
+    question: 342: my 342 in #1395, 380 (Sargis Khachatryan, avazaku), 381 (jazivxt); 370:
+    370, JoeGun (jonathan1506) and goodpjw2008 (Ross Wade's hopper); 405: 683, Donart
+    (bleronbaftiu21/squares-in-squares); 409: 332 (alessandro daldossi) and 493 (Chris
+    Deotte); 461: my 461 in #1395 and 419 (jazivxt); 553: 506, samanyu1808; 582: 736
+    (seddiktrk, jazivxt, JoeGun) and 582 (jazivxt, JoeGun); 635: 913 (seddiktrk,
+    samanyu1808); 640: close to 746 (Kaliden Aiarys), 640 (nilanjansaha123, JoeGun) and my
+    542 in #1395; 643: 643 (jazivxt, JoeGun) and 545 (jazivxt, goodpjw2008); 736: 736
+    (seddiktrk, jazivxt, JoeGun); 759: 759 (avazaku), 705 (jazivxt, JoeGun) and 815
+    (prvsiyan); 794: 794 (alessandro daldossi, Kaliden Aiarys) and 973 (avazaku,
+    samanyu1808); 918: 918 (JoeGun), close to my 542 in #1395; 919: 746 (Kaliden Aiarys,
+    lightningv08) and 919 (jazivxt, prvsiyan); 970: 683 (Donart) and 792 (jazivxt, JoeGun,
+    alessandro daldossi); 975: 913 (seddiktrk, samanyu1808) and 975 (prvsiyan,
+    goodpjw2008, jazivxt). It says: "each packing starts from public packings or from one
+    of mine", that in most cases one tilted region of each source was kept, the regions
+    joined, upright squares filled the rest and everything was optimized again; that the
+    public packings come from goodpjw2008's Squares in Squares Union and Register Packings
+    (CC BY 4.0), SquareMath, public Kaggle notebooks and one GitHub repository; that "The
+    folder gives the full credit line and licence of every source. Please keep these
+    credits."; and that at 370, 640 and 918 "the search log does not name the sources, so
+    they were worked out afterwards by matching the squares".
+
+    What the record holds, as facts. The seventeen counts are beyond 324, and results.yaml
+    holds no upper bound scoped to any of them. The standing packing at each is the
+    published witness of corpus/n-325-1024/witnesses/v1, by the manifest.json fetched on
+    23 December 2026 (SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5), none with a
+    claim-only note. Count, standing side as the manifest's float, holder, comparison with
+    the issue's "SquareMath value", the claim, and the difference from the exact standing
+    side at 12 places: 342, 18.964300865064335 (prvsiyan, source date 2026-11-20), equal
+    to the issue's figure, claim 18.962243983265, below by 0.002056881799; 370,
+    19.75320486044569 (areebbb, source date 2026-11-23), equal to the issue's figure,
+    claim 19.752844576020, below by 0.000360284426; 405, 20.63394606893213 (Sergio
+    Fernández Rubio (GeiserX), source date 2026-11-18), equal to the issue's figure, claim
+    20.631306590447, below by 0.002639478485; 409, 20.739455513052675 (Sergio Fernández
+    Rubio (GeiserX), source date 2026-11-18), equal to the issue's figure, claim
+    20.738057206721, below by 0.001398306332; 461, 21.932001959586767 (Sergio Fernández
+    Rubio (GeiserX), source date 2026-11-18), equal to the issue's figure, claim
+    21.927120788306, below by 0.004881171281; 553, 23.96147529722699 (Sergio Fernández
+    Rubio (GeiserX), source date 2026-11-18), equal to the issue's figure, claim
+    23.957949945649, below by 0.003525351578; 582, 24.62901910273676 (malyshevdanil,
+    source date 2026-11-29), equal to the issue's figure, claim 24.626691599796, below by
+    0.002327502941; 635, 25.70110928494377 (malyshevdanil, source date 2026-11-29), equal
+    to the issue's figure, claim 25.699799606300, below by 0.001309678644; 640,
+    25.784097109168574 (prvsiyan, source date 2026-11-20), equal to the issue's figure,
+    claim 25.780790716786, below by 0.003306392383; 643, 25.829462439663573 (prvsiyan,
+    source date 2026-11-20), equal to the issue's figure, claim 25.826270266611, below by
+    0.003192173053; 736, 27.631618842448606 (areebbb, source date 2026-11-23), equal to
+    the issue's figure, claim 27.626691599702, below by 0.004927242747; 759,
+    27.96996092424815 (avazaku, source date 2026-12-01), equal to the issue's figure,
+    claim 27.965809428794, below by 0.004151495454; 794, 28.681107141185972
+    (malyshevdanil, source date 2026-11-29), the issue gives 28.68110714118598, which
+    differs in the last printed digit, claim 28.671404250907, below by 0.009702890279;
+    918, 30.771766993790227 (areebbb, source date 2026-11-23), equal to the issue's
+    figure, claim 30.771144338627, below by 0.000622655163; 919, 30.787417023443535
+    (areebbb, source date 2026-11-23), equal to the issue's figure, claim 30.782312773527,
+    below by 0.005104249917; 970, 31.634827780376487 (malyshevdanil, source date
+    2026-11-24), equal to the issue's figure, claim 31.633924391608, below by
+    0.000903388768; 975, 31.70486318741104 (areebbb, source date 2026-11-23), equal to the
+    issue's figure, claim 31.701723298754, below by 0.003139888657. So the issue's column
+    is the standing side at sixteen counts to the printed digit and at 794 to within the
+    last digit of a float, and every claim is below the standing side.
+
+    Against other entries of this file, by the stated digits. 342 and 461 are counts of
+    the author's own #1395 (open, triage pending on think-8c88, verified in its stage 4
+    review): its sides are 18.964037704964 and 21.928531958759, and these claims are
+    0.001793721699 and 0.001411170453 below them, the issue's "best public coordinates"
+    differences at those two counts. 461 is also a count of #1369 (cubres, open, triage
+    pending on think-odhd), whose side 21.930562608129 this claim is 0.003441819823 below,
+    and of #1281 (the same author, queued on think-31o1), whose 21.931327946212 it is
+    0.004207157906 below. 970 and 975 are counts of #1362 (the same author, queued on
+    think-31o1), whose verified sides, 31.634827397836 and 31.701977889029 by the review
+    packet of #1358 and #1362, these claims are 0.000903006228 and 0.000254590275 below.
+    The issue's own differences from the best public coordinates there, 0.00024462 and
+    0.00017786, are smaller, so it measures against public coordinates shorter than those
+    of #1362, which this file does not hold. 759, 794 and 919 are among the 183 counts of
+    #1279 (the same author, queued on think-224f), as is 461, which the issue does not
+    name under #1279; this file holds no side of #1279 at them, so the issue's sentence
+    that its sides are below those of #1279 there is as stated. The other ten counts, 370,
+    405, 409, 553, 582, 635, 640, 643, 736 and 918, are in no other open entry. (As first
+    entered this paragraph left 461 out of the counts of #1279 and 918 out of this list,
+    and said nine; corrected on 24 December 2026 under think-40kf.) No count is shared
+    with #1278, #1390, #1359 to #1371 other than #1369, or #1402 to #1416. One coincidence
+    of digits, noted and not explained: the claim at 794, 28.671404250907, is the side
+    #1362 states at 738, 27.671404250907, plus 1.
+
+    The owner's rule on several reports at one count (result-import.md, "Several Reports
+    at One Count"): each report in order is recorded "as long as each one is stronger than
+    the last", and a weaker later one is not. By the stated digits every one of these
+    seventeen is stronger than each earlier report this file holds at its count, so none
+    is a weaker later report: at 342 and 461 it would follow #1395, and at 461 also #1281
+    and #1369, as a further and stronger step; at 970 and 975 it would follow #1362.
+    Whether the earlier queued reports at those five counts are then recorded as steps,
+    and the same for #1279 at 759, 794 and 919, is what the report-order ledger decides;
+    no ledger was run here. The Kaggle scores the issue says are shorter at 15 counts have
+    no public coordinates, as it says.
+
+    Stated by the issue and not checked: that the folder holds an exact integer
+    certificate and a Witness/v2 file for each count and two offline exact checkers; that
+    a run of packing-witness verify passed "at commit c8d397b" (c8d397bdcb is a commit of
+    main, the merge of #1414); and that "GPT-6.3 Astra did the work for 342, 405, 553,
+    582, 635, 643, 736, 759, 794, 919, 970 and 975. Claude Opus 5.6 did the work for 370,
+    409, 640 and 918. Both found the layout of 461. Claude Opus 5.6 also checked the
+    certificates and prepared the folder."
+
+    Open for the owner in think-d0nk, not decided: credit at each count, for packings that
+    start from third parties' public packings, with the credit lines the folder gives and
+    the three counts whose sources were worked out afterwards; the licences (CC BY 4.0 for
+    the dataset, the notices the folder carries) and retention; the kind of each result;
+    the report order against #1395, #1369, #1281, #1362 and #1279 and against Kaggle
+    scores without coordinates; and the path into the n = 325 to 1024 partition. The stage
+    4 review is think-1zns's (lane-r1418), run separately and blind; this lane reviewed
+    nothing.
+
+    The stage 4 review is on main, recorded here on 24 December 2026 (think-40kf,
+    lane-t1385):
+    docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+    (lane-r1418, think-1zns; receipts in
+    packing/resources/web/de-winter-1418-review-2026-12-24/), merged in #1423 and made
+    against main at 6a8f656e9f on the source at 91e42d4063328cdf33bc66b3e1a76f2c9587a198.
+    Its verdict, as it states it: "all seventeen packings are valid, and each proves the
+    upper bound the issue states." Verified there: all seventeen on both exact routes,
+    this repository's verifier in GMP rationals on the Witness/v2 file and the clean-room
+    Fraction verifier on the integer certificate and on the Witness/v2 file, agreeing
+    exactly on the count, the side, the least wall clearance and the least pair gap, over
+    3,992,205 pairs with no touching pair; 85 of 85 control documents as planned,
+    seventeen unchanged rewritings accepted and 68 perturbed ones refused (F22); each
+    stated side the exact 12-place ceiling of the certified side, each "SquareMath value"
+    within 6.4e-15 of the standing side and each "Below SquareMath by" the exact gain
+    rounded at 8 places (F4). The exact gains against the standing sides, cut here at 12
+    places: 342, 0.002056881800; 370, 0.000360284425; 405, 0.002639478485; 409,
+    0.001398306332; 461, 0.004881171281; 553, 0.003525351578; 582, 0.002327502941; 635,
+    0.001309678644; 640, 0.003306392383; 643, 0.003192173052; 736, 0.004927242746; 759,
+    0.004151495454; 794, 0.009702890279; 918, 0.000622655163; 919, 0.005104249916; 970,
+    0.000903388768; 975, 0.003139888657; none is within the standing packing's contraction
+    margin (F7). The certificates are of two kinds (F5): the four at denominator 1e92
+    (342, 582, 794, 975) are not padded, with corners exactly on all four walls; the
+    thirteen at denominator 1e20 carry a margin, least pair gaps of 1.2e-16 to 6.1e-15 and
+    own contraction margins of 4.5e-15 to 2.0e-13, the stated side up to 8.6e-15 above the
+    enclosing side of the layout, and the 12-place figures do not depend on it. Against
+    other reports (F8): the new side is lower than every side on record, at 342 by
+    0.001793721699 against #1395; at 461 by 0.001411170452 against #1395, 0.003441819822
+    against #1369 and 0.004207157906 against the figure of #1281; at 970 and 975 by
+    0.000903006228 and 0.000254590274 against the sides on record for #1362; "Where a side
+    is on record, the new one is lower in every case." Identity and containment (F11,
+    F12): no new packing pairs with the standing one of its count; the new 461 pairs
+    square for square with the author's 461 of #1395 and the new 342 does not pair with
+    his 342; where the record holds a start the issue names, the measurement finds it, 219
+    of the 247 tilted squares of the new 794 in the record copy of avazaku's 973 and 263
+    of 266 of the standing 705 in the new 759. The two coincidences of digits: 582 and 736
+    agree after a shift of 3 to 9.4e-11, share a tilted region of about 43 squares "and
+    are not related by adding rows" (F13); 794 and the 738 of #1362 agree after a shift of
+    1 to 4.1e-13, a relation that "could not be measured", the new 794 lying mostly inside
+    the standing 973 (F14); every count has its own certificate and no bound is inferred
+    from another count (F16). Stated and not checked there: the "best public coordinates"
+    figure at nine counts, where it rests on packings the record does not hold (reproduced
+    at the other eight, F9), and the Kaggle scores at all seventeen (F10); the source's
+    programs were neither read nor run. Not measured: the attachment of #1362 answered
+    HTTP 403, so option D and identity against its 970 and 975, and the 794 against its
+    738, are not measured. Licence and credit, as the source states them (F18, F19): the
+    certificates, witnesses and figures of 794 and 919 are shared under CC BY-SA 4.0 by
+    the folder's NOTICE; Donart's 683, used in 405 and 970, has no licence file; other
+    sources are under CC BY 4.0 and Apache 2.0 and the repository is MIT; and at nine of
+    the ten counts where the issue names someone else's packing of the same count, the
+    manifest holds the standing packing under another name. It registers nothing; triage
+    stays pending, the result stays queued on think-d0nk, and every owner question stays
+    open, the review's twelve among them: report order against the Kaggle scores; report
+    order against the other queued reports; the author's own #1395 at 342 and 461; credit
+    of the starting packings' authors; licence acceptability; derived and related
+    constructions; kind; the margin of thirteen certificates; registration and its path;
+    the claim value of an imported witness; the AI statement; and a tool for lineage
+    across counts.
+- number: 1421
+  title: 'Larger lower bounds for seven counts between 775 and 1015'
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports strict lower bounds at seven counts, 775, 832, 891, 951, 952,
+    1014 and 1015, and two general bounds for s(k² − 8 − j), proved by a strip contraction
+    from asa.jp's table of weights for k ≥ 26 of #1399, in folder seven_lower_bounds_dec24
+    of JoostdeWinter/square-packing at 2236f8f613735057a82aeb81a700e8d48ab3f61f, with a
+    ten-page note, programs and a second set of programs; GPT-6.3 Astra and Claude Opus
+    5.6 are disclosed. The bounds rest on the covering inequality of #1399, which main has
+    reviewed and replayed and not registered. Triage is pending: nothing is retained,
+    checked or registered.
+  read_through: '2026-12-24T10:36:05Z'
+  results:
+  - key: lower-bounds-seven-counts-strip-contraction
+    claim: >-
+      Strict lower bounds s(775) > 27.936310, s(832) > 28.948510, s(891) > 29.954990,
+      s(951) > 30.918410, s(952) > 30.959440, s(1014) > 31.925360 and s(1015) > 31.962850;
+      and, for positive integers j, s(k² − 8 − j) > k − j/(2(k − 19.10)) for k ≥ 30 and 6j
+      ≤ k − 20, and s(k² − 8 − j) > k − j/(2(k − 18.69)) for k ≥ 32 and 5j ≤ k − 19.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no proof or program has
+      been checked here. The bounds are conditional on the covering inequality of #1399
+      for k ≥ 26, which is itself queued and not registered (think-bqrb). Whether they
+      wait for #1399, their kind and scope, the credit, and the order against #1402 and
+      T-462 are the owner's (think-pryh).
+    queued: true
+    bead: think-pryh
+  beads: [think-pryh, think-djhy]
+  answer_bead: think-pryh
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385);
+    the issue had no comment and no label when read at 10:56Z, and this lane added the
+    intake label. The issue links
+    https://github.com/JoostdeWinter/square-packing/tree/main/seven_lower_bounds_dec24, a
+    branch and no commit; the pin is this lane's, JoostdeWinter/square-packing at
+    2236f8f613735057a82aeb81a700e8d48ab3f61f (10:30:27Z on 24 December 2026, "Add lower
+    bounds for seven counts between 775 and 1015", with a Co-Authored-By trailer naming
+    Claude Opus 5.6), one commit past the 91e42d4 read and the head of main when fetched:
+    38 files, 3,609 added lines, 37 of them in the folder and the other two lines of the
+    root README. By `git ls-tree -l` the folder is 587,762 bytes: README.md (5,053),
+    SHA256SUMS (3,347), Verify.cmd (181); certificates/ with LICENSE (1,063), PROOF.md
+    (39,364), cover_c8.txt (137,693) and verify_exact.c (34,127); strip/ with
+    Strip-Contraction.pdf (290,764) and .tex (26,923), cases.tsv (422), check.py (3,788),
+    example.py (2,039), leaf_audit.py (2,754), projection.py (1,254), tests.py (3,119) and
+    turn.py (6,437); second_check/ with run.py (5,355), tiles.c (8,691), turning.c (5,179)
+    and log.txt (1,736); and evidence/, 17 logs, 8,473 bytes, nine of them under
+    covering_table/ and four under second_machine/. The two digests the issue states agree
+    with `git cat-file blob | sha256sum` at the pin: the note,
+    7b56dee523f4bdc21467c89e38c3a1258533dc5ab559819c17410b05f07007b6, and the table,
+    53ee92fa5f79652052f2798d2f90ecc67f8d60701cf9f74be3d6655220ee8ff7. That table digest is
+    the one the review packet of #1399 records for the table of k ≥ 26, and the folder's
+    verify_exact.c has the digest
+    b6b4fd2e05813b34abff773b9c907656f91541847c5e6ef86c1dc896221a6efc of the checker the
+    reviews of #1405 and #1416 name. No file was opened, nothing is retained and nothing
+    was run.
+
+    The issue's table, as stated and not checked: new bound, earlier bound, gain, and the
+    issue the earlier bound is from. 775: 27.936310; 27.928206996; 0.008103; #1290. 832:
+    28.948510; 28.9340142; 0.014496; #1379. 891: 29.954990; 29.9385699; 0.016420; #1379.
+    951: 30.918410; 30.918025906; 0.000384; #1290. 952: 30.959440; 30.9424512; 0.016989;
+    #1379. 1014: 31.925360; 31.918333; 0.007027; #1402. 1015: 31.962850; 31.945913;
+    0.016937; #1402. The proof as the issue gives it: in asa.jp's table for k ≥ 26 every
+    closed unit square inside the board of side k weighs at least 1 and the whole board
+    weighs k² − 4950281786640/618475290624, about k² − 8.004; a slightly smaller board
+    holding n squares is stretched to side k, most strongly in its middle part; a
+    stretched tile far from the walls has area above 1, one near a wall contains a unit
+    square, "shifted along the wall and turned slightly", and "the proof bounds the cost
+    of this turn at every height above the wall"; the full argument is the ten-page note
+    strip/Strip-Contraction.pdf. The checks it names: "The bounds rest on the covering
+    inequality of #1399 for k ≥ 26. The rest takes a few seconds with Python 3.10 or
+    later" (strip/check.py, tests.py, example.py), and second_check/run.py, which needs
+    gcc and "proves the cost table again with intervals, recomputes the seven bounds in
+    exact fractions and tests every inequality for single tiles on random positions."
+
+    What main holds at the seven counts, as facts. They are k² − 9 for k = 28 to 32 (775,
+    832, 891, 952, 1015) and k² − 10 for k = 31 and 32 (951, 1014), so j is 1 or 2. The
+    upper bound at each is the integer grid, side k, the standing packing of the published
+    partition: 28, 29, 30, 31, 31, 32, 32. So each claim lies below the standing side, by
+    0.063690, 0.051490, 0.045010, 0.081590, 0.040560, 0.074640 and 0.037150. Lower bounds:
+    results.yaml scopes T-462 (cyanseek, V3/C2, from #1379) to 832, 891 and 952, with
+    s(832) > 28.9340142, s(891) > 29.9385699 and s(952) > 30.9424512, the issue's "earlier
+    bound" at those three to the digit, and T-458 (de Winter, V3/C2, from #1352) to 891
+    and 952; the claims exceed T-462 by 0.0144958, 0.0164201 and 0.0169888. results.yaml
+    scopes no result to 775, 951, 1014 or 1015. At those four the assembler of the 325 to
+    1024 lower bounds gives Karakuş's T-083, 27.8541587331, 30.8521004215, 31.8568174405
+    and 31.8727588841, and Hosono's closed form T-180, 27.892290701424, 30.886166994042,
+    31.889976409166 and 31.906703133320; the claims exceed the T-180 figures by
+    0.044019298576, 0.032243005958, 0.035383590834 and 0.056146866680. The issue's earlier
+    bounds at 775 and 951, 27.928206996 and 30.918025906, it gives to #1290: that issue is
+    closed, its rows beyond the horizon are not registered and stay queued under
+    think-0dwa, and this file holds neither figure, so they are as stated. Its earlier
+    bounds at 1014 and 1015, 31.918333 and 31.945913, are the claims of #1402 (Tessera868,
+    triage pending on think-kyu0), which the review of #1402 found not checked, its
+    attachment being unreachable; that review's own by-products from the inequality main
+    holds are s(1014) > 31.918123 and s(1015) > 31.945818, not registered, and these
+    claims exceed them by 0.007237 and 0.017032. No other entry of this file claims a
+    bound at any of the seven counts.
+
+    The dependence, as facts. The claim uses the covering inequality of #1399 for k ≥ 26
+    as its premise. #1399 (asa20261224, s(k² − 8) = k for every integer k ≥ 24) is open
+    with triage pending on think-bqrb: its stage 4 review is on main with "no defect
+    found", all 54 compiled evaluations were replayed on a second machine, and nothing of
+    it is registered. So these seven bounds and the two general bounds are conditional on
+    a result main has reviewed and not registered, and what main registers today in this
+    family is T-458 and T-462, which rest on Vachharajani's side-23 measure and T-443. The
+    general bounds start at k = 30 and k = 32; the counts at 775 and 832 (k = 28 and 29)
+    are outside both and are given as single values.
+
+    The credit, as the issue states it: "The table and its proof are by asa.jp, after the
+    area-and-line measures of Poojan Vachharajani. Stretching the board and adding up the
+    gains follow my #1352 and cyanseek's #1379. The rule for the angle builds on Tessera's
+    #1402. GPT-6.3 Astra found the shifted unit square and the estimate along the wall,
+    and wrote the note and its programs. Claude Opus 5.6 checked the proof and wrote the
+    second set of programs." #1352 and #1379 are closed with T-458 and T-462 registered;
+    #1402's method is unread here, its attachment never having been fetched, so that the
+    angle rule builds on it is as stated.
+
+    Open for the owner in think-pryh, not decided: whether these bounds can be recorded
+    before the covering inequality of #1399 is, and at what rung if conditional; the kind
+    and scope of seven single counts beyond 324 and of two general families; the credit,
+    with the table asa.jp's, the measures Vachharajani's, the contraction after #1352 and
+    #1379, the angle rule after #1402, the note and programs by GPT-6.3 Astra and the
+    reporter the submitter; the order against #1402 at 1014 and 1015, a report that is
+    earlier, smaller and unchecked, and against the review's by-products there; what
+    happens to the unregistered rows of #1290 at 775 and 951; and retention of the source
+    and its licence. The stage 4 review is think-djhy's (lane-r1421), run separately and
+    blind; this lane reviewed nothing.
+- number: 1422
+  title: 'Pointer: shorter public Kaggle packings at 53 counts'
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter points to public packings by other people at 53 counts between 341 and
+    998, most of them from goodpjw2008's Squares in Squares Union and Register Packings on
+    Kaggle (CC BY 4.0), each stated as at least 0.0001 below the current SquareMath value
+    and below the sides in the open issues, and attaches exact rational Witness/v2 files
+    for them in Squares-53.zip. No credit is requested for himself; the packing credit is
+    the authors' in the archive's credits.csv. The attachment is unreachable from this
+    session and the files are not in his repository. Triage is pending: nothing is
+    retained, checked or registered.
+  read_through: '2026-12-24T10:44:37Z'
+  results:
+  - key: kaggle-53-public-packings
+    claim: >-
+      Exact rational Witness/v2 files for 53 public packings by other people, each with a
+      side at least 0.0001 below the current SquareMath value and at least 0.0001 below
+      the sides in the open issues, at 341, 365, 378, 381, 382, 413, 414, 415, 419, 449,
+      455, 456, 458, 489, 490, 499, 508, 539, 540, 587, 631, 682, 685, 694, 696, 697, 706,
+      738, 740, 748, 753, 786, 791, 792, 808, 810, 849, 850, 853, 859, 904, 909, 913, 914,
+      915, 916, 921, 962, 967, 977, 984, 985 and 998. The body states one side, s(738) <=
+      27.668002546273; the rest are in the attachment's bounds.csv. At 419, 489, 631 and
+      682 the contacts of the public layout were changed, which lowers the side by
+      0.0000056 to 0.000026.
+    source: body
+    not_registered: >-
+      Triage is pending. The attachment was refused by this session's proxy (HTTP 403, one
+      attempt), so no side but one is known here and nothing has been checked. Credit for
+      each author, the licences, how a pointer enters the 325 to 1024 partition, and who
+      fetches the archive are the owner's (think-dil7).
+    queued: true
+    bead: think-dil7
+  beads: [think-dil7]
+  answer_bead: think-dil7
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385), in
+    the form of the pointer #1362; the issue had no comment and no label when read at
+    10:56Z, and this lane added the intake label. The material is one attachment,
+    Squares-53.zip (https://github.com/user-attachments/files/36804748/Squares-53.zip). It
+    was requested once and refused with HTTP 403 by this session's proxy; no other route
+    was tried, so the material is unreachable here: its size and digest are not measured,
+    and bounds.csv, credits.csv, the 53 witnesses, the certificates and verify.py are as
+    the issue names them and unread. The same files are not in the author's repository: at
+    JoostdeWinter/square-packing 2236f8f613735057a82aeb81a700e8d48ab3f61f, the head of
+    main when read, no path names Squares-53 and attachments/ holds no such archive, by
+    `git ls-tree` alone.
+
+    The issue, as stated and not checked. The 53 are "public packings by other people";
+    "No credit is requested. All packing credit belongs to the authors listed in
+    credits.csv." Eleven equal the best score on the Kaggle per-puzzle leaderboard: 365,
+    382, 415, 419, 456, 489, 631, 682, 697, 791 and 810; the other 42 are 341, 378, 381,
+    413, 414, 449, 455, 458, 490, 499, 508, 539, 540, 587, 685, 694, 696, 706, 738, 740,
+    748, 753, 786, 792, 808, 849, 850, 853, 859, 904, 909, 913, 914, 915, 916, 921, 962,
+    967, 977, 984, 985 and 998. "At 419, 489, 631 and 682 the contacts of the public
+    layout were changed, which lowers the side by 0.0000056 to 0.000026. The other files
+    are exact versions of the public coordinates." So four of the 53 are not purely other
+    people's packings: they carry a change by the submitter, and 419, 489, 631 and 682 are
+    all among the eleven said to equal the best Kaggle score. "bounds.csv gives every
+    comparison"; "The Squares Project's packing-witness verify passed on all 53 files at
+    c8d397b" (c8d397bdcb is a commit of main, the merge of #1414; the run is the
+    reporter's and was not repeated); "GPT-6.3 Astra made the certificates. Claude Opus
+    5.6 checked them and prepared the archive."
+
+    Against other entries of this file, as facts. The issue says its sides improve on
+    #1279 at 23 counts (378, 381, 382, 419, 499, 508, 539, 540, 587, 694, 696, 697, 748,
+    753, 808, 859, 913, 915, 921, 962, 977, 984 and 998), on #1362 at nine (413, 455, 456,
+    685, 738, 740, 853, 916 and 967) and on #1369 at 904. By this file: all 23 are among
+    the 183 counts of #1279 (queued on think-224f), whose list also has 786 and 904 of the
+    53, which the issue does not name under #1279; the nine are all counts of #1362
+    (queued on think-31o1), and no other count of the 53 is; 904 is a count of #1369
+    (cubres, triage pending on think-odhd), which claims s(904) <= 30.550277584101, and no
+    other count of the 53 is. This file holds no side of this issue at any count but 738,
+    so who is lower where is as stated. None of the 53 is one of the 17 counts of #1418 or
+    one of the 14 of #1395; #1418 names public packings at 381, 419, 738, 792 and 913
+    among its starting packings, and #1278 names the 540-square packing as a source at
+    another count. Each of the 53 has a standing packing in the published partition with
+    no claim-only note.
+
+    The count 738. The issue: "At 738 the side is 27.668002546273, the layout mentioned in
+    #1410." The entry of #1410 has that layout, of version 271 of the dataset, at
+    27.668002546272 as two parties state it there; the two figures differ by one unit in
+    the twelfth place, as a side rounded up and one not rounded up would. The standing
+    side at 738 is 27.673041203821327 (GeiserX) and #1362 has 27.671404250907 from version
+    245, so the stated side is 0.005038657548 below the standing side and 0.003401704634
+    below #1362's.
+
+    The count 683, a separate fact and not one of the 53. The issue: "A shorter packing of
+    683 squares, with side 26.631333, is public in a GitHub repository. No licence file
+    was found there, so it is not in the archive", with the link
+    https://github.com/bleronbaftiu21/squares-in-squares/blob/bb9d5f2a2ff5ad7f47a8af3c440b961355df4a54/data/store/best/n_0683.csv.
+    The standing side at 683 is 26.634827787053222 (areebbb), so the stated side is about
+    0.003495 below it. That repository was not read here, and the record cites it nowhere
+    else but in #1418, where the issue names "683, Donart
+    (bleronbaftiu21/squares-in-squares)" as a starting packing at 405 and 970.
+
+    Open for the owner in think-dil7, not decided: who fetches the archive, and whether
+    the pointer waits for it; credit for each author by credits.csv, and for the four
+    counts whose contacts the submitter changed; the licences, CC BY 4.0 for the dataset
+    and whatever the other sources carry; how a pointer to other people's public packings
+    enters the 325 to 1024 partition, the question the pointers #1279, #1358 and #1362
+    raise as well; the order against #1279, #1362, #1369 and the Kaggle scores; and
+    whether the 683 packing, public without a licence file, is read at all. No stage 4
+    review is assigned.
