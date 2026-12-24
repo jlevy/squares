@@ -1,0 +1,9 @@
+# Frozen before the source repository was cloned (lane-r1399, issue 1399).
+# 2026-12-23T22:08:48Z; main at 396ac234f6
+efa3c448e9ada6d0cb3b9782892c58bb542f8f0d4d8cd1104659080ebe23fd33  programs/plan.md
+747351abf8bb525b1bef78b278f40ece7200fe66efee4d4e454961b4d5d40306  programs/controls-plan.json
+aff930ada37b495a163d6abd88525af9efebdffe86ec47dd83c5d73ac09ae5b4  programs/issue-1399.json
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  programs/issue-1399-comments.json
+ce07bb3bd600f2fff37db3c14b182fbcc171eb01cd8a3fd58b81c004d2917901  programs/R1399Reference.lean
+2869fe239676b0b457cfb9fb7528422a0de4145e81831384dee63ea4118834c3  programs/r1399_register.py
+0dc30ff07ca791243fd97500e3ce56271b1aa807e79da84deaaf4af5504574aa  out/register.json

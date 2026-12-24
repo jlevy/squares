@@ -1,0 +1,28 @@
+✔ [4051/4055] Built R1399Reference (1.3s)
+ℹ [4053/4192] Built R1399Bridge (2.3s)
+info: r1399/R1399Bridge.lean:174:0: 'R1399.packs_iff_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:175:0: 'R1399.fits_iff_fitsCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:176:0: 'R1399.main_iff_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:177:0: 'R1399.range_iff_claimRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:178:0: 'R1399.claim_iff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:179:0: 'R1399.first_of_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5638/5641] Built R1399Conditional (1.0s)
+info: r1399/R1399Conditional.lean:70:0: 'SqCover.isLeast_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Conditional.lean:71:0: 'SqCover.isLeast_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Conditional.lean:72:0: 'R1399.source_main_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Conditional.lean:73:0: 'R1399.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5640/5641] Built R1399Controls (12s)
+warning: r1399/R1399Controls.lean:89:8: declaration uses `sorry`
+info: r1399/R1399Controls.lean:93:0: 'R1399.fits_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Controls.lean:94:0: 'R1399.not_fits_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Controls.lean:95:0: 'R1399.packs_one_and_not_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Controls.lean:96:0: 'R1399.side_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Controls.lean:97:0: 'R1399.k3_568' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Controls.lean:98:0: 'R1399.k4_native' depends on axioms: [propext, R1399.k4_native._native.native_decide.ax_1_1]
+info: r1399/R1399Controls.lean:99:0: 'R1399.k4_kernel' depends on axioms: [propext]
+info: r1399/R1399Controls.lean:100:0: 'R1399.k4_sorry' depends on axioms: [propext, sorryAx]
+Build completed successfully (5641 jobs).
+
+real	0m21.206s
+user	0m18.009s
+sys	0m2.540s

@@ -1,0 +1,15 @@
+# Clean-room checker frozen before any program or Lean file of the source was opened (lane-r1399).
+# 2026-12-23T22:19:18Z; main at 301806fcfb
+e6ffa43b3397ce852df3e7b80cca114a7d1775ced27211ed6100601d693ce1f3  programs/r1399_measure.py
+# Source pinned at commit c393827610a703c1f017c534c4a9905e49971070, tree fa5e8ca1f9527329113a8fd8a3e0f0a742734e7b.
+# Read before this freeze: PROOF.md, README.md, lean/README.md, LICENSE, SHA256SUMS (checked: 155 of 155 lines
+# equal the files written out of Git), the file names of the tree, and the three certificate files as data
+# (k24_k25/cover_k24.txt, k24_k25/cover_k25.txt, k26_and_up/cover_c8.txt; the copies under lean/certificates/
+# are byte-identical).  Not opened: any .lean, .c, .py or .v file, any log, lean/axioms.txt, lean/external/.
+# The file format is not documented in prose and was inferred from the data; the inference is confirmed by the
+# exact masses of PROOF.md section 3.1 and by the row equalities (1), which the checker reproduces.
+# Trial runs were made before the freeze to learn the cost and to debug the checker: the three masses, the
+# upright scan at K = 24, 25, 26, 27, 31, a sample of 2000 and of 4000 squares, and the controls.  Two faults
+# of the checker were repaired before the freeze: the descent did not end on the plateau of measure 1 in the
+# centre, and the exact evaluation left the rationals where two consecutive cuts were whole numbers.  No
+# trial run found a square of measure below 1.

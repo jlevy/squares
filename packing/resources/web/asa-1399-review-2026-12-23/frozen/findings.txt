@@ -1,0 +1,119 @@
+Findings of the stage 4 review of issue 1399 (lane-r1399), frozen before the review document was written.
+The replay of the 40 search modules was still running at this freeze; its state is given under F4, and the
+rule for what is added afterwards is stated there.  No finding below depends on a module not yet replayed.
+
+Status words: VERIFIED HERE (decided by a program or a proof run in this lane), VERIFIED BY READING, NOT CHECKED.
+
+NO DEFECT WAS FOUND in the statement, in the passage from the evaluations to the theorem, in the certificates as
+far as this lane's own checker reaches, or in any evaluation replayed so far.
+
+F1  CONSISTENCY WITH MAIN.  VERIFIED HERE (K1, r1399_register.py, out/register.json).
+    The claim contradicts nothing on main.  At each of the 81 counts k^2-8 <= n <= k^2, 24 <= k <= 32, the
+    standing side of the published partition n-325-1024 is exactly k (tier grid), and no register entry holds
+    an upper bound below k or a lower bound above k.  The entries that name these counts are lower bounds
+    strictly below k (T-441 at 568, 617, 668, 721, 776, 833; T-458 for the whole k^2-8 family from k = 10,
+    s(k^2-8) > k - 0.95/k; T-462 for k >= 32 and at 833, 892, 953) and the exact values s(k^2-7) = k of T-442
+    and T-443.  The largest count with a standing side below k is k^2-20 (k = 24), k^2-21 (25, 26), k^2-22
+    (27), k^2-23 (28, 29), k^2-24 (30, 31), k^2-25 (32).  The claim would raise the lower bound at n = k^2-8
+    to the grid's k and so settle, inside the partition, n = 568, 617, 668, 721, 776, 833, 892, 953, 1016.
+    For n = k^2-7, ..., k^2 the range statement repeats what T-442 and T-443 already hold.
+
+F2  THE STATEMENT IS THE CLAIMED ONE.  VERIFIED HERE (K2, K3; R1399Bridge.lean, R1399Controls.lean,
+    R1399Reject.lean; Lean 4.37.1 kernel, three standard axioms).
+    SqCover.Packs n L is equivalent to the lane's blind R1399.Fits n L for every n and every real L: closed
+    unit squares given by centre and any real angle, inside the closed [0,L]^2, pairwise disjoint topological
+    interiors (touching allowed).  The interior of a tile is the square written with strict inequalities, so
+    the claim over written-out open squares is the same claim.  The statement of SqCover.main is equivalent
+    to the lane's Claim (forall k n, 24 <= k -> n + 8 = k^2 -> IsLeast {L | Fits n L} k), and that of
+    main_range to ClaimRange; the truncated subtraction k^2 - 8 hides nothing for k >= 24.  IsLeast includes
+    attainment, by the integer grid (packs_grid).  One square fits at side 1 and two do not; main offered for
+    k^2-9, for k >= 23, for side k-1 or for k^2+1 is refused (four type mismatches).
+
+F3  THE PASSAGE FROM THE 54 EVALUATIONS TO THE THEOREM NEEDS ONLY THE KERNEL.  VERIFIED HERE.
+    SqCover.Theorem and SqCover.LargeTheorem and everything below them (40 proof modules of SqCover and the 9
+    checker and data modules of SqCheck and SqWall, 6 min 49 s of CPU) build here
+    from the pinned sources with no evaluation by compiled code; isLeast_of_tests and isLeast_large depend on
+    propext, Classical.choice and Quot.sound only.  The lane's R1399.conditional takes all 54 evaluations as
+    hypotheses about three arbitrary tables and derives Claim, ClaimRange, ClaimCore and First on the same
+    three axioms.  The second checker nanoda (the binary shipped with the toolchain) checked the two source
+    theorems with all 39,035 declarations they use, three axioms permitted, no error; its printed statements
+    equal the author's log.  Control: nanoda refuses a theorem proved by native_decide; the axiom report shows
+    sorryAx and the evaluation's axiom, and neither for a kernel decision (K4).
+
+F4  THE LOWER BOUND RESTS ON 54 EVALUATIONS BY COMPILED CODE, AND ON NOTHING ELSE BEYOND THE KERNEL.
+    VERIFIED HERE as to their number and place (K5: 56 occurrences of native_decide in 44 files = 54 uses and
+    2 mentions in comments of Axioms.lean; no sorry, no declared axiom, no unsafe, implemented_by, extern,
+    opaque, csimp, macro, syntax, elab, #eval; set_option is maxHeartbeats in 44 places and format.width once).
+    The checker modules SqCheck and SqWall are built with precompileModules, so an evaluation runs the
+    toolchain's native build of the source's checker.  The certificates are read at elaboration by include_str
+    and are not trusted: every test is applied to the finished table.
+    REPLAY, state at this freeze: the 14 tests that are not searches (K, tabOK, linOK, massOK for k = 24 and
+    25; tabOK, linOK, perOK, midOK, totOK, rowOK for the pattern) all returned true here, each in under 2 CPU
+    seconds, restated in the lane's own modules; two planted false statements (massOK T24 567, T24.K = 25)
+    were refused.  Of the 40 search modules, 5 had returned true (K27.Row0, K25.Row0, K24.Row0, K24.Row4,
+    K24.Row3) and none had failed.  The replay continues, cheapest first by the author's times, under the
+    lane's limit of 10 CPU-hours; the review's table is filled from out/replay/replay.jsonl, one line per
+    evaluation, and any evaluation that fails or does not finish is reported as a finding added after this
+    freeze.  If all 40 return true, the source's Main is built and the bridge applied to it (R1399Final.lean).
+
+F5  THE METHOD IS SOUND WHERE THE CLASSIC GAP LIES.  VERIFIED BY READING (PROOF.md, Lemma 1) and, for the Lean
+    counterpart packing_bound, by the kernel (F3).
+    Line densities would be counted twice by two closed squares that share an edge on a line: the lane's K10
+    measures it on the k = 24 certificate (left 1.6033 + right 1.4904 against 2.8487 for the union).  The proof
+    never sums over touching squares.  A packing at side L < k is enlarged by a factor between 1 and k/L and
+    each enlarged square is replaced by a concentric unit square, so the squares that are summed are closed,
+    pairwise disjoint and inside the open container; the Lean proof picks inside each enlarged square a square
+    of slope sigma != 0 (exists_slope), so only tilted squares are ever evaluated.  The lines x = 0, x = k carry
+    no mass, and the mass is taken over the open container.
+
+F6  THE CERTIFICATES, BY A PROGRAM THAT SHARES NOTHING WITH THE SOURCE'S.  VERIFIED HERE (K7 to K10,
+    r1399_measure.py, frozen before any program or Lean file of the source was opened).
+    Exact total mass: k^2 - mass = 4950900578776/618475290624 = 8.00500950... (k = 24),
+    4948978405404/618475290624 = 8.00190158... (k = 25), 4950281786640/618475290624 = 8.00400899... for the
+    pattern at k = 26, 27, 28, 29, 30, 40, 100: the values of PROOF.md, all above 8.
+    Every upright square, exactly: all four one-sided limits at every point of the 1/12 lattice (304,704
+    limits at k = 24, 331,776 at 25, 360,000 at 26, 389,376 at 27, 419,904 at 28, 876,096 at 40); none below
+    1; least excess 205428567/(144*2^32) = 3.32e-4 at k = 24 and 3.30e-4 at k = 25; for the pattern the least
+    value is exactly 1, reached at 1,924 limits (k = 26) to 148,420 (k = 40).
+    Tilted squares, at sample points only: 400,000 random squares per certificate (200,000 at k = 40), 100
+    descents, 40 exact rational evaluations each; none below 1; least value after descent 1 + 2.69e-4
+    (k = 24), 1 + 1.47e-4 (k = 25), exactly 1 for the pattern.
+    Controls: densities scaled by 999/1000 are caught by the upright scan; one cell set to zero is caught by
+    the upright scan and by a tilted descent (exact value 0.9785).
+    LIMIT OF COVERAGE: the upright slice is complete and exact, and it has measure zero in the three-parameter
+    family of squares.  Tilted squares are covered at sample points only.  The lane wrote no subdivision of
+    its own: a first-order bound would need about 1e14 boxes.  That part of the proof is exactly what the 40
+    search evaluations decide.
+
+F7  THE REGION OF THE EDGE LEMMA, PROBED.  VERIFIED HERE at sample points (r1399_edge.py, written after the
+    freeze of the checker).  For the pattern, squares within 2^-16 of an upright square on a lattice height
+    and tilted by 1e-7 to 2^-16: least (mu - 1)/tan(tilt) over 1,500,000 squares, in exact rationals,
+    2.9706e-3 at k = 27 and 3.3020e-3 at k = 26.  PROOF.md proves more than 1.64e-3 and reports 3.00e-3 from
+    its own sample.  The hand proof of Lemma 2 was read and not re-derived line by line; its Lean counterpart
+    strip_place is kernel-checked (F3).
+
+F8  CUSTODY.  VERIFIED HERE (K6).  The pin exists; 155 of 155 lines of SHA256SUMS equal the files written out
+    of Git at the pin; one changed digit is reported.  The three certificates under lean/certificates are
+    byte-identical to those under k24_k25 and k26_and_up.  The licence is MIT.
+
+F9  DISCLOSURES.  The source says Claude Opus 5.6 chose the target, found the measures and wrote every proof,
+    program and text, and that no human has checked them line by line; its owner found one error in the earlier
+    double-precision checkers (PROOF.md 6.4), which the exact route does not contain.  The reviewer is Claude
+    Fable 5.2: reviewer and producer are of one model family.
+
+F10 THE LANE'S OWN SLIPS, none of which changes a result.
+    (a) Four of its restated tests (perOK, midOK, totOK, rowOK) first failed to compile for a missing import
+        of SqWall.PerCheck; the failures are in the replay log with their cause, and the corrected modules
+        returned true.
+    (b) The frozen sampler starts its descents from the lowest sampled values; for the pattern these are all
+        in the centre, where every square has measure exactly 1, so the descents said nothing about the walls.
+        r1399_wall.py repeats the sample outside the centre (least value 1 + 2.9e-10 to 1 + 1.6e-8, at small
+        tilts), and r1399_edge.py (F7) probes the walls where the measure is tight.
+    (c) The Mathlib cache was fetched for the closure of the 14 imported modules only (2,745 files), to stay
+        inside the disk limit; the full fetch was started and stopped before any download.
+    (d) The plan said a full replay was not expected to fit.  The first three searches ran in 0.34 to 0.45 of
+        the author's time here, the next two in 1.14 to 1.16.
+
+NOT CHECKED: the source's C checkers (exact/, k24_k25/, k26_and_up/) and their logs, which are not premises
+of the Lean theorem; the Coq files; the hand proof of Lemma 2 line by line; how the measures were found; the
+source's nanoda run with the 54 evaluation axioms permitted; any evaluation not yet replayed (F4).
