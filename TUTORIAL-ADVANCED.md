@@ -1739,20 +1739,31 @@ governed by distinct proof methods:
 - **Upper bounds by tilted strips and trapezoid chaining.** Erdős and Graham (1975)
   tilted thin strips of unit squares to reduce waste from $O(x)$ to $O(x^{7/11})$.
   Refinements by Montgomery, Chung and Graham (2009), and Wang, Dong, and Li (2016,
-  explicit $(16\sqrt{2} + 38)\thinspace x^{5/8}$) chained tilted blocks recursively.
+  strongest published explicit constant $(16\sqrt{2} + 38)\thinspace x^{5/8}$) chained
+  tilted blocks recursively.
   After Arslanov and Bui (2025) identified a flaw in Chung and Graham’s (2020) $W_5$
-  recursion, Bui (2025) and McClenagan (2026) gave independent unrefereed, unformalized
-  $O(x^{3/5})$ constructions without explicit constants, complemented by Bui’s
-  good-squares reduction $W(x) = \Theta(W^{\ast}(x))$ restricting tilts to
-  $\le 10^{-10}$.
-- **Lower bounds by Fourier rigidity, smooth kernels, and Sobolev stability.** Roth and
-  Vaughan (1978) introduced trigonometric-sum tests on vertical and horizontal
-  projections to prove $W(a) \gg (a\lVert a\rVert)^{1/2}$ with no explicit constant (the
-  folklore $10^{-100}$ traces to Göbel 1979, `D-092`). In November 2026, Huilong Bian
-  (`#1143`, Lean, `V3/C1`) used an explicit compactly supported smooth kernel—effective
-  in principle—to prove $W(L) \ge c_\delta L^{5/9}$, while Hakan Karakuş (`#1117`, Lean,
-  `V3/C3`) combined Fourier mixed-mode rigidity with a compactness-by-contradiction step
-  to prove the sharp exponents $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
+  recursion, Bui (August 2025) and McClenagan (2024 thesis / February 2026 arXiv
+  preprint) gave independent unrefereed, unformalized $O(x^{3/5})$ constructions without
+  explicit constants, complemented by Bui’s good-squares reduction
+  $W(x) = \Theta(W^{\ast}(x))$ restricting tilts to $\le 10^{-10}$. (Separately, a
+  pending unreviewed Lean commit by Karakuş, `6e51f3b4`, reports explicit upper bounds
+  $W_2(L) \le 36\thinspace L^{2/3}$, $W_3(L) \le 1800\thinspace L^{3/5}$, and
+  unrestricted $W(L) \le 1800\thinspace L^{3/5}$, awaiting intake and Stage 4 review.)
+- **Lower bounds by geometric chains, Fourier rigidity, smooth kernels, and Sobolev
+  stability.** Roth and Vaughan (1978) introduced a purely geometric path-and-chain
+  argument (splitting connecting strips around “good” squares of tilt $\le 10^{-10}$
+  into parallel strips via their Fundamental Lemma and selecting separated left-to-right
+  chains—no trigonometric sums appear in the paper) to prove
+  $W(a) \gg (a\lVert a\rVert)^{1/2}$ whenever $a(a - \lfloor a\rfloor) > 1/6$, with no
+  explicit constant (on $a = k + k^{-2}$, $W(a) = o((a\lVert a\rVert)^{1/2})$; Göbel
+  1979 is the earliest printed source identified for the folklore $10^{-100}$, `D-092`).
+  In November 2026, Huilong Bian (`#1143`, Lean, `V3/C1`) used an explicit compactly
+  supported smooth kernel—effective in principle—to prove $W(L) \ge c_\delta L^{5/9}$
+  for every fixed $0 < \delta \le 1/2$, $\delta \le \lbrace L\rbrace \le 1 - \delta$,
+  and sufficiently large $L \ge L_\delta$ depending on $\delta$, while Hakan Karakuş
+  (`#1117`, Lean, `V3/C3`) combined Fourier mixed-mode rigidity with a
+  compactness-by-contradiction step to prove the sharp exponents
+  $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
   $c^{\ast}(k) \ge c\thinspace k^{3/8}$ with **ineffective** constants.
   Just above integer sides, Evan Daniel (`#1245`, Lean, `V0/C1` unbuilt / `V3/C1`
   audited math) combined an effective signed tile bound with slit-immune Sobolev
@@ -1777,19 +1788,25 @@ governed by distinct proof methods:
   ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$) and `T-442`
   ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at `V3/C3`, with
   unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`, values
-  cross-confirmed via `T-442`), and Waves 3B/5A added uniform $c = 8$ contraction lower
-  bounds (`T-458`, `T-462`, `V3/C2`).
+  cross-confirmed via `T-442`), `T-464` registered $s(30) = 6$ ($k = 6, c = 6$) at
+  `V3/C2/S5`, and Waves 3B/5A added uniform $c = 8$ contraction lower bounds (`T-458`,
+  `T-462`, `V3/C2`, joined by post-base unregistered exact reviews `#1399` for
+  $k \ge 24$, `#1416` for $k = 22$, and `#1405` for $k = 23$).
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s
-  $(16\sqrt{2} + 38)\thinspace x^{5/8} \approx 60.63\thinspace x^{5/8}$ (explicit
-  constant, no printed starting threshold $x_0$), Sungjoon Ryu’s
-  $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ from $k \ge 10^{24}$, and Hiroaki Hosono’s
+  $(16\sqrt{2} + 38)\thinspace x^{5/8} \approx 60.63\thinspace x^{5/8}$ (strongest
+  published explicit constant, no printed starting threshold $x_0$; pending Karakuş
+  `6e51f3b4` claims $1800\thinspace L^{3/5}$), Sungjoon Ryu’s
+  $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for closed-set-disjoint $M(k)$ (giving
+  $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$, cutoff
+  checked in the project review against the preprint’s $\liminf$), and Hiroaki Hosono’s
   uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (`#1249`,
   `V3/C1`)—remain indispensable.
-  At the same time, every fixed-angle small-`n` construction family (Göbel’s strips,
-  centered tilted squares, Friedman’s off-centre constructions) wastes $\Omega(k)$ area
-  and is provably transient against $O(k^{3/5})$ packings
+  At the same time, the named nonintegral classical fixed-angle construction families
+  (Göbel’s strips, centered tilted squares, Friedman’s off-centre constructions,
+  Karimi’s L-families) waste $\Omega(k)$ area and are provably transient against
+  $O(k^{3/5})$ packings
   ([X-049](packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md)).
   No 2025–2026 asymptotic theorem yet carries human peer review (`V4/C4`).
 
@@ -1842,15 +1859,15 @@ retained local build covers the statement closure and upper half.
 Its reported compiler-trusting `native_decide` facts and incomplete local replay do not
 raise T-060’s rung. At seventeen squares, DrTorkal closed $s(17)$ at Bidwell’s exact
 degree-18 algebraic side at `V3/C3` on 15 December 2026 (`T-417`), classifying the
-optimal moduli space as $D^6$ (`T-418`) and proving
-$\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$ (`T-420`). The two earlier October 2026
-reports remain at their separate rungs pending full replays: `T-153`’s conditional
-candidate proof at `V0/C1/S5` and `T-154`’s separate Lean proof at `V3/C1/S5`. `T-154`
-does not formalize `T-153`’s argument; its source reports a build of a theorem with no
-open certificate premise, trusting the Lean compiler and native evaluator for 13,343
-finite facts, and the project has read and sampled parts without reproducing the
-complete build. The
-[Lean packet](packing/resources/web/fitzharding-n17-lean-2026-10-13/README.md) and
+optimal moduli space as $D^6$ (`T-418`) and proving that the splitting field of the
+minimal polynomial of $s(17)$ has Galois group $S_{18}$ (`T-420`). The two earlier
+October 2026 reports remain at their separate rungs pending full replays: `T-153`’s
+conditional candidate proof at `V0/C1/S5` and `T-154`’s separate Lean proof at
+`V3/C1/S5`. `T-154` does not formalize `T-153`’s argument; its source reports a build of
+a theorem with no open certificate premise, trusting the Lean compiler and native
+evaluator for 13,343 finite facts, and the project has read and sampled parts without
+reproducing the complete build.
+The [Lean packet](packing/resources/web/fitzharding-n17-lean-2026-10-13/README.md) and
 [candidate packet](packing/resources/web/kleddamag-n17-candidate-2026-10-12/README.md)
 keep those boundaries explicit.
 
@@ -1921,8 +1938,9 @@ separate routes: Marc Leonard Overbeck’s candidate proof
 outstanding. On 15 December 2026, DrTorkal independently closed $s(17)$ at Bidwell’s
 exact degree-18 algebraic side at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
 together with [T-418](packing/frontier/RESULTS.md)–[T-420](packing/frontier/RESULTS.md)
-classifying the optimal moduli space as a closed six-ball $D^6$ and proving
-$\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$ (not solvable by radicals).
+classifying the optimal moduli space as a closed six-ball $D^6$ and proving that the
+splitting field of the minimal polynomial of $s(17)$ has Galois group $S_{18}$ (not
+solvable by radicals).
 Replaying `T-153` and `T-154` remains open as independent verification routes;
 [§7](#7-global-optimality-by-exclusion-and-capture) explains the exclusion-and-capture
 machinery in general, and
@@ -1935,12 +1953,16 @@ effective constants for $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
 $c^{\ast}(k) \ge c\thinspace k^{3/8}$; formalizing an explicit-constant upper bound
 $W(x) \le C\thinspace x^{3/5}$; settling whether covering waste satisfies
 $C(x) = O(x^{3/5})$; Friedman’s Conjecture 1, that $c^{\ast}(k + 1) \ge c^{\ast}(k)$,
-and Evan Daniel’s unit-step question, that $c^{\ast}(k + 1) \le c^{\ast}(k) + 1$;
-confirming the sharp above-integer order of $\delta_k = s(k^2 + 1) - k$ (pending review
-of Karakuş’s `#1245` comment) and narrowing $7 \le n_2 \le 43$; deciding non-integer
-plateaus, algebraic degree growth, bounded-angle waste $W_m(s)$, tiling strictness
-$s(k^2 n) < k\thinspace s(n)$, and plateau-optimality with free motion; and closing the
-`V4/C4` human peer-review gap across all 2025–2026 asymptotic theorems.
+and Evan Daniel’s unit-step question, that $c^{\ast}(k + 1) \le c^{\ast}(k) + 1$ for all
+$k \ge 2$ (false at $k = 1$ since $c^{\ast}(1) = 0$ and $c^{\ast}(2) = 2$); confirming
+the sharp above-integer order of $\delta_k = s(k^2 + 1) - k$ (pending review of
+Karakuş’s `#1245` / `6e51f3b4` claims) and narrowing the published $7 \le n_2 \le 43$
+bracket ($n_2 \le 42$ via the checked beyond-horizon Couzo `#763` rational certificate
+at $n = 1765 = 42^2 + 1$, outside the $n \le 324$ registration horizon); deciding
+non-integer plateaus, algebraic degree growth along $s(n) \notin \mathbb{Z}$,
+bounded-angle waste $W_m(s)$, tiling strictness $s(k^2 n) < k\thinspace s(n)$, and
+plateau-optimality with free motion; and closing the `V4/C4` human peer-review gap
+across all 2025–2026 asymptotic theorems.
 See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html),
 Evan Daniel’s
 [Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html),
@@ -2040,7 +2062,7 @@ Three words carry controlled multiple senses—**cell**, **quench** and
 | **verification / confirmation** | The evidence carried by a result’s source, and the verification established beyond its producing run, on the V and C scales |
 | **significance / novelty** | A dated judgment of importance, and the origin or novelty assessment supported by the retained source search; neither substitutes for verification |
 | **contraction factor** | The ratio of an owner’s residual extent after a round of kernel updates to its extent before. The rounds capture needs grow like the logarithm of the radius divided by the logarithm of this factor, so a factor near one is a stall, whatever the radius |
-| **wasted space** | $W(x) := x^2 - N(x)$, the uncovered area left by an optimal packing of unit squares in $[0, x]^2$; worst near half-integers $x = k + \tfrac{1}{2}$ |
+| **wasted space** | $W(x) := x^2 - N(x)$, the uncovered area left by an optimal packing of unit squares in $[0, x]^2$; half-integer samples $x = k + \tfrac{1}{2}$ attain the worst-case order |
 | **deficiency** | $c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace = \lim_{x \to k^-} W(x) - 1$, how many squares can be removed from the $k \times k$ grid before tilting fits in a smaller box |
 | **ineffective constant** | An existential constant $c > 0$ (or threshold $k_0$) proved by compactness or contradiction with no explicit numerical value extracted |
 | **plateau-optimality** | Evan Daniel’s connected-component local-optimality condition: no continuous motion that never enlarges the box reaches a smaller box (justified by semialgebraic curve selection) |
@@ -2217,16 +2239,19 @@ likewise has no retained first-party document:
   the frontier corpus is checked against
 - Erdős and Graham (1975), the founding asymptotic waste upper bound
   $W(x) = O(x^{7/11})$
-- Roth and Vaughan (1978), the trigonometric-sum lower bound
-  $W(a) \gg (a\lVert a\rVert)^{1/2}$ (without the folklore $10^{-100}$ constant,
-  `D-092`)
+- Roth and Vaughan (1978), the geometric path-and-chain lower bound
+  $W(a) \gg (a\lVert a\rVert)^{1/2}$ for $a(a - \lfloor a\rfloor) > 1/6$ (no
+  trigonometric sums; Göbel 1979 is the earliest printed source identified for the
+  folklore $10^{-100}$ constant, `D-092`)
 - Kearney and Shiu (2002), explicit above-integer bounds on $\delta_k = s(k^2 + 1) - k$
-  and $n_2 \le 43$
+  and published $n_2 \le 43$ (tightened to $n_2 \le 42$ by Couzo’s checked
+  beyond-horizon $n = 1765$ certificate)
 - Chung and Graham (2009) and Wang, Dong, and Li (2016), upper bounds on packing and
-  covering waste through the best explicit constant
+  covering waste through the best published explicit constant
   $(16\sqrt{2} + 38)\thinspace x^{5/8}$
-- Bui (2025a, 2025b) and McClenagan (2026), the Good-Squares Theorem and unrefereed
-  $O(x^{3/5})$ upper bounds repairing Chung and Graham (2020)
+- Bui (2025a, 2025b) and McClenagan (2024 thesis / February 2026 arXiv preprint), the
+  Good-Squares Theorem and independent unrefereed $O(x^{3/5})$ upper bounds repairing
+  Chung and Graham (2020)
 - Evan Daniel,
   [Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html)
   and

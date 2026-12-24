@@ -62,14 +62,15 @@ The most significant since August 2026:
   finite $n \le 1{,}024$ frontier (with formal case proof records through $n = 324$),
   the site tracks large-`n` bounds on wasted space
   $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ (Karakuş Lean `V3/C3` lower bound with
-  ineffective constant; Bui 2025 and McClenagan 2026 unrefereed, unformalized upper
-  bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş
-  Lean `V3/C3` lower bound; Hosono’s unformalized uniform $\lceil 25 K^{3/8}\rceil - 2$
-  for every $K \ge 2$ at `V3/C1`), above-integer excess $\delta_k = s(k^2 + 1) - k$
-  (Evan Daniel’s `#1245` lower bound, `V0/C1` unbuilt Lean / `V3/C1` audited math),
-  structural theorems (`T-417`–`T-420` closing $s(17)$ at `V3/C3` with $D^6$ moduli and
-  $\operatorname{Gal} = S_{18}$), open questions, and documented historical errata (no
-  2025–2026 asymptotic theorem yet carries `V4/C4` peer review).
+  ineffective constant; Bui 2025 and McClenagan 2024 thesis / February 2026 arXiv
+  unrefereed, unformalized upper bounds with no explicit constant), deficiency
+  $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş Lean `V3/C3` lower bound; Hosono’s
+  unformalized uniform $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ at `V3/C1`),
+  above-integer excess $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s `#1245` lower bound,
+  `V0/C1` unbuilt Lean / `V3/C1` audited math), structural theorems (`T-417`–`T-420`
+  closing $s(17)$ at `V3/C3` with $D^6$ moduli and minimal-polynomial splitting-field
+  Galois group $S_{18}$), open questions, and documented historical errata (no 2025–2026
+  asymptotic theorem yet carries `V4/C4` peer review).
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
   Astra-assisted proof
@@ -107,12 +108,13 @@ The most significant since August 2026:
   ([T-437, T-439, T-442, T-443](packing/frontier/RESULTS.md), with Vachharajani’s
   unbuilt Lean cells $k = 19\ldots 21$ registered as
   [T-444](packing/frontier/RESULTS.md) at `V0/C1`), and Waves 3B/5A added uniform
-  $c = 8$ shrinkage lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`).
+  $c = 8$ shrinkage lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`,
+  joined by post-base unregistered exact reviews `#1399`, `#1416`, and `#1405`).
 - **Seventeen, eighteen, and nineteen squares settled:** on 15 December 2026 DrTorkal
   proved that John Bidwell’s 1998 packing is optimal, establishing
   $s(17) = 4.67553009360455\ldots$ at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
   together with the exact optimal moduli space $D^6$ and non-solvable Galois group
-  $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$
+  $S_{18}$ for the splitting field of its minimal polynomial
   ([T-418–T-420](packing/frontier/RESULTS.md)). Earlier on 12 October 2026, two separate
   routes had reported the same value: Marc Leonard Overbeck’s conditional candidate
   proof ([T-153](packing/frontier/RESULTS.md),

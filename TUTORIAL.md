@@ -335,8 +335,10 @@ Everything above looks at one finite count $n$ at a time—the **finite frontier
 complementary **asymptotic and general-theorem frontier** asks how optimal packings
 behave as $n$ and the container side $x$ grow without bound.
 (In asymptotic notation below, $O(\cdot)$ gives an upper order of growth up to a
-constant factor, $\Omega(\cdot)$ gives a lower order, and $\Theta(\cdot)$ means both
-bounds match in exponent.)
+constant factor, $\Omega(\cdot)$ gives a lower order, and $\Theta(\cdot)$ means the
+quantity is bounded both above and below by positive constant multiples of the reference
+function—not merely matching in exponent, since $k^a$ and $k^a \log k$ share an exponent
+without having the same order.)
 
 Let $N(x)$ be the largest number of unit squares that fit in a square of side $x$. As
 $x$ moves across one integer cycle $[k, k + 1]$, three distinct questions appear, each
@@ -344,9 +346,10 @@ with its own scaling law:
 
 - **Wasted space $W(x) := x^2 - N(x)$ (away from integers):** An axis-parallel grid in a
   square of side $k + \tfrac{1}{2}$ leaves area $O(k)$ uncovered.
-  Tilting squares does far better: the standing order is
-  $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$, combining unrefereed, unformalized upper
-  bounds of Bui (2025) and McClenagan (2026) (which state no explicit constant) with
+  Tilting squares does far better: the standing order at half-integer samples (and at
+  every fixed $k + r$ with $0 < r < 1$) is $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$,
+  combining unrefereed, unformalized upper bounds of Bui (2025) and McClenagan (2024
+  thesis / February 2026 arXiv preprint, neither stating an explicit constant) with
   Karakuş’s Lean-verified lower bound (`V3/C3`, November 2026, ineffective constant).
 - **Deficiency $c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace$ (just below
   integers):** Uniform lower bounds on $W(x)$ vanish as $x \to k^-$, where the grid is
@@ -371,15 +374,22 @@ Two distinctions prevent misreading asymptotic results:
    exact exponent—such as $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ or
    $c^{\ast}(k) \ge c\thinspace k^{3/8}$—without producing any numerical value for $c$
    or the starting threshold $k_0$. Explicit-constant and finite-range bounds—Wang,
-   Dong, and Li’s $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$ (explicit constant, no
-   printed threshold $x_0$), Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ (hence
-   $c^{\ast}(k) > 0.06285\thinspace k^{1/3} - 1$) for $k \ge 10^{24}$, and Hosono’s
+   Dong, and Li’s $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$ (the strongest
+   published explicit constant, with no printed threshold $x_0$, while a pending
+   unreviewed Lean commit by Karakuş claims $1800\thinspace L^{3/5}$), Ryu’s
+   $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for closed-set-disjoint $M(k)$ (giving
+   $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$,
+   cutoff checked in the project review against the preprint’s $\liminf$), and Hosono’s
    $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$—remain indispensable even after the
    asymptotic exponent is matched.
 2. **Small-`n` patterns are transient.** Clean geometric families such as Göbel’s
-   $45^{\circ}$ strips hold many early records, yet every fixed-angle family wastes
-   linear area $\Omega(k)$ and eventually loses to multi-angle $O(k^{3/5})$
-   constructions.
+   $45^{\circ}$ strips and Friedman’s off-centre constructions hold many early records,
+   yet these named nonintegral classical fixed-angle families waste linear area
+   $\Omega(k)$ and eventually lose to multi-angle $O(k^{3/5})$ constructions.
+   (By contrast, an upright packing of $k^2 - 1$ squares at side $k$ wastes only $1$ and
+   attains the optimum, a freely rotated single-angle diamond grid beats the upright
+   grid on subsequences, and pending unreviewed Lean work by Karakuş claims sublinear
+   waste for two and three orientations.)
 
 See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) for
 the complete tables, crossover plots, general theorems, open problems, and documented
