@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 290
+version: 293
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -160,10 +160,12 @@ child_order_hints:
   - is-01majj2ex42c5da5kdx4bcth0p
   - is-01majkrwv68fn2z34g5120phnd
   - is-01majkrz95zrqegm2czstpb2s9
+  - is-01majkwca158tsrvv0kxc40pgt
+  - is-01majpgbfzg43mrs2jc8evz1bj
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-23T23:29:17.801Z
+updated_at: 2026-12-24T00:16:37.885Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -320,3 +322,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-23 22:52Z cycle: main 301806fc (PR 1398, the other session's). Sweep (intake1223t.log): new issue 1402 (Tessera868, 22:37Z: strict lower bounds at 1012-1015 = 32^2 - 12..9 and sharper contraction budgets over T-458/T-462; material "attached", may be unreachable). Lanes: think-dsii (triage as the next commit on held PR 1401), think-35ta lane-r1402 (blind review, 3 CPU-hour cap). Disk fell to 8.3 GB (the 1399 review's tree is 9.5 GB); removed three clean worktrees of dead lanes whose branches are on the remote (wt-i264, wt-t1318b, wt-r1318b; about 6.7 GB), now 15 GB free. Kept wt-r1112 (untracked files of an interrupted 2 Dec lane). Draft PRs 1400 and 1403 are the other session's, untouched. Running: 1399 review, 1357 replay.
 
 2026-12-23 ~23:30Z: PR 1401 merged at head 3d950eb9 (CI 16 success on the third commit, no re-run; the poster test stayed under its ceiling). On main: entries 1399 (import bead think-bqrb) and 1402 (think-kyu0; material only in a GitHub attachment Tessera_Contraction_Proofs.zip, sha256 0fb6767b as stated, not fetched); watch reads. think-ddr6, think-dsii closed. 1357 replay: all 27 evaluations true on this machine (18 in 14.97 CPU-hours), top-theorem step running, nothing pushed yet. New issue 1405 (Tessera868, 22:59Z: s(521) = 23 = 23^2 - 8, measure of mass 520.996..., checker "unmodified at asa.jp's pinned commit c3938276", witness attached, 12 start columns, 457,914,638 interval calls): triage lane think-250h; review bead think-85jv created, unclaimed, queued behind the 1399 review (same checker; machine has three lanes).
+
+2026-12-23 23:52Z cycle: main 22c8bafe (PR 1403, the other session's news cleanup). Sweep (intake1223u.log): nothing beyond issue 1405, which draft PR 1407 carries. Three lane PRs in draft, lanes still working: 1406 (review of 1399; no defect so far, 23 of 54 evaluations replayed true, Mathlib cache obtained normally; told to push the checker section for merge now and finish the 31 searches as an addendum PR), 1407 (triage of 1405), 1408 (review of 1402). 1357 replay: all 27 true, top-theorem step running. PRs 1400 and 1404 are the other session's. Disk 11 GB free.
