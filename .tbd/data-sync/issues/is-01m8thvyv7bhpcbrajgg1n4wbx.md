@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 307
+version: 308
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -168,7 +168,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T04:15:11.539Z
+updated_at: 2026-12-24T04:55:37.425Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -349,3 +349,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-24 03:52Z cycle: main 884f4ad9. Sweep (intake1224d.log): no new issue, comment or reply; evand/square-packing at 9f549542 (4 commits, "s(110) survey page: census v4 ...") and main unread. No lane PR open; no lane was running. Launched records lane think-z6y2 (branch claude/intake-records-1224b): entry 1399 note to all 54 replayed (PR 1413), review note on entry 1405 (PR 1411), the two reads. Disk 26 GB free.
 
 2026-12-24 ~04:25Z: PR 1414 merged at head ba214628 (CI 16 success incl. packing-required): entry 1399 note brought to all 54 replayed, review note on entry 1405, reads of evand/square-packing 9f549542 (the 110 survey page now includes de Winter's record, 1,421 minima by its subject line; nothing on 738 or the leaderboard data) and of main. think-z6y2 closed. No lane running; no intake PR open.
+
+2026-12-24 04:52Z cycle: main c8d397bd (PR 1414). Sweep (intake1224e.log): nothing new; only main's own merge of PR 1414 unread (left for the next pass with content). No lane running, no intake PR open. All remaining items wait on owner questions.
