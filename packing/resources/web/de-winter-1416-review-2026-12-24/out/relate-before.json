@@ -1,0 +1,125 @@
+{
+ "table": "55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed",
+ "side": 22,
+ "other": "9feda9d5356688a215b9ebaf40a2615b00db6388752ead496ffec0eaaf70a754",
+ "other_side": 22,
+ "cells": 17424,
+ "cells_equal": 1610,
+ "cells_equal_and_not_zero": 0,
+ "largest_cell_difference_as_density": 0.001992009114474058,
+ "mean_cell_difference_as_density": 3.3596279045064055e-05,
+ "cells_equal_by_unit_block_distance_from_the_corner": {
+  "0": {
+   "equal": 0,
+   "of": 144
+  },
+  "1": {
+   "equal": 329,
+   "of": 432
+  },
+  "2": {
+   "equal": 208,
+   "of": 720
+  },
+  "3": {
+   "equal": 180,
+   "of": 1008
+  },
+  "4": {
+   "equal": 231,
+   "of": 1296
+  },
+  "5": {
+   "equal": 47,
+   "of": 1584
+  },
+  "6": {
+   "equal": 157,
+   "of": 1872
+  },
+  "7": {
+   "equal": 63,
+   "of": 2160
+  },
+  "8": {
+   "equal": 129,
+   "of": 2448
+  },
+  "9": {
+   "equal": 48,
+   "of": 2736
+  },
+  "10": {
+   "equal": 218,
+   "of": 3024
+  }
+ },
+ "line_rows": [
+  {
+   "line": 1,
+   "equal": 0,
+   "of": 132,
+   "largest_difference_as_density": 0.00015226984396576881
+  },
+  {
+   "line": 2,
+   "equal": 1,
+   "of": 132,
+   "largest_difference_as_density": 8.184113539755344e-05
+  },
+  {
+   "line": 3,
+   "equal": 4,
+   "of": 132,
+   "largest_difference_as_density": 0.00010951492004096508
+  },
+  {
+   "line": 4,
+   "equal": 4,
+   "of": 132,
+   "largest_difference_as_density": 0.00031196349300444126
+  },
+  {
+   "line": 5,
+   "equal": 0,
+   "of": 132,
+   "largest_difference_as_density": 0.00017797877080738544
+  },
+  {
+   "line": 6,
+   "equal": 4,
+   "of": 132,
+   "largest_difference_as_density": 0.00013287528418004513
+  },
+  {
+   "line": 7,
+   "equal": 0,
+   "of": 132,
+   "largest_difference_as_density": 0.00027297763153910637
+  },
+  {
+   "line": 8,
+   "equal": 2,
+   "of": 132,
+   "largest_difference_as_density": 0.0001306142657995224
+  },
+  {
+   "line": 9,
+   "equal": 0,
+   "of": 132,
+   "largest_difference_as_density": 0.00015714997425675392
+  },
+  {
+   "line": 10,
+   "equal": 3,
+   "of": 132,
+   "largest_difference_as_density": 0.00015634391456842422
+  },
+  {
+   "line": 11,
+   "equal": 3,
+   "of": 132,
+   "largest_difference_as_density": 0.0005085060838609934
+  }
+ ]
+}

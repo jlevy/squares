@@ -1,0 +1,15 @@
+{
+ "side": 22,
+ "limits_tested": 254016,
+ "least_minus_one_in_U": 37696315,
+ "least_minus_one": 6.095039781131264e-05,
+ "at_corner_cells_and_directions": [
+  0,
+  1,
+  0,
+  1
+ ],
+ "limits_below_one": 0,
+ "limits_equal_to_one": 0,
+ "cpu_seconds": 0.3
+}

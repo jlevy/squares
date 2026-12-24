@@ -1,0 +1,49 @@
+{
+ "seed": 1416,
+ "side": 22,
+ "c": 8,
+ "start_columns": 11,
+ "random_boxes": {
+  "boxes": 400,
+  "with_a_bound": 400,
+  "bound_positive": 395,
+  "small_tilt_bound_is_the_larger": 149,
+  "first_order_bound_is_the_larger": 251,
+  "violations": 2,
+  "least_exact_minus_bound_ticks": -1018376845.5972761,
+  "cpu_seconds": 31.6
+ },
+ "accepted_boxes": {
+  "boxes": 403,
+  "start_boxes_left_out_because_the_search_left_a_box_open": 0,
+  "violations": 0,
+  "least_exact_minus_bound_ticks": 36416821733.91505,
+  "cpu_seconds": 19.1
+ },
+ "first_violations": [
+  {
+   "box": [
+    20494799877460355,
+    20495534762536156,
+    22298467344519202,
+    22298473390102620,
+    244518712309561,
+    244519655224696
+   ],
+   "bound": 72683308069989,
+   "least_exact": 72683295792084.36
+  },
+  {
+   "box": [
+    16881562333294364,
+    16881629866866032,
+    6838077389502350,
+    6844324136313732,
+    258312044059557,
+    258456269095887
+   ],
+   "bound": 74651364804523,
+   "least_exact": 74650346427677.4
+  }
+ ]
+}

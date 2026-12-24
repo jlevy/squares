@@ -1,0 +1,19 @@
+# 2026-12-24T09:06:01Z verify_exact cover_k22.txt 
+# sha256 55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed
+# binary sha256 968190eaa34ac470a0746c57f4d12400753d98a2775ed74200e625354d0165ae, limit 4500 CPU-s
+K^2 - total mass = 4954296162712 / 618475290624 = 8.010499752889801..., so c = 8
+start column  0 done: bounds 31570071, accepted boxes 13590413, special 6255, open 0, 65 s
+start column  1 done: bounds 78369264, accepted boxes 34477994, special 15876, open 0, 159 s
+start column  2 done: bounds 127948998, accepted boxes 56138442, special 25606, open 0, 281 s
+start column  3 done: bounds 180830548, accepted boxes 79528872, special 34724, open 0, 406 s
+start column  4 done: bounds 231584497, accepted boxes 102023533, special 44833, open 0, 513 s
+start column  5 done: bounds 284828134, accepted boxes 125472550, special 55826, open 0, 642 s
+start column  6 done: bounds 339863148, accepted boxes 149912062, special 66402, open 0, 771 s
+start column  7 done: bounds 398425544, accepted boxes 175862930, special 76608, open 0, 891 s
+start column  8 done: bounds 460083564, accepted boxes 203082208, special 86742, open 0, 1006 s
+start column  9 done: bounds 519713657, accepted boxes 229195064, special 95433, open 0, 1128 s
+start column 10 done: bounds 538222840, accepted boxes 237279648, special 197880, open 0, 1166 s
+smallest accepted bound: 482 ticks of 1/(144*2^44)
+PROVED: s(22^2-8) = s(476) = 22
+# user 1162.941 s, sys 0.024 s, wall 1166.208 s
+# exit 0

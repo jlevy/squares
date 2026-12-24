@@ -1,0 +1,12 @@
+# Frozen before any program, proof text or log of the folder s476_proof was opened (lane-r1416, issue 1416).
+# 2026-12-24T09:05:33Z. Done before this freeze: both repositories cloned without checkout; the folder's file names
+# and sizes listed; SHA-256 of the table and of the checker taken; the checker compared byte for byte with the
+# pin of asa20261224/squares-k2-minus-8 (equal). r1416_table.py was run once, on asa.jp's table for side 24, and
+# returned the mass the 1399 and 1405 lanes hold (K^2 less mass 618862572347/77309411328). The table of side 22
+# had not been parsed. r1405_spot.py, r1405_plant.py, r1405_diff.py and r1399_measure.py are used from main unchanged:
+8c85f838de1c7be92dbbe9f6a2489298a49d730723480926d5a2d0b6f5098b85  programs/r1416_table.py
+e2098b9b7f3fe20857e0390a15d8bd3e70787156c93753a01a7ed77edbb3c742  ../tessera-1405-review-2026-12-24/programs/r1405_spot.py
+03d63db92b49c624e8ed3523a14acdaa8a83788b222431cd24944898f9b86c9d  ../tessera-1405-review-2026-12-24/programs/r1405_plant.py
+778c539cf5c222526d9838e0a961125909a68fe4c50533eac921e12cc217ab89  ../tessera-1405-review-2026-12-24/programs/r1405_diff.py
+915b14b40838939b213ef55c516095992cd73ca99100a8a88e5d910d54caf9aa  ../tessera-1405-review-2026-12-24/programs/r1405_run_c.sh
+e6ffa43b3397ce852df3e7b80cca114a7d1775ced27211ed6100601d693ce1f3  ../asa-1399-review-2026-12-23/programs/r1399_measure.py

@@ -1,0 +1,13 @@
+--- src/cover.h
++++ src/cover.h
+@@ -144,8 +144,8 @@
+      contribute. Integrate the linear displacement cap from 0 to 1. */
+   i64 cx=min64(TON,(rhx+1)>>1),cy=min64(TON,(rhy+1)>>1);
+   e->I=I; e->K=K; e->P=P;
+-  e->J=(i128)jx.total*cx+(i128)jy.total*cy;
+-  e->A=shup((i128)jx.sumA*cx+(i128)jy.sumA*cy,8);
++  e->J=0;
++  e->A=0;
+ }
+ 
+ /* ---------------------------------------------------------------------------------------------------------------- one box */

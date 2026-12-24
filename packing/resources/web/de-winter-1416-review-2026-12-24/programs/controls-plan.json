@@ -1,0 +1,17 @@
+{
+ "frozen_before": "any file of JoostdeWinter/square-packing was cloned or opened by this lane",
+ "cap_cpu_minutes_each": 20,
+ "exception": "D0, the complete run: up to 75 CPU-minutes, by the coordinator",
+ "positive_case": "original/certificates/cover_k22.txt, stated SHA-256 55854bd3...78ed",
+ "controls": [
+  {"id": "D0", "what": "the unmodified checker, built here without -march=native and without OpenMP, on the unmodified table, all start columns in one process", "must_show": "PROVED: s(22^2-8) = s(476) = 22; open 0 in every column; 538,222,840 bounds in all; every count equal to the author's logs"},
+  {"id": "D1", "what": "r1405_plant.py zero-corner on the table (the 144 cells of the corner block set to 0), start column 0 only", "must_show": "open boxes and REJECTED: open boxes within the cap; at least no acceptance of the column. Reported exactly, 'no output before the cap' included"},
+  {"id": "D2", "what": "r1405_spot.py on the planted table of D1", "must_show": "squares below 1, so the planted error is a violation"},
+  {"id": "D3", "what": "r1405_plant.py asymmetric, too-large and negative on the table", "must_show": "each refused on reading"},
+  {"id": "D4", "what": "mass only: cell densities times 1001/1000 (r1405_plant.py mass-569; the name is the 1405 lane's), start column 0 only", "must_show": "if the mass is then at least 476, the mass line says c = 7 and no claim about 476 can follow; the mass is reported exactly either way"},
+  {"id": "D5", "what": "r1405_spot.py and r1399_measure.py upright on the unmodified table", "must_show": "no square below 1; the least excess of each kind reported"},
+  {"id": "D6", "what": "r1405_diff.py on the table: the compiled checker's bound for a box against exact values at five points, 1,000 random boxes and the boxes of accepted start boxes", "must_show": "no bound above an exact value; the least difference in ticks against the 16,384 the program subtracts"},
+  {"id": "D7", "what": "the table against asa.jp's table for side 24 cut down to side 22 (this lane's short program): how many entries are equal, and whether the plain cut is itself a certificate by r1405_spot.py", "must_show": "nothing is required; the issue says the search started from a corner of that table, and the 1405 review found the plain cut to side 23 is not a certificate"}
+ ],
+ "after_reading_the_source": "controls for run.py and its sharper estimate are designed after the folder's PROOF.md and run.py are read, and are labelled so"
+}

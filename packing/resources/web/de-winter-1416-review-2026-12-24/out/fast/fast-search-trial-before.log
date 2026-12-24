@@ -1,0 +1,9 @@
+# 2026-12-24T09:25:54Z search side22-before.txt 
+# sha256 9feda9d5356688a215b9ebaf40a2615b00db6388752ead496ffec0eaaf70a754
+# binary sha256 c3737685bc80b29ade6b1ea4277b5aa344aea23fdb8857a39c302522c9eea025, limit 600 CPU-s
+K^2 - total mass = 4951141913248 / 618475290624 = 8.005399711688773..., so c = 8
+column  1/11  bounds 5450530  certified 2744738  outside 3822
+unresolved root 66072 at 6727636772446208 20266198323159040 59310339246080, lower estimate -7
+REJECTED: unresolved box
+# user 21.930 s, sys 0.028 s, wall 21.993 s
+# exit 1

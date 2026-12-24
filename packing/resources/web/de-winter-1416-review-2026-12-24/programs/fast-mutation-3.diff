@@ -1,0 +1,11 @@
+--- src/cover.h
++++ src/cover.h
+@@ -357,7 +357,7 @@
+       for(int q0=-1;q0<=1;q0+=2){
+         int p0=u+dj*q0,p1=v+di*q0;
+         if(p0>=0&&p0<n&&p1>=0&&p1<n)
+-          x=max64(x,(abs64(g[id]-g[p0*n+p1])+1)/2);
++          x=max64(x,0);
+       }
+       (side==0?JL:side==1?JR:side==2?JB:JT)[id]=x;
+     }
