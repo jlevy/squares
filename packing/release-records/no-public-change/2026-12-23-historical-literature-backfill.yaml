@@ -1,0 +1,36 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/devtools/site_urls.py
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Historical literature backfill (think-0qvx), registering the remaining uncovered verified
+  classical proofs and exact upper-bound constructions across n = 1..324 in
+  packing/frontier/results.yaml: T-469 (Kearney and Shiu 2002, s(6) = 3, V3/C0, S3),
+  T-470 (Stromquist 2003, s(10) = 3 + 1/sqrt(2), V3/C0, S3), T-471 (Bentz 2016,
+  s(22) = 5 and s(33) = 6, V3/C0, S3), and five verified classical upper-bound rows at
+  V3/C3 (T-472 Gobel 1979 at n = 38, 40, 52, 65, 82; T-473 Wainwright 1979 at n = 19;
+  T-474 Hamalainen 1980 at n = 18; T-475 Stenlund 1980 at n = 66, 67, 89; T-476 Friedman
+  1997 at n = 26, 85), with regenerated bound-citations.json and derived views. Changes no
+  paper methods, n = 11 verified bounds, or PDF layout. Via devtools.compare_paper_renders
+  against origin/main baseline (3b8ed5d01f) with local Google Chrome,
+  paper:n11-optimality-review, paper:n11-threshold-bound-review, and
+  paper:square-packing-methods-survey are byte-identical across all 43 rendered files each,
+  and paper:n11-lower-bounds-explainer is deterministic across all 55 rendered files and
+  differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md (routine register-total count from 468 to 476 and
+  regenerated citation links). No PDF is reprinted and all four papers keep their current
+  versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).
