@@ -23,6 +23,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REPO = PROJECT_ROOT.parent
 TEST_ROOTS = (PROJECT_ROOT / "tests", REPO / "packages/workbench/tests")
 EXHAUSTIVE_COSTS = PROJECT_ROOT / "devtools/exhaustive-file-costs.json"
+SLOW_COSTS = PROJECT_ROOT / "devtools/slow-file-costs.json"
 
 
 def _test_files() -> set[str]:
@@ -79,6 +80,45 @@ def test_the_exhaustive_shards_partition_current_files_and_new_arrivals() -> Non
     assert all(shards)
 
     arrival = "packing/tests/test_new_exhaustive_decision.py"
+    assert arrival not in costs.seconds
+    assigned = suite_files.shard_of(arrival, costs, packed)
+    assert assigned == suite_files.unrecorded_shard(arrival, costs.shards)
+    assert 1 <= assigned <= costs.shards
+
+
+def test_the_slow_shards_partition_current_files_and_new_arrivals() -> None:
+    """Two runners cover every eligible test file once before slow marker selection.
+
+    Pytest applies ``-m 'slow and not exhaustive_exact'`` after the file partition.
+    Partitioning the complete discovery roots preserves every marker form, separates the
+    largest slow modules across shards, and routes future unrecorded slow files
+    deterministically by path hash so no test is ever dropped.
+    """
+    costs = suite_files.load_costs(SLOW_COSTS)
+    assert costs.shards == validate.SLOW_SHARDS == 2
+    packed = suite_files.pack(costs)
+    files = _test_files()
+    assert set(costs.seconds) <= files
+    shards = [
+        {name for name in files if suite_files.shard_of(name, costs, packed) == index}
+        for index in range(1, costs.shards + 1)
+    ]
+    assert set().union(*shards) == files
+    assert sum(len(shard) for shard in shards) == len(files)
+    assert all(shards)
+    census_shard = suite_files.shard_of(
+        "packing/tests/test_sqverify_fast_census.py", costs, packed
+    )
+    filled_end_shard = suite_files.shard_of(
+        "packing/tests/test_filled_end_checker.py", costs, packed
+    )
+    two_strip_shard = suite_files.shard_of(
+        "packing/tests/test_two_strip_checker.py", costs, packed
+    )
+    assert census_shard != filled_end_shard
+    assert filled_end_shard == two_strip_shard
+
+    arrival = "packing/tests/test_new_slow_decision.py"
     assert arrival not in costs.seconds
     assigned = suite_files.shard_of(arrival, costs, packed)
     assert assigned == suite_files.unrecorded_shard(arrival, costs.shards)

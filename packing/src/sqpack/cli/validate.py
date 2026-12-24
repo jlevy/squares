@@ -475,6 +475,11 @@ SUITE_SHARDS = 4
 #: derived from the retained 58-test hosted JUnit receipt on run 35579234418.
 EXHAUSTIVE_SHARDS = 3
 EXHAUSTIVE_FILE_COSTS = "devtools/exhaustive-file-costs.json"
+#: Whole-file shards for the deferred slow behavioural lane. The alternate cost record is
+#: derived from the hosted run 51602671663 progress receipts and local calibration for
+#: files that had not completed before the 1800s subprocess cap.
+SLOW_SHARDS = 2
+SLOW_FILE_COSTS = "devtools/slow-file-costs.json"
 #: Homebrew's two default prefixes. CairoSVG loads `libcairo` through ctypes, which
 #: does not find either directory on a stock macOS loader path even when brew has
 #: installed the library. `packing-validate` supplies the first prefix that actually
@@ -878,6 +883,8 @@ class Context:
     """Process-pool cap for the reserved push test phase; absent for explicit allocations."""
     exhaustive_shard: str = ""
     """One validated K/N whole-file shard of the exhaustive exact lane, or empty."""
+    slow_shard: str = ""
+    """One validated K/N whole-file shard of the slow behavioural lane, or empty."""
     artifact_run_id: str = field(default_factory=lambda: uuid.uuid4().hex)
     processes: _ProcessRegistry = field(
         default_factory=_ProcessRegistry, compare=False, repr=False
@@ -2165,6 +2172,20 @@ _PYTEST_NOTHING_SELECTED = "command exited 5:"
 
 
 def _slow_tests(context: Context) -> str:
+    shard = (
+        (
+            "-p",
+            _SUITE_FILES_PLUGIN,
+            f"--suite-shard={context.slow_shard}",
+            f"--suite-file-costs={SLOW_FILE_COSTS}",
+            # The slow record names only the files that carry a slow test, so nearly
+            # every file is unrecorded by design and the quick lane's unrecorded-share
+            # warning would be a false alarm here.
+            "--suite-unrecorded-share=1",
+        )
+        if context.slow_shard
+        else ()
+    )
     try:
         output = _run(
             context,
@@ -2176,6 +2197,7 @@ def _slow_tests(context: Context) -> str:
                 *BEHAVIORAL_TEST_ROOTS,
                 "-m",
                 SLOW_TESTS,
+                *shard,
                 *_xdist_distribution(context.jobs),
                 "--durations=0",
                 "--durations-min=0",
@@ -2198,6 +2220,7 @@ def _slow_tests(context: Context) -> str:
                     *BEHAVIORAL_TEST_ROOTS,
                     "-m",
                     SLOW_TESTS,
+                    *shard,
                     "--collect-only",
                 ),
             )
@@ -8286,6 +8309,14 @@ def _parser() -> ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--slow-shard",
+        metavar="K/N",
+        help=(
+            "run one whole-file shard of the slow behavioral step; requires exactly "
+            "--only 'slow behavioral tests'"
+        ),
+    )
+    parser.add_argument(
         "--strict", action="store_true", help="run deep checks and fail on skips"
     )
     parser.add_argument(
@@ -8350,6 +8381,7 @@ def _validate_invocation(
     include_reachable_slow: bool = False,
     skip: Sequence[str] = (),
     exhaustive_shard: str = "",
+    slow_shard: str = "",
 ) -> None:
     if include_reachable_slow and not push:
         raise UsageError("--include-reachable-slow requires --push")
@@ -8409,10 +8441,27 @@ def _validate_invocation(
         or parts
         or since
         or push
+        or slow_shard
     ):
         raise UsageError(
             "--exhaustive-shard requires exactly --only "
             "'exhaustive exact behavioral tests' and no other tier or narrowing"
+        )
+    if slow_shard and (
+        only != ["slow behavioral tests"]
+        or skip
+        or fast
+        or pre_push
+        or records
+        or edit
+        or parts
+        or since
+        or push
+        or exhaustive_shard
+    ):
+        raise UsageError(
+            "--slow-shard requires exactly --only "
+            "'slow behavioral tests' and no other tier or narrowing"
         )
 
 
@@ -8432,6 +8481,23 @@ def _exhaustive_shard(value: str | None) -> str:
         raise UsageError(
             f"--exhaustive-shard {value!r} is outside 1/{count} .. {count}/{count}"
         )
+    return f"{index}/{count}"
+
+
+def _slow_shard(value: str | None) -> str:
+    if value is None:
+        return ""
+    match = re.fullmatch(r"([1-9][0-9]*)/([1-9][0-9]*)", value)
+    if match is None:
+        raise UsageError(f"--slow-shard is written K/N, not {value!r}")
+    index, count = (int(part) for part in match.groups())
+    if count != SLOW_SHARDS:
+        raise UsageError(
+            f"--slow-shard asks for {count} shards; the recorded slow "
+            f"partition has {SLOW_SHARDS}"
+        )
+    if index > count:
+        raise UsageError(f"--slow-shard {value!r} is outside 1/{count} .. {count}/{count}")
     return f"{index}/{count}"
 
 
@@ -8470,6 +8536,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         namespace = parser.parse_args(argv)
         exhaustive_shard = _exhaustive_shard(namespace.exhaustive_shard)
+        slow_shard = _slow_shard(namespace.slow_shard)
         strict = namespace.strict or _environment_flag("PACKING_VALIDATE_STRICT")
         deep = namespace.deep or _environment_flag("PACKING_VALIDATE_DEEP") or strict
         _validate_invocation(
@@ -8494,6 +8561,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             include_reachable_slow=namespace.include_reachable_slow,
             skip=namespace.skip,
             exhaustive_shard=exhaustive_shard,
+            slow_shard=slow_shard,
         )
         jobs_value = namespace.jobs or os.environ.get("PACKING_VALIDATE_JOBS")
         jobs = (
@@ -8616,6 +8684,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             environment=environment,
             exclusive_step_name=exclusive_step_name,
             exhaustive_shard=exhaustive_shard,
+            slow_shard=slow_shard,
             timeout_seconds=timeout_seconds,
             timeout_is_explicit=timeout_is_explicit,
             enforce_budget=namespace.enforce_budget

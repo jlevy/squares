@@ -170,14 +170,17 @@ def test_the_deep_gate_runs_exactly_what_the_pull_request_surface_defers() -> No
         "deferred-atlas-grid",
         "deferred-controls-finer",
         "deferred-threshold-720-rigidity",
-        "deferred-slow-lane",
+        "deferred-slow-lane-1",
+        "deferred-slow-lane-2",
         "exhaustive-1",
         "exhaustive-2",
         "exhaustive-3",
         "screen",
         "regularized-views",
     }
-    assert selections["deferred-slow-lane"] == {"slow behavioral tests"}
+    slow_jobs = {f"deferred-slow-lane-{index}" for index in range(1, 3)}
+    for job in slow_jobs:
+        assert selections[job] == {"slow behavioral tests"}
     exhaustive_jobs = {f"exhaustive-{index}" for index in range(1, 4)}
     for job in exhaustive_jobs:
         assert selections[job] == {"exhaustive exact behavioral tests"}
@@ -187,14 +190,23 @@ def test_the_deep_gate_runs_exactly_what_the_pull_request_surface_defers() -> No
     for job, selected in selections.items():
         for step in selected:
             ownership.setdefault(step, set()).add(job)
+    assert ownership["slow behavioral tests"] == slow_jobs
     assert ownership["exhaustive exact behavioral tests"] == exhaustive_jobs
     assert all(
         len(jobs) == 1
         for step, jobs in ownership.items()
-        if step != "exhaustive exact behavioral tests"
+        if step not in {"slow behavioral tests", "exhaustive exact behavioral tests"}
     )
 
     commands = _gate_commands(DEEP_GATE)
+    for index in range(1, 3):
+        job = f"deferred-slow-lane-{index}"
+        tokens = shlex.split(commands[job])
+        shard_positions = [
+            position for position, token in enumerate(tokens) if token == "--slow-shard"
+        ]
+        assert len(shard_positions) == 1, job
+        assert tokens[shard_positions[0] + 1] == f"{index}/2", job
     for index in range(1, 4):
         job = f"exhaustive-{index}"
         tokens = shlex.split(commands[job])
@@ -721,6 +733,8 @@ def test_the_deep_gate_aggregate_reads_the_walls_it_is_budgeted_against() -> Non
     # error. A measurement tool that can redden a 45-minute pre-merge gate is worse than
     # no measurement tool.
     verdict = all_steps[0]
+    for index in range(1, 3):
+        assert "needs." in str(verdict.get("env", {}).get(f"SLOW_{index}_RESULT", ""))
     for index in range(1, 4):
         assert "needs." in str(verdict.get("env", {}).get(f"EXHAUSTIVE_{index}_RESULT", ""))
     for step in all_steps[1:]:

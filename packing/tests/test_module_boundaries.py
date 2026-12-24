@@ -265,12 +265,15 @@ def test_whichever_job_runs_the_slow_lane_fetches_full_history(workflow: Path) -
         for job_name, (steps, command) in _gate_jobs(workflow).items()
         if "slow behavioral tests" in _selected_steps(command)
     }
-    assert len(carriers) == 1, f"the slow lane runs in {sorted(carriers) or 'no job'}"
-    [(job_name, steps)] = carriers.items()
-    assert _checkout_depth(steps) == 0, (
-        f"{job_name} runs the slow retained-theorem review, which reads exact historical "
-        "Git objects, and must check out with fetch-depth: 0"
+    assert len(carriers) == validate.SLOW_SHARDS, (
+        f"the slow lane runs in {sorted(carriers) or 'no job'}, "
+        f"expected {validate.SLOW_SHARDS} shards"
     )
+    for job_name, steps in carriers.items():
+        assert _checkout_depth(steps) == 0, (
+            f"{job_name} runs the slow retained-theorem review, which reads exact historical "
+            "Git objects, and must check out with fetch-depth: 0"
+        )
 
 
 def test_the_other_deep_gate_jobs_need_no_history_and_the_screen_is_one_of_them() -> None:
@@ -329,7 +332,8 @@ def test_ci_jobs_fetch_provenance_history_and_key_the_uv_cache_from_the_lock() -
         "deferred-atlas-grid",
         "deferred-controls-finer",
         "deferred-threshold-720-rigidity",
-        "slow-lane",
+        "slow-lane-1",
+        "slow-lane-2",
         "exhaustive-1",
         "exhaustive-2",
         "exhaustive-3",
@@ -672,6 +676,28 @@ def test_ci_jobs_fetch_provenance_history_and_key_the_uv_cache_from_the_lock() -
         )
         for flag in ("--skip", name)
     ] + ["--jobs", "1", "--inner-jobs", "2"]
+
+    # The slow behavioural lane is partitioned by whole test files across two isolated
+    # runners, each retaining two inner workers for corpus-scaled tests (`think-5kuw`).
+    for index in (1, 2):
+        slow_job = _mapping(jobs[f"slow-lane-{index}"])
+        assert slow_job["if"] == "github.event_name != 'pull_request'"
+        assert "continue-on-error" not in slow_job
+        slow_steps = slow_job["steps"]
+        assert isinstance(slow_steps, list)
+        slow_commands = [
+            " ".join(str(_mapping(step)["run"]).split())
+            for step in slow_steps
+            if isinstance(_mapping(step).get("run"), str)
+            and "packing-validate" in str(_mapping(step)["run"])
+        ]
+        assert slow_commands == [
+            (
+                "uv run --frozen --all-extras --group dev packing-validate "
+                '--only "slow behavioral tests" '
+                f"--slow-shard {index}/2 --jobs 1 --inner-jobs 2"
+            )
+        ]
 
     # The exhaustive exact tier is partitioned by whole test files across three
     # isolated runners. Each remains one logical validation Step.

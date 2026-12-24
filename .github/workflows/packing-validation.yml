@@ -818,9 +818,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  slow-lane:
-    # The full slow lane stays off the ordinary pull-request surface. Its corpus tests
-    # use PACK_JOBS internally, so retain two inner workers on this isolated runner.
+  slow-lane-1:
+    # The full slow lane stays off the ordinary pull-request surface. At 315 tests, one
+    # runner hit the 1800s subprocess cap (runs 51578597090, 51592143852, 51602671663).
+    # Partition whole files into two balanced shards while retaining two inner workers
+    # for corpus-scaled tests (`think-5kuw`).
     if: "github.event_name != 'pull_request'"
     runs-on: ubuntu-latest
     defaults:
@@ -855,10 +857,66 @@ jobs:
           mkdir -p "$PACKING_VALIDATION_ARTIFACT_DIR"
           printf '%s\n' "$VALIDATED_SHA" > "$PACKING_VALIDATION_ARTIFACT_DIR/tree-sha.txt"
 
-      - name: Run the slow behavioural lane
+      - name: Run slow behavioural shard 1 of 2
+        env:
+          PACKING_VALIDATED_SHA: ${{ github.sha }}
         run: >-
           uv run --frozen --all-extras --group dev
           packing-validate --only "slow behavioral tests"
+          --slow-shard 1/2
+          --jobs 1 --inner-jobs 2
+
+      - name: Preserve validation timings and partial logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: validation-timings-${{ github.job }}-${{ github.run_attempt }}
+          path: ${{ env.PACKING_VALIDATION_ARTIFACT_DIR }}
+          if-no-files-found: warn
+          retention-days: 30
+
+  slow-lane-2:
+    if: "github.event_name != 'pull_request'"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packing
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          # Retained-theorem reviews read historical Git objects.
+          fetch-depth: 0
+          submodules: true
+
+      - name: Install uv and Python 3.14
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.12.8"
+          python-version: "3.14.7"
+          working-directory: packing
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Synchronize the locked development environment
+        run: uv sync --frozen --all-extras --group dev
+
+      - name: Bind the receipt to the immutable tree
+        env:
+          VALIDATED_SHA: ${{ github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$VALIDATED_SHA"
+          mkdir -p "$PACKING_VALIDATION_ARTIFACT_DIR"
+          printf '%s\n' "$VALIDATED_SHA" > "$PACKING_VALIDATION_ARTIFACT_DIR/tree-sha.txt"
+
+      - name: Run slow behavioural shard 2 of 2
+        env:
+          PACKING_VALIDATED_SHA: ${{ github.sha }}
+        run: >-
+          uv run --frozen --all-extras --group dev
+          packing-validate --only "slow behavioral tests"
+          --slow-shard 2/2
           --jobs 1 --inner-jobs 2
 
       - name: Preserve validation timings and partial logs
@@ -1989,7 +2047,8 @@ jobs:
       - deferred-atlas-grid
       - deferred-controls-finer
       - deferred-threshold-720-rigidity
-      - slow-lane
+      - slow-lane-1
+      - slow-lane-2
       - exhaustive-1
       - exhaustive-2
       - exhaustive-3
@@ -2008,7 +2067,8 @@ jobs:
           ATLAS_GRID_RESULT: ${{ needs.deferred-atlas-grid.result }}
           CONTROLS_FINER_RESULT: ${{ needs.deferred-controls-finer.result }}
           THRESHOLD_720_RIGIDITY_RESULT: ${{ needs.deferred-threshold-720-rigidity.result }}
-          SLOW_RESULT: ${{ needs.slow-lane.result }}
+          SLOW_1_RESULT: ${{ needs.slow-lane-1.result }}
+          SLOW_2_RESULT: ${{ needs.slow-lane-2.result }}
           EXHAUSTIVE_1_RESULT: ${{ needs.exhaustive-1.result }}
           EXHAUSTIVE_2_RESULT: ${{ needs.exhaustive-2.result }}
           EXHAUSTIVE_3_RESULT: ${{ needs.exhaustive-3.result }}
@@ -2021,14 +2081,15 @@ jobs:
           test "$ATLAS_GRID_RESULT" = "success"
           test "$CONTROLS_FINER_RESULT" = "success"
           test "$THRESHOLD_720_RIGIDITY_RESULT" = "success"
-          test "$SLOW_RESULT" = "success"
+          test "$SLOW_1_RESULT" = "success"
+          test "$SLOW_2_RESULT" = "success"
           test "$EXHAUSTIVE_1_RESULT" = "success"
           test "$EXHAUSTIVE_2_RESULT" = "success"
           test "$EXHAUSTIVE_3_RESULT" = "success"
           test "$SCREEN_RESULT" = "success"
           test "$REGULARIZED_VIEWS_RESULT" = "success"
 
-      # Report the twelve prerequisite walls and their critical path after the verdict has
+      # Report the thirteen prerequisite walls and their critical path after the verdict has
       # already been decided. Every reporting step continues on error: an API or setup
       # failure is not allowed to turn a successful complete checkpoint red, while the
       # register remains reporting-only under think-0atx until this topology is measured.
