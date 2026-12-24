@@ -1,0 +1,15 @@
+# Frozen after the folder's prose and data were read and before any program of JoostdeWinter/square-packing was opened (lane-r1434, issue 1434).
+# 2026-12-24T13:12:00Z; source head 2236f8f613735057a82aeb81a700e8d48ab3f61f, folder tree 69b7e09279423017b520e46ce0672273397064c8
+03d3170c24c024db7e3cb5167221485644c9825eea65934eb34d88c3a84c2514  programs/r1434_amend.py
+3ad75bc8d978bcd78f0dcf13cb957f6799757c911409a14f17c3b3b28b6bd397  programs/r1434_claim.py
+acbdf45df31957646d02d2d8aa2e13767159f637f67fc103c0cb56be9d0584db  programs/r1434_cleanroom.py
+1b8cd2c21e77933bbca39fff68e0b2d4a7af0e09f8d5f62ae7b54c276e9517d9  programs/r1434_decide.py
+b6344407d93ef9c47e65dcdc703d05150a01e35cc552a77c86d92a62702fb6aa  out/standing-amended-325-1000.csv
+19b3b7ad1e93e7d2f1c5f0061a91e26f9e7f9a3c7570f569f5882c127ed6d833  out/standing-amended.json
+4b3e0b005c72651c3dc9837b785c2b99f000702001afe5673b15a691c3026855  out/claim-442-1000.csv
+37e35353c34aad81082ad384d6e27868b3a78274d2dccb768c36b44ba3a151b5  out/claim.json
+44717d8eecb52c6e25435f54ff460e606232ca25ad0bbf6e108c8f10f93b7a07  out/claim-frozen-442-1000.csv
+8b060b1dbe5b1a446a099b84cc41464885de8ea9f8e459855304e538f40bddcd  out/claim-frozen.json
+858ec9728ca4cd65ec237ec7c2245269164f89ccd43c47d92b7f25338df90f82  out/cleanroom-fields.json
+946a6d1b6b21089a96ff41566529ee1990693811508fc4f9013e378deec0458a  out/cleanroom-rows.csv
+a715fcc6d47885f06464e110d12f409746eaac9a9a576ca89e8007d036fe58d8  out/cleanroom-rows.json
