@@ -253,3 +253,46 @@ def test_no_unquoted_yaml_hash_truncation(data_file: str) -> None:
     """No inline YAML '#' comments may silently truncate scalar values in the registers."""
     raw = (FRONTIER / data_file).read_text(encoding="utf-8")
     assert _inline_yaml_hash_comments(raw) == []
+
+
+def test_math_correctness_review_invariants() -> None:
+    """Guards key corrections from think-10om / think-lp4u across the three registers."""
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    gen = _load_without_softschema("general-theorems.yaml")
+    qs = _load_without_softschema("open-questions.yaml")
+
+    pending_by_id = {row["id"]: row for row in asym["pending_intake"]}
+    above_by_id = {row["id"]: row for row in asym["above_integer_bounds"]}
+    fixed_by_id = {row["id"]: row for row in asym["fixed_deficit_families"]}
+    theorems_by_id = {row["id"]: row for row in gen["theorems"]}
+    errata_by_id = {row["id"]: row for row in gen["errata"]}
+    q_by_id = {row["id"]: row for row in qs["questions"]}
+
+    # think-m52h: G-002 reflects T-180 V3/C3 via T-456
+    assert theorems_by_id["G-002"]["status"] == "verified"
+    assert theorems_by_id["G-002"]["rungs"] == {"V": 3, "C": 3, "S": 4}
+    assert "T-456" in theorems_by_id["G-002"]["result_ids"]
+
+    # think-t34s: A-030 carries the exact T-083 radical, not an O(k^{-3}) remainder
+    assert "O(k^{-3})" not in above_by_id["A-030"]["display_bound"]
+    assert "(2k - 1)^2 + 4" in above_by_id["A-030"]["display_bound"]
+
+    # think-mt3q: Q-012 restricted to k >= 2
+    assert r"k \ge 2" in q_by_id["Q-012"]["statement"]
+
+    # think-ob6y: pending explicit Karakuş 6e51f3b4 claims surfaced under pending_intake
+    assert "A-045" in pending_by_id
+    assert "1800 L^{3/5}" in pending_by_id["A-045"]["claim"]
+    assert "36 L^{2/3}" in pending_by_id["A-045"]["claim"]
+
+    # think-58m8: Erdős #106 rational check recorded cleanly in Q-025
+    assert "68073/547596200" in q_by_id["Q-025"]["current_state"]
+    assert "136" in q_by_id["Q-025"]["current_state"]
+
+    # think-81kr & think-yw7e: historical backfill IDs and D-304
+    assert "T-471" in fixed_by_id["A-038"]["result_ids"]
+    assert {"T-470", "T-472"}.issubset(set(theorems_by_id["G-010"]["result_ids"]))
+    assert "T-476" in theorems_by_id["G-011"]["result_ids"]
+    assert theorems_by_id["G-011"]["year"] == 1997
+    assert "T-470" in errata_by_id["E-005"]["result_ids"]
+    assert "D-304" in errata_by_id["E-008"]["defect_ids"]

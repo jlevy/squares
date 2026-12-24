@@ -58,13 +58,14 @@ theorems:
     statement: "s(N) \\ge k + \\sup\\{\\delta \\in (0, 1] : (k + \\delta)^2 - 4 S^*(\\delta) < N\\} \\text{ for every non-square } N \\ge 49 \\ (k = \\lfloor\\sqrt{N}\\rfloor)"
     scope: Every non-square integer N >= 49 (34 exact rational affine lines)
     authors: [Hiroaki Hosono]
-    contributors: [hiroaki-hosono]
+    contributors: [hiroaki-hosono, joost-de-winter]
     year: 2026
-    status: reported
-    rungs: {V: 0, C: 1, S: 4}
-    result_ids: [T-180]
-    review_artifact: docs/project/reviews/review-2026-10-14-wand125-closed-form-lower-bound.md
-    note: Beats T-083 on 672 of 686 non-square counts in 325..1024 and raises reported floors across 156 corpus counts; full 187M-leaf (~4,294 CPU-h) replay pending.
+    status: verified
+    rungs: {V: 3, C: 3, S: 4}
+    result_ids: [T-180, T-456]
+    review_artifact: docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md
+    repo_refs: [docs/project/reviews/review-2026-10-14-wand125-closed-form-lower-bound.md]
+    note: "Promoted from V0/C1 to V3/C3/S4 on 20 Dec 2026 via Joost de Winter's fast C++17+GMP exact verifier (T-456 / #1350, 0.11 CPU-h fast / 1.51 CPU-h UBSan across all 34 families), retaining Hosono's original 187M-leaf (4,294 CPU-h) replay4d run as an alternate proof path. Beats T-083 on 672 of 686 non-square counts in 325..1024; the promotion raised zero standing verified floors within n <= 324."
 
   - id: G-003
     theme: universal_bounds
@@ -83,8 +84,8 @@ theorems:
   - id: G-024
     theme: universal_bounds
     title: Karakuş uniform rectangle packing bound (ab - 7)
-    statement: "\\nu(a, b) \\le ab - 7 \\text{ in every } (< a) \\times (< b) \\text{ rectangle for all integers } a, b \\ge 14 \\text{ (unrestricted aspect ratio)}"
-    scope: Every pair of integers a, b >= 14 with no aspect-ratio bound; specializes to s(k^2 - 6) = k for all k >= 14
+    statement: "\\nu(s_1, s_2) \\le ab - 7 \\text{ whenever both sides satisfy } s_1 < a \\text{ and } s_2 < b \\text{ for integers } a, b \\ge 14"
+    scope: Every rectangle with both sides strictly smaller than integers a, b >= 14 (unrestricted aspect ratio; an inclusive a x b rectangle packs ab squares); specializes to s(k^2 - 6) = k for all k >= 14
     authors: [Hakan Karakuş]
     contributors: [hakan-karakus]
     year: 2026
@@ -92,7 +93,7 @@ theorems:
     rungs: {V: 3, C: 3, S: 5}
     result_ids: [T-427]
     review_artifact: docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
-    note: Periodic wall measure plus de Winter corner refit of exact total mass ab - 6.258339660 paying >= 1 to every closed unit square; combined with T-424..T-426, completes s(k^2 - 6) = k at V3/C3 for all k >= 9 and closes c = 4 (k >= 5) and c = 5 (k >= 7) by monotonicity.
+    note: Periodic wall measure plus de Winter corner refit of exact total mass ab - 6.258339660 paying >= 1 to every closed unit square inside any rectangle strictly smaller than a x b in both dimensions; combined with T-424..T-426, completes s(k^2 - 6) = k at V3/C3 for all k >= 9 and closes c = 4 (k >= 5) and c = 5 (k >= 5 with T-382/T-459) by monotonicity.
 
   - id: G-004
     theme: universal_bounds
@@ -122,7 +123,7 @@ theorems:
     theme: transfer_laws
     title: Monotonicity and strict area inequality at non-squares
     statement: "m \\le n \\implies s(m) \\le s(n); \\quad s(n) > \\sqrt{n} \\text{ for every non-square } n \\ge 2"
-    scope: All integers m, n >= 1 (strict at n = k^2 + 1)
+    scope: All integers m, n >= 1 for monotonicity; strict inequality s(n) > sqrt(n) holds for every non-square integer n >= 2
     authors: [Erich Friedman]
     contributors: [erich-friedman]
     year: 1998
@@ -161,43 +162,46 @@ theorems:
   - id: G-009
     theme: transfer_laws
     title: Arslanov sub-rectangle squeezability and composition
-    statement: "\\delta((R_x + 1, R_y), m + R_y - 1) \\ge \\delta((R_x, R_y), m); \\quad \\delta(S, \\cdot) \\ge \\min(\\delta(A, \\cdot), \\delta(B, \\cdot))"
-    scope: Sub-rectangles tiled into larger grids; yields s(k^2 - k) < k for every k >= 12
+    statement: "\\text{For integer } R_x, R_y \\text{ with } \\delta((R_x, R_y), m) < 1:\\ \\delta((R_x + 1, R_y), m + R_y - 1) \\ge \\delta((R_x, R_y), m); \\quad \\text{for four-block partition } S = C \\cup A \\cup B \\cup D \\text{ (} C, D \\text{ integer; } A, B \\text{ squeezable):}\\ \\delta(S, \\cdot) \\ge \\min(\\delta(A, \\cdot), \\delta(B, \\cdot))"
+    scope: "Equation (2) requires integer rectangle dimensions R_x, R_y and delta((R_x, R_y), m) < 1; Equation (3) applies to the paper's four-rectangle partition (two integer blocks C, D and two squeezable blocks A, B); yields s(k^2 - k) < k for every k >= 12"
     authors: [M. Z. Arslanov, S. A. Mustafin, Z. K. Shangitbayev]
     contributors: [mz-arslanov, sa-mustafin, zk-shangitbayev]
     year: 2021
     status: literature
+    result_ids: [T-517]
     repo_refs: [packing/resources/papers/arslanov-improved-packings-n-n-1.md]
-    note: Published in Electronic Journal of Combinatorics 28(4), P4.22 (2021); proved c*(k) <= k - 1 for all k >= 12.
+    note: Published in Electronic Journal of Combinatorics 28(4), P4.22 (2021, T-517 V3/C1/S4); proved c*(k) <= k - 1 for all k >= 12 by composing integer blocks with squeezable blocks.
 
   - id: G-010
     theme: construction_families
     title: Göbel diagonal strips, corner-touching strips, and centered tilted squares
     statement: "s(a^2 + a + 3 + \\lfloor(a-1)\\sqrt{2}\\rfloor) \\le a + 1 + \\tfrac{1}{\\sqrt{2}} \\ (a \\ge 1); \\quad s(2a(a+1)+b^2) \\le a + 1 + \\tfrac{b}{\\sqrt{2}} \\ (a - 1 < \\tfrac{b}{\\sqrt{2}} < a + 1)"
-    scope: Infinite 45-degree families (optimal at n = 5, 10, 27; drives the k^2 + 1 plateau 5/sqrt(2) - 3 across k = 8..17)
+    scope: Infinite 45-degree families (optimal at n = 5, 10 (T-470), 27; exact Q(sqrt(2)) replays T-472 at n = 38, 40, 52, 65, 82; drives the k^2 + 1 plateau 5/sqrt(2) - 3 across k = 8..17)
     authors: [F. Göbel]
     contributors: [f-gobel]
     year: 1979
     status: transient
+    result_ids: [T-470, T-472, T-501]
     repo_refs:
       - packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md
       - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
       - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
-    note: "Every fixed-shape 45-degree family wastes linear area ~ s and is provably beaten by O(x^{3/5}) constructions for large n (X-049): Joost de Winter (#1270, V3/C3, awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), far below Ellsworth's win over the a = 44 diagonal strip at n = 2043. Separately, Gold14526 (T-450 / #1286 Claim C3, V3/C3, S2) proved that fixing 29 Göbel staircase cells at n = 38 forces the restricted threshold 6 + 1/sqrt(2)."
+    note: "Historical backfill T-470 (s(10) = 3 + 1/sqrt(2)), T-472 (exact Q(sqrt(2)) replays at n = 38, 40, 52, 65, 82, V3/C3), and T-501 (Göbel 1979 Table 1) supply direct registered Göbel records. Every fixed-shape 45-degree family wastes linear area ~ s and is provably beaten by O(x^{3/5}) constructions for large n (X-049): Joost de Winter (#1270, V3/C3, awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), far below Ellsworth's win over the a = 44 diagonal strip at n = 2043. Separately, Gold14526 (T-450 / #1286 Claim C3, V3/C3, S2) proved that fixing 29 Göbel staircase cells at n = 38 forces the restricted threshold 6 + 1/sqrt(2)."
 
   - id: G-011
     theme: construction_families
     title: Friedman off-centre square plus column and Karimi L-families
     statement: "s(2a^2 + 4a + b^2 + 1) \\le a + \\tfrac{3}{2} + \\tfrac{b}{\\sqrt{2}} \\quad (a - \\tfrac{1}{2} \\le \\tfrac{b}{\\sqrt{2}} \\le a + \\tfrac{1}{2})"
-    scope: Infinite exact families (standing records at n = 26, 85; formerly 227 before T-225/T-378; Karimi two-strip/filled-end families yield >9,000 verified bounds in n = 1182..9946)
+    scope: Infinite exact families (Friedman 1997 construction T-476, exact Q(sqrt(2)) replays at n = 26 and n = 85; formerly 227 before T-225/T-378; Karimi two-strip/filled-end families yield >9,000 verified bounds in n = 1182..9946)
     authors: [Erich Friedman, M. Karimi]
     contributors: [erich-friedman]
-    year: 1998
+    year: 1997
     status: transient
+    result_ids: [T-476]
     repo_refs:
       - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
       - packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md
-    note: Like Göbel's families, all fixed-angle strip families waste Omega(s) area and become strictly suboptimal asymptotically (X-049).
+    note: "Friedman's 1997 off-centre family (T-476, exact Q(sqrt(2)) replays at n = 26 with a = 2, b = 3 and n = 85 with a = 4, b = 6) requires the parameter range a - 1/2 <= b/sqrt(2) <= a + 1/2 (without it, e.g. a = 1, b = 8 gives an invalid formula below sqrt(71)). Like Göbel's families, all fixed-angle strip families waste Omega(s) area and become strictly suboptimal asymptotically (X-049)."
 
   - id: G-012
     theme: algebraicity_and_compactness
@@ -219,12 +223,12 @@ theorems:
     year: 1954
     status: literature
     repo_refs: [packing/campaign/explorations/X-045-n11-global-capture-and-exact-optimality.md]
-    note: Feasible poses (x_i, y_i, cos theta_i, sin theta_i, s) form a closed semialgebraic set over Q, so s(n) is algebraic and its connected-component minima are finite in number.
+    note: "Feasible poses (x_i, y_i, cos theta_i, sin theta_i, s) form a closed semialgebraic set over Q, so s(n) is algebraic. The finiteness claim is about local-minimum side values, not individual poses (e.g., n = 17 has a D^6 continuum of optimal packings). Connected-component minima account for only some local minima; finiteness of local-minimum side values follows from semialgebraic selection on any proposed interval of local-minimum values, since a continuous selection would put valid packings of strictly smaller side arbitrarily close to a local minimum."
 
   - id: G-014
     theme: algebraicity_and_compactness
     title: Non-solvability of s(17) in radicals and high-degree exact sides
-    statement: "\\operatorname{Gal}(s(17)/\\mathbb{Q}) = S_{18} \\text{ (non-solvable)}; \\text{ record exact sides reach } \\operatorname{Gal} = S_{26910} \\text{ at } n = 304."
+    statement: "\\text{The splitting field of the minimal polynomial of } s(17) \\text{ has Galois group } S_{18} \\text{ (non-solvable)}; \\text{ record exact sides reach } S_{26910} \\text{ at } n = 304."
     scope: Exact optimal s(17) (T-420 V3/C3) and exact best-known algebraic sides T-410 (V3/C2), T-415..T-416 (V3/C1)
     authors: [DrTorkal, John Bidwell, Joost de Winter]
     contributors: [drtorkal, john-bidwell, joost-de-winter]
@@ -233,7 +237,7 @@ theorems:
     rungs: {V: 3, C: 1, S: 2}
     result_ids: [T-420, T-410, T-415, T-416]
     review_artifact: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
-    note: First proved non-radical optimal value of s(n) (T-420, V3/C3); Joost de Winter's exact upper-bound side polynomials reach irreducible degree 26,910 with full symmetric Galois group at n = 304 (T-410 V3/C2; T-415 and T-416 V3/C1 pending upstream C++/GMP elimination replay under think-ni66; aggregate C rung reflects the minimum component rung).
+    note: "First proved non-radical optimal value of s(n) (T-420, V3/C3: the splitting field over Q of the degree-18 minimal polynomial of s(17) has Galois group S_{18}); Joost de Winter's exact upper-bound side polynomials reach irreducible degree 26,910 with full symmetric Galois group S_{26910} at n = 304 (T-410 V3/C2; T-415 and T-416 V3/C1 pending upstream C++/GMP elimination replay under think-ni66; aggregate C rung reflects the minimum component rung)."
 
   - id: G-015
     theme: rigidity_and_moduli
@@ -270,14 +274,14 @@ theorems:
     theme: rigidity_and_moduli
     title: Contact-graph counts and hard-square configuration-space homology
     statement: "\\text{Generic homothetic squares have } \\le 2n - 2 \\text{ contacts (rotated squares reach } 2n - 1 \\text{ for } n \\ge 5\\text{)}; \\ H_j[C(n;p,q)] = 0 \\text{ for } j > \\min(pq-n, n, pq/3)."
-    scope: Contact counts (Dewar 2024) and axis-parallel hard-square topology (Alpert et al. 2023)
+    scope: Contact counts under genericity (Dewar 2024) and axis-parallel hard-square topology (Alpert et al. 2023)
     authors: [Sean Dewar, Hannah Alpert, Ulrich Bauer, Matthew Kahle, Robert MacPherson, Kelly Spendlove]
     year: 2024
     status: literature
     repo_refs:
       - packing/resources/papers/dewar-2024-contacts-oriented-squares.raw.md
       - packing/resources/papers/alpert-bauer-kahle-macpherson-spendlove-2023-hard-squares-configuration-spaces.raw.md
-    note: Establishes structural upper bounds on contact multiplicity and topological obstructions in square configuration spaces.
+    note: "Establishes structural upper bounds on contact multiplicity and topological obstructions in square configuration spaces; genericity is essential for the 2n - 2 homothetic bound (a non-generic 3 x 3 equal-square grid has 20 pair contacts, exceeding 2n - 2 = 16)."
 
   - id: G-018
     theme: duality_and_obstructions
@@ -326,8 +330,8 @@ theorems:
   - id: G-020
     theme: duality_and_obstructions
     title: Cell-decomposition LP and Gardner's restricted-angle conjecture
-    statement: "\\text{Fixed angles + separating axes reduce side minimization to an LP}; \\quad s_{0,45}(11) = 2 + \\tfrac{4}{3}\\sqrt{2} > s(11)."
-    scope: All n (cell LP, SYNOPSIS T-2) and Gardner's conjecture at n = 11 (Stromquist 2003 Thm 3)
+    statement: "\\text{Fixed angles + fixed separating-axis choices reduce side minimization to one LP}; \\quad s_{0,45}(11) = 2 + \\tfrac{4}{3}\\sqrt{2} > s(11)."
+    scope: All n (cell LP, chronicle T-2) and Gardner's conjecture at n = 11 (Stromquist 2003 Thm 3)
     authors: [Walter Stromquist, Martin Gardner]
     contributors: [walter-stromquist, martin-gardner]
     year: 2003
@@ -335,7 +339,7 @@ theorems:
     repo_refs:
       - packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.md
       - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-iii-cases-through-65-and-gardner-conjecture.md
-    note: Proves n = 11 is the smallest count where optimal packings must use tilt angles outside {0, 45} degrees.
+    note: "Proves n = 11 is the smallest count where optimal packings must use tilt angles outside {0, 45} degrees; obtaining a single linear program requires fixing both the square angles and the pairwise separating-axis choices."
 
   - id: G-021
     theme: adjacent_problems
@@ -348,7 +352,7 @@ theorems:
     repo_refs:
       - packing/resources/papers/wang-dong-li-2016-new-result-packing-unit-squares.raw.md
       - packing/resources/papers/chung-graham-2009-packing-equal-squares-into-a-large-square.raw.md
-    note: Unlike packing waste W(x), no valid O(x^{3/5}) proof for covering waste C(x) is on record; whether C(x) = Theta(W(x)) remains open.
+    note: "Unlike packing waste W(x), no valid O(x^{3/5}) proof for covering waste C(x) is on record. Unrestricted pointwise C(x) = Theta(W(x)) is false (at x = k + k^{-2}, W(x) = 2/k + k^{-4} -> 0 while C(x) >= 1 - W(x)); whether C(x) = O(x^{3/5}) and whether C(x) = Theta(W(x)) on a domain bounded away from integers (such as half-integers x = k + 1/2) remain open (Q-008)."
 
   - id: G-022
     theme: adjacent_problems
@@ -368,15 +372,15 @@ theorems:
   - id: G-023
     theme: adjacent_problems
     title: Wegner's conjecture refuted for rectangles (2026), still open for squares
-    statement: "\\text{Axis-parallel rectangles: } 64\\text{-rectangle counterexample (limit gap } 5/2\\text{); axis-parallel squares: } \\tau \\le 2\\nu - 1 \\text{ remains open.}"
-    scope: Axis-parallel packing-hitting duality (Ajwani-Gajjala-Raman-Ray 2026; Aranya Kumar Bal 2026)
+    statement: "\\text{Axis-parallel rectangles: } 64\\text{-rectangle counterexample (}\\nu = 16, \\tau \\ge 32\\text{, clique-LP gap } 2\\text{) + separate family with gap } \\to 5/2; \\text{ axis-parallel squares: } \\tau \\le 2\\nu - 1 \\text{ open.}"
+    scope: Axis-parallel packing-hitting duality (Ajwani-Gajjala-Raman-Ray 2026 §§3-4; Aranya Kumar Bal 2026)
     authors: [Deepak Ajwani, Rishikesh Gajjala, Rajiv Raman, Saurabh Ray, Aranya Kumar Bal]
     year: 2026
     status: adjacent
     repo_refs:
       - packing/resources/papers/wegner-counterexamples-rectangles.md
       - packing/resources/papers/bal-2026-64-rectangle-wegner-lp-gaps.raw.md
-    note: Refutes Wegner's conjecture for axis-parallel rectangles while leaving the square case open.
+    note: "Distinguishes two constructions in Ajwani et al. (2026): the explicit 64-rectangle triangle-free example (§3) has packing number nu = 16 and hitting number tau >= 32 > 2 nu - 1 (refuting Wegner's conjecture for rectangles) with clique-LP integrality gap 2, while a separate general family of 4m(5m - 2) rectangles (§4, m >= 2) has both tau/nu and clique-LP integrality gap >= 5/2 - 1/m -> 5/2. The axis-parallel square case remains open."
 
 errata:
   - id: E-001
@@ -404,7 +408,7 @@ errata:
   - id: E-003
     subject: Folklore 10^{-100} constant attributed to Roth and Vaughan (1978)
     claim: "Secondary surveys (including Göbel 1979 and later pages) quote W(n + 1/2) >= 10^{-100} n^{1/2} from Roth and Vaughan."
-    finding: Reading the primary JCTA 24 PDF confirms Roth and Vaughan state only an unspecified Vinogradov relation >>; the 10^{-100} number originated in Göbel (1979) (D-092).
+    finding: Reading the primary JCTA 24 PDF confirms Roth and Vaughan state only an unspecified Vinogradov relation >>; Göbel (1979) is the earliest printed source identified for the 10^{-100} value (D-092).
     corrected_by: [Squares Project Audit]
     year: 2026
     status: phantom_constant
@@ -422,13 +426,13 @@ errata:
     review_artifact: docs/project/reviews/review-2026-10-02-green-ds7-theorem9.md
 
   - id: E-005
-    subject: Stromquist (2003) Figure 14 and Steps 3-4 for s(10) and s(11)
-    claim: Diagram and case-exhaustion steps in Stromquist (2003).
-    finding: Figure 14 coordinate error recorded by the Squares Project in T-010; Steps 3-4 gap reported repaired in HOL Light by Juneyoung Lee (T-385, V0/C1, not yet locally replayed).
+    subject: Stromquist (2003) Figure 14 (s(11)) and Steps 3-4 (s(10))
+    claim: Diagram for s(11) and case-exhaustion Steps 3-4 for s(10) in Stromquist (2003).
+    finding: "Figure 14 coordinate error for s(11) recorded by the Squares Project in T-010; the Steps 3-4 gap in the s(10) proof (historical record T-470) is reported repaired in HOL Light via Stromquist's 1984 Memo II rotated inner pair by Juneyoung Lee (T-385, V0/C1, not yet locally replayed)."
     corrected_by: [Squares Project Audit, Juneyoung Lee]
     year: 2026
     status: repaired
-    result_ids: [T-010, T-385]
+    result_ids: [T-010, T-385, T-470]
     repo_refs: [packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.md]
 
   - id: E-006
@@ -452,11 +456,11 @@ errata:
     repo_refs: [packing/resources/papers/el-moumni-1999-optimal-packings-unit-squares.raw.md]
 
   - id: E-008
-    subject: McClenagan (2026) Section 3 sign contradiction and archive transcription swaps
-    claim: Sign expression in Section 3 of McClenagan (2026) and earlier OCR swaps of Erdős-Graham / Montgomery exponents.
-    finding: Archive transcription errors D-514 and D-515 fixed against primary PDFs; McClenagan Section 3 sign slip locally repaired in H-037 (paper remains unrefereed and unformalized).
+    subject: McClenagan (2024 thesis / 2026 arXiv) Section 3 inequality contradiction and archive transcription swaps
+    claim: Contradictory inequality chain in Section 3 of McClenagan (arXiv:2602.01484, from 2024 thesis) and earlier OCR swaps of Erdős-Graham / Montgomery exponents.
+    finding: "Printed Section 3 contradiction (d_1 + d_2 > d followed by d > d_1 + d_2 > DB = 1) logged as D-304 and locally repaired in H-037 (paper remains unrefereed and unformalized); separate archive transcription swaps D-514 and D-515 fixed against primary PDFs."
     corrected_by: [Squares Project Audit]
     year: 2026
     status: repaired
-    defect_ids: [D-514, D-515]
+    defect_ids: [D-304, D-514, D-515]
     repo_refs: [packing/resources/papers/mcclenagan-2026-optimally-packing-large-square.md]
