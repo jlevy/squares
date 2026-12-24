@@ -4985,18 +4985,21 @@ repositories:
   # The records pass of 23 December 2026 with the triage of issue 1405, lane-t1385
   # (think-250h).
   - url: https://github.com/jlevy/squares
-    read_through: 22c8bafe75a581ddddc7dbd695c88aabb9e71bf0
-    read_on: '2026-12-23'
+    read_through: 5092fe2fd392cf653917020fcd0488b55b10dad4
+    read_on: '2026-12-24'
     note: >-
-      Main through #1403: the 8 commits past the 301806f read, two merges of 23
-      December. #1401 (23:27:59Z) is the records pass of lane-t1385 that the read above
-      describes, with the triage of issues 1399 and 1402. #1403 (23:29:36Z) is site work
-      by another session on the news and changelog prose: CHANGELOG.md,
-      packing/site-changelog.yaml and its schema, render_changelog.py, site_urls.py,
-      tests and probes, and a release record. Neither adds a registry record or a rung;
-      nothing under packing/frontier/ or packing/campaign/ changes in #1403. Main retains
-      all of it. Nothing to import. This pass (think-250h) enters issue 1405 with triage
-      pending on think-quz9; its material is two GitHub attachments with no repository,
-      so it has no read here. It changes no other triage state, no rung and no register
-      field, and registers nothing. Looked at on 23 December 2026 at 23:35Z:
+      Main through #1408: the 18 commits past the 301806f read, four merges. #1401
+      (23:27:59Z on 23 December) is the records pass of lane-t1385 that the read above
+      describes, with the triage of issues 1399 and 1402. #1403 (23:29:36Z) and #1404
+      (00:21:35Z on 24 December) are site work by another session, on the news and
+      changelog prose and on the activity chart's tooltips; neither changes anything
+      under packing/frontier/ or packing/campaign/. #1408 (00:22:51Z) is the stage 4
+      review of issue 1402 by lane-r1402 (think-35ta): a review document and a packet
+      under packing/resources/web/tessera-1402-review-2026-12-23/, with rows in the
+      document map and SYNOPSIS.md; no registry record and no rung. Main retains all of
+      it. Nothing to import. This pass (think-250h) enters issue 1405 with triage
+      pending on think-quz9, whose material is two GitHub attachments with no
+      repository and so has no read here, and enters the review of #1408 as a note on
+      the entry for 1402. It changes no other triage state, no rung and no register
+      field, and registers nothing. Looked at on 24 December 2026 at 00:26Z:
       check_requests --github listed no difference.

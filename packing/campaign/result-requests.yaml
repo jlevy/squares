@@ -54429,6 +54429,43 @@ issues:
     measures against T-180 while T-458 and T-462 already exceed T-180 at 1014 and 1015;
     and the label of T-180 in the assembler (think-d68y). The stage 4 review is
     think-35ta's (lane-r1402).
+    The stage 4 review is on main, recorded here on 24 December 2026 (think-250h,
+    lane-t1385):
+    docs/project/reviews/review-2026-12-23-tessera-1402-lower-bounds-1012-1015.md
+    (lane-r1402, think-35ta; receipts in
+    packing/resources/web/tessera-1402-review-2026-12-23/), merged in #1408. It is a
+    review of the claim as the issue's text states it, since its session could not read
+    the attachment either (one attempt, HTTP 403). Its verdict, as it states it: "The four
+    bounds are not checked. Nothing found here contradicts them, and nothing `main` holds
+    proves them." Verified there: that none of the four bounds follows from the inequality
+    main holds, by exact exclusion over its whole audited domain at each count, so the
+    claim is new geometry and not new parameters (F1, "blocking for verification"; at 1012
+    the claim needs x = 0.136998 where every admissible parameter gives x < 0.130299);
+    that main's inequality, with parameters neither T-458 nor T-462 used, does give
+    s(1013) > 31.890317, s(1014) > 31.918123 and s(1015) > 31.945818, each with an exact
+    positive margin, by-products of the review that it does not register (F2); that the
+    issue's two "fixed-parameter full T-458" figures are right (F3); that the uniform
+    comparison holds under main's inequality for every k ≥ 38, not only from 42 (F4); and
+    that each claim lies between the standing bounds. Measured there: the gains over what
+    main holds at 1014 and 1015 are 3.2e-4 and 2.2e-4, not the 0.0284 and 0.0392 of the
+    issue's table against T-180 (F5), and over the reach of main's inequality 0.000379,
+    0.000210 and 0.000095 at 1013, 1014 and 1015. Not checked there: the four bounds,
+    anything in the attachment, the comparison under the source's own modified budget, and
+    the inputs T-443 and T-458, taken from main. F7 is custody: an attachment has no
+    commit, and neither the stated digest nor the MIT licence was confirmed. Needed from
+    the missing material, by the review: the attachment pinned by its digest with its
+    files and licence, each changed estimate read against de Winter's note with the
+    matched-angle rule first, the four margins recomputed by a program frozen beforehand,
+    the four programs replayed, and the comparison decided for the source's own budget. It
+    registers nothing; triage stays pending, both results stay queued on think-kyu0, and
+    every owner question stays open, the review's six among them: the material, the
+    credit, kind and registration, a re-audit of the inputs, the by-products and the
+    evidence class. Against this entry's triage note above: its figures for the T-462
+    inequality at 1014 and 1015, 31.918016 and 31.945689, agree with the review's
+    31.918016476703 and 31.945689935984, as do its gains of 0.000317 and 0.000223; where
+    that note says the issue's T-180 and T-458 figures were not recomputed or reproduced,
+    the review has since recomputed both and found them right.
+
 - number: 1405
   title: 'Exact value s(521) = 23 via a finite covering certificate: registration request'
   author: Tessera868

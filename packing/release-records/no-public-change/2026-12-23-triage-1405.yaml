@@ -6,8 +6,9 @@ outputs:
   - papers/square-packing-methods-survey.html
   - papers/square-packing-methods-survey.md
 reason: >-
-  Enters issue 1405 in packing/campaign/result-requests.yaml with triage pending, and adds
-  to packing/campaign/intake-watch.yaml the read of 23 December 2026 of main through pull
-  request 1403. Registers no result, changes no other triage state, rung, register field
+  Enters issue 1405 in packing/campaign/result-requests.yaml with triage pending, records
+  there the merged stage 4 review of issue 1402 (pull request 1408) as a note on its
+  entry, and adds to packing/campaign/intake-watch.yaml the read of main through pull
+  request 1408. Registers no result, changes no other triage state, rung, register field
   or claim status, and modifies no paper content or layout. The paper keeps its current
   version (v0.2.7).
