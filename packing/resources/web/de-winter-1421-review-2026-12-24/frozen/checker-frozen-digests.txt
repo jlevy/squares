@@ -1,0 +1,18 @@
+# Review of issue 1421, lane-r1421: the clean-room checkers and their receipts.
+# Frozen 2026-12-24 UTC, before any program of the source was opened.
+# Read of the source at 2236f8f613735057a82aeb81a700e8d48ab3f61f before this freeze:
+# README.md, SHA256SUMS, Verify.cmd, strip/cases.tsv, strip/Strip-Contraction.tex (and the
+# PDF's digest), certificates/cover_c8.txt as data. Every other file was hashed, not read.
+# One list literal, `prices`, was taken out of strip/turn.py by pattern (208 integers,
+# programs/prices-as-read.json); the rest of that file was not read.
+# sha256sum -c from the packet directory.
+531d681be13f63f9e91a47771bc9345f3a4175d963a4afb4225a714074cfc082  programs/r1421_check.py
+14779f1f0c271298a5885fc5d7a9ccf9907152c359bfb196fdcfe6fefddf371c  programs/r1421_tiles.py
+463571061293ba5cad9f3c89de309293fdf1ada9ea26ee1e21137c1e4d0b91ce  programs/prices-as-read.json
+c8267a287cf713e05125dfc2e9c2178e67ba082cd03ab6994f508496b32d7d3d  out/table.json
+05633f74df1153c1a1262cdc1e6a1f855da12659a767f89eb4da01cbd282f9fd  out/bounds.json
+2563dc705a5562f8e469c337d4b9eb7969d05c781242af53e5e7993f74dbcfc7  out/reach.json
+c29fd6445f550c738fd00a16fe7f54fc67f0961e418b6bfbf5356e2b457809f9  out/general.json
+95d98e31dde80c51e0d1ec7f12d2308aa8606f7715626b75d5d0ff40db030e98  out/guards.json
+25feed7f3eb11fae2df175f224952caeb894715228e1402289eaa9d5a6bb8799  out/prices.json
+18b4a04c039c173c3233c5f93c3d5e0f65aa8610de1adf5b41d7eeb6274a28fb  out/tiles.json
