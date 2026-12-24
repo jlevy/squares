@@ -5,6 +5,7 @@ components:
   - paper:square-packing-methods-survey
 paths:
   - packing/atlas/known-best/bound-citations.json
+  - packing/devtools/site_urls.py
   - packing/frontier/results.yaml
 outputs:
   - papers/n11-lower-bounds-explainer.html
