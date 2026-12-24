@@ -5024,3 +5024,49 @@ repositories:
       note on the entry for 1399 and the addendum of #1409 as a note on the entry for
       1357. It changes no other triage state, no rung and no register field, and
       registers nothing.
+  # The records pass of 24 December 2026 after the reviews of issues 1399 and 1405,
+  # lane-t1385 (think-z6y2).
+  - url: https://github.com/evand/square-packing
+    read_through: 9f54954265a209a6abab9463cccd459252ea8108
+    read_on: '2026-12-24'
+    bead: think-xnuy
+    note: >-
+      Four commits past the 29682e1 read, by Evan Daniel, each with a Co-Authored-By
+      trailer naming Claude Opus 5.6: 173e6bf (22 December 01:58:11Z, "events: record why
+      a source build failed ..."), 0acc697 (22 December 17:37:40Z, pool documentation),
+      eadc8f5 (22 December 19:53:06Z, "layout: grid-lock check looks at squares up to 8
+      deg from an axis (was 1)") and the head 9f54954 (24 December 02:59:13Z, "s(110)
+      survey page: census v4 with Joost de Winter's record (1,421 minima)"). Together
+      25 files, 144 added and 70 removed lines. The first three touch the search code
+      under search/packer and its documents only. The head changes
+      site/www/landscape110.html, site/www/data/landscape110.json, one line of
+      site/www/index.html, three files under search/packer/landscape and TODO.md. On
+      count 110: by its subject line the survey page's census now includes Joost de
+      Winter's record at 110 and counts 1,421 minima, where the bead's description, from
+      the earlier read, has 1,228; the record holds de Winter's packing at 110 as T-460
+      (#1372). No file was opened, so whether the page's record is that packing, at
+      which side, is not known here, and the commit states no new side or bound. On the
+      leaderboard data that issue 1410 asks about: none of the four commits touches
+      it. The only file changed under site/www/data is landscape110.json, and no path
+      or message names 738, a leaderboard or James Press. Nothing here is a result to
+      register; think-xnuy holds this source's unreported notes, and the owner decides
+      import or read. Read from a clone made without a checkout, by `git log` and `git
+      show --stat` alone. Not imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 884f4ad9c461c11e04f2f5e7d4e5e73dfd097ac7
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1413: the 11 commits past the 1edc9d9 read, three merges of 24
+      December. #1411 (03:09:02Z) is the stage 4 review of issue 1405 by lane-r1405
+      (think-85jv), made without the witness, with an audit of the checker of issue
+      1399's source: a review document and a packet under
+      packing/resources/web/tessera-1405-review-2026-12-24/. #1412 (03:17:02Z) is the
+      records pass of lane-t1385 that the read above describes. #1413 (03:37:55Z) is an
+      addendum to the review of issue 1399 by lane-r1399 (think-v1dc), the replay of
+      all 54 evaluations, with a packet under
+      packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/. None adds
+      a registry record or a rung; nothing under packing/frontier/ changes. Main retains
+      all of it. Nothing to import. This pass (think-z6y2) enters the addendum of #1413
+      as a note on the entry for 1399, the review of #1411 as a note on the entry for
+      1405, and the read of evand/square-packing above. It changes no triage state, no
+      rung and no register field, and registers nothing.
