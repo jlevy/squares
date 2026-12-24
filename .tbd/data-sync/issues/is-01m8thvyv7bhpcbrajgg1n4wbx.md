@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 338
+version: 339
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -183,7 +183,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T11:57:48.098Z
+updated_at: 2026-12-24T12:23:50.629Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -300,3 +300,5 @@ New at 10:52Z: issue 1421 (JoostdeWinter, 10:36Z: strict lower bounds at 775, 83
 
 2026-12-24 11:52Z cycle (the "~12:05Z" and "~12:20Z" stamps above are estimates that ran ahead of the clock; both precede this cycle): sweep intake1224l.log; see below.
 New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) = 21, i.e. s(k^2-8) = k for k = 19, 20, 21; own verifier derived from de Winter's faster check, finer mesh 1/48 at side 19, pin 182e9237; asks for review of PROOF.md section 5). Lanes: records think-h3g7 (lane-t1385, branch claude/intake-records-1224f), blind review think-s34h (lane-r1424, high effort, 5 CPU-hours; first asks whether the tables load in the audited checker). The other session opened stacked PRs 1425 to 1427 (document map by globs, retire SYNOPSIS.md, pre-push gate): review lanes were told to follow main's form if it changes. Running besides: review of 1421 (think-djhy), suite-c diagnosis (think-9wlv).
+
+2026-12-24 ~12:30Z: PR 1429 merged at head 3acaa567 (CI 16 success incl. packing-required; suite-c 854 s): entry 1424 (import bead think-6vw5), reads of Hakkush-07 182e9237 and main. think-h3g7 closed. Brackets on main: 18.971 <= s(353) <= 19, 19.975 <= s(392) <= 20, 20.974 <= s(433) <= 21 (T-441); no exact result there.
