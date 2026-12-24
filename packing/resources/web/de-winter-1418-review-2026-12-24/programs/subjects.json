@@ -1,0 +1,385 @@
+{
+ "sources": {
+  "dw": {
+   "repository": "https://github.com/JoostdeWinter/square-packing",
+   "commit": "91e42d4063328cdf33bc66b3e1a76f2c9587a198",
+   "note": "the head of main when read (committed 2026-12-24T09:19:14Z, three minutes before the issue). Extracted with git archive: the folder seventeen_packings_dec24, the root LICENSE, and for comparison fourteen_packings_dec23/witnesses/n342.yaml, n461.yaml and n542.yaml with certificates n342.pin, n461.pin and n542.pin, whose witness blobs at this commit have the SHA-256 the review of issue 1395 pinned."
+  },
+  "cu": {
+   "repository": "https://github.com/cubres/unit-square-certificates",
+   "commit": "d0551b8ae0ff71aa44204c25301cb3b13e2f30d6",
+   "note": "comparison only: witnesses/n0461.yaml and certificates/n0461.pin, the 461 certificate of issue 1369"
+  }
+ },
+ "subjects": [
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 342,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n342.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n342.pin",
+   "claimed12": "18.962243983265",
+   "stated_parent": "the author's 342 of issue 1395, 380 (Sargis Khachatryan, avazaku), 381 (jazivxt)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 370,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n370.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n370.pin",
+   "claimed12": "19.752844576020",
+   "stated_parent": "370, JoeGun (jonathan1506) and goodpjw2008 (Ross Wade's hopper)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 405,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n405.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n405.pin",
+   "claimed12": "20.631306590447",
+   "stated_parent": "683, Donart (bleronbaftiu21/squares-in-squares)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 409,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n409.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n409.pin",
+   "claimed12": "20.738057206721",
+   "stated_parent": "332 (alessandro daldossi) and 493 (Chris Deotte)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 461,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n461.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n461.pin",
+   "claimed12": "21.927120788306",
+   "stated_parent": "the author's 461 of issue 1395 and 419 (jazivxt)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 553,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n553.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n553.pin",
+   "claimed12": "23.957949945649",
+   "stated_parent": "506, samanyu1808"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 582,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n582.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n582.pin",
+   "claimed12": "24.626691599796",
+   "stated_parent": "736 (seddiktrk, jazivxt, JoeGun) and 582 (jazivxt, JoeGun)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 635,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n635.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n635.pin",
+   "claimed12": "25.699799606300",
+   "stated_parent": "913 (seddiktrk, samanyu1808)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 640,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n640.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n640.pin",
+   "claimed12": "25.780790716786",
+   "stated_parent": "close to 746 (Kaliden Aiarys), 640 (nilanjansaha123, JoeGun) and the author's 542 of issue 1395"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 643,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n643.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n643.pin",
+   "claimed12": "25.826270266611",
+   "stated_parent": "643 (jazivxt, JoeGun) and 545 (jazivxt, goodpjw2008)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 736,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n736.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n736.pin",
+   "claimed12": "27.626691599702",
+   "stated_parent": "736 (seddiktrk, jazivxt, JoeGun)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 759,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n759.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n759.pin",
+   "claimed12": "27.965809428794",
+   "stated_parent": "759 (avazaku), 705 (jazivxt, JoeGun) and 815 (prvsiyan)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 794,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n794.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n794.pin",
+   "claimed12": "28.671404250907",
+   "stated_parent": "794 (alessandro daldossi, Kaliden Aiarys) and 973 (avazaku, samanyu1808)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 918,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n918.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n918.pin",
+   "claimed12": "30.771144338627",
+   "stated_parent": "918 (JoeGun), close to the author's 542 of issue 1395"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 919,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n919.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n919.pin",
+   "claimed12": "30.782312773527",
+   "stated_parent": "746 (Kaliden Aiarys, lightningv08) and 919 (jazivxt, prvsiyan)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 970,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n970.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n970.pin",
+   "claimed12": "31.633924391608",
+   "stated_parent": "683 (Donart) and 792 (jazivxt, JoeGun, alessandro daldossi)"
+  },
+  {
+   "issue": 1418,
+   "account": "JoostdeWinter",
+   "n": 975,
+   "source": "dw",
+   "witness": "seventeen_packings_dec24/witnesses/n975.yaml",
+   "pin": "seventeen_packings_dec24/certificates/n975.pin",
+   "claimed12": "31.701723298754",
+   "stated_parent": "913 (seddiktrk, samanyu1808) and 975 (prvsiyan, goodpjw2008, jazivxt)"
+  }
+ ],
+ "earlier_certificates": {
+  "342": [
+   {
+    "label": "issue1395",
+    "path": "fourteen_packings_dec23/witnesses/n342.yaml",
+    "source": "dw",
+    "sha256": "14f2675691f80d10a9df6489561efd086aaaa1738717e32364cc6116cd771771"
+   }
+  ],
+  "461": [
+   {
+    "label": "issue1395",
+    "path": "fourteen_packings_dec23/witnesses/n461.yaml",
+    "source": "dw",
+    "sha256": "38af4b83392cdf0d16ddb8e71a6188e614f0a331e63b406869718faf99507d5b"
+   },
+   {
+    "label": "issue1369",
+    "path": "witnesses/n0461.yaml",
+    "source": "cu",
+    "sha256": "7fb2b9efa534e5ecd289d5ad85fc1dff32d83d86e183eb5f765dbba2aa38de72"
+   }
+  ],
+  "970": [
+   {
+    "label": "issue1362",
+    "path": "Squares-43/witnesses/n-0970.yaml",
+    "source": "attachment Squares-43.1.zip",
+    "sha256": "d07c5f185919f93b24f3d67044ad0a60468a57a7b5d1ff397ee38da536a05132",
+    "recorded_side": "6326965479567149800008703/200000000000000000000000"
+   }
+  ],
+  "975": [
+   {
+    "label": "issue1362",
+    "path": "Squares-43/witnesses/n-0975.yaml",
+    "source": "attachment Squares-43.1.zip",
+    "sha256": "29e28dbe47d851d9d5a23743d40575fab6450b43c104160c0fa4dd38faa8d4d3",
+    "recorded_side": "15850988944514063930973267/500000000000000000000000"
+   }
+  ]
+ },
+ "lineage": {
+  "new_against_new": [
+   [
+    582,
+    736
+   ]
+  ],
+  "new_against_issue1395": [
+   [
+    342,
+    342
+   ],
+   [
+    461,
+    461
+   ],
+   [
+    640,
+    542
+   ],
+   [
+    918,
+    542
+   ]
+  ],
+  "new_794_against_issue1362_738": {
+   "path": "Squares-43/witnesses/n-0738.yaml",
+   "sha256": "1b9806065091c635eaa901d6293954b409f936a1ddc05bfc5427966fdc1e7082",
+   "recorded_side": "5534280850181390764321363/200000000000000000000000",
+   "also_standing": 738
+  },
+  "standing_starts": {
+   "342": [
+    380,
+    381
+   ],
+   "370": [
+    370
+   ],
+   "405": [
+    683
+   ],
+   "409": [
+    332,
+    493
+   ],
+   "461": [
+    419
+   ],
+   "553": [
+    506
+   ],
+   "582": [
+    736,
+    582
+   ],
+   "635": [
+    913
+   ],
+   "640": [
+    746,
+    640
+   ],
+   "643": [
+    643,
+    545
+   ],
+   "736": [
+    736
+   ],
+   "759": [
+    759,
+    705,
+    815
+   ],
+   "794": [
+    794,
+    973
+   ],
+   "918": [
+    918
+   ],
+   "919": [
+    746,
+    919
+   ],
+   "970": [
+    683,
+    792
+   ],
+   "975": [
+    913,
+    975
+   ]
+  },
+  "other_count": {
+   "342": 370,
+   "370": 380,
+   "405": 705,
+   "409": 370,
+   "461": 381,
+   "553": 493,
+   "582": 746,
+   "635": 918,
+   "640": 736,
+   "643": 640,
+   "736": 746,
+   "759": 746,
+   "794": 792,
+   "918": 919,
+   "919": 736,
+   "970": 705,
+   "975": 918
+  },
+  "other_count_rule": "fixed before the runs: the count named anywhere in the Starts-from column that is nearest to the first start named for this count, excluding this count and its own starts; ties to the smaller",
+  "standing_starts_note": "the partition's standing witness at each count the Starts-from column names. The source's credits.csv and NOTICE name this project's record copies as the source at 380, 759 and 973 (avazaku) and 815 (prvsiyan) only; elsewhere the standing file is another author's or another version's packing of that count."
+ },
+ "coincidences": [
+  {
+   "larger": 736,
+   "smaller": 582,
+   "shift": 3,
+   "smaller_side": "new"
+  },
+  {
+   "larger": 794,
+   "smaller": 738,
+   "shift": 1,
+   "smaller_side": "issue 1362, 5534280850181390764321363/200000000000000000000000"
+  },
+  {
+   "larger": 970,
+   "smaller": 683,
+   "shift": 5,
+   "smaller_side": "standing"
+  },
+  {
+   "larger": 975,
+   "smaller": 913,
+   "shift": 1,
+   "smaller_side": "standing"
+  },
+  {
+   "larger": 409,
+   "smaller": 332,
+   "shift": 2,
+   "smaller_side": "standing"
+  }
+ ],
+ "t189_beyond_horizon": {
+  "342": "13505979727081420240143041327/712163911851000000000000000",
+  "409": "12913362409176042797577197977/621808448863500000000000000",
+  "461": "4815728038236625594119195870229537391060756184031012912605279819357/219163872303991689276056426799981765896492324486478500000000000000"
+ },
+ "issue1281_stated": {
+  "461": "21.931327946212"
+ }
+}
