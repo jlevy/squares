@@ -32,8 +32,10 @@ GitHub
 ([`asymptotic-waste-bounds.yaml`](../../../../packing/frontier/asymptotic-waste-bounds.yaml)),
 while general theorems on compactness, algebraicity, Galois groups, rigidity, moduli
 spaces, continuous LP duality, and piercing are scattered across
-[`results.yaml`](../../../../packing/frontier/results.yaml),
-[`SYNOPSIS.md`](../../../../SYNOPSIS.md), archived papers, and exploration notes.
+[`results.yaml`](../../../../packing/frontier/results.yaml), the archived research
+chronicle
+([`research-2026-10-01-s-n-program-chronicle.md`](../../research/research-2026-10-01-s-n-program-chronicle.md),
+formerly `SYNOPSIS.md`), archived papers, and exploration notes.
 
 Between October and December 2026, the asymptotic and general-theorem record changed
 faster than any other part of the problem:
@@ -216,16 +218,16 @@ and pending intake items tracked in
   ($\approx 60.63\,x^{5/8}$, still the best upper bound with an explicit constant);
   Chung and Graham (2020) $O(x^{3/5})$ (**erroneous**, $W_5$ flaw on p. 8 identified by
   Arslanov and Bui 2025 *DCG*); standing best: Bui (2025b, arXiv:2508.04603, Lemmas 3–5
-  and integer count checked locally in `H-037`) and McClenagan (2026, §3 sign
-  contradiction locally repaired in `H-037`), both $O(x^{3/5})$, unrefereed,
-  unformalized, and without explicit constants.
+  and integer count checked locally in `H-037`) and McClenagan (2024 thesis / February
+  2026 arXiv preprint, §3 inequality-direction contradiction `D-304` locally repaired in
+  `H-037`), both $O(x^{3/5})$, unrefereed, unformalized, and without explicit constants.
 - **Lower bounds:** Roth and Vaughan (1978, *JCTA* 24)
   $W(a) \gg (a\lVert a\rVert)^{1/2}$ for $a(a - \lfloor a\rfloor) > 1/6$ and exact grid
   $N(a) = \lfloor a\rfloor^2$ for $a(a - \lfloor a\rfloor) \le 1/6$ (Vinogradov $\gg$
-  with no explicit constant; the folklore $10^{-100}$ constant comes from Göbel 1979,
-  `D-092`); Huilong Bian (`ArabesE`, `#1143`, 29 November 2026, Lean 4.35, `V3/C1`,
-  `S3`, AI-generated via Codex GPT-6.2 Astra under Bian’s direction, local replay
-  pending for `C3`) $W(L) \ge c_\delta L^{5/9}$ for fixed
+  with no explicit constant; the earliest printed source identified for the folklore
+  $10^{-100}$ constant is Göbel 1979, `D-092`); Huilong Bian (`ArabesE`, `#1143`, 29
+  November 2026, Lean 4.35, `V3/C1`, `S3`, AI-generated via Codex GPT-6.2 Astra under
+  Bian’s direction, local replay pending for `C3`) $W(L) \ge c_\delta L^{5/9}$ for fixed
   $\delta \le \{L\} \le 1 - \delta$ via an explicit smooth kernel (effective in
   principle, checked by Lean 4.35, NanoDa, and Palomar `con-ron`); standing best: Hakan
   Karakuş (`#1117`, 29 November 2026, Lean 4.36.0 built and replayed locally across 94
@@ -253,8 +255,11 @@ and pending intake items tracked in
 #### Actor 2: Deficiency $c^*(k)$
 
 - **Left-limit identity:** $\lim_{x \to k^-} W(x) = k^2 - M(k) = c^*(k) + 1$ for every
-  integer $k \ge 1$ (Karakuş Lean `tendsto_minimumWaste_left_cStar`, `V3/C3`; Ryu Lemma
-  2.1).
+  integer $k \ge 2$ (Karakuş Lean `tendsto_minimumWaste_left_cStar`, `V3/C3`; Ryu Lemma
+  2.1), where $M(k)$ denotes the largest number of closed unit squares in $[0, k]^2$
+  that are pairwise disjoint *as closed sets* (at the boundary $k = 1$, $M(1) = 1$ and
+  $c^*(1) = 0$ while $\lim_{x \to 1^-} W(x) = c^*(1) + 1 = 1$, so $k^2 - M(1) = 0$ does
+  not equal $c^*(1) + 1$).
 - **Lower bounds:** Sungjoon Ryu (`#368`, `#414`, `V3/C1`, Claude-assisted, unrefereed)
   proved explicit lower bounds on $k^2 - M(k) = c^*(k) + 1$: $0.0353\log k$
   ($\forall k \ge 2$), $0.1\,k^{1/4}$ ($k \ge 4.62\times 10^{12}$), $> 10^{-4}\sqrt{k}$
@@ -332,8 +337,11 @@ and pending intake items tracked in
   3); Karakuş strip measure `T-083` (`V3/C3`, `S3`,
   $s(N) \ge \tfrac{1}{2} + \sqrt{N - \lfloor\sqrt{N}\rfloor + \tfrac{1}{4}}$ for every
   non-square $N \ge 8$; Lean `T-386` `V0/C1`); Hosono 34-interval closed form `T-180`
-  (`V0/C1`, `S4`, beats `T-083` on 672 of 686 non-square counts in $325\ldots1024$;
-  ~4,294 CPU-h replay pending).
+  (`V3/C3`, `S4`, promoted on 20 December 2026 via Joost de Winter’s fast exact verifier
+  `T-456` / `#1350` across all 34 families in 0.11 CPU-h fast / 1.51 CPU-h UBSan,
+  retaining Hosono’s 4,294 CPU-h `replay4d` run as an alternate proof path; beats
+  `T-083` on 672 of 686 non-square counts in $325\ldots1024$ while raising zero standing
+  verified floors within $n \le 324$).
 - **Closed-form construction families (all provably transient per `X-049`):** Göbel
   diagonal strips, corner-touching strips, and centered tilted squares (1979); Friedman
   off-centre square plus column (DS7 §3); Karimi two-strip and filled-end L-families
@@ -347,10 +355,10 @@ and pending intake items tracked in
 
 - **Compactness, algebraicity, and Galois complexity:** Attainment (Martin 2000, Thm 1);
   algebraicity and finite local-minimum spectrum (Tarski–Seidenberg, `X-045`);
-  non-solvability in radicals (`T-420` $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$,
-  `V3/C3`; exact-side polynomials of upper-bound packings `T-410`–`T-416` at
-  `V3/C1`–`V3/C2`, reaching irreducible degree $26{,}910$ with group $S_{26910}$ at
-  $n = 304$).
+  non-solvability in radicals (`T-420`, the splitting field of the minimal polynomial of
+  $s(17)$ has Galois group $S_{18}$, `V3/C3`; exact-side polynomials of upper-bound
+  packings `T-410`–`T-416` at `V3/C1`–`V3/C2`, reaching irreducible degree $26{,}910$
+  with group $S_{26910}$ at $n = 304$).
 - **Rigidity, uniqueness, and moduli topology:** Second-order rigidity at $n = 5$
   (`T-012`, `T-014`, `V3/C3`) and $n = 40$ (`T-013`, `V3/C3`); local isolation at
   $n = 28$ (`T-423`, `V3/C3`); local minimality via Grade-C Theorem C (`T-261`, `V3/C1`)
@@ -367,16 +375,19 @@ and pending intake items tracked in
   $s_{0,45}(11) > s(11)$).
 - **Adjacent problems (explicitly labeled as adjacent):** Piercing (Bašić and Slivková
   2018, `T-087`); hitting and coloring rotated squares (Caoduro and Sebő 2024,
-  $\tau \le 6\nu$); Wegner’s conjecture (refuted in 2026 for axis-parallel rectangles
-  with 64 rectangles and limit gap $5/2$, still open for axis-parallel squares);
-  higher-dimensional hypercube notes (Karakuş `f87a048`, unregistered).
+  $\tau \le 6\nu$); Wegner’s conjecture (refuted in 2026 for axis-parallel rectangles by
+  an explicit 64-rectangle example with packing number 16, hitting number $\ge 32$, and
+  clique-LP gap 2, plus a separate family whose gap tends to $5/2$, still open for
+  axis-parallel squares); higher-dimensional hypercube notes (Karakuş `f87a048`,
+  unregistered).
 - **Documented historical errata:** Nagamochi (2005) Lemma 1 refuted (`T-085`, `D-516`);
   Chung and Graham (2020) $W_5$ flaw (Arslanov and Bui 2025); phantom $10^{-100}$
-  Roth–Vaughan constant traced to Göbel (1979) (`D-092`); Green’s DS7 Theorem 9 Fig.
+  Roth–Vaughan constant with Göbel (1979) as earliest printed source identified
+  (`D-092`); Green’s DS7 Theorem 9 Fig.
   34 refuted for $k = 2$ and all $k \ge 4$; Stromquist (2003) Fig.
-  14 (`T-010`) and Steps 3–4 repaired by Lee (`T-385`); Bentz (2010) Lemma 10 typo
-  (`T-005`); El Moumni (1999) Thm 1 defects (`D-344`–`D-347`); McClenagan §3 sign
-  contradiction (`H-037`).
+  14 (`T-010`) and $s(10)$ Steps 3–4 repaired by Lee (`T-385`, `T-470`); Bentz (2010)
+  Lemma 10 typo (`T-005`); El Moumni (1999) Thm 1 defects (`D-344`–`D-347`); McClenagan
+  §3 inequality-direction contradiction (`D-304`, `H-037`).
 - **System-wide epistemic caveat:** Zero of the 2025–2026 asymptotic theorems have human
   peer review or a retained human oversight record (`V4/C4`), and both standing
   two-sided orders ($W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and
@@ -407,10 +418,10 @@ places where the December 2026 verified record now supersedes his October 2026 s
    dynamically by our site builder from `frontier/` rather than hard-coded.
 3. **Staircase step questions (`§1`):** `CStarStepsOfTwo` (known, proved in Lean:
    $c^*(k + 1) \le c^*(k) + 2$ via an L-border) paired with `CStarUnitSteps` (open
-   question: $c^*(k + 1) \le c^*(k) + 1$?), plus the exact last
-   $k \in \{4, \ldots, 10\}$ with $s(k^2 - k) = k$ (citing Cantrell 2025
-   $s(110) \approx 10.99679 < 11$ alongside Arslanov et al.
-   2021 $k \ge 12$).
+   question for $k \ge 2$: $c^*(k + 1) \le c^*(k) + 1$?; false at $k = 1$ since
+   $c^*(1) = 0$ and $c^*(2) = 2$), plus the exact last $k \in \{4, \ldots, 10\}$ with
+   $s(k^2 - k) = k$ (citing Cantrell 2025 $s(110) \approx 10.99679 < 11$ alongside
+   Arslanov et al. 2021 $k \ge 12$).
 4. **Non-integer plateau ladder (`§3`):** Six implication-linked propositions
    (`NonIntegerPlateauExists` / `NoNonIntegerPlateau`, `FinitelyManyPlateaus`,
    `PlateausBounded`, `FinitelyManyPlateausPerFract`, `PlateauFractsFinite`,
@@ -501,12 +512,11 @@ only (light and dark `:root`), full no-JS rendering, and automatic `V`/`C`/`S` c
      forces three distinct actors.
    - **3-card Frontier Summary** (`.site-cards`), one card per actor ($W$, $c^*$, $s$),
      stating the standing order, best effective bound, and epistemic caveat at a glance.
-   - **Figure 1 (Hero inline `<svg>`): One-Cycle Phase Diagram** over
+   - **Figure 1 (Hero inline `<svg>`): One-Cycle Phase Diagram** (schematic) over
      $x \in [k, k + 1]$, marking exact grid $W(k) = 0$, the just-above-integer
-     grid-optimality shelf $\delta_k = s(k^2 + 1) - k$, the half-integer waste peak
-     $W(k + \tfrac{1}{2}) =
-     \Theta(k^{3/5})$, and the left-hand jump $\lim_{x \to (k + 1)^-} W(x) =
-     c^*(k + 1) + 1 = \Theta(k^{3/8})$.
+     grid-optimality shelf $\delta_k = s(k^2 + 1) - k$, the half-integer sample
+     attaining the worst-case order $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$, and the
+     left-hand jump $\lim_{x \to (k + 1)^-} W(x) = c^*(k + 1) + 1 = \Theta(k^{3/8})$.
 2. **Section 1 — Wasted Space $W(x)$:**
    - **Figure 2 (inline `<svg>`): 51-Year Exponent Squeeze (1975–2026)** plotting upper
      exponents descending from $7/11$ to $3/5$ (with Chung–Graham 2020 marked erroneous)
@@ -566,12 +576,14 @@ only (light and dark `:root`), full no-JS rendering, and automatic `V`/`C`/`S` c
      first open non-integer plateau candidate).
    - **Verification and Peer-Review Frontier:** Summarizes the short-wall Lean replays
      pending (`#1143`, `#1245`, `T-386`, `think-iie2`), multi-hundred-CPU-hour replays
-     (`T-081`, `T-298`, `T-180`), and the system-wide `V4/C4` human peer-review gap.
+     (`T-081`, `T-298`; `T-180` was promoted to `V3/C3` via `T-456`, keeping the 4,294
+     CPU-hour route as an alternate path), and the system-wide `V4/C4` human peer-review
+     gap.
    - **Retracted Proofs and Historical Errata:** Dedicated compact table documenting
      Nagamochi Lemma 1 (`T-085`), Chung–Graham 2020 $W_5$, Göbel’s phantom $10^{-100}$
      (`D-092`), Green’s DS7 Fig.
-     34, Stromquist 2003 repairs (`T-010`, `T-385`), Bentz Lemma 10 (`T-005`), El Moumni
-     Thm 1 (`D-344`–`D-347`), and McClenagan §3 (`H-037`).
+     34, Stromquist 2003 repairs (`T-010`, `T-385`, `T-470`), Bentz Lemma 10 (`T-005`),
+     El Moumni Thm 1 (`D-344`–`D-347`), and McClenagan §3 (`D-304`, `H-037`).
 
 ### 3. Data Model, Schemas, and Staged `think-kqi1` Path
 
@@ -670,18 +682,12 @@ Revise four survey surfaces so the dual-frontier framing is consistent everywher
    general-theorem, and open-question registers (`asymptotic-waste-bounds.yaml`,
    `general-theorems.yaml`, `open-questions.yaml`), updating `## Cross-References` to
    point to `asymptotics.html`.
-3. **[`SYNOPSIS.md`](../../../../SYNOPSIS.md) (and its published `synopsis/` slices):**
-   - `## The Problem`: introduce $W(x)$, $c^*(k)$, and $s(n)$ together as the three
-     faces of the packing problem.
-   - ``## The Lay of the Land, by `n` ``: frame finite counts alongside the large-$n$
-     regime and link to `asymptotics.html`.
-   - `## Theoretical Results`: replace the early $n = 11$/$n = 5$-only scope with an
-     up-to-date summary of the asymptotic bounds, infinite-family theorems, exact-side
-     Galois results, moduli topology, and continuous LP duality (linking to the
-     structured registers so prose never duplicates raw tables).
-   - `## Where This Stands`: summarize both halves of the frontier and the `V4/C4` human
-     peer-review gap.
-   - Keep `### Document Map` synchronized via `devtools.render_document_map`.
+3. **Historical `SYNOPSIS.md` (retired in `#1426` into
+   [`research-2026-10-01-s-n-program-chronicle.md`](../../research/research-2026-10-01-s-n-program-chronicle.md)):**
+   Originally planned for dual-frontier survey updates; after `#1426` archived the
+   frozen chronicle and relocated live contracts into `operating-rules.md` and
+   `conventions.md`, Phase 3 routes live dual-frontier survey prose to `README.md`,
+   `packing/frontier/README.md`, and `frontier.html`.
 4. **[`docs/project/research/research-2026-08-22-packing-11-unit-squares.md`](../../research/research-2026-08-22-packing-11-unit-squares.md):**
    Preserve the historical 2026-08-25 / 2026-10-05 prose under `### Asymptotic theory,
    and why it does not help` per [`conventions.md`](../../../../conventions.md) §7, and
@@ -771,9 +777,8 @@ followed by prose/tutorial updates and optional register unification.
 - [ ] Revise the research survey surfaces:
   - [`packing/frontier/README.md`](../../../../packing/frontier/README.md)
     (dual-frontier framing and new schema inventory).
-  - [`SYNOPSIS.md`](../../../../SYNOPSIS.md) (`## The Problem`,
-    ``## The Lay of the Land, by `n` ``, `## Theoretical Results`,
-    `## Where This Stands`, plus regenerated `### Document Map`).
+  - `SYNOPSIS.md` (retired in `#1426`; dual-frontier updates carried on `README.md` and
+    `packing/frontier/README.md`).
   - [`docs/project/research/research-2026-08-22-packing-11-unit-squares.md`](../../research/research-2026-08-22-packing-11-unit-squares.md)
     (dated pointer addendum above `### Asymptotic theory, and why it does not help`,
     preserving historical text verbatim).
@@ -907,7 +912,7 @@ followed by prose/tutorial updates and optional register unification.
   [`packing/devtools/render_overview.py`](../../../../packing/devtools/render_overview.py),
   [`packing/devtools/templates/frontier-article.md`](../../../../packing/devtools/templates/frontier-article.md),
   [`packing/frontier/README.md`](../../../../packing/frontier/README.md),
-  [`SYNOPSIS.md`](../../../../SYNOPSIS.md), [`TUTORIAL.md`](../../../../TUTORIAL.md),
+  [`TUTORIAL.md`](../../../../TUTORIAL.md),
   [`TUTORIAL-ADVANCED.md`](../../../../TUTORIAL-ADVANCED.md),
   [`plan-2026-10-14-basic-and-advanced-tutorials.md`](plan-2026-10-14-basic-and-advanced-tutorials.md),
   [`plan-2026-10-22-site-navigation.md`](plan-2026-10-22-site-navigation.md)
