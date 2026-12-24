@@ -1746,7 +1746,8 @@ governed by distinct proof methods:
   preprint) gave independent unrefereed, unformalized $O(x^{3/5})$ constructions without
   explicit constants, complemented by Bui’s good-squares reduction
   $W(x) = \Theta(W^{\ast}(x))$ restricting tilts to $\le 10^{-10}$. (Separately, a
-  pending unreviewed Lean commit by Karakuş, `6e51f3b4`, reports explicit upper bounds
+  pending unreviewed December 2026 Lean watch by Karakuş (`A-045`, `Orientations.lean`
+  and `OrientationThreshold.lean`) reports explicit upper bounds
   $W_2(L) \le 36\thinspace L^{2/3}$, $W_3(L) \le 1800\thinspace L^{3/5}$, and
   unrestricted $W(L) \le 1800\thinspace L^{3/5}$, awaiting intake and Stage 4 review.)
 - **Lower bounds by geometric chains, Fourier rigidity, smooth kernels, and Sobolev
@@ -1796,8 +1797,8 @@ governed by distinct proof methods:
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s
   $(16\sqrt{2} + 38)\thinspace x^{5/8} \approx 60.63\thinspace x^{5/8}$ (strongest
-  published explicit constant, no printed starting threshold $x_0$; pending Karakuş
-  `6e51f3b4` claims $1800\thinspace L^{3/5}$), Sungjoon Ryu’s
+  published explicit constant, no printed starting threshold $x_0$; Karakuş’s pending
+  December 2026 Lean watch `A-045` claims $1800\thinspace L^{3/5}$), Sungjoon Ryu’s
   $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for closed-set-disjoint $M(k)$ (giving
   $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$, cutoff
   checked in the project review against the preprint’s $\liminf$), and Hiroaki Hosono’s
@@ -1956,7 +1957,7 @@ $C(x) = O(x^{3/5})$; Friedman’s Conjecture 1, that $c^{\ast}(k + 1) \ge c^{\as
 and Evan Daniel’s unit-step question, that $c^{\ast}(k + 1) \le c^{\ast}(k) + 1$ for all
 $k \ge 2$ (false at $k = 1$ since $c^{\ast}(1) = 0$ and $c^{\ast}(2) = 2$); confirming
 the sharp above-integer order of $\delta_k = s(k^2 + 1) - k$ (pending review of
-Karakuş’s `#1245` / `6e51f3b4` claims) and narrowing the published $7 \le n_2 \le 43$
+Karakuş’s `#1245` / `A-045` Lean claims) and narrowing the published $7 \le n_2 \le 43$
 bracket ($n_2 \le 42$ via the checked beyond-horizon Couzo `#763` rational certificate
 at $n = 1765 = 42^2 + 1$, outside the $n \le 324$ registration horizon); deciding
 non-integer plateaus, algebraic degree growth along $s(n) \notin \mathbb{Z}$,
