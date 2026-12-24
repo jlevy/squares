@@ -5,7 +5,7 @@ title: "Records pass 24 Dec (h): triage issue 1424 (s(k^2-8) = k for k = 19, 20,
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-t1385
 labels:
   - intake
@@ -14,6 +14,10 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T11:55:26.348Z
-updated_at: 2026-12-24T11:55:28.082Z
+updated_at: 2026-12-24T12:22:51.852Z
 started_at: 2026-12-24T11:55:28.082Z
 ---
+
+## Notes
+
+24 December 2026, lane-t1385: done on branch claude/intake-records-1224f, draft PR 1429, head 3acaa567035c7874d2b373b43bf8ffe9e27f0982. Entry 1424 entered with triage pending, result exact-s353-s392-s433 queued on the new import bead think-6vw5, review bead think-s34h in beads; intake label added. Pin Hakkush-07/square-packing 182e923753df exists and is the head; folder verification/external/eight-deletions 13 files, 3,084,181 bytes, by git only. Main holds 18.971, 19.975, 20.974 (T-441, strict by T-454) and the grid; no exact value there. Watch reads: Hakkush-07 182e923 (think-6vw5), jlevy/squares a55b72d. packing-validate --records passed; check_requests --github 0 differences at 12:02Z. No owner question decided; nothing posted.
