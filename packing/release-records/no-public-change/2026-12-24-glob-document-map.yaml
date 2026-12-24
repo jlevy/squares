@@ -6,6 +6,7 @@ components:
 paths:
   - packing/devtools/check_documentation.py
   - packing/devtools/check_results.py
+  - packing/devtools/run_negative_controls.py
   - packing/src/sqpack/campaign/ledger.py
 outputs:
   - papers/n11-lower-bounds-explainer.html

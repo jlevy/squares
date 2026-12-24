@@ -2148,6 +2148,25 @@ def contributor_pruned_targets(*, roots: Sequence[Path] | None = None) -> list[P
     return sorted(targets)
 
 
+def document_map_pruned_targets(*, roots: Sequence[Path] | None = None) -> list[Path]:
+    """Pruned Markdown files mapped in `docs/project/document-map.yaml`.
+
+    `check_results.record_links` opens every mapped document to read its title, and
+    `sqpack.campaign.ledger check` checks that closed agendas' mapped result READMEs exist.
+    After removing the rendered document-map table from `SYNOPSIS.md` (`think-e0pd`),
+    reading the map directly keeps both checkers green inside pruned workers.
+    """
+    map_path = REPO / "docs/project/document-map.yaml"
+    if not map_path.is_file():
+        return []
+    from devtools import check_documentation  # noqa: PLC0415
+
+    resolved = check_documentation.resolved_documents(
+        check_documentation.load_map(map_path), REPO
+    )
+    return _declared_pruned_targets(list(resolved), roots)
+
+
 def snapshot_pruned_targets() -> list[Path]:
     """All pruned source files needed by checks that run inside a worker."""
     return sorted(
@@ -2156,6 +2175,7 @@ def snapshot_pruned_targets() -> list[Path]:
             *result_pruned_targets(),
             *defect_pruned_targets(),
             *contributor_pruned_targets(),
+            *document_map_pruned_targets(),
         }
     )
 
