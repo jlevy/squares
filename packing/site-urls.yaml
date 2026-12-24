@@ -5339,7 +5339,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/100.html
   canonical: cases/100.html
@@ -6243,7 +6243,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/180.html
   canonical: cases/180.html
@@ -6331,7 +6331,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-19'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/190.html
   canonical: cases/190.html
@@ -6603,7 +6603,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/220.html
   canonical: cases/220.html
@@ -6955,7 +6955,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-12'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/260.html
   canonical: cases/260.html
@@ -7579,7 +7579,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/330.html
   canonical: cases/330.html
@@ -8203,7 +8203,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-19'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/400.html
   canonical: cases/400.html
@@ -9267,7 +9267,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/520.html
   canonical: cases/520.html
@@ -9971,7 +9971,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/60.html
   canonical: cases/60.html
@@ -10419,7 +10419,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/650.html
   canonical: cases/650.html
@@ -10507,7 +10507,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/660.html
   canonical: cases/660.html
@@ -10595,7 +10595,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/670.html
   canonical: cases/670.html
@@ -11931,7 +11931,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/820.html
   canonical: cases/820.html
@@ -12195,7 +12195,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/850.html
   canonical: cases/850.html
@@ -12547,7 +12547,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-20'
+  lastmod: '2026-12-23'
   status: live
 - path: cases/890.html
   canonical: cases/890.html
@@ -38351,6 +38351,237 @@ urls:
     - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-B29-sample.json
     - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-B41-sample.json
     - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-B42-sample.json
+- path: result/t-469.html
+  canonical: result/t-469.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 6
+    established: null
+    attribution:
+      source_keys:
+      - '[Kearney–Shiu 2002]'
+      published: '2002-02-11'
+    builds_on: null
+    evidence:
+    - E-n006-kearney-shiu-proof
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.pdf
+    - packing/resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.md
+    - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-i-six-unit-squares.pdf
+    - packing/devtools/check_basic_bounds.py
+- path: result/t-470.html
+  canonical: result/t-470.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 10
+    established: null
+    attribution:
+      source_keys:
+      - '[Stromquist 2003]'
+      published: '2003-03-18'
+    builds_on: null
+    evidence:
+    - E-n010-stromquist-proof
+    - E-n010-gobel-upper
+    artifacts:
+    - packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.pdf
+    - packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.md
+    - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-ii-ten-unit-squares.pdf
+    - packing/cases/gobel10/exact.py
+    - packing/cases/gobel10/verify_exact.py
+- path: result/t-471.html
+  canonical: result/t-471.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 22
+      - 33
+    established: null
+    attribution:
+      source_keys:
+      - '[Bentz 2016]'
+      published: '2016-06-12'
+    builds_on: null
+    evidence:
+    - E-bentz-2016-proof
+    - E-basic-grid-upper
+    artifacts:
+    - packing/resources/papers/bentz-2016-optimal-packings-22-and-33.pdf
+    - packing/resources/papers/bentz-2016-optimal-packings-22-and-33.md
+    - packing/devtools/check_basic_bounds.py
+- path: result/t-472.html
+  canonical: result/t-472.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 38
+      - 40
+      - 52
+      - 65
+      - 82
+    established: null
+    attribution:
+      source_keys:
+      - '[Göbel 1979]'
+      - '[Friedman DS7]'
+      published: '1979'
+    builds_on: null
+    evidence:
+    - E-gobel-strip-upper
+    - E-n040-gobel-upper
+    - E-gobel-family-upper
+    - E-n082-gobel-l-upper
+    artifacts:
+    - packing/resources/papers/gobel-1979-geometrical-packing-and-covering-problems.pdf
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+    - packing/cases/gobel_strip/packing.py
+    - packing/cases/gobel_strip/verify_exact.py
+    - packing/cases/gobel40/packing.py
+    - packing/cases/gobel40/verify_exact.py
+    - packing/cases/gobel_family/packing.py
+    - packing/cases/gobel_family/verify_exact.py
+    - packing/cases/gobel82/packing.py
+    - packing/cases/gobel82/verify_exact.py
+- path: result/t-473.html
+  canonical: result/t-473.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 19
+    established: null
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1979'
+    builds_on: null
+    evidence:
+    - E-lifted-q2-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+    - packing/cases/lifted_q2/packing.py
+    - packing/cases/lifted_q2/verify_exact.py
+- path: result/t-474.html
+  canonical: result/t-474.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 18
+    established: null
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1980'
+    builds_on: null
+    evidence:
+    - E-lifted-q7-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+    - packing/cases/lifted_q7/packing.py
+    - packing/cases/lifted_q7/verify_exact.py
+- path: result/t-475.html
+  canonical: result/t-475.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 66
+      - 67
+      - 89
+    established: null
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1980'
+    builds_on: null
+    evidence:
+    - E-lifted-q2-upper
+    - E-gobel-strip-upper
+    - E-gobel-family-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+    - packing/cases/lifted_q2/packing.py
+    - packing/cases/lifted_q2/verify_exact.py
+    - packing/cases/gobel_strip/packing.py
+    - packing/cases/gobel_strip/verify_exact.py
+    - packing/cases/gobel_family/packing.py
+    - packing/cases/gobel_family/verify_exact.py
+- path: result/t-476.html
+  canonical: result/t-476.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-23'
+  lastmod: '2026-12-23'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 26
+      - 85
+    established: null
+    attribution:
+      source_keys:
+      - '[Friedman DS7]'
+      published: '1997'
+    builds_on: null
+    evidence:
+    - E-gobel-offcentre-upper
+    artifacts:
+    - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+    - packing/cases/gobel_offcentre/packing.py
+    - packing/cases/gobel_offcentre/verify_exact.py
 - path: results.html
   canonical: results.html
   kind: page

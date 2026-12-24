@@ -68479,6 +68479,483 @@ results:
       licence and attribution (F2) would promote T-468 to V3/C3; a second adversarial
       review and human oversight record would reach V4/C4.
 
+  - id: T-469
+    kind: optimality
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "`s(6) = 3` (Kearney and Shiu 2002)"
+    claim: >-
+      s(6) = 3, the first published proof that six unit squares cannot be packed into any
+      square of side below 3 (Kearney and Shiu 2002, Theorem 1), paired with the 3 x 3
+      grid packing for the upper half.
+
+      Kearney and Shiu prove the lower bound in Section 3 using two seven-point unavoidable
+      lattices related by a quarter turn and sharing the container centre, splitting on
+      whether the centre is covered and excluding both cases by geometric compatibility and
+      segment-intersection bounds. Walter Stromquist's earlier unpublished Memorandum I
+      (11 September 1984) also proved s(6) = 3 by a geometric-helper argument; Trevor Green
+      reported an unpublished proof in 2000.
+
+      M. J. Kearney and P. Shiu, [Efficient packing of unit squares in a
+      square](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v9i1r14),
+      Electron. J. Combin. 9 (2002), #R14 (accepted 11 February 2002).
+    scope: {n_values: [6]}
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: >-
+        Closes the classical case n = 6, the smallest integer-side optimality theorem beyond
+        n = 4 and the first published proof of s(6) = 3; scored at S3 beside the register's
+        other published classical exact values (T-006, T-008, T-237).
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Kearney–Shiu 2002]']
+      published: '2002-02-11'
+    composition: >-
+      Compound across the two halves of the equality. The lower half rests on Kearney and
+      Shiu's published proof (E-n006-kearney-shiu-proof, V3/C0), transcribed with its
+      theorem and pinpoints but not yet audited line by line here. The upper half is the
+      3 x 3 grid packing, replayed exactly by this repository's basic-bounds checker
+      (E-basic-grid-upper, V3/C3).
+
+      The equality takes the minimum across its halves, standing at V3/C0.
+    evidence:
+      - E-n006-kearney-shiu-proof
+      - E-basic-grid-upper
+    artifacts:
+      - packing/resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.pdf
+      - packing/resources/papers/kearney-shiu-2002-efficient-packing-unit-squares.md
+      - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-i-six-unit-squares.pdf
+      - packing/devtools/check_basic_bounds.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx) under epistemics.md's rule that
+      pre-2026-08-22 literature results enter the register when they hold a verified case
+      field here. Walter Stromquist's Memorandum I (11 September 1984) holds an earlier
+      unpublished proof of s(6) = 3; see packing/frontier/n-006.md and
+      docs/project/research/research-2026-09-07-stromquist-memos-and-helper-arguments.md.
+    next_rung: >-
+      C1 needs a recorded mathematical read of Kearney and Shiu's Section 3 proof; C3 needs
+      an independent machine-checked audit or proof-assistant replay of the lower half; V4
+      and C4 need two adversarial AI reviews by distinct reviewers and a retained human
+      oversight record.
+
+  - id: T-470
+    kind: optimality
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "`s(10) = 3 + 1/√2 = 3.70710678…` (Stromquist 2003)"
+    claim: >-
+      s(10) = 3 + 1/√2 = 3.70710678118654752440…, the exact value for ten unit squares
+      (Stromquist 2003, Theorem 1), pairing Walter Stromquist's lower-bound proof with
+      Frits Göbel's 1979 diagonal-strip packing of ten squares at 0° and 45°.
+
+      Stromquist proves the lower bound in Section 3 (Figures 8–12) using a ten-point
+      unavoidable set and case analysis; his earlier unpublished Memorandum II
+      (15 October 1984) already contained the ten-square proof. The upper half is Göbel's
+      1979 construction, replayed here in exact arithmetic over Q(√2) across all 45 pairs
+      (E-n010-gobel-upper).
+
+      W. Stromquist, [Packing 10 or 11 Unit Squares in a
+      Square](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v10i1r8),
+      Electron. J. Combin. 10 (2003), #R8 (published 18 March 2003).
+    scope: {n_values: [10]}
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: >-
+        Closes the classical non-integer optimality case n = 10, the second non-integer
+        exact value in the sequence after s(5) = 2 + 1/√2 and the immediate predecessor to
+        n = 11; scored at S3 beside T-006, T-008 and T-237.
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Stromquist 2003]']
+      published: '2003-03-18'
+    composition: >-
+      Compound across the two halves of the equality. The lower half rests on Stromquist's
+      published proof (E-n010-stromquist-proof, V3/C0), which has not been audited here as
+      a standalone proof. The upper half is Frits Göbel's 1979 diagonal-strip packing,
+      decided over Q(√2) by an independent implementation here (E-n010-gobel-upper, V3/C3).
+
+      The equality takes the minimum across its halves, standing at V3/C0.
+    evidence:
+      - E-n010-stromquist-proof
+      - E-n010-gobel-upper
+    artifacts:
+      - packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.pdf
+      - packing/resources/papers/stromquist-2003-packing-10-or-11-unit-squares.md
+      - packing/resources/papers/stromquist-1984-packing-unit-squares-inside-squares-ii-ten-unit-squares.pdf
+      - packing/cases/gobel10/exact.py
+      - packing/cases/gobel10/verify_exact.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx) under epistemics.md's rule for
+      pre-2026-08-22 results holding a verified case field here. Walter Stromquist's
+      Memorandum II (15 October 1984) holds the earlier unpublished ten-square proof.
+      Juneyoung Lee's HOL Light formalization (T-385, 3 December 2026; audited in
+      docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md) identified a gap in
+      Steps 3 and 4 of the 2003 paper's presentation and showed that restoring Memo II's
+      rotated inner pair closes it cleanly; T-385 awaits licence clarification and local
+      HOL Light replay.
+    next_rung: >-
+      C1 needs a recorded mathematical audit of the repaired lower-bound argument; C3 needs
+      an independent machine-checked replay or local HOL Light rebuild of the repaired lower
+      half; V4 and C4 need two adversarial AI reviews by distinct reviewers and a retained
+      human oversight record.
+
+  - id: T-471
+    kind: optimality
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "`s(22) = 5` and `s(33) = 6` (Bentz 2016)"
+    claim: >-
+      s(22) = 5 and s(33) = 6 (Bentz 2016, Theorems 9 and 11 with Corollaries 10 and 12),
+      establishing exact integer optima in the k^2 - 3 family at k = 5 and k = 6 by
+      continuously varying unavoidable-set families paired with the 5 x 5 and 6 x 6 grid
+      packings.
+
+      Theorem 9 and Corollary 10 (Section 3) establish s(33) = 6; Theorem 11 and Corollary 12
+      (Section 4) establish s(22) = 5. At n = 33, Evan Daniel's later k^2 - 3 family proof
+      (T-064) provides a separate machine-replayed route; at n = 22, Bentz's 2016 paper
+      remains the sole proof on the verified lower lane.
+
+      W. Bentz, [Optimal Packings of 22 and 33 Unit Squares in a
+      Square](https://arxiv.org/abs/1606.03746), arXiv:1606.03746 (submitted 12 June 2016).
+    scope: {n_values: [22, 33]}
+    verification: V3
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: >-
+        Closes two classical k^2 - 3 optimality cases, n = 22 and n = 33, and introduces
+        continuously varying unavoidable-set families into the literature; scored at S3
+        beside Bentz's 2010 results (T-006, T-008) and T-237.
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Bentz 2016]']
+      published: '2016-06-12'
+    composition: >-
+      Compound across counts and halves. At both n = 22 and n = 33, the lower half rests on
+      Bentz's published proof (E-bentz-2016-proof, V3/C0), transcribed with its theorems and
+      pinpoints but not yet audited line by line here, and the upper half is the integer grid
+      packing replayed exactly here (E-basic-grid-upper, V3/C3).
+
+      The minimum across halves sets the entry at V3/C0. Evan Daniel's later replayed proof
+      of s(33) = 6 is registered separately in T-064 and is not cited here.
+    evidence:
+      - E-bentz-2016-proof
+      - E-basic-grid-upper
+    artifacts:
+      - packing/resources/papers/bentz-2016-optimal-packings-22-and-33.pdf
+      - packing/resources/papers/bentz-2016-optimal-packings-22-and-33.md
+      - packing/devtools/check_basic_bounds.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx) under epistemics.md's rule for
+      pre-2026-08-22 results holding a verified case field here. At n = 33, n-033.md also
+      cites T-064's replayed k^2 - 3 family proof on verified_lower_bound; at n = 22,
+      E-bentz-2016-proof is the sole verified lower-bound entry.
+    next_rung: >-
+      C1 needs a recorded mathematical read of Bentz's Sections 3 and 4; C3 needs an
+      independent machine-checked audit or proof-assistant replay of Theorems 9 and 11; V4
+      and C4 need two adversarial AI reviews by distinct reviewers and a retained human
+      oversight record.
+
+  - id: T-472
+    kind: upper-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "Göbel’s 1979 `Q(√2)` packings verified exactly at `n = 38, 40, 52, 65, 82`"
+    claim: >-
+      Frits Göbel's 1979 constructions give exact upper bounds over Q(√2) at five counts
+      where they remain the standing best known packings: s(38) <= 6 + (1/2)√2 =
+      6.70710678118654752440…, s(40) <= 4 + 2√2 = 6.82842712474619009760…,
+      s(52) <= 7 + (1/2)√2 = 7.70710678118654752440…, s(65) <= 5 + (5/2)√2 =
+      8.53553390593273762200…, and s(82) <= 6 + (5/2)√2 = 9.53553390593273762200….
+
+      Four independent exact replays over Q(√2) decide every pair and container wall with no
+      floating-point tolerance: the diagonal-strip family at n = 38 and n = 52
+      (E-gobel-strip-upper), the centred diagonal-block family at n = 40
+      (E-n040-gobel-upper, 780 pairs, 48 boundary corners) and n = 65
+      (E-gobel-family-upper, 2,080 pairs), and the L-bordered 65-square construction at
+      n = 82 (E-n082-gobel-l-upper, 3,321 pairs, 70 boundary corners). Negative controls
+      refuse duplicated squares and overfull diamond or L-column counts at every size.
+
+      F. Göbel, Geometrical Packing and Covering Problems, Math. Centre Tracts 106 (1979),
+      179–199; documented in E. Friedman, [Packing Unit Squares in Squares: A Survey and New
+      Results](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7),
+      Electron. J. Combin. Dynamic Survey DS7 (Figures 1 and 3).
+    scope: {n_values: [38, 40, 52, 65, 82]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Verifies in exact algebraic arithmetic five standing classical upper bounds from
+        Göbel's foundational 1979 families (diagonal strips, centred diagonal blocks and
+        L-borders) across n = 38 to 82, deciding every zero-gap contact with no numerical
+        tolerance.
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Göbel 1979]', '[Friedman DS7]']
+      published: '1979'
+    composition: >-
+      Four exact-algebraic upper-bound replays over Q(√2), each run here by an independent
+      implementation (V-sqpack-verify) with negative controls refusing duplicated squares and
+      overfull rows or columns: E-gobel-strip-upper (n = 38, 52), E-n040-gobel-upper
+      (n = 40), E-gobel-family-upper (n = 65) and E-n082-gobel-l-upper (n = 82). Every count
+      stands at V3/C3.
+    evidence:
+      - E-gobel-strip-upper
+      - E-n040-gobel-upper
+      - E-gobel-family-upper
+      - E-n082-gobel-l-upper
+    artifacts:
+      - packing/resources/papers/gobel-1979-geometrical-packing-and-covering-problems.pdf
+      - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+      - packing/cases/gobel_strip/packing.py
+      - packing/cases/gobel_strip/verify_exact.py
+      - packing/cases/gobel40/packing.py
+      - packing/cases/gobel40/verify_exact.py
+      - packing/cases/gobel_family/packing.py
+      - packing/cases/gobel_family/verify_exact.py
+      - packing/cases/gobel82/packing.py
+      - packing/cases/gobel82/verify_exact.py
+    controls:
+      - packing/tests/test_gobel_family.py
+      - packing/tests/test_gobel_family_construction.py
+      - packing/cases/gobel_strip/verify_exact.py
+      - packing/cases/gobel82/verify_exact.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx) to register Göbel's remaining uncovered
+      verified upper bounds in n = 1..324. Göbel's n = 5 and n = 10 packings are registered
+      with their optimality proofs in T-237 and T-470, and n = 27 is cited by T-367.
+    next_rung: >-
+      V4 and C4 need two adversarial AI reviews by distinct reviewers and a retained human
+      oversight record; V5 and C5 need proof-assistant formalizations reviewed by human
+      experts.
+
+  - id: T-473
+    kind: upper-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "`s(19) ≤ 3 + (4/3)√2 = 4.88561808…` (Wainwright 1979, exact over `Q(√2)`)"
+    claim: >-
+      Robert Wainwright's 1979 width-2 diagonal-strip packing of 19 unit squares is exactly
+      valid over Q(√2), establishing s(19) <= 3 + (4/3)√2 = 4.88561808316412673173….
+
+      All 171 square pairs and every container wall are decided by exact sign over Q(√2)
+      with the lifted side pinned to the published form (E-lifted-q2-upper), and a negative
+      control refuses a duplicated square. Optimality at this side was later proved by
+      Migael Strydom (T-436), leaving E-lifted-q2-upper on the verified upper lane.
+
+      Documented in E. Friedman, [Packing Unit Squares in Squares: A Survey and New
+      Results](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7),
+      Electron. J. Combin. Dynamic Survey DS7 (Section 2, Figure 4).
+    scope: {n_values: [19]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Verifies Robert Wainwright's classical 1979 packing in exact Q(√2) arithmetic,
+        deciding every contact with no numerical tolerance; scored at S2 beside T-011.
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Friedman DS7]']
+      published: '1979'
+    evidence:
+      - E-lifted-q2-upper
+    artifacts:
+      - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+      - packing/cases/lifted_q2/packing.py
+      - packing/cases/lifted_q2/verify_exact.py
+    controls:
+      - packing/cases/lifted_q2/verify_exact.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx). T-436 omitted E-lifted-q2-upper from its
+      evidence list so Wainwright's verified upper-bound citation stays distinct from the
+      2026 optimality proof.
+    next_rung: >-
+      V4 and C4 need two adversarial AI reviews by distinct reviewers and a retained human
+      oversight record; V5 and C5 need a proof-assistant formalization reviewed by human
+      experts.
+
+  - id: T-474
+    kind: upper-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "`s(18) ≤ (7 + √7)/2 = 4.82287565…` (Hämäläinen 1980, exact over `Q(√7)`)"
+    claim: >-
+      Pertti Hämäläinen's 1980 packing of 18 unit squares with oblique tilt
+      arcsin((√7 - 1)/4) is exactly valid over Q(√7), establishing s(18) <= (7 + √7)/2 =
+      4.82287565553229529525….
+
+      All 153 square pairs and every container wall are decided by exact sign over Q(√7),
+      with the shared tilt's cosine (1 + √7)/4 and sine (√7 - 1)/4 checked against the
+      circle identity in the field (E-lifted-q7-upper), and a negative control refuses a
+      duplicated square. Optimality at this side was later proved by Mira Cult (T-383),
+      leaving E-lifted-q7-upper on the verified upper lane.
+
+      Documented in E. Friedman, [Packing Unit Squares in Squares: A Survey and New
+      Results](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7),
+      Electron. J. Combin. Dynamic Survey DS7 (Section 2, Figure 7).
+    scope: {n_values: [18]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Verifies Pertti Hämäläinen's classical 1980 oblique-tilt packing in exact Q(√7)
+        arithmetic — the repository's first exact construction verification outside Q(√2) —
+        deciding every contact with no numerical tolerance; scored at S2 beside T-011.
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Friedman DS7]']
+      published: '1980'
+    evidence:
+      - E-lifted-q7-upper
+    artifacts:
+      - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+      - packing/cases/lifted_q7/packing.py
+      - packing/cases/lifted_q7/verify_exact.py
+    controls:
+      - packing/cases/lifted_q7/verify_exact.py
+      - packing/tests/test_lifted_q7_history.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx). E-lifted-q7-upper also verified the
+      historical n = 86 Q(√7) construction before Ryan Xu's 2026 packing superseded n = 86;
+      only n = 18 remains standing here.
+    next_rung: >-
+      V4 and C4 need two adversarial AI reviews by distinct reviewers and a retained human
+      oversight record; V5 and C5 need a proof-assistant formalization reviewed by human
+      experts.
+
+  - id: T-475
+    kind: upper-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "Stenlund’s 1980 `Q(√2)` packings verified exactly at `n = 66, 67, 89`"
+    claim: >-
+      Evert Stenlund's 1980 packings give exact upper bounds over Q(√2) at three counts
+      where they remain the standing best known packings: s(66) <= 3 + 4√2 =
+      8.65685424949238019520… (a width-3 diagonal strip), s(67) <= 8 + (1/2)√2 =
+      8.70710678118654752440… (a width-1 diagonal strip), and s(89) <= 5 + (7/2)√2 =
+      9.94974746830583267080… (a centred 7 x 7 diagonal block).
+
+      Three independent exact replays over Q(√2) decide every pair and container wall with
+      no numerical tolerance: 2,145 pairs at n = 66 (E-lifted-q2-upper), 2,211 pairs at
+      n = 67 (E-gobel-strip-upper) and 3,916 pairs at n = 89 (E-gobel-family-upper), with
+      negative controls refusing duplicated squares and overfull diamond rows.
+
+      Documented in E. Friedman, [Packing Unit Squares in Squares: A Survey and New
+      Results](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7),
+      Electron. J. Combin. Dynamic Survey DS7 (Section 2, Figures 1, 3 and 5).
+    scope: {n_values: [66, 67, 89]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Verifies in exact Q(√2) arithmetic three standing 1980 packings credited to Evert
+        Stenlund, deciding every zero-gap contact across n = 66, 67 and 89 with no numerical
+        tolerance; scored at S2 beside T-011.
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Friedman DS7]']
+      published: '1980'
+    composition: >-
+      Three exact-algebraic upper-bound replays over Q(√2), each run here by an independent
+      implementation (V-sqpack-verify) with negative controls: E-lifted-q2-upper (n = 66),
+      E-gobel-strip-upper (n = 67) and E-gobel-family-upper (n = 89). Every count stands at
+      V3/C3.
+    evidence:
+      - E-lifted-q2-upper
+      - E-gobel-strip-upper
+      - E-gobel-family-upper
+    artifacts:
+      - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+      - packing/cases/lifted_q2/packing.py
+      - packing/cases/lifted_q2/verify_exact.py
+      - packing/cases/gobel_strip/packing.py
+      - packing/cases/gobel_strip/verify_exact.py
+      - packing/cases/gobel_family/packing.py
+      - packing/cases/gobel_family/verify_exact.py
+    controls:
+      - packing/cases/lifted_q2/verify_exact.py
+      - packing/cases/gobel_strip/verify_exact.py
+      - packing/tests/test_gobel_family_construction.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx) to register the three standing verified
+      upper bounds credited to Evert Stenlund (1980) in packing/frontier/n-{066,067,089}.md.
+    next_rung: >-
+      V4 and C4 need two adversarial AI reviews by distinct reviewers and a retained human
+      oversight record; V5 and C5 need proof-assistant formalizations reviewed by human
+      experts.
+
+  - id: T-476
+    kind: upper-bound
+    registered: '2026-12-23'
+    landed: '2026-12-23'
+    headline: "`s(26) ≤ (7 + 3√2)/2 = 5.62132034…`, `s(85) ≤ 11/2 + 3√2 = 9.74264068…` (Friedman 1997)"
+    claim: >-
+      Erich Friedman's 1997 off-centre diagonal-block family yields exact upper bounds over
+      Q(√2) at both counts DS7 names for it: s(26) <= (7 + 3√2)/2 = 5.62132034355964257320…
+      (a = 2, b = 3) and s(85) <= 11/2 + 3√2 = 9.74264068711928514640… (a = 4, b = 6).
+
+      One exact replay over Q(√2) decides all 325 pairs at n = 26 and all 3,570 pairs at
+      n = 85 together with every container wall by exact sign with no numerical tolerance
+      (E-gobel-offcentre-upper). Negative controls refuse a duplicated square and an extra
+      (2a + 2)-nd column square at both sizes.
+
+      E. Friedman, [Packing Unit Squares in Squares: A Survey and New
+      Results](https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS7),
+      Electron. J. Combin. Dynamic Survey DS7 (Section 3, Figure 9).
+    scope: {n_values: [26, 85]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Verifies Erich Friedman's 1997 off-centre family at its two standing counts, n = 26
+        and n = 85, in exact Q(√2) arithmetic with no numerical tolerance; scored at S2
+        beside T-011.
+      scored: '2026-12-23'
+      by: think-0qvx classical literature backfill (gemini-historical-backfill)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[Friedman DS7]']
+      published: '1997'
+    evidence:
+      - E-gobel-offcentre-upper
+    artifacts:
+      - packing/resources/papers/friedman-ds7-packing-unit-squares-in-squares.md
+      - packing/cases/gobel_offcentre/packing.py
+      - packing/cases/gobel_offcentre/verify_exact.py
+    controls:
+      - packing/cases/gobel_offcentre/verify_exact.py
+    notes: >-
+      Backfilled on 23 December 2026 (think-0qvx) to register Erich Friedman's 1997
+      off-centre family, the remaining uncovered verified classical upper-bound entry in
+      n = 1..324.
+    next_rung: >-
+      V4 and C4 need two adversarial AI reviews by distinct reviewers and a retained human
+      oversight record; V5 and C5 need a proof-assistant formalization reviewed by human
+      experts.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:

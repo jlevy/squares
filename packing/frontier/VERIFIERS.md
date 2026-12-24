@@ -90,9 +90,9 @@ second implementation agrees.
 | [`V-ozden-910-review-bnb`](#v-ozden-910-review-bnb) | bnb.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-exact`](#v-ozden-910-review-exact) | bnb_exact.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
-| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 20 |
+| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 22 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 178 | 201 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 178 | 207 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 167 | 197 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
@@ -1630,7 +1630,7 @@ Derives and checks the elementary bounds exactly: the grid upper bound, the area
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298, T-427 |
+| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298, T-427, T-469, T-471 |
 | `E-basic-area-lower` | replayed here | independently re-implemented | not recorded | T-237 |
 | `E-n012-monotonicity-lower` | replayed here | independently re-implemented | not recorded | - |
 
@@ -1660,14 +1660,14 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n005-gobel-upper` | replayed here | independently re-implemented | not recorded | T-237 |
-| `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-n040-gobel-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-gobel-family-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | T-367 |
-| `E-lifted-q2-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-lifted-q7-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-gobel-offcentre-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-n082-gobel-l-upper` | replayed here | independently re-implemented | not recorded | - |
+| `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | T-470 |
+| `E-n040-gobel-upper` | replayed here | independently re-implemented | not recorded | T-472 |
+| `E-gobel-family-upper` | replayed here | independently re-implemented | not recorded | T-472, T-475 |
+| `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | T-367, T-472, T-475 |
+| `E-lifted-q2-upper` | replayed here | independently re-implemented | not recorded | T-473, T-475 |
+| `E-lifted-q7-upper` | replayed here | independently re-implemented | not recorded | T-474 |
+| `E-gobel-offcentre-upper` | replayed here | independently re-implemented | not recorded | T-476 |
+| `E-n082-gobel-l-upper` | replayed here | independently re-implemented | not recorded | T-472 |
 | `E-n011-trump-upper` | replayed here | independently re-implemented | not recorded | T-011 |
 | `E-n029-schadt-numerical` | replayed here | independently re-implemented | not recorded | - |
 | `E-n029-interval-certified-upper` | replayed here | independently re-implemented | not recorded | T-009 |
