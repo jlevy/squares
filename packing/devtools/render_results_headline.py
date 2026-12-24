@@ -18,8 +18,7 @@ and `D-022`.
 
 The framing prose around the block stays outside the markers. The judgement about why
 a reader should care is a person's and revisable; the facts are the register's and are
-not. That is the same split `devtools/render_document_map.py` already makes lower down
-in this document.
+not.
 
 Staleness is decided on what the block *says*, not on its bytes, because `SYNOPSIS.md`
 is prose the Markdown formatter owns and the claims are written in ASCII it rewrites in

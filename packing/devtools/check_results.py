@@ -77,7 +77,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, cast
 
 from devtools.build_bound_citations import RECENT_SINCE
-from devtools.render_document_map import document_link
+from devtools.check_documentation import resolve_entry, resolved_documents
 from devtools.result_status import (
     STATUSES,
     activity_problems,
@@ -715,19 +715,8 @@ def _qualifying_read(review: dict) -> bool:
     )
 
 
-def _document_map_entry(path: str, document_map: dict) -> dict | None:
-    for document in document_map["documents"]:
-        if path == document["path"]:
-            return document
-    pure = PurePosixPath(path)
-    return next(
-        (
-            collection
-            for collection in document_map["collections"]
-            if pure.match(collection["pattern"])
-        ),
-        None,
-    )
+def _document_map_entry(path: str, document_map: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    return resolve_entry(path, document_map)
 
 
 def repository_file_problem(path: str) -> str | None:
@@ -2097,21 +2086,29 @@ def verification_relation(declared: str, derived: str) -> str:
     return "supported"
 
 
-def record_links(document_map: Mapping[str, Any]) -> tuple[str, ...]:
-    """The document map's links to dated records, each written with the record's own title.
+def _document_link(relative: str) -> str:
+    """Format one Markdown link using the target document's own H1 title."""
+    path = REPO / relative
+    match = re.search(r"^#\s+(.+)$", path.read_text(encoding="utf-8"), re.MULTILINE)
+    heading = match.group(1) if match else path.name
+    heading = re.sub(r"(?<=\w)'(?=\w)", "\u2019", heading)
+    return f"[{heading}]({relative})"
 
-    The synopsis's document map links each document by its own H1
-    (`devtools.render_document_map`). A document of `record` authority, such as a review
-    stored as its reviewer wrote it, keeps the result ids it was written with and is never
-    edited to follow a renumbering. When a provisional id is renumbered at a merge, as
-    T-118 became T-101 on 6 October 2026, the record's title still names the old id, so
-    these links are left out of the reader-tier mention check; the renumbered entry's
-    notes say which id the record means.
+
+def record_links(document_map: Mapping[str, Any]) -> tuple[str, ...]:
+    """Links to dated records in the document map, each written with the record's own title.
+
+    A document of `record` authority, such as a review stored as its reviewer wrote it,
+    keeps the result ids it was written with and is never edited to follow a renumbering.
+    When a provisional id is renumbered at a merge, as T-118 became T-101 on 6 October
+    2026, the record's title still names the old id, so quoted links to dated records are
+    left out of the reader-tier mention check; the renumbered entry's notes say which id
+    the record means.
     """
     return tuple(
-        document_link(document["path"])
-        for document in document_map.get("documents", ())
-        if document.get("authority") == "record"
+        _document_link(path)
+        for path, entry in resolved_documents(document_map, REPO).items()
+        if path.endswith(".md") and entry.get("authority") == "record"
     )
 
 

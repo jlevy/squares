@@ -2909,7 +2909,6 @@ uv run --frozen packing-ledger check
 uv run --frozen packing-ledger render
 uv run --frozen python -m devtools.render_defects --check
 uv run --frozen python -m devtools.render_research_tables --check
-uv run --frozen python -m devtools.render_document_map
 uv run --frozen python -m devtools.render_results --update
 uv run --frozen python -m devtools.render_results_headline
 ```
@@ -2918,15 +2917,15 @@ README carries no results tables; the site’s overview renders the results from
 register, the case records and the bibliography (`devtools.render_overview`). Edit the
 records and re-render; a hand edit to a generated view fails its `--check`.
 
-**Creating any durable Markdown file is a two-step change.** Register it in
-[`docs/project/document-map.yaml`](docs/project/document-map.yaml) with its `role`,
-`authority` and `lifecycle`, then run `devtools.render_document_map`, because SYNOPSIS
-carries a generated copy of that map.
-Skipping either step fails `check_documentation` — first with
-`unmapped durable document`, then with `SYNOPSIS.md document map is stale`. This is
-listed here because the requirement is not discoverable from the Markdown: the registry
-is YAML, so grepping `*.md` for a sibling document finds the *rendered* map and not the
-source, which is exactly how it gets missed.
+**Every durable Markdown file is governed by
+[`docs/project/document-map.yaml`](docs/project/document-map.yaml).** Standardized dated
+and subdirectory families (`docs/project/reviews/review-*.md`,
+`docs/project/research/research-*.md`, `docs/project/specs/active/*.md`, and the rest)
+are covered automatically by glob `collections` rules, so adding a file in an existing
+family needs no manual map edit.
+Standalone guides, generated views, and per-file `superseded_by` overrides live under
+`documents:` (where an explicit entry overrides any matching collection default).
+Unmapped files fail `check_documentation` with `unmapped durable document`.
 
 ## Shell Policy
 

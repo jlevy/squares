@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Check durable-document coverage, lifecycle, footers, links, and generated map."""
+"""Check durable-document coverage, lifecycle, footers, links, and layout."""
 
 from __future__ import annotations
 
 import re
 import sys
-from pathlib import Path
+from collections.abc import Mapping
+from pathlib import Path, PurePosixPath
+from typing import Any
 from urllib.parse import unquote
 
-from devtools.render_document_map import MAP, REPO, SYNOPSIS, expected_synopsis, load_map
 from devtools.repo_scope import is_vendored
 from sqpack.yamlio import safe_load
 
+ROOT = Path(__file__).resolve().parents[1]
+#: The repository root. Reader-facing documents live there, not under packing/.
+REPO = ROOT.parent
+MAP = REPO / "docs" / "project" / "document-map.yaml"
 FOOTER = "This document follows common-doc-guidelines.md."
 # `site` is the explainer's render output, gitignored and rebuilt by every run. It is
 # not durable, so it has nothing to be mapped to; the page and the Markdown document
@@ -87,8 +92,50 @@ LAYOUT_PENDING = frozenset(
 )
 
 
-def _matches(pattern: str) -> set[str]:
-    return {path.relative_to(REPO).as_posix() for path in REPO.glob(pattern) if path.is_file()}
+def load_map(map_path: Path | None = None) -> dict[str, Any]:
+    """Load the pure-YAML DocumentMap/v1 payload."""
+    source = MAP if map_path is None else map_path
+    document = safe_load(source.read_text(encoding="utf-8"))
+    return {key: value for key, value in document.items() if key != "softschema"}
+
+
+def _matches(pattern: str, repo: Path | None = None) -> set[str]:
+    root = REPO if repo is None else repo
+    return {path.relative_to(root).as_posix() for path in root.glob(pattern) if path.is_file()}
+
+
+def resolve_entry(path: str, document_map: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    """Resolve one repository-relative path to its effective document-map entry.
+
+    Explicit `documents` entries override matching `collections` rules so an individual
+    superseded record or generated view can specialize its directory default.
+    """
+    for document in document_map.get("documents", ()):
+        if path == document["path"]:
+            return document
+    pure = PurePosixPath(path)
+    return next(
+        (
+            collection
+            for collection in document_map.get("collections", ())
+            if pure.full_match(collection["pattern"])
+        ),
+        None,
+    )
+
+
+def resolved_documents(
+    document_map: Mapping[str, Any], repo: Path | None = None
+) -> dict[str, Mapping[str, Any]]:
+    """Map every covered repository-relative path to its effective document-map entry."""
+    root = REPO if repo is None else repo
+    resolved: dict[str, Mapping[str, Any]] = {}
+    for collection in document_map.get("collections", ()):
+        for relative in _matches(collection["pattern"], root):
+            resolved[relative] = collection
+    for document in document_map.get("documents", ()):
+        resolved[document["path"]] = document
+    return resolved
 
 
 def _frontmatter(path: Path) -> dict:
@@ -241,6 +288,16 @@ def _layout_problems(mapped: set[str]) -> list[str]:
     return problems
 
 
+def _supersession_problems(label: str, entry: Mapping[str, Any]) -> list[str]:
+    problems: list[str] = []
+    replacement = entry.get("superseded_by")
+    if entry["lifecycle"] == "superseded" and not replacement:
+        problems.append(f"{label}: superseded without superseded_by")
+    if replacement and not (REPO / replacement).is_file():
+        problems.append(f"{label}: replacement does not exist: {replacement}")
+    return problems
+
+
 def check() -> list[str]:
     document_map = load_map()
     problems: list[str] = []
@@ -249,45 +306,54 @@ def check() -> list[str]:
     if len(document_paths) != len(set(document_paths)):
         problems.append("document map contains duplicate standalone paths")
 
-    covered = set(document_paths)
+    explicit_paths = set(document_paths)
     for document in documents:
         path = REPO / document["path"]
         if not path.is_file():
             problems.append(f"mapped document does not exist: {document['path']}")
-        replacement = document.get("superseded_by")
-        if document["lifecycle"] == "superseded" and not replacement:
-            problems.append(f"{document['path']}: superseded without superseded_by")
-        if replacement and not (REPO / replacement).is_file():
-            problems.append(f"{document['path']}: replacement does not exist: {replacement}")
+        problems.extend(_supersession_problems(document["path"], document))
 
+    collection_covered: set[str] = set()
     for collection in document_map["collections"]:
         matched = _matches(collection["pattern"])
         if not matched:
             problems.append(f"document collection is empty: {collection['pattern']}")
-        overlap = covered & matched
+        overlap = collection_covered & matched
         if overlap:
-            problems.append(f"document map covers paths more than once: {sorted(overlap)[:3]}")
-        covered |= matched
-        schema = REPO / collection["schema"]
-        if not schema.is_file():
-            problems.append(f"collection schema does not exist: {collection['schema']}")
-        for relative in sorted(matched):
-            try:
-                source = REPO / relative
-                record = (
-                    safe_load(source.read_text(encoding="utf-8"))
-                    if source.suffix in {".yaml", ".yml"}
-                    else _frontmatter(source)
-                )
-                metadata = record["softschema"]
-            except (KeyError, TypeError, ValueError) as error:
-                problems.append(f"{relative}: cannot read softschema metadata: {error}")
-                continue
-            if metadata.get("contract") != collection["contract"]:
+            problems.append(
+                f"document map collections cover paths more than once: {sorted(overlap)[:3]}"
+            )
+        collection_covered |= matched
+        problems.extend(_supersession_problems(collection["pattern"], collection))
+        if "schema" in collection or "contract" in collection:
+            if "schema" not in collection or "contract" not in collection:
                 problems.append(
-                    f"{relative}: contract {metadata.get('contract')!r} does not match "
-                    f"{collection['contract']!r}"
+                    f"collection {collection['pattern']!r} must declare both "
+                    "schema and contract"
                 )
+                continue
+            schema = REPO / collection["schema"]
+            if not schema.is_file():
+                problems.append(f"collection schema does not exist: {collection['schema']}")
+            for relative in sorted(matched):
+                try:
+                    source = REPO / relative
+                    record = (
+                        safe_load(source.read_text(encoding="utf-8"))
+                        if source.suffix in {".yaml", ".yml"}
+                        else _frontmatter(source)
+                    )
+                    metadata = record["softschema"]
+                except (KeyError, TypeError, ValueError) as error:
+                    problems.append(f"{relative}: cannot read softschema metadata: {error}")
+                    continue
+                if metadata.get("contract") != collection["contract"]:
+                    problems.append(
+                        f"{relative}: contract {metadata.get('contract')!r} does not match "
+                        f"{collection['contract']!r}"
+                    )
+
+    covered = explicit_paths | collection_covered
 
     excluded: set[str] = set()
     for exclusion in document_map["exclusions"]:
@@ -337,10 +403,13 @@ def check() -> list[str]:
         problems.extend(_main_link_problems(template))
     problems.extend(_layout_problems(covered & actual))
 
+    resolved = resolved_documents(document_map, REPO)
     current_paths = {
-        item["path"]
-        for item in documents
-        if item["authority"] in {"definitive", "current"} and item["role"] != "plan"
+        relative
+        for relative, entry in resolved.items()
+        if relative in actual
+        and entry["authority"] in {"definitive", "current"}
+        and entry["role"] != "plan"
     }
     for relative in sorted(current_paths):
         lowered = (REPO / relative).read_text(encoding="utf-8").lower()
@@ -352,12 +421,6 @@ def check() -> list[str]:
         if "role: exact_solution" in lowered:
             problems.append(f"{relative}: retired exact_solution resource role")
 
-    current = SYNOPSIS.read_text(encoding="utf-8")
-    try:
-        if current != expected_synopsis(current, document_map):
-            problems.append("SYNOPSIS.md document map is stale")
-    except ValueError as error:
-        problems.append(str(error))
     if MAP.relative_to(REPO).as_posix() != "docs/project/document-map.yaml":
         problems.append("document-map location drifted from its public contract")
     return problems
@@ -370,9 +433,7 @@ def main() -> int:
             print(f"FAIL {problem}", file=sys.stderr)
         return 1
     document_map = load_map()
-    count = len(document_map["documents"]) + sum(
-        len(_matches(collection["pattern"])) for collection in document_map["collections"]
-    )
+    count = len(resolved_documents(document_map, REPO))
     print(f"  documentation map covers {count} durable documents; footers and links resolve")
     return 0
 
