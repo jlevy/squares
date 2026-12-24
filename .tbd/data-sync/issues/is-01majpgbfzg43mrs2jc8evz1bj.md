@@ -5,7 +5,7 @@ title: suite-c runs at the edge of its 900 s limit and fails by timing on record
 kind: bug
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-ci9wlv
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T00:16:37.885Z
-updated_at: 2026-12-24T12:52:25.077Z
+updated_at: 2026-12-24T13:11:05.574Z
 started_at: 2026-12-24T11:29:10.279Z
 ---
 Hosted `suite-c` (fast behavioral tests, shard C) runs at the edge of its 900 s command limit and fails by timing on record-only branches. Measured job wall on intake PR heads, 23 Dec 2026 (UTC start): e92cc735 978 s pass; d0135a12 686 s pass; aed7b4b2 892 s pass; 8a2a88bb 975 s FAIL (one test over the 45 s ceiling: tests/test_render_poster_n1024.py::test_site_posters_three_card_wiring_and_default_invariance 51.35 s; shard 895.2 s); 3d950eb9 765 s pass; b3b1f4d4 982 s FAIL (shard timed out at 901.1 s); 2e83856a 598 s pass. Earlier the same day: PR 1389 head 911ace71 and PR 1394 head dd493521 timed out at 900 s, PR 1374 failed a 45 s per-test ceiling at 50.18 s. Shards a, b, d ran 465 to 828 s on the same heads. Every failure was on a branch changing only YAML records; each passed on the next real commit; none was re-run. OR-17 (a wall ceiling per gate) and OR-14 apply: shard C needs rebalancing or the ceiling needs headroom. No code changed by the intake session.
@@ -49,3 +49,5 @@ OWNER'S OPTIONS (not taken).
 (a, further) The renderer has more of the same: packets() asks path_kind twice per artifact for each of 17,046 steps, and a chain step is rendered once per page it appears on. Those touch the partial-checkout tests' seams, so they were left.
 
 Measuring scripts are scratch, not retained: progress_summary.py and shard_totals.py (read reachable-progress JSONL), profile_results.py, render_and_check.py under the lane's scratch directory. A retained reader of the timing artifacts would be worth a bead of its own.
+
+HOSTED RESULT on PR 1433 head 66561b82 (run 51587717563; 59 check runs: 31 success, 28 skipped, none failed, none re-run). suite-c drew a slow runner again (collection 28.4 s, test_negative_controls 194 s, test-wall sum 3384 s, the slowest of the six runs read) and passed with the command at 899.7 s of 900: job 12:53:25 to 13:09:59, 994 s. The result-pages setup was 237.5 s against 287.0, 295.8 and 293.2 s on PR 1420's three slow runs, so the memo is worth about 55 s there, and tests/test_site_head.py ran whole in 584 s. Without it this run would have ended near 955 s. A margin of 0.3 s is not a fix: the shard still needs option (b) or (c). Shards a, b, d on the same head: 487, 533 and 626 s.
