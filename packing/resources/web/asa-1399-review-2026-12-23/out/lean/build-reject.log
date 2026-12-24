@@ -1,0 +1,36 @@
+ℹ [4054/4057] Replayed R1399Bridge
+info: r1399/R1399Bridge.lean:174:0: 'R1399.packs_iff_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:175:0: 'R1399.fits_iff_fitsCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:176:0: 'R1399.main_iff_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:177:0: 'R1399.range_iff_claimRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:178:0: 'R1399.claim_iff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: r1399/R1399Bridge.lean:179:0: 'R1399.first_of_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [4056/4057] Building R1399Reject (1.1s)
+trace: .> LEAN_PATH=build/lean/.lake/packages/Cli/.lake/build/lib/lean:build/lean/.lake/packages/batteries/.lake/build/lib/lean:build/lean/.lake/packages/Qq/.lake/build/lib/lean:build/lean/.lake/packages/aesop/.lake/build/lib/lean:build/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:build/lean/.lake/packages/importGraph/.lake/build/lib/lean:build/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:build/lean/.lake/packages/plausible/.lake/build/lib/lean:build/lean/.lake/packages/mathlib/.lake/build/lib/lean:build/lean/.lake/build/lib/lean elan/toolchains/leanprover--lean4---v4.37.1/bin/lean build/lean/r1399/R1399Reject.lean -o build/lean/.lake/build/lib/lean/R1399Reject.olean -i build/lean/.lake/build/lib/lean/R1399Reject.ilean -c build/lean/.lake/build/ir/R1399Reject.c --setup build/lean/.lake/build/ir/R1399Reject.setup.json --json
+error: r1399/R1399Reject.lean:12:88: Type mismatch
+  h
+has type
+  SourceMain
+but is expected to have type
+  ∀ (k : ℕ), 24 ≤ k → IsLeast {L | Packs (k ^ 2 - 9) L} ↑k
+error: r1399/R1399Reject.lean:15:88: Type mismatch
+  h
+has type
+  SourceMain
+but is expected to have type
+  ∀ (k : ℕ), 23 ≤ k → IsLeast {L | Packs (k ^ 2 - 8) L} ↑k
+error: r1399/R1399Reject.lean:18:100: Type mismatch
+  h
+has type
+  SourceMain
+but is expected to have type
+  ∀ (k : ℕ), 24 ≤ k → IsLeast {L | Packs (k ^ 2 - 8) L} (↑k - 1)
+error: r1399/R1399Reject.lean:21:88: Type mismatch
+  h
+has type
+  SourceMain
+but is expected to have type
+  ∀ (k : ℕ), 24 ≤ k → IsLeast {L | Packs (k ^ 2 + 1) L} ↑k
+Some required targets logged failures:
+- R1399Reject
+error: build failed

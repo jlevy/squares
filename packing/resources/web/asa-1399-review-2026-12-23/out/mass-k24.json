@@ -1,0 +1,10 @@
+[
+ {
+  "side": 24,
+  "K2_minus_mass": "4950900578776/618475290624",
+  "K2_minus_mass_float": 8.005009502935637,
+  "mass_below_K2_minus_8": true,
+  "diagonal_symmetric": true,
+  "mirror_symmetric": true
+ }
+]

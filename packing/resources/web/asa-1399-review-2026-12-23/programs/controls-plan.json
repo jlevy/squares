@@ -1,0 +1,18 @@
+{
+  "lane": "lane-r1399",
+  "issue": 1399,
+  "frozen_before": "the source repository was cloned",
+  "controls": {
+    "K1": "register and standing-manifest consistency over 81 counts, k = 24..32",
+    "K2": "Lean bridge between the source's Packs and R1399Reference",
+    "K3": "neighbouring wrong statements refused: k^2 - 9, k >= 23, side k - 1",
+    "K4": "axiom report live: sorryAx, native_decide axiom, none for decide +kernel",
+    "K5": "word search live on a planted file",
+    "K6": "custody check reports one changed digit",
+    "K7": "clean-room: exact total mass of each certificate; square inequality on declared coverage",
+    "K8": "clean-room: densities scaled down are caught by a square of measure below 1",
+    "K9": "clean-room: a planted zero cell is found",
+    "K10": "clean-room: two upright squares sharing an edge on an integer line, sum against the mass of the union, under the proof's own rule"
+  },
+  "limits": {"cpu_hours_lane": 10, "cpu_minutes_single": 60, "rss_gib": 6}
+}

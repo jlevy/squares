@@ -1,0 +1,61 @@
+def SqCover.unitSquare (c : Prod Real Real) (θ : Real) : Set (Prod Real Real) :=
+  Set.ofPred
+    (fun (q : Prod Real Real) =>
+    And
+      (LE.le
+        (abs
+          (HAdd.hAdd (HMul.hMul (HSub.hSub (Prod.fst q) (Prod.fst c)) (Real.cos θ))
+            (HMul.hMul (HSub.hSub (Prod.snd q) (Prod.snd c)) (Real.sin θ))))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)))
+      (LE.le
+        (abs
+          (HSub.hSub (HMul.hMul (HSub.hSub (Prod.snd q) (Prod.snd c)) (Real.cos θ))
+            (HMul.hMul (HSub.hSub (Prod.fst q) (Prod.fst c)) (Real.sin θ))))
+        (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+
+def SqCover.Packs (n : Nat) (a._@._internal._hyg.0 : Real) : Prop :=
+  Exists
+    (fun (c : Fin n → Prod Real Real) =>
+    Exists
+      (fun (θ : Fin n → Real) =>
+      And
+        (forall (i : Fin n),
+        LE.le (SqCover.unitSquare (c i) (θ i))
+          (SProd.sprod (Set.Icc (OfNat.ofNat 0) a._@._internal._hyg.0) (Set.Icc (OfNat.ofNat 0) a._@._internal._hyg.0)))
+        (forall (i j : Fin n),
+        Ne i j → Disjoint (interior (SqCover.unitSquare (c i) (θ i))) (interior (SqCover.unitSquare (c j) (θ j))))))
+
+theorem SqCover.isLeast_of_tests :
+  forall {T : SqCover.Tab} {n m : Nat},
+  LE.le n (HPow.hPow (SqCover.Tab.K T) (OfNat.ofNat 2)) → Eq (SqCover.tabOK T) Bool.true → Eq (SqCover.linOK T)
+      Bool.true →
+  Eq (SqCover.massOK T n) Bool.true → (forall (J : Nat),
+    LT.lt J (HAdd.hAdd (HDiv.hDiv (SqCover.Tab.K T) (OfNat.ofNat 2)) (OfNat.ofNat 1)) → Eq
+      (SqCover.checkRow T SqCover.noSkip m J) Bool.true) →
+  IsLeast (Set.ofPred (fun (L : Real) => SqCover.Packs n L)) (Nat.cast (SqCover.Tab.K T)) :=
+  _
+
+theorem SqCover.isLeast_large :
+  forall {T : SqCover.Tab} {m : Nat},
+  Eq (SqCover.tabOK T) Bool.true → Eq (SqCover.linOK T) Bool.true → Eq (SqCover.perOK T) Bool.true → Eq
+      (SqCover.midOK T) Bool.true →
+  Eq (SqCover.totOK T) Bool.true → (forall (j : Nat),
+    LT.lt j (OfNat.ofNat 12) → Eq (SqCover.rowOK T j) Bool.true) →
+  (forall (J : Nat), LT.lt J (OfNat.ofNat 14) → Eq (SqCover.checkRow T SqCover.ruleP m J) Bool.true) → (forall {K :
+      Nat},
+  LE.le (OfNat.ofNat 26) K → IsLeast
+    (Set.ofPred (fun (L : Real) => SqCover.Packs (HSub.hSub (HPow.hPow K (OfNat.ofNat 2)) (OfNat.ofNat 8)) L))
+    (Nat.cast K)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 39035 declarations with no errors
+
+real	1m26.447s
+user	0m44.989s
+sys	0m0.267s
