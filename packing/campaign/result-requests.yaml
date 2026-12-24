@@ -54320,31 +54320,60 @@ issues:
     nanoda with 39,035 declarations (F3); the three masses as exact rationals by a program
     of its own, the covering inequality for every upright square, and no tilted square
     below 1 among 1.8 million sampled (F6); and the number and place of the 54
-    native_decide evaluations. Replayed there at the merged head: 28 of the 54, all true;
-    the 26 searches not replayed (7 of k = 24, 7 of k = 25, 12 of the pattern) are priced
-    at 19,174 s by the author's log, and the replay continues under think-v1dc. On the C
-    checker, exact/verify_exact.c: it was compiled and run there on the certificate for k
-    = 24 and printed PROVED with every count equal to the author's log; a planted bad
-    certificate was stopped after 10.5 CPU-minutes without output, so, in the review's
-    words, "this review has no evidence of its own that the program rejects a bad
-    certificate" (F10); and its bound functions, about 200 lines, and the direction of
-    every rounding were not audited. On whether the checkers are general, a section
-    written at the coordinator's request because #1405 uses them at this pin (F11): both
-    read the side K from a FINITE certificate and neither names 24, 25 or 8; the C checker
-    requires 6 ≤ K ≤ 30, so a certificate for K = 23 runs through it unmodified, with 12
-    start columns; the Lean soundness theorem holds for an arbitrary table and is
-    kernel-checked, and another side needs new data and search modules and new compiled
-    evaluations. The review does not examine #1405. Not checked there: the C checker on
-    the other two certificates, the double-precision checkers and their logs, the Coq
-    folder, and the author's statement that no file of T-443 or T-458 was used. F9 is
-    disclosure: the reviewer, Claude Fable 5.2, and the producer, Claude Opus 5.6, are of
-    one model family. It registers nothing; triage stays pending, the result stays queued
-    on think-bqrb, and every owner question stays open, the review's seven among them: the
-    evidence class, whether a replay on a second machine is enough for native_decide or an
-    independent implementation is wanted, credit, novelty against Karakuş and Ryu, what
-    the entry covers, what to ask the author, and whether a reviewer of another system is
-    wanted.
+    native_decide evaluations. Replayed there as of the head that #1406 merged, at 01:19Z
+    on 24 December 2026: 28 of the 54, all true; the 26 searches not replayed then (7 of k
+    = 24, 7 of k = 25, 12 of the pattern) were priced at 19,174 s by the author's log.
+    That count is dated: the replay went on under think-v1dc and reached all 54, as the
+    note below records. On the C checker, exact/verify_exact.c: it was compiled and run
+    there on the certificate for k = 24 and printed PROVED with every count equal to the
+    author's log; a planted bad certificate was stopped after 10.5 CPU-minutes without
+    output, so, in the review's words, "this review has no evidence of its own that the
+    program rejects a bad certificate" (F10); and its bound functions, about 200 lines,
+    and the direction of every rounding were not audited. On whether the checkers are
+    general, a section written at the coordinator's request because #1405 uses them at
+    this pin (F11): both read the side K from a FINITE certificate and neither names 24,
+    25 or 8; the C checker requires 6 ≤ K ≤ 30, so a certificate for K = 23 runs through
+    it unmodified, with 12 start columns; the Lean soundness theorem holds for an
+    arbitrary table and is kernel-checked, and another side needs new data and search
+    modules and new compiled evaluations. The review does not examine #1405. Not checked
+    there: the C checker on the other two certificates, the double-precision checkers and
+    their logs, the Coq folder, and the author's statement that no file of T-443 or T-458
+    was used. F9 is disclosure: the reviewer, Claude Fable 5.2, and the producer, Claude
+    Opus 5.6, are of one model family. It registers nothing; triage stays pending, the
+    result stays queued on think-bqrb, and every owner question stays open, the review's
+    seven among them: the evidence class, whether a replay on a second machine is enough
+    for native_decide or an independent implementation is wanted, credit, novelty against
+    Karakuş and Ryu, what the entry covers, what to ask the author, and whether a reviewer
+    of another system is wanted.
 
+    The review's addendum is on main, recorded here on 24 December 2026 (think-z6y2,
+    lane-t1385): "Addendum, 2026-12-24: The Replay of All 54 Evaluations" at the end of
+    the same review document, with receipts in
+    packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/, merged in
+    #1413 and written by the same lane, which "was not blind to the review". As it states:
+    "All 54 evaluations returned `true` here. None failed and none was stopped.
+    `SqCover.main` and `SqCover.main_range` were then built here from them." The 40
+    searches (13 for k = 24, 13 for k = 25, 14 for the pattern) and the 14 tests took
+    19,834 CPU-seconds against 25,642 s in the author's log for the searches, each search
+    once, on one core, from the source at the pin unmodified. The axiom report for
+    SqCover.main and SqCover.main_range is propext, Classical.choice, Quot.sound and 54
+    distinct axioms made by native_decide, one for each evaluation, and no other; the
+    source's own Axioms.lean gave 239 lines equal to the source's lean/axioms.txt line for
+    line. The lane used about 8.5 of its 10 CPU-hours. What the addendum says the replay
+    is evidence of: a second machine compiled the same sources with the same toolchain and
+    computed the same 54 Booleans, so the author's log does not report results the pinned
+    sources do not produce; each of the 54 "is still an axiom to Lean's kernel"; and "It
+    is a replay, not a second method." Not checked there: leanchecker or a second kernel
+    over the theorem with its 54 evaluation axioms (nanoda checked the two conditional
+    theorems only), and tilted squares remain covered by this review's own programs at
+    sample points only, with no rigorous clean-room check of them. The source's C checker,
+    which the review ran once and did not audit, has since been audited in the review of
+    #1405, docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md (#1411),
+    whose findings F4 to F8 are marked as bearing on this issue, with the limits the note
+    on the entry for #1405 states; the addendum "neither repeats nor checks it". The
+    addendum registers nothing and assigns no rung; triage stays pending, the result stays
+    queued on think-bqrb, and every owner question stays open, the review's question 1 now
+    with all 54 replayed.
 - number: 1402
   title: 'Four strict lower bounds at 1012–1015 and sharper uniform contraction budgets: registration
     request'
@@ -54667,6 +54696,55 @@ issues:
     pseudonym for the rest, and the AI disclosure that names no model; the wording on
     novelty against #1399, which stops at k = 24, and T-441 and T-458; and the scope in
     results.yaml of a single count beyond 324.
+
+    The stage 4 review is on main, recorded here on 24 December 2026 (think-z6y2,
+    lane-t1385): docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md
+    (lane-r1405, think-85jv; receipts in
+    packing/resources/web/tessera-1405-review-2026-12-24/), merged in #1411 and made
+    against main at 85f32eaf16 on the checker at asa20261224/squares-k2-minus-8,
+    c393827610a703c1f017c534c4a9905e49971070. It is a review without the witness: its
+    session's proxy refused both attachments, one attempt each. Its verdict, as it states
+    it: "The claim s(521) = 23 is not checked: the witness could not be fetched. Nothing
+    found here contradicts it. The checker it names is general in the side, side 23 lies
+    inside every hypothesis of that checker and of its written proof, and this review
+    found no defect in the checker by reading all of it, by testing its bounds against
+    exact values, and by feeding it planted certificates, none of which it accepted." F1,
+    blocking: unverified are the witness's digest, its mass, the twelve column runs, the
+    equality of the archive's checker with the pinned file, and everything in the comment.
+    Verified there: consistency with main, standing side 23 at 521 to 529 and lower bounds
+    22.9589 (T-441) and 22.9587 (T-458 at k = 23) at 521 (F2), which agrees with this
+    entry's triage note; and that the stated numbers fit each other and the checker, 529
+    less the stated mass being 8.0039998…, so that the program would print c = 8 and
+    s(521), with twelve start columns and the program's tick (F3), "not a check of the
+    witness". The audit of exact/verify_exact.c at the pin, 381 lines: the checker is
+    general in the side and side 23 is inside every hypothesis of it and of PROOF.md, with
+    two synthetic files of side 23 run (F4); no defect found by reading all of it against
+    PROOF.md, "verified by reading, not formally", by one reader of the same model family
+    as its author, with the rounding budget of PROOF.md 5.6 not derived again (F5); its
+    bounds were below exact values on 7,014 boxes, and of four checkers with a planted
+    error in the bounds three were detected and the fourth, a dropped second-order
+    remainder, was not, so the test "says nothing about the remainder constants" (F7); the
+    checker is slow and silent on the way to a rejection, which explains the planted
+    control of the review of #1399 that gave no result (F8); a build without the sanitizer
+    options is not covered (F10); and the comment's second program,
+    k24_k25/verify_finite_b.c, is the same inequalities in IEEE double precision with
+    estimated tolerances, "not interval arithmetic", a second implementation by the same
+    author and not a second method (F9). The controls, in one sentence: of eight planted
+    bad certificates none was accepted, five refused on reading, two rejected after a
+    search with "REJECTED: open boxes", and one that printed 43 open boxes and was killed
+    by the lane's limit of 1,200 CPU-seconds before the word REJECTED (F6). Not checked
+    there, beyond the witness: a formal proof of the checker, a full run of it by this
+    lane, the checker under OpenMP, the pattern certificate's path, the comment's "exact
+    spatial debit criterion", and priority. The review holds five questions for the
+    reporter, which its lane did not post: where the witness and the twelve logs can be
+    read, whether there was one complete run or twelve partial ones, whether the archive's
+    checker is byte for byte the pinned file, what the "seed by asa.jp" is, and which
+    models the AI agents were. It registers nothing; triage stays pending, the result
+    stays queued on think-quz9, and every owner question stays open, the review's seven
+    among them: how the witness is obtained, the evidence class, credit between a
+    pseudonym and asa.jp, whether the audit carries to the entry of #1399, whether a Lean
+    proof is wanted for side 23, the relation of the two issues, and whether a reviewer of
+    another system is wanted.
 - number: 1410
   title: Where is the n=738 layout behind 27.6569702?
   author: viftode4
