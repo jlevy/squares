@@ -5,7 +5,7 @@ title: Stage-4 review of issue 1402 (lower bounds at 1012-1015, contraction budg
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1402
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T22:56:21.701Z
-updated_at: 2026-12-23T23:45:41.688Z
+updated_at: 2026-12-24T00:21:45.581Z
 started_at: 2026-12-23T22:56:53.733Z
 ---
 
@@ -43,3 +43,5 @@ Owner questions (none decided): (1) the material: ask the author for a repositor
 Outside this issue: the case pages for 1014..1016 show T-180 because devtools.assemble_n1024_lower_bounds applies neither T-458 nor T-462 (see also think-d68y).
 
 Cost: under 3 CPU-minutes of review computation; local validation about 28 CPU-minutes (--edit ran at 4 jobs under load, before the lane noticed; --records at 1 job).
+
+Final state, 2026-12-24 00:22 UTC: PR 1408 (draft, label intake), head addb3acd5e3e02fe44f72f7023d6b76ac0eb3b23, contains origin/main 22c8bafe75. Hosted CI on the head: 16 of 16 non-skipped checks success (validate, typecheck, suite-a..d, frontend, geometry, sweeps, measure-verifier, macos-portability, scope, overview, merges-into-base, pages-required, packing-required); no timing failure. Local: packing-validate --edit (exit 0, before the merge of main) and --records (exit 0, after it). Duplicate guard before first and final push: no other review of issue 1402 in open PRs, remote branches or main. Worktree and scratch files removed. Bead left open for the coordinator.
