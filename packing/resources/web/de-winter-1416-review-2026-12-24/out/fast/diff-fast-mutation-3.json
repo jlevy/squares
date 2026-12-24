@@ -1,0 +1,24 @@
+{
+ "seed": 1416,
+ "side": 22,
+ "c": 8,
+ "start_columns": 11,
+ "random_boxes": {
+  "boxes": 400,
+  "with_a_bound": 400,
+  "bound_positive": 393,
+  "small_tilt_bound_is_the_larger": 149,
+  "first_order_bound_is_the_larger": 251,
+  "violations": 0,
+  "least_exact_minus_bound_ticks": 16441.281430700248,
+  "cpu_seconds": 25.2
+ },
+ "accepted_boxes": {
+  "boxes": 403,
+  "start_boxes_left_out_because_the_search_left_a_box_open": 0,
+  "violations": 0,
+  "least_exact_minus_bound_ticks": 46631897654.91505,
+  "cpu_seconds": 19.0
+ },
+ "first_violations": []
+}

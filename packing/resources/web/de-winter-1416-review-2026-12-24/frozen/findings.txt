@@ -1,0 +1,89 @@
+Findings of the stage 4 review of issue 1416 (lane-r1416), frozen before the review
+document was written. 2026-12-24 UTC. Receipts under out/.
+
+F1  The complete run reproduces (verified here). The unmodified checker, built here with
+    gcc 13.3.0 and the two sanitizer options, without -march=native and without OpenMP,
+    one process on one core, on the unmodified table: 11 start columns, 538,222,840
+    bounds, 237,279,648 accepted boxes, 197,880 special, open 0, smallest accepted bound
+    482 ticks, last line "PROVED: s(22^2-8) = s(476) = 22", exit 0, 1,162.9 CPU-s. Every
+    line equals the author's two logs apart from the seconds (out/c/k22-complete.log).
+
+F2  Identity (verified here). Commit 97b89e9a5198...; table SHA-256 55854bd3...78ed and
+    checker SHA-256 b6b4fd2e...6efc as stated; the checker equals the pin c393827 of
+    asa.jp byte for byte (one Git blob), which is the file the 1405 review read in full.
+    Both checksum lists of the folder agree with the files (out/identity.txt).
+
+F3  The table, without the checker (verified here). FINITE 22 12 2^32; 132 x 132 cell
+    densities, 11 line rows of 132; every entry from 0 to 2^35 (largest 6.13 as a density;
+    2,188 zero cells); symmetric in the diagonal. Mass 36798468062413/77309411328 =
+    475.9895002471..., by three programs; 476 less the mass is 811729715/77309411328 =
+    0.0104997...; 484 less the mass is 8.0104997..., so c = 8 and n = 476.
+
+F4  Points outside the checker (verified here; evidence at points only). Every upright
+    square: 254,016 one-sided limits, none below 1, least excess 6.095e-5, at the corner.
+    9,312 exact squares (corners, walls, lines, 45 degrees, random): none below 1. 400,000
+    sampled squares with descent and 40 exact rechecks: none below 1, least 1 + 2.594e-5.
+
+F5  How little the sampling shows (verified here). The folder's earlier table
+    original/trials/side22-before.txt, which its README calls invalid, passes all three
+    of the point checks of F4 (no square below 1 in 254,016 upright limits, 9,272 exact
+    squares, 400,000 sampled squares). It is invalid: the folder's search stops on it,
+    and this lane's exact evaluator finds a square with measure 1 - 1.37e-9 next to the
+    reported box. So F4 would not see a violation of that depth, and the claim rests on
+    the exhaustive run of F1, not on F4.
+
+F6  The checker refuses this table's neighbours (verified here). Corner block zeroed,
+    start column 0: 90 open-box lines, "open 4371", "REJECTED: open boxes", 102.0 CPU-s;
+    the evaluator finds 62 of 9,272 squares below 1 on that table. Asymmetric, too large,
+    negative: refused on reading. Cell densities times 1001/1000: mass 476.2915, the mass
+    line says c = 7, column 0 accepted, "PARTIAL RUN ... no claim".
+
+F7  The checker's bounds against exact values on this table (verified here). 1,000 random
+    boxes and 1,001 accepted boxes: no bound above an exact value; least difference
+    16,423.8 ticks against the 16,384 subtracted. The limits of this test are those of
+    the 1405 review: it does not see a second-order remainder (its M2).
+
+F8  The record on main (verified here). Standing side 22 at 476 to 484, tier grid;
+    lower bounds at 476: 21957/1000 (T-441, from issue 1330) and 9661/440 = 21.9568
+    (T-458 at k = 22). No contradiction. One count would be new. With issue 1399
+    (k >= 24) and issue 1405 (k = 23, not checked: its witness was not read) the family
+    s(k^2 - 8) = k would be left open for 8 <= k <= 21, where the grid is the standing
+    packing; for k <= 7 a packing below k stands.
+
+F9  Relation to asa.jp's table for side 24 (verified here). No non-zero cell of the
+    table equals the cell of the side-24 table at the same place (1,970 of 17,424 cells
+    are equal, all of them zero in both); the largest difference is 0.118 as a density.
+    The plain cut of the side-24 table to side 22 has mass 476.3126, at least 476, so it
+    is no certificate for 476 (c = 7), though no sampled square of it is below 1.
+
+F10 The faster check (reported apart; the claim does not use it). src/replay.c and
+    src/search.c, built here without -march=native and without OpenMP: the guided replay
+    prints the author's count line (470,448 roots, 34,759,717 splits, 28,010,571 first,
+    7,137,901 paired, 81,693 outside, open 0, minimum 7,899) and PASS in 82.5 CPU-s; the
+    search without the guide rebuilds the guide byte for byte (SHA-256 c00e3582...) in
+    159.8 CPU-s; run.py as shipped, one worker: PASS, 69.8 CPU-s. The estimate
+    (PROOF.md, the crossing lemma and its use): read, and found sound as an argument;
+    the rounding paragraphs were read and not derived again; cover.h was read in its
+    changed part (edge, prepare, tables) and not line by line against every allowance.
+    Differential test through this lane's shim: 1,000 random boxes and 1,002 leaves of
+    the guide, no bound above an exact value, least difference 16,423.8 ticks. Of three
+    planted errors in the estimate, two were detected (the crossing charge set to zero;
+    the charge cut to a quarter) and one was not (the half-diagonal jump dropped).
+
+F11 Lean (not replayed). original/lean is asa.jp's project cut down to what side 22
+    imports, with those 27 Lean files, the lakefile, manifest and toolchain byte-equal
+    to the pin, Packing.lean and Theorem.lean among them. New: Data22, Basic22, 72
+    modules of two cell tests, Cells22, Blocks22 (theorem SqCover.Block22.verified :
+    IsLeast {L | Packs 476 L} 22), Motion22. 148 native_decide (4 tests, 144 cells); no
+    sorry, axiom, unsafe, extern, implemented_by, macro. By the author's receipts the 72
+    modules took 16,331 CPU-s. No toolchain 4.37.1 or Mathlib is kept here; not built.
+
+F12 Disclosure. Reviewer Claude Fable 5.2. Checker and its proof: Claude Opus 5.6. The
+    second machine's runs: Claude Opus 5.6. The audit of the checker this review leans
+    on: Claude Fable 5.2. One family. The table, the faster check and the Lean data:
+    GPT-6.3 Astra, by the issue.
+
+F13 Slips of this lane, none changing a result: the 1399 lane's loader refused side 22
+    (it asks for 12 line rows) and was wrapped; a count of equal non-zero cells was
+    added to r1416_table.py after its freeze; three spot runs were started with an
+    unset variable, failed at once and were run again.

@@ -1,0 +1,11 @@
+--- src/cover.h
++++ src/cover.h
+@@ -142,7 +142,7 @@
+   carry(&jx);carry(&jy);carry(&jx);carry(&jy);
+   /* At each interpolation time, only one side of each crossing can
+      contribute. Integrate the linear displacement cap from 0 to 1. */
+-  i64 cx=min64(TON,(rhx+1)>>1),cy=min64(TON,(rhy+1)>>1);
++  i64 cx=min64(TON,(rhx+1)>>3),cy=min64(TON,(rhy+1)>>3);
+   e->I=I; e->K=K; e->P=P;
+   e->J=(i128)jx.total*cx+(i128)jy.total*cy;
+   e->A=shup((i128)jx.sumA*cx+(i128)jy.sumA*cy,8);

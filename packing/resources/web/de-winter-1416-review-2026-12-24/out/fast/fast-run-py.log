@@ -1,0 +1,23 @@
+# 2026-12-24T09:23:38Z run.py --workers 1, as shipped: python -I -B, empty environment but PATH and TMPDIR, no network interface, limit 1200 CPU-s per process
+# run.py sha256 d9f0005195bf521ba9ea433cec7752aa021f67f523677e954037a3f8ccbf604a
+Compiling replay.c with signed overflow and shift traps enabled.
+Checking all regions from the supplied splits.
+Workers: 1
+K^2 - total mass = 4954296162712 / 618475290624 = 8.010499752889801..., so c = 8
+column  1/11  certified 2859211  outside 3891
+column  2/11  certified 6005132  outside 8341
+column  3/11  certified 9204273  outside 12264
+column  4/11  certified 12618455  outside 15969
+column  5/11  certified 15747177  outside 19890
+column  6/11  certified 19424929  outside 24037
+column  7/11  certified 22825914  outside 28056
+column  8/11  certified 26465487  outside 31997
+column  9/11  certified 30299701  outside 35988
+column 10/11  certified 34004156  outside 39690
+column 11/11  certified 35148472  outside 81693
+roots 470448 splits 34759717 first 28010571 paired 7137901 outside 81693 open 0 minimum 7899
+PASS: s(476) = 22
+Verification took 67.45 seconds elapsed. Total including setup 70.17 seconds.
+CPU seconds across workers 67.26 for the checker, 69.84 including setup.
+# user 69.798 s, sys 0.123 s, wall 70.233 s
+# exit 0

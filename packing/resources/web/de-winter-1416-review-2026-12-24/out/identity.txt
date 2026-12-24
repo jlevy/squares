@@ -1,0 +1,47 @@
+# Identity of the material of issue 1416, as read on 2026-12-24 (lane-r1416).
+JoostdeWinter/square-packing   commit 97b89e9a519832ac046898290b77a35e8565c92a   tree 4ec078cb73824be3ee0890d4bb112636e46cd68d
+  committed 2026-12-24T09:06:48+01:00, "Add a proof that s(476) = 22"; head of the default branch when cloned at 09:02Z
+  folder s476_proof: tree a56346d24ed97a4df2a94b2d212859521044d40b, 329 files, 12 MB, LICENSE MIT (Copyright (c) 2026 asa.jp)
+asa20261224/squares-k2-minus-8   commit c393827610a703c1f017c534c4a9905e49971070   tree fa5e8ca1f9527329113a8fd8a3e0f0a742734e7b
+
+SHA-256 of files of s476_proof (written out of Git objects, no checkout):
+55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed  original/certificates/cover_k22.txt   (174,710 bytes; equals the issue)
+55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed  original/lean/certificates/cover_k22.txt
+b6b4fd2e05813b34abff773b9c907656f91541847c5e6ef86c1dc896221a6efc  original/certificates/verify_exact.c   (equals the issue)
+b476897d31879dfc99243da28461c0ba05b0f39641e6f98faf1c139f14afea91  original/certificates/verify_finite_b.c
+c0e3e8a9b899156304c89a30f67b346a5ebc033f0ba761d0763f32ab08ffc6c1  original/PROOF.md
+9feda9d5356688a215b9ebaf40a2615b00db6388752ead496ffec0eaaf70a754  original/trials/side22-before.txt
+53fe71696b6ecd8b970adc31c2a7fd7ed0c6fcce9bb08f886bad72988730af0a  original/lean/SqCover/Packing.lean
+363d15b800a6a597fc8f62e04278588d217cf499ef1a9bd294546eb308fc2a8c  original/lean/SqCover/Theorem.lean
+aef0ce6d3db9300f78b6204235060daf3171027f56f9fb6fb724729baa1a3954  original/lean/SqCheck/Checker.lean
+8d6decc3752aa0379eb0384a3d1b760a5ed87572cf6eed6ebb5c110bc94e870e  SHA256SUMS
+39042391d4e9b9bd9527a6ccb97491170e1e2014e4e3e3f3aa4aac198982eb12  README.md
+627a9a2299923730a64f956b479c73595e14dcd66c32c219e16bfbc7eea769c2  DETAILS.md
+e810f9904729005846bba2284834f1a6d0272c65e88a1532b6cdd1bd513e4288  PROOF.md
+d9f0005195bf521ba9ea433cec7752aa021f67f523677e954037a3f8ccbf604a  run.py
+6dc131cec86585558550ed529f0c1465a40078103d886218b3f052fcfeae9819  src/cover.h
+98d79ca5f7c5de0bf83840a3c9610347a9e7cbd50417b49a73a43cac753ba05f  src/replay.c
+40fbdbb984a897b9b2a5eafb2f39daa35959118a859e495bbd62f00a2718e4ae  src/search.c
+842af836b72c2f0ea77e63f58b0ac9ec394b27abe971b4bceb38f921b6e01b37  guide.xz   (8,968,648 bytes)
+c00e35823dbbeff829bae74f90a85dbf21afacfa886564b2e7d5f5d617a1cc82  guide.xz unpacked   (70,460,330 bytes; equals DETAILS.md)
+
+Byte comparisons (cmp), all equal:
+  s476_proof/original/certificates/verify_exact.c     = asa pin exact/verify_exact.c      (Git blob a9735c7da69d9365d7e8e7276c47dd0cd55ee613 in both)
+  s476_proof/original/certificates/verify_finite_b.c  = asa pin k24_k25/verify_finite_b.c
+  s476_proof/original/PROOF.md                        = asa pin PROOF.md
+  The SHA-256 of verify_exact.c is the one the reviews of issues 1399 and 1405 record for the file they read.
+
+Checksum lists: SHA256SUMS 328 of 328 lines agree with the files; original/SHA256SUMS 298 of 298.
+
+original/ against the asa pin (156 files): 33 files at the same path with the same bytes, among them every Lean file the
+side-22 theorem imports from the pin (SqCheck/Checker.lean, SqCheck/Tables.lean and 25 files under SqCover/, Packing.lean and
+Theorem.lean included), lakefile.toml, lake-manifest.json, lean-toolchain, PROOF.md, LICENSE; 2 files moved (the two C
+programs); 3 changed (README.md, SHA256SUMS, lean/SqCover.lean: one import line); 261 new; 118 files of the pin absent
+(the data, searches and theorems for 24, 25 and the pattern, the Coq folder, the other programs and logs).
+
+Binaries built here (gcc 13.3.0), none kept:
+968190eaa34ac470a0746c57f4d12400753d98a2775ed74200e625354d0165ae  verify_exact   -O3 -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error
+ec5d6ed3b23dd9e94eef48176a7bfc3359f7227e2114d62bde0ed45c58b3f62c  replay         the same flags, src/replay.c
+c3737685bc80b29ade6b1ea4277b5aa344aea23fdb8857a39c302522c9eea025  search         the same flags, src/search.c
+e0f41df95a1ec47ff0b23b318b07c12901291248b1b1471e9c181344bde8bcae  test_exact.so  -O2, the same sanitizer flags, asa pin exact/test_exact.c
+1b4fc756d5f8d3d10b0e40abd2897eed06236bc0822f667b25078d34853ad3c4  fast_shim.so   -O2, the same sanitizer flags, programs/r1416_fast_shim.c

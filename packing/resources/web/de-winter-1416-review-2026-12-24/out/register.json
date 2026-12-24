@@ -1,0 +1,159 @@
+{
+ "manifest_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5",
+ "claim": {
+  "n": 476,
+  "k": 22
+ },
+ "contradictions": [],
+ "rows": [
+  {
+   "n": 476,
+   "d": 8,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-441",
+     "kind": "lower-bound",
+     "class": "V3/C3"
+    }
+   ]
+  },
+  {
+   "n": 477,
+   "d": 7,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-442",
+     "kind": "optimality",
+     "class": "V3/C3"
+    },
+    {
+     "id": "T-443",
+     "kind": "optimality",
+     "class": "V3/C3"
+    },
+    {
+     "id": "T-467",
+     "kind": "formalization",
+     "class": "V0/C1"
+    }
+   ]
+  },
+  {
+   "n": 478,
+   "d": 6,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 479,
+   "d": 5,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 480,
+   "d": 4,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 481,
+   "d": 3,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 482,
+   "d": 2,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 483,
+   "d": 1,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 484,
+   "d": 0,
+   "standing_side": "22",
+   "standing_tier": "grid",
+   "register_entries": []
+  }
+ ],
+ "largest_count_with_standing_side_below_22": 465,
+ "registered_lower_at_476": {
+  "T-441": "21957/1000",
+  "T-458_at_k_22": "9661/440",
+  "T-458_at_k_22_float": 21.956818181818182,
+  "larger": "T-441"
+ },
+ "family_k2_minus_8_below_24": [
+  {
+   "k": 19,
+   "n": 353,
+   "standing_side": "19",
+   "standing_side_float": 19.0,
+   "standing_tier": "grid",
+   "grid_is_standing": true
+  },
+  {
+   "k": 20,
+   "n": 392,
+   "standing_side": "20",
+   "standing_side_float": 20.0,
+   "standing_tier": "grid",
+   "grid_is_standing": true
+  },
+  {
+   "k": 21,
+   "n": 433,
+   "standing_side": "21",
+   "standing_side_float": 21.0,
+   "standing_tier": "grid",
+   "grid_is_standing": true
+  },
+  {
+   "k": 22,
+   "n": 476,
+   "standing_side": "22",
+   "standing_side_float": 22.0,
+   "standing_tier": "grid",
+   "grid_is_standing": true
+  },
+  {
+   "k": 23,
+   "n": 521,
+   "standing_side": "23",
+   "standing_side_float": 23.0,
+   "standing_tier": "grid",
+   "grid_is_standing": true
+  }
+ ],
+ "arithmetic": {
+  "stated_weight": "951979/2000",
+  "476_minus_stated_weight": "21/2000",
+  "484_minus_stated_weight": "16021/2000",
+  "largest_c_with_stated_weight_below_484_minus_c": 8,
+  "start_columns_for_side_22": 11,
+  "table_shape_expected": [
+   132,
+   132
+  ],
+  "line_rows_expected": 11,
+  "unit_of_mass_denominator": 618475290624,
+  "tick_denominator_144_times_2_pow_44": 2533274790395904,
+  "stated_bounds": 538222840
+ }
+}
