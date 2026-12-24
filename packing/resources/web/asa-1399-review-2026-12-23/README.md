@@ -38,7 +38,7 @@ read. The source is MIT.
 | The clean-room certificate checker, before any Lean file or program of the source was opened | `9f9c3ff55e` | `frozen/checker-frozen-digests.txt` |
 | Findings, while the replay was running | `c04f95972b` | `frozen/findings.txt`, `frozen/findings-frozen-digests.txt` |
 | One finding added after the freeze, on the checkers at the pin | with the review | `frozen/findings-addendum.txt` |
-| What the replay reached after the review | in the addendum pull request | the dated addendum beside the review |
+| What the replay reached after the review | in the addendum pull request | [`replay-1399-2026-12-24/`](replay-1399-2026-12-24/README.md): all 54 evaluations `true`, and the theorem built from them |
 
 The header of `frozen/checker-frozen-digests.txt` says what had been read before that
 freeze, which trial runs were made before it, and which two faults of the checker were

@@ -42,6 +42,13 @@ This review changes no frontier case, no `results.yaml` or `evidence.yaml` entry
 `result-requests.yaml` or `intake-watch.yaml` row.
 It assigns no evidence class and decides no question of credit or novelty.
 
+**Addendum of 24 December 2026.** The review below was written when 28 of the 54
+evaluations had been replayed.
+The other 26 were replayed afterwards, and all 54 have now returned `true` here: see the
+[addendum](#addendum-2026-12-24-the-replay-of-all-54-evaluations) at the end.
+The sections before it are left as the review wrote them, so their counts of what was
+and was not replayed are those of the review’s own head.
+
 ## Summary for the Author
 
 **Verdict: no defect found.
@@ -582,8 +589,11 @@ at the ratio seen here, about 4.7 to 6.2. After them, `lake build SqCover.Main` 
 
 The replay continues after this document, one or two searches at a time on a shared
 machine, inside the lane’s limit of 10 CPU-hours.
-Its result is delivered as a dated addendum in a separate pull request (branch
-`claude/replay-1399-r1399b`); this document is not changed again for it.
+Its result is the [addendum](#addendum-2026-12-24-the-replay-of-all-54-evaluations) at
+the end of this document, added by a separate pull request (branch
+`claude/replay-1399-r1399b`). This sentence first said that the document would not be
+changed again; the addendum was appended here instead, as the replay addenda of #1357
+and #1373 were, and nothing else above it was changed.
 
 ## Findings
 
@@ -807,6 +817,139 @@ from two short diffs.
 [The packet’s README](../../../packing/resources/web/asa-1399-review-2026-12-23/README.md)
 gives the steps to repeat each check and the timings seen here.
 The owner questions are with bead `think-v1dc`.
+
+## Addendum, 2026-12-24: The Replay of All 54 Evaluations
+
+The lane that wrote this review (`lane-r1399`, bead `think-v1dc`) kept its build tree
+and let the replay run on after the review was merged, at the coordinator’s direction
+and inside the lane’s limit of 10 CPU-hours.
+It was the same lane, so it was not blind to the review.
+It adds no registry record, assigns no rung and decides no owner question.
+Receipts:
+[`replay-1399-2026-12-24/`](../../../packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/README.md)
+in the packet.
+
+### What Was Replayed
+
+**All 54 evaluations returned `true` here.
+None failed and none was stopped.
+`SqCover.main` and `SqCover.main_range` were then built here from them.**
+
+| Evaluations | Count | `true` here | Failed | Stopped | Not run | CPU s here | Author’s log, s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Searches for $k = 24$ | 13 | 13 | 0 | 0 | 0 | 6,468 | 8,357 |
+| Searches for $k = 25$ | 13 | 13 | 0 | 0 | 0 | 6,599 | 7,876 |
+| Searches for the pattern, every $k \ge 26$ | 14 | 14 | 0 | 0 | 0 | 6,750 | 9,409 |
+| Tests that are not searches | 14 | 14 | 0 | 0 | 0 | 17 | not timed alone |
+| All | 54 | 54 | 0 | 0 | 0 | 19,834 | 25,642 for the searches |
+
+- Each search is one Lake build of one module of the source from the pin `c393827610a7`,
+  unmodified, on one pinned core, with an empty environment and no network, under a
+  limit of 60 minutes.
+  A build that succeeds means the compiled search returned `true`; the review’s two
+  planted false statements show that a false one fails.
+- The build tree’s Lean files equal the files at the pin.
+  The one difference is the library entry for the lane’s own modules in `lakefile.toml`,
+  which the packet records as `programs/lakefile-addition.diff`.
+- The 14 tests that are not searches were evaluated twice: by the review, restated
+  character for character in the lane’s own modules, and here again inside the source’s
+  own `Main24`, `Main25` and `Main27` when `SqCover.Main` was built.
+
+### Every Search, With the Author’s Seconds
+
+The author’s seconds are those of `lean/build.log` at the pin, measured by the author on
+“one core of an Intel Xeon at 2.1 GHz”.
+The machine here has four such cores and was shared with other lanes throughout.
+
+| Row | $k = 24$: author s | here CPU s | $k = 25$: author s | here CPU s | pattern: author s | here CPU s |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 319 | 109, `true` | 304 | 115, `true` | 267 | 120, `true` |
+| 1 | 822 | 303, `true` | 738 | 287, `true` | 658 | 344, `true` |
+| 2 | 613 | 468, `true` | 569 | 393, `true` | 786 | 341, `true` |
+| 3 | 473 | 540, `true` | 473 | 476, `true` | 693 | 444, `true` |
+| 4 | 463 | 538, `true` | 473 | 515, `true` | 623 | 483, `true` |
+| 5 | 490 | 490, `true` | 490 | 492, `true` | 639 | 529, `true` |
+| 6 | 511 | 437, `true` | 514 | 449, `true` | 680 | 515, `true` |
+| 7 | 636 | 601, `true` | 722 | 573, `true` | 509 | 522, `true` |
+| 8 | 823 | 579, `true` | 835 | 600, `true` | 622 | 540, `true` |
+| 9 | 689 | 666, `true` | 698 | 614, `true` | 702 | 534, `true` |
+| 10 | 706 | 528, `true` | 736 | 760, `true` | 740 | 588, `true` |
+| 11 | 911 | 595, `true` | 678 | 686, `true` | 809 | 581, `true` |
+| 12 | 901 | 616, `true` | 646 | 640, `true` | 764 | 634, `true` |
+| 13 |  |  |  |  | 917 | 575, `true` |
+| all rows | 8357 | 6468 | 7876 | 6599 | 9409 | 6750 |
+
+- **Each of the 40 searches ran once.** The 14 of the review’s head finished between
+  22:34 UTC on 23 December and 00:29 UTC on 24 December, the other 26 between 00:33 and
+  03:12 UTC, one at a time while the load of the other lanes was 2 or more and two at a
+  time below that.
+- **Two searches were paused by the lane and continued in the same process**: `K25.Row5`
+  for about 11 minutes during a run of the validation gate, and `K27.Row7` for about 35
+  minutes while the C checker of the review’s checker section ran.
+  Both returned `true`. No search was killed, restarted or run a second time.
+- **The searches took 0.77 of the author’s seconds in all**, from 0.34 (`K24.Row0`) to
+  1.16 (`K24.Row4`). Eight of the 40 took longer here than in the author’s log.
+  Rows 0 and 1 of the three certificates took 0.34 to 0.52 of the author’s time; this
+  addendum did not look for the reason.
+- The longest search used 760 CPU-seconds (`K25.Row10`), under the rule of 60 minutes
+  for one computation, and no process held more than 672 MB.
+
+### The Theorem as Built Here
+
+After the last search, three steps ran in the same tree, in 18 CPU-seconds together:
+
+| Step | Result |
+| --- | --- |
+| `lake build SqCover.Main` | built: `Main24`, `Main25`, `Main27` and `Main`, from the 40 search modules compiled here; no error, no warning |
+| `lake build R1399Final` | built: the lane’s module that turns `SqCover.main` and `SqCover.main_range` into the review’s blind statement |
+| `lake env lean Axioms.lean`, the source’s own axiom report | exit 0; its 239 lines equal the source’s `lean/axioms.txt` line for line |
+
+`#print axioms` in `R1399Final.lean` gives the same set for `SqCover.main`,
+`SqCover.main_range` and the lane’s `R1399.claim`, `R1399.claimRange`, `R1399.claimCore`
+and `R1399.first`: `propext`, `Classical.choice`, `Quot.sound`, and 54 distinct axioms
+made by `native_decide`, one for each evaluation.
+No other axiom. `R1399.claim` is the statement this lane wrote before the source was
+cloned: $s(k^2 - 8) = k$ for every $k \ge 24$, in this project’s definition of $s$, by
+the bridge that the review checked on the three standard axioms.
+
+### What the Replay Is Evidence Of
+
+- **The review’s finding F4 now reads: all 54 replayed.** A second machine compiled the
+  same Lean sources with the same toolchain and computed the same 54 Booleans.
+  The first bullet of [What Was Not Checked](#what-was-not-checked) and the counts in
+  owner question 1 are superseded by this addendum; nothing else in the review changes.
+- **Each of the 54 is still an axiom to Lean’s kernel.** A replay does not remove the
+  trust in the compiler and in the `native_decide` mechanism that F4 describes.
+  What it rules out is that the author’s log reports results that the pinned sources do
+  not produce.
+- **It is a replay, not a second method.** The searches are the source’s code.
+  The independent evidence in this review remains what the review had: the
+  kernel-checked soundness theorem, the second checker `nanoda`, the lane’s clean-room
+  checks of the three certificates (exact mass, upright squares in full, tilted squares
+  by sample), and one run of the source’s C checker.
+- The audit of that C checker, which this review did not do, is the subject of the
+  review of #1405,
+  [review-2026-12-24-tessera-1405-s521-exact.md](review-2026-12-24-tessera-1405-s521-exact.md).
+  This addendum neither repeats nor checks it.
+
+### Cost and Departures
+
+- **The lane used about 8.5 of its 10 CPU-hours.** The replay log holds 19,842
+  CPU-seconds (5.5 hours): 19,817 for the 40 searches and 25 for the tests, the planted
+  statements and four first attempts that lacked an import (F10). The rest is the
+  review’s own programs and builds (about 1.2 hours), the C checker and its control
+  (0.5), and four runs of the validation gate (about 1.3).
+- The review’s scheduler allowed a third stream when the machine was idle.
+  From 00:04 UTC it allowed two at most, at the coordinator’s direction, and a row was
+  started only if the log’s CPU-seconds plus the author’s price of the rows in flight
+  stayed under the cap.
+  The third stream never ran.
+- The scheduler was started four times; no restart touched a search in flight.
+- `leanchecker` and a second kernel over the theorem with its 54 evaluation axioms were
+  not run: `nanoda` checked the two conditional theorems only, as in the review.
+- The build tree, the toolchain and the copy of the source were removed after this
+  addendum; the packet keeps the lane’s programs and receipts and none of the source’s
+  files.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

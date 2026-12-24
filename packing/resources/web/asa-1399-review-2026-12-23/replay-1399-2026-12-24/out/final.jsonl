@@ -1,0 +1,3 @@
+{"step": "build-main", "command": "lake build SqCover.Main", "exit": 0, "cpu_seconds": 13.2, "wall_seconds": 55.7, "finished_utc": "2026-12-24T03:13:11Z"}
+{"step": "build-final", "command": "lake build R1399Final", "exit": 0, "cpu_seconds": 3.1, "wall_seconds": 3.1, "finished_utc": "2026-12-24T03:13:14Z"}
+{"step": "axioms", "command": "lake env lean Axioms.lean", "exit": 0, "cpu_seconds": 2.0, "wall_seconds": 2.1, "finished_utc": "2026-12-24T03:13:16Z"}
