@@ -1,0 +1,6 @@
+# 2026-12-24T09:06:46Z verify_exact k22-negative.txt 0 0
+# sha256 3f9640f5a04c44755b834617ede4084f6ddd4fef1beed6303c445c36353363b2
+# binary sha256 968190eaa34ac470a0746c57f4d12400753d98a2775ed74200e625354d0165ae, limit 1200 CPU-s
+REJECTED: entry missing, negative or too large
+# user 0.000 s, sys 0.004 s, wall 0.005 s
+# exit 1

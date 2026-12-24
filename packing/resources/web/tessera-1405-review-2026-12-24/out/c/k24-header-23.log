@@ -1,0 +1,5 @@
+# 2026-12-24T01:39:46Z verify_exact k24-header-23.txt 0 0
+# sha256 72ecfb2ade89710e8bfc2e480cb9949fad2e1928eb8d903d74b1d6e00fe65923
+REJECTED: diagonal symmetry
+# user 0.000 s, sys 0.004 s, wall 0.004 s
+# exit 1

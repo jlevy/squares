@@ -1,0 +1,3 @@
+576a03c5ff6b370d497eb818d95ebc434360c069a715198b908baa7210395f57  programs/plan.md
+cb221ca3f5ab6ae6c942a13e00c2ac8c9068bc887c96a9dcc14dd8374456b807  programs/controls-plan.json
+abae024214ae4b2ea0c241b694f05f6d3737117feb7ec5c018fdc5dd2fbf0ef4  programs/issue-as-read.json

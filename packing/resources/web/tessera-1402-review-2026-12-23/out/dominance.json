@@ -1,0 +1,354 @@
+{
+  "program": "r1402_check.py dominance",
+  "new": [
+    "8",
+    "61/10000"
+  ],
+  "old": [
+    "4",
+    "103/10000"
+  ],
+  "M_new": "10061/10000 k - 736/25",
+  "issue_range_is_e_le_0.015_for_new": true,
+  "hypotheses_new": {
+    "least_k_with_2a0_plus_2w_le_k": 38,
+    "guard_slack_at_e_0.015": "17117/250000000",
+    "guard_slack_at_e_0.015_float": 6.8468e-05,
+    "failed_at_k_42_e_0.015": [],
+    "failed_at_k_38_e_0.015": [],
+    "failed_at_k_37_e_0.015": [
+      "w > 0 and 2 a0 + 2w <= k"
+    ]
+  },
+  "x_range_new_inside_old": "M_new < M_old for every k > 0, so x <= 0.015 M_new gives e_old < 0.015",
+  "readings": {
+    "reserve_31": {
+      "polynomials": {
+        "full_vs_full_at_x_to_0": {
+          "degree": 2,
+          "coefficients_high_first": [
+            "76398620576733/625000000000000",
+            "-23239656218324215637513/3906250000000000000000",
+            "5318718301253721721538093/97656250000000000000000"
+          ],
+          "value_at_k0": "1974449068475328427149443/97656250000000000000000",
+          "value_at_k0_float": 20.218358461187364,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.1222377929227728,
+            4.318622613621916,
+            20.218358461187364
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "146840/12011",
+              "1035851/84729",
+              1
+            ],
+            [
+              "1190945/32678",
+              "2244092/61575",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 36.44485586682907,
+          "positive_for_all_real_k_ge_k0": true
+        },
+        "full_vs_full_at_x_max": {
+          "degree": 3,
+          "coefficients_high_first": [
+            "5943672517456260128768499/48828125000000000000000000",
+            "-87512856208724875554356694591480223/9765625000000000000000000000000000",
+            "24616497450774028637642475758690000639/122070312500000000000000000000000000",
+            "-204365341008239742215632744630925583/152587890625000000000000000000000"
+          ],
+          "value_at_k0": "5203645550847800510676756899762580411/15258789062500000000000000000000000",
+          "value_at_k0_float": 341.02611482036144,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.12172641315750421,
+            6.376211582072103,
+            93.08394158128522,
+            341.02611482036144
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "295651/24663",
+              "5455488/455093",
+              1
+            ],
+            [
+              "3129065/124263",
+              "448977/17830",
+              1
+            ],
+            [
+              "1711723/46961",
+              "1538987/42222",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 36.449883946757616,
+          "positive_for_all_real_k_ge_k0": true
+        },
+        "full_vs_T462_stated_at_x_to_0": {
+          "degree": 1,
+          "coefficients_high_first": [
+            "236277590178493/625000000000000",
+            "-402383499010972675076859/31250000000000000000000"
+          ],
+          "value_at_k0": "93799440363862624923141/31250000000000000000000",
+          "value_at_k0_float": 3.001582091643604,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.3780441442855888,
+            3.001582091643604
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "5612820/164791",
+              "867991/25484",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 34.06023387223356,
+          "positive_for_all_real_k_ge_k0": true
+        },
+        "full_vs_T462_stated_at_x_max": {
+          "degree": 1,
+          "coefficients_high_first": [
+            "118537058567309839464401/156250000000000000000000",
+            "-100887766559526264819849157663119/3906250000000000000000000000000"
+          ],
+          "value_at_k0": "23576144936149066617771892336881/3906250000000000000000000000000",
+          "value_at_k0_float": 6.0354931036541615,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.758637174830783,
+            6.0354931036541615
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "2841405/83462",
+              "447308/13139",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 34.0442956084938,
+          "positive_for_all_real_k_ge_k0": true
+        }
+      },
+      "full_vs_full_established_for_k_ge_42": true,
+      "full_vs_T462_stated_established_for_k_ge_42": true,
+      "least_k0_full_vs_full": 38,
+      "least_k0_full_vs_T462_stated": 38,
+      "direct_k_42_to_k_last": {
+        "k_last": 400,
+        "points": 1077,
+        "failures": [],
+        "failure_count": 0,
+        "least_difference_over_x_float": 0.09215283330863867,
+        "at": [
+          42,
+          "1"
+        ]
+      },
+      "below_42_difference_float": {
+        "38": {
+          "1": 0.005626538788449332,
+          "1/2": 0.0028253054663334395,
+          "1/1000": 5.674634932595991e-06
+        },
+        "39": {
+          "1": 0.008916595893722495,
+          "1/2": 0.004475284138729237,
+          "1/1000": 8.984472716426979e-06
+        },
+        "40": {
+          "1": 0.012004057766912034,
+          "1/2": 0.0060241737738900335,
+          "1/1000": 1.2092548749086363e-05
+        },
+        "41": {
+          "1": 0.014927343934127231,
+          "1/2": 0.007491144790889374,
+          "1/1000": 1.503712533813496e-05
+        }
+      }
+    },
+    "reserve_31.06575": {
+      "polynomials": {
+        "full_vs_full_at_x_to_0": {
+          "degree": 2,
+          "coefficients_high_first": [
+            "76398620576733/625000000000000",
+            "-23241813640199215637513/3906250000000000000000",
+            "5320619503597471721538093/97656250000000000000000"
+          ],
+          "value_at_k0": "1974084977850328427149443/97656250000000000000000",
+          "value_at_k0_float": 20.214630173187363,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.1222377929227728,
+            4.318070313621916,
+            20.214630173187363
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "927737/75859",
+              "921243/75328",
+              1
+            ],
+            [
+              "1295659/35551",
+              "1646698/45183",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 36.4450789013567,
+          "positive_for_all_real_k_ge_k0": true
+        },
+        "full_vs_full_at_x_max": {
+          "degree": 3,
+          "coefficients_high_first": [
+            "5943672517456260128768499/48828125000000000000000000",
+            "-87518305317025656804356694591480223/9765625000000000000000000000000000",
+            "24620613582074516918892475758690000639/122070312500000000000000000000000000",
+            "-204440913801403804715632744630925583/152587890625000000000000000000000"
+          ],
+          "value_at_k0": "5202678856104929416926756899762580411/15258789062500000000000000000000000",
+          "value_at_k0_float": 340.96276151369267,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.12172641315750421,
+            6.375653593382103,
+            93.07078987893883,
+            340.96276151369267
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "2154949/179699",
+              "208157/17358",
+              1
+            ],
+            [
+              "8655637/343737",
+              "8641863/343190",
+              1
+            ],
+            [
+              "3379727/92722",
+              "3463380/95017",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 36.450108927876066,
+          "positive_for_all_real_k_ge_k0": true
+        },
+        "full_vs_T462_stated_at_x_to_0": {
+          "degree": 1,
+          "coefficients_high_first": [
+            "236277590178493/625000000000000",
+            "-402370965417222675076859/31250000000000000000000"
+          ],
+          "value_at_k0": "93811973957612624923141/31250000000000000000000",
+          "value_at_k0_float": 3.001983166643604,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.3780441442855888,
+            3.001983166643604
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "5211939/153026",
+              "5062862/148649",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 34.05917295104575,
+          "positive_for_all_real_k_ge_k0": true
+        },
+        "full_vs_T462_stated_at_x_max": {
+          "degree": 1,
+          "coefficients_high_first": [
+            "118537058567309839464401/156250000000000000000000",
+            "-100884633161088764819849157663119/3906250000000000000000000000000"
+          ],
+          "value_at_k0": "23579278334586566617771892336881/3906250000000000000000000000000",
+          "value_at_k0_float": 6.036295253654161,
+          "taylor_coefficients_at_k0_high_first_float": [
+            0.758637174830783,
+            6.036295253654161
+          ],
+          "taylor_coefficients_at_k0_all_nonnegative": true,
+          "real_root_isolating_intervals": [
+            [
+              "1621922/47643",
+              "1658927/48730",
+              1
+            ]
+          ],
+          "largest_real_root_upper_bound_float": 34.043238251590395,
+          "positive_for_all_real_k_ge_k0": true
+        }
+      },
+      "full_vs_full_established_for_k_ge_42": true,
+      "full_vs_T462_stated_established_for_k_ge_42": true,
+      "least_k0_full_vs_full": 38,
+      "least_k0_full_vs_T462_stated": 38,
+      "direct_k_42_to_k_last": {
+        "k_last": 400,
+        "points": 1077,
+        "failures": [],
+        "failure_count": 0,
+        "least_difference_over_x_float": 0.09213571383756217,
+        "at": [
+          42,
+          "1"
+        ]
+      },
+      "below_42_difference_float": {
+        "38": {
+          "1": 0.005624779417261662,
+          "1/2": 0.0028244257807396042,
+          "1/1000": 5.67287556140832e-06
+        },
+        "39": {
+          "1": 0.008914370461289482,
+          "1/2": 0.0044741714225127295,
+          "1/1000": 8.982247283993964e-06
+        },
+        "40": {
+          "1": 0.012001429172201908,
+          "1/2": 0.0060228594765349705,
+          "1/1000": 1.2089920154376238e-05
+        },
+        "41": {
+          "1": 0.014924363147882447,
+          "1/2": 0.007489654397766982,
+          "1/1000": 1.5034144551890178e-05
+        }
+      }
+    }
+  },
+  "statement_form_new": {
+    "k_minus_C_over_M_float": {
+      "42": 13.62976651685807,
+      "43": 13.619465638068252,
+      "50": 13.575174870791837,
+      "100": 13.513732421874277,
+      "400": 13.493110491096825
+    },
+    "least_c_in_thousandths_with_T1_positive_from_42": "1363/100",
+    "T2_affine": true,
+    "T2_at_42_float": 2.1552613577968707,
+    "T2_slope_float": 0.16992575064035817,
+    "reads": "for integer k >= 42 and 0 < x <= 0.015 (1.0061 k - 29.44): d <= sigma + 2 (k - c) x - x^2 implies s(k^2 - d) > k - x, with c the value above in place of T-462's 13.864"
+  },
+  "x_range_at_42": {
+    "new_0.015_M": 0.192243,
+    "T462_0.015_M": 0.254889,
+    "T462_row_b_needs_x_below": 0.25
+  },
+  "established_under_mains_inequality": true
+}

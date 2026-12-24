@@ -1,0 +1,43 @@
+# Frozen before the review document was written (lane-r1405, issue 1405).
+# 2026-12-24T02:29:59Z
+# r1405_diff.py, r1405_synth.py and the four mutations were designed after
+# exact/verify_exact.c was read. out/c/k23-low-col0.log is cut; the line in it says how.
+ed2ee752b1c7affc1eace381d7a4f589012f5692a80a3d3a2aea845a19cad185  frozen/findings.txt
+778c539cf5c222526d9838e0a961125909a68fe4c50533eac921e12cc217ab89  programs/r1405_diff.py
+373c91620937c9f2035d85f2c26a65de185459b57cd92452233b9bd19f2ca7c2  programs/r1405_synth.py
+915b14b40838939b213ef55c516095992cd73ca99100a8a88e5d910d54caf9aa  programs/r1405_run_c.sh
+cb79cb9a74bfbfaa5681eb51a165f91a911e8d3195268f0154a946be906196fa  programs/mutation-1.diff
+1b65b11a0f489bab2829b12faedc585f89e0f748ae3edb926ec431b43eea2a5c  programs/mutation-2.diff
+0a09567fe9451c81139f0b639cd9887481dd87e0d2419d32cdf3cb429dacc8a0  programs/mutation-3.diff
+1cd66c337b026df6cab85e99edcbe8322ab715cb992d47689c11134df7b83399  programs/mutation-4.diff
+c85534863972c287f25011f327852fd76be98492b080f40e300b420affccc907  out/attachments.txt
+1843baf2f86497d879b06b67b21325364297b55f45dcccc9669bf821c33d5109  out/plant.jsonl
+e8e3ef8b7d4e909f8160ec75b739d0b05381a9915d7d374984aa6b9bf884e3d9  out/synth.jsonl
+e4cf91b662b400d78c66315de69dc91a5139b6aa869b9c426922e26686cfefce  out/synth-mass.jsonl
+59631b9c07e0901019f9dd0cdb5acdbf0e87bcd84c382834cfce22a1a7676ec7  out/spot-k24-scale999.json
+b882d827fab70a5d1ae17b22cc7c4d1bcd223bfedbc1aab0dff5d2001aeffea0  out/spot-k24-zero-corner.json
+2e1595defa8a9a057a2c54df0fa2d1f995f2502686ad3fe592a75fa42b7c5623  out/spot-k23-crop.json
+eef8bb0d5d84266cb415db8e0ec169a48c6a9fe22303060ad1d68cdf16c98eee  out/diff/diff-k23-crop.json
+6b13cbde7fff4a0ddf989fd3c79660aaf7c2c2f39002195725e3355bfebe07dd  out/diff/diff-k23-crop.log
+4d52297ddb664e226441a22d3220081e01726811a1a5947563aca546aa7ff777  out/diff/diff-k24-mutation-1.json
+95c54ebe825f390c80d7d5545aaae707a3a04f937b4074750287d8982b023ad7  out/diff/diff-k24-mutation-1.log
+4df61e6ea368daaea4f812d7193b46f83930fc4977b295fd8f047867102746cf  out/diff/diff-k24-mutation-2.json
+adb6dc45e3b3f414972f4fbfbda252be08d34bc3ad8f60554f918d812131bf73  out/diff/diff-k24-mutation-2.log
+7e68c658d73e44e3359b322c946224c41ed16d622b6947350cb611127dd8644c  out/diff/diff-k24-mutation-3.json
+ce71ebb4eef73a26a9ef7ab914bd81d1700045f1345397996d269838ce2ec62a  out/diff/diff-k24-mutation-3.log
+737b2458ea8c060af2e4f87ac42540038db269ccfd610043a584cb952cbc40a3  out/diff/diff-k24-mutation-4.json
+5ac5a8310782758fd6b7de7ee778edda6545f4083407e957446c7e72704293a3  out/diff/diff-k24-mutation-4.log
+b5fb04b466f41b9e7e375a4340d4f31db5f75be909656c085ebd1dcfe9993749  out/diff/diff-k24.json
+d8f2a963a4fc0e022ceee3767aeec5842728d6f539b184ca844811140211f166  out/diff/diff-k24.log
+c7af8a6e22ab79d69fcbd24e078fe1d0d9a38e4e7bb8f80cc3bc4de651d91d6d  out/c/k23-hollow-col0.log
+1c0d542602dfba3ba32e713c3d26f1133c1098b6b6d958281679f1c2336dab34  out/c/k23-low-col0.log
+197e0949a6e0af1a3237e1303ff243d3426dd9ea24754f8044d14198c5fdd3f6  out/c/k24-asymmetric.log
+dde8fd29e680d7decdde863676e694540a0e12017a48f8f544e63ffa6e3a07c1  out/c/k24-col0-notrap.log
+edca0267b0345d2f0fc972eb66e557fde6f79ba3f66a81a28660da8d2b048a3b  out/c/k24-col0.log
+bdeb66948c373fc059223c7939fa7d3bee23e82254fd3483c6ef20206b25dd40  out/c/k24-header-23.log
+e4920ac8b40a31ed364f21aa4eec394c64dfd72f62429a9094759b7f88a32203  out/c/k24-mass-569-col0.log
+a6d00c0b215df72c1597c12dadbe2ce11c0ddbe7ecf4026c2d5817f81b97e17b  out/c/k24-mass-576.log
+66ec1a6799e9d68105c1a24586780e41d27d5d7092faec8045c81fcc519f27c8  out/c/k24-negative.log
+81268b60215d8f251b552124c3aa24014c9018030ca680132c0b3cf7f2316c63  out/c/k24-scale999-col0.log
+0624d5231485f4dccfedddaf3cd67350b58985a43eadeb06474014caaf3b542f  out/c/k24-too-large.log
+57a1ad1be80679b9d679a1f1f1774dc79ead96f947950fad87108c27014e107c  out/c/k24-zero-corner-col0.log

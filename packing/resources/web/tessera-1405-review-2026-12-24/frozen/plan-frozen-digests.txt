@@ -1,0 +1,8 @@
+# Frozen before any file of the pinned tree was opened (lane-r1405, issue 1405).
+# 2026-12-24T01:24:10Z; main at 85f32eaf16
+934ed42a82255f917fa8e6abe2f292d2faf5ece9aa0d0d51001d9ffcd0fc75a6  programs/plan.md
+5a8ffad1fd4f9c28337b2a7f97d57523ffc275793e574b21567130a29f505fc3  programs/controls-plan.json
+32e9833bc7628f67a9ccf0c1cc8194c14213552296058de6652b87a91fd1c050  programs/issue-1405.json
+c0f27294bfd4cab53b6d8ff0f23caff7fd4d1323af0f2ed16728833ea969a221  programs/issue-1405-comments.json
+b4f5e94c63c83601f8e09b79ae1c487676ec5640ca798c9ef5835d83b11db65d  programs/r1405_register.py
+215ac4dec0e8730a682930644ce52d15ddc1a8e4c10e526b7b7b61425f83e117  out/register.json

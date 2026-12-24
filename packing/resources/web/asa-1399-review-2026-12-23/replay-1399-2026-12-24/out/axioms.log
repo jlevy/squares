@@ -1,0 +1,239 @@
+SqCover.isLeast_of_tests uses 0 computations and 3 standard axioms:
+  standard axiom propext
+  standard axiom Classical.choice
+  standard axiom Quot.sound
+SqCover.isLeast_large uses 0 computations and 3 standard axioms:
+  standard axiom propext
+  standard axiom Classical.choice
+  standard axiom Quot.sound
+SqCover.main uses 54 computations and 3 standard axioms:
+  standard axiom propext
+  standard axiom Classical.choice
+  standard axiom Quot.sound
+  computation 1: SqCover.T24.K = 24
+  computation 2: SqCover.T25.K = 25
+  computation 3: SqCover.linOK SqCover.T24 = true
+  computation 4: SqCover.linOK SqCover.T25 = true
+  computation 5: SqCover.linOK SqCover.T27 = true
+  computation 6: SqCover.massOK SqCover.T24 568 = true
+  computation 7: SqCover.massOK SqCover.T25 617 = true
+  computation 8: SqCover.midOK SqCover.T27 = true
+  computation 9: ∀ j < 12, SqCover.rowOK SqCover.T27 j = true
+  computation 10: SqCover.perOK SqCover.T27 = true
+  computation 11: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 0 = true
+  computation 12: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 1 = true
+  computation 13: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 10 = true
+  computation 14: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 11 = true
+  computation 15: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 12 = true
+  computation 16: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 2 = true
+  computation 17: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 3 = true
+  computation 18: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 4 = true
+  computation 19: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 5 = true
+  computation 20: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 6 = true
+  computation 21: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 7 = true
+  computation 22: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 8 = true
+  computation 23: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 9 = true
+  computation 24: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 0 = true
+  computation 25: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 1 = true
+  computation 26: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 10 = true
+  computation 27: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 11 = true
+  computation 28: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 12 = true
+  computation 29: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 2 = true
+  computation 30: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 3 = true
+  computation 31: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 4 = true
+  computation 32: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 5 = true
+  computation 33: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 6 = true
+  computation 34: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 7 = true
+  computation 35: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 8 = true
+  computation 36: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 9 = true
+  computation 37: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 0 = true
+  computation 38: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 1 = true
+  computation 39: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 10 = true
+  computation 40: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 11 = true
+  computation 41: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 12 = true
+  computation 42: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 13 = true
+  computation 43: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 2 = true
+  computation 44: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 3 = true
+  computation 45: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 4 = true
+  computation 46: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 5 = true
+  computation 47: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 6 = true
+  computation 48: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 7 = true
+  computation 49: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 8 = true
+  computation 50: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 9 = true
+  computation 51: SqCover.tabOK SqCover.T24 = true
+  computation 52: SqCover.tabOK SqCover.T25 = true
+  computation 53: SqCover.tabOK SqCover.T27 = true
+  computation 54: SqCover.totOK SqCover.T27 = true
+SqCover.main_range uses 54 computations and 3 standard axioms:
+  standard axiom propext
+  standard axiom Classical.choice
+  standard axiom Quot.sound
+  computation 1: SqCover.T24.K = 24
+  computation 2: SqCover.T25.K = 25
+  computation 3: SqCover.linOK SqCover.T24 = true
+  computation 4: SqCover.linOK SqCover.T25 = true
+  computation 5: SqCover.linOK SqCover.T27 = true
+  computation 6: SqCover.massOK SqCover.T24 568 = true
+  computation 7: SqCover.massOK SqCover.T25 617 = true
+  computation 8: SqCover.midOK SqCover.T27 = true
+  computation 9: ∀ j < 12, SqCover.rowOK SqCover.T27 j = true
+  computation 10: SqCover.perOK SqCover.T27 = true
+  computation 11: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 0 = true
+  computation 12: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 1 = true
+  computation 13: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 10 = true
+  computation 14: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 11 = true
+  computation 15: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 12 = true
+  computation 16: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 2 = true
+  computation 17: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 3 = true
+  computation 18: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 4 = true
+  computation 19: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 5 = true
+  computation 20: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 6 = true
+  computation 21: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 7 = true
+  computation 22: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 8 = true
+  computation 23: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 9 = true
+  computation 24: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 0 = true
+  computation 25: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 1 = true
+  computation 26: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 10 = true
+  computation 27: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 11 = true
+  computation 28: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 12 = true
+  computation 29: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 2 = true
+  computation 30: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 3 = true
+  computation 31: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 4 = true
+  computation 32: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 5 = true
+  computation 33: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 6 = true
+  computation 34: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 7 = true
+  computation 35: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 8 = true
+  computation 36: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 9 = true
+  computation 37: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 0 = true
+  computation 38: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 1 = true
+  computation 39: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 10 = true
+  computation 40: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 11 = true
+  computation 41: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 12 = true
+  computation 42: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 13 = true
+  computation 43: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 2 = true
+  computation 44: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 3 = true
+  computation 45: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 4 = true
+  computation 46: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 5 = true
+  computation 47: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 6 = true
+  computation 48: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 7 = true
+  computation 49: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 8 = true
+  computation 50: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 9 = true
+  computation 51: SqCover.tabOK SqCover.T24 = true
+  computation 52: SqCover.tabOK SqCover.T25 = true
+  computation 53: SqCover.tabOK SqCover.T27 = true
+  computation 54: SqCover.totOK SqCover.T27 = true
+SqCover.side_eq uses 54 computations and 3 standard axioms:
+  standard axiom propext
+  standard axiom Classical.choice
+  standard axiom Quot.sound
+  computation 1: SqCover.T24.K = 24
+  computation 2: SqCover.T25.K = 25
+  computation 3: SqCover.linOK SqCover.T24 = true
+  computation 4: SqCover.linOK SqCover.T25 = true
+  computation 5: SqCover.linOK SqCover.T27 = true
+  computation 6: SqCover.massOK SqCover.T24 568 = true
+  computation 7: SqCover.massOK SqCover.T25 617 = true
+  computation 8: SqCover.midOK SqCover.T27 = true
+  computation 9: ∀ j < 12, SqCover.rowOK SqCover.T27 j = true
+  computation 10: SqCover.perOK SqCover.T27 = true
+  computation 11: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 0 = true
+  computation 12: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 1 = true
+  computation 13: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 10 = true
+  computation 14: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 11 = true
+  computation 15: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 12 = true
+  computation 16: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 2 = true
+  computation 17: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 3 = true
+  computation 18: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 4 = true
+  computation 19: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 5 = true
+  computation 20: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 6 = true
+  computation 21: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 7 = true
+  computation 22: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 8 = true
+  computation 23: SqCover.checkRow SqCover.T24 SqCover.noSkip 200 9 = true
+  computation 24: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 0 = true
+  computation 25: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 1 = true
+  computation 26: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 10 = true
+  computation 27: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 11 = true
+  computation 28: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 12 = true
+  computation 29: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 2 = true
+  computation 30: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 3 = true
+  computation 31: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 4 = true
+  computation 32: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 5 = true
+  computation 33: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 6 = true
+  computation 34: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 7 = true
+  computation 35: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 8 = true
+  computation 36: SqCover.checkRow SqCover.T25 SqCover.noSkip 200 9 = true
+  computation 37: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 0 = true
+  computation 38: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 1 = true
+  computation 39: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 10 = true
+  computation 40: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 11 = true
+  computation 41: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 12 = true
+  computation 42: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 13 = true
+  computation 43: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 2 = true
+  computation 44: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 3 = true
+  computation 45: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 4 = true
+  computation 46: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 5 = true
+  computation 47: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 6 = true
+  computation 48: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 7 = true
+  computation 49: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 8 = true
+  computation 50: SqCover.checkRow SqCover.T27 SqCover.ruleP 200 9 = true
+  computation 51: SqCover.tabOK SqCover.T24 = true
+  computation 52: SqCover.tabOK SqCover.T25 = true
+  computation 53: SqCover.tabOK SqCover.T27 = true
+  computation 54: SqCover.totOK SqCover.T27 = true
+'SqCover.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqCover.K24._native.native_decide.ax_1_1,
+ SqCover.K25._native.native_decide.ax_1_1,
+ SqCover.lin24._native.native_decide.ax_1_1,
+ SqCover.lin25._native.native_decide.ax_1_1,
+ SqCover.lin27._native.native_decide.ax_1_1,
+ SqCover.mass24._native.native_decide.ax_1_1,
+ SqCover.mass25._native.native_decide.ax_1_1,
+ SqCover.mid27._native.native_decide.ax_1_1,
+ SqCover.near27._native.native_decide.ax_1_1,
+ SqCover.per27._native.native_decide.ax_1_1,
+ SqCover.row24_0._native.native_decide.ax_1_1,
+ SqCover.row24_1._native.native_decide.ax_1_1,
+ SqCover.row24_10._native.native_decide.ax_1_1,
+ SqCover.row24_11._native.native_decide.ax_1_1,
+ SqCover.row24_12._native.native_decide.ax_1_1,
+ SqCover.row24_2._native.native_decide.ax_1_1,
+ SqCover.row24_3._native.native_decide.ax_1_1,
+ SqCover.row24_4._native.native_decide.ax_1_1,
+ SqCover.row24_5._native.native_decide.ax_1_1,
+ SqCover.row24_6._native.native_decide.ax_1_1,
+ SqCover.row24_7._native.native_decide.ax_1_1,
+ SqCover.row24_8._native.native_decide.ax_1_1,
+ SqCover.row24_9._native.native_decide.ax_1_1,
+ SqCover.row25_0._native.native_decide.ax_1_1,
+ SqCover.row25_1._native.native_decide.ax_1_1,
+ SqCover.row25_10._native.native_decide.ax_1_1,
+ SqCover.row25_11._native.native_decide.ax_1_1,
+ SqCover.row25_12._native.native_decide.ax_1_1,
+ SqCover.row25_2._native.native_decide.ax_1_1,
+ SqCover.row25_3._native.native_decide.ax_1_1,
+ SqCover.row25_4._native.native_decide.ax_1_1,
+ SqCover.row25_5._native.native_decide.ax_1_1,
+ SqCover.row25_6._native.native_decide.ax_1_1,
+ SqCover.row25_7._native.native_decide.ax_1_1,
+ SqCover.row25_8._native.native_decide.ax_1_1,
+ SqCover.row25_9._native.native_decide.ax_1_1,
+ SqCover.row27_0._native.native_decide.ax_1_1,
+ SqCover.row27_1._native.native_decide.ax_1_1,
+ SqCover.row27_10._native.native_decide.ax_1_1,
+ SqCover.row27_11._native.native_decide.ax_1_1,
+ SqCover.row27_12._native.native_decide.ax_1_1,
+ SqCover.row27_13._native.native_decide.ax_1_1,
+ SqCover.row27_2._native.native_decide.ax_1_1,
+ SqCover.row27_3._native.native_decide.ax_1_1,
+ SqCover.row27_4._native.native_decide.ax_1_1,
+ SqCover.row27_5._native.native_decide.ax_1_1,
+ SqCover.row27_6._native.native_decide.ax_1_1,
+ SqCover.row27_7._native.native_decide.ax_1_1,
+ SqCover.row27_8._native.native_decide.ax_1_1,
+ SqCover.row27_9._native.native_decide.ax_1_1,
+ SqCover.tab24._native.native_decide.ax_1_1,
+ SqCover.tab25._native.native_decide.ax_1_1,
+ SqCover.tab27._native.native_decide.ax_1_1,
+ SqCover.tot27._native.native_decide.ax_1_1]

@@ -1,5 +1,7 @@
 <h1 id="news" class="site-title">News</h1>
 
+{{ACTIVITY_CHART}}
+
 {{NEWS}}
 
 <!-- This document follows common-doc-guidelines.md.

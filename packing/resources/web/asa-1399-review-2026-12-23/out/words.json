@@ -1,0 +1,712 @@
+{
+ "lean_files": 95,
+ "lines": 6770,
+ "counts": {
+  "native_decide": 56,
+  "decide +native": 0,
+  "ofReduceBool": 0,
+  "reduceBool": 0,
+  "trustCompiler": 0,
+  "sorry": 0,
+  "sorryAx": 0,
+  "axiom": 5,
+  "unsafe": 0,
+  "implemented_by": 0,
+  "extern": 0,
+  "opaque": 0,
+  "partial": 3,
+  "csimp": 0,
+  "set_option": 45,
+  "macro": 0,
+  "macro_rules": 0,
+  "syntax": 0,
+  "elab": 0,
+  "elab_rules": 0,
+  "initialize": 0,
+  "run_cmd": 5,
+  "run_meta": 0,
+  "#eval": 0,
+  "IO": 0,
+  "decide +kernel": 0,
+  "decide": 8,
+  "noncomputable": 31,
+  "admit": 0,
+  "debug.skipKernelTC": 0,
+  "unsafeCast": 0,
+  "ptrAddrUnsafe": 0,
+  "include_str": 3,
+  "readFile": 0
+ },
+ "files_with_native_decide": [
+  "Axioms.lean",
+  "SqCover/K24/Row0.lean",
+  "SqCover/K24/Row1.lean",
+  "SqCover/K24/Row10.lean",
+  "SqCover/K24/Row11.lean",
+  "SqCover/K24/Row12.lean",
+  "SqCover/K24/Row2.lean",
+  "SqCover/K24/Row3.lean",
+  "SqCover/K24/Row4.lean",
+  "SqCover/K24/Row5.lean",
+  "SqCover/K24/Row6.lean",
+  "SqCover/K24/Row7.lean",
+  "SqCover/K24/Row8.lean",
+  "SqCover/K24/Row9.lean",
+  "SqCover/K25/Row0.lean",
+  "SqCover/K25/Row1.lean",
+  "SqCover/K25/Row10.lean",
+  "SqCover/K25/Row11.lean",
+  "SqCover/K25/Row12.lean",
+  "SqCover/K25/Row2.lean",
+  "SqCover/K25/Row3.lean",
+  "SqCover/K25/Row4.lean",
+  "SqCover/K25/Row5.lean",
+  "SqCover/K25/Row6.lean",
+  "SqCover/K25/Row7.lean",
+  "SqCover/K25/Row8.lean",
+  "SqCover/K25/Row9.lean",
+  "SqCover/K27/Row0.lean",
+  "SqCover/K27/Row1.lean",
+  "SqCover/K27/Row10.lean",
+  "SqCover/K27/Row11.lean",
+  "SqCover/K27/Row12.lean",
+  "SqCover/K27/Row13.lean",
+  "SqCover/K27/Row2.lean",
+  "SqCover/K27/Row3.lean",
+  "SqCover/K27/Row4.lean",
+  "SqCover/K27/Row5.lean",
+  "SqCover/K27/Row6.lean",
+  "SqCover/K27/Row7.lean",
+  "SqCover/K27/Row8.lean",
+  "SqCover/K27/Row9.lean",
+  "SqCover/Main24.lean",
+  "SqCover/Main25.lean",
+  "SqCover/Main27.lean"
+ ],
+ "hits": {
+  "native_decide": [
+   [
+    "Axioms.lean",
+    3,
+    "of a computation: an axiom that `native_decide` added to a theorem `T : P`, and that says `decide P = true`."
+   ],
+   [
+    "Axioms.lean",
+    10,
+    "| .str (.str (.str T \"_native\") \"native_decide\") _ => some T"
+   ],
+   [
+    "SqCover/K24/Row0.lean",
+    4,
+    "theorem row24_0 : checkRow T24 noSkip 200 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row1.lean",
+    4,
+    "theorem row24_1 : checkRow T24 noSkip 200 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row10.lean",
+    4,
+    "theorem row24_10 : checkRow T24 noSkip 200 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row11.lean",
+    4,
+    "theorem row24_11 : checkRow T24 noSkip 200 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row12.lean",
+    4,
+    "theorem row24_12 : checkRow T24 noSkip 200 12 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row2.lean",
+    4,
+    "theorem row24_2 : checkRow T24 noSkip 200 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row3.lean",
+    4,
+    "theorem row24_3 : checkRow T24 noSkip 200 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row4.lean",
+    4,
+    "theorem row24_4 : checkRow T24 noSkip 200 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row5.lean",
+    4,
+    "theorem row24_5 : checkRow T24 noSkip 200 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row6.lean",
+    4,
+    "theorem row24_6 : checkRow T24 noSkip 200 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row7.lean",
+    4,
+    "theorem row24_7 : checkRow T24 noSkip 200 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row8.lean",
+    4,
+    "theorem row24_8 : checkRow T24 noSkip 200 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/K24/Row9.lean",
+    4,
+    "theorem row24_9 : checkRow T24 noSkip 200 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row0.lean",
+    4,
+    "theorem row25_0 : checkRow T25 noSkip 200 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row1.lean",
+    4,
+    "theorem row25_1 : checkRow T25 noSkip 200 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row10.lean",
+    4,
+    "theorem row25_10 : checkRow T25 noSkip 200 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row11.lean",
+    4,
+    "theorem row25_11 : checkRow T25 noSkip 200 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row12.lean",
+    4,
+    "theorem row25_12 : checkRow T25 noSkip 200 12 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row2.lean",
+    4,
+    "theorem row25_2 : checkRow T25 noSkip 200 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row3.lean",
+    4,
+    "theorem row25_3 : checkRow T25 noSkip 200 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row4.lean",
+    4,
+    "theorem row25_4 : checkRow T25 noSkip 200 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row5.lean",
+    4,
+    "theorem row25_5 : checkRow T25 noSkip 200 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row6.lean",
+    4,
+    "theorem row25_6 : checkRow T25 noSkip 200 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row7.lean",
+    4,
+    "theorem row25_7 : checkRow T25 noSkip 200 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row8.lean",
+    4,
+    "theorem row25_8 : checkRow T25 noSkip 200 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/K25/Row9.lean",
+    4,
+    "theorem row25_9 : checkRow T25 noSkip 200 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row0.lean",
+    5,
+    "theorem row27_0 : checkRow T27 ruleP 200 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row1.lean",
+    5,
+    "theorem row27_1 : checkRow T27 ruleP 200 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row10.lean",
+    5,
+    "theorem row27_10 : checkRow T27 ruleP 200 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row11.lean",
+    5,
+    "theorem row27_11 : checkRow T27 ruleP 200 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row12.lean",
+    5,
+    "theorem row27_12 : checkRow T27 ruleP 200 12 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row13.lean",
+    5,
+    "theorem row27_13 : checkRow T27 ruleP 200 13 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row2.lean",
+    5,
+    "theorem row27_2 : checkRow T27 ruleP 200 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row3.lean",
+    5,
+    "theorem row27_3 : checkRow T27 ruleP 200 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row4.lean",
+    5,
+    "theorem row27_4 : checkRow T27 ruleP 200 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row5.lean",
+    5,
+    "theorem row27_5 : checkRow T27 ruleP 200 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row6.lean",
+    5,
+    "theorem row27_6 : checkRow T27 ruleP 200 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row7.lean",
+    5,
+    "theorem row27_7 : checkRow T27 ruleP 200 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row8.lean",
+    5,
+    "theorem row27_8 : checkRow T27 ruleP 200 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/K27/Row9.lean",
+    5,
+    "theorem row27_9 : checkRow T27 ruleP 200 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main24.lean",
+    20,
+    "theorem K24 : T24.K = 24 := by native_decide"
+   ],
+   [
+    "SqCover/Main24.lean",
+    21,
+    "theorem tab24 : tabOK T24 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main24.lean",
+    22,
+    "theorem lin24 : linOK T24 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main24.lean",
+    23,
+    "theorem mass24 : massOK T24 568 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main25.lean",
+    20,
+    "theorem K25 : T25.K = 25 := by native_decide"
+   ],
+   [
+    "SqCover/Main25.lean",
+    21,
+    "theorem tab25 : tabOK T25 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main25.lean",
+    22,
+    "theorem lin25 : linOK T25 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main25.lean",
+    23,
+    "theorem mass25 : massOK T25 617 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main27.lean",
+    21,
+    "theorem tab27 : tabOK T27 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main27.lean",
+    22,
+    "theorem lin27 : linOK T27 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main27.lean",
+    23,
+    "theorem per27 : perOK T27 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main27.lean",
+    24,
+    "theorem mid27 : midOK T27 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main27.lean",
+    25,
+    "theorem tot27 : totOK T27 = true := by native_decide"
+   ],
+   [
+    "SqCover/Main27.lean",
+    26,
+    "theorem near27 : ∀ j < 12, rowOK T27 j = true := by native_decide"
+   ]
+  ],
+  "decide +native": [],
+  "ofReduceBool": [],
+  "reduceBool": [],
+  "trustCompiler": [],
+  "sorry": [],
+  "sorryAx": [],
+  "axiom": [
+   [
+    "Axioms.lean",
+    3,
+    "of a computation: an axiom that `native_decide` added to a theorem `T : P`, and that says `decide P = true`."
+   ],
+   [
+    "Axioms.lean",
+    8,
+    "/-- the theorem `T` for an axiom with the name `T._native.native_decide.ax_…` -/"
+   ],
+   [
+    "Axioms.lean",
+    19,
+    "let some (.axiomInfo i) := (← getEnv).find? a | throwError \"{a} is not an axiom\""
+   ],
+   [
+    "Axioms.lean",
+    26,
+    "unless a ∈ [``propext, ``Classical.choice, ``Quot.sound] do throwError \"unexpected axiom {a}\""
+   ],
+   [
+    "Axioms.lean",
+    27,
+    "out := out.push s!\"  standard axiom {a}\""
+   ]
+  ],
+  "unsafe": [],
+  "implemented_by": [],
+  "extern": [],
+  "opaque": [],
+  "partial": [
+   [
+    "SqCheck/Checker.lean",
+    472,
+    "/-- the tables belong together: recurrences of the partial sums, symmetry, local maxima -/"
+   ],
+   [
+    "SqCover/Step.lean",
+    97,
+    "/-- the integral of a step function is the piecewise linear function of a table of partial sums -/"
+   ],
+   [
+    "SqCover/Step.lean",
+    104,
+    "/-- a table row of partial sums, from its recurrence -/"
+   ]
+  ],
+  "csimp": [],
+  "set_option": [
+   [
+    "Axioms.lean",
+    30,
+    "set_option format.width 160"
+   ],
+   [
+    "SqCover/AreaSound.lean",
+    149,
+    "set_option maxHeartbeats 1000000 in"
+   ],
+   [
+    "SqCover/Excl.lean",
+    45,
+    "set_option maxHeartbeats 1000000 in"
+   ],
+   [
+    "SqCover/Excl.lean",
+    145,
+    "set_option maxHeartbeats 1000000 in"
+   ],
+   [
+    "SqCover/K24/Row0.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row1.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row11.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row12.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row2.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row3.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row4.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row5.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row6.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row7.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row8.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K24/Row9.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row0.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row1.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row11.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row12.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row2.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row3.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row4.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row5.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row6.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row7.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row8.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K25/Row9.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row0.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row1.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row10.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row11.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row12.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row13.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row2.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row3.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row4.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row5.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row6.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row7.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row8.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/K27/Row9.lean",
+    4,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Wall.lean",
+    93,
+    "set_option maxHeartbeats 1000000 in"
+   ]
+  ],
+  "macro": [],
+  "macro_rules": [],
+  "syntax": [],
+  "elab": [],
+  "elab_rules": [],
+  "initialize": [],
+  "run_cmd": [
+   [
+    "Axioms.lean",
+    31,
+    "run_cmd liftTermElabM <| listAxioms ``SqCover.isLeast_of_tests"
+   ],
+   [
+    "Axioms.lean",
+    32,
+    "run_cmd liftTermElabM <| listAxioms ``SqCover.isLeast_large"
+   ],
+   [
+    "Axioms.lean",
+    33,
+    "run_cmd liftTermElabM <| listAxioms ``SqCover.main"
+   ],
+   [
+    "Axioms.lean",
+    34,
+    "run_cmd liftTermElabM <| listAxioms ``SqCover.main_range"
+   ],
+   [
+    "Axioms.lean",
+    35,
+    "run_cmd liftTermElabM <| listAxioms ``SqCover.side_eq"
+   ]
+  ],
+  "run_meta": [],
+  "#eval": [],
+  "IO": [],
+  "decide +kernel": [],
+  "admit": [],
+  "debug.skipKernelTC": [],
+  "unsafeCast": [],
+  "ptrAddrUnsafe": [],
+  "include_str": [
+   [
+    "SqCheck/Data24.lean",
+    4,
+    "def cert24 : String := include_str \"..\" / \"certificates\" / \"cover_k24.txt\""
+   ],
+   [
+    "SqCheck/Data25.lean",
+    4,
+    "def cert25 : String := include_str \"..\" / \"certificates\" / \"cover_k25.txt\""
+   ],
+   [
+    "SqWall/Data27.lean",
+    23,
+    "def cert27 : String := include_str \"..\" / \"certificates\" / \"cover_c8.txt\""
+   ]
+  ],
+  "readFile": []
+ },
+ "K5_planted_words_all_found": true
+}

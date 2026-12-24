@@ -1,0 +1,119 @@
+{
+ "manifest_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5",
+ "claim": {
+  "n": 521,
+  "k": 23
+ },
+ "contradictions": [],
+ "rows": [
+  {
+   "n": 521,
+   "d": 8,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-441",
+     "kind": "lower-bound",
+     "class": "V3/C3"
+    }
+   ]
+  },
+  {
+   "n": 522,
+   "d": 7,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-442",
+     "kind": "optimality",
+     "class": "V3/C3"
+    },
+    {
+     "id": "T-443",
+     "kind": "optimality",
+     "class": "V3/C3"
+    }
+   ]
+  },
+  {
+   "n": 523,
+   "d": 6,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 524,
+   "d": 5,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 525,
+   "d": 4,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 526,
+   "d": 3,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 527,
+   "d": 2,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 528,
+   "d": 1,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": []
+  },
+  {
+   "n": 529,
+   "d": 0,
+   "standing_side": "23",
+   "standing_tier": "grid",
+   "register_entries": []
+  }
+ ],
+ "largest_count_with_standing_side_below_23": 510,
+ "registered_lower_at_521": {
+  "T-441": "229589/10000",
+  "T-458_at_k_23": "10561/460",
+  "T-458_at_k_23_float": 22.958695652173912,
+  "larger": "T-441"
+ },
+ "arithmetic": {
+  "mass": "40277894071985/77309411328",
+  "mass_is_in_lowest_terms": true,
+  "mass_decimal_17": "520.9960001001471",
+  "stated_decimal": "520.9960001001471",
+  "stated_decimal_agrees_to_13_places": true,
+  "denominator_factors": {
+   "2": 33,
+   "3": 2
+  },
+  "denominator_equals_18_times_2_pow_32": true,
+  "mass_times_144_times_2_pow_32_is_integer": true,
+  "521_minus_mass": "309229903/77309411328",
+  "521_minus_mass_float": 0.003999899852917426,
+  "529_minus_mass": "618784520527/77309411328",
+  "529_minus_mass_float": 8.003999899852918,
+  "largest_c_with_mass_below_529_minus_c": 8,
+  "start_columns_for_side_23": 12,
+  "tick_denominator_144_times_2_pow_44": 2533274790395904,
+  "smallest_accepted_bound_12071_ticks": 4.764978535200094e-12,
+  "accepted_over_bound_calls": 0.4315016219245649
+ }
+}

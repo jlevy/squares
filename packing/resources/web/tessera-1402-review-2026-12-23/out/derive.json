@@ -1,0 +1,94 @@
+{
+  "program": "r1402_check.py derive",
+  "trapezoid": {
+    "int_h": "-2*a0 + k - w",
+    "int_h_equals_W": true,
+    "int_h_squared": "-2*a0 + k - 4*w/3",
+    "int_h_squared_equals_W_minus_w_over_3": true,
+    "int_h_o_F_inverse": "e*(6*a0 - 3*k + 4*w)/3 + (b - 1)*(2*a0 - k + w)",
+    "equals_(1-b-e)W_plus_e_w_over_3": true,
+    "bound_used_by_main": "W",
+    "W_minus_exact": "-2*a0*b - 2*a0*e + b*k - b*w + e*k - 4*e*w/3",
+    "W_minus_exact_equals_(b+e)W_minus_e_w_over_3": true,
+    "rational_spot_check": true
+  },
+  "inset": {
+    "rows": [
+      {
+        "a0": "10.72",
+        "e": "0.015",
+        "beta": "0.014",
+        "strip_condition_holds": true,
+        "preimage_half_width_float": 0.7180279868667914,
+        "allowed_below": 0.72
+      },
+      {
+        "a0": "10.72",
+        "e": "0.05",
+        "beta": "0.0061",
+        "strip_condition_holds": false,
+        "preimage_half_width_float": 0.7445619711449966,
+        "allowed_below": 0.72
+      },
+      {
+        "a0": "10.72",
+        "e": "0.018",
+        "beta": "0.014",
+        "strip_condition_holds": false,
+        "preimage_half_width_float": 0.7202528359482754,
+        "allowed_below": 0.72
+      },
+      {
+        "a0": "10.75",
+        "e": "0.05",
+        "beta": "0.014",
+        "strip_condition_holds": true,
+        "preimage_half_width_float": 0.7448717804556488,
+        "allowed_below": 0.75
+      },
+      {
+        "a0": "10.75",
+        "e": "0.05",
+        "beta": "0.0061",
+        "strip_condition_holds": true,
+        "preimage_half_width_float": 0.7445619711449966,
+        "allowed_below": 0.75
+      },
+      {
+        "a0": "10.75",
+        "e": "0.058",
+        "beta": "0.0061",
+        "strip_condition_holds": false,
+        "preimage_half_width_float": 0.7509261771422722,
+        "allowed_below": 0.75
+      }
+    ],
+    "supremum_of_b_plus_e_float": {
+      "10.72": 0.01790724835201729,
+      "10.75": 0.057190958417936755
+    }
+  },
+  "other_constants": {
+    "1.015 = 1 + e_max": {
+      "at e = 0.05 the same bound reads": "1.05"
+    },
+    "0.51/w bounds q/2 = 1/(2w(1 - b - e))": {
+      "holds at e = 0.015, beta = 0.014": true,
+      "holds at e = 0.05, beta = 0.0061": false,
+      "0.53 holds at e = 0.05, beta = 0.014": true,
+      "needs 1 - b - e above": "50/51"
+    },
+    "0.708 needs (0.708 (1 - b))^2 > 1/2": {
+      "holds at b = 0.015 * 0.014": true,
+      "holds at b = 0.05 * 0.014": true,
+      "holds at b = 0.05 * 0.025": true,
+      "holds at b = 0.05 * 0.026": false
+    },
+    "slice length below 2 (a0 - 10)": {
+      "a0 = 10.72": "1.44, so tenth-cells differ by at most 15",
+      "a0 = 10.75": "1.5, so 10|x - x'| < 15 and the cells still differ by at most 15: the window of the line reserve is unchanged, provided the half-width bound stays strict"
+    },
+    "W and M": "both fall by 2 (10.75 - 10.72) = 0.06; the hypothesis 2 a0 + 2w <= k tightens by 0.06"
+  },
+  "as_planned": true
+}

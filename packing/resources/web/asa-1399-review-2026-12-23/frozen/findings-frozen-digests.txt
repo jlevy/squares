@@ -1,0 +1,3 @@
+# Findings frozen before the review document was written (lane-r1399).
+# 2026-12-23T22:52:41Z; main at 301806fcfb
+4c07086cfa2fb2ddd9df02f6f37e4b520d62e7d50bce904f0850e45f49b0ff4a  packing/resources/web/asa-1399-review-2026-12-23/frozen/findings.txt

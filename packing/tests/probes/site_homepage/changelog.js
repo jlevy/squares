@@ -58,12 +58,19 @@ async () => {
     box: log ? box(log) : null,
     // Every shown element, each line box of a wrapped link included, inside the
     // section's own box: text that runs out of its day is clipped there, which the
-    // page's own overflow never shows.
+    // page's own overflow never shows. Skip elements visually clipped inside math
+    // internals (screen-reader-only MathML under a rendered `.kpress-math-semantic`,
+    // and KaTeX's wide SVG radical-bar `<path>` clipped by `.hide-tail`); the outer
+    // `.kpress-math`, `.katex`, and `.hide-tail` boxes are still checked.
     outside: [...(log?.querySelectorAll("*") ?? [])]
       .filter(
         (element) =>
           frame &&
           element.checkVisibility({ visibilityProperty: true }) &&
+          !element.closest(
+            '.kpress-math[data-kpress-math-rendered="true"] .kpress-math-semantic',
+          ) &&
+          !(element.closest(".katex .hide-tail") && !element.matches(".katex .hide-tail")) &&
           [...element.getClientRects()].some(
             (rect) =>
               rect.width > 0 && (rect.left < frame.left - 0.5 || rect.right > frame.right + 0.5),

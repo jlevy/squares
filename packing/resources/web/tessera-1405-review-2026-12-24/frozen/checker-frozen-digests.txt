@@ -1,0 +1,15 @@
+# Frozen before any program of the pinned tree was opened (lane-r1405, issue 1405).
+# 2026-12-24T01:32:16Z
+# Read before this freeze, of the pinned tree: PROOF.md, README.md, SHA256SUMS (five lines
+# of it), and the certificates k24_k25/cover_k24.txt and cover_k25.txt as data. Read of
+# this project: the 1399 lane's r1399_measure.py, lines 177 to 216 (its docstring of the
+# FINITE format and its square()), and the keys of its out/sample-k24.json.
+# Not opened: exact/verify_exact.c, k24_k25/verify_finite_b.c, any other program or log.
+# Trial runs before the freeze: the two masses (equal to PROOF.md 3.1), seven single
+# squares, and one full run of mode spot on cover_k24.txt (kept as out/spot-k24.json:
+# 9,446 squares, none below 1). Faults repaired before the freeze: a stray variable in
+# measure(); the factor of mode mass-576 raised from 51/50 to 41/40 after the first gave
+# a mass below 576; lint.
+e2098b9b7f3fe20857e0390a15d8bd3e70787156c93753a01a7ed77edbb3c742  programs/r1405_spot.py
+03d63db92b49c624e8ed3523a14acdaa8a83788b222431cd24944898f9b86c9d  programs/r1405_plant.py
+ddfda85484a46ad3fdfb3f00b14b20616fd3fb2e3ccb464cb168bf70fe155747  out/spot-k24.json

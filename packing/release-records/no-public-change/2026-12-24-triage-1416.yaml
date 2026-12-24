@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1416 in packing/campaign/result-requests.yaml with triage pending, records
+  there the comments of 24 December 2026 on issues 1410 and 1279 as notes on their
+  entries, and adds to packing/campaign/intake-watch.yaml the reads of
+  JoostdeWinter/square-packing and of main through pull request 1415. Registers no
+  result, changes no other triage state, rung, register field or claim status, and
+  modifies no paper content or layout. The paper keeps its current version (v0.2.7).

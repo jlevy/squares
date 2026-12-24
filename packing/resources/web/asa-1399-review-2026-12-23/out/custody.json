@@ -1,0 +1,1 @@
+{"manifest": "SHA256SUMS", "manifest_sha256": "53cf06772bf86f7dc42009f2151aeab5774654b52790dbe5bf64b5dd024608f5", "comparison": {"lines": 155, "equal": 155, "not_equal_or_missing": []}, "K6_one_digit_changed": {"lines": 155, "equal": 154, "not_equal_or_missing": ["LICENSE"]}, "K6_detected": true}

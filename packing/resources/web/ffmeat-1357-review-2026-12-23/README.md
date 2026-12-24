@@ -131,5 +131,27 @@ pieces and on `Sq28.Global.Blocks` from the split directory, `replay.py` with
 
 In the receipts the lane's scratch directory is written `$S`.
 
+## The Replay of the Remaining 18 Evaluations (Addendum, 24 December 2026)
+
+After the review merged, the same lane replayed the 18 evaluations it had not run, under
+bead `think-f2nh`. The record is the addendum at the end of the review; its programs and
+receipts are in `replay-remaining-2026-12-23/`, and `sha256sum -c digests.txt` from that
+directory checks every file under its `programs/` and `out/`.
+The driver is `programs/replay/replay.py` of this packet, unchanged.
+
+| File under `replay-remaining-2026-12-23/` | Holds |
+| --- | --- |
+| `programs/queue2.sh` | the scheduler: reads the queue, starts one driver process for each evaluation, keeps the CPU budget, and adds a second evaluation only when the load leaves room |
+| `programs/governor.sh` | pauses and resumes the lane's own evaluations by the load |
+| `programs/kernel.sh`, `programs/top.sh` | the kernel-only rebuild, and the three modules that import all 27 evaluations |
+| `programs/tally2.py` | summarizes the logs into `out/summary.json` and the table of the addendum |
+| `out/setup.txt`, `out/native-lib.txt` | the clone, the pin, the manifest check and the toolchain; digests of the emitted C and the library |
+| `out/eval-*.jsonl` | the driver's log of each evaluation, with Lean's output and the digest of the compiled module |
+| `out/kernel-routes.jsonl`, `out/kernel-a.jsonl`, `out/kernel-b.jsonl` | the driver's log of the 86 kernel-only modules |
+| `out/top.jsonl`, `out/axioms.txt` | the driver's log of `Sq28.Results`, `Sq28.Solution` and the root file; the axiom report of the top theorem and its comparison with the producer's file |
+| `out/queue2.txt`, `out/load.txt` | every start, end, pause, resume and restart; the load once a minute from 13:33Z |
+| `out/notes.txt` | the limits as they were set, the lane's readings of the load before the sampling began, and what did not go as the rules said |
+| `out/summary.json` | the tally |
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing. -->

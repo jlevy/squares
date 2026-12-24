@@ -108,6 +108,7 @@ NEWS_FORWARD_SCRIPT = BROWSER / "news-forward.js"
 NEWS_FILTERS_SCRIPT = BROWSER / "news-filters.js"
 FILTER_MENU_SCRIPT = BROWSER / "filter-menu.js"
 TABLE_SCRIPT = BROWSER / "table.js"
+ACTIVITY_CHART_SCRIPT = BROWSER / "activity-chart.js"
 MATH_SCRIPT = BROWSER / "math.js"
 POPOVER_SCRIPT = BROWSER / "popover.js"
 ROW_POPOVER_SCRIPT = BROWSER / "row-popover.js"
@@ -141,6 +142,8 @@ HOMEPAGE_CSS = BROWSER / "homepage.css"
 #: The results page's own styles: its overview above the table, the last seven days'
 #: registrations and the weekly rollup before them (think-2z22).
 RESULTS_CSS = BROWSER / "results.css"
+#: Stacked bar chart of published results over time, shown on News and homepage `#news`.
+ACTIVITY_CHART_CSS = BROWSER / "activity-chart.css"
 #: The frame the site's flattened kpress client modules are placed in.
 KPRESS_CLIENT_FRAME = BROWSER / "kpress-client.js"
 #: kpress's client modules a site page carries, in dependency order: the contents rail's
@@ -1514,6 +1517,7 @@ def overview_page(
 ) -> Page:
     """A short introduction, bounded previews, papers, and links to the full pages."""
     from devtools import (  # noqa: PLC0415
+        activity_chart,
         news_highlights,
         overview_data,
         overview_sections,
@@ -1550,6 +1554,7 @@ def overview_page(
     document = render_changelog.load()
     values = {
         "HERO": overview_sections.hero(),
+        "ACTIVITY_CHART": activity_chart.render_activity_chart(overview),
         "NEWS_PREVIEW": news_highlights.render(document),
         # The log's newest days under the News box, each section with its own button
         # (the owner, 3 November 2026).
@@ -1582,8 +1587,9 @@ def overview_page(
         rewrite_body=_case_links,
         # `results.css` draws the Recent Major Results table, and the rollup the
         # Changelog section shares with the Changelog page.
-        page_styles=(HOMEPAGE_CSS, RESULTS_CSS),
+        page_styles=(HOMEPAGE_CSS, RESULTS_CSS, ACTIVITY_CHART_CSS),
         page_scripts=(
+            ACTIVITY_CHART_SCRIPT,
             NEWS_CARDS_SCRIPT,
             NEWS_FILTERS_SCRIPT,
             FORWARD_SCRIPT,
@@ -1654,10 +1660,15 @@ def atlas_page(
 
 def news_page() -> Page:
     """Public contribution and launch announcements, grouped by day."""
-    from devtools import render_changelog  # noqa: PLC0415
+    from devtools import activity_chart, render_changelog  # noqa: PLC0415
 
+    news_markup = render_changelog.render_news(render_changelog.load())
     markdown = _template_markdown(
-        NEWS_ARTICLE, {"NEWS": render_changelog.render_news(render_changelog.load())}
+        NEWS_ARTICLE,
+        {
+            "ACTIVITY_CHART": activity_chart.render_activity_chart_from_register(),
+            "NEWS": news_markup,
+        },
     )
     return kpress_page(
         markdown,
@@ -1669,7 +1680,9 @@ def news_page() -> Page:
             "above, with the detail on each. The Changelog lists every change."
         ),
         toc=False,
+        page_styles=(ACTIVITY_CHART_CSS,),
         page_scripts=(
+            ACTIVITY_CHART_SCRIPT,
             NEWS_CARDS_SCRIPT,
             FILTER_MENU_SCRIPT,
             NEWS_FILTERS_SCRIPT,

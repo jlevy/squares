@@ -1,0 +1,19 @@
+K^2 - total mass = 4950900578776 / 618475290624 = 8.005009502935637..., so c = 8
+start column  0 done: bounds 27147279, accepted boxes 11496839, special 5829, open 0, 104 s
+start column  1 done: bounds 65337952, accepted boxes 28305202, special 13632, open 0, 245 s
+start column  2 done: bounds 106334877, accepted boxes 46127553, special 23305, open 0, 343 s
+start column  3 done: bounds 149586905, accepted boxes 65199411, special 32367, open 0, 433 s
+start column  4 done: bounds 193006473, accepted boxes 84343374, special 42727, open 0, 552 s
+start column  5 done: bounds 237635416, accepted boxes 104078027, special 53692, open 0, 659 s
+start column  6 done: bounds 284846354, accepted boxes 125063697, special 64806, open 0, 756 s
+start column  7 done: bounds 335352207, accepted boxes 147588289, special 76259, open 0, 893 s
+start column  8 done: bounds 389285690, accepted boxes 171671046, special 88044, open 0, 1042 s
+start column  9 done: bounds 445410627, accepted boxes 196763695, special 100835, open 0, 1145 s
+start column 10 done: bounds 502265981, accepted boxes 222211976, special 114155, open 0, 1240 s
+start column 11 done: bounds 523535910, accepted boxes 231761393, special 239922, open 0, 1275 s
+smallest accepted bound: 29456 ticks of 1/(144*2^44)
+PROVED: s(24^2-8) = s(568) = 24
+
+real	21m15.096s
+user	19m3.437s
+sys	0m0.164s

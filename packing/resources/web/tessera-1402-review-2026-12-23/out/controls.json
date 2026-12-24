@@ -1,0 +1,393 @@
+{
+  "program": "r1402_check.py controls",
+  "board_formulas_equal_receipt_at": [
+    {
+      "k": 29,
+      "formulas_equal_receipt": true
+    },
+    {
+      "k": 30,
+      "formulas_equal_receipt": true
+    },
+    {
+      "k": 31,
+      "formulas_equal_receipt": true
+    },
+    {
+      "k": 32,
+      "formulas_equal_receipt": true
+    },
+    {
+      "k": 33,
+      "formulas_equal_receipt": true
+    },
+    {
+      "k": 34,
+      "formulas_equal_receipt": true
+    },
+    {
+      "k": 42,
+      "formulas_equal_receipt": true
+    },
+    {
+      "k": 52,
+      "formulas_equal_receipt": true
+    }
+  ],
+  "P1": {
+    "rows": [
+      {
+        "n": 832,
+        "certified": true,
+        "margin_equals_1379_receipt": true,
+        "margin_float": 3.069846742437925e-06
+      },
+      {
+        "n": 833,
+        "certified": true,
+        "margin_equals_1379_receipt": true,
+        "margin_float": 1.7083746402708358e-06
+      },
+      {
+        "n": 891,
+        "certified": true,
+        "margin_equals_1379_receipt": true,
+        "margin_float": 3.2336178938760814e-06
+      },
+      {
+        "n": 892,
+        "certified": true,
+        "margin_equals_1379_receipt": true,
+        "margin_float": 2.1715544154704887e-06
+      },
+      {
+        "n": 952,
+        "certified": true,
+        "margin_equals_1379_receipt": true,
+        "margin_float": 3.749108492050999e-06
+      },
+      {
+        "n": 953,
+        "certified": true,
+        "margin_equals_1379_receipt": true,
+        "margin_float": 1.6708725644099993e-06
+      }
+    ],
+    "as_planned": true
+  },
+  "N2": {
+    "rows": [
+      {
+        "n": 832,
+        "rejected": true,
+        "margin_float": -0.00029440874601901123
+      },
+      {
+        "n": 833,
+        "rejected": true,
+        "margin_float": -0.000297153828086117
+      },
+      {
+        "n": 891,
+        "rejected": true,
+        "margin_float": -0.00031638516629490973
+      },
+      {
+        "n": 892,
+        "rejected": true,
+        "margin_float": -0.0003186536653793589
+      },
+      {
+        "n": 952,
+        "rejected": true,
+        "margin_float": -0.00033749578678355854
+      },
+      {
+        "n": 953,
+        "rejected": true,
+        "margin_float": -0.0003406421357960559
+      }
+    ],
+    "as_planned": true
+  },
+  "N8_as_frozen_sigma_raised": {
+    "rows": [
+      {
+        "n": 832,
+        "rejected": false,
+        "margin_float": 0.0004030698467424379
+      },
+      {
+        "n": 833,
+        "rejected": false,
+        "margin_float": 0.0004017083746402708
+      },
+      {
+        "n": 891,
+        "rejected": false,
+        "margin_float": 0.00040323361789387606
+      },
+      {
+        "n": 892,
+        "rejected": false,
+        "margin_float": 0.0004021715544154705
+      },
+      {
+        "n": 952,
+        "rejected": false,
+        "margin_float": 0.000403749108492051
+      },
+      {
+        "n": 953,
+        "rejected": false,
+        "margin_float": 0.00040167087256441
+      }
+    ],
+    "rejected_any": false,
+    "note": "the frozen plan expected a rejection; raising sigma lowers the mass, so acceptance with a larger margin is the correct behaviour and the plan's expectation was wrong"
+  },
+  "N8b": {
+    "what": "sigma lowered by 4/10000 (the mass inflated)",
+    "rows": [
+      {
+        "n": 832,
+        "rejected": true,
+        "margin_float": -0.00039693015325756206
+      },
+      {
+        "n": 833,
+        "rejected": true,
+        "margin_float": -0.00039829162535972917
+      },
+      {
+        "n": 891,
+        "rejected": true,
+        "margin_float": -0.0003967663821061239
+      },
+      {
+        "n": 892,
+        "rejected": true,
+        "margin_float": -0.00039782844558452953
+      },
+      {
+        "n": 952,
+        "rejected": true,
+        "margin_float": -0.000396250891507949
+      },
+      {
+        "n": 953,
+        "rejected": true,
+        "margin_float": -0.00039832912743559
+      }
+    ],
+    "as_planned": true
+  },
+  "P2": {
+    "reserves": {
+      "31": {
+        "T1_32_equal": true,
+        "T1_slope_equal": true,
+        "T1_affine": true,
+        "T2_32_equal": true,
+        "T2_slope_equal": true,
+        "T2_affine": true
+      },
+      "31.06575": {
+        "T1_32_equal": true,
+        "T1_slope_equal": true,
+        "T1_affine": true,
+        "T2_32_equal": true,
+        "T2_slope_equal": true,
+        "T2_affine": true
+      }
+    },
+    "as_planned": true
+  },
+  "P3": {
+    "rows": [
+      {
+        "n": 833,
+        "certified": true,
+        "floor_1e6_margin": 147,
+        "expected": 147
+      },
+      {
+        "n": 892,
+        "certified": true,
+        "floor_1e6_margin": 124,
+        "expected": 124
+      },
+      {
+        "n": 953,
+        "certified": true,
+        "floor_1e6_margin": 70,
+        "expected": 70
+      },
+      {
+        "n": 891,
+        "certified": true,
+        "floor_1e6_margin": 292,
+        "expected": 292
+      },
+      {
+        "n": 952,
+        "certified": true,
+        "floor_1e6_margin": 177,
+        "expected": 177
+      }
+    ],
+    "as_planned": true
+  },
+  "P4": {
+    "rows": [
+      {
+        "d": 8,
+        "bound_rounded_down_6": "31.973258",
+        "expected": "31.973258",
+        "certified": true,
+        "margin_float": 0.0023313735616204397
+      },
+      {
+        "d": 9,
+        "bound_rounded_down_6": "31.945603",
+        "expected": "31.945603",
+        "certified": true,
+        "margin_float": 0.003299455011484969
+      },
+      {
+        "d": 10,
+        "bound_rounded_down_6": "31.917948",
+        "expected": "31.917948",
+        "certified": true,
+        "margin_float": 0.0028004280131723076
+      }
+    ],
+    "as_planned": true
+  },
+  "N1": {
+    "rows": [
+      {
+        "n": 1013,
+        "reserve": "31",
+        "rejected": true
+      },
+      {
+        "n": 1013,
+        "reserve": "31.06575",
+        "rejected": true
+      },
+      {
+        "n": 1014,
+        "reserve": "31",
+        "rejected": true
+      },
+      {
+        "n": 1014,
+        "reserve": "31.06575",
+        "rejected": true
+      },
+      {
+        "n": 1015,
+        "reserve": "31",
+        "rejected": true
+      },
+      {
+        "n": 1015,
+        "reserve": "31.06575",
+        "rejected": true
+      }
+    ],
+    "as_planned": true
+  },
+  "N3": {
+    "x_needed": "68499/500000",
+    "x_below_for_every_admissible_parameter": "91209/700000",
+    "x_needed_exceeds_it": true,
+    "spot_rows": [
+      {
+        "w": "2.75",
+        "beta": "0.014",
+        "rejected": true,
+        "failed": [
+          "0 < e <= 0.015",
+          "guard"
+        ]
+      },
+      {
+        "w": "3",
+        "beta": "0.0135",
+        "rejected": true,
+        "failed": [
+          "0 < e <= 0.015"
+        ]
+      },
+      {
+        "w": "4",
+        "beta": "0.0103",
+        "rejected": true,
+        "failed": [
+          "0 < e <= 0.015",
+          "guard"
+        ]
+      },
+      {
+        "w": "5",
+        "beta": "0.009",
+        "rejected": true,
+        "failed": [
+          "0 < e <= 0.015",
+          "guard"
+        ]
+      }
+    ],
+    "exclusion_receipt_decided": true,
+    "as_planned": true
+  },
+  "N4": {
+    "base_row_certified": true,
+    "e = 0.016": {
+      "rejected": true,
+      "failed": [
+        "0 < e <= 0.015"
+      ]
+    },
+    "beta = 0.0141": {
+      "rejected": true,
+      "failed": [
+        "0 < beta <= 0.014"
+      ],
+      "margin_float": -0.011113112604929146
+    },
+    "w = 5.29": {
+      "rejected": true,
+      "failed": [
+        "w > 0 and 2 a0 + 2w <= k"
+      ]
+    },
+    "w = 4, beta = 0.0085": {
+      "rejected": true,
+      "failed": [
+        "guard"
+      ],
+      "margin_float": 0.010305380625520891
+    },
+    "as_planned": true
+  },
+  "N5": {
+    "k_range": [
+      42,
+      400
+    ],
+    "k_with_old_above_new_at_x_max": 0,
+    "as_planned": true
+  },
+  "N6": {
+    "failed": [
+      "guard"
+    ],
+    "guard_slack_float": -3.122e-05,
+    "as_planned": true
+  },
+  "N7": "reported in dominance.json: least_k0_full_vs_full and below_42_difference_float",
+  "as_planned": true
+}

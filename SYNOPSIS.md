@@ -2056,6 +2056,7 @@ case or experiment separately.
 | [Feature: Math Text Face Integration](docs/project/specs/active/plan-2026-09-07-math-text-face.md) | implementation plan | current | transient | — |
 | [Plan: A Video of Every Known-Best Packing, `n = 1..324`](docs/project/specs/active/plan-2026-09-07-known-best-atlas-video.md) | implementation plan | current | transient | — |
 | [Feature: Packing Strategies as a Shared Language](docs/project/specs/active/plan-2026-09-09-packing-strategies-as-a-shared-language.md) | implementation plan | current | transient | — |
+| [Feature: Results Activity Stacked Bar Chart](docs/project/specs/active/plan-2026-12-23-results-activity-chart.md) | implementation plan | current | transient | — |
 | [Feature: Deterministic SVG Rendering Toolkit](docs/project/specs/done/plan-2026-08-24-deterministic-svg-rendering-toolkit.md) | implementation plan | record | superseded | [Packing Atlas](packing/atlas/README.md) |
 | [Packing Engineering Maturity and Research-Loop Scalability](docs/project/specs/active/plan-2026-08-24-packing-engineering-maturity.md) | implementation plan | record | superseded | [Packing Development Guide](development.md) |
 | [Spike: Interactive `n = 5` Motion Lab](docs/project/specs/done/spike-2026-08-25-n5-motion-lab.md) | implementation plan | record | retained | — |
@@ -2193,6 +2194,10 @@ case or experiment separately.
 | [Joost de Winter’s Candidate Proof of $s(30) = 6$ (#1368): Pass-2 Distinct-Family Stage 4 Audit and Full 2,751-Class Local Replay](docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md) | dated review record | record | retained | — |
 | [Public Kaggle Upper Bounds at 46 Counts in Issues #1358 and #1362: Stage 4 Verification](docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md) | dated review record | record | retained | — |
 | [Upper Bounds at Fourteen Counts Between 342 and 999 in Issue #1395: Stage 4 Verification](docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md) | dated review record | record | retained | — |
+| [asa.jp’s Lean 4 Proof That $s(k^2 - 8) = k$ for Every $k \ge 24$ (#1399): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md) | dated review record | record | retained | — |
+| [Tessera’s Four Lower Bounds at 1012 to 1015 and a Uniform Comparison of Contraction Budgets (#1402): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-tessera-1402-lower-bounds-1012-1015.md) | dated review record | record | retained | — |
+| [Tessera’s Claim That $s(521) = 23$ by a Finite Covering Certificate (#1405): Stage 4 Review Without the Witness, and an Audit of the Checker It Rests On](docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md) | dated review record | record | retained | — |
+| [De Winter’s Claim That $s(476) = 22$ by a Finite Covering Certificate (#1416): Stage 4 Review With a Complete Run of the Checker](docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |

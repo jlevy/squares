@@ -1,0 +1,96 @@
+2026-12-23T10:58:31Z start Sq28.ReplayBand13 with 0 running, 17 logged, load 3.35 3.52 3.41
+2026-12-23T11:30:04Z end Sq28.ReplayBand13, driver exit 0
+2026-12-23T11:30:07Z start Sq28.ReplayBand06 with 0 running, 1904 logged, load 4.00 4.03 3.99
+2026-12-23T12:04:49Z end Sq28.ReplayBand06, driver exit 0
+2026-12-23T12:04:58Z start Sq28.ReplayBand10 with 0 running, 3979 logged, load 3.85 4.01 4.06
+2026-12-23T12:45:45Z end Sq28.ReplayBand10, driver exit 0
+2026-12-23T12:45:49Z start Sq28.ReplayMixed with 0 running, 6418 logged, load 1.92 2.26 3.02
+2026-12-23T12:46:40Z lane restarted the scheduler with a limit file (2 at a time once the load allows); the evaluation in flight was not touched
+2026-12-23T12:46:50Z lane set the limit to 1 while ReplayMixed runs, to measure one evaluation with the machine otherwise quiet
+2026-12-23T13:33:04Z coordinator raised the caps: 120 CPU-minutes for one evaluation, 17 CPU-hours for the 18; lane restarted the scheduler with them and with the rule that one more starts only when the load is under the number running plus one; ReplayMixed, in flight, keeps the 90-minute cap it was started with
+2026-12-23T13:36:26Z end Sq28.ReplayMixed, driver exit 0
+2026-12-23T13:36:34Z start Sq28.ReplayBand02 with 0 running, 9222 logged, load 1.60 3.09 4.17
+2026-12-23T14:07:38Z start Sq28.ReplayBand09 with 1 running, 9222 logged, load 1.24 1.98 2.71
+2026-12-23T14:07:40Z start Sq28.ReplayBand05 with 2 running, 9222 logged, load 1.30 1.98 2.70
+2026-12-23T14:11:33Z end Sq28.ReplayBand02, driver exit 0
+2026-12-23T14:19:57Z lane restarted the scheduler with a ten-minute wait after a start before another is added beside a running evaluation; those in flight were not touched
+2026-12-23T14:30:05Z lane paused Sq28.ReplayBand05 (SIGSTOP to its lean process 2114) at load 7.92 5.21 3.86: two of this lane's evaluations were running while the other lanes took the load above 2; it resumes when ReplayBand09 ends or the load falls under 2
+2026-12-23T14:53:16Z start Sq28.ReplayBand01 with 2 running, 11241 logged, load 1.21 2.92 4.22
+2026-12-23T15:00:55Z lane replaced its one-off resume watcher by governor.sh and restarted the scheduler so that it adds nothing while an evaluation is held stopped; those in flight were not touched
+2026-12-23T15:00:56Z governor: paused process 20797, load 9.19 with 2 of the lane's running
+2026-12-23T15:01:26Z end Sq28.ReplayBand09, driver exit 0
+2026-12-23T15:01:36Z governor: resumed process 2114, none of the lane's was running (load 7.70)
+2026-12-23T15:08:36Z governor: resumed process 20797, load 1.77 with 1 of the lane's running
+2026-12-23T15:11:06Z lane set the limit to 2 at a time: CPU per evaluation has risen with the number running and the load (2,796 CPU-s for ReplayBand09 against 993 producer seconds)
+2026-12-23T15:21:40Z end Sq28.ReplayBand05, driver exit 0
+2026-12-23T15:36:30Z start Sq28.ReplayBand00 with 1 running, 16487 logged, load 1.00 1.97 3.11
+2026-12-23T15:42:24Z end Sq28.ReplayBand01, driver exit 0
+2026-12-23T15:46:33Z start Sq28.ReplayBand07 with 1 running, 18767 logged, load 1.01 1.46 2.36
+2026-12-23T15:55:20Z governor: paused process 12680, load 3.69 with 2 of the lane's running
+2026-12-23T15:58:20Z governor: resumed process 12680, load 1.44 with 1 of the lane's running
+2026-12-23T16:02:20Z governor: paused process 12680, load 3.89 with 2 of the lane's running
+2026-12-23T16:06:01Z governor: resumed process 12680, load 1.71 with 1 of the lane's running
+2026-12-23T16:09:01Z governor: paused process 12680, load 4.29 with 2 of the lane's running
+2026-12-23T16:12:01Z governor: resumed process 12680, load 1.16 with 1 of the lane's running
+2026-12-23T16:13:01Z end Sq28.ReplayBand00, driver exit 0
+2026-12-23T16:15:25Z start Sq28.ReplayBand14 with 1 running, 20841 logged, load 1.07 1.96 2.45
+2026-12-23T16:25:02Z governor: paused process 30836, load 3.79 with 2 of the lane's running
+2026-12-23T16:28:23Z governor: resumed process 30836, load 1.66 with 1 of the lane's running
+2026-12-23T16:39:54Z end Sq28.ReplayBand07, driver exit 0
+2026-12-23T16:40:45Z start Sq28.ReplayBand04 with 1 running, 23341 logged, load 1.46 1.96 2.19
+2026-12-23T16:52:44Z governor: paused process 5867, load 4.47 with 2 of the lane's running
+2026-12-23T16:58:25Z governor: resumed process 5867, load 1.67 with 1 of the lane's running
+2026-12-23T17:01:26Z governor: paused process 5867, load 5.22 with 2 of the lane's running
+2026-12-23T17:05:16Z end Sq28.ReplayBand14, driver exit 0
+2026-12-23T17:05:26Z governor: resumed process 5867, none of the lane's was running (load 1.70)
+2026-12-23T17:09:52Z start Sq28.ReplayBand08 with 1 running, 26014 logged, load 1.11 1.95 2.60
+2026-12-23T17:38:58Z end Sq28.ReplayBand04, driver exit 0
+2026-12-23T17:40:42Z start Sq28.ReplayBand12 with 1 running, 28879 logged, load 1.26 1.98 2.13
+2026-12-23T17:41:49Z governor: paused process 29780, load 4.43 with 2 of the lane's running
+2026-12-23T18:02:00Z end Sq28.ReplayBand08, driver exit 0
+2026-12-23T18:02:11Z governor: resumed process 29780, none of the lane's was running (load 1.78)
+2026-12-23T18:26:05Z coordinator: two of the lane's evaluations may run while the other lanes use at most about one core (load under 3 with two running), Extra alone, 2 GiB of the machine free; lane restarted the scheduler and the governor with a margin of 1.3 for adding and resuming
+2026-12-23T18:27:35Z start Sq28.ReplayBand03 with 1 running, 31918 logged, load 2.23 2.23 2.23
+2026-12-23T18:40:56Z lane restarted the scheduler with the budget of the whole lane (21 CPU-hours, 75,000 s here) and queued the kernel-only rebuild and the nine evaluations of the first replay behind the 18; Extra is marked to run alone; those in flight were not touched
+2026-12-23T18:51:09Z end Sq28.ReplayBand12, driver exit 0
+2026-12-23T19:02:29Z start Sq28.ReplayFine with 1 running, 34903 logged, load 2.07 2.29 2.58
+2026-12-23T19:19:29Z end Sq28.ReplayBand03, driver exit 0
+2026-12-23T19:23:18Z start Sq28.ReplayFocus with 1 running, 38006 logged, load 1.40 2.28 2.64
+2026-12-23T19:24:49Z governor: paused process 31428, load 3.86 with 2 of the lane's running
+2026-12-23T19:32:50Z governor: resumed process 31428, load 2.08 with 1 of the lane's running
+2026-12-23T19:55:12Z governor: paused process 31428, load 4.58 with 2 of the lane's running
+2026-12-23T19:58:12Z governor: resumed process 31428, load 1.54 with 1 of the lane's running
+2026-12-23T20:01:12Z governor: paused process 31428, load 5.79 with 2 of the lane's running
+2026-12-23T20:05:53Z governor: resumed process 31428, load 1.94 with 1 of the lane's running
+2026-12-23T20:12:59Z end Sq28.ReplayFine, driver exit 0
+2026-12-23T20:13:14Z start @kernel with 1 running, 42074 logged, load 1.78 2.25 2.62
+2026-12-23T20:31:20Z coordinator raised the cap of Extra alone to 150 CPU-minutes; lane restarted the scheduler so that a queue line can carry its own cap; those in flight were not touched
+2026-12-23T20:35:13Z end @kernel, exit 0
+2026-12-23T20:35:21Z start Sq28.ReplayBridge with 1 running, 43174 logged, load 1.91 2.00 2.15
+2026-12-23T20:35:41Z end Sq28.ReplayBridge, driver exit 0
+2026-12-23T20:45:24Z start Sq28.ReplayBand16 with 1 running, 43193 logged, load 1.00 1.14 1.60
+2026-12-23T20:55:16Z governor: paused process 25668, load 4.65 with 2 of the lane's running
+2026-12-23T20:58:16Z governor: resumed process 25668, load 1.19 with 1 of the lane's running
+2026-12-23T21:04:45Z end Sq28.ReplayFocus, driver exit 0
+2026-12-23T21:07:53Z end Sq28.ReplayBand16, driver exit 0
+2026-12-23T21:07:59Z start Sq28.ReplayExtra with 0 running, 49413 logged, load 0.96 1.51 1.76
+2026-12-23T23:04:29Z end Sq28.ReplayExtra, driver exit 0
+2026-12-23T23:04:37Z start Sq28.ReplayBand19 with 0 running, 56206 logged, load 8.19 5.78 4.28
+2026-12-23T23:35:08Z end Sq28.ReplayBand19, driver exit 0
+2026-12-23T23:35:08Z start Sq28.ReplayMedium with 0 running, 57560 logged, load 9.42 9.00 7.75
+2026-12-23T23:54:36Z end Sq28.ReplayMedium, driver exit 0
+2026-12-23T23:54:44Z start Sq28.ReplayBand11 with 0 running, 58655 logged, load 2.25 2.83 4.35
+2026-12-24T00:04:47Z start Sq28.ReplayBand15 with 1 running, 58655 logged, load 1.90 2.15 3.29
+2026-12-24T00:05:34Z governor: paused process 24363, load 5.92 with 2 of the lane's running
+2026-12-24T00:19:48Z end Sq28.ReplayBand11, driver exit 0
+2026-12-24T00:19:56Z governor: resumed process 24363, none of the lane's was running (load 2.98)
+2026-12-24T00:56:14Z end Sq28.ReplayBand15, driver exit 0
+2026-12-24T00:56:24Z start Sq28.ReplayBand17 with 0 running, 61816 logged, load 5.07 5.07 6.51
+2026-12-24T01:26:29Z end Sq28.ReplayBand17, driver exit 0
+2026-12-24T01:26:30Z start Sq28.ReplayBand18 with 0 running, 63606 logged, load 3.14 3.23 3.57
+2026-12-24T01:51:38Z end Sq28.ReplayBand18, driver exit 0
+2026-12-24T01:51:51Z start Sq28.ReplayBand20 with 0 running, 65105 logged, load 2.93 3.04 3.23
+2026-12-24T02:22:34Z end Sq28.ReplayBand20, driver exit 0
+2026-12-24T02:22:46Z queue ended
+2026-12-24T02:22:50Z lane starts top.sh by hand, cap 2,600 CPU-s for each of the three modules so that the lane stays inside 21 CPU-hours; load 2.87 3.39 3.52
+2026-12-24T02:23:03Z top.sh ended
