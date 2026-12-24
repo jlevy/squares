@@ -52,6 +52,7 @@
    News filter bar above .site-news-day cards. */
 .kpress .site-activity {
   font-family: var(--kpress-font-sans);
+  font-weight: var(--site-font-weight-sans-light);
   margin-block: 1rem 1.75rem;
   margin-inline: 0;
 }
@@ -159,6 +160,7 @@
   font-family: var(--kpress-font-sans);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+  font-weight: var(--site-font-weight-sans-light);
 }
 
 .kpress .site-activity-col {
@@ -281,6 +283,7 @@
   font-family: var(--kpress-font-sans);
   font-size: var(--site-font-size-control);
   font-variant-numeric: tabular-nums;
+  font-weight: var(--site-font-weight-sans-light);
   gap: 0.35rem;
   line-height: 1.25;
   padding: 0.2rem 0.44rem;
@@ -334,6 +337,7 @@
   color: var(--kpress-doc-text);
   font-size: calc(var(--site-font-size-control) * 0.92);
   font-variant-numeric: tabular-nums;
+  font-weight: var(--site-font-weight-sans-light);
   line-height: 1.28;
   max-inline-size: min(18.5rem, calc(100% - 16px));
   padding: 0.42rem 0.56rem;
