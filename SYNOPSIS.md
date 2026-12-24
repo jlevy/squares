@@ -2189,6 +2189,7 @@ case or experiment separately.
 | [asa.jp’s Lean 4 Proof That $s(k^2 - 8) = k$ for Every $k \ge 24$ (#1399): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md) | dated review record | record | retained | — |
 | [Tessera’s Four Lower Bounds at 1012 to 1015 and a Uniform Comparison of Contraction Budgets (#1402): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-tessera-1402-lower-bounds-1012-1015.md) | dated review record | record | retained | — |
 | [Tessera’s Claim That $s(521) = 23$ by a Finite Covering Certificate (#1405): Stage 4 Review Without the Witness, and an Audit of the Checker It Rests On](docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md) | dated review record | record | retained | — |
+| [De Winter’s Claim That $s(476) = 22$ by a Finite Covering Certificate (#1416): Stage 4 Review With a Complete Run of the Checker](docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |

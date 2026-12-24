@@ -1,0 +1,21 @@
+# 2026-12-24T09:15:16Z search cover_k22.txt SCRATCH/build3/rebuilt.txt
+# sha256 55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed
+# binary sha256 c3737685bc80b29ade6b1ea4277b5aa344aea23fdb8857a39c302522c9eea025, limit 1200 CPU-s
+K^2 - total mass = 4954296162712 / 618475290624 = 8.010499752889801..., so c = 8
+column  1/11  bounds 5679545  certified 2859211  outside 3891
+column  2/11  bounds 11933069  certified 6005132  outside 8341
+column  3/11  bounds 18292506  certified 9204273  outside 12264
+column  4/11  bounds 25081807  certified 12618455  outside 15969
+column  5/11  bounds 31300404  certified 15747177  outside 19890
+column  6/11  bounds 38617287  certified 19424929  outside 24037
+column  7/11  bounds 45380508  certified 22825914  outside 28056
+column  8/11  bounds 52620827  certified 26465487  outside 31997
+column  9/11  bounds 60250478  certified 30299701  outside 35988
+column 10/11  bounds 67620322  certified 34004156  outside 39690
+column 11/11  bounds 69908189  certified 35148472  outside 81693
+roots 470448 splits 34759717 first 28010571 paired 7137901 outside 81693 open 0 minimum 7899
+PASS: s(476) = 22
+# user 159.833 s, sys 0.076 s, wall 160.262 s
+# exit 0
+c00e35823dbbeff829bae74f90a85dbf21afacfa886564b2e7d5f5d617a1cc82  SCRATCH/build3/rebuilt.txt
+# rebuilt tree equals the guide byte for byte

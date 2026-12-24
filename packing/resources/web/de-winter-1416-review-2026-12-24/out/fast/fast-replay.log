@@ -1,0 +1,19 @@
+# 2026-12-24T09:13:40Z replay cover_k22.txt SCRATCH/build3/guide.txt
+# sha256 55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed
+# binary sha256 ec5d6ed3b23dd9e94eef48176a7bfc3359f7227e2114d62bde0ed45c58b3f62c, limit 1200 CPU-s
+K^2 - total mass = 4954296162712 / 618475290624 = 8.010499752889801..., so c = 8
+column  1/11  certified 2859211  outside 3891
+column  2/11  certified 6005132  outside 8341
+column  3/11  certified 9204273  outside 12264
+column  4/11  certified 12618455  outside 15969
+column  5/11  certified 15747177  outside 19890
+column  6/11  certified 19424929  outside 24037
+column  7/11  certified 22825914  outside 28056
+column  8/11  certified 26465487  outside 31997
+column  9/11  certified 30299701  outside 35988
+column 10/11  certified 34004156  outside 39690
+column 11/11  certified 35148472  outside 81693
+roots 470448 splits 34759717 first 28010571 paired 7137901 outside 81693 open 0 minimum 7899
+PASS: s(476) = 22
+# user 82.465 s, sys 0.036 s, wall 82.683 s
+# exit 0

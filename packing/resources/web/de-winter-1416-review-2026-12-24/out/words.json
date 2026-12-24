@@ -1,0 +1,1649 @@
+{
+ "lean_files": 105,
+ "lines": 4736,
+ "counts": {
+  "native_decide": 148,
+  "decide +native": 0,
+  "ofReduceBool": 0,
+  "reduceBool": 0,
+  "trustCompiler": 0,
+  "sorry": 0,
+  "sorryAx": 0,
+  "axiom": 0,
+  "unsafe": 0,
+  "implemented_by": 0,
+  "extern": 0,
+  "opaque": 0,
+  "partial": 3,
+  "csimp": 0,
+  "set_option": 147,
+  "macro": 0,
+  "macro_rules": 0,
+  "syntax": 0,
+  "elab": 0,
+  "elab_rules": 0,
+  "initialize": 0,
+  "run_cmd": 0,
+  "run_meta": 0,
+  "#eval": 0,
+  "IO": 0,
+  "decide +kernel": 0,
+  "decide": 6,
+  "noncomputable": 26,
+  "admit": 0,
+  "debug.skipKernelTC": 0,
+  "unsafeCast": 0,
+  "ptrAddrUnsafe": 0,
+  "include_str": 1,
+  "readFile": 0
+ },
+ "files_with_native_decide": [
+  "SqCover/Basic22.lean",
+  "SqCover/Block22/B00_00.lean",
+  "SqCover/Block22/B00_02.lean",
+  "SqCover/Block22/B00_04.lean",
+  "SqCover/Block22/B00_06.lean",
+  "SqCover/Block22/B00_08.lean",
+  "SqCover/Block22/B00_10.lean",
+  "SqCover/Block22/B01_00.lean",
+  "SqCover/Block22/B01_02.lean",
+  "SqCover/Block22/B01_04.lean",
+  "SqCover/Block22/B01_06.lean",
+  "SqCover/Block22/B01_08.lean",
+  "SqCover/Block22/B01_10.lean",
+  "SqCover/Block22/B02_00.lean",
+  "SqCover/Block22/B02_02.lean",
+  "SqCover/Block22/B02_04.lean",
+  "SqCover/Block22/B02_06.lean",
+  "SqCover/Block22/B02_08.lean",
+  "SqCover/Block22/B02_10.lean",
+  "SqCover/Block22/B03_00.lean",
+  "SqCover/Block22/B03_02.lean",
+  "SqCover/Block22/B03_04.lean",
+  "SqCover/Block22/B03_06.lean",
+  "SqCover/Block22/B03_08.lean",
+  "SqCover/Block22/B03_10.lean",
+  "SqCover/Block22/B04_00.lean",
+  "SqCover/Block22/B04_02.lean",
+  "SqCover/Block22/B04_04.lean",
+  "SqCover/Block22/B04_06.lean",
+  "SqCover/Block22/B04_08.lean",
+  "SqCover/Block22/B04_10.lean",
+  "SqCover/Block22/B05_00.lean",
+  "SqCover/Block22/B05_02.lean",
+  "SqCover/Block22/B05_04.lean",
+  "SqCover/Block22/B05_06.lean",
+  "SqCover/Block22/B05_08.lean",
+  "SqCover/Block22/B05_10.lean",
+  "SqCover/Block22/B06_00.lean",
+  "SqCover/Block22/B06_02.lean",
+  "SqCover/Block22/B06_04.lean",
+  "SqCover/Block22/B06_06.lean",
+  "SqCover/Block22/B06_08.lean",
+  "SqCover/Block22/B06_10.lean",
+  "SqCover/Block22/B07_00.lean",
+  "SqCover/Block22/B07_02.lean",
+  "SqCover/Block22/B07_04.lean",
+  "SqCover/Block22/B07_06.lean",
+  "SqCover/Block22/B07_08.lean",
+  "SqCover/Block22/B07_10.lean",
+  "SqCover/Block22/B08_00.lean",
+  "SqCover/Block22/B08_02.lean",
+  "SqCover/Block22/B08_04.lean",
+  "SqCover/Block22/B08_06.lean",
+  "SqCover/Block22/B08_08.lean",
+  "SqCover/Block22/B08_10.lean",
+  "SqCover/Block22/B09_00.lean",
+  "SqCover/Block22/B09_02.lean",
+  "SqCover/Block22/B09_04.lean",
+  "SqCover/Block22/B09_06.lean",
+  "SqCover/Block22/B09_08.lean",
+  "SqCover/Block22/B09_10.lean",
+  "SqCover/Block22/B10_00.lean",
+  "SqCover/Block22/B10_02.lean",
+  "SqCover/Block22/B10_04.lean",
+  "SqCover/Block22/B10_06.lean",
+  "SqCover/Block22/B10_08.lean",
+  "SqCover/Block22/B10_10.lean",
+  "SqCover/Block22/B11_00.lean",
+  "SqCover/Block22/B11_02.lean",
+  "SqCover/Block22/B11_04.lean",
+  "SqCover/Block22/B11_06.lean",
+  "SqCover/Block22/B11_08.lean",
+  "SqCover/Block22/B11_10.lean"
+ ],
+ "hits": {
+  "native_decide": [
+   [
+    "SqCover/Basic22.lean",
+    7,
+    "theorem K22 : T22.K = 22 := by native_decide"
+   ],
+   [
+    "SqCover/Basic22.lean",
+    8,
+    "theorem tab22 : tabOK T22 = true := by native_decide"
+   ],
+   [
+    "SqCover/Basic22.lean",
+    9,
+    "theorem lin22 : linOK T22 = true := by native_decide"
+   ],
+   [
+    "SqCover/Basic22.lean",
+    10,
+    "theorem mass22 : massOK T22 476 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_00.lean",
+    4,
+    "theorem c_0_0 : checkCell T22 noSkip 200 0 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_00.lean",
+    6,
+    "theorem c_0_1 : checkCell T22 noSkip 200 0 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_02.lean",
+    4,
+    "theorem c_0_2 : checkCell T22 noSkip 200 0 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_02.lean",
+    6,
+    "theorem c_0_3 : checkCell T22 noSkip 200 0 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_04.lean",
+    4,
+    "theorem c_0_4 : checkCell T22 noSkip 200 0 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_04.lean",
+    6,
+    "theorem c_0_5 : checkCell T22 noSkip 200 0 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_06.lean",
+    4,
+    "theorem c_0_6 : checkCell T22 noSkip 200 0 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_06.lean",
+    6,
+    "theorem c_0_7 : checkCell T22 noSkip 200 0 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_08.lean",
+    4,
+    "theorem c_0_8 : checkCell T22 noSkip 200 0 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_08.lean",
+    6,
+    "theorem c_0_9 : checkCell T22 noSkip 200 0 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_10.lean",
+    4,
+    "theorem c_0_10 : checkCell T22 noSkip 200 0 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B00_10.lean",
+    6,
+    "theorem c_0_11 : checkCell T22 noSkip 200 0 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_00.lean",
+    4,
+    "theorem c_1_0 : checkCell T22 noSkip 200 1 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_00.lean",
+    6,
+    "theorem c_1_1 : checkCell T22 noSkip 200 1 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_02.lean",
+    4,
+    "theorem c_1_2 : checkCell T22 noSkip 200 1 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_02.lean",
+    6,
+    "theorem c_1_3 : checkCell T22 noSkip 200 1 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_04.lean",
+    4,
+    "theorem c_1_4 : checkCell T22 noSkip 200 1 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_04.lean",
+    6,
+    "theorem c_1_5 : checkCell T22 noSkip 200 1 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_06.lean",
+    4,
+    "theorem c_1_6 : checkCell T22 noSkip 200 1 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_06.lean",
+    6,
+    "theorem c_1_7 : checkCell T22 noSkip 200 1 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_08.lean",
+    4,
+    "theorem c_1_8 : checkCell T22 noSkip 200 1 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_08.lean",
+    6,
+    "theorem c_1_9 : checkCell T22 noSkip 200 1 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_10.lean",
+    4,
+    "theorem c_1_10 : checkCell T22 noSkip 200 1 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B01_10.lean",
+    6,
+    "theorem c_1_11 : checkCell T22 noSkip 200 1 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_00.lean",
+    4,
+    "theorem c_2_0 : checkCell T22 noSkip 200 2 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_00.lean",
+    6,
+    "theorem c_2_1 : checkCell T22 noSkip 200 2 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_02.lean",
+    4,
+    "theorem c_2_2 : checkCell T22 noSkip 200 2 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_02.lean",
+    6,
+    "theorem c_2_3 : checkCell T22 noSkip 200 2 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_04.lean",
+    4,
+    "theorem c_2_4 : checkCell T22 noSkip 200 2 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_04.lean",
+    6,
+    "theorem c_2_5 : checkCell T22 noSkip 200 2 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_06.lean",
+    4,
+    "theorem c_2_6 : checkCell T22 noSkip 200 2 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_06.lean",
+    6,
+    "theorem c_2_7 : checkCell T22 noSkip 200 2 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_08.lean",
+    4,
+    "theorem c_2_8 : checkCell T22 noSkip 200 2 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_08.lean",
+    6,
+    "theorem c_2_9 : checkCell T22 noSkip 200 2 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_10.lean",
+    4,
+    "theorem c_2_10 : checkCell T22 noSkip 200 2 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B02_10.lean",
+    6,
+    "theorem c_2_11 : checkCell T22 noSkip 200 2 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_00.lean",
+    4,
+    "theorem c_3_0 : checkCell T22 noSkip 200 3 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_00.lean",
+    6,
+    "theorem c_3_1 : checkCell T22 noSkip 200 3 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_02.lean",
+    4,
+    "theorem c_3_2 : checkCell T22 noSkip 200 3 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_02.lean",
+    6,
+    "theorem c_3_3 : checkCell T22 noSkip 200 3 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_04.lean",
+    4,
+    "theorem c_3_4 : checkCell T22 noSkip 200 3 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_04.lean",
+    6,
+    "theorem c_3_5 : checkCell T22 noSkip 200 3 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_06.lean",
+    4,
+    "theorem c_3_6 : checkCell T22 noSkip 200 3 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_06.lean",
+    6,
+    "theorem c_3_7 : checkCell T22 noSkip 200 3 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_08.lean",
+    4,
+    "theorem c_3_8 : checkCell T22 noSkip 200 3 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_08.lean",
+    6,
+    "theorem c_3_9 : checkCell T22 noSkip 200 3 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_10.lean",
+    4,
+    "theorem c_3_10 : checkCell T22 noSkip 200 3 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B03_10.lean",
+    6,
+    "theorem c_3_11 : checkCell T22 noSkip 200 3 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_00.lean",
+    4,
+    "theorem c_4_0 : checkCell T22 noSkip 200 4 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_00.lean",
+    6,
+    "theorem c_4_1 : checkCell T22 noSkip 200 4 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_02.lean",
+    4,
+    "theorem c_4_2 : checkCell T22 noSkip 200 4 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_02.lean",
+    6,
+    "theorem c_4_3 : checkCell T22 noSkip 200 4 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_04.lean",
+    4,
+    "theorem c_4_4 : checkCell T22 noSkip 200 4 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_04.lean",
+    6,
+    "theorem c_4_5 : checkCell T22 noSkip 200 4 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_06.lean",
+    4,
+    "theorem c_4_6 : checkCell T22 noSkip 200 4 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_06.lean",
+    6,
+    "theorem c_4_7 : checkCell T22 noSkip 200 4 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_08.lean",
+    4,
+    "theorem c_4_8 : checkCell T22 noSkip 200 4 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_08.lean",
+    6,
+    "theorem c_4_9 : checkCell T22 noSkip 200 4 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_10.lean",
+    4,
+    "theorem c_4_10 : checkCell T22 noSkip 200 4 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B04_10.lean",
+    6,
+    "theorem c_4_11 : checkCell T22 noSkip 200 4 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_00.lean",
+    4,
+    "theorem c_5_0 : checkCell T22 noSkip 200 5 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_00.lean",
+    6,
+    "theorem c_5_1 : checkCell T22 noSkip 200 5 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_02.lean",
+    4,
+    "theorem c_5_2 : checkCell T22 noSkip 200 5 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_02.lean",
+    6,
+    "theorem c_5_3 : checkCell T22 noSkip 200 5 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_04.lean",
+    4,
+    "theorem c_5_4 : checkCell T22 noSkip 200 5 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_04.lean",
+    6,
+    "theorem c_5_5 : checkCell T22 noSkip 200 5 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_06.lean",
+    4,
+    "theorem c_5_6 : checkCell T22 noSkip 200 5 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_06.lean",
+    6,
+    "theorem c_5_7 : checkCell T22 noSkip 200 5 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_08.lean",
+    4,
+    "theorem c_5_8 : checkCell T22 noSkip 200 5 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_08.lean",
+    6,
+    "theorem c_5_9 : checkCell T22 noSkip 200 5 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_10.lean",
+    4,
+    "theorem c_5_10 : checkCell T22 noSkip 200 5 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B05_10.lean",
+    6,
+    "theorem c_5_11 : checkCell T22 noSkip 200 5 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_00.lean",
+    4,
+    "theorem c_6_0 : checkCell T22 noSkip 200 6 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_00.lean",
+    6,
+    "theorem c_6_1 : checkCell T22 noSkip 200 6 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_02.lean",
+    4,
+    "theorem c_6_2 : checkCell T22 noSkip 200 6 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_02.lean",
+    6,
+    "theorem c_6_3 : checkCell T22 noSkip 200 6 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_04.lean",
+    4,
+    "theorem c_6_4 : checkCell T22 noSkip 200 6 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_04.lean",
+    6,
+    "theorem c_6_5 : checkCell T22 noSkip 200 6 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_06.lean",
+    4,
+    "theorem c_6_6 : checkCell T22 noSkip 200 6 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_06.lean",
+    6,
+    "theorem c_6_7 : checkCell T22 noSkip 200 6 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_08.lean",
+    4,
+    "theorem c_6_8 : checkCell T22 noSkip 200 6 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_08.lean",
+    6,
+    "theorem c_6_9 : checkCell T22 noSkip 200 6 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_10.lean",
+    4,
+    "theorem c_6_10 : checkCell T22 noSkip 200 6 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B06_10.lean",
+    6,
+    "theorem c_6_11 : checkCell T22 noSkip 200 6 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_00.lean",
+    4,
+    "theorem c_7_0 : checkCell T22 noSkip 200 7 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_00.lean",
+    6,
+    "theorem c_7_1 : checkCell T22 noSkip 200 7 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_02.lean",
+    4,
+    "theorem c_7_2 : checkCell T22 noSkip 200 7 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_02.lean",
+    6,
+    "theorem c_7_3 : checkCell T22 noSkip 200 7 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_04.lean",
+    4,
+    "theorem c_7_4 : checkCell T22 noSkip 200 7 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_04.lean",
+    6,
+    "theorem c_7_5 : checkCell T22 noSkip 200 7 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_06.lean",
+    4,
+    "theorem c_7_6 : checkCell T22 noSkip 200 7 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_06.lean",
+    6,
+    "theorem c_7_7 : checkCell T22 noSkip 200 7 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_08.lean",
+    4,
+    "theorem c_7_8 : checkCell T22 noSkip 200 7 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_08.lean",
+    6,
+    "theorem c_7_9 : checkCell T22 noSkip 200 7 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_10.lean",
+    4,
+    "theorem c_7_10 : checkCell T22 noSkip 200 7 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B07_10.lean",
+    6,
+    "theorem c_7_11 : checkCell T22 noSkip 200 7 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_00.lean",
+    4,
+    "theorem c_8_0 : checkCell T22 noSkip 200 8 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_00.lean",
+    6,
+    "theorem c_8_1 : checkCell T22 noSkip 200 8 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_02.lean",
+    4,
+    "theorem c_8_2 : checkCell T22 noSkip 200 8 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_02.lean",
+    6,
+    "theorem c_8_3 : checkCell T22 noSkip 200 8 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_04.lean",
+    4,
+    "theorem c_8_4 : checkCell T22 noSkip 200 8 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_04.lean",
+    6,
+    "theorem c_8_5 : checkCell T22 noSkip 200 8 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_06.lean",
+    4,
+    "theorem c_8_6 : checkCell T22 noSkip 200 8 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_06.lean",
+    6,
+    "theorem c_8_7 : checkCell T22 noSkip 200 8 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_08.lean",
+    4,
+    "theorem c_8_8 : checkCell T22 noSkip 200 8 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_08.lean",
+    6,
+    "theorem c_8_9 : checkCell T22 noSkip 200 8 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_10.lean",
+    4,
+    "theorem c_8_10 : checkCell T22 noSkip 200 8 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B08_10.lean",
+    6,
+    "theorem c_8_11 : checkCell T22 noSkip 200 8 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_00.lean",
+    4,
+    "theorem c_9_0 : checkCell T22 noSkip 200 9 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_00.lean",
+    6,
+    "theorem c_9_1 : checkCell T22 noSkip 200 9 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_02.lean",
+    4,
+    "theorem c_9_2 : checkCell T22 noSkip 200 9 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_02.lean",
+    6,
+    "theorem c_9_3 : checkCell T22 noSkip 200 9 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_04.lean",
+    4,
+    "theorem c_9_4 : checkCell T22 noSkip 200 9 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_04.lean",
+    6,
+    "theorem c_9_5 : checkCell T22 noSkip 200 9 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_06.lean",
+    4,
+    "theorem c_9_6 : checkCell T22 noSkip 200 9 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_06.lean",
+    6,
+    "theorem c_9_7 : checkCell T22 noSkip 200 9 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_08.lean",
+    4,
+    "theorem c_9_8 : checkCell T22 noSkip 200 9 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_08.lean",
+    6,
+    "theorem c_9_9 : checkCell T22 noSkip 200 9 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_10.lean",
+    4,
+    "theorem c_9_10 : checkCell T22 noSkip 200 9 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B09_10.lean",
+    6,
+    "theorem c_9_11 : checkCell T22 noSkip 200 9 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_00.lean",
+    4,
+    "theorem c_10_0 : checkCell T22 noSkip 200 10 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_00.lean",
+    6,
+    "theorem c_10_1 : checkCell T22 noSkip 200 10 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_02.lean",
+    4,
+    "theorem c_10_2 : checkCell T22 noSkip 200 10 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_02.lean",
+    6,
+    "theorem c_10_3 : checkCell T22 noSkip 200 10 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_04.lean",
+    4,
+    "theorem c_10_4 : checkCell T22 noSkip 200 10 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_04.lean",
+    6,
+    "theorem c_10_5 : checkCell T22 noSkip 200 10 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_06.lean",
+    4,
+    "theorem c_10_6 : checkCell T22 noSkip 200 10 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_06.lean",
+    6,
+    "theorem c_10_7 : checkCell T22 noSkip 200 10 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_08.lean",
+    4,
+    "theorem c_10_8 : checkCell T22 noSkip 200 10 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_08.lean",
+    6,
+    "theorem c_10_9 : checkCell T22 noSkip 200 10 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_10.lean",
+    4,
+    "theorem c_10_10 : checkCell T22 noSkip 200 10 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B10_10.lean",
+    6,
+    "theorem c_10_11 : checkCell T22 noSkip 200 10 11 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_00.lean",
+    4,
+    "theorem c_11_0 : checkCell T22 noSkip 200 11 0 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_00.lean",
+    6,
+    "theorem c_11_1 : checkCell T22 noSkip 200 11 1 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_02.lean",
+    4,
+    "theorem c_11_2 : checkCell T22 noSkip 200 11 2 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_02.lean",
+    6,
+    "theorem c_11_3 : checkCell T22 noSkip 200 11 3 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_04.lean",
+    4,
+    "theorem c_11_4 : checkCell T22 noSkip 200 11 4 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_04.lean",
+    6,
+    "theorem c_11_5 : checkCell T22 noSkip 200 11 5 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_06.lean",
+    4,
+    "theorem c_11_6 : checkCell T22 noSkip 200 11 6 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_06.lean",
+    6,
+    "theorem c_11_7 : checkCell T22 noSkip 200 11 7 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_08.lean",
+    4,
+    "theorem c_11_8 : checkCell T22 noSkip 200 11 8 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_08.lean",
+    6,
+    "theorem c_11_9 : checkCell T22 noSkip 200 11 9 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_10.lean",
+    4,
+    "theorem c_11_10 : checkCell T22 noSkip 200 11 10 = true := by native_decide"
+   ],
+   [
+    "SqCover/Block22/B11_10.lean",
+    6,
+    "theorem c_11_11 : checkCell T22 noSkip 200 11 11 = true := by native_decide"
+   ]
+  ],
+  "decide +native": [],
+  "ofReduceBool": [],
+  "reduceBool": [],
+  "trustCompiler": [],
+  "sorry": [],
+  "sorryAx": [],
+  "axiom": [],
+  "unsafe": [],
+  "implemented_by": [],
+  "extern": [],
+  "opaque": [],
+  "partial": [
+   [
+    "SqCheck/Checker.lean",
+    472,
+    "/-- the tables belong together: recurrences of the partial sums, symmetry, local maxima -/"
+   ],
+   [
+    "SqCover/Step.lean",
+    97,
+    "/-- the integral of a step function is the piecewise linear function of a table of partial sums -/"
+   ],
+   [
+    "SqCover/Step.lean",
+    104,
+    "/-- a table row of partial sums, from its recurrence -/"
+   ]
+  ],
+  "csimp": [],
+  "set_option": [
+   [
+    "SqCover/AreaSound.lean",
+    149,
+    "set_option maxHeartbeats 1000000 in"
+   ],
+   [
+    "SqCover/Block22/B00_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B00_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B01_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B02_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B03_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B04_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B05_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B06_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B07_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B08_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B09_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B10_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_00.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_00.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_02.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_02.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_04.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_04.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_06.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_06.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_08.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_08.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_10.lean",
+    3,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Block22/B11_10.lean",
+    5,
+    "set_option maxHeartbeats 0 in"
+   ],
+   [
+    "SqCover/Excl.lean",
+    45,
+    "set_option maxHeartbeats 1000000 in"
+   ],
+   [
+    "SqCover/Excl.lean",
+    145,
+    "set_option maxHeartbeats 1000000 in"
+   ]
+  ],
+  "macro": [],
+  "macro_rules": [],
+  "syntax": [],
+  "elab": [],
+  "elab_rules": [],
+  "initialize": [],
+  "run_cmd": [],
+  "run_meta": [],
+  "#eval": [],
+  "IO": [],
+  "decide +kernel": [],
+  "admit": [],
+  "debug.skipKernelTC": [],
+  "unsafeCast": [],
+  "ptrAddrUnsafe": [],
+  "include_str": [
+   [
+    "SqCheck/Data22.lean",
+    4,
+    "def cert22 : String := include_str \"..\" / \"certificates\" / \"cover_k22.txt\""
+   ]
+  ],
+  "readFile": []
+ },
+ "K5_planted_words_all_found": true
+}

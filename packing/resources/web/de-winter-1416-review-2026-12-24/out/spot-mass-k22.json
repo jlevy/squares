@@ -1,0 +1,12 @@
+{
+ "side": 22,
+ "table": [
+  132,
+  132
+ ],
+ "line_rows": 11,
+ "diagonal_symmetric": true,
+ "side_squared_less_mass": "619287020339/77309411328",
+ "side_squared_less_mass_over_144_scale": "4954296162712/618475290624",
+ "side_squared_less_mass_float": 8.010499752889801
+}
