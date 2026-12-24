@@ -16,13 +16,14 @@ import sys
 from pathlib import Path
 
 OTHER = [
-    ("K24", "T24.K = 24"), ("Tab24", "tabOK T24"), ("Lin24", "linOK T24"),
-    ("Mass24", "massOK T24 568"), ("K25", "T25.K = 25"), ("Tab25", "tabOK T25"),
-    ("Lin25", "linOK T25"), ("Mass25", "massOK T25 617"), ("Tab27", "tabOK T27"),
-    ("Lin27", "linOK T27"), ("Per27", "perOK T27"), ("Mid27", "midOK T27"),
-    ("Tot27", "totOK T27"), ("Near27", "∀ j < 12, rowOK T27 j"),
+    ("K24", "T24.K = 24"), ("Tab24", "tabOK T24 = true"), ("Lin24", "linOK T24 = true"),
+    ("Mass24", "massOK T24 568 = true"), ("K25", "T25.K = 25"), ("Tab25", "tabOK T25 = true"),
+    ("Lin25", "linOK T25 = true"), ("Mass25", "massOK T25 617 = true"),
+    ("Tab27", "tabOK T27 = true"), ("Lin27", "linOK T27 = true"), ("Per27", "perOK T27 = true"),
+    ("Mid27", "midOK T27 = true"), ("Tot27", "totOK T27 = true"),
+    ("Near27", "∀ j < 12, rowOK T27 j = true"),
 ]  # fmt: skip
-PLANTED = [("FalseMass24", "massOK T24 567"), ("FalseK24", "T24.K = 25")]
+PLANTED = [("FalseMass24", "massOK T24 567 = true"), ("FalseK24", "T24.K = 25")]
 
 
 def main(argv: list[str]) -> int:
@@ -34,11 +35,11 @@ def main(argv: list[str]) -> int:
     for name, text in OTHER:
         r = last.get(f"R1399T.{name}")
         result = "not run" if r is None else "`true`" if r["exit"] == 0 else "FAILED"
-        out(f"| `{text} = true` | {result} | {'' if r is None else r['cpu_seconds']} |\n")
+        out(f"| `{text}` | {result} | {'' if r is None else r['cpu_seconds']} |\n")
     for name, text in PLANTED:
         r = last.get(f"R1399T.{name}")
         result = "not run" if r is None else "refused, as it must be" if r["exit"] != 0 else "ACCEPTED"
-        out(f"| planted: `{text} = true` | {result} | {'' if r is None else r['cpu_seconds']} |\n")
+        out(f"| planted: `{text}` | {result} | {'' if r is None else r['cpu_seconds']} |\n")
     out("\n| Row | $k = 24$: author s | here CPU s | $k = 25$: author s | here CPU s ")
     out("| pattern: author s | here CPU s |\n| ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
     done = failed = 0

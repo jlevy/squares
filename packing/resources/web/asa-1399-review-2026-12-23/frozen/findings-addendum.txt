@@ -1,0 +1,9 @@
+Added after the findings freeze (2026-12-24T00:05Z), at the coordinator's request.  frozen/findings.txt is unchanged.
+
+F11 BOTH CHECKERS AT THE PIN ARE GENERAL IN THE SIDE.  The C checker exact/verify_exact.c reads K (6 to 30) from a
+    FINITE certificate, computes the number of removed squares from the mass, and names no particular side; the
+    Lean checker's ofFinite reads K from the same file and isLeast_of_tests is stated for an arbitrary table.
+    VERIFIED HERE as a run: the C checker, compiled here with the documented trap flags and without OpenMP,
+    accepts the certificate for k = 24 (PROVED, 523,535,910 bounds, no open box, 1,144 CPU-seconds) with every
+    count equal to the author's log.  NOT CHECKED: its bound functions against PROOF.md 5.3 to 5.6.  A planted
+    control (one cell zeroed, one start column) printed nothing in 10.5 CPU-minutes and was stopped.

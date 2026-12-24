@@ -37,7 +37,8 @@ read. The source is MIT.
 | Plan, controls, the reference statement and the register comparison, before the source was cloned | `d7b0f11136` | `frozen/plan-frozen-digests.txt` |
 | The clean-room certificate checker, before any Lean file or program of the source was opened | `9f9c3ff55e` | `frozen/checker-frozen-digests.txt` |
 | Findings, while the replay was running | `c04f95972b` | `frozen/findings.txt`, `frozen/findings-frozen-digests.txt` |
-| What the replay reached after that | with the review | `frozen/replay-addendum.txt` |
+| One finding added after the freeze, on the checkers at the pin | with the review | `frozen/findings-addendum.txt` |
+| What the replay reached after the review | in the addendum pull request | the dated addendum beside the review |
 
 The header of `frozen/checker-frozen-digests.txt` says what had been read before that
 freeze, which trial runs were made before it, and which two faults of the checker were
@@ -78,6 +79,7 @@ Written after that freeze:
 - `programs/r1399_replay.py`, `programs/r1399_schedule.py`: one evaluation per process,
   cheapest first, under the lane's load rule; `programs/author-seconds.json` is the
   order, from the times in the source's `lean/build.log`.
+- `programs/r1399_table.py`: the review's replay tables, from the log.
 
 ## Receipts
 
@@ -94,6 +96,7 @@ Written after that freeze:
 | `lean/build-lane-modules.log` | the bridge, the conditional theorem and the controls, with their axiom reports |
 | `lean/build-reject.log` | the four refused statements |
 | `nanoda/` | the configuration and output of the second checker on the two conditional theorems, the SHA-256 of the export file, and the refused control |
+| `c-checker-k24.log` | the source's exact C checker, compiled here, on the certificate for k = 24, with its timing |
 | `replay/replay.jsonl` | one line per evaluation: target, exit code, CPU seconds, wall seconds, the end of Lake's output |
 
 ## To Repeat
