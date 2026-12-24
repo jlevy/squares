@@ -3,9 +3,9 @@ type: is
 id: is-01majkrz95zrqegm2czstpb2s9
 title: Stage-4 review of issue 1405 (s(521) = 23), after the 1399 review whose checker it uses
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1405
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T23:28:54.565Z
-updated_at: 2026-12-24T02:50:57.718Z
+updated_at: 2026-12-24T03:09:07.944Z
 started_at: 2026-12-24T01:19:38.398Z
+closed_at: 2026-12-24T03:09:07.944Z
+close_reason: Review merged in PR 1411
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
