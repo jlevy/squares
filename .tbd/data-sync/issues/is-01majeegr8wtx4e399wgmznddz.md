@@ -5,7 +5,7 @@ title: Stage-4 review of issue 1399 (s(k^2-8) = k for k >= 24, Lean 4)
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 5
 delegate: lane-r1399
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-23T21:55:49.128Z
-updated_at: 2026-12-23T23:21:50.209Z
+updated_at: 2026-12-24T03:36:10.987Z
 started_at: 2026-12-23T21:55:55.299Z
 ---
 
@@ -39,3 +39,23 @@ whether a second-machine replay suffices or an independent implementation is wan
 the source's account, idea credited to T-443); novelty against Karakuş and Ryu; what the entry covers (only
 n = k^2 - 8 is new) and what happens to T-441, T-458, T-462 at those counts; what to ask the author; whether a
 reviewer of another system is wanted (reviewer and producer are of one model family).
+
+lane-r1399, 2026-12-24T03:25Z, closing note of the lane (the bead stays open for the owner questions).
+
+Pull request 1406 (the review) was merged at 01:19Z at head 8b8c2304eb. It added a section on the two checkers at
+the pin (the exact C checker and the Lean tests are both general in the side; the C checker accepted the k = 24
+certificate here in 1,144 CPU-seconds with output equal to the author's log; its bounds were not audited by this
+lane, and a planted control was stopped at 10.5 CPU-minutes without output).
+
+Draft pull request 1413 (branch claude/replay-1399-r1399b) is the dated addendum: all 54 evaluations replayed here
+and true, none failed, none stopped; each of the 40 searches ran once; 19,817 CPU-seconds against 25,642 s in the
+author's log. SqCover.main, SqCover.main_range and the lane's blind statement R1399.claim were built from them:
+three standard axioms and 54 native_decide axioms, no other; the source's Axioms.lean report equals its
+axioms.txt. Receipts: packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/.
+
+Cost of the lane: about 8.5 of 10 CPU-hours. Not done: leanchecker or a second kernel over the theorem with its
+evaluation axioms; a rigorous clean-room check of tilted squares; any audit of the C checker's bounds (the review
+of issue 1405 did one). The owner questions above are unchanged, except that question 1 now has "all 54 replayed"
+in place of "28 of 54". The lane's build tree, toolchain and source copy are removed.
+
+Hosted CI on pull request 1413 at head 0af4037420: 15 check-runs succeeded (packing-required and pages-required among them), 54 skipped, none failed (03:35Z). It is a draft; the lane did not merge it.
