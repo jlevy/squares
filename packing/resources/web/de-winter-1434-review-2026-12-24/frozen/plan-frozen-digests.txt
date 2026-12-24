@@ -1,0 +1,9 @@
+# Frozen before any file of JoostdeWinter/square-packing was cloned or opened (lane-r1434, issue 1434).
+# 2026-12-24T13:03:54Z; main at f3f7cc0ae2
+6ba852b1cb04fc55ffc2cc69acfe2797f7718a6e9b5023cf76b9bfdb476d1678  programs/plan.md
+c25baa380cb628bb5b472025456f63aa948ceffa56e2e7b4a44b67c0a8b1c654  programs/controls-plan.json
+1e5c513a173f6f4dca14e07630582068579d1f2aeeb1b6a8fcfee2930e577943  programs/issue-1434.json
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  programs/issue-1434-comments.json
+b01047915da9894d4b9746e09c8ea742fd61606d631db814d25ae15b4c82f5cd  programs/r1434_standing.py
+7d0e66a17e5380f4c67d893fd24b6a320ff1a3ca5a32a72c2c117c7bd2df37b0  out/standing-325-1000.csv
+8952540f11f69b8c14a7b61da4c388127c816600f2f80e79e3e4c61613d8b2fd  out/standing.json
