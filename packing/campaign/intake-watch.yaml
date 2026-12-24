@@ -5285,3 +5285,19 @@ repositories:
       1424 with triage pending on think-6vw5 and the read of Hakkush-07/square-packing
       above. It changes no other triage state, no rung and no register field, and
       registers nothing.
+  # The records pass of 24 December 2026 with the triage of issues 1432, 1434 and 1435,
+  # lane-t1385 (think-52ca).
+  - url: https://github.com/jlevy/squares
+    read_through: f3f7cc0ae2b0efcceede6098834049fbe9d0c7dc
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1429: the 2 commits past the a55b72d read, one merge of 24 December
+      (12:23:44Z), the records pass of lane-t1385 with the triage of issue 1424 and the
+      read of Hakkush-07/square-packing at 182e923. No registry record and no rung;
+      nothing under packing/frontier/ changes. Nothing to import. This pass (think-52ca)
+      enters issues 1432 and 1434 with triage pending on think-5f97 and think-7q1w, issue
+      1435 as a defect report tracked on think-6k5p, and the reporter's comment of 24
+      December on issue 1279 as a note on its entry. JoostdeWinter/square-packing was
+      fetched again and is still at 2236f8f, the head already read, so it has no new read.
+      It changes no other triage state, no rung and no register field, and registers
+      nothing.

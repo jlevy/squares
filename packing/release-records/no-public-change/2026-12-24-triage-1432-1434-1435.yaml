@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issues 1432, 1434 and 1435 in packing/campaign/result-requests.yaml with triage
+  pending, the last as a defect report, records there the comment of 24 December 2026 on
+  issue 1279 as a note on its entry, and adds to packing/campaign/intake-watch.yaml the
+  read of main through pull request 1429. Registers no result, changes no other triage
+  state, rung, register field or claim status, and modifies no paper content or layout.
+  The paper keeps its current version (v0.2.7).

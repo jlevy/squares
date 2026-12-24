@@ -47849,7 +47849,7 @@ issues:
     the original authors. The sides were computed in floating point from the published
     coordinates, so by the issue's own words each layout still needs an exact
     certificate before registration; it offers none.
-  read_through: '2026-12-24T08:37:33Z'
+  read_through: '2026-12-24T12:51:45Z'
   results:
   - key: kaggle-183-public-packings
     claim: >-
@@ -48026,6 +48026,25 @@ issues:
     the owner in think-224f, not decided: whether a project reply still follows; whether
     the two layouts are fetched and verified, under this entry's queued result or as a new
     one; and the credit the dataset gives. Triage is unchanged.
+
+    The reporter's comment of 24 December 2026 (12:51:45Z, issuecomment-8033503601), read
+    that day (think-52ca, lane-t1385); read_through moves to it. In full: "Your intake
+    notes say that the archives attached here and to #1422 could not be downloaded (HTTP
+    403). The archive of #1362 had the same problem and was read later. Could you read
+    these two and the one in #1432 in the same way? If another place suits you better,
+    please let me know." As facts: the triage sessions of #1279, #1362, #1422 and #1432
+    each requested the attachment once and were refused with HTTP 403 by their network
+    proxy, which refuses github.com/user-attachments; the archive of #1362 was read for
+    its stage 4 review of 23 December 2026
+    (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md,
+    whose custody.json records the archives of #1358 and #1362 by URL, size and digest),
+    which reached main in the owner's commit 86f16a89dd; how that review's session
+    obtained the archive is not stated in this file or in the review; the files of #1279,
+    #1422 and #1432 are in no folder of JoostdeWinter/square-packing at its head 2236f8f,
+    and a folder of a public repository is a place this session's network does reach, as
+    the readings of that repository in this file show. Open for the owner, not decided: by
+    what route the three archives are read, the one that read #1362's or a repository
+    folder the reporter is asked for, and the reply that names it. Nothing was posted.
 - number: 1281
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light
     refinements at 805, 911 and 980'
@@ -55740,3 +55759,319 @@ issues:
     of the source and its licence; and whether the four held commits of think-c2ve are
     read now that the account files issues again. The stage 4 review is think-s34h's
     (lane-r1424), run separately and blind; this lane reviewed nothing.
+- number: 1432
+  title: 'Pointer: shorter public Kaggle packings at 34 more counts'
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter points to public packings by other people at 34 more counts between
+    338 and 978, from version 275 of 24 December 2026 of goodpjw2008's Squares in Squares
+    Union and Register Packings on Kaggle (CC BY 4.0), most of the shorter layouts first
+    published that day by emanuelemiranda, and attaches exact rational Witness/v2 files
+    for them in Squares-34.zip; at five counts he changed some squares. No credit is
+    requested for himself. The attachment is unreachable from this session and the files
+    are not in his repository. Three of the counts are in his own reports of the same
+    morning, #1418 and #1422. Triage is pending: nothing is retained, checked or
+    registered.
+  read_through: '2026-12-24T12:20:23Z'
+  results:
+  - key: kaggle-34-public-packings
+    claim: >-
+      Exact rational Witness/v2 files for 34 public packings by other people, each with a
+      side at least 0.0001 below the current SquareMath value, and at least 0.0001 below
+      the sides in the open issues except at 803 and 923, which are about 0.000015 below
+      them, at 338, 371, 459, 501, 502, 504, 590, 636, 638, 642, 683, 688, 689, 690, 691,
+      704, 738, 751, 761, 799, 800, 803, 816, 849, 852, 855, 865, 871, 912, 913, 918, 923,
+      976 and 978. The body states no side; they are in the attachment's bounds.csv. At
+      691, 849, 865, 918 and 976 some squares of the public layout were changed, which
+      lowers the side by 0.00013 to 0.0046.
+    source: body
+    not_registered: >-
+      Triage is pending. The attachment was refused by this session's proxy (HTTP 403, one
+      attempt), so no side is known here and nothing has been checked. Credit for each
+      author, the five counts the submitter changed, the order against #1418 and #1422,
+      how a pointer enters the 325 to 1024 partition, and who fetches the archive are the
+      owner's (think-5f97).
+    queued: true
+    bead: think-5f97
+  beads: [think-5f97]
+  answer_bead: think-5f97
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-52ca, lane-t1385), in
+    the form of the pointers #1362 and #1422; the issue had no comment and no label when
+    read at 12:56Z, and this lane added the intake label. The material is one attachment,
+    Squares-34.zip (https://github.com/user-attachments/files/36808288/Squares-34.zip). It
+    was requested once and refused with HTTP 403 by this session's proxy; no other route
+    was tried, so the material is unreachable here: its size and digest are not measured,
+    and bounds.csv, credits.csv, the 34 witnesses, the certificates and verify.py are as
+    the issue names them and unread. The same files are not in the author's repository:
+    JoostdeWinter/square-packing is still at 2236f8f613735057a82aeb81a700e8d48ab3f61f, the
+    head this file's watch read of the morning records, and no path there names Squares-34
+    or Squares-53, by `git ls-tree` alone.
+
+    The issue, as stated and not checked. The 34 are "public packings by other people"
+    from version 275 of the dataset; "Most of the shorter layouts were first published
+    today by emanuelemiranda (CC BY 4.0). No credit is requested. All packing credit
+    belongs to the authors listed in credits.csv." "803, 865 and 923 equal the best score
+    on the Kaggle per-puzzle leaderboard." "At 691, 849, 865, 918 and 976 some squares of
+    the public layout were changed, which lowers the side by 0.00013 to 0.0046. The other
+    files are exact versions of the public coordinates." So five of the 34 are not purely
+    other people's packings, and 865 is both changed by the submitter and said to equal
+    the best Kaggle score. "The Squares Project's packing-witness verify passed on all 34
+    files at 56ee56a" (56ee56a22e is a commit of main, the merge of #1400; the run is the
+    reporter's and was not repeated). "Claude Opus 5.6 made the certificates and the
+    changes at the five counts."
+
+    Against other entries of this file, as facts. The issue says its sides improve on
+    #1279 at 13 counts (501, 502, 590, 642, 683, 691, 751, 800, 803, 816, 865, 871 and
+    976), on #1362 at 978, on #1369 at 636, 799, 912 and 923, on #1395 at 371 and 761, on
+    #1418 at 918 and on #1422 at 738, 849 and 913. By this file: all 13 are among the 183
+    counts of #1279, whose list also has 761, 913 and 923 of the 34; 978 is a count of
+    #1362, as are 738, by the side its body states, 27.671404250907, and 912; #1369
+    (cubres, triage pending) claims s(636) <= 25.727251868562, s(799) <= 28.753897829464,
+    s(912) <= 30.687510516320 and s(923) <= 30.829085339785; #1395 claims s(371) <=
+    19.773882395792 and s(761) <= 27.989020776184; #1278 (triage pending) claims s(912) <=
+    30.687995153017 and s(978) <= 31.748913583427, and the issue does not name #1278;
+    #1418 claims s(918) <= 30.771144338627; #1422 lists 738, at 27.668002546273, 849 and
+    913. This file holds no side of this issue at any count, so who is lower where is as
+    stated; by the issue's own sentence 803 and 923 are below the open issues by about
+    0.000015 only. Ten of the 34 are in no entry of this file from #1269 on: 338, 459,
+    504, 638, 688, 689, 690, 704, 852 and 855. Each of the 34 has a standing packing in
+    the published partition with no claim-only note.
+
+    The order within the day, as facts and by the stated relations only. #1418 was opened
+    at 09:22:16Z with the reporter's own packing at 918, verified in its stage 4 review at
+    30.77114433862624...; #1422 at 10:44:37Z with public packings at 738, 849 and 913;
+    this issue at 12:20:23Z says its sides at those four counts are lower. At 918 the
+    later report is a public layout of version 275 in which the submitter changed some
+    squares, so by its statement it is a stronger later report than his own #1418 there,
+    three hours after it; at 738, 849 and 913 it is a stronger later pointer than #1422,
+    under two hours after it, and 849 is one of the five he changed. Under the owner's
+    rule on several reports at one count each stronger later report is recorded, so
+    nothing here is a weaker later report by its statement; none of this is measured, the
+    archive being unread.
+
+    The count 683. #1422 named a packing of 683 squares at side 26.631333 in
+    bleronbaftiu21/squares-in-squares and left it out of its archive, no licence file
+    having been found there. This issue lists 683 among its 34 as a layout of the
+    dataset's version 275 under CC BY 4.0, and names #1279 as the entry it improves on
+    there; whether it is the same layout, and its side, are not known here.
+
+    Open for the owner in think-5f97, not decided: who fetches the archive, the question
+    the reporter's comment of 12:51:45Z on #1279 also puts; credit for each author by
+    credits.csv, emanuelemiranda among them, and for the five counts the submitter
+    changed; the licence; how a pointer enters the 325 to 1024 partition; the order
+    against #1418 at 918 and #1422 at 738, 849 and 913, and against #1279, #1362, #1369,
+    #1278 and #1395; and what two differences of about 0.000015, at 803 and 923, are
+    against the margins of the earlier certificates. No stage 4 review is assigned.
+- number: 1434
+  title: 'Lower bounds of #1290 at 457 counts from 442 to 1000 are still unregistered'
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter asks that the lower bounds of #1290 at 457 counts from 442 to 1000 be
+    reviewed and registered: #1290 was closed on 20 December 2026 with its rows above 324
+    closed without a replay, and at these counts its bound is larger than every registered
+    lower bound, by 0.0055 to 0.1101 as he states. The material is the folder
+    lower_bounds_dec16 of JoostdeWinter/square-packing, unchanged since the pin of #1290,
+    9547af042c557afe7f5e7bd24967bef62097a892. Main scopes no result to any of the 457
+    counts. Triage is pending: nothing new is retained, checked or registered.
+  read_through: '2026-12-24T12:51:09Z'
+  results:
+  - key: lower-bounds-1290-at-457-counts
+    claim: >-
+      Strict lower bounds from best.csv of lower_bounds_dec16, the folder of #1290, at 457
+      counts: 442 to 454, 457 to 475, 485 to 520, 530 to 567, 577 to 616, 626 and 627, 630
+      to 667, 677 to 720, 730, 734 to 774, 785 to 831, 842 to 890, 901 to 950 and 962 to
+      1000; each stated as larger than every registered lower bound, by 0.0055 to 0.1101
+      with a median of 0.048; for example s(800) > 28.364130123.
+    source: body
+    not_registered: >-
+      Triage is pending. These rows are part of the result
+      lower-bounds-796-open-counts-to-1000 of #1290, which that entry closed with
+      "unreviewed beyond-horizon Class B rows (above 324, other than clean-room spot-check
+      s(326) > 18.19873847) are closed without further replay". Whether that closing is
+      reopened, the replay and the evidence class, and recording at this scale are the
+      owner's (think-7q1w).
+    queued: true
+    bead: think-7q1w
+  beads: [think-7q1w, think-nbqv]
+  answer_bead: think-7q1w
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-52ca, lane-t1385);
+    the issue had no comment and no label when read at 12:56Z, and this lane added the
+    intake label. The issue links
+    https://github.com/JoostdeWinter/square-packing/tree/main/lower_bounds_dec16, a branch
+    and no commit. By git alone: the head of that repository is
+    2236f8f613735057a82aeb81a700e8d48ab3f61f, the folder's last commit is 9547af0 of 16
+    December 2026, the pin of #1290, and the folder's tree,
+    69b7e09279423017b520e46ce0672273397064c8, is the same at both, so the material is byte
+    for byte what #1290 pinned: 2,682 files, 28,355,762 bytes, among them best.csv
+    (102,265 bytes, 818 lines, SHA-256
+    e5c2e09220391f0f8624fa786133baf5d850aa99bbc2c01827aeb493e4429d91). Eight rows of
+    best.csv were read by `git show`, for the spot checks below; nothing else was opened,
+    nothing is retained and nothing was run.
+
+    The issue, as stated and not checked: "#1290 was closed on 20 December. According to
+    the intake record, its raised lower bounds above n = 324 were closed without a replay.
+    T-454 (#1344) covers 100 counts from 325 to 733. At 457 other counts from 442 to 1000,
+    the bound in #1290 is larger than every registered lower bound." "Example: #1290 gives
+    s(800) > 28.364130123. The case page shows 28.32011576 (T-180) and 28.28938646
+    (T-083)." "The gain over the registered bounds is 0.0055 to 0.1101, with a median of
+    0.048." The list "leaves out the counts covered by #1399, #1405, #1416 and #1421". The
+    check: `python3 -B verify.py --replay best --fast --jobs 8`, "about 10 minutes with
+    eight workers (58 CPU minutes)", expected "PASS 310 shared certificates". "The proofs,
+    sources and credits are in the folder and in #1290. GPT-6.3 Astra made the proofs.
+    Claude Opus 5.6 made this comparison."
+
+    What the record says of #1290, as facts. Its entry is closed since 20 December 2026
+    with triage done. Registered from it on 19 December: T-425 (s(94) = 10) and T-426
+    (s(k² − 6) = k for 11 ≤ k ≤ 31), both V3/C3, and T-429 (s(106) > 10.58833855, V3/C3);
+    the reply of 19 December reports those three, and the final reply of 20 December lists
+    the result lower-bounds-796-open-counts-to-1000 with no id. That result is not
+    registered and not queued, and its not_registered reads: "Superseded on every count in
+    n <= 324 by V3/C3-confirmed Wave 2B registrations T-437 (#1333), T-438 (#1333), T-439
+    (#1325), T-440 (#1325), and T-441 (#1330), as well as T-424 at n = 75 (and T-429 at n
+    = 106 itself superseded by T-440); unreviewed beyond-horizon Class B rows (above 324,
+    other than clean-room spot-check s(326) > 18.19873847) are closed without further
+    replay." So the issue's account of the closing agrees with the entry's words. The same
+    entry's summary and its last note say something else: "the remaining 794 Class B rows
+    (including clean-room verified beyond-horizon s(326) > 18.19873847) stay queued for
+    Wave 2 under think-0dwa", and think-0dwa, the import bead of #1290, is open. The two
+    statements stand side by side in the entry; which one holds is the owner's. Why the
+    rows were not replayed, by the stage 4 review
+    (docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md),
+    its F1, "major: class B is almost entirely unverified here": of the 795 strict rows
+    two were decided by an independent program, both sound, a third had its premises
+    checked, and "The other 792 stand on the folder's logs"; "The folder's full replay, by
+    its own record 58.4 CPU-minutes, was not run, because the rule of this lane is to run
+    nothing unread and the replay draws on 124 program files. This is a limit of the
+    review and not a defect found in the submission." Its verdict on those rows: "The
+    remaining rows are asserted with the author's logs. No contradiction with any upper
+    bound on `main` exists at any row."
+
+    Against results.yaml, as facts. T-454 (from #1344, V3/C3) is scoped to 100 counts from
+    325 to 733, as the issue says. The issue's ranges make 457 distinct counts; none of
+    them is in the scope of T-454, and none is in the scope of any entry of results.yaml,
+    so the spot check of 450, 600, 700, 775, 800, 951 and 1000 finds no registered result
+    scoped to any. What the assembler of the 325 to 1024 lower bounds gives at 800 is
+    Karakuş's T-083, 28.2893864631, and Hosono's T-180, 28.320115765950, the two figures
+    of the issue's example; best.csv gives s(800) > 28.364130123, above the T-180 figure
+    by 0.044014357. Five other rows of best.csv against the assembler's T-180 and T-083:
+    450, 21.326119128 against 21.252101690136 and 21.2183493551; 600, 24.597131528 against
+    24.541344292270 and 24.5052077683; 700, 26.547968758 against 26.493612214025 and
+    26.4663243451, where the file's own comparison column has 26.500449236298, a figure
+    this lane did not trace; 951, 30.918025906 against 30.886166994042; 1000, 31.701798861
+    against 31.662917182996 and 31.6327801521. The rows at 775 and 951, 27.928206996 and
+    30.918025906, are the "earlier bounds" #1421 gives to #1290. Family statements whose
+    scope lists stop at 324 may still reach counts above it, as T-395's does at 457, a
+    count this issue leaves out; whether any reaches one of the 457 was not checked here,
+    and the review lane's comparison is the place for it.
+
+    Open for the owner in think-7q1w, not decided: whether the closing of 20 December is
+    reopened for the rows above 324, and which of the entry's two statements about those
+    rows holds; whether a full replay of the folder is run, which the review of #1290 did
+    not do because the programs were unread, and what evidence class a replay of the
+    author's programs earns; whether 457 single-count bounds are registered as one result,
+    as T-454 was, or otherwise; how the rows relate to #1421, whose bounds at 775 and 951
+    exceed them; the credit and the AI statement, as in #1290; and whether this issue or
+    #1290 carries the record. The stage 4 review with a replay is think-nbqv's
+    (lane-r1434), run separately and blind; this lane reviewed nothing.
+- number: 1435
+  title: 'Case pages 325 to 1024 do not show several registered results'
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: defect-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports that the published case pages for 325 to 1024 do not show
+    registered results: at 27 counts an exact value is registered at V3/C3 (T-442 and
+    T-443, s(k² − 7) = k; T-426, s(k² − 6) = k) and the page says open, and the raised
+    lower bounds of T-395, T-441, T-454, T-458 and T-462 are missing, for example at 326,
+    433, 457, 833 and 953. It reports no result. By the code on main the report is right:
+    those pages take their lower bounds from an assembler that knows a fixed list of
+    families and does not read the register. Triage is pending; the defect is tracked as
+    think-6k5p and nothing is fixed here.
+  read_through: '2026-12-24T12:51:30Z'
+  results: []
+  beads: [think-6k5p]
+  answer_bead: think-6k5p
+  replies: []
+  close_when: The case pages show the registered results, or the owner decides otherwise, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-52ca, lane-t1385) as
+    a defect report about the published site; it claims no result. The issue had no
+    comment and no label when read at 12:56Z, and this lane added the intake label. The
+    issue, as stated: "At 27 counts above n = 324 the exact value is registered at V3/C3,
+    and the case page still says "open"": T-442, s(k² − 7) = k, at 354, 393, 434, 477,
+    522, 569, 618, 669, 722, 777, 834, 893, 954 and 1017, with T-443 giving the same
+    values from 477; T-426, s(k² − 6) = k, at 355, 394, 435, 478, 523, 570, 619, 670, 723,
+    778, 835, 894 and 955. "Example: https://squaremath.org/cases/354.html gives
+    18.83712082… ≤ s(354) ≤ 19." "The raised lower bounds of T-395 (Hakan Karakuş), T-441,
+    T-454, T-458 and T-462 are also missing, for example at n = 326, 433, 457, 833 and
+    953." "Could the case pages be updated from the register?" "Claude Opus 5.6 compared
+    the pages with the register." The published pages were not fetched here; what follows
+    is from the code and the register on main at f3f7cc0ae2.
+
+    How the pages get their bounds, read from the code and not changed.
+    packing/devtools/render_n1024_cases.py builds each case record and page for 325 to
+    1024 from two inputs: the witness manifest of the partition, for the upper bound, and
+    devtools.assemble_n1024_lower_bounds, for both lower lanes and for the status, which
+    is "proved" only when the verified upper and lower bounds match. The assembler does
+    not read the scopes of packing/frontier/results.yaml for this. Its table
+    EXACT_FAMILY_SPECS has six entries, the deficits 0 to 5 (k², T-084 at k² − 1, T-086 at
+    k² − 2, T-064 at k² − 3, T-081 at k² − 4, T-298 at k² − 5); every other count is
+    "general", with Karakuş's T-083 as the verified bound and the larger of T-083 and
+    Hosono's T-180 as the reported one. Its summary over 325 to 1024 is 56 counts proved
+    and 644 open.
+
+    Whether the report is true by that reading, as facts. At all 27 counts the issue
+    lists, the assembler returns status open and reported status open. At 354 it gives
+    18.8371208208 as the verified lower bound, the figure of the issue's example, and
+    18.894103696935 as the reported one, while results.yaml scopes T-442 to 354 as an
+    optimality result at V3/C3: s(354) = 19. T-442's scope lists the 14 counts the issue
+    names and 1082; T-443's lists 477 to 1082. T-426 is at V3/C3 and its statement covers
+    11 ≤ k ≤ 31, so 355 to 955, but its scope list stops at 320, so no count above 324 is
+    scoped to it; at 355 the assembler gives 18.8643676722 and open. At 833 it gives
+    28.8769272473 and 28.914884197761, while results.yaml scopes T-441 (V3/C3), T-458 and
+    T-462 (V3/C2) to 833. At 326 it gives 18.057049866 and 18.067128406852, with T-454
+    scoped there; at 433, 20.8285513502 and 20.878838811270, with T-441 and T-454 scoped
+    there and T-441's bound 20.974; at 953, 30.8850292084 and 30.920772166098, with T-458
+    and T-462 scoped there. At 457 no result is scoped; T-395's statement, s(k² + k − 5) >
+    k + 1/2 for k ≥ 6, gives s(457) > 21.5 at k = 21, its scope list stops at 304, and the
+    assembler gives 21.3865985742 and 21.422578123726. So by the code the claim holds at
+    every example checked: the pages cannot show these results, because nothing on their
+    path reads them.
+
+    What already tracks it, as facts. No defect in defects.md and no bead found by `tbd
+    search` tracks this; the nearest is think-d68y, open, that the same assembler labels
+    T-180 reported at V0/C1 while results.yaml holds it at V3/C3. The new bead is
+    think-6k5p, a bug under think-pinx. The smallest change, stated for whoever takes it
+    and not made here, is in packing/devtools/assemble_n1024_lower_bounds.py: for the 27
+    exact values, two more entries of EXACT_FAMILY_SPECS, deficit 6 for T-426 with its
+    range 11 ≤ k ≤ 31 and deficit 7 for T-442 and T-443, with the upper end that T-426's
+    statement needs and the table's min_k alone cannot express; for the raised lower
+    bounds there is no table to extend, since assemble_lower_bound_entry takes its general
+    bound from T-083 and T-180 alone, so showing T-395, T-441, T-454, T-458 and T-462
+    needs that function to take the largest verified bound the register holds at the
+    count, from per-count values that results.yaml holds in prose and scope lists and not
+    as data. Two things the fix meets: scope lists that stop at 324 for results whose
+    statements reach beyond it (T-426, T-395), and the pages being a published partition,
+    so that a change reaches the site only with a new partition version and release.
+
+    Open for the owner in think-6k5p, not decided: whether the pages are generated from
+    the register, as the reporter asks, or the assembler's tables are extended; whether
+    the scope lists of T-426 and T-395 are extended beyond 324; where the per-count values
+    of T-441, T-454, T-458 and T-462 are held as data; and when the partition is next
+    published. A reply is the owner's; nothing was posted.
