@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 323
+version: 324
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -175,7 +175,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T09:57:47.534Z
+updated_at: 2026-12-24T10:01:25.751Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -278,3 +278,5 @@ New: issue 1416 (JoostdeWinter, 08:14Z: s(476) = 22, the case k = 22 of s(k^2-8)
 
 2026-12-24 09:52Z cycle: sweep intake1224j.log; review of 1416 (think-6mvt) running.
 New at 09:52Z: issue 1418 (JoostdeWinter, 09:22Z: upper bounds at 17 counts 342..975, public folder seventeen_packings_dec24 at 91e42d40); comment on 1410 by viftode4 (09:28Z: confirms the v271 layout at 738, side 27.668002546272, and will use it). Lanes: records think-1lj1 (lane-t1385, branch claude/intake-records-1224e), blind review think-1zns (lane-r1418). Draft PR 1419 (review of 1416) open, its lane still working.
+
+2026-12-24 ~10:25Z: PR 1419 merged at head 29cf9e8c (review of issue 1416, s(476) = 22; think-6mvt closed; CI 16 success incl. packing-required). The complete run of the unmodified checker reproduced here: 11 start columns, 538,222,840 bounds, 237,279,648 accepted, 0 open, PROVED, 1,163 CPU-s, every line equal to both author logs. Identity verified (table and checker digests; checker one blob with asa.jp's pin). Mass 36798468062413/77309411328 by three independent programs; c = 8. Controls: damaged copies all refused. Limits: rests on the checker's soundness (1405 audit: not a proof, one mutation undetected); point checks shown weak (they also pass the folder's invalid trial table); one model family for reviewer, checker author and auditor. Faster check reproduced, reported apart; Lean for side 22 not replayed (about 4.5 CPU-hours, no toolchain kept). The family would stay open for 8 <= k <= 21. Review note for entry 1416 owed at the next records pass.
