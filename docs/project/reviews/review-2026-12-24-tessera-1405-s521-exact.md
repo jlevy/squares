@@ -35,7 +35,7 @@ proof, so **the reviewer and the author of the checker are of one model family**
 Issue #1405 names no model for its own AI agents.
 The lane froze its plan and controls (`0572a7855c`) before any file of the pinned tree
 was opened, its clean-room evaluator (`2a763101bc`) before any program of that tree was
-opened, and its findings (`64bb0c1894`) before writing this document.
+opened, and its findings (`64bb0c1894`) before this document was finished.
 Programs, digests and receipts are in
 [`packing/resources/web/tessera-1405-review-2026-12-24/`](../../../packing/resources/web/tessera-1405-review-2026-12-24/README.md).
 It is not a human oversight record.
@@ -128,7 +128,9 @@ Three things the owner and the reporter should know before the detail:
 4. **After the reading** three things were added and are labelled so wherever they
    appear: the differential test `r1405_diff.py`, four mutated copies of the checker to
    test that test, and three synthetic files of side 23.
-5. **Findings were frozen** (`64bb0c1894`) before this document was written.
+5. **Findings were frozen** (`64bb0c1894`) before this document was finished.
+   Its sections on the reading of the checker were drafted while the last controls ran;
+   every figure of a control or a test was filled in from the frozen receipts.
 
 The source was handled as untrusted: a blobless clone without checkout, files written
 out of Git objects into a directory of their own, Python with `-I`, and every run of
@@ -474,6 +476,8 @@ It is the differential test that uses the evaluator for something a sample canno
 `verify_exact.c` unchanged, asks it for the bound of a box, and compares that with the
 exact value of $\mu(Q) - 1$ from the clean-room evaluator at five points of the box: the
 centre, two corners and two inner points.
+The bound taken is the largest of the three values the harness returns: the bound the
+search uses and each of its two parts.
 A bound above an exact value would be a counterexample to the checker’s soundness.
 The source has a test of the same shape, `exact/test_exact.py`, with an exact evaluator
 by the checker’s author; here the evaluator and the choice of boxes are this lane’s.

@@ -35,7 +35,7 @@ read. The planted and synthetic certificates are not kept: `out/plant.jsonl` and
 | --- | --- | --- |
 | Plan, controls and the register comparison, before any file of the pinned tree was opened | `0572a7855c` | `frozen/plan-frozen-digests.txt` |
 | The clean-room evaluator and the program that plants errors, before any program of the pinned tree was opened | `2a763101bc` | `frozen/checker-frozen-digests.txt` |
-| Findings and every receipt, before the review was written | `64bb0c1894` | `frozen/findings.txt`, `frozen/findings-frozen-digests.txt` |
+| Findings and every receipt, before the review was finished | `64bb0c1894` | `frozen/findings.txt`, `frozen/findings-frozen-digests.txt` |
 
 The header of `frozen/checker-frozen-digests.txt` says what had been read before that
 freeze and which faults were repaired before it.
