@@ -1,0 +1,226 @@
+{
+  "program": "r1402_check.py standing",
+  "rows": {
+    "1012": {
+      "k": 32,
+      "d": 12,
+      "n_is_k2_minus_d": true,
+      "claim": "31.863002",
+      "claim_exact": "15931501/500000",
+      "x_needed": "68499/500000",
+      "T180_rounded_down_30": "31.856494842360450822151771225724",
+      "issue_T180_column": "31.856494842360",
+      "issue_T180_column_is_T180_rounded_down_12": true,
+      "T083_verified_floor": "31.8249102153",
+      "T458_family": null,
+      "T462_row_a": null,
+      "T462_general": {
+        "x_needed_for_this_d": 0.137458088470509,
+        "x_limit": "6459/62500",
+        "x_limit_float": 0.103344,
+        "reaches_this_d": false
+      },
+      "main_standing_lower": {
+        "holder": "T-180",
+        "rounded_down_12": "31.856494842360"
+      },
+      "gain_over_main_standing_rounded_up_12": "0.006507157640",
+      "gain_over_T180_rounded_up_12": "0.006507157640",
+      "claim_above_main_standing": true,
+      "upper_at_n": {
+        "side": "32",
+        "tier": "grid",
+        "holder": "Canonical integer square grid"
+      },
+      "least_upper_over_m_ge_n_in_partition": "32",
+      "counts_m_ge_n_checked": 13,
+      "claim_strictly_below_every_upper": true,
+      "gap_to_upper": "68499/500000",
+      "claim_squared_minus_n": "812724113001/250000000000",
+      "claim_above_sqrt_n": true
+    },
+    "1013": {
+      "k": 32,
+      "d": 11,
+      "n_is_k2_minus_d": true,
+      "claim": "31.890696",
+      "claim_exact": "3986337/125000",
+      "x_needed": "13663/125000",
+      "T180_rounded_down_30": "31.873240317431508732428998217945",
+      "issue_T180_column": "31.873240317431",
+      "issue_T180_column_is_T180_rounded_down_12": true,
+      "T083_verified_floor": "31.8408678884",
+      "T458_family": null,
+      "T462_row_a": null,
+      "T462_general": {
+        "x_needed_for_this_d": 0.10969946602787652,
+        "x_limit": "6459/62500",
+        "x_limit_float": 0.103344,
+        "reaches_this_d": false
+      },
+      "main_standing_lower": {
+        "holder": "T-180",
+        "rounded_down_12": "31.873240317431"
+      },
+      "gain_over_main_standing_rounded_up_12": "0.017455682569",
+      "gain_over_T180_rounded_up_12": "0.017455682569",
+      "claim_above_main_standing": true,
+      "upper_at_n": {
+        "side": "32",
+        "tier": "grid",
+        "holder": "Canonical integer square grid"
+      },
+      "least_upper_over_m_ge_n_in_partition": "32",
+      "counts_m_ge_n_checked": 12,
+      "claim_strictly_below_every_upper": true,
+      "gap_to_upper": "13663/125000",
+      "claim_squared_minus_n": "62757677569/15625000000",
+      "claim_above_sqrt_n": true
+    },
+    "1014": {
+      "k": 32,
+      "d": 10,
+      "n_is_k2_minus_d": true,
+      "claim": "31.918333",
+      "claim_exact": "31918333/1000000",
+      "x_needed": "81667/1000000",
+      "T180_rounded_down_30": "31.889976409166007505188552170466",
+      "issue_T180_column": "31.889976409166",
+      "issue_T180_column_is_T180_rounded_down_12": true,
+      "T083_verified_floor": "31.8568174405",
+      "T458_family": {
+        "exact": "119690939056362881693/3750000000000000000",
+        "rounded_down_12": "31.917583748363"
+      },
+      "T462_row_a": {
+        "exact": "360672817169088645079/11300000000000000000",
+        "rounded_down_12": "31.917948422043"
+      },
+      "T462_general": {
+        "x_rounded_up_40": "0.0819835232964389472537611678576324530693",
+        "x_limit": "6459/62500",
+        "hypothesis_holds_exactly_at_x": true,
+        "bound_rounded_down_12": "31.918016476703"
+      },
+      "main_standing_lower": {
+        "holder": "T-462 general statement",
+        "rounded_down_12": "31.918016476703"
+      },
+      "gain_over_main_standing_rounded_up_12": "0.000316523297",
+      "gain_over_T180_rounded_up_12": "0.028356590834",
+      "claim_above_main_standing": true,
+      "issue_full_T458_figure": {
+        "issue": "31.918073813363",
+        "candidates": {
+          "w=4, beta=0.0103, reserve 31": {
+            "side_rounded_down_12": "31.918025516699",
+            "equals_issue_figure_at_12": false,
+            "hypotheses_failed_at_root": []
+          },
+          "w=4, beta=0.0103, reserve 31.06575": {
+            "side_rounded_down_12": "31.918025962924",
+            "equals_issue_figure_at_12": false,
+            "hypotheses_failed_at_root": []
+          },
+          "w=4, beta=0.01, reserve 31": {
+            "side_rounded_down_12": "31.918073813363",
+            "equals_issue_figure_at_12": true,
+            "hypotheses_failed_at_root": []
+          },
+          "w=4, beta=0.01, reserve 31.06575": {
+            "side_rounded_down_12": "31.918074246683",
+            "equals_issue_figure_at_12": false,
+            "hypotheses_failed_at_root": []
+          }
+        },
+        "claim_minus_issue_figure": "259186637/1000000000000"
+      },
+      "upper_at_n": {
+        "side": "32",
+        "tier": "grid",
+        "holder": "Canonical integer square grid"
+      },
+      "least_upper_over_m_ge_n_in_partition": "32",
+      "counts_m_ge_n_checked": 11,
+      "claim_strictly_below_every_upper": true,
+      "gap_to_upper": "81667/1000000",
+      "claim_squared_minus_n": "4779981498889/1000000000000",
+      "claim_above_sqrt_n": true
+    },
+    "1015": {
+      "k": 32,
+      "d": 9,
+      "n_is_k2_minus_d": true,
+      "claim": "31.945913",
+      "claim_exact": "31945913/1000000",
+      "x_needed": "54087/1000000",
+      "T180_rounded_down_30": "31.906703133320165665154262805910",
+      "issue_T180_column": "31.906703133320",
+      "issue_T180_column_is_T180_rounded_down_12": true,
+      "T083_verified_floor": "31.8727588841",
+      "T458_family": {
+        "exact": "359385317169088645079/11250000000000000000",
+        "rounded_down_12": "31.945361526141"
+      },
+      "T462_row_a": {
+        "exact": "360985317169088645079/11300000000000000000",
+        "rounded_down_12": "31.945603289299"
+      },
+      "T462_general": {
+        "x_rounded_up_40": "0.0543100640154858269659093166201060468221",
+        "x_limit": "6459/62500",
+        "hypothesis_holds_exactly_at_x": true,
+        "bound_rounded_down_12": "31.945689935984"
+      },
+      "main_standing_lower": {
+        "holder": "T-462 general statement",
+        "rounded_down_12": "31.945689935984"
+      },
+      "gain_over_main_standing_rounded_up_12": "0.000223064016",
+      "gain_over_T180_rounded_up_12": "0.039209866680",
+      "claim_above_main_standing": true,
+      "issue_full_T458_figure": {
+        "issue": "31.945726213147",
+        "candidates": {
+          "w=4, beta=0.0103, reserve 31": {
+            "side_rounded_down_12": "31.945694218497",
+            "equals_issue_figure_at_12": false,
+            "hypotheses_failed_at_root": []
+          },
+          "w=4, beta=0.0103, reserve 31.06575": {
+            "side_rounded_down_12": "31.945694513674",
+            "equals_issue_figure_at_12": false,
+            "hypotheses_failed_at_root": []
+          },
+          "w=4, beta=0.01, reserve 31": {
+            "side_rounded_down_12": "31.945726213147",
+            "equals_issue_figure_at_12": true,
+            "hypotheses_failed_at_root": []
+          },
+          "w=4, beta=0.01, reserve 31.06575": {
+            "side_rounded_down_12": "31.945726499788",
+            "equals_issue_figure_at_12": false,
+            "hypotheses_failed_at_root": []
+          }
+        },
+        "claim_minus_issue_figure": "186786853/1000000000000"
+      },
+      "upper_at_n": {
+        "side": "32",
+        "tier": "grid",
+        "holder": "Canonical integer square grid"
+      },
+      "least_upper_over_m_ge_n_in_partition": "32",
+      "counts_m_ge_n_checked": 10,
+      "claim_strictly_below_every_upper": true,
+      "gap_to_upper": "54087/1000000",
+      "claim_squared_minus_n": "5541357403569/1000000000000",
+      "claim_above_sqrt_n": true
+    }
+  },
+  "claims_increasing_in_n": true,
+  "T462_x_limit_at_32": "6459/62500",
+  "issue_sentence_T462_range_does_not_reach_1012_1013": true,
+  "issue_1399": "issue 1399 claims s(k^2 - 8) = k for k >= 24, hence s(1016) = 32; the four counts here are 32^2 - 12..9. s is nondecreasing, so s(1015) <= s(1016) <= 32 whether or not 1399 holds: neither claim implies or contradicts the other, and issue 1402 says it does not use 1399",
+  "all_consistent": true
+}

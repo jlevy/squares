@@ -1,0 +1,69 @@
+Findings of the stage 4 review of issue 1402, frozen before the review prose.
+lane-r1402, 2026-12-23 UTC. No file of the issue's attachment was read.
+
+STATUS OF THE FOUR BOUNDS: NOT CHECKED. They rest on three changes to de Winter's
+construction that only the attachment states. What follows is what main's own results
+decide.
+
+F1 (weightiest). None of the four claims follows from the inequality main holds.
+  Exact exclusion over the whole audited domain (a0 = 10.72, e <= 0.015, beta <= 0.014,
+  guard), reserve 31.06575 + (k - 29) G0, k = 32:
+    1012 (d = 12): x needed 0.136998; every admissible parameter has x < 0.130299.
+    1013 (d = 11): excluded, 887 boxes.
+    1014 (d = 10): excluded, 4,903 boxes.
+    1015 (d = 9):  excluded, 7,503 boxes.
+  So each claim needs at least one of the three changes, and the review of the claim is a
+  review of new geometry, not of new parameters.
+
+F2. What main's inequality does give at the four counts (verified here, exact margins):
+    1013: s > 31.890317 (w = 3.6, beta = 0.0110122, e = 0.0149996); 31.890319 excluded.
+    1014: s > 31.918123 (w = 4.078, beta = 0.0095618); 31.918125 excluded.
+    1015: s > 31.945818 (w = 4.247, beta = 0.008736); 31.945820 excluded.
+    1012: nothing.
+  Each is above everything main states at its count: T-180 at 1013 (31.873240), T-462's
+  general statement at 1014 (31.918016) and 1015 (31.945689). The claims exceed these
+  by 0.000379, 0.000210 and 0.000095.
+
+F3. The issue's two "fixed-parameter full T-458" figures are right: 31.918073813363 and
+  31.945726213147 are the smaller roots of main's inequality at T-458's own w = 4,
+  beta = 0.01 with reserve 31, to 12 places, and every hypothesis holds there.
+
+F4. Claim (d) holds under main's inequality, in both readings and with both reserves,
+  for every real k > 36.46, hence every integer k >= 38, the first k at which w = 8 is
+  admissible. 42 is not tight. In T-462's form it reads: for k >= 42 and
+  0 < x <= 0.015 (1.0061 k - 29.44), d <= sigma + 2 (k - 13.63) x - x^2 implies
+  s(k^2 - d) > k - x. Whether the source's "full budget" is main's or its own modified
+  one is not known.
+
+F5. The issue's table compares with T-180 only. At 1014 and 1015 main holds more through
+  T-462's general statement, and the gains over main are 0.000317 and 0.000223, not 0.0284
+  and 0.0392. The issue's text does state the T-458 figures. The case pages show T-180
+  because the assembler does not apply T-458 or T-462 (outside this issue).
+
+F6. Plausibility bracket (floats, reviewer's reading, exploratory). Change (a) alone is
+  worth 5e-6 to 1e-5 in the side. Changes (a) and (b) without (c) reach 31.862422,
+  31.890327, 31.918130, 31.945824 (rounded down). With every rotation cost deleted the
+  ceiling is 31.868839, 31.895317, 31.921773, 31.948173. Each claim is inside its bracket: (c) would
+  have to recover 4 to 9 per cent of the rotation costs. Neither confirms nor refutes.
+
+F7. Custody. The material is a GitHub attachment with a stated SHA-256, not a repository
+  at a commit. This session could not fetch it; the digest is unverified.
+
+F8. Consistency: no contradiction. Each claim is below 32, the standing upper bound at
+  every count from n to 1024; above T-180 and sqrt(n); the four increase with n. Issue
+  1399 (s(1016) = 32, pending) neither implies nor contradicts them.
+
+DEVIATIONS
+D1. Control N8 as frozen had the direction wrong: raising sigma lowers the mass and makes
+  every row easier, so the six rows were accepted, correctly. Rerun as N8b with sigma
+  lowered by 4/10000: rejected, six of six.
+D2. The bracket's "ab" variant (the reviewer's reading of changes (a) and (b)) was added
+  to the checker after the plan was frozen; the plan's K8 named only the two ends.
+D3. The first version of the float search started its fixed-point iteration from
+  e = e_max and so missed small w when e_max = 0.05. It was corrected before the checker
+  was frozen; the main-domain results did not change, and they are bracketed by the exact
+  certificate and exclusion in any case.
+D4. The packet directory was first named with 2026-12-24 and renamed to 2026-12-23, the
+  UTC date on which the review was written.
+
+COST: under 3 CPU-minutes of computation; no run reached the 30-minute stop.

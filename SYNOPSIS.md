@@ -2186,6 +2186,7 @@ case or experiment separately.
 | [Joost de Winter’s Candidate Proof of $s(30) = 6$ (#1368): Pass-2 Distinct-Family Stage 4 Audit and Full 2,751-Class Local Replay](docs/project/reviews/review-2026-12-23-de-winter-1368-s30-pass2-audit.md) | dated review record | record | retained | — |
 | [Public Kaggle Upper Bounds at 46 Counts in Issues #1358 and #1362: Stage 4 Verification](docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md) | dated review record | record | retained | — |
 | [Upper Bounds at Fourteen Counts Between 342 and 999 in Issue #1395: Stage 4 Verification](docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md) | dated review record | record | retained | — |
+| [Tessera’s Four Lower Bounds at 1012 to 1015 and a Uniform Comparison of Contraction Budgets (#1402): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-23-tessera-1402-lower-bounds-1012-1015.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
