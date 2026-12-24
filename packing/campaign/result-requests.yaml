@@ -55592,3 +55592,151 @@ issues:
     raise as well; the order against #1279, #1362, #1369 and the Kaggle scores; and
     whether the 683 packing, public without a licence file, is read at all. No stage 4
     review is assigned.
+- number: 1424
+  title: 'Exact value: s(k^2-8)=k for k = 19, 20, 21'
+  author: Hakkush-07
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Hakan Karakuş reports three exact values, s(353) = 19, s(392) = 20 and s(433) = 21,
+    the cases k = 19, 20 and 21 of s(k² − 8) = k, by cell-and-segment covering
+    certificates cropped and reoptimized from de Winter's side-22 table of #1416 and
+    checked by a new C verifier in two integer runs, with a Lean deduction whose coverage
+    check is external to Lean, in verification/external/eight-deletions of
+    Hakkush-07/square-packing at 182e923753df4b49286f67a5726b23400e8812ce; ChatGPT and
+    Codex are disclosed. Main holds 18.971, 19.975 and 20.974 as lower bounds and the grid
+    as upper bound, and no exact value at these counts. Triage is pending: nothing is
+    retained, checked or registered.
+  read_through: '2026-12-24T11:27:59Z'
+  results:
+  - key: exact-s353-s392-s433
+    claim: >-
+      s(353) = 19, s(392) = 20 and s(433) = 21, the cases k = 19, 20 and 21 of s(k² − 8) =
+      k: lower bounds equal to the side of the grid with eight cells removed, from
+      covering certificates of mass about 352.999350477, 391.999435054 and 432.998700010;
+      and, combined with #1416, #1405 and #1399, s(k² − 8) = k for every integer k ≥ 19.
+    source: body
+    not_registered: >-
+      Triage is pending. The source files are not retained, and no certificate, proof or
+      program has been checked here. The verifier is new and is not the checker main's
+      reviews have audited; the combined statement assumes #1399, #1405 and #1416, none of
+      which is registered. Kind, rung, credit and the order within the family are the
+      owner's (think-6vw5).
+    queued: true
+    bead: think-6vw5
+  beads: [think-6vw5, think-s34h]
+  answer_bead: think-6vw5
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 24 December 2026 from the issue body (think-h3g7, lane-t1385);
+    the issue had no comment and no label when read at 11:55Z, and this lane added the
+    intake label. The issue asks for a pin, "Please pin commit
+    182e923753df4b49286f67a5726b23400e8812ce", and that commit exists: it is the head of
+    Hakkush-07/square-packing when fetched (11:10:41Z on 24 December 2026, "s(k^2-8)=k for
+    k=19,20,21"), one commit past the e00f2f5 read, 24 files, 14 added and 10 changed,
+    2,679 added lines. By `git ls-tree -l` the folder
+    verification/external/eight-deletions holds 13 files, 3,084,181 bytes: PROOF.md
+    (33,430), README.md (5,601), Check.lean (2,193), verify.py (4,648), verify.c (3,317),
+    cover.h (28,551), probe.c (686), audit.py (9,152), the tables cover_k19.txt
+    (1,851,412), cover_k20.txt (530,614) and cover_k21.txt (612,442), and two notices,
+    Joost-MIT.txt (1,072) and asa-MIT.txt (1,063). The commit also adds
+    SquarePacking/Finite/EightDeletions.lean (8,863 bytes) and changes
+    SquarePacking/Finite.lean, SquarePacking/WastedSpace.lean, verification/Axioms.lean
+    and Signatures.lean, results/square-packing.md, the README, three pages under docs and
+    the verification workflow. No file was opened, nothing is retained and nothing was
+    run; the CI run the issue links was not read.
+
+    The issue, as stated and not checked. Its table: 353, earlier lower bound 18.971 (de
+    Winter, #1330), exact value s(353) = 19, certificate mass about 352.999350477; 392,
+    19.975, s(392) = 20, 391.999435054; 433, 20.974, s(433) = 21, 432.998700010. With
+    #1416 at k = 22, #1405 at k = 23 and #1399 for k ≥ 24 it states "s(k^2-8)=k for every
+    integer k ≥ 19". The proof idea: the certificate assigns mass to cells and to segments
+    on integer grid lines, every tilted unit square inside the board of side k receives at
+    least one unit, and the whole board weighs less than k² − 8; a packing in a side below
+    k is dilated, each enlarged tile containing a closed unit square in its interior "with
+    room for a small rotation to avoid axis alignment". The tables: "I successively
+    cropped and reoptimized de Winter's side-22 table for sides 21, 20 and 19. At side 19
+    the crop weighed about 353.03437. Refining the mesh from 1/24 to 1/48 let me bring the
+    mass below 353 while covering nearly upright tiles." The checking: a primary and an
+    alternate integer run at each side, with 198,747,289 and 194,730,052 bounds evaluated
+    at side 19, 113,299,292 and 110,498,548 at side 20, 111,098,624 and 108,293,164 at
+    side 21, and none unresolved in either; "Both integer runs cover the continuum of
+    positions and angles. They share the tables, symmetry reduction, geometric estimates
+    and C code. The alternate run changes the spatial and angular partitions and the
+    splitting rule, and deducts 16 times the rounding allowance." The command is `python3
+    -IBu verification/external/eight-deletions/verify.py --all`, with a C compiler
+    supporting signed 128-bit integers; the primary runs took "about 276, 65 and 83
+    seconds respectively on eight Linux workers", and the driver "also checks the table
+    hashes, recomputes the masses and tests 928 placements by exact rational clipping". On
+    Lean: "Lean proves the disjoint counting and packing deductions from explicit mass and
+    coverage hypotheses. `Check.lean` computes the masses. The continuous coverage check
+    and its geometric justification remain external to Lean. The combined theorem assumes
+    the cited results for k ≥ 22." The reporter asks for review of one point: "I would
+    particularly welcome review of the finer mesh in §5. The time error bound τ there
+    applies per crossing. The absolute error estimate sums this allowance over crossings."
+
+    What main holds at the three counts, as facts. They are k² − 8 for k = 19, 20 and 21,
+    beyond 324. The upper bound at each is the integer grid, side 19, 20 and 21, the
+    standing packing of the published partition, so the claim is that the standing side is
+    optimal. Lower bounds: results.yaml scopes T-441 (de Winter, V3/C3, from #1330) and
+    T-454 (de Winter, V3/C3, from #1344) to all three; T-441's bounds there are s(353) ≥
+    18971/1000 = 18.971, s(392) ≥ 799/40 = 19.975 and s(433) ≥ 10487/500 = 20.974, by the
+    comparison file of the review packet of #1330, the issue's "earlier lower bound" to
+    the digit, and T-454 records their strictness upgrades. The family row of T-458 (de
+    Winter, V3/C2), s(k² − 8) > k − 0.95/k for k ≥ 10, gives 18.95, 19.9525 and 20.954761
+    at k = 19, 20 and 21, below T-441's figures. So the standing brackets are 18.971 <
+    s(353) ≤ 19, 19.975 < s(392) ≤ 20 and 20.974 < s(433) ≤ 21, the gaps the claim would
+    close are 0.029, 0.025 and 0.026, and no exact result on main covers any of the three:
+    T-443 is s(k² − 7) = k for k ≥ 22 and nothing registered states s(k² − 8) = k at any
+    k. The claim contradicts nothing on main.
+
+    The family s(k² − 8) = k in this file, as facts. #1399 (asa20261224, every k ≥ 24,
+    Lean): stage 4 review on main with no defect found and all 54 compiled evaluations
+    replayed; triage pending on think-bqrb. #1405 (Tessera868, k = 23): its review ran
+    without the witness, which the proxy refused, so the claim is not checked; triage
+    pending on think-quz9. #1416 (de Winter, k = 22): its review reproduced the complete
+    run of asa.jp's unmodified checker; triage pending on think-5gtf. None of the three is
+    registered. If all four stood, the family would be settled for k ≥ 19 and left open
+    for 8 ≤ k ≤ 18. The combined statement of this issue assumes the other three, by its
+    own words; each of its three values is claimed on its own certificate.
+
+    The verifier, as facts. #1416 and #1405 rest on asa.jp's verify_exact.c, the checker
+    the review of #1405 read in full and tested, and #1416 ran it unmodified. This issue
+    does not: its verifier is the folder's own verify.py, verify.c and cover.h, and the
+    issue credits "Joost de Winter's faster verifier" as what it builds on, with a notice
+    file Joost-MIT.txt beside asa-MIT.txt. That faster check is the one the review of
+    #1416 reported apart from the claim (its F10): "no defect found, by reading and by
+    test", the rounding not derived again, "two of three planted errors were detected and
+    the dropped half-diagonal jump was not", and the source folder itself saying the
+    estimate and its implementation "still require independent review". So the three
+    values here rest on a verifier that main has not audited, derived from a check that
+    main has read once and whose test missed one planted error; whether the folder's code
+    is that check unchanged, or how it differs, is not known here, no file having been
+    opened. The mesh of 1/48 at side 19 is, by the issue, new in this submission, and the
+    tables are the reporter's, cropped from the side-22 table of #1416.
+
+    The account and the held finds. Hakkush-07 is Hakan Karakuş, whose earlier issues this
+    file holds. think-c2ve holds four commits of this repository that no issue reports,
+    the last being e00f2f5 with lower bounds at 43 and 58 squares and several asymptotic
+    statements; this issue reports the fifth commit past that bead's 6e51f3b and nothing
+    of the four before it, which stay held there. The credit asked: "Please credit Hakan
+    Karakuş for the three new certificates, building on Poojan Vachharajani's area and
+    line measures, asa.jp's covering argument and Joost de Winter's faster verifier.
+    ChatGPT and Codex assisted with the mathematics, certificate search, implementation,
+    verification, Lean formalization and writing."
+
+    Open for the owner in think-6vw5, not decided: the kind and rung of three exact values
+    beyond 324 that rest on a new C verifier, not asa.jp's audited checker, with the
+    coverage check external to Lean; whether that verifier is audited first, and the
+    reporter's own question about the per-crossing error bound of §5; the order and
+    grouping against #1399, #1405 and #1416, four reports of one family by four reporters,
+    none registered; the credit, with the certificates Karakuş's, the measures
+    Vachharajani's, the covering argument asa.jp's, the verifier after de Winter's and the
+    starting table de Winter's of #1416, and ChatGPT and Codex disclosed; how T-441, T-454
+    and T-458 are marked at the three counts if the exact values are registered; retention
+    of the source and its licence; and whether the four held commits of think-c2ve are
+    read now that the account files issues again. The stage 4 review is think-s34h's
+    (lane-r1424), run separately and blind; this lane reviewed nothing.
