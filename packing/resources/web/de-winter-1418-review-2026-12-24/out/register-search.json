@@ -1,0 +1,357 @@
+{
+ "program": "r1418_register_search.py",
+ "stated_sides": {
+  "342": [
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "18.9647067231682804",
+    "stated_less_new_side": "2.462740e-03",
+    "stated_less_standing_side": "4.058581e-04",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 1395",
+    "date": "2026-12-23",
+    "stated": "18.964037704964",
+    "stated_less_new_side": "1.793722e-03",
+    "stated_less_standing_side": "-2.631601e-04",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "T-189",
+    "date": "2026-10-15",
+    "stated": "18.964706723172405",
+    "stated_less_new_side": "2.462740e-03",
+    "stated_less_standing_side": "4.058581e-04",
+    "new_side_is_lower": true
+   }
+  ],
+  "370": [
+   {
+    "where": "issue 596",
+    "date": "2026-10-14",
+    "stated": "19.767730746255",
+    "stated_less_new_side": "1.488617e-02",
+    "stated_less_standing_side": "1.452589e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 670",
+    "date": "2026-10-17",
+    "stated": "19.767428349965",
+    "stated_less_new_side": "1.458377e-02",
+    "stated_less_standing_side": "1.422349e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "19.7674283499617083",
+    "stated_less_new_side": "1.458377e-02",
+    "stated_less_standing_side": "1.422349e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "405": [],
+  "409": [
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "20.7674283499626853",
+    "stated_less_new_side": "2.937114e-02",
+    "stated_less_standing_side": "2.797284e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 979",
+    "date": "2026-11-14",
+    "stated": "20.739455558289",
+    "stated_less_new_side": "1.398352e-03",
+    "stated_less_standing_side": "4.523633e-08",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "T-189",
+    "date": "2026-10-15",
+    "stated": "20.767428349965694",
+    "stated_less_new_side": "2.937114e-02",
+    "stated_less_standing_side": "2.797284e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "461": [
+   {
+    "where": "issue 670",
+    "date": "2026-10-17",
+    "stated": "21.972483922352",
+    "stated_less_new_side": "4.536313e-02",
+    "stated_less_standing_side": "4.048196e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 672",
+    "date": "2026-10-17",
+    "stated": "21.971645445094",
+    "stated_less_new_side": "4.452466e-02",
+    "stated_less_standing_side": "3.964349e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 675",
+    "date": "2026-10-18",
+    "stated": "21.971616092121",
+    "stated_less_new_side": "4.449530e-02",
+    "stated_less_standing_side": "3.961413e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 678",
+    "date": "2026-10-18",
+    "stated": "21.971318847922",
+    "stated_less_new_side": "4.419806e-02",
+    "stated_less_standing_side": "3.931689e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 686",
+    "date": "2026-10-19",
+    "stated": "21.966193114436095",
+    "stated_less_new_side": "3.907233e-02",
+    "stated_less_standing_side": "3.419115e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "21.964134608334",
+    "stated_less_new_side": "3.701382e-02",
+    "stated_less_standing_side": "3.213265e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 1369",
+    "date": "2026-12-22",
+    "stated": "21.930562608129",
+    "stated_less_new_side": "3.441820e-03",
+    "stated_less_standing_side": "-1.439351e-03",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 1395",
+    "date": "2026-12-23",
+    "stated": "21.928531958759",
+    "stated_less_new_side": "1.411170e-03",
+    "stated_less_standing_side": "-3.470001e-03",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "T-189",
+    "date": "2026-10-15",
+    "stated": "21.973183753374098",
+    "stated_less_new_side": "4.606297e-02",
+    "stated_less_standing_side": "4.118179e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "553": [
+   {
+    "where": "issue 670",
+    "date": "2026-10-17",
+    "stated": "23.981588093282",
+    "stated_less_new_side": "2.363815e-02",
+    "stated_less_standing_side": "2.011280e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 678",
+    "date": "2026-10-18",
+    "stated": "23.980727660940",
+    "stated_less_new_side": "2.277772e-02",
+    "stated_less_standing_side": "1.925236e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 686",
+    "date": "2026-10-19",
+    "stated": "23.979786600215760",
+    "stated_less_new_side": "2.183665e-02",
+    "stated_less_standing_side": "1.831130e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "23.979452392567",
+    "stated_less_new_side": "2.150245e-02",
+    "stated_less_standing_side": "1.797710e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "23.9789210762278451",
+    "stated_less_new_side": "2.097113e-02",
+    "stated_less_standing_side": "1.744578e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "582": [
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "24.656854249519",
+    "stated_less_new_side": "3.016265e-02",
+    "stated_less_standing_side": "2.783515e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "24.6568542495172451",
+    "stated_less_new_side": "3.016265e-02",
+    "stated_less_standing_side": "2.783515e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "635": [],
+  "640": [
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "25.828427124775",
+    "stated_less_new_side": "4.763641e-02",
+    "stated_less_standing_side": "4.433002e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "25.8284271247724924",
+    "stated_less_new_side": "4.763641e-02",
+    "stated_less_standing_side": "4.433002e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "643": [
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "25.898819144794",
+    "stated_less_new_side": "7.254888e-02",
+    "stated_less_standing_side": "6.935671e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "736": [
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "27.656854249525",
+    "stated_less_new_side": "3.016265e-02",
+    "stated_less_standing_side": "2.523541e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "27.6568542495202685",
+    "stated_less_new_side": "3.016265e-02",
+    "stated_less_standing_side": "2.523541e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "759": [
+   {
+    "where": "issue 672",
+    "date": "2026-10-17",
+    "stated": "27.995946347749",
+    "stated_less_new_side": "3.013692e-02",
+    "stated_less_standing_side": "2.598542e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 675",
+    "date": "2026-10-18",
+    "stated": "27.993798579000",
+    "stated_less_new_side": "2.798915e-02",
+    "stated_less_standing_side": "2.383765e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 686",
+    "date": "2026-10-19",
+    "stated": "27.988569233273449",
+    "stated_less_new_side": "2.275980e-02",
+    "stated_less_standing_side": "1.860831e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 719",
+    "date": "2026-10-22",
+    "stated": "27.9885691622969013",
+    "stated_less_new_side": "2.275973e-02",
+    "stated_less_standing_side": "1.860824e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "794": [],
+  "918": [
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "30.825571499902",
+    "stated_less_new_side": "5.442716e-02",
+    "stated_less_standing_side": "5.380451e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "919": [
+   {
+    "where": "issue 675",
+    "date": "2026-10-18",
+    "stated": "30.849232404954",
+    "stated_less_new_side": "6.691963e-02",
+    "stated_less_standing_side": "6.181538e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 678",
+    "date": "2026-10-18",
+    "stated": "30.844931419278",
+    "stated_less_new_side": "6.261865e-02",
+    "stated_less_standing_side": "5.751440e-02",
+    "new_side_is_lower": true
+   },
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "30.827585222385",
+    "stated_less_new_side": "4.527245e-02",
+    "stated_less_standing_side": "4.016820e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "970": [
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "31.656854249528",
+    "stated_less_new_side": "2.292986e-02",
+    "stated_less_standing_side": "2.202647e-02",
+    "new_side_is_lower": true
+   }
+  ],
+  "975": [
+   {
+    "where": "issue 715",
+    "date": "2026-10-21",
+    "stated": "31.778174593089",
+    "stated_less_new_side": "7.645129e-02",
+    "stated_less_standing_side": "7.331141e-02",
+    "new_side_is_lower": true
+   }
+  ]
+ },
+ "all_stated_sides_above_new": true
+}

@@ -1,0 +1,225 @@
+Findings and deviations, lane-r1418, issue 1418.
+Frozen 2026-12-24 UTC, after the receipts in out/ and before the review prose.
+
+VERDICT
+All seventeen packings are valid on both exact routes, with exact agreement on count,
+side, least wall clearance and least pair gap, and each 12-place side of the issue is
+the exact ceiling of the certified side. 3,992,205 pairs in all, the README's count. 85
+of 85 control documents behaved as planned. Each new side is strictly below the standing
+verified side of its count. Option D: within_margin false at all seventeen counts
+against the standing witness, false at 342 and 461 against the author's certificates of
+issue 1395 and false at 461 against the certificate of issue 1369. Against the 970 and
+975 of issue 1362 the gains are exact and option D is not measured (the attachment could
+not be fetched). No rung is proposed and nothing is registered.
+
+EXACT SIDES (cut at 24 places; the rationals are in out/summary.json)
+342  18.962243983264190989374878   gain 0.002056881800143210625121
+370  19.75284457601982595016       gain 0.00036028442586334984
+405  20.63130659044662886762       gain 0.00263947848549993238
+409  20.73805720672051329977       gain 0.00139830633216050023
+461  21.92712078830573340757       gain 0.00488117128103419243
+553  23.95794994564822472557       gain 0.00352535157876597443
+582  24.626691599795652447030521   gain 0.002327502941108252969478
+635  25.69979960629964666636       gain 0.00130967864412203364
+640  25.78079071678527688764       gain 0.00330639238329831236
+643  25.82627026661096394353       gain 0.00319217305260985647
+736  27.62669159970161518176       gain 0.00492724274699101824
+759  27.9658094287931528254        gain 0.0041514954549952746
+794  28.671404250906548350427915   gain 0.009702890279425249572084
+918  30.77114433862624093312       gain 0.00062265516398456688
+919  30.78231277352656710846       gain 0.00510424991696799154
+970  31.63392439160754330559       gain 0.00090338876894299441
+975  31.701723298753732860632302   gain 0.003139888657305339367697
+
+FINDINGS (all notes, none blocking)
+F1  number system: rational throughout, no algebraic number and no binary or decimal
+    floating figure; pin format `n H D`, `x y t`, tan(theta/2) = t/D, as in the 1278,
+    1318, 1369 and 1395 certificates and as the README states. Every square is exactly a
+    unit square for every integer t. D is 10^92 at 342, 582, 794 and 975 and 10^20 at the
+    other thirteen. "Exactly certified" in the files means: an integer certificate whose
+    feasibility is a finite set of integer inequalities, with the bound proved the
+    rational H/D; it is not a closed form of the contact structure.
+F2  encodings and digests: pin and Witness/v2 hold the same corners in file order at all
+    seventeen counts, and both routes count n squares; the folder's SHA256SUMS lists 77
+    files and all 77 match.
+F3  witness files: all seventeen load as submitted and name witness.schema.yaml; one
+    line of JSON each; claim coordinate_provenance verified, method exact-algebraic; no
+    source block; a certificate block with kind exact-rational-sat and a replay command
+    of the source. Ids W-nNNN-20261224.
+F4  issue figures: each stated side is the exact 12-place ceiling. Each "SquareMath
+    value" is within 6.4e-15 of the standing exact side: at sixteen counts it is the
+    manifest's binary64 figure as printed and at 794 its 14-place rounding. Each "Below
+    SquareMath by" is the exact gain rounded to the nearest at 8 places. 3,992,205 pairs
+    is the sum of n(n-1)/2 over the seventeen counts and the number Route 1 tested.
+F5  two kinds of certificate. The four at D = 10^92 (342, 582, 794, 975) are not padded:
+    the stated side is the least enclosing side of the layout as placed, corners lie
+    exactly on all four walls, the least pair gaps are 2.7e-92 to 3.4e-92 (about three
+    units of 1/D) and the own contraction margins 6.1e-91 to 9.7e-91. The thirteen at
+    D = 10^20 carry a small margin: least pair gaps 1.2e-16 (640) to 6.1e-15 (643, 970),
+    own contraction margins 4.5e-15 (640) to 2.0e-13 (970), and the stated side above
+    the least enclosing side of the layout as placed by 4.0e-20 (409, 461) to 8.6e-15
+    (970), because the layout stands off the low walls by that much. No two squares
+    touch in any of the seventeen. The 12-place ceiling of the enclosing side equals
+    that of the stated side at every count. The bound proved is the stated side.
+F6  standing witnesses: the seventeen partition files match the receipt digests and
+    pass both routes with exact agreement. Holders in the manifest: prvsiyan (342, 640,
+    643), areebbb (370, 736, 918, 919, 975), Sergio Fernandez Rubio (405, 409, 461,
+    553), malyshevdanil (582, 635, 794, 970), avazaku (759). No entry of results.yaml is
+    an upper bound scoped to any of the seventeen counts; T-189's beyond-horizon sides
+    at 342, 409 and 461 are above the partition's by 4.06e-4, 2.80e-2 and 4.12e-2.
+F7  option D against the standing witness: within_margin false at all seventeen; the
+    least ratio of gain to standing margin is 1.4e6, at 409.
+F8  other reports at the same count. The new side is lower in every comparison that
+    could be made: at 342 below the author's own certificate of issue 1395 by
+    0.001793721699..., at 461 below his own of issue 1395 by 0.001411170452..., below
+    issue 1369's by 0.003441819822... and below the figure issue 1281 states by
+    0.004207157906...; at 970 and 975 below the sides on record for issue 1362 by
+    0.000903006228... and 0.000254590274.... within_margin is false against the three
+    certificates read. 461, 759, 794 and 919 are in the list of the pointer issue 1279,
+    whose sides are not on record: not compared. 34 older stated sides at these counts
+    in result-requests.yaml (issues 596 to 979) are all above the new sides, the nearest
+    by 1.40e-3 (issue 979 at 409).
+F9  the "best public coordinates" column: at eight counts the stated difference is one
+    this repository can compute, and it agrees: the gain over the standing side at 370,
+    409, 553, 635, 640 and 918, and the gain over the author's own issue 1395
+    certificate at 342 and 461, each rounded at 8 places. At the other
+    nine (405, 582, 643, 736, 759, 794, 919, 970, 975) it implies a public packing
+    between 6.6e-4 and 7.3e-3 below the standing side that this repository does not
+    hold; at 970 and 975 that packing is also below issue 1362's, by 6.58e-4 and
+    7.67e-5. Stated, not checked.
+F10 the Kaggle column: stated, not checked. The manifest carries no claim-only score at
+    any of the seventeen counts and no leaderboard was fetched. As stated, a team has
+    the same side at 409 and at 461 and shorter sides at the other fifteen, by 3.3e-6
+    (342) to 8.0e-3 (970). The two issues agree with each other at 342 and 461: the
+    Kaggle scores they imply differ by under 1e-8.
+F11 identity at the same count: no symmetry pairs any new packing with the standing
+    one; between 72 (342) and 371 (919) squares lie beyond 0.1. Against the author's
+    own issue 1395 certificates: the new 461 pairs square for square with his 461, with
+    2 squares moved beyond 0.1 and 105 beyond 0.01; the new 342 does not pair with his
+    342 and 63 squares lie beyond 0.1. Against issue 1369's 461 nothing pairs.
+F12 lineage across counts, against what main holds. Tilted squares of the smaller
+    packing found in the larger within 0.1 and 5 degrees, frozen measurement, then the
+    per-symmetry addition where it differs:
+      342 in standing 380 (avazaku, the record copy the source names)  96 of 104
+      342 in standing 381                                              68 of 104
+      342 against issue 1395's 342                                     50 of 104
+      370 against standing 370                                         0 of 105 (1)
+      405 in standing 683                                              4 of 134 (112)
+      standing 332 in 409                                              62 of 109
+      461 against issue 1395's 461                                     200 of 201
+      standing 419 in 461                                              81 of 144
+      standing 506 in 553                                              3 of 167 (72)
+      582 in the new 736                                               0 of 139 (43)
+      582 against standing 582; in standing 736                        0 (8); 0 (4) of 139
+      635 in standing 913                                              4 of 224 (80)
+      issue 1395's 542 in 640                                          132 of 150
+      640 in standing 746; against standing 640                        149; 81 of 164
+      standing 545 in 643; 643 against standing 643                    141 of 165 (143); 74 of 192
+      736 against standing 736                                         0 of 197 (1)
+      standing 705 in 759                                              263 of 266
+      759 in standing 815 (prvsiyan, record copy named)                209 of 272
+      759 against standing 759 (avazaku, record copy named)            65 of 272
+      794 in standing 973 (avazaku, record copy named)                 219 of 247
+      794 against standing 794; standing 738 in 794                    59 of 247; 3 of 120
+      issue 1395's 542 in 918; 918 against standing 918                73 of 150; 211 of 291
+      standing 746 in 919; 919 against standing 919                    84 of 175; 1 of 309 (2)
+      standing 683 in 970; standing 792 in 970                         0 of 162; 0 of 220 (35)
+      standing 913 in 975; 975 against standing 975                    113 of 310; 0 of 327 (11)
+    The standing 493 is an algebraic witness the program cannot read: 409 against 493 is
+    not measured. The second calibration met related packings at 635 (standing 918: 140
+    of 224), 643 (standing 640: 93 of 155), 794 (standing 792: 84 of 220) and 975
+    (standing 918: 76 of 302), so it tells a related packing from an unrelated one and
+    not two related starts apart. The measurement is binary64 and decides nothing.
+F13 the coincidence at 582 and 736. Exactly, S_736 = S_582 + 3 - 9.4037e-11. The new
+    582 is not the new 736 with three rows and three columns removed: under the symmetry
+    that places the most squares, 395 of 582 lie within 0.1 of a square of the 736 (the
+    grid calibration gives 337) and none of the 139 tilted squares does with its
+    orientation; under a flip, 43 of the 139 tilted squares do, within 1 degree. So the
+    two share one tilted region of about 43 squares and differ elsewhere, which is what
+    the README says of 582 ("one corner of each" of the public 736 and 582). The issue's
+    own "best public coordinates" figure is 0.00068322 at both counts, so by the issue
+    the public packings at 582 and 736 share the same fractional part too. Three L-shaped
+    borders added to a 582-square packing of side 24.6267 give 735 squares, one fewer
+    than 736, so the larger count does not follow from the smaller by the border
+    argument; each rests on its own certificate.
+F14 the coincidence at 794 and issue 1362's 738. Exactly, S_794 = S_738 + 1 -
+    4.0547e-13, with S_738 the side the review of issue 1362 recorded for the public
+    738 of that issue. One L-shaped border added to that 738 gives 793 squares, one
+    fewer than 794. Whether the new 794 contains that 738 could not be measured: the
+    attachment of issue 1362 answered HTTP 403 and no other route was tried. The
+    standing 738 on main is another packing (side 27.67304..., 3 of its 120 tilted
+    squares found). What was measured is that the new 794 lies mostly in the standing
+    973: 770 of 794 squares within 0.1 and 219 of 247 tilted squares with their
+    orientation, which the README names as one of its two starts. No other side on
+    record shares a fractional part with a new side within 1e-6: 810 sides were
+    compared.
+F15 the other three coincidences noted in the plan are of the standing packings, not
+    of the new ones: the new 970, 975 and 409 are below the standing 683 + 5, 913 + 1
+    and 332 + 2 by 9.03e-4, 3.14e-3 and 1.40e-3.
+F16 soundness of derived constructions: each count has its own integer certificate and
+    each was decided by both routes on its own file; no claim of the issue rests on an
+    inference from one count to another. A valid file proves its bound however the
+    layout was found.
+F17 overlaps: 342 is in issue 1395; 461 in issues 1395, 1369, 1281 and 1279; 759, 794
+    and 919 in issue 1279; 970 and 975 in issue 1362; the other ten counts are in no
+    other entry from issue 1269 on. Where a side is on record it is larger.
+F18 credit as stated: every packing starts from other people's public packings or from
+    the author's own of issue 1395; the README names the starts and credits.csv gives 34
+    credit lines for them. For 370, 640 and 918 the sources were identified after the
+    search by matching squares, and for one arm of 370 none was found. At most named
+    counts the manifest's holder of the standing packing is not the author the issue
+    names.
+F19 licences and notices: the repository is MIT. The folder's NOTICE lists sources under
+    CC BY 4.0, Apache 2.0 and CC BY-SA 4.0, and one with no licence file: Donart's 683 in
+    bleronbaftiu21/squares-in-squares, used in 405 and 970. It says the certificates,
+    witnesses and figures of 794 and 919 in the folder are shared under CC BY-SA 4.0
+    because their starting files were read from a collection under that licence.
+    credits.csv gives CC BY 4.0 for the author's own packings of 23 December, whose
+    repository is MIT.
+F20 AI statements, as written. The issue: GPT-6.3 Astra did the work for twelve counts,
+    Claude Opus 5.6 for 370, 409, 640 and 918, both found the layout of 461, and Claude
+    Opus 5.6 checked the certificates and prepared the folder. The README adds that
+    Claude Opus 5.6 shortened 553, 635, 643, 736, 759 and 919 by local optimization and
+    traced the sources, all under the direction of Joost de Winter. The commit carries
+    Co-Authored-By: Claude Opus 5.6. This review ran on Claude.
+F21 the source's logs: the seventeen logs of packing-witness verify state the same
+    side, pair count, least wall clearance, least pair gap and witness id as Route 1
+    here. They name commit c8d397bd of this repository, an ancestor of the main this
+    review ran on, and Python 3.14.6 where this repository pins 3.14.7. No program of
+    the source was opened or run.
+F22 controls and neighbours: 85 of 85 control documents behaved as planned on both
+    routes: seventeen unchanged rewritings accepted and 68 perturbed ones refused.
+    Adopting the bounds moves no neighbouring count; 918 and 919 are in order.
+
+DEVIATIONS FROM THE FROZEN PLAN
+D1  The attachment of issue 1362 answered HTTP 403 in the one attempt. As the plan
+    provides, the gains at 970 and 975 are computed from the recorded exact sides,
+    option D and identity against them are not measured, and the new 794 is not measured
+    against that issue's 738.
+D2  r1418_fractions.py was corrected after the freeze, when its first run stopped: one
+    condition in the reader of the 1358 and 1362 summary (a list of counts was taken for
+    the list of rows). Frozen SHA-256 97c69c68...ca7, run SHA-256 7f736d99...2d1a. The
+    measurement is unchanged.
+D3  r1418_parent_tilted.py was written after the first lineage receipts were read. It
+    repeats the frozen measurement with r1395_parent.py's own functions and reports
+    every symmetry, where the frozen program reports the one with the most pairs within
+    0.1. Its figures are given beside the frozen ones and marked.
+D4  The standing 493 is an algebraic witness that r1395_parent.py refuses, as the plan
+    foresaw; three runs that name it are not measured, among them the second
+    calibration of 553.
+D5  The grid calibration replaces the packing of fewer squares by the grid of its own
+    count in its own box, as the 1395 receipts do; the plan's wording named the start's
+    count. The second calibration's count was fixed in subjects.json before the runs.
+D6  r1418_tables.py and r1418_register_search.py were written after the frozen
+    programs had started. They decide nothing.
+D7  Main moved from 6a8f656e9f to d3f703d449 while the review ran; the two registers
+    read are unchanged between them.
+D8  No program of the source was opened at any point (verify.py, verify_vertices.py).
+    No Kaggle file was fetched.
+D9  One or two of this lane's three process streams were paused for some minutes while
+    another lane's validation ran, to keep to one core while the load was above 3. CPU
+    limits count CPU time, so no run was cut.
+D10 CPU used: about 60 minutes of the 3-hour cap: 38 for the seventeen driver runs with
+    controls, 10 for the contraction and identity runs, 7 for the 70 lineage runs, 3 for
+    the per-symmetry addition. The longest single computation was 417 CPU-seconds (975
+    with its controls).
