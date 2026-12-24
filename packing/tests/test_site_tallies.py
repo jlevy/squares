@@ -559,7 +559,8 @@ def test_all_45_profiles_have_reviewed_original_activity_years_and_disjoint_work
         stats = person_credit_stats(identifier, occurrences, records)
         assert set(stats.results).isdisjoint(stats.credited_results)
     stromquist = person_credit_stats("walter-stromquist", occurrences, records)
-    assert stromquist.results == ()
+    # T-470 registers Stromquist 2003 (s(10)); T-010 remains a downstream credit only.
+    assert stromquist.results == ("T-470",)
     assert "T-010" in stromquist.credited_results
     assert person_credit_stats("sam-burns", occurrences, records).results == ()
     assert person_credit_stats("gustavo-massaccesi", occurrences, records).results == (
