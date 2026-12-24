@@ -143,6 +143,10 @@ UNKNOWN_FOUR_SHARD_OWNERS: Final = {
     # new L100 and L104 packet tests. Move L104's to shard 2, at 21/243: 20/22/21/21 unknown
     # files, all within the unchanged 10% guard, without assigning cost weights.
     "packing/tests/test_upper_bound_reports_l104_1111.py": 2,
+    # 2026-12-24 hosted check (PR #1336): 957 files / 93 unknown, shard 1 at 22/219 (10.05%)
+    # with the new asymptotics page test. Move it to shard 3 (23/258 -> 24/259 = 9.27%),
+    # giving 21/26/24/22 unknown files, all within the unchanged 10% guard without weights.
+    "packing/tests/test_asymptotics_page.py": 3,
 }
 #: What a test file is called where no pytest configuration says otherwise.
 _PYTHON_FILES: Final = ("test_*.py",)
