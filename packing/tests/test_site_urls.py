@@ -856,3 +856,50 @@ def test_only_named_tutorial_svg_assets_enter_the_registered_namespace(tmp_path:
             site_urls.check_site(tmp_path, rows)
         )
         image.unlink()
+
+
+def test_check_page_budgets_judges_pass_over_budget_and_hard_limit(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from devtools import check_page_budgets  # noqa: PLC0415
+
+    ok = check_page_budgets.check_rendered_budget("news.html", 800_000, budget=900_000)
+    assert ok.passed
+    assert "OK: news.html" in ok.message
+
+    over = check_page_budgets.check_rendered_budget("news.html", 900_001, budget=900_000)
+    assert not over.passed
+    assert "OVER BUDGET: news.html" in over.message
+
+    hard = check_page_budgets.check_rendered_budget(
+        "news.html", site_urls.HARD_HTML_LIMIT + 1, budget=site_urls.HARD_HTML_LIMIT + 10
+    )
+    assert not hard.passed
+    assert "OVER HARD LIMIT: news.html" in hard.message
+
+    payloads = {
+        "news.html": b"x" * 100,
+        "changelog.html": b"x" * 600_001,
+    }
+
+    def fake_render(page: str) -> bytes:
+        if page not in payloads:
+            raise KeyError(page)
+        return payloads[page]
+
+    monkeypatch.setattr(check_page_budgets, "render_page_html", fake_render)
+    status = check_page_budgets.main(["--pages", "news.html", "changelog.html", "missing.html"])
+    assert status == 1
+    out = capsys.readouterr().out
+    assert "OK: news.html" in out
+    assert "OVER BUDGET: changelog.html" in out
+    assert "ERROR: missing.html" in out
+
+
+def test_check_site_scripts_sources_mode_validates_overview_scripts() -> None:
+    from devtools import check_site_scripts  # noqa: PLC0415
+
+    records, script_failures = check_site_scripts.source_inventory()
+    assert len(records) >= 20
+    assert script_failures == []
+    assert check_site_scripts.main(["--sources"]) == 0

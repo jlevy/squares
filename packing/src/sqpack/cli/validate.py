@@ -451,6 +451,7 @@ PROGRESS_TEXT_LIMIT = 240
 #: neither this tuple nor its allow-list, so a tier cannot be added without deciding
 #: whether it needs a ceiling.
 TIER_FLAGS = (
+    "pre_push",
     "push",
     "records",
     "edit",
@@ -649,6 +650,9 @@ QUICK_TEST_CPU_REPORT_SECONDS = 6.0
 #: The quick-call classification ceiling; local/strict runs enforce it. Hosted runs
 #: report it under the declared policy and retain the separate 45s backstop.
 QUICK_TEST_WALL_BACKSTOP_SECONDS = 12.0
+#: Local slow-test warning threshold (seconds of pytest `call` time) surfaced in local
+#: non-artifact pytest runs and `--push` so creeping unit tests are noticed before CI.
+LOCAL_SLOW_TEST_WARNING_SECONDS = 5.0
 #: The other direction, and it exists because `OR-13` is a floor on coverage rather than a
 #: budget on time: a test leaves the pull-request surface by its own measured cost and
 #: nothing else, so a `slow` marker on a test that is no longer slow is coverage the
@@ -1418,13 +1422,15 @@ def _run(
         context = replace(context, environment={**context.environment, **extra_environment})
     directory = _artifact_directory(context)
     if directory is None:
-        return _run_command(
+        is_pytest = len(command) >= 3 and list(command[1:3]) == ["-m", "pytest"]
+        output = _run_command(
             context,
             command,
             cwd=cwd,
             timeout_seconds=timeout_seconds,
             output_tail=output_tail,
         )
+        return _warn_slow_test_durations(output) if is_pytest else output
     stem = directory / f"command-{uuid.uuid4().hex}"
     log_path = stem.with_suffix(".log")
     arguments = list(command)
@@ -1755,6 +1761,10 @@ def _require_text(output: str, *needles: str) -> None:
 def _required_tool(context: Context, name: str) -> str:
     found = shutil.which(name, path=context.environment.get("PATH"))
     if found is None:
+        sibling = Path(sys.executable).parent / name
+        if sibling.is_file() and os.access(sibling, os.X_OK):
+            found = str(sibling)
+    if found is None:
         raise StepFailureError(
             f"required development tool is unavailable: {name}; run `uv sync --group dev`"
         )
@@ -1815,6 +1825,21 @@ def _call_durations(
         if (match := pattern.match(line.strip())) and match["phase"] == "call"
     ]
     return sorted(calls, reverse=True)
+
+
+def _warn_slow_test_durations(
+    output: str, *, threshold: float = LOCAL_SLOW_TEST_WARNING_SECONDS
+) -> str:
+    """Append a clear local warning when any pytest `call` phase exceeds `threshold`."""
+    slow = [entry for entry in _call_durations(output) if entry[0] > threshold]
+    if not slow:
+        return output
+    lines = "\n".join(f"  {seconds:6.2f}s  {node}" for seconds, node in slow)
+    warning = (
+        f"WARNING: {len(slow)} test(s) exceeded the {threshold:g}s local slow-test "
+        f"threshold:\n{lines}"
+    )
+    return f"{output}\n{warning}" if output else warning
 
 
 #: A node id split into the test function and the parametrization pytest appended to it.
@@ -2286,6 +2311,171 @@ def _handwritten_skill_directories() -> tuple[Path, ...]:
     if missing:
         raise StepFailureError(f"HANDWRITTEN_SKILLS names missing directories: {missing}")
     return directories
+
+
+def _ruff_targets() -> list[str]:
+    return [
+        ".",
+        str(WORKBENCH_ROOT),
+        *(str(path) for path in _handwritten_skill_directories()),
+    ]
+
+
+def _pre_push_ruff_check(context: Context) -> str:
+    ruff = _required_tool(context, "ruff")
+    config = str(PROJECT_ROOT / "pyproject.toml")
+    return _run(context, (ruff, "check", "--config", config, *_ruff_targets()))
+
+
+def _pre_push_ruff_format(context: Context) -> str:
+    ruff = _required_tool(context, "ruff")
+    config = str(PROJECT_ROOT / "pyproject.toml")
+    return _run(context, (ruff, "format", "--check", "--config", config, *_ruff_targets()))
+
+
+def _pre_push_biome(context: Context) -> str:
+    biome = REPOSITORY_ROOT / "node_modules/.bin/biome"
+    if not biome.is_file():
+        raise StepFailureError(
+            f"the browser floor's pinned tool is not installed: {biome}; "
+            "run `npm ci` at the repository root"
+        )
+    return _run(context, (str(biome), "ci", "--error-on-warnings", "."), cwd=REPOSITORY_ROOT)
+
+
+def _pre_push_tsc(context: Context) -> str:
+    tsc = REPOSITORY_ROOT / "node_modules/.bin/tsc"
+    if not tsc.is_file():
+        raise StepFailureError(
+            f"the browser floor's pinned tool is not installed: {tsc}; "
+            "run `npm ci` at the repository root"
+        )
+    type_programs = [
+        path
+        for path in (
+            *sorted(REPOSITORY_ROOT.glob("tsconfig*.json")),
+            *sorted(WORKBENCH_ROOT.glob("tsconfig*.json")),
+        )
+        if path != REPOSITORY_ROOT / "tsconfig.base.json"
+    ]
+    outputs: dict[int, str] = {}
+    failures: dict[int, str] = {}
+
+    def check_program(index: int, path: Path) -> tuple[int, str, str | None]:
+        relative = str(path.relative_to(REPOSITORY_ROOT))
+        try:
+            return index, _run(context, (str(tsc), "-p", relative), cwd=REPOSITORY_ROOT), None
+        except StepFailureError as error:
+            return index, "", f"{relative}: {error}"
+
+    with ThreadPoolExecutor(max_workers=max(1, min(len(type_programs), 4))) as pool:
+        futures = [
+            pool.submit(check_program, index, path) for index, path in enumerate(type_programs)
+        ]
+        for future in as_completed(futures):
+            index, output, failure = future.result()
+            if failure is not None:
+                failures[index] = failure
+            elif output:
+                outputs[index] = output
+    if failures:
+        raise StepFailureError("\n\n".join(failures[index] for index in sorted(failures)))
+    return "\n".join(outputs[index] for index in sorted(outputs))
+
+
+def _git_ref_exists(ref: str) -> bool:
+    result = subprocess.run(
+        ("git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"),
+        cwd=REPOSITORY_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode == 0
+
+
+def _pre_push_site_scripts(context: Context) -> str:
+    return _module(context, "devtools.check_site_scripts", "--sources")
+
+
+def _pre_push_colour_tokens(context: Context) -> str:
+    return _module(context, "devtools.check_colour_tokens")
+
+
+def _pre_push_embedded_js(context: Context) -> str:
+    args = ("--since", "origin/main") if _git_ref_exists("origin/main") else ()
+    return _module(context, "devtools.check_no_embedded_js", *args)
+
+
+def _pre_push_suite_files(context: Context) -> str:
+    return _module(context, "devtools.suite_files", "check")
+
+
+def _pre_push_documentation(context: Context) -> str:
+    return _module(context, "devtools.check_documentation")
+
+
+def _pre_push_release_impact(context: Context) -> str:
+    if not _git_ref_exists("origin/main"):
+        raise StepSkippedError(
+            "origin/main is unavailable; fetch origin/main to run release impact"
+        )
+    return _module(context, "devtools.check_release_impact", "--baseline-ref", "origin/main")
+
+
+def _pre_push_page_budgets(context: Context) -> str:
+    return _module(
+        context, "devtools.check_page_budgets", "--pages", "news.html", "changelog.html"
+    )
+
+
+def _pre_push_type_floor(context: Context) -> str:
+    """Typecheck changed Python files against origin/main, or all files on config edits."""
+    basedpyright = _required_tool(context, "basedpyright")
+    config_inputs = {"packing/pyproject.toml", "packing/uv.lock", "pyproject.toml"}
+    if _git_ref_exists("origin/main"):
+        changed = changed_paths("origin/main")
+        if not any(path in config_inputs for path in changed):
+            targets = [
+                str(REPOSITORY_ROOT / path)
+                for path in changed
+                if path.endswith(".py") and (REPOSITORY_ROOT / path).is_file()
+            ]
+            if not targets:
+                return "0 changed Python files against origin/main; basedpyright clean"
+            output = _run(
+                context,
+                (basedpyright, "--pythonpath", sys.executable, *targets),
+            )
+            _require_text(output, "0 errors, 0 warnings, 0 notes")
+            return output
+    cpus = max(1, os.process_cpu_count() or DEFAULT_CPU_COUNT)
+    command = (basedpyright, "--pythonpath", sys.executable, "--threads", str(cpus))
+    output = _run(context, command)
+    _require_text(output, "0 errors, 0 warnings, 0 notes")
+    return output
+
+
+def _pre_push_steps() -> tuple[Step, ...]:
+    """Independent fast static and contract steps run together without short-circuiting."""
+    return (
+        Step("pre-push: ruff check", _pre_push_ruff_check, fast=True),
+        Step("pre-push: ruff format", _pre_push_ruff_format, fast=True),
+        Step("pre-push: type floor (basedpyright)", _pre_push_type_floor, fast=True),
+        Step("pre-push: browser floor (biome)", _pre_push_biome, fast=True),
+        Step("pre-push: browser floor (tsc)", _pre_push_tsc, fast=True),
+        Step("pre-push: site scripts", _pre_push_site_scripts, fast=True),
+        Step("pre-push: colour tokens", _pre_push_colour_tokens, fast=True),
+        Step("pre-push: embedded JavaScript", _pre_push_embedded_js, fast=True),
+        Step("pre-push: suite file shards", _pre_push_suite_files, fast=True),
+        Step("pre-push: documentation", _pre_push_documentation, fast=True),
+        Step("pre-push: release impact", _pre_push_release_impact, fast=True),
+        Step(
+            "pre-push: page budgets (news.html, changelog.html)",
+            _pre_push_page_budgets,
+            fast=True,
+        ),
+    )
 
 
 def _lint_floor(context: Context) -> str:
@@ -6608,6 +6798,40 @@ def _environment_flag(name: str) -> bool:
     return value == "1"
 
 
+def _worktree_environment(
+    environment: dict[str, str],
+    *,
+    project_root: Path,
+    workbench_root: Path,
+    source_root: Path | None = None,
+) -> dict[str, str]:
+    """Ensure child subprocesses import from `project_root` in linked worktrees.
+
+    When `packing/.venv` is symlinked or editable-installed from the main checkout,
+    `sqpack.__file__` lives in the main checkout while `PROJECT_ROOT` resolved from
+    `Path.cwd()` points at the linked worktree. Setting `PACKING_PROJECT_ROOT` and
+    prepending the worktree's source roots to `PYTHONPATH` keeps every subprocess
+    validating the linked worktree rather than the main checkout.
+    """
+    resolved_project = project_root.resolve()
+    resolved_source = (
+        Path(__file__).resolve().parents[3] if source_root is None else source_root.resolve()
+    )
+    if resolved_project == resolved_source:
+        return environment
+    updated = dict(environment)
+    updated.setdefault("PACKING_PROJECT_ROOT", str(resolved_project))
+    required = [
+        str(resolved_project),
+        str(resolved_project / "src"),
+        str(workbench_root.resolve() / "tools"),
+    ]
+    existing = [entry for entry in updated.get("PYTHONPATH", "").split(os.pathsep) if entry]
+    merged = [*required, *(entry for entry in existing if entry not in required)]
+    updated["PYTHONPATH"] = os.pathsep.join(merged)
+    return updated
+
+
 def _validation_environment(
     source: dict[str, str] | None = None,
     *,
@@ -6818,7 +7042,7 @@ def _push_test_step(
         raise UsageError(f"--push selector returned no valid summary for {change}: {report!r}")
 
     def action(context: Context) -> str:
-        return _run(
+        output = _run(
             context,
             (
                 sys.executable,
@@ -6846,6 +7070,7 @@ def _push_test_step(
                 ),
             ),
         )
+        return _warn_slow_test_durations(output)
 
     return Step(
         name="reachable behavioral tests",
@@ -6888,6 +7113,7 @@ def _select_steps(
     *,
     only: list[str],
     fast: bool,
+    pre_push: bool = False,
     records: bool = False,
     edit: bool = False,
     checks: bool = False,
@@ -6937,7 +7163,10 @@ def _select_steps(
     is refused rather than silently ignored, which is the honest answer to a request this
     selector cannot carry out.
     """
-    if frontend:
+    pre_push_steps = _pre_push_steps()
+    if pre_push:
+        selected = list(pre_push_steps)
+    elif frontend:
         selected = [step for step in STEPS if step.frontend]
     elif sweeps:
         selected = [step for step in STEPS if step.sweep]
@@ -6987,8 +7216,9 @@ def _select_steps(
                 "`packing-validate --list` shows names"
             )
     if skip:
+        known_steps = (*STEPS, *pre_push_steps) if pre_push else STEPS
         unmatched = [
-            pattern for pattern in skip if not any(pattern in step.name for step in STEPS)
+            pattern for pattern in skip if not any(pattern in step.name for step in known_steps)
         ]
         if unmatched:
             patterns = ", ".join(repr(pattern) for pattern in unmatched)
@@ -7996,6 +8226,15 @@ def _parser() -> ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--pre-push",
+        action="store_true",
+        help=(
+            "run the fast non-short-circuiting pre-push floor: Python lint/format/types, "
+            "browser floor (biome, tsc), site and repo contract guards, release impact, "
+            "and lightweight page byte budgets, reporting every failure together"
+        ),
+    )
+    parser.add_argument(
         "--push",
         action="store_true",
         help=(
@@ -8093,6 +8332,7 @@ def _validate_invocation(
     strict: bool,
     only: list[str],
     fast: bool,
+    pre_push: bool = False,
     records: bool = False,
     edit: bool = False,
     checks: bool = False,
@@ -8126,12 +8366,12 @@ def _validate_invocation(
         measure_verifier,
     )
     parts = any(selections)
-    narrowed = only or skip or fast or records or edit or parts or since or push
+    narrowed = only or skip or fast or pre_push or records or edit or parts or since or push
     if strict and narrowed:
         raise UsageError(
             "--strict cannot be combined with --only, --skip, --fast, --checks, "
             "--frontend, --suite-a, --suite-b, --suite-c, --suite-d, --sweeps, --geometry, "
-            "--typecheck, --measure-verifier, --records, --edit, --push, or --since"
+            "--typecheck, --measure-verifier, --records, --edit, --pre-push, --push, or --since"
         )
     if edit and fast:
         raise UsageError(
@@ -8143,11 +8383,16 @@ def _validate_invocation(
             "--sweeps, --typecheck and --measure-verifier are the ten parts of --fast; ask "
             "for --fast to run them all, or for one of them to run that part"
         )
-    if parts and (fast or records or edit or push):
+    if parts and (fast or pre_push or records or edit or push):
         raise UsageError(
             "--checks, --frontend, --geometry, --suite-a, --suite-b, --suite-c, --suite-d, "
             "--sweeps, --typecheck and --measure-verifier are parts of --fast and are not "
             "combined with another tier; --fast is all ten of them"
+        )
+    if pre_push and (fast or records or edit or push or since):
+        raise UsageError(
+            "--pre-push is its own fast non-short-circuiting tier; "
+            "run it alone (optionally narrowed with --only or --skip)"
         )
     if push and (fast or records or edit):
         raise UsageError(
@@ -8158,6 +8403,7 @@ def _validate_invocation(
         only != ["exhaustive exact behavioral tests"]
         or skip
         or fast
+        or pre_push
         or records
         or edit
         or parts
@@ -8230,6 +8476,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             strict=strict,
             only=namespace.only,
             fast=namespace.fast,
+            pre_push=namespace.pre_push,
             records=namespace.records,
             edit=namespace.edit,
             checks=namespace.checks,
@@ -8278,6 +8525,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         selected = _select_steps(
             only=namespace.only,
             fast=namespace.fast,
+            pre_push=namespace.pre_push,
             records=namespace.records,
             edit=namespace.edit or namespace.push,
             checks=namespace.checks,
@@ -8352,7 +8600,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         if namespace.budgets or namespace.list:
             return _render_early_exit(namespace, selected)
-        environment = _validation_environment()
+        environment = _worktree_environment(
+            _validation_environment(),
+            project_root=PROJECT_ROOT,
+            workbench_root=WORKBENCH_ROOT,
+        )
         environment["PACK_JOBS"] = str(inner_jobs)
         # The job's step summary is this process's channel alone (`_report_failure_class`).
         _ = environment.pop("GITHUB_STEP_SUMMARY", None)

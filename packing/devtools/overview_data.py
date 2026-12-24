@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any
 
 from devtools import render_results, result_status
+from devtools.build_bound_citations import load_case
 from devtools.migrate_math import classify
 from devtools.register_prose import LINK, paragraphs
 from devtools.render_recent_results import (
@@ -48,10 +49,10 @@ from devtools.render_recent_results import (
     standing,
     supersessions,
 )
-from devtools.render_research_tables import load_cases
 from devtools.repo_links import path_kind, repo_url
 from devtools.result_credit import credit_line, regularization_sentence, result_credit_html
 from devtools.significance import headline as first_sentence
+from sqpack.known_best import sorted_case_paths
 from sqpack.yamlio import safe_load
 
 PACKING = Path(__file__).resolve().parents[1]
@@ -586,7 +587,14 @@ def load() -> Overview:
         groups.append((title, group))
         results.extend(group)
 
-    cases = {case["n"]: case for case in load_cases()}
+    # Reuse the frontier cases already parsed into `records.cases` instead of reading and
+    # YAML-parsing every `frontier/n-NNN.md` file a second time; fall back to `load_case`
+    # only for any frontier file not yet in any result's scope.
+    cases: dict[int, dict[str, Any]] = {}
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        n = int(path.stem.split("-", 1)[1])
+        existing = records.cases.get(n)
+        cases[n] = dict(existing) if existing is not None else load_case(n)
     citations = json.loads(CITATIONS.read_text(encoding="utf-8"))["citations"]["entries"]
     recent = frozenset(
         entry["n"] for entry in citations if entry["lower"] and entry["lower"]["recent"]

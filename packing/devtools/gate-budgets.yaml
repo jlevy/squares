@@ -1944,6 +1944,22 @@ tiers:
     quietly. Tightening it against a prediction rather than a reading is what `OR-14`
     calls advertising an aspiration.
 
+- id: pre_push
+  command: packing-validate --pre-push
+  ceiling_seconds: 120.0
+  measured_seconds: null
+  measured_on: null
+  measured_where: null
+  reference: {jobs: 4, inner_jobs: 1, cpus: 4}
+  argument: >-
+    Fast non-short-circuiting local pre-push floor (`think-khpw`): runs Ruff check,
+    Ruff format, BasedPyright, Biome, `tsc`, site script source inventory, colour tokens,
+    embedded JavaScript, suite shard balance, documentation, release impact, and targeted
+    `news.html`/`changelog.html` HTML byte budgets concurrently in one pass, reporting
+    every failure together instead of stopping on the first failure. Local-only tier
+    (not a hosted pull-request job); 120s bounds cold-cache or contended local runs
+    while keeping the warm local target around 15-25s.
+
 - id: push
   command: packing-validate --push
   ceiling_seconds: 1800.0
