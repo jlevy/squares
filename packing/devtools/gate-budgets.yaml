@@ -2378,8 +2378,9 @@ ci_gates:
     machine rather than for the change.
   argument: >-
     The deferred surface, run against a pull request before it merges. Its workers preserve
-    every deferred Step; only the exhaustive Step repeats across three disjoint file shards,
-    which `test_the_deep_gate_runs_exactly_what_the_pull_request_surface_defers` holds.
+    every deferred Step; the slow lane repeats across two disjoint whole-file shards and
+    the exhaustive Step across three, which
+    `test_the_deep_gate_runs_exactly_what_the_pull_request_surface_defers` holds.
     The aggregate has no entry: it is four seconds of `test` commands, and putting a
     four-second script under the same band as a 44-minute tier measures nothing.
   wall:
@@ -2525,68 +2526,32 @@ ci_gates:
       first hosted wall was 858s; the 1380s reporting ceiling is 1.61x that reading,
       originally derived from predecessor run 35579234418 JUnit file time (837.940s),
       24s setup and runner spread.
-  - id: deferred-slow-lane
-    measured_seconds: 1477.0
-    measured_on: '2026-10-23'
-    measured_where: >-
-      Workflow dispatch run 40033801674 at b39bd7ce, PR #745's branch, the first run with
-      the four whole fine-net census sweeps in the lane, read by
-      `devtools.check_ci_gate_walls` on 2026-10-24: 1477 s of job wall, 54 s of setup and
-      1422 s of work, the `slow behavioral tests` Step 1418.5 s at `-n 4` over 284 tests
-      and 4,979.8 test-seconds (JUnit artifact validation-timings-deferred-slow-lane-1).
-      One reading. One test failed, register-id contiguity
-      (`test_unmutated_results_checker_is_green_inside_a_worker`, 23.9 s, while T-231
-      was on #753); the other 283 passed.
-    spread: 1.00
-    ceiling_seconds: 1850.0
+  - id: deferred-slow-lane-1
+    measured_seconds: null
+    measured_on: null
+    measured_where: null
+    spread: null
+    pending_measurement: think-haam
+    ceiling_seconds: 1650.0
     argument: >-
-      The slow behavioural lane, isolated after run 34177317419 timed it out at 1800s
-      while the escape screen shared its runner. Since PR #745 it also runs the four whole
-      2,073-direction fine-net census sweeps, which the pull-request surface samples. The
-      band was raised for them on purpose, an `OR-17` selection by the coordinator's
-      decision think-znx8 (option a): the deep gate is the deferred lane rather than the
-      cycle `OR-14` keeps quick, and splitting the four into a job of their own or making
-      the exact evaluator cheaper (think-o8to) would have held the pull request back.
-      1850s is the lowest ceiling the gate's 1.25x drift band admits over the 1477s
-      record. It is also about the Step's own 1800s subprocess cap
-      (`FAST_SUITE_BUDGET_SECONDS`) plus that run's 54s of setup, so the job's ceiling and
-      the Step's cap name about the same wall; that cap, 1.27x the 1418.5s Step, is the
-      tighter limit. The lane is now the gate's longest job and sets its wall.
-    history:
-    - measured_seconds: 921.7
-      measured_on: '2026-09-22'
-      measured_where: >-
-        In order, run 35632055808, 35627075872, 35579234418, 35480905141, 35213757305,
-        35078581840, 35012089923 and 34997041426, read by `devtools.check_ci_gate_walls`
-        on 2026-09-22 and reduced to their geometric mean.
-        Job wall: 990, 993, 999, 879, 953, 713, 913 and 973 s. Spread 1.40, under a
-        1250s ceiling, 1.36x the record, when the lane finished inside the gate's first
-        seventeen minutes and had never been the wall. Superseded on 2026-10-24 by run
-        40033801674's reading with the four fine-net sweeps.
-    attribution:
-      cause: >-
-        Four test nodes joined the lane in PR #745 (9a92c2370): the whole sweeps of
-        `test_each_scaled_sweep_refuses_its_mutant_somewhere_with_an_exact_witness` at the
-        four 2,073-direction fine-net packets in `tests/test_sqverify_fast_census.py`, each
-        re-deriving an exact capture at all 2,073 refusals. They cost 953.25 test-seconds,
-        about 238s of wall across the Step's four xdist workers, and n27's 338.92s on one
-        worker. The lane without them read 1140s on main's post-merge `slow-lane` job in
-        run 40034964765 at 64b316b6c, which started about ten minutes later that evening,
-        and 698 to 1140s across six such runs on 2026-10-23; with them it read 1477s, 337s
-        more. The rest of the rise from 921.7s is a month's other slow tests and the
-        runner, which this record does not separate.
-      unit: test-seconds
-      source: >-
-        The JUnit receipt in artifact validation-timings-deferred-slow-lane-1 (id
-        12536764221) of run 40033801674; job walls by `devtools.check_ci_gate_walls --gate
-        deep-gate --run-id 40033801674`; the `slow-lane` job of packing-validation.yml runs
-        40034964765, 40018711061, 40004187718, 39999150174, 39994323469 and 39987074688
-        (1140, 1064, 882, 1077, 698 and 1139 s), from the GitHub API's job start and end.
-      grew:
-      - {name: 'test_sqverify_fast_census.py sweep mixed_n27_L5655', before: 0.0, after: 338.92}
-      - {name: 'test_sqverify_fast_census.py sweep mixed_n19_L48275', before: 0.0, after: 256.43}
-      - {name: 'test_sqverify_fast_census.py sweep mixed_n20_L49125', before: 0.0, after: 200.55}
-      - {name: 'test_sqverify_fast_census.py sweep mixed_n31_L59775', before: 0.0, after: 157.35}
+      Whole-file slow behavioural shard 1 of 2, split under think-5kuw after the 315-test
+      unsharded lane timed out at the 1800s subprocess cap (`FAST_SUITE_BUDGET_SECONDS`)
+      on main runs 51578597090, 51592143852 and 51602671663. Derived reporting estimate
+      from run 51602671663's measured per-file costs, setup and runner spread; retains
+      two inner workers (`--inner-jobs 2`) and four xdist workers (`-n 4`).
+  - id: deferred-slow-lane-2
+    measured_seconds: null
+    measured_on: null
+    measured_where: null
+    spread: null
+    pending_measurement: think-haam
+    ceiling_seconds: 1650.0
+    argument: >-
+      Whole-file slow behavioural shard 2 of 2, split under think-5kuw after the 315-test
+      unsharded lane timed out at the 1800s subprocess cap (`FAST_SUITE_BUDGET_SECONDS`)
+      on main runs 51578597090, 51592143852 and 51602671663. Derived reporting estimate
+      from run 51602671663's measured per-file costs, setup and runner spread; retains
+      two inner workers (`--inner-jobs 2`) and four xdist workers (`-n 4`).
   - id: screen
     measured_seconds: 914.0
     measured_on: '2026-09-22'
@@ -2631,14 +2596,16 @@ ci_gates:
   enforcement: reporting
   tracking_bead: think-0atx
   reporting_reason: >-
-    The current twelve-worker post-merge shape has no hosted reading. Run 38744311408
+    The current thirteen-worker post-merge shape has no hosted reading. Run 38744311408
     measured the predecessor integration command at 2301.62s, including 1177.37s across
-    the four quick Steps now owned by integration-suites. Report every job and the
-    critical-path wall until think-0atx replaces derived estimates with complete runs.
+    the four quick Steps now owned by integration-suites, and think-5kuw split the slow
+    lane across two whole-file shards after run 51602671663 hit the 1800s cap. Report
+    every job and the critical-path wall until think-0atx replaces derived estimates with
+    complete runs.
   argument: >-
     The complete integration checkpoint after a merge and on the daily backstop. Its
     aggregate requires the remaining integration worker, the serial quick-suite worker
-    and ten deferred workers. The split adds one checkout, locked environment, browser
+    and eleven deferred workers. The split adds one checkout, locked environment, browser
     toolchain and artifact cycle per non-PR run; it does not reduce test work. Pull
     requests keep packing-required and their existing commands and tier ceilings.
   wall:
@@ -2726,18 +2693,28 @@ ci_gates:
     argument: >-
       Derived reporting estimate from retained threshold and rigidity Step times, setup
       cost and hosted-runner spread. This worker has no current hosted wall.
-  - id: slow-lane
+  - id: slow-lane-1
     measured_seconds: null
     measured_on: null
     measured_where: null
     spread: null
     pending_measurement: think-0atx
-    ceiling_seconds: 1850.0
+    ceiling_seconds: 1650.0
     argument: >-
-      Derived reporting estimate from the identically shaped deep-gate slow worker,
-      re-derived on 2026-10-24 when that worker's band rose from 1250s to 1850s for the
-      four whole fine-net census sweeps (think-znx8), which run here too. That proxy is not
-      an observation of this workflow's post-merge worker.
+      Derived reporting estimate from retained whole-file slow costs (run 51602671663),
+      setup and hosted-runner spread after think-5kuw split the 315-test slow lane across
+      two shards. This shard has no current post-merge hosted wall.
+  - id: slow-lane-2
+    measured_seconds: null
+    measured_on: null
+    measured_where: null
+    spread: null
+    pending_measurement: think-0atx
+    ceiling_seconds: 1650.0
+    argument: >-
+      Derived reporting estimate from retained whole-file slow costs (run 51602671663),
+      setup and hosted-runner spread after think-5kuw split the 315-test slow lane across
+      two shards. This shard has no current post-merge hosted wall.
   - id: exhaustive-1
     measured_seconds: null
     measured_on: null
