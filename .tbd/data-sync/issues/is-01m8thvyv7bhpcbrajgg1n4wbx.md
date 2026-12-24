@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 336
+version: 337
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -182,7 +182,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T11:55:27.073Z
+updated_at: 2026-12-24T11:56:18.137Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -296,3 +296,6 @@ New at 10:52Z: issue 1421 (JoostdeWinter, 10:36Z: strict lower bounds at 775, 83
 2026-12-24 ~12:05Z: PR 1420 failed suite-c a third time (head 3be17000, 904 s; the fourth xdist worker held by tests/test_site_head.py: 293 s + 105 s + a third test unfinished). The branch now holds entries 1418, 1421 (import bead think-pryh), 1422 (think-dil7; archive refused 403, not in his repository), the 1416 review note, a comment on 1416 (de Winter answers the review's three questions; says he also made a side-23 table), comments on 1410, and reads. Hakkush-07 e00f2f5c states two lower bounds above main's inside the 324 cases: s(43) >= 868/125 = 6.944 (main 6.94363) and s(58) >= 19951/2500 = 7.9804 (main 7.98035, T-441), unchecked, no issue: a no-issue find for the owner (think-c2ve), plus further asymptotic claims. Launched: diagnosis lane for the suite-c timing (think-9wlv, lane-ci9wlv; a pure performance fix only if assertion-preserving; rebalancing and limits stay the owner's); records lane adds the 1418 review note (think-40kf) as the branch's next commit. Review of 1421 (think-djhy) running.
 
 2026-12-24 ~12:20Z: PR 1420 merged at head c4c74e95 (CI 16 success incl. packing-required; suite-c 689 s on the fourth head after three 904 s timeouts; nothing re-run): entries 1418, 1421, 1422, review notes on 1416 and 1418, comments on 1410 and 1416, reads incl. Hakkush-07 e00f2f5c. think-usv6, think-40kf closed. Diagnosis of the suite-c timing continues (think-9wlv); review of 1421 running (think-djhy).
+
+2026-12-24 11:52Z cycle (the "~12:05Z" and "~12:20Z" stamps above are estimates that ran ahead of the clock; both precede this cycle): sweep intake1224l.log; see below.
+New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) = 21, i.e. s(k^2-8) = k for k = 19, 20, 21; own verifier derived from de Winter's faster check, finer mesh 1/48 at side 19, pin 182e9237; asks for review of PROOF.md section 5). Lanes: records think-h3g7 (lane-t1385, branch claude/intake-records-1224f), blind review think-s34h (lane-r1424, high effort, 5 CPU-hours; first asks whether the tables load in the audited checker). The other session opened stacked PRs 1425 to 1427 (document map by globs, retire SYNOPSIS.md, pre-push gate): review lanes were told to follow main's form if it changes. Running besides: review of 1421 (think-djhy), suite-c diagnosis (think-9wlv).
