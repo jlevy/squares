@@ -1,0 +1,129 @@
+Findings of the review of issue 1421, lane-r1421. Frozen 2026-12-24 UTC, before the review
+document was written. Source pin: JoostdeWinter/square-packing at
+2236f8f613735057a82aeb81a700e8d48ab3f61f, folder seven_lower_bounds_dec24.
+
+EVERY BOUND IS CONDITIONAL on the covering inequality of issue 1399 for k >= 26 (reviewed on
+main, all 54 evaluations replayed, not registered). Not re-audited here.
+
+BLOCKING: none. No counterexample to the wall lemma; no step of the note that does not
+follow; no stated bound above what the note's criterion certifies; no claim at or above an
+upper bound or the ceiling.
+
+WHAT WAS VERIFIED, AND HOW
+
+V1 custody (exact): commit, trees; PDF 7b56dee5...07b6 and table 53ee92fa...8ff7 as the issue
+   states; 36 of 36 SHA256SUMS lines; the table, PROOF.md, verify_exact.c and LICENSE are the
+   same Git blobs as asa.jp's at c393827.
+V2 the table as data (exact, clean-room reader of the 1399 packet): deficit
+   4950281786640/618475290624 at sides 28..32; centre density one, no line mass in or on the
+   centre; R0 = 3646939895/1073741824; nu <= mu cell by cell and line by line on all four
+   strips; S = k - 17.20705 > k - 17.208.
+V3 the seven bounds (exact recomputation of criterion (2), frozen before the source's
+   programs were opened): hypotheses (1) hold; margins 0.00023543, 0.00024905, 0.00030901,
+   0.00031850, 0.00028022, 0.00037723, 0.00029139; k - eM exceeds the stated side by
+   3.05e-5, 2.85e-5, 2.28e-5, 1.63e-5, 1.92e-5, 2.40e-5, 2.44e-5. Equal to the source's own
+   check.py digit for digit.
+V4 the two general bounds (exact): the affine inequality is positive at k0 with positive
+   slope (0.15241, 0.68925 and 0.0088984, 0.33580); criterion (2) holds at all 26,294 pairs
+   with k <= 400; hypotheses hold there.
+V5 the two projection guards (exact intervals of the reviewer's, 400 x 400 cells): upper
+   bounds 0.010498 and 0.009265 against 0.0108.
+V6 the integral of the envelope of the cost table is 1867/4000 (exact).
+V7 the note, by reading, line by line: every step re-derived. Sections: the measure nu and
+   the cost D; centring (3), (4), (5) and the rearrangement estimate; containment (6) in
+   all four tests; the saving in the three cases; the passage from the derivative bound to
+   (7); the summation with the convexity comparison and the slice bound (8); strictness;
+   the uniform cases. No gap that changes a constant. Unstated steps are in L4.
+V8 the wall lemma (sampling, reviewer's program, evaluator of the 1399 packet): 13,199
+   tiles over the seven parameter rows, mu(P) - 1 >= D(P) - loss. No tile below the claim.
+   Least slack with one axis interior 3.7e-5 (direct loss) after descent; neither axis
+   interior 4.1e-4; both interior -1.05e-5 where the note's inequality is an equality and
+   the test's approximation of the map is of that size (it shrinks fourfold with each
+   doubling of the slabs, to 1.6e-7 at 384). Inequality (7) at 3,231 turning tiles: no
+   violation, largest ratio 0.957. Containment at 14,000 poses: least clearance 1.3e-6 to
+   1.9e-5, positive; without the shift 7,385 of 10,500 fail. N5: with the line mass
+   perpendicular to the walls removed, 741 of 946 tiles fall below the claim.
+V9 the cost table (sampling, reviewer's program): 992,947 poses in bins 8..203, none above
+   its price; the formulas for K and L against a finite difference, 9.3e-11. The table is
+   tight to 1.1e-5 at bin 188 and within 1e-3 at 34 of the 194 bins with a positive price.
+V10 the source's programs, read in full, then run isolated: check.py, tests.py, example.py,
+   leaf_audit.py, second_check/run.py all exit 0, outputs as the evidence logs except times
+   and, for the 50,000-tile second check, some least-slack digits (L6).
+
+NOT VERIFIED
+
+U1 the covering inequality of issue 1399 itself.
+U2 the cost table as a theorem: it is proved by strip/turn.py only (integer intervals,
+   outward rounding; read here and found sound, run here, not re-implemented), and again in
+   doubles by second_check/turning.c. This review sampled it.
+U3 the hand proof is not formalized; the wall lemma and the summation were read and sampled,
+   not machine-checked.
+U4 the PDF was not rebuilt from the TeX. The TeX was read; the PDF's extracted text agrees
+   on the table, the constants, the uniform cases and the page order.
+U5 the general bounds' parameters were not put through the tile test.
+
+MEDIUM
+
+M1 Everything rests on an unregistered input (U1), at one blob.
+M2 The bounds have margins of 2.4e-4 to 3.8e-4 in a mass balance whose turn term 2eE is
+   0.07 to 0.16. Sigma raised by 4e-4, R0 lowered by 0.01, or I raised by a tenth undoes all
+   seven. R0 and I are recomputed exactly; the table of costs behind I is U2.
+M3 One model family on both sides: the source says GPT-6.3 Astra wrote the note and the
+   programs in strip, and Claude Opus 5.6 checked the proof and wrote second_check; the
+   commit carries a Claude Opus 5.6 trailer; the 1399 input was produced by Claude Opus 5.6.
+   This reviewer is Claude Fable 5.2.
+
+LOW
+
+L1 The "earlier lower bound" column is main's at 832, 891, 952 only. At 775 and 951 it is an
+   unreplayed row of issue 1290, at 1014 and 1015 the unchecked claim of issue 1402. Gains
+   over main: 0.044019298, 0.0144958, 0.0164201, 0.032243005, 0.0169888, 0.007343523,
+   0.017160064.
+L2 The stated sides are rounded down with room. At the note's w, d, beta the criterion
+   certifies 27.936355, 28.948551, 29.955026, 30.918439, 30.959470, 31.925398, 31.962885
+   (2.9e-5 to 4.5e-5 more). 6,000 random parameter triples per count found nothing higher.
+L3 The first general bound (A = 19.10) adds nothing. For k >= 32 the second is larger on a
+   larger range; at k = 30, 31 it gives only j = 1, below the table's bounds at 891 and 952.
+   The second general bound is below the table at 1014 and 1015 by 4.9e-4 and 4.2e-4.
+L4 Steps the note leaves unstated, all immediate: line 84, nu <= mu "by periodicity and
+   symmetry" (V2); line 137, uniqueness of Z needs w lambda > e; line 144, theta need not
+   be unique; lines 176-182, the three quarter turns are stated in one sentence; line 198,
+   0.014 needs e < 0.0532, which lambda >= 0.95 gives; line 215, the identity outside C
+   needs d < rho; lines 226-231, nu(Q) = A_theta(Y) uses that Q lies over C; line 269, the
+   passage to (7) needs nonnegative prices (check.py asserts it); line 350, "(1) holds" for
+   every k >= k0 by monotonicity in k.
+L5 tests.py's first "negative control" is not a refused run: it shows an exact value above
+   an understated price. tests.py passes on a table with bin 10 lowered from 80 to 79;
+   check.py and second_check refuse that table (N6).
+L6 second_check/log.txt (50,000 tiles) is reproduced except in seven least-slack figures
+   (for instance "saving 1.6e-07" here, "6.0e-07" there); every verdict is the same.
+L7 The issue rounds the gains at 832 and 952 half up (0.014496, 0.016989).
+L8 N4: at k0 one more j also passes criterion (2), and A lowered by 0.01 passes at every
+   pair to k = 400. The stated ranges are those of the affine argument, not the reach.
+L9 By-product of the blind stage: main's own inequality gives s(951) > 30.913002, above the
+   30.886166994 main states (T-180) and below the claim.
+
+RELATIONS (facts)
+
+R1 Issue 1402 claims s(1014) > 31.918333 and s(1015) > 31.945913 (unchecked, source not
+   read on main). The claims here are 0.007027 and 0.016937 above them, 0.007237 and
+   0.017032 above the by-products of that review, 0.007343523 and 0.017160064 above main.
+   The note cites 1402 for an idea (the angle rule) and uses no result of it.
+R2 T-462 states s(832) > 28.9340142, s(891) > 29.9385699, s(952) > 30.9424512; the claims
+   are 0.0144958, 0.0164201, 0.0169888 above.
+R3 Within their ranges both general bounds are above T-462's row (k >= 32, a = 13.92, r = 5)
+   wherever both apply (11,901 and 14,391 pairs to k = 400, and by a two-line inequality for
+   every k), hence above T-458 and T-180 there. They say nothing for j = 0, for k < 30, or
+   for j beyond (k - 19)/5, where T-462's second row, T-458 and T-180 stand.
+R4 Each claim is below the standing upper bound k at its count (gaps 0.0372 to 0.0816) and
+   below the ceiling k sqrt(n / (k^2 - sigma8)).
+
+OWNER QUESTIONS (listed, not decided)
+
+Q1 the status of results conditional on issue 1399 while it is unregistered;
+Q2 the evidence class of a hand proof with programs, here with a cost table proved by one
+   program and no formalization;
+Q3 credit among de Winter, asa.jp, Vachharajani, cyanseek, Tessera and the named models;
+Q4 the order of this report against issue 1402 at 1014 and 1015;
+Q5 whether a second review from another model family, or a human one, is wanted (M3);
+Q6 whether the first general bound is recorded at all (L3), and the by-product at 951 (L9).

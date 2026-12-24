@@ -1,0 +1,102 @@
+{
+ "rows": [
+  {
+   "k0": 30,
+   "A": "19.10",
+   "r": 6,
+   "w": "2",
+   "beta": "0.0057",
+   "e_star": "0.038",
+   "affine_value_at_k0": 0.1524147460452755,
+   "slope": 0.6892543794418545,
+   "second_difference_zero": true,
+   "affine_positive_from_k0": true,
+   "ceil_A": 20,
+   "ceil_A_is_ceiling": true,
+   "(8 - sigma7) r > A - 13.864": true,
+   "(8 - sigma7) r - (A - 13.864)": 0.5659103534980144,
+   "direct": {
+    "pairs_k_le_400": 11903,
+    "failures": 0,
+    "least_margin_float": 0.006128047339000645,
+    "largest_e_float": 0.018123887646395703,
+    "e_star_covers_it": true,
+    "least_slack_w_beta_lambda": 0.0003922099906118262,
+    "least_slack_2_d_lambda_sq": 0.055639013633974506
+   },
+   "N4": {
+    "k0_minus_1_j_1": {
+     "certified": false,
+     "failed": [
+      "1 <= w <= (k - 24 - 2 rho)/2"
+     ],
+     "margin_float": -0.026261312704009065
+    },
+    "k0_one_more_j": {
+     "j": 2,
+     "certified": true,
+     "failed": [],
+     "margin_float": 0.020907317304971137
+    },
+    "A_lowered_by_0.01_at_k0_j_1": {
+     "certified": true,
+     "margin_float": 0.016601227057736492
+    },
+    "A_lowered_by_0.01_all_pairs": {
+     "pairs": 11903,
+     "not_certified": 0
+    }
+   }
+  },
+  {
+   "k0": 32,
+   "A": "18.69",
+   "r": 5,
+   "w": "3",
+   "beta": "0.0038",
+   "e_star": "0.031",
+   "affine_value_at_k0": 0.008898428188275008,
+   "slope": 0.3358037531581329,
+   "second_difference_zero": true,
+   "affine_positive_from_k0": true,
+   "ceil_A": 19,
+   "ceil_A_is_ceiling": true,
+   "(8 - sigma7) r > A - 13.864": true,
+   "(8 - sigma7) r - (A - 13.864)": 0.008925294581678737,
+   "direct": {
+    "pairs_k_le_400": 14391,
+    "failures": 0,
+    "least_margin_float": 0.0051818450130602205,
+    "largest_e_float": 0.021579584125160207,
+    "e_star_covers_it": true,
+    "least_slack_w_beta_lambda": 0.0003530579133888717,
+    "least_slack_2_d_lambda_sq": 0.04826635532020311
+   },
+   "N4": {
+    "k0_minus_1_j_1": {
+     "certified": false,
+     "failed": [
+      "1 <= w <= (k - 24 - 2 rho)/2"
+     ],
+     "margin_float": -0.00045783621144727536
+    },
+    "k0_one_more_j": {
+     "j": 3,
+     "certified": true,
+     "failed": [],
+     "margin_float": 0.008403513714811697
+    },
+    "A_lowered_by_0.01_at_k0_j_1": {
+     "certified": true,
+     "margin_float": 0.010037971021690717
+    },
+    "A_lowered_by_0.01_all_pairs": {
+     "pairs": 14391,
+     "not_certified": 0
+    }
+   }
+  }
+ ],
+ "pairs_total": 26294,
+ "all_passed": true
+}

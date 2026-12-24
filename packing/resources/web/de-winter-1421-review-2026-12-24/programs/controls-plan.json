@@ -1,0 +1,25 @@
+{
+  "frozen": "2026-12-24 UTC, before the source was cloned",
+  "positive": [
+    {"id": "K1", "what": "what main holds at the seven counts; each claim against it and against the standing upper bounds", "expect": "each claim strictly above main's lower bound and strictly below the least standing side at a count m >= n"},
+    {"id": "K2", "what": "the two general bounds at the seven counts and against T-462's row a to k = 400", "expect": "recorded; a general bound above a stated bound at its own count would make that stated bound redundant, not wrong"},
+    {"id": "K3", "what": "custody: the pinned commit, SHA-256 of the note and of the table, the table's Git blob against asa.jp's k26_and_up/cover_c8.txt at c393827", "expect": "both digests as the issue states them; the two blobs identical"},
+    {"id": "K4", "what": "the table as data, with the 1399 packet's r1399_measure.py: the mass deficit at sides 28 to 32; class (12,12) is plain area", "expect": "deficit 4950281786640/618475290624 at each side; every cell density 2^32 and no line mass in the centre"},
+    {"id": "K5", "what": "clean-room exact recomputation of the note's final inequality at the seven counts, frozen before the source's programs are opened", "expect": "a positive exact margin at each stated side; the largest certified six-place side reported beside the stated one"},
+    {"id": "K7", "what": "the wall lemma on random and adversarial tiles, with the exact evaluator of the 1399 packet", "expect": "no tile whose stretched weight is below the note's claim; the least slack reported"},
+    {"id": "K9", "what": "the source's four programs, read and then run under env -i, -I -B, no network", "expect": "each exits 0; what each proves and what it samples is written down"}
+  ],
+  "negative": [
+    {"id": "N1", "what": "each stated side raised by 1/100000 in the clean-room recomputation", "expect": "reported either way: if still certified the stated digits are not the reach, which is no error"},
+    {"id": "N2", "what": "each stated side raised to the ceiling of B3", "expect": "rejected, seven of seven"},
+    {"id": "N3", "what": "sigma8 lowered by 4/10000 (the mass raised) at each stated side", "expect": "rejected wherever the margin is below 4/10000; reported per count"},
+    {"id": "N4", "what": "a general bound outside its stated range (k one below, or one more j)", "expect": "reported either way: whether the stated range is tight for the note's argument"},
+    {"id": "N5", "what": "the wall test of K7 on a planted measure: one wall-row cell density set to zero, or all line mass perpendicular to the wall removed", "expect": "the test finds a tile below the note's claim, which shows the test can fail"},
+    {"id": "N6", "what": "one planted error in a copy of the source's programs: a cost-table entry lowered", "expect": "a check of the source fails"}
+  ],
+  "blind_prediction": {
+    "id": "B1-B3",
+    "what": "out/blind.json: the reach of main's inequality, the centre-only bound and the ceiling at each count",
+    "expect": "recorded before the source is seen; the claims are then placed against them"
+  }
+}

@@ -1,0 +1,10 @@
+# Frozen 2026-12-24 UTC before the source repository was cloned or any of its files read.
+# Read before this freeze: the issue, AGENTS.md, the reviews of issues 1352, 1379, 1399 and 1402,
+# r1399_measure.py of the 1399 packet and r1402_check.py of the 1402 packet.
+199d08762640ad545af91411698688dec78f0ecd074f602ceb5729c7f18abbf4  programs/plan.md
+63fff91ebdec7af7d00eb2176bc904512cc283086d7c2cadcaee13cc8023fc34  programs/blind-derivation.md
+4a5e028b5bd452a80179c6c66bbf5de46e62f54a0659afef37667b473f96f133  programs/controls-plan.json
+d8fad3ba780fa39d2bb4b3402dec7dcbed837ba8f9e925de74cdb497fcc010b6  programs/r1421_blind.py
+36ebc8360375e66a2a611eb4d72bff5d6bf611152a1fed22dbd07fcd05bd3e19  programs/issue-1421.json
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  programs/issue-1421-comments.json
+00e3bc84639528dc1538a991105e5be27919153f1c34bfb669ccf45bcf5c51e0  out/blind.json
