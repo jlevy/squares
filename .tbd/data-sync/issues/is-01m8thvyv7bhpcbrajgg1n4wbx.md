@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 315
+version: 316
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -171,109 +171,13 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T08:55:51.740Z
+updated_at: 2026-12-24T08:56:53.647Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
 ## Notes
 
-[Notes before 2026-12-17 trimmed on 2026-12-23 for the 50,000-character limit; the earlier text is in this bead's sync history.]
-
-2026-12-17 ~00:20Z: PR 1313 merged (review notes on entries 1306 and 1309; main read through 3069072; fact note on 1279: the 12:15Z "superseded" comment is gone from the thread, API does not say who removed it). No new comments or repository movement. Sweep: record holds every issue, reply and comment; 19 follow-ups on closed issues remain held for the owner. No lanes running.
-
-2026-12-17 00:52Z cycle: sweep (intake1217a.log): no new issue or comment. Two watch rows unread: main's own merge of PR 1313, and pj-mathematician/square-packing-proofs head 8243d23b19c2 (one housekeeping commit: removes a stray checkpoint copy of k2minus6/README.md, "no content change"). Deferred to ride with the next records pass rather than a PR of their own.
-
-2026-12-17 01:52Z cycle: sweep (intake1217b.log) unchanged from 00:52Z; nothing new, the same two deferred watch rows.
-
-2026-12-17 02:52Z cycle: new issue 1314 (Gold14526, n=28: s(28) > 5.74670 over T-422; centre-only stability radius 7/16 strengthening T-423; near-axis restriction 5+2/sqrt5). Certificate is an issue attachment (expected unreachable). Triage lane think-il7h (also the two deferred watch reads); first-pass review lane think-p926 (text-only, with an independent attempt at claim C). Sweep log intake1217c.log.
-
-2026-12-17 ~03:20Z: PR 1315 merged (triage 1314 on think-785i; watch reads: proofs repo through 8243d23 with pin 55900d3b untouched, main through b723d2d). Archive for 1314 not retrieved (proxy 403 on user-attachments; no other route tried). Register at n=28: lower 5.74608 (T-422), T-423 local isolation, upper 5.82444461667406 (Ellsworth 2025). First-pass review (think-p926) running.
-
-2026-12-17 03:52Z cycle: sweep (intake1217d.log) nothing new; only main's own merge of PR 1315 unread. Draft PR 1316 (first-pass review of 1314, think-p926) open, lane still working.
-
-2026-12-17 ~04:30Z: PR 1316 merged (first-pass review of 1314: review-2026-12-17-gold14526-1314-n28-lower-and-stability.md). A not assessed (needs the table; statement arithmetic and counting argument check out; clean-room 1260 cover on main can decide it once the archive arrives). B estimate not assessed; barrier follows from it. C proved independently by the reviewer (hand proof, not formalized, not second-read); numerics suggest the family minimum is 5+2sqrt2/3, so the claim is true but not sharp. Second pass waits on the archive: think-w74h (open, unclaimed). Next records pass: review note on entry 1314, main watch read.
-
-2026-12-17 04:52Z cycle: sweep (intake1217e.log) no new issue; unread watch rows: main (through 8161a828) and Mira-Cult/math head 43173605f5c0 (2 commits, newest about "Graph Clocks", other mathematics by title). Records pass lane running under think-67tx (1314 review note plus the two reads).
-
-2026-12-17 ~05:20Z: PR 1317 merged (review note on entry 1314 with think-w74h in its beads; watch reads: Mira-Cult/math through 4317360, proof-theory notes only, 18-square folder unchanged; main through 8161a828). No new comments or issues. No lanes running.
-
-2026-12-17 05:52Z cycle: sweep (intake1217f.log) nothing new; only main's own merge of PR 1317 unread (rides with the next records pass). No lanes running.
-
-2026-12-17 06:52Z cycle: sweep (intake1217g.log) no new issue or comment. Unread watch rows: main's merge of PR 1317, and Mira-Cult/math head 01aaba453ab7 (3 commits past 4317360; coordinator checked by git: paths are README.md, notes/combinatorics/zero-free-permanents, notes/roundups; nothing under notes/geometry). Both deferred to the next records pass.
-
-2026-12-17 07:52Z cycle: sweep (intake1217h.log) unchanged from 06:52Z; the same two deferred watch rows; nothing new.
-
-2026-12-17 08:52Z cycle: sweep (intake1217i.log) unchanged; nothing new.
-
-2026-12-17 09:52Z cycle: sweep (intake1217j.log) unchanged; nothing new.
-
-2026-12-17 10:52Z cycle: new issue 1318 (de Winter: certified upper bounds at n=544, 581, 902; folder kaggle_level_dec17, head 94b9193cde3e; composites/reoptimizations of public Kaggle packings, no priority claim over leaderboard entrants). Triage lane think-tomy (also watch reads: de Winter, Mira-Cult through 01aaba4, main); blind review lane think-0d11 (two exact routes). Sweep log intake1217k.log.
-
-2026-12-17 ~11:25Z: PR 1319 merged (triage 1318 on think-wyhb; watch reads: de Winter through 94b9193, Mira-Cult through 01aaba4 with geometry untouched, main through eda0338). Counts 544/581/902 are beyond the n<=324 corpus: no T-id; standing packings are the published witnesses in corpus/n-325-1024 (authors avazaku, Sergio Fernandez Rubio, malyshevdanil); exact gains 0.0015751767..., 0.0022682360..., 0.0025790446... as stated sides, nothing verified yet. Source commit carries a Claude Opus 5.5 co-author trailer while the issue says GPT-6.3 Astra. Review lane think-0d11 running.
-
-2026-12-17 ~12:10Z: PR 1320 merged (review of 1318: review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md). All three pass on two exact routes (sqpack exact_verify and a clean-room Fraction checker), pin 94b9193c; exact gains 0.0015751767511036994944 (544), 0.0022682360107272397952 (581), 0.0025790446361763783881 (902); option D: not within contraction margin at any; 544 reads as the standing arrangement with a changed joint, 581 and 902 different arrangements. Kaggle parents not fetched. Owner questions: credit per count, licences, kind, Kaggle scores, registration path into n=325..1024, witness metadata, AI statement (three different attributions). Next records pass: review note on entry 1318, main watch read.
-
-2026-12-17 11:52Z cycle (run after the 1320 merge): sweep (intake1217l.log) no new issue; only main unread. Records pass lane running under think-687w (1318 review note, main read).
-
-2026-12-17 ~12:45Z: PR 1321 merged (review note on entry 1318; main read through 4cdd01d8). Entry 1318's not_registered fields still read "no certificate has been checked here" beside the review note (1302 precedent kept); reword only if the owner wants. No new comments, issues or repository movement. No lanes running.
-
-2026-12-17 12:52Z cycle: sweep (intake1217m.log) nothing new; only main's own merge of PR 1321 unread (next records pass). No lanes running.
-
-2026-12-17 13:52Z cycle: sweep (intake1217n.log) unchanged; nothing new.
-
-2026-12-17 14:52Z cycle: a reply was posted on issue 1281 from the jlevy account at 14:54:40Z (asks de Winter to attach three-refinements.zip for stage 4 at 805/911/980; says 544 and 902 are stage-4 verified via 1318 and queued in the batched 325..1024 corpus update think-31o1). The other session (or the owner) is active again. Records lane think-b1k0 records the reply and reads Mira-Cult/math through 85b6380 and main. Sweep log intake1217o.log.
-
-2026-12-17 ~15:30Z: PR 1322 merged (replies recorded on 1281 and 1318, each with a fact note where the reply differs from main; Mira-Cult through 85b6380, logic notes only; main through 4118e1d7). The other session posted project replies at 15:00Z on 1278, 1302, 1318 stating "ACCEPTED (V3/C3)" and batching in think-31o1; main holds no V3/C3 for these and think-31o1 lists only the counts of 1269/1270/1271. Replies on 1278 and 1302 still to record. Owner question: correct the replies or bring the record and think-31o1 into line.
-
-2026-12-17 15:52Z cycle: sweep (intake1217p.log) no new issue; unowned: project replies on 1278 and 1302 (15:00Z), main. Records lane think-uf79 records both with fact checks against main and think-31o1.
-
-2026-12-17 ~16:25Z: PR 1323 merged (project replies on 1278 and 1302 recorded with fact notes; main read through 1acaf039). Same mismatches as 1318: replies state V3/C3 and batching in think-31o1; main holds no rung and think-31o1 (unchanged since 15 Dec) lists only the 11 counts of 1269/1270/1271. Extra on 1278: the reply says witnesses match .pin certificates at every count, but 735/912/978 have no .pin; "we add it on import" though no import exists. No lanes running; record holds every issue, reply and comment.
-
-2026-12-17 16:52Z cycle: sweep (intake1217q.log) nothing new; only main's own merge of PR 1323 unread (next records pass). No lanes running.
-
-2026-12-17 17:52Z cycle: sweep (intake1217r.log) no new issue or comment. Unread watch rows: main's merge of PR 1323, and vitamoon/vitamoon head 25f5d73cb9ff (2 commits of 17 Dec past d8b6574; coordinator checked by git: README.md only, +12/-23). Both deferred to the next records pass.
-
-2026-12-17 18:52Z cycle: sweep (intake1217s.log) unchanged; nothing new.
-
-2026-12-17 19:52Z cycle: sweep (intake1217t.log) unchanged; nothing new.
-
-2026-12-17 20:52Z cycle: sweep (intake1217u.log) unchanged; nothing new.
-
-2026-12-17 21:52Z cycle: de Winter commented on 1318 at 21:36Z with three more counts (549, 847, 907; same folder, head d5599d1b2fa1). Records lane think-pdrs (reads the update into the entry on think-wyhb; watch reads de Winter, vitamoon, main); second-pass review lane think-pix6 (extends the 1318 review and packet, two exact routes). Sweep log intake1217v.log.
-
-2026-12-17 ~22Z to 2026-12-23 04:5xZ: STALLED. Both lanes of the 21:52Z cycle (think-pdrs, think-pix6) died on a usage limit; 127 hourly firings queued unread. Meanwhile the owner's other session ran waves 2A-4 on main (PRs 1334-1356, T-424..T-459: k^2-6, k^2-7, k^2-8 families, s(18), s(19), s(31) closed, issues 1325-1356 handled, 1318 comments recorded and addendum review).
-
-2026-12-23 04:53Z catch-up cycle: coordinator branch fast-forwarded to main 08087d5372 and pushed. Draft PR 1324 (1318 records, dirty) closed unmerged as superseded; think-pdrs and think-pix6 closed superseded (branch claude/review-1318-pass2-r8b4 kept). Sweep intake1223b.log: 17 issues not in the record (1357-1373, 21-23 Dec), closes/replies on 1132 and 1355, comments on 1279 and 1355, eight watch rows. Lanes launched: think-1h4i lane-t1223 (triage and records for all of it), think-9s5t lane-r1357 (FFMeat exact s(28), Lean 4), think-m0fe lane-r30 (de Winter s(30)=6 with 1360, 1364), think-ofdu lane-rlb (lower bounds 1363, 1373), think-zgzp lane-rub (upper bounds 1359, 1365, 1366, 1367, 1369, 1370, 1371, 1372). Not yet assigned: pointer issues 1358, 1361, 1362. Six closeable issues reported by the sweep left for the owner.
-
-2026-12-23 05:52Z cycle: main unchanged (08087d5372); sweep (intake1223c.log) same as 04:53Z except pj-mathematician/square-packing-proofs moved one commit to 49a0236ef76e. Five lanes still running, no lane PR open yet. Disk fell under 1 GB at 05:08Z; coordinator freed 9 GB of finished-review scratch (r1306 build output and sources, ext-bystrov-tree/packing18; built Mathlib kept for the 1357 replay). Pointer issues 1358, 1361, 1362 wait for a free lane slot.
-
-2026-12-23 ~06:20Z: lane-t1223 done: draft PR 1374 (head 4b442789, three files: result-requests.yaml with 17 new entries 1357-1373 and edits to 1132/1355/1279, intake-watch.yaml 18 reads, one no-public-change record). 20 beads created (17 imports think-94pq..think-l75h, watch finds think-5xc6 pj s(38), think-c2ve Hakkush-07, think-xnuy evand). CI on the head: 14 success, suite-c FAILED on the per-test wall rule only (test_render_poster_n1024 three-card wiring 50.18 s against 45 s on a slow runner; shard 889.6 s against a recorded 190 s), packing-required fails after it. Not merged: a re-run needs the owner's permission; otherwise the next merge of main into the branch re-tests it. Attachments on 1358, 1361, 1362, 1279 unreachable (403), so the three pointer issues cannot be reviewed here beyond their text; no lane assigned. think-1h4i stays open until 1374 lands.
-
-2026-12-23 06:52Z cycle: main unchanged. Sweep (intake1223d.log): new issue 1375 (pj-mathematician, 06:07Z: s(38) = 6 + sqrt 2/2, s(317), s(477), s(k^2-5)=k for k>=9, s(k^2-7)=k for k>=22 in Lean; v1.4.0 and v1.5.0). Triage lane resumed to add 1375 to PR 1374 (import bead think-5xc6; the new commit re-tests the PR). Review lane think-h50i lane-r1375 launched (2 CPU-hour replay budget on the shared machine). Review lanes for 1357, n=30, lower bounds, upper bounds still running.
-
-2026-12-23 ~07:20Z: PR 1376 merged (review-2026-12-23-upper-bounds-1359-to-1372.md, lane-rub, think-zgzp closed). All 28 counts of issues 1359, 1365, 1366, 1367, 1369, 1370, 1371, 1372 pass on two exact routes (sqpack exact_verify and the 1318 clean-room Fraction checker); pins JoostdeWinter/square-packing c2621e8b and cubres/unit-square-certificates d0551b8a; option D within_margin false at all 27 measured counts (636 standing is algebraic, derived by hand); 110 checked against house T-174, a different arrangement. 140/140 controls. Nothing registered or adopted. Owner questions: attribution to Kaggle parents, accounts JoostdeWinter641 and cubres/prvsiyan, licences, report order at 735/911/912 and pointer counts, registration into 325..1024 and adoption at 110, 1e-12 padding in 1369, AI statements that differ.
-
-2026-12-23 ~07:50Z: PR 1374 merged at head c70b248c (CI 16 success on the second commit; the suite-c wall failure did not recur; nothing re-run). Record now carries issues 1357-1373 and 1375 (triage pending), closes of 1132 and 1355, comments on 1279 and 1355, eight watch reads (pj-mathematician through 3f9048c9). think-1h4i closed. Facts from the 1375 mapping: main's lower bound at 38 is 6.580066127955 (T-441), not the 6.580002039 the issue names (that is T-449); 317, 477, k^2-5 and k^2-7 are held already (T-439, T-442, T-443, T-298, T-444), so those three claims are formalizations; only s(38) is new. Issue 1375 asks that 1306 and 1331 be closed: owner's call. Unexplained: PR 1374's body footer was replaced by a "Generated by Claude Code" line between the lane's two passes; the lane restored it.
-
-2026-12-23 07:52Z cycle: main ac282685 (PRs 1376 and 1374 merged this hour). Sweep (intake1223e.log): 23 unowned (from 54); new issue 1379 (cyanseek, 07:29Z: six strict lower bounds incl. s(832) > 28.9340142, wider contraction range for k^2-d) and main's own merges unread. Triage lane think-pw1d lane-t1379 launched; its stage-4 review waits for a free review slot. Draft PRs open from running review lanes: 1377 (1357), 1378 (1363/1373); n=30 and 1375 lanes have no PR yet.
-
-2026-12-23 ~08:25Z: lane-r30 reported: draft PR 1380 (review of 1368, 1360, 1364; head 4d6ee71c, CI green). Verdict: no error located, s(30) = 6 NOT confirmed. Verified here: pins, the reduction (33-mark cover proved independently, 2,751 classes recomputed and equal). Reproduced with the producer's solvers: 280 of 2,751 classes incl. all 164 conditional ones. Not verified: the group-width lemma's proof (F2 major, about 100 KB of estimates, false for closed tiles at side 6), and no clean-room class checker (F1 major: one implementation, no certificates; full replay about 4.8 CPU-hours). Lane resumed to list one post-freeze program and one ordering deviation its report named but the review omitted; merge after CI on that commit. Review lane think-82os lane-r1379 launched for issue 1379 (cyanseek).
-
-2026-12-23 ~08:40Z: PR 1378 merged (review of 1363 and 1373, lane-rlb, think-ofdu closed). 1363 s(29) > 5.849: verified here on two engines that share no code (source's verify.py 1,255/1,255 classes, ledger byte-identical; clean-room engine 1,255/1,255, 421 CPU-s), pin a6fbedaa. 1373 (s(29) > 5.890, s(41) > 6.850, s(42) > 6.900, pin 22935988): covers exact and complete, exclusion sampled only (321/20,535, 293/37,526, 301/3,611; clean-room engine reached 107 of the 301 at n=42); no defect found; full replay about 5 CPU-hours with the source's engine. F2: 1373's mark_prover.cpp overlaps 1363's MIT exclude.cpp (token ratio 0.681, 29 common runs of 40+ tokens; baseline 0.199 and 0 runs) under a clean-room header with no attribution, repository unlicensed. Owner questions: record order and credit at n=29, authorise the 5 CPU-hour replay, ask 1373's author for licence and acknowledgement, credit strings.
-
-2026-12-23 ~09:15Z: lane-t1379 reported: draft PR 1381 (issue 1379 entered, import bead think-iu7p, main read through 5b04d678; three files). Its first head was green; after merging main the head 29209464 failed `frontend` on a 901 s hang in "site table layout in Chromium" (test_site_result_columns at 1280, setup past 60 s), packing-required after it; 14 other checks pass. Not re-run (owner permission needed); plan: merge main into the branch once PR 1380 lands, which re-tests it. Mapping: 832 claim 28.9340142 against main's 28.896296516031 (T-180; the issue's "previous" 28.931751402 is from 1290's unreplayed table, not on main); other five exceed T-458 by 3.7e-6 to 2.0e-5; uniform claim would move only 1014, 1015, 1016 within n <= 1024. cyanseek/square-contraction-bounds 89fe5c63 has no licence file. PR 1380 (n=30 review) correction commit 8ab0c8a8 in CI.
-
-2026-12-23 08:52Z cycle (earlier entries today marked "~08:25Z" to "~09:15Z" were estimates; all preceded this cycle): main 5b04d678. Sweep (intake1223f.log) nothing new; 1379 and main's merges unowned only until PR 1381 lands. Open lane PRs: 1380 (n=30 review, correction commit in CI), 1381 (triage 1379, red on a frontend hang, waits for a merge of main), 1377 (review 1357, in CI, lane not reported), 1382 (review 1375, lane not reported). Replay lane think-t99g lane-p1373 launched: complete replay of 1373's three bounds with the source's engine plus clean-room n=29, cap 12 CPU-hours, addendum to the merged review.
-
-2026-12-23 ~09:20Z: PR 1380 merged at head 8ab0c8a8 (review-2026-12-23-de-winter-1368-1360-1364-s30.md; CI 16 success; deviations D2 and D6 completed before merge). think-m0fe closed. Triage lane for 1379 resumed to merge main into PR 1381.
-
-2026-12-23 ~09:40Z: PR 1377 merged at head 6ff5a2a6 (review-2026-12-23-ffmeat-1357-s28-exact-lean.md, lane-r1357, think-9s5t closed). No blocking finding, no defect. Pin FFMeat/packing-28-unit-squares d0f86062 (no licence, no tag). Verified here: statement fidelity in Lean against a blind statement (arbitrary rotations, closed tiles, no hypothesis); trust base by word search (no sorry/axiom/native_decide; `decide +native` in exactly 27 modules); upper side exact over Q(t); all 86 kernel-only modules rebuilt; a conditional theorem proving the claim from the 27 Booleans on the three standard axioms. Evaluations recomputed here: 9 of 27 (Bridge, Band11, 15-20, Medium), 1,211 of 9,094 classes incl. the reference class; 18 not run (Band00-10, 12-14, Focus, Fine, Mixed, Extra). Lane CPU 3.4 h. Full replay estimate 11-15 CPU-hours here; a 30 CPU-minute per-computation cap is too low for the rest. Next: a replay lane for the remaining 18 (inside the 40 CPU-hour cap) once the 1373 replay frees the machine. Owner questions: evidence class with compiled evaluations, second route, credit (FFMeat asks Ellsworth retained; issue says OpenAI Codex did the work), uniqueness and stability, consequence at 29, licence, issue 780's tracked replay.
-
-2026-12-23 ~09:55Z: PR 1381 merged at head 6ea7b4d2 (issue 1379 in the record, import bead think-iu7p, main read through 6e1ee3c5; CI 16 success after merging main; the frontend hang did not recur; nothing re-run). think-pw1d closed.
-
-2026-12-23 ~10:10Z: PR 1383 merged at head 40e298f2 (review-2026-12-23-cyanseek-1379-contraction-bounds.md, lane-r1379, think-82os closed). Both claims verified here by exact rational arithmetic from T-443 (V3/C3) and the Section 7 contraction inequality audited for T-458 (V3/C2); inputs not re-audited, so nothing stands above V3/C2. Six bounds: every row meets every hypothesis, decimals are the exact witnesses. General theorem (k >= 32) reduces to two affine inequalities, both positive; corollary rows a and b checked to k = 400 (14,760 and 37,067 pairs). Nine negative controls rejected; T-458 reproduced. F7: row b exceeds T-180 only up to d about 0.31k (22,430 of 37,067 pairs). F1: all six bounds need the line reserve 31.06575. Source now MIT (commit 5ee4e414, same blobs); AI: OpenAI Codex. Owner questions: credit line, evidence class, whether the family and the five 1e-5 gains are recorded, baseline at 832, stating the Section 7 inequality on the record.
-
-2026-12-23 ~10:30Z: PR 1382 merged at head 59009a89 (review-2026-12-23-vachharajani-1375-s38-and-families-lean.md, lane-r1375, think-h50i closed). No defect found; pins v1.4.0 aec8b4a3, v1.5.0 49a0236e, Apache-2.0; SqPack/Basic.lean unchanged from the 1306/1331 pins. s(38): rests on 12,031 native_decide evaluations, NONE replayed (no stored certificates; cheapest single part needs a 37 core-hour stock; full run about 2,950 core-hours; F1 major). Verified here: Goebel's packing exact over Q(sqrt 2), the 45-mark cover (64,643 boxes), case counts 45,379,620 sets and 11,349,632 orbits, and a conditional Lean theorem from the evaluations on the three standard axioms against all 141 library modules (45 of 12,007 parts by reading only). Claims 2-4 are formalizations of results main holds; k^2-5 reduction builds; two k^2-7 modules stopped for memory. Reviewer and lead producer are the same model (F9). Owner questions: evidence class and closing n=38, which replay to ask for, credit against T-439/T-442/T-298/T-443, closing 1306 and 1331, reviewer of another system; four questions for the author are in the review, not posted.
+Notes before the first entry below were trimmed on 2026-12-24 for the 50,000-character limit; earlier entries are in this bead's history in the tbd sync branch.
 
 2026-12-23 09:52Z cycle (the "~09:20Z" to "~10:30Z" stamps above are estimates that ran ahead of the clock; all precede this cycle): main 50611d02; eight PRs merged today (1374, 1376, 1377, 1378, 1380, 1381, 1382, 1383); no lane PR open. Sweep (intake1223g.log): no new issue or comment; unowned only main's own merges; one resolved blocker (1379's queued result named 1352 as its wait). Records lane think-imeh lane-rec1223b launched: review notes on entries 1357-1379, that blocker, main read. Running: 1373 replay (think-t99g). Queued behind it: replay of the remaining 18 evaluations of 1357.
 
@@ -362,3 +266,6 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-24 07:52Z cycle: main c8d397bd, unchanged. Sweep (intake1224h.log): one new upstream commit, JoostdeWinter/joostdewinter.github.io 3eb1b22c "Update working paper". Records lane think-ambu reads it. No intake PR open.
 
 2026-12-24 ~08:15Z: PR 1415 merged at head c386ad9f (CI 15 success incl. packing-required): watch reads of joostdewinter.github.io 3eb1b22c and main. The commit changes only six-dial-gaze/index.html, an unrelated gaze-prediction article; nothing about packing, no find. think-ambu closed.
+
+2026-12-24 08:52Z cycle: sweep intake1224i.log; see report.
+New: issue 1416 (JoostdeWinter, 08:14Z: s(476) = 22, the case k = 22 of s(k^2-8) = k; table cover_k22.txt for asa.jp's unmodified checker, material PUBLIC in JoostdeWinter/square-packing s476_proof at 97b89e9a; stated 538,222,840 regions, none open; a faster check and Lean data too; table made by GPT-6.3 Astra, runs repeated by Claude Opus 5.6). Comments by de Winter on 1410 (08:18Z: 27.6569702 is a leaderboard score without public coordinates; a public layout at 738 with side 27.668002546272 exists in a Kaggle dataset by goodpjw2008 v271, shorter than main's 27.673041) and on 1279 (08:37Z: shortest public layouts he knows at 730 and 785). Lanes: records think-c1a0 (lane-t1385, branch claude/intake-records-1224d), blind review think-6mvt (lane-r1416, high effort; one complete checker run allowed up to 75 CPU-min, 4 CPU-hours total).
