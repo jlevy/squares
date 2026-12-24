@@ -643,6 +643,9 @@ def _plain_formula(tex: str) -> str:
     text = re.sub("(?<=[A-Za-z0-9)\u2016])\\\\(max|min|log|ln)\\b", r" \1", text)
     text = re.sub(r"\\(max|min|log|ln)\b", r"\1", text)
     for src, dst in (
+        (r"\Rightarrow", " implies "),
+        (r"\implies", " implies "),
+        (r"\iff", " iff "),
         (r"\thinspace", " "),
         (r"\varepsilon", "\u03b5"),
         (r"\approx", "\u2248"),

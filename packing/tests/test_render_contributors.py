@@ -1057,6 +1057,7 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
             "A-032",
             "A-041",
             "A-042",
+            "A-045",
             "G-001",
             "G-003",
             "G-024",
@@ -1072,7 +1073,7 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
         "profiles/michael-j-kearney.html": ("A-028", "A-038"),
         "profiles/andrey-vlasenko.html": ("A-037", "E-001"),
         "profiles/poojan-vachharajani.html": ("A-041", "A-042"),
-        "profiles/joost-de-winter.html": ("A-041", "A-042", "G-025"),
+        "profiles/joost-de-winter.html": ("A-041", "A-042", "G-002", "G-025"),
         "profiles/david-park.html": ("G-025",),
     }
     for path, anchors in expected_links.items():
@@ -1082,8 +1083,18 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
         for anchor in anchors:
             assert f'href="../asymptotics.html#{anchor}"' in body
 
-    # Kearney & Shiu A-028 link renders cleanly without raw \frac.
+    # Kearney & Shiu A-028, Ryu A-011 (\Rightarrow -> plain text without host arrow glyph),
+    # and verified G-002 standing across both Hosono and de Winter profiles.
     assert "3/(2k)^(1/3) + 3/(2k)^(2/3)" in pages["profiles/michael-j-kearney.html"]
+    assert (
+        "implies c*(k) \u2265 \u230a0.06285 k^(1/3)\u230b"
+        in pages["profiles/ryu-sungjoon.html"]
+    )
+    for path in ("profiles/hiroaki-hosono.html", "profiles/joost-de-winter.html"):
+        assert re.search(
+            r'href="\.\./asymptotics\.html#G-002"[^>]*>G-002:[^<]*</a>[^<]*\(verified\)',
+            pages[path],
+        )
 
     # Contributors with no asymptotic or general-theorem credits omit the section cleanly.
     assert '<section id="asymptotic-theorems">' not in pages["profiles/mira.html"]
@@ -1100,10 +1111,12 @@ def test_asymptotic_credits_edge_cases_formula_and_html_escaping() -> None:
                 "contributors": ["mira"],
                 "standing": "current",
             },
-            # Boundary-aware TeX control words and grouped subscripts (Review B2).
+            # Boundary-aware TeX control words, implication macros, and grouped subscripts.
             {
                 "id": "A-906",
-                "display_bound": r"\left(s_{k+1}\right) \leq \nu(a, b) \geq k",
+                "display_bound": (
+                    r"\left(s_{k+1}\right) \leq \nu(a, b) \Rightarrow c^*(k) \geq k"
+                ),
                 "authors": ["Test"],
                 "contributors": ["mira"],
                 "standing": "current",
@@ -1163,7 +1176,7 @@ def test_asymptotic_credits_edge_cases_formula_and_html_escaping() -> None:
     by_id = {item.entry_id: item for item in by_person["mira"]}
     assert set(by_id) == {"A-901", "A-903", "A-904", "A-905", "A-906"}
     assert "(16\u221a2 + 38) x^(5/8)" in by_id["A-901"].label
-    assert "(s_(k+1)) \u2264 \u03bd(a, b) \u2265 k" in by_id["A-906"].label
+    assert "(s_(k+1)) \u2264 \u03bd(a, b) implies c*(k) \u2265 k" in by_id["A-906"].label
     assert "c min(p, p^(3/5))" in by_id["A-903"].label
     assert "W(k + 1/2)" in by_id["A-903"].label
     assert by_id["A-903"].detail == ""
