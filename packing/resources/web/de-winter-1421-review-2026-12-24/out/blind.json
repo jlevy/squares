@@ -1,0 +1,559 @@
+{
+ "sigma8": "103130870555/12884901888",
+ "sigma8_float": 8.004008990634853,
+ "rows": {
+  "775": {
+   "k": 28,
+   "d": 9,
+   "j": 1,
+   "n_is_k2_minus_d": true,
+   "claim": "27.936310",
+   "main_standing_lower": {
+    "holder": "T-180",
+    "rounded_down_12": "27.892290701424"
+   },
+   "T180_rounded_down_12": "27.892290701424",
+   "gain_over_main_rounded_down_9": "0.044019298",
+   "claim_above_main_standing": true,
+   "issue_earlier": {
+    "value": "27.928206996",
+    "source": "#1290",
+    "claim_minus_earlier": "2025751/250000000",
+    "issue_gain": "0.008103",
+    "issue_gain_is_difference_rounded_down_6": true,
+    "issue_gain_is_difference_rounded_half_6": true,
+    "earlier_is_what_main_states": false,
+    "earlier_minus_main_standing_float": 0.03591629457592115
+   },
+   "upper": {
+    "at_n": "28",
+    "tier": "grid",
+    "least_over_m_ge_n": "28",
+    "claim_strictly_below": true,
+    "gap_rounded_down_6": "0.063690"
+   },
+   "B1_reach_of_mains_inequality": {
+    "applies": false,
+    "why": "the inequality is stated for k >= 29"
+   },
+   "B2_centre_only_1399_measure": {
+    "admissible": false,
+    "why": "the guard beta > 0.0325/w fails for every w that fits"
+   },
+   "B3_ceiling": {
+    "rounded_down_6": "27.982025",
+    "claim_below": true,
+    "x_ceiling_float": 0.01797477230253067,
+    "x_claim": "6369/100000"
+   },
+   "claim_share_of_main_to_ceiling": 0.4905502976837407,
+   "K2_general_bounds": {
+    "G1": {
+     "applies": false
+    },
+    "G2": {
+     "applies": false
+    }
+   },
+   "effective_inset_a": 20.180946699912496
+  },
+  "832": {
+   "k": 29,
+   "d": 9,
+   "j": 1,
+   "n_is_k2_minus_d": true,
+   "claim": "28.948510",
+   "main_standing_lower": {
+    "holder": "T-462",
+    "rounded_down_12": "28.934014200000"
+   },
+   "T180_rounded_down_12": "28.896296516031",
+   "gain_over_main_rounded_down_9": "0.014495800",
+   "claim_above_main_standing": true,
+   "issue_earlier": {
+    "value": "28.9340142",
+    "source": "#1379",
+    "claim_minus_earlier": "72479/5000000",
+    "issue_gain": "0.014496",
+    "issue_gain_is_difference_rounded_down_6": false,
+    "issue_gain_is_difference_rounded_half_6": true,
+    "earlier_is_what_main_states": true,
+    "earlier_minus_main_standing_float": 0.0
+   },
+   "upper": {
+    "at_n": "29",
+    "tier": "grid",
+    "least_over_m_ge_n": "29",
+    "claim_strictly_below": true,
+    "gap_rounded_down_6": "0.051490"
+   },
+   "B1_reach_of_mains_inequality": {
+    "float_search": {
+     "side_float": 28.934014337261026,
+     "w": 3.02,
+     "beta": 0.012546074316743181,
+     "e": 0.013455927288516085,
+     "found": true
+    },
+    "certified": true,
+    "certified_side_6_places": "28.934014",
+    "with": {
+     "w": "151/50",
+     "beta": "125461/10000000",
+     "e_float": 0.013455994019703224,
+     "margin_float": 9.897173140345484e-06
+    },
+    "claim_minus_reach": "453/31250",
+    "claim_above_reach": true
+   },
+   "B2_centre_only_1399_measure": {
+    "admissible": false,
+    "why": "the guard beta > 0.0325/w fails for every w that fits"
+   },
+   "B3_ceiling": {
+    "rounded_down_6": "28.982657",
+    "claim_below": true,
+    "x_ceiling_float": 0.01734244739915572,
+    "x_claim": "5149/100000"
+   },
+   "claim_share_of_main_to_ceiling": 0.29800166363838176,
+   "K2_general_bounds": {
+    "G1": {
+     "applies": false
+    },
+    "G2": {
+     "applies": false
+    }
+   },
+   "effective_inset_a": 19.32830637633379
+  },
+  "891": {
+   "k": 30,
+   "d": 9,
+   "j": 1,
+   "n_is_k2_minus_d": true,
+   "claim": "29.954990",
+   "main_standing_lower": {
+    "holder": "T-462",
+    "rounded_down_12": "29.938569900000"
+   },
+   "T180_rounded_down_12": "29.900014539499",
+   "gain_over_main_rounded_down_9": "0.016420100",
+   "claim_above_main_standing": true,
+   "issue_earlier": {
+    "value": "29.9385699",
+    "source": "#1379",
+    "claim_minus_earlier": "164201/10000000",
+    "issue_gain": "0.016420",
+    "issue_gain_is_difference_rounded_down_6": true,
+    "issue_gain_is_difference_rounded_half_6": true,
+    "earlier_is_what_main_states": true,
+    "earlier_minus_main_standing_float": 0.0
+   },
+   "upper": {
+    "at_n": "30",
+    "tier": "grid",
+    "least_over_m_ge_n": "30",
+    "claim_strictly_below": true,
+    "gap_rounded_down_6": "0.045010"
+   },
+   "B1_reach_of_mains_inequality": {
+    "float_search": {
+     "side_float": 29.938570018178726,
+     "w": 3.428,
+     "beta": 0.010968844252645472,
+     "e": 0.011248717628599372,
+     "found": true
+    },
+    "certified": true,
+    "certified_side_6_places": "29.938570",
+    "with": {
+     "w": "857/250",
+     "beta": "109689/10000000",
+     "e_float": 0.01124871751253006,
+     "margin_float": 3.1357353606627036e-07
+    },
+    "claim_minus_reach": "821/50000",
+    "claim_above_reach": true
+   },
+   "B2_centre_only_1399_measure": {
+    "admissible": false,
+    "why": "the guard beta > 0.0325/w fails for every w that fits"
+   },
+   "B3_ceiling": {
+    "rounded_down_6": "29.983246",
+    "claim_below": true,
+    "x_ceiling_float": 0.01675348099694051,
+    "x_claim": "4501/100000"
+   },
+   "claim_share_of_main_to_ceiling": 0.36753228794854725,
+   "K2_general_bounds": {
+    "G1": {
+     "applies": true,
+     "bound_rounded_down_9": "29.954128440",
+     "claim_minus_bound_float": 0.0008615596330275229,
+     "claim_at_least_bound": true,
+     "bound_above_main_standing": true
+    },
+    "G2": {
+     "applies": false
+    }
+   },
+   "effective_inset_a": 18.935891919960604
+  },
+  "951": {
+   "k": 31,
+   "d": 10,
+   "j": 2,
+   "n_is_k2_minus_d": true,
+   "claim": "30.918410",
+   "main_standing_lower": {
+    "holder": "T-180",
+    "rounded_down_12": "30.886166994042"
+   },
+   "T180_rounded_down_12": "30.886166994042",
+   "gain_over_main_rounded_down_9": "0.032243005",
+   "claim_above_main_standing": true,
+   "issue_earlier": {
+    "value": "30.918025906",
+    "source": "#1290",
+    "claim_minus_earlier": "192047/500000000",
+    "issue_gain": "0.000384",
+    "issue_gain_is_difference_rounded_down_6": true,
+    "issue_gain_is_difference_rounded_half_6": true,
+    "earlier_is_what_main_states": false,
+    "earlier_minus_main_standing_float": 0.03185891195757151
+   },
+   "upper": {
+    "at_n": "31",
+    "tier": "grid",
+    "least_over_m_ge_n": "31",
+    "claim_strictly_below": true,
+    "gap_rounded_down_6": "0.081590"
+   },
+   "B1_reach_of_mains_inequality": {
+    "float_search": {
+     "side_float": 30.91300202406806,
+     "w": 3.679,
+     "beta": 0.010685700537828758,
+     "e": 0.014004246749567097,
+     "found": true
+    },
+    "certified": true,
+    "certified_side_6_places": "30.913002",
+    "with": {
+     "w": "3679/1000",
+     "beta": "53429/5000000",
+     "e_float": 0.014004243673131635,
+     "margin_float": 1.8200334990435195e-07
+    },
+    "claim_minus_reach": "169/31250",
+    "claim_above_reach": true,
+    "exclusion_at_reach_plus_2e-6": {
+     "decided": true,
+     "excluded": true,
+     "boxes": 108739,
+     "discarded_e_above_0.015": 52,
+     "discarded_guard_fails": 3330,
+     "discarded_margin_not_positive": 50988,
+     "largest_margin_upper_bound_among_discarded_float": -1.6692919249933182e-09,
+     "smallest_box_split_float": [
+      0.00015005929129464286,
+      8.544921875e-07
+     ]
+    },
+    "exclusion_at_claim": {
+     "decided": true,
+     "excluded": true,
+     "boxes": 43,
+     "discarded_e_above_0.015": 1,
+     "discarded_guard_fails": 7,
+     "discarded_margin_not_positive": 14,
+     "largest_margin_upper_bound_among_discarded_float": -0.0019506621189522603,
+     "smallest_box_split_float": [
+      0.3073214285714286,
+      0.00175
+     ]
+    }
+   },
+   "B2_centre_only_1399_measure": {
+    "admissible": true,
+    "bound": null,
+    "why": "no admissible parameter gives a contradiction"
+   },
+   "B3_ceiling": {
+    "rounded_down_6": "30.967519",
+    "claim_below": true,
+    "x_ceiling_float": 0.03248080504154821,
+    "x_claim": "8159/100000"
+   },
+   "claim_share_of_main_to_ceiling": 0.3963384591260746,
+   "K2_general_bounds": {
+    "G1": {
+     "applies": false
+    },
+    "G2": {
+     "applies": false
+    }
+   },
+   "effective_inset_a": 18.768163933293625
+  },
+  "952": {
+   "k": 31,
+   "d": 9,
+   "j": 1,
+   "n_is_k2_minus_d": true,
+   "claim": "30.959440",
+   "main_standing_lower": {
+    "holder": "T-462",
+    "rounded_down_12": "30.942451200000"
+   },
+   "T180_rounded_down_12": "30.903474760109",
+   "gain_over_main_rounded_down_9": "0.016988800",
+   "claim_above_main_standing": true,
+   "issue_earlier": {
+    "value": "30.9424512",
+    "source": "#1379",
+    "claim_minus_earlier": "5309/312500",
+    "issue_gain": "0.016989",
+    "issue_gain_is_difference_rounded_down_6": false,
+    "issue_gain_is_difference_rounded_half_6": true,
+    "earlier_is_what_main_states": true,
+    "earlier_minus_main_standing_float": 0.0
+   },
+   "upper": {
+    "at_n": "31",
+    "tier": "grid",
+    "least_over_m_ge_n": "31",
+    "claim_strictly_below": true,
+    "gap_rounded_down_6": "0.040560"
+   },
+   "B1_reach_of_mains_inequality": {
+    "float_search": {
+     "side_float": 30.94245136043657,
+     "w": 3.837,
+     "beta": 0.009731374614722512,
+     "e": 0.009552160467394167,
+     "found": true
+    },
+    "certified": true,
+    "certified_side_6_places": "30.942451",
+    "with": {
+     "w": "3837/1000",
+     "beta": "48657/5000000",
+     "e_float": 0.00955221904642997,
+     "margin_float": 1.2188322428527951e-05
+    },
+    "claim_minus_reach": "16989/1000000",
+    "claim_above_reach": true
+   },
+   "B2_centre_only_1399_measure": {
+    "admissible": true,
+    "bound": null,
+    "why": "no admissible parameter gives a contradiction"
+   },
+   "B3_ceiling": {
+    "rounded_down_6": "30.983796",
+    "claim_below": true,
+    "x_ceiling_float": 0.016203527073963813,
+    "x_claim": "507/12500"
+   },
+   "claim_share_of_main_to_ceiling": 0.41090066161594285,
+   "K2_general_bounds": {
+    "G1": {
+     "applies": true,
+     "bound_rounded_down_9": "30.957983193",
+     "claim_minus_bound_float": 0.0014568067226890756,
+     "claim_at_least_bound": true,
+     "bound_above_main_standing": true
+    },
+    "G2": {
+     "applies": false
+    }
+   },
+   "effective_inset_a": 18.722004322421764
+  },
+  "1014": {
+   "k": 32,
+   "d": 10,
+   "j": 2,
+   "n_is_k2_minus_d": true,
+   "claim": "31.925360",
+   "main_standing_lower": {
+    "holder": "T-462 general statement",
+    "rounded_down_12": "31.918016476703"
+   },
+   "T180_rounded_down_12": "31.889976409166",
+   "gain_over_main_rounded_down_9": "0.007343523",
+   "claim_above_main_standing": true,
+   "issue_earlier": {
+    "value": "31.918333",
+    "source": "#1402",
+    "claim_minus_earlier": "7027/1000000",
+    "issue_gain": "0.007027",
+    "issue_gain_is_difference_rounded_down_6": true,
+    "issue_gain_is_difference_rounded_half_6": true,
+    "earlier_is_what_main_states": false,
+    "earlier_minus_main_standing_float": 0.00031652329643894726
+   },
+   "byproduct_of_1402_review": {
+    "side": "31918123/1000000",
+    "claim_minus_it": "7237/1000000"
+   },
+   "upper": {
+    "at_n": "32",
+    "tier": "grid",
+    "least_over_m_ge_n": "32",
+    "claim_strictly_below": true,
+    "gap_rounded_down_6": "0.074640"
+   },
+   "B1_reach_of_mains_inequality": {
+    "float_search": {
+     "side_float": 31.9181234083322,
+     "w": 4.078,
+     "beta": 0.009561742898665673,
+     "e": 0.012062004109738185,
+     "found": true
+    },
+    "certified": true,
+    "certified_side_6_places": "31.918123",
+    "with": {
+     "w": "2039/500",
+     "beta": "47809/5000000",
+     "e_float": 0.012062061017997467,
+     "margin_float": 1.4427546854740718e-05
+    },
+    "claim_minus_reach": "7237/1000000",
+    "claim_above_reach": true
+   },
+   "B2_centre_only_1399_measure": {
+    "admissible": true,
+    "bound": null,
+    "why": "no admissible parameter gives a contradiction"
+   },
+   "B3_ceiling": {
+    "rounded_down_6": "31.968551",
+    "claim_below": true,
+    "x_ceiling_float": 0.03144850657050812,
+    "x_claim": "933/12500"
+   },
+   "claim_share_of_main_to_ceiling": 0.14531554102901473,
+   "K2_general_bounds": {
+    "G1": {
+     "applies": true,
+     "bound_rounded_down_9": "31.922480620",
+     "claim_minus_bound_float": 0.0028793798449612404,
+     "claim_at_least_bound": true,
+     "bound_above_main_standing": true
+    },
+    "G2": {
+     "applies": true,
+     "bound_rounded_down_9": "31.924868519",
+     "claim_minus_bound_float": 0.0004914800901577761,
+     "claim_at_least_bound": true,
+     "bound_above_main_standing": true
+    }
+   },
+   "effective_inset_a": 18.62921349567828
+  },
+  "1015": {
+   "k": 32,
+   "d": 9,
+   "j": 1,
+   "n_is_k2_minus_d": true,
+   "claim": "31.962850",
+   "main_standing_lower": {
+    "holder": "T-462 general statement",
+    "rounded_down_12": "31.945689935984"
+   },
+   "T180_rounded_down_12": "31.906703133320",
+   "gain_over_main_rounded_down_9": "0.017160064",
+   "claim_above_main_standing": true,
+   "issue_earlier": {
+    "value": "31.945913",
+    "source": "#1402",
+    "claim_minus_earlier": "16937/1000000",
+    "issue_gain": "0.016937",
+    "issue_gain_is_difference_rounded_down_6": true,
+    "issue_gain_is_difference_rounded_half_6": true,
+    "earlier_is_what_main_states": false,
+    "earlier_minus_main_standing_float": 0.00022306401548582695
+   },
+   "byproduct_of_1402_review": {
+    "side": "15972909/500000",
+    "claim_minus_it": "2129/125000"
+   },
+   "upper": {
+    "at_n": "32",
+    "tier": "grid",
+    "least_over_m_ge_n": "32",
+    "claim_strictly_below": true,
+    "gap_rounded_down_6": "0.037150"
+   },
+   "B1_reach_of_mains_inequality": {
+    "float_search": {
+     "side_float": 31.94581872741087,
+     "w": 4.247,
+     "beta": 0.00873590730467036,
+     "e": 0.008218561941937472,
+     "found": true
+    },
+    "certified": true,
+    "certified_side_6_places": "31.945818",
+    "with": {
+     "w": "4247/1000",
+     "beta": "273/31250",
+     "e_float": 0.008218668582363855,
+     "margin_float": 2.5995341519689313e-05
+    },
+    "claim_minus_reach": "2129/125000",
+    "claim_above_reach": true
+   },
+   "B2_centre_only_1399_measure": {
+    "admissible": true,
+    "bound": null,
+    "why": "no admissible parameter gives a contradiction"
+   },
+   "B3_ceiling": {
+    "rounded_down_6": "31.984311",
+    "claim_below": true,
+    "x_ceiling_float": 0.015688805591836174,
+    "x_claim": "743/20000"
+   },
+   "claim_share_of_main_to_ceiling": 0.44431654264734927,
+   "K2_general_bounds": {
+    "G1": {
+     "applies": true,
+     "bound_rounded_down_9": "31.961240310",
+     "claim_minus_bound_float": 0.0016096899224806202,
+     "claim_at_least_bound": true,
+     "bound_above_main_standing": true
+    },
+    "G2": {
+     "applies": true,
+     "bound_rounded_down_9": "31.962434259",
+     "claim_minus_bound_float": 0.00041574004507888805,
+     "claim_at_least_bound": true,
+     "bound_above_main_standing": true
+    }
+   },
+   "effective_inset_a": 18.59500660343006
+  }
+ },
+ "claims_increasing_in_n": true,
+ "K2_general_vs_T462_row_a": {
+  "G1": {
+   "pairs_k_le_400": 11903,
+   "above_T462_row_a_where_it_applies": 11901,
+   "outside_T462_row_a": 2,
+   "first_pair_not_above_T462_row_a": null
+  },
+  "G2": {
+   "pairs_k_le_400": 14391,
+   "above_T462_row_a_where_it_applies": 14391,
+   "outside_T462_row_a": 0,
+   "first_pair_not_above_T462_row_a": null
+  }
+ },
+ "all_consistent": true
+}
