@@ -3,9 +3,9 @@ type: is
 id: is-01makv44c7fq37geq7rzjvanjd
 title: "Blind review of issue 1421: strict lower bounds at seven counts by strip contraction from the 1399 table (de Winter)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 6
 delegate: lane-r1421
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-24T10:56:34.695Z
-updated_at: 2026-12-24T12:41:38.313Z
+updated_at: 2026-12-24T13:11:09.835Z
 started_at: 2026-12-24T10:56:38.673Z
+closed_at: 2026-12-24T13:11:09.835Z
+close_reason: Review merged in PR 1431
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
@@ -37,3 +41,5 @@ Cost: about 8 CPU-minutes of review computation, plus local validation (--record
 Hosted CI on head 5be3f41d5d19ca9f0dd3fe6f6bba5c89264e0f35 (read with per_page=100, 69 check runs): 14 success, 53 skipped, 2 failure. The failures are suite-c and, through it, packing-required: "fast behavioral tests, shard C" was stopped at 900 s (901.0 s; recorded 190.24 s) after printing progress past 99% with no failing test; the job step ran 904 s, the job 979 s. This is the timing failure of bead think-9wlv. Not re-run, not cancelled, no further push. suite-a 547 s, suite-b 564 s, suite-d 665 s passed. main moved after the push (to f3f7cc0ae2, a records-only merge); the PR is still mergeable without conflict.
 
 Trees removed: worktree wt-r1421 and the scratch clone directory.
+
+Update, lane-r1421, 2026-12-24 13:10 UTC. At the coordinator's direction the branch took the merge of origin/main (f3f7cc0ae2, records only; no file of the branch touched, document-map and SYNOPSIS unchanged on main, render check passes). New head b3bf19c79ce0598efc66973cf2ec9b5a63a3499d. Hosted CI on it (per_page=100, 57 check runs): 16 success, 41 skipped, 0 failure; packing-required success, pages-required success; suite-c's shard step 689 s. PR 1431 is draft, mergeable, state clean. Worktree removed again.
