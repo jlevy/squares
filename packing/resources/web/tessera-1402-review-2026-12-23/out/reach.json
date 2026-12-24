@@ -1,0 +1,328 @@
+{
+  "program": "r1402_check.py reach",
+  "k": 32,
+  "x_bounds": {
+    "M_below": "30403/3500",
+    "x_below": "91209/700000",
+    "x_below_float": 0.13029857142857143,
+    "at_e_0.015": {
+      "w_above_float": 2.706907695280486,
+      "x_below_float": 0.12451638457079271
+    }
+  },
+  "rows": {
+    "1012": {
+      "d": 12,
+      "claim": "31.863002",
+      "x_needed": "68499/500000",
+      "x_needed_exceeds_rigorous_bound": true,
+      "reserve_31": {
+        "float_search": {
+          "side_float": -1.0,
+          "w": 0.0,
+          "beta": 0.0,
+          "e": 0.0,
+          "found": false
+        },
+        "certified_side_6_places": null
+      },
+      "reserve_31.06575": {
+        "float_search": {
+          "side_float": -1.0,
+          "w": 0.0,
+          "beta": 0.0,
+          "e": 0.0,
+          "found": false
+        },
+        "certified_side_6_places": null,
+        "exclusion_at_claim": {
+          "decided": true,
+          "excluded": true,
+          "boxes": 1,
+          "discarded_e_above_0.015": 1,
+          "discarded_guard_fails": 0,
+          "discarded_margin_not_positive": 0,
+          "largest_margin_upper_bound_among_discarded_float": null,
+          "smallest_box_split_float": [
+            2.9585714285714286,
+            0.014
+          ]
+        }
+      }
+    },
+    "1013": {
+      "d": 11,
+      "claim": "31.890696",
+      "x_needed": "13663/125000",
+      "x_needed_exceeds_rigorous_bound": false,
+      "reserve_31": {
+        "float_search": {
+          "side_float": 31.89031686754972,
+          "w": 3.6,
+          "beta": 0.011012186643574841,
+          "e": 0.014999628419894466,
+          "found": true
+        },
+        "certified_side_6_places": "31.890316",
+        "certified_with": {
+          "w": "18/5",
+          "beta": "55061/5000000",
+          "e": "137105/9140488",
+          "e_float": 0.014999746184229988,
+          "failed_hypotheses": [],
+          "guard_slack_float": 9.773564688838884e-08,
+          "margin": "4580402431940771730198943667079263211467963/146862634356112500000000000000000000000000000000",
+          "margin_float": 3.11883444827376e-05,
+          "certified": true
+        },
+        "claim_minus_certified_side": "19/50000",
+        "claim_at_or_below_certified_side": false,
+        "claim_certified_with_these_parameters": false,
+        "N1_raised_by_1e-5": {
+          "rejected": true,
+          "margin_float": -0.0003294368743726261,
+          "failed_hypotheses": []
+        }
+      },
+      "reserve_31.06575": {
+        "float_search": {
+          "side_float": 31.89031747206657,
+          "w": 3.6,
+          "beta": 0.011012175767598064,
+          "e": 0.014999546463579375,
+          "found": true
+        },
+        "certified_side_6_places": "31.890317",
+        "certified_with": {
+          "w": "18/5",
+          "beta": "55061/5000000",
+          "e": "78345/5223136",
+          "e_float": 0.01499960943004356,
+          "failed_hypotheses": [],
+          "guard_slack_float": 1.1582693173007344e-07,
+          "margin": "89765799729502790216893383167122540125747/5328349545800000000000000000000000000000000000",
+          "margin_float": 1.684683014091286e-05,
+          "certified": true
+        },
+        "claim_minus_certified_side": "379/1000000",
+        "claim_at_or_below_certified_side": false,
+        "claim_certified_with_these_parameters": false,
+        "N1_raised_by_1e-5": {
+          "rejected": true,
+          "margin_float": -0.0003437803882349161,
+          "failed_hypotheses": []
+        },
+        "exclusion_at_certified_plus_2e-6": {
+          "side": "31.890319",
+          "decided": true,
+          "excluded": true,
+          "boxes": 27689,
+          "discarded_e_above_0.015": 89,
+          "discarded_guard_fails": 820,
+          "discarded_margin_not_positive": 12936,
+          "largest_margin_upper_bound_among_discarded_float": -1.7477075062329868e-09,
+          "smallest_box_split_float": [
+            9.028843470982143e-05,
+            4.2724609375e-07
+          ]
+        },
+        "exclusion_at_claim": {
+          "decided": true,
+          "excluded": true,
+          "boxes": 887,
+          "discarded_e_above_0.015": 19,
+          "discarded_guard_fails": 51,
+          "discarded_margin_not_positive": 374,
+          "largest_margin_upper_bound_among_discarded_float": -4.985649214395665e-07,
+          "smallest_box_split_float": [
+            0.023113839285714286,
+            0.000109375
+          ]
+        }
+      }
+    },
+    "1014": {
+      "d": 10,
+      "claim": "31.918333",
+      "x_needed": "81667/1000000",
+      "x_needed_exceeds_rigorous_bound": false,
+      "reserve_31": {
+        "float_search": {
+          "side_float": 31.918122987565923,
+          "w": 4.079,
+          "beta": 0.00956004035506085,
+          "e": 0.012063940175391159,
+          "found": true
+        },
+        "certified_side_6_places": "31.918122",
+        "certified_with": {
+          "w": "4079/1000",
+          "beta": "95601/10000000",
+          "e": "204695/16967308",
+          "e_float": 0.01206408229284221,
+          "failed_hypotheses": [],
+          "guard_slack_float": 1.407374028620082e-07,
+          "margin": "32436820089678922943948644502263925865222756133/917422997490654887500000000000000000000000000000000",
+          "margin_float": 3.535644972755257e-05,
+          "certified": true
+        },
+        "claim_minus_certified_side": "211/1000000",
+        "claim_at_or_below_certified_side": false,
+        "claim_certified_with_these_parameters": false,
+        "N1_raised_by_1e-5": {
+          "rejected": true,
+          "margin_float": -0.00032622729750626654,
+          "failed_hypotheses": []
+        }
+      },
+      "reserve_31.06575": {
+        "float_search": {
+          "side_float": 31.9181234083322,
+          "w": 4.078,
+          "beta": 0.009561742898665673,
+          "e": 0.012062004109738185,
+          "found": true
+        },
+        "certified_side_6_places": "31.918123",
+        "certified_with": {
+          "w": "2039/500",
+          "beta": "47809/5000000",
+          "e": "409385/33939888",
+          "e_float": 0.012062061017997467,
+          "failed_hypotheses": [],
+          "guard_slack_float": 1.4944681705064034e-07,
+          "margin": "2206171719463336220107512457720210872933146719/152913848880581850000000000000000000000000000000000",
+          "margin_float": 1.4427546854740718e-05,
+          "certified": true
+        },
+        "claim_minus_certified_side": "21/100000",
+        "claim_at_or_below_certified_side": false,
+        "claim_certified_with_these_parameters": false,
+        "N1_raised_by_1e-5": {
+          "rejected": true,
+          "margin_float": -0.0003471580803491229,
+          "failed_hypotheses": []
+        },
+        "exclusion_at_certified_plus_2e-6": {
+          "side": "31.918125",
+          "decided": true,
+          "excluded": true,
+          "boxes": 157331,
+          "discarded_e_above_0.015": 0,
+          "discarded_guard_fails": 3936,
+          "discarded_margin_not_positive": 74730,
+          "largest_margin_upper_bound_among_discarded_float": -1.2731855921825388e-09,
+          "smallest_box_split_float": [
+            0.00018057686941964286,
+            8.544921875e-07
+          ]
+        },
+        "exclusion_at_claim": {
+          "decided": true,
+          "excluded": true,
+          "boxes": 4903,
+          "discarded_e_above_0.015": 0,
+          "discarded_guard_fails": 160,
+          "discarded_margin_not_positive": 2292,
+          "largest_margin_upper_bound_among_discarded_float": -9.970874110907423e-07,
+          "smallest_box_split_float": [
+            0.023113839285714286,
+            0.000109375
+          ]
+        }
+      }
+    },
+    "1015": {
+      "d": 9,
+      "claim": "31.945913",
+      "x_needed": "54087/1000000",
+      "x_needed_exceeds_rigorous_bound": false,
+      "reserve_31": {
+        "float_search": {
+          "side_float": 31.94581846639288,
+          "w": 4.247,
+          "beta": 0.008735912505230294,
+          "e": 0.008218601327350816,
+          "found": true
+        },
+        "certified_side_6_places": "31.945818",
+        "certified_with": {
+          "w": "4247/1000",
+          "beta": "273/31250",
+          "e": "27091/3296276",
+          "e_float": 0.008218668582363855,
+          "failed_hypotheses": [],
+          "guard_slack_float": 1.7847984013507173e-07,
+          "margin": "145699791396451071834332973116771176255061/8801556479138082885742187500000000000000000000",
+          "margin_float": 1.6553866550967032e-05,
+          "certified": true
+        },
+        "claim_minus_certified_side": "19/200000",
+        "claim_at_or_below_certified_side": false,
+        "claim_certified_with_these_parameters": false,
+        "N1_raised_by_1e-5": {
+          "rejected": true,
+          "margin_float": -0.0003459600496207804,
+          "failed_hypotheses": []
+        }
+      },
+      "reserve_31.06575": {
+        "float_search": {
+          "side_float": 31.94581872741087,
+          "w": 4.247,
+          "beta": 0.00873590730467036,
+          "e": 0.008218561941937472,
+          "found": true
+        },
+        "certified_side_6_places": "31.945818",
+        "certified_with": {
+          "w": "4247/1000",
+          "beta": "273/31250",
+          "e": "27091/3296276",
+          "e_float": 0.008218668582363855,
+          "failed_hypotheses": [],
+          "guard_slack_float": 1.7847984013507173e-07,
+          "margin": "228799466580028677876813441866771176255061/8801556479138082885742187500000000000000000000",
+          "margin_float": 2.5995341519689313e-05,
+          "certified": true
+        },
+        "claim_minus_certified_side": "19/200000",
+        "claim_at_or_below_certified_side": false,
+        "claim_certified_with_these_parameters": false,
+        "N1_raised_by_1e-5": {
+          "rejected": true,
+          "margin_float": -0.0003365203172003156,
+          "failed_hypotheses": []
+        },
+        "exclusion_at_certified_plus_2e-6": {
+          "side": "31.945820",
+          "decided": true,
+          "excluded": true,
+          "boxes": 151931,
+          "discarded_e_above_0.015": 0,
+          "discarded_guard_fails": 3899,
+          "discarded_margin_not_positive": 72067,
+          "largest_margin_upper_bound_among_discarded_float": -3.7370176379150765e-10,
+          "smallest_box_split_float": [
+            0.00018057686941964286,
+            8.544921875e-07
+          ]
+        },
+        "exclusion_at_claim": {
+          "decided": true,
+          "excluded": true,
+          "boxes": 7503,
+          "discarded_e_above_0.015": 0,
+          "discarded_guard_fails": 260,
+          "discarded_margin_not_positive": 3492,
+          "largest_margin_upper_bound_among_discarded_float": -6.806781098534493e-07,
+          "smallest_box_split_float": [
+            0.011556919642857143,
+            5.46875e-05
+          ]
+        }
+      }
+    }
+  },
+  "as_planned": true
+}

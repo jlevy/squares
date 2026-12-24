@@ -1,0 +1,187 @@
+{
+  "program": "r1402_check.py bracket",
+  "note": "floats; exploratory. 'ab' is the reviewer's reading of changes (a) and (b), not the source's formulas; 'ceiling' deletes the turning-flux term, the chord-shortening line term and the e-part of the guard. Neither is a statement about what is true.",
+  "rows": {
+    "1012": {
+      "d": 12,
+      "claim": "31.863002",
+      "main_domain": {
+        "side_float": -1.0,
+        "w": 0.0,
+        "beta": 0.0,
+        "e": 0.0,
+        "found": false,
+        "claim_minus_side": null
+      },
+      "ab_inset_10.72_e_0.015": {
+        "side_float": -1.0,
+        "w": 0.0,
+        "beta": 0.0,
+        "e": 0.0,
+        "found": false,
+        "claim_minus_side": null
+      },
+      "ab_inset_10.75_e_0.05": {
+        "side_float": 31.86242230636643,
+        "w": 3.786,
+        "beta": 0.011158846492695823,
+        "e": 0.019456381989287272,
+        "found": true,
+        "claim_minus_side": 0.0005796936335720204
+      },
+      "ceiling_inset_10.72_e_0.015": {
+        "side_float": -1.0,
+        "w": 0.0,
+        "beta": 0.0,
+        "e": 0.0,
+        "found": false,
+        "claim_minus_side": null
+      },
+      "ceiling_inset_10.75_e_0.05": {
+        "side_float": 31.86883989777258,
+        "w": 5.25,
+        "beta": 0.006190576190476191,
+        "e": 0.024074473638416038,
+        "found": true,
+        "claim_minus_side": -0.005837897772579481
+      },
+      "claim_below_ceiling": true
+    },
+    "1013": {
+      "d": 11,
+      "claim": "31.890696",
+      "main_domain": {
+        "side_float": 31.89031747206657,
+        "w": 3.6,
+        "beta": 0.011012175767598064,
+        "e": 0.014999546463579375,
+        "found": true,
+        "claim_minus_side": 0.00037852793342807445
+      },
+      "ab_inset_10.72_e_0.015": {
+        "side_float": 31.89032718700306,
+        "w": 3.6,
+        "beta": 0.011012000984250718,
+        "e": 0.014998229376979894,
+        "found": true,
+        "claim_minus_side": 0.00036881299693902747
+      },
+      "ab_inset_10.75_e_0.05": {
+        "side_float": 31.890313458461303,
+        "w": 3.91,
+        "beta": 0.010406107635093476,
+        "e": 0.015843798023678,
+        "found": true,
+        "claim_minus_side": 0.0003825415386948805
+      },
+      "ceiling_inset_10.72_e_0.015": {
+        "side_float": 31.895201830098117,
+        "w": 3.844,
+        "beta": 0.008454834651404787,
+        "e": 0.01499997842559054,
+        "found": true,
+        "claim_minus_side": -0.004505830098118224
+      },
+      "ceiling_inset_10.75_e_0.05": {
+        "side_float": 31.89531719032588,
+        "w": 5.25,
+        "beta": 0.006190576190476191,
+        "e": 0.01921455914638693,
+        "found": true,
+        "claim_minus_side": -0.004621190325881486
+      },
+      "claim_below_ceiling": true
+    },
+    "1014": {
+      "d": 10,
+      "claim": "31.918333",
+      "main_domain": {
+        "side_float": 31.9181234083322,
+        "w": 4.078,
+        "beta": 0.009561742898665673,
+        "e": 0.012062004109738185,
+        "found": true,
+        "claim_minus_side": 0.00020959166780087912
+      },
+      "ab_inset_10.72_e_0.015": {
+        "side_float": 31.91813094411654,
+        "w": 4.074,
+        "beta": 0.009568450223680431,
+        "e": 0.012053410015888957,
+        "found": true,
+        "claim_minus_side": 0.00020205588345945102
+      },
+      "ab_inset_10.75_e_0.05": {
+        "side_float": 31.918110789562544,
+        "w": 4.052,
+        "beta": 0.009620842582266202,
+        "e": 0.012121199379797637,
+        "found": true,
+        "claim_minus_side": 0.00022221043745673796
+      },
+      "ceiling_inset_10.72_e_0.015": {
+        "side_float": 31.921773055540573,
+        "w": 5.278,
+        "beta": 0.006157735467980296,
+        "e": 0.014277471396272308,
+        "found": true,
+        "claim_minus_side": -0.003440055540572473
+      },
+      "ceiling_inset_10.75_e_0.05": {
+        "side_float": 31.921758588754873,
+        "w": 5.25,
+        "beta": 0.006190576190476191,
+        "e": 0.01436123303096569,
+        "found": true,
+        "claim_minus_side": -0.0034255887548724218
+      },
+      "claim_below_ceiling": true
+    },
+    "1015": {
+      "d": 9,
+      "claim": "31.945913",
+      "main_domain": {
+        "side_float": 31.94581872736509,
+        "w": 4.248,
+        "beta": 0.008734276024539713,
+        "e": 0.00821987387833045,
+        "found": true,
+        "claim_minus_side": 9.427263491090798e-05
+      },
+      "ab_inset_10.72_e_0.015": {
+        "side_float": 31.94582421143018,
+        "w": 4.244,
+        "beta": 0.00874069733451243,
+        "e": 0.008213801348954318,
+        "found": true,
+        "claim_minus_side": 8.878856982263983e-05
+      },
+      "ab_inset_10.75_e_0.05": {
+        "side_float": 31.94581153025642,
+        "w": 4.22,
+        "beta": 0.008790267992762934,
+        "e": 0.00825881518817884,
+        "found": true,
+        "claim_minus_side": 0.00010146974357994054
+      },
+      "ceiling_inset_10.72_e_0.015": {
+        "side_float": 31.94817382225832,
+        "w": 5.278,
+        "beta": 0.006157735467980296,
+        "e": 0.009458975745482979,
+        "found": true,
+        "claim_minus_side": -0.0022608222583180293
+      },
+      "ceiling_inset_10.75_e_0.05": {
+        "side_float": 31.948164238645315,
+        "w": 5.25,
+        "beta": 0.006190576190476191,
+        "e": 0.009514468569845795,
+        "found": true,
+        "claim_minus_side": -0.0022512386453144018
+      },
+      "claim_below_ceiling": true
+    }
+  },
+  "all_claims_below_ceiling": true
+}
