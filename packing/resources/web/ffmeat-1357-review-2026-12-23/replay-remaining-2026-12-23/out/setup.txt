@@ -1,0 +1,14 @@
+Setup of the second replay, recorded 2026-12-23T15:59:45Z by rerunning the checks of 2026-12-23T10:56Z on the same tree.
+clone: git clone --no-checkout of FFMeat/packing-28-unit-squares; refs:
+refs/heads/main 701037a9670cbc4d0fabf4546495adae3f502174
+refs/remotes/origin/HEAD 701037a9670cbc4d0fabf4546495adae3f502174
+refs/remotes/origin/main 701037a9670cbc4d0fabf4546495adae3f502174
+pin commit and tree:
+d0f86062a086592834b87d587424d96d3a505299
+cabe69ec7d9c2656bbaeb6db425acd9a0815cf9d
+files extracted from the pin: 158
+SHA256SUMS sha256: c2c8a926020a3cf9b609d2401c4d34422085cc0aba68a9ff95e75170f813c3be, lines 157
+sha256sum -c SHA256SUMS: 157 OK, 0 not OK
+lean --version: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+machine: 4 cores, Intel(R) Xeon(R) Processor @ 2.10GHz, 16087 MB, Linux 6.18.44-fc-v5705

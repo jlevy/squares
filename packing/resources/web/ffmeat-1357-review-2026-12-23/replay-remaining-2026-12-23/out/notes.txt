@@ -1,0 +1,50 @@
+Notes of the lane on the second replay of the compiled evaluations of issue 1357.
+The scheduler's own log, with a line for every start, end, pause, resume and restart, is
+queue2.txt; load.txt has one line a minute from 13:33Z. All times are UTC, 2026-12-23
+unless a line says otherwise.
+
+Limits, as the coordinator set them
+- 10:55 at the start: 14 CPU-hours for the lane, 90 CPU-minutes for one evaluation, a stop
+  at 6 GiB resident for one process; one evaluation at a time until `uptime` shows the
+  load under 2, then at most three.
+- 13:30, after the lane reported ratios of 2.1 to 2.7 to the producer's seconds: 120
+  CPU-minutes for one evaluation, 17 CPU-hours for the 18 evaluations, and a further 4
+  CPU-hours (lane total 21) to run the nine evaluations of the first replay again and
+  compile Sq28.Solution; one at a time while the load is above 2.
+- 18:30: two of the lane's evaluations may run while the other lanes use at most about
+  one core (load under 3 with two running); Extra alone; 2 GiB of the machine free.
+- 20:33: 150 CPU-minutes for Extra alone.
+
+Load read by hand before load.txt began (one-minute average, `uptime`, about every ten
+minutes, with one evaluation of this lane running)
+- Band13, 10:58 to 11:30: 3.54, 3.93, 4.00, 4.01, 4.00
+- Band06, 11:30 to 12:04: 3.20, 4.00, 3.57, 3.88
+- Band10, 12:04 to 12:45: 4.04, 4.03, 2.00, 1.93
+- Mixed, 12:45 to 13:36: 1.96, 5.77, 3.29, 10.10, 2.04, 3.98, 2.56
+
+What did not go as the rules of the moment said
+- 14:07:38 to 14:11:33, three of the lane's evaluations ran at once (Band02, Band09,
+  Band05). The scheduler of that hour added one whenever the load was under the number
+  running plus one, with no wait: it started Band09 at a load of 1.24 and Band05 two
+  seconds later, before the averages had moved. A ten-minute wait after a start was added
+  at 14:19.
+- 14:11 to 14:30 and at other times before 18:30, two of the lane's evaluations ran while
+  the load, their own two included, was above 2. From 14:30 the lane paused the younger
+  of two (SIGSTOP) when the load passed their number plus 1.5 and resumed it (SIGCONT)
+  when the load fell; from 15:00 governor.sh did that. A paused evaluation keeps its
+  state and uses no CPU; its wall time in the driver's log includes the pauses, its CPU
+  time does not.
+- 14:53:16, Band01 was started as a third while Band05 was held stopped, so two were
+  running and one waiting; from 15:00 the scheduler adds nothing while one is held.
+- The scheduler was restarted seven times to change its rule, its caps or its queue
+  (12:46, 13:33, 14:19, 15:00, 18:26, 18:40, 20:33). No restart touched an evaluation in
+  flight: each runs in its own driver process.
+- Mixed was started under the cap of 90 CPU-minutes and ended under it (2,804 CPU-s);
+  every later evaluation ran under 120, and Extra under 150.
+- The kernel-only rebuild and two of the nine re-runs (Bridge, Band16) were run beside
+  Focus, before Extra, so that Extra could run with nothing of the lane's beside it.
+
+What was not stopped, and what was
+- No evaluation was stopped by the driver or by hand, none failed, none returned false.
+- No process of the lane passed 6 GiB resident; the largest was Sq28.Global.AllMasks at
+  4,752 MB, under Lean's own -M5800 as in the first replay.
