@@ -2199,6 +2199,7 @@ case or experiment separately.
 | [Tessera’s Claim That $s(521) = 23$ by a Finite Covering Certificate (#1405): Stage 4 Review Without the Witness, and an Audit of the Checker It Rests On](docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md) | dated review record | record | retained | — |
 | [De Winter’s Claim That $s(476) = 22$ by a Finite Covering Certificate (#1416): Stage 4 Review With a Complete Run of the Checker](docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md) | dated review record | record | retained | — |
 | [Upper Bounds at Seventeen Counts Between 342 and 975 in Issue #1418: Stage 4 Verification](docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md) | dated review record | record | retained | — |
+| [De Winter’s Seven Lower Bounds Between 775 and 1015 by Strip Contraction (#1421): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
