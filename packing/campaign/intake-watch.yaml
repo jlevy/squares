@@ -5252,3 +5252,36 @@ repositories:
       triage pending on think-pryh and think-dil7 and the reads of
       Hakkush-07/square-packing and JoostdeWinter/square-packing above. It changes no
       other triage state, no rung and no register field, and registers nothing.
+  # The records pass of 24 December 2026 with the triage of issue 1424, lane-t1385
+  # (think-h3g7).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 182e923753df4b49286f67a5726b23400e8812ce
+    read_on: '2026-12-24'
+    bead: think-6vw5
+    note: >-
+      One commit past the e00f2f5 read: the head 182e923 (11:10:41Z on 24 December 2026,
+      "s(k^2-8)=k for k=19,20,21"), 24 files, 14 added and 10 changed, 2,679 added lines.
+      It adds verification/external/eight-deletions, 13 files and 3,084,181 bytes
+      (PROOF.md, README.md, Check.lean, verify.py, verify.c, cover.h, probe.c, audit.py,
+      the tables cover_k19.txt of 1,851,412 bytes, cover_k20.txt of 530,614 and
+      cover_k21.txt of 612,442, and the notices Joost-MIT.txt and asa-MIT.txt), and
+      SquarePacking/Finite/EightDeletions.lean; it changes SquarePacking/Finite.lean and
+      WastedSpace.lean, verification/Axioms.lean and Signatures.lean,
+      results/square-packing.md, the README, three pages under docs and the verification
+      workflow. Issue 1424, opened seventeen minutes later, reports it and asks for this
+      pin; triage is pending on think-6vw5. The four commits before it, which no issue
+      reports, stay held on think-c2ve. Read from a clone made without a checkout, by `git
+      log`, `git diff --stat` and `git ls-tree -l`; no file opened. Not imported, nothing
+      retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: a55b72dd014573e88f34f1bc5f6b1d4a38ce4d0e
+    read_on: '2026-12-24'
+    note: >-
+      Main through #1420: the 9 commits past the 466a11a read, ending in one merge of 24
+      December (11:48:04Z), #1420, the records pass of lane-t1385 that the reads above
+      describe, with the triage of issues 1418, 1421 and 1422 and the review notes on
+      entries 1416 and 1418. No registry record and no rung; nothing under
+      packing/frontier/ changes. Nothing to import. This pass (think-h3g7) enters issue
+      1424 with triage pending on think-6vw5 and the read of Hakkush-07/square-packing
+      above. It changes no other triage state, no rung and no register field, and
+      registers nothing.
