@@ -1942,6 +1942,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+    role: review
+    authority: record
+    lifecycle: retained
 collections:
   - pattern: packing/contributors/people/*.md
     role: registry

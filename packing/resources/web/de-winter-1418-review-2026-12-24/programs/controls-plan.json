@@ -1,0 +1,19 @@
+{
+ "frozen": "2026-12-24, before any object of the source repository of issue 1418 was fetched",
+ "applies_to": "every count whose Witness/v2 file both routes accept",
+ "routes": [
+  "Route 1: sqpack.witness.exact_verify, GMP rationals, all pairs",
+  "Route 2: r1318_exact.py, int and fractions.Fraction, reused unchanged from the 1318 packet"
+ ],
+ "pass_rule": "K0 passes when BOTH routes accept it. K1, K2, K4 and K5 each pass when BOTH routes refuse the mutated document; a perturbed control either route accepts is a finding",
+ "controls": {
+  "K0_unchanged_corners": "the subject rewritten as a corners document, unchanged; both routes must ACCEPT it, so a refusal of K1 to K5 comes from the perturbation and not from the rewriting",
+  "K1_tightest_pair_overlap": "planted overlap: one square of the tightest pair moved toward the other, along the pair's best separating axis, by the least pair gap plus 1e-30",
+  "K2_box_shrink": "side set to the greatest corner coordinate less 1e-30",
+  "K4_duplicate_square": "planted overlap: the last square given the first square's corners",
+  "K5_scale_1e-9": "the witness scaled down by 1e-9: every square's centre (the mean of its four corners) multiplied by 1 - 1e-9 with the square translated rigidly, so it stays an exact unit square, and the side multiplied by 1 - 1e-9"
+ },
+ "note_K5": "K5 is refused exactly when the packing's own uniform contraction margin is below 1e-9 of its side. If a route accepts K5 the witness carries more than that much padding, which is reported as a finding about the witness and not as a checker fault; the Route 2 least pair gap or wall clearance of the mutant is recorded either way.",
+ "representation": "controls are built on the corners form. A witness in center-basis form is first materialized to exact corners by Route 2's from_center_basis, and the mutant is written as a corners Witness/v2 document in JSON carrying only schema-required fields.",
+ "taken_from": "controls-plan.json of the packet de-winter-1395-review-2026-12-23 (SHA-256 e4697c9e05b18682bf00ad4bda39267460ec111ed902f832c36a612569536778), itself that of cubres-1390-review-2026-12-23 and upper-bounds-1359-1372-review-2026-12-23; the four perturbations, the pass rule and the representation are unchanged"
+}
