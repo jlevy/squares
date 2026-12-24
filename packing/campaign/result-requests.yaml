@@ -55251,13 +55251,15 @@ issues:
     The issue's own differences from the best public coordinates there, 0.00024462 and
     0.00017786, are smaller, so it measures against public coordinates shorter than those
     of #1362, which this file does not hold. 759, 794 and 919 are among the 183 counts of
-    #1279 (the same author, queued on think-224f); this file holds no side of #1279 at
-    them, so the issue's sentence that its sides are below those of #1279 there is as
-    stated. The other nine counts, 370, 405, 409, 553, 582, 635, 640, 643 and 736, are in
-    no other open entry. No count is shared with #1278, #1390, #1359 to #1371 other than
-    #1369, or #1402 to #1416. One coincidence of digits, noted and not explained: the
-    claim at 794, 28.671404250907, is the side #1362 states at 738, 27.671404250907, plus
-    1.
+    #1279 (the same author, queued on think-224f), as is 461, which the issue does not
+    name under #1279; this file holds no side of #1279 at them, so the issue's sentence
+    that its sides are below those of #1279 there is as stated. The other ten counts, 370,
+    405, 409, 553, 582, 635, 640, 643, 736 and 918, are in no other open entry. (As first
+    entered this paragraph left 461 out of the counts of #1279 and 918 out of this list,
+    and said nine; corrected on 24 December 2026 under think-40kf.) No count is shared
+    with #1278, #1390, #1359 to #1371 other than #1369, or #1402 to #1416. One coincidence
+    of digits, noted and not explained: the claim at 794, 28.671404250907, is the side
+    #1362 states at 738, 27.671404250907, plus 1.
 
     The owner's rule on several reports at one count (result-import.md, "Several Reports
     at One Count"): each report in order is recorded "as long as each one is stronger than
@@ -55286,6 +55288,65 @@ issues:
     scores without coordinates; and the path into the n = 325 to 1024 partition. The stage
     4 review is think-1zns's (lane-r1418), run separately and blind; this lane reviewed
     nothing.
+
+    The stage 4 review is on main, recorded here on 24 December 2026 (think-40kf,
+    lane-t1385):
+    docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+    (lane-r1418, think-1zns; receipts in
+    packing/resources/web/de-winter-1418-review-2026-12-24/), merged in #1423 and made
+    against main at 6a8f656e9f on the source at 91e42d4063328cdf33bc66b3e1a76f2c9587a198.
+    Its verdict, as it states it: "all seventeen packings are valid, and each proves the
+    upper bound the issue states." Verified there: all seventeen on both exact routes,
+    this repository's verifier in GMP rationals on the Witness/v2 file and the clean-room
+    Fraction verifier on the integer certificate and on the Witness/v2 file, agreeing
+    exactly on the count, the side, the least wall clearance and the least pair gap, over
+    3,992,205 pairs with no touching pair; 85 of 85 control documents as planned,
+    seventeen unchanged rewritings accepted and 68 perturbed ones refused (F22); each
+    stated side the exact 12-place ceiling of the certified side, each "SquareMath value"
+    within 6.4e-15 of the standing side and each "Below SquareMath by" the exact gain
+    rounded at 8 places (F4). The exact gains against the standing sides, cut here at 12
+    places: 342, 0.002056881800; 370, 0.000360284425; 405, 0.002639478485; 409,
+    0.001398306332; 461, 0.004881171281; 553, 0.003525351578; 582, 0.002327502941; 635,
+    0.001309678644; 640, 0.003306392383; 643, 0.003192173052; 736, 0.004927242746; 759,
+    0.004151495454; 794, 0.009702890279; 918, 0.000622655163; 919, 0.005104249916; 970,
+    0.000903388768; 975, 0.003139888657; none is within the standing packing's contraction
+    margin (F7). The certificates are of two kinds (F5): the four at denominator 1e92
+    (342, 582, 794, 975) are not padded, with corners exactly on all four walls; the
+    thirteen at denominator 1e20 carry a margin, least pair gaps of 1.2e-16 to 6.1e-15 and
+    own contraction margins of 4.5e-15 to 2.0e-13, the stated side up to 8.6e-15 above the
+    enclosing side of the layout, and the 12-place figures do not depend on it. Against
+    other reports (F8): the new side is lower than every side on record, at 342 by
+    0.001793721699 against #1395; at 461 by 0.001411170452 against #1395, 0.003441819822
+    against #1369 and 0.004207157906 against the figure of #1281; at 970 and 975 by
+    0.000903006228 and 0.000254590274 against the sides on record for #1362; "Where a side
+    is on record, the new one is lower in every case." Identity and containment (F11,
+    F12): no new packing pairs with the standing one of its count; the new 461 pairs
+    square for square with the author's 461 of #1395 and the new 342 does not pair with
+    his 342; where the record holds a start the issue names, the measurement finds it, 219
+    of the 247 tilted squares of the new 794 in the record copy of avazaku's 973 and 263
+    of 266 of the standing 705 in the new 759. The two coincidences of digits: 582 and 736
+    agree after a shift of 3 to 9.4e-11, share a tilted region of about 43 squares "and
+    are not related by adding rows" (F13); 794 and the 738 of #1362 agree after a shift of
+    1 to 4.1e-13, a relation that "could not be measured", the new 794 lying mostly inside
+    the standing 973 (F14); every count has its own certificate and no bound is inferred
+    from another count (F16). Stated and not checked there: the "best public coordinates"
+    figure at nine counts, where it rests on packings the record does not hold (reproduced
+    at the other eight, F9), and the Kaggle scores at all seventeen (F10); the source's
+    programs were neither read nor run. Not measured: the attachment of #1362 answered
+    HTTP 403, so option D and identity against its 970 and 975, and the 794 against its
+    738, are not measured. Licence and credit, as the source states them (F18, F19): the
+    certificates, witnesses and figures of 794 and 919 are shared under CC BY-SA 4.0 by
+    the folder's NOTICE; Donart's 683, used in 405 and 970, has no licence file; other
+    sources are under CC BY 4.0 and Apache 2.0 and the repository is MIT; and at nine of
+    the ten counts where the issue names someone else's packing of the same count, the
+    manifest holds the standing packing under another name. It registers nothing; triage
+    stays pending, the result stays queued on think-d0nk, and every owner question stays
+    open, the review's twelve among them: report order against the Kaggle scores; report
+    order against the other queued reports; the author's own #1395 at 342 and 461; credit
+    of the starting packings' authors; licence acceptability; derived and related
+    constructions; kind; the margin of thirteen certificates; registration and its path;
+    the claim value of an imported witness; the AI statement; and a tool for lineage
+    across counts.
 - number: 1421
   title: 'Larger lower bounds for seven counts between 775 and 1015'
   author: JoostdeWinter

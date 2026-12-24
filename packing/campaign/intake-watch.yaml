@@ -5240,12 +5240,15 @@ repositories:
       digests by `git cat-file`; no file opened. Not imported, nothing retained, nothing
       checked, nothing run.
   - url: https://github.com/jlevy/squares
-    read_through: 56ee56a22e925b0c0d5155279bae1dbc64c1d72a
+    read_through: 466a11a5d380fd8e2b171c256fd753d41f9084fd
     read_on: '2026-12-24'
     note: >-
-      Main through #1400: the commits past the d3f703d read, ending in one merge of 24
-      December, #1400, a backfill of historical literature by another session. Nothing to
-      import from it in this pass. This pass (think-usv6) enters issues 1421 and 1422 with
+      Main through #1423: the commits past the d3f703d read, ending in two merges of 24
+      December, #1400, a backfill of historical literature by another session, and #1423,
+      the stage 4 review of issue 1418 by lane-r1418, a review document and the packet
+      packing/resources/web/de-winter-1418-review-2026-12-24. Neither changes a registry
+      record or a rung. Nothing to import from them; this pass records #1423 as a note on
+      entry 1418. This pass (think-usv6, think-40kf) also enters issues 1421 and 1422 with
       triage pending on think-pryh and think-dil7 and the reads of
       Hakkush-07/square-packing and JoostdeWinter/square-packing above. It changes no
       other triage state, no rung and no register field, and registers nothing.

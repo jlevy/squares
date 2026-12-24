@@ -8,8 +8,9 @@ outputs:
 reason: >-
   Enters issues 1418, 1421 and 1422 in packing/campaign/result-requests.yaml with triage
   pending, records there the comment of 24 December 2026 on issue 1410 and the stage 4
-  review of issue 1416 merged in pull request 1419 as notes on their entries, and adds to
-  packing/campaign/intake-watch.yaml the reads of JoostdeWinter/square-packing, of
-  Hakkush-07/square-packing and of main through pull request 1400. Registers no result,
-  changes no other triage state, rung, register field or claim status, and modifies no
-  paper content or layout. The paper keeps its current version (v0.2.7).
+  reviews of issues 1416 and 1418 merged in pull requests 1419 and 1423 as notes on their
+  entries, and adds to packing/campaign/intake-watch.yaml the reads of
+  JoostdeWinter/square-packing, of Hakkush-07/square-packing and of main through pull
+  request 1423. Registers no result, changes no other triage state, rung, register field
+  or claim status, and modifies no paper content or layout. The paper keeps its current
+  version (v0.2.7).
