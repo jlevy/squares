@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane K of 25 December 2026, second slice (lane-k-1225b, under think-sy2r):
+  enters issues 1449 and 1450 in packing/campaign/result-requests.yaml with triage
+  pending, the packing of 295 squares at (17 + 13√2)/2 posted by JoostdeWinter641 and
+  asa.jp's s(k² − 9) = k for every k ≥ 34, and adds to packing/campaign/intake-watch.yaml
+  two reads of JoostdeWinter/square-packing through 4d6eee8. Registers no result, changes
+  no other triage state, rung, register field or claim status, and modifies no paper
+  content or layout. The paper keeps its current version (v0.2.7).
