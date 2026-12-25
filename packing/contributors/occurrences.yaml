@@ -38843,6 +38843,66 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter three lower bounds 2026-12-25]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter three lower bounds 2026-12-25]'
+    field: /credit
+  expected_text: de Winter after Vachharajani, asa.jp, Karakus
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter three lower bounds 2026-12-25]'
+    field: /credit
+  expected_text: de Winter after Vachharajani, asa.jp, Karakus
+  start: 16
+  end: 28
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter three lower bounds 2026-12-25]'
+    field: /credit
+  expected_text: de Winter after Vachharajani, asa.jp, Karakus
+  start: 30
+  end: 36
+  label: asa.jp
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter three lower bounds 2026-12-25]'
+    field: /credit
+  expected_text: de Winter after Vachharajani, asa.jp, Karakus
+  start: 38
+  end: 45
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

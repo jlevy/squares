@@ -2853,6 +2853,15 @@ review.
   OR-18), with Stage 4 cover, orbit-count, and sampled-exclusion receipts in
   [web/lower-bounds-1363-1373-review-2026-12-23/](web/lower-bounds-1363-1373-review-2026-12-23/README.md).
 
+- **[de Winter three lower bounds 2026-12-25]** pins Joost de Winter’s strict lower
+  bounds $s(281) > 278171/16384$, $s(315) > 73467/4096$ and $s(316) > 147411/8192$, by
+  tables of weights on fine cells and grid lines checked by a branch-and-bound C program
+  changed from Hakan Karakuş’s eight-deletions checker, after Poojan Vachharajani,
+  asa.jp and Karakuş (`JoostdeWinter/square-packing@4d6eee8452be`,
+  `three_lower_bounds_dec25/`, MIT, no issue; import bead `think-jpdt`), retained in
+  [web/de-winter-three-lower-bounds-2026-12-25/](web/de-winter-three-lower-bounds-2026-12-25/README.md)
+  with its three guides pinned by digest under OR-18.
+
 - **Public Kaggle upper bounds at 46 counts (#1358 and #1362):** Stage 4 dual-route
   exact rational verification receipts (46/46 valid, queued for beyond-324 batch
   adoption under `think-31o1`, zero third-party witness bytes retained under OR-18) live

@@ -1,0 +1,12 @@
+== 281
+Board 556342/32768, mass 280.999799850712218...
+boxes 60000 (certified 51060) comparisons 720000 smallest (true - claimed) 1.676e-04, on certified boxes 1.676e-04
+lightest square found: weight 1 + 1.300168e-04 at x=1.997437 y=3.994873 tilt=0.00000 deg
+== 315
+Board 587736/32768, mass 314.999799898351544...
+boxes 60000 (certified 51328) comparisons 720000 smallest (true - claimed) 1.264e-04, on certified boxes 1.264e-04
+lightest square found: weight 1 + 1.300029e-04 at x=3.985840 y=11.953979 tilt=0.00000 deg
+== 316
+Board 589644/32768, mass 315.999970999431028...
+boxes 60000 (certified 50130) comparisons 720000 smallest (true - claimed) 4.884e-05, on certified boxes 4.884e-05
+lightest square found: weight 1 + 9.693456e-06 at x=3.514878 y=13.814338 tilt=44.42835 deg
