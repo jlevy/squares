@@ -25,8 +25,8 @@ reason: >-
   register field or claim status, and modifies no paper content or layout. Against
   cc75b65483: devtools.compare_paper_renders rendered the survey into empty site
   directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the
-  tree at cb04e7949f, with the replies, notes and ask after reviews A and B of PR 1452 and
-  the entry for 1453, and once with cc75b65483's copy of result-requests.yaml swapped in;
-  it was measured the same way at e87e65023e, 224daf7b52, b92b60cdf0 and 232aa75464
-  before. Its 43 files are byte-identical across the three renders each time. No PDF was
-  printed. The paper keeps its current version (v0.2.7).
+  tree at a30095a988, with the replies, notes and ask after reviews A, B and C of PR 1452
+  and the entry for 1453, and once with cc75b65483's copy of result-requests.yaml swapped
+  in; it was measured the same way at e87e65023e, 224daf7b52, b92b60cdf0, 232aa75464 and
+  cb04e7949f before. Its 43 files are byte-identical across the three renders each time.
+  No PDF was printed. The paper keeps its current version (v0.2.7).
