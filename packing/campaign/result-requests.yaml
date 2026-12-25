@@ -60145,18 +60145,23 @@ issues:
   - key: s315-lower-bound
     claim: >-
       s(315) > 73467/4096 = 17.936279296875, valid for all rotations: no 315 unit squares
-      fit in a square of side 73467/4096, by a weight on fine cells and on grid lines of
-      spacing 1 - 116/32768 over a board of side 18 whose total stays below 315 for every
-      placement, proved by the C checker of proofs/s315 (cover_315.txt).
+      fit in a square of side 73467/4096, 18 grid spacings of 1 − 116/32768, by a weight on
+      fine cells and on the grid lines (proofs/s315/cover_315.txt) under which every open
+      unit square inside weighs at least 1 and the whole square less than 315, checked by
+      the folder's verifier (verifier/verify.py with the C sources in verifier/src) for the
+      weight of the square, every upright square and every box of tilted squares.
     source: body
     not_registered: >-
-      The folder is retained at 4d6eee8452be668e85e58aa1da9be3ebe4be094e, the head when this
-      issue was read, in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/; the
-      bound is not registered and nothing has been run here. The proof rests on a changed
-      copy of #1424's C coverage checker, outside Lean, and whether a result resting on such
-      a checker is registered before that checker is audited is the owner's question
-      (think-6vw5). The registration is prepared on think-jpdt and waits on that answer; the
-      replay is think-tx37.
+      The folder was retained by pull request 1451 at
+      4d6eee8452be668e85e58aa1da9be3ebe4be094e, which is still the head of the repository,
+      in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/, with its SHA256SUMS
+      checked. The bound is not registered, and no checker has been run here. The checker
+      is a changed copy of #1424's C coverage checker, which has not been audited here, and
+      whether a result resting on such a checker is registered before the checker is
+      audited is the owner's question (think-6vw5). The registration is prepared on
+      think-jpdt and waits on that answer. What will be checked: a replay of the guided run
+      (93.4 s on two threads by the folder's log; think-tx37), and a review of the argument
+      and of the checker against #1424's.
     queued: true
     bead: think-jpdt
     blocked_on:
@@ -60181,7 +60186,7 @@ issues:
     think-jpdt has held its triage and import since. The issue cites that bead.
 
     What the issue claims and what the folder holds. The issue is about 315 alone: the folder
-    also proves s(281) > 278171/16384 and s(316) > 147411/8192, and the issue leaves them
+    also claims s(281) > 278171/16384 and s(316) > 147411/8192, and the issue leaves them
     out because #1447 claims s(281) = 17 and s(316) = 18, which are stronger. Those two
     bounds stay on think-jpdt with the rest of the folder, as the bead's triage proposed;
     the issue's scope is a fact for the owner's question, not a withdrawal the record acts
@@ -60193,9 +60198,10 @@ issues:
     Credit as stated: the method and the checker after Poojan Vachharajani, asa.jp (#1399)
     and Hakan Karakuş (#1424); Gemini Neon produced the bound from a proof for 316 made with
     GPT-6.3 Astra, and Claude Opus 5.6 repeated the complete check. The folder's NOTICE.md
-    names the checkers as changed copies of Karakuş's eight-deletions code at 182e923
-    (Apache-2.0, text CC BY 4.0), asa.jp's squares-k2-minus-8 checker at c393827 (MIT) and de
-    Winter's s476_proof (MIT).
+    says verifier/ and verify_all.py are changed copies of the programs in n316, and
+    n316/NOTICE.md names Karakuş's eight-deletions code at 182e923 (Apache-2.0, text CC BY
+    4.0) as the code those are changed from, with asa.jp's squares-k2-minus-8 checker at
+    c393827 (MIT) and de Winter's s476_proof (MIT) as predecessors.
 
     Where it stands. Stage 2 is done. Stage 3, T-532 for the folder's three bounds at V0/C0
     with S3 drafted, was prepared by lane-n-1225b and held by the coordinator, because
