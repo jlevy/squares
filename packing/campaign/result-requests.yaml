@@ -58068,8 +58068,7 @@ issues:
     nothing is adopted. No triage state, rung, bead or question changes. The
     acknowledgement of 25 December (16:39:24Z, issuecomment-8071327436) did carry it,
     posted after that review merged at 11:20:14Z on 24 December; the statement is marked
-    outdated on that reply, so check_requests counts a reply due and the next follow-up,
-    drafted from main, says what the record now holds. That follow-up is owed after pull
+    outdated on that reply, so the next follow-up, drafted from main, says what the record now holds. check_requests --report does not count it due, because replies_due returns nothing for an issue whose triage is pending once it has a reply, so this note and think-d0nk carry it. That follow-up is owed after pull
     request 1456 merges (stage 7).
 - number: 1421
   title: 'Larger lower bounds for seven counts between 775 and 1015'
