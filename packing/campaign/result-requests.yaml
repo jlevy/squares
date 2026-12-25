@@ -60328,3 +60328,119 @@ issues:
     resting on such a checker is registered before an audit is the owner's question
     (think-6vw5), the registration waits on think-jpdt, and what will be checked is the
     guided replay (think-tx37) and a review of the argument and checker.
+- number: 1454
+  title: 'Eight raised lower bounds: n = 52, 53, 54, 56, 73, 88, 89 and 90'
+  author: JoostdeWinter
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(n) ≥ L at n = 52, 53, 54, 56, 73, 88, 89 and 90, above T-440's
+    bounds at each count by 0.0034 to 0.0241, by weights on line segments at general
+    heights, checked by an exact integer program and optionally by a second one, in the
+    folder lower_bounds_dec22_lines of JoostdeWinter/square-packing, with Claude Opus 5.6
+    named for the work and GPT-6.3 Astra for the method and the second program. The
+    bounds are not registered.
+  read_through: '2026-12-25T21:38:44Z'
+  results:
+  - key: lower-bounds-52-to-90
+    claim: >-
+      s(52) ≥ 7.59788518, s(53) ≥ 7.67599426, s(54) ≥ 7.73856132, s(56) ≥ 7.8612148,
+      s(73) ≥ 8.89284678, s(88) ≥ 9.72604364, s(89) ≥ 9.7775365 and s(90) ≥ 9.82545282,
+      for unit squares rotated freely: for each count, weight is placed on straight
+      horizontal and vertical segments inside a board of that side, every unit square in
+      the board at any position and angle is claimed to contain weight at least T, and the
+      total weight is less than nT, so n disjoint unit squares do not fit
+      (witnesses/<n>.txt, PROOF.md). The folder's verify.py checks the file digests,
+      recomputes the weights with exact integers and covers all positions and angles with
+      the main program, src/check.cpp; with --cross it also runs the second, simpler
+      program, src/cross.cpp.
+    source: body
+    not_registered: >-
+      The folder was read at 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb, the head of the
+      repository, where it is unchanged since its only commit 7eb5478. It is not yet
+      retained here, the bounds are not registered, and no program in it has been run
+      here. Both programs are new: src/check.cpp was written for this package, and
+      src/cross.cpp follows the estimates of the 18 December package of #1325 with free
+      heights in place of a regular grid. Neither has been audited here, and whether a
+      result resting on a coverage checker outside Lean is registered before that checker
+      is audited is the owner's question (think-6vw5). What will be checked: a replay of
+      verify.py with --cross and the damage tests (about 0.36 CPU-hours by the folder's
+      figures; think-0u6g), and a review of the argument in PROOF.md and of both programs
+      against the audited checker of the 18 December package.
+    queued: true
+    bead: think-md5c
+    blocked_on:
+    - think-6vw5
+  beads: [think-md5c, think-0u6g]
+  answer_bead: think-md5c
+  replies: []
+  close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-md5c, lane-o-1225b,
+    under think-sy2r and coord-1225). The issue had no comment when read at 22:29:41Z, and
+    coord-1225 added the intake label at 22:21:21Z. No case label exists for these counts,
+    and none was made. The account JoostdeWinter (user id 31475448, author association
+    NONE) gives the credit name Joost de Winter.
+
+    The pin. The issue links the folder at tree/main of
+    https://github.com/JoostdeWinter/square-packing, whose head by `git ls-remote` at
+    22:22:22Z was 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb (22:16:04Z, "Add exact packings
+    of 704, 759 and 966 squares", which #1455 reports and which leaves the folder
+    unchanged). The folder's only commit is 7eb5478c23d8986731f4c5a09404d7e188d54be3
+    (21:37:10Z on 25 December 2026, "Add lower bounds for eight counts between 52 and
+    90"), 25 files and 505,988 bytes; its Git tree a2c9f357ae2827a4e5b22d8aa26a9353321e3732
+    is the same at the head. The README is dated 22 December 2026; the commit and the issue
+    are of 25 December.
+
+    What the folder claims. README.md and bounds.csv state the eight bounds and nothing
+    more: s(n) ≥ L, the conclusion the README and PROOF.md give, not a strict bound. Each
+    witness's first line gives the side as an integer in units of 10⁻⁹ (7597885180 at
+    52), so each L is the terminating decimal printed. PROOF.md states the argument: a
+    weight on segments with total C, every closed unit square inside the board containing
+    at least T, and C < nT, give s(n) ≥ L by a dilation step that removes contacts between
+    squares; the coverage of every centre and slope by boxes, interpolation and exact
+    chord bounds; and arithmetic in 64- and 128-bit integers. It says the chord and wall
+    estimates come from the packages of 16 and 18 December (CHARGES.md of
+    lower_bounds_dec18), where the lines formed a regular grid, and that here the heights
+    and knots can be any finite symmetric lists with the argument unchanged. The folder
+    also states that both programs passed for all eight counts and that tests/damage.py
+    refuses four damaged certificates. No claim in the folder is outside the issue's.
+
+    Against main. Each earlier lower bound in the issue's table is main's at that count:
+    T-440 (#1325 Claim B, V3/C3, S4) holds both lower lanes at all eight, by area-density
+    certificates of lower_bounds_dec18 checked by its cover.cpp, and no later register
+    entry or open report states a lower bound there. The gains are 0.01033659,
+    0.02405766, 0.02303478, 0.01528248, 0.00341485, 0.01574397, 0.02122263 and
+    0.01600478, as bounds.csv gives them, and each best packing the table gives is the
+    reported upper lane on main. The report-order rule is for upper bounds and does not
+    decide lower bounds. By the triage table this is one entry whose scope covers the
+    eight counts, as T-440 itself is, and T-440 keeps its claim.
+
+    The programs. verify.py (91 lines) drives src/check.cpp (299 lines), which the README
+    says was written for this package, and with --cross src/cross.cpp (122 lines). By its
+    header, cross.cpp's interpolation lemma, box recursion and rounding follow charges.cpp
+    of lower_bounds_dec18, with the heights and knots read from the witness. Compared line
+    by line with charges.cpp and replay.cpp, the two charge checkers of #1325, neither
+    file shares more than its includes, its assertion guard and two one-statement lines;
+    many of cross.cpp's names (Atom, Axis, Band, Box, Chord) are charges.cpp's. #1325's
+    Stage 4 review read charges.cpp and replay.cpp in full and ran them on the four exact
+    values of T-439; T-440's bounds at these counts rest on cover.cpp, a different
+    program. So no program this result rests on has been audited or run here.
+
+    Credit as stated. The README: "Claude Opus 5.6 (Anthropic) did the work under the
+    direction of Joost de Winter", and the method, the estimates and the second program
+    come from lower_bounds_dec18 (#1325), where "GPT-6.3 Astra (OpenAI) did that work";
+    the weighted sets build on Hiroaki Hosono, Hakan Karakuş and the project's
+    contributors. The folder is under Joost de Winter's MIT licence, and credits/ holds
+    the licence texts of the packages the second program builds on.
+
+    Where it stands. The validation is priced from the folder's figures: verify.py took
+    47 s of wall on two cores and 83 s of processor time for all eight counts, and --cross
+    about 10 minutes more on two cores, about 0.36 CPU-hours in all (think-0u6g, runnable,
+    not run). A clean-room recomputation of C < nT is a W7 slice with no tool yet, and no
+    first-party checker here decides the coverage of a line measure at every angle. The
+    retention and the registration are queued on think-md5c; the registration waits on
+    the owner's question of think-6vw5. The acknowledgement follows the merge of the pull
+    request that carries this entry (stage 7).
