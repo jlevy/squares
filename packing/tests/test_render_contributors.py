@@ -1089,21 +1089,31 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
 
     # Kearney & Shiu A-028, Ryu A-011 (\Rightarrow -> plain text without host arrow glyph),
     # and verified G-002 standing across both Hosono and de Winter profiles.
-    assert "3/(2k)^(1/3) + 3/(2k)^(2/3)" in pages["profiles/michael-j-kearney.html"]
     assert (
-        "implies c*(k) \u2265 \u230a0.06285 k^(1/3)\u230b"
+        "3/(2k)<sup>1/3</sup> + 3/(2k)<sup>2/3</sup>"
+        in pages["profiles/michael-j-kearney.html"]
+    )
+    assert (
+        "implies c*(k) \u2265 \u230a0.06285 k<sup>1/3</sup>\u230b"
         in pages["profiles/ryu-sungjoon.html"]
     )
     for path in ("profiles/hiroaki-hosono.html", "profiles/joost-de-winter.html"):
         assert re.search(
-            r'href="\.\./asymptotics\.html#G-002"[^>]*>G-002:[^<]*</a>[^<]*\(verified\)',
+            r'href="\.\./asymptotics\.html#G-002"[^>]*>G-002:[^<]*</a>(?:(?!</li>).)*\(verified\)</li>',
             pages[path],
         )
 
     # E16 / E26: Explicit non-author roles (formalization, verification, correction),
     # never "(refuted)" on a corrector's profile, and neutral short labels on pending claims.
-    assert "A-017: Formalization of c*(k) upper bound" in pages["profiles/evan-daniel.html"]
-    assert "A-038: Formalization of exact family" in pages["profiles/hiroaki-hosono.html"]
+    # A contributor who did less than the row states is credited with their own result.
+    assert (
+        "A-017: Lean formalization of Kevin Fang&#x27;s bound"
+        in pages["profiles/evan-daniel.html"]
+    )
+    assert (
+        "A-038: Alternate Lean proof of s(k<sup>2</sup> - 3) = k"
+        in pages["profiles/hiroaki-hosono.html"]
+    )
     assert "G-002: Verification of " in pages["profiles/joost-de-winter.html"]
     for corrector_profile in (
         "profiles/hakan-karakus.html",
@@ -1120,7 +1130,7 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
         assert sec is not None
         assert "(refuted)" not in sec.group(0)
         assert "(proof flawed)" not in sec.group(0)
-        assert "(erratum correction)" in sec.group(0)
+        assert "erratum correction" not in sec.group(0)
         assert "Correction to " in sec.group(0)
 
     for pending_profile in (
@@ -1257,7 +1267,8 @@ def test_round5_profile_credits_keep_initials_balanced_parens_and_roles() -> Non
     """E-004 keeps 'David R. MacIver' and balanced parens; G-015/A-038/G-016 polish holds."""
     asym = load_yaml(render_contributors.ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
     gen = load_yaml(render_contributors.GENERAL_YAML.read_text(encoding="utf-8"))
-    by_person = render_contributors.asymptotic_credits_by_profile(asym, gen)
+    results = load_yaml(render_contributors.RESULTS.read_text(encoding="utf-8"))["results"]
+    by_person = render_contributors.asymptotic_credits_by_profile(asym, gen, results)
 
     for slug in ("david-r-maciver", "evan-daniel", "hiroaki-hosono"):
         e004 = next(c for c in by_person[slug] if c.entry_id == "E-004")
@@ -1269,11 +1280,57 @@ def test_round5_profile_credits_keep_initials_balanced_parens_and_roles() -> Non
     assert ". (" not in g015.detail
 
     a038_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "A-038")
-    assert "Formalization of exact family" in a038_hosono.label
+    assert (a038_hosono.detail, a038_hosono.standing) == ("T-250, V0/C0", "reported")
 
     g016_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "G-016")
-    assert g016_hosono.label.startswith("G-016: Formalization of ")
+    assert g016_hosono.label == (
+        "G-016: Partial Lean formalization of global uniqueness at n = 11"
+    )
+    assert "17" not in g016_hosono.label + g016_hosono.detail
+    assert (g016_hosono.detail, g016_hosono.standing) == ("T-452, V0/C1", "reported")
+    jatloe = next(c for c in by_person["jatloe"] if c.entry_id == "A-039")
+    assert (jatloe.detail, jatloe.standing) == ("T-245, V0/C0", "reported")
+    # The row's own provers keep the row's title and standing.
+    g016_drtorkal = next(c for c in by_person["drtorkal"] if c.entry_id == "G-016")
+    assert g016_drtorkal.standing == "verified"
+
+    # An erratum keeps its caveat, and its year is stated once.
+    e002_bui = next(c for c in by_person["hong-duc-bui"] if c.entry_id == "E-002")
+    assert "itself stands via independent proofs" in e002_bui.detail
+    assert not e002_bui.detail.endswith("(2025)")
 
     g005_bui = next(c for c in by_person["hong-duc-bui"] if c.entry_id == "G-005")
     assert "\\" not in g005_bui.label
     assert "\\" not in g005_bui.detail
+
+
+@pytest.mark.parametrize("abbreviation", ["Thm. 2", "Fig. 3", "e.g. n = 5", "Bui et al. gave"])
+def test_a_related_results_first_sentence_keeps_its_abbreviations(abbreviation: str) -> None:
+    row = {
+        "id": "A-907",
+        "actor": "W",
+        "result": f"By {abbreviation} the bound holds. A second sentence.",
+        "contributors": ["mira"],
+    }
+    credited = render_contributors.asymptotic_credits_by_profile({"related_results": [row]}, {})
+    assert credited["mira"][0].detail == f"By {abbreviation} the bound holds"
+
+
+def test_credit_mathematics_is_set_as_html_and_escaped() -> None:
+    article = render_contributors.contributor_article(
+        load_contributors().by_id["mira"],
+        (),
+        results=(),
+        asymptotics={
+            "mira": (
+                render_contributors.AsymptoticCredit(
+                    entry_id="A-908",
+                    label="A-908: delta_k < K^(3/8)",
+                    detail="alpha_i on k^2 and 10^-5 <b>",
+                    standing="correction",
+                ),
+            )
+        },
+    )
+    assert "\u03b4<sub>k</sub> &lt; K<sup>3/8</sup></a>" in article
+    assert "\u03b1<sub>i</sub> on k<sup>2</sup> and 10<sup>-5</sup> &lt;b&gt;</li>" in article
