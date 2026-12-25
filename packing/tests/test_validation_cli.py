@@ -82,6 +82,8 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # Wave 2B (2026-12-19): T-436 (n = 19, preserving T-194 on reported lane), T-437 (114,
 # 137, 162, 189), and T-439 (218, 249, 282, 317) close 9 newly reported-proved cases
 # (+1 in 1..100, +5 in 1..200, +9 in 1..324 and 1..1024).
+# Wave 5B (2026-12-23): T-464 (n = 30, V3/C2), T-465 (n = 28, V0/C1) and T-466 (n = 38,
+# V0/C1) close three counts in this lane only (+3 in every corpus).
 # 2026-12-25: T-530 (n = 43) and T-531 (n = 248) at V0/C0 close two counts in this lane
 # only (+1 in 1..100 and 1..200, +2 in 1..324 and 1..1024).
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
