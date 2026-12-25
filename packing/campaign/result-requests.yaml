@@ -49156,7 +49156,7 @@ issues:
     comments by the author on 16 December (09:02:47Z, 10:15:56Z and 17:44:49Z)
     replace the packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller
     stated sides, in the same folder at later commits.
-  read_through: '2026-12-23T17:02:30Z'
+  read_through: '2026-12-25T09:42:06Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49675,6 +49675,28 @@ issues:
     kind of each result, which option D's measurement (devtools.contraction_margin, not run)
     would settle, (c) how the Kaggle comparison is recorded, (d) the retention and licence
     of the Kaggle-derived inputs, and of (g) whether any earlier version is recorded.
+
+    The author's comment of 25 December 2026 (09:42:06Z, issuecomment-8062566842), read
+    that day (think-h5ct, lane-j-1225); read_through moves to it. It reads in full: "Could
+    you confirm that the eleven packings of this issue are part of the next joint upload
+    (think-31o1)? Your notes of 17 December say that the task does not list these counts
+    yet. The case page for 1000 still shows a verified side of 32, and the accepted packing
+    has side 31.996790888867." It reports no result, states no new side and carries no
+    attachment. It asks the project about the state of the publish, which a reply answers,
+    so it is not entered as an ask. Against the record, as facts. "Your notes of 17
+    December" are this entry's paragraph on the reply of 17 December, which found that
+    think-31o1, as the tracker held it that day, named none of this issue's counts. Its
+    description, as read on 25 December, lists all eleven at 4d837b77, with "inject claim
+    blocks on 8 pinwheels; check Kaggle licence notes on 735/912/978", as the triage above
+    records; its title still names #1269, #1270 and #1271 alone, and it is open, claimed by
+    no one and last updated on 23 December. The publish has not run:
+    packing/storage/published-partitions.yaml still pins corpus/n-325-1024/witnesses/v1 and
+    posters/n-1-1024/v12, so the standing witness at 1000 is the integer grid of side 32, as
+    the reply of 17 December and the review's F11 say, and 31.996790888867 is the bound of
+    the second version at 1000, which the review found valid and which nothing has
+    registered or adopted. The case page itself was not fetched. No result, side,
+    verification or triage changes. The licence check that think-31o1 names at 735, 912 and
+    978 is question (d) above; the comment answers none of (a) to (d) or (g).
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -53503,7 +53525,7 @@ issues:
     by the issue. It says all four sides are level with the Kaggle per-puzzle leaderboard of 21 December
     2026 within 3e-11, where others reached them earlier with coordinates that are not public, makes no
     priority claim over them, and says Claude Opus 5.6 did the work.'
-  read_through: '2026-12-23T15:43:30Z'
+  read_through: '2026-12-25T07:48:36Z'
   results:
   - key: n593-upper
     claim: s(593) <= 24.815407554092 (rounded up at 12 places), stated as 0.00214987 below the SquareMath
@@ -53711,7 +53733,26 @@ issues:
     digits. (5) close_when in this entry reads as triage wrote it, and the reply names the
     partition''s publication as what the issue waits on. Whether the reply''s rung and
     acceptance become the record''s is the owner''s, with the questions above: triage
-    stays pending, the four results stay queued on think-zp5u, and nothing is registered.'
+    stays pending, the four results stay queued on think-zp5u, and nothing is registered.
+
+    The answer to the reply''s question, read on 25 December 2026 (think-h5ct,
+    lane-j-1225); read_through moves to it. The comment of 07:48:36Z
+    (issuecomment-8060155947) is by the account JoostdeWinter (user id 31475448), not by
+    JoostdeWinter641, which opened the issue, and reads in full: "Yes, both accounts are
+    mine. Please credit JoostdeWinter641 and JoostdeWinter under the same profile, Joost de
+    Winter." It reports no result, states no side and carries no attachment. Against the
+    record, as facts: the same account made the same statement on #1214
+    (issuecomment-7681013145, 13 December 2026), which that entry reads as confirming
+    JoostdeWinter641 as his account, and in the body of #1438 of 24 December ("The accounts
+    JoostdeWinter and JoostdeWinter641 are both mine."). Its request to credit both
+    accounts under one profile is not entered as an ask: it answers the project''s question,
+    and it comes from an account other than the one that opened the issue. It is recorded
+    as the person''s own statement. Whether this entry and #1366''s record the two accounts
+    as one author, Joost de Winter, is the owner''s, in think-zp5u and think-bpb5, and how a
+    person''s statement of identity enters the contributor records is think-3gdu''s (#1438).
+    The question at 735, whether this packing replaces #1278''s or follows it by report
+    order, and every other owner question above stay open. Triage stays pending and the
+    four results stay queued on think-zp5u.'
 - number: 1366
   title: 's(464) ≤ 21.976800836198, s(509) ≤ 22.985368650718 and s(817) ≤ 28.983614747965: smaller certified
     upper bounds'
@@ -57815,9 +57856,11 @@ issues:
     (two files), #1422 and #1432, that the intake notes record as refused with HTTP 403 or
     that carry the same kind of link, says the links work in a normal browser, and asks
     that they be read as the files of #1358 and #1362 were, or downloaded once by hand, and
-    which place the project prefers for such files in future. It reports no result of its
-    own. Triage is pending and nothing is fetched.
-  read_through: '2026-12-24T13:04:14Z'
+    which place the project prefers for such files in future. A comment of 25 December
+    adds the attachment of #1443 to the list and asks that the files be downloaded by hand
+    and passed to the intake. It reports no result of its own. Triage is pending and
+    nothing is fetched.
+  read_through: '2026-12-25T09:45:18Z'
   results: []
   asks:
   - what: >-
@@ -57830,12 +57873,19 @@ issues:
     state: queued
     source: body
     bead: think-dx1y
+  - what: >-
+      Add the attachment of #1443, Nevska-Seven-Refined.zip, to the list, and download the
+      files by hand and pass them to the intake.
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1436#issuecomment-8062632638
+    bead: think-dx1y
   beads: [think-dx1y]
   answer_bead: think-dx1y
   replies: []
   close_when: >-
-    Each of the six files is obtained or its disposition is recorded on its own issue, and
-    a reply on GitHub says where contributors should put such files.
+    Each of the seven files, the body's six and the one of #1443 its comment adds, is
+    obtained or its disposition is recorded on its own issue, and a reply on GitHub says
+    where contributors should put such files.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
     the issue had no comment and no label when read at 06:30Z. It is a request about other
@@ -57880,6 +57930,28 @@ issues:
     Open in think-dx1y, not decided here: who fetches the six files and by what route, each
     file's retention and import then belonging to the bead of its own issue; and the answer
     on where contributors should put files, together with #1439's point 5.
+
+    The author's comment of 25 December 2026 (09:45:18Z, issuecomment-8062632638), read
+    that day (think-h5ct, lane-j-1225); read_through moves to it, and its request is the
+    third ask above. It reads: "Please add #1443 to this list. Your intake notes of 25
+    December say that its zip file could not be downloaded either (HTTP 403). All the files
+    can be downloaded in a normal browser. Could you download them by hand and pass them to
+    the intake? The archives of #1358 and #1362 were also refused at first and were read
+    later." It then lists the files by name, with no links: "#1443:
+    Nevska-Seven-Refined.zip", "#1279: Squares-1279.zip", "#1422: Squares-53.zip", "#1432:
+    Squares-34.zip" and "#1402 and #1405: the zip files of Tessera". It reports no result,
+    carries no attachment and does not repeat the question of where to put files, which
+    stays queued. Against the record, as facts: the notes it cites are #1443's entry on this
+    pass's branch (pull request 1445, not yet on main), which records
+    https://github.com/user-attachments/files/36821104/Nevska-Seven-Refined.zip as requested
+    once on 25 December and answered HTTP 403, with nothing measured; #1443's import is
+    think-764l's, and the archive is the only place its certificates are. The list names the
+    same six files as the body, the three of #1402 and #1405 in one line, and adds #1443's,
+    so seven are now asked for. #1279's comment of 24 December and #1432 are outside this pass (draft
+    pull request 1437), and this lane read neither. No file was requested by this read.
+    Whether someone downloads the files by hand and passes them on, the one route the
+    comment now asks for where the body offered two, is the owner's in think-dx1y, as
+    before; each file's import stays with its own issue's bead.
 - number: 1438
   title: 'Contributor profiles: 185 registered results are missing, for 30 people'
   author: JoostdeWinter
@@ -58034,10 +58106,12 @@ issues:
     squares up to symmetry, with an alternative analytic proof of s(5) ≥ 2 + 1/√2 that uses
     no unavoidable points and the central-disk theorem it rests on. A comment by Joost de
     Winter attaches a one-page shorter proof by GPT 6.3 Astra and says the disk theorem
-    holds for every positive radius. Main holds s(5) and the local rigidity of Göbel's
-    packing at fixed side, and says global uniqueness is not established. Triage is
-    pending: both PDFs were refused, and nothing is retained, checked or registered.
-  read_through: '2026-12-24T22:48:37Z'
+    holds for every positive radius; on 25 December he declined Karimi's proposal of a
+    joint paper and left him free to use that proof, naming GPT 6.3 Astra. Main holds s(5)
+    and the local rigidity of Göbel's packing at fixed side, and says global uniqueness is
+    not established. Triage is pending: both PDFs were refused, and nothing is retained,
+    checked or registered.
+  read_through: '2026-12-25T07:48:18Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -58138,6 +58212,20 @@ issues:
     uniqueness entry and a simplification of T-237, or one entry; whether de Winter's
     one-page proof and his disk theorem for every radius are recorded, and with what
     credit; and the credit line, Mohsen Karimi with his ORCID.
+
+    Joost de Winter's comment of 25 December 2026 (07:48:18Z, issuecomment-8060149601),
+    read that day (think-h5ct, lane-j-1225); read_through moves to it. It answers Karimi's
+    proposal of 24 December (22:48:37Z) and reads in full, between greeting and signature:
+    "Thank you for the kind proposal. I have to decline because of other work. You are
+    welcome to use the one-page proof in your paper. Please mention there that GPT 6.3
+    Astra developed it." It is addressed to Karimi, asks nothing of the project, reports no
+    result, states no side and carries no attachment, so no claim, triage, pricing or bead
+    changes. As de Winter's own statement, it bears on the owner's question above of how
+    the one-page proof is recorded and credited: he again names GPT 6.3 Astra as its maker,
+    as his comment of 24 December (19:59:49Z) did, declines to be a co-author of Karimi's
+    paper and lets Karimi use the proof there. Whether a later version of Karimi's preprint
+    carries it is not stated, and the record would read that version once one is pinned.
+    Nothing is decided here.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
