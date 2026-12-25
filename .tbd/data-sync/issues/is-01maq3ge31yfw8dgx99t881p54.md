@@ -5,7 +5,7 @@ title: "Validation: replay de Winter's three lower bounds at 281, 315 and 316 (t
 kind: task
 status: open
 priority: 2
-version: 3
+version: 4
 delegate: null
 labels:
   - validation
@@ -13,7 +13,7 @@ labels:
 dependencies: []
 parent_id: is-01maq19seaypke07nhwdgj7gy3
 created_at: 2026-12-25T17:20:49.761Z
-updated_at: 2026-12-25T18:38:03.701Z
+updated_at: 2026-12-25T18:59:37.707Z
 ---
 Stage 4 replay of Joost de Winter's three lower bounds, three_lower_bounds_dec25/ of JoostdeWinter/square-packing at 4d6eee8452be (no issue), retained in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/ and registered as reported under the import bead think-jpdt (epic think-sy2r). The entry's unfinished_confirmations name this bead.
 
@@ -30,3 +30,5 @@ Stage 4 replay of Joost de Winter's three lower bounds, three_lower_bounds_dec25
 ## Notes
 
 2026-12-25 18:50Z (coord-1225, after review B1 of PR 1451): correction to the replay route. verify_all.py checks all 39 SHA256SUMS lines, the three guides among them, before it reads the mode, so on the retained copy `verify_all.py full` stops for want of the guides at 281 and 315. A guide-free replay there runs `python3 -B verifier/verify.py proofs/sN/cover_N.txt --target N full` per count and compares the printed SHA256 with SHA256SUMS by hand; n316/verify.py falls back to full and reads no manifest. A guided replay fetches the guides from the pin first. The packet README says so since b466952a4d.
+
+2026-12-25 19:10Z (coord-1225, after review C1 and C5 of PR 1451): the 18:50Z note is inexact, and this replaces it. verify_all.py parses its mode, then in every mode hashes every file SHA256SUMS lists, so without the guides it stops at the first guide line (n316/guide.xz) before either proof starts. A guide-free replay from the retained copy runs, in the folder: `grep -v 'guide\.xz$' SHA256SUMS | sha256sum -c` (36 lines, the programs among them); then `python3 -B verifier/verify.py proofs/sN/cover_N.txt --target N full` for N = 281 and 315, comparing the printed SHA256 with SHA256SUMS; and `python3 -B n316/verify.py` (full by default when no guide is present; it checks its own table digest and reads no manifest). The packet README says so since the commit after b466952a4d.
