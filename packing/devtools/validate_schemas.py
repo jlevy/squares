@@ -622,6 +622,18 @@ def asymptotic_register_checks(
                     f"{where}: contributor_roles names slugs not in contributors: "
                     f"{unknown_role_slugs}"
                 )
+        row_results = {
+            *(row.get("result_ids") or []),
+            *(row.get("alternate_result_ids") or []),
+        }
+        for slug, credit in (row.get("contributor_credits") or {}).items():
+            if slug not in contributors:
+                errs.append(f"{where}: contributor_credits names {slug!r}, not a contributor")
+            if credit.get("result_id") not in row_results:
+                errs.append(
+                    f"{where}: contributor_credits for {slug!r} cites "
+                    f"{credit.get('result_id')}, not one of the row's results"
+                )
         review_paths: list[str] = []
         if row.get("review_artifact"):
             review_paths.append(str(row["review_artifact"]))

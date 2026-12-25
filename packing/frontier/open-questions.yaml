@@ -80,7 +80,7 @@ questions:
       (2024 thesis / 2026 arXiv, T-500) (3/5) answered the 2009 upper-exponent drop. Note:
       Karakuş's constant is ineffective, none has this project's V4/C4 record (mechanized
       evidence, two retained adversarial reviews, and a human oversight record), and
-      separately the 2025-2026 results remain unrefereed preprints or repositories.
+      separately the 2025-2026 bounds remain unrefereed preprints or repositories.
     lean_conjecture:
       symbol: ThreeFifthsWaste
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
@@ -145,8 +145,8 @@ questions:
     current_state: >
       Neither Bui (2025, T-499 V3/C1) nor McClenagan (2024 thesis / 2026 arXiv, T-500 V3/C1)
       states an explicit constant C or threshold x_0, and neither is formalized in Lean or
-      refereed. Wang, Dong, and Li (2016, T-496) (16 sqrt(2) + 38) x^{5/8} remains the
-      strongest published / reviewed upper bound with an explicit constant (no explicit x_0
+      refereed. Wang, Dong, and Li (2016 arXiv preprint, T-496) (16 sqrt(2) + 38) x^{5/8}
+      remains the strongest reviewed upper bound with an explicit constant (no explicit x_0
       printed). In pending intake (A-045, think-c2ve, unreviewed), Hakan Karakuş's pinned
       Lean commit 6e51f3b4 reports W_3(L) <= 1800 L^{3/5} and unrestricted W(L) <= 1800 L^{3/5}
       for L >= 2000^5; if verified at Stage 4, that would supply an explicit constant at the
@@ -605,7 +605,7 @@ questions:
       V3/C3/S4 via Joost de Winter's fast C++17+GMP verification T-456 (#1350, 0.11 CPU-h fast /
       1.51 CPU-h UBSan across all 34 families). None of the asymptotic theorems carries this
       project's V4/C4 record (mechanized evidence, two retained adversarial reviews, and a
-      human oversight record); separately, the 2025-2026 results remain unrefereed preprints
+      human oversight record); separately, the 2025-2026 bounds remain unrefereed preprints
       or repositories (whereas older literature such as Kearney-Shiu T-494 and Arslanov et al.
       T-517 is journal-refereed at V3/C1).
     dynamic_metric: v4_c4_gap

@@ -242,7 +242,7 @@ theorems:
     evidence_class: review_audited
     review_artifact: docs/project/reviews/review-2026-11-01-filled-end-lemma.md
     repo_refs: [packing/resources/web/karimi-records-2026-10-31/README.md]
-    note: "Mohsen Karimi's retained record sets (ad8b094; v5.0 #836 and V2.0 filled-end #847) instantiate Sungjoon Ryu's L-shaped packing with independent per-n widths, tilt angles t = tan(theta/2), and phases, plus Evan Daniel's axis-parallel band-end layers written as in Kevin Fang's Theorem A note. All 5,308 v5 rows passed both maintained exact routes and all 5,134 V2.0 rows passed the Stage 4 filled-end lemma review (docs/project/reviews/review-2026-11-01-filled-end-lemma.md); awaiting the beyond-1024 walk (think-llit) for formal upper-bound registration. Unlike Göbel's and Friedman's fixed-angle strip families, Karimi's L-families optimize tilt per count and are not covered by X-049: near-integer members waste ~5.2 sqrt(K) (competing with deficiency bounds such as Hosono's ceil(25 K^{3/8}) - 2), whereas mid-interval members waste ~K."
+    note: "Mohsen Karimi's retained record sets (ad8b094; v5.0 #836 and V2.0 filled-end #847) instantiate Sungjoon Ryu's L-shaped packing with independent per-n widths, tilt angles t = tan(theta/2), and phases, plus Evan Daniel's axis-parallel band-end layers written as in Kevin Fang's Theorem A note. All 5,308 v5 rows passed both maintained exact routes and all 5,134 V2.0 rows passed the Stage 4 filled-end lemma review (docs/project/reviews/review-2026-11-01-filled-end-lemma.md); awaiting the beyond-1024 walk (think-llit) for formal upper-bound registration. Unlike Göbel's and Friedman's fixed-angle strip families, Karimi's L-families optimize tilt per count and are not covered by X-049: near-integer members waste ~5.2 sqrt(K) (competing with the sqrt k deficiency bounds of Daniel, A-019, and Fang, A-020, the smallest at these k), whereas mid-interval members waste ~K."
 
   - id: G-012
     theme: algebraicity_and_compactness
@@ -315,6 +315,10 @@ theorems:
     contributors: [walter-trump, manasseh-ahmed, joshua-levy, drtorkal, hiroaki-hosono]
     contributor_roles:
       hiroaki-hosono: formalization
+    contributor_credits:
+      hiroaki-hosono:
+        label: Partial Lean formalization of global uniqueness at n = 11
+        result_id: T-452
     year: 2026
     status: verified
     result_ids: [T-060, T-112, T-417, T-418, T-419]

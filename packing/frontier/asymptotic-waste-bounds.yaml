@@ -24,7 +24,7 @@ open_problem: >
   c = 1/10 and refuting Challenges 1 and 2 for every fixed c > 0). The constant is
   ineffective (compactness), and none of the asymptotic theorems carries this project's
   V4/C4 record (mechanized evidence, two retained adversarial reviews, and a human
-  oversight record; separately, the 2025-2026 results remain unrefereed preprints or
+  oversight record; separately, the 2025-2026 bounds remain unrefereed preprints or
   repositories); separately, Karakuş's unreviewed pending commit 6e51f3b4 (think-c2ve, A-045)
   reports explicit upper bounds W_2(L) <= 36 L^{2/3} (L >= 4,000,000^3),
   W_3(L) <= 1800 L^{3/5} (L >= 2000^5), and unrestricted W(L) <= 1800 L^{3/5}
@@ -151,7 +151,7 @@ upper_bounds:
       transcription carried until 2026-10-02 (D-515) is not in its PDF.
   - id: A-004
     actor: W
-    regime: "All large x (best published explicit constant; pending Karakuş 6e51f3b claims 1800 L^{3/5} for L >= 2000^5)"
+    regime: "All large x (best explicit constant, 2016 arXiv preprint; pending Karakuş 6e51f3b claims 1800 L^{3/5} for L >= 2000^5)"
     display_bound: "W(x) \\le (16\\sqrt{2} + 38)\\,x^{5/8}"
     effectiveness: explicit
     standing: historical
@@ -170,8 +170,8 @@ upper_bounds:
       and again at the end of the proof of part (i)). No threshold x_0 is printed,
       although the construction's dimensions are fixed only up to asymptotic
       equivalence (m ~ x^{3/4}), so the inequality is not stated for any particular
-      range of x. Remains the strongest published / reviewed explicit-constant upper
-      bound on W(x); Karakuş's pending unreviewed commit 6e51f3b4 (A-045, think-c2ve)
+      range of x. An arXiv preprint, it remains the strongest reviewed explicit-constant
+      upper bound on W(x); Karakuş's pending unreviewed commit 6e51f3b4 (A-045, think-c2ve)
       reports an explicit W(L) <= 1800 L^{3/5} for L >= 2000^5.
   - id: A-005
     actor: W
@@ -945,6 +945,10 @@ deficiency_upper_bounds:
     contributor_roles:
       kevin-fang: author
       evan-daniel: formalization
+    contributor_credits:
+      evan-daniel:
+        label: Lean formalization of Fang's Theorem 2
+        result_id: T-236
     bound: >-
       REPORTED: c*(k) <= k - 1 - F(k) for every integer k >= 15 (Theorem 2), in particular
       c*(k) <= k - 2 (Theorem 1), where c*(k) = max{c : s(k^2-c) = k}. Theorem 1 packs
@@ -989,8 +993,9 @@ deficiency_upper_bounds:
           - 1, reported on 18 October, and the tie stays with this earlier report; at 35 and
           from 40 Daniel's bound is smaller, and Kevin Fang's Theorem A of 24 October, which
           ties it at 40 and 41, from 42. Hiroaki Hosono's (wand125) uniform
-          ceil(25 k^{3/8}) - 2 for k >= 2 (14 December) exceeds T-163 on the entire window
-          and overtakes Daniel's bound from k = 145,265. Before Daniel's and Fang's sqrt k
+          ceil(25 k^{3/8}) - 2 for k >= 2 (14 December) exceeds T-163 on the entire window,
+          is first smaller than Daniel's bound at k = 143,652, and is smaller at every k
+          from 145,265. Before Daniel's and Fang's sqrt k
           rows the window was 15 to 68 and 70 to 75, with ties at 69 and 76 that stay with
           Ryu's Theorem 1.3. From 91 a tail lemma decides every k. A comparison of
           theorem-wide statements, not of finite certificates.
@@ -1094,7 +1099,7 @@ deficiency_upper_bounds:
       web/evand-fang-ryu-lean-2026-10-18/, not built here (think-ahr2, think-dgrc).
   - id: A-019
     actor: c_star
-    regime: "Mid-range leader (leads all theorem-wide bounds at k = 7..8, 10..14, 35, and 40..44; trades lead with Fang Thm A from k = 45; last strict win over Hosono at 144,725 and last tie at 145,264, as endpoints; Hosono first beats Daniel at 143,652)"
+    regime: "Mid-range leader (leads all theorem-wide bounds at k = 7..8, 10..11, 35, and 40..44; trades lead with Fang Thm A from k = 45; last strict win over Hosono at 144,725 and last tie at 145,264, as endpoints; Hosono first beats Daniel at 143,652)"
     display_bound: "c^*(k) \\le 4\\lceil\\sqrt{2k - 7}\\rceil - 1 \\ (k \\ge 7)"
     short_title: "c^*(k) \\le 4\\lceil\\sqrt{2k - 7}\\rceil - 1"
     effectiveness: explicit
@@ -1132,8 +1137,10 @@ deficiency_upper_bounds:
       every k >= 7 but 9, where they tie; smaller than Kevin Fang's T-163 at k = 35 and from
       40, tied at 34 and 39, where the tie stays with T-163's earlier report, and larger at
       15-33 and 36-38. Of this register's other statements, the next row aside, it is
-      strictly the smallest at k = 35 and at every k from 40 to below 1.6*10^7 but Ryu's
-      Theorem 1.6 values at 10^5, 10^6 and 10^7.
+      strictly the smallest at k = 35 and at every k from 40 to 143,116 but Ryu's Theorem
+      1.6 value at 10^5. Hosono's later ceil(25 k^{3/8}) - 2 (A-024) ties it first at
+      143,117, is first smaller at 143,652, and is smaller at every k from 145,265
+      (deficiency_family.leader_summary).
     complementary_case: >-
       Kevin Fang's later Theorem A (next row), ceil(sqrt(32k)), is smaller at 495,210 of
       7 <= k < 10^6; this row is smaller at 255,215 and keeps the 249,568 ties as the earlier
@@ -1211,7 +1218,9 @@ deficiency_upper_bounds:
       tied at 12 and 13; smaller than T-163 from 42, tied at 40 and 41; smaller than Evan
       Daniel's earlier 4 ceil(sqrt(2k-7)) - 1 (previous row) at 495,210 of 7 <= k < 10^6,
       tied at 249,568 and larger at 255,215. Strictly the least statement of the family at
-      346,919 of 42 <= k <= 702,000.
+      70,263 of 42 <= k <= 702,000 (deficiency_family.leader_summary); the 24 October
+      receipt's 346,919 predates Hosono's bound (A-024), which is smaller at every k from
+      145,265.
     complementary_case: >-
       Evan Daniel's earlier bound (previous row) is smaller at 255,215 of the k below 10^6
       and keeps the 249,568 ties as the earlier report; T-163 is smaller at 15 to 39 and
@@ -1622,10 +1631,10 @@ fixed_deficit_families:
   - id: A-038
     deficit: 3
     theorem_range: All k >= 3 (uniform V3/C3 proof for k >= 6; k = 3, 5, 6 anchors V3/C0)
-    small_k_status: "Complete (k = 3 Kearney-Shiu T-469 V3/C0; k = 4, 7 Bentz 2010; k = 5, 6 Bentz 2016 T-471 V3/C0; uniform k >= 6 T-064 V3/C3)"
+    small_k_status: "Complete (k = 3 Kearney-Shiu T-469 V3/C0; k = 4 Bentz 2010 T-006 V3/C3, k = 7 Bentz 2010; k = 5, 6 Bentz 2016 T-471 V3/C0; uniform k >= 6 T-064 V3/C3)"
     standing: verified
-    proof_route: "Evan Daniel Valid7 periodic cover + Lean reduction (T-064, V3/C3 for all k >= 6); published small-k anchors T-469 (Kearney-Shiu s(6) = 3, V3/C0) and T-471 (Bentz 2016 s(22) = 5 and s(33) = 6, V3/C0); Hosono alternate Lean proof T-250 (V0/C0)."
-    result_ids: [T-064, T-469, T-471]
+    proof_route: "Evan Daniel Valid7 periodic cover + Lean reduction (T-064, V3/C3 for all k >= 6); published small-k anchors T-469 (Kearney-Shiu s(6) = 3, V3/C0), T-006 (Bentz 2010 s(13) = 4, V3/C3) and T-471 (Bentz 2016 s(22) = 5 and s(33) = 6, V3/C0); Hosono alternate Lean proof T-250 (V0/C0)."
+    result_ids: [T-006, T-064, T-469, T-471]
     alternate_result_ids: [T-250]
     contributors: [evan-daniel, hiroaki-hosono, wolfram-bentz, michael-j-kearney, peter-shiu]
     contributor_roles:
@@ -1634,6 +1643,10 @@ fixed_deficit_families:
       wolfram-bentz: author
       michael-j-kearney: author
       peter-shiu: author
+    contributor_credits:
+      hiroaki-hosono:
+        label: Alternate Lean proof for every k >= 6
+        result_id: T-250
     note: Complete for every k >= 3; derived rung V3/C0 reflects the historical literature anchors T-469 and T-471 (V3/C0) at k = 3, 5, 6, while T-064 independently settles all k >= 6 at V3/C3.
 
   - id: A-039
