@@ -15,6 +15,26 @@ $W(x) := x^2 - N(x)$ away from integers, **deficiency**
 $c^*(k) := \max\{c \ge 0 : s(k^2 - c) = k\}$ at the left-hand limit $x \to k^-$, and the
 **side function** $s(n)$ just above integer squares and across rows.
 
+**Reading the evidence labels.** Three axes are kept separate throughout this page: (1)
+**Publication status** distinguishes journal-refereed papers from unrefereed preprints
+and code repositories; (2) **Derived `V/C` rungs** are computed automatically from
+load-bearing `result_ids` in `results.yaml` (taking the minimum verification `V` and
+minimum confirmation `C` across the results a claim depends on; `V4/C4` denotes this
+project’s retained two-reviewer adversarial audit plus human oversight record, distinct
+from journal refereeing); rows without registered results carry a non-rung evidence
+label (`Elementary`, `Analytic`, `Literature`, `Reviewed (unreg.)`, or
+`Reported (unreg.)`); and (3) **Pending intake** collects external claims not yet
+reviewed here.
+
+**Symbol key.** $W_m(x)$ is the minimum waste over packings using at most $m$ square
+orientations modulo $\pi/2$; $\delta_k := s(k^2 + 1) - k$ is the grid-optimality shelf
+width; $n_2 := \min\{k \ge 1 : s(k^2 + 1) \le k + 1/2\}$; $S^*(\delta)$ is the maximal
+one-wall defect function of [G-002](#G-002); $\nu(a, b)$ denotes the supremum over
+strictly smaller rectangles in [G-001](#G-001)/[Q-009](#Q-009) and the closed-box count
+in [G-024](#G-024) (each row states its convention); $c^*(a, b)$ is the rectangular
+deficiency analog; and $\Delta$ is the boundary-deficiency constant in [Q-009](#Q-009)
+or maximum degree in [G-022](#G-022).
+
 {{FRONTIER_CARDS}}
 
 {{PHASE_DIAGRAM}}
@@ -33,20 +53,21 @@ Fifty-one years of upper bounds descending from
 [Erdős and Graham’s $O(x^{7/11})$ (1975)](#A-001) to [Bui (2025)](#A-006) and
 [McClenagan (2024 thesis / February 2026 arXiv)](#A-007) $O(x^{3/5})$ met
 [Hakan Karakuş’s November 2026 Lean lower bound](#A-013) $W(k + 1/2) \ge c\,k^{3/5}$
-(`V3/C3`), establishing $W(k + 1/2) = \Theta(k^{3/5})$ and settling all three
+(independently audited in a retained review; Lean replay pending registration),
+establishing $W(k + 1/2) = \Theta(k^{3/5})$ and settling all three
 [Chung–Graham 2020 challenges](#Q-002).
 
 Two gaps remain: [Karakuş’s Lean constant](#A-013) is **ineffective** (proved by
 compactness), while [Bui’s](#A-006) and [McClenagan’s](#A-007) upper bounds are
-**unrefereed, unformalized, and carry no explicit constant**
-([Wang, Dong, and Li’s $(16\sqrt{2} + 38)\,x^{5/8}$](#A-004) remains the sharpest
+**unrefereed, unformalized, and carry no explicit constant** (`V3/C1`;
+[Wang, Dong, and Li’s $(16\sqrt{2} + 38)\,x^{5/8}$](#A-004) remains the sharpest
 published explicit upper bound; Karakuş’s pending unreviewed commit [`A-045`](#A-045)
-reports explicit bounds $W_2(L) \le 36 L^{2/3}$, $W_3(L) \le 1800 L^{3/5}$, and
-unrestricted $W(L) \le 1800 L^{3/5}$). For the companion [covering waste](#G-021)
-$C(x) = N_{\mathrm{cov}}(x) - x^2$ (where $N_{\mathrm{cov}}(x)$ is the minimum number of
-unit squares covering $[0, x]^2$), Wang, Dong, and Li’s $O(x^{5/8})$ also remains the
-best valid upper bound because [Chung and Graham (2020) Theorem 2](#E-002) inherited
-their flawed $W_5$ recursion.
+reports explicit bounds $W_2(L) \le 36 L^{2/3}$ for $L \ge 4{,}000{,}000^3$ and
+$W_3(L), W(L) \le 1800 L^{3/5}$ for $L \ge 2000^5$). For the companion
+[covering waste](#G-021) $C(x) = N_{\mathrm{cov}}(x) - x^2$ (where $N_{\mathrm{cov}}(x)$
+is the minimum number of unit squares covering $[0, x]^2$), Wang, Dong, and Li’s
+$O(x^{5/8})$ also remains the best valid upper bound because
+[Chung and Graham (2020) Theorem 2](#E-002) inherited their flawed $W_5$ recursion.
 
 {{W_SQUEEZE_PLOT}}
 
@@ -68,11 +89,11 @@ removed from the $k \times k$ grid before tilting allows a strictly smaller cont
 and $M(k)$ denotes Ryu’s maximum number of closed unit squares in $[0, k]^2$ that are
 pairwise disjoint *as closed sets* (at the boundary $k = 1$, $M(1) = 1$ and $c^*(1) = 0$
 while $\lim_{x \to 1^-} W(x) = c^*(1) + 1 = 1$).
-[Karakuş’s Lean proof of $c^*(k) \ge c\,k^{3/8}$](#A-014) (`V3/C3`, ineffective
-constant) and
+[Karakuş’s Lean proof of $c^*(k) \ge c\,k^{3/8}$](#A-014) (review-audited Lean proof,
+ineffective constant) and
 [Hiroaki Hosono’s uniform $c^*(K) \le \lceil 25 K^{3/8}\rceil - 2$](#A-024) for every
 $K \ge 2$ ([`#1249`](https://github.com/jlevy/squares/issues/1249), `V3/C1` with
-`C3`-grade clean-room checks) pin the order at $c^*(k) = \Theta(k^{3/8})$.
+clean-room checks) pin the order at $c^*(k) = \Theta(k^{3/8})$.
 [Sungjoon Ryu’s cube-root bound](#A-011) remains the sharpest **effective** lower bound:
 the preprint states finite thresholds at $0.06\,k^{1/3}$ ($k \ge 3.5\times 10^{17}$),
 $0.0625\,k^{1/3}$ ($k \ge 10^{21}$), and $\liminf (k^2 - M(k))/k^{1/3} \ge 0.06285$,
@@ -107,10 +128,10 @@ registered as [T-444](result/t-444.html) at `V0/C1`, cross-confirmed via
 [T-442](result/t-442.html)); at $c = 6, k = 6$, [T-464](result/t-464.html) registers
 [$s(30) = 6$](cases/30.html) at `V3/C2/S5` distinct from the `C3`-open small-$k$ cases.
 At $c = 8$, [T-458](result/t-458.html) and [T-462](result/t-462.html) (`V3/C2`) give the
-first uniform infinite shrinkage bounds below $k$, joined by post-base unregistered
-exact reviews for `#1399` ($k \ge 24$, all 54 native Lean evaluations replayed locally,
-retaining compiler trust and assigning no new rung), `#1416` ($k = 22$, complete local C
-checker replay), and `#1405` (reported $k = 23$, witness unavailable to that review)
+first uniform infinite shrinkage bounds below $k$, joined by unregistered exact reviews
+for `#1399` ($k \ge 24$, all 54 native Lean evaluations replayed locally, retaining
+compiler trust and assigning no new rung), `#1416` ($k = 22$, complete local C checker
+replay), and `#1405` (reported $k = 23$, witness unavailable to that review)
 ([Q-014](#Q-014)).
 
 {{FIXED_DEFICIT_TABLE}}
@@ -126,11 +147,15 @@ $n = k^2 + \lceil c k\rceil$ ($0 < c < 2$), any $W(x) = o(x)$ bound forces
 $\lim_{k \to \infty}[s(k^2 + \lceil c k\rceil) - k] = c/2$, with global envelope
 $s(n) - \sqrt{n} = O(n^{-1/5})$ and mid-row fluctuation $\Theta(k^{-2/5})$
 ([G-005](#G-005)). As a result, the named nonintegral classical fixed-angle atlas
-families—[Göbel’s strips and centered tilted squares](#G-010), plus
-[Friedman’s off-centre constructions and Karimi’s L-families](#G-011)—waste $\Omega(k)$
-area and lose to multi-angle packings as $k$ grows (see [Q-021](#Q-021) for the general
-bounded-orientation question and Karakuş’s pending [`A-045`](#A-045) bounds for two and
-three orientations).
+families—[Göbel’s strips and centered tilted squares](#G-010) and
+[Friedman’s off-centre constructions](#G-011)—waste $\Omega(k)$ area and lose to
+multi-angle packings as $k$ grows.
+By contrast, [Mohsen Karimi’s per-$n$ tilted L-families](#G-026) vary band angles per
+count (after Ryu’s L-shaped geometry) and achieve sublinear waste near integer sides,
+while [Q-021](#Q-021) separates the solved $m \ge 2$ orientation case
+($W_2(k + \beta) = O(k^{2/3})$) from the still-open $m = 1$ and sharp-exponent questions
+(with Karakuş’s pending [`A-045`](#A-045) bounds for $L \ge 4{,}000{,}000^3$ and
+$L \ge 2000^5$).
 
 {{ROW_ANATOMY_PLOT}}
 
@@ -140,7 +165,8 @@ three orientations).
 
 Unreviewed claims on $\delta_k = s(k^2 + 1) - k$, $s(k^2 + m) - k$, and bounded-angle
 waste, including [Karakuş’s claimed $\delta_k \asymp k^{-2/5}$](#A-032),
-[Karakuş’s pending $W_2$, $W_3$, and $1800\,L^{3/5}$ claims](#A-045), and
+[Karakuş’s pending $W_2$, $W_3$, and $1800\,L^{3/5}$ claims](#A-045) (thresholds
+$L \ge 4{,}000{,}000^3$ and $L \ge 2000^5$), and
 [Daniel’s compactness-free `ExplicitCoarse.lean` bounds](#A-043), appear in the
 [Pending Intake](#pending-intake) list below.
 
@@ -176,13 +202,17 @@ and
 
 {{PENDING_INTAKE}}
 
-### Verification and Peer-Review Frontier
+### Verification and Oversight Frontier
 
-No 2025–2026 asymptotic theorem on this page carries human peer review or a retained
-human oversight record (`V4/C4`). Both standing two-sided orders,
-$W(k + 1/2) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$, pair Lean-checked
-ineffective lower bounds (`V3/C3`) with unrefereed, unformalized upper bounds.
-Short local Lean replays can promote [Daniel’s above-integer proof](#A-031)
+No 2025–2026 asymptotic theorem on this page carries this project’s `V4/C4` record
+(mechanized evidence, two retained adversarial reviews, and a retained human oversight
+record). Separately, all 2025–2026 results are unrefereed preprints or repositories
+(whereas older results such as Kearney–Shiu [T-494](result/t-494.html) and Arslanov et
+al. [T-517](result/t-517.html) are journal-refereed papers sitting at `V3/C1`). Both
+standing two-sided orders, $W(k + 1/2) = \Theta(k^{3/5})$ and
+$c^*(k) = \Theta(k^{3/8})$, pair review-audited Lean ineffective lower bounds with
+unrefereed, unformalized upper bounds (`V3/C1`). Short local Lean replays can promote
+[Daniel’s above-integer proof](#A-031)
 ([`#1245`](https://github.com/jlevy/squares/issues/1245)), [Bian’s $5/9$ bound](#A-015)
 ([`#1143`](https://github.com/jlevy/squares/issues/1143)), Karakuş’s
 [T-386](result/t-386.html), and [T-395](result/t-395.html) Lean (`think-iie2`). Although

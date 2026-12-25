@@ -649,6 +649,7 @@ RENDER_INPUTS: tuple[Path, ...] = (
     RESULTS_ARTICLE,
     ASYMPTOTICS_ARTICLE,
     PACKING / "devtools" / "render_asymptotics.py",
+    PACKING / "devtools" / "tex_plain.py",
     PACKING / "frontier" / "asymptotic-waste-bounds.yaml",
     PACKING / "frontier" / "general-theorems.yaml",
     PACKING / "frontier" / "open-questions.yaml",

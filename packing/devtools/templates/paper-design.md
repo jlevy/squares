@@ -3045,10 +3045,10 @@ pointer and by keyboard, and measures its label at 1280, 768 and 390 pixels.
   page, Recent Results slimmed to the essentials and its table, and “cards that point to
   the frontier and the results pages where appropriate”.
   That left the Frontier page’s card in a section of its own, then called Frontier
-  Survey, beside a card to the recent cases (`frontier.html?recent=true`, the query the
-  presets a filter from), until the owner dropped the section later the same day and
-  moved the card to every case up to the page cards (`think-ec5k`); the query still
-  works, and nothing on the homepage links it.
+  Survey, beside a card to the recent cases (`frontier.html?recent=true`, the query that
+  presets a filter), until the owner dropped the section later the same day and moved
+  the card to every case up to the page cards (`think-ec5k`); the query still works, and
+  nothing on the homepage links it.
   `tests/test_overview.py` holds each section’s prose to one paragraph of its own where
   this applies, the cards to their pages, and the three pages to saying each thing once.
 

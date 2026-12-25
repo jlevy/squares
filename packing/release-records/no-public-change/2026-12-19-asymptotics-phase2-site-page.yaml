@@ -4,6 +4,7 @@ components:
   - paper:n11-threshold-bound-review
   - paper:square-packing-methods-survey
 paths:
+  - packing/devtools/assemble_n1024_lower_bounds.py
   - packing/devtools/overview_sections.py
   - packing/devtools/render_asymptotics.py
   - packing/devtools/render_case_pages.py
@@ -14,6 +15,8 @@ paths:
   - packing/devtools/site_horizons.py
   - packing/devtools/site_navigation.py
   - packing/devtools/site_urls.py
+  - packing/devtools/tex_plain.py
+  - packing/src/sqpack/cli/validate.py
 outputs:
   - papers/n11-lower-bounds-explainer.html
   - papers/n11-lower-bounds-explainer.md
