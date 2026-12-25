@@ -15,6 +15,7 @@ reason: >-
   content or layout. Against f259be8078: devtools.compare_paper_renders rendered all four
   papers into empty site directories, the math passes in /usr/bin/google-chrome
   (SQPACK_CHROMIUM), twice from the tree at bf899b2b67 and once with f259be8078's copies
-  of the twelve publication inputs lanes K and L change swapped in, among them
-  result-requests.yaml; the survey's 43 files are byte-identical across the three
-  renders. No PDF was printed. The paper keeps its current version (v0.2.7).
+  of the twelve paths lanes K and L change swapped in, among them the three publication
+  inputs result-requests.yaml, results.yaml and source-coverage.yaml; the survey's 43
+  files are byte-identical across the three renders. No PDF was printed. The paper keeps
+  its current version (v0.2.7).
