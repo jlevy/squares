@@ -59,15 +59,17 @@ faster than any other part of the problem:
   `T-437`, `T-439`, `T-442`, and `T-443`, with `T-428` and `T-444` Lean formalizations
   at `V0/C1`). See `packing/frontier/asymptotic-waste-bounds.yaml` for the live register
   snapshot.
-- **Behavior of $s(n)$ just above integers and across rows:** Evan Daniel’s Lean 4.36.0
-  formalization (`#1245`, `V0/C1` unbuilt / `V3/C1` audited math) proved
+- **Behavior of $s(n)$ just above integers and across rows:** Evan Daniel’s Lean
+  formalization (`#1245`, audited math, Lean replay pending) proved
   $\delta_k = s(k^2 + 1) - k \ge c\,k^{-1/2}$ and exact grid optimality on
   $[k, k + c k^{-1/2})$, with a pending comment from Karakuş (`8be3389`, 14 December
   2026, bead `think-unl7`) claiming the matching $\Theta(k^{-2/5})$ order.
-- **Structural theorems:** Exact-side Galois computations proved $s(17)$ is not solvable
-  by radicals (`T-420`, $\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$, `V3/C3`),
-  classified all optimal $n = 17$ packings as a closed six-ball $D^6$ (`T-418`, `T-419`,
-  `V3/C3`), and settled continuous strong LP duality (`X-027`).
+- **Structural theorems:** Exact-side Galois computations proved $s(11)$ (`T-060`,
+  splitting field of its minimal polynomial has Galois group $S_8$, `X-050`) and $s(17)$
+  (`T-420`, splitting field of its minimal polynomial has Galois group $S_{18}$,
+  `V3/C3`) are not solvable by radicals, classified all optimal $n = 17$ packings as a
+  closed six-ball $D^6$ (`T-418`, `T-419`, `V3/C3`), and settled continuous strong LP
+  duality (`X-027`).
 
 This specification plans four coordinated changes:
 
@@ -371,8 +373,9 @@ and pending intake items tracked in
   (2024) contact counts and Alpert et al.
   (2023) hard-square configuration-space homology.
 - **Duality and proof obstructions:** Continuous strong LP duality (`X-027`, settling
-  Stromquist’s 2026 question); 1-body point-depth ceiling (`T-058`,
-  $L_* \approx 3.8288 < s(11)$); cell-decomposition LP (`SYNOPSIS.md` T-2);
+  Stromquist’s 2026 question); 1-body point-depth ceiling (`X-027`, point covers cannot
+  certify any side $\ge 38200/9977 \approx 3.8288 < s(11)$, complementary to Hosono’s
+  rectangle-density ceiling `T-058`); cell-decomposition LP (`SYNOPSIS.md` T-2);
   torus-relaxation obstruction (`X-050`); Gardner’s conjecture (Stromquist 2003, Thm 3,
   $s_{0,45}(11) > s(11)$).
 - **Adjacent problems (explicitly labeled as adjacent):** Piercing (Bašić and Slivková
@@ -554,19 +557,20 @@ only (light and dark `:root`), full no-JS rendering, and automatic `V`/`C`/`S` c
      asymptotic curve $c/2$, highlighting the $k^2 + 1$ plateau ($5/\sqrt{2} - 3 \approx
      0.53553$), Göbel strip excess ($0.707 \to 0.207$), and integer-grid run.
    - **Grouped tables:** (a) just above integers ($\delta_k$ and $s(k^2 + m) - k$, plus
-     the proved $7 \le n_2 \le 43$ bracket and any badged pending-intake claim); (b)
-     mid-row limits, universal closed-form lower bounds (`T-083`, `T-180`, `T-395`, El
-     Moumni), and classical exact construction families (noting `X-049` transience); (c)
-     exact transfer laws (monotonicity, L-step, $t$-layer contrapositive `T-365`/
-     `T-396`, $q$-fold tiling, Arslanov squeezability).
+     the refereed $4 \le n_2 \le 43$ bracket, unrefereed `T-395` $n_2 \ge 7$, retained
+     `n1765.cert` $n_2 \le 42$, and any badged pending-intake claim); (b) mid-row
+     limits, universal closed-form lower bounds (`T-083`, `T-180`, `T-395`, El Moumni),
+     and classical exact construction families (noting `X-049` transience); (c) exact
+     transfer laws (monotonicity, L-step, $t$-layer contrapositive `T-365`/ `T-396`,
+     $q$-fold tiling, Arslanov squeezability).
 5. **Section 4 — Other General Theorems:**
    - Categorized table (filterable by theme) covering Compactness and Algebraicity
      (Martin 2000, Tarski–Seidenberg, Galois non-solvability `T-420` and
      `T-410`–`T-416`), Rigidity and Optimal Moduli (`T-012`–`T-014`, `T-112`,
      `T-418`/`T-419` $D^6$, `T-423`, `T-261`, `T-402`, Dewar 2024, Alpert et al.
-     2023), Duality and Proof Obstructions (`X-027`, `T-058`, `X-050`,
-     cell-decomposition LP, Gardner’s conjecture), and Adjacent Problems (piercing
-     `T-087`, Caoduro–Sebő, Wegner for rectangles vs.
+     2023), Duality and Proof Obstructions (`X-027`, `X-050`, cell-decomposition LP,
+     Gardner’s conjecture), and Adjacent Problems (piercing `T-087`, Caoduro–Sebő,
+     Wegner for rectangles vs.
      squares, higher-dimensional note).
 6. **Section 5 — Open Problems, Verification Gaps, and Historical Errata:**
    - **Open Problems and Conjectures Register** (filterable by actor `W` / `c*` / `s` /
@@ -603,9 +607,10 @@ breaking existing tests:
      `regime`, `exponent` (numeric/symbolic on `lower_bounds` as well as
      `upper_bounds`), `effectiveness` (`explicit` | `effective_in_principle` |
      `ineffective` | `none`), `standing` (`current` | `historical` | `erroneous` |
-     `pending_intake`), `rungs` (`{V, C, S}`), `review_artifact`, `issue`, `lean_ref`,
-     `result_ids` (linking to finite-projection `T-NNN` entries), and `contributors`
-     (canonical contributor keys).
+     `pending_intake`), `evidence_class` (for unregistered rows; `V/C/S` rungs are
+     derived from load-bearing `result_ids` rather than hand-typed), `review_artifact`,
+     `issue`, `lean_ref`, `result_ids` (linking to finite-projection `T-NNN` entries),
+     `alternate_result_ids`, and `contributors` (canonical contributor keys).
    - Keep `bound` and `constant` strings on `deficiency_upper_bounds` untouched and keep
      `constant` absent from `upper_bounds`.
    - Extend with an `above_integer_bounds` list (for Kearney–Shiu, Bui/McClenagan
