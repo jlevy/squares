@@ -40,21 +40,26 @@ def test_exact_family_counts_and_statuses_325_1024(
     assert assembled_325_1024["range"] == {"n_min": 325, "n_max": 1024, "total": 700}
     summary = assembled_325_1024["summary"]
     assert summary["by_family"] == {
-        "general": 616,
+        "general": 588,
         "k^2": 14,
         "k^2-1": 14,
         "k^2-2": 14,
         "k^2-3": 14,
         "k^2-4": 14,
         "k^2-5": 14,
+        "k^2-6": 14,
+        "k^2-7": 14,
     }
-    assert summary["by_status"] == {"open": 644, "proved": 56}
-    assert summary["by_reported_status"] == {"open": 616, "proved": 84}
+    assert summary["by_status"] == {"open": 588, "proved": 112}
+    assert summary["by_reported_status"] == {"open": 588, "proved": 112}
     assert summary["by_verified_theorem"] == {
         "T-064": 14,
-        "T-083": 644,
         "T-084": 14,
         "T-086": 14,
+        "T-180": 588,
+        "T-427": 42,
+        "T-442": 3,
+        "T-443": 11,
         "trivial-k2": 14,
     }
     assert summary["by_reported_theorem"] == {
@@ -62,8 +67,11 @@ def test_exact_family_counts_and_statuses_325_1024(
         "T-081": 14,
         "T-084": 14,
         "T-086": 14,
-        "T-180": 616,
+        "T-180": 588,
         "T-298": 14,
+        "T-427": 14,
+        "T-442": 3,
+        "T-443": 11,
         "trivial-k2": 14,
     }
     assert summary["t180_beats_t083"] == 672
@@ -73,8 +81,8 @@ def test_exact_family_counts_and_statuses_325_1024(
 def test_boundary_records_and_small_k_thresholds(
     t180_intervals: tuple[audit.T180Interval, ...],
 ) -> None:
-    # Band k = 32: 1018..1024 covers general + all 6 exact families.
-    by_n = {n: asm.assemble_lower_bound_entry(n, t180_intervals) for n in range(1018, 1025)}
+    # Band k = 32: 1016..1024 covers general + all 8 verified exact families (c = 0..7).
+    by_n = {n: asm.assemble_lower_bound_entry(n, t180_intervals) for n in range(1016, 1025)}
 
     assert by_n[1024]["family"] == "k^2"
     assert by_n[1024]["status"] == "proved"
@@ -95,31 +103,47 @@ def test_boundary_records_and_small_k_thresholds(
     assert by_n[1021]["verified_lower_bound_source"]["theorem_id"] == "T-064"
 
     assert by_n[1020]["family"] == "k^2-4"
-    assert by_n[1020]["status"] == "open"
+    assert by_n[1020]["status"] == "proved"
     assert by_n[1020]["reported_status"] == "proved"
-    assert by_n[1020]["verified_lower_bound_source"]["theorem_id"] == "T-083"
+    assert by_n[1020]["verified_lower_bound_source"]["theorem_id"] == "T-427"
+    assert by_n[1020]["verified_lower_bound_source"]["rungs"] == "V3/C3"
     assert by_n[1020]["reported_lower_bound"]["value"] == "32"
     assert by_n[1020]["reported_lower_bound_source"]["theorem_id"] == "T-081"
     assert by_n[1020]["reported_lower_bound_source"]["rungs"] == "V0/C1"
 
     assert by_n[1019]["family"] == "k^2-5"
-    assert by_n[1019]["status"] == "open"
+    assert by_n[1019]["status"] == "proved"
     assert by_n[1019]["reported_status"] == "proved"
-    assert by_n[1019]["verified_lower_bound_source"]["theorem_id"] == "T-083"
+    assert by_n[1019]["verified_lower_bound_source"]["theorem_id"] == "T-427"
+    assert by_n[1019]["verified_lower_bound_source"]["rungs"] == "V3/C3"
     assert by_n[1019]["reported_lower_bound"]["value"] == "32"
     assert by_n[1019]["reported_lower_bound_source"]["theorem_id"] == "T-298"
     assert by_n[1019]["reported_lower_bound_source"]["rungs"] == "V0/C1"
 
-    assert by_n[1018]["family"] == "general"
-    assert by_n[1018]["status"] == "open"
-    assert by_n[1018]["reported_status"] == "open"
-    assert by_n[1018]["verified_lower_bound_source"]["theorem_id"] == "T-083"
-    assert by_n[1018]["verified_lower_bound"]["exact_form"] == (
-        "1/2 + sqrt(1018 - floor(sqrt(1018)) + 1/4)"
-    )
-    assert by_n[1018]["reported_lower_bound_source"]["theorem_id"] == "T-180"
-    assert Decimal(by_n[1018]["reported_lower_bound"]["value"]) > Decimal(
-        by_n[1018]["verified_lower_bound"]["value"]
+    assert by_n[1018]["family"] == "k^2-6"
+    assert by_n[1018]["status"] == "proved"
+    assert by_n[1018]["reported_status"] == "proved"
+    assert by_n[1018]["verified_lower_bound_source"]["theorem_id"] == "T-427"
+
+    assert by_n[1017]["family"] == "k^2-7"
+    assert by_n[1017]["status"] == "proved"
+    assert by_n[1017]["reported_status"] == "proved"
+    assert by_n[1017]["verified_lower_bound_source"]["theorem_id"] == "T-443"
+
+    # At k = 19..21 (e.g. n = 354 = 19^2 - 7), T-442 proves s(k^2 - 7) = k at V3/C3.
+    entry_354 = asm.assemble_lower_bound_entry(354, t180_intervals)
+    assert entry_354["status"] == "proved"
+    assert entry_354["verified_lower_bound_source"]["theorem_id"] == "T-442"
+
+    assert by_n[1016]["family"] == "general"
+    assert by_n[1016]["status"] == "open"
+    assert by_n[1016]["reported_status"] == "open"
+    assert by_n[1016]["verified_lower_bound_source"]["theorem_id"] == "T-180"
+    assert by_n[1016]["verified_lower_bound_source"]["rungs"] == "V3/C3"
+    assert by_n[1016]["reported_lower_bound_source"]["theorem_id"] == "T-180"
+    assert (
+        by_n[1016]["verified_lower_bound"]["value"]
+        == (by_n[1016]["reported_lower_bound"]["value"])
     )
 
     # Check min_k enforcement for small k (1..48).
@@ -129,6 +153,50 @@ def test_boundary_records_and_small_k_thresholds(
     assert asm.exact_family_spec_for(21) is not None  # 5^2 - 4
     assert asm.exact_family_spec_for(31) is None  # 6^2 - 5, below T-298 min_k=7
     assert asm.exact_family_spec_for(44) is not None  # 7^2 - 5
+
+
+def test_extended_rows_agree_with_registered_results_yaml_scopes(
+    assembled_325_1024: dict[str, Any],
+) -> None:
+    """E7 parity guard: every verified V3/C3 optimality result covering n in 325..1024
+    in results.yaml must be marked proved in assembled extended rows."""
+    results_doc = yaml.safe_load(asm.DEFAULT_RESULTS_PATH.read_text(encoding="utf-8"))
+    by_n = {int(rec["n"]): rec for rec in assembled_325_1024["records"]}
+    results_by_id = {row["id"]: row for row in results_doc["results"]}
+
+    # Every assembled verified theorem id must exist at V3/C3 in results.yaml.
+    for rec in assembled_325_1024["records"]:
+        tid = rec["verified_lower_bound_source"]["theorem_id"]
+        if tid == "trivial-k2":
+            continue
+        assert tid in results_by_id, f"n={rec['n']} references unknown result {tid}"
+        r = results_by_id[tid]
+        assert r["verification"] == "V3", (
+            f"n={rec['n']} cites {tid} ({r['verification']}/{r['confirmation']}) as verified"
+        )
+        assert r["confirmation"] == "C3", (
+            f"n={rec['n']} cites {tid} ({r['verification']}/{r['confirmation']}) as verified"
+        )
+
+    # Every registered V3/C3 optimality result with explicit n_values in 325..1024
+    # (T-426, T-427, T-442, T-443, and earlier k^2 - c families) must appear proved.
+    for row in results_doc["results"]:
+        if row.get("kind") != "optimality":
+            continue
+        if row.get("verification") != "V3" or row.get("confirmation") != "C3":
+            continue
+        scope = row.get("scope") or {}
+        for n in scope.get("n_values") or ():
+            if 325 <= n <= 1024:
+                assert by_n[n]["status"] == "proved", (
+                    f"n={n} is proved V3/C3 by {row['id']} in results.yaml "
+                    f"but assembled status is {by_n[n]['status']!r}"
+                )
+    # Uniform families T-427 (c <= 6, k >= 14) and T-443 (c = 7, k >= 22) close all c <= 7.
+    for k in range(19, 33):
+        for c in range(8):
+            n = k * k - c
+            assert by_n[n]["status"] == "proved", f"n={n} ({k}^2 - {c}) should be proved"
 
 
 def test_assembled_payloads_conform_to_case_v2_schema(

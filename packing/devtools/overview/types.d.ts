@@ -39,6 +39,7 @@ interface FrontierExtraCase {
   n: number;
   status: string;
   reportedStatus: string;
+  recent: boolean;
   upper: string;
   upperApprox: string;
   upperCredit: string;

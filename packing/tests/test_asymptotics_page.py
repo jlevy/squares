@@ -352,7 +352,8 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
     assert "_{" not in pending_html
     assert "<sup>" in pending_html
 
-    # C2: v4_c4_gap buckets are mutually exclusive, sum to total, and require V>=4 and C>=4.
+    # C2: v4_c4_gap buckets are mutually exclusive, sum to total, derive rungs strictly
+    # from result_ids, and require V>=4 and C>=4 for V4/C4 oversight.
     gap = render_asymptotics.compute_v4_c4_gap(asym, gen)
     assert gap["v4_c4"] == 0
     assert (
@@ -360,22 +361,36 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
         + gap["v3_c3"]
         + gap["v3_c2"]
         + gap["v3_c1_analytic"]
+        + gap["v3_c0"]
         + gap["replay_pending"]
+        + gap["reviewed_unregistered"]
         + gap["unrated"]
         == gap["total"]
     )
+    synthetic_results = {
+        "T-901": {"verification": "V4", "confirmation": "C3"},
+        "T-902": {"verification": "V4", "confirmation": "C4"},
+        "T-903": {"verification": "V0", "confirmation": "C1"},
+        "T-904": {"verification": "V3", "confirmation": "C0"},
+    }
     synthetic_asym = {
         "upper_bounds": [
-            {"id": "A-901", "year": 2026, "rungs": {"V": 4, "C": 3}},
-            {"id": "A-902", "year": 2026, "rungs": {"V": 4, "C": 4}},
-            {"id": "A-903", "year": 2026, "rungs": {"V": 0, "C": 1}},
+            {"id": "A-901", "year": 2026, "result_ids": ["T-901"]},
+            {"id": "A-902", "year": 2026, "result_ids": ["T-902"]},
+            {"id": "A-903", "year": 2026, "result_ids": ["T-903"]},
+            {"id": "A-904", "year": 2026, "result_ids": ["T-904"]},
+            {"id": "A-905", "year": 2026, "evidence_class": "review_audited"},
         ]
     }
-    syn_gap = render_asymptotics.compute_v4_c4_gap(synthetic_asym, None)
+    syn_gap = render_asymptotics.compute_v4_c4_gap(
+        synthetic_asym, None, results_by_id=synthetic_results
+    )
     assert syn_gap["v4_c4"] == 1
     assert syn_gap["v3_c3"] == 1
+    assert syn_gap["v3_c0"] == 1
     assert syn_gap["replay_pending"] == 1
-    assert syn_gap["total"] == 3
+    assert syn_gap["reviewed_unregistered"] == 1
+    assert syn_gap["total"] == 5
 
 
 def test_asymptotics_notes_render_as_native_row_popovers() -> None:
@@ -912,7 +927,8 @@ def test_regime_terminology_and_figure1_figure2_timelines_and_clearances() -> No
         assert forbidden not in body, f"stale terminology {forbidden!r} on asymptotics.html"
     assert "Regime 1 \u00b7 Wasted Space" in body
     assert "Regime 2 \u00b7 Deficiency" in body
-    assert "Regime 3 \u00b7 Side Length s(n)" in body
+    assert "Regime 3 \u00b7 Side Length" in body
+    assert "Regime 3 \u00b7 Side Length s(n)" not in body
     assert ">Regime<" in body
     assert "All regimes" in body
 
@@ -1052,3 +1068,204 @@ def test_toc_wide_bleed_uses_shared_grid_tokens_without_right_only_anchor() -> N
     assert "inline-size: var(--site-toc-rail);" in css
     assert '.kpress-table-wrap[data-kpress-table-scale="wide"]' in css
     assert ".site-table-wrap .kpress-table-wrap" in css
+
+
+def test_figure3_and_figure4_golden_series_and_deficiency_family_parity() -> None:
+    """Mutation-killing E9 tests for Figure 3 envelopes, Figure 4 bounds, and leader parity."""
+    from cases.asymptotic import deficiency_family  # noqa: PLC0415
+
+    cases = render_asymptotics.load_cases()
+    series3 = render_asymptotics.figure3_series(cases)
+
+    # Golden upper-envelope sample values across k = 10..10^25 (swapping min/max fails here).
+    upper_map = {round(lk, 6): lc for lk, lc in series3["upper_envelope"]}
+    expected_upper = {
+        10: 9,
+        11: 10,
+        18: 15,
+        100: min(render_asymptotics.daniel_layers(100), render_asymptotics.fang_theorem_a(100)),
+        100_000: min(
+            render_asymptotics.daniel_layers(100_000),
+            render_asymptotics.fang_theorem_a(100_000),
+        ),
+        145_265: render_asymptotics.wand125_theorem_1(145_265),
+        10**12: render_asymptotics.wand125_theorem_1(10**12),
+        10**25: render_asymptotics.wand125_theorem_1(10**25),
+    }
+    for k, val in expected_upper.items():
+        lk_key = round(math.log10(k), 6)
+        assert lk_key in upper_map, f"missing upper sample k={k}"
+        assert math.isclose(upper_map[lk_key], math.log10(val), abs_tol=1e-9), (k, val)
+
+    # Check rendered SVG polyline actually plots the exact upper-envelope coordinates.
+    svg3 = _extract_svg_root(render_asymptotics.cstar_crossover_svg(cases))
+    upper_paths = [
+        _parse_svg_polyline(p.attrib["d"])
+        for p in svg3.findall("path")
+        if p.attrib.get("class") == "asym-curve-upper" and not p.attrib.get("stroke-dasharray")
+    ]
+    assert len(upper_paths) == 1
+    upper_svg_pts = upper_paths[0]
+
+    def _sx3(logk: float) -> float:
+        return 76.0 + (logk - 1.0) / 26.0 * (712.0 - 76.0)
+
+    def _sy3(logc: float) -> float:
+        return 304.0 - (logc / 12.0) * (304.0 - 62.0)
+
+    svg_check_points = (
+        (10, 9),
+        (100, expected_upper[100]),
+        (145_265, 2149),
+        (10**12, expected_upper[10**12]),
+    )
+    for k, val in svg_check_points:
+        tx = round(_sx3(math.log10(k)), 1)
+        ty = round(_sy3(math.log10(val)), 1)
+        assert any(abs(px - tx) <= 0.15 and abs(py - ty) <= 0.15 for px, py in upper_svg_pts), (
+            f"Figure 3 SVG upper curve missed golden point k={k}, c={val}: expected {(tx, ty)}"
+        )
+
+    # Golden lower-envelope sample values.
+    lower_pts = series3["lower_envelope"]
+    for k, expected_c in ((10, 6), (11, 7), (10**12, 100), (10**25, 13_540_622)):
+        lk = math.log10(k)
+        lc = math.log10(expected_c)
+        assert any(abs(x - lk) <= 1e-6 and abs(y - lc) <= 1e-9 for x, y in lower_pts), (
+            f"Figure 3 lower envelope missed k={k}, c={expected_c}"
+        )
+
+    # Figure 4 isolation: verified lower curve MUST plot verified_lower_bound, NEVER
+    # reported_upper_bound (feeding reported upper bounds into the lower curve fails here).
+    series4 = render_asymptotics.figure4_series(cases, k=17)
+    pts4 = {d: (u, lo) for d, u, lo in series4["points"]}
+    for d in (0, 1, 10, 35):
+        assert d in pts4
+    assert pts4[0] == (0.0, 0.0)
+    assert pts4[35] == (1.0, 1.0)
+    # Open interior counts must keep verified_lower strictly below best_upper.
+    for d in (1, 10, 17):
+        u, lo = pts4[d]
+        assert lo is not None, (d, u, lo)
+        assert lo < u - 0.05, (d, u, lo)
+    svg4 = _extract_svg_root(render_asymptotics.row_anatomy_svg(cases, k=17))
+    low4_paths = [
+        _parse_svg_polyline(p.attrib["d"])
+        for p in svg4.findall("path")
+        if p.attrib.get("class") == "asym-curve-lower"
+    ]
+    up4_paths = [
+        _parse_svg_polyline(p.attrib["d"])
+        for p in svg4.findall("path")
+        if p.attrib.get("class") == "asym-curve-upper"
+    ]
+    assert len(low4_paths) == 1
+    assert len(up4_paths) == 1
+    assert low4_paths[0] != up4_paths[0]
+    u1, lo1 = pts4[1]
+    assert lo1 is not None
+    expected_y_lo1 = round(240.0 - min(1.0, lo1) * (240.0 - 34.0), 1)
+    expected_y_u1 = round(240.0 - min(1.0, u1) * (240.0 - 34.0), 1)
+    assert abs(low4_paths[0][1][1] - expected_y_lo1) <= 0.15
+    assert abs(up4_paths[0][1][1] - expected_y_u1) <= 0.15
+    assert abs(low4_paths[0][1][1] - up4_paths[0][1][1]) >= 10.0
+
+    # Parity between deficiency_family.leader_summary(), Figure 3 caption, and rendered A-024.
+    summary = deficiency_family.leader_summary()
+    fig3_html = render_asymptotics.cstar_crossover_svg(cases)
+    for key in (
+        "hosono_first_beats_daniel",
+        "hosono_first_global_tie",
+        "hosono_first_strict_global_lead",
+        "hosono_permanent_strict_lead_from",
+    ):
+        num = int(summary[key])
+        formatted = f"{num:,}".replace(",", "{,}")
+        assert formatted in fig3_html, f"Figure 3 caption missing {key}={num}"
+
+    body = render_overview.asymptotics_page().html
+    a024_row = re.search(r'<tr id="A-024"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+    assert a024_row is not None
+    assert "25" in a024_row.group(0)
+    assert "3/8" in a024_row.group(0)
+    lead_from = str(summary["hosono_permanent_strict_lead_from"])
+    assert lead_from in a024_row.group(0).replace(",", "")
+
+
+def test_derived_rungs_single_source_of_truth_and_clean_popover_prose() -> None:
+    """Guard E1, E2, E5, E8, E26, E27, E29, E33, and zero raw ASCII math in popovers."""
+    from devtools import validate_schemas  # noqa: PLC0415
+
+    # E27: Zero hand-typed override tables remain in render_asymptotics.
+    for stale_attr in (
+        "_TABLE_FORMULA_OVERRIDES",
+        "_POPOVER_DISPLAY_OVERRIDES",
+        "_POPOVER_BOUND_TITLES",
+        "_POPOVER_PROSE_OVERRIDES",
+    ):
+        assert not hasattr(render_asymptotics, stale_attr), f"stale dict {stale_attr} remains"
+
+    # E8: derive_row_rungs agrees 100% with validate_schemas across every canonical row.
+    asym, gen, _ = render_asymptotics.load_registers()
+    res_by_id = render_asymptotics.load_results_by_id()
+    all_rows = [
+        row
+        for section in render_asymptotics.ASYMPTOTIC_SECTIONS
+        for row in render_asymptotics.canonical_asymptotic_rows(asym, section)
+    ] + list(gen["theorems"])
+    for row in all_rows:
+        assert render_asymptotics.derive_row_rungs(
+            row, res_by_id
+        ) == validate_schemas.derive_row_rungs(row, res_by_id), row["id"]
+
+    body = render_overview.asymptotics_page().html
+
+    # E8: Unregistered rows render non-rung evidence labels (never V/C chips); A-006/A-007
+    # render derived V3/C1 and A-038 renders derived V3/C0 (minimum over T-064/T-469/T-471).
+    for unreg_id in ("G-006", "G-008", "G-018", "G-019", "A-013", "A-014", "A-035"):
+        m = re.search(rf'<tr id="{unreg_id}"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+        assert m is not None, f"missing row {unreg_id}"
+        assert "data-rung=" not in m.group(0), f"unregistered row {unreg_id} rendered V/C rung"
+    for v3c1_id in ("A-006", "A-007"):
+        m = re.search(rf'<tr id="{v3c1_id}"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+        assert m is not None
+        assert 'data-rung="V" data-level="3"' in m.group(0)
+        assert 'data-rung="C" data-level="1"' in m.group(0)
+    a038 = re.search(r'<tr id="A-038"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+    assert a038 is not None
+    assert 'data-rung="V" data-level="3"' in a038.group(0)
+    assert 'data-rung="C" data-level="0"' in a038.group(0)
+
+    # E1, E2, E5, E26, E29, E33: Corrected row claims, cards, keys, and neutral pending labels.
+    assert "Reading the evidence labels." in body
+    assert "Symbol key." in body
+    g015 = re.search(r'<tr id="G-015"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+    assert g015 is not None
+    assert "rigidity undetermined" in g015.group(0)
+    assert "Second-order rigidity at n = 5, 40" not in body
+    g017 = re.search(r'<tr id="G-017"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+    assert g017 is not None
+    assert "can reach" in g017.group(0)
+    g022 = re.search(r'<tr id="G-022"[^>]*>.*?</tr>', body, flags=re.DOTALL)
+    assert g022 is not None
+    assert "(unit)" in g022.group(0)
+    assert "(equal)" in g022.group(0)
+    assert 'id="G-026"' in body
+    cards_html = render_asymptotics.executive_frontier_cards()
+    assert "Refereed 4 \u2264 <em>n</em><sub>2</sub> \u2264 43" in cards_html
+    assert "Hajba/Ellsworth/Couzo" in cards_html
+    assert "2000<sup>5</sup>" in cards_html
+
+    # Popover prose has zero raw ASCII <=, >=, sqrt(, or ~= outside annotations/SVG/scripts.
+    no_annot = re.sub(r"<annotation\b[^>]*>.*?</annotation>", "", body, flags=re.DOTALL)
+    visible = re.sub(
+        r"<(?:svg|script|style)\b[^>]*>.*?</(?:svg|script|style)>",
+        "",
+        no_annot,
+        flags=re.DOTALL,
+    )
+    plain_vis = re.sub(r"<[^>]+>", " ", visible)
+    assert "<=" not in plain_vis
+    assert ">=" not in plain_vis
+    assert "sqrt(" not in plain_vis
+    assert "~=" not in plain_vis

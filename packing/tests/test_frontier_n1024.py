@@ -59,6 +59,7 @@ EXPECTED_CASE_KEYS: frozenset[str] = frozenset(
         "n",
         "status",
         "reportedStatus",
+        "recent",
         "upper",
         "upperApprox",
         "upperCredit",
@@ -381,13 +382,15 @@ def test_extended_frontier_html_budget_and_json_schema(
         assert set(entry) == EXPECTED_CASE_KEYS
         assert entry["status"] in {"open", "proved"}
         assert entry["reportedStatus"] in {"open", "proved"}
+        assert isinstance(entry["recent"], bool)
         assert entry["caseHref"] == f"cases/{entry['n']}.html"
-        assert entry["recordLabel"] == f"n-{entry['n']:04d}.md"
+        assert entry["recordLabel"] == f"case {entry['n']}"
 
     by_n = {entry["n"]: entry for entry in cases}
     assert by_n[325]["status"] == "open"
+    assert by_n[325]["recent"] is True
     assert by_n[325]["upperCredit"] == "PingYou Ltd (BuddenPing) 2026"
-    assert by_n[356]["status"] == "open"
+    assert by_n[356]["status"] == "proved"
     assert by_n[356]["reportedStatus"] == "proved"
     assert by_n[358]["status"] == "proved"
     assert by_n[358]["gap"] == "0"
@@ -400,6 +403,7 @@ def test_extended_frontier_html_budget_and_json_schema(
     assert by_n[843]["upperCredit"] == "avazaku 2026"
     assert by_n[999]["upperCredit"] == "malyshevdanil 2026"
     assert by_n[1024]["status"] == "proved"
+    assert by_n[1024]["recent"] is False
     assert by_n[1024]["isGrid"] is True
 
     # 4. Script inventory and preview allowlist accept the extended build cleanly.

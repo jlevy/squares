@@ -27,13 +27,12 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
-from devtools import overview_data, overview_sections
+from devtools import overview_data, overview_sections, tex_plain
 from devtools.render_research_tables import load_cases
 from devtools.repo_links import repo_url
 from sqpack.yamlio import safe_load
 
 PACKING = Path(__file__).resolve().parents[1]
-REPO = PACKING.parent
 FRONTIER = PACKING / "frontier"
 ASYMPTOTIC_YAML = FRONTIER / "asymptotic-waste-bounds.yaml"
 GENERAL_YAML = FRONTIER / "general-theorems.yaml"
@@ -42,6 +41,7 @@ RESULTS_YAML = overview_data.RESULTS
 
 INPUTS: tuple[Path, ...] = (
     Path(__file__).resolve(),
+    Path(tex_plain.__file__).resolve(),
     ASYMPTOTIC_YAML,
     GENERAL_YAML,
     QUESTIONS_YAML,
@@ -95,17 +95,44 @@ _STANDING_LABELS: dict[str, str] = {
     "reported": "Reported",
     "partial": "Partial",
     "open": "Open",
+    "elementary": "Elementary",
+    "analytic": "Analytic",
     "literature": "Literature",
     "adjacent": "Adjacent",
     "transient": "Transient",
 }
 
+_EVIDENCE_CLASS_LABELS: dict[str, tuple[str, str]] = {
+    "elementary": (
+        "Elementary",
+        "Elementary proof from first principles; no registered numerical replay rung",
+    ),
+    "analytic": (
+        "Analytic",
+        "Analytical proof audited in-repo; no registered numerical replay rung",
+    ),
+    "literature": (
+        "Literature",
+        "Published literature theorem not independently replayed in this repository",
+    ),
+    "review_audited": (
+        "Reviewed (unreg.)",
+        "Independently audited in a retained review; not yet registered in results.yaml",
+    ),
+    "unreviewed_report": (
+        "Reported (unreg.)",
+        "External report tracked in the register; not yet reviewed or registered",
+    ),
+}
+
 _QUESTION_STATUS_LABELS: dict[str, str] = {
     "open_conjecture": "Open conjecture",
     "open_question": "Open question",
+    "partially_resolved": "Partially resolved",
     "pending_review": "Pending review",
     "settled": "Settled",
     "disproved": "Disproved",
+    "reported_disproved": "Reported disproved",
     "known_context": "Known context",
 }
 
@@ -129,6 +156,8 @@ _ACTOR_LABELS: dict[str, str] = {
 
 _ERRATUM_LABELS: dict[str, str] = {
     "refuted": "Refuted",
+    "proof_flawed": "Proof flawed",
+    "unproved": "Unproved",
     "repaired": "Repaired",
     "phantom_constant": "Phantom constant",
     "gap_recorded": "Gap recorded",
@@ -155,61 +184,12 @@ _BRACED_SUP_RE = re.compile(r"\^\{([^{}]+)\}")
 _BRACED_SUB_RE = re.compile(r"_\{([^{}]+)\}")
 _SIMPLE_EXP_RE = re.compile(r"([A-Za-z0-9)\]])\^(-?[0-9]+)\b")
 _SIMPLE_SUB_RE = re.compile(r"\b([A-Za-z])_([0-9]+)\b")
+_DEG_Q_RE = re.compile(r"\bdeg_Q\b")
 _CMD_RE = re.compile(r"\\([A-Za-z]+)")
-_NUMBER_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?")
-_FRAC_COMMANDS: frozenset[str] = frozenset({"frac", "tfrac", "dfrac"})
-_MULTIPLICATIVE_COMMANDS: frozenset[str] = frozenset(
-    {
-        "sqrt",
-        "lfloor",
-        "lceil",
-        "left",
-        "bigl",
-        "Bigl",
-        "sin",
-        "cos",
-        "tan",
-        "log",
-        "ln",
-        "exp",
-        "min",
-        "max",
-        "sup",
-        "inf",
-        "operatorname",
-        "mathrm",
-        "mathit",
-        "mathbf",
-        "mathcal",
-        "mathbb",
-        "alpha",
-        "beta",
-        "gamma",
-        "delta",
-        "epsilon",
-        "varepsilon",
-        "theta",
-        "kappa",
-        "lambda",
-        "mu",
-        "nu",
-        "pi",
-        "rho",
-        "sigma",
-        "tau",
-        "phi",
-        "chi",
-        "psi",
-        "omega",
-        "Delta",
-        "Theta",
-        "Omega",
-        "Sigma",
-        "Pi",
-    }
-)
 _EDGE_SPACE_PREFIX_RE = re.compile(r"^(?:\s|\\[,:;! ]|\\q?quad\b)+")
 _EDGE_SPACE_SUFFIX_RE = re.compile(r"(?:\s|\\[,:;! ]|\\q?quad\b)+$")
+inline_table_math = tex_plain.inline_table_math
+_read_braced = tex_plain.read_braced
 _SEMANTIC_TOKENS: dict[str, str] = {
     "le": "\u2264",
     "leq": "\u2264",
@@ -441,23 +421,74 @@ _GITHUB_ISSUES_BASE = "https://github.com/jlevy/squares/issues/"
 _CHIP_WRAP_MIN_CHARS = 18
 _HTML_TAG_SPLIT_RE = re.compile(r"(<[^>]+>)")
 _PROSE_REF_RE = re.compile(
-    r"(?P<result>\bT-\d{3}\b)"
-    r"|(?P<reg>\b[AGEQ]-\d{3}\b)"
+    r"(?P<result>\bT-\d{3,}\b)"
+    r"|(?P<reg>\b[AGEQ]-\d{3,}\b)"
     r"|(?P<case>\bn-0*(?P<case_n>[1-9]\d{0,3})\.md\b)"
     r"|(?P<issue>(?<!\w)#(?P<issue_n>\d{3,4})\b)"
 )
 
 
 @lru_cache(maxsize=1)
-def _registered_result_ids() -> frozenset[str]:
-    """Return every registered ``T-NNN`` ID in ``packing/frontier/results.yaml``."""
+def load_results_by_id() -> dict[str, Mapping[str, Any]]:
+    """Return every registered ``T-NNN`` record in ``packing/frontier/results.yaml``."""
     data = safe_load(RESULTS_YAML.read_text(encoding="utf-8"))
     if not isinstance(data, Mapping):
-        return frozenset()
+        return {}
     rows = data.get("results", ())
-    return frozenset(
-        str(row["id"]) for row in rows if isinstance(row, Mapping) and row.get("id")
-    )
+    return {str(row["id"]): row for row in rows if isinstance(row, Mapping) and row.get("id")}
+
+
+_results_by_id = load_results_by_id
+
+
+def _registered_result_ids() -> frozenset[str]:
+    """Return every registered ``T-NNN`` ID in ``packing/frontier/results.yaml``."""
+    return frozenset(_results_by_id())
+
+
+def _rung_int(value: Any) -> int | None:
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    if isinstance(value, str) and len(value) >= 2 and value[1:].isdigit():
+        return int(value[1:])
+    return None
+
+
+def derive_row_rungs(
+    row: Mapping[str, Any],
+    results_by_id: Mapping[str, Mapping[str, Any]] | None = None,
+) -> dict[str, int] | None:
+    """Derive ``{V, C, S}`` rungs strictly from a row's load-bearing ``result_ids``.
+
+    Takes the minimum ``V`` and minimum ``C`` across all load-bearing ``result_ids`` (and
+    the maximum significance ``S`` when present), matching ``validate_schemas``.
+    Returns ``None`` when the row cites no load-bearing results.
+    """
+    result_ids = row.get("result_ids") or ()
+    if not result_ids:
+        return None
+    lookup = _results_by_id() if results_by_id is None else results_by_id
+    v_vals: list[int] = []
+    c_vals: list[int] = []
+    s_vals: list[int] = []
+    for rid in result_ids:
+        record = lookup.get(str(rid))
+        if record is None:
+            return None
+        v_num = _rung_int(record.get("verification"))
+        c_num = _rung_int(record.get("confirmation"))
+        if v_num is None or c_num is None:
+            return None
+        v_vals.append(v_num)
+        c_vals.append(c_num)
+        sig = record.get("significance")
+        score = sig.get("score") if isinstance(sig, Mapping) else sig
+        if isinstance(score, int):
+            s_vals.append(score)
+    out: dict[str, int] = {"V": min(v_vals), "C": min(c_vals)}
+    if s_vals:
+        out["S"] = max(s_vals)
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -522,214 +553,15 @@ def _link_prose_refs(fragment: str, *, self_id: str | None = None) -> str:
 def _format_plain_scripts(
     text: str, *, link_refs: bool = True, self_id: str | None = None
 ) -> str:
-    """HTML-escape plain prose, convert ASCII TeX scripts, and auto-link site references."""
-    escaped = _esc(text)
+    """HTML-escape plain prose, normalize ASCII math/scripts, and auto-link references."""
+    normalized = tex_plain.normalize_ascii_math_prose(text)
+    escaped = _esc(normalized)
     escaped = _BRACED_SUP_RE.sub(r"<sup>\1</sup>", escaped)
     escaped = _BRACED_SUB_RE.sub(r"<sub>\1</sub>", escaped)
     escaped = _SIMPLE_EXP_RE.sub(r"\1<sup>\2</sup>", escaped)
-    formatted = _SIMPLE_SUB_RE.sub(r"\1<sub>\2</sub>", escaped)
+    escaped = _SIMPLE_SUB_RE.sub(r"\1<sub>\2</sub>", escaped)
+    formatted = _DEG_Q_RE.sub("deg<sub>\u211a</sub>", escaped)
     return _link_prose_refs(formatted, self_id=self_id) if link_refs else formatted
-
-
-def _read_braced(text: str, pos: int) -> tuple[str, int] | None:
-    """Read a balanced ``{...}`` group starting at or after ``pos`` (skipping whitespace)."""
-    n = len(text)
-    while pos < n and text[pos].isspace():
-        pos += 1
-    if pos >= n or text[pos] != "{":
-        return None
-    depth = 0
-    i = pos
-    while i < n:
-        ch = text[i]
-        if ch == "\\" and i + 1 < n and text[i + 1] in "{}\\":
-            i += 2
-            continue
-        if ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-            if depth == 0:
-                return text[pos + 1 : i], i + 1
-        i += 1
-    return None
-
-
-def _has_top_level_add_sub(expr: str) -> bool:
-    """Return True iff ``expr`` contains a binary ``+`` or ``-`` at delimiter depth 0."""
-    brace = 0
-    paren = 0
-    bracket = 0
-    seen_atom = False
-    prev_nonspace = ""
-    i = 0
-    n = len(expr)
-    while i < n:
-        ch = expr[i]
-        if ch == "\\" and i + 1 < n:
-            m = _CMD_RE.match(expr, i)
-            if m:
-                i = m.end()
-                seen_atom = True
-                prev_nonspace = m.group(0)
-                continue
-            i += 2
-            seen_atom = True
-            prev_nonspace = expr[i - 2 : i]
-            continue
-        if ch == "{":
-            brace += 1
-        elif ch == "}":
-            brace = max(0, brace - 1)
-        elif ch == "(":
-            paren += 1
-        elif ch == ")":
-            paren = max(0, paren - 1)
-        elif ch == "[":
-            bracket += 1
-        elif ch == "]":
-            bracket = max(0, bracket - 1)
-        elif (
-            brace == 0
-            and paren == 0
-            and bracket == 0
-            and ch in "+-"
-            and seen_atom
-            and prev_nonspace not in ("(", "[", "{", ",", "+", "-", "=")
-        ):
-            return True
-        if not ch.isspace():
-            seen_atom = True
-            prev_nonspace = ch
-        i += 1
-    return False
-
-
-def _match_delimited_pair(expr: str, open_tok: str, close_tok: str) -> int | None:
-    """Return end index after a matching ``open_tok`` ... ``close_tok`` pair at index 0."""
-    if not expr.startswith(open_tok):
-        return None
-    depth = 0
-    i = 0
-    n = len(expr)
-    while i < n:
-        if expr.startswith(open_tok, i):
-            depth += 1
-            i += len(open_tok)
-            continue
-        if expr.startswith(close_tok, i):
-            depth -= 1
-            i += len(close_tok)
-            if depth == 0:
-                return i
-            continue
-        if expr[i] == "\\" and i + 1 < n and expr[i + 1] in "{}\\":
-            i += 2
-            continue
-        i += 1
-    return None
-
-
-def _is_tight_denominator_atom(expr: str) -> bool:
-    """Return True iff ``expr`` binds tightly enough as an unparenthesized slash denominator."""
-    s = expr.strip()
-    if not s:
-        return False
-    end: int | None = None
-    if s[0] == "(":
-        end = _match_delimited_pair(s, "(", ")")
-    elif s.startswith(r"\lfloor"):
-        end = _match_delimited_pair(s, r"\lfloor", r"\rfloor")
-    elif s.startswith(r"\lceil"):
-        end = _match_delimited_pair(s, r"\lceil", r"\rceil")
-    elif s.startswith(r"\sqrt"):
-        pos = len(r"\sqrt")
-        if pos < len(s) and s[pos] == "[":
-            close_sq = s.find("]", pos + 1)
-            if close_sq == -1:
-                return False
-            pos = close_sq + 1
-        braced = _read_braced(s, pos)
-        end = braced[1] if braced is not None else None
-    elif (num_m := _NUMBER_RE.match(s)) is not None:
-        end = num_m.end()
-    elif s[0].isalpha():
-        end = 1
-    elif (cmd_m := _CMD_RE.match(s)) is not None and cmd_m.group(1) not in _FRAC_COMMANDS:
-        end = cmd_m.end()
-
-    if end is None:
-        return False
-
-    # Allow tight trailing superscript/subscript attachments like (2k)^{1/3} or k^{3/5}.
-    n = len(s)
-    while end < n and s[end] in "^_":
-        pos = end + 1
-        if pos >= n:
-            return False
-        if s[pos] == "{":
-            braced = _read_braced(s, pos)
-            if braced is None:
-                return False
-            end = braced[1]
-        else:
-            end = pos + 1
-    return end == n
-
-
-def _followed_by_implicit_mult(tex: str, pos: int) -> bool:
-    """Return True iff ``tex[pos:]`` begins with an exponent or implicit factor."""
-    n = len(tex)
-    i = pos
-    while i < n:
-        if tex[i].isspace():
-            i += 1
-            continue
-        if tex[i] == "\\" and i + 1 < n and tex[i + 1] in ",:;! ":
-            i += 2
-            continue
-        break
-    if i >= n:
-        return False
-    ch = tex[i]
-    if ch == "^":
-        return True
-    if ch in "+-=<>.,;:?!)]}&":
-        return False
-    if ch == "\\":
-        m = _CMD_RE.match(tex, i)
-        if m is None:
-            return False
-        return m.group(1) in _MULTIPLICATIVE_COMMANDS
-    return ch.isalnum() or ch in "(["
-
-
-def inline_table_math(tex: str) -> str:
-    """Rewrite stacked ``\\frac``/``\\tfrac``/``\\dfrac`` commands into inline solidus form."""
-    out: list[str] = []
-    i = 0
-    n = len(tex)
-    while i < n:
-        if tex[i] == "\\":
-            m = _CMD_RE.match(tex, i)
-            if m and m.group(1) in _FRAC_COMMANDS:
-                first = _read_braced(tex, m.end())
-                if first is not None:
-                    second = _read_braced(tex, first[1])
-                    if second is not None:
-                        num = inline_table_math(first[0].strip())
-                        den = inline_table_math(second[0].strip())
-                        num_str = f"({num})" if _has_top_level_add_sub(num) else num
-                        den_str = den if _is_tight_denominator_atom(den) else f"({den})"
-                        frag = f"{num_str}/{den_str}"
-                        if _followed_by_implicit_mult(tex, second[1]):
-                            frag = f"({frag})"
-                        out.append(frag)
-                        i = second[1]
-                        continue
-        out.append(tex[i])
-        i += 1
-    return "".join(out)
 
 
 def _split_text_math_html(
@@ -823,421 +655,23 @@ def _display_popover_math(tex: str) -> str:
     return _math(tex.replace(r"\tfrac", r"\frac"), display=True)
 
 
-#: Concise, single-line inline-slash formulas for table cells; full multi-clause and stacked
-#: display-math equations live in each row's native full-measure detail popover.
-_TABLE_FORMULA_OVERRIDES: dict[str, str] = {
-    "A-005": r"W(x) = O(x^{3/5})",
-    "A-011": (
-        r"k^2 - M(k) > 0.06285\,k^{1/3} \implies c^*(k) \ge \lfloor 0.06285\,k^{1/3}\rfloor "
-        r"\ (k \ge 10^{24})"
-    ),
-    "A-013": r"W(k + 1/2) \ge c\,k^{3/5}",
-    "A-017": r"c^*(k) \le k - 1 - F(k) \approx (19/21)k \ (k \ge 15)",
-    "A-023": (
-        r"c^*(k) < 40.62\,k^{3/8} + 1.4\times 10^{-5} "
-        r"\ (\text{tier A5, } k \ge 3.4\times 10^{26})"
-    ),
-    "A-024": r"c^*(K) \le \lceil 25 K^{3/8}\rceil - 2 \ (\forall K \ge 2)",
-    "A-025": r"W(x) = \Theta(W^*(x))",
-    "A-028": (
-        r"\delta_k < 3/(2k)^{1/3} + 3/(2k)^{2/3} "
-        r"\ (\forall k \ge 1;\; n_2 \le 43\text{ pub.})"
-    ),
-    "A-029": r"\delta_k = O(k^{-2/5})",
-    "A-030": r"\delta_k \ge 2/(\sqrt{(2k - 1)^2 + 4} + 2k - 1) \ (\forall k \ge 3)",
-    "A-031": r"\delta_k \ge c\,k^{-1/2}",
-    "G-001": r"s(N) \ge 1/2 + \sqrt{N - \lfloor\sqrt{N}\rfloor + 1/4} > \sqrt{N}",
-    "G-002": r"s(N) \ge k + \sup\{\delta \in (0, 1] : (k + \delta)^2 - 4S^*(\delta) < N\}",
-    "G-003": r"W(k + 1/2) \ge 25/4,\; s(k^2 + k - 5) > k + 1/2 \ (k \ge 6)",
-    "G-004": (
-        r"s(n) < \lceil\sqrt{n}\rceil \implies "
-        r"s(n) \ge \min\bigl(n/\lfloor\sqrt{n}\rfloor,\, "
-        r"2\sqrt{2}\,n/(2n/\lceil\sqrt{n}\rceil + \lfloor\sqrt{n}\rfloor)\bigr)"
-    ),
-    "G-005": (
-        r"s(k^2 + \lceil ck\rceil) - k \to c/2 \ (0 < c < 2); "
-        r"\ s(n) - \sqrt{n} = O(n^{-1/5})"
-    ),
-    "G-006": (
-        r"m \le n \implies s(m) \le s(n); "
-        r"\ s(n) > \sqrt{n} \ (\text{non-square } n \ge 2)"
-    ),
-    "G-007": r"s(n + 2\lfloor s(n)\rfloor + 1) \le s(n) + 1",
-    "G-009": (
-        r"\text{Int. } R_x, R_y,\, \delta < 1:\; "
-        r"\delta((R_x + 1, R_y), m + R_y - 1) \ge \delta((R_x, R_y), m); \ "
-        r"\text{4-block } (C, D\text{ int.}; A, B\text{ sq.}):\; "
-        r"\delta(S, \cdot) \ge \min(\delta(A, \cdot), \delta(B, \cdot))"
-    ),
-    "G-010": r"s(a^2 + a + 3 + \lfloor(a-1)\sqrt{2}\rfloor) \le a + 1 + 1/\sqrt{2} \ (a \ge 1)",
-    "G-011": (
-        r"s(2a^2 + 4a + b^2 + 1) \le a + 3/2 + b/\sqrt{2} "
-        r"\ (a - 1/2 \le b/\sqrt{2} \le a + 1/2)"
-    ),
-    "G-012": r"\text{Feasible space closed; } s(n) \text{ attained for all } n \ge 1.",
-    "G-013": (
-        r"s(n) \in \overline{\mathbb{Q}}\text{; finitely many "
-        r"local-minimum side values at fixed } n."
-    ),
-    "G-014": (
-        r"\text{Splitting field of } s(17)\text{"
-        "\u2019"
-        r"s minimal polynomial has group } S_{18}\text{; records reach } "
-        r"S_{26910} \ (n = 304)."
-    ),
-    "G-015": r"\text{Second-order rigidity at } n = 5, 40\text{; local isolation at } n = 28.",
-    "G-016": (
-        r"\mathcal{M}_{11}/(D_4 \times S_{11}) \cong \{\mathrm{pt}\}; \ "
-        r"\mathcal{M}_{17}/(D_4 \times S_{17}) \cong D^6"
-    ),
-    "G-017": (
-        r"\text{Generic contacts } \le 2n - 2 \text{ (homothetic), } "
-        r"2n - 1 \text{ (rotated); } "
-        r"H_j[C(n;p,q)] = 0 \text{ above threshold.}"
-    ),
-    "G-018": (
-        r"\nu_\circ(L) = \tau_\circ(L) = \tau_{\mathrm{fin}}(L) "
-        r"= \tau_{\mathrm{ac}}(L) = \nu_{\mathrm{ae}}(L)"
-    ),
-    "G-019": r"L_*(11) \approx 3.8288 < s(11); \ s_{\mathrm{torus}}(11) \le 11/3 < s(11)",
-    "G-020": (
-        r"\text{Fixed angles + fixed separating-axis choices reduce packing to one LP; } "
-        r"s_{0,45}(11) = 2 + (4/3)\sqrt{2} > s(11)."
-    ),
-    "G-021": r"C(x) \le (16\sqrt{2} + 38)\,x^{5/8}",
-    "G-022": r"\pi(U_n) \lesssim (2/\sqrt{3})\,n^2; \ \tau \le 6\nu, \ \chi \le 6\Delta",
-    "G-023": (
-        r"\text{Rectangles: 64-rect example (}\nu = 16, \tau \ge 32\text{, gap } 2\text{) + "
-        r"family with gap } \to 5/2\text{; squares: } \tau \le 2\nu - 1 \text{ open.}"
-    ),
-    "G-024": r"\nu(s_1, s_2) \le ab - 7 \ (s_1 < a,\; s_2 < b;\; a, b \ge 14)",
-    "G-025": r"s(30) < 6 \implies \ge 13 \text{ centres within } < 497/400 \text{ of a wall}",
-    "Q-001": r"W(x) = O(x^{1/2})",
-    "Q-002": (
-        r"W(x) = o(x^{3/5}), \; O(x^{3/5-c}), \; W(N + 1/2) \gg N^{1/2+c} "
-        r"\ (\text{some fixed } c > 0)"
-    ),
-    "Q-003": r"c^*(k) \to \infty \text{ (} s(k^2 - c) = k \text{ for large } k\text{)}",
-    "Q-004": (
-        r"\text{Explicit } c > 0, k_0 \text{ with } W(k + 1/2) \ge c\,k^{3/5} \ (k \ge k_0)"
-    ),
-    "Q-005": r"\text{Explicit, verified } W(x) \le C\,x^{3/5} \ (x \ge x_0)",
-    "Q-006": r"\text{Does } W(k + r)/k^{3/5} \text{ converge for } r \in (0, 1)?",
-    "Q-007": (
-        r"\text{No } o(x^{1-\gamma/2}) \text{ right-trapezoid waste } (0 < \gamma < 1)\text{, "
-        r"path-waste, tilt } 10^{-10} \to o(1)"
-    ),
-    "Q-008": (
-        r"C(x) = O(x^{3/5}) \text{ (all } x\text{), and } C(x) = \Theta(W(x)) "
-        r"\text{ away from integers (e.g. } k + 1/2\text{)}?"
-    ),
-    "Q-009": r"\nu(a, b) < ab - \Delta(a) - \Delta(b) \text{ for large } a, b?",
-    "Q-010": (
-        r"\text{Explicit } c^*(k) \ge c\,k^{3/8}\text{; does } "
-        r"c^*(k)/k^{3/8} \text{ converge?}"
-    ),
-    "Q-011": r"c^*(k + 1) \ge c^*(k) \ (\forall k \ge 1)",
-    "Q-012": r"c^*(k + 1) \le c^*(k) + 1 \ (\forall k \ge 2)",
-    "Q-013": r"\text{Which } k \in \{4, 6, 7, 8, 9\} \text{ satisfy } s(k^2 - k) = k?",
-    "Q-014": (
-        r"\text{Decide } s(12)\text{, small-}k\text{ cases } c = 6, 7"
-        r"\text{; verify } c = 8\text{; replay backlog.}"
-    ),
-    "Q-015": (
-        r"\text{Exponent } \beta \text{ in } \delta_k = \Theta(k^{-\beta}) "
-        r"\text{ and shelf } [k, k + \delta_k)"
-    ),
-    "Q-016": (
-        r"\text{Smallest } k \text{ with } s(k^2 + 1) \le k + 1/2 "
-        r"\text{ (breaking } 5/\sqrt{2} - 3\text{)}"
-    ),
-    "Q-017": r"\exists\, n \ge 1 \text{ with } s(n) = s(n + 1) \notin \mathbb{Z}?",
-    "Q-018": r"\text{Finitely many plateaus, bounded length } L\text{, or finite per } \beta?",
-    "Q-019": (
-        r"\text{Finite template list? Explicit } O(k^\kappa) \ (\kappa < 1) "
-        r"\text{ beating Göbel below } n = 2043?"
-    ),
-    "Q-020": (
-        r"\text{Does } \deg_{\mathbb{Q}}(s(n)) \to \infty \text{ along } "
-        r"s(n) \notin \mathbb{Z}?\text{ Any rational non-integer optimum?}"
-    ),
-    "Q-021": (
-        r"\text{For fixed } \beta \in (0, 1) \text{ and } \le m \text{ orientations, is } "
-        r"W_m(k + \beta) = \Omega(k)?"
-    ),
-    "Q-022": r"s(n) \notin \mathbb{Z} \implies s(k^2 n) < k\,s(n) \ (k \ge 2)",
-    "Q-023": r"\text{Free-motion plateau optima, alternative growth, asymmetry/stability?}",
-    "Q-024": (
-        r"\text{Zero 2025"
-        "\u2013"
-        r"2026 asymptotic theorems have V4/C4 review; replays pending.}"
-    ),
-    "Q-025": (
-        r"f(k^2 + 1) = k \text{ (disproved at } n = 17"
-        r"\text{); when does } f(n + 1) = f(n)?"
-    ),
-    "Q-026": (
-        r"\text{Is } c^*(a, b) \text{ monotone in } a, b?"
-        r"\text{ Does } s_3(k^3 - c) = k \text{ for large } k?"
-    ),
-    "Q-027": (
-        r"\pi(U_n) \sim (2/\sqrt{3})\,n^2?"
-        r"\text{ Wegner"
-        "\u2019"
-        r"s } \tau \le 2\nu - 1 \text{ for squares?}"
-    ),
-}
-
-#: Full-size ``\displaystyle`` popover equations for every stacked-fraction row
-#: (all 19 ``\frac``/``\tfrac`` register rows plus ``Q-006``/``Q-010`` limit quotients):
-#: ``(prefix_tex, display_tex, suffix_tex)``.
-_POPOVER_DISPLAY_OVERRIDES: dict[str, tuple[str, str, str]] = {
-    "A-013": (
-        "",
-        (
-            r"W\!\left(k + \frac{1}{2}\right) \ge c\,k^{3/5}, \qquad "
-            r"W(x) \ge c\min(p, p^{3/5}) \quad (p = x\lVert x\rVert)"
-        ),
-        "",
-    ),
-    "A-017": (
-        "",
-        r"c^*(k) \le k - 1 - F(k) \approx \frac{19}{21}k \qquad (k \ge 15)",
-        "",
-    ),
-    "A-028": (
-        "",
-        (
-            r"\delta_k < \frac{3}{(2k)^{1/3}} + \frac{3}{(2k)^{2/3}} "
-            r"\quad (\forall k \ge 1), \qquad n_2 \le 43 \text{ (published)}"
-        ),
-        "",
-    ),
-    "A-029": (
-        "",
-        (
-            r"\delta_k = O(k^{-2/5}), \qquad "
-            r"s(k^2 + m) - k \le \frac{m}{2k} + O(k^{-2/5})"
-        ),
-        "",
-    ),
-    "A-030": (
-        "",
-        r"\delta_k \ge \frac{2}{\sqrt{(2k - 1)^2 + 4} + 2k - 1} \qquad (\forall k \ge 3)",
-        "",
-    ),
-    "G-001": (
-        "",
-        r"s(N) \ge \frac{1}{2} + \sqrt{N - \lfloor\sqrt{N}\rfloor + \frac{1}{4}} > \sqrt{N}",
-        r"\text{For every non-square } N \ge 8.",
-    ),
-    "G-003": (
-        "",
-        (
-            r"W\!\left(k + \frac{1}{2}\right) \ge \frac{25}{4} \quad\text{and}\quad "
-            r"s(k^2 + k - 5) > k + \frac{1}{2} \qquad (k \ge 6)"
-        ),
-        "",
-    ),
-    "G-004": (
-        "",
-        (
-            r"s(n) < \lceil\sqrt{n}\rceil \implies s(n) \ge "
-            r"\min\!\left(\frac{n}{\lfloor\sqrt{n}\rfloor},\; "
-            r"\frac{2\sqrt{2}\,n}{2n/\lceil\sqrt{n}\rceil + \lfloor\sqrt{n}\rfloor}\right)"
-        ),
-        "",
-    ),
-    "G-005": (
-        "",
-        (
-            r"\lim_{k \to \infty}\bigl[s(k^2 + \lceil c k\rceil) - k\bigr] = \frac{c}{2} "
-            r"\ (0 < c < 2), \qquad s(n) - \sqrt{n} = O(n^{-1/5})"
-        ),
-        "",
-    ),
-    "G-010": (
-        "",
-        (
-            r"\begin{aligned} "
-            r"s\bigl(a^2 + a + 3 + \lfloor(a-1)\sqrt{2}\rfloor\bigr) "
-            r"&\le a + 1 + \frac{1}{\sqrt{2}} \quad (a \ge 1), \\ "
-            r"s\bigl(2a(a+1)+b^2\bigr) &\le a + 1 + \frac{b}{\sqrt{2}} "
-            r"\quad \left(a - 1 < \frac{b}{\sqrt{2}} < a + 1\right)."
-            r"\end{aligned}"
-        ),
-        "",
-    ),
-    "G-011": (
-        "",
-        (
-            r"s(2a^2 + 4a + b^2 + 1) \le a + \frac{3}{2} + \frac{b}{\sqrt{2}} \qquad "
-            r"\left(a - \frac{1}{2} \le \frac{b}{\sqrt{2}} \le a + \frac{1}{2}\right)"
-        ),
-        "",
-    ),
-    "G-019": (
-        "",
-        (
-            r"\begin{aligned} "
-            r"L_*(11) &\approx 3.8288 < s(11) \approx 3.8771, \\ "
-            r"s_{\mathrm{torus}}(11) &\le \frac{11}{3} < s(11), \qquad "
-            r"s_{\mathrm{torus}}(17) \le 4.25 < s(17)."
-            r"\end{aligned}"
-        ),
-        "",
-    ),
-    "G-020": (
-        (
-            r"\text{Fixed angles + fixed separating-axis choices reduce "
-            r"side minimization to one LP:}"
-        ),
-        r"s_{0,45}(11) = 2 + \frac{4}{3}\sqrt{2} > s(11).",
-        "",
-    ),
-    "G-022": (
-        "",
-        (
-            r"\begin{aligned} "
-            r"\pi(U_n) &= n^2 \ (n \le 7), \qquad "
-            r"\pi(U_n) \lesssim \frac{2}{\sqrt{3}}\,n^2, \\ "
-            r"\tau &\le 6\nu \ \text{(unit)}, \quad \tau \le 10\nu \ \text{(varying)}, "
-            r"\quad \chi \le 6\Delta."
-            r"\end{aligned}"
-        ),
-        "",
-    ),
-    "G-025": (
-        (
-            r"\text{If } s(30) < 6\text{, then } \ge 13 "
-            r"\text{ unit-square centres lie within distance}"
-        ),
-        r"< \frac{497}{400}",
-        r"\text{of a container wall.}",
-    ),
-    "Q-002": (
-        "",
-        (
-            r"\begin{aligned} "
-            r"W(x) &= o(x^{3/5}) \ \text{(Ch. 1)}, \qquad "
-            r"W(x) = O(x^{3/5-c}) \ \text{for some fixed } c > 0 \ \text{(Ch. 2)}, \\ "
-            r"W\!\left(N + \frac{1}{2}\right) &\gg N^{1/2+c} "
-            r"\ \text{for some fixed } c > 0 \ \text{(Ch. 3)}."
-            r"\end{aligned}"
-        ),
-        "",
-    ),
-    "Q-004": (
-        r"\text{Find an explicit } c > 0 \text{ and threshold } k_0 \text{ with}",
-        r"W\!\left(k + \frac{1}{2}\right) \ge c\,k^{3/5} \qquad (\forall k \ge k_0).",
-        "",
-    ),
-    "Q-006": (
-        r"\text{Does the rescaled waste limit}",
-        r"\lim_{k \to \infty} \frac{W(k + r)}{k^{3/5}}",
-        r"\text{exist for } r \in (0, 1)\text{, and how does it depend on } r?",
-    ),
-    "Q-010": (
-        (
-            r"\text{Find an explicit } c > 0 \text{ with } c^*(k) \ge c\,k^{3/8} \ (k \ge k_0)"
-            r"\text{, and decide whether}"
-        ),
-        r"\lim_{k \to \infty} \frac{c^*(k)}{k^{3/8}}",
-        r"\text{exists.}",
-    ),
-    "Q-016": (
-        r"\text{Determine the smallest } k \text{ with}",
-        r"s(k^2 + 1) \le k + \frac{1}{2}",
-        r"\text{and where tilted strips break the } 5/\sqrt{2} - 3 \text{ plateau.}",
-    ),
-    "Q-027": (
-        r"\text{Does}",
-        r"\pi(U_n) \sim \frac{2}{\sqrt{3}}\,n^2?",
-        (
-            r"\text{Does Wegner"
-            "\u2019"
-            r"s } \tau \le 2\nu - 1 \text{ hold for axis-parallel squares?}"
-        ),
-    ),
-}
-
-#: Crisp one-line plain-HTML headlines for long A-rows so popovers open cleanly without
-#: dumping 300-character raw ASCII paragraphs into `.site-popover-value`.
-_POPOVER_BOUND_TITLES: dict[str, str] = {
-    "A-009": "k<sup>2</sup> \u2212 M(k) \u2265 0.033 ln k",
-    "A-010": "k<sup>2</sup> \u2212 M(k) \u2265 0.1 k<sup>1/4</sup>",
-    "A-011": (
-        "k<sup>2</sup> \u2212 M(k) > 0.06285 k<sup>1/3</sup> "
-        "(k \u2265 10<sup>24</sup>, review-checked)"
-    ),
-    "A-012": "k<sup>2</sup> \u2212 M(k) \u2265 0.0353 ln k",
-    "A-013": "W(k + 1/2) \u2265 c k<sup>3/5</sup>",
-    "A-014": "c*(k) \u2265 c k<sup>3/8</sup>",
-    "A-015": "W(L) \u2265 c<sub>\u03b4</sub> L<sup>5/9</sup>",
-    "A-017": "c*(k) \u2264 k \u2212 1 \u2212 F(k) \u2248 (19/21)k",
-    "A-018": "c*(k) \u2264 8\u2308\u221a(k \u2212 4)\u2309 \u2212 1",
-    "A-019": "c*(k) \u2264 4\u2308\u221a(2k \u2212 7)\u2309 \u2212 1",
-    "A-020": "c*(k) \u2264 \u2308\u221a(32k)\u2309",
-    "A-021": "c*(k) < 20.668 k<sup>2/5</sup> + 0.623",
-    "A-022": "c*(k) < 43.06 k<sup>3/8</sup> + 2\u00d710<sup>\u22125</sup>",
-    "A-023": "c*(k) < 40.62 k<sup>3/8</sup> + 1.4\u00d710<sup>\u22125</sup> (tier A5)",
-    "A-024": "c*(K) \u2264 \u230825 K<sup>3/8</sup>\u2309 \u2212 2",
-    "A-025": "Good-squares reduction: W(x) = \u0398(W*(x))",
-    "A-028": (
-        "\u03b4<sub>k</sub> < 3/(2k)<sup>1/3</sup> + 3/(2k)<sup>2/3</sup> "
-        "(n<sub>2</sub> \u2264 43 published)"
-    ),
-    "A-029": "\u03b4<sub>k</sub> = O(k<sup>\u22122/5</sup>)",
-    "A-030": (
-        "\u03b4<sub>k</sub> \u2265 2/(\u221a((2k \u2212 1)<sup>2</sup> + 4) + 2k \u2212 1) "
-        "(k \u2265 3)"
-    ),
-    "A-031": "\u03b4<sub>k</sub> \u2265 c k<sup>\u22121/2</sup>",
-}
-
-
-def _table_formula_html(rid: str, raw_tex: str) -> str:
-    """Render a compact, inline-slash formula (or prose + inline math) for a table cell."""
-    tex = _TABLE_FORMULA_OVERRIDES.get(rid, raw_tex)
+def _table_formula_html(row: Mapping[str, Any], raw_tex: str) -> str:
+    """Render a compact inline-slash formula (or prose + inline math) for a table cell."""
+    tex = str(row.get("table_bound") or raw_tex)
     return _split_text_math_html(tex, inline_fracs=True)
 
 
-#: Plain-English popover restatements for non-fraction rows whose YAML ``statement`` uses
-#: arrow notation (avoiding redundant inline KaTeX duplication while keeping zero typed arrows
-#: outside KaTeX per ``test_no_arrow_on_a_site_page_is_a_typed_character``).
-_POPOVER_PROSE_OVERRIDES: dict[str, str] = {
-    "Q-003": (
-        "As <em>k</em> grows without bound, <em>c</em>*(<em>k</em>) diverges: for every "
-        "<em>c</em> \u2265 1, <em>s</em>(<em>k</em><sup>2</sup> \u2212 <em>c</em>) = "
-        "<em>k</em> for all sufficiently large <em>k</em>."
-    ),
-    "Q-011": (
-        "For all <em>k</em> \u2265 1, <em>c</em>*(<em>k</em> + 1) \u2265 "
-        "<em>c</em>*(<em>k</em>); equivalently, "
-        "<em>s</em>(<em>k</em><sup>2</sup> \u2212 <em>c</em>) = <em>k</em> implies "
-        "<em>s</em>((<em>k</em> + 1)<sup>2</sup> \u2212 <em>c</em>) = <em>k</em> + 1."
-    ),
-    "Q-020": (
-        "Does the algebraic degree deg<sub>\u211a</sub>(<em>s</em>(<em>n</em>)) grow without "
-        "bound along <em>s</em>(<em>n</em>) \u2209 \u2124? Is there a last square-root-only "
-        "optimum or any rational non-integer optimum?"
-    ),
-    "Q-022": (
-        "Whenever <em>s</em>(<em>n</em>) \u2209 \u2124, strict sub-multiplicativity "
-        "<em>s</em>(<em>k</em><sup>2</sup>\u2009<em>n</em>) < <em>k</em>\u2009"
-        "<em>s</em>(<em>n</em>) holds for every <em>k</em> \u2265 2."
-    ),
-}
-
-
-def _popover_statement_html(rid: str, raw_tex: str) -> str:
-    """Render a full statement inside a popover using display math for stacked-fraction rows."""
-    if (prose := _POPOVER_PROSE_OVERRIDES.get(rid)) is not None:
-        return prose
-    override = _POPOVER_DISPLAY_OVERRIDES.get(rid)
-    if override is not None:
-        prefix, display_tex, suffix = override
+def _popover_statement_html(row: Mapping[str, Any], raw_tex: str) -> str:
+    """Render a full statement inside a popover from the YAML row's own fields."""
+    rid = str(row.get("id", "")) or None
+    if isinstance(row.get("popover_prose"), str) and row["popover_prose"].strip():
+        return _format_plain_scripts(row["popover_prose"].strip(), self_id=rid)
+    eq = row.get("display_equation")
+    if isinstance(eq, Mapping):
         bits: list[str] = []
+        prefix = str(eq.get("prefix") or "").strip()
+        display_tex = str(eq.get("display") or "").strip()
+        suffix = str(eq.get("suffix") or "").strip()
         if prefix:
             pre_html = _split_text_math_html(prefix, inline_fracs=True, extended_semantic=True)
             bits.append(f"<p>{pre_html}</p>")
@@ -1254,11 +688,14 @@ def _popover_statement_html(rid: str, raw_tex: str) -> str:
     return _split_text_math_html(raw_tex, inline_fracs=True, extended_semantic=True)
 
 
-def _short_bound_title(rid: str, raw_bound: str) -> str:
-    """Return a clean one-line plain-HTML headline for an A-row popover."""
-    if rid in _POPOVER_BOUND_TITLES:
-        return _POPOVER_BOUND_TITLES[rid]
-    return _format_plain_scripts(raw_bound)
+def _short_bound_title(row: Mapping[str, Any], raw_bound: str) -> str:
+    """Return a clean one-line HTML headline for an A-row popover from YAML ``short_title``."""
+    short_title = row.get("short_title")
+    if isinstance(short_title, str) and short_title.strip():
+        return _split_text_math_html(
+            short_title.strip(), inline_fracs=True, extended_semantic=True
+        )
+    return _format_plain_scripts(raw_bound, link_refs=False)
 
 
 def _short_lead_clause(text: str, *, limit: int = 58) -> str:
@@ -1361,6 +798,25 @@ def _rungs_html(rungs: Mapping[str, Any] | None) -> str:
     return f'<span class="site-asym-rungs">{" ".join(parts)}</span>'
 
 
+def _row_ratings_html(
+    row: Mapping[str, Any],
+    results_by_id: Mapping[str, Mapping[str, Any]] | None = None,
+) -> str:
+    """Render derived ``V/C/S`` rungs from ``result_ids``, or a non-rung evidence label."""
+    derived = derive_row_rungs(row, results_by_id)
+    if derived is not None:
+        return _rungs_html(derived)
+    ev = row.get("evidence_class")
+    if isinstance(ev, str) and ev in _EVIDENCE_CLASS_LABELS:
+        label, title = _EVIDENCE_CLASS_LABELS[ev]
+        wrap = _chip_wrap_class(label)
+        return (
+            f'<span class="site-chip site-asym-chip{wrap}" title="{_esc(title)}">'
+            f"{_esc(label)}</span>"
+        )
+    return '<span class="site-cell-quiet">\u2014</span>'
+
+
 def _chip_wrap_class(label: str) -> str:
     return " site-asym-chip-wrap" if len(label) >= _CHIP_WRAP_MIN_CHARS else ""
 
@@ -1391,20 +847,28 @@ def _status_chip(status: str, label: str) -> str:
         attr = ' data-case-status="proved"'
     elif status in ("open_question", "open_conjecture"):
         attr = ' data-case-status="open"'
-    elif status in ("pending_intake", "pending_review", "partial", "reported"):
+    elif status in (
+        "pending_intake",
+        "pending_review",
+        "partial",
+        "partially_resolved",
+        "reported",
+        "reported_disproved",
+        "unproved",
+    ):
         attr = ' data-status="recorded"'
-    elif status in ("erroneous", "disproved", "refuted"):
+    elif status in ("erroneous", "disproved", "refuted", "proof_flawed"):
         attr = ' data-status="incomplete"'
     else:
         attr = ""
     return f'<span class="site-chip site-asym-chip{wrap}"{attr}>{_esc(label)}</span>'
 
 
-def _result_links(result_ids: Sequence[str] | None) -> str:
+def _result_links(result_ids: Sequence[str] | None, *, prefix: str = "Results: ") -> str:
     if not result_ids:
         return ""
     links = [f'<a href="result/{_esc(rid.lower())}.html">{_esc(rid)}</a>' for rid in result_ids]
-    return "Results: " + ", ".join(links)
+    return prefix + ", ".join(links)
 
 
 def _inline_result_links(result_ids: Sequence[str] | None, *, limit: int = 4) -> str:
@@ -1745,7 +1209,12 @@ def compute_first_open_plateau(cases: Sequence[Mapping[str, Any]]) -> dict[str, 
 
 
 def compute_n2_live_bracket(cases: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """Compute live verified lower bound on n_2 = min{k : s(k^2 + 1) <= k + 1/2}."""
+    """Compute live verified lower bound on ``n_2 = min{k : s(k^2 + 1) <= k + 1/2}``.
+
+    By G-007 (Kearney--Shiu 2002 Lemma 1), ``delta_k = s(k^2 + 1) - k`` is non-increasing
+    in ``k``, so any single verified lower bound ``s(k^2 + 1) > k + 1/2`` implies
+    ``s(j^2 + 1) > j + 1/2`` for every ``1 <= j <= k`` and hence ``n_2 >= k + 1``.
+    """
     by_n = {int(c["n"]): c for c in cases}
     if not by_n:
         return {"verified_ge": 1, "first_atlas_le": None, "max_k_checked": 0}
@@ -1781,15 +1250,20 @@ def compute_n2_live_bracket(cases: Sequence[Mapping[str, Any]]) -> dict[str, Any
 
 
 def compute_v4_c4_gap(
-    asym: Mapping[str, Any] | None, gen: Mapping[str, Any] | None
+    asym: Mapping[str, Any] | None,
+    gen: Mapping[str, Any] | None,
+    results_by_id: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, int]:
-    """Count 2025-2026 square-packing wave entries across mutually exclusive rating buckets."""
+    """Count 2025-2026 square-packing wave entries across mutually exclusive derived buckets."""
+    lookup = _results_by_id() if results_by_id is None else results_by_id
     total = 0
     v4_c4 = 0
     v3_c3 = 0
     v3_c2 = 0
     v3_c1_analytic = 0
+    v3_c0 = 0
     replay_pending = 0
+    reviewed_unregistered = 0
     unrated = 0
     rows: list[Mapping[str, Any]] = []
     if asym:
@@ -1809,16 +1283,16 @@ def compute_v4_c4_gap(
         )
     for row in rows:
         year = row.get("year")
-        rungs = row.get("rungs")
         is_wave = (isinstance(year, int) and year >= 2025) or (
-            year is None and isinstance(rungs, Mapping) and int(row.get("deficit", 0)) >= 1
+            year is None and int(row.get("deficit", 0)) >= 1
         )
         if not is_wave:
             continue
         total += 1
-        if isinstance(rungs, Mapping):
-            v = int(rungs.get("V", 0))
-            c = int(rungs.get("C", 0))
+        derived = derive_row_rungs(row, lookup)
+        if derived is not None:
+            v = derived["V"]
+            c = derived["C"]
             if v >= 4 and c >= 4:
                 v4_c4 += 1
             elif v >= 3 and c >= 3:
@@ -1827,8 +1301,12 @@ def compute_v4_c4_gap(
                 v3_c2 += 1
             elif v >= 3 and c == 1:
                 v3_c1_analytic += 1
+            elif v >= 3 and c == 0:
+                v3_c0 += 1
             else:
                 replay_pending += 1
+        elif row.get("evidence_class") == "review_audited":
+            reviewed_unregistered += 1
         else:
             unrated += 1
     return {
@@ -1837,7 +1315,9 @@ def compute_v4_c4_gap(
         "v3_c3": v3_c3,
         "v3_c2": v3_c2,
         "v3_c1_analytic": v3_c1_analytic,
+        "v3_c0": v3_c0,
         "replay_pending": replay_pending,
+        "reviewed_unregistered": reviewed_unregistered,
         "unrated": unrated,
     }
 
@@ -2426,7 +1906,8 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
         "published explicit constants at "
         f"{_math('3/5')} (pending Karaku\u015f\u2019s unreviewed "
         '<a href="#A-045">A-045</a> claim '
-        f"{_math('W(L) \\le 1800 L^{3/5}')}) and peer review remain open."
+        f"{_math('W(L) \\le 1800 L^{3/5}')} for {_math('L \\ge 2000^5')}) and "
+        "V4/C4 oversight remain open."
     )
     return _figure(
         "fig-w-squeeze",
@@ -2547,6 +2028,137 @@ def ryu_v11_upper(k_float: float) -> float:
     return min(active)
 
 
+def figure3_series(cases: Sequence[Mapping[str, Any]] | None = None) -> dict[str, Any]:
+    """Compute exact log10 plotted series for Figure 3 (``c*(k)`` crossover map).
+
+    Exposed as a pure data builder so tests can verify exact envelope values and
+    crossover geometry directly against ``cases.asymptotic.deficiency_family``.
+    """
+    staircase_rows = compute_cstar_staircase(load_cases() if cases is None else cases)
+    verified_by_k = {int(r["k"]): int(r["verified_le"]) for r in staircase_rows}
+    finite_upper_pts: list[tuple[float, float]] = []
+    for k in range(10, 19):
+        thm_val = min(
+            k - 1 if k >= 12 else 999,
+            FANG_THEOREM_TWO_SAMPLES.get(k, 999),
+            daniel_layers(k),
+            fang_theorem_a(k),
+        )
+        best_val = min(verified_by_k.get(k, thm_val), thm_val)
+        finite_upper_pts.append((math.log10(k), math.log10(max(1, best_val))))
+    fang_pts = [
+        (math.log10(k), math.log10(max(1, min(val, daniel_layers(k)))))
+        for k, val in FANG_THEOREM_TWO_SAMPLES.items()
+        if k > 18
+    ]
+    df_ks = (40, 100, 316, 1000, 3162, 10_000, 31_623, 100_000, 145_264)
+    daniel_fang_pts = [
+        (math.log10(k), math.log10(min(daniel_layers(k), fang_theorem_a(k)))) for k in df_ks
+    ]
+    hosono_pts = [
+        (math.log10(k), math.log10(wand125_theorem_1(k)))
+        for k in (145_265, *(10**e for e in range(6, 28)))
+    ]
+    upper_envelope_pts = finite_upper_pts + fang_pts + daniel_fang_pts + hosono_pts
+
+    ryu_u_pts = [
+        (math.log10(2.48e12), math.log10(ryu_v11_upper(2.48e12))),
+        (math.log10(2.95e12), math.log10(42.09 * (2.95e12**0.375) + 0.05)),
+        (math.log10(2.95e12), math.log10(ryu_v11_upper(2.95e12))),
+        (math.log10(5.22e12), math.log10(41.78 * (5.22e12**0.375) + 0.047)),
+        (math.log10(5.22e12), math.log10(ryu_v11_upper(5.22e12))),
+        (16.0, math.log10(ryu_v11_upper(1e16))),
+        (20.0, math.log10(ryu_v11_upper(1e20))),
+        (24.0, math.log10(ryu_v11_upper(1e24))),
+        (math.log10(3.4e26), math.log10(41.19 * (3.4e26**0.375) + 0.04)),
+        (math.log10(3.4e26), math.log10(ryu_v11_upper(3.4e26))),
+        (27.0, math.log10(ryu_v11_upper(1e27))),
+    ]
+
+    ryu_a011_sub7_pts: list[tuple[float, float]] = []
+    for m in range(1, 8):
+        k_lo = (m * 10_000) ** 2
+        k_hi = ((m + 1) * 10_000) ** 2
+        ryu_a011_sub7_pts.append((math.log10(k_lo), math.log10(m)))
+        ryu_a011_sub7_pts.append((math.log10(k_hi), math.log10(m)))
+
+    lower_envelope_pts: list[tuple[float, float]] = [
+        (1.0, math.log10(6.0)),
+        (math.log10(11.0), math.log10(6.0)),
+        (math.log10(11.0), math.log10(7.0)),
+        (math.log10(64 * 10**8), math.log10(7.0)),
+    ]
+    for m in (8, 9):
+        k_lo = (m * 10_000) ** 2
+        k_hi = ((m + 1) * 10_000) ** 2
+        lower_envelope_pts.append((math.log10(k_lo), math.log10(m)))
+        lower_envelope_pts.append((math.log10(k_hi), math.log10(m)))
+    lower_envelope_pts.extend(
+        [
+            (10.0, math.log10(ryu_a011_cstar(10**10))),
+            (12.0, math.log10(ryu_a011_cstar(10**12))),
+            (14.0, math.log10(ryu_a011_cstar(10**14))),
+            (math.log10(25 * 10**14), math.log10(ryu_a011_cstar(25 * 10**14))),
+            (math.log10(25 * 10**14), math.log10(ryu_a011_cstar(25 * 10**14 + 1))),
+            (16.0, math.log10(ryu_a011_cstar(10**16))),
+            (17.0, math.log10(ryu_a011_cstar(10**17))),
+            (math.log10(35 * 10**16), math.log10(ryu_a011_cstar(35 * 10**16 - 1))),
+            (math.log10(35 * 10**16), math.log10(ryu_a011_cstar(35 * 10**16))),
+            (19.0, math.log10(ryu_a011_cstar(10**19))),
+            (21.0, math.log10(600_000)),
+            (21.0, math.log10(ryu_a011_cstar(10**21))),
+            (24.0, math.log10(6_250_000)),
+            (24.0, math.log10(ryu_a011_cstar(10**24))),
+            (25.0, math.log10(ryu_a011_cstar(10**25))),
+            (27.0, math.log10(ryu_a011_cstar(10**27))),
+        ]
+    )
+
+    ryu_q_pts = [
+        (math.log10(k), math.log10(ryu_a010_cstar(k)))
+        for k in (
+            462 * 10**10,
+            10**14,
+            10**16,
+            10**18,
+            10**19,
+            10**20,
+            10**22,
+            10**24,
+            10**27,
+        )
+    ]
+    lk_log1 = math.log10(math.exp(1.0 / 0.0353))
+    lk_log2 = math.log10(math.exp(2.0 / 0.0353))
+    ryu_log_pts = [
+        (lk_log1, 0.0),
+        (lk_log2, 0.0),
+        (lk_log2, math.log10(2.0)),
+        (27.0, math.log10(2.0)),
+    ]
+    karakus_ray = [
+        (lk, 3.0 + 0.375 * (lk - 10.0)) for lk in (10.0, 12.0, 14.0, 18.0, 22.0, 27.0)
+    ]
+    ryu_certs = (
+        (5.0, math.log10(1583)),
+        (6.0, math.log10(3972)),
+        (7.0, math.log10(10039)),
+        (math.log10(3.825e7), math.log10(16988)),
+        (8.0, math.log10(24790)),
+    )
+    return {
+        "upper_envelope": upper_envelope_pts,
+        "lower_envelope": lower_envelope_pts,
+        "ryu_v11": ryu_u_pts,
+        "ryu_a011_sub7": ryu_a011_sub7_pts,
+        "ryu_a010": ryu_q_pts,
+        "ryu_a012": ryu_log_pts,
+        "karakus_ray": karakus_ray,
+        "ryu_certs": ryu_certs,
+        "crossover_k": 145_265,
+    }
+
+
 def cstar_crossover_svg(cases: Sequence[Mapping[str, Any]] | None = None) -> str:
     """Figure 3: Log-Log Crossover Map of c*(k) over k = 10^1..10^27."""
     x0, x1 = 76.0, 712.0
@@ -2588,129 +2200,15 @@ def cstar_crossover_svg(cases: Sequence[Mapping[str, Any]] | None = None) -> str
             _svg_rich_text(annot_cls, label_x, label_y, runs, anchor=anchor),
         ]
 
-    # Upper envelope: verified finite atlas ceilings for k = 10..18 (e.g. 9, 10, 15 at
-    # k = 10, 11, 18 from n = 90, 110, 308) joined to exact theorem-wide sample points
-    # up to 10^27 (think-2erc).
-    staircase_rows = compute_cstar_staircase(load_cases() if cases is None else cases)
-    verified_by_k = {int(r["k"]): int(r["verified_le"]) for r in staircase_rows}
-    finite_upper_pts: list[tuple[float, float]] = []
-    for k in range(10, 19):
-        thm_val = min(
-            k - 1 if k >= 12 else 999,
-            FANG_THEOREM_TWO_SAMPLES.get(k, 999),
-            daniel_layers(k),
-            fang_theorem_a(k),
-        )
-        best_val = min(verified_by_k.get(k, thm_val), thm_val)
-        finite_upper_pts.append((math.log10(k), math.log10(max(1, best_val))))
-    fang_pts = [
-        (math.log10(k), math.log10(max(1, min(val, daniel_layers(k)))))
-        for k, val in FANG_THEOREM_TWO_SAMPLES.items()
-        if k > 18
-    ]
-    df_ks = (40, 100, 316, 1000, 3162, 10_000, 31_623, 100_000, 145_264)
-    daniel_fang_pts = [
-        (math.log10(k), math.log10(min(daniel_layers(k), fang_theorem_a(k)))) for k in df_ks
-    ]
-    hosono_pts = [
-        (math.log10(k), math.log10(wand125_theorem_1(k)))
-        for k in (145_265, *(10**e for e in range(6, 28)))
-    ]
-    upper_envelope_pts = finite_upper_pts + fang_pts + daniel_fang_pts + hosono_pts
-
-    # Ryu v1.1 piecewise upper tiers with exact vertical tier steps and vertex at 1e20.
-    ryu_u_pts = [
-        (math.log10(2.48e12), math.log10(ryu_v11_upper(2.48e12))),
-        (math.log10(2.95e12), math.log10(42.09 * (2.95e12**0.375) + 0.05)),
-        (math.log10(2.95e12), math.log10(ryu_v11_upper(2.95e12))),
-        (math.log10(5.22e12), math.log10(41.78 * (5.22e12**0.375) + 0.047)),
-        (math.log10(5.22e12), math.log10(ryu_v11_upper(5.22e12))),
-        (16.0, math.log10(ryu_v11_upper(1e16))),
-        (20.0, math.log10(ryu_v11_upper(1e20))),
-        (24.0, math.log10(ryu_v11_upper(1e24))),
-        (math.log10(3.4e26), math.log10(41.19 * (3.4e26**0.375) + 0.04)),
-        (math.log10(3.4e26), math.log10(ryu_v11_upper(3.4e26))),
-        (27.0, math.log10(ryu_v11_upper(1e27))),
-    ]
-
-    # Dominated sub-7 Ryu A-011 staircase on [10^8, 6.4e9) (below A-042's c*(k) >= 7 floor).
-    ryu_a011_sub7_pts: list[tuple[float, float]] = []
-    for m in range(1, 8):
-        k_lo = (m * 10_000) ** 2
-        k_hi = ((m + 1) * 10_000) ** 2
-        ryu_a011_sub7_pts.append((math.log10(k_lo), math.log10(m)))
-        ryu_a011_sub7_pts.append((math.log10(k_hi), math.log10(m)))
-
-    # Best effective lower envelope: A-041 (c* >= 6 at k = 10) + A-042 (c* >= 7 for
-    # 11 <= k < 6.4e9), then Ryu A-011 once it strictly overtakes 7 at k = 6.4e9 (c* >= 8).
-    lower_envelope_pts: list[tuple[float, float]] = [
-        (1.0, math.log10(6.0)),
-        (math.log10(11.0), math.log10(6.0)),
-        (math.log10(11.0), math.log10(7.0)),
-        (math.log10(64 * 10**8), math.log10(7.0)),
-    ]
-    for m in (8, 9):
-        k_lo = (m * 10_000) ** 2
-        k_hi = ((m + 1) * 10_000) ** 2
-        lower_envelope_pts.append((math.log10(k_lo), math.log10(m)))
-        lower_envelope_pts.append((math.log10(k_hi), math.log10(m)))
-    lower_envelope_pts.extend(
-        [
-            (10.0, math.log10(ryu_a011_cstar(10**10))),
-            (12.0, math.log10(ryu_a011_cstar(10**12))),
-            (14.0, math.log10(ryu_a011_cstar(10**14))),
-            (math.log10(25 * 10**14), math.log10(ryu_a011_cstar(25 * 10**14))),
-            (math.log10(25 * 10**14), math.log10(ryu_a011_cstar(25 * 10**14 + 1))),
-            (16.0, math.log10(ryu_a011_cstar(10**16))),
-            (17.0, math.log10(ryu_a011_cstar(10**17))),
-            (math.log10(35 * 10**16), math.log10(ryu_a011_cstar(35 * 10**16 - 1))),
-            (math.log10(35 * 10**16), math.log10(ryu_a011_cstar(35 * 10**16))),
-            (19.0, math.log10(ryu_a011_cstar(10**19))),
-            (21.0, math.log10(600_000)),
-            (21.0, math.log10(ryu_a011_cstar(10**21))),
-            (24.0, math.log10(6_250_000)),
-            (24.0, math.log10(ryu_a011_cstar(10**24))),
-            (25.0, math.log10(ryu_a011_cstar(10**25))),
-            (27.0, math.log10(ryu_a011_cstar(10**27))),
-        ]
-    )
-
-    # Dominated effective lower curves projected strictly onto c*(k) = k^2 - M(k) - 1.
-    ryu_q_pts = [
-        (math.log10(k), math.log10(ryu_a010_cstar(k)))
-        for k in (
-            462 * 10**10,
-            10**14,
-            10**16,
-            10**18,
-            10**19,
-            10**20,
-            10**22,
-            10**24,
-            10**27,
-        )
-    ]
-    lk_log1 = math.log10(math.exp(1.0 / 0.0353))
-    lk_log2 = math.log10(math.exp(2.0 / 0.0353))
-    ryu_log_pts = [
-        (lk_log1, 0.0),
-        (lk_log2, 0.0),
-        (lk_log2, math.log10(2.0)),
-        (27.0, math.log10(2.0)),
-    ]
-
-    # Illustrative slope ray placed cleanly in the open band between upper and effective
-    # lower bounds (constant is ineffective; vertical offset is illustrative only).
-    karakus_ray = [
-        (lk, 3.0 + 0.375 * (lk - 10.0)) for lk in (10.0, 12.0, 14.0, 18.0, 22.0, 27.0)
-    ]
-    ryu_certs = (
-        (5.0, math.log10(1583)),
-        (6.0, math.log10(3972)),
-        (7.0, math.log10(10039)),
-        (math.log10(3.825e7), math.log10(16988)),
-        (8.0, math.log10(24790)),
-    )
+    series = figure3_series(cases)
+    upper_envelope_pts = series["upper_envelope"]
+    lower_envelope_pts = series["lower_envelope"]
+    ryu_u_pts = series["ryu_v11"]
+    ryu_a011_sub7_pts = series["ryu_a011_sub7"]
+    ryu_q_pts = series["ryu_a010"]
+    ryu_log_pts = series["ryu_a012"]
+    karakus_ray = series["karakus_ray"]
+    ryu_certs = series["ryu_certs"]
 
     elems: list[str] = [
         # Two-row compact legend above the plot frame clarifying every stroke style.
@@ -2960,9 +2458,14 @@ def cstar_crossover_svg(cases: Sequence[Mapping[str, Any]] | None = None) -> str
     )
 
 
+def figure4_series(cases: Sequence[Mapping[str, Any]], k: int = 17) -> dict[str, Any]:
+    """Compute exact plotted series for Figure 4 (row anatomy ``s(k^2 + d) - k``)."""
+    return {"k": k, "points": _row_anatomy_points(cases, k=k)}
+
+
 def row_anatomy_svg(cases: Sequence[Mapping[str, Any]], k: int = 17) -> str:
     """Figure 4: Row Anatomy s(k^2 + d) - k across a full row (default k = 17)."""
-    pts = _row_anatomy_points(cases, k=k)
+    pts = figure4_series(cases, k=k)["points"]
     x0, x1 = 76.0, 712.0
     y0, y1 = 240.0, 34.0
     max_d = 2 * k + 1
@@ -2990,7 +2493,7 @@ def row_anatomy_svg(cases: Sequence[Mapping[str, Any]], k: int = 17) -> str:
     plateau_y = sy(min(1.0, u1_val))
     plateau_runs: tuple[str | _SvgRun, ...] = (
         (_var("k"), _sup("2"), f" + 1 G\u00f6bel plateau (\u2248 {u1_val:.3f})")
-        if 8 <= k <= 17
+        if 8 <= k <= 24
         else (_var("k"), _sup("2"), f" + 1 side (\u2248 {u1_val:.3f})")
     )
     elems.extend(
@@ -3091,9 +2594,10 @@ def executive_frontier_cards() -> str:
             _math("W(k + 1/2) = \\Theta(k^{3/5})"),
             (
                 "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); upper "
-                "O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed. Best published "
-                "explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> (pending "
-                "Karaku\u015f 1800\u2009<em>L</em><sup>3/5</sup>)."
+                "O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed (V3/C1). Best "
+                "published explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> "
+                "(pending Karaku\u015f 1800\u2009<em>L</em><sup>3/5</sup> for "
+                "<em>L</em> \u2265 2000<sup>5</sup>)."
             ),
             "#wasted-space",
         ),
@@ -3109,14 +2613,13 @@ def executive_frontier_cards() -> str:
             "#deficiency",
         ),
         (
-            "Regime 3 \u00b7 Side Length s(n)",
+            "Regime 3 \u00b7 Side Length",
             _math("\\Omega(k^{-1/2}) \\le \\delta_k \\le O(k^{-2/5})"),
             (
-                "Global <em>s</em>(<em>n</em>) \u2212 \u221a<em>n</em> = "
-                "O(<em>n</em><sup>\u22121/5</sup>), mid-row "
-                "\u0398(<em>k</em><sup>\u22122/5</sup>), published "
-                "7 \u2264 <em>n</em><sub>2</sub> \u2264 43 (\u2264 42 via checked Couzo "
-                "<em>n</em> = 1765 cert). Karaku\u015f claim awaits review."
+                "Lower: Daniel #1245 (audited math, Lean unbuilt); upper: Bui/McClenagan "
+                "(V3/C1, unrefereed). Refereed 4 \u2264 <em>n</em><sub>2</sub> \u2264 43; "
+                "T-395 (V3/C3) gives \u2265 7; Hajba/Ellsworth/Couzo <em>n</em> = 1765 "
+                "gives \u2264 42."
             ),
             "#behavior-of-sn",
         ),
@@ -3161,10 +2664,11 @@ def _row_note_detail(
     )
 
 
-def _needs_popover_formula(rid: str, tex: str) -> bool:
+def _needs_popover_formula(row: Mapping[str, Any], tex: str) -> bool:
     """Return True iff the row's full formula merits a display-math row inside its popover."""
     return (
-        rid in _POPOVER_DISPLAY_OVERRIDES
+        bool(row.get("display_equation"))
+        or bool(row.get("popover_prose"))
         or r"\frac" in tex
         or r"\tfrac" in tex
         or r"\dfrac" in tex
@@ -3197,8 +2701,8 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         exp_display = f"{float(exp):.5f}" if isinstance(exp, (int, float)) else "\u2014"
         exp_sort = f"{float(exp):.5f}" if isinstance(exp, (int, float)) else ""
         disp = row.get("display_bound")
-        if disp or rid in _TABLE_FORMULA_OVERRIDES:
-            bound_cell = _table_formula_html(rid, str(disp or ""))
+        if disp or row.get("table_bound"):
+            bound_cell = _table_formula_html(row, str(disp or ""))
         else:
             bound_cell = _format_plain_scripts(str(row.get("bound") or row.get("result") or ""))
         regime = str(row.get("regime") or row.get("side_condition") or "Good-squares reduction")
@@ -3206,9 +2710,9 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         dir_label = {"upper": "Upper", "lower": "Lower", "structural": "Structural"}[direction]
         raw_bound = str(row.get("bound") or row.get("result") or rid).strip()
         detail_rows: list[tuple[str, str]] = []
-        if disp and _needs_popover_formula(rid, str(disp)):
-            detail_rows.append(("Full formula", _popover_statement_html(rid, str(disp))))
-        if rid in _POPOVER_BOUND_TITLES and row.get("bound"):
+        if disp and _needs_popover_formula(row, str(disp)):
+            detail_rows.append(("Full formula", _popover_statement_html(row, str(disp))))
+        if row.get("short_title") and row.get("bound"):
             detail_rows.append(
                 ("Full statement", _format_plain_scripts(str(row["bound"]), self_id=rid))
             )
@@ -3230,13 +2734,17 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
             links.append(f"Lean: <code>{_esc(row['lean_ref'])}</code>")
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
+        if row.get("alternate_result_ids"):
+            links.append(
+                _result_links(row["alternate_result_ids"], prefix="Alternate routes: ")
+            )
         if links:
             detail_rows.append(("Sources", " \u00b7 ".join(links)))
         detail = _row_note_detail(
             rid,
             trigger_label="Notes",
             kicker=f"{rid} \u00b7 W(x) {dir_label} \u00b7 {authors_str}",
-            title_html=_short_bound_title(rid, raw_bound),
+            title_html=_short_bound_title(row, raw_bound),
             aria_name=f"{rid}: W(x) {dir_label.lower()} bound, {authors_str}",
             detail_rows=detail_rows,
         )
@@ -3260,7 +2768,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
             f"{trigger_html}</td>"
             f'<td class="num" data-value="{_esc(exp_sort)}">{_esc(exp_display)}</td>'
             f"<td>{_chip(_EFFECTIVENESS_LABELS[eff])}</td>"
-            f"<td>{_rungs_html(row.get('rungs'))}</td>"
+            f"<td>{_row_ratings_html(row)}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
@@ -3343,8 +2851,8 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
             exp_sort = ""
         disp = row.get("display_bound")
         bound_cell = (
-            _table_formula_html(rid, str(disp))
-            if disp
+            _table_formula_html(row, str(disp or ""))
+            if (disp or row.get("table_bound"))
             else _format_plain_scripts(str(row["bound"]))
         )
         regime = str(row.get("regime") or row.get("side_condition") or "")
@@ -3352,8 +2860,8 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         dir_label = "Upper" if direction == "upper" else "Lower"
         raw_bound = str(row["bound"]).strip()
         detail_rows: list[tuple[str, str]] = []
-        if disp and _needs_popover_formula(rid, str(disp)):
-            detail_rows.append(("Full formula", _popover_statement_html(rid, str(disp))))
+        if disp and _needs_popover_formula(row, str(disp)):
+            detail_rows.append(("Full formula", _popover_statement_html(row, str(disp))))
         detail_rows.append(("Full statement", _format_plain_scripts(raw_bound, self_id=rid)))
         if regime:
             detail_rows.append(("Range", _format_plain_scripts(regime, self_id=rid)))
@@ -3370,13 +2878,17 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
             links.append(f"Lean: <code>{_esc(row['lean_ref'])}</code>")
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
+        if row.get("alternate_result_ids"):
+            links.append(
+                _result_links(row["alternate_result_ids"], prefix="Alternate routes: ")
+            )
         if links:
             detail_rows.append(("Sources", " \u00b7 ".join(links)))
         detail = _row_note_detail(
             rid,
             trigger_label="Notes",
             kicker=f"{rid} \u00b7 c*(k) {dir_label} \u00b7 {authors_str}",
-            title_html=_short_bound_title(rid, raw_bound),
+            title_html=_short_bound_title(row, raw_bound),
             aria_name=f"{rid}: c*(k) {dir_label.lower()} bound, {authors_str}",
             detail_rows=detail_rows,
         )
@@ -3400,7 +2912,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
             f"{trigger_html}</td>"
             f'<td class="num" data-value="{_esc(exp_sort)}">{_esc(exp_display)}</td>'
             f"<td>{_chip(_EFFECTIVENESS_LABELS[eff])}</td>"
-            f"<td>{_rungs_html(row.get('rungs'))}</td>"
+            f"<td>{_row_ratings_html(row)}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
@@ -3491,6 +3003,10 @@ def fixed_deficit_table(asym: Mapping[str, Any]) -> str:
         links: list[str] = []
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
+        if row.get("alternate_result_ids"):
+            links.append(
+                _result_links(row["alternate_result_ids"], prefix="Alternate routes: ")
+            )
         links.extend(_repo_link(str(rev)) for rev in row.get("review_artifacts", []))
         theorem_range = str(row["theorem_range"])
         small_k_status = str(row["small_k_status"])
@@ -3526,7 +3042,7 @@ def fixed_deficit_table(asym: Mapping[str, Any]) -> str:
             f'<td class="num" data-value="{deficit}"><em>c</em> = {deficit}</td>'
             f"<td>{_format_plain_scripts(_short_lead_clause(theorem_range))}{trigger_html}</td>"
             f"<td>{_format_plain_scripts(_short_lead_clause(small_k_status, limit=85))}</td>"
-            f"<td>{_rungs_html(row.get('rungs'))}</td>"
+            f"<td>{_row_ratings_html(row)}</td>"
             f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
         )
@@ -3566,8 +3082,12 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
             links.append(f"Lean: <code>{_esc(row['lean_ref'])}</code>")
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
+        if row.get("alternate_result_ids"):
+            links.append(
+                _result_links(row["alternate_result_ids"], prefix="Alternate routes: ")
+            )
         detail_rows: list[tuple[str, str]] = [
-            ("Full formula", _popover_statement_html(rid, disp)),
+            ("Full formula", _popover_statement_html(row, disp)),
             ("Regime", _format_plain_scripts(str(row["regime"]), self_id=rid)),
             ("Notes", _format_plain_scripts(str(row["note"]), self_id=rid)),
         ]
@@ -3577,7 +3097,7 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
             rid,
             trigger_label="Notes",
             kicker=f"{rid} \u00b7 Above-integer {dir_label} \u00b7 {authors_str}",
-            title_html=_short_bound_title(rid, disp),
+            title_html=_short_bound_title(row, disp),
             aria_name=f"{rid}: above-integer {dir_label.lower()} bound, {authors_str}",
             detail_rows=detail_rows,
         )
@@ -3594,11 +3114,11 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
         rows_html.append(
             f'<tr id="{_esc(rid)}"{row_pop_attr}>'
             f"<td>{_direction_chip(direction)}</td>"
-            f'<td><div class="site-asym-formula">{_table_formula_html(rid, disp)}</div>'
+            f'<td><div class="site-asym-formula">{_table_formula_html(row, disp)}</div>'
             f'<div class="site-cell-quiet">{_format_plain_scripts(str(row["regime"]))}</div>'
             f"{trigger_html}</td>"
             f"<td>{_chip(_EFFECTIVENESS_LABELS[eff])}</td>"
-            f"<td>{_rungs_html(row.get('rungs'))}</td>"
+            f"<td>{_row_ratings_html(row)}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_status_chip(standing, _STANDING_LABELS[standing])}</td>"
             "</tr>"
@@ -3630,6 +3150,7 @@ def pending_intake_block(asym: Mapping[str, Any]) -> str:
     for row in items:
         rid = str(row["id"])
         actor = _ACTOR_LABELS.get(str(row["actor"]), str(row["actor"]))
+        headline = str(row.get("short_label") or row["claim"])
         meta = (
             f"{_esc(', '.join(row['authors']))} ({_esc(row['date'])}) \u00b7 "
             f"<code>{_esc(row['source_ref'])}</code>"
@@ -3639,9 +3160,9 @@ def pending_intake_block(asym: Mapping[str, Any]) -> str:
         lis.append(
             f'<li id="{_esc(rid)}">{_status_chip("pending_intake", "Pending intake")} '
             f"{_chip(actor)} "
-            f"<strong>{_format_plain_scripts(str(row['claim']))}</strong><br>"
+            f"<strong>{_format_plain_scripts(headline, self_id=rid)}</strong><br>"
             f'<span class="site-cell-quiet">{meta}. '
-            f"{_format_plain_scripts(str(row['status_note']))}</span></li>"
+            f"{_format_plain_scripts(str(row['status_note']), self_id=rid)}</span></li>"
         )
     items_html = "".join(lis)
     return (
@@ -3700,6 +3221,10 @@ def _render_theorems_table(
         links: list[str] = []
         if row.get("result_ids"):
             links.append(_result_links(row["result_ids"]))
+        if row.get("alternate_result_ids"):
+            links.append(
+                _result_links(row["alternate_result_ids"], prefix="Alternate routes: ")
+            )
         if row.get("review_artifact"):
             links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
         links.extend(_repo_link(str(ref)) for ref in row.get("repo_refs", []))
@@ -3709,10 +3234,10 @@ def _render_theorems_table(
             )
         statement = str(row["statement"])
         detail_rows: list[tuple[str, str]] = []
-        if _needs_popover_formula(rid, statement) or (
-            rid in _TABLE_FORMULA_OVERRIDES and rid != "G-006"
+        if _needs_popover_formula(row, statement) or (
+            row.get("table_bound") and str(row["table_bound"]) != statement and rid != "G-006"
         ):
-            detail_rows.append(("Full statement", _popover_statement_html(rid, statement)))
+            detail_rows.append(("Full statement", _popover_statement_html(row, statement)))
         detail_rows.extend(
             [
                 ("Scope", _format_plain_scripts(str(row["scope"]), self_id=rid)),
@@ -3744,11 +3269,11 @@ def _render_theorems_table(
             f"{row_pop_attr}>"
             f'<td class="site-asym-theme">{_esc(theme_labels[theme])}</td>'
             f"<td><strong>{_format_plain_scripts(str(row['title']), self_id=rid)}</strong>"
-            f'<div class="site-asym-formula">{_table_formula_html(rid, statement)}</div>'
+            f'<div class="site-asym-formula">{_table_formula_html(row, statement)}</div>'
             f'<div class="site-cell-quiet">'
             f"{_format_plain_scripts(str(row['scope']), self_id=rid)}</div>"
             f"{trigger_html}</td>"
-            f"<td>{_rungs_html(row.get('rungs'))}</td>"
+            f"<td>{_row_ratings_html(row)}</td>"
             f'<td class="site-asym-authors">{_esc(authors_str)}</td>'
             f"<td>{_status_chip(status, _STANDING_LABELS[status])}</td>"
             "</tr>"
@@ -3768,6 +3293,7 @@ def _render_theorems_table(
             '  <label>Status <select data-filter="gstatus">'
             '<option value="">All</option>'
             '<option value="verified">Verified</option>'
+            '<option value="analytic">Analytic</option>'
             '<option value="reported">Reported</option>'
             '<option value="literature">Literature</option>'
             '<option value="adjacent">Adjacent</option>'
@@ -3865,12 +3391,20 @@ def _format_dynamic_metric(
             f"bounds prove n_2 \u2265 {n2_live['verified_ge']}; {atlas_note}."
         )
     elif metric == "v4_c4_gap" and v4_gap["total"]:
+        buckets = [
+            f"{v4_gap['v3_c3']} at V3/C3",
+            f"{v4_gap['v3_c2']} at V3/C2",
+            f"{v4_gap['v3_c1_analytic']} at V3/C1",
+            f"{v4_gap['v3_c0']} at V3/C0",
+            f"{v4_gap['replay_pending']} awaiting replay",
+            f"{v4_gap['reviewed_unregistered']} review-audited unregistered",
+            f"{v4_gap['unrated']} unrated",
+        ]
+        non_zero = [b for b in buckets if not b.startswith("0 ")]
+        detail = ", ".join(non_zero) if non_zero else "none rated"
         text = (
             f" Live register metric (2025\u20132026 wave): {v4_gap['v4_c4']} of "
-            f"{v4_gap['total']} entries carry V4/C4 peer review ({v4_gap['v3_c3']} at "
-            f"V3/C3, {v4_gap['v3_c2']} at V3/C2, {v4_gap['v3_c1_analytic']} at V3/C1, "
-            f"{v4_gap['replay_pending']} at V0/C1 awaiting replay, "
-            f"{v4_gap['unrated']} unrated)."
+            f"{v4_gap['total']} entries carry V4/C4 oversight ({detail})."
         )
     return text
 
@@ -3927,7 +3461,7 @@ def open_questions_table(
             source_links.append("See: " + ", ".join(related_links))
 
         detail_rows: list[tuple[str, str]] = [
-            ("Statement", _popover_statement_html(qid, statement)),
+            ("Statement", _popover_statement_html(row, statement)),
             ("Current state", _format_plain_scripts(state_text, self_id=qid)),
             ("Attributed to", " \u00b7 ".join(summary_bits)),
         ]
@@ -3965,7 +3499,7 @@ def open_questions_table(
             f"<td>{_status_chip(status, _QUESTION_STATUS_LABELS[status])} "
             f"{_chip(_SCOPE_LABELS[scope])}</td>"
             f"<td><strong>{_format_plain_scripts(str(row['title']))}</strong>"
-            f'<div class="site-asym-formula">{_table_formula_html(qid, statement)}</div>'
+            f'<div class="site-asym-formula">{_table_formula_html(row, statement)}</div>'
             f'<div class="site-cell-quiet">{" \u00b7 ".join(summary_bits)}</div>'
             f"{trigger_html}</td>"
             "</tr>"
@@ -3988,9 +3522,11 @@ def open_questions_table(
         '<option value="">All statuses</option>'
         '<option value="open_conjecture">Open conjecture</option>'
         '<option value="open_question">Open question</option>'
+        '<option value="partially_resolved">Partially resolved</option>'
         '<option value="pending_review">Pending review</option>'
         '<option value="settled">Settled</option>'
         '<option value="disproved">Disproved</option>'
+        '<option value="reported_disproved">Reported disproved</option>'
         '<option value="known_context">Known context</option>'
         "</select></label>\n"
         f'  <span class="site-count" aria-live="polite" data-noun="questions">'

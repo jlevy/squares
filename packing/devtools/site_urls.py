@@ -32,9 +32,10 @@ REPO = PACKING.parent
 REGISTRY = PACKING / "site-urls.yaml"
 DOCUMENT = REPO / "docs/project/site-urls.md"
 FIRST_SITE_DATE = "2026-09-29"
-# The declared registration day for this URL migration, never the render clock. The
-# Changelog page took an address of its own on 26 October 2026; a retained row keeps the
-# day it was first published, so only a new registration reads this.
+# The declared registration day for the latest URL addition, never the render clock.
+# The Asymptotic Frontier page took an address of its own on 17 December 2026; a
+# retained row keeps the day it was first published, so only a new registration reads
+# this.
 REGISTRATION_DATE = "2026-12-17"
 HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
@@ -51,13 +52,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "with live metrics, pending intake including A-045, and errata) with 88 "
             "full-measure native row popovers carrying full display-math equations "
             "and linked T-NNN, register, case, and GitHub issue citations across prose "
-            "and notes; prepared HTML measures 983,125 bytes on 24 December 2026 after "
-            "applying the think-10om / think-lp4u mathematical correctness remediations "
-            "(restoring theorem hypotheses in table cells, adding A-045 and A-042 "
-            "Figure 3 callouts, and expanding review/evidence citations), past the "
-            "950,000 ceiling. The ceiling moves to 1,050,000 as a measured choice well "
-            "inside the hard two-megabyte limit, leaving 66,875 bytes of headroom; "
-            "byte measurement only, timing was not re-measured."
+            "and notes; prepared HTML measures 1,033,582 bytes on 25 December 2026 after "
+            "applying Review E remediations (derived V/C rungs, Evidence and Symbol keys, "
+            "standalone G-026, A-046, and alternate_result_ids links), staying inside the "
+            "1,050,000 ceiling with 16,418 bytes of headroom well below the hard "
+            "two-megabyte limit; byte measurement only, timing was not re-measured."
         ),
     ),
     "news.html": (

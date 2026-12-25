@@ -460,9 +460,10 @@
     const nStr = String(item.n);
     tr.id = `n-${nStr}`;
     tr.dataset.n = nStr;
+    const isRecent = item.recent === true;
     tr.dataset.status = item.status;
     tr.dataset.open = String(item.status === "open");
-    tr.dataset.recent = "false";
+    tr.dataset.recent = String(isRecent);
     tr.dataset.caseRow = nStr;
     tr.dataset.caseHref = item.caseHref;
     tr.dataset.extendedRow = "true";
@@ -491,7 +492,7 @@
 
     // 2: Recent
     const recentCell = doc.createElement("td");
-    recentCell.setAttribute("data-value", "0");
+    recentCell.setAttribute("data-value", isRecent ? "1" : "0");
 
     // 3: Status
     const statusCell = doc.createElement("td");

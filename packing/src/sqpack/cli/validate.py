@@ -178,11 +178,12 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     "n=1..200": (111, 105, 0),
     "n=1..324": (203, 196, 0),
     # Readiness tripwire for n = 1..1024: n = 1..324 (203, 196, 0) plus the 700
-    # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
-    # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
-    # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
-    # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (847, 812, 0),
+    # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal V3/C3
+    # exact families close 8 * 14 = 112 counts in both verified and reported lanes
+    # (k^2, T-084, T-086, T-064, T-427 for c = 4..6, T-442/T-443 for c = 7 -> 588
+    # open in each lane, with T-180/T-456 V3/C3 supplying every open floor), and
+    # 0 Nagamochi-bounded (T-085 refuted Lemma 1).
+    "n=1..1024": (791, 784, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the

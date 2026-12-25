@@ -1067,6 +1067,7 @@ def build_extended_frontier_payload(
                 "n": n,
                 "status": status,
                 "reportedStatus": reported_status,
+                "recent": root_k * root_k != n,
                 "upper": upper_text,
                 "upperApprox": upper_approx,
                 "upperCredit": upper_credit,
@@ -1081,7 +1082,7 @@ def build_extended_frontier_payload(
                 "claimOnly": claim_only,
                 "isGrid": is_grid,
                 "caseHref": f"cases/{n}.html",
-                "recordLabel": f"n-{n:04d}.md",
+                "recordLabel": f"case {n}",
             }
         )
 
@@ -1232,9 +1233,10 @@ def frontier_markdown(
         available_math = f"{available_max_n:,}".replace(",", "{,}")
         scope_prose = (
             f"reported and verified bounds for $n$ up to {available_max_n:,} "
-            f"(with complete case proof records for $n = 1\\ldots {len(cases)}$: "
-            f"{proved} proved and {opened} open, plus best-known packings and universal "
-            f"lower bounds through $n = {available_math}$)."
+            f"(with complete case records for $n = 1\\ldots {len(cases)}$: "
+            f"{proved} proved and {opened} open, plus verified packings—five counts "
+            "carry claim-only Kaggle reports falling back to canonical grid "
+            f"witnesses—and verified universal lower bounds through $n = {available_math}$)."
         )
     else:
         scope_prose = (
