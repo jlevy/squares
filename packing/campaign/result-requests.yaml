@@ -90,7 +90,7 @@ issues:
     commits the Lean modules that bind each exact form of field degree at most 20 to its 
     configuration, and asks for the exact quadratic side as the verified upper bound at 41 
     counts.
-  read_through: '2026-10-11T02:25:18Z'
+  read_through: '2026-12-25T16:40:23Z'
   results:
   - key: new-exact-forms
     claim: Four newly derived exact feasible-side forms at102,106,152,177; polynomial minimality
@@ -230,6 +230,38 @@ issues:
       id: T-123
       verification: V0
       confirmation: C0
+  - url: https://github.com/jlevy/squares/issues/419#issuecomment-8071346448
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: new-exact-forms
+      id: T-120
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: new-exact-forms
+      id: T-121
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: pending adoption
+    - result: new-exact-forms
+      id: T-122
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: pending adoption
+    - result: new-exact-forms
+      id: T-123
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: pending adoption
+    - result: remaining-catalogue
+    - result: lean-packs-binding-2026-10-11
+    beads: [think-63vx]
   close_when: The reported import and its disposition are on main and the owner has posted the 
     resulting state; unresolved proof replays remain explicitly owned.
   notes: >-
@@ -242,6 +274,15 @@ issues:
     exact form at n = 17, at evand/square-packing 8c47162 rather than the f58a017 retained here, be
     the n = 17 object, and that its bookkeeping sit here and on #405; it is held on #375 with the
     n = 17 intake under think-x4v4, and nothing at 8c47162 is retained.
+
+    The project's follow-up of 25 December 2026 (16:40:23Z, issuecomment-8071346448),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 419` as
+    rendered on main at f259be8078, unedited. It corrects the rungs the follow-up of 12
+    October gave for T-121, T-122 and T-123, V0/C0 then and V3/C3 now, and is the first
+    reply on the issue to state positions: T-120 at V0/C0, recorded, superseded, and
+    T-121 to T-123 confirmed, pending adoption. It repeats the two unregistered results'
+    dispositions and names think-63vx for the Lean binding still queued.
 - number: 399
   title: 'New packings: s(266) ≤ 16.82302875075648, s(270) ≤ 16.93780722844603, s(272) ≤ 16.96811014576960'
   author: evand
@@ -28900,7 +28941,7 @@ issues:
     and the owner's option D of 17 November 2026 (think-b0w5) makes each a restatement, credited to
     the house's finder: T-253 and T-260 record them so, below the stage 4 exit, and no house moves
     there.
-  read_through: '2026-11-21T00:41:56Z'
+  read_through: '2026-12-25T16:40:26Z'
   results:
   - key: refinements
     claim: >-
@@ -29006,6 +29047,29 @@ issues:
     - result: refinements
       id: E-mishapolk-846-review-exact-feasibility
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/846#issuecomment-8071347354
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: refinements
+      id: T-259
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: refinements
+      id: E-mishapolk-846-exact-feasibility
+      status: confirmed
+    - result: refinements
+      id: E-mishapolk-846-review-exact-feasibility
+      status: confirmed
+    - result: sub-print
+      id: T-260
+      verification: V0
+      confirmation: C1
+      position: superseded
+    - result: not-recorded
   blocked:
     type: owner-decision
     reason: >-
@@ -29048,6 +29112,14 @@ issues:
     label. The reply owed after the merge states T-253 and T-260 as restatements and names
     T-259's standing at 130 as the owner's open question; it is not a final reply, and the
     issue stays open until think-7k8p is answered.
+
+    The project's follow-up of 25 December 2026 (16:40:26Z, issuecomment-8071347354),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 846` as
+    rendered on main at f259be8078, unedited. It corrects the position the follow-up of
+    21 November gave for T-259, current then and superseded now, and restates T-259 at
+    V3/C3, confirmed, with its two confirming evidence entries, and T-260 at V0/C1, a
+    restatement under option D, superseded.
 - number: 836
   title: '1182–9944: 2484 new and 1434 lowered upper bounds, two-strip construction (Zenodo v5): registration
     request'
@@ -30699,7 +30771,8 @@ issues:
   title: ': registration request'
   author: adnuubhai-ux
   opened: '2026-11-06'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: other
   triage: done
   summary: >-
@@ -30707,7 +30780,7 @@ issues:
     registration request" with no counts, and every section (credit name, claim,
     certificate, checking, lineage, AI assistance) is the template's placeholder text. It
     reports no result, so there is nothing to import or to label for intake.
-  read_through: '2026-11-06T22:36:00Z'
+  read_through: '2026-12-25T16:40:48Z'
   results: []
   beads:
   - think-e54k
@@ -30717,6 +30790,11 @@ issues:
     date: '2026-11-06'
     by: jlevy
     kind: acknowledgement
+    reported: []
+  - url: https://github.com/jlevy/squares/issues/918#issuecomment-8071354743
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
     reported: []
   close_when: >-
     The author has filled in a claim, its certificate at a pinned public commit or DOI and a
@@ -30740,17 +30818,25 @@ issues:
     list, map or price, so triage is done with no result. The author has not answered the
     acknowledgement's request. The close for want of a submission that close_when allows,
     with a final comment, is the pass's to decide and post.
+
+    The project's final comment of 25 December 2026 (16:40:48Z,
+    issuecomment-8071354743), posted from the jlevy account by coord-1225 (think-sy2r)
+    and recorded by lane-m-1225b; read_through moves to it. The issue was closed as
+    completed at 16:40:49Z, a second after it, and the entry's state follows. Its text
+    is `check_requests --draft 918` as rendered on main at f259be8078, unedited. It
+    states no id, says nothing the author asked for is queued, and closes the issue.
 - number: 919
   title: ': registration request'
   author: adnuubhai-ux
   opened: '2026-11-06'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: other
   triage: done
   summary: >-
     A duplicate of #918: the same empty registration template, opened by the same author six
     seconds later, with every section the template's placeholder text and no result.
-  read_through: '2026-11-06T22:36:06Z'
+  read_through: '2026-12-25T16:40:52Z'
   results: []
   beads:
   - think-e54k
@@ -30760,6 +30846,11 @@ issues:
     date: '2026-11-06'
     by: jlevy
     kind: acknowledgement
+    reported: []
+  - url: https://github.com/jlevy/squares/issues/919#issuecomment-8071356113
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
     reported: []
   close_when: >-
     Closed as a duplicate of #918 once the owner or a pass decides to, or folded into #918's
@@ -30775,6 +30866,13 @@ issues:
     comment, and it carries no label. No result, so triage is done. close_when leaves the
     close to the owner or a pass; it can close with #918 for want of a submission, which
     needs no rule for duplicates.
+
+    The project's final comment of 25 December 2026 (16:40:52Z,
+    issuecomment-8071356113), posted from the jlevy account by coord-1225 (think-sy2r)
+    and recorded by lane-m-1225b; read_through moves to it. The issue was closed as
+    completed at 16:40:53Z, a second after it, and the entry's state follows. Its text
+    is `check_requests --draft 919` as rendered on main at f259be8078, unedited. It
+    states no id, says nothing the author asked for is queued, and closes the issue.
 - number: 921
   title: Clarification of reuse terms for third-party numerical packing witnesses
   author: nicolasalonsof84-a11y
@@ -40984,7 +41082,7 @@ issues:
     8036307/625000. Triaged on 20 November 2026 in lane c15-lower (think-fv42): all 49 are
     above the record and every one is current but the issue's own 161. A later comment
     claims 155 counts from 18 to 313, an import of its own (think-4iec).
-  read_through: '2026-11-20T02:02:32Z'
+  read_through: '2026-12-25T16:40:29Z'
   results:
   - key: n50-n218-lower-bounds
     claim: >-
@@ -41117,6 +41215,44 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1042#issuecomment-8071348334
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n50-n218-lower-bounds
+      id: T-374
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n50-n218-lower-bounds
+      id: E-de-winter-1042-lower-replay
+      status: confirmed
+    - result: n50-n218-lower-bounds
+      id: E-de-winter-1042-r2-derived-verify
+      status: confirmed
+    - result: n50-n218-lower-bounds
+      id: E-de-winter-1041-1042-r1-independent-sample
+      status: recorded
+    - result: n161-four-region-follow-up
+      id: T-374
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n161-four-region-follow-up
+      id: E-de-winter-1042-lower-replay
+      status: confirmed
+    - result: n161-four-region-follow-up
+      id: E-de-winter-1042-r2-derived-verify
+      status: confirmed
+    - result: n18-n313-public-replay
+      id: T-387
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: superseded
   close_when: >-
     The bounds and both follow-ups are triaged, retained, registered, replayed within the
     cap or held on validation beads, and the reply on main says what was registered and
@@ -41127,6 +41263,14 @@ issues:
     follow-up (19:59:12Z, edited 21:05:27Z); "OpenAI Codes should be 'GPT 6.2 Astra'"
     (20:17:20Z), which the record reads as naming the model the folder's README calls
     Codex; and the 155-count archive (21:02:44Z, edited 02:02:32Z on 20 November).
+
+    The project's follow-up of 25 December 2026 (16:40:29Z, issuecomment-8071348334),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1042` as
+    rendered on main at f259be8078, unedited. It corrects the position the final reply
+    of 11 December gave for T-374, current then and superseded now, once for each of the
+    two results that map to it, and restates T-374 with its evidence and T-387 at V0/C1,
+    reviewed, superseded.
 - number: 1050
   title: 's(18) = (7+√7)/2: Mira Cult''s computer-assisted optimality proof (pointer, to import and
     review)'
@@ -41410,7 +41554,7 @@ issues:
     Source retention, mathematical review and controlled replay were queued; the author
     closed the issue on 16 December 2026 as superseded by #1227, whose s(20) = 5 is
     registered as T-397 at V3/C3.
-  read_through: '2026-12-16T12:14:55Z'
+  read_through: '2026-12-25T16:40:32Z'
   results:
   - key: n20-lower-99-over-20
     claim: >-
@@ -41551,6 +41695,21 @@ issues:
     - result: n20-equal-absolute-tilt
     - result: n20-lower-99-over-20
     - result: n20-lower-99951-over-20000
+  - url: https://github.com/jlevy/squares/issues/1055#issuecomment-8071349278
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n20-lower-99-over-20
+    - result: n20-lower-99951-over-20000
+    - result: n20-equal-absolute-tilt
+    - result: n20-angle-diversity
+    - result: n20-one-axis-equal-magnitude
+      id: T-381
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    beads: [think-6ul3, think-guls]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Read issuecomment-7058955337 on 21 November 2026. The new n20-proof-499755.zip (file
@@ -41593,6 +41752,14 @@ issues:
     here. T-381 at V3/C3 is unchanged. The follow-up owed for the comment of 16 December
     is rendered with check_requests --draft 1055 once this change merges.
 
+    The project's follow-up of 25 December 2026 (16:40:32Z, issuecomment-8071349278),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1055` as
+    rendered on main at f259be8078, unedited. It follows the author's comment of 16
+    December, read into the record after the import reply of 11 December, restating
+    T-381 at V3/C3, confirmed, and the four unregistered results with think-6ul3 and
+    think-guls as their owners.
+
 - number: 1060
   title: 'Raised lower bounds for 166 counts, including s(129) > 11.49685 and s(318) > 17.97459518711171'
   author: JoostdeWinter
@@ -41607,7 +41774,7 @@ issues:
     #1042. The source describes 153 strengthened prior counts and 13 additional
     counts; 18 and 20 have separate threads. Intake must retain each row's
     inequality and dependencies, including the reported reliance on T-180.
-  read_through: '2026-11-21T06:59:48Z'
+  read_through: '2026-12-25T16:40:34Z'
   results:
   - key: n26-n318-final-lower-166
     claim: >-
@@ -41691,6 +41858,29 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1060#issuecomment-8071350184
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n26-n318-final-lower-166
+      id: T-375
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n26-n318-final-lower-166
+      id: E-de-winter-1060-lower-replay
+      status: confirmed
+    - result: n26-n318-final-lower-166
+      id: E-de-winter-1060-review-premises
+      status: confirmed
+    - result: n28-n313-held-t180-and-v0-bases
+      id: T-388
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     All four source ZIPs were downloaded and pinned. Attachment D inventories 166 distinct
@@ -41703,6 +41893,13 @@ issues:
     The exact C-to-D comparison confirms 22 raised endpoints. Proof coverage and
     theorem inheritance still require replay. The comparison is in
     packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1060-final-baseline-comparison.json.
+
+    The project's follow-up of 25 December 2026 (16:40:34Z, issuecomment-8071350184),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1060` as
+    rendered on main at f259be8078, unedited. It corrects the positions the final reply
+    of 11 December gave for T-375 and T-388, current then and superseded now, and
+    restates both with T-375's evidence.
 - number: 1061
   title: 'Exact coordinates for 11 known construction sides and three relations between packing sides'
   author: JoostdeWinter
@@ -44081,7 +44278,8 @@ issues:
     (pointer, to import and review)"
   author: jlevy
   opened: '2026-12-07'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: >-
@@ -44105,7 +44303,7 @@ issues:
     on a Lean-equipped host to raise confirmation to C3, held in think-x9o2.
     AI-generation disclosure (Codex GPT-6.2 Astra; no human author claimed on Hexagon
     2611.01326v1) preserved verbatim under attribution.md.
-  read_through: '2026-12-07T04:13:16Z'
+  read_through: '2026-12-25T16:40:56Z'
   results:
   - key: asymptotic-waste-five-ninths
     claim: >-
@@ -44138,6 +44336,13 @@ issues:
     kind: import
     reported:
     - result: asymptotic-waste-five-ninths
+  - url: https://github.com/jlevy/squares/issues/1143#issuecomment-8071357412
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: asymptotic-waste-five-ninths
+    beads: [think-kqi1, think-x9o2]
   close_when: >-
     The local Lean 4.35.0 replay raises confirmation from C1 to C3 (or a final status
     comment records the retained V3/C1 disposition) on GitHub.
@@ -44172,6 +44377,15 @@ issues:
     cache fetch not priced). The result stays not registered and not queued, so the
     issue is closeable, and its final comment names think-x9o2 as the owner of the
     replay.
+
+    The project's final comment of 25 December 2026 (16:40:56Z,
+    issuecomment-8071357412), posted from the jlevy account by coord-1225 (think-sy2r)
+    and recorded by lane-m-1225b; read_through moves to it. The issue was closed as
+    completed at 16:40:57Z, a second after it, and the entry's state follows. Its text
+    is `check_requests --draft 1143` as rendered on main at f259be8078, unedited. It
+    gives the five-ninths bound as not registered with the reason this entry records,
+    naming think-kqi1, which owns a register scope for such a family, and think-x9o2 for
+    the Lean replay that would raise C1 to C3, and says nothing is queued.
 - number: 1144
   title: "s(k² − 1) = k and strip-measure lower bound (T-083 / T-084): Hakan Karakuş's Lean 4 formalization
     (pointer, to import and review)"
@@ -49156,7 +49370,7 @@ issues:
     comments by the author on 16 December (09:02:47Z, 10:15:56Z and 17:44:49Z)
     replace the packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller
     stated sides, in the same folder at later commits.
-  read_through: '2026-12-25T09:42:06Z'
+  read_through: '2026-12-25T16:40:37Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49428,6 +49642,23 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1278#issuecomment-8071351168
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n343-upper
+    - result: n421-upper
+    - result: n556-upper
+    - result: n707-upper
+    - result: n735-upper
+    - result: n876-upper
+    - result: n912-upper
+    - result: n937-upper
+    - result: n978-upper
+    - result: n999-upper
+    - result: n1000-upper
+    beads: [think-31o1, think-8f45]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The
@@ -49697,6 +49928,15 @@ issues:
     registered or adopted. The case page itself was not fetched. No result, side,
     verification or triage changes. The licence check that think-31o1 names at 735, 912 and
     978 is question (d) above; the comment answers none of (a) to (d) or (g).
+
+    The project's follow-up of 25 December 2026 (16:40:37Z, issuecomment-8071351168),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1278` as
+    rendered on main at f259be8078, unedited. It follows the author's comment of 25
+    December, read into the record after the confirmation of 17 December, giving each of
+    the eleven counts as not registered, queued in think-31o1's batched publish, with
+    the owner's questions in think-8f45. It states no rung, so the rungs the
+    confirmation stated stand.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -51131,7 +51371,7 @@ issues:
     (T-447, V3/C3, S3, leaving T-423 unsuperseded for its clean-room certificate); and
     Claim C near-axis restriction that >= 25 parallel tiles force L >= 5 + 2/sqrt(5)
     (T-448, V3/C2, S2, independently proved in prose and audited).
-  read_through: '2026-12-17T01:55:52Z'
+  read_through: '2026-12-25T16:40:40Z'
   results:
   - key: n28-lower-57467-over-10000
     claim: >-
@@ -51197,6 +51437,27 @@ issues:
       id: T-448
       verification: V3
       confirmation: C2
+  - url: https://github.com/jlevy/squares/issues/1314#issuecomment-8071352068
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n28-lower-57467-over-10000
+      id: T-446
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n28-ellsworth-centre-only-stability
+      id: T-447
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n28-near-axis-restriction
+      id: T-448
+      verification: V3
+      confirmation: C2
+      status: confirmed
   close_when: T-446, T-447, and T-448 merge to main, deploy, and the closing Stage 7 reply is 
     posted on GitHub.
   notes: >-
@@ -51327,6 +51588,14 @@ issues:
     Registered T-446 (V3/C3, S2, superseded by T-440), T-447 (V3/C3, S3, leaving T-423
     unsuperseded), and T-448 (V3/C2, S2, prose geometric proof). Zero third-party bytes
     retained in Git under OR-18.
+
+    The project's follow-up of 25 December 2026 (16:40:40Z, issuecomment-8071352068),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1314` as
+    rendered on main at f259be8078, unedited. It restates T-446 at V3/C3, confirmed,
+    superseded, T-447 at V3/C3, confirmed, and T-448 at V3/C2, status confirmed
+    (replayed, short of confirmation), with its next rung. It does not name think-785i,
+    which owns the rest of T-448's validation, so a reply naming it is still owed.
   closed: '2026-12-20'
 - number: 1318
   title: 'Smaller certified upper bounds for n = 544, 581 and 902'
@@ -52423,7 +52692,7 @@ issues:
     canonical table parity, audit.py + 2,989 random packings, and 16/16 independent
     controls and mutants rejected), promoting T-382 from V0/C1 to V3/C3 (S5, closing open
     case n = 31) and registering companion audit T-459 (V3/C3, S3).
-  read_through: '2026-12-21T20:48:13Z'
+  read_through: '2026-12-25T16:40:43Z'
   results:
   - key: s31-short-second-computation
     claim: >-
@@ -52454,6 +52723,22 @@ issues:
       verification: V3
       confirmation: C3
       status: confirmed
+    - result: s31-short-second-computation
+      id: T-459
+      verification: V3
+      confirmation: C3
+      status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1355#issuecomment-8071352899
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: s31-short-second-computation
+      id: T-382
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
     - result: s31-short-second-computation
       id: T-459
       verification: V3
@@ -52494,6 +52779,13 @@ issues:
     decided here, and no reply follows it. The same pattern, an issue naming GPT-6.3 Astra
     and a commit trailer naming Claude Opus 5.5, recurs on the commits behind #1359,
     #1360, #1363 and #1364.
+
+    The project's follow-up of 25 December 2026 (16:40:43Z, issuecomment-8071352899),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1355` as
+    rendered on main at f259be8078, unedited. It follows the author's comment of 21
+    December, read into the record after the final reply of 20 December, restating T-382
+    at V3/C3, confirmed, current, and T-459 at V3/C3, confirmed.
 - number: 1357
   title: Exact minimum and uniqueness for 28 unit squares, Lean 4 proof of optimality of Ellsworth’s packing
   author: FFMeat
@@ -53144,7 +53436,7 @@ issues:
     archive also compares the 41 quadratic forms of Evan Daniel''s request in #419 with the register.
     He says all credit for the packings and exact forms belongs to Francisco Couzo and Evan Daniel and
     that GPT-6.3 Astra did the work.'
-  read_through: '2026-12-23T17:00:18Z'
+  read_through: '2026-12-25T16:40:45Z'
   results:
   - key: exact-geometry-replay-106-152-177
     claim: 'An exact replay of the packing geometry for the reported exact sides at 106, 152 and 177 of
@@ -53194,6 +53486,31 @@ issues:
       verification: V3
       confirmation: C3
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1361#issuecomment-8071353773
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: exact-geometry-replay-106-152-177
+      id: T-121
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: pending adoption
+    - result: exact-geometry-replay-106-152-177
+      id: T-122
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: pending adoption
+    - result: exact-geometry-replay-106-152-177
+      id: T-123
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: pending adoption
+    - result: quadratic-forms-41-comparison
+    beads: [think-ot5c]
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The attachment, https://github.com/user-attachments/files/36643322/SquareMath-419-Replay.zip,
@@ -53244,7 +53561,14 @@ issues:
     algebraic houses"; and the reply does not mention this entry''s second result, the comparison of
     the 41 quadratic forms, which #1392 left queued on think-ot5c, so the issue is closed with one
     result of its entry still queued. The review''s counts of routes and mutants were not compared
-    here. The reply stands as posted and nothing here corrects it.'
+    here. The reply stands as posted and nothing here corrects it.
+
+    The project''s follow-up of 25 December 2026 (16:40:45Z, issuecomment-8071353773),
+    posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
+    lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1361` as
+    rendered on main at f259be8078, unedited. It restates T-121, T-122 and T-123 at
+    V3/C3, confirmed, pending adoption, and is the first reply to say of the second
+    result that it is not registered, its adoption queued under think-ot5c.'
 - number: 1362
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 43 more counts'
   author: JoostdeWinter
@@ -56331,7 +56655,7 @@ issues:
     disclosed as the author of the mathematics and code. Triage is pending: nothing is
     retained, checked or registered. Main holds only lower bounds below k for this family
     (T-458, T-462) and the grid at each count, so the claim contradicts nothing on main.
-  read_through: '2026-12-23T21:03:31Z'
+  read_through: '2026-12-25T16:39:13Z'
   results:
   - key: exact-family-k2-minus-8-k24-onwards-lean
     claim: >-
@@ -56351,7 +56675,14 @@ issues:
     bead: think-bqrb
   beads: [think-bqrb, think-v1dc]
   answer_bead: think-bqrb
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1399#issuecomment-8071323486
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: exact-family-k2-minus-8-k24-onwards-lean
+    beads: [think-bqrb]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-ddr6, lane-t1385);
@@ -56537,6 +56868,13 @@ issues:
     addendum registers nothing and assigns no rung; triage stays pending, the result stays
     queued on think-bqrb, and every owner question stays open, the review's question 1 now
     with all 54 replayed.
+
+    The project's acknowledgement of 25 December 2026 (16:39:13Z,
+    issuecomment-8071323486), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1399` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-bqrb.
 - number: 1402
   title: 'Four strict lower bounds at 1012–1015 and sharper uniform contraction budgets: registration
     request'
@@ -56553,7 +56891,7 @@ issues:
     Python, OpenAI ChatGPT Dot and GPT-6.2 Astra disclosed. The material is one GitHub
     attachment, a zip with a stated SHA-256, and no repository or commit; this session
     could not fetch it. Triage is pending: nothing is retained, checked or registered.
-  read_through: '2026-12-23T22:37:37Z'
+  read_through: '2026-12-25T16:39:15Z'
   results:
   - key: lower-bounds-1012-to-1015
     claim: >-
@@ -56587,7 +56925,15 @@ issues:
     bead: think-kyu0
   beads: [think-kyu0, think-35ta]
   answer_bead: think-kyu0
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1402#issuecomment-8071324461
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: lower-bounds-1012-to-1015
+    - result: uniform-contraction-budgets
+    beads: [think-kyu0]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-dsii, lane-t1385);
@@ -56720,6 +57066,13 @@ issues:
     that note says the issue's T-180 and T-458 figures were not recomputed or reproduced,
     the review has since recomputed both and found them right.
 
+    The project's acknowledgement of 25 December 2026 (16:39:15Z,
+    issuecomment-8071324461), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1402` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reasons this entry records for the
+    two results, not registered and queued on think-kyu0.
+
 - number: 1405
   title: 'Exact value s(521) = 23 via a finite covering certificate: registration request'
   author: Tessera868
@@ -56736,7 +57089,7 @@ issues:
     of #1399. The witness and a later supplement are GitHub attachments, with no
     repository; this session could not fetch them. Triage is pending: nothing is retained,
     checked or registered. Main holds 22.9589 ≤ s(521) ≤ 23.
-  read_through: '2026-12-23T23:07:19Z'
+  read_through: '2026-12-25T16:39:18Z'
   results:
   - key: n521-exact-value
     claim: >-
@@ -56755,7 +57108,14 @@ issues:
     bead: think-quz9
   beads: [think-quz9, think-85jv]
   answer_bead: think-quz9
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1405#issuecomment-8071325417
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n521-exact-value
+    beads: [think-quz9]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body and its one comment, the
@@ -56908,6 +57268,13 @@ issues:
     pseudonym and asa.jp, whether the audit carries to the entry of #1399, whether a Lean
     proof is wanted for side 23, the relation of the two issues, and whether a reviewer of
     another system is wanted.
+
+    The project's acknowledgement of 25 December 2026 (16:39:18Z,
+    issuecomment-8071325417), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1405` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-quz9.
 - number: 1410
   title: Where is the n=738 layout behind 27.6569702?
   author: viftode4
@@ -57066,7 +57433,7 @@ issues:
     Astra is disclosed as the maker of the table and Claude Opus 5.6 as repeating the
     runs. The two named files exist at the pin with the stated SHA-256 values. Triage is
     pending: nothing is retained, run or registered. Main holds 21.957 ≤ s(476) ≤ 22.
-  read_through: '2026-12-24T10:59:49Z'
+  read_through: '2026-12-25T16:39:21Z'
   results:
   - key: n476-exact-value
     claim: >-
@@ -57084,7 +57451,14 @@ issues:
     bead: think-5gtf
   beads: [think-5gtf, think-6mvt]
   answer_bead: think-5gtf
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1416#issuecomment-8071326441
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n476-exact-value
+    beads: [think-5gtf]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-c1a0, lane-t1385);
@@ -57238,6 +57612,13 @@ issues:
     by the reporter's search, and the issue says Tessera's table for side 23 of #1405 was
     not used; no table for side 23 is among the claims of this issue. The comment claims
     nothing new and asks nothing. Nothing was posted; triage stays pending on think-5gtf.
+
+    The project's acknowledgement of 25 December 2026 (16:39:21Z,
+    issuecomment-8071326441), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1416` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-5gtf.
 - number: 1418
   title: Smaller certified upper bounds for 17 counts between 342 and 975
   author: JoostdeWinter
@@ -57254,7 +57635,7 @@ issues:
     Witness/v2 file per count with two offline checkers; GPT-6.3 Astra and Claude Opus 5.6
     are disclosed. Every claim is below the standing side. Triage is pending: nothing is
     retained, checked or registered.
-  read_through: '2026-12-24T09:22:16Z'
+  read_through: '2026-12-25T16:39:24Z'
   results:
   - key: upper-bounds-seventeen-counts
     claim: >-
@@ -57280,7 +57661,14 @@ issues:
     bead: think-d0nk
   beads: [think-d0nk, think-1zns]
   answer_bead: think-d0nk
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1418#issuecomment-8071327436
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: upper-bounds-seventeen-counts
+    beads: [think-d0nk]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-1lj1, lane-t1385);
@@ -57487,6 +57875,13 @@ issues:
     constructions; kind; the margin of thirteen certificates; registration and its path;
     the claim value of an imported witness; the AI statement; and a tool for lineage
     across counts.
+
+    The project's acknowledgement of 25 December 2026 (16:39:24Z,
+    issuecomment-8071327436), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1418` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-d0nk.
 - number: 1421
   title: 'Larger lower bounds for seven counts between 775 and 1015'
   author: JoostdeWinter
@@ -57503,7 +57898,7 @@ issues:
     5.6 are disclosed. The bounds rest on the covering inequality of #1399, which main has
     reviewed and replayed and not registered. Triage is pending: nothing is retained,
     checked or registered.
-  read_through: '2026-12-24T10:36:05Z'
+  read_through: '2026-12-25T16:39:28Z'
   results:
   - key: lower-bounds-seven-counts-strip-contraction
     claim: >-
@@ -57522,7 +57917,14 @@ issues:
     bead: think-pryh
   beads: [think-pryh, think-djhy]
   answer_bead: think-pryh
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1421#issuecomment-8071328479
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: lower-bounds-seven-counts-strip-contraction
+    beads: [think-bqrb, think-pryh]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385);
@@ -57622,6 +58024,14 @@ issues:
     happens to the unregistered rows of #1290 at 775 and 951; and retention of the source
     and its licence. The stage 4 review is think-djhy's (lane-r1421), run separately and
     blind; this lane reviewed nothing.
+
+    The project's acknowledgement of 25 December 2026 (16:39:28Z,
+    issuecomment-8071328479), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1421` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-pryh, naming think-bqrb for the
+    covering inequality of #1399 that the bounds are conditional on.
 - number: 1422
   title: 'Pointer: shorter public Kaggle packings at 53 counts'
   author: JoostdeWinter
@@ -57638,7 +58048,7 @@ issues:
     the authors' in the archive's credits.csv. The attachment is unreachable from this
     session and the files are not in his repository. Triage is pending: nothing is
     retained, checked or registered.
-  read_through: '2026-12-24T10:44:37Z'
+  read_through: '2026-12-25T16:39:31Z'
   results:
   - key: kaggle-53-public-packings
     claim: >-
@@ -57661,7 +58071,14 @@ issues:
     bead: think-dil7
   beads: [think-dil7]
   answer_bead: think-dil7
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1422#issuecomment-8071329460
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: kaggle-53-public-packings
+    beads: [think-dil7]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385), in
@@ -57732,6 +58149,13 @@ issues:
     raise as well; the order against #1279, #1362, #1369 and the Kaggle scores; and
     whether the 683 packing, public without a licence file, is read at all. No stage 4
     review is assigned.
+
+    The project's acknowledgement of 25 December 2026 (16:39:31Z,
+    issuecomment-8071329460), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1422` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-dil7.
 - number: 1424
   title: 'Exact value: s(k^2-8)=k for k = 19, 20, 21'
   author: Hakkush-07
@@ -57749,7 +58173,7 @@ issues:
     Codex are disclosed. Main holds 18.971, 19.975 and 20.974 as lower bounds and the grid
     as upper bound, and no exact value at these counts. Triage is pending: nothing is
     retained, checked or registered.
-  read_through: '2026-12-24T11:27:59Z'
+  read_through: '2026-12-25T16:39:34Z'
   results:
   - key: exact-s353-s392-s433
     claim: >-
@@ -57768,7 +58192,14 @@ issues:
     bead: think-6vw5
   beads: [think-6vw5, think-s34h]
   answer_bead: think-6vw5
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1424#issuecomment-8071330371
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: exact-s353-s392-s433
+    beads: [think-6vw5]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-h3g7, lane-t1385);
@@ -57880,6 +58311,13 @@ issues:
     of the source and its licence; and whether the four held commits of think-c2ve are
     read now that the account files issues again. The stage 4 review is think-s34h's
     (lane-r1424), run separately and blind; this lane reviewed nothing.
+
+    The project's acknowledgement of 25 December 2026 (16:39:34Z,
+    issuecomment-8071330371), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1424` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-6vw5.
 - number: 1436
   title: Five issues are waiting for zip files that the intake could not download
   author: JoostdeWinter
@@ -57896,7 +58334,7 @@ issues:
     adds the attachment of #1443 to the list and asks that the files be downloaded by hand
     and passed to the intake. It reports no result of its own. Triage is pending and
     nothing is fetched.
-  read_through: '2026-12-25T09:45:18Z'
+  read_through: '2026-12-25T16:39:37Z'
   results: []
   asks:
   - what: >-
@@ -57917,7 +58355,12 @@ issues:
     bead: think-dx1y
   beads: [think-dx1y]
   answer_bead: think-dx1y
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1436#issuecomment-8071331409
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported: []
   close_when: >-
     Each of the seven files, the body's six and the one of #1443 its comment adds, is
     obtained or its disposition is recorded on its own issue, and a reply on GitHub says
@@ -57988,6 +58431,13 @@ issues:
     Whether someone downloads the files by hand and passes them on, the one route the
     comment now asks for where the body offered two, is the owner's in think-dx1y, as
     before; each file's import stays with its own issue's bead.
+
+    The project's acknowledgement of 25 December 2026 (16:39:37Z,
+    issuecomment-8071331409), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1436` as rendered on main at f259be8078,
+    unedited. It says triage is pending and lists the three queued asks; it states no id
+    and names no bead.
 - number: 1438
   title: 'Contributor profiles: 185 registered results are missing, for 30 people'
   author: JoostdeWinter
@@ -58002,7 +58452,7 @@ issues:
     it to unresolved spans in packing/contributors/occurrences.yaml, which the profile pages
     skip; he asks that the identity reviews be completed and the missing people added. It
     reports no result. Triage is pending.
-  read_through: '2026-12-24T13:18:42Z'
+  read_through: '2026-12-25T16:39:40Z'
   results: []
   asks:
   - what: >-
@@ -58017,7 +58467,12 @@ issues:
     bead: think-3gdu
   beads: [think-3gdu]
   answer_bead: think-3gdu
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1438#issuecomment-8071332375
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported: []
   close_when: >-
     The profiles show the missing results, or the record says why each does not, and a
     reply records it on GitHub.
@@ -58058,6 +58513,13 @@ issues:
     which is attribution work under attribution.md and not intake; how a person's own
     statement of identity is recorded as evidence; the stale rung of T-397 in a profile's
     text; and the two layout points.
+
+    The project's acknowledgement of 25 December 2026 (16:39:40Z,
+    issuecomment-8071332375), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1438` as rendered on main at f259be8078,
+    unedited. It says triage is pending and lists the two queued asks; it states no id
+    and names no bead.
 - number: 1439
   title: 'Website review: outdated statements in the README, About page, tutorials and posters'
   author: JoostdeWinter
@@ -58073,7 +58535,7 @@ issues:
     proved cases, the Visual Atlas text says "all 324 cases", Report a Result does not say
     where to put files, and two names lose their diacritics. It reports no result. Triage
     is pending.
-  read_through: '2026-12-24T13:33:31Z'
+  read_through: '2026-12-25T16:39:43Z'
   results: []
   asks:
   - what: >-
@@ -58090,7 +58552,12 @@ issues:
     bead: think-bne9
   beads: [think-bne9]
   answer_bead: think-bne9
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1439#issuecomment-8071333365
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported: []
   close_when: >-
     The pages are brought up to date, or the record says why a point stands, and a reply
     records it on GitHub.
@@ -58129,6 +58596,13 @@ issues:
     to the register, a W8 pass at a block boundary (OR-7) and not intake; whether the
     posters are regenerated now; the wording on where contributors put files, together
     with #1436; and the spellings, which attribution.md governs.
+
+    The project's acknowledgement of 25 December 2026 (16:39:43Z,
+    issuecomment-8071333365), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1439` as rendered on main at f259be8078,
+    unedited. It says triage is pending and lists the two queued asks; it states no id
+    and names no bead.
 - number: 1440
   title: 'Global uniqueness of the n = 5 optimum and an alternative proof of s(5) = 2 + 1/sqrt(2): registration request'
   author: mohsensbu-jpg
@@ -58149,7 +58623,7 @@ issues:
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-25T12:11:28Z'
+  read_through: '2026-12-25T16:39:46Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -58182,7 +58656,15 @@ issues:
     bead: think-52j2
   beads: [think-52j2]
   answer_bead: think-52j2
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8071334329
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n5-uniqueness-and-alternative-proof
+    - result: n5-one-page-proof-and-disk-theorem-all-radii
+    beads: [think-52j2]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body and its three comments, the
@@ -58294,6 +58776,13 @@ issues:
     and how the note and its wider theorem are credited, in the light of both comments,
     are the owner's in think-52j2, with the questions above. No claim, triage, pricing or
     bead changes.
+
+    The project's acknowledgement of 25 December 2026 (16:39:46Z,
+    issuecomment-8071334329), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1440` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reasons this entry records for the
+    two results, not registered and queued on think-52j2.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -58309,7 +58798,7 @@ issues:
     and two verifiers in an attached archive. He asks that Nevska be credited and the 757
     refinement recorded separately. The attachment answered HTTP 403. Triage is pending:
     nothing is retained, checked or registered.
-  read_through: '2026-12-24T20:20:50Z'
+  read_through: '2026-12-25T16:39:49Z'
   results:
   - key: nevska-six-public-packings
     claim: >-
@@ -58341,7 +58830,15 @@ issues:
     bead: think-764l
   beads: [think-764l]
   answer_bead: think-764l
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1443#issuecomment-8071335215
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: nevska-six-public-packings
+    - result: n757-refinement
+    beads: [think-764l]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
@@ -58431,6 +58928,15 @@ issues:
     the report-order ledger at 304, 334, 755, 757, 929 and 992; the credit, Nevska for the
     packings and the 757 refinement recorded separately with the earlier credits kept;
     option D at 757; and the house at 304.
+
+    The project's acknowledgement of 25 December 2026 (16:39:49Z,
+    issuecomment-8071335215), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1443` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reasons this entry records for the
+    two results, not registered and queued on think-764l; the think-b0w5 it also names
+    is the owner's closed decision on option D, cited as the rule, and is not recorded
+    under the reply's beads.
 - number: 1444
   title: 's(43) = 7, s(248) = 16 and s(521) = 23 in Lean 4 (v1.5.1): registration request'
   author: pj-mathematician
@@ -58449,7 +58955,7 @@ issues:
     its pin; s(43) = 7 and s(248) = 16 are registered as reported, T-530 and T-531 at
     V0/C0, with their replays held; s(521) = 23, which #1405 reported first, waits on the
     owner for its order and kind.
-  read_through: '2026-12-24T22:57:13Z'
+  read_through: '2026-12-25T16:39:52Z'
   results:
   - key: n43-exact-value-lean
     claim: >-
@@ -58497,7 +59003,26 @@ issues:
     bead: think-6r7x
   beads: [think-6r7x, think-smw7, think-3xb4]
   answer_bead: think-6r7x
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1444#issuecomment-8071336173
+    date: '2026-12-25'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n43-exact-value-lean
+      id: T-530
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n248-exact-value-lean
+      id: T-531
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n521-exact-value-lean
+    beads: [think-quz9, think-6r7x]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
@@ -58610,6 +59135,18 @@ issues:
     runbook has no rule for a second report of an exact value another open report stated
     first, so the result stays queued on think-6r7x for the owner, together with whether
     #1405's dispositions on think-quz9 come first.
+
+    The project's reply of 25 December 2026 (16:39:52Z, issuecomment-8071336173), its
+    first reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r)
+    and recorded by lane-m-1225b; read_through moves to it. Its text is `check_requests
+    --draft 1444` as rendered on main at f259be8078, unedited. It is recorded as kind
+    import, the schema's kind for a reply that reports a registration; as the first
+    reply it also stands as the acknowledgement. It reports T-530 and T-531 registered
+    as reported at V0/C0, status recorded, each current on the frontier, with their next
+    rungs, and the s(521) result retained and not registered, its kind and order the
+    owner's in think-6r7x beside #1405's triage on think-quz9. It does not name
+    think-smw7 or think-3xb4, which own the rest of T-530's and T-531's validation; a
+    reply owes them only once the issue is closed.
 - number: 1446
   title: Göbel staircases and strips are never optimal above 586 squares
   author: Hakkush-07
@@ -58627,7 +59164,7 @@ issues:
     sides at 586 and 688 and no statement about the families. Triage is pending: the source
     is pinned, the 688 packing is in an attachment that was refused, and nothing is
     retained, checked or registered.
-  read_through: '2026-12-25T07:07:03Z'
+  read_through: '2026-12-25T16:39:55Z'
   results:
   - key: goebel-families-improvable-above-586
     claim: >-
@@ -58648,7 +59185,14 @@ issues:
     bead: think-shig
   beads: [think-shig]
   answer_bead: think-shig
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1446#issuecomment-8071337146
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: goebel-families-improvable-above-586
+    beads: [think-shig]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-shig, lane-f-1225,
@@ -58780,6 +59324,13 @@ issues:
     stay a read on think-c2ve; the review and the W7 tool; and the credit, Hakan Karakuş for
     the comparison with the public authors of credits.csv named and ChatGPT and Codex
     disclosed.
+
+    The project's acknowledgement of 25 December 2026 (16:39:55Z,
+    issuecomment-8071337146), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1446` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-shig.
 - number: 1447
   title: 'Exact value: s(k^2-8)=k for k=17, 18'
   author: Hakkush-07
@@ -58797,7 +59348,7 @@ issues:
     Codex are disclosed. Main holds 16.97 and 17.975 as lower bounds and the grid as upper
     bound, and no exact value at either count. Triage is pending: nothing is retained,
     checked or registered.
-  read_through: '2026-12-25T09:08:55Z'
+  read_through: '2026-12-25T16:39:58Z'
   results:
   - key: exact-s281-s316
     claim: >-
@@ -58821,7 +59372,14 @@ issues:
     - think-6vw5
   beads: [think-qpaz]
   answer_bead: think-qpaz
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1447#issuecomment-8071338122
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: exact-s281-s316
+    beads: [think-6vw5, think-qpaz]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-qpaz, lane-i-1225,
@@ -58983,6 +59541,14 @@ issues:
     request 1445. `blocked_on` now names think-6vw5, the other bead that holds the
     question; think-qpaz, which holds it here, is the result's own bead. The question stays
     the owner's, open, and nothing else in this entry changes.
+
+    The project's acknowledgement of 25 December 2026 (16:39:58Z,
+    issuecomment-8071338122), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1447` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-qpaz, naming think-6vw5 for the
+    question it holds for #1424's checker.
 - number: 1448
   title: 's(341) ≤ 18.936435544052: smaller certified upper bound'
   author: JoostdeWinter
@@ -58998,7 +59564,7 @@ issues:
     JoostdeWinter/square-packing. It ties within 4e-12 a Kaggle per-puzzle score whose
     coordinates are not public and which, by the issue, came first. Triage is pending:
     nothing is retained, checked or registered.
-  read_through: '2026-12-25T09:35:15Z'
+  read_through: '2026-12-25T16:40:01Z'
   results:
   - key: n341-upper-bound
     claim: >-
@@ -59018,7 +59584,14 @@ issues:
     bead: think-oz4f
   beads: [think-oz4f]
   answer_bead: think-oz4f
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1448#issuecomment-8071339173
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n341-upper-bound
+    beads: [think-oz4f]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-oz4f, lane-i-1225,
@@ -59112,6 +59685,13 @@ issues:
     named, and Gemini Neon and Claude Opus 5.6 disclosed; whether the import waits for
     #1443's archive, from which the starting layout was read; the licence, CC BY 4.0 by
     the folder's notices; and the path into the partition.
+
+    The project's acknowledgement of 25 December 2026 (16:40:01Z,
+    issuecomment-8071339173), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
+    to it. Its text is `check_requests --draft 1448` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reason this entry records for the
+    one result, not registered and queued on think-oz4f.
 - number: 1449
   title: 's(295) ≤ (17 + 13√2)/2 = 17.692388155426: smaller exact upper bound'
   author: JoostdeWinter641

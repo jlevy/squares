@@ -1,0 +1,19 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane M of 25 December 2026 (lane-m-1225b, think-sy2r): records in
+  packing/campaign/result-requests.yaml the 29 replies the pass posted between 16:39Z and
+  16:41Z, each the check_requests draft from main at f259be8078: acknowledgements on 16
+  issues awaiting triage (1399, 1402, 1405, 1416, 1418, 1421, 1422, 1424, 1436, 1438,
+  1439, 1440, 1443, 1446, 1447 and 1448) and the first reply on 1444, recorded as an
+  import; follow-ups on 419, 846, 1042, 1055, 1060, 1278, 1314, 1355 and 1361; and the
+  final comments and closes of 918, 919 and 1143. Each entry gains the reply with the
+  ids, rungs, status, position and beads its text states, read_through moved to it and a
+  note, and the three closed issues their state and closed date. Registers no result,
+  changes no triage state, rung, register field or claim status, and modifies no paper
+  content or layout. The paper keeps its current version (v0.2.7).
