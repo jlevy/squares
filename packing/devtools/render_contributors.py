@@ -538,7 +538,8 @@ _ASYMPTOTIC_STANDING_LABELS: dict[str, str] = {
     "literature": "literature",
     "adjacent": "adjacent",
     "transient": "transient",
-    "correction": "erratum correction",
+    # The label already says "Correction to".
+    "correction": "",
     "refuted": "refuted",
     "proof_flawed": "proof flawed",
     "unproved": "unproved",
@@ -566,11 +567,17 @@ class AsymptoticCredit:
 
 def _with_year(detail: str, year: object) -> str:
     cleaned = detail.strip().rstrip(".")
-    if cleaned and year:
+    if cleaned and year and str(year) not in cleaned:
         return f"{cleaned} ({year})"
     if cleaned:
         return cleaned
     return f"({year})" if year else ""
+
+
+#: What a period closes besides a sentence: an initial, or one of these abbreviations.
+_ABBREVIATION = re.compile(
+    r"(?:\b[A-Z]|\bet al|\be\.g|\bi\.e|\bcf|\bvs|\b(?:Thm|Prop|Cor|Fig|Sec|Eq|No))$"
+)
 
 
 def _first_sentence(text: str) -> str:
@@ -588,7 +595,7 @@ def _first_sentence(text: str) -> str:
             if not after_ok:
                 continue
             prefix = stripped[:idx]
-            if re.search(r"(?:\b[A-Z]|\bet al)$", prefix):
+            if _ABBREVIATION.search(prefix):
                 continue
             return prefix.strip()
     return stripped
@@ -613,21 +620,40 @@ def _apply_role_prefix(entry_id: str, label: str, role: str) -> str:
 def asymptotic_credits_by_profile(
     asym_doc: Mapping[str, Any],
     gen_doc: Mapping[str, Any],
+    results: Sequence[Mapping[str, Any]] = (),
 ) -> dict[str, tuple[AsymptoticCredit, ...]]:
     """Index asymptotic-waste-bounds and general-theorems entries by contributor slug.
 
     Reads pure YAML only (never importing ``cases.asymptotic``, preserving hosted shard A's
     input boundary from think-kqi1) and shares ``canonical_asymptotic_rows`` with
     ``render_asymptotics`` and ``devtools.tex_plain`` for plain-text formula conversion.
+
+    A row's ``contributor_credits`` names what a contributor did when it is less than the
+    row states. That credit carries the rungs of its own result in ``results``, never the
+    row's standing.
     """
+    results_by_id = {str(record["id"]): record for record in results}
     by_profile: dict[str, list[AsymptoticCredit]] = {}
 
     def _add(row: Mapping[str, Any], credit: AsymptoticCredit) -> None:
         raw_roles = row.get("contributor_roles")
         roles = raw_roles if isinstance(raw_roles, Mapping) else {}
         detail = clean_prose_scripts(credit.detail)
+        own_credits = row.get("contributor_credits") or {}
         for slug in row.get("contributors") or ():
             slug_str = str(slug)
+            if own := own_credits.get(slug_str):
+                record = results_by_id[str(own["result_id"])]
+                verification = str(record["verification"])
+                by_profile.setdefault(slug_str, []).append(
+                    AsymptoticCredit(
+                        entry_id=credit.entry_id,
+                        label=clean_prose_scripts(f"{credit.entry_id}: {own['label']}"),
+                        detail=(f"{own['result_id']}, {verification}/{record['confirmation']}"),
+                        standing="reported" if verification == "V0" else "verified",
+                    )
+                )
+                continue
             role = str(roles.get(slug_str, "author"))
             label = clean_prose_scripts(_apply_role_prefix(credit.entry_id, credit.label, role))
             by_profile.setdefault(slug_str, []).append(
@@ -777,9 +803,7 @@ def asymptotic_credits_by_profile(
             AsymptoticCredit(
                 entry_id=rid,
                 label=f"{rid}: Correction to {row['subject']}",
-                detail=_with_year(
-                    _first_sentence(str(row.get("finding", ""))), row.get("year")
-                ),
+                detail=_with_year(str(row.get("finding", "")), row.get("year")),
                 standing="correction",
             ),
         )
@@ -787,11 +811,30 @@ def asymptotic_credits_by_profile(
     return {slug: tuple(items) for slug, items in by_profile.items()}
 
 
+_GREEK_WORD = re.compile(r"(?<![A-Za-z])(alpha|beta|delta|Delta|Omega|Theta)(?![A-Za-z])")
+_GREEK: dict[str, str] = {
+    "alpha": "\u03b1",
+    "beta": "\u03b2",
+    "delta": "\u03b4",
+    "Delta": "\u0394",
+    "Omega": "\u03a9",
+    "Theta": "\u0398",
+}
+
+
+def _credit_html(text: str) -> str:
+    """A credit's plain-text mathematics as HTML: Greek letters, powers and subscripts."""
+    greek = _GREEK_WORD.sub(lambda match: _GREEK[match[1]], text.replace("_", " _"))
+    marked = html.escape(greek.replace(" _", "_"))
+    marked = re.sub(r"\^\(([^()]+)\)|\^(-?\d+)", r"<sup>\1\2</sup>", marked)
+    return re.sub(r"_\(([^()]+)\)|(?<=[A-Za-z\u0391-\u03c9])_(\w)", r"<sub>\1\2</sub>", marked)
+
+
 @cache
 def _asymptotic_credits() -> Mapping[str, tuple[AsymptoticCredit, ...]]:
     asym_doc = load_yaml(ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
     gen_doc = load_yaml(GENERAL_YAML.read_text(encoding="utf-8"))
-    return asymptotic_credits_by_profile(asym_doc, gen_doc)
+    return asymptotic_credits_by_profile(asym_doc, gen_doc, _register_results())
 
 
 @dataclass(frozen=True)
@@ -1201,13 +1244,11 @@ def contributor_article(
             standing = _ASYMPTOTIC_STANDING_LABELS.get(item.standing, item.standing)
             link = (
                 f'<a href="asymptotics.html#{html.escape(item.entry_id)}">'
-                f"{html.escape(item.label)}</a>"
+                f"{_credit_html(item.label)}</a>"
             )
-            if item.detail:
-                detail = html.escape(item.detail)
-                pieces.append(f"<li>{link} \u2014 {detail} ({html.escape(standing)})</li>")
-            else:
-                pieces.append(f"<li>{link} ({html.escape(standing)})</li>")
+            detail = f" \u2014 {_credit_html(item.detail)}" if item.detail else ""
+            status = f" ({html.escape(standing)})" if standing else ""
+            pieces.append(f"<li>{link}{detail}{status}</li>")
         pieces.append("</ul></section>")
     if news := _related_news().get(contributor.id):
         pieces.append(
