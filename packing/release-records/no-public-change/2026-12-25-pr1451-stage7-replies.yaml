@@ -18,11 +18,13 @@ reason: >-
   note and, on 1450 and 1357, read_through moved to it. The same file records the comment
   JoostdeWinter641 left on 1449 at 19:54:02Z, that it and JoostdeWinter are one author, as
   a note and a queued ask on think-9g32 with read_through moved to it, leaving the owner's
-  decision open. Registers no result, changes no triage state, rung, register field or
-  claim status, and modifies no paper content or layout. Against cc75b65483:
+  decision open, and notes on 1449 and 1365 that a follow-up is owed on each after PR 1452
+  merges. Registers no result, changes no triage state, rung, register field or claim
+  status, and modifies no paper content or layout. Against cc75b65483:
   devtools.compare_paper_renders rendered the survey into empty site directories, the math
-  passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the tree at b92b60cdf0,
-  with the replies, notes and ask after review A of PR 1452, and once with cc75b65483's
-  copy of result-requests.yaml swapped in; it was measured the same way at e87e65023e and
-  224daf7b52 before. Its 43 files are byte-identical across the three renders each time.
-  No PDF was printed. The paper keeps its current version (v0.2.7).
+  passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the tree at 232aa75464,
+  with the replies, notes and ask after reviews A and B of PR 1452, and once with
+  cc75b65483's copy of result-requests.yaml swapped in; it was measured the same way at
+  e87e65023e, 224daf7b52 and b92b60cdf0 before. Its 43 files are byte-identical across the
+  three renders each time. No PDF was printed. The paper keeps its current version
+  (v0.2.7).
