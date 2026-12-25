@@ -1,0 +1,20 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane P of 25 December 2026, second slice (lane-p-1225b, under think-sy2r): reads
+  Mohsen Karimi's comment of 22:36:06Z on issue 1440 (issuecomment-8078084701), a note on
+  seven unit squares in a golden rectangle outside the record's scope that asks nothing,
+  into that entry of packing/campaign/result-requests.yaml, with a sentence of its
+  summary and a paragraph of its notes, and moves read_through to it. Registers no
+  result, changes no triage state, rung, register field, ask or claim status, and
+  modifies no paper content or layout. Against 7e7cd0de4d:
+  devtools.compare_paper_renders rendered the survey into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the tree at
+  35ecb91e2f with this read-in added and once with 7e7cd0de4d's copy of
+  result-requests.yaml swapped in; its 43 files are byte-identical across the three
+  renders. No PDF was printed. The paper keeps its current version (v0.2.7).

@@ -58766,10 +58766,12 @@ issues:
     joint paper and left him free to use that proof, naming GPT 6.3 Astra. Later that day
     Karimi accepted that credit, set out what he claims as new and asked whether three
     materials would do for registration, and de Winter agreed to the note's inclusion.
+    That evening Karimi pointed, for information, to a Zenodo preprint on seven unit
+    squares in a golden rectangle, which is outside the record's scope and asks nothing.
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-25T16:39:46Z'
+  read_through: '2026-12-25T22:36:06Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -58929,6 +58931,52 @@ issues:
     to it. Its text is `check_requests --draft 1440` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reasons this entry records for the
     two results, not registered and queued on think-52j2.
+
+    Karimi's comment of 25 December 2026 (22:36:06Z, issuecomment-8078084701), the
+    issue's eighth and the first after the acknowledgement, read at 22:38Z that day
+    (think-52j2, lane-p-1225b, under think-sy2r); read_through moves to it. It opens:
+    "FYI, a follow-up attempt to extend the central-disk / quadrant-pigeonhole method
+    beyond five squares: seven unit squares in a golden rectangle (width φ·H)." It states
+    that "a Göbel-type packing gives H ≤ (5+√2)/φ² ≈ 2.4500116, and a computer-assisted
+    certificate shows that seven unit squares do not fit for H ≤ 2.449 (interval
+    branch-and-bound; MATLAB, C and Python implementations agree)"; that "Equality H =
+    (5+√2)/φ² is NOT proved; it is reduced to an inequality in seven tilt angles with
+    numerical evidence only"; and that the paper "also records negative results (the
+    pigeonhole method alone cannot reach the bound here, and two natural relaxations of
+    the reduction fail, with explicit counter-points)". It ends "Paper + certificates +
+    code: https://doi.org/10.5281/zenodo.25641875". It asks nothing of the project,
+    changes neither claim above and carries no attachment.
+
+    It reports no result in this project's scope. The record is of s(n), the least side
+    of a square that holds n unit squares, and this container is a rectangle of height H
+    and width φH. Read for a square, it would give only s(7) > 2.449, since a square of
+    side H lies inside that rectangle, which is below the area bound √7 ≈ 2.6458 and the
+    s(7) = 3 the record holds (packing/frontier/n-007.md, verified by chelokot's Lean
+    theorem, T-086). So, as with the rectangle theorem that #1228's entry keeps out of
+    scope, nothing is entered under results or asks, and no claim, triage, pricing,
+    question or bead changes.
+
+    The DOI's record, as data. Zenodo's API answered one read-only request for
+    https://zenodo.org/api/records/25641875 at 22:46Z with HTTP 200 and 8,270 bytes of
+    JSON. It describes a preprint, version 1.0, created at 22:15:23Z on 25 December 2026:
+    "Seven unit squares in a golden rectangle: a conjectured optimum, a computer-assisted
+    lower bound, and a tight weighted cover", by Mohsen Karimi (ORCID
+    0009-0004-1055-8267), under CC BY 4.0, which "continues" preprints.org 202612.1460,
+    with two files, seven_squares_zenodo.zip (408,397 bytes, MD5
+    2eb143d059fbd49348972edb316ef42b) and seven_squares_golden_rectangle.pdf (313,361
+    bytes, MD5 751f331bd5424bc58baaec99df6859be), neither fetched. Its description adds to
+    the comment that the certificates use "exact integer weights, floating-point
+    geometry", that "a twelve-point weighted cover of total weight exactly 7" is "valid up
+    to H = 2.453", and that H ≥ H* is proved "for tight configurations under explicit
+    stacking hypotheses", the general case reduced to "a seven-angle inequality
+    (Conjecture T)". Nothing in it was checked.
+
+    Reading the comment into this entry owes the issue a follow-up after the pull request
+    that carries it merges (stage 7), drafted from main with `check_requests --draft
+    1440`, which may add that the comment is read and is outside the record's scope.
+    `check_requests --report` lists none due, because replies_due returns nothing for an
+    issue whose triage is pending once it has a reply, so this note and think-52j2 carry
+    it. Nothing was posted.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
