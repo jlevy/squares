@@ -21,7 +21,7 @@ checkers, and no review has read the argument.
 | Source | <https://github.com/JoostdeWinter/square-packing> |
 | Revision | [`4d6eee8452be668e85e58aa1da9be3ebe4be094e`](https://github.com/JoostdeWinter/square-packing/tree/4d6eee8452be668e85e58aa1da9be3ebe4be094e/three_lower_bounds_dec25), tree `54ca710c243e0a35fc4648c33396f2469d474ebd`, “Add an exact packing of 295 squares”, the head of `main` when retrieved |
 | Committed | 2026-12-25T13:46:23Z, by Joost de Winter |
-| The folder’s history | First in `acb23a7cd5a03835d2dc6358d0fe85ecf13ebe00` (2026-12-25T09:30:02Z, “Add lower bounds for 281, 315 and 316 squares”), amended by `8b5aeb34e5144a4678904f5874d01e4b6aed2753` (09:30:23Z, one line of `SHA256SUMS`) and `4a6ea0134d7c72ff1d7f2255d597e2cd94510a4b` (09:38:04Z, “Name the AI model for the bounds of 281 and 315”, one line each of `README.md` and `SHA256SUMS`). The head changes nothing in it: the folder’s Git tree is `8cbc77f1805243c8ec29c4d9714791f1fad84573` at `4a6ea01` and at the pin. The head’s own commit adds `n295_dec25/` (#1449, `think-9g32`) and two lines of the root README |
+| The folder’s history | First in `acb23a7cd5a03835d2dc6358d0fe85ecf13ebe00` (2026-12-25T09:30:02Z, “Add lower bounds for 281, 315 and 316 squares”), amended by `8b5aeb34e5144a4678904f5874d01e4b6aed2753` (09:30:23Z, one line of `SHA256SUMS`) and `4a6ea0134d7c72ff1d7f2255d597e2cd94510a4b` (09:38:04Z, “Name the AI model for the bounds of 281 and 315”, one line each of `README.md` and `SHA256SUMS`). The head changes nothing in it: the folder’s Git tree is `8cbc77f1805243c8ec29c4d9714791f1fad84573` at `4a6ea01` and at the pin. The head’s own commit adds `n295_dec25/` (#1449, `think-9g32`) and a paragraph to the root README, and repoints its n295 thumbnail |
 | Retrieved | 2026-12-25T17:08Z: a clone without blobs and a sparse checkout of the root `LICENSE` and `README.md` and the folder; `git ls-remote` at 17:08Z gave the pin as `HEAD` and `main` |
 | Licence | MIT, “Copyright (c) 2026 Joost de Winter”, by the root `LICENSE`. The folder’s `NOTICE.md` and `n316/NOTICE.md` name the code it changes and its licences: Hakan Karakuş’s eight-deletions code (Apache License 2.0, its text CC BY 4.0), asa.jp’s checker (MIT) and Joost de Winter’s `s476_proof` (MIT), whose licence texts are in `n316/licenses/` and “apply to the programs in both places” |
 | Pinned subtree | 44 files, 53,333,315 bytes, each by SHA-256 in [`acquisition/upstream-subtree.sha256`](acquisition/upstream-subtree.sha256) |
@@ -63,7 +63,8 @@ commits from `acb23a7` to the pin carries a trailer, `Co-Authored-By: Claude Opu
 
 The programs for 281 and 315 in `verifier/` and `verify_all.py` are, by `NOTICE.md`,
 “changed copies of the programs in `n316`”, changed to allow odd boards, other counts
-and other spacings; the three tables of weights are new.
+and other spacings; the two tables for 281 and 315 are new, and the table for 316 is
+reoptimized from Karakuş’s `cover_k19.txt` (`n316/NOTICE.md`).
 
 ## What the Source Claims
 
@@ -115,7 +116,11 @@ note, the licence texts and the logs. Four files are **pinned by digest only**:
 together, and xz data does not compress further in Git. The proof does not rest on them:
 by the folder’s `README.md`, “The guides only store how the boxes were divided, and
 every inequality is computed again”, and `full` mode builds the division from the table
-alone. A guided replay fetches them from the pin and checks them against the manifest
+alone. `verify_all.py` checks all 39 lines of `SHA256SUMS`, the guides among them, before
+it reads the mode, so on this copy it stops at 281 and 315 for want of the guides: a
+guide-free replay there runs `verifier/verify.py proofs/sN/cover_N.txt --target N full`
+for each count and compares the `SHA256` it prints with `SHA256SUMS`, and `n316/verify.py`
+falls back to `full` and reads no manifest. A guided replay fetches them from the pin and checks them against the manifest
 here, as the folder’s own `SHA256SUMS` does; a hosted data release
 ([Publishing Hosted Data](../../../../development.md#publishing-hosted-data)) is owed
 only if the record comes to rely on them.
@@ -152,7 +157,8 @@ python3 -B n316/run_tests.py
 
 `n316/README.md` gives 256.0 s on five threads for 316, about 0.326 CPU-hours. A `full`
 replay, which reads no guide and is the route independent of the producer’s subdivision,
-is not priced by the source. Stage 4 of the runbook runs these from the retained copy,
+is not priced by the source; at 281 and 315 it runs through `verifier/verify.py` per
+count, as above, since `verify_all.py` reads the guides’ manifest lines first. Stage 4 of the runbook runs these from the retained copy,
 read before it is run, with the guides fetched and checked against the manifest.
 
 ## Limitations
