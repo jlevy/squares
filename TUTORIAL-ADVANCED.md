@@ -1738,8 +1738,8 @@ governed by distinct proof methods:
 
 - **Upper bounds by tilted strips and trapezoid chaining.** Erdős and Graham (1975)
   tilted thin strips of unit squares to reduce waste from $O(x)$ to $O(x^{7/11})$.
-  Refinements by Montgomery, Chung and Graham (2009), and Wang, Dong, and Li (2016,
-  strongest published explicit constant $(16\sqrt{2} + 38)\thinspace x^{5/8}$) chained
+  Refinements by Montgomery, Chung and Graham (2009), and Wang, Dong, and Li (2016 arXiv
+  preprint, strongest explicit constant $(16\sqrt{2} + 38)\thinspace x^{5/8}$) chained
   tilted blocks recursively.
   McClenagan (2024 thesis; February 2026 arXiv preprint, `T-500`) and, after Arslanov
   and Bui (2025) identified a flaw in Chung and Graham’s (2020) $W_5$ recursion, Bui
@@ -1795,20 +1795,21 @@ governed by distinct proof methods:
   values cross-confirmed via `T-442`); `T-464` registered $s(30) = 6$ ($k = 6, c = 6$)
   at `V3/C2/S5`; and `T-458` and `T-462` (`V3/C2`) added uniform $c = 8$ contraction
   lower bounds, joined by unregistered exact reviews for `#1399` ($k \ge 24$, native
-  Lean evaluations replayed locally), `#1416` ($k = 22$, complete local C checker
-  replay), and `#1405` (reported $k = 23$, witness unavailable to that review).
+  Lean evaluations replayed locally) and `#1416` ($k = 22$, complete local C checker
+  replay). `#1405` and a later Lean release report $k = 23$; neither has been checked
+  here.
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s
-  $(16\sqrt{2} + 38)\thinspace x^{5/8} \approx 60.63\thinspace x^{5/8}$ (strongest
-  published explicit constant, no printed starting threshold $x_0$; Karakuş’s pending
-  December 2026 Lean watch `A-045` claims $1800\thinspace L^{3/5}$ for $L \ge 2000^5$),
-  Sungjoon Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for closed-set-disjoint $M(k)$
-  (giving $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for
-  $k \ge 10^{24}$, cutoff checked in the project review against the preprint’s
-  $\liminf$), and Hiroaki Hosono’s uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$
-  for every $K \ge 2$ (`#1249`, review-audited with clean-room checks,
-  unregistered)—remain indispensable.
+  $(16\sqrt{2} + 38)\thinspace x^{5/8} \approx 60.63\thinspace x^{5/8}$ (2016 arXiv
+  preprint, strongest explicit constant, no printed starting threshold $x_0$; Karakuş’s
+  pending December 2026 Lean watch `A-045` claims $1800\thinspace L^{3/5}$ for
+  $L \ge 2000^5$), Sungjoon Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for
+  closed-set-disjoint $M(k)$ (giving
+  $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$, cutoff
+  checked in the project review against the preprint’s $\liminf$), and Hiroaki Hosono’s
+  uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (`#1249`,
+  review-audited with clean-room checks, unregistered)—remain indispensable.
   At the same time, the named nonintegral classical fixed-angle construction families
   (Göbel’s strips, centered tilted squares, and Friedman’s off-centre constructions)
   waste $\Omega(k)$ area and are provably transient against $O(k^{3/5})$ packings
@@ -1818,7 +1819,7 @@ governed by distinct proof methods:
   waste near integer sides.
   None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
   (mechanized evidence, two retained adversarial reviews, and a retained human oversight
-  record); separately, all 2025–2026 asymptotic results are unrefereed preprints or
+  record); separately, all 2025–2026 asymptotic bounds are unrefereed preprints or
   repositories (whereas older papers such as Kearney–Shiu `T-494` and Arslanov et al.
   `T-517` are journal-refereed at `V3/C1`).
 
@@ -1975,9 +1976,9 @@ tightened to $n_2 \le 42$ by the retained certificate at $n = 1765 = 42^2 + 1$ (
 found by Károly Hajba, improved by David Ellsworth, certified by Francisco Couzo);
 deciding non-integer plateaus, algebraic degree growth along $s(n) \notin \mathbb{Z}$,
 bounded-orientation waste $W_m(x)$ (where $m \ge 2$ already gives
-$W_2(k + \beta) = O(k^{2/3})$ via a single-tilt band construction, leaving $m = 1$ and
-the sharp exponent per fixed $m$ open), small-`q` tiling strictness
-$s(q^2 n) < q\thinspace s(n)$ below the unconditional threshold
+$W_2(k + r) = O(k^{2/3})$ for fixed $0 < r < 1$, via a band whose single tilt shrinks
+like $k^{-1/3}$, leaving $m = 1$ and the sharp exponent per fixed $m$ open), small-`q`
+tiling strictness $s(q^2 n) < q\thinspace s(n)$ below the unconditional threshold
 $q \ge \lceil 1/(s(n) - \sqrt{n})\rceil$ for non-square $n$, and plateau-optimality with
 free motion; and closing the `V4/C4` oversight gap across all 2025–2026 asymptotic
 theorems (separately from journal refereeing).
@@ -2084,7 +2085,7 @@ Three words carry controlled multiple senses—**cell**, **quench** and
 | **deficiency** | $c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace = \lim_{x \to k^-} W(x) - 1$, how many squares can be removed from the $k \times k$ grid before tilting fits in a smaller box |
 | **ineffective constant** | An existential constant $c > 0$ (or threshold $k_0$) proved by compactness or contradiction with no explicit numerical value extracted |
 | **plateau-optimality** | Evan Daniel’s connected-component local-optimality condition: no continuous motion that never enlarges the box reaches a smaller box (justified by semialgebraic curve selection) |
-| **transient family** | A fixed-shape finite-angle construction family (such as Göbel’s $45^{\circ}$ strips) whose waste grows linearly in $k$ and is therefore beaten by sublinear $O(k^{3/5})$ constructions for all large $k$ |
+| **transient family** | A construction family whose finite set of angles does not depend on $k$ (such as Göbel’s $45^{\circ}$ strips) whose waste grows linearly in $k$ and is therefore beaten by sublinear $O(k^{3/5})$ constructions for all large $k$ |
 
 ## 10. Notation
 
@@ -2269,8 +2270,8 @@ likewise has no retained first-party document:
   certificate for Károly Hajba’s packing, improved by David Ellsworth and certified by
   Francisco Couzo)
 - Chung and Graham (2009) and Wang, Dong, and Li (2016), upper bounds on packing and
-  covering waste through the best published explicit constant
-  $(16\sqrt{2} + 38)\thinspace x^{5/8}$
+  covering waste through the best reviewed explicit constant
+  $(16\sqrt{2} + 38)\thinspace x^{5/8}$ (Wang, Dong, and Li, an arXiv preprint)
 - Bui (2025a, 2025b) and McClenagan (2024 thesis / February 2026 arXiv preprint), the
   Good-Squares Theorem and independent unrefereed $O(x^{3/5})$ upper bounds repairing
   Chung and Graham (2020)

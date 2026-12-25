@@ -369,7 +369,7 @@ with its own scaling law:
 
 None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
 (mechanized evidence, two retained adversarial reviews, and a retained human oversight
-record); separately, all 2025–2026 asymptotic results are unrefereed preprints or
+record); separately, all 2025–2026 asymptotic bounds are unrefereed preprints or
 repositories.
 
 Two distinctions prevent misreading asymptotic results:
@@ -377,26 +377,27 @@ Two distinctions prevent misreading asymptotic results:
 1. **Effective versus ineffective constants.** A proof by compactness can establish the
    exact exponent—such as $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ or
    $c^{\ast}(k) \ge c\thinspace k^{3/8}$—without producing any numerical value for $c$
-   or the starting threshold $k_0$. Explicit-constant and finite-range bounds—Wang,
-   Dong, and Li’s $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$ (the strongest
-   published explicit constant, with no printed threshold $x_0$, while a pending
-   unreviewed Lean commit by Karakuş claims $1800\thinspace L^{3/5}$ for
-   $L \ge 2000^5$), Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for
-   closed-set-disjoint $M(k)$ (giving
-   $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$,
-   cutoff checked in the project review against the preprint’s $\liminf$), and Hosono’s
-   $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$—remain indispensable even after the
-   asymptotic exponent is matched.
+   or the starting threshold $k_0$. Bounds with explicit constants therefore stay useful
+   even after the exponent is matched:
+
+   - Wang, Dong, and Li’s $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$, from a 2016
+     arXiv preprint, has the strongest explicit constant reviewed here, though it prints
+     no starting threshold.
+     A Lean commit by Karakuş claims $1800\thinspace L^{3/5}$ for $L \ge 2000^5$ and
+     awaits review.
+   - Ryu’s $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ holds for every
+     $k \ge 10^{24}$.
+   - Hosono’s $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ holds for every $K \ge 2$.
+
 2. **Small-`n` patterns are transient.** Clean geometric families such as Göbel’s
    $45^{\circ}$ strips and Friedman’s off-centre constructions hold many early records,
-   yet these named nonintegral classical fixed-angle families waste linear area
-   $\Omega(k)$ and eventually lose to multi-angle $O(k^{3/5})$ constructions.
-   (By contrast, an upright packing of $k^2 - 1$ squares at side $k$ wastes only $1$ and
-   attains the optimum; a single-tilt two-orientation band construction already achieves
-   $W_2(k + \beta) = O(k^{2/3})$ for $W_m(x)$ denoting minimum waste using at most $m$
-   orientations modulo $\pi/2$; and pending unreviewed Lean work by Karakuş claims
-   $W_2(L) \le 36\thinspace L^{2/3}$ for $L \ge 4{,}000{,}000^3$ and
-   $W_3(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$.)
+   yet their angles do not change as $k$ grows, so they waste linear area $\Omega(k)$
+   and eventually lose to $O(k^{3/5})$ constructions.
+   Two orientations are enough to do better if the tilt may shrink: writing $W_m(x)$ for
+   the minimum waste with at most $m$ orientations modulo $\pi/2$, a band tilted by an
+   angle of order $k^{-1/3}$ gives $W_2(k + r) = O(k^{2/3})$ for each fixed $0 < r < 1$.
+   Lean work by Karakuş, not yet reviewed, claims $W_2(L) \le 36\thinspace L^{2/3}$ for
+   $L \ge 4{,}000{,}000^3$ and $W_3(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$.
 
 See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) for
 the complete tables, crossover plots, general theorems, open problems, and documented
