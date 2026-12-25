@@ -57,8 +57,14 @@ MARKED_HEADLINE = re.compile(
 HEADLINE_ELEMENT = re.compile(r'<p class="site-popover-value"[^>]*>.*?</p>', re.DOTALL)
 #: A register result whose summary is one bound, `s(11) ≥ 381/100 = 3.81`, so the rows'
 #: writer marks its headline as mathematics alone; any of the register's one-bound
-#: summaries would do.
+#: summaries would do. The `one_bound` fixture checks that this is still so.
 ONE_BOUND = "T-018"
+#: A register summary that is one code span and nothing outside it, as the register
+#: writes it: the formula's text.
+LONE_SPAN = re.compile(r"`([^`]+)`")
+#: A formula that is one bound on one count: `s(n)`, one relation, then the value, which
+#: may be written two ways (`381/100 = 3.81`) but bounds nothing else.
+SINGLE_BOUND = re.compile(r"s\(\d+\) [≥≤<>] [^≥≤<>]+")
 
 #: A walk's findings: the formulas set in the wrong face, and every formula counted by
 #: (surface, text face, math face).
@@ -77,10 +83,32 @@ def marked_formulas(page: str) -> int:
 def one_bound() -> overview_data.Result:
     """`ONE_BOUND` as a result row reads it: its register record, which is all the row's
     headline is written from. Parsing the register takes a fraction of a second, where
-    the overview's whole load takes seconds."""
+    the overview's whole load takes seconds.
+
+    The control's premise is a fact about the data, so it is checked here, from the
+    register's text alone and without the writer: the result is in the register once,
+    and its summary is one code span, with nothing outside it, holding a single bound.
+    A register change that breaks the premise fails in setup and names `ONE_BOUND`,
+    where the control's own assertions would report it as a writer regression.
+    """
     register = safe_load(overview_data.RESULTS.read_text(encoding="utf-8"))
-    (record,) = (entry for entry in register["results"] if entry["id"] == ONE_BOUND)
-    return overview_data.Result(record, group="", credit="", ours=False)
+    matches = [entry for entry in register["results"] if entry["id"] == ONE_BOUND]
+    assert len(matches) == 1, (
+        f"data: {ONE_BOUND} is in the register {len(matches)} times, not once; "
+        "set ONE_BOUND to another result whose summary is one bound alone"
+    )
+    result = overview_data.Result(matches[0], group="", credit="", ours=False)
+    alone = LONE_SPAN.fullmatch(result.summary)
+    assert alone, (
+        f"data: {ONE_BOUND}'s summary {result.summary!r} is no longer one formula with "
+        "nothing outside it; set ONE_BOUND to another result whose summary is one bound "
+        "alone"
+    )
+    assert SINGLE_BOUND.fullmatch(alone.group(1)), (
+        f"data: {ONE_BOUND}'s summary {result.summary!r} is no longer a single bound; "
+        "set ONE_BOUND to another result whose summary is one bound alone"
+    )
+    return result
 
 
 @pytest.fixture(scope="module")
@@ -307,27 +335,56 @@ def test_a_row_headline_of_math_alone_sets_its_math_serif(
     writer that leaves a one-bound summary unmarked, a marked headline whose math the
     site sets sans, or the walk's failing to see it alone, fails here even on a page
     whose data marks none.
+
+    `one_bound` has already checked the data, so each failure here is in the code, and
+    its message names the step: the page (`site_renders`), the row writer
+    (`result_row`, through `row_detail`, `tex_bounds`, `link_prose` and
+    `headline_math_face`), `site_math.prepare`, or the site's faces as the walk sees them.
     """
     overview_html = site_renders.html("index.html")
     target, headline = ROW_HEADLINE.findall(overview_html)[0]
     plain = f'<p class="site-popover-value" id="{target}-title">{headline}</p>'
-    assert overview_html.count(plain) == 1
+    assert overview_html.count(plain) == 1, (
+        f"page: the overview does not write {target}'s headline once as a plain popover value"
+    )
     popover = overview_sections.result_row(one_bound, trigger=one_bound.id).popover
     written = HEADLINE_ELEMENT.findall(popover)
-    assert len(written) == 1
-    assert overview_sections.SERIF_MATH in written[0]
-    (lone,) = MARKED_HEADLINE.findall(written[0])
-    assert overview_sections.is_all_math(lone)
+    assert len(written) == 1, (
+        f"writer: result_row wrote {len(written)} headline elements for {ONE_BOUND}, not one"
+    )
+    assert overview_sections.SERIF_MATH in written[0], (
+        f"writer: result_row left {ONE_BOUND}'s headline, a single bound alone, "
+        f"unmarked: {written[0]!r}"
+    )
+    marked = MARKED_HEADLINE.findall(written[0])
+    assert len(marked) == 1, (
+        f"writer: result_row's headline for {ONE_BOUND} is not one marked headline: "
+        f"{written[0]!r}"
+    )
+    assert overview_sections.is_all_math(marked[0]), (
+        f"writer: result_row marked {ONE_BOUND}'s headline as math alone, but it holds "
+        f"more: {marked[0]!r}"
+    )
     # The headline takes the place of the target row's, so it takes that row's id.
     own = f'id="pop-result-{one_bound.id.lower()}-title"'
-    assert written[0].count(own) == 1
+    assert written[0].count(own) == 1, (
+        f"writer: result_row's headline for {ONE_BOUND} does not carry its {own} once"
+    )
     element = written[0].replace(own, f'id="{target}-title"')
     # A fragment comes back behind a stylesheet of its own; the page links the site's.
     style, prepared = site_math.prepare(element).split("</style>", 1)
-    assert style.startswith("<style>")
-    assert 'data-site-math="serif"' in prepared
+    assert style.startswith("<style>"), (
+        "prepare: site_math.prepare no longer returns a fragment behind its own stylesheet"
+    )
+    assert 'data-site-math="serif"' in prepared, (
+        "prepare: site_math.prepare did not set the marked headline's math serif: "
+        f"{prepared[:200]!r}"
+    )
     page = overview_html.replace(plain, prepared, 1)
-    assert marked_formulas(page) == marked_formulas(overview_html) + 1
+    assert marked_formulas(page) == marked_formulas(overview_html) + 1, (
+        f"prepare: the page with {ONE_BOUND}'s headline does not mark exactly one more "
+        "formula than the overview"
+    )
     site_renders.write(root, "index.html")
     alone = root / "math-alone.html"
     alone.write_text(page, encoding="utf-8")
@@ -338,9 +395,12 @@ def test_a_row_headline_of_math_alone_sets_its_math_serif(
         whole=False,
         shown_popover=f"#{target}",
     )
-    assert wrong == []
+    assert wrong == [], f"faces: the site sets these formulas in the wrong face: {wrong}"
     serif = rows[("popover headline", SANS_TEXT, SERIF_MATH)]
-    assert serif["count"] == serif["alone"] == marked_formulas(page)
+    assert serif["count"] == serif["alone"] == marked_formulas(page), (
+        f"walk: of the page's {marked_formulas(page)} marked formulas, the walk saw "
+        f"{serif['count']} serif in a sans headline and {serif['alone']} of them alone"
+    )
 
 
 def test_the_walk_catches_serif_math_in_a_sans_headline(browser: Any, root: Path) -> None:
