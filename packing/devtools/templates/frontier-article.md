@@ -3,8 +3,9 @@
 For $n$ unit squares, $s(n)$ is the side of the smallest square that holds them without
 overlap. This table tracks the **finite frontier**—{{SCOPE_PROSE}}
 For the complementary **asymptotic and general-theorem frontier**—wasted space
-$W(k + 1/2)$ (pairing a locally replayed Lean lower bound with unrefereed, unformalized
-upper bounds at order $k^{3/5}$), deficiency $c^*(k)$ (order $k^{3/8}$), above-integer
+$W(k + 1/2)$ (pairing a locally replayed Lean lower bound, whose constant is
+ineffective, with unrefereed, unformalized upper bounds at order $k^{3/5}$), deficiency
+$c^*(k)$ (order $k^{3/8}$, also with an ineffective lower constant), above-integer
 excess $\delta_k = s(k^2 + 1) - k$, structural theorems, and open problems—see
 [Asymptotic Frontier](asymptotics.html).
 

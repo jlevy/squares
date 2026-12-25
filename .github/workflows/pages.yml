@@ -221,6 +221,7 @@ name: Certificate page
       - packing/devtools/hydrate_pages_data.py
       - packing/storage/published-partitions.yaml
       - packing/devtools/render_n1024_cases.py
+      - packing/devtools/assemble_n1024_lower_bounds.py
       - packing/devtools/site_horizons.py
       - packing/site-changelog.yaml
       - packing/site-changelog.schema.yaml

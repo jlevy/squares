@@ -503,7 +503,12 @@ def plain_formula(tex: str) -> str:
     Replaces arrows with words (``implies``, ``iff``, ``to``) so rendered text never emits
     typed Unicode arrows outside KaTeX.
     """
-    text = _replace_braced_commands(tex)
+    # A spacing or alignment command ends at the word it precedes only while that word is
+    # still a command of its own, so these go before `\\text{...}` is expanded.
+    text = re.sub(r"\\(?:begin|end)\{aligned\}|(?<!\\)&", "", tex)
+    text = text.replace(r"\\", "; ")
+    text = re.sub(r"\\q?quad(?![A-Za-z])", " ", text)
+    text = _replace_braced_commands(text)
     text = re.sub(
         "(?<=[A-Za-z0-9)\u2016])\\\\(max|min|log|ln|sup|inf|deg|lim)(?![A-Za-z])",
         r" \1",
