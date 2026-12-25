@@ -1103,7 +1103,7 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
     # E16 / E26: Explicit non-author roles (formalization, verification, correction),
     # never "(refuted)" on a corrector's profile, and neutral short labels on pending claims.
     assert "A-017: Formalization of c*(k) upper bound" in pages["profiles/evan-daniel.html"]
-    assert "A-038: Formalization of Exact family" in pages["profiles/hiroaki-hosono.html"]
+    assert "A-038: Formalization of exact family" in pages["profiles/hiroaki-hosono.html"]
     assert "G-002: Verification of " in pages["profiles/joost-de-winter.html"]
     for corrector_profile in (
         "profiles/hakan-karakus.html",
@@ -1251,3 +1251,29 @@ def test_asymptotic_credits_edge_cases_formula_and_html_escaping() -> None:
     assert "<b>" not in article
     assert "&lt;b&gt; &amp; &quot;quote&quot;</a> (historical)</li>" in article
     assert "x &lt; y &amp; z (current)</li>" in article
+
+
+def test_round5_profile_credits_keep_initials_balanced_parens_and_roles() -> None:
+    """E-004 keeps 'David R. MacIver' and balanced parens; G-015/A-038/G-016 polish holds."""
+    asym = load_yaml(render_contributors.ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
+    gen = load_yaml(render_contributors.GENERAL_YAML.read_text(encoding="utf-8"))
+    by_person = render_contributors.asymptotic_credits_by_profile(asym, gen)
+
+    for slug in ("david-r-maciver", "evan-daniel", "hiroaki-hosono"):
+        e004 = next(c for c in by_person[slug] if c.entry_id == "E-004")
+        assert "David R. MacIver" in e004.detail
+        assert e004.detail.count("(") == e004.detail.count(")")
+        assert e004.standing == "correction"
+
+    g015 = next(c for c in by_person["joshua-levy"] if c.entry_id == "G-015")
+    assert ". (" not in g015.detail
+
+    a038_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "A-038")
+    assert "Formalization of exact family" in a038_hosono.label
+
+    g016_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "G-016")
+    assert g016_hosono.label.startswith("G-016: Formalization of ")
+
+    g005_bui = next(c for c in by_person["hong-duc-bui"] if c.entry_id == "G-005")
+    assert "\\" not in g005_bui.label
+    assert "\\" not in g005_bui.detail
