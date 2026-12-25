@@ -23,6 +23,7 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
@@ -38,15 +39,6 @@ ASYMPTOTIC_YAML = FRONTIER / "asymptotic-waste-bounds.yaml"
 GENERAL_YAML = FRONTIER / "general-theorems.yaml"
 QUESTIONS_YAML = FRONTIER / "open-questions.yaml"
 RESULTS_YAML = overview_data.RESULTS
-
-INPUTS: tuple[Path, ...] = (
-    Path(__file__).resolve(),
-    Path(tex_plain.__file__).resolve(),
-    ASYMPTOTIC_YAML,
-    GENERAL_YAML,
-    QUESTIONS_YAML,
-    RESULTS_YAML,
-)
 
 ASYMPTOTIC_SECTIONS: tuple[str, ...] = (
     "upper_bounds",
@@ -80,10 +72,10 @@ _RYU_V11_ENVELOPE_TIERS: tuple[tuple[float, float, float], ...] = (
 )
 
 _EFFECTIVENESS_LABELS: dict[str, str] = {
-    "explicit": "Explicit constant",
+    "explicit": "Explicit",
     "effective_in_principle": "Effective in principle",
-    "ineffective": "Ineffective constant",
-    "none": "No constant",
+    "ineffective": "Ineffective",
+    "none": "None",
 }
 
 _STANDING_LABELS: dict[str, str] = {
@@ -150,6 +142,16 @@ _ACTOR_LABELS: dict[str, str] = {
     "W": "W(x)",
     "c_star": "c*(k)",
     "s": "s(n)",
+    "structural": "Structural",
+    "adjacent": "Adjacent",
+}
+
+#: The same subjects in words, for a popover's kicker, which is set in capitals: `W(x)`
+#: and `c*(k)` would read as `W(X)` and `C*(K)` there.
+_ACTOR_KICKERS: dict[str, str] = {
+    "W": "Wasted space",
+    "c_star": "Deficiency",
+    "s": "Side length",
     "structural": "Structural",
     "adjacent": "Adjacent",
 }
@@ -1073,10 +1075,11 @@ def _figure(
     inner = "\n".join(e for e in elems if e)
     return (
         f'<figure class="site-asym-figure site-wide" id="{_esc(fig_id)}">\n'
+        '<div class="site-asym-scroll">'
         f'<svg class="site-asym-svg" viewBox="0 0 {w} {h}" role="img" '
         f'aria-label="{_esc(aria)}">\n'
         f"{inner}\n"
-        "</svg>\n"
+        "</svg></div>\n"
         f"<figcaption>{caption}</figcaption>\n"
         "</figure>"
     )
@@ -1574,10 +1577,9 @@ def phase_diagram_svg() -> str:
         f"<strong>Figure 1 \u2014 Schematic phase diagram across three consecutive "
         f"integer cycles {_math('x \\in [k, k+3]')} "
         f"({_math('k \\to k+1 \\to k+2 \\to k+3')}).</strong> "
-        "The drawn curve is schematic: at every "
-        f"{_math('x_0 > 0')}, {_math('N(x)')} stays constant immediately to the right "
-        f"until the next packing threshold, so {_math('W(x)')} strictly increases there "
-        "rather than peaking smoothly at half-integers. Waste resets to zero at every "
+        f"The smooth arches are schematic: the true {_math('W(x)')} rises between "
+        "packing thresholds and drops by a whole number at each one, and the arches do not "
+        "say where in a cycle it peaks. Waste resets to zero at every "
         f"integer, exposing three distinct asymptotic regimes as {_math('k')} grows: "
         f"the just-above-integer grid shelf {_math('[k, k + \\delta_k)')} "
         f"({_math('\\delta_k = s(k^2 + 1) - k')}, <strong>Regime 3</strong>, teal) "
@@ -1917,7 +1919,7 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
         "(Aug 2025) and McClenagan (Feb 2026 arXiv preprint from his 2024 thesis) reach "
         f"{_math('3/5')} from above, then Bian ({_math('5/9')}) and Karaku\u015f "
         f"(Lean-verified {_math('3/5')}, both Nov 2026) close the exponent squeeze; "
-        "published explicit constants at "
+        "a reviewed explicit constant at "
         f"{_math('3/5')} (pending Karaku\u015f\u2019s unreviewed "
         '<a href="#A-045">A-045</a> claim '
         f"{_math('W(L) \\le 1800 L^{3/5}')} for {_math('L \\ge 2000^5')}) and "
@@ -1951,6 +1953,20 @@ FANG_THEOREM_TWO_SAMPLES: dict[int, int] = {
     38: 34,
     39: 35,
 }
+
+
+def exponent_label(exp: float) -> str:
+    """A rational exponent as its fraction (``5/8``), any other to four decimals.
+
+    The register holds five decimals, so a fraction counts only when it rounds to them."""
+    near = Fraction(exp).limit_denominator(12)
+    label = str(near) if abs(float(near) - exp) < 5e-6 else f"{exp:.4f}"
+    return label.replace("-", "\u2212")
+
+
+def tex_int(n: int) -> str:
+    """An integer with TeX thousands separators."""
+    return f"{n:,}".replace(",", "{,}")
 
 
 def _ceil_sqrt(n: int) -> int:
@@ -2445,12 +2461,15 @@ def cstar_crossover_svg(cases: Sequence[Mapping[str, Any]] | None = None) -> str
         f"{_math('k \\ge 11')}, holding the lead until {_math('k = 6.4\\times 10^9')}), "
         f'then Ryu\u2019s <a href="#A-011">A-011</a> projected integer lower bound '
         f"{_math('\\lfloor f(k)\\rfloor')} (climbing along {_math('10^{-4}\\sqrt{k}')} to "
-        f"projected bound {_math('5{,}000')} at {_math('2.5\\times 10^{15}')}, stepping down "
-        f"to {_math('3{,}500')} at the Proposition 5.1 {_math('\\tau_1')} bucket switch "
+        f"projected bound {_math(tex_int(ryu_a011_cstar(25 * 10**14)))} at "
+        f"{_math('2.5\\times 10^{15}')}, stepping down "
+        f"to {_math(tex_int(ryu_a011_cstar(25 * 10**14 + 1)))} at the Proposition 5.1 "
+        f"{_math('\\tau_1')} bucket switch "
         f"({_math('7\\times 10^{-5}\\sqrt{k}')}), and switching to "
         f"{_math('0.06 / 0.0625 / 0.06285\\,k^{1/3}')} for "
         f"{_math('k \\ge 3.5\\times 10^{17}')}, reaching projected lower bound "
-        f"{_math('62{,}850{,}000')} at {_math('10^{27}')}). Dotted grey: dominated lower "
+        f"{_math(tex_int(ryu_a011_cstar(10**27)))} at {_math('10^{27}')}). "
+        "Dotted grey: dominated lower "
         f'bounds \u2014 <a href="#A-011">A-011</a> on {_math("[10^8, 6.4\\times 10^9)")} '
         f"(projected values {_math('1 \\ldots 7')}, below A-042\u2019s floor {_math('7')}), "
         f'<a href="#A-010">A-010</a> {_math("\\lceil 0.1\\,k^{1/4}\\rceil - 1")} '
@@ -2609,7 +2628,7 @@ def executive_frontier_cards() -> str:
             (
                 "Review-audited Lean lower bound (unregistered, ineffective <em>c</em>); "
                 "upper O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed (V3/C1). "
-                "Best published explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> "
+                "Best reviewed explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> "
                 "(pending Karaku\u015f 1800\u2009<em>L</em><sup>3/5</sup> for "
                 "<em>L</em> \u2265 2000<sup>5</sup>)."
             ),
@@ -2622,7 +2641,8 @@ def executive_frontier_cards() -> str:
                 "Review-audited Lean lower bound (unregistered, ineffective <em>c</em>); "
                 "best effective lower: \u230a0.06285\u2009<em>k</em><sup>1/3</sup>\u230b "
                 "(<em>k</em> \u2265 10<sup>24</sup>, review-checked). Uniform upper: "
-                "\u230825\u2009<em>K</em><sup>3/8</sup>\u2309 \u2212 2 (<em>K</em> \u2265 2)."
+                "\u230825\u2009<em>K</em><sup>3/8</sup>\u2309 \u2212 2 (<em>K</em> \u2265 2, "
+                "review-audited, unregistered)."
             ),
             "#deficiency",
         ),
@@ -2632,8 +2652,8 @@ def executive_frontier_cards() -> str:
             (
                 "Lower: Daniel #1245 (audited math, Lean unbuilt); upper: Bui/McClenagan "
                 "(V3/C1, unrefereed). Refereed 4 \u2264 <em>n</em><sub>2</sub> \u2264 43; "
-                "T-395 (V3/C3) gives \u2265 7; Hajba/Ellsworth/Couzo <em>n</em> = 1765 "
-                "gives \u2264 42."
+                "T-395 (V3/C3) gives \u2265 7; Hajba, Ellsworth and Couzo\u2019s "
+                "<em>n</em> = 1765 gives \u2264 42."
             ),
             "#behavior-of-sn",
         ),
@@ -2712,7 +2732,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         standing = str(row.get("standing", "historical"))
         eff = str(row.get("effectiveness", "none"))
         exp = row.get("exponent")
-        exp_display = f"{float(exp):.5f}" if isinstance(exp, (int, float)) else "\u2014"
+        exp_display = exponent_label(exp) if isinstance(exp, (int, float)) else "\u2014"
         exp_sort = f"{float(exp):.5f}" if isinstance(exp, (int, float)) else ""
         disp = row.get("display_bound")
         if disp or row.get("table_bound"):
@@ -2757,7 +2777,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         detail = _row_note_detail(
             rid,
             trigger_label="Notes",
-            kicker=f"{rid} \u00b7 W(x) {dir_label} \u00b7 {authors_str}",
+            kicker=f"{rid} \u00b7 Waste, {dir_label.lower()} \u00b7 {authors_str}",
             title_html=_short_bound_title(row, raw_bound),
             aria_name=f"{rid}: W(x) {dir_label.lower()} bound, {authors_str}",
             detail_rows=detail_rows,
@@ -2852,7 +2872,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         eff = str(row.get("effectiveness", "explicit"))
         exp = row.get("exponent")
         if isinstance(exp, (int, float)):
-            exp_display = f"{float(exp):.5f}"
+            exp_display = exponent_label(exp)
             exp_sort = f"{float(exp):.5f}"
         elif (
             "log" in str(row.get("kernel", "")).lower()
@@ -2901,7 +2921,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         detail = _row_note_detail(
             rid,
             trigger_label="Notes",
-            kicker=f"{rid} \u00b7 c*(k) {dir_label} \u00b7 {authors_str}",
+            kicker=f"{rid} \u00b7 Deficiency, {dir_label.lower()} \u00b7 {authors_str}",
             title_html=_short_bound_title(row, raw_bound),
             aria_name=f"{rid}: c*(k) {dir_label.lower()} bound, {authors_str}",
             detail_rows=detail_rows,
@@ -2990,8 +3010,8 @@ def cstar_staircase_table(cases: Sequence[Mapping[str, Any]]) -> str:
         "Computed directly from verified and best-known case records in "
         "<code>packing/frontier/</code> (layout adapted from Evan Daniel\u2019s "
         '<a href="https://evand.github.io/square-packing/problems.html">Open Problems</a> '
-        "staircase table). Clicking any upper-row number opens the first packing count "
-        f"{_math('n = k^2 - c - 1')} beating side {_math('k')}."
+        "staircase table). Each linked number in the best-packing row opens the first packing "
+        f"count {_math('n = k^2 - c - 1')} beating side {_math('k')}."
     )
     return (
         '<div class="site-wide">\n'
@@ -3040,7 +3060,7 @@ def fixed_deficit_table(asym: Mapping[str, Any]) -> str:
         detail = _row_note_detail(
             rid,
             trigger_label="Proof route and links",
-            kicker=f"{rid} \u00b7 Fixed deficit c = {deficit}",
+            kicker=f"{rid} \u00b7 Fixed deficit {deficit}",
             title_html=eq_html,
             aria_name=f"{rid}: fixed deficit c = {deficit}, {eq_plain}",
             detail_rows=detail_rows,
@@ -3169,8 +3189,6 @@ def pending_intake_block(asym: Mapping[str, Any]) -> str:
             f"{_esc(', '.join(row['authors']))} ({_esc(row['date'])}) \u00b7 "
             f"<code>{_esc(row['source_ref'])}</code>"
         )
-        if row.get("bead"):
-            meta += f" \u00b7 bead <code>{_esc(row['bead'])}</code>"
         lis.append(
             f'<li id="{_esc(rid)}">{_status_chip("pending_intake", "Pending intake")} '
             f"{_chip(actor)} "
@@ -3494,7 +3512,7 @@ def open_questions_table(
             qid,
             trigger_label="Details",
             kicker=(
-                f"{qid} \u00b7 {_ACTOR_LABELS[actor]} \u00b7 {_QUESTION_STATUS_LABELS[status]}"
+                f"{qid} \u00b7 {_ACTOR_KICKERS[actor]} \u00b7 {_QUESTION_STATUS_LABELS[status]}"
             ),
             title_html=_format_plain_scripts(str(row["title"]), link_refs=False),
             aria_name=f"{qid}: {row['title']}",

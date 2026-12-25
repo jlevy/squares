@@ -31,8 +31,8 @@ from typing import Any
 
 import pytest
 
-from devtools import build_atlas_pose_bundle as bundle_builder
 from devtools import (
+    assemble_n1024_lower_bounds,
     check_site_scripts,
     preview_site,
     render_frontier_page,
@@ -40,6 +40,7 @@ from devtools import (
     render_overview,
     site_urls,
 )
+from devtools import build_atlas_pose_bundle as bundle_builder
 from sqpack.probes import applied, probe
 from tests import site_browser
 
@@ -711,3 +712,16 @@ def test_live_chromium_atlas_n1024_web_vitals(
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_extended_page_names_the_registered_lower_bounds_it_leaves_out() -> None:
+    """The assembler for n = 325..1024 does not use four registered, stronger theorems.
+
+    The page says so (Review E of #1336, E2); this goes when `think-6k5p` folds them in."""
+    source = Path(assemble_n1024_lower_bounds.__file__).read_text(encoding="utf-8")
+    page = render_overview.frontier_page(available_max_n=1024).html
+    lead = page[: page.index('id="frontier-table"')]
+    assert "leave out four registered theorems" in " ".join(lead.split())
+    for result in ("T-441", "T-454", "T-458", "T-462"):
+        assert result not in source
+        assert f'href="result/{result.lower()}.html"' in lead

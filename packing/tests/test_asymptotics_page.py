@@ -405,6 +405,11 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
 def test_tex_plain_operators_braces_roots_and_url_safety() -> None:
     """Direct unit tests for devtools.tex_plain and URL-safe plain-script formatting."""
     g005 = r"\lim_{k \to \infty} [s(k^2 + \lceil c k\rceil) - k] = \tfrac{c}{2} \ (0 < c < 2)"
+    joined = r"a \le b\quad\text{and}\quad c \ge d"
+    assert tex_plain.plain_formula(joined) == "a \u2264 b and c \u2265 d"
+    aligned = r"\begin{aligned} a &= b \\ c &= d\end{aligned}"
+    assert tex_plain.plain_formula(aligned) == "a = b ; c = d"
+
     rendered = tex_plain.plain_formula(g005)
     assert "\\" not in rendered
     assert rendered.startswith("lim_(k to \u221e) [s(k^2 + \u2308c k\u2309) - k] = c/2")
@@ -633,7 +638,7 @@ def test_asymptotics_result_links_editorial_prose_chips_and_figure3_clarity() ->
         "Effective in principle</span>"
     ) in body
     assert '<span class="site-chip site-asym-chip">Adjacent</span>' in body
-    assert '<span class="site-chip site-asym-chip">Explicit constant</span>' in body
+    assert '<span class="site-chip site-asym-chip">Explicit</span>' in body
 
     # think-chsy / think-3orh / think-bsi8 / think-2erc: Figure 3 carries stroke legend,
     # A-042 fixed-deficit floor, verified finite atlas winners, leader lines, anchor dots,
@@ -1252,10 +1257,72 @@ def test_figure3_and_figure4_golden_series_and_deficiency_family_parity() -> Non
     body = render_overview.asymptotics_page().html
     a024_row = re.search(r'<tr id="A-024"[^>]*>.*?</tr>', body, flags=re.DOTALL)
     assert a024_row is not None
-    assert "25" in a024_row.group(0)
-    assert "3/8" in a024_row.group(0)
+    # The bound's own cell, not the popover beside it, states Hosono's bound as
+    # deficiency_family computes it (Review E of #1336, E3).
+    asym, _gen, _questions = render_asymptotics.load_registers()
+    a024 = next(r for r in asym["deficiency_upper_bounds"] if r["id"] == "A-024")
+    stated = r"\lceil 25 K^{3/8}\rceil - 2"
+    for field in ("table_bound", "display_bound", "short_title"):
+        assert stated in a024[field], field
+    cell = re.search(
+        r'<div class="site-asym-formula">(.*?)</div>', a024_row.group(0), flags=re.DOTALL
+    )
+    assert cell is not None
+    assert "\u230825K3/8\u2309\u22122" in re.sub(r"<[^>]+>|\s|\u200b", "", cell.group(1))
+    for k in (2, 100, 145_265, 10**12):
+        target = 25**8 * k**3
+        value = deficiency_family.wand125_theorem_1(k) + 2
+        assert (value - 1) ** 8 < target <= value**8
     lead_from = str(summary["hosono_permanent_strict_lead_from"])
     assert lead_from in a024_row.group(0).replace(",", "")
+
+
+def test_figure2_steps_and_figure3_caption_numbers_are_pinned() -> None:
+    """Figure 2 steps down through the valid upper exponents and up through the lower."""
+    asym, _gen, _questions = render_asymptotics.load_registers()
+    svg = _extract_svg_root(render_asymptotics.w_exponent_squeeze_svg(asym))
+
+    def levels(cls: str) -> list[list[float]]:
+        """The distinct exponents each solid curve of a class visits, in drawing order."""
+        found = []
+        for path in svg.findall("path"):
+            if path.attrib.get("class") != cls or path.attrib.get("stroke-dasharray"):
+                continue
+            exps = [
+                round(0.48 + (276.0 - y) / (276.0 - 42.0) * 0.18, 3)
+                for _x, y in _parse_svg_polyline(path.attrib["d"])
+            ]
+            found.append([e for e, _run in itertools.groupby(exps)])
+        return found
+
+    assert levels("asym-curve-upper") == [[0.636, 0.634, 0.631, 0.625], [0.625, 0.6]]
+    assert levels("asym-curve-lower") == [[0.5], [0.5, 0.556, 0.6]]
+
+    caption = render_asymptotics.cstar_crossover_svg(render_asymptotics.load_cases())
+    words = re.sub(r"<[^>]+>|\s", "", caption)
+    for shown in ("5{,}000", "3{,}500", "62{,}850{,}000"):
+        assert shown in words or shown.replace("{,}", ",") in words, shown
+
+
+def test_exponents_read_as_fractions_and_kickers_carry_no_mathematics() -> None:
+    label = render_asymptotics.exponent_label
+    assert [label(e) for e in (0.625, 0.63636, 0.33333, -0.5, 1)] == [
+        "5/8",
+        "7/11",
+        "1/3",
+        "\u22121/2",
+        "1",
+    ]
+    assert label(0.6306) == "0.6306"
+    body = render_overview.asymptotics_page().html
+    kickers = re.findall(r'<(?:p|span|div) class="site-card-label"[^>]*>([^<]*A-0[^<]*)<', body)
+    assert len(kickers) >= 30
+    # The kicker is set in capitals, where W(x) and c*(k) would read as W(X) and C*(K).
+    assert not [k for k in kickers if "(x)" in k or "(k)" in k]
+    # The unreviewed list is for readers: no tracker ids, watch files or review stages.
+    start = body.index('<div id="pending-intake"')
+    pending = body[start : body.index("</ul></div>", start)]
+    assert not re.search(r"think-[a-z0-9]{4}|intake-watch|Stage 4", pending)
 
 
 def test_derived_rungs_single_source_of_truth_and_clean_popover_prose() -> None:
@@ -1319,7 +1386,7 @@ def test_derived_rungs_single_source_of_truth_and_clean_popover_prose() -> None:
     assert 'id="G-026"' in body
     cards_html = render_asymptotics.executive_frontier_cards()
     assert "Refereed 4 \u2264 <em>n</em><sub>2</sub> \u2264 43" in cards_html
-    assert "Hajba/Ellsworth/Couzo" in cards_html
+    assert "Hajba, Ellsworth and Couzo" in cards_html
     assert "2000<sup>5</sup>" in cards_html
 
     # Popover prose has zero raw ASCII <=, >=, sqrt(, or ~= outside annotations/SVG/scripts.

@@ -1107,7 +1107,7 @@ body {
   line-height: 0;
 }
 /* Heading capitals and tracking belong to words, not mathematical variables. */
-.site-page :where(h1, h2, h3, h4) .kpress-math {
+.site-page :where(h1, h2, h3, h4, th) .kpress-math {
   font-variant-caps: normal;
   letter-spacing: normal;
   text-transform: none;
@@ -4393,12 +4393,17 @@ html[data-site-nav-enhanced="true"]
 .site-asym-figure {
   margin-block: 1.5rem;
 }
+/* On a phone a figure keeps the width its labels need and scrolls in its own box. */
+.site-asym-scroll {
+  overflow-x: auto;
+}
 .site-asym-svg {
   background: var(--kpress-doc-bg);
   border: var(--site-surface-border);
   border-radius: var(--site-surface-radius);
   display: block;
   height: auto;
+  min-width: 40rem;
   width: 100%;
 }
 .site-asym-figure figcaption {
@@ -4546,7 +4551,7 @@ html[data-site-nav-enhanced="true"]
 }
 .kpress .site-asym-table :is(th, td) {
   min-width: 0;
-  padding-inline: 0.4rem;
+  padding-inline: 0.28rem;
 }
 .kpress .site-asym-table .site-asym-chip {
   overflow-wrap: normal;
