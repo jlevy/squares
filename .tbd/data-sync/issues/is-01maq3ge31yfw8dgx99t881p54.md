@@ -5,7 +5,7 @@ title: "Validation: replay de Winter's three lower bounds at 281, 315 and 316 (t
 kind: task
 status: open
 priority: 2
-version: 2
+version: 3
 delegate: null
 labels:
   - validation
@@ -13,7 +13,7 @@ labels:
 dependencies: []
 parent_id: is-01maq19seaypke07nhwdgj7gy3
 created_at: 2026-12-25T17:20:49.761Z
-updated_at: 2026-12-25T17:21:05.235Z
+updated_at: 2026-12-25T18:38:03.701Z
 ---
 Stage 4 replay of Joost de Winter's three lower bounds, three_lower_bounds_dec25/ of JoostdeWinter/square-packing at 4d6eee8452be (no issue), retained in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/ and registered as reported under the import bead think-jpdt (epic think-sy2r). The entry's unfinished_confirmations name this bead.
 
@@ -26,3 +26,7 @@ Stage 4 replay of Joost de Winter's three lower bounds, three_lower_bounds_dec25
 - Depends on: think-jpdt's registration on main. Not on owner decision 20 for the replay itself; whether a result resting on this changed copy of #1424's unaudited checker stands before an audit is that decision's question (think-6vw5).
 - Done when: a replay evidence entry for 281, 315 and 316 (verifiers registered in packing/frontier/verifiers.yaml with the digests that ran), receipts committed under a review packet, and with the stage 4 mathematical review (owed, not started) recorded on the register entry, devtools.check_results re-derives V and C and the unfinished_confirmations item is removed.
 - Machine note: about ten minutes on two threads; it can share the machine with a gate. Needs 48 MB of guides fetched over the network from github.com, or none in full mode.
+
+## Notes
+
+2026-12-25 18:50Z (coord-1225, after review B1 of PR 1451): correction to the replay route. verify_all.py checks all 39 SHA256SUMS lines, the three guides among them, before it reads the mode, so on the retained copy `verify_all.py full` stops for want of the guides at 281 and 315. A guide-free replay there runs `python3 -B verifier/verify.py proofs/sN/cover_N.txt --target N full` per count and compares the printed SHA256 with SHA256SUMS by hand; n316/verify.py falls back to full and reads no manifest. A guided replay fetches the guides from the pin first. The packet README says so since b466952a4d.
