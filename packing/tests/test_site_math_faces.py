@@ -28,6 +28,7 @@ from devtools import (
 )
 from devtools.measure_site_pages import MATH_FACES
 from devtools.preview_site import MATH_FACE, press, serve, settle_math
+from sqpack.yamlio import safe_load
 from tests import site_browser, site_renders
 
 SANS_TEXT = "Source Sans 3 Variable"
@@ -54,6 +55,10 @@ MARKED_HEADLINE = re.compile(
 )
 #: A popover's headline element, whole, as `row_detail` writes it.
 HEADLINE_ELEMENT = re.compile(r'<p class="site-popover-value"[^>]*>.*?</p>', re.DOTALL)
+#: A register result whose summary is one bound, `s(11) ≥ 381/100 = 3.81`, so the rows'
+#: writer marks its headline as mathematics alone; any of the register's one-bound
+#: summaries would do.
+ONE_BOUND = "T-018"
 
 #: A walk's findings: the formulas set in the wrong face, and every formula counted by
 #: (surface, text face, math face).
@@ -66,6 +71,16 @@ def marked_formulas(page: str) -> int:
     (`is_all_math` takes two formulas with nothing between them), so this counts the same
     things rather than the headlines."""
     return sum(len(FORMULA.findall(headline)) for headline in MARKED_HEADLINE.findall(page))
+
+
+@pytest.fixture(scope="module")
+def one_bound() -> overview_data.Result:
+    """`ONE_BOUND` as a result row reads it: its register record, which is all the row's
+    headline is written from. Parsing the register takes a fraction of a second, where
+    the overview's whole load takes seconds."""
+    register = safe_load(overview_data.RESULTS.read_text(encoding="utf-8"))
+    (record,) = (entry for entry in register["results"] if entry["id"] == ONE_BOUND)
+    return overview_data.Result(record, group="", credit="", ours=False)
 
 
 @pytest.fixture(scope="module")
@@ -281,28 +296,34 @@ def test_a_case_records_panels_set_sans_math(case_records: dict[int, Walk], n: i
     ]
 
 
-def test_a_row_headline_of_math_alone_sets_its_math_serif(browser: Any, root: Path) -> None:
+def test_a_row_headline_of_math_alone_sets_its_math_serif(
+    browser: Any, root: Path, one_bound: overview_data.Result
+) -> None:
     """The overview's serif half, whatever rows the register puts on the page. One result
-    row's headline becomes a lone formula, written by `row_detail` and prepared by
-    `site_math` as the page's own headlines are, and its real row trigger opens it. The
-    walk counts every formula of a marked headline serif and alone, this one included,
-    and finds nothing set wrongly. A marked headline whose math the site sets sans, or
-    the walk's failing to see it alone, fails here even on a page whose data marks none.
+    row's headline becomes `ONE_BOUND`'s, a single bound, written by `result_row` from
+    its register summary as the page's rows are, and prepared by `site_math` as the
+    page is; its real row trigger opens it. The walk counts every formula of a marked
+    headline serif and alone, this one included, and finds nothing set wrongly. A row
+    writer that leaves a one-bound summary unmarked, a marked headline whose math the
+    site sets sans, or the walk's failing to see it alone, fails here even on a page
+    whose data marks none.
     """
     overview_html = site_renders.html("index.html")
     target, headline = ROW_HEADLINE.findall(overview_html)[0]
     plain = f'<p class="site-popover-value" id="{target}-title">{headline}</p>'
     assert overview_html.count(plain) == 1
-    title = overview_data.math_html("n = 11")
-    assert overview_sections.is_all_math(title)
-    popover = overview_sections.row_detail(
-        target, name=target, trigger=target, label=target, title=title, body=""
-    ).popover
+    popover = overview_sections.result_row(one_bound, trigger=one_bound.id).popover
     written = HEADLINE_ELEMENT.findall(popover)
     assert len(written) == 1
     assert overview_sections.SERIF_MATH in written[0]
+    (lone,) = MARKED_HEADLINE.findall(written[0])
+    assert overview_sections.is_all_math(lone)
+    # The headline takes the place of the target row's, so it takes that row's id.
+    own = f'id="pop-result-{one_bound.id.lower()}-title"'
+    assert written[0].count(own) == 1
+    element = written[0].replace(own, f'id="{target}-title"')
     # A fragment comes back behind a stylesheet of its own; the page links the site's.
-    style, prepared = site_math.prepare(written[0]).split("</style>", 1)
+    style, prepared = site_math.prepare(element).split("</style>", 1)
     assert style.startswith("<style>")
     assert 'data-site-math="serif"' in prepared
     page = overview_html.replace(plain, prepared, 1)
