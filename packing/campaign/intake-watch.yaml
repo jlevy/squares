@@ -5495,7 +5495,9 @@ repositories:
       ls-remote` at 22:22:22Z, `git log`, `git show --stat`, `git ls-tree -l`, `git
       rev-parse` of the folder's tree and `git show` of the folder's README.md, PROOF.md,
       bounds.csv, SHA256SUMS, licence headers, the first line of each witness and the
-      headers of its programs. Not imported here, nothing run.
+      headers of its programs. The folder is retained at the head in
+      packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/ (stage 2); nothing
+      run.
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb
     read_on: '2026-12-25'

@@ -2862,6 +2862,15 @@ review.
   [web/de-winter-three-lower-bounds-2026-12-25/](web/de-winter-three-lower-bounds-2026-12-25/README.md)
   with its three guides pinned by digest under OR-18.
 
+- **[de Winter eight lower bounds 2026-12-25]** pins Joost de Winter’s lower bounds
+  $s(n) \ge L$ at $n = 52, 53, 54, 56, 73, 88, 89$ and $90$, from $s(52) \ge 7.59788518$
+  to $s(90) \ge 9.82545282$, by weights on line segments at general heights after the
+  line charges of #1325, checked by an exact integer driver and two C++17 programs
+  (`JoostdeWinter/square-packing@5ccd72bb7602`, `lower_bounds_dec22_lines/`, MIT,
+  [jlevy/squares#1454](https://github.com/jlevy/squares/issues/1454); import bead
+  `think-md5c`), the folder retained whole in
+  [web/de-winter-eight-lower-bounds-2026-12-25/](web/de-winter-eight-lower-bounds-2026-12-25/README.md).
+
 - **Public Kaggle upper bounds at 46 counts (#1358 and #1362):** Stage 4 dual-route
   exact rational verification receipts (46/46 valid, queued for beyond-324 batch
   adoption under `think-31o1`, zero third-party witness bytes retained under OR-18) live

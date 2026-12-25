@@ -60358,10 +60358,10 @@ issues:
       program, src/cross.cpp.
     source: body
     not_registered: >-
-      The folder was read at 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb, the head of the
-      repository, where it is unchanged since its only commit 7eb5478. It is not yet
-      retained here, the bounds are not registered, and no program in it has been run
-      here. Both programs are new: src/check.cpp was written for this package, and
+      The folder is retained at 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb, the head of the
+      repository, where it is unchanged since its only commit 7eb5478, in
+      packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/, with its SHA256SUMS
+      checked. The bounds are not registered, and no program in it has been run here. Both programs are new: src/check.cpp was written for this package, and
       src/cross.cpp follows the estimates of the 18 December package of #1325 with free
       heights in place of a regular grid. Neither has been audited here, and whether a
       result resting on a coverage checker outside Lean is registered before that checker
@@ -60440,7 +60440,10 @@ issues:
     47 s of wall on two cores and 83 s of processor time for all eight counts, and --cross
     about 10 minutes more on two cores, about 0.36 CPU-hours in all (think-0u6g, runnable,
     not run). A clean-room recomputation of C < nT is a W7 slice with no tool yet, and no
-    first-party checker here decides the coverage of a line measure at every angle. The
-    retention and the registration are queued on think-md5c; the registration waits on
-    the owner's question of think-6vw5. The acknowledgement follows the merge of the pull
+    first-party checker here decides the coverage of a line measure at every angle. Stage
+    2 is done: the folder is retained at the head in
+    packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/ (26 files, all 24
+    lines of its SHA256SUMS holding), with the key [de Winter eight lower bounds
+    2026-12-25]. The registration is queued on think-md5c and waits on the owner's
+    question of think-6vw5. The acknowledgement follows the merge of the pull
     request that carries this entry (stage 7).
