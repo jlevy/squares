@@ -8378,8 +8378,9 @@ sources:
     credit: FFMeat after Ellsworth
     note: >-
       FFMeat’s issue #1357 (FFMeat/packing-28-unit-squares@d0f86062a086, 158 files, 121
-      Lean 4.36.0 files, 157/157 SHA256SUMS verified; no open-source licence yet, F4;
-      OpenAI Codex disclosed): Lean 4 formalization Sq28.squares_in_squares_28 reporting
+      Lean 4.36.0 files, 157/157 SHA256SUMS verified; MIT licence added on 25 December
+      2026 at c3952fcc, which by the author's comment 8070015533 covers the files at the
+      pin, F4; OpenAI Codex disclosed): Lean 4 formalization Sq28.squares_in_squares_28 reporting
       exact optimality and uniqueness of David Ellsworth’s 2025 packing at n = 28 with
       side s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.824444616674059... (where t in
       (0.27, 0.28) solves t^6 + 8t^5 - 13t^4 - 4t^3 + 3t^2 - 4t + 1 = 0), plus stability

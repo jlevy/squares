@@ -5371,3 +5371,45 @@ repositories:
       `git ls-tree -l`, three digests by `git cat-file` and `git show` of the folder's
       README.md, SHA256SUMS, NOTICE.txt, verification.log and verify.py. Not imported,
       nothing retained, nothing checked, nothing run.
+  # The intake pass of 25 December 2026, second slice, lane L (lane-l-1225b, think-yema,
+  # under the epic think-sy2r): FFMeat's licence comment on issue 1357 and the read of
+  # main after #1445.
+  - url: https://github.com/FFMeat/packing-28-unit-squares
+    read_through: c3952fcc407c0e0e6264f6d68cc0f77548622fc9
+    read_on: '2026-12-25'
+    note: >-
+      One commit past the 701037a read: the head c3952fc (15:34:04Z on 25 December 2026,
+      "Add the MIT licence"), which adds LICENSE (1,063 bytes, the standard MIT text with
+      "Copyright (c) 2026 FFMeat") and changes no other path. The author's comment on
+      jlevy/squares#1357 five seconds later (8070015533) says the licence covers all of
+      their files there, those at the pin d0f86062 included, and that no proof file has
+      changed; the entry for #1357 records it, and T-465 and its source records now carry
+      the licence. From the pin to this head only LICENSE and the four documentation files
+      of 701037a differ, and the trees lean/, proof/, solver/ and audit/ are the same
+      objects, so no Lean file and no check.py changes. Nothing new to import. Read from a
+      clone made without a checkout at 16:37Z, by `git log`, `git diff --name-status`,
+      `git rev-parse` of the four trees and `git show` of LICENSE; nothing retained, nothing
+      run.
+  - url: https://github.com/jlevy/squares
+    read_through: f259be8078f4c3bd0d1c2128ec93dbbf298de63a
+    read_on: '2026-12-25'
+    note: >-
+      Main through #1445: the 47 commits past the 7bbc704 read, one merge of 25 December by
+      the owner (16:17:34Z), #1445, the first slice of this intake pass (epic think-sy2r),
+      its records lanes A to J and the review fixes on claude/determined-rubin-yjfy2a. It
+      enters issues 1436, 1438 to 1440, 1443, 1444 and 1446 to 1448 at triage pending;
+      records the project's replies, follow-ups and closes of 25 December, the stalled-bead
+      dispositions of lane D, the reviewed dates of 58 by-hand sources and the record fixes
+      of lane H (T-394's licence, the text of T-468, T-387 and T-388, #1143's replay owner);
+      and retains #1444's source in
+      packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/ (993 files) and
+      registers it as T-530 (s(43) = 7) and T-531 (s(248) = 16), both V0/C0 as reported,
+      with n-043.md, n-248.md and the generated frontier views. Beside the records it
+      changes the frontier-count tripwire in packing/src/sqpack/cli/validate.py, the pinned
+      data revision in release.py and four tests. Each result it registers came from an
+      issue the record holds; main reports none of its own from outside the project.
+      Nothing to import. Read by `git log`, `git diff --name-only` and the pull request's
+      description through `gh api`. This lane records FFMeat's comment of 25 December on
+      issue 1357 and the licence it reports, with the read above, dated evidence updates on
+      the two T-180 conditional reports (think-x1rp), and what #1447's queued result waits
+      on; it changes no triage state, rung or bound, and registers nothing.

@@ -1,0 +1,37 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane L of 25 December 2026, second slice (think-yema, lane-l-1225b), against main
+  f259be8078: record text only. #1357: FFMeat's comment of 15:34:09Z (8070015533) is read
+  into its entry, with read_through moved to it, and the MIT licence it reports at
+  c3952fcc is recorded in T-465's claim, composition, unfinished_confirmations, next_rung
+  and notes, in the source-coverage, bibliography and two evidence entries of its source,
+  in n-028.md's reported lower bound, the archive index and the review packet's README,
+  with RESULTS.md regenerated. think-x1rp: E-de-winter-1042-t180-conditional-report and
+  E-de-winter-1060-v0-conditional-report each gain a dated evidence update of 2026-12-25
+  saying T-180 was promoted to V3/C3 on 20 December 2026. #1447: its queued result names
+  think-6vw5 in blocked_on, with a note. intake-watch.yaml gains the reads of
+  FFMeat/packing-28-unit-squares at c3952fcc and of main at f259be8078. No result is
+  added, and no rung, status, bound, house or credit holder changes. The measurement is
+  the coordinator's, run before merge: devtools.compare_paper_renders against f259be8078
+  with that commit's copies of the ten changed paths swapped in (the three above,
+  packing/campaign/intake-watch.yaml, packing/frontier/evidence.yaml,
+  packing/frontier/RESULTS.md, packing/frontier/n-028.md, packing/resources/README.md,
+  packing/resources/bibliography.yaml and
+  packing/resources/web/ffmeat-1357-review-2026-12-23/README.md).
