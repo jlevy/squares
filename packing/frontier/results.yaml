@@ -59907,10 +59907,10 @@ results:
 
       Each proof modifies corners of a T-180 measure while inheriting T-180 coverage on
       the unchanged region. At registration T-180 was not replayed, its replay priced at
-      roughly 5,000 CPU-hours and held under compute policy; since 20 December 2026 it has
-      stood at V3/C3 (#1350, a complete replay of all 136 records in 1.51 CPU-hours, with
-      companion T-456). The reflected corner modifications have not been replayed, so
-      these 61 claims remain at V0/C1 on the reported lane only.
+      roughly 5,000 CPU-hours and held under compute policy; on 20 December 2026 it was
+      promoted to V3/C3 (#1350, a complete replay of all 136 records in 1.51 CPU-hours,
+      with companion T-456). The reflected corner modifications have not been replayed,
+      so these 61 claims remain at V0/C1 on the reported lane only.
 
       All 60 counts other than n = 279 are strictly superseded on the reported lane by
       de Winter's later #1060 Attachment D table (T-388), and n = 279 is already
@@ -59998,9 +59998,9 @@ results:
       published: '2026-11-20'
     composition: >-
       Conditional on T-180 on the unchanged region of every count (V0/C1 at
-      registration, V3/C3 since 20 December 2026, #1350), combined with un-replayed
-      reflected corner modifications. Exact scalar triage and archive custody are audited
-      in E-de-winter-1042-t180-conditional-report without replaying the corner
+      registration, promoted to V3/C3 on 20 December 2026, #1350), combined with
+      un-replayed reflected corner modifications. Exact scalar triage and archive custody
+      are audited in E-de-winter-1042-t180-conditional-report without replaying the corner
       certificates or T-180. T-180 has since been replayed, and the un-replayed corner
       certificates hold the entry at V0/C1.
     evidence:
@@ -60050,7 +60050,7 @@ results:
       60 rows are weak inequalities s(n) >= L_n across n = 152 to 159, 179 to 186,
       207 to 215, 235 to 240, 242 to 246, 267 to 272, 274 to 278, and 301 to 313, using
       corner modifications over Hosono's closed-form T-180, V0/C1 at registration and
-      V3/C3 since 20 December 2026 (for example s(152) >=
+      promoted to V3/C3 on 20 December 2026 (for example s(152) >=
       1241580259551654449/100000000000000000, s(207) >=
       144541994556343419/10000000000000000, and s(301) >=
       870604734796949257/50000000000000000). Every one strictly beats both #1042
@@ -60063,7 +60063,7 @@ results:
       at 2749/400, +0.025175 above verified T-090).
 
       At registration T-180 (~5,000 CPU-hours) was not replayed under compute policy;
-      since 20 December 2026 it has stood at V3/C3 (#1350, a complete replay in 1.51
+      on 20 December 2026 it was promoted to V3/C3 (#1350, a complete replay in 1.51
       CPU-hours, with companion T-456). Because the reflected corner modifications of the
       60 family_cut rows and the n = 28 and n = 42 base certificates have not been
       replayed here, all 62 bounds are adopted on the reported lane only at V0/C1, leaving
@@ -60152,11 +60152,11 @@ results:
       published: '2026-11-21'
     composition: >-
       Sixty baseline family_cut corner-modification bounds conditional on T-180 away from
-      changed corners (V0/C1 at registration, V3/C3 since 20 December 2026, #1350), with
-      un-replayed reflected corner modifications, plus two strict wall/boundary
-      extensions conditional on un-replayed wand125 base certificates (V0/C1 T-192 at
-      n = 28; mixed_n42_L68725 at n = 42). Archive custody, exact claims-final.csv
-      endpoints, and dependency boundaries are audited in
+      changed corners (V0/C1 at registration, promoted to V3/C3 on 20 December 2026,
+      #1350), with un-replayed reflected corner modifications, plus two strict
+      wall/boundary extensions conditional on un-replayed wand125 base certificates
+      (V0/C1 T-192 at n = 28; mixed_n42_L68725 at n = 42). Archive custody, exact
+      claims-final.csv endpoints, and dependency boundaries are audited in
       E-de-winter-1060-v0-conditional-report without replaying the base certificates.
       T-180 has since been replayed; the un-replayed corner modifications and the n = 28
       and n = 42 base certificates hold the entry at V0/C1.
