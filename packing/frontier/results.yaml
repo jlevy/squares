@@ -60017,9 +60017,15 @@ results:
       remains on V3/C3 T-375 (3400000/202389), which strictly beats #1042's held row
       (335897908932520351/20000000000000000).
     next_rung: >-
-      C3 would require either a complete replay of T-180 (about 5,000 CPU-hours, held
-      over compute policy) plus full corner-modification replay and mathematical review,
-      or standalone non-T-180 proofs replacing each count as T-375 did at n = 279.
+      T-180 has stood at V3/C3 since 20 December 2026 (#1350: a complete replay of all
+      136 records in 1.51 CPU-hours, with companion T-456), so the coverage these rows
+      inherit away from the modified corners no longer holds them back. C3 now needs, at
+      each count, the inherited T-180 family identified and both reflected modified
+      corners reviewed and replayed over their full angular domain, with controls (the
+      family_cut obligation in
+      packing/resources/web/de-winter-1042-public-replay-2026-11-20/README.md), or a
+      standalone non-T-180 proof in place of the count, as T-375 gave at n = 279. Neither
+      has run, and the record prices neither.
   - id: T-388
     kind: lower-bound
     registered: '2026-12-10'
@@ -60157,10 +60163,14 @@ results:
       T-367 (n = 27) and T-362 (n = 53, 55 to 58, 93, 132, 133), this accounts for all
       166 rows of claims-final.csv while keeping every verified lower bound untouched.
     next_rung: >-
-      C3 for the 60 family_cut counts would require either replaying T-180 (about 5,000
-      CPU-hours, held over compute policy) plus full corner-modification replay and
-      review, or replacing each with a standalone non-T-180 proof as T-375 did at
-      n = 279. C3 at n = 28 and n = 42 would require independent replay of their
+      T-180 has stood at V3/C3 since 20 December 2026 (#1350: a complete replay of all
+      136 records in 1.51 CPU-hours, with companion T-456), so the coverage the 60
+      family_cut rows inherit away from the modified corners no longer holds them back.
+      C3 for those 60 counts now needs, at each count, the inherited T-180 family
+      identified and both reflected modified corners reviewed and replayed over their
+      full angular domain, with controls, or a standalone non-T-180 proof in place of the
+      count, as T-375 gave at n = 279; neither has run, and the record prices neither.
+      C3 at n = 28 and n = 42 would require independent replay of their
       underlying wand125 base certificates (T-192 and mixed_n42_L68725) and of the #1060
       wall extensions, with controls and review.
   - id: T-389
@@ -60905,8 +60915,15 @@ results:
       review). Credit: David Park (davidpark7500-code, @davidwilliamp) after Hiroaki Hosono
       and Joost de Winter; ChatGPT assistance disclosed. Custody note (finding F2): both
       GitHub user-attachment zips are pinned by digest in the intake record with zero
-      submission files copied into this repository; Stage 7 asks the author for an explicit
-      licence covering his newly authored files and a pinned public Git repository.
+      submission files copied into this repository.
+
+      Licence (finding F2): on 14 December 2026 (comment 7683583331) the author confirmed
+      the MIT licence for his original contributions in both archives, to the extent he
+      holds rights in them, with third-party materials keeping their own licences and
+      notices, and asked that it be recorded alongside T-394. The comment cites the
+      LICENSE and its scope in his public repository davidpark7500-code/frontier-square-packing,
+      where he had pinned both archives on 13 December 2026 (comment 7675918045) and keeps
+      them unchanged; that repository is not retained here.
     next_rung: >-
       A method-distinct verifier (such as sqverify-fast, avoiding common-octagon
       Brunn-Minkowski triangles) would add method diversity; V4 and C4 require a second
@@ -68422,8 +68439,10 @@ results:
       reported_method: interval-certified) carrying the blind distinct-family Claude Stage
       4 review as its external_review (informally-verified), paired with the clean-room
       cover, orbit-count, and sampled-exclusion audit (E-yubin-kim-1373-review-audit,
-      claim: derived-structure). Stands at V0/C1 because full 5.3 CPU-h replay across all
-      61,672 classes and licence/attribution clarification (F1, F2) remain pending.
+      claim: derived-structure). Stands at V0/C1 while licence and attribution (F2) and the
+      owner's question for 41 and 42 remain open; the complete replay of all 61,672 classes
+      by the source's engine ran on 23 December 2026 (the addendum of #1388), and no
+      evidence entry records it yet.
     reviews:
       - path: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
         kind: adversarial
@@ -68456,16 +68475,29 @@ results:
     - packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/out/exclude-B42-sample.json
     unfinished_confirmations:
       - what: >-
-          Full local replay of all 20,535 + 37,526 + 3,611 = 61,672 classes at
-          ybkim95/squares-lower-bounds@229359883bbc (~5.3 CPU-h) plus explicit open-source
-          licence and attribution to #1363/#1357 (F1, F2) for V3/C3 promotion.
+          An explicit open-source licence from the author for
+          ybkim95/squares-lower-bounds@229359883bbc and the attribution to #1363 and
+          #1357 asked of him (F2, Q3), and an evidence entry for the complete replay of
+          23 December 2026 (the addendum of #1388), for V3/C3 promotion. Nothing here
+          remains to be run at n = 29, where both engines decide all 20,535 classes.
         rung: C3
-        link: docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md
+        link: think-l75h
+      - what: >-
+          At n = 41 and 42, where the one complete replay is the source's engine
+          mark_prover alone (37,526 of 37,526 and 3,611 of 3,611 classes excluded, none
+          open), the owner's decision whether that replay suffices (F2: mark_prover
+          restates #1363's exclude.cpp), or else the clean-room engine rlb_exclude run on
+          the classes it has not decided, 37,233 at 41 and 3,009 at 42.
+        rung: C3
+        link: think-l75h
         estimated_cost:
-          cpu_hours: 5.3
-          cpu_hours_high: 8
+          cpu_hours: 33
+          cpu_hours_high: 35
           basis: >-
-            Author’s recorded 2,371 s on 8 threads (~5.3 CPU-h) across all three counts in
+            The addendum's estimates for finishing with rlb_exclude: about 15 CPU-hours
+            for the 3,009 classes at 42, at the 17.5 to 18.5 CPU-seconds a class measured
+            there, and about 18 to 20 for those at 41 (the review's 17.7, not
+            re-measured), in
             docs/project/reviews/review-2026-12-23-de-winter-1363-kim-1373-lower-bounds-n29-n41-n42.md.
           priced: '2026-12-23'
     notes: >-
@@ -68475,9 +68507,15 @@ results:
       and T-438 (55/8). Explicit licence and attribution to #1363/#1357 requested (F2);
       zero third-party source bytes retained in Git under OR-18.
     next_rung: >-
-      Completing the full 5.3 CPU-h local replay across all 61,672 classes and resolving
-      licence and attribution (F2) would promote T-468 to V3/C3; a second adversarial
-      review and human oversight record would reach V4/C4.
+      The complete replay ran on 23 December 2026 (the addendum of #1388, think-t99g): the
+      source's engine mark_prover excluded every class, 20,535 at 29, 37,526 at 41 and
+      3,611 at 42, none open, in 5.18 CPU-hours, and the clean-room engine rlb_exclude all
+      20,535 at 29, 602 of 3,611 at 42 and the 293 sampled at 41, none open. V3/C3 would
+      need an explicit licence and the attribution to #1363 and #1357 from the author (F2,
+      Q3), an evidence entry for that replay, and at 41 and 42 the owner's decision whether
+      one complete replay by the source's engine suffices, or else the clean-room engine's
+      completion there (about 15 CPU-hours at 42 and 18 to 20 at 41). A second adversarial
+      review and a human oversight record would reach V4/C4.
 
   - id: T-469
     kind: optimality

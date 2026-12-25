@@ -2337,9 +2337,9 @@ review.
   verified supplementary results),
   [jlevy/squares#1226](https://github.com/jlevy/squares/issues/1226)
   (`Frontier-30-58952.zip` and `Thirty-Squares-Public.zip`, pinned by SHA-256 with zero
-  submission files copied pending explicit licence on Park’s new files), supporting
-  [T-394](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S3`), with blind clean-room
-  review checkers and receipts in
+  submission files copied; Park confirmed the MIT licence for his new files on 14
+  December 2026), supporting [T-394](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`,
+  `S3`), with blind clean-room review checkers and receipts in
   [web/park-1226-review-2026-12-13/](web/park-1226-review-2026-12-13/README.md).
 
 - **[Karakuş half-integer lower 2026-12-12]** pins Hakan Karakuş’s half-integer

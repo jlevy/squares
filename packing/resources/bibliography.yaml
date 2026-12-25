@@ -7177,8 +7177,9 @@ sources:
       7864ad7a0a9b37a3ed670387b8bed65f879f3082610e670c2f1d9edbbdac6f38 for Revision 2
       s(30) > 7369/1250 = 5.8952, superseding Revision 1 and raising T-375 by +0.00180999;
       plus four independently verified supplementary results). Both archives carry upstream
-      MIT notices and await an explicit licence covering Park's newly authored files
-      (finding F2; zero submission files copied). Confirmed at V3/C3 by blind cross-family
+      MIT notices, and Park confirmed the MIT licence for his own contributions in both on
+      14 December 2026 (comment 7683583331, finding F2; zero submission files copied).
+      Confirmed at V3/C3 by blind cross-family
       clean-room exact-__int128 re-implementation (V-park-1226-review-decide, Gemini vs
       ChatGPT) and isolated offline producer replays (T-394) in
       docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md (receipts in

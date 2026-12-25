@@ -41407,7 +41407,9 @@ issues:
   summary: >-
     De Winter reports s(20) > 99/20, raising the recorded lower endpoint by 3/80. The
     pinned proof at 3a5130340b08 uses Bentz's 22 marks and Mira Cult's exclusion kernel.
-    Source retention, mathematical review and controlled replay are queued.
+    Source retention, mathematical review and controlled replay were queued; the author
+    closed the issue on 16 December 2026 as superseded by #1227, whose s(20) = 5 is
+    registered as T-397 at V3/C3.
   read_through: '2026-12-16T12:14:55Z'
   results:
   - key: n20-lower-99-over-20
@@ -41417,11 +41419,14 @@ issues:
       3a5130340b0882e72e9d04ad2419b0437cae99aa.
     source: body
     not_registered: >-
-      The original source’s eight manifest entries match the pinned files. Strictly blocked
-      on Mira-Cult/math@78bec6aa licensing (20 embedded C++ and geometry files with no
-      upstream licence grant), as recorded in
-      docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md; complete review,
-      replay, and registration remain open on think-6ul3.
+      Superseded by T-397, s(20) = 5, at V3/C3 on main since 15 December 2026 (#1227, the
+      same author's proof by the same Bentz marks), which implies it; the author closed
+      this issue on 16 December 2026 as superseded by #1227. Not registered on its own:
+      whether it is registered as history or its import is closed is the owner's
+      decision, which think-6ul3 holds by its note of 13 December 2026. Until #1227 was
+      decided, its review and replay were blocked on Mira-Cult/math@78bec6aa licensing (20
+      embedded C++ and geometry files with no upstream licence grant), as
+      docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md records.
     queued: true
     bead: think-6ul3
   - key: n20-lower-99951-over-20000
@@ -41430,10 +41435,14 @@ issues:
       compactness, leaving a gap of 49/20000 = 0.00245 to the grid upper bound 5.
     source: https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337
     not_registered: >-
-      Strictly blocked on Mira-Cult/math@78bec6aa licensing for side-five-screen and native
-      geometric terminals (20 embedded files with no upstream licence grant), as recorded in
-      docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md; remains open on
-      think-guls.
+      Superseded by T-397, s(20) = 5, at V3/C3 on main since 15 December 2026 (#1227),
+      which implies it; the author closed this issue on 16 December 2026 as superseded by
+      #1227. Not registered on its own: whether it is registered as history or its import
+      is closed is the owner's decision, held with this extension's review on think-guls.
+      Until #1227 was decided, its review was blocked on Mira-Cult/math@78bec6aa licensing
+      for the side-five screen and the native geometric terminals (20 embedded files with
+      no upstream licence grant), as
+      docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md records.
     queued: true
     bead: think-guls
   - key: n20-equal-absolute-tilt
@@ -41447,8 +41456,11 @@ issues:
       small-equal-tilt on 0 < tan(theta/2) <= 1/24) are 100% independently verified
       clean-room at V3/C3 in docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
       and registered in T-381 (PR #1189) with zero Mira-Cult dependency. The full theorem
-      remains strictly blocked on the [1/24, 23/25] large-angle band’s
-      Mira-Cult/math@78bec6aa licence on think-guls.
+      follows from T-397, s(20) = 5, at V3/C3 on main since 15 December 2026 (#1227): no
+      20 unit squares fit below side 5 at any tilts, equal or not, and the grid attains 5
+      at tilt 0. Its own route stayed
+      blocked on the [1/24, 23/25] large-angle band’s Mira-Cult/math@78bec6aa licence;
+      whether it is registered on its own is held with the extension on think-guls.
     queued: true
     bead: think-guls
   - key: n20-angle-diversity
@@ -41460,8 +41472,11 @@ issues:
       The sharp angle-spread and signed near-axis inequalities have been read from the
       retained attachment. While the pure-Python small-angle equal-tilt sub-lemma is verified
       in docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md, full
-      angle-diversity remains strictly blocked on the [1/24, 23/25] large-angle band’s
-      Mira-Cult/math@78bec6aa licence on think-guls.
+      angle-diversity stayed blocked on the [1/24, 23/25] large-angle band’s
+      Mira-Cult/math@78bec6aa licence. T-397, s(20) = 5, at V3/C3 on main since 15
+      December 2026 (#1227), shows that no packing of 20 unit squares below side 5
+      exists, so these conditions constrain nothing; whether they are registered on their
+      own is held with the extension on think-guls.
     queued: true
     bead: think-guls
   - key: n20-one-axis-equal-magnitude
@@ -41566,6 +41581,17 @@ issues:
     result. The results queued on think-6ul3 and think-guls stay as they were: whether
     the author's close withdraws them, and what reply the close is owed, is those
     beads' and the owner's, not decided here.
+
+    Reconciled with the register on 25 December 2026 (lane-h-1225, think-jwrg, intake
+    pass think-sy2r). T-397 (#1227, s(20) = 5) has stood at V3/C3 on main since 15
+    December 2026, and each of the four unregistered results now says so: it implies
+    both lower bounds and the equal-tilt theorem, and leaves the angle-diversity
+    conditions nothing to constrain. Each stays queued: think-6ul3's note of 13 December
+    2026 leaves to the owner, once #1227 was accepted, whether 99/20 and 99951/20000 are
+    registered as history or their imports closed, and no record gives that decision,
+    so neither think-6ul3 nor think-guls is closed and neither bead's hold is changed
+    here. T-381 at V3/C3 is unchanged. The follow-up owed for the comment of 16 December
+    is rendered with check_requests --draft 1055 once this change merges.
 
 - number: 1060
   title: 'Raised lower bounds for 166 counts, including s(129) > 11.49685 and s(318) > 17.97459518711171'
@@ -44076,9 +44102,9 @@ issues:
     Palomar receipts (Lean 4.35.0 clean build, standard axioms only, Comparator, NanoDa,
     con-ron on 48,131 declarations). Recorded at V3/C1 (S3) in
     asymptotic-waste-bounds.yaml; remains open awaiting ~5 min local Lean 4.35.0 replay
-    on a Lean-equipped host to raise confirmation to C3. AI-generation disclosure
-    (Codex GPT-6.2 Astra; no human author claimed on Hexagon 2611.01326v1) preserved
-    verbatim under attribution.md.
+    on a Lean-equipped host to raise confirmation to C3, held in think-x9o2.
+    AI-generation disclosure (Codex GPT-6.2 Astra; no human author claimed on Hexagon
+    2611.01326v1) preserved verbatim under attribution.md.
   read_through: '2026-12-07T04:13:16Z'
   results:
   - key: asymptotic-waste-five-ninths
@@ -44099,10 +44125,11 @@ issues:
       docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md (complete
       multi-kernel Palomar receipts: Lean 4.35.0 clean build, 3 standard axioms,
       Comparator, NanoDa, con-ron on 48,131 declarations). Settles no count n <= 324,
-      so the current result register has no applicable scope (think-kqi1). Local Lean
-      4.35.0 replay (~5 min) remains queued on a Lean-equipped host to raise C1 to C3.
+      so the current result register has no applicable scope (think-kqi1). The local
+      Lean 4.35.0 replay that would raise C1 to C3, about 5 minutes by the stage 4 review
+      on a host with Lean 4.35.0 and the Mathlib cache, is held in think-x9o2.
     queued: false
-  beads: [think-8n5b]
+  beads: [think-8n5b, think-x9o2]
   answer_bead: think-8n5b
   replies:
   - url: https://github.com/jlevy/squares/issues/1143#issuecomment-7479675538
@@ -44136,6 +44163,15 @@ issues:
     smooth-kernel proof). Recorded at V3/C1, S3 in
     packing/frontier/asymptotic-waste-bounds.yaml; target V3/C3 after ~5 min local Lean
     4.35.0 replay.
+
+    25 December 2026 (lane-h-1225, think-jwrg): the replay had no owning bead, so
+    think-x9o2 (label validation, under the intake pass think-sy2r) now owns it, held
+    because that pass sets no compute cap and its host has no Lean toolchain; its
+    description carries the validation block, with the cost as the review prices it
+    (about 2 to 5 minutes for the build and the axiom check, the toolchain and Mathlib
+    cache fetch not priced). The result stays not registered and not queued, so the
+    issue is closeable, and its final comment names think-x9o2 as the owner of the
+    replay.
 - number: 1144
   title: "s(k² − 1) = k and strip-measure lower bound (T-083 / T-084): Hakan Karakuş's Lean 4 formalization
     (pointer, to import and review)"
@@ -46910,6 +46946,14 @@ issues:
     T-441 and T-464. The comment also asks that the licence be recorded alongside T-394;
     T-394's notes in results.yaml still say that stage 7 asks the author for a licence,
     and that is not changed here.
+
+    25 December 2026 (lane-h-1225, think-jwrg): the licence is now recorded alongside
+    T-394. Its notes in results.yaml give the author's MIT confirmation of 14 December
+    (comment 7683583331, citing frontier-square-packing at 62d5277) and the public
+    repository of 13 December (comment 7675918045, at 52a0b8df), and the bibliography
+    entry, the coverage entry, both evidence entries, the n = 30 case record and the
+    archive index no longer say the licence is awaited. No rung, status or position
+    changes, so no follow-up is owed for it.
 - number: 1227
   title: 's(20) = 5: candidate computer-assisted proof (registration request)'
   author: JoostdeWinter
@@ -54979,7 +55023,17 @@ issues:
     ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
     registration. The status field is removed from that reply''s items, so that the record holds
     only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
-    recorded.'
+    recorded.
+
+    Reconciled on 25 December 2026 (lane-h-1225, think-jwrg, intake pass think-sy2r): T-468''s
+    next_rung, unfinished_confirmations and composition said the full 5.3 CPU-hour replay
+    remained, while its claim, the addendum of #1388 and the reply of 23 December say it ran.
+    They now give what ran (the source''s engine on all 61,672 classes in 5.18 CPU-hours, the
+    clean-room engine on all of 29, 602 classes of 42 and the 293 sampled at 41) and what
+    remains for C3: the author''s licence and attribution answer, an evidence entry for the
+    replay, and at 41 and 42 the owner''s decision whether one engine''s complete replay
+    suffices, or the clean-room completion the addendum prices at about 15 and 18 to 20
+    CPU-hours. No rung moves, and both questions stay open.'
 - number: 1375
   title: 's(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k
     >= 22 fully in Lean (Lean 4): registration request'

@@ -74198,8 +74198,9 @@ evidence:
       7864ad7a0a9b37a3ed670387b8bed65f879f3082610e670c2f1d9edbbdac6f38, superseding
       Revision 1 Thirty-Squares-Public.zip at 11789/2000 = 5.8945): s(30) > 7369/1250 =
       5.8952 via 481 input rectangles (3,848 D4 rectangles, mass 30 - 10^-9) and 4,473
-      angular intervals. Archives carry upstream MIT notices and await an explicit licence
-      for Park's new files (F2; zero submission files copied). Declares ChatGPT assistance
+      angular intervals. Archives carry upstream MIT notices; Park confirmed the MIT licence
+      for his new files on 14 December 2026 (comment 7683583331, F2; zero submission files
+      copied). Declares ChatGPT assistance
       under David Park's direction. Discharged on the verified lane by
       E-n030-park-1226-review-replay.
     source_reviewed: '2026-12-13'
@@ -74269,9 +74270,10 @@ evidence:
       checkers (verify.py/check.cpp and audit.py/batch.cpp = gram.cpp) also reproduced
       node for node offline. Shares the common-octagon + 2D Brunn-Minkowski mathematical
       reduction on the same JSON certificate files; a method-distinct checker such as
-      sqverify-fast has not run. Both archives await an explicit licence covering Park's
-      newly authored files and a pinned public Git repository (F2; zero submission files
-      copied).
+      sqverify-fast has not run. Park pinned both archives in a public repository on 13
+      December 2026 (comment 7675918045) and confirmed the MIT licence for his newly
+      authored files in both on 14 December 2026 (comment 7683583331, F2; zero submission
+      files copied).
     source_reviewed: '2026-12-13'
   - id: E-karakus-1228-half-integer-report
     claim: lower-bound

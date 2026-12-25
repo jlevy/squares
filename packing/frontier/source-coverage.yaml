@@ -15647,8 +15647,9 @@ sources:
     T-394 (V3/C3, S3, independent-implementation clean-room, issue #1226, think-kk7y)
     raises both lower lanes at n = 30 to 7369/1250 = 5.8952 (Revision 2 superseding
     Revision 1 11789/2000 = 5.8945; four supplementary notes also independently verified).
-    Archives pinned by SHA-256 with zero submission files copied pending explicit licence
-    covering Park's newly authored files (finding F2).
+    Archives pinned by SHA-256 with zero submission files copied; Park confirmed the MIT
+    licence for his own contributions in both on 14 December 2026 (comment 7683583331,
+    finding F2).
 - id: karakus-1228-half-integer-lower-2026-12-12
   title: Hakan Karakuş’s half-integer lower-bound theorem s(k² + k − 5) > k + 1/2 (k ≥ 6) and 39 improved counts (issue 1228)
   role: source-repository
