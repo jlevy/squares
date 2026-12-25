@@ -29716,7 +29716,7 @@ issues:
     replay is E-ozden-910-n94-9972-sqverify-fast-replay, T-266 is V3/C3,
     reproduced with the producer's code, and n-094's verified lane takes 2493/250.
     Licensed CC BY 4.0 (data) and MIT (code) by the LICENSE.md #890's packet retains.
-  read_through: '2026-11-05T06:51:55Z'
+  read_through: '2026-12-25T06:37:40Z'
   results:
   - key: s94-9972
     claim: >-
@@ -29754,6 +29754,23 @@ issues:
       status: recorded
     - result: s94-9972
       id: E-ozden-910-n94-9972-report
+  - url: https://github.com/jlevy/squares/issues/910#issuecomment-8058617040
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: s94-9972
+      id: T-266
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: s94-9972
+      id: E-ozden-910-n94-9972-sqverify-fast-replay
+      status: confirmed
+    - result: s94-9972
+      id: E-ozden-910-n94-9972-review-sample
+      status: recorded
   close_when: >-
     T-266 is on main and the reply on main says what was retained, audited, reviewed and
     replayed, with T-266 at V3/C3 and n-094's verified lane at 2493/250.
@@ -29777,6 +29794,16 @@ issues:
     what was posted, and the issue was closed as completed at 20:52:01Z. The questions
     are informational and hold nothing open. The deployed pages were not fetched from
     the session host; verify-deployment checked them.
+
+    The project's follow-up of 25 December 2026 (06:37:40Z, issuecomment-8058617040),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 910` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 5 November gave for T-266,
+    current then and superseded now, and restates each entry at its rungs, status and
+    position. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree on every
+    id it names; the site's result page reads T-266 at V3/C3, confirmed, superseded by
+    T-425.
 - number: 914
   title: '175, 204, 260, 268, 293, 303, 304: registration request'
   author: evand
@@ -29819,7 +29846,7 @@ issues:
     blocks were derived again. The posters' hold no longer holds Özden at 204 or Yim at 260,
     whom the records there no longer credit (think-tj4o, think-hgpg). The Kaggle side-only
     sides the issue quotes are no report. Claude assistance disclosed.
-  read_through: '2026-11-05T19:07:50Z'
+  read_through: '2026-12-25T06:37:42Z'
   results:
   - key: n175-daniel
     claim: >-
@@ -30047,6 +30074,95 @@ issues:
       confirmation: C3
       status: confirmed
       position: superseded
+  - url: https://github.com/jlevy/squares/issues/914#issuecomment-8058617514
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n175-daniel
+      id: T-267
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n175-daniel
+      id: E-evand-914-exact-feasibility
+      status: confirmed
+    - result: n175-daniel
+      id: E-evand-914-review-exact-feasibility
+      status: confirmed
+    - result: n204-daniel
+      id: T-268
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n204-daniel
+      id: E-evand-914-exact-feasibility
+      status: confirmed
+    - result: n204-daniel
+      id: E-evand-914-review-exact-feasibility
+      status: confirmed
+    - result: n260-daniel
+      id: T-269
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n260-daniel
+      id: E-evand-914-exact-feasibility
+      status: confirmed
+    - result: n260-daniel
+      id: E-evand-914-review-exact-feasibility
+      status: confirmed
+    - result: n268-daniel
+      id: T-270
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n268-daniel
+      id: E-evand-914-exact-feasibility
+      status: confirmed
+    - result: n268-daniel
+      id: E-evand-914-review-exact-feasibility
+      status: confirmed
+    - result: n293-daniel
+      id: T-271
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n293-daniel
+      id: E-evand-914-exact-feasibility
+      status: confirmed
+    - result: n293-daniel
+      id: E-evand-914-review-exact-feasibility
+      status: confirmed
+    - result: n303-daniel
+      id: T-272
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n303-daniel
+      id: E-evand-914-exact-feasibility
+      status: confirmed
+    - result: n303-daniel
+      id: E-evand-914-review-exact-feasibility
+      status: confirmed
+    - result: n304-daniel
+      id: T-273
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n304-daniel
+      id: E-evand-914-exact-feasibility
+      status: confirmed
+    - result: n304-daniel
+      id: E-evand-914-review-exact-feasibility
+      status: confirmed
   close_when: >-
     T-267 to T-273 are on main and the reply on main says what was retained, replayed and
     reviewed, that the seven are adopted, and that nothing the author asked for is queued.
@@ -30118,6 +30234,16 @@ issues:
     reply in `corrects`, as this issue's follow-up of 16 November and #927's do: T-269's
     moved position is a field the register shows, which `reported` records, and the final
     reply was not wrong when made. read_through is unchanged.
+
+    The project's follow-up of 25 December 2026 (06:37:42Z, issuecomment-8058617514),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 914` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 6 November gave for T-273,
+    current then and superseded now, and restates T-267 to T-273 at their rungs, status
+    and position. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree on every
+    id it names; the site's result pages read T-267 and T-271 current and T-268 to
+    T-270, T-272 and T-273 superseded (T-273 by T-369).
 - number: 918
   title: ': registration request'
   author: adnuubhai-ux
@@ -30843,7 +30969,7 @@ issues:
     the packing's finder and Özden its improver, both strong generators' regularization of the new
     house run in the same change. The Kaggle side the issue quotes, 17.906978233799
     (ntumlnoob), is above it and states no packing.
-  read_through: '2026-11-09T20:53:01Z'
+  read_through: '2026-12-25T06:37:43Z'
   results:
   - key: n303-from-t272
     claim: >-
@@ -30884,6 +31010,23 @@ issues:
     - result: n303-from-t272
       id: E-ozden-930-certificate-report
       status: reviewed
+  - url: https://github.com/jlevy/squares/issues/930#issuecomment-8058618004
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n303-from-t272
+      id: T-278
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n303-from-t272
+      id: E-ozden-930-exact-feasibility
+      status: confirmed
+    - result: n303-from-t272
+      id: E-ozden-930-review-exact-feasibility
+      status: confirmed
   close_when: >-
     T-278 is on main at V3/C3 as the house at 303, and the reply on main says what was retained and
     replayed, what the review found and that the case adopted it.
@@ -30932,6 +31075,16 @@ issues:
     and changes nothing. The comment ends that this result is the best published packing with
     a certificate, not the smallest side anyone has scored. The same correction was committed
     to the repository's README as 781a162 (20:53:22Z), read in campaign/intake-watch.yaml.
+
+    The project's follow-up of 25 December 2026 (06:37:43Z, issuecomment-8058618004),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 930` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 9 November gave for T-278,
+    current then and superseded now, and restates each entry at its rungs, status and
+    position. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree on every
+    id it names; the site's result page reads T-278 at V3/C3, confirmed, superseded by
+    T-401.
 - number: 931
   title: 's(307) ≤ 17.979230960388: improved packing (registration request)'
   author: kenaznia-doga
@@ -31581,7 +31734,7 @@ issues:
     lane L82), written blind in a separate lane, accepts it with #946's, no finding blocking,
     and is mapped at C1; its F2 asks the author to credit #938 for the L step at 199, and its
     six questions for the author are informational.
-  read_through: '2026-11-21T00:41:46Z'
+  read_through: '2026-12-25T06:37:44Z'
   results:
   - key: n199-core-resolved
     claim: >-
@@ -31635,6 +31788,23 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+    - result: n199-core-resolved
+      id: E-de-winter-939-exact-feasibility
+      status: confirmed
+    - result: n199-core-resolved
+      id: E-de-winter-939-review-exact-feasibility
+      status: confirmed
+  - url: https://github.com/jlevy/squares/issues/939#issuecomment-8058618481
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n199-core-resolved
+      id: T-285
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
     - result: n199-core-resolved
       id: E-de-winter-939-exact-feasibility
       status: confirmed
@@ -31757,6 +31927,16 @@ issues:
     commit the issue names; the author's c4e65d0b holds the same n199/ files byte for byte,
     and T-285 says so, which settles the pin question of the follow-up of 14 November. The
     blocked: owner-decision block lifts with this change; the label goes after its merge.
+
+    The project's follow-up of 25 December 2026 (06:37:44Z, issuecomment-8058618481),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 939` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 21 November gave for T-285,
+    current then and superseded now, and restates each entry at its rungs, status and
+    position. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree on every
+    id it names; the site's result page reads T-285 at V3/C3, confirmed, superseded by
+    T-399.
 - number: 946
   title: 's(172): exact local optimum of the Daniel–Özden arrangement with closed form: registration
     request'
@@ -37886,7 +38066,7 @@ issues:
     re-implemented, at V3/C3, and the pass of 18 November 2026 adopts each one at its count
     under the house rule and regularizes the new house: eleven views drawn, and 270 and 307
     decided no better on the new witnesses.
-  read_through: '2026-11-20T19:14:10Z'
+  read_through: '2026-12-25T06:37:46Z'
   results:
   - key: n147-ono-refined
     claim: >-
@@ -38262,6 +38442,167 @@ issues:
       confirmation: C3
       status: confirmed
       position: superseded
+  - url: https://github.com/jlevy/squares/issues/1009#issuecomment-8058619149
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n147-ono-refined
+      id: T-314
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n147-ono-refined
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n147-ono-refined
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n156-ozden-refined
+      id: T-315
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n156-ozden-refined
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n156-ozden-refined
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n180-ozden-refined
+      id: T-316
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n180-ozden-refined
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n180-ozden-refined
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n210-new
+      id: T-317
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n210-new
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n210-new
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n260-daniel-continued
+      id: T-318
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n260-daniel-continued
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n260-daniel-continued
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n262-new
+      id: T-319
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n262-new
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n262-new
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n268-ozden-continued
+      id: T-320
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n268-ozden-continued
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n268-ozden-continued
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n270-ozden-refined
+      id: T-321
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n270-ozden-refined
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n270-ozden-refined
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n272-new
+      id: T-322
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n272-new
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n272-new
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n292-new
+      id: T-323
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n292-new
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n292-new
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n295-new
+      id: T-324
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n295-new
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n295-new
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n299-ozden-refined
+      id: T-325
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n299-ozden-refined
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n299-ozden-refined
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
+    - result: n307-ozden-refined
+      id: T-326
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n307-ozden-refined
+      id: E-mishapolk-1009-exact-feasibility
+      status: confirmed
+    - result: n307-ozden-refined
+      id: E-mishapolk-1009-review-exact-feasibility
+      status: confirmed
   close_when: >-
     The 13 bounds are triaged, retained and registered on main, and the reply on main says
     what was registered, replayed and reviewed.
@@ -38284,6 +38625,16 @@ issues:
     a follow-up, so think-4z8z joins its beads. Its one question, whether the
     certificates' verify_cert.py is one of the three verifiers the issue names, is
     informational and holds nothing open.
+
+    The project's follow-up of 25 December 2026 (06:37:46Z, issuecomment-8058619149),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1009` as rendered on main at 7bbc704904,
+    unedited. It corrects the positions the final reply of 18 November gave for T-315 to
+    T-318, T-322 to T-324 and T-326, current then and superseded now, and restates T-314
+    to T-326 at their rungs, status and position. Before it was posted, main's register
+    and the deployed site (the Pages deployment of 7bbc704904, 24 December 2026 at
+    20:31Z) were checked to agree on every id it names; the site reads T-314 and T-319
+    current and the other eleven superseded.
 - number: 1012
   title: 'Public Kaggle packings below the register for n = 109 and n = 270: pointer'
   author: JoostdeWinter
@@ -39859,7 +40210,7 @@ issues:
     on 20 November 2026 in lane c15-lower (think-fv42): every claim is above both lower
     lanes of its case, and in report order 23 direct counts and the 7 consequences are
     current, while #1041 and #1042 raise the other 26.
-  read_through: '2026-11-19T04:50:58Z'
+  read_through: '2026-12-25T06:37:48Z'
   results:
   - key: n19-n148-lower-bounds
     claim: >-
@@ -39900,6 +40251,20 @@ issues:
     - result: n19-n148-lower-bounds
       id: E-de-winter-1039-lower-replay
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1039#issuecomment-8058619676
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n19-n148-lower-bounds
+      id: T-372
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n19-n148-lower-bounds
+      id: E-de-winter-1039-lower-replay
+      status: confirmed
   close_when: >-
     The bounds are triaged, retained, registered, replayed within the cap or held on
     validation beads, and the reply on main says what was registered and what remains.
@@ -39910,6 +40275,16 @@ issues:
     the issue states. The source commit it names, e94e6ce, is not in the public
     repository; the zip carries its raw commit objects in .source/. The report-order walk
     is campaign/issue-intake/lower-bounds-de-winter-20261120/.
+
+    The project's follow-up of 25 December 2026 (06:37:48Z, issuecomment-8058619676),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1039` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 9 December gave for T-372,
+    current then and superseded now, and restates each entry at its rungs, status and
+    position. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree on every
+    id it names; the site's result page reads T-372 at V3/C3, confirmed and superseded,
+    by T-367, T-382 and later results at its counts.
 - number: 1040
   title: GeiserX's public 259-square packing is below the register (pointer)
   author: JoostdeWinter
@@ -40885,7 +41260,7 @@ issues:
     reported local solution and below the registered Kodaj–JoeGun witness.
     The author requests preservation of prior layout and local-solve credits
     and claims feasibility only.
-  read_through: '2026-11-21T07:01:14Z'
+  read_through: '2026-12-25T06:37:49Z'
   results:
   - key: n232-rational-follow-up
     claim: >-
@@ -40927,6 +41302,20 @@ issues:
     - result: n232-rational-follow-up
       id: E-de-winter-1062-review-exact-feasibility
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1062#issuecomment-8058620159
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n232-rational-follow-up
+      id: T-340
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n232-rational-follow-up
+      id: E-de-winter-1062-review-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Compare the submitted exact fraction and geometry with both T-307's adopted
@@ -40942,6 +41331,16 @@ issues:
     is adopted at 232. The unrounded local limit remains unresolved. See
     packing/resources/web/de-winter-1060-1063-2026-11-21/n232/review/README.md.
     Source SHA-256 752b5efc0aaedfab63605b8c2f3112610a41164bfc31d843b629752cda4088c3.
+
+    The project's follow-up of 25 December 2026 (06:37:49Z, issuecomment-8058620159),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1062` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 22 November gave for T-340,
+    current then and superseded now, and restates each entry at its rungs, status and
+    position. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree on every
+    id it names; the site's result page reads T-340 at V3/C3, confirmed, superseded by
+    T-431.
 - number: 1063
   title: 'Supplementary rational enclosures for 13 existing packing witnesses'
   author: JoostdeWinter
@@ -41106,7 +41505,7 @@ issues:
     at r = 1674 refused) passed on pinned rustc 1.98.0 sqverify-fast, closing F1 and F2
     and raising the verified lower lane at n = 31 from 149447/25000 = 5.97788 (T-375)
     to 2989/500 = 5.978 (gap 0.0220).
-  read_through: '2026-11-26T14:10:02Z'
+  read_through: '2026-12-25T06:43:19Z'
   results:
   - key: n31-lower-2989-over-500
     claim: >-
@@ -41147,6 +41546,17 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1112#issuecomment-8058736381
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n31-lower-2989-over-500
+      id: T-366
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: >-
     A Stage 7 follow-up reply reporting T-366's promotion to V3/C3 (confirmed, reproduced
     with the producer's code) and the live n = 31 lower bound 2989/500 = 5.978 is posted
@@ -41165,6 +41575,15 @@ issues:
     packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/)
     closed Findings F1 and F2. Notes F3–F5 remain recorded for provenance. Issue #1132
     (later open s(31) = 6 report by wlo2) is tracked separately.
+
+    The project's follow-up of 25 December 2026 (06:43:19Z, issuecomment-8058736381),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1112` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 9 December gave for T-366,
+    current then and superseded now, and restates it at its rungs and status. Before it
+    was posted, main's register and the deployed site (the Pages deployment of
+    7bbc704904, 24 December 2026 at 20:31Z) were checked to agree; the site's result
+    page reads T-366 at V3/C3, confirmed, superseded by T-382.
 - number: 1113
   title: 'A smaller packing for 6,257 unit squares: registration request'
   author: alurim
@@ -41694,7 +42113,7 @@ issues:
     8 counts), and verified custody hashes including sm_lower_improvements.csv at HTTP 200.
     Registered as T-365 (V3/C3, reproduced with the producer's code via T-327 and T-179;
     S3); all eight case records updated.
-  read_through: '2026-11-28T23:42:24Z'
+  read_through: '2026-12-25T06:43:21Z'
   results:
   - key: n110-n112-monotone-from-t327
     claim: >-
@@ -41750,6 +42169,29 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1116#issuecomment-8058737013
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n110-n112-monotone-from-t327
+      id: T-365
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n122-l-extension-contrapositive
+      id: T-365
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n123-n126-monotone-from-122
+      id: T-365
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     The source is the issue body, LF UTF-8 SHA-256
@@ -41766,6 +42208,17 @@ issues:
     Minor findings F1 (attributes T-327 to n = 109 rather than n = 108) and F2 (cites
     Kingbird U(122) < 12 where unconditional area bound s(122) >= sqrt(122) > 11 suffices)
     are noted in the review and T-365.
+
+    The project's follow-up of 25 December 2026 (06:43:21Z, issuecomment-8058737013),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1116` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote its one correction three times, once for each result that
+    maps to T-365, and the posted text gives it once. It corrects the position the final
+    reply of 7 December gave for T-365, current then and superseded now, and restates
+    T-365 under each of the three results. Before it was posted, main's register and the
+    deployed site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were
+    checked to agree; the site's result page reads T-365 at V3/C3, confirmed, superseded
+    by T-440 and T-457.
 - number: 1117
   title: 'Asymptotic bounds for wasted space and square packing deficiency'
   author: Hakkush-07
@@ -41867,17 +42320,31 @@ issues:
   summary: >-
     Exact duplicate of #1127, opened five minutes earlier by Joost de Winter and closed
     the same day by its author. Issue #1127 carries both claims.
-  read_through: '2026-12-02T19:21:57Z'
+  read_through: '2026-12-25T06:44:42Z'
   results: []
   beads: [think-g2jf]
   answer_bead: think-g2jf
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1126#issuecomment-8058765452
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported: []
   close_when: 'Closed by its author as a duplicate; issue #1127 carries both claims.'
   notes: >-
     Opened at 2026-12-02T19:21:57Z by JoostdeWinter and closed the same day by its
     author as an exact duplicate of #1127, opened five minutes later at
     2026-12-02T19:27:19Z. Recorded as kind other without the intake label because #1127
     carries both intake claims under think-g2jf and think-rtz9.
+
+    The project's acknowledgement of 25 December 2026 (06:44:42Z,
+    issuecomment-8058765452), the first comment on the issue, posted from the jlevy
+    account by lane-b-1225 (think-v1z3); read_through moves to it. Its text is
+    `check_requests --draft 1126` as rendered on main at 7bbc704904, which for this
+    entry holds no result and says nothing but where the record is, with one sentence
+    added from this entry's summary: that the issue is recorded as a duplicate of #1127,
+    opened five minutes later, which carries both claims and whose replies say where
+    each stands. It states no id.
 - number: 1127
   title: 'Exact sides for eleven existing packings and a rational refinement at 264'
   author: JoostdeWinter
@@ -41898,7 +42365,7 @@ issues:
     open univariate degree at n = 227 (T-225) with a primitive irreducible degree-480
     minimal side polynomial, S_480 Galois group, and Q(W) coordinate-field equality;
     this follow-up is confirmed clean-room at V3/C3 (S3) and registered as T-378.
-  read_through: '2026-12-09T21:49:29Z'
+  read_through: '2026-12-25T06:43:23Z'
   results:
   - key: n264-rational-refinement
     claim: >-
@@ -41986,6 +42453,47 @@ issues:
       verification: V3
       confirmation: C3
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1127#issuecomment-8058737689
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n264-rational-refinement
+      id: T-355
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n264-rational-refinement
+      id: E-de-winter-1127-n264-exact-feasibility
+      status: confirmed
+    - result: n264-rational-refinement
+      id: E-de-winter-1127-n264-review-exact-feasibility
+      status: confirmed
+    - result: exact-sides-eleven-and-n261-local-opt
+      id: T-363
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: exact-sides-eleven-and-n261-local-opt
+      id: T-364
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: exact-sides-eleven-and-n261-local-opt
+      id: E-de-winter-1127-exact11-review-replay
+      status: confirmed
+    - result: exact-sides-eleven-and-n261-local-opt
+      id: E-n261-de-winter-1127-local-opt-review-replay
+      status: confirmed
+    - result: n227-t225-degree-480-exact-poly
+      id: T-378
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n227-t225-degree-480-exact-poly
+      id: E-n227-de-winter-1127-review-exact-poly
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin by the issue: JoostdeWinter/square-packing at
@@ -42012,6 +42520,17 @@ issues:
     commit db4638ed adds its line with the digest pinned here, the archive's bytes are
     unchanged, and all 23 entries of the manifest pass. Nothing on main changes, and
     the comment asks for nothing.
+
+    The project's follow-up of 25 December 2026 (06:43:23Z, issuecomment-8058737689),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1127` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 7 December gave for T-355,
+    current then and superseded now, and restates T-355, T-363, T-364 and T-378 and
+    their evidence at their rungs, status and position. Before it was posted, main's
+    register and the deployed site (the Pages deployment of 7bbc704904, 24 December 2026
+    at 20:31Z) were checked to agree on every id it names; the site's result page reads
+    T-355 superseded by T-390, and T-363, T-364 and T-378 current, each at V3/C3,
+    confirmed.
 - number: 1128
   title: 'Exact side polynomials for 83, 84 and 86'
   author: JoostdeWinter
@@ -42178,7 +42697,7 @@ issues:
     negative controls): registered as T-367 at V3/C3, S5, promoting n-027.md to proved.
     The ~161.2 CPU-hour Lean sqcheck/sqhead/sqproj replay is held above the 40 CPU-hour
     cap.
-  read_through: '2026-12-02T23:59:39Z'
+  read_through: '2026-12-25T06:43:25Z'
   results:
   - key: n27-exact-value
     claim: >-
@@ -42213,6 +42732,20 @@ issues:
     - result: n27-exact-value
       id: E-n027-wlo2-1130-report
       status: reviewed
+  - url: https://github.com/jlevy/squares/issues/1130#issuecomment-8058738338
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n27-exact-value
+      id: T-367
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n27-exact-value
+      id: E-n027-wlo2-1130-replay
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin by the issue: wlo2/s27-exact-proof at
@@ -42224,6 +42757,15 @@ issues:
     exclusion certificates and 6 stored attained certificates. Issue limits: no human
     check or outside review, compiled Lean checker runs trust the Lean compiler, single
     model family.
+
+    The project's follow-up of 25 December 2026 (06:43:25Z, issuecomment-8058738338),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1130` as rendered on main at 7bbc704904,
+    unedited. It names E-n027-wlo2-1130-replay, confirmed here, which no earlier reply
+    had named, and restates T-367 at V3/C3, confirmed, current. Before it was posted,
+    main's register and the deployed site (the Pages deployment of 7bbc704904, 24
+    December 2026 at 20:31Z) were checked to agree; the site's result page reads T-367
+    at V3/C3, confirmed, with no supersession.
 - number: 1131
   title: 'n=18 at side 4.82288 requires at least four tilted squares: registration request'
   author: zengxiaohan66-ui
@@ -42463,7 +43005,7 @@ issues:
     notes F3–F7). Full end-to-end replay ran on 7 December 2026 across all 8 counts
     (8/8 PASS in 1.7039 CPU-h, 4/4 n = 58 negative controls refused; reproduced with the
     producer's code). Registered as T-362 (V3/C3, S4); all eight case records updated.
-  read_through: '2026-12-05T10:01:53Z'
+  read_through: '2026-12-25T06:43:27Z'
   results:
   - key: eight-cut-lower-bounds
     claim: >-
@@ -42494,6 +43036,17 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1134#issuecomment-8058739239
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: eight-cut-lower-bounds
+      id: T-362
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin by the issue: JoostdeWinter/square-packing at
@@ -42504,6 +43057,15 @@ issues:
     Hiroaki Hosono's rectangle-density method and earlier #1060 endpoints with zero
     T-180 dependency. Discloses GPT-6.2 Astra and OpenAI Codex for search, certificates
     and checker, and Claude (Anthropic) for second-machine replay.
+
+    The project's follow-up of 25 December 2026 (06:43:27Z, issuecomment-8058739239),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1134` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 7 December gave for T-362,
+    current then and superseded now, and restates it at its rungs and status. Before it
+    was posted, main's register and the deployed site (the Pages deployment of
+    7bbc704904, 24 December 2026 at 20:31Z) were checked to agree; the site's result
+    page reads T-362 at V3/C3, confirmed, superseded by T-438, T-440 and T-441.
 - number: 1135
   title: '209, 229, 234, 240, 261, 271, 273, 308: registration request'
   author: evand
@@ -42522,7 +43084,7 @@ issues:
     maintained exact routes with gross and sharp controls, accepted at V3/C3, S3 by the
     blind stage 4 review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
     registered as T-347 to T-354, and adopted as the houses with full regularization.
-  read_through: '2026-12-05T21:11:29Z'
+  read_through: '2026-12-25T06:43:29Z'
   results:
   - key: n209-daniel
     claim: >-
@@ -42741,6 +43303,107 @@ issues:
     - result: n308-daniel
       id: E-evand-1135-review-exact-feasibility
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1135#issuecomment-8058739931
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n209-daniel
+      id: T-347
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n209-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n209-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
+    - result: n229-daniel
+      id: T-348
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n229-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n229-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
+    - result: n234-daniel
+      id: T-349
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n234-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n234-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
+    - result: n240-daniel
+      id: T-350
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n240-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n240-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
+    - result: n261-daniel
+      id: T-351
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n261-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n261-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
+    - result: n271-daniel
+      id: T-352
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n271-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n271-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
+    - result: n273-daniel
+      id: T-353
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n273-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n273-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
+    - result: n308-daniel
+      id: T-354
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n308-daniel
+      id: E-evand-1135-exact-feasibility
+      status: confirmed
+    - result: n308-daniel
+      id: E-evand-1135-review-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin by the issue: evand/square-packing at
@@ -42756,6 +43419,16 @@ issues:
     under Evan Daniel's direction. Blind stage 4 review accepted all eight at V3/C3, S3
     (minor finding F3 on 308's printed prior side); registered as T-347..T-354 and adopted
     as houses on 7 December 2026.
+
+    The project's follow-up of 25 December 2026 (06:43:29Z, issuecomment-8058739931),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1135` as rendered on main at 7bbc704904,
+    unedited. It corrects the positions the final reply of 7 December gave for T-351,
+    T-352 and T-354, current then and superseded now, and restates T-347 to T-354 at
+    their rungs, status and position. Before it was posted, main's register and the
+    deployed site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were
+    checked to agree on every id it names; the site reads T-351 superseded by T-400,
+    T-352 by T-432 and T-354 by T-434, and the other five current.
 - number: 1142
   title: "s(12) = 4, s(10) = 3 + √2/2, s(5) = 2 + √2/2: Juneyoung Lee's HOL Light formalizations (pointer,
     to import and review)"
@@ -43100,7 +43773,7 @@ issues:
     the old board are covered by T-366's verified capture, and an exact integer checker
     covers the squares crossing an old side over 4,988 angle/side intervals. The proof
     search and verification were done by GPT 6.2 under the author's direction.
-  read_through: '2026-12-09T21:47:46Z'
+  read_through: '2026-12-25T06:43:31Z'
   results:
   - key: n31-lower-11956481-over-2000000
     claim: >-
@@ -43131,6 +43804,17 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1177#issuecomment-8058740656
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n31-lower-11956481-over-2000000
+      id: T-379
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: JoostdeWinter/square-packing at
@@ -43164,6 +43848,15 @@ issues:
     by the review's clean-room programs, the squares inside the old board resting on
     T-366. The final reply of 11 December (issuecomment-7606221080) reported T-379
     (V3/C3, confirmed) live on squaremath.org and closed the issue.
+
+    The project's follow-up of 25 December 2026 (06:43:31Z, issuecomment-8058740656),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1177` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 11 December gave for T-379,
+    current then and superseded now, and restates it at its rungs and status. Before it
+    was posted, main's register and the deployed site (the Pages deployment of
+    7bbc704904, 24 December 2026 at 20:31Z) were checked to agree; the site's result
+    page reads T-379 at V3/C3, confirmed, superseded by T-382.
 - number: 1185
   title: 's(161) > 12.8646284261 and s(188) > 13.86450228'
   author: JoostdeWinter
@@ -43179,7 +43872,7 @@ issues:
     nonnegative density of total mass n - 1/1000000000 of which every unit square in
     the board captures at least 1. The report gives a full replay of about 85 minutes
     by the author. OpenAI GPT 6.2 Sol is credited with AI assistance.
-  read_through: '2026-12-10T20:35:23Z'
+  read_through: '2026-12-25T06:44:31Z'
   results:
   - key: n161-lower-128646284261-over-10000000000
     claim: >-
@@ -43233,6 +43926,23 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1185#issuecomment-8058761540
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n161-lower-128646284261-over-10000000000
+      id: T-380
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n188-lower-346612557-over-25000000
+      id: T-380
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: JoostdeWinter/square-packing at
@@ -43266,6 +43976,17 @@ issues:
     bounds as T-380 (V3/C3, S3) on that review's clean-room decision. The final reply of
     11 December (issuecomment-7606222275) reported T-380 (V3/C3, confirmed) live on
     squaremath.org and closed the issue.
+
+    The project's follow-up of 25 December 2026 (06:44:31Z, issuecomment-8058761540),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1185` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote its one correction twice, once for each result that maps
+    to T-380, and the posted text gives it once. It corrects the position the final
+    reply of 11 December gave for T-380, current then and superseded now, and restates
+    T-380 under both results. Before it was posted, main's register and the deployed
+    site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked
+    to agree; the site's result page reads T-380 at V3/C3, confirmed, superseded by
+    T-457.
 - number: 1194
   title: 's(209): exact algebraic side (degree 8) and an exactly four-fold symmetric configuration
     for T-347: registration request'
@@ -44418,7 +45139,7 @@ issues:
     as reported and does not supersede a stronger reported one, and asks that the
     original certificates' credits be kept. GPT-6.3 Astra (OpenAI) is named as having
     done the work.
-  read_through: '2026-12-13T23:05:42Z'
+  read_through: '2026-12-25T06:44:34Z'
   results:
   - key: n18-border-from-t367
     claim: >-
@@ -44496,6 +45217,29 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1222#issuecomment-8058762361
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n18-border-from-t367
+      id: T-396
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: deletion-from-t375
+      id: T-396
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: border-from-t375
+      id: T-396
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: JoostdeWinter/square-packing at
@@ -44581,6 +45325,18 @@ issues:
     (https://github.com/jlevy/squares/issues/1222#issuecomment-7668978714) says the
     issue now links the archive at 97eaa74 and agrees that a checker reading the
     premises from the case records would help (think-5rod).
+
+    The project's follow-up of 25 December 2026 (06:44:34Z, issuecomment-8058762361),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1222` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote the correction from current twice, once for each of two
+    results that map to T-396, and the posted text gives it once beside the correction
+    from superseded in part. It corrects the positions the final reply of 13 December
+    gave for T-396, and restates T-396 under each of the three results. Before it was
+    posted, main's register and the deployed site (the Pages deployment of 7bbc704904,
+    24 December 2026 at 20:31Z) were checked to agree; the site's result page reads
+    T-396 at V3/C3, confirmed, superseded by T-081 and T-298 (reported) and by T-383,
+    T-426 and T-440.
 - number: 1223
   title: 'Local minimality certificates for 22 algebraic square packings below 325'
   author: JoostdeWinter
@@ -44856,7 +45612,7 @@ issues:
     T-380 review's K5 decision and the author's integer kernel, with a whole-board
     route offered. The issue names GPT-6.3 Astra for the search, proofs and
     verification.
-  read_through: '2026-12-13T23:05:49Z'
+  read_through: '2026-12-25T06:44:36Z'
   results:
   - key: n53-lower-76414514997-over-10000000000
     claim: >-
@@ -45007,6 +45763,59 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1224#issuecomment-8058763166
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n53-lower-76414514997-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n55-lower-7746855803-over-1000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n56-lower-78210940767-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n57-lower-78878343113-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n58-lower-7951799-over-1000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n161-lower-128655784261-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n188-lower-346640057-over-25000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n217-lower-743259-over-50000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: JoostdeWinter/square-packing at
@@ -45139,6 +45948,17 @@ issues:
     integer-kernel reports hold 520 and 492 accepted angular intervals for the two
     stages at 161 and 540 and 588 at 188, keep no CPU timings, and no archived complete
     --direct report exists for either count (think-n0x7).
+
+    The project's follow-up of 25 December 2026 (06:44:36Z, issuecomment-8058763166),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1224` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote its one correction eight times, once for each result that
+    maps to T-393, and the posted text gives it once. It corrects the position the final
+    reply of 13 December gave for T-393, current then and superseded now, and restates
+    T-393 under each of the eight results. Before it was posted, main's register and the
+    deployed site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were
+    checked to agree; the site's result page reads T-393 at V3/C3, confirmed, superseded
+    by T-438, T-440, T-441 and T-457.
 - number: 1225
   title: 'Lower bound for n = 38, s(38) > 329/50 = 6.58'
   author: JoostdeWinter
@@ -45157,7 +45977,7 @@ issues:
     centre cells with no gaps, and that the package also holds a separate certificate
     at 6.57885 with the original masses and an optional faster area calculation.
     GPT-6.3 Astra is named as having done the search and the verification.
-  read_through: '2026-12-13T23:05:53Z'
+  read_through: '2026-12-25T06:44:38Z'
   results:
   - key: n38-lower-329-50
     claim: >-
@@ -45216,6 +46036,18 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+    - result: n38-lower-131577-20000
+  - url: https://github.com/jlevy/squares/issues/1225#issuecomment-8058763918
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n38-lower-329-50
+      id: T-392
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
     - result: n38-lower-131577-20000
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
@@ -45333,6 +46165,16 @@ issues:
     now listed in attachments/README.md and attachments/SHA256SUMS (c29fa4b5...4604547
     at 77fc824), and all attachments are under the repository's MIT licence. AI
     assistance: GPT-6.3 Astra (OpenAI Codex); Claude prepared the commits (think-hret).
+
+    The project's follow-up of 25 December 2026 (06:44:38Z, issuecomment-8058763918),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1225` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 13 December gave for T-392,
+    current then and superseded now, restates it at its rungs and status, and repeats
+    the disposition of the unregistered baseline field. Before it was posted, main's
+    register and the deployed site (the Pages deployment of 7bbc704904, 24 December 2026
+    at 20:31Z) were checked to agree; the site's result page reads T-392 at V3/C3,
+    confirmed, superseded by T-441 and T-466 (reported).
 - number: 1226
   title: 'Proposed improved lower bound for s(30) > 5.8945 — Request for independent verification'
   author: davidpark7500-code
@@ -45351,7 +46193,7 @@ issues:
     the certificate and of the mathematical argument, names ChatGPT as having
     developed the methods, arguments, verification code and drafts, and offers a
     pinned repository if one is needed.
-  read_through: '2026-12-14T00:28:08Z'
+  read_through: '2026-12-25T06:44:44Z'
   results:
   - key: n30-lower-5.8945
     claim: >-
@@ -45415,6 +46257,19 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+    - result: n30-restricted-rotation-supplement
+  - url: https://github.com/jlevy/squares/issues/1226#issuecomment-8058766208
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n30-lower-5.8945
+    - result: n30-lower-7369-1250-revision-2
+      id: T-394
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
     - result: n30-restricted-rotation-supplement
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
@@ -45510,6 +46365,22 @@ issues:
     Thirty-Squares-Public.zip and Frontier-30-58952.zip at
     davidpark7500-code/frontier-square-packing@62d5277134706318deb51a955d7012bd97bd7987
     (LICENSE, README.md#license, SHA256SUMS), with both reviewed ZIP archives unchanged.
+
+    The project's follow-up of 25 December 2026 (06:44:44Z, issuecomment-8058766208),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1226` as rendered on main at 7bbc704904, with
+    one paragraph added: thanks for the author's comment of 14 December
+    (issuecomment-7683583331), read into this record on 16 December, which confirms the
+    MIT License for his original contributions in both archives at
+    davidpark7500-code/frontier-square-packing@62d5277, and a statement that this entry
+    records the confirmation. It corrects the position the final reply of 13 December
+    gave for T-394, current then and superseded now, and repeats the disposition of the
+    two unregistered results. Before it was posted, main's register and the deployed
+    site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked
+    to agree; the site's result page reads T-394 at V3/C3, confirmed, superseded by
+    T-441 and T-464. The comment also asks that the licence be recorded alongside T-394;
+    T-394's notes in results.yaml still say that stage 7 asks the author for a licence,
+    and that is not changed here.
 - number: 1227
   title: 's(20) = 5: candidate computer-assisted proof (registration request)'
   author: JoostdeWinter
@@ -45744,7 +46615,7 @@ issues:
     deductions from the coverage estimates, which are checked externally. Credit is
     asked for Hakan Karakus, building on Hosono and de Winter; ChatGPT and Codex
     assisted.
-  read_through: '2026-12-13T23:06:08Z'
+  read_through: '2026-12-25T06:44:40Z'
   results:
   - key: n37-strict
     claim: >-
@@ -45951,6 +46822,52 @@ issues:
     - result: slicing-estimate
     - result: goebel-thirteen-tiles
     beads: [think-t4at, think-iie2]
+  - url: https://github.com/jlevy/squares/issues/1228#issuecomment-8058764633
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n37-strict
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: finite-strict-bounds
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: half-integer-theorem
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: half-integer-gain
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: deletion-entries
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: border-entries
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: half-integer-rectangles
+    - result: seven-sixteenths-and-w9.9
+    - result: grid-threshold
+    - result: slicing-estimate
+    - result: goebel-thirteen-tiles
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0
@@ -46211,6 +47128,18 @@ issues:
     the mathematics, implementation, verification and writing. The files were read
     from Git objects of a clone made without a checkout; nothing in them was executed
     at triage.
+
+    The project's follow-up of 25 December 2026 (06:44:40Z, issuecomment-8058764633),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1228` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote its one correction six times, once for each result that
+    maps to T-395, and the posted text gives it once. It corrects the position the final
+    reply of 13 December gave for T-395, current then and superseded now, restates T-395
+    under each of the six results, and repeats the disposition of the five that are not
+    registered. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree; the
+    site's result page reads T-395 at V3/C3, confirmed, superseded by T-438 and T-440
+    and by T-468 (reported).
 - number: 1245
   title: 'Just-above-integer lower bounds in Lean 4: s(k² + 1) − k ≥ c·k⁻¹/² and s(k² + m) − k ≥ c·max(k⁻¹/²,
     m³/⁸ k⁻⁵/⁸): registration request'
@@ -48689,7 +49618,8 @@ issues:
   title: 'Lean verification of s(18) = (7 + √7)/2 for arbitrary rotations: registration request'
   author: ViktorBystrov72
   opened: '2026-12-16'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: >-
@@ -48699,7 +49629,7 @@ issues:
     certificate) as T-451; Stage 4 blind review replayed the upper bound, full
     conditional reduction, and 149/187 classes in Lean 4.36.0 and nanoda_bin, while full
     replay of the remaining 38 classes is tracked under think-x6d4.
-  read_through: '2026-12-16T11:50:35Z'
+  read_through: '2026-12-25T06:45:46Z'
   results:
   - key: n18-exact-value-lean-formalization
     claim: >-
@@ -48727,6 +49657,19 @@ issues:
       id: T-451
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1293#issuecomment-8058788300
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n18-exact-value-lean-formalization
+      id: T-451
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-x6d4
   close_when: T-451 merges to main, deploys, and the closing Stage 7 reply is posted on GitHub 
     (full replay continues under think-x6d4).
   notes: >-
@@ -48819,11 +49762,24 @@ issues:
     Stage 5 registration on 19 December 2026: registered as T-451 (formalization,
     proves_kind: optimality, V0/C1, S5, second certificate formalizing T-383; full local
     replay tracked under think-x6d4). Zero third-party files in Git under OR-18.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225
+    (think-v1z3). The project's final comment (06:45:46Z, issuecomment-8058788300) was
+    posted from the jlevy account and the issue closed as completed a second later;
+    read_through moves to the comment. Its text is `check_requests --draft 1293` as
+    rendered on main at 7bbc704904, unedited. It names T-451 at V0/C1, reviewed, a
+    second certificate of a value case 18 holds, and think-x6d4 as the owner of the
+    remaining replay. Before it was posted, main's register and the deployed site (the
+    Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree:
+    the site's results row and result page read T-451 at V0/C1, reviewed. The answer
+    bead think-oe1o closes once the records pull request that marks this issue closed
+    has merged.
 - number: 1297
   title: Lean 4 proof of the eight optimal layouts for eleven squares (T-112, T-060)
   author: wand125
   opened: '2026-12-16'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: >-
@@ -48833,7 +49789,7 @@ issues:
     Registered at V0/C1 (S3, second certificate) as T-452; Stage 4 blind review rebuilt
     72/114 modules byte-for-byte (71 checked by leanchecker), while high-RAM replay of
     the remaining 42 witness-chain modules is tracked under think-r88c.
-  read_through: '2026-12-16T13:39:16Z'
+  read_through: '2026-12-25T06:45:49Z'
   results:
   - key: n11-optimality-and-eight-layouts-lean-formalization
     claim: >-
@@ -48862,6 +49818,19 @@ issues:
       id: T-452
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1297#issuecomment-8058789454
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n11-optimality-and-eight-layouts-lean-formalization
+      id: T-452
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-r88c
   close_when: T-452 merges to main, deploys, and the closing Stage 7 reply is posted on GitHub 
     (high-RAM witness-chain replay continues under think-r88c).
   notes: >-
@@ -48971,6 +49940,18 @@ issues:
     proves_kind: optimality, V0/C1, S3, unified second certificate formalizing T-060 and
     T-112; witness-chain replay tracked under think-r88c). Zero third-party files in Git
     under OR-18.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225
+    (think-v1z3). The project's final comment (06:45:49Z, issuecomment-8058789454) was
+    posted from the jlevy account and the issue closed as completed a second later;
+    read_through moves to the comment. Its text is `check_requests --draft 1297` as
+    rendered on main at 7bbc704904, unedited. It names T-452 at V0/C1, reviewed, a
+    second certificate of values case 11 holds, and think-r88c as the owner of the
+    remaining replay. Before it was posted, main's register and the deployed site (the
+    Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree:
+    the site's results row and result page read T-452 at V0/C1, reviewed. The answer
+    bead think-bx26 closes once the records pull request that marks this issue closed
+    has merged.
 - number: 1302
   title: 's(373) ≤ 19.800019930720: smaller certified upper bound'
   author: JoostdeWinter
@@ -49171,7 +50152,8 @@ issues:
   title: 's(k^2-6)=k for all k >= 11: registration request'
   author: pj-mathematician
   opened: '2026-12-16'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: >-
@@ -49183,7 +50165,7 @@ issues:
     formalization T-428 at V0/C1 (S5) with full ~1,700 CPU-h certificate build deferred
     under think-gyoy. A 18 December 2026 follow-up comment links k2minus6-k9 extending to
     k >= 9 (not yet reviewed).
-  read_through: '2026-12-18T17:00:00Z'
+  read_through: '2026-12-25T06:45:52Z'
   results:
   - key: exact-values-k2-minus-6-all-k-from-11-lean
     claim: >-
@@ -49211,6 +50193,19 @@ issues:
       id: T-428
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1306#issuecomment-8058790534
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-values-k2-minus-6-all-k-from-11-lean
+      id: T-428
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-gyoy
   close_when: >-
     T-428 (V0/C1, S5; full Lean build tracked under think-gyoy) merges to main, deploys,
     and the closing Stage 7 reply is posted on GitHub (noting the 18 December k2minus6-k9
@@ -49229,6 +50224,20 @@ issues:
     18 December (#issuecomment-7846508710) links k2minus6-k9 extending the Lean
     formalization to k >= 9 crediting de Winter (#1290) and Karakuş (#1309); outside this
     pinned v1.1.0 registration.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225
+    (think-v1z3). The project's final comment (06:45:52Z, issuecomment-8058790534) was
+    posted from the jlevy account and the issue closed as completed a second later;
+    read_through moves to the comment. Its text is `check_requests --draft 1306` as
+    rendered on main at 7bbc704904, with one sentence added, as close_when asks: that
+    the author's follow-up of 18 December (k2minus6-k9, the Lean proof extended to k >=
+    9) is noted in the T-428 record, which registers the pinned v1.1.0 only. It names
+    T-428 at V0/C1, reviewed, a second certificate, and think-gyoy as the owner of the
+    remaining replay. Before it was posted, main's register and the deployed site (the
+    Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree:
+    the site's results row and result page read T-428 at V0/C1, reviewed. The answer
+    bead think-uf7y closes once the records pull request that marks this issue closed
+    has merged.
 - number: 1309
   title: s(75) = 9 and s(k² − 6) = k for every k ≥ 9
   author: Hakkush-07
@@ -50692,7 +51701,8 @@ issues:
   title: Exact minimum and uniqueness for 28 unit squares, Lean 4 proof of optimality of Ellsworth’s packing
   author: FFMeat
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: FFMeat reports the exact value s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.82444461667405929...,
@@ -50703,7 +51713,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-23T17:00:53Z'
+  read_through: '2026-12-25T06:45:58Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -50738,12 +51748,29 @@ issues:
       id: T-465
       verification: V0
       confirmation: C1
-      status: recorded
     - result: n28-uniqueness-and-stability
       id: T-465
       verification: V0
       confirmation: C1
-      status: recorded
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    beads:
+    - think-94pq
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -50873,7 +51900,25 @@ issues:
     addendum supersedes as a statement of what has been run; and they say the review "scanned all
     121 Lean files for 0 escape tokens", where the review''s own table has "one hit in the Lean
     files, a comment" from a search of all 158 files at the pin. T-465 stays at V0/C1; whether its
-    text or its rung changes is the owner''s and the import lane''s, and this note decides neither.'
+    text or its rung changes is the owner''s and the import lane''s, and this note decides neither.
+
+    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was
+    recorded with status: recorded beside each id it names, but its text states only the rungs
+    ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
+    registration. The status field is removed from that reply''s items, so that the record holds
+    only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
+    recorded.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The
+    project''s final comment (06:45:58Z, issuecomment-8058792573) was posted from the jlevy account
+    and the issue closed as completed a second later; read_through moves to the comment. Its text is
+    `check_requests --draft 1357` as rendered on main at 7bbc704904 with the correction above
+    applied to the record, unedited. It names T-465 at V0/C1, reviewed, current, for both results,
+    and think-94pq as the owner of what remains, the licence terms (F4) among it. Before it was
+    posted, main''s register and the deployed site (the Pages deployment of 7bbc704904, 24 December
+    2026 at 20:31Z) were checked to agree: the site''s results row and result page read T-465 at
+    V0/C1, reviewed. think-94pq is both the answer bead and the bead that owns the rest of T-465''s
+    validation, so it stays open.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -52237,7 +53282,8 @@ issues:
   title: 's(30) = 6: a computer-assisted proof, open for review'
   author: JoostdeWinter
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports a computer-assisted proof that s(30) = 6, closing the open case n
@@ -52250,7 +53296,7 @@ issues:
     the pair exclusion, and says GPT-6.3 Astra did the work under his direction and Claude Opus 5.6 checked
     it. Hakan Karakuş (Hakkush-07) comments that he replayed the full computation at 1f41646 and reproduced
     both counts.'
-  read_through: '2026-12-23T17:00:38Z'
+  read_through: '2026-12-25T06:45:55Z'
   results:
   - key: n30-exact-value
     claim: 's(30) = 6: thirty unit squares, each free to rotate, do not fit in a square of side below
@@ -52279,6 +53325,19 @@ issues:
       verification: V3
       confirmation: C2
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1368#issuecomment-8058791527
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n30-exact-value
+      id: T-464
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    beads:
+    - think-af3u
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223) and its two
     comments. Credit name by the issue: Joost de Winter. The pin it asks for is JoostdeWinter/square-packing
@@ -52391,7 +53450,19 @@ issues:
     significance 5, registered by #1392, and this entry''s result carries it. Beside "zero defects":
     the first review''s major finding F1, as the note above records it, is that the search has one
     implementation and no certificates, which the reply''s own last paragraph gives as the reason
-    for C2. The reply stands as posted and nothing here corrects it.'
+    for C2. The reply stands as posted and nothing here corrects it.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The
+    project''s final comment (06:45:55Z, issuecomment-8058791527) was posted from the jlevy account
+    and the issue closed as completed a second later; read_through moves to the comment. Its text is
+    `check_requests --draft 1368` as rendered on main at 7bbc704904, unedited. It names T-464 at
+    V3/C2, current, in the draft''s words "replayed, short of confirmation: how it was re-verified
+    is not yet recorded", and think-af3u as the owner of what remains. Before it was posted, main''s
+    register and the deployed site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z)
+    were checked to agree on the id, the rungs and the position; the site labels the result
+    confirmed, its word for C2, where the draft says short of confirmation, its word for below C3.
+    think-af3u is both the answer bead and the bead that owns the rest of T-464''s validation, so it
+    stays open.'
 - number: 1369
   title: 's(n) verified upper bounds at 15 counts from refined public packings: registration request'
   author: cubres
@@ -53049,17 +54120,14 @@ issues:
       id: T-468
       verification: V0
       confirmation: C1
-      status: recorded
     - result: n41-lower-137-over-20
       id: T-468
       verification: V0
       confirmation: C1
-      status: recorded
     - result: n42-lower-69-over-10
       id: T-468
       verification: V0
       confirmation: C1
-      status: recorded
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: Yubin Kim (MIT), with the page https://ybkim95.github.io/. The
@@ -53173,13 +54241,21 @@ issues:
     the owner, as the notes above list them, is whether a replay by the source''s engine alone is
     enough at 41 and 42, and this record does not say that it was answered. The licence and
     attribution request is a question to the reporter; no answer is on the thread. The reply stands
-    as posted and nothing here corrects it.'
+    as posted and nothing here corrects it.
+
+    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was
+    recorded with status: recorded beside each id it names, but its text states only the rungs
+    ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
+    registration. The status field is removed from that reply''s items, so that the record holds
+    only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
+    recorded.'
 - number: 1375
   title: 's(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k
     >= 22 fully in Lean (Lean 4): registration request'
   author: pj-mathematician
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: 'Poojan Vachharajani (pj-mathematician) requests registration of four Lean 4 results from pj-mathematician/square-packing-proofs,
@@ -53193,7 +54269,7 @@ issues:
     Fable 5.2, Claude Opus 5.6 and GPT-6.2 Astra. The issue also asks that #1306 and #1331 be closed as
     completed and that this issue be closed once the four are registered, with the Lean replays tracked
     on the project''s side.'
-  read_through: '2026-12-23T17:00:55Z'
+  read_through: '2026-12-25T06:46:01Z'
   results:
   - key: n38-exact-value
     claim: 's(38) = 6 + sqrt 2 / 2 = 6.70710678...: Göbel''s packing of 38 unit squares is optimal, as
@@ -53248,22 +54324,49 @@ issues:
       id: T-466
       verification: V0
       confirmation: C1
-      status: recorded
     - result: lean-cells-317-477
       id: T-467
       verification: V0
       confirmation: C1
-      status: recorded
     - result: exact-family-k2-minus-5-k9-onwards-lean
       id: T-467
       verification: V0
       confirmation: C1
-      status: recorded
     - result: exact-family-k2-minus-7-k22-onwards-lean
       id: T-467
       verification: V0
       confirmation: C1
-      status: recorded
+  - url: https://github.com/jlevy/squares/issues/1375#issuecomment-8058793678
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n38-exact-value
+      id: T-466
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: lean-cells-317-477
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    - result: exact-family-k2-minus-5-k9-onwards-lean
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    - result: exact-family-k2-minus-7-k22-onwards-lean
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-5xc6
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223), in a second
     look after the pass that entered #1357 to #1373; it had no comment. The import bead is think-5xc6,
@@ -53408,7 +54511,25 @@ issues:
     Beside "`0` defects": the review''s finding F1, major and open as the note above records it, is
     that the lower bound for 38 rests on 12,031 compiled evaluations of which none was replayed,
     which the reply''s own last paragraph gives as the reason for V0/C1. The reply stands as posted
-    and nothing here corrects it.'
+    and nothing here corrects it.
+
+    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was
+    recorded with status: recorded beside each id it names, but its text states only the rungs
+    ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
+    registration. The status field is removed from that reply''s items, so that the record holds
+    only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
+    recorded.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The
+    project''s final comment (06:46:01Z, issuecomment-8058793678) was posted from the jlevy account
+    and the issue closed as completed a second later; read_through moves to the comment. Its text is
+    `check_requests --draft 1375` as rendered on main at 7bbc704904 with the correction above
+    applied to the record, unedited. It names T-466 at V0/C1, reviewed, current, and T-467 at V0/C1,
+    reviewed, a second certificate, and think-5xc6 as the owner of what remains of both. Before it
+    was posted, main''s register and the deployed site (the Pages deployment of 7bbc704904, 24
+    December 2026 at 20:31Z) were checked to agree: the site''s results rows and result pages read
+    T-466 and T-467 at V0/C1, reviewed. think-5xc6 is both the answer bead and the bead that owns
+    the rest of the validation, so it stays open.'
 - number: 1379
   title: 'Six strict lower bounds including s(832) > 28.9340142 and a wider contraction range for k² −
     d: registration request'
