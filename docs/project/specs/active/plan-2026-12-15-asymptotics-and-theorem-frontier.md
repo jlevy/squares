@@ -1,10 +1,10 @@
 # Feature: Square Packing Asymptotics, General Theorems, and Dual-Frontier Survey
 
-Date: 2026-12-15 (last updated 2026-12-19)
+Date: 2026-12-15 (last updated 2026-12-25)
 
 Author: Joshua Levy, with Antigravity (Gemini) assistance
 
-Status: Draft
+Status: Implemented in Stack #1339 (move to `docs/project/specs/done/` on merge)
 
 **Owns:** The conceptual framing of the project’s dual knowledge frontier (finite counts
 and asymptotic or general theorems), the structured data model for asymptotic bounds,
@@ -53,12 +53,12 @@ faster than any other part of the problem:
   (`V3/C3`) met Hiroaki Hosono’s uniform $\lceil 25 K^{3/8}\rceil - 2$ upper bound for
   every $K \ge 2$ (`#1249`, `V3/C1` with `C3`-grade clean-room checks), determining
   $c^*(k) = \Theta(k^{3/8})$ while advancing the fixed-deficit ladder $s(k^2 - c) = k$
-  to `V3/C3` through $c = 6$ ($k \ge 9$, registered via `T-421` and `T-424`–`T-427`,
-  plus `T-428` Lean `V0/C1`, closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ by
-  monotonicity alongside earlier small-$k$ `V3/C3` covers) and December 19 Stage 4
-  `V3/C3` reviews covering $c = 7$ for all $k \ge 11$ (`#1333`, `#1325`, `#1330`, and
-  `#1331` uniform $k \ge 22$ `V3/C3` with Lean cells $k = 19\ldots21$ at `V0/C1`,
-  cross-confirmed via `#1330`) awaiting registration.
+  to `V3/C3` through $c = 7$ (`c = 6` for all $k \ge 9$ via `T-421` and `T-424`–`T-427`,
+  closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ by monotonicity alongside small-$k$
+  covers including `T-382`/`T-459` at $s(31) = 6$; `c = 7` for all $k \ge 11$ via
+  `T-437`, `T-439`, `T-442`, and `T-443`, with `T-428` and `T-444` Lean formalizations
+  at `V0/C1`). See `packing/frontier/asymptotic-waste-bounds.yaml` for the live register
+  snapshot.
 - **Behavior of $s(n)$ just above integers and across rows:** Evan Daniel’s Lean 4.36.0
   formalization (`#1245`, `V0/C1` unbuilt / `V3/C1` audited math) proved
   $\delta_k = s(k^2 + 1) - k \ge c\,k^{-1/2}$ and exact grid optimality on
@@ -120,8 +120,10 @@ This specification plans four coordinated changes:
   planning PR; implementation lands across the phases defined below.
 - Do not change finite-count case pages, witness formats, or `n = 1..1024` coverage
   scope.
-- Do not claim peer review (`V4/C4`) or local confirmation (`C3`) for any result that
-  has not completed its required replay or human review.
+- Do not claim `V4/C4` (mechanized evidence, two distinct adversarial AI reviews, and
+  retained human oversight) or local confirmation (`C3`) for any result that has not
+  completed its required replay or oversight record, and distinguish `V4/C4` from
+  external journal refereeing.
 - Do not promote unreviewed pending intake claims (such as Karakuş’s `#1245` comment 1
   or `79e7a2e`, or third-party reports on Erdős Problem #106) into standing verified
   bounds before running normal intake and Stage 4 verification.
@@ -195,17 +197,15 @@ and pending intake items tracked in
 > watches also include Karakuş `8be3389` (`think-unl7`), `79e7a2e` (`think-s786`),
 > Daniel `ExplicitCoarse.lean` (`think-ubio`), and Fang `wedge/` (`think-0fa1`).
 > 
-> **2026-12-20 Addendum (Waves 2B–2E on `main`):** PRs `#1345`, `#1346`, `#1347`, and
-> `#1349` registered `T-436`–`T-455` (455 registered results) and promoted Mira Cult’s
-> `T-383` ($s(18) = (7 + \sqrt{7})/2$, audited/replayed by Gold14526 in `T-455`) to
-> `V3/C3`, lifting `STATUS.md` to **120 proved / 204 open**. Every December 19 review
-> listed above now holds a registered `T-NNN`: `T-436` ($s(19) = 3 + 4\sqrt{2}/3$,
-> `V3/C3`), `T-437`/`T-439`/`T-442`/`T-443` (closing $s(k^2 - 7) = k$ for every
-> $k \ge 11$ at `V3/C3`, `S5`; `T-444` Lean cells $k = 19\ldots21$ at `V0/C1`),
-> `T-438`/`T-440`/`T-441`/`T-454` (raised lower bounds through $n = 833$ and
-> $s(n)^2 > n + 49/8$ across $9 \le k \le 20$), `T-447`/`T-448` (`#1314`), `T-450`
-> (`#1286` C3), `T-451` (Bystrov Lean `s(18)`, `V0/C1`), `T-452` (`#1297`, `V0/C1`), and
-> `T-453` (`#1328`, `V3/C3`, `S2`).
+> **2026-12-20 Addendum (Waves 2B–5B on `main`, now superseded by live registers):** PRs
+> `#1345`–`#1349` and subsequent registrations (`T-436`–`T-529`, including
+> `T-382`/`T-459` closing $s(31) = 6$ at `V3/C3`, `T-456` promoting `T-180` to `V3/C3`,
+> `T-458`/`T-462` uniform $c = 8$ shrinkage bounds at `V3/C2`, `T-464` $s(30) = 6$ at
+> `V3/C2`, and `T-491`–`T-500` asymptotic waste records) lifted `STATUS.md` to **121
+> proved / 203 open**. For current `T-NNN` coverage and rungs, read
+> `packing/frontier/asymptotic-waste-bounds.yaml`,
+> `packing/frontier/general-theorems.yaml`, and `packing/frontier/results.yaml` directly
+> rather than this historical snapshot.
 
 #### Actor 1: Wasted Space $W(x)$
 
@@ -299,16 +299,14 @@ and pending intake items tracked in
   $c = 4$ (`T-081` Daniel `V0/C1` for $k \ge 8$, `think-hwpr` 118–435 CPU-h independent
   route / 226 CPU-h `qx2_zm.py` replay pending; individual $k = 5\ldots10$ all `V3/C3`;
   $k = 4$, i.e. $s(12) = 4$, reported `T-245`/`T-385`, open); $c = 5$ (`T-298` Khalili
-  and Gharabaghi `V0/C1` for $k \ge 10$, `think-0h7r` replay and review gaps F1/F2
-  pending; $k = 5$ `T-397` and $k = 7\ldots10$ `V3/C3`; $k = 6$ `T-382` `V0/C1`);
-  $c = 6$ (`T-421`, `T-424`–`T-427` registered `V3/C3`, `S5` for every $k \ge 9$,
-  closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3` by monotonicity
-  alongside earlier small-$k$ covers; `T-428` Lean $k \ge 11$ at `V0/C1`, `think-gyoy`);
-  $c = 7$ (Dec 19 Stage 4 reviews covering all $k \ge 11$ awaiting registration: `#1333`
-  Karakuş $11 \le k \le 14$ `V3/C3`, `#1325` de Winter $15 \le k \le 18$ `V3/C3`,
-  `#1330` de Winter $19 \le k \le 33$ `V3/C3`, and `#1331` Vachharajani uniform
-  $k \ge 22$ `V3/C3` with Lean cells $k = 19\ldots21$ at `V0/C1`, cross-confirmed via
-  `#1330`).
+  and Gharabaghi `V0/C1` for $k \ge 10$, `think-0h7r` pending; $k = 5$ `T-397`, $k = 6$
+  `T-382`/`T-459` `V3/C3`, $k = 7\ldots10$ `V3/C3`, plus monotonicity from $c = 6$ for
+  $k \ge 9$, settling every $k \ge 5$ at `V3/C3`); $c = 6$ (`T-421`, `T-424`–`T-427`
+  registered `V3/C3`, `S5` for every $k \ge 9$, `T-428` Lean $k \ge 11$ at `V0/C1`,
+  `T-464` $s(30) = 6$ at `V3/C2`); $c = 7$ (`T-437`, `T-439`, `T-442`, `T-443`
+  registered `V3/C3`, `S5` for every $k \ge 11$, with `T-444` Lean cells
+  $k = 19\ldots21$ at `V0/C1`). See `packing/frontier/asymptotic-waste-bounds.yaml` for
+  the live table.
 
 #### Actor 3: Behavior of $s(n)$ Across Rows
 
@@ -342,10 +340,13 @@ and pending intake items tracked in
   retaining Hosono’s 4,294 CPU-h `replay4d` run as an alternate proof path; beats
   `T-083` on 672 of 686 non-square counts in $325\ldots1024$ while raising zero standing
   verified floors within $n \le 324$).
-- **Closed-form construction families (all provably transient per `X-049`):** Göbel
-  diagonal strips, corner-touching strips, and centered tilted squares (1979); Friedman
-  off-centre square plus column (DS7 §3); Karimi two-strip and filled-end L-families
-  (`#799`, `#836`, `#847`, held on `think-llit`).
+- **Closed-form construction families:** Classical fixed-angle families provably
+  transient ($\Omega(k)$ waste per `X-049`): Göbel diagonal strips, corner-touching
+  strips, and centered tilted squares (1979); Friedman off-centre square plus column
+  (DS7 §3, `T-476`). Separately (not fixed-angle and not in `X-049`): Mohsen Karimi’s
+  two-strip and filled-end L-families generalizing Ryu’s Theorem 1.3 with varying
+  widths, angles, and phases (`#799`, `#836`, `#847`, 5,601 distinct counts in
+  $1182\ldots9946$, held on `think-llit`).
 - **Exact structural and transfer laws:** Monotonicity, L-step
   ($s(n + 2\lfloor s(n)\rfloor + 1) \le s(n) + 1$), $t$-layer contrapositive (`T-365`,
   `T-396`, `V3/C3`), $q$-fold tiling ($s(q^2 n) \le q\,s(n)$), and Arslanov
@@ -359,12 +360,13 @@ and pending intake items tracked in
   $s(17)$ has Galois group $S_{18}$, `V3/C3`; exact-side polynomials of upper-bound
   packings `T-410`–`T-416` at `V3/C1`–`V3/C2`, reaching irreducible degree $26{,}910$
   with group $S_{26910}$ at $n = 304$).
-- **Rigidity, uniqueness, and moduli topology:** Second-order rigidity at $n = 5$
-  (`T-012`, `T-014`, `V3/C3`) and $n = 40$ (`T-013`, `V3/C3`); local isolation at
-  $n = 28$ (`T-423`, `V3/C3`); local minimality via Grade-C Theorem C (`T-261`, `V3/C1`)
-  and de Winter (`T-402`, `V3/C3`); global uniqueness of Trump’s $n = 11$ optimum
-  (`T-112`, `V3/C2`, with Hosono’s partial Lean eight-layouts replay `#1297` reviewed
-  Dec 16); DrTorkal’s closed six-ball moduli classification $D^6$ for optimal $n = 17$
+- **Rigidity, uniqueness, and moduli topology:** Local isolation at $n = 5$ (`T-012`,
+  `T-014`, `V3/C3`) and $n = 28$ (`T-423`, `T-447`, `V3/C3`); at $n = 40$, seven known
+  first-order flexes are each refused at second order while rigidity remains
+  undetermined (`T-013`, `V3/C3`); local minimality via Grade-C Theorem C (`T-261`,
+  `V3/C1`) and de Winter (`T-402`, `V3/C3`); global uniqueness of Trump’s $n = 11$
+  optimum (`T-112`, `V3/C2`, with Hosono’s partial Lean eight-layouts replay `T-452`,
+  `V0/C1`); DrTorkal’s closed six-ball moduli classification $D^6$ for optimal $n = 17$
   packings with $560(S - L)$ steep-tilt stability (`T-418`, `T-419`, `V3/C3`); Dewar
   (2024) contact counts and Alpert et al.
   (2023) hard-square configuration-space homology.
@@ -374,12 +376,13 @@ and pending intake items tracked in
   torus-relaxation obstruction (`X-050`); Gardner’s conjecture (Stromquist 2003, Thm 3,
   $s_{0,45}(11) > s(11)$).
 - **Adjacent problems (explicitly labeled as adjacent):** Piercing (Bašić and Slivková
-  2018, `T-087`); hitting and coloring rotated squares (Caoduro and Sebő 2024,
-  $\tau \le 6\nu$); Wegner’s conjecture (refuted in 2026 for axis-parallel rectangles by
-  an explicit 64-rectangle example with packing number 16, hitting number $\ge 32$, and
-  clique-LP gap 2, plus a separate family whose gap tends to $5/2$, still open for
-  axis-parallel squares); higher-dimensional hypercube notes (Karakuş `f87a048`,
-  unregistered).
+  2018, `T-087`); hitting and coloring rotated squares (Caoduro and Sebő 2022,
+  $\tau \le 6\nu$ for unit squares, $\chi \le 6\Delta$ for equal-size squares and
+  $9(\Delta - 1)$ for varying sizes); Wegner’s conjecture (refuted in 2026 for
+  axis-parallel rectangles by Ajwani et al.’s $4m(5m - 2)$-rectangle family with gap
+  $5/2 - 1/m$, whose $m = 2$ instance is the 64-rectangle gap-2 construction; still open
+  for varying-size axis-parallel squares); higher-dimensional hypercube notes (Karakuş
+  `f87a048`, unregistered).
 - **Documented historical errata:** Nagamochi (2005) Lemma 1 refuted (`T-085`, `D-516`);
   Chung and Graham (2020) $W_5$ flaw (Arslanov and Bui 2025); phantom $10^{-100}$
   Roth–Vaughan constant with Göbel (1979) as earliest printed source identified
@@ -388,11 +391,13 @@ and pending intake items tracked in
   14 (`T-010`) and $s(10)$ Steps 3–4 repaired by Lee (`T-385`, `T-470`); Bentz (2010)
   Lemma 10 typo (`T-005`); El Moumni (1999) Thm 1 defects (`D-344`–`D-347`); McClenagan
   §3 inequality-direction contradiction (`D-304`, `H-037`).
-- **System-wide epistemic caveat:** Zero of the 2025–2026 asymptotic theorems have human
-  peer review or a retained human oversight record (`V4/C4`), and both standing
-  two-sided orders ($W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and
-  $c^*(k) = \Theta(k^{3/8})$) combine `V3/C3` ineffective Lean lower bounds with
-  unrefereed upper bounds (unformalized in the case of $W(x)$).
+- **System-wide epistemic caveat:** None of the asymptotic theorems has this project’s
+  `V4/C4` record (mechanized evidence, two distinct adversarial AI reviews, and a
+  retained human oversight record); separately, the 2025–2026 asymptotic theorems are
+  unrefereed preprints or repositories, and both standing two-sided orders
+  ($W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$) combine
+  `V3/C3` ineffective Lean lower bounds with unrefereed upper bounds (unformalized in
+  the case of $W(x)$).
 
 ### 3. Review and Citation of Evan Daniel’s Open Problems Page
 
@@ -465,14 +470,12 @@ places where the December 2026 verified record now supersedes his October 2026 s
   $\lceil 25 K^{3/8}\rceil - 2$ (`#1249`).
 - `problems.html` still repeats Göbel’s folklore $10^{-100}$ constant for Roth and
   Vaughan (1978), which we proved absent from the primary paper (`D-092`).
-- Fixed-deficit proofs have advanced past Daniel’s October $c \le 4$ snapshot to `T-298`
-  ($c = 5$, `V0/C1`), `T-397` ($s(20) = 5$, `V3/C3`), `T-421` and `T-424`–`T-427`
-  ($c = 6$ for every $k \ge 9$ at `V3/C3`, including Karakuş’s uniform $a, b \ge 14$
-  rectangle bound and closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ by
-  monotonicity, with Lean formalization `T-428` at `V0/C1`), December 19 Stage 4 `V3/C3`
-  reviews for $c = 7$ across all $k \ge 11$ (`#1333`, `#1325`, `#1330`, `#1331` uniform
-  $k \ge 22$), and `T-395` ($W(k + \tfrac{1}{2}) \ge \tfrac{25}{4}$ for $k \ge 6$,
-  `V3/C3`).
+- Fixed-deficit proofs have advanced past Daniel’s October $c \le 4$ snapshot to `V3/C3`
+  through $c = 7$ ($c = 5$ for all $k \ge 5$ via `T-382`/`T-459` + monotonicity, `T-298`
+  `V0/C1`; $c = 6$ for every $k \ge 9$ via `T-421`, `T-424`–`T-427`, `T-464` $s(30) = 6$
+  `V3/C2`, `T-428` `V0/C1`; $c = 7$ for all $k \ge 11$ via
+  `T-437`/`T-439`/`T-442`/`T-443`, `T-444` `V0/C1`), plus `T-395`
+  ($W(k + \tfrac{1}{2}) \ge \tfrac{25}{4}$ for $k \ge 6$, `V3/C3`).
 - `s(11)` and `s(17)` exact algebraic degrees and Galois groups (`T-410`–`T-420`) now
   extend his §4 complexity data points directly (`s(17)` has degree 18 and group
   $S_{18}$, not solvable by radicals).
@@ -574,11 +577,11 @@ only (light and dark `:root`), full no-JS rendering, and automatic `V`/`C`/`S` c
      `problems.html` and `Conjectures.lean` with attribution, scope badge, Lean
      proposition link, and dynamically computed finite-frontier cutoffs (such as the
      first open non-integer plateau candidate).
-   - **Verification and Peer-Review Frontier:** Summarizes the short-wall Lean replays
+   - **Verification and Oversight Frontier:** Summarizes the short-wall Lean replays
      pending (`#1143`, `#1245`, `T-386`, `think-iie2`), multi-hundred-CPU-hour replays
      (`T-081`, `T-298`; `T-180` was promoted to `V3/C3` via `T-456`, keeping the 4,294
-     CPU-hour route as an alternate path), and the system-wide `V4/C4` human peer-review
-     gap.
+     CPU-hour route as an alternate path), and the system-wide `V4/C4` oversight record
+     gap (distinct from external journal refereeing).
    - **Retracted Proofs and Historical Errata:** Dedicated compact table documenting
      Nagamochi Lemma 1 (`T-085`), Chung–Graham 2020 $W_5$, Göbel’s phantom $10^{-100}$
      (`D-092`), Green’s DS7 Fig.
@@ -705,7 +708,7 @@ general theorems, and open questions cleanly:
 | [`TUTORIAL-ADVANCED.md`](../../../../TUTORIAL-ADVANCED.md) | Mentions Erdős–Graham once (line 2116); no explanation of asymptotic proof methods, deficiency bounds, or open-problem taxonomy | Add a new section **Asymptotic and Infinite-Family Proof Methods** covering tilted strips and trapezoid chaining (Erdős–Graham through Bui/McClenagan), good-squares reduction, Fourier mixed-mode rigidity and compactness vs. quantitative smooth kernels (Karakuş vs. Bian), signed tile bounds and slit-immune Sobolev stability (Daniel `#1245`), periodic covers for $s(k^2 - c) = k$ (`T-064`/`T-081`/`T-298`), and effective vs. ineffective constants; update **§8 Results and Open Questions** to split finite and asymptotic/general frontiers (citing Evan Daniel’s open-problems catalogue); expand **§9 Vocabulary** and **§10 Notation** ($W(x)$, $N(x)$, $M(x)$, $c^*(k)$, $\delta_k$, $\lVert x\rVert$, plateau-optimality, ineffective constant) and **§11–§12 Further Reading** |
 | [`tutorials-article.md`](../../../../packing/devtools/templates/tutorials-article.md) | Describes tutorials solely in terms of finite $n$, search, and certificates | Update summaries of both tutorials to note coverage of large-$n$ asymptotics, deficiency, and open questions, and cross-link `asymptotics.html` |
 | [`papers-article.md`](../../../../packing/devtools/templates/papers-article.md) and [`resources-article.md`](../../../../packing/devtools/templates/resources-article.md) | Asymptotic archive papers lack a curated guide linking classical papers to 2025–2026 developments; Evan Daniel’s Open Problems page is not highlighted alongside his Atlas | Add a short Asymptotics reading trail on `papers.html` linking to `asymptotics.html`, and cite Evan Daniel’s `problems.html` and `Conjectures.lean` on `resources.html` |
-| [`packing-methods-article.md`](../../../../packing/devtools/templates/packing-methods-article.md) | Focuses only on finite-$n$ optimization and certificate methods | Add a concise pointer subsection connecting finite construction families (Göbel, Friedman, Karimi) to their asymptotic transience (`X-049`) and asymptotic upper/lower proof methods on `asymptotics.html` |
+| [`packing-methods-article.md`](../../../../packing/devtools/templates/packing-methods-article.md) | Focuses only on finite-$n$ optimization and certificate methods | Add a concise pointer subsection connecting classical fixed-angle families (Göbel, Friedman) to their asymptotic transience (`X-049`) and asymptotic upper/lower proof methods on `asymptotics.html` |
 | [`overview-article.md`](../../../../packing/devtools/templates/overview-article.md), [`about-article.md`](../../../../packing/devtools/templates/about-article.md), and [`README.md`](../../../../README.md) | Introduce the project almost exclusively through the finite-$n$ table and visual atlas | Add one concise paragraph/link on each surface presenting the two halves of the knowledge frontier (finite $n$ and asymptotics/general theorems) and linking to `asymptotics.html` |
 
 ## Implementation Plan
@@ -715,41 +718,35 @@ followed by prose/tutorial updates and optional register unification.
 
 ### Phase 1: Structured Registers, Schema Contracts, and Pending Intake Triage
 
-- [ ] Triage and verify pending asymptotic items before page launch:
-  - Run intake and Stage 4 review on Hakan Karakuş’s `#1245` comment 1 (`8be3389`, bead
-    `think-unl7`, claimed $\delta_k \asymp k^{-2/5}$) and `79e7a2e` (`think-s786`,
-    claimed uniform $W(k - \delta) \ge c\,k^{3/8}$), plus Evan Daniel’s `13da782`
-    (`think-pf37`) as historical $k^{2/5}$ context, Evan Daniel’s `ExplicitCoarse.lean`
-    (`think-ubio`), and Kevin Fang’s `wedge/` (`think-0fa1`), and record registered
-    `T-424`–`T-428` ($c = 6$ and uniform rectangle bound) plus the December 16–19 Stage
-    4 reviews for $c = 7$ ($k \ge 11$: `#1333`, `#1325`, `#1330`, `#1331`), `#1314`,
-    `#1286` C3, `#1328`, `#1329`, and $n = 11$ Lean (`#1297`).
-  - Run the short-wall local Lean replays where a Lean host is available (`#1245`,
-    `#1143`, `T-386`, `think-iie2`) so ratings are as current as possible on launch.
-  - Verify primary sources for Erdős Problem #106 (`erdosproblems.com/106`, reported
-    2026 Lean-checked $f(17) > 4$) and update `related_results` row 3 in
-    `asymptotic-waste-bounds.yaml` if confirmed.
-- [ ] Extend `packing/frontier/asymptotic-waste-bounds.schema.yaml` and
-  `packing/frontier/asymptotic-waste-bounds.yaml` with optional structured fields (`id`,
-  `actor`, `regime`, `exponent`, `effectiveness`, `standing`, `rungs`,
-  `review_artifact`, `issue`, `lean_ref`, `result_ids`, `contributors`),
-  `above_integer_bounds`, and `fixed_deficit_families`, while preserving every
-  `deficiency_family.py` exact-string and no-`constant` invariant.
-- [ ] Create schema-enforced `packing/frontier/general-theorems.yaml` +
+- [x] Triage and record pending asymptotic items and recent registrations in the
+  structured registers (`asymptotic-waste-bounds.yaml`, `general-theorems.yaml`,
+  `open-questions.yaml`), including `T-424`–`T-529`, pending intake rows
+  (`A-032`–`A-034`, `A-043`–`A-046`), and Erdős Problem #106 (`A-027`, `Q-025`, kept
+  distinct from verified register rungs without a retained witness).
+- [x] Extend `packing/frontier/asymptotic-waste-bounds.schema.yaml` and
+  `packing/frontier/asymptotic-waste-bounds.yaml` with structured fields (`id`, `actor`,
+  `regime`, `exponent`, `effectiveness`, `standing`, `table_bound`, `review_artifact`,
+  `issue`, `lean_ref`, `result_ids`, `alternate_result_ids`, `contributors`,
+  `contributor_roles`), `above_integer_bounds`, and `fixed_deficit_families` (deriving
+  `V/C/S` rungs from `results.yaml` rather than hand-typing `rungs`), while preserving
+  every `deficiency_family.py` exact-string and no-`constant` invariant.
+- [x] Create schema-enforced `packing/frontier/general-theorems.yaml` +
   `general-theorems.schema.yaml` and `packing/frontier/open-questions.yaml` +
   `open-questions.schema.yaml`, populating all verified general theorems, historical
   errata, and open questions (including attributed entries from Evan Daniel’s
   `problems.html` and `Conjectures.lean`).
-- [ ] Add schema and cross-reference checks to `devtools` validation (`--records` and
-  `--fast`) asserting that every `result_ids` target exists in `results.yaml`, every
-  `review_artifact` path resolves, and `deficiency_family.py` stays strictly green.
+- [x] Add schema and cross-reference checks to `devtools` validation (`--records` and
+  `--fast`) asserting that every `result_ids` / `alternate_result_ids` target exists in
+  `results.yaml`, every `review_artifact` path resolves, rigidity claims match case
+  records, no hand-typed `rungs` appear, and `deficiency_family.py` stays strictly
+  green.
 
 ### Phase 2: `asymptotics.html`, Inline SVG Figures, and Dual-Frontier Site Integration
 
-- [ ] Add any required plot semantic colour tokens to
+- [x] Add any required plot semantic colour tokens to
   `packing/devtools/templates/paper-design.md` and both light and dark `:root` blocks of
   `packing/devtools/templates/site.css` (or reuse declared tokens there).
-- [ ] Implement `packing/devtools/render_asymptotics.py` and
+- [x] Implement `packing/devtools/render_asymptotics.py` and
   `packing/devtools/templates/asymptotics-article.md`:
   - Build the Executive 3-Card Frontier Strip and Sections 1–5 directly from
     `asymptotic-waste-bounds.yaml`, `general-theorems.yaml`, `open-questions.yaml`,
@@ -763,18 +760,19 @@ followed by prose/tutorial updates and optional register unification.
     against `deficiency_family.py`), and Row Anatomy $s(k^2 + d) - k$.
   - Reuse `table.js` (native `<select data-filter>` controls), `popover.js`, and
     `rating-tooltips.js` with zero new JavaScript.
-- [ ] Wire `asymptotics.html` into `site_navigation.py` (`Results → Asymptotics`),
-  `render_overview.py` (including `render_overview.inputs()` / `RENDER_INPUTS`),
-  `site_urls.py` (`packing/site-urls.yaml` and `docs/project/site-urls.md`),
+- [x] Wire `asymptotics.html` into `site_navigation.py`
+  (`Results → Asymptotic Frontier`), `render_overview.py` (including
+  `render_overview.inputs()` / `RENDER_INPUTS`), `site_urls.py`
+  (`packing/site-urls.yaml` and `docs/project/site-urls.md`),
   `site_documents.RECORD_PAGES`, `.github/workflows/pages.yml` (both `push` and
   `pull_request` paths), and cross-links on `frontier.html`, `results.html`,
   `tutorials.html`, and `resources.html`.
-- [ ] Update `packing/devtools/templates/frontier-article.md` (`frontier.html`) to frame
+- [x] Update `packing/devtools/templates/frontier-article.md` (`frontier.html`) to frame
   finite vs. asymptotic frontiers and surface the standing asymptotic summary callout.
 
 ### Phase 3: Research Survey, Tutorials, and Learning Documentation Updates
 
-- [ ] Revise the research survey surfaces:
+- [x] Revise the research survey surfaces:
   - [`packing/frontier/README.md`](../../../../packing/frontier/README.md)
     (dual-frontier framing and new schema inventory).
   - `SYNOPSIS.md` (retired in `#1426`; dual-frontier updates carried on `README.md` and
@@ -782,32 +780,27 @@ followed by prose/tutorial updates and optional register unification.
   - [`docs/project/research/research-2026-08-22-packing-11-unit-squares.md`](../../research/research-2026-08-22-packing-11-unit-squares.md)
     (dated pointer addendum above `### Asymptotic theory, and why it does not help`,
     preserving historical text verbatim).
-- [ ] Revise tutorials and learning pages:
+- [x] Revise tutorials and learning pages:
   - [`TUTORIAL.md`](../../../../TUTORIAL.md) (add “What Happens as $n$ Grows”, refresh
     stale §5 $n = 17$ example, add §7 links).
   - [`TUTORIAL-ADVANCED.md`](../../../../TUTORIAL-ADVANCED.md) (add Asymptotic and
     Infinite-Family Proof Methods section, split §8 Results and Open Questions into
     finite and asymptotic/general frontiers citing Evan Daniel’s open-problems page,
     update §9–§12).
-  - Site templates and front door: `tutorials-article.md`, `papers-article.md`,
-    `resources-article.md`, `packing-methods-article.md`, `overview-article.md`,
-    `about-article.md`, and `README.md`.
-- [ ] Run `devtools.check_math_markup`, `make format`, and `pprose-de-slop` /
+  - Site templates and front door: `tutorials-article.md`, `resources-article.md`,
+    `overview-article.md`, `about-article.md`, and `README.md` (leaving versioned
+    `packing-methods-article.md` untouched for its own release).
+- [x] Run `devtools.check_math_markup`, `make format`, and `pprose-de-slop` /
   `pprose-common-edit` passes over every modified durable Markdown file.
 
 ### Phase 4: Contributor Profile Credit and `think-kqi1` Non-Finite Register Unification
 
-- [ ] Add an “Asymptotic and General Theorems” section to generated Contributor Profiles
-  (`profiles/<person>.html`) linking directly to `asymptotics.html#<id>` so authors of
-  pure asymptotic theorems (Karakuş, Ryu, Bian, Hosono, Daniel, Bui, McClenagan, Roth,
-  Vaughan, Erdős, Graham, Fang, and others) receive structured credit alongside
-  finite-$n$ entries.
-- [ ] Resolve `think-kqi1` by either introducing
-  `scope: {kind: asymptotic | family | universal}` into `results.yaml` (so pure
-  asymptotic theorems share the `T-NNN` registry and `results.html` filters) or formally
-  documenting the permanent two-register split (`T-NNN` finite/family projections in
-  `results.yaml` + `A-NNN`/`G-NNN` in the asymptotic and general-theorem registers) with
-  unified cross-indexing.
+- [x] Add an “Asymptotic and General Theorems” section to generated Contributor Profiles
+  (`profiles/<person>.html`) linking directly to `asymptotics.html#<id>` so authors,
+  formalizers, verifiers, and erratum correctors of pure asymptotic theorems receive
+  role-labeled credit alongside finite-$n$ entries.
+- [x] Record the permanent two-register cross-index contract (`think-kqi1` remains open
+  solely for universal evidence-entry design inside `packing/frontier/evidence.yaml`).
 
 ## Testing Strategy
 
