@@ -74198,8 +74198,9 @@ evidence:
       7864ad7a0a9b37a3ed670387b8bed65f879f3082610e670c2f1d9edbbdac6f38, superseding
       Revision 1 Thirty-Squares-Public.zip at 11789/2000 = 5.8945): s(30) > 7369/1250 =
       5.8952 via 481 input rectangles (3,848 D4 rectangles, mass 30 - 10^-9) and 4,473
-      angular intervals. Archives carry upstream MIT notices and await an explicit licence
-      for Park's new files (F2; zero submission files copied). Declares ChatGPT assistance
+      angular intervals. Archives carry upstream MIT notices; Park confirmed the MIT licence
+      for his new files on 14 December 2026 (comment 7683583331, F2; zero submission files
+      copied). Declares ChatGPT assistance
       under David Park's direction. Discharged on the verified lane by
       E-n030-park-1226-review-replay.
     source_reviewed: '2026-12-13'
@@ -74269,9 +74270,10 @@ evidence:
       checkers (verify.py/check.cpp and audit.py/batch.cpp = gram.cpp) also reproduced
       node for node offline. Shares the common-octagon + 2D Brunn-Minkowski mathematical
       reduction on the same JSON certificate files; a method-distinct checker such as
-      sqverify-fast has not run. Both archives await an explicit licence covering Park's
-      newly authored files and a pinned public Git repository (F2; zero submission files
-      copied).
+      sqverify-fast has not run. Park pinned both archives in a public repository on 13
+      December 2026 (comment 7675918045) and confirmed the MIT licence for his newly
+      authored files in both on 14 December 2026 (comment 7683583331, F2; zero submission
+      files copied).
     source_reviewed: '2026-12-13'
   - id: E-karakus-1228-half-integer-report
     claim: lower-bound
@@ -80935,6 +80937,71 @@ evidence:
       2026; leaves the underlying family Equalities held by existing V3/C3 entries untouched.
       Zero third-party bytes retained in Git under OR-18.
     source_reviewed: '2026-12-23'
+
+  - id: E-n043-vachharajani-1444-s43-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+        - 43
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+    certificate: packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/lean/SqPack/N43Join/Final.lean
+    replay_status: not-attempted
+    verifiers: []
+    axioms_receipt: packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/receipts/join/AXIOMS.txt
+    limitations: >-
+      pj-mathematician/square-packing-proofs at f086496 (tag v1.5.1, s43/, Apache-2.0,
+      jlevy/squares#1444) reports SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7:
+      Bentz's 45 marks at other heights, two left over, give 269 cases up to symmetry,
+      each excluded by a search program proved correct in Lean and run as one of 269
+      native_decide evaluations (268 of runWide, one of Deep.runDeep for the case (6, 25)),
+      so the theorem trusts Lean's compiler and runtime as well as its kernel. The part
+      without evaluations is isOptimal_43_of_evaluations on the three standard axioms. The
+      source records the evaluations as seven batches on machines of 192 processors, 361.5
+      CPU-hours, and says its whole-check script tools/run_all.sh has not been run as a
+      whole. Nothing here has built any module or read the proof; at retention every line
+      of s43/MANIFEST.sha256 held and a word search of the 294 Lean files found no sorry,
+      admit or axiom declaration. Held at V0/C0 until a review reads the proof and a
+      replay runs.
+    source_reviewed: '2026-12-25'
+
+  - id: E-n248-vachharajani-1444-s248-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+        - 248
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+    certificate: packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/lean/SqPack/H248c0/Head.lean
+    replay_status: not-attempted
+    verifiers: []
+    axioms_receipt: packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/receipts/AXIOMS.txt
+    limitations: >-
+      pj-mathematician/square-packing-proofs at f086496 (tag v1.5.1, s248/, Apache-2.0,
+      jlevy/squares#1444) reports H248c0.isOptimal_248 : SqPack.IsOptimal 248 16, the case
+      k = 16 of s(k^2 - 8) = k: a table of weights on lines and shifted rows after
+      Karakuş's directional selectors, rows also at the half heights, in the open square
+      of side 16, pitch 1/20, of total mass 247484159600/997920000 < 248, checked by a
+      program proved sound in Lean (Shelf3.optimalW) and run as 6,145 decide +native
+      evaluations, so the theorem trusts Lean's compiler and runtime as well as its kernel.
+      The source records one build of 24 minutes on 192 virtual processors, 39 CPU-hours,
+      ending VERDICT H248c0.isOptimal_248: PROVED, and says tools/rebuild.sh has not been
+      run end to end. Nothing here has built any module or read the proof; at retention
+      every line of s248/MANIFEST.sha256 held and a word search of the 6,542 Lean files
+      found no sorry, admit or axiom declaration. The 6,144 leaf and 96 join modules are
+      pinned by the commit and that manifest, not retained. Held at V0/C0 until a review
+      reads the proof and a replay runs.
+    source_reviewed: '2026-12-25'
 
   - id: E-yubin-kim-1373-lower-report
     claim: lower-bound

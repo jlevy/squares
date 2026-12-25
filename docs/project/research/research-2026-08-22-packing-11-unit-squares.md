@@ -921,7 +921,6 @@ Use the structured form to query or plot; use these tables to read.
 | 40 | `4 + 2 √2` = 6.82842712 | hand | — | 6.736243 | counting | 0.0922 |
 | 41 | 6.92669309 | annealing | 42 | 6.85 | unavoidable points | 0.0767 |
 | 42 | 7 | grid | — | 6.9 | unavoidable points | 0.1 |
-| 43 | 7 | grid | — | 6.94363 | counting | 0.0564 |
 | 50 | `7 + (4/7)` = 7.57142857 | annealing | — | 7.437596 | counting | 0.1338 |
 | 51 | `(16+5*√2)/3` = 7.69035594 | — | 2 | 7.52864 | counting | 0.1617 |
 | 52 | `7 + (1/2)√2` = 7.70710678 | strip | — | 7.587549 | counting | 0.1196 |
@@ -1060,7 +1059,6 @@ Use the structured form to query or plot; use these tables to read.
 | 245 | 16 | grid | — | 15.853458 | counting | 0.1465 |
 | 246 | 16 | grid | — | 15.888358 | counting | 0.1116 |
 | 247 | 16 | grid | — | 15.935123 | counting | 0.0649 |
-| 248 | 16 | grid | — | 15.9645 | counting | 0.0355 |
 | 257 | `13 + (5/2)√2` = 16.53553391 | extension | — | 16.221991 | counting | 0.3135 |
 | 258 | `root(16s^8-1856s^7+96688s^6-2961168s^5+58397980s^4-760410616s^3+6395601648s^2-31839825596s+71986131121, 16.5634480021337893796001817112513963158640, 16.5634480021337893796001817112513963158641)` = 16.563448 | — | 8 | 16.251954 | counting | 0.3115 |
 | 259 | `8295008219614994781143527184138157614865452268963473035780950495090016439229989562287054368276315229730904537926946071561900959/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000` = 16.59001644 | — | 1 | 16.288597 | counting | 0.3014 |
@@ -1158,6 +1156,7 @@ Use the structured form to query or plot; use these tables to read.
 | 35 | `6` | unavoidable points | Erich Friedman (1999) | proved |
 | 36 | `6` | perfect square | classical | proved |
 | 38 | `6 + (1/2)√2` | unavoidable points | Vachharajani (2026) | proof audit pending |
+| 43 | `7` | unavoidable points | Vachharajani (2026) | proof audit pending |
 | 44 | `7` | counting | Khalili, Gharabaghi (2026) | proved |
 | 45 | `7` | counting | Evan Daniel (2026) | proved |
 | 46 | `7` | unavoidable points | Wolfram Bentz (2010) | proved |
@@ -1224,6 +1223,7 @@ Use the structured form to query or plot; use these tables to read.
 | 223 | `15` | Nagamochi | Hiroshi Nagamochi (2005) | proved |
 | 224 | `15` | Nagamochi | Hiroshi Nagamochi (2005) | proved |
 | 225 | `15` | perfect square | classical | proved |
+| 248 | `16` | counting | Vachharajani (2026) | proof audit pending |
 | 249 | `16` | counting | de Winter (2026) | proved |
 | 250 | `16` | counting | de Winter (2026) | proved |
 | 251 | `16` | counting | Khalili, Gharabaghi (2026) | proved |

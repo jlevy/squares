@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records the read-only stage 1 triage of issues 918, 919, 1278 and 1302 in
+  packing/campaign/result-requests.yaml (triage done; the queued results of 1278 and 1302
+  now name think-31o1, the batched partition publish that lists them), enters issue
+  1019's one result as queued on think-1tkk with triage still pending, and adds dated
+  notes on those entries. Registers no result, changes no rung, register field or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).

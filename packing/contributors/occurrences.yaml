@@ -17254,10 +17254,10 @@ occurrences:
     path: packing/frontier/n-043.md
     record_key: '43'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Vachharajani
   start: 0
-  end: 9
-  label: de Winter
+  end: 12
+  label: Vachharajani
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -21998,10 +21998,10 @@ occurrences:
     path: packing/frontier/n-248.md
     record_key: '248'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Vachharajani
   start: 0
-  end: 9
-  label: de Winter
+  end: 12
+  label: Vachharajani
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -38816,6 +38816,30 @@ occurrences:
   end: 4
   label: Mira
   role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+    field: /authors/0
+  expected_text: Vachharajani
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+    field: /credit
+  expected_text: Vachharajani
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: credited-contributor
   disposition: unresolved
   evidence: []
   note: Identity review pending.

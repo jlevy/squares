@@ -1,0 +1,20 @@
+components:
+  - paper:n11-lower-bounds-explainer
+paths:
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+reason: >-
+  Intake pass of 25 December 2026 (think-6r7x): after T-530 (s(43) = 7) and T-531 (s(248)
+  = 16) were registered as reported, the frontier corpus tripwire FRONTIER_COUNTS in
+  sqpack.cli.validate moves reported-open by one in n = 1..100 and n = 1..200 and by two
+  in n = 1..324 and n = 1..1024, with formal-open and Nagamochi-bounded unchanged. The
+  edit changes those four tuples and their comment, nothing the paper prints. Against
+  e40a759434, which already holds T-530 and T-531: devtools.compare_paper_renders
+  rendered the explainer into empty site directories, the math passes in
+  /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once with that
+  commit's copy of validate.py swapped in, and its 55 files are byte-identical across the
+  three. The explainer's one-line change against main, its register count reading 531,
+  is lane G's and is covered by 2026-12-25-lane-g-1444-t530-t531. The paper keeps
+  v0.4.36.

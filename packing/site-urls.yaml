@@ -6851,7 +6851,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-25'
   status: live
 - path: cases/249.html
   canonical: cases/249.html
@@ -8467,7 +8467,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-25'
   status: live
 - path: cases/430.html
   canonical: cases/430.html
@@ -40045,6 +40045,62 @@ urls:
     - E-unitsquare-release1-report
     artifacts:
     - packing/resources/web/unitsquare-release1-2026/README.md
+- path: result/t-530.html
+  canonical: result/t-530.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-25'
+  lastmod: '2026-12-25'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 43
+    established: null
+    attribution:
+      source_keys:
+      - '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+      published: '2026-12-24'
+    builds_on: null
+    evidence:
+    - E-n043-vachharajani-1444-s43-lean-report
+    artifacts:
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/lean/SqPack/N43Join/Final.lean
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/lean/SqPack/SqPack/T2/Opus/N43/Conditional43.lean
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/AUDIT.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/receipts/join/AXIOMS.txt
+- path: result/t-531.html
+  canonical: result/t-531.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-25'
+  lastmod: '2026-12-25'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 248
+    established: null
+    attribution:
+      source_keys:
+      - '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+      published: '2026-12-24'
+    builds_on: null
+    evidence:
+    - E-n248-vachharajani-1444-s248-lean-report
+    artifacts:
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/lean/SqPack/H248c0/Head.lean
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/lean/SqPack/H248c0/Table.dat
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/receipts/SUMMARY.txt
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/receipts/AXIOMS.txt
 - path: results.html
   canonical: results.html
   kind: page

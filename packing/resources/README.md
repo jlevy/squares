@@ -2337,9 +2337,9 @@ review.
   verified supplementary results),
   [jlevy/squares#1226](https://github.com/jlevy/squares/issues/1226)
   (`Frontier-30-58952.zip` and `Thirty-Squares-Public.zip`, pinned by SHA-256 with zero
-  submission files copied pending explicit licence on Park’s new files), supporting
-  [T-394](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S3`), with blind clean-room
-  review checkers and receipts in
+  submission files copied; Park confirmed the MIT licence for his new files on 14
+  December 2026), supporting [T-394](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`,
+  `S3`), with blind clean-room review checkers and receipts in
   [web/park-1226-review-2026-12-13/](web/park-1226-review-2026-12-13/README.md).
 
 - **[Karakuş half-integer lower 2026-12-12]** pins Hakan Karakuş’s half-integer
@@ -2832,6 +2832,17 @@ review.
   `pj-mathematician/square-packing-proofs@49a0236ef76e`, tag `v1.5.0`, Apache-2.0, zero
   third-party bytes retained under OR-18), with Stage 4 audit receipts in
   [web/vachharajani-1375-review-2026-12-23/](web/vachharajani-1375-review-2026-12-23/README.md).
+
+- **[Vachharajani s43 s248 s521 Lean 2026-12-24]** pins Poojan Vachharajani’s Lean 4
+  proofs of $s(43) = 7$ (`T-530`, `V0/C0`, `S5` drafted), $s(248) = 16$ (`T-531`,
+  `V0/C0`, `S5` drafted) and $s(521) = 23$ (retained and not registered: Tessera’s
+  [#1405](https://github.com/jlevy/squares/issues/1405) reported that value first, and
+  its order and kind wait on the owner),
+  [jlevy/squares#1444](https://github.com/jlevy/squares/issues/1444)
+  (`pj-mathematician/square-packing-proofs@f086496c8a74`, tag `v1.5.1`, Apache-2.0),
+  each on the three standard axioms and 269, 6,145 and 1,537 `native_decide`
+  evaluations, retained in
+  [web/vachharajani-s43-s248-s521-lean-2026-12-24/](web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md).
 
 - **[Yubin Kim n29 n41 n42 lower 2026-12-23]** pins Yubin Kim’s mark-cover lower bounds
   at $n = 29, 41, 42$ (`T-468`, `V0/C1`, `S3`,

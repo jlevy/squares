@@ -1,0 +1,17 @@
+The proof without its evaluations, built from the sources in an unmodified copy of this folder. The command of BUILD.md, "Smaller checks", through our own gate for Lean on that machine:
+  (cd lean/SqPack && lake build)
+asked for 2026-12-24T15:23:06Z, ended 2026-12-24T15:28:47Z, exit 0: Build completed successfully (18304 jobs). Built there: 23 modules of this folder, none of them an evaluation:
+  Basic Cover Interior Small Squares T2.Opus.Calculus43 T2.Opus.Cover43 T2.Opus.Grid43 T2.Opus.N43.Conditional43 T2.Opus.N43.Cut43 T2.Opus.N43.Deep43 T2.Opus.N43.Lines43 T2.Opus.N43.Marks43 T2.Opus.N43.Pair43 T2.Opus.N43.Prog43 T2.Opus.N43.Search43 T2.Opus.N43.Sound43 T2.Opus.N43.Wide43 T2.Opus.Places43 T2.Opus.Root43 T2.Opus.Rules43 T2.Opus.Rules43Marks T2.Review43Marks
+SHA-256 of the SOURCES.sha256 of that copy: 60ef7a521418fb75c1759601b7fffb78fafc05565b804dabffedda064d000b37
+The packages were those of our own installation, at the revisions of lean/SqPack/lake-manifest.json. (The flag --no-cache was added, so that Lake takes nothing from a build cache.)
+The three commands at the end of Conditional43.lean printed:
+
+SqPack.T2.Opus.N43.Conditional43.isOptimal_43_of_evaluations : (∀ p ∈ SqPack.T2.Opus.Rack43.reps,
+    p ≠ (6, 25) →
+      SqPack.T2.Opus.N43.Prog43.runWide (↑p.1) (↑p.2) 2 [4, 6, 8, 10, 12, 14, 17, 20, 24, 30, 1000] = true) →
+  SqPack.T2.Opus.N43.Prog43.Deep.runDeep 6 25 40 2 [4, 6, 8, 10, 12, 14, 17, 20, 24, 30, 36, 44, 54, 70, 1000] = true →
+    SqPack.IsOptimal 43 7
+'SqPack.T2.Opus.N43.Conditional43.isOptimal_43_of_evaluations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SqPack.T2.Opus.N43.Conditional43.cases_269' depends on axioms: [propext, Classical.choice, Quot.sound]

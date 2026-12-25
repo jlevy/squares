@@ -7177,8 +7177,9 @@ sources:
       7864ad7a0a9b37a3ed670387b8bed65f879f3082610e670c2f1d9edbbdac6f38 for Revision 2
       s(30) > 7369/1250 = 5.8952, superseding Revision 1 and raising T-375 by +0.00180999;
       plus four independently verified supplementary results). Both archives carry upstream
-      MIT notices and await an explicit licence covering Park's newly authored files
-      (finding F2; zero submission files copied). Confirmed at V3/C3 by blind cross-family
+      MIT notices, and Park confirmed the MIT licence for his own contributions in both on
+      14 December 2026 (comment 7683583331, finding F2; zero submission files copied).
+      Confirmed at V3/C3 by blind cross-family
       clean-room exact-__int128 re-implementation (V-park-1226-review-decide, Gemini vs
       ChatGPT) and isolated offline producer replays (T-394) in
       docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md (receipts in
@@ -8411,6 +8412,28 @@ sources:
       docs/project/reviews/review-2026-12-23-vachharajani-1375-s38-and-families-lean.md;
       first-party receipts in web/vachharajani-1375-review-2026-12-23/ (zero third-party
       bytes in Git under OR-18).
+  - key: '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+    authors: [Vachharajani]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-24'
+    lineage: independent
+    credit: Vachharajani
+    note: >-
+      Poojan Vachharajani’s issue #1444 (pj-mathematician/square-packing-proofs@f086496c8a74,
+      release tag v1.5.1, Apache-2.0, Zenodo 10.5281/zenodo.25615335; Claude Opus 5.6,
+      Claude Fable 5.2 and GPT-6.2 Astra disclosed): three Lean 4.36.0 theorems on the
+      three standard axioms and native_decide evaluations, SqPack.T2.N43Join.isOptimal_43
+      proving s(43) = 7 (s43/, Bentz's 45 marks with two left over, 269 cases and 269
+      evaluations, 361.5 CPU-hours recorded; registered as T-530 at V0/C0, S5 drafted),
+      H248c0.isOptimal_248 proving s(248) = 16 (s248/, a table of weights on Karakuş's
+      directional selectors, 6,145 evaluations, 39 CPU-hours recorded; T-531 at V0/C0,
+      S5 drafted) and Astra521.isOptimal_521 proving s(521) = 23 (s521/, 1,537
+      evaluations, 461 CPU-hours recorded; not registered, after Tessera's #1405, which
+      reported the value first, its order and kind held for the owner on think-6r7x).
+      Retained in web/vachharajani-s43-s248-s521-lean-2026-12-24/ (989 files; the
+      generated leaf and join modules and the vendored library pinned by the commit and
+      the folders' MANIFEST.sha256).
   - key: '[Yubin Kim n29 n41 n42 lower 2026-12-23]'
     authors: [Yubin Kim]
     year: 2026

@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+build/
+.ipynb_checkpoints/

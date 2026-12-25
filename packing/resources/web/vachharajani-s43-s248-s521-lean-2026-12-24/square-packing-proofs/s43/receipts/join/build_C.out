@@ -1,0 +1,406 @@
+⚠ [18250/18275] Built SqPack.Basic (3.3s)
+warning: SqPack/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: SqPack/Basic.lean:6:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/Basic.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/Basic.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/Basic.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/Basic.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/Basic.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/Basic.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/Basic.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [18251/18275] Ran SqPack.Basic:irArts
+warning: SqPack/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18252/18275] Built SqPack.Squares (4.1s)
+⚠ [18254/18275] Built SqPack.Interior (3.7s)
+warning: SqPack/Interior.lean:3:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option linter.style.longLine false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SqPack/Interior.lean:22:2: `simp [u]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: SqPack/Interior.lean:22:2: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.sub_cons, Matrix.empty_sub_empty, Matrix.smul_cons,
+    smul_eq_mul, Matrix.smul_empty, Matrix.add_cons, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_add_empty]
+info: SqPack/Interior.lean:25:2: `rw [h0, h1]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 22!
+warning: SqPack/Interior.lean:31:2: `simp [v]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: SqPack/Interior.lean:31:2: Try this:
+  [apply] simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Matrix.sub_cons, Matrix.empty_sub_empty, Matrix.smul_cons,
+    smul_eq_mul, Matrix.smul_empty, Matrix.add_cons, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_add_empty]
+info: SqPack/Interior.lean:34:2: `rw [h0, h1]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 31!
+⚠ [18256/18275] Built SqPack.Small (8.7s)
+warning: SqPack/Small.lean:3:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option linter.style.longLine false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [18258/18275] Built SqPack.Cover (4.0s)
+warning: SqPack/Cover.lean:3:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option linter.style.longLine false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [18260/18275] Built SqPack.T2.Review43Marks (3.6s)
+warning: SqPack/T2/Review43Marks.lean:3:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace SqPack.T2.Review43Marks`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: SqPack/T2/Review43Marks.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Review43Marks.lean:42:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Review43Marks.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: SqPack/T2/Review43Marks.lean:58:0: 'SqPack.T2.Review43Marks.two_vacancies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Review43Marks.lean:59:0: 'SqPack.T2.Review43Marks.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Review43Marks.lean:60:0: 'SqPack.T2.Review43Marks.isOptimal_43_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18262/18275] Built SqPack.T2.Opus.Rules43 (6.7s)
+warning: SqPack/T2/Opus/Rules43.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:26:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:28:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43.lean:77:2: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [dir]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: SqPack/T2/Opus/Rules43.lean:88:38: Unused tactic linter: there are no goals left for `done`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Rules43.lean:244:28: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SqPack/T2/Opus/Rules43.lean:599:25: Unused tactic linter: there are no goals left for `ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Rules43.lean:602:25: Unused tactic linter: there are no goals left for `ring`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Rules43.lean:722:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: SqPack/T2/Opus/Rules43.lean:799:0: 'SqPack.T2.Opus.Rules43.separating_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43.lean:800:0: 'SqPack.T2.Opus.Rules43.pair_rule_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43.lean:801:0: 'SqPack.T2.Opus.Rules43.pair_rule_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43.lean:802:0: 'SqPack.T2.Opus.Rules43.lam_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43.lean:803:0: 'SqPack.T2.Opus.Rules43.walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43.lean:804:0: 'SqPack.T2.Opus.Rules43.coarse_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43.lean:805:0: 'SqPack.T2.Opus.Rules43.coarse_conc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43.lean:806:0: 'SqPack.T2.Opus.Rules43.arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18264/18275] Built SqPack.T2.Opus.Cover43 (11s)
+warning: SqPack/T2/Opus/Cover43.lean:3:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Cover43.lean:4:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Cover43.lean:179:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:179:8: Unused tactic linter: `(have hne := hpos.ne'; field_simp)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:233:84: Variable name `d0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SqPack/T2/Opus/Cover43.lean:341:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SqPack/T2/Opus/Cover43.lean:342:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SqPack/T2/Opus/Cover43.lean:353:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SqPack/T2/Opus/Cover43.lean:354:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SqPack/T2/Opus/Cover43.lean:360:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SqPack/T2/Opus/Cover43.lean:341:65: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:342:65: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:353:65: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:354:65: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:360:63: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:388:83: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: SqPack/T2/Opus/Cover43.lean:389:82: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: SqPack/T2/Opus/Cover43.lean:391:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: SqPack/T2/Opus/Cover43.lean:393:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: SqPack/T2/Opus/Cover43.lean:402:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SqPack/T2/Opus/Cover43.lean:403:87: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SqPack/T2/Opus/Cover43.lean:405:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: SqPack/T2/Opus/Cover43.lean:407:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: SqPack/T2/Opus/Cover43.lean:474:0: 'SqPack.T2.Opus.Rack43.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: SqPack/T2/Opus/Cover43.lean:635:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:635:4: Unused tactic linter: `simp [List.mem_finRange]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:648:4: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SqPack/T2/Opus/Cover43.lean:648:4: Unused tactic linter: `simp` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: SqPack/T2/Opus/Cover43.lean:687:0: 'SqPack.T2.Opus.Rack43.lower_bound_43_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Cover43.lean:688:0: 'SqPack.T2.Opus.Rack43.isOptimal_43_of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18266/18275] Built SqPack.T2.Opus.Rules43Marks (8.2s)
+warning: SqPack/T2/Opus/Rules43Marks.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Rules43Marks.lean:188:38: Unused tactic linter: there are no goals left for `done`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Rules43Marks.lean:324:26: This simp argument is unused:
+  det
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [turn, dot] at g0 g1 g2 g3 ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SqPack/T2/Opus/Rules43Marks.lean:368:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: SqPack/T2/Opus/Rules43Marks.lean:374:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: SqPack/T2/Opus/Rules43Marks.lean:427:30: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: SqPack/T2/Opus/Rules43Marks.lean:532:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: SqPack/T2/Opus/Rules43Marks.lean:543:0: 'SqPack.T2.Opus.Rules43.own_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:544:0: 'SqPack.T2.Opus.Rules43.foreign_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:545:0: 'SqPack.T2.Opus.Rules43.nearest_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:546:0: 'SqPack.T2.Opus.Rules43.chord_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:547:0: 'SqPack.T2.Opus.Rules43.chord_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:548:0: 'SqPack.T2.Opus.Rules43.no_seven_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:549:0: 'SqPack.T2.Opus.Rules43.no_seven_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:550:0: 'SqPack.T2.Opus.Rules43.cut_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Rules43Marks.lean:551:0: 'SqPack.T2.Opus.Rules43.remove_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18268/18275] Built SqPack.T2.Opus.Calculus43 (3.5s)
+warning: SqPack/T2/Opus/Calculus43.lean:6:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Calculus43.lean:7:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Calculus43.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Calculus43.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Calculus43.lean:95:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SqPack/T2/Opus/Calculus43.lean:98:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SqPack/T2/Opus/Calculus43.lean:95:8: Unused tactic linter: `simpa using h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Calculus43.lean:98:8: Unused tactic linter: `simpa [Function.update, e] using mem j hj` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Calculus43.lean:222:4: Unused tactic linter: `change rack i ∈ (flip (T (idxX i))).closedSet` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: SqPack/T2/Opus/Calculus43.lean:226:4: Unused tactic linter: `change
+  distance (flip (T (idxX i))) (rack i) ≤ distance (flip (T (idxX i))) (rack l)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: SqPack/T2/Opus/Calculus43.lean:243:0: 'SqPack.T2.Opus.Calculus43.Refuted.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Calculus43.lean:244:0: 'SqPack.T2.Opus.Calculus43.not_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Calculus43.lean:245:0: 'SqPack.T2.Opus.Calculus43.isOptimal_43_of_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Calculus43.lean:246:0: 'SqPack.T2.Opus.Calculus43.not_realizes_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18270/18275] Built SqPack.T2.Opus.Grid43 (4.2s)
+warning: SqPack/T2/Opus/Grid43.lean:3:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Grid43.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Grid43.lean:6:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Grid43.lean:42:103: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: SqPack/T2/Opus/Grid43.lean:43:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SqPack/T2/Opus/Grid43.lean:44:106: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: SqPack/T2/Opus/Grid43.lean:45:78: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: SqPack/T2/Opus/Grid43.lean:291:0: 'SqPack.T2.Opus.Rules43.codeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Grid43.lean:292:0: 'SqPack.T2.Opus.Rules43.bin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Grid43.lean:293:0: 'SqPack.T2.Opus.Rules43.code_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Grid43.lean:294:0: 'SqPack.T2.Opus.Rules43.depth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Grid43.lean:295:0: 'SqPack.T2.Opus.Rules43.halfChord_ge_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Grid43.lean:296:0: 'SqPack.T2.Opus.Rules43.halfChord_ge_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18272/18275] Built SqPack.T2.Opus.Places43 (3.5s)
+warning: SqPack/T2/Opus/Places43.lean:6:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Places43.lean:7:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Places43.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: SqPack/T2/Opus/Places43.lean:192:0: 'SqPack.T2.Opus.Calculus43.univ_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:193:0: 'SqPack.T2.Opus.Calculus43.update_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:194:0: 'SqPack.T2.Opus.Calculus43.empty_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:195:0: 'SqPack.T2.Opus.Calculus43.pair_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:196:0: 'SqPack.T2.Opus.Calculus43.marks_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:197:0: 'SqPack.T2.Opus.Calculus43.rows_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:198:0: 'SqPack.T2.Opus.Calculus43.columns_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:199:0: 'SqPack.T2.Opus.Calculus43.stripRows_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:200:0: 'SqPack.T2.Opus.Calculus43.stripColumns_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Places43.lean:201:0: 'SqPack.T2.Opus.Calculus43.split_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18274/18275] Built SqPack.T2.Opus.Root43 (3.3s)
+warning: SqPack/T2/Opus/Root43.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Root43.lean:6:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: SqPack/T2/Opus/Root43.lean:83:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: SqPack/T2/Opus/Root43.lean:85:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: SqPack/T2/Opus/Root43.lean:106:0: 'SqPack.T2.Opus.Calculus43.grid_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Root43.lean:107:0: 'SqPack.T2.Opus.Calculus43.reach_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Root43.lean:108:0: 'SqPack.T2.Opus.Calculus43.width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqPack/T2/Opus/Root43.lean:109:0: 'SqPack.T2.Opus.Calculus43.isOptimal_43_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18275 jobs).
+BUILD C rc=0

@@ -1,0 +1,3 @@
+info: N43Join/Audit.lean:83:0: AUDIT43 PASS SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7
+AUDIT43 AXIOMS 272 = 3 standard + 269 leaves, each the axiom of ONE compiled evaluation of its own class, of the type decide (the proposition of its class) = true
+AUDIT43 IMPORTS 11834

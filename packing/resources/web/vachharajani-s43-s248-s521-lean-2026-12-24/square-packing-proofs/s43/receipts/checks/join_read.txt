@@ -1,0 +1,31 @@
+ok    A the return list names the 33 files that are there, each right
+ok    A 13:33:56 [163 s] job end: exit 0; DONE rc=0
+ok    A the 95 staged inputs have their digests, nothing else stands there, and the return was made from them (list 8c5b3164a5e68c49)
+ok    B t2o_n43c: accepted (45 PROVED), 5 seed files as in its own list and in the mirror, final record Completed
+ok    B t2o_n43c: the native link in the mirror is listed (15 files) and sealed; 45 native processes looked at, 0 with another file
+ok    B t2o_n43e: accepted (45 PROVED), 5 seed files as in its own list and in the mirror, final record Completed
+ok    B t2o_n43e: the native link in the mirror is listed (15 files) and sealed; 45 native processes looked at, 0 with another file
+ok    B t2o_n43g: accepted (1 PROVED), 5 seed files as in its own list and in the mirror, final record Completed
+ok    B t2o_n43g: the native link in the mirror is listed (17 files) and sealed; 1 native processes looked at, 0 with another file
+ok    B t2o_n43h: accepted (44 PROVED), 5 seed files as in its own list and in the mirror, final record Completed
+ok    B t2o_n43h: the native link in the mirror is listed (15 files) and sealed; 44 native processes looked at, 0 with another file
+ok    B t2o_n43i: accepted (43 PROVED), 5 seed files as in its own list and in the mirror, final record Completed
+ok    B t2o_n43i: the native link in the mirror is listed (15 files) and sealed; 43 native processes looked at, 0 with another file
+ok    B t2o_n43j: accepted (45 PROVED), 5 seed files as in its own list and in the mirror, final record Completed
+ok    B t2o_n43j: the native link in the mirror is listed (15 files) and sealed; 45 native processes looked at, 0 with another file
+ok    B t2o_n43k: accepted (46 PROVED), 5 seed files as in its own list and in the mirror, final record Completed
+ok    B t2o_n43k: the native link in the mirror is listed (15 files) and sealed; 46 native processes looked at, 0 with another file
+ok    B the seeds hold 269 classes, those of Cover43.reps, each once; 4 program modules, one object and one source each, the pinned ones
+ok    C OBJS.sha256: the 1365 returned files as they were put on the search path are those of the seeds; different [], others []
+ok    C every class trace names /tmp/t2o_n43/nat/libN43.so and no other library []
+ok    D 13 carrier modules and 7 join modules: source, object, arguments, imports, log bound; ['Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9']; faults []
+ok    D the program objects beside the proof modules are the returned ones
+ok    D CARRIER_OBJECTS.sha256: 65 files
+note  D carrier modules whose trace has the same dependency hash (source, options, Lean, imports down to Mathlib) as in the shared tree at home: 1 of 13
+ok    E the report of SqPack.T2.N43Join.isOptimal_43: 272 axioms = 3 standard + 269 leaves, by names; printed with the type SqPack.IsOptimal 43 7
+ok    E the types of the 269 leaves, printed by the audit from the environment: each is the evaluation of its own class; wrong []
+ok    E the audit: ['PASS SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7', 'AXIOMS 272 = 3 standard + 269 leaves']
+ok    G 11834 modules in the process that checked the join; the 292 of ours were read from the returned objects (273) and the objects built there (19), by digest; other []
+ok    G the 11542 other modules (Aesop, Batteries, ImportGraph, Init, Lake, Lean, LeanSearchClient, Mathlib, Plausible, ProofWidgets, Qq, Std) are the same bytes as in the home rehearsal; different []
+ok    F the 20 sources built here, comments and text strings taken out, name none of the forbidden words []
+LEAD JOIN READ: RIGHT

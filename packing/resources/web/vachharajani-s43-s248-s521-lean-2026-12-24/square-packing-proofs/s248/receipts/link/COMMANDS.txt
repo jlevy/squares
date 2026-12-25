@@ -1,0 +1,18 @@
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.TanCore.o /opt/ml/processing/output/link/SqPack.O1.TanCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.SelectorCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.SelectorData.o /opt/ml/processing/output/link/SqPack.O1.SelectorData.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.SelectorRayCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorRayCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.SelectorFastCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorFastCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.SelectorTwoCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorTwoCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.SelectorTwoFastCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorTwoFastCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.SelectorWordCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorWordCore.c
+leanc -shared -o /tmp/t1o_nat/libTan.so /tmp/t1o_nat/SqPack.O1.TanCore.o /tmp/t1o_nat/SqPack.O1.SelectorCore.o /tmp/t1o_nat/SqPack.O1.SelectorData.o /tmp/t1o_nat/SqPack.O1.SelectorRayCore.o /tmp/t1o_nat/SqPack.O1.SelectorFastCore.o /tmp/t1o_nat/SqPack.O1.SelectorTwoCore.o /tmp/t1o_nat/SqPack.O1.SelectorTwoFastCore.o /tmp/t1o_nat/SqPack.O1.SelectorWordCore.o -L/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean -lleanshared -lleanshared_1 -lleanshared_2 -lInit_shared -Wl,-rpath,/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.TanCore.o /opt/ml/processing/output/link/SqPack.O1.TanCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.SelectorCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.SelectorData.o /opt/ml/processing/output/link/SqPack.O1.SelectorData.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.SelectorRayCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorRayCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.SelectorFastCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorFastCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.SelectorTwoCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorTwoCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.SelectorTwoFastCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorTwoFastCore.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.SelectorWordCore.o /opt/ml/processing/output/link/SqPack.O1.SelectorWordCore.c
+leanc -shared -o /tmp/t1o_nat/again/libTan.so /tmp/t1o_nat/again/SqPack.O1.TanCore.o /tmp/t1o_nat/again/SqPack.O1.SelectorCore.o /tmp/t1o_nat/again/SqPack.O1.SelectorData.o /tmp/t1o_nat/again/SqPack.O1.SelectorRayCore.o /tmp/t1o_nat/again/SqPack.O1.SelectorFastCore.o /tmp/t1o_nat/again/SqPack.O1.SelectorTwoCore.o /tmp/t1o_nat/again/SqPack.O1.SelectorTwoFastCore.o /tmp/t1o_nat/again/SqPack.O1.SelectorWordCore.o -L/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean -lleanshared -lleanshared_1 -lleanshared_2 -lInit_shared -Wl,-rpath,/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean

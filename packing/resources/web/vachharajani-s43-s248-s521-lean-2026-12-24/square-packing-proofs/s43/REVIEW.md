@@ -1,0 +1,18 @@
+# Independent review of the side-seven theorem for 43 squares
+
+**Accepted at compiler-trusted Lean grade, 24 December 2026.** The declaration is `SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7`. In the project's `Basic.lean`, this is a packing at 7 **and** a lower bound of 7 against every real side admitting a packing. Tiles may rotate and touch at their boundaries. The argument does not rule out packing at 7; it rules out the two-vacancy configurations obtained by separating the tiles of a putative packing strictly below 7.
+
+The grid attains 7. All 990 pairs of 45 marks reduce by horizontal/vertical reflection to 269 representatives (4 orbits of size 1, 37 of size 2, 228 of size 4). The native search excluded all 269: 268 wide cases and one deep case, `(6,25)`. Its soundness theorem turns a successful search into a geometric exclusion. No external C++ result is a premise.
+
+| Evidence from the actual production return | Result |
+|---|---|
+| Approved join input; final join return | 95 input files, pin `8c5b3164a5e68c493b18fa6292b28188409f0628a44594df14719e4d26dd22e6`; all 33 listed outputs, seal `9a78cfef9bb1a33664396a7b70b86b6e8e22f79e6c8db8fd097e02dd5dd8340b`; completed, exit zero |
+| Fable: types from the producer sources, build and import logs, compiled archives and their traces | PASS; unchanged control accepted, 68 changed copies refused for their expected reasons |
+| Opus: producer sources, native libraries, imported objects, audit and comparison to the home baseline | PASS; 29 positive checks, 13 changed production-return copies refused |
+| Astra: the daemon's receipt, both seals, exact source/class roster, object archives and import environment | PASS; 269 unique classes from seven successful jobs; independently rehashed all 11,542 external public `.olean` files, 2,213,296,128 bytes |
+
+These are three separately implemented readers, run on **one and the same** final return. They are not three independent search implementations or an unaffiliated human replication. The seven producers contributed 45, 45, 1, 44, 43, 45 and 46 classes. The join built 13 carrier and seven join modules, not the 269 evaluations again. Four earlier failed jobs were not used.
+
+**Additional reviewer replay.** From the sealed objects, on stock Lean 4.36.0, I checked the conclusion and each native axiom as an expression, including its Boolean `Decidable` instance. In a separate environment importing Mathlib and the stock replayer but no project module, the kernel replayed declarations from the 292 project modules imported by the audit. There were 1,978 distinct project constants; 36 unsafe/partial constants are skipped by the stock replayer. None of the 1,493 project constants reached from the theorem's type and proof was skipped or initially present. The replay obtained the theorem with precisely the three standard axioms and **269 admitted native evaluation axioms**. It did not reevaluate the searches or recheck all of Mathlib; the on-box join itself did not replay imported declarations.
+
+**Trust and credit.** Ordinary Lean kernel, library/import and artifact-integrity assumptions apply. The 269 leaves additionally trust Lean's compiler, task runtime, linked native library/toolchain and the machines executing the searches. This is not a kernel-only result. The construction adapts W. Bentz's marks, wlo2's vacancy/chord setup, Mira Cult's pair geometry and J. de Winter's search (MIT). Chelokot had already formalized a related staggered-mark unavoidability theorem for 46 squares in `Records/Square46.lean`, with different row heights and a strict-fit statement. This review does not assert priority, grant permission to publish, or settle the side-eight cell.

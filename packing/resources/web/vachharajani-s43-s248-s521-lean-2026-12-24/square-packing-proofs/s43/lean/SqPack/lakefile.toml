@@ -1,0 +1,1110 @@
+name = "SqPack"
+version = "0.1.0"
+# A plain `lake build` makes the proof without its evaluations, in minutes. The theorem itself needs the 269 evaluations: tools/run_all.sh.
+defaultTargets = ["Geometry"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The program of the 269 evaluations. Lake compiles these four modules to machine code, and every evaluation runs that code.
+[[lean_lib]]
+name = "N43Program"
+roots = ["SqPack.T2.Opus.N43.Prog43", "SqPack.T2.Opus.N43.Search43", "SqPack.T2.Opus.N43.Wide43", "SqPack.T2.Opus.N43.Deep43"]
+precompileModules = true
+moreLeancArgs = ["-O3", "-DNDEBUG"]
+
+# The geometry, the calculus, the proof that the program is sound, and what follows from it without an evaluation (19 modules).
+[[lean_lib]]
+name = "Geometry"
+roots = ["SqPack.Basic", "SqPack.Cover", "SqPack.Interior", "SqPack.Small", "SqPack.Squares", "SqPack.T2.Opus.Calculus43", "SqPack.T2.Opus.Cover43", "SqPack.T2.Opus.Grid43", "SqPack.T2.Opus.N43.Conditional43", "SqPack.T2.Opus.N43.Cut43", "SqPack.T2.Opus.N43.Lines43", "SqPack.T2.Opus.N43.Marks43", "SqPack.T2.Opus.N43.Pair43", "SqPack.T2.Opus.N43.Sound43", "SqPack.T2.Opus.Places43", "SqPack.T2.Opus.Root43", "SqPack.T2.Opus.Rules43", "SqPack.T2.Opus.Rules43Marks", "SqPack.T2.Review43Marks"]
+
+# The theorem and its audit.
+[[lean_lib]]
+name = "N43Join"
+roots = ["N43Join.Final", "N43Join.Audit"]
+
+# The 269 evaluations, one module each. The number after -j is the number of threads of that evaluation in the recorded runs; it changes the time and nothing else.
+
+[[lean_lib]]
+name = "N43Run.c0_1"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_2"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_3"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_4"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c0_5"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c0_6"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_7"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_8"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_9"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_10"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c0_11"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_12"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c0_13"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_14"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c0_15"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c0_16"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c0_17"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c0_18"
+moreLeanArgs = ["-j12"]
+
+[[lean_lib]]
+name = "N43Run.c0_19"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c0_20"
+moreLeanArgs = ["-j9"]
+
+[[lean_lib]]
+name = "N43Run.c0_21"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c0_22"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c0_23"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c0_24"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c0_25"
+moreLeanArgs = ["-j42"]
+
+[[lean_lib]]
+name = "N43Run.c0_26"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_27"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c0_28"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c0_29"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c0_30"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c0_31"
+moreLeanArgs = ["-j33"]
+
+[[lean_lib]]
+name = "N43Run.c0_32"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_33"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_34"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_35"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_36"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c0_37"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_38"
+moreLeanArgs = ["-j15"]
+
+[[lean_lib]]
+name = "N43Run.c0_39"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_40"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c0_41"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c0_42"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c0_43"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c0_44"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c1_2"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c1_3"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_4"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c1_6"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c1_7"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c1_8"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c1_9"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_10"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c1_11"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_12"
+moreLeanArgs = ["-j12"]
+
+[[lean_lib]]
+name = "N43Run.c1_13"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c1_14"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_15"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c1_16"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c1_17"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_18"
+moreLeanArgs = ["-j13"]
+
+[[lean_lib]]
+name = "N43Run.c1_19"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c1_20"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_21"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c1_22"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_23"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c1_24"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_25"
+moreLeanArgs = ["-j23"]
+
+[[lean_lib]]
+name = "N43Run.c1_26"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_27"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_28"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_29"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c1_30"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c1_31"
+moreLeanArgs = ["-j14"]
+
+[[lean_lib]]
+name = "N43Run.c1_32"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c1_33"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_34"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_35"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_36"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_37"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_38"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c1_40"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_41"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_42"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c1_43"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c2_3"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c2_6"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c2_7"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c2_8"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c2_9"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c2_10"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c2_11"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c2_12"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c2_13"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_14"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c2_15"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_16"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_17"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c2_18"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c2_19"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c2_20"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c2_21"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c2_22"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_23"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c2_24"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c2_25"
+moreLeanArgs = ["-j13"]
+
+[[lean_lib]]
+name = "N43Run.c2_26"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c2_27"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c2_28"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_29"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_30"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_31"
+moreLeanArgs = ["-j11"]
+
+[[lean_lib]]
+name = "N43Run.c2_32"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_33"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c2_34"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c2_35"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c2_36"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c2_37"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c2_38"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c2_41"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c2_42"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c6_7"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c6_8"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c6_9"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c6_10"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c6_11"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c6_12"
+moreLeanArgs = ["-j35"]
+
+[[lean_lib]]
+name = "N43Run.c6_13"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c6_14"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c6_15"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c6_16"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c6_17"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c6_18"
+moreLeanArgs = ["-j24"]
+
+[[lean_lib]]
+name = "N43Run.c6_19"
+moreLeanArgs = ["-j14"]
+
+[[lean_lib]]
+name = "N43Run.c6_20"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c6_21"
+moreLeanArgs = ["-j13"]
+
+[[lean_lib]]
+name = "N43Run.c6_22"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c6_23"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c6_24"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c6_25"
+moreLeanArgs = ["-j192"]
+
+[[lean_lib]]
+name = "N43Run.c6_26"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c6_27"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c6_28"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c6_29"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c6_30"
+moreLeanArgs = ["-j15"]
+
+[[lean_lib]]
+name = "N43Run.c6_31"
+moreLeanArgs = ["-j68"]
+
+[[lean_lib]]
+name = "N43Run.c6_32"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c6_33"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c6_34"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c6_35"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c6_36"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c6_37"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c6_38"
+moreLeanArgs = ["-j58"]
+
+[[lean_lib]]
+name = "N43Run.c7_8"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_9"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_10"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_11"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_13"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c7_14"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_15"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_16"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_17"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_18"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c7_19"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c7_20"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_21"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_22"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_23"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_24"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c7_25"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c7_26"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c7_27"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_28"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_29"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_30"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c7_31"
+moreLeanArgs = ["-j11"]
+
+[[lean_lib]]
+name = "N43Run.c7_33"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c7_34"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c7_35"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c7_36"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c7_37"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c8_9"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c8_10"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c8_13"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c8_14"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c8_15"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c8_16"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c8_17"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c8_18"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c8_19"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c8_20"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c8_21"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c8_22"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c8_23"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c8_24"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c8_25"
+moreLeanArgs = ["-j13"]
+
+[[lean_lib]]
+name = "N43Run.c8_26"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c8_27"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c8_28"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c8_29"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c8_30"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c8_31"
+moreLeanArgs = ["-j11"]
+
+[[lean_lib]]
+name = "N43Run.c8_34"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c8_35"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c8_36"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c9_13"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c9_14"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c9_15"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c9_19"
+moreLeanArgs = ["-j9"]
+
+[[lean_lib]]
+name = "N43Run.c9_20"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c9_21"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c9_22"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c9_26"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c9_27"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c9_28"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c9_35"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c13_14"
+moreLeanArgs = ["-j11"]
+
+[[lean_lib]]
+name = "N43Run.c13_15"
+moreLeanArgs = ["-j12"]
+
+[[lean_lib]]
+name = "N43Run.c13_16"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c13_17"
+moreLeanArgs = ["-j14"]
+
+[[lean_lib]]
+name = "N43Run.c13_18"
+moreLeanArgs = ["-j38"]
+
+[[lean_lib]]
+name = "N43Run.c13_19"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c13_20"
+moreLeanArgs = ["-j13"]
+
+[[lean_lib]]
+name = "N43Run.c13_21"
+moreLeanArgs = ["-j9"]
+
+[[lean_lib]]
+name = "N43Run.c13_22"
+moreLeanArgs = ["-j12"]
+
+[[lean_lib]]
+name = "N43Run.c13_23"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c13_24"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c13_25"
+moreLeanArgs = ["-j51"]
+
+[[lean_lib]]
+name = "N43Run.c13_26"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c13_27"
+moreLeanArgs = ["-j13"]
+
+[[lean_lib]]
+name = "N43Run.c13_28"
+moreLeanArgs = ["-j12"]
+
+[[lean_lib]]
+name = "N43Run.c13_29"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c13_30"
+moreLeanArgs = ["-j16"]
+
+[[lean_lib]]
+name = "N43Run.c13_31"
+moreLeanArgs = ["-j33"]
+
+[[lean_lib]]
+name = "N43Run.c14_15"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c14_16"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c14_17"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c14_19"
+moreLeanArgs = ["-j9"]
+
+[[lean_lib]]
+name = "N43Run.c14_20"
+moreLeanArgs = ["-j6"]
+
+[[lean_lib]]
+name = "N43Run.c14_21"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c14_22"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c14_23"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c14_24"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c14_25"
+moreLeanArgs = ["-j17"]
+
+[[lean_lib]]
+name = "N43Run.c14_27"
+moreLeanArgs = ["-j11"]
+
+[[lean_lib]]
+name = "N43Run.c14_28"
+moreLeanArgs = ["-j9"]
+
+[[lean_lib]]
+name = "N43Run.c14_29"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c14_30"
+moreLeanArgs = ["-j10"]
+
+[[lean_lib]]
+name = "N43Run.c15_16"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c15_19"
+moreLeanArgs = ["-j9"]
+
+[[lean_lib]]
+name = "N43Run.c15_20"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c15_21"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c15_22"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c15_23"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c15_24"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c15_25"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c15_28"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c15_29"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c19_20"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c19_21"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c19_22"
+moreLeanArgs = ["-j8"]
+
+[[lean_lib]]
+name = "N43Run.c19_23"
+moreLeanArgs = ["-j7"]
+
+[[lean_lib]]
+name = "N43Run.c19_24"
+moreLeanArgs = ["-j5"]
+
+[[lean_lib]]
+name = "N43Run.c19_25"
+moreLeanArgs = ["-j88"]
+
+[[lean_lib]]
+name = "N43Run.c20_21"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c20_22"
+moreLeanArgs = ["-j4"]
+
+[[lean_lib]]
+name = "N43Run.c20_23"
+moreLeanArgs = ["-j3"]
+
+[[lean_lib]]
+name = "N43Run.c20_24"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c21_22"
+moreLeanArgs = ["-j2"]
+
+[[lean_lib]]
+name = "N43Run.c21_23"
+moreLeanArgs = ["-j2"]

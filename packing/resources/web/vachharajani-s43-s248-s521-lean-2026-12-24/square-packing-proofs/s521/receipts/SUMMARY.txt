@@ -1,0 +1,30 @@
+22:31:29 [0 s] stage 0: install elan and the toolchain; 192 cores
+22:32:00 [31 s] stage 0 done: Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+22:32:00 [31 s] stage 1: lake exe cache get
+22:33:03 [94 s] stage 1 done: packages 7.3G
+22:33:03 [94 s] A: lake build, 263 targets of BASE.txt (limit 3000 s)
+22:40:27 [538 s] A rc=0; modules built 263; error lines 0; sorry warnings 0
+22:40:27 [538 s] link: the C file is the pinned one, 754dcee97b29
+22:40:31 [542 s] L: library 219008 bytes from 1 C files; a second compile and link gives the same bytes; all copies and SHA256.txt read back
+22:40:31 [542 s] L: a process that loads it maps the file: 00:35 4456451 /tmp/t1o_nat/libTan.so
+22:40:31 [542 s] P: lake build, 192 targets of PILOT.txt (limit 4000 s)
+23:05:08 [2019 s] P rc=0; modules built 193; error lines 0; sorry warnings 0
+23:05:08 [2019 s] pilot, scaled: 45 leaves in 1294 s each on average, 0.98 times the forecast; the other 152 need 86.4 CPU-hours
+23:05:08 [2019 s] pilot, plain: 147 leaves in 1211 s each on average, 0.95 times the forecast; the other 1192 need 289.8 CPU-hours
+23:05:08 [2019 s] pilot, the rest: 376.3 CPU-hours, the longest leaf 8636 s, about 9500 s of wall time with 10 % added; left 18681 s, of them 600 s kept for the joins
+23:05:08 [2019 s] library: 192 native processes looked at, 0 with another file
+23:05:08 [2019 s] B: lake build, 1536 targets of RUNS.txt (limit 18681 s)
+01:30:13 [10724 s] B rc=0; modules built 1344; error lines 0; sorry warnings 0
+01:30:13 [10724 s] C: lake build, 1 targets of HEAD.txt (limit 1800 s)
+01:30:42 [10753 s] C rc=0; modules built 50; error lines 0; sorry warnings 0
+01:30:42 [10753 s] library: 1560 native processes looked at, 0 with another file
+01:30:45 [10756 s] library: the raw traces of 1537 of 1537 native modules name it, and no other
+01:30:45 [10756 s] reports: the log and the raw trace of the head agree
+01:30:45 [10756 s] VERDICT Astra521.isOptimal_521: PROVED, the report is EXPECTED.txt: 1540 names, three standard and 1537 native evaluations
+01:30:45 [10756 s] events: each of the 1850 modules was built in this job exactly once
+01:30:45 [10756 s] library: the file that the runs loaded is still the sealed one: same inode, no write and no change since the seal, bytes equal to out/link/libTan.so
+01:30:54 [10765 s] objects.tgz: 9258 files, 63738939 bytes, read back
+01:30:54 [10765 s] optional data, no verdict needs them: processes.txt RECORDED;PEAKS.txt RECORDED;cpu.txt RECORDED;samples 518, the last at 01:30:35, sampler still running after the last build: yes;
+01:30:54 [10765 s] processes seen: 1624; largest private memory seen in a native run 311 MB
+01:30:54 [10765 s] busy cores: 154 on average over 518 samples
+01:30:54 [10765 s] job end: exit 0

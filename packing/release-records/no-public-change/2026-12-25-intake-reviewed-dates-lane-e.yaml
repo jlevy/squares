@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Moves the `reviewed` date of 58 by-hand catalogue and first-party-release sources in
+  packing/frontier/source-coverage.yaml to 2026-12-25 after the intake pass re-read each
+  and found nothing newer than the record. Changes no source, scope, claim, rung,
+  register field or claim status; devtools/render_packing_methods.py does not read the
+  source register, and the paper's content and layout are unchanged. The paper keeps its
+  current version (v0.2.7).

@@ -1,0 +1,39 @@
+{
+ "result": "PASS",
+ "side": 7000000,
+ "classes accepted": 269,
+ "pairs 990 left": 0,
+ "refused": {},
+ "files unchanged": true,
+ "one receipt a class": true,
+ "nodes": 1694815,
+ "ends": 5163603,
+ "sources": 168306595,
+ "cpu s": 47950,
+ "sha256": {
+  "ck.cc": "34932ee00c9e5a681b3ca3272934bed5ecf59f9028a88519bc96c4910e61e90b",
+  "coverpoly.py": "d8ea3223433859ee3c5d0a8e46d5a2807ae4a24ba2febf8ef61c2bf1bc9ed06e",
+  "marks.txt": "cd41cf6735dae9f5ade6543fc3f1176c3366026b969d288321ca8ad874fb6fbc",
+  "receipt.py": "854007fc12ff602702f091e5a3fd8df1d689a8ede40449c6cd7c26882c913ec7",
+  "ck": "d67c046ac3ad9f066b3c4a54229200d72ed47ae372ff7e535ac4e123060e755f"
+ },
+ "receipts sha256": "00f33beae31364501400074706565d24b929574613df909e86a8508d2806fffa",
+ "compile": [
+  "g++",
+  "-std=c++20",
+  "-O3",
+  "-march=native",
+  "-mprefer-vector-width=512",
+  "-ffp-contract=off",
+  "-DSIDE=7000000",
+  "-DMG0=1500",
+  "ck.cc",
+  "-o",
+  "ck"
+ ],
+ "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "cover": "PASS marks.txt side 7.0 marks 45 t in [0, 5/12] intervals 62 least length 0.000407",
+ "machine": "x86_64",
+ "start": "2026-12-24T10:07:37Z",
+ "end": "2026-12-24T11:23:10Z"
+}

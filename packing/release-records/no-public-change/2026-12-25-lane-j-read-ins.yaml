@@ -1,0 +1,22 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane J of 25 December 2026 (think-h5ct, lane-j-1225), commit ccad947c88: four
+  comments by Joost de Winter posted after the pass's sweeps are read into their entries
+  in packing/campaign/result-requests.yaml, with read_through moved to each: #1440
+  (07:48:18Z), #1365 (07:48:36Z), #1278 (09:42:06Z) and #1436 (09:45:18Z), the last adding
+  a queued ask on think-dx1y and naming seven files in its close_when. Registers no
+  result, changes no triage state, rung, register field or claim status, and modifies no
+  paper content or layout. This record is written after the batch, at review B2 of pull
+  request 1445 (think-x7oz), which found that none named it. Against 2250374ecf, the
+  parent of ccad947c88: devtools.compare_paper_renders rendered the survey into empty
+  site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
+  from the tree at 51e3352be7 and once with 2250374ecf's copy of result-requests.yaml
+  swapped in, which also covers lane I's triage of #1447 and #1448 and the #1440 read-in
+  of 2026-12-25-think-5plg-review-a-b-record-fixes. Its 43 files are byte-identical across
+  the three renders. No PDF was printed. The paper keeps its current version (v0.2.7).

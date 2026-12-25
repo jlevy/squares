@@ -296,12 +296,12 @@ def test_frontier_counts_and_screen_excluded_ready_for_n1024() -> None:
     assert (verified_open_325_1024, reported_open_325_1024, nagamochi_325_1024) == (644, 616, 0)
 
     c324 = validate.FRONTIER_COUNTS["n=1..324"]
-    assert c324 == (203, 198, 0)
+    assert c324 == (203, 196, 0)
     expected_1024 = (
         c324[0] + verified_open_325_1024,
         c324[1] + reported_open_325_1024,
         c324[2] + nagamochi_325_1024,
     )
-    assert expected_1024 == (847, 814, 0)
+    assert expected_1024 == (847, 812, 0)
     assert validate.FRONTIER_COUNTS["n=1..1024"] == expected_1024
     assert validate.SCREEN_EXCLUDED["n=1..1024"] == ()

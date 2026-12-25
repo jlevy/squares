@@ -1,0 +1,3 @@
+291 modules of 7 boxes read, 284 imports bound to their parents; program modules 4, each one source, one object, one C file on all its boxes: True; ['Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9']
+
+BOUND: 269 classes, the 269 of Cover43.reps, each once
