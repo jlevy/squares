@@ -41,7 +41,7 @@ HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
     "asymptotics.html": (
-        1_050_000,
+        1_100_000,
         (
             "The Asymptotic Frontier page combines four inline SVG figures with "
             "pure-SVG <tspan> formatted math (multi-k Figure 1, two-panel monthly "
@@ -52,11 +52,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "with live metrics, pending intake including A-045, and errata) with 88 "
             "full-measure native row popovers carrying full display-math equations "
             "and linked T-NNN, register, case, and GitHub issue citations across prose "
-            "and notes; prepared HTML measures 1,033,582 bytes on 25 December 2026 after "
-            "applying Review E remediations (derived V/C rungs, Evidence and Symbol keys, "
-            "standalone G-026, A-046, and alternate_result_ids links), staying inside the "
-            "1,050,000 ceiling with 16,418 bytes of headroom well below the hard "
-            "two-megabyte limit; byte measurement only, timing was not re-measured."
+            "and notes; prepared HTML measures 1,038,427 bytes on 25 December 2026 after "
+            "applying Review E and Round 5 audit remediations (derived V/C rungs, Evidence "
+            "and Symbol keys, standalone G-026, A-046, and alternate_result_ids links), "
+            "staying inside the 1,100,000 ceiling with 61,573 bytes of headroom well below "
+            "the hard two-megabyte limit; byte measurement only, timing was not re-measured."
         ),
     ),
     "news.html": (

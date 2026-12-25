@@ -486,7 +486,12 @@
     const nLink = doc.createElement("a");
     nLink.href = item.caseHref;
     nLink.setAttribute("data-case", nStr);
-    nLink.setAttribute("aria-label", `n = ${nStr}: open its case record`);
+    nLink.setAttribute(
+      "aria-label",
+      isRecent
+        ? `n = ${nStr}, recent result: open its case record`
+        : `n = ${nStr}: open its case record`,
+    );
     nLink.textContent = nStr;
     nCell.append(nLink);
 
@@ -600,12 +605,7 @@
     fileLink.href = item.caseHref;
     fileLink.setAttribute("data-case", nStr);
     fileLink.textContent = item.recordLabel;
-    const recordLink = doc.createElement("a");
-    recordLink.className = "site-cell-quiet";
-    recordLink.href = item.caseHref;
-    recordLink.setAttribute("data-case", nStr);
-    recordLink.textContent = "Record";
-    recordsCell.append(fileLink, doc.createTextNode(" "), recordLink);
+    recordsCell.append(fileLink);
 
     tr.append(
       thumbCell,
@@ -637,7 +637,8 @@
       Number.isInteger(candidate.n) &&
       typeof candidate.status === "string" &&
       typeof candidate.caseHref === "string" &&
-      typeof candidate.recordLabel === "string"
+      typeof candidate.recordLabel === "string" &&
+      (candidate.recent === undefined || typeof candidate.recent === "boolean")
     );
   }
 

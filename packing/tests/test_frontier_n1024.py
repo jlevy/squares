@@ -406,6 +406,15 @@ def test_extended_frontier_html_budget_and_json_schema(
     assert by_n[1024]["recent"] is False
     assert by_n[1024]["isGrid"] is True
 
+    # Pose-bundle fallback without witness manifest also emits compact credits.
+    fallback_payload = render_frontier_page.build_extended_frontier_payload(
+        available_max_n=1024,
+        pose_bundle_files=built.files,
+    )
+    fallback_325 = next(row for row in fallback_payload["cases"] if row["n"] == 325)
+    assert len(fallback_325["upperCredit"]) <= 64
+    assert "Regularized drawing" not in fallback_325["upperCredit"]
+
     # 4. Script inventory and preview allowlist accept the extended build cleanly.
     _, failures = check_site_scripts.inventory(site_dir)
     assert failures == []
