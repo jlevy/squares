@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-25: six new issues, two watch reads, stage-7 follow-
 kind: epic
 status: in_progress
 priority: 1
-version: 22
+version: 23
 delegate: coord-1225
 labels:
   - result-import
@@ -30,11 +30,11 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-25T06:19:07.988Z
-updated_at: 2026-12-25T09:09:50.817Z
+updated_at: 2026-12-25T10:06:37.819Z
 started_at: 2026-12-25T06:21:01.374Z
 ---
 Pass of 2026-12-25 on branch claude/determined-rubin-yjfy2a from origin/main 7bbc704904 (sweep of 2026-12-25: 33 unowned, 115 stalled, 8 closeable, 60 not checked). Out of scope: issues 1432, 1434, 1435 and the 1279 comment, which draft PR jlevy/squares#1437 (claude/intake-records-1224g) carries. No compute cap set by the owner for this pass: no replay measured in CPU-hours.
 
 ## Notes
 
-09:10Z (hourly check): CI on 963b6800ca running. Lane H (lane-h-1225, worktree /home/user/wt-h, branch lane/h) dispatched on think-jwrg items 1-5; item 6 (#678) is the owner's. Tool defects from lane G filed as think-shwm. Stage 1-3 queue otherwise exhausted for this pass: #1443 and #1440 blocked on HTTP 403 attachments, #1446 on #1432 (PR 1437), s(521) on the owner.
+10:20Z: suite-c on 430fd39a35 failed the 45 s per-test backstop only (poster test 47.56 s); 2250374ecf splits it, pushed. Head 2250374ecf.
