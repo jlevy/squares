@@ -197,6 +197,25 @@ def test_cross_checks_enforce_e1_rigidity_e8_rungs_and_e26_roles() -> None:
     assert any("result_ids and alternate_result_ids overlap" in e for e in errs)
 
 
+def test_a_contributor_credit_names_a_contributor_and_a_result_of_its_row() -> None:
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    gen = _load_without_softschema("general-theorems.yaml")
+    qs = _load_without_softschema("open-questions.yaml")
+    assert (
+        validate_schemas.asymptotic_register_checks(asym, general_doc=gen, questions_doc=qs)
+        == []
+    )
+    credited = copy.deepcopy(gen)
+    g16 = next(r for r in credited["theorems"] if r["id"] == "G-016")
+    g16["contributor_credits"]["hiroaki-hosono"]["result_id"] = "T-250"
+    g16["contributor_credits"]["evan-daniel"] = {"label": "Lean", "result_id": "T-452"}
+    errs = validate_schemas.asymptotic_register_checks(
+        asym, general_doc=credited, questions_doc=qs
+    )
+    assert any("G-016" in e and "T-250, not one of the row's results" in e for e in errs)
+    assert any("G-016" in e and "'evan-daniel', not a contributor" in e for e in errs)
+
+
 def test_cross_checks_reject_missing_id_bypass_and_invalid_references() -> None:
     asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
     gen = _load_without_softschema("general-theorems.yaml")
@@ -368,6 +387,19 @@ def test_math_correctness_review_invariants() -> None:
     summary = family.leader_summary()
     assert f"{summary['hosono_first_beats_daniel']:,}" in defic_by_id["A-019"]["regime"]
     assert f"{summary['daniel_last_strict_win_vs_hosono']:,}" in defic_by_id["A-019"]["regime"]
+    runs = [
+        f"{lo}..{hi}" if lo < hi else str(lo)
+        for lo, hi in summary["daniel_sole_lead_runs_below_45"]
+    ]
+    led = f"at k = {', '.join(runs[:-1])}, and {runs[-1]};"
+    assert led in defic_by_id["A-019"]["regime"]
+    corollary = " ".join(defic_by_id["A-019"]["corollary"].split())
+    tie = summary["hosono_first_ties_daniel"]
+    assert f"from 40 to {tie - 1:,} but" in corollary
+    assert f"ties it first at {tie:,}, is first smaller at" in corollary
+    assert f"every k from {summary['hosono_permanent_strict_lead_from']:,}" in corollary
+    least = " ".join(defic_by_id["A-020"]["corollary"].split())
+    assert f"the family at {summary['fang_a_strictly_least_count']:,} of 42" in least
     assert f"{summary['daniel_last_tie_vs_hosono']:,}" in defic_by_id["A-019"]["regime"]
     assert f"{summary['fang_a_last_strict_win_vs_hosono']:,}" in defic_by_id["A-020"]["regime"]
     assert f"{summary['fang_a_last_tie_vs_hosono']:,}" in defic_by_id["A-020"]["regime"]

@@ -83,6 +83,8 @@ TAIL = 91
 HOSONO_TAIL = 145_265
 #: First k where the continuous inequality 25 k^{3/8} < 4 sqrt(2k - 7) holds algebraically.
 HOSONO_TAIL_CERT = 145_534
+#: The window over which the ledger counts where Theorem A is strictly the least.
+FANG_A_WINDOW = (42, 702_000)
 AMS = "[Arslanov et al.]"
 FANG = "[Fang excess theorem 2026-10-13]"
 RYU = "[squarepacker k2-minus-c-upper 2026]"
@@ -401,6 +403,7 @@ def leader_summary(*, upper_k: int = 1_000_000) -> dict[str, Any]:
     )
 
     hosono_beats_daniel_first: int | None = None
+    hosono_first_tie_daniel: int | None = None
     daniel_last_strict_vs_hosono = 0
     daniel_last_tie_vs_hosono = 0
     fang_a_last_strict_vs_hosono = 0
@@ -430,6 +433,8 @@ def leader_summary(*, upper_k: int = 1_000_000) -> dict[str, Any]:
             daniel_last_strict_vs_hosono = k
         else:
             daniel_last_tie_vs_hosono = k
+            if hosono_first_tie_daniel is None:
+                hosono_first_tie_daniel = k
         if fa < h:
             fang_a_last_strict_vs_hosono = k
         elif fa == h:
@@ -446,6 +451,29 @@ def leader_summary(*, upper_k: int = 1_000_000) -> dict[str, Any]:
     hosono_wins_vs_daniel_through_last_daniel_win = sum(
         1 for k in hosono_beats_daniel_ks if k <= daniel_last_strict_vs_hosono
     )
+
+    daniel_sole = [
+        k
+        for k in range(7, 45)
+        if daniel_layers(k)
+        < min(
+            item.value(k)
+            for item in STATEMENTS
+            if item.value is not None and k >= item.least_k and item.source_key != DANIEL
+        )
+    ]
+
+    # From TAIL the tail lemmas leave only Daniel, Hosono and Ryu's Theorem 1.6 values.
+    fang_a_least = 0
+    for k in range(FANG_A_WINDOW[0], FANG_A_WINDOW[1] + 1):
+        a = fang_theorem_a.theorem_a(k)
+        if a >= min(daniel_layers(k), wand125_theorem_1(k)):
+            continue
+        if a >= fang_theorem_a.RYU_THEOREM_1_6.get(k, a + 1):
+            continue
+        if k < TAIL and a >= min(k - 1, ryu_theorem_1_3(k), fang.theorem_two(k)):
+            continue
+        fang_a_least += 1
 
     fang_a_wins = 0
     daniel_wins = 0
@@ -466,6 +494,8 @@ def leader_summary(*, upper_k: int = 1_000_000) -> dict[str, Any]:
         "fang_a_first_sole_lead": fang_a_first_sole,
         "hosono_first_beats_ryu_1_4": hosono_beats_ryu14_first,
         "hosono_always_beats_ryu_1_4_from": last_non_hosono_ryu14 + 1,
+        "daniel_sole_lead_runs_below_45": _runs(daniel_sole),
+        "hosono_first_ties_daniel": hosono_first_tie_daniel,
         "hosono_first_beats_daniel": hosono_beats_daniel_first,
         "hosono_wins_vs_daniel_through_daniel_last_win": (
             hosono_wins_vs_daniel_through_last_daniel_win
@@ -474,6 +504,8 @@ def leader_summary(*, upper_k: int = 1_000_000) -> dict[str, Any]:
         "daniel_last_tie_vs_hosono": daniel_last_tie_vs_hosono,
         "fang_a_last_strict_win_vs_hosono": fang_a_last_strict_vs_hosono,
         "fang_a_last_tie_vs_hosono": fang_a_last_tie_vs_hosono,
+        "fang_a_strictly_least_range": list(FANG_A_WINDOW),
+        "fang_a_strictly_least_count": fang_a_least,
         "hosono_first_global_tie": hosono_first_global_tie,
         "hosono_first_strict_global_lead": hosono_first_strict_global_lead,
         "hosono_permanent_strict_lead_from": last_non_hosono_global + 1,

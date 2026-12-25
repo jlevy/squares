@@ -39,6 +39,18 @@ $defs:
     additionalProperties:
       enum: [author, formalization, verification, correction]
     description: Optional role overrides keyed by contributor slug for profile credits.
+  contributor_credits:
+    type: object
+    additionalProperties:
+      type: object
+      additionalProperties: false
+      required: [label, result_id]
+      properties:
+        label: {type: string, minLength: 1}
+        result_id: {type: string, pattern: '^T-[0-9]{3,}$'}
+    description: >-
+      What a contributor did when it is less than the row states: a label for their profile
+      credit, and the result of the row whose own rungs that credit carries.
   display_equation:
     type: object
     additionalProperties: false
@@ -90,6 +102,7 @@ properties:
         authors: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
         contributor_roles: {$ref: '#/$defs/contributor_roles'}
+        contributor_credits: {$ref: '#/$defs/contributor_credits'}
         year: {type: [integer, "null"]}
         status: {enum: [verified, elementary, analytic, reported, literature, adjacent, transient]}
         evidence_class: {$ref: '#/$defs/evidence_class'}
@@ -118,6 +131,7 @@ properties:
         corrected_by: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
         contributor_roles: {$ref: '#/$defs/contributor_roles'}
+        contributor_credits: {$ref: '#/$defs/contributor_credits'}
         year: {type: [integer, "null"]}
         status: {enum: [refuted, proof_flawed, unproved, repaired, phantom_constant, gap_recorded]}
         defect_ids:

@@ -200,6 +200,10 @@ def test_hosono_tail_lemma_and_leader_summary() -> None:
     assert summary["t163_strict_runs"] == [[15, 33], [36, 38]]
     assert summary["t163_ties_with_daniel"] == [34, 39]
     assert summary["fang_a_first_sole_lead"] == 45
+    assert summary["daniel_sole_lead_runs_below_45"] == [[7, 8], [10, 11], [35, 35], [40, 44]]
+    assert summary["hosono_first_ties_daniel"] == 143_117
+    assert summary["fang_a_strictly_least_range"] == [42, 702_000]
+    assert summary["fang_a_strictly_least_count"] == 70_263
     assert summary["hosono_first_beats_ryu_1_4"] == 8_469
     assert summary["hosono_always_beats_ryu_1_4_from"] == 9_030
     assert summary["hosono_first_beats_daniel"] == 143_652
