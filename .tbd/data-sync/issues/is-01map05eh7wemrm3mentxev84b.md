@@ -3,15 +3,19 @@ type: is
 id: is-01map05eh7wemrm3mentxev84b
 title: "Record fixes from the 2026-12-25 pass: 1143's replay owner, T-468's stale next_rung (1373), T-394's licence note (1226)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 2
+version: 3
+delegate: lane-h-1225
 labels:
   - result-import
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-25T07:03:09.607Z
-updated_at: 2026-12-25T07:05:15.699Z
+updated_at: 2026-12-25T09:02:46.230Z
+started_at: 2026-12-25T09:02:46.230Z
 ---
 Found by lane B of the 2026-12-25 intake pass (think-v1z3); each kept an issue open or needs a record edit:
 
