@@ -49480,7 +49480,8 @@ issues:
   title: 'Lean verification of s(18) = (7 + √7)/2 for arbitrary rotations: registration request'
   author: ViktorBystrov72
   opened: '2026-12-16'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: >-
@@ -49490,7 +49491,7 @@ issues:
     certificate) as T-451; Stage 4 blind review replayed the upper bound, full
     conditional reduction, and 149/187 classes in Lean 4.36.0 and nanoda_bin, while full
     replay of the remaining 38 classes is tracked under think-x6d4.
-  read_through: '2026-12-16T11:50:35Z'
+  read_through: '2026-12-25T06:45:46Z'
   results:
   - key: n18-exact-value-lean-formalization
     claim: >-
@@ -49518,6 +49519,19 @@ issues:
       id: T-451
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1293#issuecomment-8058788300
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n18-exact-value-lean-formalization
+      id: T-451
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-x6d4
   close_when: T-451 merges to main, deploys, and the closing Stage 7 reply is posted on GitHub 
     (full replay continues under think-x6d4).
   notes: >-
@@ -49610,11 +49624,24 @@ issues:
     Stage 5 registration on 19 December 2026: registered as T-451 (formalization,
     proves_kind: optimality, V0/C1, S5, second certificate formalizing T-383; full local
     replay tracked under think-x6d4). Zero third-party files in Git under OR-18.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225
+    (think-v1z3). The project's final comment (06:45:46Z, issuecomment-8058788300) was
+    posted from the jlevy account and the issue closed as completed a second later;
+    read_through moves to the comment. Its text is `check_requests --draft 1293` as
+    rendered on main at 7bbc704904, unedited. It names T-451 at V0/C1, reviewed, a
+    second certificate of a value case 18 holds, and think-x6d4 as the owner of the
+    remaining replay. Before it was posted, main's register and the deployed site (the
+    Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree:
+    the site's results row and result page read T-451 at V0/C1, reviewed. The answer
+    bead think-oe1o closes once the records pull request that marks this issue closed
+    has merged.
 - number: 1297
   title: Lean 4 proof of the eight optimal layouts for eleven squares (T-112, T-060)
   author: wand125
   opened: '2026-12-16'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: >-
@@ -49624,7 +49651,7 @@ issues:
     Registered at V0/C1 (S3, second certificate) as T-452; Stage 4 blind review rebuilt
     72/114 modules byte-for-byte (71 checked by leanchecker), while high-RAM replay of
     the remaining 42 witness-chain modules is tracked under think-r88c.
-  read_through: '2026-12-16T13:39:16Z'
+  read_through: '2026-12-25T06:45:49Z'
   results:
   - key: n11-optimality-and-eight-layouts-lean-formalization
     claim: >-
@@ -49653,6 +49680,19 @@ issues:
       id: T-452
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1297#issuecomment-8058789454
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n11-optimality-and-eight-layouts-lean-formalization
+      id: T-452
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-r88c
   close_when: T-452 merges to main, deploys, and the closing Stage 7 reply is posted on GitHub 
     (high-RAM witness-chain replay continues under think-r88c).
   notes: >-
@@ -49762,6 +49802,18 @@ issues:
     proves_kind: optimality, V0/C1, S3, unified second certificate formalizing T-060 and
     T-112; witness-chain replay tracked under think-r88c). Zero third-party files in Git
     under OR-18.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225
+    (think-v1z3). The project's final comment (06:45:49Z, issuecomment-8058789454) was
+    posted from the jlevy account and the issue closed as completed a second later;
+    read_through moves to the comment. Its text is `check_requests --draft 1297` as
+    rendered on main at 7bbc704904, unedited. It names T-452 at V0/C1, reviewed, a
+    second certificate of values case 11 holds, and think-r88c as the owner of the
+    remaining replay. Before it was posted, main's register and the deployed site (the
+    Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree:
+    the site's results row and result page read T-452 at V0/C1, reviewed. The answer
+    bead think-bx26 closes once the records pull request that marks this issue closed
+    has merged.
 - number: 1302
   title: 's(373) ≤ 19.800019930720: smaller certified upper bound'
   author: JoostdeWinter
@@ -49943,7 +49995,8 @@ issues:
   title: 's(k^2-6)=k for all k >= 11: registration request'
   author: pj-mathematician
   opened: '2026-12-16'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: >-
@@ -49955,7 +50008,7 @@ issues:
     formalization T-428 at V0/C1 (S5) with full ~1,700 CPU-h certificate build deferred
     under think-gyoy. A 18 December 2026 follow-up comment links k2minus6-k9 extending to
     k >= 9 (not yet reviewed).
-  read_through: '2026-12-18T17:00:00Z'
+  read_through: '2026-12-25T06:45:52Z'
   results:
   - key: exact-values-k2-minus-6-all-k-from-11-lean
     claim: >-
@@ -49983,6 +50036,19 @@ issues:
       id: T-428
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1306#issuecomment-8058790534
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-values-k2-minus-6-all-k-from-11-lean
+      id: T-428
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-gyoy
   close_when: >-
     T-428 (V0/C1, S5; full Lean build tracked under think-gyoy) merges to main, deploys,
     and the closing Stage 7 reply is posted on GitHub (noting the 18 December k2minus6-k9
@@ -50001,6 +50067,20 @@ issues:
     18 December (#issuecomment-7846508710) links k2minus6-k9 extending the Lean
     formalization to k >= 9 crediting de Winter (#1290) and Karakuş (#1309); outside this
     pinned v1.1.0 registration.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225
+    (think-v1z3). The project's final comment (06:45:52Z, issuecomment-8058790534) was
+    posted from the jlevy account and the issue closed as completed a second later;
+    read_through moves to the comment. Its text is `check_requests --draft 1306` as
+    rendered on main at 7bbc704904, with one sentence added, as close_when asks: that
+    the author's follow-up of 18 December (k2minus6-k9, the Lean proof extended to k >=
+    9) is noted in the T-428 record, which registers the pinned v1.1.0 only. It names
+    T-428 at V0/C1, reviewed, a second certificate, and think-gyoy as the owner of the
+    remaining replay. Before it was posted, main's register and the deployed site (the
+    Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree:
+    the site's results row and result page read T-428 at V0/C1, reviewed. The answer
+    bead think-uf7y closes once the records pull request that marks this issue closed
+    has merged.
 - number: 1309
   title: s(75) = 9 and s(k² − 6) = k for every k ≥ 9
   author: Hakkush-07
@@ -51464,7 +51544,8 @@ issues:
   title: Exact minimum and uniqueness for 28 unit squares, Lean 4 proof of optimality of Ellsworth’s packing
   author: FFMeat
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: FFMeat reports the exact value s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.82444461667405929...,
@@ -51475,7 +51556,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-23T17:00:53Z'
+  read_through: '2026-12-25T06:45:58Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -51514,6 +51595,25 @@ issues:
       id: T-465
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    beads:
+    - think-94pq
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -51650,7 +51750,18 @@ issues:
     ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
     registration. The status field is removed from that reply''s items, so that the record holds
     only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
-    recorded.'
+    recorded.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The
+    project''s final comment (06:45:58Z, issuecomment-8058792573) was posted from the jlevy account
+    and the issue closed as completed a second later; read_through moves to the comment. Its text is
+    `check_requests --draft 1357` as rendered on main at 7bbc704904 with the correction above
+    applied to the record, unedited. It names T-465 at V0/C1, reviewed, current, for both results,
+    and think-94pq as the owner of what remains, the licence terms (F4) among it. Before it was
+    posted, main''s register and the deployed site (the Pages deployment of 7bbc704904, 24 December
+    2026 at 20:31Z) were checked to agree: the site''s results row and result page read T-465 at
+    V0/C1, reviewed. think-94pq is both the answer bead and the bead that owns the rest of T-465''s
+    validation, so it stays open.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -53014,7 +53125,8 @@ issues:
   title: 's(30) = 6: a computer-assisted proof, open for review'
   author: JoostdeWinter
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports a computer-assisted proof that s(30) = 6, closing the open case n
@@ -53027,7 +53139,7 @@ issues:
     the pair exclusion, and says GPT-6.3 Astra did the work under his direction and Claude Opus 5.6 checked
     it. Hakan Karakuş (Hakkush-07) comments that he replayed the full computation at 1f41646 and reproduced
     both counts.'
-  read_through: '2026-12-23T17:00:38Z'
+  read_through: '2026-12-25T06:45:55Z'
   results:
   - key: n30-exact-value
     claim: 's(30) = 6: thirty unit squares, each free to rotate, do not fit in a square of side below
@@ -53056,6 +53168,19 @@ issues:
       verification: V3
       confirmation: C2
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1368#issuecomment-8058791527
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n30-exact-value
+      id: T-464
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    beads:
+    - think-af3u
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223) and its two
     comments. Credit name by the issue: Joost de Winter. The pin it asks for is JoostdeWinter/square-packing
@@ -53168,7 +53293,19 @@ issues:
     significance 5, registered by #1392, and this entry''s result carries it. Beside "zero defects":
     the first review''s major finding F1, as the note above records it, is that the search has one
     implementation and no certificates, which the reply''s own last paragraph gives as the reason
-    for C2. The reply stands as posted and nothing here corrects it.'
+    for C2. The reply stands as posted and nothing here corrects it.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The
+    project''s final comment (06:45:55Z, issuecomment-8058791527) was posted from the jlevy account
+    and the issue closed as completed a second later; read_through moves to the comment. Its text is
+    `check_requests --draft 1368` as rendered on main at 7bbc704904, unedited. It names T-464 at
+    V3/C2, current, in the draft''s words "replayed, short of confirmation: how it was re-verified
+    is not yet recorded", and think-af3u as the owner of what remains. Before it was posted, main''s
+    register and the deployed site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z)
+    were checked to agree on the id, the rungs and the position; the site labels the result
+    confirmed, its word for C2, where the draft says short of confirmation, its word for below C3.
+    think-af3u is both the answer bead and the bead that owns the rest of T-464''s validation, so it
+    stays open.'
 - number: 1369
   title: 's(n) verified upper bounds at 15 counts from refined public packings: registration request'
   author: cubres
@@ -53960,7 +54097,8 @@ issues:
     >= 22 fully in Lean (Lean 4): registration request'
   author: pj-mathematician
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-25'
   kind: result-report
   triage: done
   summary: 'Poojan Vachharajani (pj-mathematician) requests registration of four Lean 4 results from pj-mathematician/square-packing-proofs,
@@ -53974,7 +54112,7 @@ issues:
     Fable 5.2, Claude Opus 5.6 and GPT-6.2 Astra. The issue also asks that #1306 and #1331 be closed as
     completed and that this issue be closed once the four are registered, with the Lean replays tracked
     on the project''s side.'
-  read_through: '2026-12-23T17:00:55Z'
+  read_through: '2026-12-25T06:46:01Z'
   results:
   - key: n38-exact-value
     claim: 's(38) = 6 + sqrt 2 / 2 = 6.70710678...: Göbel''s packing of 38 unit squares is optimal, as
@@ -54041,6 +54179,37 @@ issues:
       id: T-467
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1375#issuecomment-8058793678
+    date: '2026-12-25'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n38-exact-value
+      id: T-466
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: lean-cells-317-477
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    - result: exact-family-k2-minus-5-k9-onwards-lean
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    - result: exact-family-k2-minus-7-k22-onwards-lean
+      id: T-467
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: second certificate
+    beads:
+    - think-5xc6
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223), in a second
     look after the pass that entered #1357 to #1373; it had no comment. The import bead is think-5xc6,
@@ -54192,7 +54361,18 @@ issues:
     ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
     registration. The status field is removed from that reply''s items, so that the record holds
     only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
-    recorded.'
+    recorded.
+
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The
+    project''s final comment (06:46:01Z, issuecomment-8058793678) was posted from the jlevy account
+    and the issue closed as completed a second later; read_through moves to the comment. Its text is
+    `check_requests --draft 1375` as rendered on main at 7bbc704904 with the correction above
+    applied to the record, unedited. It names T-466 at V0/C1, reviewed, current, and T-467 at V0/C1,
+    reviewed, a second certificate, and think-5xc6 as the owner of what remains of both. Before it
+    was posted, main''s register and the deployed site (the Pages deployment of 7bbc704904, 24
+    December 2026 at 20:31Z) were checked to agree: the site''s results rows and result pages read
+    T-466 and T-467 at V0/C1, reviewed. think-5xc6 is both the answer bead and the bead that owns
+    the rest of the validation, so it stays open.'
 - number: 1379
   title: 'Six strict lower bounds including s(832) > 28.9340142 and a wider contraction range for k² −
     d: registration request'
