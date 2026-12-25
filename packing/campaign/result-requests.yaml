@@ -58376,3 +58376,173 @@ issues:
     order against #1405 and whether one exact value is recorded with two proofs; the
     credit, the author's with Bentz's marks, de Winter's search, Karakuş's selectors and
     chelokot's library named; and retention of a release of about 9,000 files.
+- number: 1446
+  title: Göbel staircases and strips are never optimal above 586 squares
+  author: Hakkush-07
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Hakan Karakuş reports that every Göbel four-staircase packing, standard strip and longer
+    strip of more than 586 unit squares, with any number of upright extensions, fits in a
+    strictly smaller square, by the finite comparison and tilted-band proof of
+    Hakkush-07/square-packing at 182e923753df4b49286f67a5726b23400e8812ce, which states the
+    cutoff 688, and one more comparison, the packing of #1432 at 688, s(688) ≤
+    26.72688784323165700301 < 14 + 9√2. Main holds Göbel's constructions as the standing
+    sides at 586 and 688 and no statement about the families. Triage is pending: the source
+    is pinned, the 688 packing is in an attachment that was refused, and nothing is
+    retained, checked or registered.
+  read_through: '2026-12-25T07:07:03Z'
+  results:
+  - key: goebel-families-improvable-above-586
+    claim: >-
+      Every Göbel four-staircase packing (N = 2a(a + 1) + b² at side a + 1 + b/√2), standard
+      strip (N_m = m² − m + 3 + ⌊(m − 2)√2⌋ at side m + 1/√2) and longer strip, after any
+      number of upright extensions, with more than 586 squares, is beaten by a packing of
+      the same count in a strictly smaller square, in any orientations. The source proves it
+      with the cutoff 688, in Lean for sides of at least 100 and by exact finite comparisons
+      below; the issue lowers the cutoff to 586 with #1432's packing at 688, after which 38
+      counts remain, the largest 586.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing is checked or
+      run. The last comparison rests on #1432's packing at 688, whose attachment answered
+      HTTP 403 and which is itself unregistered. Kind, novelty, credit and review are the
+      owner's (think-shig).
+    queued: true
+    bead: think-shig
+  beads: [think-shig]
+  answer_bead: think-shig
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-shig, lane-f-1225,
+    under think-sy2r); the issue had no comment and no label when read at 07:27Z, and this
+    lane added the intake label at 07:28Z. No case label exists for 586, 636 or 688, and
+    none was made. The account Hakkush-07 (id 68596831, author association NONE) is Hakan
+    Karakuş, whose issues #1117, #1228, #1309, #1333 and #1424 this file holds.
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`). The head
+    of Hakkush-07/square-packing was still 182e923 (11:10:41Z on 24 December 2026,
+    "s(k^2-8)=k for k=19,20,21") at 07:20Z on 25 December, so the issue's pin is the head;
+    the watch read of 24 December through 182e923 names think-6vw5 (#1424). The material is
+    older than the pin: the Göbel comparison first appeared in f51bc3f (14:39:38Z on 23
+    December 2026, "non optimality of Göbel packings, and general upper bound
+    construction"), with the outer-layer paper in a7010df, and both are watch reads held on
+    think-c2ve; SquarePacking/Finite/Goebel/Cutoffs.lean is unchanged since f51bc3f and
+    results/goebel-packings.md since e00f2f5. At 182e923: the paper
+    papers/smaller-squares-for-goebel-packings.pdf, 312,861 bytes, SHA-256
+    743e0a6a7930809d237858e1fa1e50e068b14a1d98da33e88bc9cb52568b7429, with its tex (22,557
+    bytes); results/goebel-packings.md (22,341 bytes); verification/external/goebel, 12
+    files, among them verify.py, unit_squares.py, witnesses.json (2,060,020 bytes) and
+    data/units.json (660,172 bytes, SHA-256
+    4ba79fbe38fa1561edf44bdf4549b85141cc3ad16b627219fc0ba64c763005a7); 24 Lean modules under
+    SquarePacking/Finite/Goebel/. Licences by the README: Apache-2.0 for code and Lean, CC
+    BY 4.0 for the papers, the results pages and the data. Read: the issue, the results
+    page, the paper's abstract and Theorems 1 to 4 in the tex, the folder README,
+    Cutoffs.lean, and the counts and sides of units.json and credits.csv; nothing retained
+    and nothing run.
+
+    What is new. The pinned source states 688 everywhere: the abstract ("with more than 688
+    tiles"), Theorem 1's table (four staircases N > 688, standard strip N > 586, longer
+    strip all counts, unrestricted), and the Lean theorem Family.cutoffs at Cutoffs.lean
+    line 116, "(688 < n → minimumSide n < L) ∧ (1309 < n → side 3 n < L) ∧ (1311 < n → side
+    2 n < L)", whose hypothesis CutoffChecks is the finite data checked outside Lean. Its
+    page says "Whether s(688)<14+9√2 remains open here." The cutoff 586 is stated only in
+    the issue: "The pinned revision still states the earlier common cutoff 688. The
+    improvement to 586 follows by the single extra comparison above", and "The 586 corollary
+    has not yet been incorporated into that formalization." The page's 39 counts left by the
+    comparison: four staircases 5, 40, 65, 89, 124, 148, 233, 265 and 688; standard strips
+    5, 10, 27, 38, 52, 67, 104, 125, 149, 174, 201, 231, 296, 331, 369, 408, 493 and 586;
+    longer strips none; from extensions 82, 101, 122, 145, 170, 173, 197, 200, 226, 257,
+    290, 325 and 362. Removing 688 leaves 38, as the issue says.
+
+    The comparison at 688 rests on #1432's packing, which this file does not hold: #1432 is
+    at triage pending in another session's draft pull request, jlevy/squares#1437, not
+    merged, and this lane did not read #1432 or that pull request. The issue cites
+    https://github.com/user-attachments/files/36808288/Squares-34.zip, file
+    certificates/n688.pin, SHA-256
+    97bf915876181234048358cdc660c98465aa789c394c247ae6f8080949216539; one request on 25
+    December 2026 answered HTTP 403 ("sessions are bound to their configured repositories"),
+    so the digest is not measured and the packing is unretrieved. Its side is
+    2672688784323165700301/10^20, below 14 + 9√2 = 26.7279220614 by 1.0342e-3 by this lane's
+    arithmetic. Credit, by the issue: sigmaborov (layout), emanuelemiranda (coordinates),
+    goodpjw2008's Kaggle dataset version 275 (CC BY 4.0, not fetched), and Joost de Winter,
+    who reported it and the certificate.
+
+    The issue, as stated and not checked. The replay `python3 -IBu
+    verification/external/goebel/verify.py --tiles` "checks 179 packings containing 546,441
+    tiles. Of 16,254 family, base and extension choices, the upright grid improves 6,159 and
+    the other certificates improve 10,045. Only 50 choices remain"; for 688, verify.py and
+    verify_vertices.py of Squares-34 pass, with "an additional integer check of the same
+    coordinates" over four walls and 236,328 pairs, which "shares the original family
+    enumeration and the same packing data." The 179 are 140 rectangle certificates, 38
+    layouts adapted from goodpjw2008's Kaggle dataset version 265 (23 December, CC BY 4.0,
+    credited row by row in data/credits.csv) and the 1,309-square construction. Credit:
+    "Please credit Hakan Karakuş for the family comparison." AI use: "ChatGPT and Codex
+    assisted with the mathematics, computation, checks and writing."
+
+    What main holds, as facts at the pass branch. Göbel's 1979 families are on main as
+    constructions: T-472 (V3, Göbel's Q(√2) packings at 38, 40, 52, 65 and 82), T-501 (V3,
+    his Table 1 bounds) and, beyond 324, devtools.goebel_construction, which sets the
+    standing side where nothing beats it. Exact values at counts the comparison leaves: s(5)
+    T-237, s(10) T-470 and s(27) T-367, with T-466 (V0) at 38 and T-450's restricted
+    staircase theorem at 38. The record holds no statement on whether the families are
+    optimal at large counts; #1228's Lean result that thirteen tiles of Göbel's 65-square
+    staircase prevent compression was recorded as not registered. In the 324 cases the
+    reported upper bound is Göbel's at 5, 10, 27, 38, 40, 52, 65 and 82 by found_by, all
+    among the 39. In the partition, by the manifest of corpus/n-325-1024/witnesses/v1
+    fetched by lane A on 25 December 2026 (749,613 bytes, SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5), the standing side is
+    Göbel's construction at 331, 369, 408, 449, 493 and 586 (strips) and 636 and 688
+    (staircases), and Friedman's at 368. So within 1024 the claim concerns, above 586, only
+    636 and 688, and the theorem's reach is beyond the record's horizon.
+
+    A consequence the issue does not mention. 449 (the strip at m = 21) and 636 (the
+    staircase (a, b) = (12, 18)) are not among the 39, so the comparison beats Göbel's side
+    there, and main's standing side at both is Göbel's. The layouts of units.json give
+    s(449) ≤ 21.706744279613, 3.625e-4 below 21 + 1/√2 (origin jazivxt by credits.csv), and
+    s(636) ≤ 25.727250684606, 6.714e-4 below 13 + 9√2 (origin katsudonchan, with
+    sigmaborov's polish). In all, 13 of the 38 layouts lie below main's standing side, at
+    377, 401, 449, 489, 636, 740, 741, 750, 873, 965, 973, 974 and 975, by 2.4e-6 at 741 to
+    5.9e-3 at 377, and the other 25 lie between 7.6e-9 and 1.0e-8 above it, by this lane's
+    comparison of each layout's W/10^15 with the manifest's side (the scale is
+    unit_squares.py's P = 10**15). These are other people's public packings, which the page
+    uses as inputs and of which it says "These comparisons make no claim of priority or
+    optimality". Each of the 13 is a count of an open report, by a search of their entries:
+    #1369 at 636 (25.727251868562, 1.184e-6 above the layout), #1422 at 449, 489 and 740,
+    #1362 at 740, 873 and 975, and #1279 at the other seven; #1432's counts were not read.
+    The order is the report-order ledger's.
+
+    The release's other claims, not in the issue and not checked: the restricted cutoffs (at
+    most three orientations, N > 1309, 1037 and 582; at most two, N > 1309, 1311 and 1309),
+    and s_3(N_m) ≤ m + 0.702259 for m ≥ 33 with s_2 bounds for m ≥ 37; s(1309) ≤ 36.651401 <
+    19 + 25/√2, s(m² + 13) ≤ m + 0.651401 for m ≥ 36, s(1237) ≤ 35.666638353929, and a table
+    of 23 upper bounds from 861 to 9,465, all beyond 1024 but 861, where its 29.83608424 is
+    above main's 29.796130877 (GeiserX), as the page says; s_2(N) ≤ √N + 3/(2√N)^(1/3) and
+    s_3(N) ≤ √N + 1000/N^(1/5) for every N, and s_2(N) < √N + 1/2 for N ≥ 10,000; the
+    half-unit saving for unextended staircases; a theorem for a fixed finite set of
+    orientations; and, from a7010df's paper, that on a smaller board keeping 108 prescribed
+    cells of the 688 staircase at most 672 tiles fit, with a 668-tile construction. The
+    asymptotic and orientation statements are of the kind think-c2ve holds for this source.
+
+    Pricing: the replay is exact rational arithmetic in Python over 179 packings, its time
+    not stated; main's two exact routes (sqpack.verify and
+    devtools.check_rational_witness_independent) could decide the packings once converted,
+    and the 688 packing needs the attachment. No maintained tool here re-enumerates the
+    16,254 family, base and extension choices against a certificate list by the coverage
+    rule (k ≤ m, e ≥ d, 2(q + y)² < b²), so an independent check of the 39 counts is a W7
+    slice. A stage 4 mathematical review would read the paper's Sections 3 and 4 (the family
+    reductions and the tilted-band averaging for sides of at least 100) and the statements
+    of Family.cutoffs and CutoffChecks. Nothing here is measured in CPU-hours.
+
+    Open for the owner in think-shig, not decided: the kind, a theorem with an unbounded
+    parameter in one entry whose scope lists the record's cases (636 and 688 within 1024),
+    and its significance; novelty and order, the cutoff 688 in the source since f51bc3f
+    against 586 in the issue only, through #1432, and whether to wait for #1432's decision;
+    the 688 packing's retrieval and credit; whether the 449 and 636 layouts, and the other
+    eleven below main, enter the ledger; whether the release's other claims are imported or
+    stay a read on think-c2ve; the review and the W7 tool; and the credit, Hakan Karakuş for
+    the comparison with the public authors of credits.csv named and ChatGPT and Codex
+    disclosed.
