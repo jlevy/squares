@@ -53214,8 +53214,7 @@ issues:
       packing in goodpjw2008's Union Register v234, whose register credits Malyshev Danil and dennis6886,
       with contact polishing by goodpjw2008.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a refinement of a third party's public packing, the Kaggle source's licence
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a refinement of a third party's public packing, the Kaggle source's licence
       and retention, the kind of the result and how the earlier leaderboard score (Electric Weasle, coordinates
       not public) is recorded are the owner's, in think-f1qt.
     queued: true
@@ -53226,8 +53225,7 @@ issues:
       packing in goodpjw2008's Union Register v234, whose register credits jazivxt, JoeGun (jonathan1506)
       and venkateshwar jambula, with contact polishing by goodpjw2008.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a refinement of a third party's public packing, the Kaggle source's licence
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a refinement of a third party's public packing, the Kaggle source's licence
       and retention, the kind of the result and how the earlier leaderboard score (Max Gridnev, coordinates
       not public) is recorded are the owner's, in think-f1qt.
     queued: true
@@ -53364,7 +53362,17 @@ issues:
     entry reads as triage wrote it, and the reply names the partition''s publication as
     what the issue waits on. Whether the reply''s rung and acceptance become the record''s
     is the owner''s, with the questions above: triage stays pending, the two results stay
-    queued on think-f1qt, and nothing is registered.'
+    queued on think-f1qt, and nothing is registered.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r): not_registered no longer
+    says "no certificate has been checked here", a sentence kept from triage that the
+    review merged in pull request 1376 had made untrue; it now says that review checked
+    the packing exactly, by two routes that share no code (sqpack.witness.exact_verify
+    and the clean-room verifier of the #1318 packet, which shares no code with sqpack or
+    either source), and found it valid, and that no rung is registered and nothing is
+    adopted. No triage state, rung, bead or question changes. The sentence was never
+    posted on this issue, whose last reply, of 23 December, reported the verification,
+    so no reply is owed for it.'
 - number: 1360
   title: 's(30) ≥ 299/50 = 5.98: a computer-assisted lower bound'
   author: JoostdeWinter
@@ -53940,15 +53948,14 @@ issues:
     by the issue. It says all four sides are level with the Kaggle per-puzzle leaderboard of 21 December
     2026 within 3e-11, where others reached them earlier with coordinates that are not public, makes no
     priority claim over them, and says Claude Opus 5.6 did the work.'
-  read_through: '2026-12-25T07:48:36Z'
+  read_through: '2026-12-25T22:14:43Z'
   results:
   - key: n593-upper
     claim: s(593) <= 24.815407554092 (rounded up at 12 places), stated as 0.00214987 below the SquareMath
       value and 0.00053829 below the best public coordinates, starting from the public packing in prvsiyan's
       A Square Deal with a piece of the public 335-square packing (JoeGun); 49 squares changed position.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing built on third parties' public packings, their licences and retention,
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a packing built on third parties' public packings, their licences and retention,
       the kind of the result, how the earlier leaderboard score (Max Gridnev, coordinates not public)
       is recorded and whose report this is are the owner's, in think-zp5u.
     queued: true
@@ -53959,8 +53966,7 @@ issues:
       that the issue asks to use in its place: both ends of the diagonal band follow the end pattern of
       the public 534-square packing (JoeGun) and the middle was rebuilt; 55 squares changed position.'
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing built on third parties' public packings, their licences and retention,
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a packing built on third parties' public packings, their licences and retention,
       the kind of the result, how the earlier leaderboard score (Sunstone North Lab, coordinates not public)
       is recorded and whose report this is are the owner's, in think-zp5u.
     queued: true
@@ -53970,8 +53976,7 @@ issues:
       value and 0.00008810 below the best public coordinates, starting from the public packing in goodpjw2008's
       Union and Register Packings; 13 squares changed position.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing built on third parties' public packings, their licences and retention,
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a packing built on third parties' public packings, their licences and retention,
       the kind of the result, how the earlier leaderboard score (htnhtn, coordinates not public) is recorded
       and whose report this is are the owner's, in think-zp5u.
     queued: true
@@ -53981,8 +53986,7 @@ issues:
       value and 0.00050542 below the best public coordinates, starting from cosmorin's public packing;
       75 squares changed position.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing built on third parties' public packings, their licences and retention,
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a packing built on third parties' public packings, their licences and retention,
       the kind of the result, how the earlier leaderboard score (Max Gridnev, coordinates not public)
       is recorded and whose report this is are the owner's, in think-zp5u.
     queued: true
@@ -54014,6 +54018,16 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1365#issuecomment-8077693502
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n593-upper
+    - result: n735-upper
+    - result: n924-upper
+    - result: n925-upper
+    beads: [think-zp5u]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue was opened by the GitHub account JoostdeWinter641 (user id 142662415), not by JoostdeWinter
@@ -54175,7 +54189,33 @@ issues:
     lists none due, because replies_due returns nothing for an issue whose triage is
     pending once it has a reply, and think-zp5u''s note of lane J, which records that the
     follow-up is owed, was not read at that stage. It is posted with #1449''s follow-up
-    after pull request 1452 merges (stage 7).'
+    after pull request 1452 merges (stage 7).
+
+    The project''s follow-up of 25 December 2026 (22:14:43Z, issuecomment-8077693502),
+    owed since pull request 1451 for the answer of 07:48:36Z as the paragraph above
+    says, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    7e7cd0de4d was verified; read_through moves to it. Its text is `check_requests
+    --draft 1365` as rendered on main at 7e7cd0de4d with one paragraph added before the
+    link to main, "Your answer of 25 December": it thanks the author for confirming that
+    both accounts are his, says the record holds this as his own statement, and that
+    whether the two accounts are credited as one author is the owner''s question, with
+    nothing decided. As first posted, each result''s line said "no certificate has been
+    checked here", the sentence this entry''s not_registered kept from triage although
+    the review merged in pull request 1376 had checked the four packings exactly and the
+    reply of 23 December said so. At 22:16Z the reply was edited, with a visible note,
+    to the corrected text that not_registered now holds (next paragraph); the reply as
+    recorded is the edited one. It names no rung and no register id, so it does not
+    restate the V3 and C3 of 23 December, which the record does not hold.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r): not_registered no longer
+    says "no certificate has been checked here", a sentence kept from triage that the
+    review merged in pull request 1376 had made untrue; it now says that review checked
+    the packing exactly, by two routes that share no code (sqpack.witness.exact_verify
+    and the clean-room verifier of the #1318 packet, which shares no code with sqpack or
+    either source), and found it valid, and that no rung is registered and nothing is
+    adopted. No triage state, rung, bead or question changes. The reply of 22:14:43Z on
+    this issue had carried the old sentence and was edited to the new one (paragraph
+    above).'
 - number: 1366
   title: 's(464) ≤ 21.976800836198, s(509) ≤ 22.985368650718 and s(817) ≤ 28.983614747965: smaller certified
     upper bounds'
@@ -54198,8 +54238,7 @@ issues:
       value and 0.00232680 below the best public coordinates, by a pinwheel with a tilted core and four
       arms, the case k = 22 of n = k^2 - 20.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit, the public sources' licences and retention, the kind of the result, how the
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit, the public sources' licences and retention, the kind of the result, how the
       earlier leaderboard score (Cats and boxes, coordinates not public) is recorded and whose report
       this is are the owner's, in think-bpb5.
     queued: true
@@ -54209,8 +54248,7 @@ issues:
       value and 0.00073981 below the best public coordinates, by a pinwheel with a tilted core and four
       arms, the case k = 23 of n = k^2 - 20.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit, the public sources' licences and retention, the kind of the result, how the
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit, the public sources' licences and retention, the kind of the result, how the
       earlier leaderboard score (htnhtn, coordinates not public) is recorded and whose report this is
       are the owner's, in think-bpb5.
     queued: true
@@ -54221,8 +54259,7 @@ issues:
       Square Deal, which builds on work by JoeGun, Ross Wade and avazaku; sixteen squares moved by more
       than 0.05.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit, the public sources' licences and retention, the kind of the result, how the
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit, the public sources' licences and retention, the kind of the result, how the
       earlier leaderboard score (P = NP, coordinates not public) is recorded and whose report this is
       are the owner's, in think-bpb5.
     queued: true
@@ -54370,7 +54407,17 @@ issues:
     entry reads as triage wrote it, and the reply names the partition''s publication as
     what the issue waits on. Whether the reply''s rung and acceptance become the record''s
     is the owner''s, with the questions above: triage stays pending, the three results
-    stay queued on think-bpb5, and nothing is registered.'
+    stay queued on think-bpb5, and nothing is registered.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r): not_registered no longer
+    says "no certificate has been checked here", a sentence kept from triage that the
+    review merged in pull request 1376 had made untrue; it now says that review checked
+    the packing exactly, by two routes that share no code (sqpack.witness.exact_verify
+    and the clean-room verifier of the #1318 packet, which shares no code with sqpack or
+    either source), and found it valid, and that no rung is registered and nothing is
+    adopted. No triage state, rung, bead or question changes. The sentence was never
+    posted on this issue, whose last reply, of 23 December, reported the verification,
+    so no reply is owed for it.'
 - number: 1367
   title: 's(861) ≤ 29.795414630711: smaller certified upper bound'
   author: JoostdeWinter
@@ -54393,8 +54440,7 @@ issues:
       (upstream jazivxt); a search tried small pieces of other known packings at the places that fix the
       side and then optimized all positions and angles again. Eighteen squares moved by more than 0.05.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing that starts from a third party's public packing, that source's
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a packing that starts from a third party's public packing, that source's
       licence and retention, the kind of the result and how the earlier leaderboard score (Max Gridnev,
       coordinates not public) is recorded are the owner's, in think-13u1.
     queued: true
@@ -54516,7 +54562,17 @@ issues:
     reply names the partition''s publication as what the issue waits on. Whether the
     reply''s rung and acceptance become the record''s is the owner''s, with the questions
     above: triage stays pending, the result stays queued on think-13u1, and nothing is
-    registered.'
+    registered.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r): not_registered no longer
+    says "no certificate has been checked here", a sentence kept from triage that the
+    review merged in pull request 1376 had made untrue; it now says that review checked
+    the packing exactly, by two routes that share no code (sqpack.witness.exact_verify
+    and the clean-room verifier of the #1318 packet, which shares no code with sqpack or
+    either source), and found it valid, and that no rung is registered and nothing is
+    adopted. No triage state, rung, bead or question changes. The sentence was never
+    posted on this issue, whose last reply, of 23 December, reported the verification,
+    so no reply is owed for it.'
 - number: 1368
   title: 's(30) = 6: a computer-assisted proof, open for review'
   author: JoostdeWinter
@@ -54730,8 +54786,7 @@ issues:
       bound, every bound with coordinates in the open issues and the shortest public coordinates found,
       by at least 1e-8, and as a refinement of a public packing by a named author.'
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit between the Kaggle name the issue gives, the account that posted it and the
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked each of its packings exactly, by two routes that share no code, and found each valid; no rung is registered and nothing is adopted. Credit between the Kaggle name the issue gives, the account that posted it and the
       authors of the starting packings, the sources' licences and retention, the kind of each result and
       the report order at the counts other open issues hold are the owner's, in think-odhd.
     queued: true
@@ -54919,7 +54974,17 @@ issues:
     entry reads as triage wrote it, and the reply names the partition''s publication as
     what the issue waits on. Whether the reply''s rung and acceptance become the record''s
     is the owner''s, with the questions above: triage stays pending, the result stays
-    queued on think-odhd, and nothing is registered.'
+    queued on think-odhd, and nothing is registered.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r): not_registered no longer
+    says "no certificate has been checked here", a sentence kept from triage that the
+    review merged in pull request 1376 had made untrue; it now says that review checked
+    each of its packings exactly, by two routes that share no code
+    (sqpack.witness.exact_verify and the clean-room verifier of the #1318 packet, which
+    shares no code with sqpack or either source), and found each valid, and that no rung
+    is registered and nothing is adopted. No triage state, rung, bead or question
+    changes. The sentence was never posted on this issue, whose last reply, of 23
+    December, reported the verification, so no reply is owed for it.'
 - number: 1370
   title: 's(862) ≤ 29.812086455883: smaller certified upper bound'
   author: JoostdeWinter
@@ -54944,8 +55009,7 @@ issues:
       where the overlap was largest, and all positions and angles were then optimized again with one shared
       angle for squares of the same tilt. Sixty-two squares moved by more than 0.05.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing that starts from a third party's public packing, that source's
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a packing that starts from a third party's public packing, that source's
       licence and retention, the kind of the result and how the earlier leaderboard score (Kaggle teams,
       coordinates not public) is recorded are the owner's, in think-tunx.
     queued: true
@@ -55066,7 +55130,17 @@ issues:
     and the reply names the partition''s publication as what the issue waits on. Whether
     the reply''s rung and acceptance become the record''s is the owner''s, with the
     questions above: triage stays pending, the result stays queued on think-tunx, and
-    nothing is registered.'
+    nothing is registered.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r): not_registered no longer
+    says "no certificate has been checked here", a sentence kept from triage that the
+    review merged in pull request 1376 had made untrue; it now says that review checked
+    the packing exactly, by two routes that share no code (sqpack.witness.exact_verify
+    and the clean-room verifier of the #1318 packet, which shares no code with sqpack or
+    either source), and found it valid, and that no rung is registered and nothing is
+    adopted. No triage state, rung, bead or question changes. The sentence was never
+    posted on this issue, whose last reply, of 23 December, reported the verification,
+    so no reply is owed for it.'
 - number: 1371
   title: 's(932) ≤ 30.932447667953: smaller certified upper bound'
   author: JoostdeWinter
@@ -55091,8 +55165,7 @@ issues:
       the overlap was largest, and all positions and angles were then optimized again with one shared
       angle for squares of the same tilt. Twenty-one squares moved by more than 0.05.
     source: body
-    not_registered: Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for a packing that starts from a third party's public packing, that source's
+    not_registered: Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1376 checked the packing exactly, by two routes that share no code, and found it valid; no rung is registered and nothing is adopted. Credit for a packing that starts from a third party's public packing, that source's
       licence and retention, the kind of the result and how the earlier leaderboard score (Kaggle teams,
       coordinates not public) is recorded are the owner's, in think-989c.
     queued: true
@@ -55210,7 +55283,17 @@ issues:
     names the partition''s publication as what the issue waits on. Whether the reply''s
     rung and acceptance become the record''s is the owner''s, with the questions above:
     triage stays pending, the result stays queued on think-989c, and nothing is
-    registered.'
+    registered.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r): not_registered no longer
+    says "no certificate has been checked here", a sentence kept from triage that the
+    review merged in pull request 1376 had made untrue; it now says that review checked
+    the packing exactly, by two routes that share no code (sqpack.witness.exact_verify
+    and the clean-room verifier of the #1318 packet, which shares no code with sqpack or
+    either source), and found it valid, and that no rung is registered and nothing is
+    adopted. No triage state, rung, bead or question changes. The sentence was never
+    posted on this issue, whose last reply, of 23 December, reported the verification,
+    so no reply is owed for it.'
 - number: 1372
   title: 's(110) ≤ 10.994566127503: smaller certified upper bound'
   author: JoostdeWinter
@@ -59771,7 +59854,7 @@ issues:
     17.6980429293570371, and ties a Kaggle per-puzzle score that, by the issue, came first
     and has no public coordinates. Triage is pending: nothing is retained, checked or
     registered.
-  read_through: '2026-12-25T19:54:02Z'
+  read_through: '2026-12-25T22:14:43Z'
   results:
   - key: n295-upper-bound-q-sqrt2
     claim: >-
@@ -59805,6 +59888,13 @@ issues:
     date: '2026-12-25'
     by: jlevy
     kind: acknowledgement
+    reported:
+    - result: n295-upper-bound-q-sqrt2
+    beads: [think-oz4f, think-d0nk, think-zp5u, think-bpb5, think-3gdu, think-9g32]
+  - url: https://github.com/jlevy/squares/issues/1449#issuecomment-8077693313
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
     reported:
     - result: n295-upper-bound-q-sqrt2
     beads: [think-oz4f, think-d0nk, think-zp5u, think-bpb5, think-3gdu, think-9g32]
@@ -59923,6 +60013,15 @@ issues:
     `check_requests --report` lists none due, because replies_due returns nothing for an
     issue whose triage is pending once it has a reply, so this note and think-9g32 carry
     it.
+
+    The project's follow-up of 25 December 2026 (22:14:43Z, issuecomment-8077693313),
+    owed for the author's comment and the queued ask as the paragraph above says, posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 7e7cd0de4d was
+    verified (check_published_site, 11,066 of 11,066); read_through moves to it. Its
+    text is `check_requests --draft 1449` as rendered on main at 7e7cd0de4d, unedited.
+    It restates the one result as not registered and queued on think-9g32 with the
+    owner's questions in words, and lists the author's request under what is still
+    queued, as the owner's question with nothing decided.
 - number: 1450
   title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
   author: asa20261224
@@ -60140,7 +60239,7 @@ issues:
     three_lower_bounds_dec25 of JoostdeWinter/square-packing, with Gemini Neon, GPT-6.3
     Astra and Claude Opus 5.6 disclosed. The folder is retained at 4d6eee8 (pull request
     1451, think-jpdt); the bound is not registered.
-  read_through: '2026-12-25T20:35:24Z'
+  read_through: '2026-12-25T22:14:44Z'
   results:
   - key: s315-lower-bound
     claim: >-
@@ -60168,7 +60267,14 @@ issues:
     - think-6vw5
   beads: [think-jpdt]
   answer_bead: think-jpdt
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1453#issuecomment-8077693700
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: s315-lower-bound
+    beads: [think-6vw5, think-jpdt, think-tx37]
   close_when: The record registers the bound or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-jpdt, coord-1225, under
@@ -60212,3 +60318,13 @@ issues:
     guide fetched from the pin, since the packet pins the guides by digest under OR-18 and
     does not host them; the guide-free full mode is not priced (think-tx37, not run). The
     acknowledgement follows the merge of the pull request that carries this entry (stage 7).
+
+    The project's acknowledgement of 25 December 2026 (22:14:44Z,
+    issuecomment-8077693700), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 7e7cd0de4d was verified;
+    read_through moves to it. Its text is `check_requests --draft 1453` as rendered on
+    main at 7e7cd0de4d, unedited. It gives the claim and says the bound is not
+    registered: the folder is retained, no checker has been run, whether a result
+    resting on such a checker is registered before an audit is the owner's question
+    (think-6vw5), the registration waits on think-jpdt, and what will be checked is the
+    guided replay (think-tx37) and a review of the argument and checker.
