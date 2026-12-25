@@ -1862,8 +1862,8 @@ That, together with interval branch-and-bound (strategy 15), is where we would l
 > $n = 11$ research report ([`conventions.md`](../../../conventions.md) §7).
 > For the current asymptotic and general-theorem frontier—including Karakuş’s
 > review-audited Lean lower bounds $W(k + \tfrac{1}{2}) = \Omega(k^{3/5})$ and
-> $c^{\ast}(k) = \Omega(k^{3/8})$, Bian’s smooth-kernel $L^{5/9}$ Lean bound (`V3/C1`),
-> Hosono’s uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ (`#1249`), Evan Daniel’s
+> $c^{\ast}(k) = \Omega(k^{3/8})$, Bian’s smooth-kernel $L^{5/9}$ review-audited Lean
+> bound (`#1143`, unregistered), Hosono’s uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ (`#1249`), Evan Daniel’s
 > above-integer Lean bounds (`#1245`), the 2026 disproof report on Erdős Problem #106,
 > and open problems—see
 > [squaremath.org/asymptotics.html](https://squaremath.org/asymptotics.html) and the

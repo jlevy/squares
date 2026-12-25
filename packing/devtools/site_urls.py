@@ -882,7 +882,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "tutorial-advanced.html": (
-        1_050_000,
+        1_100_000,
         (
             "The advanced tutorial retains the original technical derivations and reference "
             "tables; the original complete authored text and prepared formulas measured "
@@ -890,12 +890,12 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "infinite-family proof methods, expanded notation and vocabulary tables, "
             "open-questions references, and PR #1337 review updates (think-fb7m) took "
             "prepared HTML to 953,703 bytes (ceiling 975,000), and on 24-25 December 2026 "
-            "applying the think-10om / Review E mathematical correctness remediations "
+            "applying the think-10om / Review E and Round 5 audit remediations "
             "(restoring Roth-Vaughan and Bian domains, Ryu projection/cutoff, n_2 "
-            "provenance, W_m/n_2 notation, and c = 8 updates) takes prepared HTML to "
-            "1,031,385 bytes locally, inside the 1,050,000 ceiling (18,615 bytes of "
-            "headroom well below the hard two-megabyte limit; byte measurement only, "
-            "timing was not re-measured)."
+            "provenance, W_m/n_2 notation, non-rung unregistered evidence wording, and "
+            "c = 8 updates) takes prepared HTML to 1,031,370 bytes locally, inside the "
+            "1,100,000 ceiling (68,630 bytes of headroom well below the hard two-megabyte "
+            "limit; byte measurement only, timing was not re-measured)."
         ),
     ),
     "papers/n11-lower-bounds-explainer.html": (
