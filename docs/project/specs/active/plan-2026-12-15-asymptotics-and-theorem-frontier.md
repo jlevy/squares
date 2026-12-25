@@ -23,15 +23,14 @@ rating definitions ([`epistemics.md`](../../../../epistemics.md)), or attributio
 ## Overview
 
 Until late 2026, the Squares Project treated “the frontier” as a table of finite counts
-$n = 1\ldots324$ (soon $1\ldots1024$). Every finite case has a structured record, a
-rendered case page, a row on `frontier.html`, and an entry in `results.html`. Asymptotic
-results, infinite-family theorems, structural theorems, and open questions have no
-equivalent home on `squaremath.org`. Pure asymptotic theorems currently appear only as
-dated announcements on `news.html` and `changelog.html` that point back to raw YAML on
-GitHub
+$n = 1\ldots324$. Every finite case had a structured record, a rendered case page, a row
+on `frontier.html`, and an entry in `results.html`. Asymptotic results, infinite-family
+theorems, structural theorems, and open questions had no equivalent home on
+`squaremath.org`. Pure asymptotic theorems appeared only as dated announcements on
+`news.html` and `changelog.html` that pointed back to raw YAML on GitHub
 ([`asymptotic-waste-bounds.yaml`](../../../../packing/frontier/asymptotic-waste-bounds.yaml)),
 while general theorems on compactness, algebraicity, Galois groups, rigidity, moduli
-spaces, continuous LP duality, and piercing are scattered across
+spaces, continuous LP duality, and piercing were scattered across
 [`results.yaml`](../../../../packing/frontier/results.yaml), the archived research
 chronicle
 ([`research-2026-10-01-s-n-program-chronicle.md`](../../research/research-2026-10-01-s-n-program-chronicle.md),
@@ -40,18 +39,19 @@ formerly `SYNOPSIS.md`), archived papers, and exploration notes.
 Between October and December 2026, the asymptotic and general-theorem record changed
 faster than any other part of the problem:
 
-- **Wasted space $W(x)$:** Hakan Karakuş’s Lean 4.36.0 proof (`#1117`, `V3/C3`) raised
-  the worst-case lower bound from Roth and Vaughan’s $1/2$ to $\Omega(k^{3/5})$
-  (refuting Erdős and Graham’s 1975 $O(x^{1/2})$ speculation and settling all three
-  Chung–Graham 2020 challenges), alongside Huilong Bian’s smooth-kernel $L^{5/9}$ Lean
-  4.35 proof (`#1143`, `V3/C1`) and Bui (2025) and McClenagan’s (2026) unformalized
-  $O(x^{3/5})$ upper bounds.
+- **Wasted space $W(x)$:** Hakan Karakuş’s Lean 4.36.0 proof (`#1117`, review-audited
+  and replayed locally, unregistered) raised the worst-case lower bound from Roth and
+  Vaughan’s $1/2$ to $\Omega(k^{3/5})$ (refuting Erdős and Graham’s 1975 $O(x^{1/2})$
+  speculation and settling all three Chung–Graham 2020 challenges), alongside Huilong
+  Bian’s smooth-kernel $L^{5/9}$ Lean 4.35 proof (`#1143`, review-audited, unregistered)
+  and Bui (2025) and McClenagan’s (2026) unformalized $O(x^{3/5})$ upper bounds.
   Karakuş also established the sharp finite-$k$ bound $W(k + \tfrac{1}{2}) \ge
   \tfrac{25}{4}$ for every $k \ge 6$ (`T-395`, `V3/C3`).
 - **Deficiency $c^*(k)$:** Sungjoon Ryu’s explicit $\log k$, $k^{1/4}$, and $k^{1/3}$
-  lower bounds (`V3/C1`) and Karakuş’s Lean 4.36.0 $\Omega(k^{3/8})$ lower bound
-  (`V3/C3`) met Hiroaki Hosono’s uniform $\lceil 25 K^{3/8}\rceil - 2$ upper bound for
-  every $K \ge 2$ (`#1249`, `V3/C1` with `C3`-grade clean-room checks), determining
+  lower bounds (review-audited, unregistered) and Karakuş’s Lean 4.36.0
+  $\Omega(k^{3/8})$ lower bound (review-audited and replayed locally, unregistered) met
+  Hiroaki Hosono’s uniform $\lceil 25 K^{3/8}\rceil - 2$ upper bound for every $K \ge 2$
+  (`#1249`, review-audited with clean-room checks, unregistered), determining
   $c^*(k) = \Theta(k^{3/8})$ while advancing the fixed-deficit ladder $s(k^2 - c) = k$
   to `V3/C3` through $c = 7$ (`c = 6` for all $k \ge 9$ via `T-421` and `T-424`–`T-427`,
   closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ by monotonicity alongside small-$k$
@@ -208,6 +208,10 @@ and pending intake items tracked in
 > `packing/frontier/asymptotic-waste-bounds.yaml`,
 > `packing/frontier/general-theorems.yaml`, and `packing/frontier/results.yaml` directly
 > rather than this historical snapshot.
+
+Where this inventory gives a rung to a theorem cited by issue number and no `T-NNN`, it
+is the reviewer’s reading at the cutoff.
+The registers hold those rows as `review_audited` and unregistered, with no rung.
 
 #### Actor 1: Wasted Space $W(x)$
 
@@ -465,12 +469,13 @@ places where the December 2026 verified record now supersedes his October 2026 s
 **Currency updates where our December 2026 record supersedes `problems.html`
 (2026-10-07/10):**
 
-- `SqrtWaste` ($W(s) = O(s^{1/2})$) is now **disproved** by Karakuş (`#1117`, `V3/C3`,
-  $\Omega(k^{3/5})$) and Bian (`#1143`, `V3/C1`, $\Omega_\delta(L^{5/9})$).
+- `SqrtWaste` ($W(s) = O(s^{1/2})$) is now **disproved** by Karakuş (`#1117`,
+  $\Omega(k^{3/5})$) and Bian (`#1143`, $\Omega_\delta(L^{5/9})$), both review-audited
+  and unregistered.
 - `CStarUnbounded` ($c^*(k) \to \infty$) has moved from a single unverified $\log k$
-  preprint to Ryu’s audited $0.06285\,k^{1/3}$ (`V3/C1`) and Karakuş’s Lean-verified
-  $\Omega(k^{3/8})$ (`V3/C3`), matched above by Hosono’s uniform
-  $\lceil 25 K^{3/8}\rceil - 2$ (`#1249`).
+  preprint to Ryu’s audited $0.06285\,k^{1/3}$ and Karakuş’s locally replayed Lean
+  $\Omega(k^{3/8})$, matched above by Hosono’s uniform $\lceil 25 K^{3/8}\rceil - 2$
+  (`#1249`).
 - `problems.html` still repeats Göbel’s folklore $10^{-100}$ constant for Roth and
   Vaughan (1978), which we proved absent from the primary paper (`D-092`).
 - Fixed-deficit proofs have advanced past Daniel’s October $c \le 4$ snapshot to `V3/C3`
@@ -792,9 +797,12 @@ followed by prose/tutorial updates and optional register unification.
     Infinite-Family Proof Methods section, split §8 Results and Open Questions into
     finite and asymptotic/general frontiers citing Evan Daniel’s open-problems page,
     update §9–§12).
-  - Site templates and front door: `tutorials-article.md`, `resources-article.md`,
-    `overview-article.md`, `about-article.md`, and `README.md` (leaving versioned
-    `packing-methods-article.md` untouched for its own release).
+  - Site templates and front door: `tutorials-article.md`, `resources-article.md`, and
+    `README.md` (leaving versioned `packing-methods-article.md` untouched for its own
+    release). `overview-article.md` and `about-article.md` gained only the renamed
+    Results Table link and the shared navigation entry.
+- [ ] Deferred to `think-dbxe`: the two-halves paragraphs on `overview-article.md` and
+  `about-article.md`, and the asymptotics reading trail on `papers-article.md` (§6).
 - [x] Run `devtools.check_math_markup`, `make format`, and `pprose-de-slop` /
   `pprose-common-edit` passes over every modified durable Markdown file.
 
