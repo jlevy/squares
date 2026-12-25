@@ -49,6 +49,10 @@ entries:
     ($6.94363044577 < s(43) \le 7$, $15.9645 \le s(248) \le 16$) until a replay or review
     lands. The release’s third claim, $s(521) = 23$, which issue 1405 reported first, waits
     on the owner’s decision on order and kind.
+  license: Apache-2.0
+  references:
+  - label: 'Retained source packet of Vachharajani’s Lean 4 proofs for s(43), s(248) and s(521), release v1.5.1 (issue 1444)'
+    target: packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
 - id: de-winter-t464-s30-audited
   date: '2026-12-23'
   title: 'Audited Computer-Assisted Proof for Thirty Squares, $s(30) = 6$ (T-464)'
@@ -112,7 +116,7 @@ entries:
       verified statement fidelity, checked the packing in Q(t), rebuilt all 86/86 kernel
       proof modules on standard axioms only, and recomputed 9/27 compiled evaluations;
       keeps n = 28 open on the verified lane while 18/27 evaluations (~11 to 15 CPU-hours)
-      and licence clarification remain pending.
+      remain pending.
   topics:
   - optimality
   - formalization
@@ -139,8 +143,9 @@ entries:
     non-evaluation modules and 5 test files rebuilt in Lean 4.36.0 on standard axioms only
     with zero escape tokens across all 121 files, C-emission digests matched on all 6
     computational modules, and 9 of 27 `decide +native` evaluations returned `true`.
-    Replaying the remaining 18 evaluations (about 11–15 CPU-hours) and clarifying the
-    upstream source license are the next steps toward verified confirmation.
+    Replaying the remaining 18 evaluations (about 11–15 CPU-hours) is the next step
+    toward verified confirmation. On 25 December 2026 `FFMeat` added the MIT licence at
+    `c3952fcc` (issue 1357).
   license: MIT
   references:
   - label: 'Blind Stage 4 mathematical review of FFMeat’s Lean 4 proof for s(28) (issue 1357)'
