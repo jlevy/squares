@@ -59745,7 +59745,7 @@ issues:
     17.6980429293570371, and ties a Kaggle per-puzzle score that, by the issue, came first
     and has no public coordinates. Triage is pending: nothing is retained, checked or
     registered.
-  read_through: '2026-12-25T14:03:51Z'
+  read_through: '2026-12-25T19:54:02Z'
   results:
   - key: n295-upper-bound-q-sqrt2
     claim: >-
@@ -59863,6 +59863,15 @@ issues:
     (decision 17); the credit, Joost de Winter for the packing with Claude Opus 5.6
     disclosed as its finder and the public 203 and 368 packings named as test inputs; and
     the licence, MIT by the repository's LICENSE.
+
+    The issue's one comment, read on 25 December 2026 at 20:05Z: at 19:54:02Z, after this
+    pass's acknowledgement (19:49:34Z), the account JoostdeWinter641 wrote "JoostdeWinter641
+    and JoostdeWinter are both my accounts. Please record them as one author, Joost de
+    Winter." With the JoostdeWinter account's "Yes, both accounts are mine" on #1365 at
+    07:48:36Z, each account has now said so from itself. It reports no result and changes
+    no claim. Recording the two accounts as one author stays decision 17 of the owner's
+    list on pull request 1451 (think-zp5u, think-bpb5, think-9g32) and is not decided
+    here.
 - number: 1450
   title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
   author: asa20261224
