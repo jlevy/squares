@@ -1178,10 +1178,18 @@ def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -
         render_overview.load_poster_1024_files(staged)
 
 
-def test_default_homepage_keeps_the_324_case_poster() -> None:
-    """The default homepage's Download PDF and Visuals card keep the 324-case poster. It
-    is the run's one shared render of `PAGES["index.html"]`, which is `overview_page()`."""
-    default_home = site_renders.page("index.html")
+@pytest.fixture(scope="module")
+def default_home() -> render_overview.Page:
+    """The run's one shared render of `PAGES["index.html"]`, which is `overview_page()`.
+
+    It is a module-scoped fixture, as `site_renders` asks, so the render is setup time
+    and no test here carries it in its own call time (18.5 s locally and 23.3 s on hosted
+    shard C when the test took it in its body, 2026-12-25)."""
+    return site_renders.page("index.html")
+
+
+def test_default_homepage_keeps_the_324_case_poster(default_home: render_overview.Page) -> None:
+    """The default homepage's Download PDF and Visuals card keep the 324-case poster."""
     assert overview_sections.PDF_1024_CARD_SPEC[0] not in default_home.html
     assert 'href="square-packings-324-2026-12-14-7477d6.pdf"' in default_home.html
 
