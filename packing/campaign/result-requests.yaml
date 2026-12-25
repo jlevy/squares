@@ -54167,7 +54167,15 @@ issues:
     person''s statement of identity enters the contributor records is think-3gdu''s (#1438).
     The question at 735, whether this packing replaces #1278''s or follows it by report
     order, and every other owner question above stay open. Triage stays pending and the
-    four results stay queued on think-zp5u.'
+    four results stay queued on think-zp5u.
+
+    Added on 25 December 2026 after review B of pull request 1452 (coord-1225, under
+    think-sy2r). Reading this comment into the entry owes the issue a follow-up, re-rendered
+    from main, which stage 7 of pull request 1451 did not post: `check_requests --report`
+    lists none due, because replies_due returns nothing for an issue whose triage is
+    pending once it has a reply, and think-zp5u''s note of lane J, which records that the
+    follow-up is owed, was not read at that stage. It is posted with #1449''s follow-up
+    after pull request 1452 merges (stage 7).'
 - number: 1366
   title: 's(464) ≤ 21.976800836198, s(509) ≤ 22.985368650718 and s(817) ≤ 28.983614747965: smaller certified
     upper bounds'
@@ -59788,8 +59796,8 @@ issues:
     source: https://github.com/jlevy/squares/issues/1449#issuecomment-8075074426
     bead: think-9g32
     note: >-
-      Asked by the issue's author on 25 December 2026 at 19:54:02Z. The owner's decision 17
-      on pull request 1451; nothing is decided here.
+      Whether the two accounts are recorded as one author is the owner's question; nothing
+      is decided here.
   beads: [think-9g32]
   answer_bead: think-9g32
   replies:
@@ -59909,7 +59917,12 @@ issues:
     which holds the question for this entry; think-3gdu (#1438) holds how a person's
     statement of identity enters the contributor records. Whether the two accounts are
     recorded as one author stays decision 17 of the owner's list on pull request 1451
-    (think-zp5u, think-bpb5, think-3gdu, think-9g32) and is not decided here.
+    (think-zp5u, think-bpb5, think-3gdu, think-9g32) and is not decided here. Reading the
+    comment into this entry, and queuing the request, owes the issue a follow-up after pull
+    request 1452 merges (stage 7), drafted from main with `check_requests --draft 1449`.
+    `check_requests --report` lists none due, because replies_due returns nothing for an
+    issue whose triage is pending once it has a reply, so this note and think-9g32 carry
+    it.
 - number: 1450
   title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
   author: asa20261224
