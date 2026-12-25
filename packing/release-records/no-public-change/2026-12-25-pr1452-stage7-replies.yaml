@@ -1,0 +1,26 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 for PR 1452 (think-sy2r, coord-1225): records in
+  packing/campaign/result-requests.yaml the three replies posted at 22:14Z on 25 December
+  2026 after the deploy of 7e7cd0de4d was verified (check_published_site, 11,066 of
+  11,066), each the check_requests draft from main at that commit: follow-ups on 1449 and
+  1365 and the acknowledgement of 1453, with a dated note each and read_through moved to
+  it. The 1365 reply carries one paragraph added to the draft, answering the author's
+  confirmation of both accounts, and was edited at 22:16Z to drop the sentence "no
+  certificate has been checked here", which the record kept from triage on 1359, 1365,
+  1366, 1367, 1369, 1370 and 1371 although the review merged in pull request 1376 had
+  checked those packings exactly; the same file now says so in those entries'
+  not_registered, with a dated note each. Registers no result, changes no triage state,
+  rung, register field, bead or claim status, and modifies no paper content or layout.
+  Against 7e7cd0de4d: devtools.compare_paper_renders rendered the survey into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the
+  tree at e29e45311d, which holds this record's change and the entries of lanes O and P
+  (1454, 1455 and the 1440 read-in), and once with 7e7cd0de4d's copy of
+  result-requests.yaml swapped in. Its 43 files are byte-identical across the three
+  renders. No PDF was printed. The paper keeps its current version (v0.2.7).
