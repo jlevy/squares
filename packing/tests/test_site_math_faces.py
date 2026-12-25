@@ -19,7 +19,13 @@ from typing import Any
 
 import pytest
 
-from devtools import render_case_pages, render_overview
+from devtools import (
+    overview_data,
+    overview_sections,
+    render_case_pages,
+    render_overview,
+    site_math,
+)
 from devtools.measure_site_pages import MATH_FACES
 from devtools.preview_site import MATH_FACE, press, serve, settle_math
 from tests import site_browser, site_renders
@@ -41,10 +47,25 @@ ROW_HEADLINE = re.compile(
 FORMULA = re.compile(
     r'<span class="kpress-math-semantic">(<math\b.*?</math>)</span>', re.DOTALL
 )
+#: A popover headline the writer marks as mathematics alone (`headline_math_face`), on a
+#: card's popover or a result row's: the headline's HTML.
+MARKED_HEADLINE = re.compile(
+    r'<p class="site-popover-value" data-math-face="serif"[^>]*>(.*?)</p>', re.DOTALL
+)
+#: A popover's headline element, whole, as `row_detail` writes it.
+HEADLINE_ELEMENT = re.compile(r'<p class="site-popover-value"[^>]*>.*?</p>', re.DOTALL)
 
 #: A walk's findings: the formulas set in the wrong face, and every formula counted by
 #: (surface, text face, math face).
 Walk = tuple[list[str], dict[tuple[str, str, str], dict[str, Any]]]
+
+
+def marked_formulas(page: str) -> int:
+    """The formulas in the popover headlines `page` marks as mathematics alone. The walk
+    counts formulas, one per `.kpress-math`, and a marked headline can hold more than one
+    (`is_all_math` takes two formulas with nothing between them), so this counts the same
+    things rather than the headlines."""
+    return sum(len(FORMULA.findall(headline)) for headline in MARKED_HEADLINE.findall(page))
 
 
 @pytest.fixture(scope="module")
@@ -170,9 +191,12 @@ def frontier_popover(browser: Any, served: str) -> Walk:
 def test_the_overviews_sans_surfaces_set_sans_math_and_its_math_headline_serif(
     overview: Walk,
 ) -> None:
-    """The overview's cards, notes, popovers and tables are sans text with sans math; a
-    popover headline that is mathematics alone is serif, each result row's whose summary
-    is one bound; and nothing is set wrongly."""
+    """The overview's cards, notes, popovers and tables are sans text with sans math; each
+    formula of a popover headline that is mathematics alone is serif, such as a result
+    row's whose summary is one bound; and nothing is set wrongly. How many such headlines
+    the page holds is a fact about the data, which can be none, so
+    `test_a_row_headline_of_math_alone_sets_its_math_serif` holds the serif half with one
+    the test writes itself."""
     wrong, rows = overview
     assert wrong == []
     for surface in ("card headline", "card note", "popover headline", "table cell"):
@@ -180,11 +204,9 @@ def test_the_overviews_sans_surfaces_set_sans_math_and_its_math_headline_serif(
         assert rows[(surface, SANS_TEXT, SANS_MATH)]["alone"] == 0, surface
     # The overview lists the register's most recent rows, so how many of their headlines
     # are mathematics alone is a fact about the data, read from the page as written: on
-    # 2026-12-25 T-530 and T-531 moved T-436's `s(19) = ...` off it and left none. Each
-    # one the writer marks is set serif and alone, and nothing else is.
-    marked = site_renders.html("index.html").count(
-        '<p class="site-popover-value" data-math-face="serif"'
-    )
+    # 2026-12-25 T-530 and T-531 moved T-436's `s(19) = ...` off it and left none. Every
+    # formula of a headline the writer marks is set serif and alone, and nothing else is.
+    marked = marked_formulas(site_renders.html("index.html"))
     headline = rows.get(("popover headline", SANS_TEXT, SERIF_MATH), {"count": 0, "alone": 0})
     assert headline["count"] == headline["alone"] == marked
     assert ("card headline", SANS_TEXT, SERIF_MATH) not in rows
@@ -257,6 +279,47 @@ def test_a_case_records_panels_set_sans_math(case_records: dict[int, Walk], n: i
         for key in rows
         if key[0].startswith("case") and key[2] != SANS_MATH and key not in allowed_serif_case
     ]
+
+
+def test_a_row_headline_of_math_alone_sets_its_math_serif(browser: Any, root: Path) -> None:
+    """The overview's serif half, whatever rows the register puts on the page. One result
+    row's headline becomes a lone formula, written by `row_detail` and prepared by
+    `site_math` as the page's own headlines are, and its real row trigger opens it. The
+    walk counts every formula of a marked headline serif and alone, this one included,
+    and finds nothing set wrongly. A marked headline whose math the site sets sans, or
+    the walk's failing to see it alone, fails here even on a page whose data marks none.
+    """
+    overview_html = site_renders.html("index.html")
+    target, headline = ROW_HEADLINE.findall(overview_html)[0]
+    plain = f'<p class="site-popover-value" id="{target}-title">{headline}</p>'
+    assert overview_html.count(plain) == 1
+    title = overview_data.math_html("n = 11")
+    assert overview_sections.is_all_math(title)
+    popover = overview_sections.row_detail(
+        target, name=target, trigger=target, label=target, title=title, body=""
+    ).popover
+    written = HEADLINE_ELEMENT.findall(popover)
+    assert len(written) == 1
+    assert overview_sections.SERIF_MATH in written[0]
+    # A fragment comes back behind a stylesheet of its own; the page links the site's.
+    style, prepared = site_math.prepare(written[0]).split("</style>", 1)
+    assert style.startswith("<style>")
+    assert 'data-site-math="serif"' in prepared
+    page = overview_html.replace(plain, prepared, 1)
+    assert marked_formulas(page) == marked_formulas(overview_html) + 1
+    site_renders.write(root, "index.html")
+    alone = root / "math-alone.html"
+    alone.write_text(page, encoding="utf-8")
+    wrong, rows = walk(
+        browser,
+        alone.as_uri(),
+        presses=(f'tr[aria-controls="{target}"] td.site-col-date',),
+        whole=False,
+        shown_popover=f"#{target}",
+    )
+    assert wrong == []
+    serif = rows[("popover headline", SANS_TEXT, SERIF_MATH)]
+    assert serif["count"] == serif["alone"] == marked_formulas(page)
 
 
 def test_the_walk_catches_serif_math_in_a_sans_headline(browser: Any, root: Path) -> None:
