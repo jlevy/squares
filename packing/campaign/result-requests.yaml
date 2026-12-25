@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-23'
+last_reviewed: '2026-12-25'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -58107,11 +58107,13 @@ issues:
     no unavoidable points and the central-disk theorem it rests on. A comment by Joost de
     Winter attaches a one-page shorter proof by GPT 6.3 Astra and says the disk theorem
     holds for every positive radius; on 25 December he declined Karimi's proposal of a
-    joint paper and left him free to use that proof, naming GPT 6.3 Astra. Main holds s(5)
-    and the local rigidity of Göbel's packing at fixed side, and says global uniqueness is
-    not established. Triage is pending: both PDFs were refused, and nothing is retained,
-    checked or registered.
-  read_through: '2026-12-25T07:48:18Z'
+    joint paper and left him free to use that proof, naming GPT 6.3 Astra. Later that day
+    Karimi accepted that credit, set out what he claims as new and asked whether three
+    materials would do for registration, and de Winter agreed to the note's inclusion.
+    Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
+    global uniqueness is not established. Triage is pending: both PDFs were refused, and
+    nothing is retained, checked or registered.
+  read_through: '2026-12-25T12:11:28Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -58226,6 +58228,36 @@ issues:
     paper and lets Karimi use the proof there. Whether a later version of Karimi's preprint
     carries it is not stated, and the record would read that version once one is pinned.
     Nothing is decided here.
+
+    Two later comments of 25 December 2026, read that day (think-t8bk, review B3 of pull
+    request 1445); read_through moves to the second. Karimi's (12:05:31Z,
+    issuecomment-8065516505) says he has reviewed the one-page note and is "happy to use it
+    in the manuscript with the requested credit to GPT 6.3 Astra", and sets out the
+    contributions "for the record": "The classical value \(s(5)=2+1/\sqrt{2}\), Göbel's
+    construction, and the classical optimality proof are not claimed as new"; "My proposed
+    contribution is the alternative analytic lower-bound argument, the central-disk
+    theorem, and the global uniqueness/equality-case classification"; and the note "gives
+    a shorter proof based on the quadrant argument and extends the central-disk theorem to
+    all \(r>0\), with the same equality cases", which he will cite. He then asks "whether
+    the following materials would be sufficient" for registration: "1. The preprint", at
+    the address above; "2. The one-page proof" de Winter attached, "with credit to GPT 6.3
+    Astra"; and "3. A short verification note clarifying Lemma 6 and its equality case, and
+    explicitly separating the classical result from the new uniqueness classification",
+    which the issue does not yet hold. He offers more detail "especially on the equality
+    case in Lemma 6 and on the relation to T-237, T-012, and T-014", gives his ORCID again,
+    0009-0004-1055-8267, and repeats "Please credit: Mohsen Karimi". De Winter's
+    (12:11:28Z, issuecomment-8065664528) reads in full: "Thank you, Mohsen. The credit is
+    fine with me, and I have no objection to including the one-page note in the
+    registration." Neither reports a new result, states a side or carries an attachment.
+    Against the record, as facts: the scope Karimi states is the body's, in the two claims
+    above, with the wider disk theorem credited to the note; the preprint is still
+    unpinned and nothing was fetched by this read. Karimi's question is put to the
+    project, and a reply answers it, so it is not entered as an ask: the reply due, which
+    think-52j2 owns, owes the answer once pull request 1445 merges, and nothing was posted
+    on the issue. Whether those three materials suffice, which of them the record cites,
+    and how the note and its wider theorem are credited, in the light of both comments,
+    are the owner's in think-52j2, with the questions above. No claim, triage, pricing or
+    bead changes.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
