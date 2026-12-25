@@ -16,7 +16,7 @@ reason: >-
   request 1445 (think-x7oz), which found that none named it. Against 2250374ecf, the
   parent of ccad947c88: devtools.compare_paper_renders rendered the survey into empty
   site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
-  from the tree at 51e3352be7 and once with that commit's copy of result-requests.yaml
+  from the tree at 51e3352be7 and once with 2250374ecf's copy of result-requests.yaml
   swapped in, which also covers lane I's triage of #1447 and #1448 and the #1440 read-in
   of 2026-12-25-think-5plg-review-a-b-record-fixes. Its 43 files are byte-identical across
   the three renders. No PDF was printed. The paper keeps its current version (v0.2.7).
