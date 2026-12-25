@@ -30124,12 +30124,12 @@ issues:
   opened: '2026-11-06'
   state: open
   kind: other
-  triage: pending
+  triage: done
   summary: >-
     The registration template with nothing filled in: the title is the template's ":
     registration request" with no counts, and every section (credit name, claim,
     certificate, checking, lineage, AI assistance) is the template's placeholder text. It
-    reports no result yet, so there is nothing to triage or to label for intake.
+    reports no result, so there is nothing to import or to label for intake.
   read_through: '2026-11-06T22:36:00Z'
   results: []
   beads:
@@ -30154,13 +30154,22 @@ issues:
     DOI, and the credit name, and says #919 looks like a duplicate whose follow-up is here.
     Triage stays pending until the author answers; no `intake` label is added, since no item
     for intake has been reported.
+
+    Triage, read-only, on 25 December 2026 (lane-d-1225, think-x8t4, the intake pass of
+    that day, think-sy2r), 49 days after the acknowledgement. On GitHub the body is still
+    the template's placeholder text in every section, unedited since the issue was opened
+    (its last update is the acknowledgement, at 22:59:37Z on 6 November), the
+    acknowledgement is its only comment, and it carries no label. There is no claim to pin,
+    list, map or price, so triage is done with no result. The author has not answered the
+    acknowledgement's request. The close for want of a submission that close_when allows,
+    with a final comment, is the pass's to decide and post.
 - number: 919
   title: ': registration request'
   author: adnuubhai-ux
   opened: '2026-11-06'
   state: open
   kind: other
-  triage: pending
+  triage: done
   summary: >-
     A duplicate of #918: the same empty registration template, opened by the same author six
     seconds later, with every section the template's placeholder text and no result.
@@ -30183,6 +30192,12 @@ issues:
     6 November (intake lane L54) points the author to #918. It is left open: neither the
     runbook (campaign/result-import.md, stage 7, which closes an issue once answered) nor
     any entry here closes a duplicate submission, so closing it waits on that being decided.
+
+    Triage, read-only, on 25 December 2026 (lane-d-1225, think-x8t4): the body is still the
+    template's placeholder text, unedited since 6 November, the acknowledgement is its only
+    comment, and it carries no label. No result, so triage is done. close_when leaves the
+    close to the owner or a pass; it can close with #918 for want of a submission, which
+    needs no rule for duplicates.
 - number: 921
   title: Clarification of reuse terms for third-party numerical packing witnesses
   author: nicolasalonsof84-a11y
@@ -39359,8 +39374,30 @@ issues:
     readback. The source's verifier reads the larger 5,186-row archive. Report
     order, submitted-subset replay, replay pricing and publication remain on
     think-1tkk under think-llit.
-  read_through: '2026-11-17T22:27:56Z'
-  results: []
+  read_through: '2026-11-22T22:50:08Z'
+  results:
+  - key: above1000-rows
+    claim: >-
+      2,837 upper bounds s(n) <= S at n = 1,036 to 9,928, one per count, each the exact
+      rational side of the claim table of above1000/ in JoostdeWinter/square-packing at
+      cc20a26845789c2502950041c26709eda8a71081, rounded upward.
+    source: body
+    not_registered: >-
+      Above 1024, so rows of source-coverage.yaml once think-llit's walk above 1024
+      records them (the owner's D1 of 23 October 2026), not register entries. The 22
+      November census (think-1tkk) matched all 2,837 rows to the 65-file tree
+      45bb618cdfb7787f241bfc43629674824af2b51f at the pin and found each rounded upward;
+      592 of them are derived rows whose 395 parents are all claimed rows. The files are
+      in external custody, not in Git, staged as one archive of 4,484,512 bytes. Some
+      rows are table entries of a two-band family (bands/bounds.csv), not certificate
+      files, so D2 applies: a maintained checker decides each from its recipe. Which
+      maintained checker reads each of the source's families, the replay's price and
+      report order against every other report at these counts are the walk's, and none
+      is measured yet.
+    queued: true
+    bead: think-1tkk
+    blocked_on:
+    - think-llit
   beads:
   - think-1tkk
   answer_bead: think-1tkk
@@ -39371,6 +39408,19 @@ issues:
     kind: follow-up
     reported: []
   close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Lane d of the intake pass of 25 December 2026 (lane-d-1225, think-x8t4) entered the
+    issue's one result as queued on think-1tkk, held on the walk above 1024
+    (think-llit), from this entry's summary, the 18 November watch read of cc20a26, the 22
+    November census and its reply, and the review of #1113
+    (docs/project/reviews/review-2026-12-02-urim-1113-n6257.md), which read above1000/ at
+    the pin and decided its row at 6,257. The project's reply of 22 November
+    (issuecomment-7087114402) is the issue's only comment, and read_through moves to it.
+    Triage stays pending: that pass could not read the issue body, so the claims it
+    states beyond the 2,837 rows, and any ask, are not listed here. Stage 1 still owes
+    that read, the replay's price and the checker for each family; the source's own
+    verifier reads all 5,186 rows of the archive, 2,349 more than the issue claims, and
+    whether any of those is a claim in scope is the same read's to say.
 - number: 1037
   title: 'Exact certificates for GeiserX''s published packings of 202, 204, 210, 263, 264, 295 and
     297 (pointer)'
@@ -47388,7 +47438,7 @@ issues:
   opened: '2026-12-16'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports eleven exact rational packings with sides below the
     SquareMath values of 16 December 2026 at n = 343, 421, 556, 707, 735, 876, 912,
@@ -47411,10 +47461,17 @@ issues:
       arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not yet retained, and the certificate
-      has not been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 18.973352742316, the
+      first version, at 52aabe5, the issue body's. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. Credit, the kind of the result, the
+      Kaggle comparison, the retention and licence of the inputs and whether an earlier
+      version is recorded stay open for the owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n421-upper
     claim: >-
       s(421) <= 20.969502679609 (ceiling at 12 places), stated as 0.002840716198 below
@@ -47422,14 +47479,18 @@ issues:
       arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The author's comments of 16 December replace this count's
-      certificate and witness twice: the first (09:02:47Z) states s(421) <=
-      20.967154020954, and the second (10:15:56Z) states s(421) <= 20.967154020948
-      (rounded upward at 12 places), 0.005189374860 below the current bound; the side
-      above is the issue body's. The source files are not yet retained, and no
-      certificate has been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 20.967154020948, the
+      third version, at 8a6dbbf (the comment of 10:15:56Z); the body's 20.969502679609 and
+      the first comment's 20.967154020954 are the two before it. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. Credit, the kind of the result, the
+      Kaggle comparison, the retention and licence of the inputs and whether an earlier
+      version is recorded stay open for the owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n556-upper
     claim: >-
       s(556) <= 23.991916564342 (ceiling at 12 places), stated as 0.003547769691 below
@@ -47437,10 +47498,17 @@ issues:
       arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not yet retained, and the certificate
-      has not been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 23.991916564342, the
+      first version, at 52aabe5, the issue body's. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. Credit, the kind of the result, the
+      Kaggle comparison, the retention and licence of the inputs and whether an earlier
+      version is recorded stay open for the owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n707-upper
     claim: >-
       s(707) <= 26.993335579635 (ceiling at 12 places), stated as 0.001789565798 below
@@ -47448,13 +47516,20 @@ issues:
       arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The author's comment of 16 December (09:02:47Z) replaces this
-      count's certificate and witness and states s(707) <= 26.993277762041 (rounded
-      upward at 12 places), 0.001847383392 below the current bound; the side above is
-      the issue body's. The source files are not yet retained, and neither certificate
-      has been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 26.993277762041, the
+      second version, at 84c3620 (the comment of 09:02:47Z); the body's 26.993335579635 is
+      the first. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. A later report states a smaller side
+      here, #1390 at 26.991645109444; the report-order ledger decides at stage 3 which is
+      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      licence of the inputs and whether an earlier version is recorded stay open for the
+      owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n735-upper
     claim: >-
       s(735) <= 27.598709869299 (ceiling at 12 places), stated as 0.001532416016 below
@@ -47464,10 +47539,19 @@ issues:
       reference.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not yet retained, and the certificate
-      has not been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 27.598709869299, the
+      first version, at 52aabe5, the issue body's. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. A later report states a smaller side
+      here, #1365 at 27.596043116632; the report-order ledger decides at stage 3 which is
+      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      licence of the inputs and whether an earlier version is recorded stay open for the
+      owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n876-upper
     claim: >-
       s(876) <= 29.989275671722 (ceiling at 12 places), stated as 0.004082037718 below
@@ -47475,15 +47559,18 @@ issues:
       arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The author's comments of 16 December replace this count's
-      certificate and witness three times: the first (09:02:47Z) states s(876) <=
-      29.989254497074, the second (10:15:56Z) states s(876) <= 29.989254462627, and
-      the third (17:44:49Z) states s(876) <= 29.989254462592 (rounded upward at 12
-      places), 0.004103246848 below the current bound; the side above is the issue
-      body's. The source files are not yet retained, and the third certificate has
-      been checked by no one here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 29.989254462592, the
+      fourth version, at 4d837b7 (the comment of 17:44:49Z); the body's 29.989275671722 and
+      the comments' 29.989254497074 and 29.989254462627 are the three before it. The stage 4
+      review (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md,
+      four passes, the last at 4d837b77) found every version valid on both exact routes,
+      with no blocking finding. Stage 5 adoption is queued in think-31o1's batched publish
+      of the partition, which names this count at 4d837b77. Credit, the kind of the result,
+      the Kaggle comparison, the retention and licence of the inputs and whether an earlier
+      version is recorded stay open for the owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n912-upper
     claim: >-
       s(912) <= 30.687995153017 (ceiling at 12 places), stated as 0.003905944036 below
@@ -47492,10 +47579,19 @@ issues:
       and transposed and the remaining areas refilled.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not yet retained, and the certificate
-      has not been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 30.687995153017, the
+      first version, at 52aabe5, the issue body's. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. A later report states a smaller side
+      here, #1369 at 30.687510516320; the report-order ledger decides at stage 3 which is
+      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      licence of the inputs and whether an earlier version is recorded stay open for the
+      owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n937-upper
     claim: >-
       s(937) <= 30.993109385810 (ceiling at 12 places), stated as 0.006641943434 below
@@ -47503,14 +47599,18 @@ issues:
       arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The author's comments of 16 December replace this count's
-      certificate and witness twice: the first (09:02:47Z) states s(937) <=
-      30.993108152817, and the third (17:44:49Z) states s(937) <= 30.993108152723
-      (rounded upward at 12 places), 0.006643176520 below the current bound; the side
-      above is the issue body's. The source files are not yet retained, and the newest
-      certificate has been checked by no one here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 30.993108152723, the
+      third version, at 4d837b7 (the comment of 17:44:49Z); the body's 30.993109385810 and
+      the first comment's 30.993108152817 are the two before it. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. Credit, the kind of the result, the
+      Kaggle comparison, the retention and licence of the inputs and whether an earlier
+      version is recorded stay open for the owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n978-upper
     claim: >-
       s(978) <= 31.748913583427 (ceiling at 12 places), stated as 0.001755964712 below
@@ -47520,10 +47620,17 @@ issues:
       refined.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not yet retained, and the certificate
-      has not been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 31.748913583427, the
+      first version, at 52aabe5, the issue body's. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. Credit, the kind of the result, the
+      Kaggle comparison, the retention and licence of the inputs and whether an earlier
+      version is recorded stay open for the owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n999-upper
     claim: >-
       s(999) <= 31.994506042776 (ceiling at 12 places), stated as 0.000537119937 below
@@ -47531,14 +47638,20 @@ issues:
       arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The author's comments of 16 December replace this count's
-      certificate and witness twice: the first (09:02:47Z) states s(999) <=
-      31.994504636621, and the second (10:15:56Z) states s(999) <= 31.993784086525
-      (rounded upward at 12 places), 0.001259076188 below the current bound; the side
-      above is the issue body's. The source files are not yet retained, and no
-      certificate has been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 31.993784086525, the
+      third version, at 8a6dbbf (the comment of 10:15:56Z); the body's 31.994506042776 and
+      the first comment's 31.994504636621 are the two before it. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. A later report states a smaller side
+      here, #1395 at 31.992688923495; the report-order ledger decides at stage 3 which is
+      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      licence of the inputs and whether an earlier version is recorded stay open for the
+      owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   - key: n1000-upper
     claim: >-
       s(1000) <= 31.996913641177 (ceiling at 12 places), stated as 0.000085083929
@@ -47546,13 +47659,18 @@ issues:
       four arms of aligned squares.
     source: body
     not_registered: >-
-      Triage is pending. The author's comment of 16 December (09:02:47Z) replaces this
-      count's certificate and witness and states s(1000) <= 31.996790888867 (rounded
-      upward at 12 places), 0.000207836238 below the current bound; the side above is
-      the issue body's. The source files are not yet retained, and neither certificate
-      has been checked here.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The smallest side any version states is 31.996790888867, the
+      second version, at 84c3620 (the comment of 09:02:47Z); the body's 31.996913641177 is
+      the first. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
+      passes, the last at 4d837b77) found every version valid on both exact routes, with no
+      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
+      partition, which names this count at 4d837b77. Credit, the kind of the result, the
+      Kaggle comparison, the retention and licence of the inputs and whether an earlier
+      version is recorded stay open for the owner in think-8f45.
     queued: true
-    bead: think-8f45
+    bead: think-31o1
   beads: [think-8f45, think-uq5s]
   answer_bead: think-8f45
   replies:
@@ -47833,6 +47951,26 @@ issues:
     the credits this record holds for the pinwheels at 157 and 308 are touched by the
     statement; and whether a reply is due. Triage stays pending and the eleven results
     stay queued on think-8f45.
+
+    Triage, read-only, on 25 December 2026 (lane-d-1225, think-x8t4, the intake pass of that
+    day, think-sy2r), from this entry, think-8f45 and think-31o1, with nothing fetched or
+    run. Pin: the smallest side stated at each count is at the commit its result names, and
+    all eleven are held at 4d837b7774be62fbf86707f1e17df99a9ce4fee7, where the fourth pass
+    found the other nine counts' files byte-identical to those the earlier passes decided.
+    Claims: the eleven results; the comment of 23 December corrects a credit sentence and
+    states no side. Map: none is a register entry, since the register holds nothing above
+    324; each is a witness of the n = 325 to 1024 corpus partition, which think-31o1's
+    batched publish now lists with this issue's eleven counts at 4d837b77, so each result's
+    bead is think-31o1, as at #1269 to #1271 and #1318, and owner question (e) above is
+    answered by that listing. Report order: every earlier open report in this file at these
+    counts states a larger side (#715 at 343, 735 and 978; #686 and #719 at 421; #719 at
+    735), and later ones state smaller sides at 707 (#1390), 735 (#1365), 912 (#1369) and
+    999 (#1395), which the ledger orders at stage 3. Price: the review decided every version
+    on two exact routes, so no replay is owed before the publish's own checks. Still open
+    for the owner in think-8f45: (a) credit, now with the correction of 23 December, (b) the
+    kind of each result, which option D's measurement (devtools.contraction_margin, not run)
+    would settle, (c) how the Kaggle comparison is recorded, (d) the retention and licence
+    of the Kaggle-derived inputs, and of (g) whether any earlier version is recorded.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -48839,7 +48977,7 @@ issues:
   opened: '2026-12-16'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports an exact rational packing of 373 unit squares at side
     19.8000199307192932203…, rounded upward at 12 places 19.800019930720, in folder
@@ -48862,12 +49000,16 @@ issues:
       and were then optimised further.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained, and the certificate has
-      not been checked here. Credit, the starting dataset's licence and retention, the
-      kind of the result and how the Kaggle comparison is recorded are the owner's, in
-      think-505i.
+      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
+      not a register entry. The stage 4 review
+      (docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md, at da4722b8)
+      found the packing valid on both exact routes, 0.003675505536 below the standing side
+      19.8036954362559171, with ten findings, all notes. Stage 5 adoption is queued in
+      think-31o1's batched publish of the partition, which names 373 at da4722b8. Credit,
+      the starting dataset's licence and retention, the kind of the result and how the
+      Kaggle tie is recorded stay open for the owner in think-505i.
     queued: true
-    bead: think-505i
+    bead: think-31o1
   beads: [think-505i, think-zym8]
   answer_bead: think-505i
   replies:
@@ -49010,6 +49152,21 @@ issues:
     side, the `claim` value and the author's unpublished earlier certificate. Nothing
     is registered or decided here; triage stays pending and the result stays queued on
     think-505i.
+
+    Triage, read-only, on 25 December 2026 (lane-d-1225, think-x8t4, the intake pass of that
+    day, think-sy2r), from this entry, think-505i and think-31o1, with nothing fetched or
+    run. Pin: da4722b87cb17e8c2f1f2cb7bebf682a71f50589, the commit the review read. Claim:
+    the one result. Map: not a register entry, since the register holds nothing above 324; a
+    witness of the n = 325 to 1024 corpus partition, which think-31o1's batched publish now
+    lists with 373 at da4722b8, so the result's bead is think-31o1, as at #1269 to #1271 and
+    #1318, and the open question of that path is answered by the listing. Report order: the
+    one other open report in this file at 373, #715's 19.823062082838, is earlier and
+    larger. Price: the review decided the witness on two exact routes over all 69,378 pairs,
+    so no replay is owed before the publish's own checks. Still open for the owner in
+    think-505i: credit and the request to credit pablodiegoo's dataset, the dataset's
+    licence and the retention of the starting blocks, the kind of the result (option D's
+    measurement, not run, would settle it against a named predecessor), the Kaggle tie, the
+    witness's claim value and the author's unpublished earlier certificate.
 - number: 1306
   title: 's(k^2-6)=k for all k >= 11: registration request'
   author: pj-mathematician
