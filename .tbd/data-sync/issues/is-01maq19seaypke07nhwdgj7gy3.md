@@ -5,16 +5,18 @@ title: "Import Joost de Winter: s(281) > 278171/16384 = 16.978210, s(315) > 7346
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-n-1225b
 labels:
   - result-import
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+child_order_hints:
+  - is-01maq3ge31yfw8dgx99t881p54
 hold: null
 hold_until: null
 created_at: 2026-12-25T16:42:14.858Z
-updated_at: 2026-12-25T17:05:41.039Z
+updated_at: 2026-12-25T17:20:49.761Z
 started_at: 2026-12-25T17:05:41.039Z
 ---
 A result in a watched repository with no issue, found by the post-merge sweep of 25 December 2026 (main f259be8078) and opened by lane-k-1225b under think-sy2r: the runbook's disposition for it is an import bead and then a packet at the head (Intake Sources, watched repositories; stage 0). Nothing on GitHub reports it; nothing is retained, checked or run.

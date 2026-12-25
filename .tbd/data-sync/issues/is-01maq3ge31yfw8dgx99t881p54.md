@@ -1,0 +1,28 @@
+---
+type: is
+id: is-01maq3ge31yfw8dgx99t881p54
+title: "Validation: replay de Winter's three lower bounds at 281, 315 and 316 (three_lower_bounds_dec25 at 4d6eee8, no issue), guided mode, about 0.32 CPU-hours by the source; runnable, not run"
+kind: task
+status: open
+priority: 2
+version: 2
+delegate: null
+labels:
+  - validation
+  - intake
+dependencies: []
+parent_id: is-01maq19seaypke07nhwdgj7gy3
+created_at: 2026-12-25T17:20:49.761Z
+updated_at: 2026-12-25T17:21:05.235Z
+---
+Stage 4 replay of Joost de Winter's three lower bounds, three_lower_bounds_dec25/ of JoostdeWinter/square-packing at 4d6eee8452be (no issue), retained in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/ and registered as reported under the import bead think-jpdt (epic think-sy2r). The entry's unfinished_confirmations name this bead.
+
+## Validation
+- Claim: s(281) > 278171/16384, s(315) > 73467/4096 and s(316) > 147411/8192, by the tables proofs/s281/cover_281.txt, proofs/s315/cover_315.txt and n316/cover_316.txt; source pin JoostdeWinter/square-packing@4d6eee8452be668e85e58aa1da9be3ebe4be094e (folder tree 8cbc77f1, unchanged since 4a6ea01); checkers verify_all.py with verifier/ (281, 315) and n316/verify.py with n316/src/ (316), Python driver plus C branch-and-bound in integer arithmetic, changed copies of Hakan Karakus's eight-deletions verifier at 182e923.
+- Run: read the retained programs first (runbook stage 4: a source's checker runs from its retained copy, read before it is run). Copy source/three_lower_bounds_dec25/ out of the repository, fetch the three guide.xz files from the pin and check them against acquisition/upstream-subtree.sha256, then `python3 -B verify_all.py guided --threads 2`, `python3 -B n316/verify.py guided --threads 2`, `python3 -B verifier/run_tests.py` and `python3 -B n316/run_tests.py`, with Python 3.10 or later and gcc with OpenMP and signed 128-bit integers. Optionally `full` in place of `guided`, which reads no guide and builds its own subdivision. Two mutated tables refused by every checker that accepted the original, held by a test.
+- Cost: about 0.32 CPU-hours for the guided runs (572.8 s of wall on two threads: 170.1 s, 93.4 s and 309.3 s by evidence/guided_281_315.txt and guided_316.txt; n316/README.md gives 256.0 s on five threads, about 0.326 CPU-hours, for 316), plus seconds for the rejection tests. Basis: the source's logs. A full-mode replay is not priced by the source.
+- Budget status: runnable. The pass has no compute cap and the source prices the replay at minutes (runbook, The Compute Cap and the Validation Backlog), but it was not run in stages 2 and 3 by the brief of lane N.
+- Possible subset under the cap: not needed.
+- Depends on: think-jpdt's registration on main. Not on owner decision 20 for the replay itself; whether a result resting on this changed copy of #1424's unaudited checker stands before an audit is that decision's question (think-6vw5).
+- Done when: a replay evidence entry for 281, 315 and 316 (verifiers registered in packing/frontier/verifiers.yaml with the digests that ran), receipts committed under a review packet, and with the stage 4 mathematical review (owed, not started) recorded on the register entry, devtools.check_results re-derives V and C and the unfinished_confirmations item is removed.
+- Machine note: about ten minutes on two threads; it can share the machine with a gate. Needs 48 MB of guides fetched over the network from github.com, or none in full mode.
