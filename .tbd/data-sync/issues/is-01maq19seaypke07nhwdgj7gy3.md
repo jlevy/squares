@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(281) > 278171/16384 = 16.978210, s(315) > 7346
 kind: task
 status: in_progress
 priority: 2
-version: 7
+version: 8
 delegate: lane-n-1225b
 labels:
   - result-import
@@ -16,7 +16,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-25T16:42:14.858Z
-updated_at: 2026-12-25T18:41:19.670Z
+updated_at: 2026-12-25T18:59:38.572Z
 started_at: 2026-12-25T17:05:41.039Z
 ---
 A result in a watched repository with no issue, found by the post-merge sweep of 25 December 2026 (main f259be8078) and opened by lane-k-1225b under think-sy2r: the runbook's disposition for it is an import bead and then a packet at the head (Intake Sources, watched repositories; stage 0). Nothing on GitHub reports it; nothing is retained, checked or run.
@@ -601,3 +601,5 @@ index 991181640d..2a178169e0 100644
 -- 
 2.43.0
 ```
+
+2026-12-25 19:10Z (coord-1225, after review C1 and C5 of PR 1451): the 18:50Z note is inexact, and this replaces it. verify_all.py parses its mode, then in every mode hashes every file SHA256SUMS lists, so without the guides it stops at the first guide line (n316/guide.xz) before either proof starts. A guide-free replay from the retained copy runs, in the folder: `grep -v 'guide\.xz$' SHA256SUMS | sha256sum -c` (36 lines, the programs among them); then `python3 -B verifier/verify.py proofs/sN/cover_N.txt --target N full` for N = 281 and 315, comparing the printed SHA256 with SHA256SUMS; and `python3 -B n316/verify.py` (full by default when no guide is present; it checks its own table digest and reads no manifest). The packet README says so since the commit after b466952a4d.
