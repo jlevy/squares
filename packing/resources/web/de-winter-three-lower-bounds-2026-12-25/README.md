@@ -116,12 +116,17 @@ note, the licence texts and the logs. Four files are **pinned by digest only**:
 together, and xz data does not compress further in Git. The proof does not rest on them:
 by the folder’s `README.md`, “The guides only store how the boxes were divided, and
 every inequality is computed again”, and `full` mode builds the division from the table
-alone. `verify_all.py` checks all 39 lines of `SHA256SUMS`, the guides among them, before
-it reads the mode, so on this copy it stops at 281 and 315 for want of the guides: a
-guide-free replay there runs `verifier/verify.py proofs/sN/cover_N.txt --target N full`
-for each count and compares the `SHA256` it prints with `SHA256SUMS`, and `n316/verify.py`
-falls back to `full` and reads no manifest. A guided replay fetches them from the pin and checks them against the manifest
-here, as the folder’s own `SHA256SUMS` does; a hosted data release
+alone. `verify_all.py` hashes every file `SHA256SUMS` lists, the three guides among
+them, in every mode and before either proof starts, so on this copy it stops at the
+first guide line (`n316/guide.xz`) and checks neither 281 nor 315. A guide-free replay
+there first runs `grep -v 'guide\.xz$' SHA256SUMS | sha256sum -c` in the folder, which
+checks the other 36 lines, the programs among them; then
+`python3 -B verifier/verify.py proofs/sN/cover_N.txt --target N full` for each of 281
+and 315, comparing the `SHA256` it prints with `SHA256SUMS`; and
+`python3 -B n316/verify.py`, which runs `full` when no guide is present, reads no
+manifest and checks its own table’s digest. A guided replay fetches the guides from the
+pin and checks them against the manifest here, as the folder’s own `SHA256SUMS` does; a
+hosted data release
 ([Publishing Hosted Data](../../../../development.md#publishing-hosted-data)) is owed
 only if the record comes to rely on them.
 
@@ -158,8 +163,9 @@ python3 -B n316/run_tests.py
 `n316/README.md` gives 256.0 s on five threads for 316, about 0.326 CPU-hours. A `full`
 replay, which reads no guide and is the route independent of the producer’s subdivision,
 is not priced by the source; at 281 and 315 it runs through `verifier/verify.py` per
-count, as above, since `verify_all.py` reads the guides’ manifest lines first. Stage 4 of the runbook runs these from the retained copy,
-read before it is run, with the guides fetched and checked against the manifest.
+count, as above, since `verify_all.py` first hashes the guides its manifest lists. Stage
+4 of the runbook runs these from the retained copy, read before it is run, with the
+guides fetched and checked against the manifest.
 
 ## Limitations
 
