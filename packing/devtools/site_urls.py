@@ -889,13 +889,13 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "771,603 bytes. On 17-19 December 2026, adding the asymptotic and "
             "infinite-family proof methods, expanded notation and vocabulary tables, "
             "open-questions references, and PR #1337 review updates (think-fb7m) took "
-            "prepared HTML to 953,703 bytes (ceiling 975,000), and on 24 December 2026 "
-            "applying the think-10om / think-lp4u mathematical correctness remediations "
+            "prepared HTML to 953,703 bytes (ceiling 975,000), and on 24-25 December 2026 "
+            "applying the think-10om / Review E mathematical correctness remediations "
             "(restoring Roth-Vaughan and Bian domains, Ryu projection/cutoff, n_2 "
-            "evidence, and post-base c = 8 updates) takes prepared HTML to 996,681 bytes "
-            "locally, past 975,000. The ceiling moves to 1,050,000 as a measured choice "
-            "well inside the hard two-megabyte limit, leaving 53,319 bytes of headroom; "
-            "byte measurement only, timing was not re-measured."
+            "provenance, W_m/n_2 notation, and c = 8 updates) takes prepared HTML to "
+            "1,031,385 bytes locally, inside the 1,050,000 ceiling (18,615 bytes of "
+            "headroom well below the hard two-megabyte limit; byte measurement only, "
+            "timing was not re-measured)."
         ),
     ),
     "papers/n11-lower-bounds-explainer.html": (

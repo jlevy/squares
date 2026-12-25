@@ -348,25 +348,28 @@ with its own scaling law:
   square of side $k + \tfrac{1}{2}$ leaves area $O(k)$ uncovered.
   Tilting squares does far better: the standing order at half-integer samples (and at
   every fixed $k + r$ with $0 < r < 1$) is $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$,
-  combining unrefereed, unformalized upper bounds of Bui (2025) and McClenagan (2024
-  thesis / February 2026 arXiv preprint, neither stating an explicit constant) with
-  Karakuş’s Lean-verified lower bound (`V3/C3`, November 2026, ineffective constant).
+  combining unrefereed, unformalized `V3/C1` upper bounds of Bui (2025) and McClenagan
+  (2024 thesis / February 2026 arXiv preprint, neither stating an explicit constant)
+  with Karakuş’s review-audited Lean lower bound (November 2026, ineffective constant).
 - **Deficiency $c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace$ (just below
   integers):** Uniform lower bounds on $W(x)$ vanish as $x \to k^-$, where the grid is
   optimal until more than $c^{\ast}(k)$ squares are removed.
-  The standing order is $c^{\ast}(k) = \Theta(k^{3/8})$, pairing Karakuş’s Lean lower
-  bound (`V3/C3`, ineffective constant) with Hiroaki Hosono’s unformalized uniform upper
-  bound $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (`#1249`,
-  `V3/C1` with clean-room checks).
+  The standing order is $c^{\ast}(k) = \Theta(k^{3/8})$, pairing Karakuş’s
+  review-audited Lean lower bound (ineffective constant) with Hiroaki Hosono’s
+  unformalized uniform upper bound $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for
+  every $K \ge 2$ (`#1249`, `V3/C1` with clean-room checks).
 - **Side excess just above integers $\delta_k := s(k^2 + 1) - k$ (and mid-row
   behavior):** Adding one square past a $k \times k$ grid forces a small jump
   $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$—combining Evan Daniel’s `#1245` lower
-  bound (`V0/C1` unbuilt Lean / `V3/C1` audited math) with the unrefereed/unformalized
-  $O(k^{3/5})$ upper-bound corollary (and a December 2026 Lean claim of
+  bound (`V0/C1` unbuilt Lean / `V3/C1` audited math) with the unrefereed, unformalized
+  `V3/C1` $O(k^{3/5})$ upper-bound corollary (and a December 2026 Lean claim of
   $\Theta(k^{-2/5})$ awaiting review)—while across the middle of a row
   $s(k^2 + \lceil c k\rceil) - k \to c/2$.
 
-None of the 2025–2026 asymptotic theorems yet carries human peer review (`V4/C4`).
+None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
+(mechanized evidence, two retained adversarial reviews, and a retained human oversight
+record); separately, all 2025–2026 asymptotic results are unrefereed preprints or
+repositories.
 
 Two distinctions prevent misreading asymptotic results:
 
@@ -376,8 +379,9 @@ Two distinctions prevent misreading asymptotic results:
    or the starting threshold $k_0$. Explicit-constant and finite-range bounds—Wang,
    Dong, and Li’s $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$ (the strongest
    published explicit constant, with no printed threshold $x_0$, while a pending
-   unreviewed Lean commit by Karakuş claims $1800\thinspace L^{3/5}$), Ryu’s
-   $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for closed-set-disjoint $M(k)$ (giving
+   unreviewed Lean commit by Karakuş claims $1800\thinspace L^{3/5}$ for
+   $L \ge 2000^5$), Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for
+   closed-set-disjoint $M(k)$ (giving
    $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$,
    cutoff checked in the project review against the preprint’s $\liminf$), and Hosono’s
    $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$—remain indispensable even after the
@@ -387,9 +391,11 @@ Two distinctions prevent misreading asymptotic results:
    yet these named nonintegral classical fixed-angle families waste linear area
    $\Omega(k)$ and eventually lose to multi-angle $O(k^{3/5})$ constructions.
    (By contrast, an upright packing of $k^2 - 1$ squares at side $k$ wastes only $1$ and
-   attains the optimum, a freely rotated single-angle diamond grid beats the upright
-   grid on subsequences, and pending unreviewed Lean work by Karakuş claims sublinear
-   waste for two and three orientations.)
+   attains the optimum; a single-tilt two-orientation band construction already achieves
+   $W_2(k + \beta) = O(k^{2/3})$ for $W_m(x)$ denoting minimum waste using at most $m$
+   orientations modulo $\pi/2$; and pending unreviewed Lean work by Karakuş claims
+   $W_2(L) \le 36\thinspace L^{2/3}$ for $L \ge 4{,}000{,}000^3$ and
+   $W_3(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$.)
 
 See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) for
 the complete tables, crossover plots, general theorems, open problems, and documented

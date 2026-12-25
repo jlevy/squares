@@ -1741,15 +1741,18 @@ governed by distinct proof methods:
   Refinements by Montgomery, Chung and Graham (2009), and Wang, Dong, and Li (2016,
   strongest published explicit constant $(16\sqrt{2} + 38)\thinspace x^{5/8}$) chained
   tilted blocks recursively.
-  After Arslanov and Bui (2025) identified a flaw in Chung and Graham’s (2020) $W_5$
-  recursion, Bui (August 2025) and McClenagan (2024 thesis / February 2026 arXiv
-  preprint) gave independent unrefereed, unformalized $O(x^{3/5})$ constructions without
-  explicit constants, complemented by Bui’s good-squares reduction
-  $W(x) = \Theta(W^{\ast}(x))$ restricting tilts to $\le 10^{-10}$. (Separately, a
-  pending unreviewed December 2026 Lean watch by Karakuş (`A-045`, `Orientations.lean`
-  and `OrientationThreshold.lean`) reports explicit upper bounds
-  $W_2(L) \le 36\thinspace L^{2/3}$, $W_3(L) \le 1800\thinspace L^{3/5}$, and
-  unrestricted $W(L) \le 1800\thinspace L^{3/5}$, awaiting intake and Stage 4 review.)
+  McClenagan (2024 thesis; February 2026 arXiv preprint, `T-500`) and, after Arslanov
+  and Bui (2025) identified a flaw in Chung and Graham’s (2020) $W_5$ recursion, Bui
+  (August 2025, `T-499`) independently gave unrefereed, unformalized `V3/C1`
+  $O(x^{3/5})$ constructions without explicit constants, complemented by Bui’s
+  good-squares reduction $W(x) = \Theta(W^{\ast}(x))$ restricting tilts to
+  $\le 10^{-10}$. (Separately, letting $W_m(x)$ denote minimum waste over packings using
+  at most $m$ square orientations modulo $\pi/2$, a pending unreviewed December 2026
+  Lean watch by Karakuş (`A-045`, `Orientations.lean` and `OrientationThreshold.lean`)
+  reports explicit upper bounds $W_2(L) \le 36\thinspace L^{2/3}$ for
+  $L \ge 4{,}000{,}000^3$, $W_3(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$, and
+  unrestricted $W(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$, awaiting intake and
+  Stage 4 review.)
 - **Lower bounds by geometric chains, Fourier rigidity, smooth kernels, and Sobolev
   stability.** Roth and Vaughan (1978) introduced a purely geometric path-and-chain
   argument (splitting connecting strips around “good” squares of tilt $\le 10^{-10}$
@@ -1762,7 +1765,7 @@ governed by distinct proof methods:
   supported smooth kernel—effective in principle—to prove $W(L) \ge c_\delta L^{5/9}$
   for every fixed $0 < \delta \le 1/2$, $\delta \le \lbrace L\rbrace \le 1 - \delta$,
   and sufficiently large $L \ge L_\delta$ depending on $\delta$, while Hakan Karakuş
-  (`#1117`, Lean, `V3/C3`) combined Fourier mixed-mode rigidity with a
+  (`#1117`, review-audited Lean proof) combined Fourier mixed-mode rigidity with a
   compactness-by-contradiction step to prove the sharp exponents
   $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
   $c^{\ast}(k) \ge c\thinspace k^{3/8}$ with **ineffective** constants.
@@ -1785,31 +1788,38 @@ governed by distinct proof methods:
   $k \ge 5$ and $c = 5$ for every $k \ge 5$ once `wlo2`’s $s(31) = 6$ (`T-382`, audited
   in `T-459`) reached `V3/C3`, while Poojan Vachharajani’s Lean $k \ge 11$ formalization
   `T-428` stays `V0/C1` pending ~1,700 CPU-h replay under `think-gyoy`). At $c = 7$,
-  Wave 2B registered $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$: Karakuş `T-437`
-  ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$) and `T-442`
+  subsequent registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$:
+  Karakuş `T-437` ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$) and `T-442`
   ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at `V3/C3`, with
   unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`, values
-  cross-confirmed via `T-442`), `T-464` registered $s(30) = 6$ ($k = 6, c = 6$) at
-  `V3/C2/S5`, and Waves 3B/5A added uniform $c = 8$ contraction lower bounds (`T-458`,
-  `T-462`, `V3/C2`, joined by post-base unregistered exact reviews `#1399` for
-  $k \ge 24$, `#1416` for $k = 22$, and `#1405` for $k = 23$).
+  cross-confirmed via `T-442`); `T-464` registered $s(30) = 6$ ($k = 6, c = 6$) at
+  `V3/C2/S5`; and `T-458` and `T-462` (`V3/C2`) added uniform $c = 8$ contraction lower
+  bounds, joined by unregistered exact reviews for `#1399` ($k \ge 24$, native Lean
+  evaluations replayed locally), `#1416` ($k = 22$, complete local C checker replay),
+  and `#1405` (reported $k = 23$, witness unavailable to that review).
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s
   $(16\sqrt{2} + 38)\thinspace x^{5/8} \approx 60.63\thinspace x^{5/8}$ (strongest
   published explicit constant, no printed starting threshold $x_0$; Karakuş’s pending
-  December 2026 Lean watch `A-045` claims $1800\thinspace L^{3/5}$), Sungjoon Ryu’s
-  $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for closed-set-disjoint $M(k)$ (giving
-  $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$, cutoff
-  checked in the project review against the preprint’s $\liminf$), and Hiroaki Hosono’s
-  uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (`#1249`,
-  `V3/C1`)—remain indispensable.
+  December 2026 Lean watch `A-045` claims $1800\thinspace L^{3/5}$ for $L \ge 2000^5$),
+  Sungjoon Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for closed-set-disjoint $M(k)$
+  (giving $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for
+  $k \ge 10^{24}$, cutoff checked in the project review against the preprint’s
+  $\liminf$), and Hiroaki Hosono’s uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$
+  for every $K \ge 2$ (`#1249`, `V3/C1`)—remain indispensable.
   At the same time, the named nonintegral classical fixed-angle construction families
-  (Göbel’s strips, centered tilted squares, Friedman’s off-centre constructions,
-  Karimi’s L-families) waste $\Omega(k)$ area and are provably transient against
-  $O(k^{3/5})$ packings
-  ([X-049](packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md)).
-  No 2025–2026 asymptotic theorem yet carries human peer review (`V4/C4`).
+  (Göbel’s strips, centered tilted squares, and Friedman’s off-centre constructions)
+  waste $\Omega(k)$ area and are provably transient against $O(k^{3/5})$ packings
+  ([X-049](packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md));
+  by contrast, Mohsen Karimi’s per-`n` tilted L-families (`G-026`, after Ryu’s L-shaped
+  geometry) vary band angles per count rather than fixing one angle, achieving sublinear
+  waste near integer sides.
+  None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
+  (mechanized evidence, two retained adversarial reviews, and a retained human oversight
+  record); separately, all 2025–2026 asymptotic results are unrefereed preprints or
+  repositories (whereas older papers such as Kearney–Shiu `T-494` and Arslanov et al.
+  `T-517` are journal-refereed at `V3/C1`).
 
 ## 8. Results and Open Questions
 
@@ -1957,13 +1967,19 @@ $C(x) = O(x^{3/5})$; Friedman’s Conjecture 1, that $c^{\ast}(k + 1) \ge c^{\as
 and Evan Daniel’s unit-step question, that $c^{\ast}(k + 1) \le c^{\ast}(k) + 1$ for all
 $k \ge 2$ (false at $k = 1$ since $c^{\ast}(1) = 0$ and $c^{\ast}(2) = 2$); confirming
 the sharp above-integer order of $\delta_k = s(k^2 + 1) - k$ (pending review of
-Karakuş’s `#1245` / `A-045` Lean claims) and narrowing the published $7 \le n_2 \le 43$
-bracket ($n_2 \le 42$ via the checked beyond-horizon Couzo `#763` rational certificate
-at $n = 1765 = 42^2 + 1$, outside the $n \le 324$ registration horizon); deciding
-non-integer plateaus, algebraic degree growth along $s(n) \notin \mathbb{Z}$,
-bounded-angle waste $W_m(s)$, tiling strictness $s(k^2 n) < k\thinspace s(n)$, and
-plateau-optimality with free motion; and closing the `V4/C4` human peer-review gap
-across all 2025–2026 asymptotic theorems.
+Karakuş’s `#1245` / `A-045` Lean claims) and narrowing the bracket on
+$n_2 := \min\lbrace k \ge 1 : s(k^2 + 1) \le k + 1/2\rbrace$—refereed $4 \le n_2 \le 43$
+(Kearney–Shiu 2002), lifted to $n_2 \ge 7$ by Karakuş’s unrefereed `T-395` (`V3/C3`) and
+tightened to $n_2 \le 42$ by the retained certificate at $n = 1765 = 42^2 + 1$ (packing
+found by Károly Hajba, improved by David Ellsworth, certified by Francisco Couzo);
+deciding non-integer plateaus, algebraic degree growth along $s(n) \notin \mathbb{Z}$,
+bounded-orientation waste $W_m(x)$ (where $m \ge 2$ already gives
+$W_2(k + \beta) = O(k^{2/3})$ via a single-tilt band construction, leaving $m = 1$ and
+the sharp exponent per fixed $m$ open), small-`q` tiling strictness
+$s(q^2 n) < q\thinspace s(n)$ below the unconditional threshold
+$q \ge \lceil 1/(s(n) - \sqrt{n})\rceil$ for non-square $n$, and plateau-optimality with
+free motion; and closing the `V4/C4` oversight gap across all 2025–2026 asymptotic
+theorems (separately from journal refereeing).
 See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html),
 Evan Daniel’s
 [Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html),
@@ -1977,7 +1993,7 @@ proof is mathematical work, not an engineering task whose tractability is establ
 Item 7 awaits the complete replays named in the register for each earlier October
 report, now that `T-417`–`T-420` close $s(17)$ at `V3/C3`. Item 8 sets the standing
 asymptotic and structural research frontier across wasted space, deficiency, row
-behavior, and peer review.
+behavior, and `V4/C4` oversight.
 
 ## 9. Vocabulary
 
@@ -2132,8 +2148,10 @@ appear inside $o_{ik}$.
 | $g$ | positive real | The contraction factor of one round of capture |
 | $N(x)$, $M(x)$ | integers | Maximum interior-disjoint unit squares in $[0, x]^2$, and maximum closed-set-disjoint unit squares in $[0, x]^2$, where $M(k) = \max_{y < k} N(y)$ for integers $k \ge 2$ |
 | $W(x)$, $C(x)$ | nonnegative reals | Packing wasted area $x^2 - N(x)$ and unit-square covering waste $N_{\mathrm{cov}}(x) - x^2$, where $N_{\mathrm{cov}}(x)$ is the minimum number of unit squares covering $[0, x]^2$ |
+| $W_m(x)$ | nonnegative real | Minimum wasted area $x^2 - N_m(x)$ over packings using at most $m$ square orientations modulo $\pi/2$ |
 | $c^{\ast}(k)$ | nonnegative integer | Grid deficiency $\max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace$, equal to $k^2 - M(k) - 1$ for integers $k \ge 2$ |
 | $\delta_k$ | positive real | Just-above-integer excess $s(k^2 + 1) - k$ |
+| $n_2$ | positive integer | Threshold $\min\lbrace k \ge 1 : s(k^2 + 1) \le k + 1/2\rbrace$ (refereed $4 \le n_2 \le 43$; `T-395` gives $\ge 7$; $n = 1765$ certificate gives $\le 42$) |
 | $\lVert x \rVert$ | real in $[0, \tfrac{1}{2}]$ | Distance from $x$ to the nearest integer |
 
 Two collisions are worth naming because they come from outside this document.
@@ -2245,8 +2263,10 @@ likewise has no retained first-party document:
   trigonometric sums; Göbel 1979 is the earliest printed source identified for the
   folklore $10^{-100}$ constant, `D-092`)
 - Kearney and Shiu (2002), explicit above-integer bounds on $\delta_k = s(k^2 + 1) - k$
-  and published $n_2 \le 43$ (tightened to $n_2 \le 42$ by Couzo’s checked
-  beyond-horizon $n = 1765$ certificate)
+  and refereed bracket $4 \le n_2 \le 43$ (lifted to $n_2 \ge 7$ by Karakuş’s unrefereed
+  `T-395` at `V3/C3` and tightened to $n_2 \le 42$ by the retained $n = 1765$
+  certificate for Károly Hajba’s packing, improved by David Ellsworth and certified by
+  Francisco Couzo)
 - Chung and Graham (2009) and Wang, Dong, and Li (2016), upper bounds on packing and
   covering waste through the best published explicit constant
   $(16\sqrt{2} + 38)\thinspace x^{5/8}$

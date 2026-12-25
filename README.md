@@ -4,8 +4,8 @@
 known result on the square packing problem**, including the many new results since
 August 2026, several of them first found here and since built on by many others.
 Its atlas lists the best known packing and the current upper and lower bounds for every
-case $n = 1\ldots1{,}024$ (with formal case proof records for $n = 1\ldots324$), each
-with its source and credit.
+case $n = 1\ldots1{,}024$ (with complete case records for $n = 1\ldots324$), each with
+its source and credit.
 It also includes documentation, papers, tools, and agent-based third-party validation
 that rates how far each new result has been verified.
 Its homepage links every other major resource on square packing.
@@ -59,18 +59,21 @@ The most significant since August 2026:
 
 - **Asymptotic and general-theorem frontier
   ([Asymptotic Frontier](https://squaremath.org/asymptotics.html)):** complementing the
-  finite $n \le 1{,}024$ frontier (with formal case proof records through $n = 324$),
-  the site tracks large-`n` bounds on wasted space
-  $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ (Karakuş Lean `V3/C3` lower bound with
-  ineffective constant; Bui 2025 and McClenagan 2024 thesis / February 2026 arXiv
-  unrefereed, unformalized upper bounds with no explicit constant), deficiency
-  $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş Lean `V3/C3` lower bound; Hosono’s
-  unformalized uniform $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ at `V3/C1`),
-  above-integer excess $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s `#1245` lower bound,
-  `V0/C1` unbuilt Lean / `V3/C1` audited math), structural theorems (`T-417`–`T-420`
-  closing $s(17)$ at `V3/C3` with $D^6$ moduli and minimal-polynomial splitting-field
-  Galois group $S_{18}$), open questions, and documented historical errata (no 2025–2026
-  asymptotic theorem yet carries `V4/C4` peer review).
+  finite $n \le 1{,}024$ frontier (with complete case records through $n = 324$), the
+  site tracks large-`n` bounds on wasted space $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$
+  (Karakuş review-audited Lean lower bound with ineffective constant; Bui 2025 and
+  McClenagan 2024 thesis / February 2026 arXiv unrefereed, unformalized `V3/C1` upper
+  bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş
+  review-audited Lean lower bound; Hosono’s unformalized uniform
+  $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ at `V3/C1`), above-integer excess
+  $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s `#1245` lower bound, `V0/C1` unbuilt Lean /
+  `V3/C1` audited math), structural theorems (`T-417`–`T-420` closing $s(17)$ at `V3/C3`
+  with $D^6$ moduli and minimal-polynomial splitting-field Galois group $S_{18}$), open
+  questions, and documented historical errata.
+  None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
+  (mechanized evidence, two retained adversarial reviews, and a retained human oversight
+  record), and separately all 2025–2026 asymptotic results are unrefereed preprints or
+  repositories.
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
   Astra-assisted proof
@@ -93,23 +96,26 @@ The most significant since August 2026:
   $c = 5$ (Mohsen Khalili and Sara Gharabaghi,
   [T-298](https://squaremath.org/result/t-298.html)) remain `V0/C1` pending full
   independent replay, alongside Benjamin Greff’s verified $s(95) = s(96) = 10$
-  ([T-191](https://squaremath.org/result/t-191.html)). On 19 December 2026, Poojan
-  Vachharajani’s $s(190) = 14$ ([T-421](packing/frontier/RESULTS.md)), Hakan Karakuş’s
-  $s(75) = 9$ and uniform $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all
-  $k \ge 14$ ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s
-  $s(94) = 10$ and $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md))
-  verified $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$—closing the $k \ge 9$ tails
-  of $c = 4$ and $c = 5$ at `V3/C3` by monotonicity alongside earlier small-`k` `V3/C3`
-  covers ($c = 4$ for $k \ge 5$, and $c = 5$ for every $k \ge 5$ once `wlo2`’s
-  $s(31) = 6$ [T-382](packing/frontier/RESULTS.md) reached `V3/C3` via
-  [T-459](packing/frontier/RESULTS.md)), while Vachharajani’s Lean formalization
-  [T-428](packing/frontier/RESULTS.md) stays `V0/C1`. Wave 2B also registered
-  $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$
+  ([T-191](https://squaremath.org/result/t-191.html)). On 19 December 2026, a series of
+  `V3/C3` registrations—Poojan Vachharajani’s $s(190) = 14$
+  ([T-421](packing/frontier/RESULTS.md)), Hakan Karakuş’s $s(75) = 9$ and uniform
+  $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all $k \ge 14$
+  ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s $s(94) = 10$ and
+  $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md))—settled
+  $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$. By monotonicity, those proofs also
+  close the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3`, combining with earlier
+  small-`k` `V3/C3` covers to settle $c = 4$ for every $k \ge 5$ and $c = 5$ for every
+  $k \ge 5$ once `wlo2`’s $s(31) = 6$ ([T-382](packing/frontier/RESULTS.md)) reached
+  `V3/C3` via [T-459](packing/frontier/RESULTS.md), while Vachharajani’s Lean
+  formalization ([T-428](packing/frontier/RESULTS.md)) remains `V0/C1`. Subsequent
+  registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$
   ([T-437, T-439, T-442, T-443](packing/frontier/RESULTS.md), with Vachharajani’s
   unbuilt Lean cells $k = 19\ldots 21$ registered as
-  [T-444](packing/frontier/RESULTS.md) at `V0/C1`), and Waves 3B/5A added uniform
-  $c = 8$ shrinkage lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`,
-  joined by post-base unregistered exact reviews `#1399`, `#1416`, and `#1405`).
+  [T-444](packing/frontier/RESULTS.md) at `V0/C1`), and added uniform $c = 8$ shrinkage
+  lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`), joined by
+  unregistered exact reviews for `#1399` ($k \ge 24$, native Lean evaluations replayed
+  locally), `#1416` ($k = 22$, complete local C checker replay), and `#1405` (reported
+  $k = 23$, witness unavailable to that review).
 - **Seventeen, eighteen, and nineteen squares settled:** on 15 December 2026 DrTorkal
   proved that John Bidwell’s 1998 packing is optimal, establishing
   $s(17) = 4.67553009360455\ldots$ at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
