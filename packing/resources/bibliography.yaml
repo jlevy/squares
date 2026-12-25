@@ -8455,6 +8455,30 @@ sources:
       5.3 CPU-h replay and licence/attribution clarification pending. Registered as T-468
       (V0/C1, S3; keeps verified lane at T-461, T-440, T-438). First-party receipts in
       web/lower-bounds-1363-1373-review-2026-12-23/ (zero third-party bytes in Git under OR-18).
+  - key: '[de Winter three lower bounds 2026-12-25]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-25'
+    lineage: independent
+    credit: de Winter after Vachharajani, asa.jp, Karakus
+    note: >-
+      JoostdeWinter/square-packing at 4d6eee8452be (three_lower_bounds_dec25/, first in
+      acb23a7 and last changed in 4a6ea01 on 25 December 2026; MIT, the checkers changed
+      from Hakan Karakuş's eight-deletions code at 182e923, Apache-2.0 with its text under
+      CC BY 4.0, after asa.jp's checker at c393827 and de Winter's s476_proof, both MIT;
+      no issue, import bead think-jpdt): three strict lower bounds by tables of weights on
+      fine cells and on grid lines of spacing slightly below one, checked by a
+      branch-and-bound C program in integer arithmetic, s(281) > 278171/16384 =
+      16.97821044921875 (side 17, spacing 1 - 42/32768), s(315) > 73467/4096 =
+      17.936279296875 (side 18, 1 - 116/32768) and s(316) > 147411/8192 =
+      17.9945068359375 (side 18, 1 - 10/32768). The folder's README credits the method and
+      the checker to Poojan Vachharajani, asa.jp (#1399) and Hakan Karakuş (#1424) and
+      says 316 was produced with GPT-6.3 Astra, 281 and 315 with Gemini Neon from the
+      package for 316, and that Claude Opus 5.6 repeated the checks and wrote
+      second_check/, all under the direction of Joost de Winter. Retained in
+      web/de-winter-three-lower-bounds-2026-12-25/ (40 files; the three guide.xz
+      subdivision trees, 48,101,576 bytes, pinned by digest under OR-18).
   - key: '[Erdős–Graham 1975]'
     authors: [Erdős, Graham]
     year: 1975
