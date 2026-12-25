@@ -11876,7 +11876,7 @@ issues:
     raises the reported lower bound at 154 counts. The source's second checker, cfcheck 
     (746e2c5), is retained as further evidence for the same claim. The author's answers of 14 
     October to the review's three questions point to 1c661b7, not yet retained.
-  read_through: '2026-10-14T12:28:15Z'
+  read_through: '2026-12-25T06:41:03Z'
   results:
   - key: closed-form
     validation:
@@ -11982,6 +11982,23 @@ issues:
     beads:
     - think-wu73
     - think-o4kf
+  - url: https://github.com/jlevy/squares/issues/600#issuecomment-8058688592
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: closed-form
+      id: T-180
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: closed-form
+      id: E-wand125-closed-form-cfcheck-sample
+      status: recorded
+    - result: closed-form
+      id: E-wand125-closed-form-replay4d-sample
+      status: recorded
   close_when: The import and its disposition are on main, the owner has posted the resulting 
     state with each recorded count's id, and the review and replay that would confirm each V0 
     entry are owned by its bead; optimality is outside this request.
@@ -11991,6 +12008,16 @@ issues:
     replay4d calibration as a second sample, 2 of 136 region records. It prices the complete
     replay4d replay at about 5,250 CPU-hours on this host, held over the owner's 40 CPU-hour cap
     for each validation item (think-wu73).
+
+    The follow-up posted at 2026-12-25T06:41:03Z (issuecomment-8058688592) was rendered
+    with `check_requests --draft 600` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-180 at V3/C3, confirmed,
+    and superseded on the frontier, where the final reply of 26 October gave V0/C1,
+    reviewed, current, with the two sample evidence entries.
 - number: 603
   title: 's(n² − n + 1) < n for every n ≥ 15, and the F(n) excess (Kevin Fang): tracking an unreported
     result'
@@ -12899,7 +12926,7 @@ issues:
     day,
     T-194 stands at V0/C1, its programs registered and their runs on n-019's case record. Claude and
     Codex assistance disclosed.
-  read_through: '2026-10-16T03:41:08Z'
+  read_through: '2026-12-25T06:41:04Z'
   results:
   - key: n19-optimality-lean
     validation:
@@ -13002,6 +13029,35 @@ issues:
       status: confirmed
     beads:
     - think-nqnl
+  - url: https://github.com/jlevy/squares/issues/640#issuecomment-8058689088
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n19-optimality-lean
+      id: T-194
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: n19-optimality-lean
+      id: E-n019-fitzharding-endpoint-review
+      status: confirmed
+    - result: n19-optimality-lean
+      id: E-n019-fitzharding-cover-census-review
+      status: confirmed
+    - result: n19-optimality-lean
+      id: E-n019-fitzharding-region-review
+      status: confirmed
+    - result: n19-optimality-lean
+      id: E-n019-fitzharding-capture-link-review
+      status: confirmed
+    - result: n19-optimality-lean
+      id: E-n019-fitzharding-endgame-review
+      status: confirmed
+    - result: n19-optimality-lean
+      id: E-n019-fitzharding-archives-review
+      status: confirmed
   close_when: >-
     The result is registered on main and linked from the n = 19 case page, the author has been told
     what was registered and has the mathematical review, and the full build has either passed, here
@@ -13024,6 +13080,16 @@ issues:
     it at
     04:58:12Z. The packet's acquisition record is what makes the intake sweep watch
     ofitzharding/sq19, with its head pinned; intake-watch.yaml records only reads past a pin.
+
+    The follow-up posted at 2026-12-25T06:41:04Z (issuecomment-8058689088) was rendered
+    with `check_requests --draft 640` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-194 at V0/C1, reviewed, and
+    now current on the frontier, where the final reply of 26 October gave it pending
+    adoption, and restates the held complete build that V3 and C3 need.
 - number: 659
   title: 's(236) ≤ 15.861934390608: registration request'
   author: evand
@@ -25906,7 +25972,7 @@ issues:
     lower lanes in the pass of 17 November, when the owner lifted the order of 11 October
     that had queued the replay after think-ux1v (think-fibh, #908). The final reply of 18
     November 2026 reports the rungs and closes the issue.
-  read_through: '2026-10-24T05:13:16Z'
+  read_through: '2026-12-25T06:41:05Z'
   results:
   - key: mixed-n28-57425
     claim: s(28) >= 2297/400 = 5.7425, by the rectangle measure mixed_n28_L57425 on a 
@@ -25965,10 +26031,34 @@ issues:
     - result: mixed-n28-57425
       id: E-wand125-fine-net-n28-57425-sqverify-fast-replay
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/776#issuecomment-8058689547
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: mixed-n28-57425
+      id: T-142
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: mixed-n28-57425
+      id: E-wand125-fine-net-n28-57425-sqverify-fast-replay
+      status: confirmed
   review_track: true
   close_when: >-
     The census, its control and the review its C3 needs have landed on main, and the reply
     that reports the resulting rungs is posted.
+  notes: >-
+    The follow-up posted at 2026-12-25T06:41:05Z (issuecomment-8058689547) was rendered
+    with `check_requests --draft 776` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-142 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 18 November had it
+    current, with its replay entry.
 - number: 777
   title: 'T-143: Mixed rectangle-measure lower bound `s(30) ≥ 2357/400` reported, on a 2,073-direction
     declared net — review tracking'
@@ -25991,7 +26081,7 @@ issues:
     lower lanes in the pass of 17 November, when the owner lifted the order of 11 October
     that had queued the replay after think-ux1v (think-fibh, #908). The final reply of 18
     November 2026 reports the rungs and closes the issue.
-  read_through: '2026-10-24T05:13:18Z'
+  read_through: '2026-12-25T06:41:07Z'
   results:
   - key: mixed-n30-58925
     claim: s(30) >= 2357/400 = 5.8925, by the rectangle measure mixed_n30_L58925 on a 
@@ -26050,10 +26140,34 @@ issues:
     - result: mixed-n30-58925
       id: E-wand125-fine-net-n30-58925-sqverify-fast-replay
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/777#issuecomment-8058690051
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: mixed-n30-58925
+      id: T-143
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: mixed-n30-58925
+      id: E-wand125-fine-net-n30-58925-sqverify-fast-replay
+      status: confirmed
   review_track: true
   close_when: >-
     The census, its control and the review its C3 needs have landed on main, and the reply
     that reports the resulting rungs is posted.
+  notes: >-
+    The follow-up posted at 2026-12-25T06:41:07Z (issuecomment-8058690051) was rendered
+    with `check_requests --draft 777` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-143 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 18 November had it
+    current, with its replay entry.
 - number: 778
   title: 'T-144: Linear-measure lower bound `s(n) ≥ 563/50 = 11.26` for `n = 122…126`, reported —
     review tracking'
@@ -26122,7 +26236,7 @@ issues:
     T-179, at V0/C1, reviewed, until #889 merged on 4 November 2026 with the complete
     replay, its control and the review its C3 needs (think-u0av): T-179 is V3/C3,
     confirmed, current, and the issue closed with the reply that reports it.
-  read_through: '2026-11-04T17:21:39Z'
+  read_through: '2026-12-25T06:41:09Z'
   results:
   - key: linear-n145-1224
     claim: s(n) >= 306/25 = 12.24 for n = 145 to 149, by the linear measure mixed_n145_L1224.
@@ -26161,6 +26275,17 @@ issues:
       position: current
     - result: linear-n145-1224
       id: E-wand125-linear-n145-1224-report
+  - url: https://github.com/jlevy/squares/issues/779#issuecomment-8058690677
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: linear-n145-1224
+      id: T-179
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   review_track: true
   close_when: >-
     The replay, its control and the review its C3 needs have landed on main, and the reply
@@ -26178,6 +26303,16 @@ issues:
     completed at 17:21:46Z. The blocked: compute record of 24 October is cleared with the
     replay done, and the blocked:compute label was removed in the same edit, leaving
     intake.
+
+    The follow-up posted at 2026-12-25T06:41:09Z (issuecomment-8058690677) was rendered
+    with `check_requests --draft 779` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-179 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 4 November had it
+    current.
 - number: 780
   title: "T-192: Continuous-pose lower bound `s(28) > 1149/200` reported, by two of the source's programs
     — review tracking"
@@ -38473,7 +38608,7 @@ issues:
     108 and 109 take the claimed side: 0.0100 above T-216 at 108, and at 109 0.0787 above the
     reported a(109) (T-180) and 0.1676 above Karakuş's verified strip bound. The review's
     notes N-2, N-3, N-5 and N-8 and its four questions go to the author with the reply.
-  read_through: '2026-11-20T17:14:46Z'
+  read_through: '2026-12-25T06:41:10Z'
   results:
   - key: n108-n109-dilated-measure
     claim: >-
@@ -38509,6 +38644,20 @@ issues:
     - result: n108-n109-dilated-measure
       id: E-de-winter-1018-n108-report
       status: reviewed
+  - url: https://github.com/jlevy/squares/issues/1018#issuecomment-8058691256
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n108-n109-dilated-measure
+      id: T-327
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n108-n109-dilated-measure
+      id: E-de-winter-1018-n108-sqverify-fast-replay
+      status: confirmed
   close_when: >-
     The bound is triaged, retained and registered on main, its stage 4 review mapped, and the
     reply on main says what was registered, replayed and reviewed, and where the lower lanes
@@ -38599,6 +38748,16 @@ issues:
     receipt and scripts) was not read: this session's proxy refused its download. No
     answer could falsify the credit, the derivation or the files the record names, so none
     changes the record, and nothing is registered or reopened.
+
+    The follow-up posted at 2026-12-25T06:41:10Z (issuecomment-8058691256) was rendered
+    with `check_requests --draft 1018` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-327 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 20 November had it
+    current, with its replay entry.
 - number: 1015
   title: Lowered upper bound for n = 127 (side 11.800795682214)
   author: JoostdeWinter
@@ -39140,7 +39299,7 @@ issues:
     2026 (think-78aj), regularized in the same pull request; #1009's pass had moved 270 on
     18 November, and a day's archive holds one prior state a count. The review's Questions 1 to 3
     and its F14 go to the author with the reply.
-  read_through: '2026-11-20T20:01:04Z'
+  read_through: '2026-12-25T06:41:12Z'
   results:
   - key: n270-a1ba501
     claim: >-
@@ -39179,6 +39338,23 @@ issues:
     - result: n270-a1ba501
       id: E-de-winter-1022-certificate-report
       status: reviewed
+    - result: n270-a1ba501
+      id: E-de-winter-1022-review-exact-feasibility
+      status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1022#issuecomment-8058691888
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n270-a1ba501
+      id: T-332
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n270-a1ba501
+      id: E-de-winter-1022-exact-feasibility
+      status: confirmed
     - result: n270-a1ba501
       id: E-de-winter-1022-review-exact-feasibility
       status: confirmed
@@ -39227,6 +39403,16 @@ issues:
     Panoras's compilation by the author's answer on #1017, and whether five slightly turned
     squares are design or residue. It names no bead and says that nothing asked is still
     queued. read_through moves to the reply.
+
+    The follow-up posted at 2026-12-25T06:41:12Z (issuecomment-8058691888) was rendered
+    with `check_requests --draft 1022` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-332 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 20 November had it
+    current, with its two exact-feasibility entries.
 - number: 1031
   title: Lowered upper bound for n = 299 (side 17.793636991744)
   author: JoostdeWinter
@@ -39252,7 +39438,7 @@ issues:
     confirmed, independently re-implemented, at V3/C3. The case adopted it as the house at
     299 by the house rule in the pass of 20 November 2026 (think-78aj), regularized in the
     same pull request. The review's Questions 1 to 3 go to the author with the reply.
-  read_through: '2026-11-20T20:02:14Z'
+  read_through: '2026-12-25T06:41:14Z'
   results:
   - key: n299-497eb47
     claim: >-
@@ -39292,6 +39478,23 @@ issues:
     - result: n299-497eb47
       id: E-de-winter-1031-certificate-report
       status: reviewed
+    - result: n299-497eb47
+      id: E-de-winter-1031-review-exact-feasibility
+      status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1031#issuecomment-8058692364
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n299-497eb47
+      id: T-333
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n299-497eb47
+      id: E-de-winter-1031-exact-feasibility
+      status: confirmed
     - result: n299-497eb47
       id: E-de-winter-1031-review-exact-feasibility
       status: confirmed
@@ -39344,6 +39547,16 @@ issues:
     came from; whether the donors already carried the tilted band whose first holder in
     the record is T-248, or the search used any of the record's packings at 299; and
     whether Nick Sarris's value is public beyond the leaderboard.
+
+    The follow-up posted at 2026-12-25T06:41:14Z (issuecomment-8058692364) was rendered
+    with `check_requests --draft 1031` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-333 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 20 November had it
+    current, with its two exact-feasibility entries.
 - number: 1019
   title: 'Lowered upper bounds for 2,837 counts between n = 1,036 and n = 9,928'
   author: JoostdeWinter
@@ -46344,7 +46557,7 @@ issues:
     independently decided clean-room in exact __int128 C, and 3 UBSan reference replays
     on unmodified upstream/coverage.cpp; blind Stage 4 review by Gemini, distinct system
     family from disclosed OpenAI tools GPT 6.3 Astra / ChatGPT and Codex).
-  read_through: '2026-12-15T10:45:00Z'
+  read_through: '2026-12-25T06:41:17Z'
   results:
   - key: lower-bounds-220-below-325
     claim: >-
@@ -46383,6 +46596,17 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1246#issuecomment-8058693432
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: lower-bounds-220-below-325
+      id: T-403
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: >-
     T-403 (V3/C3, S4) merges to main, deploys, and the owner posts the closing Stage 7
     reply on GitHub.
@@ -46396,6 +46620,16 @@ issues:
     receipts in web/de-winter-1246-review-2026-12-14/). AI disclosure recorded as GPT
     6.3 Astra (issue) / OpenAI ChatGPT and Codex (archive, F5); top-level archive licence
     and upstream attachments/SHA256SUMS entry remain author questions (F4, F6).
+
+    The follow-up posted at 2026-12-25T06:41:17Z (issuecomment-8058693432) was rendered
+    with `check_requests --draft 1246` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-403 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 15 December had it
+    current.
 - number: 1243
   title: '155, 206, 271, 292, 306, 308: registration request'
   author: evand
@@ -46411,7 +46645,7 @@ issues:
     beating the standing houses by 2.52e-5 to 2.14e-3. Registered as T-404..T-409
     (all V3/C3, S3, adopted as the six new houses with regularized display views
     including Cohesive Gravity at n = 292).
-  read_through: '2026-12-15T00:30:00Z'
+  read_through: '2026-12-25T06:41:15Z'
   results:
   - key: n155
     claim: s(155) <= 12.951440609832 (12-place ceiling of exact rational s155_1213.cert), 
@@ -46521,6 +46755,47 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1243#issuecomment-8058692872
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n155
+      id: T-404
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n206
+      id: T-405
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n271
+      id: T-406
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n292
+      id: T-407
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n306
+      id: T-408
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n308
+      id: T-409
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: >-
     T-404..T-409 (V3/C3, S3) merge to main, deploy, and the owner posts the closing
     Stage 7 reply on GitHub.
@@ -46530,6 +46805,16 @@ issues:
     docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md (PR #1250,
     receipts in web/evand-1243-review-2026-12-14/). Claude (Claude Code) / Claude Fable
     5.2 assistance disclosed; blind review ran on Gemini (distinct system family).
+
+    The follow-up posted at 2026-12-25T06:41:15Z (issuecomment-8058692872) was rendered
+    with `check_requests --draft 1243` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-406, T-408 and T-409 at
+    V3/C3, confirmed, and now superseded on the frontier, where the final reply of 15
+    December had them current; T-404, T-405 and T-407 stay current.
 - number: 1247
   title: Exact polynomials for the sides of the 206, 240 and 292 packings
   author: JoostdeWinter
@@ -46546,7 +46831,7 @@ issues:
     at JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (MIT).
     Registered as T-410 (V3/C2, S3), T-411 (V3/C1, S3, Linux/GCC norm.cpp replay
     tracked in think-ni66), and T-412 (V3/C2, S3).
-  read_through: '2026-12-15T02:15:00Z'
+  read_through: '2026-12-25T06:41:18Z'
   results:
   - key: n206-exact-side
     claim: "Exact degree-508 minimal side polynomial (15th of 28 real roots, S_508) for Evan Daniel’s
@@ -46608,6 +46893,27 @@ issues:
       verification: V3
       confirmation: C2
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1247#issuecomment-8058693967
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n206-exact-side
+      id: T-410
+      verification: V3
+      confirmation: C2
+      status: confirmed
+    - result: n240-exact-side
+      id: T-411
+      verification: V3
+      confirmation: C1
+      status: reviewed
+    - result: n292-exact-side
+      id: T-412
+      verification: V3
+      confirmation: C2
+      status: confirmed
+    beads: [think-ni66]
   close_when: >-
     T-410..T-412 merge to main, deploy, and the owner posts the closing Stage 7 reply on
     GitHub (with Linux/GCC norm.cpp replay for T-411 tracked under think-ni66).
@@ -46617,6 +46923,16 @@ issues:
     attachments/Squaremath-Polynomials-206-240-292.zip kept external under OR-18).
     Stage 4 review: docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
     (PR #1252, clean-room receipts in web/de-winter-1247-1248-review-2026-12-14/).
+
+    The follow-up posted at 2026-12-25T06:41:18Z (issuecomment-8058693967) was rendered
+    with `check_requests --draft 1247` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-411 at V3/C1, now reviewed,
+    where the final reply of 15 December gave it recorded, T-410 and T-412 at V3/C2 as
+    before, and names think-ni66 for T-411's replay.
 - number: 1248
   title: Exact polynomials for the sides of the 71, 273, 304 and 308 packings
   author: JoostdeWinter
@@ -46634,7 +46950,7 @@ issues:
     JoostdeWinter/square-packing@6c6d0e4d48a3622b5ea145673d4ff31032bf1574 (MIT).
     Registered as T-413..T-416 (all V3/C1, S3; Linux x86-64 GCC/GMP/AVX2 replay tracked
     in think-ni66).
-  read_through: '2026-12-15T02:15:00Z'
+  read_through: '2026-12-25T06:41:20Z'
   results:
   - key: n71-exact-side
     claim: Exact degree-13,708 minimal side polynomial (S_13708) for Thomas Schadt’s n = 71 
@@ -46710,6 +47026,31 @@ issues:
       verification: V3
       confirmation: C1
       status: recorded
+  - url: https://github.com/jlevy/squares/issues/1248#issuecomment-8058694511
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n71-exact-side
+      id: T-413
+      verification: V3
+      confirmation: C1
+      status: reviewed
+    - result: n273-exact-side
+      id: T-414
+      verification: V3
+      confirmation: C1
+      status: reviewed
+    - result: n304-exact-side
+      id: T-415
+      verification: V3
+      confirmation: C1
+      status: reviewed
+    - result: n308-exact-side
+      id: T-416
+      verification: V3
+      confirmation: C1
+      status: reviewed
   close_when: >-
     T-413..T-416 merge to main, deploy, and the owner posts the closing Stage 7 reply on
     GitHub (with Linux x86-64 GCC/GMP/AVX2 replay tracked under think-ni66).
@@ -46719,6 +47060,15 @@ issues:
     ZIPs totalling 118.29 MiB kept external under OR-18). Stage 4 review:
     docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md (PR #1252,
     clean-room receipts in web/de-winter-1247-1248-review-2026-12-14/).
+
+    The follow-up posted at 2026-12-25T06:41:20Z (issuecomment-8058694511) was rendered
+    with `check_requests --draft 1248` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-413 to T-416 at V3/C1, now
+    reviewed, where the final reply of 15 December gave them recorded.
 - number: 1253
   title: 's(17) = Bidwell’s side and a closed six-ball of optimal packings: registration request'
   author: DrTorkal
@@ -46927,7 +47277,7 @@ issues:
     confirmed clean-room by Gemini in
     docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md (PR
     #1263).
-  read_through: '2026-12-15T22:26:00Z'
+  read_through: '2026-12-25T06:41:21Z'
   results:
   - key: n28-lower-35913-6250
     claim: >-
@@ -46980,6 +47330,22 @@ issues:
       verification: V3
       confirmation: C3
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1260#issuecomment-8058695051
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n28-lower-35913-6250
+      id: T-422
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n28-ellsworth-local-isolation
+      id: T-423
+      verification: V3
+      confirmation: C3
+      status: confirmed
   close_when: >-
     T-422 and T-423 (both V3/C3, S2) merge to main, deploy, and the owner posts the
     closing Stage 7 reply on GitHub.
@@ -46990,6 +47356,16 @@ issues:
     retained in Git. Stage 4 review:
     docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md (PR
     #1263; receipts in web/gold14526-1260-review-2026-12-15/).
+
+    The follow-up posted at 2026-12-25T06:41:21Z (issuecomment-8058695051) was rendered
+    with `check_requests --draft 1260` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was
+    checked: `check_published_site` passed 11,000 of 11,002 checks, the other two being
+    browser checks this host could not launch, and the results page served each id it
+    names at the rungs and position the reply states. It reports T-422 at V3/C3, confirmed,
+    and now superseded on the frontier, where the final reply of 15 December had it
+    current; T-423 stays current.
 - number: 1261
   title: 's(190) = 14 (Lean 4 formal proof): registration request'
   author: pj-mathematician
