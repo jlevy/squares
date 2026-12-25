@@ -52746,7 +52746,9 @@ issues:
     evidence entries of [FFMeat s28 exact Lean 2026-12-21], T-465''s claim, composition,
     unfinished_confirmations, next_rung and notes, the reported lower bound of n-028.md,
     the archive index and the review packet''s README now record the MIT licence where they
-    said none was attached or that one was requested. No rung, status, bound or credit
+    said none was attached or that one was requested, and the license field of the News
+    item ffmeat-t465-s28-lean-reported reads MIT where it read "Unspecified (clarification
+    requested)"; that item''s prose of 23 December stands. No rung, status, bound or credit
     moves, and nothing of the source is retained: whether to retain it now that it carries
     a licence, the other half of F4 (no tag), and the questions above stay with
     think-94pq.'

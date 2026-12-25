@@ -53,7 +53,7 @@ Significance S5: Registers FFMeat’s Lean 4 formalization of exact optimality a
 
 Issues, PRs and supporting records: [Issue \#1357](https://github.com/jlevy/squares/issues/1357) · [PR \#1377](https://github.com/jlevy/squares/pull/1377) · [Blind Stage 4 mathematical review of FFMeat’s Lean 4 proof for s(28) (issue 1357)](docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md).
 
-License: Unspecified (clarification requested).
+License: MIT.
 
 <a id="changelog-entry-vachharajani-t466-t467-s38-families-lean"></a>
 
