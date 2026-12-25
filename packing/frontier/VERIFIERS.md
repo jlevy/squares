@@ -26,7 +26,7 @@ second implementation agrees.
 ## The Short Version
 
 - **447** programs: **96** external and **351** first-party; **319** decide claims and **128** check premises.
-- **977** of **1360** evidence entries name the programs that verified them: 500 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
+- **977** of **1362** evidence entries name the programs that verified them: 500 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
 
 ## Programs
 

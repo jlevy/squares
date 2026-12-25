@@ -1,0 +1,13 @@
+same public folder leanprover/lean4:v4.36.0
+same t2o_n43c leanprover/lean4:v4.36.0
+same t2o_n43e leanprover/lean4:v4.36.0
+same t2o_n43g leanprover/lean4:v4.36.0
+same t2o_n43h leanprover/lean4:v4.36.0
+same t2o_n43i leanprover/lean4:v4.36.0
+same t2o_n43j leanprover/lean4:v4.36.0
+same t2o_n43k leanprover/lean4:v4.36.0
+same t2_n43join/carrier leanprover/lean4:v4.36.0
+same t2_n43join/join leanprover/lean4:v4.36.0
+{'maxSynthPendingDepth': 3, 'pp': {'unicode': {'fun': True}}, 'relaxedAutoImplicit': False, 'weak': {'linter': {'mathlibStandardSet': True}}}
+threads of the evaluations:  269 of 269 as in the jobs
+OPTIONS: SAME IN ALL

@@ -1,0 +1,5 @@
+c0_1: recorded 8b6caac8fd79 (9664 bytes, box c), plain Lake f300331cd3dd (9624 bytes): equal after the exchange of the name; pointers moved 29, sent to the other name 1
+SAME BUT FOR THE NAME 1 of 1
+c0_39: recorded 72071b75b15a (9664 bytes, box k), plain Lake 4fedc4922958 (9624 bytes): equal after the exchange of the name; pointers moved 29, sent to the other name 1
+c21_23: recorded 3457799c2d75 (9664 bytes, box k), plain Lake c0a519b42b56 (9624 bytes): equal after the exchange of the name; pointers moved 29, sent to the other name 1
+SAME BUT FOR THE NAME 2 of 2

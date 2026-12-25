@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1360** evidence records. **795** are formal; **753** of those were established here. **29** are samples, counted separately.
-- **556** rest on an argument made elsewhere, of which **14** have been read by nobody here.
+- **1362** evidence records. **795** are formal; **753** of those were established here. **29** are samples, counted separately.
+- **558** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1280,7 +1280,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-de-winter-1325-k2m7-optimality-replay` | 4 | exact-value | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 4 of 4: All 4 exact counts (n = 218, 249, 282, 317) passed both audited C++17 checkers (charges.cpp and replay.cpp --cross) under full UBSan, clean-room recomputation of all 724 SHA256SUMS digests and exact integer charge budgets, and 2/2 charge mutant rejections. | `V-de-winter-1325-source-verify`, `V-de-winter-1325-review-exact` |
 | `E-de-winter-1325-lower-report` | 178 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1325-lower-replay` | 180 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 205 of 205: All 205 lower-bound claims (202 strict area proofs visiting 534,005,566 leaves and 3 weak charge proofs) plus both unused-area corollaries replayed locally in full from audited source, with UBSan spot checks on n = 58 and n = 271, clean-room 724-file manifest and budget verification, and 3/3 mutant rejections. | `V-de-winter-1325-source-verify`, `V-de-winter-1325-review-exact` |
-| `E-de-winter-1330-lower-report` | 5 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1330-lower-report` | 3 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1330-lower-replay` | 7 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 25 of 25: All 25 lower-bound certificates (2 strict area, 2 non-strict selector, 12 repeating-grid, 9 shortened-grid) replayed offline from audited source (0 failures, exact roots and max depths), with accounting cross-checks, 40,000 UBSan unit tests, and 5/5 UBSan negative mutants rejected. | `V-de-winter-1330-source-check40`, `V-de-winter-1330-review-replay` |
 | `E-de-winter-1330-k2m7-optimality-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1330-k2m7-optimality-replay` | 0 | exact-value | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 15 of 15: All 15 exact-value line-charge certificates (19 <= k <= 33, n = 354..1082) replayed offline from audited source (0 failures, exact roots and max depths, strict integer margin > 0), with 40,000 UBSan unit tests and 5/5 UBSan mutants rejected. | `V-de-winter-1330-source-check40`, `V-de-winter-1330-review-replay` |
@@ -1342,6 +1342,8 @@ results, it is a statement about what this repository has itself examined.
 | `E-n038-vachharajani-1375-s38-lean-partial-replay` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
 | `E-vachharajani-1375-families-lean-report` | 0 | exact-value | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-vachharajani-1375-families-lean-partial-replay` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
+| `E-n043-vachharajani-1444-s43-lean-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-n248-vachharajani-1444-s248-lean-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-yubin-kim-1373-lower-report` | 3 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-yubin-kim-1373-review-audit` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
 | `E-n007-bajmoczy-unpublished-claim` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
@@ -1386,10 +1388,10 @@ results, it is a statement about what this repository has itself examined.
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 528, verified 820
-- **method**: exact-algebraic 492, interval-certified 267, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 17, published-proof 38, reported 528
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1294
-- **relationship to the producer's code**: generator 8, independent-implementation 500, not-applicable 89, same-implementation 674, shared-components 68, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 530, verified 820
+- **method**: exact-algebraic 492, interval-certified 267, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 17, published-proof 38, reported 530
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1296
+- **relationship to the producer's code**: generator 8, independent-implementation 500, not-applicable 89, same-implementation 676, shared-components 68, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

@@ -1,0 +1,13 @@
+ok    sources: 297 files listed, 297 there
+ok    sources: every file has its digest []
+ok    sources: 269 class modules, 25 others
+ok    scan: no forbidden word outside comments and strings (N43Join/Audit.lean is a program that reads the environment, and is only asked for `sorry`) []
+ok    scan: native_decide once in each class module and nowhere else
+ok    classes: 269 modules with one theorem each, the propositions of CLASSES.tsv []
+ok    built: every module is up to date (status 0; logs/check_nobuild.out)
+ok    theorem: SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7
+ok    theorem: 272 axioms = propext, Classical.choice, Quot.sound and one for each of the 269 evaluations
+ok    without evaluations: 269 answers `true` give SqPack.IsOptimal 43 7, on the three standard axioms (SqPack.T2.Opus.N43.Conditional43.isOptimal_43_of_evaluations)
+ok    types: the audit, run again, passed
+ok    types: the 269 axioms of the evaluations have the types of their classes
+CHECK PASS

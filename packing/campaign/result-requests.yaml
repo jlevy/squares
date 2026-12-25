@@ -58227,7 +58227,7 @@ issues:
   opened: '2026-12-24'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Poojan Vachharajani reports three Lean 4 theorems, s(43) = 7, s(248) = 16 (the case k =
     16 of s(k² − 8) = k) and s(521) = 23 (the case k = 23, first reported by Tessera in
@@ -58235,8 +58235,10 @@ issues:
     f086496c8a744ba3d31d08ccfaab34cf351f7640 (tag v1.5.1, Apache-2.0, Zenodo
     10.5281/zenodo.25615335), each resting on the three standard axioms and on 269, 6,145
     and 1,537 native_decide evaluations, with recorded builds of 361.5, 39 and 461
-    CPU-hours. Main holds no exact value at the three counts. Triage is pending: nothing
-    is retained, checked or registered.
+    CPU-hours. Main holds no exact value at the three counts. The release is retained at
+    its pin; s(43) = 7 and s(248) = 16 are registered as reported, T-530 and T-531 at
+    V0/C0, with their replays held; s(521) = 23, which #1405 reported first, waits on the
+    owner for its order and kind.
   read_through: '2026-12-24T22:57:13Z'
   results:
   - key: n43-exact-value-lean
@@ -58248,12 +58250,10 @@ issues:
       without evaluations is stated alone as isOptimal_43_of_evaluations, on the three
       standard axioms.
     source: body
-    not_registered: >-
-      Triage is pending. Nothing is retained, checked or run; the recorded build is 361.5
-      CPU-hours, above the owner's 40 CPU-hour item cap. Kind, rung and credit are the
-      owner's (think-6r7x).
-    queued: true
-    bead: think-6r7x
+    register:
+    - T-530
+    validation:
+    - think-smw7
   - key: n248-exact-value-lean
     claim: >-
       s(248) = 16, the case k = 16 of s(k² − 8) = k, the Lean theorem
@@ -58263,11 +58263,10 @@ issues:
       247.999999599 < 248, checked by a program proved sound in Lean in 6,145 compiled
       evaluations.
     source: body
-    not_registered: >-
-      Triage is pending. Nothing is retained, checked or run; the recorded build is 39
-      CPU-hours. Kind, rung and credit are the owner's (think-6r7x).
-    queued: true
-    bead: think-6r7x
+    register:
+    - T-531
+    validation:
+    - think-3xb4
   - key: n521-exact-value-lean
     claim: >-
       s(521) = 23, the case k = 23 of s(k² − 8) = k, the Lean theorem
@@ -58277,13 +58276,16 @@ issues:
       of the value Tessera reported first in #1405.
     source: body
     not_registered: >-
-      Triage is pending. Nothing is retained, checked or run; the recorded build is 461
-      CPU-hours, above the cap. #1405's value at this count is itself unregistered, its
-      triage pending on think-quz9; the order, and whether this is an exact value or a
-      formalization of #1405's, are the owner's (think-6r7x).
+      Retained with the release and not registered. Tessera's #1405 reported s(521) = 23
+      first, on 23 December 2026, and is itself unregistered, its triage pending on
+      think-quz9. The runbook's report-order rule is written for upper bounds, and both
+      reports state the grid's 23, so whether this one is recorded as a result of its own,
+      with what kind (optimality while #1405 stands unregistered, or a formalization if
+      #1405 is registered first) and in what order, is the owner's (think-6r7x). The
+      recorded build is 461 CPU-hours, above the cap.
     queued: true
     bead: think-6r7x
-  beads: [think-6r7x]
+  beads: [think-6r7x, think-smw7, think-3xb4]
   answer_bead: think-6r7x
   replies: []
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -58376,6 +58378,28 @@ issues:
     order against #1405 and whether one exact value is recorded with two proofs; the
     credit, the author's with Bentz's marks, de Winter's search, Karakuş's selectors and
     chelokot's library named; and retention of a release of about 9,000 files.
+
+    Stages 2 and 3, 25 December 2026 (lane-g-1225, think-6r7x). Retained at f086496 (tag
+    v1.5.1) in packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/ by
+    devtools.acquire_source: 989 of 993 files of the declared scope, the five root files,
+    all of s43/, and of s248/ and s521/ everything but the generated leaf and join modules
+    and the vendored chelokot library, which are pinned by the commit and by each
+    folder's MANIFEST.sha256 (retained); four upstream gzip receipts are pinned by
+    digest. Checked at retention, in seconds: every line of the three MANIFEST.sha256
+    files holds (520, 6,583 and 1,884), and no Lean file of the three folders holds sorry,
+    admit or an axiom declaration; SqPack/Basic.lean is blob 07c24328 in all three, the
+    blob the #1375 review read for s(38). Nothing was built or run. Registered as reported
+    by the kind rule of epistemics.md (a proof-assistant proof of a value the record does
+    not hold takes the value's kind, optimality) and the rung predicates (no build
+    retained, so V0; no read, so C0), as T-245 and T-298 were at stage 3: T-530, s(43) =
+    7, and T-531, s(248) = 16, S5 drafted, with landed 2026-12-25; the reported lanes of
+    n-043.md and n-248.md hold 7 and 16, the verified lanes stay T-441's. Credit is the
+    source's: Poojan Vachharajani, with the AI assistance and the prior work its folders
+    name. No other report at 43 or 248 is in this file. Replays held, the pass having no
+    compute cap: think-smw7 (43, 361.5 CPU-hours) and think-3xb4 (248, 39). At 521 the
+    runbook has no rule for a second report of an exact value another open report stated
+    first, so the result stays queued on think-6r7x for the owner, together with whether
+    #1405's dispositions on think-quz9 come first.
 - number: 1446
   title: Göbel staircases and strips are never optimal above 586 squares
   author: Hakkush-07

@@ -1,0 +1,1 @@
+info: N43Join/Final.lean:576:0: SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7

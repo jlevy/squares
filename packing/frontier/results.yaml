@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-24'
+last_reviewed: '2026-12-25'
 results:
   - id: T-001
     kind: lower-bound
@@ -70899,6 +70899,152 @@ results:
     notes: V0 applies because UnitSquare Release 1 published 300-digit summaries without interval
       receipts or public replayable certificates.
     next_rung: All six counts are strictly superseded; no interval receipts were published.
+  - id: T-530
+    kind: optimality
+    registered: '2026-12-25'
+    landed: '2026-12-25'
+    headline: Vachharajani reports a Lean proof that `s(43) = 7`
+    claim: |
+      Poojan Vachharajani (24 December 2026, pj-mathematician/square-packing-proofs, release v1.5.1, s43/, Apache-2.0, issue 1444; AI assistance from Claude Opus 5.6, Claude Fable 5.2 and GPT-6.2 Astra disclosed) reports a Lean 4.36.0 theorem SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7, s(43) = 7 for unrestricted unit-square packing, met by the 7 x 7 grid with six squares left out.
+
+      W. Bentz's 45 marks, at other heights and two of them left over, give 269 cases up to symmetry; a search program written and proved correct in Lean excludes each, run as 269 native_decide evaluations (268 of runWide and one of Deep.runDeep for the case (6, 25)), recorded at 361.5 CPU-hours. The part without evaluations is stated alone as isOptimal_43_of_evaluations, on the three standard axioms, so the theorem trusts Lean's compiler and runtime for the 269 answers as well as its kernel.
+
+      Nothing here has built a module or read the proof; the release is retained at its pin, and T-530 stands at V0/C0 and n = 43 stays open on the verified lane.
+    scope:
+      n_values:
+      - 43
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open case: if correct, settles s(43) = 7, the case k = 7
+        of s(k^2 - 6) = k, which the record holds only for k >= 9, closing the verified gap
+        of 0.05637 above T-441's 6.94363044577.
+      scored: '2026-12-25'
+      by: lane-g-1225 registration for #1444 (draft, think-6r7x), for the stage 4 review to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+      published: '2026-12-24'
+    composition: >-
+      One cited entry, the source's report (E-n043-vachharajani-1444-s43-lean-report,
+      reported_method: proof-assistant-checked), which claims the exact value and sets both
+      rungs. The upper half is the grid, which E-basic-grid-upper holds at V3/C3 and is not
+      cited, so that this result does not hold the case's verified upper bound in its
+      place. By epistemics.md's predicates, V3 needs a retained build with a passing replay
+      and none is retained, so V0, declared with the notes; no review has read the proof,
+      so C0. The release's s(521) = 23 is in the same packet and is not registered here.
+    evidence:
+    - E-n043-vachharajani-1444-s43-lean-report
+    artifacts:
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/lean/SqPack/N43Join/Final.lean
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/lean/SqPack/SqPack/T2/Opus/N43/Conditional43.lean
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/AUDIT.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s43/receipts/join/AXIOMS.txt
+    unfinished_confirmations:
+      - what: >-
+          Statement audit, kernel build of isOptimal_43_of_evaluations and replay of the 269
+          native_decide evaluations (tools/run_all.sh) in s43/ at
+          pj-mathematician/square-packing-proofs@f086496 (tag v1.5.1), or a subset the owner
+          approves; held, the pass having no compute cap.
+        rung: C3
+        link: think-smw7
+        estimated_cost:
+          cpu_hours: 361.5
+          basis: >-
+            The source's s43/AUDIT.md: seven batches on 192-processor machines, 361.5 hours of
+            processor time for the 269 evaluations; the kernel part takes minutes.
+          priced: '2026-12-25'
+    notes: >-
+      Registered on 25 December 2026 for jlevy/squares#1444 (Poojan Vachharajani, tag
+      v1.5.1, Apache-2.0) at V0/C0 with S5 drafted, as reported, before any review, as T-245
+      and T-298 were. V0 because no build of the proof is retained here and no numerical
+      method or unavailable proof fits; C0 because no review has read it. Updates
+      packing/frontier/n-043.md reported_status to proved and reported_lower_bound to 7
+      while keeping status: open and verified_lower_bound at T-441
+      (694363044577/100000000000). The replay is held on think-smw7 under think-6r7x.
+    next_rung: >-
+      A statement audit and a read of the proof would lift T-530 to C1; a replay of the 269
+      native_decide evaluations (361.5 CPU-hours by the source), or a clean-room decision
+      of the 269 cases, with a distinct-family review would advance it toward V3/C3; a
+      human oversight record would reach V4/C4.
+  - id: T-531
+    kind: optimality
+    registered: '2026-12-25'
+    landed: '2026-12-25'
+    headline: Vachharajani reports a Lean proof that `s(248) = 16`
+    claim: |
+      Poojan Vachharajani (24 December 2026, pj-mathematician/square-packing-proofs, release v1.5.1, s248/, Apache-2.0, issue 1444; AI assistance from Claude Opus 5.6, Claude Fable 5.2 and GPT-6.2 Astra disclosed) reports a Lean 4.36.0 theorem H248c0.isOptimal_248 : SqPack.IsOptimal 248 16, s(248) = 16 for unrestricted unit-square packing, the case k = 16 of s(k^2 - 8) = k, met by the 16 x 16 grid with eight squares left out.
+
+      A table of weights on lines and shifted rows, after H. Karakuş's directional selectors with rows also at the half heights, in the open square of side 16 at pitch 1/20, of total mass 247484159600/997920000 = 247.999999599 < 248, gives every unit square inside it weight at least 1; a program proved sound in Lean (SqPack.O1.Tangent.Shelf3.optimalW) checks the table in 6,145 decide +native evaluations, recorded at 39 CPU-hours, so the theorem trusts Lean's compiler and runtime as well as its kernel.
+
+      Nothing here has built a module or read the proof; the release is retained at its pin, and T-531 stands at V0/C0 and n = 248 stays open on the verified lane.
+    scope:
+      n_values:
+      - 248
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open case: if correct, settles s(248) = 16 inside the case
+        corpus, closing the verified gap of 0.0355 above T-441's 15.9645; the first exact
+        value of the deficit-eight family s(k^2 - 8) = k in the register, whose other
+        reports (#1399, #1405, #1416, #1424, k = 19 and up) are unregistered.
+      scored: '2026-12-25'
+      by: lane-g-1225 registration for #1444 (draft, think-6r7x), for the stage 4 review to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+      published: '2026-12-24'
+    composition: >-
+      One cited entry, the source's report (E-n248-vachharajani-1444-s248-lean-report,
+      reported_method: proof-assistant-checked), which claims the exact value and sets both
+      rungs. The upper half is the grid, which E-basic-grid-upper holds at V3/C3 and is not
+      cited. By epistemics.md's predicates, V3 needs a retained build with a passing replay
+      and none is retained, so V0, declared with the notes; no review has read the proof,
+      so C0.
+    evidence:
+    - E-n248-vachharajani-1444-s248-lean-report
+    artifacts:
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/README.md
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/lean/SqPack/H248c0/Head.lean
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/lean/SqPack/H248c0/Table.dat
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/receipts/SUMMARY.txt
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/receipts/AXIOMS.txt
+    unfinished_confirmations:
+      - what: >-
+          Statement audit and complete rebuild (tools/rebuild.sh, 6,145 decide +native
+          evaluations) of s248/ at pj-mathematician/square-packing-proofs@f086496 (tag
+          v1.5.1), or a clean-room exact check of Table.dat; held, the pass having no
+          compute cap.
+        rung: C3
+        link: think-3xb4
+        estimated_cost:
+          cpu_hours: 39
+          basis: >-
+            The source's s248/receipts/times_*.txt: one build of 24 minutes on 192 virtual
+            processors, 39 CPU-hours, 37.6 of them for the 6,144 leaves.
+          priced: '2026-12-25'
+    notes: >-
+      Registered on 25 December 2026 for jlevy/squares#1444 (Poojan Vachharajani, tag
+      v1.5.1, Apache-2.0) at V0/C0 with S5 drafted, as reported, before any review, as T-245
+      and T-298 were. V0 because no build of the proof is retained here and no numerical
+      method or unavailable proof fits; C0 because no review has read it. Updates
+      packing/frontier/n-248.md reported_status to proved and reported_lower_bound to 16
+      while keeping status: open and verified_lower_bound at T-441 (31929/2000). The replay
+      is held on think-3xb4 under think-6r7x.
+    next_rung: >-
+      A statement audit and a read of the proof would lift T-531 to C1; a rebuild of the
+      6,145 evaluations (39 CPU-hours by the source) or a clean-room exact check of the
+      table, with a distinct-family review, would advance it toward V3/C3; a human
+      oversight record would reach V4/C4.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

@@ -17386,6 +17386,39 @@ sources:
     n = 38 open on the verified lane while 12,031 native_decide evaluations (~2,950
     core-hours) and family certificate builds remain deferred. Zero third-party source
     bytes retained in Git under OR-18.
+- id: vachharajani-1444-s43-s248-s521-lean-2026-12-24
+  title: >-
+    Poojan Vachharajani’s Lean 4 proofs of s(43) = 7, s(248) = 16 and s(521) = 23 (issue 1444)
+  role: source-repository
+  url: https://github.com/pj-mathematician/square-packing-proofs/tree/f086496c8a744ba3d31d08ccfaab34cf351f7640
+  local: resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/
+  source_key: '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+  scope:
+    n_values:
+    - 43
+    - 248
+  reviewed: '2026-12-25'
+  source_date: '2026-12-24'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-043.md
+  - frontier/n-248.md
+  - resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
+  evidence:
+  - E-n043-vachharajani-1444-s43-lean-report
+  - E-n248-vachharajani-1444-s248-lean-report
+  notes: >-
+    T-530 (s(43) = 7) and T-531 (s(248) = 16), both V0/C0 with S5 drafted, at
+    pj-mathematician/square-packing-proofs@f086496 (tag v1.5.1, Apache-2.0), Lean 4.36.0
+    theorems on the three standard axioms and 269 and 6,145 native_decide evaluations,
+    neither built nor read here. The release's third theorem, s(521) = 23 in s521/, is
+    retained in the same packet and not registered: Tessera's #1405 reported the value
+    first and is itself unregistered, and the order and kind wait on the owner
+    (think-6r7x), so the scope stops at 43 and 248. Retained: 989 of the three folders'
+    and root's files; the generated leaf and join modules and the vendored library are
+    pinned by the commit and the folders' MANIFEST.sha256.
 - id: yubin-kim-1373-n29-n41-n42-lower-2026-12-23
   title: >-
     Yubin Kim’s mark-cover lower bounds at n = 29, 41, and 42 (issue 1373)

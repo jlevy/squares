@@ -52,7 +52,7 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`40`](n-040.md) | `4 + 2 √2` | `4 + 2 √2` | `6736242977/1000000000` | `6736242977/1000000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`41`](n-041.md) | `6.92669309446880` | `479768440817958626045142953622937499897065243765211133296503125758084818291688464353501845122603783894278481/69263706977442076582141718006995605133664448137108429896191176062896089000000000000000000000000000000000000` | `137/20` | `21262232997/3125000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report | 2026-12-23 |
 | [`42`](n-042.md) | `7` | `7` | `69/10` | `55/8` | open | upper: replayed here; lower: replayed here | formal lower differs from report | 2026-12-23 |
-| [`43`](n-043.md) | `7` | `7` | `694363044577/100000000000` | `694363044577/100000000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`43`](n-043.md) | `7` | `7` | `7` | `694363044577/100000000000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-25 |
 | [`44`](n-044.md) | `7` | `7` | `7` | `7` | proved | upper: replayed here; lower: replayed here | — | 2026-10-31 |
 | [`45`](n-045.md) | `7` | `7` | `7` | `7` | proved | upper: replayed here; lower: replayed here | — | 2026-09-28 |
 | [`46`](n-046.md) | `7` | `7` | `7.0` | `7` | proved | upper: replayed here; lower: external proof (read here, defect recorded), audited here, replayed here | — | 2026-08-25 |
@@ -257,7 +257,7 @@ Follow the `n` link for full provenance, numerical evidence, conflicts, and bloc
 | [`245`](n-245.md) | `16` | `16` | `1585345777/100000000` | `1585345777/100000000` | open | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`246`](n-246.md) | `16` | `16` | `1241278/78125` | `1241278/78125` | open | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`247`](n-247.md) | `16` | `16` | `199189041/12500000` | `199189041/12500000` | open | upper: replayed here; lower: replayed here | — | 2026-12-19 |
-| [`248`](n-248.md) | `16` | `16` | `31929/2000` | `31929/2000` | open | upper: replayed here; lower: replayed here | — | 2026-12-19 |
+| [`248`](n-248.md) | `16` | `16` | `16` | `31929/2000` | open | upper: replayed here; lower: replayed here | formal lower differs from report; proof audit pending | 2026-12-25 |
 | [`249`](n-249.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`250`](n-250.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |
 | [`251`](n-251.md) | `16` | `16` | `16` | `16` | proved | upper: replayed here; lower: replayed here | — | 2026-12-19 |

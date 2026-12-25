@@ -1,0 +1,71 @@
+import SqPack.O1.LineCheck
+
+set_option linter.style.longLine false
+set_option linter.style.whitespace false
+
+/-!
+# The line cover of width 6, checked in the kernel
+
+Weights in units of `10^-7` on the lines `x = k/10` (`work/opus/r4/strips/strip_6.json`), packed into one number, with their
+prefix sums and moments; 27 pieces of the angles, 1277 pairs of a piece and a left end.
+Written by `work/opus/r5/mk_lean.py`.
+-/
+
+namespace SqPack.O1.Table6
+
+def weights : ℕ := 0x137be40a0a8522e6605fe60600000000000000000000000015bc5b091ed90000002191950000005fe606000000000000000000000000319ee10000000ecde80000000000005fe6060000000000000ecde8000000319ee10000000000000000000000005fe606000000219195000000091ed915bc5b0000000000000000000000005fe60622e6600a0a85137be4000000000000000000000000000000000000000000
+def sums : ℕ := 0x3620ad40003620ad40003620ad40003620ad40003620ad40003620ad40003620ad40003620ad400034e8ef0000344846b0003219e0b0002c1b8050002c1b8050002c1b8050002c1b8050002c1b8050002abfbaa0002a2dcd10002a2dcd10002814b3c0002814b3c000221653600022165360002216536000221653600022165360001efc6550001efc6550001e0f86d0001e0f86d0001e0f86d000181126700018112670001811267000172447f000172447f000140a59e000140a59e000140a59e000140a59e000140a59e0000e0bf980000e0bf980000bf2e030000bf2e030000b60f2a0000a052cf0000a052cf0000a052cf0000a052cf0000a052cf0000406cc900001d86690000137be40000000000000000000000000000000000000000000000000000000000000000000000
+def moments : ℕ := 0x657d44d800657d44d800657d44d800657d44d800657d44d800657d44d800657d44d800657d44d80061749ea4005f6a7ba000587696800045bba9540045bba9540045bba9540045bba9540045bba9540041e98d5500405840090040584009003ad65d97003ad65d97002bda6ca7002bda6ca7002bda6ca7002bda6ca7002bda6ca7002511b3e4002511b3e400232928fc00232928fc00232928fc0017ec34480017ec34480017ec344800165c7cd000165c7cd0001183f8d7001183f8d7001183f8d7001183f8d7001183f8d7000a06005f000a06005f0007a9c3e50007a9c3e5000717d6550005d1cd000005d1cd000005d1cd000005d1cd000005d1cd00000212d0c40000d8b764000088633c0000000000000000000000000000000000000000000000000000000000000000000000
+
+def T (k : ℕ) : ℕ := digit weights 24 k
+def F (k : ℕ) : ℕ := digit sums 40 k
+def M (k : ℕ) : ℕ := digit moments 40 k
+
+def pieces : List Piece := [
+  ⟨55113711862, 0, 9, 10, 50, 0⟩,
+  ⟨58211579334, 1, 9, 10, 50, 1⟩,
+  ⟨111073230263, 1, 9, 11, 49, 1⟩,
+  ⟨125778394090, 2, 9, 11, 49, 1⟩,
+  ⟨168814612089, 2, 9, 12, 48, 1⟩,
+  ⟨179581552764, 3, 9, 12, 48, 1⟩,
+  ⟨182273287932, 3, 9, 12, 48, 1⟩,
+  ⟨184965023101, 3, 9, 12, 48, 1⟩,
+  ⟨190348493439, 3, 9, 12, 48, 1⟩,
+  ⟨211882374789, 3, 9, 12, 48, 1⟩,
+  ⟨229481438556, 3, 9, 13, 47, 1⟩,
+  ⟨252245266985, 4, 9, 13, 47, 1⟩,
+  ⟨294613252731, 4, 8, 13, 47, 1⟩,
+  ⟨312585908529, 5, 8, 13, 47, 1⟩,
+  ⟨317079072478, 5, 8, 13, 47, 1⟩,
+  ⟨321572236428, 5, 8, 13, 47, 1⟩,
+  ⟨330558564328, 5, 8, 13, 47, 1⟩,
+  ⟨366503875925, 5, 8, 13, 47, 1⟩,
+  ⟨366503875927, 6, 7, 14, 47, 1⟩,
+  ⟨387129074146, 6, 7, 14, 46, 1⟩,
+  ⟨397441673256, 6, 7, 14, 46, 1⟩,
+  ⟨407754272366, 6, 7, 14, 46, 1⟩,
+  ⟨418066871476, 6, 7, 14, 46, 1⟩,
+  ⟨423223171031, 6, 7, 14, 46, 1⟩,
+  ⟨428379470586, 6, 7, 14, 46, 1⟩,
+  ⟨449004668806, 6, 7, 14, 46, 1⟩,
+  ⟨455432628213, 7, 7, 14, 46, 1⟩]
+
+theorem table : tableOK 10 (10*6) 10000000 T F M = true := by decide +kernel
+theorem small : Nat.ble (2*10*F (10*6)) 34359738368 = true := by decide +kernel
+theorem check : run 10 6 (10*6) (10*10000000) 1099511627776 34359738368 F M 0 pieces = true := by decide +kernel
+theorem far : Nat.ble (Nat.succ (2*1099511627776*1099511627776)) ((finish 0 pieces + 1099511627776)*(finish 0 pieces + 1099511627776)) = true := by
+  decide +kernel
+theorem total : F (10*6) = 56756948 := by decide +kernel
+
+/-- **The lines cover the endless strip of width 6**, and their weights add up to at most `56756948/10^7`. -/
+theorem cover :
+    (∀ tile : USq, (∀ p ∈ tile.closedSet, 0 ≤ p 0 ∧ p 0 ≤ ((6 : ℕ):ℝ)) → 1 ≤ ∑ k ∈ Finset.range (60*6+1),
+        rates 6 (10*6) 10000000 T k * (MeasureTheory.volume : MeasureTheory.Measure ℝ) {y : ℝ | (![(k:ℝ)/60, y] : Plane) ∈ tile.closedSet}) ∧
+      (∑ k ∈ Finset.range (60*6+1), rates 6 (10*6) 10000000 T k) * ((10000000 : ℕ) : ENNReal) ≤ ((56756948 : ℕ) : ENNReal) := by
+  have h := lines_of_checks (g := 6) (m := 10) (w := 6) (by norm_num) (by norm_num) (by norm_num) table
+    (good_of_run (by norm_num) (by norm_num) (by norm_num) table small check far)
+  rwa [total] at h
+
+#print axioms cover
+
+end SqPack.O1.Table6

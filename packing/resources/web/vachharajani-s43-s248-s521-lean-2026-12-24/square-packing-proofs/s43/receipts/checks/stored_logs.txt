@@ -1,0 +1,28 @@
+outside/check_logs.py on eleven of the smallest logs that we kept, some of them damaged by a test program; 24 December 2026.
+One log (the fourth of the first call) got one more true step: the checker accepts it, and its digest is not ours. A log is only a list of steps, and every list of right steps that ends in every branch is good.
+
+$ python3 check_logs.py LOGS 6 0_1 21_23 0_39 0_6 0_8 2_3 0_7 7_8 7_33 7_21 8_10
+0_7 REFUSED: status 1: FAIL 0 7 at word 529558 of 1059448: tile still has a centre | closures 2843 pairs 169512 |  | log 7cbce66bb0b85410fd9ea18026cb1553cad158b6e42bad453dc5a237d2cebaa4
+7_8 REFUSED: status 1: FAIL 7 8 at word 527430 of 1055171: unknown token | closures 2930 pairs 168266 |  | log 2c72f900e409f0c782b7dfac6fb0244c0f53141f946ee1cb1ecc0afd77c7d110
+0_6 accepted | REFUTED 0 6 | closures 5174 splits 2611 pairs 299048 strips 5725 depth 15 | polygons tested 13897763 cut 9651797 planes 2421724220 | words 938607 sec 37.30 | log 1a40ffe9cfe361c966f6089c34548b6e080c86ce29c9f907338699e106e1487f
+0_39 accepted | REFUTED 0 39 | closures 5283 splits 2642 pairs 296908 strips 4634 depth 8 | polygons tested 15068484 cut 10510005 planes 2635942912 | words 926909 sec 36.93 | log dcc3e73c9dca1a4502577166798756abb2204bbe3d0643fd5482ec7bb3e1d505
+2_3 REFUSED: the log of another case |  | log 15d023afec261e59a264116806634172bc5d0bca26b96e41c8739499a21ac849
+0_8 REFUSED: its length is not the one that its head names |  | log 661f4da400c722b9eda9bb70564802f149e21576d61c0dfaa3d095b3434fa406
+21_23 accepted | REFUTED 21 23 | closures 4995 splits 2530 pairs 277424 strips 4048 depth 12 | polygons tested 12269192 cut 8044431 planes 2007403094 | words 864770 sec 32.11 | log fbb6bce946e22398979bafff817e3860e416373574a73bc0b4294e69018ae2c5
+0_1 accepted | REFUTED 0 1 | closures 4742 splits 2383 pairs 268365 strips 4611 depth 14 | polygons tested 13172059 cut 9099421 planes 2276671188 | words 839914 sec 34.50 | log 15d023afec261e59a264116806634172bc5d0bca26b96e41c8739499a21ac849
+7_33 REFUSED: exception: EOFError('Compressed file ended before the end-of-stream marker was reached') |  | log 
+7_21 REFUSED: no log |  | log 
+8_10 REFUSED: its length is not the one that its head names |  | log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+FAIL | accepted 4 of 11 | pairs of marks left 979 of 990 | logs with the digest of our run 3
+exit 1
+
+$ python3 check_logs.py LOGS 6 0_1
+0_1 accepted | REFUTED 0 1 | closures 4742 splits 2383 pairs 268365 strips 4611 depth 14 | polygons tested 13172059 cut 9099421 planes 2276671188 | words 839914 sec 36.62 | log 15d023afec261e59a264116806634172bc5d0bca26b96e41c8739499a21ac849
+PART | accepted 1 of 1 | pairs of marks left 986 of 990 | logs with the digest of our run 1
+exit 3
+
+$ python3 check_logs.py LOGS 6 0_1
+NOT STARTED: not the listed bytes: ['marks.txt']
+exit 1
+
+TEST PASS: 3 good logs accepted; the log 0_6 with one more true step accepted, its digest is not ours; 7 faults refused, each for its own reason: 0_8 truncated, 2_3 the log of another case, 0_7 a needed step emptied, 7_8 an unknown word, 7_33 a packed file cut short, 7_21 no log, 8_10 an empty file; the words PART and NOT STARTED as described

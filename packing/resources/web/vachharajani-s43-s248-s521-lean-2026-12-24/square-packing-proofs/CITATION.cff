@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this proof, please cite it as below."
+title: "Square packing proofs: machine-checked Lean 4 proofs of optimal packings of unit squares in a square"
+type: software
+authors:
+  - given-names: "Poojan"
+    family-names: "Vachharajani"
+date-released: "2026-12-24"
+version: "1.5.1"
+license: Apache-2.0
+keywords:
+  - square packing
+  - Lean 4
+  - formal verification
+  - Mathlib
+repository-code: "https://github.com/pj-mathematician/square-packing-proofs"
+abstract: >-
+  Machine-checked Lean 4 / Mathlib proofs of optimal packings of unit squares in a square. s190/ (v1.0.0): SqPack.IsOptimal 190 14.
+  k2minus6/ (v1.1.0): SqPack.isOptimal_sq_sub_six_from_eleven, s(k^2 - 6) = k for every natural k >= 11 (n = 115, 138, 163, 190,
+  219, ...): the least side of a square containing k^2 - 6 unit squares with disjoint interiors (arbitrary positions and rotations)
+  is exactly k. Weighted-area (measure cover) arguments whose infinite pose conditions are reduced to finite checks evaluated by
+  the Lean kernel (decide +kernel); for k >= 15 one periodic board covers every k.
+  k2minus6-k9/ (v1.1.1): SqPack.isOptimal_sq_sub_six_from_nine, s(k^2 - 6) = k for every natural k >= 9, joining Lean
+  formalizations of the cells s(75) = 9 and s(94) = 10 (certificates and first reports by H. Karakus, jlevy/squares #1309, and
+  J. de Winter, #1290) with the k >= 11 theorem. These depend only on propext, Classical.choice and Quot.sound.
+  k2minus7-cells/ (v1.2.0): SqPack.isOptimal_354 : IsOptimal 354 19, isOptimal_393 : IsOptimal 393 20, isOptimal_434 :
+  IsOptimal 434 21 (s(k^2 - 7) = k for k = 19, 20, 21), by line measures of saving above seven checked for every pose by the Lean
+  kernel.
+  k2minus7-family/ (v1.3.0): s(k^2 - 7) = k for every natural k >= 22 (n = 477, 522, ..., 954, ...): a computer-assisted proof;
+  the reduction from the reference side 23 to every k is the Lean theorem SqPack.Board49.deficit_of_cover, the reference side is
+  certified by an exact computation with a one-command replay and re-derived by an independent second implementation.
+  v1.4.0: s38/: SqPack.isOptimal_38 : IsOptimal 38 (6 + sqrt 2 / 2), the packing of Goebel (1979) is optimal; 11,349,632 cases
+  excluded by a search program written and proved correct in Lean and evaluated by native_decide (12,031 evaluations; trusts Lean's
+  compiler). k2minus7-cells-317-477/: SqPack.isOptimal_317 : IsOptimal 317 18 and SqPack.isOptimal_477 : IsOptimal 477 22 (kernel).
+  k2minus5/: SqPack.T2.isOptimal_sq_sub_five_from_nine, s(k^2 - 5) = k for every k >= 9, a corollary of the deficit-six theorem (kernel).
+  k2minus7-family-lean/ (v1.5.0): SqPack.isOptimal_sq_sub_seven_from_twentytwo, s(k^2 - 7) = k for every natural k >= 22, complete
+  in Lean. The reduction of v1.3.0 leaves one statement: a certain measure gives every unit square inside the square of side 23
+  at least 1. v1.3.0 settled it by a computation outside Lean; here it is proved in Lean too (decide +kernel; no native_decide).
+  Also four theorems about a*b - 7 unit squares in a rectangle (two for a, b >= 22, one for a >= 2, b >= 75, one for a, b >= 75).
+  v1.5.1: s43/: SqPack.T2.N43Join.isOptimal_43 : IsOptimal 43 7, by 45 marks after Bentz (2010), two of them left over (269 cases), excluded by a
+  search program written and proved correct in Lean and evaluated by native_decide (269 evaluations). s248/:
+  H248c0.isOptimal_248 : IsOptimal 248 16, and s521/: Astra521.isOptimal_521 : IsOptimal 521 23 (the cases k = 16 and k = 23 of
+  s(k^2 - 8) = k), by tables of weights checked by a program proved sound in Lean and evaluated by native_decide (6,145 and 1,537
+  evaluations). All three trust Lean's compiler for these evaluations and otherwise depend only on propext, Classical.choice and
+  Quot.sound.
+  Developed with AI assistance: Anthropic Claude Fable 5.2 (prover and lead), Anthropic Claude Opus 5.6 (prover) and OpenAI GPT-6.2 Astra (reviewer and second prover), directed and reviewed by Poojan Vachharajani. Each folder's README or AUDIT states what its proof rests on.
