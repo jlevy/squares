@@ -1010,6 +1010,9 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
     assert len(declared_inputs) == len(set(declared_inputs))
     assert render_contributors.ASYMPTOTIC_YAML in declared_inputs
     assert render_contributors.GENERAL_YAML in declared_inputs
+    assert render_contributors.PACKING / "devtools/tex_plain.py" in declared_inputs
+    assert not hasattr(render_contributors, "_plain_formula")
+    assert not hasattr(render_contributors, "_replace_braced_commands")
     tree = ast.parse(Path(render_contributors.__file__).read_text(encoding="utf-8"))
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -1058,6 +1061,7 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
             "A-041",
             "A-042",
             "A-045",
+            "A-046",
             "G-001",
             "G-003",
             "G-024",
@@ -1095,6 +1099,43 @@ def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
             r'href="\.\./asymptotics\.html#G-002"[^>]*>G-002:[^<]*</a>[^<]*\(verified\)',
             pages[path],
         )
+
+    # E16 / E26: Explicit non-author roles (formalization, verification, correction),
+    # never "(refuted)" on a corrector's profile, and neutral short labels on pending claims.
+    assert "A-017: Formalization of c*(k) upper bound" in pages["profiles/evan-daniel.html"]
+    assert "A-038: Formalization of Exact family" in pages["profiles/hiroaki-hosono.html"]
+    assert "G-002: Verification of " in pages["profiles/joost-de-winter.html"]
+    for corrector_profile in (
+        "profiles/hakan-karakus.html",
+        "profiles/andrey-vlasenko.html",
+        "profiles/hong-duc-bui.html",
+        "profiles/hiroaki-hosono.html",
+        "profiles/evan-daniel.html",
+    ):
+        sec = re.search(
+            r'<section id="asymptotic-theorems">.*?</section>',
+            pages[corrector_profile],
+            flags=re.DOTALL,
+        )
+        assert sec is not None
+        assert "(refuted)" not in sec.group(0)
+        assert "(proof flawed)" not in sec.group(0)
+        assert "(erratum correction)" in sec.group(0)
+        assert "Correction to " in sec.group(0)
+
+    for pending_profile in (
+        "profiles/hakan-karakus.html",
+        "profiles/evan-daniel.html",
+        "profiles/kevin-fang.html",
+    ):
+        for link_text in re.findall(
+            r'href="\.\./asymptotics\.html#A-(?:032|033|034|043|044|045|046)"[^>]*>([^<]+)</a>',
+            pages[pending_profile],
+        ):
+            assert link_text.startswith("A-")
+            assert ": Pending claim \u2014 " in link_text
+            assert len(link_text) < 160, f"overlong pending link text: {link_text!r}"
+        assert "(unreviewed)" in pages[pending_profile]
 
     # Contributors with no asymptotic or general-theorem credits omit the section cleanly.
     assert '<section id="asymptotic-theorems">' not in pages["profiles/mira.html"]

@@ -50,6 +50,7 @@ from devtools.site_tallies import (
     tally_results,
     years_active,
 )
+from devtools.tex_plain import clean_prose_scripts, plain_formula
 from sqpack.contributor_occurrences import MANIFEST as OCCURRENCES_MANIFEST
 from sqpack.contributors import (
     PEOPLE_DIR,
@@ -128,6 +129,7 @@ def inputs() -> tuple[Path, ...]:
                 TABLE_SCRIPT,
                 PACKING / "devtools/profile_links.py",
                 PACKING / "devtools/render_asymptotics.py",
+                PACKING / "devtools/tex_plain.py",
                 PACKING / "devtools/site_icons.py",
                 PACKING / "devtools/site_resources.py",
                 PACKING / "devtools/site_tallies.py",
@@ -526,17 +528,29 @@ _ASYMPTOTIC_STANDING_LABELS: dict[str, str] = {
     "historical": "historical",
     "erroneous": "erroneous",
     "pending_intake": "pending intake",
+    "pending_unreviewed": "unreviewed",
     "verified": "verified",
     "reported": "reported",
     "partial": "partial",
     "open": "open",
+    "elementary": "elementary",
+    "analytic": "analytic",
     "literature": "literature",
     "adjacent": "adjacent",
     "transient": "transient",
+    "correction": "erratum correction",
     "refuted": "refuted",
+    "proof_flawed": "proof flawed",
+    "unproved": "unproved",
     "repaired": "repaired",
     "phantom_constant": "phantom constant",
     "gap_recorded": "gap recorded",
+}
+
+_ROLE_PREFIXES: dict[str, str] = {
+    "formalization": "Formalization of ",
+    "verification": "Verification of ",
+    "correction": "Correction to ",
 }
 
 
@@ -548,158 +562,6 @@ class AsymptoticCredit:
     label: str
     detail: str
     standing: str
-
-
-def _read_braced(text: str, pos: int) -> tuple[str, int] | None:
-    """Read a balanced ``{...}`` group starting at ``pos`` (after optional spaces)."""
-    n = len(text)
-    while pos < n and text[pos].isspace():
-        pos += 1
-    if pos >= n or text[pos] != "{":
-        return None
-    depth = 0
-    start = pos + 1
-    for idx in range(pos, n):
-        ch = text[idx]
-        if ch == "{":
-            depth += 1
-        elif ch == "}":
-            depth -= 1
-            if depth == 0:
-                return text[start:idx], idx + 1
-    return None
-
-
-def _wrap_frac_part(part: str, *, is_den: bool) -> str:
-    if re.fullmatch(r"[A-Za-z0-9]+", part):
-        if not is_den or len(part) == 1 or part.isdigit():
-            return part
-        return f"({part})"
-    if re.fullmatch(r"\([^()]+\)(?:\^\([^()]+\)|\^[A-Za-z0-9]+)?", part):
-        return part
-    return f"({part})"
-
-
-def _replace_braced_commands(text: str) -> str:
-    """Expand nested ``\\text``, ``\\frac``/``\\tfrac``/``\\dfrac``, and ``\\sqrt`` groups."""
-    out: list[str] = []
-    i = 0
-    n = len(text)
-    while i < n:
-        if text.startswith(r"\text", i) and (i + 5 == n or not text[i + 5].isalpha()):
-            arg = _read_braced(text, i + 5)
-            if arg is not None:
-                out.append(_replace_braced_commands(arg[0]))
-                i = arg[1]
-                continue
-        matched_frac = False
-        for cmd in (r"\tfrac", r"\dfrac", r"\frac"):
-            end_cmd = i + len(cmd)
-            if text.startswith(cmd, i) and (end_cmd == n or not text[end_cmd].isalpha()):
-                first = _read_braced(text, end_cmd)
-                second = _read_braced(text, first[1]) if first is not None else None
-                if first is not None and second is not None:
-                    num = _plain_formula(first[0])
-                    den = _plain_formula(second[0])
-                    out.append(
-                        f"{_wrap_frac_part(num, is_den=False)}/"
-                        f"{_wrap_frac_part(den, is_den=True)}"
-                    )
-                    i = second[1]
-                    matched_frac = True
-                    break
-        if matched_frac:
-            continue
-        if text.startswith(r"\sqrt", i) and (i + 5 == n or not text[i + 5].isalpha()):
-            arg = _read_braced(text, i + 5)
-            if arg is not None:
-                inner = _plain_formula(arg[0])
-                wrapped = inner if re.fullmatch(r"[A-Za-z0-9]", inner) else f"({inner})"
-                out.append(f"\u221a{wrapped}")
-                i = arg[1]
-                continue
-        if text[i] in ("^", "_") and i + 1 < n and text[i + 1] == "{":
-            op = text[i]
-            arg = _read_braced(text, i + 1)
-            if arg is not None:
-                inner = _plain_formula(arg[0])
-                if op == "^" and inner == "*":
-                    out.append("*")
-                elif re.fullmatch(r"[A-Za-z0-9]+", inner):
-                    out.append(f"{op}{inner}")
-                else:
-                    out.append(f"{op}({inner})")
-                i = arg[1]
-                continue
-        out.append(text[i])
-        i += 1
-    return "".join(out)
-
-
-def _plain_formula(tex: str) -> str:
-    """Convert compact TeX bound formulas into readable plain text for profile lists."""
-    text = _replace_braced_commands(tex)
-    # Preserve word separation when named operators immediately follow a symbol or digit.
-    text = re.sub("(?<=[A-Za-z0-9)\u2016])\\\\(max|min|log|ln)\\b", r" \1", text)
-    text = re.sub(r"\\(max|min|log|ln)\b", r"\1", text)
-    for src, dst in (
-        (r"\Rightarrow", " implies "),
-        (r"\implies", " implies "),
-        (r"\iff", " iff "),
-        (r"\thinspace", " "),
-        (r"\varepsilon", "\u03b5"),
-        (r"\approx", "\u2248"),
-        (r"\forall", "\u2200"),
-        (r"\rfloor", "\u230b"),
-        (r"\lfloor", "\u230a"),
-        (r"\rceil", "\u2309"),
-        (r"\lceil", "\u2308"),
-        (r"\rVert", "\u2016"),
-        (r"\lVert", "\u2016"),
-        (r"\times", " \u00d7 "),
-        (r"\cdot", " \u00b7 "),
-        (r"\delta", "\u03b4"),
-        (r"\theta", "\u03b8"),
-        (r"\Theta", "\u0398"),
-        (r"\Omega", "\u03a9"),
-        (r"\nu", "\u03bd"),
-        (r"\ast", "*"),
-        (r"\leq", "\u2264"),
-        (r"\geq", "\u2265"),
-        (r"\le", "\u2264"),
-        (r"\ge", "\u2265"),
-        (r"\gg", "\u226b"),
-        (r"\ll", "\u226a"),
-        (r"\left", ""),
-        (r"\right", ""),
-    ):
-        text = re.sub(rf"{re.escape(src)}(?![A-Za-z])", dst, text)
-    for src, dst in (
-        (r"\,", " "),
-        (r"\ ", " "),
-    ):
-        text = text.replace(src, dst)
-    text = text.replace("^*", "*")
-    text = text.replace("{", "").replace("}", "")
-    text = re.sub(r"(\d+/\d+)([A-Za-z])", r"(\1)\2", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    text = re.sub("([\u2308\u230a(])\\s+", r"\1", text)
-    text = re.sub("\\s+([\u2309\u230b)])", r"\1", text)
-    return re.sub("\u2016\\s+([A-Za-z0-9]+)\\s*\u2016", "\u2016\\1\u2016", text)
-
-
-def _clean_prose_scripts(text: str) -> str:
-    """Turn inline ASCII TeX ``^{...}`` / ``_{...}`` scripts into plain text."""
-
-    def _sub(match: re.Match[str]) -> str:
-        op, body = match.group(1), match.group(2)
-        if op == "^" and body == "*":
-            return "*"
-        if re.fullmatch(r"[A-Za-z0-9]+", body):
-            return f"{op}{body}"
-        return f"{op}({body})"
-
-    return re.sub(r"([_^])\{([^{}]+)\}", _sub, text)
 
 
 def _with_year(detail: str, year: object) -> str:
@@ -716,6 +578,20 @@ def _first_sentence(text: str) -> str:
     return re.split(r"\.(?:\s|$)", text.strip(), maxsplit=1)[0].strip()
 
 
+def _apply_role_prefix(entry_id: str, label: str, role: str) -> str:
+    """Prefix a credit label with its explicit non-author role when declared in YAML."""
+    prefix = _ROLE_PREFIXES.get(role)
+    if not prefix:
+        return label
+    head = f"{entry_id}: "
+    if label.startswith(head):
+        body = label[len(head) :]
+        if body.startswith(prefix):
+            return label
+        return f"{head}{prefix}{body}"
+    return label if label.startswith(prefix) else f"{prefix}{label}"
+
+
 def asymptotic_credits_by_profile(
     asym_doc: Mapping[str, Any],
     gen_doc: Mapping[str, Any],
@@ -724,19 +600,26 @@ def asymptotic_credits_by_profile(
 
     Reads pure YAML only (never importing ``cases.asymptotic``, preserving hosted shard A's
     input boundary from think-kqi1) and shares ``canonical_asymptotic_rows`` with
-    ``render_asymptotics`` so every emitted anchor exists live on ``asymptotics.html``.
+    ``render_asymptotics`` and ``devtools.tex_plain`` for plain-text formula conversion.
     """
     by_profile: dict[str, list[AsymptoticCredit]] = {}
 
     def _add(row: Mapping[str, Any], credit: AsymptoticCredit) -> None:
-        cleaned = AsymptoticCredit(
-            entry_id=credit.entry_id,
-            label=_clean_prose_scripts(credit.label),
-            detail=_clean_prose_scripts(credit.detail),
-            standing=credit.standing,
-        )
+        raw_roles = row.get("contributor_roles")
+        roles = raw_roles if isinstance(raw_roles, Mapping) else {}
+        detail = clean_prose_scripts(credit.detail)
         for slug in row.get("contributors") or ():
-            by_profile.setdefault(str(slug), []).append(cleaned)
+            slug_str = str(slug)
+            role = str(roles.get(slug_str, "author"))
+            label = clean_prose_scripts(_apply_role_prefix(credit.entry_id, credit.label, role))
+            by_profile.setdefault(slug_str, []).append(
+                AsymptoticCredit(
+                    entry_id=credit.entry_id,
+                    label=label,
+                    detail=detail,
+                    standing=credit.standing,
+                )
+            )
 
     def _row_id(row: Mapping[str, Any]) -> str | None:
         rid = row.get("id")
@@ -746,7 +629,7 @@ def asymptotic_credits_by_profile(
         rid = _row_id(row)
         if not rid or not row.get("contributors"):
             continue
-        formula = _plain_formula(str(row.get("display_bound") or row["bound"]))
+        formula = plain_formula(str(row.get("display_bound") or row["bound"]))
         _add(
             row,
             AsymptoticCredit(
@@ -763,7 +646,7 @@ def asymptotic_credits_by_profile(
             continue
         actor = row.get("actor")
         prefix = "W(x) lower bound" if actor == "W" else "c*(k) lower bound"
-        formula = _plain_formula(str(row.get("display_bound") or row["bound"]))
+        formula = plain_formula(str(row.get("display_bound") or row["bound"]))
         _add(
             row,
             AsymptoticCredit(
@@ -778,7 +661,7 @@ def asymptotic_credits_by_profile(
         rid = _row_id(row)
         if not rid or not row.get("contributors"):
             continue
-        formula = _plain_formula(str(row.get("display_bound") or row["bound"]))
+        formula = plain_formula(str(row.get("display_bound") or row["bound"]))
         _add(
             row,
             AsymptoticCredit(
@@ -794,7 +677,7 @@ def asymptotic_credits_by_profile(
         if not rid or not row.get("contributors"):
             continue
         direction = "upper" if row.get("direction") == "upper" else "lower"
-        formula = _plain_formula(str(row["display_bound"]))
+        formula = plain_formula(str(row["display_bound"]))
         _add(
             row,
             AsymptoticCredit(
@@ -824,13 +707,15 @@ def asymptotic_credits_by_profile(
         rid = _row_id(row)
         if not rid or not row.get("contributors"):
             continue
+        headline = str(row.get("short_label") or row["claim"]).strip()
+        headline = re.sub(r"\s*\(pending review\)\s*$", "", headline)
         _add(
             row,
             AsymptoticCredit(
                 entry_id=rid,
-                label=f"{rid}: Pending intake \u2014 {row['claim']}",
+                label=f"{rid}: Pending claim \u2014 {headline}",
                 detail=f"{row['date']} ({row['source_ref']})",
-                standing="pending_intake",
+                standing="pending_unreviewed",
             ),
         )
 
@@ -873,11 +758,11 @@ def asymptotic_credits_by_profile(
             row,
             AsymptoticCredit(
                 entry_id=rid,
-                label=f"{rid}: Erratum correction \u2014 {row['subject']}",
+                label=f"{rid}: Correction to {row['subject']}",
                 detail=_with_year(
                     _first_sentence(str(row.get("finding", ""))), row.get("year")
                 ),
-                standing=str(row.get("status", "refuted")),
+                standing="correction",
             ),
         )
 
