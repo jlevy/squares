@@ -52810,7 +52810,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-25T15:34:09Z'
+  read_through: '2026-12-25T19:49:35Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52868,6 +52868,9 @@ issues:
       position: current
     beads:
     - think-94pq
+    outdated:
+    - 'lists resolving licence terms (F4) among what remains for T-465; FFMeat added an MIT licence
+      at c3952fcc, and T-465''s next_rung no longer names the step'
   - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8074991262
     date: '2026-12-25'
     by: jlevy
@@ -52885,6 +52888,8 @@ issues:
       confirmation: C1
       status: reviewed
       position: current
+    corrects:
+    - https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53080,7 +53085,20 @@ issues:
     a step this pull request retires from T-465''s next_rung, so a follow-up saying so is
     posted on this issue after the pull request merges (stage 7). `check_requests --report`
     lists none due because replies_due compares days, and so takes the author''s comment of
-    15:34:09Z as answered by the reply of the same morning (think-piw4, noted on think-k64d).'
+    15:34:09Z as answered by the reply of the same morning (think-piw4, noted on think-k64d).
+
+    The project''s follow-up of 25 December 2026 (19:49:35Z, issuecomment-8074991262),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of cc75b65483
+    was verified; read_through moves to it. As posted, its text was `check_requests --draft
+    1357` as rendered on main at cc75b65483: it restates T-465 at V0/C1, reviewed and
+    current, for both results, and gives what remains without the licence step, but did not
+    say that the step was retired, so the promise of the paragraph above was met only by
+    omission. At 20:23Z on the same day it was edited to add a paragraph that says so, with
+    a visible note: the final reply listed resolving licence terms (F4) among what remains,
+    FFMeat has since added an MIT licence at c3952fcc, which the record gives as T-465''s
+    licence, and no rung, status or bound moves. The reply as recorded is the edited one.
+    The final reply''s statement of the step is marked outdated, and this follow-up names
+    that reply in corrects.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -59764,6 +59782,14 @@ issues:
       think-bpb5, think-3gdu), are the owner's (think-9g32).
     queued: true
     bead: think-9g32
+  asks:
+  - what: Record JoostdeWinter641 and JoostdeWinter as one author, Joost de Winter
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1449#issuecomment-8075074426
+    bead: think-9g32
+    note: >-
+      Asked by the issue's author on 25 December 2026 at 19:54:02Z. The owner's decision 17
+      on pull request 1451; nothing is decided here.
   beads: [think-9g32]
   answer_bead: think-9g32
   replies:
@@ -59864,14 +59890,26 @@ issues:
     disclosed as its finder and the public 203 and 368 packings named as test inputs; and
     the licence, MIT by the repository's LICENSE.
 
-    The issue's one comment, read on 25 December 2026 at 20:05Z: at 19:54:02Z, after this
-    pass's acknowledgement (19:49:34Z), the account JoostdeWinter641 wrote "JoostdeWinter641
-    and JoostdeWinter are both my accounts. Please record them as one author, Joost de
-    Winter." With the JoostdeWinter account's "Yes, both accounts are mine" on #1365 at
-    07:48:36Z, each account has now said so from itself. It reports no result and changes
-    no claim. Recording the two accounts as one author stays decision 17 of the owner's
-    list on pull request 1451 (think-zp5u, think-bpb5, think-9g32) and is not decided
-    here.
+    The project's acknowledgement of 25 December 2026 (19:49:34Z,
+    issuecomment-8074990902), its first reply on the issue, posted from the jlevy account by
+    coord-1225 (think-sy2r) after the deploy of cc75b65483 was verified. Its text is
+    `check_requests --draft 1449` as rendered on main at cc75b65483, unedited. It says
+    triage is pending and gives the reason this entry records for the one result, not
+    registered and queued on think-9g32, with the owner's questions on the report order and
+    on one author in words.
+
+    The author's comment of 19:54:02Z (issuecomment-8075074426), the issue's second, after
+    the acknowledgement, read on 25 December 2026 by 19:58Z by coord-1225; read_through
+    moves to it. It says: "JoostdeWinter641 and JoostdeWinter are both my accounts. Please
+    record them as one author, Joost de Winter." With the JoostdeWinter account's "Yes,
+    both accounts are mine" on #1365 at 07:48:36Z, each account has now said so from
+    itself. It reports no result and changes no claim. Unlike that comment on #1365, which
+    answered the project's question from an account other than the issue's, this one is
+    the issue author's own request, so it is entered under asks, queued on think-9g32,
+    which holds the question for this entry; think-3gdu (#1438) holds how a person's
+    statement of identity enters the contributor records. Whether the two accounts are
+    recorded as one author stays decision 17 of the owner's list on pull request 1451
+    (think-zp5u, think-bpb5, think-3gdu, think-9g32) and is not decided here.
 - number: 1450
   title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
   author: asa20261224
@@ -59889,7 +59927,7 @@ issues:
     #1399, which it implies for k ≥ 34. Every count is above 1024, where the record holds
     no case; main holds only lower bounds below k for k² − 9 and the grid above. Triage is
     pending: nothing is retained, built or registered.
-  read_through: '2026-12-25T14:06:18Z'
+  read_through: '2026-12-25T19:49:35Z'
   results:
   - key: exact-family-k2-minus-9-k34-onwards-lean
     claim: >-
@@ -60067,3 +60105,11 @@ issues:
     "asa.jp after Vachharajani" as suggested, for work the issue says Claude Opus 5.6 did
     and the reporter has not checked line by line; and retention of the source and its MIT
     licence.
+
+    The project's acknowledgement of 25 December 2026 (19:49:35Z,
+    issuecomment-8074991076), its first reply on the issue, posted from the jlevy account by
+    coord-1225 (think-sy2r) after the deploy of cc75b65483 was verified; read_through moves
+    to it. Its text is `check_requests --draft 1450` as rendered on main at cc75b65483,
+    unedited. It says triage is pending and gives the reason this entry records for the one
+    result, not registered and queued on think-o9hf, with the owner's questions in words
+    and the wait on #1399 (think-bqrb).
