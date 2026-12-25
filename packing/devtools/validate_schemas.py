@@ -564,6 +564,28 @@ def asymptotic_register_checks(
                 errs.append(
                     f"{where}: rows without result_ids must declare a non-rung evidence_class"
                 )
+        if (
+            where.startswith("asymptotic.fixed_deficit_families:")
+            and row.get("standing") == "verified"
+        ):
+            derived = derive_row_rungs(row, results_by_id)
+            c_vals = [
+                c_num
+                for rid in result_ids
+                if rid in results_by_id
+                and (c_num := _rung_int(results_by_id[rid].get("confirmation"))) is not None
+            ]
+            if (
+                not result_ids
+                or derived is None
+                or derived["V"] < 3
+                or not c_vals
+                or max(c_vals) < 1
+            ):
+                errs.append(
+                    f"{where}: standing 'verified' requires load-bearing result_ids "
+                    "with derived V >= 3 and at least one result at C >= 1"
+                )
         if where.startswith("general-theorems:") and not where.startswith(
             "general-theorems.errata:"
         ):

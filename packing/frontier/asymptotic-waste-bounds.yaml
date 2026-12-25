@@ -34,9 +34,9 @@ open_problem: >
   with no human author claimed on Hexagon) established W(L) >= c_delta L^{5/9} for
   every fixed 0 < delta <= 1/2 and sufficiently large L >= L_delta with
   delta <= {L} <= 1 - delta (SquarePacking.unrestricted_five_ninths and
-  SquarePacking.least_waste_lower_bound; V3/C1, S3, with retained Lean 4.35, Comparator,
-  NanoDa, and con-ron receipts audited on 7 December 2026 and a local Lean 4.35 replay
-  pending for C3): weaker in exponent than Karakuş's 3/5, but using an explicit
+  SquarePacking.least_waste_lower_bound; review-audited with retained Lean 4.35,
+  Comparator, NanoDa, and con-ron receipts on 7 December 2026 and a local Lean 4.35
+  replay pending for formal registration): weaker in exponent than Karakuş's 3/5, but using an explicit
   compactly supported smooth-kernel proof (effective constant in principle) checked by
   three Lean-ecosystem kernels. Just below an integer side k, where Roth and
   Vaughan's bound and Karakuş's uniform bound vanish, Karakuş's second Lean 4 theorem
@@ -57,19 +57,19 @@ open_problem: >
   Kevin Fang's independent ceil(sqrt(32k)) for every k >= 6 of 24 October; neither is
   the smaller at every k, and both are reported. For 15 <= k <= 33 and 36 <= k <= 38
   Kevin Fang's report of 13 October 2026 is smaller still: k - 1 - F(k), with F(k)
-  about 2(k - 15)/21. On 14 December 2026, Hiroaki Hosono (wand125, #1249, V3/C1, S4;
-  audited here with clean-room exact Fraction decision of all 2,778 intervals on
+  about 2(k - 15)/21. On 14 December 2026, Hiroaki Hosono (wand125, #1249, review-audited
+  here with clean-room exact Fraction decision of all 2,778 intervals on
   [33, 2^92], exact SAT checks, and the K > 2^92 rational tail, plus C++/GMP and Python
-  replays) established the first uniform O(K^{3/8}) deficiency upper bound valid for
+  replays; unregistered) established the first uniform O(K^{3/8}) deficiency upper bound valid for
   every integer K >= 2: c*(K) <= ceil(25 K^{3/8}) - 2, cutting Ryu's best asymptotic
   coefficient (40.62) by 38.5%, first tying the minimum of Daniel and Fang A at
   K = 143,917, first strictly leading globally at K = 144,454, and permanently strictly
   leading every theorem-wide deficiency upper bound from K = 145,265 onward, together
   with the asymptotic bound c*(K) <= 64 (sqrt(2)/6)^{3/4} K^{3/8} + O(K^{7/20})
   (~21.649745). Just above an integer side k, Evan Daniel's Lean 4.36.0 formalization
-  of 14 December 2026 (AboveInt, #1245, V0/C1, S4, building on Karakuş's library;
+  of 14 December 2026 (AboveInt, #1245, building on Karakuş's library;
   audited mathematically and statically with 0 escape tokens, local Lean 4.36.0 replay
-  pending for V3/C3) proves s(k^2 + 1) - k >= c k^{-1/2}, exact grid optimality
+  and formal registration pending) proves s(k^2 + 1) - k >= c k^{-1/2}, exact grid optimality
   N(x) = k^2 on [k, k + c k^{-1/2}), and
   s(k^2 + m) - k >= c max(k^{-1/2}, m^{3/8} k^{-5/8}) for 1 <= m <= k via an explicit
   sharp signed tile bound and slit-immune Sobolev stability (Hakan Karakuş's pending
@@ -1094,7 +1094,7 @@ deficiency_upper_bounds:
       web/evand-fang-ryu-lean-2026-10-18/, not built here (think-ahr2, think-dgrc).
   - id: A-019
     actor: c_star
-    regime: "Mid-range leader (leads at k = 35 and 40..44; trades lead with Fang Thm A from k = 45; last strict win over Hosono at 144,725 and last tie at 145,264, as endpoints; Hosono first wins at 143,652)"
+    regime: "Mid-range leader (leads all theorem-wide bounds at k = 7..8, 10..14, 35, and 40..44; trades lead with Fang Thm A from k = 45; last strict win over Hosono at 144,725 and last tie at 145,264, as endpoints; Hosono first beats Daniel at 143,652)"
     display_bound: "c^*(k) \\le 4\\lceil\\sqrt{2k - 7}\\rceil - 1 \\ (k \\ge 7)"
     short_title: "c^*(k) \\le 4\\lceil\\sqrt{2k - 7}\\rceil - 1"
     effectiveness: explicit
