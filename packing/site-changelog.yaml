@@ -141,7 +141,7 @@ entries:
     computational modules, and 9 of 27 `decide +native` evaluations returned `true`.
     Replaying the remaining 18 evaluations (about 11–15 CPU-hours) and clarifying the
     upstream source license are the next steps toward verified confirmation.
-  license: Unspecified (clarification requested)
+  license: MIT
   references:
   - label: 'Blind Stage 4 mathematical review of FFMeat’s Lean 4 proof for s(28) (issue 1357)'
     target: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md

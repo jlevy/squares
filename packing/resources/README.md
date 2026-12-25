@@ -2821,7 +2821,9 @@ review.
   proof for $s(28) = (7 + 6t - t^2)/(1 + 2t - t^2)$ (`T-465`, `V0/C1`, `S5`, after David
   Ellsworth, [jlevy/squares#1357](https://github.com/jlevy/squares/issues/1357),
   `FFMeat/packing-28-unit-squares@d0f86062a086`, zero third-party bytes retained under
-  OR-18), with Stage 4 blind Claude audit receipts in
+  OR-18; the author added the MIT licence on 25 December 2026 at `c3952fcc`, which by
+  [the author’s comment](https://github.com/jlevy/squares/issues/1357#issuecomment-8070015533)
+  covers the files at the pin), with Stage 4 blind Claude audit receipts in
   [web/ffmeat-1357-review-2026-12-23/](web/ffmeat-1357-review-2026-12-23/README.md).
 
 - **[Vachharajani s38 and families Lean 2026-12-23]** pins Poojan Vachharajani’s Lean 4

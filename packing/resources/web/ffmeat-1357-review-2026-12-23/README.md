@@ -17,7 +17,9 @@ root in (0.27, 0.28) of t^6 + 8t^5 - 13t^4 - 4t^3 + 3t^2 - 4t + 1.
 | Later documentation revision | `701037a9670cbc4d0fabf4546495adae3f502174`; differs in `PROOF.md`, `README.md`, `SHA256SUMS`, `results/README.md` only |
 | Toolchain | Lean 4.36.0, commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`; Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` |
 
-**This packet keeps none of the source's files.** The source states no licence.
+**This packet keeps none of the source's files.** The source stated no licence when the
+packet was made; the MIT licence it has carried since 25 December 2026 is recorded
+[below](#the-licence-of-25-december-2026).
 `programs/R1357Bridge.lean` quotes the type of the top theorem, the Lean files name the
 source's declarations, and `programs/replay/split_blocks.py` regenerates the split of
 one module from the pin.
@@ -152,6 +154,23 @@ The driver is `programs/replay/replay.py` of this packet, unchanged.
 | `out/queue2.txt`, `out/load.txt` | every start, end, pause, resume and restart; the load once a minute from 13:33Z |
 | `out/notes.txt` | the limits as they were set, the lane's readings of the load before the sampling began, and what did not go as the rules said |
 | `out/summary.json` | the tally |
+
+## The Licence of 25 December 2026
+
+On 25 December 2026 the author added `LICENSE` to the repository in
+`c3952fcc407c0e0e6264f6d68cc0f77548622fc9` (15:34:04Z, “Add the MIT licence”), the
+standard MIT text with “Copyright (c) 2026 FFMeat”, and said in
+[comment 8070015533](https://github.com/jlevy/squares/issues/1357#issuecomment-8070015533)
+on the issue that it covers all of their files there, those at the pin `d0f86062`
+included, and that no proof file has changed.
+The comment also accepts finding F3 and leaves `lean/check.py` as reviewed.
+
+Checked from a clone made without a checkout: the pin is on `c3952fcc`’s first-parent
+chain, and from the pin to `c3952fcc` only `LICENSE` (added) and the four documentation
+files of the later revision above differ; `lean/` is still tree
+`df62cebdfcbeef070b9143255e6112f5bc141ac1`.
+`LICENSE` names no revision, so its reach to the pin is the author’s statement.
+This packet still keeps none of the source’s files, and nothing above changes.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing. -->

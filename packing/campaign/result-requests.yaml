@@ -52510,7 +52510,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-25T06:45:58Z'
+  read_through: '2026-12-25T15:34:09Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52715,7 +52715,43 @@ issues:
     posted, main''s register and the deployed site (the Pages deployment of 7bbc704904, 24 December
     2026 at 20:31Z) were checked to agree: the site''s results row and result page read T-465 at
     V0/C1, reviewed. think-94pq is both the answer bead and the bead that owns the rest of T-465''s
-    validation, so it stays open.'
+    validation, so it stays open.
+
+    The author''s comment of 25 December 2026 (15:34:09Z, issuecomment-8070015533), the
+    first since the close, read on 25 December 2026 by lane-l-1225b (think-yema, under
+    think-sy2r); read_through moves to it. As it states: "I have added an MIT licence to the
+    repository in commit [`c3952fcc`](https://github.com/FFMeat/packing-28-unit-squares/commit/c3952fcc407c0e0e6264f6d68cc0f77548622fc9).
+    It covers all of my files there, including those at the reviewed revision
+    `d0f86062a086592834b87d587424d96d3a505299`. No proof file has changed, so the pinned
+    revision remains the one to check." And: "On F3, I agree that the `-M3800` limit in
+    `check.py` can stop a build on Linux. I have left the reviewed file as it is." It opens
+    by thanking the project for the review and the registration. In short, it answers the
+    licence half of the review''s F4, which the reply of 23 December asked of it, states
+    that the pin is unchanged, and accepts F3 while leaving check.py as reviewed. It reports
+    no new result and asks for nothing.
+
+    Checked against the repository, from a clone made without a checkout at 16:37Z. The
+    head is c3952fcc407c0e0e6264f6d68cc0f77548622fc9 (15:34:04Z on 25 December 2026, "Add
+    the MIT licence"), and its first-parent chain runs 701037a, ded885b, f33a589 and
+    d0f86062, so the pin is an ancestor. c3952fcc adds LICENSE alone (1,063 bytes, blob
+    5e987a7), the standard MIT text with the line "Copyright (c) 2026 FFMeat"; the file
+    names no revision, so that it covers the files at d0f86062 is the comment''s statement.
+    By `git diff --name-status` from the pin to c3952fcc, the paths that differ are LICENSE,
+    added, and PROOF.md, README.md, SHA256SUMS and results/README.md, the four documentation
+    files of 701037a; the trees lean/ (df62ceb, the Lake project of the review packet),
+    proof/, solver/ and audit/ are the same objects at both commits, and lean/check.py is
+    unchanged. No proof file has changed, as the comment says.
+
+    What changes in the record, and what does not. The bibliography, source-coverage and
+    evidence entries of [FFMeat s28 exact Lean 2026-12-21], T-465''s claim, composition,
+    unfinished_confirmations, next_rung and notes, the reported lower bound of n-028.md,
+    the archive index and the review packet''s README now record the MIT licence where they
+    said none was attached or that one was requested, and the license field of the News
+    item ffmeat-t465-s28-lean-reported reads MIT where it read "Unspecified (clarification
+    requested)"; that item''s prose of 23 December stands. No rung, status, bound or credit
+    moves, and nothing of the source is retained: whether to retain it now that it carries
+    a licence, the other half of F4 (no tag), and the questions above stay with
+    think-94pq.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -58781,6 +58817,8 @@ issues:
       Registration, the family statement and credit are the owner's (think-qpaz).
     queued: true
     bead: think-qpaz
+    blocked_on:
+    - think-6vw5
   beads: [think-qpaz]
   answer_bead: think-qpaz
   replies: []
@@ -58932,6 +58970,19 @@ issues:
     BY 4.0 for its Markdown, and the folder README Apache-2.0 for the starting table and
     the checker it adapts. If registered, each value would settle an open case inside the
     corpus, as T-531 does at 248.
+
+    What the queued result waits on, named on 25 December 2026 by lane-l-1225b (think-yema,
+    under think-sy2r), changing no triage state and deciding nothing. The sweep after #1445
+    merged listed this result as waiting on jlevy/squares#1333, closed on 20 December, and
+    so as a blocker resolved: with no `blocked_on`, it read the issues and beads that the
+    sentence of `not_registered` naming think-6vw5 cites, and #1333 is cited there only as
+    the origin of the checker that verify.cpp adapts. What the result waits on is the
+    owner's answer to one question: whether values whose coverage rests on a checker
+    outside Lean are registered before that checker is audited, which think-6vw5 holds for
+    #1424 and think-qpaz holds for this issue, decision 20 of the owner's list on pull
+    request 1445. `blocked_on` now names think-6vw5, the other bead that holds the
+    question; think-qpaz, which holds it here, is the result's own bead. The question stays
+    the owner's, open, and nothing else in this entry changes.
 - number: 1448
   title: 's(341) ≤ 18.936435544052: smaller certified upper bound'
   author: JoostdeWinter
