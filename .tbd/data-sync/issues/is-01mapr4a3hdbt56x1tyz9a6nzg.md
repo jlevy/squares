@@ -5,15 +5,17 @@ title: "Handoff: final correctness, clarity, relevance, and landing review of St
 kind: task
 status: in_progress
 priority: 1
-version: 3
+version: 4
 delegate: claude-final-review-1339
 labels:
   - handoff
 dependencies: []
+child_order_hints:
+  - is-01maqbyzq3zq4vdxe8rr364kqa
 hold: null
 hold_until: null
 created_at: 2026-12-25T14:01:58.128Z
-updated_at: 2026-12-25T19:31:38.933Z
+updated_at: 2026-12-25T19:48:35.170Z
 started_at: 2026-12-25T18:50:34.394Z
 definition:
   text: |
