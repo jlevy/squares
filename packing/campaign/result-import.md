@@ -1814,9 +1814,16 @@ own score, with the result in its `result_ids`. S3 News stays optional, as
    `uv run --frozen --all-extras --group dev python -m devtools.import_changelog --pr NNN
    --significance-rationale "..." --output "$TMPDIR/changelog-candidate.yaml"` with the
    merged pull request’s number.
-   Bring its delivery row, its coverage number and the reviewed entry into
-   `site-changelog.yaml`, dated the delivery’s merge day as the record requires, and
-   render with `python -m devtools.render_changelog`.
+   Where `gh pr view` is refused, as it is where GitHub GraphQL is, pass `--metadata`
+   instead of `--pr`: a JSON array of that command’s `--json` fields built from
+   `gh api repos/jlevy/squares/pulls/NNN`, so the tool still checks the delivery against
+   `main` (a REST fetch path is `think-zw7u`). Bring its delivery row, its coverage
+   number and the reviewed entry into `site-changelog.yaml`, dated the delivery’s merge
+   day as the record requires, and render with `python -m devtools.render_changelog`.
+   When the new item becomes the newest at its level, update and run
+   `tests/test_news_highlights.py` and `tests/test_changelog_publication.py`, which pin
+   the homepage box by id; the records tier does not run them, and hosted CI does
+   (deriving the lead from the record instead is `think-2umh`).
 3. **The gate is the backstop.** The records tier’s “synopsis agrees with the artifacts”
    step, which pull-request CI runs, passes `--announcement-base` to
    `devtools.render_changelog`. A result registered or raised on the branch under test
