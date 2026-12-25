@@ -504,7 +504,7 @@ errata:
   - id: E-004
     subject: Green's DS7 Theorem 9 (Figure 34) and unproved Theorem 10
     claim: Unavoidable-point lower-bound claims printed in Friedman's Dynamic Survey DS7 (T-485).
-    finding: "Figure 34's 16-point set is not unavoidable for k >= 4 (noted earlier by David R. MacIver and Evan Daniel and systematically checked by Hiroaki Hosono in #308) and also fails at the side walls for k = 2 (found in this project's Stage 4 review, finding G9-2, correcting Hosono's write-up; only k = 3 works). Both DS7 Theorem 9 and Theorem 10 remain unproved rather than disproved."
+    finding: "Figure 34's 16-point set is not unavoidable for k >= 4 (noted earlier by David R. MacIver and Evan Daniel and systematically checked by Hiroaki Hosono in #308) and also fails at the side walls for k = 2 (found in this project's review, which corrects Hosono's write-up; only k = 3 works). Both DS7 Theorem 9 and Theorem 10 remain unproved rather than disproved."
     corrected_by: [David R. MacIver, Evan Daniel, Hiroaki Hosono, Squares Project Audit]
     contributors: [david-r-maciver, evan-daniel, hiroaki-hosono]
     contributor_roles:
