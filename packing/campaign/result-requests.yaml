@@ -42270,17 +42270,31 @@ issues:
   summary: >-
     Exact duplicate of #1127, opened five minutes earlier by Joost de Winter and closed
     the same day by its author. Issue #1127 carries both claims.
-  read_through: '2026-12-02T19:21:57Z'
+  read_through: '2026-12-25T06:44:42Z'
   results: []
   beads: [think-g2jf]
   answer_bead: think-g2jf
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1126#issuecomment-8058765452
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported: []
   close_when: 'Closed by its author as a duplicate; issue #1127 carries both claims.'
   notes: >-
     Opened at 2026-12-02T19:21:57Z by JoostdeWinter and closed the same day by its
     author as an exact duplicate of #1127, opened five minutes later at
     2026-12-02T19:27:19Z. Recorded as kind other without the intake label because #1127
     carries both intake claims under think-g2jf and think-rtz9.
+
+    The project's acknowledgement of 25 December 2026 (06:44:42Z,
+    issuecomment-8058765452), the first comment on the issue, posted from the jlevy
+    account by lane-b-1225 (think-v1z3); read_through moves to it. Its text is
+    `check_requests --draft 1126` as rendered on main at 7bbc704904, which for this
+    entry holds no result and says nothing but where the record is, with one sentence
+    added from this entry's summary: that the issue is recorded as a duplicate of #1127,
+    opened five minutes later, which carries both claims and whose replies say where
+    each stands. It states no id.
 - number: 1127
   title: 'Exact sides for eleven existing packings and a rational refinement at 264'
   author: JoostdeWinter
@@ -43808,7 +43822,7 @@ issues:
     nonnegative density of total mass n - 1/1000000000 of which every unit square in
     the board captures at least 1. The report gives a full replay of about 85 minutes
     by the author. OpenAI GPT 6.2 Sol is credited with AI assistance.
-  read_through: '2026-12-10T20:35:23Z'
+  read_through: '2026-12-25T06:44:31Z'
   results:
   - key: n161-lower-128646284261-over-10000000000
     claim: >-
@@ -43862,6 +43876,23 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1185#issuecomment-8058761540
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n161-lower-128646284261-over-10000000000
+      id: T-380
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n188-lower-346612557-over-25000000
+      id: T-380
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: JoostdeWinter/square-packing at
@@ -43895,6 +43926,17 @@ issues:
     bounds as T-380 (V3/C3, S3) on that review's clean-room decision. The final reply of
     11 December (issuecomment-7606222275) reported T-380 (V3/C3, confirmed) live on
     squaremath.org and closed the issue.
+
+    The project's follow-up of 25 December 2026 (06:44:31Z, issuecomment-8058761540),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1185` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote its one correction twice, once for each result that maps
+    to T-380, and the posted text gives it once. It corrects the position the final
+    reply of 11 December gave for T-380, current then and superseded now, and restates
+    T-380 under both results. Before it was posted, main's register and the deployed
+    site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked
+    to agree; the site's result page reads T-380 at V3/C3, confirmed, superseded by
+    T-457.
 - number: 1194
   title: 's(209): exact algebraic side (degree 8) and an exactly four-fold symmetric configuration
     for T-347: registration request'
@@ -45047,7 +45089,7 @@ issues:
     as reported and does not supersede a stronger reported one, and asks that the
     original certificates' credits be kept. GPT-6.3 Astra (OpenAI) is named as having
     done the work.
-  read_through: '2026-12-13T23:05:42Z'
+  read_through: '2026-12-25T06:44:34Z'
   results:
   - key: n18-border-from-t367
     claim: >-
@@ -45125,6 +45167,29 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1222#issuecomment-8058762361
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n18-border-from-t367
+      id: T-396
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: deletion-from-t375
+      id: T-396
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: border-from-t375
+      id: T-396
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: JoostdeWinter/square-packing at
@@ -45210,6 +45275,18 @@ issues:
     (https://github.com/jlevy/squares/issues/1222#issuecomment-7668978714) says the
     issue now links the archive at 97eaa74 and agrees that a checker reading the
     premises from the case records would help (think-5rod).
+
+    The project's follow-up of 25 December 2026 (06:44:34Z, issuecomment-8058762361),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1222` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote the correction from current twice, once for each of two
+    results that map to T-396, and the posted text gives it once beside the correction
+    from superseded in part. It corrects the positions the final reply of 13 December
+    gave for T-396, and restates T-396 under each of the three results. Before it was
+    posted, main's register and the deployed site (the Pages deployment of 7bbc704904,
+    24 December 2026 at 20:31Z) were checked to agree; the site's result page reads
+    T-396 at V3/C3, confirmed, superseded by T-081 and T-298 (reported) and by T-383,
+    T-426 and T-440.
 - number: 1223
   title: 'Local minimality certificates for 22 algebraic square packings below 325'
   author: JoostdeWinter
@@ -45485,7 +45562,7 @@ issues:
     T-380 review's K5 decision and the author's integer kernel, with a whole-board
     route offered. The issue names GPT-6.3 Astra for the search, proofs and
     verification.
-  read_through: '2026-12-13T23:05:49Z'
+  read_through: '2026-12-25T06:44:36Z'
   results:
   - key: n53-lower-76414514997-over-10000000000
     claim: >-
@@ -45636,6 +45713,59 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+  - url: https://github.com/jlevy/squares/issues/1224#issuecomment-8058763166
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n53-lower-76414514997-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n55-lower-7746855803-over-1000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n56-lower-78210940767-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n57-lower-78878343113-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n58-lower-7951799-over-1000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n161-lower-128655784261-over-10000000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n188-lower-346640057-over-25000000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n217-lower-743259-over-50000
+      id: T-393
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: JoostdeWinter/square-packing at
@@ -45768,6 +45898,17 @@ issues:
     integer-kernel reports hold 520 and 492 accepted angular intervals for the two
     stages at 161 and 540 and 588 at 188, keep no CPU timings, and no archived complete
     --direct report exists for either count (think-n0x7).
+
+    The project's follow-up of 25 December 2026 (06:44:36Z, issuecomment-8058763166),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1224` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote its one correction eight times, once for each result that
+    maps to T-393, and the posted text gives it once. It corrects the position the final
+    reply of 13 December gave for T-393, current then and superseded now, and restates
+    T-393 under each of the eight results. Before it was posted, main's register and the
+    deployed site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were
+    checked to agree; the site's result page reads T-393 at V3/C3, confirmed, superseded
+    by T-438, T-440, T-441 and T-457.
 - number: 1225
   title: 'Lower bound for n = 38, s(38) > 329/50 = 6.58'
   author: JoostdeWinter
@@ -45786,7 +45927,7 @@ issues:
     centre cells with no gaps, and that the package also holds a separate certificate
     at 6.57885 with the original masses and an optional faster area calculation.
     GPT-6.3 Astra is named as having done the search and the verification.
-  read_through: '2026-12-13T23:05:53Z'
+  read_through: '2026-12-25T06:44:38Z'
   results:
   - key: n38-lower-329-50
     claim: >-
@@ -45845,6 +45986,18 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+    - result: n38-lower-131577-20000
+  - url: https://github.com/jlevy/squares/issues/1225#issuecomment-8058763918
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n38-lower-329-50
+      id: T-392
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
     - result: n38-lower-131577-20000
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
@@ -45962,6 +46115,16 @@ issues:
     now listed in attachments/README.md and attachments/SHA256SUMS (c29fa4b5...4604547
     at 77fc824), and all attachments are under the repository's MIT licence. AI
     assistance: GPT-6.3 Astra (OpenAI Codex); Claude prepared the commits (think-hret).
+
+    The project's follow-up of 25 December 2026 (06:44:38Z, issuecomment-8058763918),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1225` as rendered on main at 7bbc704904,
+    unedited. It corrects the position the final reply of 13 December gave for T-392,
+    current then and superseded now, restates it at its rungs and status, and repeats
+    the disposition of the unregistered baseline field. Before it was posted, main's
+    register and the deployed site (the Pages deployment of 7bbc704904, 24 December 2026
+    at 20:31Z) were checked to agree; the site's result page reads T-392 at V3/C3,
+    confirmed, superseded by T-441 and T-466 (reported).
 - number: 1226
   title: 'Proposed improved lower bound for s(30) > 5.8945 — Request for independent verification'
   author: davidpark7500-code
@@ -45980,7 +46143,7 @@ issues:
     the certificate and of the mathematical argument, names ChatGPT as having
     developed the methods, arguments, verification code and drafts, and offers a
     pinned repository if one is needed.
-  read_through: '2026-12-14T00:28:08Z'
+  read_through: '2026-12-25T06:44:44Z'
   results:
   - key: n30-lower-5.8945
     claim: >-
@@ -46044,6 +46207,19 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+    - result: n30-restricted-rotation-supplement
+  - url: https://github.com/jlevy/squares/issues/1226#issuecomment-8058766208
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n30-lower-5.8945
+    - result: n30-lower-7369-1250-revision-2
+      id: T-394
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
     - result: n30-restricted-rotation-supplement
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
@@ -46139,6 +46315,22 @@ issues:
     Thirty-Squares-Public.zip and Frontier-30-58952.zip at
     davidpark7500-code/frontier-square-packing@62d5277134706318deb51a955d7012bd97bd7987
     (LICENSE, README.md#license, SHA256SUMS), with both reviewed ZIP archives unchanged.
+
+    The project's follow-up of 25 December 2026 (06:44:44Z, issuecomment-8058766208),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1226` as rendered on main at 7bbc704904, with
+    one paragraph added: thanks for the author's comment of 14 December
+    (issuecomment-7683583331), read into this record on 16 December, which confirms the
+    MIT License for his original contributions in both archives at
+    davidpark7500-code/frontier-square-packing@62d5277, and a statement that this entry
+    records the confirmation. It corrects the position the final reply of 13 December
+    gave for T-394, current then and superseded now, and repeats the disposition of the
+    two unregistered results. Before it was posted, main's register and the deployed
+    site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked
+    to agree; the site's result page reads T-394 at V3/C3, confirmed, superseded by
+    T-441 and T-464. The comment also asks that the licence be recorded alongside T-394;
+    T-394's notes in results.yaml still say that stage 7 asks the author for a licence,
+    and that is not changed here.
 - number: 1227
   title: 's(20) = 5: candidate computer-assisted proof (registration request)'
   author: JoostdeWinter
@@ -46373,7 +46565,7 @@ issues:
     deductions from the coverage estimates, which are checked externally. Credit is
     asked for Hakan Karakus, building on Hosono and de Winter; ChatGPT and Codex
     assisted.
-  read_through: '2026-12-13T23:06:08Z'
+  read_through: '2026-12-25T06:44:40Z'
   results:
   - key: n37-strict
     claim: >-
@@ -46580,6 +46772,52 @@ issues:
     - result: slicing-estimate
     - result: goebel-thirteen-tiles
     beads: [think-t4at, think-iie2]
+  - url: https://github.com/jlevy/squares/issues/1228#issuecomment-8058764633
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n37-strict
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: finite-strict-bounds
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: half-integer-theorem
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: half-integer-gain
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: deletion-entries
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: border-entries
+      id: T-395
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: half-integer-rectangles
+    - result: seven-sixteenths-and-w9.9
+    - result: grid-threshold
+    - result: slicing-estimate
+    - result: goebel-thirteen-tiles
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Source pin: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0
@@ -46840,6 +47078,18 @@ issues:
     the mathematics, implementation, verification and writing. The files were read
     from Git objects of a clone made without a checkout; nothing in them was executed
     at triage.
+
+    The project's follow-up of 25 December 2026 (06:44:40Z, issuecomment-8058764633),
+    posted from the jlevy account by lane-b-1225 (think-v1z3); read_through moves to it.
+    Its text is `check_requests --draft 1228` as rendered on main at 7bbc704904, with
+    one edit: the draft wrote its one correction six times, once for each result that
+    maps to T-395, and the posted text gives it once. It corrects the position the final
+    reply of 13 December gave for T-395, current then and superseded now, restates T-395
+    under each of the six results, and repeats the disposition of the five that are not
+    registered. Before it was posted, main's register and the deployed site (the Pages
+    deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree; the
+    site's result page reads T-395 at V3/C3, confirmed, superseded by T-438 and T-440
+    and by T-468 (reported).
 - number: 1245
   title: 'Just-above-integer lower bounds in Lean 4: s(k² + 1) − k ≥ c·k⁻¹/² and s(k² + m) − k ≥ c·max(k⁻¹/²,
     m³/⁸ k⁻⁵/⁸): registration request'
