@@ -2,7 +2,7 @@
 
 - Human oversight: [**Joshua Levy**](https://x.com/ojoshe)
 - Agents: **Opus 5**, **Fable 5**, **Fable 5.1**, **Opus 5.5**, and **GPT-6 Astra**
-- First published October 1, 2026 · Last revised December 19, 2026
+- First published October 1, 2026 · Last revised December 25, 2026
 
 How small a square can hold eleven unit squares?
 A $4\times4$ grid leaves five spaces empty.
@@ -27,7 +27,7 @@ They are computed in the exact number field and clipped to the participating squ
 This basic tutorial develops the geometry and the distinctions needed to read a packing
 result. The [advanced tutorial](TUTORIAL-ADVANCED.md) develops linear programming, exact
 arithmetic, search, regularization, and computer-assisted proofs.
-Result statuses below were checked against the repository’s register on 19 December 2026
+Result statuses below were checked against the repository’s register on 25 December 2026
 (with earlier finite-search examples retaining their cited campaign snapshots); the
 [case records](packing/frontier/README.md) hold the maintained bounds.
 
@@ -276,8 +276,9 @@ outstanding, the verified lane kept $n = 17$ open at
 $4.66044275 < s(17) \le 4.675530093604551$ until an independent route closed it.
 On 15 December 2026, DrTorkal’s proof (**T-417**, `V3/C3`) independently closed $s(17)$
 at Bidwell’s exact degree-18 algebraic side—together with **T-418** through **T-420**
-classifying all optimal $n = 17$ packings as a closed six-ball $D^6$ and proving
-$\operatorname{Gal}(s(17)/\mathbb{Q}) = S_{18}$ (not solvable by radicals).
+classifying all optimal $n = 17$ packings as a closed six-ball $D^6$ and proving that
+the splitting field of the minimal polynomial of $s(17)$ has Galois group $S_{18}$ (not
+solvable by radicals).
 By contrast, at twelve squares (**T-245**, **T-385**), $s(12) = 4$ remains reported
 rather than verified in the [case record](packing/frontier/n-012.md): a reported claim
 never silently becomes a confirmed equality without passing replay.
@@ -357,12 +358,12 @@ with its own scaling law:
   The standing order is $c^{\ast}(k) = \Theta(k^{3/8})$, pairing Karakuş’s
   review-audited Lean lower bound (ineffective constant) with Hiroaki Hosono’s
   unformalized uniform upper bound $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for
-  every $K \ge 2$ (`#1249`, `V3/C1` with clean-room checks).
+  every $K \ge 2$ (`#1249`, review-audited with clean-room checks, unregistered).
 - **Side excess just above integers $\delta_k := s(k^2 + 1) - k$ (and mid-row
   behavior):** Adding one square past a $k \times k$ grid forces a small jump
   $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$—combining Evan Daniel’s `#1245` lower
-  bound (`V0/C1` unbuilt Lean / `V3/C1` audited math) with the unrefereed, unformalized
-  `V3/C1` $O(k^{3/5})$ upper-bound corollary (and a December 2026 Lean claim of
+  bound (audited math, Lean replay pending) with the unrefereed, unformalized `V3/C1`
+  $O(k^{3/5})$ upper-bound corollary (and a December 2026 Lean claim of
   $\Theta(k^{-2/5})$ awaiting review)—while across the middle of a row
   $s(k^2 + \lceil c k\rceil) - k \to c/2$.
 

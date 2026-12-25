@@ -65,15 +65,15 @@ The most significant since August 2026:
   McClenagan 2024 thesis / February 2026 arXiv unrefereed, unformalized `V3/C1` upper
   bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş
   review-audited Lean lower bound; Hosono’s unformalized uniform
-  $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ at `V3/C1`), above-integer excess
-  $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s `#1245` lower bound, `V0/C1` unbuilt Lean /
-  `V3/C1` audited math), structural theorems (`T-417`–`T-420` closing $s(17)$ at `V3/C3`
-  with $D^6$ moduli and minimal-polynomial splitting-field Galois group $S_{18}$), open
-  questions, and documented historical errata.
-  None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
-  (mechanized evidence, two retained adversarial reviews, and a retained human oversight
-  record), and separately all 2025–2026 asymptotic results are unrefereed preprints or
-  repositories.
+  $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$, review-audited with clean-room
+  checks, unregistered), above-integer excess $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s
+  `#1245` lower bound, audited math with Lean replay pending), structural theorems
+  (`T-417`–`T-420` closing $s(17)$ at `V3/C3` with $D^6$ moduli and minimal-polynomial
+  splitting-field Galois group $S_{18}$), open questions, and documented historical
+  errata. None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4`
+  record (mechanized evidence, two retained adversarial reviews, and a retained human
+  oversight record), and separately all 2025–2026 asymptotic results are unrefereed
+  preprints or repositories.
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
   Astra-assisted proof

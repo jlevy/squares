@@ -2,7 +2,7 @@
 
 - Human oversight: [**Joshua Levy**](https://x.com/ojoshe)
 - Agents: **Opus 5**, **Fable 5**, **Fable 5.1**, **Opus 5.5**, and **GPT-6 Astra**
-- First published October 14, 2026 · Last revised December 19, 2026
+- First published October 14, 2026 · Last revised December 25, 2026
 
 A packing certificate answers whether a specified arrangement fits.
 An optimality proof must also exclude every smaller arrangement, including ones no
@@ -19,7 +19,7 @@ square counts. The sections below develop the methods, retaining their assumptio
 examples and limits.
 The vocabulary and notation tables collect the definitions.
 
-**Evidence date: 19 December 2026** (with earlier finite-search tables retaining their
+**Evidence date: 25 December 2026** (with earlier finite-search tables retaining their
 October 2026 campaign snapshots).
 The [results register](packing/frontier/RESULTS.md) and
 [case records](packing/frontier/README.md) own current claims and statuses.
@@ -1761,17 +1761,17 @@ governed by distinct proof methods:
   $W(a) \gg (a\lVert a\rVert)^{1/2}$ whenever $a(a - \lfloor a\rfloor) > 1/6$, with no
   explicit constant (on $a = k + k^{-2}$, $W(a) = o((a\lVert a\rVert)^{1/2})$; Göbel
   1979 is the earliest printed source identified for the folklore $10^{-100}$, `D-092`).
-  In November 2026, Huilong Bian (`#1143`, Lean, `V3/C1`) used an explicit compactly
-  supported smooth kernel—effective in principle—to prove $W(L) \ge c_\delta L^{5/9}$
-  for every fixed $0 < \delta \le 1/2$, $\delta \le \lbrace L\rbrace \le 1 - \delta$,
-  and sufficiently large $L \ge L_\delta$ depending on $\delta$, while Hakan Karakuş
-  (`#1117`, review-audited Lean proof) combined Fourier mixed-mode rigidity with a
-  compactness-by-contradiction step to prove the sharp exponents
-  $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
+  In November 2026, Huilong Bian (`#1143`, review-audited Lean proof, unregistered) used
+  an explicit compactly supported smooth kernel—effective in principle—to prove
+  $W(L) \ge c_\delta L^{5/9}$ for every fixed $0 < \delta \le 1/2$,
+  $\delta \le \lbrace L\rbrace \le 1 - \delta$, and sufficiently large $L \ge L_\delta$
+  depending on $\delta$, while Hakan Karakuş (`#1117`, review-audited Lean proof)
+  combined Fourier mixed-mode rigidity with a compactness-by-contradiction step to prove
+  the sharp exponents $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
   $c^{\ast}(k) \ge c\thinspace k^{3/8}$ with **ineffective** constants.
-  Just above integer sides, Evan Daniel (`#1245`, Lean, `V0/C1` unbuilt / `V3/C1`
-  audited math) combined an effective signed tile bound with slit-immune Sobolev
-  stability to prove $\delta_k \ge c\thinspace k^{-1/2}$ and exact grid optimality on
+  Just above integer sides, Evan Daniel (`#1245`, audited math, Lean replay pending)
+  combined an effective signed tile bound with slit-immune Sobolev stability to prove
+  $\delta_k \ge c\thinspace k^{-1/2}$ and exact grid optimality on
   $[k, k + c k^{-1/2})$.
 - **Fixed-deficit exact families $s(k^2 - c) = k$.** Uniform proofs decide all $k$ above
   a threshold in one finite check by several complementary techniques: Karakuş’s
@@ -1787,16 +1787,16 @@ governed by distinct proof methods:
   monotonicity—joining earlier small-`k` `V3/C3` covers to settle $c = 4$ for all
   $k \ge 5$ and $c = 5$ for every $k \ge 5$ once `wlo2`’s $s(31) = 6$ (`T-382`, audited
   in `T-459`) reached `V3/C3`, while Poojan Vachharajani’s Lean $k \ge 11$ formalization
-  `T-428` stays `V0/C1` pending ~1,700 CPU-h replay under `think-gyoy`). At $c = 7$,
-  subsequent registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$:
-  Karakuş `T-437` ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$) and `T-442`
-  ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at `V3/C3`, with
-  unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`, values
-  cross-confirmed via `T-442`); `T-464` registered $s(30) = 6$ ($k = 6, c = 6$) at
-  `V3/C2/S5`; and `T-458` and `T-462` (`V3/C2`) added uniform $c = 8$ contraction lower
-  bounds, joined by unregistered exact reviews for `#1399` ($k \ge 24$, native Lean
-  evaluations replayed locally), `#1416` ($k = 22$, complete local C checker replay),
-  and `#1405` (reported $k = 23$, witness unavailable to that review).
+  `T-428` stays `V0/C1` pending ~1,700 CPU-h replay).
+  At $c = 7$, subsequent registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every
+  $k \ge 11$: Karakuş `T-437` ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$)
+  and `T-442` ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at
+  `V3/C3`, with unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`,
+  values cross-confirmed via `T-442`); `T-464` registered $s(30) = 6$ ($k = 6, c = 6$)
+  at `V3/C2/S5`; and `T-458` and `T-462` (`V3/C2`) added uniform $c = 8$ contraction
+  lower bounds, joined by unregistered exact reviews for `#1399` ($k \ge 24$, native
+  Lean evaluations replayed locally), `#1416` ($k = 22$, complete local C checker
+  replay), and `#1405` (reported $k = 23$, witness unavailable to that review).
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold
   $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s
@@ -1807,7 +1807,8 @@ governed by distinct proof methods:
   (giving $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for
   $k \ge 10^{24}$, cutoff checked in the project review against the preprint’s
   $\liminf$), and Hiroaki Hosono’s uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$
-  for every $K \ge 2$ (`#1249`, `V3/C1`)—remain indispensable.
+  for every $K \ge 2$ (`#1249`, review-audited with clean-room checks,
+  unregistered)—remain indispensable.
   At the same time, the named nonintegral classical fixed-angle construction families
   (Göbel’s strips, centered tilted squares, and Friedman’s off-centre constructions)
   waste $\Omega(k)$ area and are provably transient against $O(k^{3/5})$ packings
