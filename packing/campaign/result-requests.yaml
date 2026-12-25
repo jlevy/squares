@@ -58766,10 +58766,12 @@ issues:
     joint paper and left him free to use that proof, naming GPT 6.3 Astra. Later that day
     Karimi accepted that credit, set out what he claims as new and asked whether three
     materials would do for registration, and de Winter agreed to the note's inclusion.
+    That evening Karimi pointed, for information, to a Zenodo preprint on seven unit
+    squares in a golden rectangle, which is outside the record's scope and asks nothing.
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-25T16:39:46Z'
+  read_through: '2026-12-25T22:36:06Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -58929,6 +58931,52 @@ issues:
     to it. Its text is `check_requests --draft 1440` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reasons this entry records for the
     two results, not registered and queued on think-52j2.
+
+    Karimi's comment of 25 December 2026 (22:36:06Z, issuecomment-8078084701), the
+    issue's eighth and the first after the acknowledgement, read at 22:38Z that day
+    (think-52j2, lane-p-1225b, under think-sy2r); read_through moves to it. It opens:
+    "FYI, a follow-up attempt to extend the central-disk / quadrant-pigeonhole method
+    beyond five squares: seven unit squares in a golden rectangle (width φ·H)." It states
+    that "a Göbel-type packing gives H ≤ (5+√2)/φ² ≈ 2.4500116, and a computer-assisted
+    certificate shows that seven unit squares do not fit for H ≤ 2.449 (interval
+    branch-and-bound; MATLAB, C and Python implementations agree)"; that "Equality H =
+    (5+√2)/φ² is NOT proved; it is reduced to an inequality in seven tilt angles with
+    numerical evidence only"; and that the paper "also records negative results (the
+    pigeonhole method alone cannot reach the bound here, and two natural relaxations of
+    the reduction fail, with explicit counter-points)". It ends "Paper + certificates +
+    code: https://doi.org/10.5281/zenodo.25641875". It asks nothing of the project,
+    changes neither claim above and carries no attachment.
+
+    It reports no result in this project's scope. The record is of s(n), the least side
+    of a square that holds n unit squares, and this container is a rectangle of height H
+    and width φH. Read for a square, it would give only s(7) > 2.449, since a square of
+    side H lies inside that rectangle, which is below the area bound √7 ≈ 2.6458 and the
+    s(7) = 3 the record holds (packing/frontier/n-007.md, verified by chelokot's Lean
+    theorem, T-086). So, as with the rectangle theorem that #1228's entry keeps out of
+    scope, nothing is entered under results or asks, and no claim, triage, pricing,
+    question or bead changes.
+
+    The DOI's record, as data. Zenodo's API answered one read-only request for
+    https://zenodo.org/api/records/25641875 at 22:46Z with HTTP 200 and 8,270 bytes of
+    JSON. It describes a preprint, version 1.0, created at 22:15:23Z on 25 December 2026:
+    "Seven unit squares in a golden rectangle: a conjectured optimum, a computer-assisted
+    lower bound, and a tight weighted cover", by Mohsen Karimi (ORCID
+    0009-0004-1055-8267), under CC BY 4.0, which "continues" preprints.org 202612.1460,
+    with two files, seven_squares_zenodo.zip (408,397 bytes, MD5
+    2eb143d059fbd49348972edb316ef42b) and seven_squares_golden_rectangle.pdf (313,361
+    bytes, MD5 751f331bd5424bc58baaec99df6859be), neither fetched. Its description adds to
+    the comment that the certificates use "exact integer weights, floating-point
+    geometry", that "a twelve-point weighted cover of total weight exactly 7" is "valid up
+    to H = 2.453", and that H ≥ H* is proved "for tight configurations under explicit
+    stacking hypotheses", the general case reduced to "a seven-angle inequality
+    (Conjecture T)". Nothing in it was checked.
+
+    Reading the comment into this entry owes the issue a follow-up after the pull request
+    that carries it merges (stage 7), drafted from main with `check_requests --draft
+    1440`, which may add that the comment is read and is outside the record's scope.
+    `check_requests --report` lists none due, because replies_due returns nothing for an
+    issue whose triage is pending once it has a reply, so this note and think-52j2 carry
+    it. Nothing was posted.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -60447,3 +60495,273 @@ issues:
     2026-12-25]. The registration is queued on think-md5c and waits on the owner's
     question of think-6vw5. The acknowledgement follows the merge of the pull
     request that carries this entry (stage 7).
+- number: 1455
+  title: Smaller certified upper bounds for 704, 759 and 966
+  author: JoostdeWinter
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports exact rational packings of 704, 759 and 966 squares, each with
+    a side below the SquareMath value and below the public packings he found on 25
+    December 2026, in n704_n759_n966/ of JoostdeWinter/square-packing at
+    5ccd72bb7602c8c6f165a20cb2f28867c75a58fb, with an integer certificate and a Witness/v2
+    file per count and two integer checkers; Claude Opus 5.6 is disclosed as having written
+    the search and found the packings. The 759 starts from prvsiyan's public 704 with a
+    layer of 55 squares inserted, the 704 is that 759 with a layer removed, and the 966
+    starts from samanyu1808's public 904 with a layer of 62 inserted. Kaggle team scores
+    whose coordinates are not public are shorter at all three counts. Triage is pending:
+    nothing is retained, checked or registered.
+  read_through: '2026-12-25T22:20:26Z'
+  results:
+  - key: n704-upper-bound
+    claim: >-
+      s(704) ≤ 26.955486382570, rounded up at 12 places, by an exact rational packing of
+      side 269554863825697452091/10^19 = 26.9554863825697452091 (certificates/n704.pin),
+      stated as 0.00269319 below the SquareMath value of 25 December 2026, 0.00164471 below
+      the best public coordinates found, and 0.00077451 above the Kaggle per-puzzle
+      leaderboard's 26.954711874422 (VitalyR), whose coordinates are not public; made from
+      the 759 of the same folder by removing one layer of 55 squares, then searched and
+      optimized again.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score without public coordinates; credit
+      for a packing that descends, through the 759, from prvsiyan's public 704; whether it
+      is a new packing or a refinement of that 704, which the record does not hold; the
+      licences and retention; and the path into the n = 325 to 1024 partition are the
+      owner's (think-yvvo).
+    queued: true
+    bead: think-yvvo
+  - key: n759-upper-bound
+    claim: >-
+      s(759) ≤ 27.964516325992, rounded up at 12 places, by an exact rational packing of
+      side 13982258162995716229/(5·10^17) = 27.964516325991432458 (certificates/n759.pin),
+      stated as 0.00544460 below the SquareMath value of 25 December 2026, 0.00124263 below
+      the best public coordinates found, and 0.00217356 above the Kaggle per-puzzle
+      leaderboard's 27.962342769070 (Cats and boxes), whose coordinates are not public;
+      made from prvsiyan's public packing of 704 (after JoeGun and emanuelemiranda) by
+      inserting one layer of 55 squares, then searched and optimized again.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against the same author's earlier 759 of #1418 (think-d0nk)
+      and against a Kaggle score without public coordinates; credit for a packing built on
+      prvsiyan's public 704; the kind of the result; the licences and retention; and the
+      path into the n = 325 to 1024 partition are the owner's (think-yvvo).
+    queued: true
+    bead: think-yvvo
+  - key: n966-upper-bound
+    claim: >-
+      s(966) ≤ 31.563159365002, rounded up at 12 places, by an exact rational packing of
+      side 63126318730003861173/(2·10^18) = 31.5631593650019305865 (certificates/n966.pin),
+      stated as 0.00319306 below the SquareMath value of 25 December 2026 and below the best
+      public coordinates found, and 0.00127722 above the Kaggle per-puzzle leaderboard's
+      31.561882146214 (Cats and boxes), whose coordinates are not public; made from
+      samanyu1808's public packing of 904, which several others improved, by inserting one
+      layer of 62 squares, then searched and optimized again, with 330 of its 358 tilted
+      squares within 0.12 of a position of that 904 after alignment.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score without public coordinates; credit
+      for a packing built on samanyu1808's public 904 and the improvements of others; the
+      kind of the result; the licences and retention; and the path into the n = 325 to
+      1024 partition are the owner's (think-yvvo).
+    queued: true
+    bead: think-yvvo
+  beads: [think-yvvo]
+  answer_bead: think-yvvo
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-yvvo, lane-p-1225b,
+    under think-sy2r); the issue had no comment when read at 22:38Z, and coord-1225 had
+    added the intake label at 22:37:16Z. No case label exists for 704, 759 or 966, and
+    none was made. The account JoostdeWinter (user id 31475448, author association NONE)
+    is Joost de Winter.
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) and
+    fetched at 22:39Z. The issue links
+    https://github.com/JoostdeWinter/square-packing/tree/main/n704_n759_n966, a branch and
+    no commit, so the pin is this lane's: the head,
+    5ccd72bb7602c8c6f165a20cb2f28867c75a58fb (22:16:04Z on 25 December 2026, "Add exact
+    packings of 704, 759 and 966 squares", authored and committed by Joost de Winter, with
+    no Co-Authored-By trailer), by `git ls-remote` at 22:39:23Z, four minutes before the
+    issue and the one commit that holds the folder. Its parent, 7eb5478 (21:37:10Z, "Add
+    lower bounds for eight counts between 52 and 90"), changes only
+    lower_bounds_dec22_lines/, which the issue does not name. 5ccd72b changes 21 files,
+    3,499 lines added and 1 removed: the folder's 20 and the root README, which adds a
+    paragraph on the folder ("The packing of 759 replaces the one in
+    seventeen_packings_dec24") and points its figure of 759 at the new folder. By `git
+    ls-tree -l`, n704_n759_n966/ is 1,478,171 bytes: README.md (3,510), SHA256SUMS
+    (1,625), credits.csv (2,766), verify.py (1,001) and verify_vertices.py (1,424);
+    certificates/n704.pin (38,910), n759.pin (43,842) and n966.pin (56,058);
+    witnesses/n704.yaml (189,801), n759.yaml (209,045) and n966.yaml (265,180);
+    verification/ (three logs, 2,650); figures/ (three PNGs, 620,883); and
+    notices/CC-BY-4.0.txt (18,657), notices/NOTICE.txt (774) and
+    notices/Squares-Project-LICENSE.txt (22,045). All 18 SHA256SUMS lines match the blobs
+    by `git cat-file`. verify.py and verify_vertices.py are the same blobs as those of
+    n341/ and seventeen_packings_dec24/. Each certificate's header gives n, H and D =
+    10^19, and H/D is the side of the Witness/v2 file of its count. seventeen_packings_dec24/
+    is unchanged since 91e42d4, the pin of #1418, and still holds its 759. Read: README.md,
+    SHA256SUMS, credits.csv, notices/NOTICE.txt, the three logs, the first rows of the
+    certificates and the opening and closing bytes of the witness files; verify.py,
+    verify_vertices.py, the rest of the certificates and the figures not opened. Nothing
+    retained, nothing run.
+
+    The issue, as stated and not checked. Its table gives for each count the new side
+    rounded up, the SquareMath value, below it by, the best Kaggle score and above it by.
+    704: 26.955486382570; 26.958179574982; 0.00269319; 26.954711874422; 0.00077451. 759:
+    27.964516325992; 27.969960924248; 0.00544460; 27.962342769070; 0.00217356. 966:
+    31.563159365002; 31.566352424938; 0.00319306; 31.561882146214; 0.00127722. "The sides
+    are exact rational numbers. The Squares Project verifier (commit 7e7cd0de) accepts all
+    three packings, and so do the two integer checkers in the folder." "Kaggle teams have
+    shorter scores at all three counts: VitalyR at 704, and Cats and boxes at 759 and 966.
+    I found no public coordinates for those scores." The construction: "The packing of
+    759 starts from the public packing of 704 by prvsiyan, after JoeGun and
+    emanuelemiranda. One layer of 55 squares was inserted. The packing of 704 is this 759
+    with one layer of 55 squares removed. The packing of 966 starts from the public
+    packing of 904 by samanyu1808, which several others improved. One layer of 62 squares
+    was inserted. All three were then searched and optimized again. The full credit lines
+    are in credits.csv." On the author's other issues: "The packing of 759 replaces my
+    longer one in #1418. The packing of 704 is shorter than the public one I pointed to
+    in #1432." AI use: "Claude Opus 5.6 (Anthropic) wrote the search and found the
+    packings under my direction."
+
+    The folder, as stated and not checked. The README gives the Squares Project values at
+    14 places (26.95817957498179, 27.96996092424815 and 31.56635242493761) and a column
+    the issue leaves out, below the best public coordinates by 0.00164471 at 704,
+    0.00124263 at 759 and 0.00319306 at 966, the last equal to the gain below the Squares
+    Project value: "The public comparison uses the Squares Project value, the sides in its
+    open issues and goodpjw2008's Union Register on Kaggle (25 December 2026)." A layer
+    "is a chain of squares from wall to wall that follows the tilted squares"; "In each
+    case the squares near the gaps were then rearranged by a search, and all positions and
+    angles were optimized again. In the packing of 966, 330 of the 358 tilted squares lie
+    at a position of the public packing of 904, within 0.12 after alignment." "A shorter
+    side here does not change who made the starting packings." "Claude Opus 5.6
+    (Anthropic) wrote the search, found the packings and made the certificates under the
+    direction of Joost de Winter." "No optimality or priority claim is made." The two
+    checkers "use integer arithmetic and test all walls and all 1,001,212 pairs". The logs
+    record `packing-witness verify --rational-backend gmp --json` at jlevy/squares
+    7e7cd0de with Python 3.14.6 and gmpy2 2.3.1, passing for W-n704-20261225,
+    W-n759-20261225 and W-n966-20261225 over 247,456, 287,661 and 466,095 pairs at the
+    sides above, with least pair gaps of about 3.3e-19, 4.0e-19 and 4.9e-19 and a least
+    wall clearance of 0 at 704 and 966 and about 3.1e-33 at 759. credits.csv: the 704
+    starts from the 759 of this folder, listed author "Joost de Winter, after prvsiyan";
+    the 759 from prvsiyan's 704, with the credit line "JoeGun (jonathan1506) - Fault DP,
+    FQ, Stretch; emanuelemiranda - Squares in Squares: check, repair, merge, 24 Dec 09:47
+    UTC (3.9e-05 tighter, v299); prvsiyan - A Square Deal: Research to Verified Packings,
+    24 Dec 11:21 UTC (2.3e-07 tighter, v301); contact polish here 2.0e-10 (v305)"; the
+    966 from samanyu1808's 904, whose credit line names samanyu1808, qiuqiuh, windnict,
+    prvsiyan, Sargis Khachatryan (avazaku), alessandro daldossi, jazivxt, katsudonchan,
+    penguin069 and seddik turki (seddiktrk) between 1 and 24 December, versions 158 to
+    307; and for both public packings the source goodpjw2008's Squares in Squares Union
+    and Register Packings under CC BY 4.0. NOTICE.txt names that dataset under CC BY 4.0,
+    "version of 25 December 2026", for the starting packings of 704 and 904, with the
+    changes "layers of squares were added and removed, squares were moved and turned by a
+    numerical search, and the coordinates were converted to exact rational form". The
+    repository's LICENSE is MIT, and its README releases files under MIT "except where a
+    folder names another licence".
+
+    What main holds at the three counts, as facts at 7d16eacab1. All three are beyond
+    324, and results.yaml holds no upper bound scoped to any of them. The standing packing
+    at each is the published witness of corpus/n-325-1024/witnesses/v1, by its
+    manifest.json fetched at 22:40Z on 25 December 2026 (749,613 bytes, SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5), each verified on
+    both routes with no claim-only note: at 704, 269581795749817859/10^16 =
+    26.9581795749817859 (Sergio Fernández Rubio (GeiserX), GeiserX/squares-in-squares at
+    71e8a1c9, source date 2026-11-18); at 759, 279699609242481481/10^16 =
+    27.9699609242481481 (avazaku, a Kaggle competition notebook, source date 2026-12-01);
+    at 966, 315663524249376009/10^16 = 31.5663524249376009 (Sergio Fernández Rubio
+    (GeiserX), source date 2026-11-18). The issue's SquareMath values are these sides
+    rounded at 12 places, the README's at 14. By this lane's arithmetic on the exact
+    sides, the claims lie below them by 0.002693192412 at 704, 0.005444598256 at 759 and
+    0.003193059935 at 966, cut at 12 places, which round to the issue's figures; each
+    stated bound is the 12-place ceiling of the side in its certificate; and each Kaggle
+    figure lies below that side by the issue's "above it by", rounded at 8 places.
+    Göbel's construction is above all three, by devtools.goebel_construction: 14 + 19√2/2
+    = 27.4350 at 704 (the Göbel square of 725, less 21), 15 + 19√2/2 = 28.4350 at 759
+    (that of 781, less 22) and 31 + √2/2 = 31.7071 at 966 (the Göbel strip of 974, less
+    8). The current rows of frontier/source-coverage.yaml at the three counts, Couzo's
+    26.965244421265 of #763 at 704, his 27.975659133684 of 43f666c at 759 and #763's
+    recipe of 31.583782191753 at 966, are above the standing sides.
+
+    Against other entries of this file and the issue's statements, as facts. At 759,
+    #1418 (the same author, 24 December, triage pending, queued on think-d0nk) claims
+    s(759) ≤ 27.965809428794, which its stage 4 review, merged in #1423, verified
+    exactly. This claim is 0.001293102803 below that bound by the printed digits, and
+    about 0.0012931028 below its exact side by the two exact gains against the standing
+    side (0.005444598256 here, 0.004151495454 in that review). The issue says this
+    packing "replaces my longer one in #1418", and the source's root README says it
+    replaces the 759 of seventeen_packings_dec24, which is unchanged at the head; the
+    issue withdraws nothing else of #1418. It is a statement and not a request, and, as
+    at 735 of #1365, whose issue asked to use its packing in place of #1278's, it is not
+    entered as an ask; #1418's entry is left as it stands. The runbook's same-author
+    supersession before stage 4 does not reach it, since #1418's stage 4 review has
+    merged. 759 is also among the 183 counts of #1279 (the same author, queued on
+    think-224f), whose side there this file does not hold. At 704, the issue says the
+    packing "is shorter than the public one I pointed to in #1432". #1432 (the same
+    author, 12:20:23Z on 24 December 2026, "Pointer: shorter public Kaggle packings at 34
+    more counts") lists 704 among its 34 counts; this file does not hold it, its entry
+    being carried by draft pull request jlevy/squares#1437, and only its title and count
+    list were read here, on GitHub. The README's 0.00164471 puts the best public side it
+    compares against at 704 at about 26.957131, and its 0.00124263 puts the one at 759 at
+    about 27.965759, below #1418's bound; this file holds no packing at either figure, and
+    whether the first is #1432's is not stated. At 966 no other open entry of this file
+    names the count, and the README's best public side is the standing one. Of the
+    starting packings' counts, 904 is among the 53 of #1422 (the same author, think-dil7,
+    its attachment not in hand) and a count of #1369 (cubres, think-odhd, s(904) ≤
+    30.550277584101), and 704 is among the 34 of #1432; whether the folder started from
+    either pointer's packing is not stated.
+
+    The report order, as facts. At 704 and 966 this file holds no open report below the
+    standing side, so by the owner's rule (result-import.md, "Several Reports at One
+    Count") each claim, below every member of the standing side, would be the first step
+    after the start; what stands below it is the Kaggle score, which the issue says is
+    shorter and has no public coordinates. At 759, #1418 came first and is below the
+    start, and this claim is below #1418's, so by the stated digits each would be
+    recorded in order, #1418's 759 and then this one, unless the owner reads the issue's
+    "replaces" otherwise; #1279's side there is not held, and the Kaggle score is below
+    both. No ledger was run here. One needs an intake directory under
+    campaign/issue-intake/ with a sources.yaml transcribing these three claims, #1418's
+    759 and whatever is held of #1279's and #1432's, and the owner's answer on the Kaggle
+    scores; `gather` reads the issues from GitHub and freezes starts.yaml at a main
+    commit, and `render --write`, `render --check` and `check` follow, so it writes to the
+    tree and was not run at triage. By the issue none of the three starts from main's
+    packing at its count; the 704 descends, through the 759, from prvsiyan's public 704,
+    which the record does not hold, so whether it refines that packing (option D) cannot
+    be measured here, and devtools.measure_identity was not run.
+
+    Pricing: three Witness/v2 files over Q, of 704, 759 and 966 squares and 1,001,212
+    pairs, on main's two exact routes (packing-witness verify through sqpack.verify, and
+    devtools.check_rational_witness_independent), and the clean-room Fraction verifier of
+    the #1318 packet on the three .pin certificates, as #1418's review ran its seventeen.
+    That review took 38 minutes of CPU for 3,992,205 pairs, with both encodings, the
+    standing witness and five controls at each count, so this is of the order of ten
+    minutes; devtools.contraction_margin and devtools.measure_identity against the
+    standing witness at each count take minutes more. Nothing here needs the source's
+    programs, and no tool is missing. Identity against the starting packings, prvsiyan's
+    704 and samanyu1808's 904, needs goodpjw2008's dataset at the version the folder
+    names, which was not fetched. Retention is about 1.5 MB, 0.86 MB without the figures.
+    Beyond 324 a recorded bound goes to the batched partition publish (think-31o1).
+
+    Why stages 2 and 3 were not taken here: as for this author's #1418 (think-d0nk) and
+    #1448 (think-oz4f), the order against Kaggle scores without public coordinates, credit
+    for packings built on others' public packings, the licences and retention, the kind
+    and the path into the n = 325 to 1024 partition are the owner's, and at 759 so is the
+    order against #1418's 759. The exact check is cheap and was not run at triage.
+
+    Open for the owner in think-yvvo, not decided: how the Kaggle scores of VitalyR at 704
+    and Cats and boxes at 759 and 966, shorter than each claim and without public
+    coordinates, count in the report order, the question think-oz4f and think-d0nk hold
+    at other counts; at 759, whether #1418's 759 is recorded as an earlier step with this
+    one after it, or this one in its place as the issue says; credit at each count, Joost
+    de Winter for the packings with prvsiyan (after JoeGun and emanuelemiranda) named for
+    the 704 and the 759 and samanyu1808 and the others of credits.csv for the 966, and
+    Claude Opus 5.6 disclosed as having written the search and found the packings; the
+    kind of each result, a new packing or a refinement of the public packing it descends
+    from, the 704 through another count; the licences, CC BY 4.0 for the dataset by the
+    folder's notices and MIT for the repository, and what may be retained; and the path
+    into the n = 325 to 1024 partition.
