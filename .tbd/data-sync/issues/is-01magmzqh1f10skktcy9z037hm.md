@@ -5,12 +5,16 @@ title: "Import JoostdeWinter641: s(464) <= 21.976800836198, s(509) <= 22.9853686
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-23T05:11:35.712Z
-updated_at: 2026-12-23T05:11:35.712Z
+updated_at: 2026-12-25T10:46:42.016Z
 ---
 Entered in packing/campaign/result-requests.yaml with triage pending by lane-t1223 (think-1h4i) on 23 December 2026; nothing retained, checked or registered. Owner questions are in the entry's notes. Verification lane: think-zgzp. Posted by the account JoostdeWinter641, not JoostdeWinter: whether one person is the owner's question.
+
+## Notes
+
+2026-12-25 (lane-j-1225, think-h5ct): on #1365 (issuecomment-8060155947, 07:48:36Z) the account JoostdeWinter answers the project's question of 23 December: "Yes, both accounts are mine. Please credit JoostdeWinter641 and JoostdeWinter under the same profile, Joost de Winter." It bears on this bead's owner question, whether JoostdeWinter641 and JoostdeWinter are recorded as one author. It is read into #1365's entry only, and #1366's entry is unchanged. Not decided.

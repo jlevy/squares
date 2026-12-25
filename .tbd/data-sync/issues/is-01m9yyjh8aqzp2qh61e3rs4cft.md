@@ -5,7 +5,7 @@ title: "Import Joost de Winter: eleven upper bounds at n = 343, 421, 556, 707, 7
 kind: task
 status: open
 priority: 2
-version: 8
+version: 9
 labels:
   - result-import
 dependencies: []
@@ -13,7 +13,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: blocked
 hold_until: null
 created_at: 2026-12-16T08:12:49.290Z
-updated_at: 2026-12-25T06:41:48.626Z
+updated_at: 2026-12-25T10:46:40.201Z
 ---
 Found by the triage of issue 1277 (lane t1277, think-1clz) on 16 December 2026: two commits to JoostdeWinter/square-packing after the commit issue 1277 names. 5a3ea6fedc9654e5c555988eacdc36cfb4372d87 (07:58:30Z) adds folder n735_n912_n973_n978 (10 files); 3304698149e9a57634f2a26427b17673f7948b18 (08:08:02Z, "Remove n = 304 and n = 973, which tie earlier public packings") renames it n735_n912_n978 and deletes witnesses/n0973.yaml (it also removes 304 from under325_dec16, which is issue 1277's and think-1ltd's). No issue on jlevy/squares reported these as of 08:12Z on 16 December; if one is filed, this bead is its import bead and takes its number.
 
@@ -53,3 +53,6 @@ Open, not decided here: whether to import without an issue or wait for one; cred
 - So 876 has four packings (52aabe5, 84c3620, 8a6dbbf, 4d837b7) and 937 three (52aabe5, 84c3620, 4d837b7). The review on main (three passes, pull requests 1285 and 1289) covers 876 through 8a6dbbf and 937 through 84c3620; the two packings of 4d837b7 have no review. The entry says so. Open, undecided: whether the review takes a fourth pass; question (g) above now includes 4d837b7.
 
 2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Stage 1 triage of #1278 recorded (triage done in result-requests.yaml): pins, the eleven claims, the map to the n = 325 to 1024 corpus partition, report order against the other open reports at these counts, and price. The eleven queued results now name think-31o1, whose batched partition publish lists them at 4d837b77, as #1269 to #1271 and #1318 do. Waits on the owner, since 16 December 2026, for what remains here: (a) credit, now with the author's correction of 23 December (issuecomment-8001339181), (b) the kind of each result (option D's measurement, not run, would settle it), (c) how the Kaggle comparison is recorded, (d) the retention and licence of the Kaggle-derived inputs, and whether any earlier version is recorded. With triage done, #1278 owes a reply for the comment of 23 December, from main once this pass merges. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then.
+
+2026-12-25 (lane-j-1225, think-h5ct): the author's comment of 09:42:06Z (issuecomment-8062566842) is read into the #1278 entry on lane/j, and read_through moves to it. It asks the project to confirm that the eleven packings are part of the next joint upload (think-31o1). It cites the entry's note of 17 December that think-31o1 then listed none of these counts. It says the case page for 1000 still shows a verified side of 32, while the accepted packing has side 31.996790888867. It reports no result or side and carries no attachment. It is not entered as an ask, since it is a question about state that the reply answers. Facts recorded in the entry: think-31o1's description, as read on 25 December, lists all eleven at 4d837b77, with claim blocks injected on the eight pinwheels and a check of the Kaggle licence notes at 735, 912 and 978. Its title still names only #1269 to #1271, and it is open, unclaimed and last updated on 23 December. packing/storage/published-partitions.yaml still pins corpus/n-325-1024/witnesses/v1, so until the publish the standing witness at 1000 is the side-32 grid (review F11). The comment answers none of owner questions (a) to (d) or (g), decision 14 in the description of PR jlevy/squares#1445. It touches decision 14 only because the publish's licence check at 735, 912 and 978 is question (d).
+No draft reply was in this bead. The follow-up owed covers the comments of 23 and 25 December, re-rendered from main after the merge, with think-31o1's state checked again before posting. It must: (1) acknowledge the credit correction of 23 December, whose credit line is the owner's (a); (2) answer the question with facts: think-31o1 lists the eleven counts at 4d837b77 and has not run, so the page for 1000 shows the standing side-32 witness until the partition publish deploys; (3) say that what remains waits on the owner's (a) to (d) and (g). Nothing posted.
