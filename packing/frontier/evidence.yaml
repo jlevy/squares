@@ -73430,6 +73430,13 @@ evidence:
       compute policy, these 61 rows stand at V0/C1 on the reported lane only. All 60 rows
       other than n = 279 are strictly superseded on the reported lane by #1060 Attachment D
       (T-388), and n = 279 is already strictly superseded on both lanes by V3/C3 T-375.
+      Evidence update, 2026-12-25: T-180 was promoted to V3/C3 on 20 December 2026 (#1350,
+      a complete replay of all 136 records in 1.51 CPU-hours, with companion T-456), after
+      this entry was reviewed on 10 December; the sentence above that T-180 is not
+      replayed under compute policy, and the external review's note of 7 December calling
+      it V0/C1 and unreplayed at about 5,000 CPU-hours, describe it as of those dates. The
+      61 rows stay at V0/C1: their reflected corner modifications have not been replayed
+      (T-387, think-x1rp).
     source_reviewed: '2026-12-10'
   - id: E-de-winter-1060-v0-conditional-report
     claim: lower-bound
@@ -73529,6 +73536,13 @@ evidence:
       policy), plus strict '>' bounds at n = 28 (11490681/2000000 = 5.7453405, extending V0/C1
       T-192) and n = 42 (274907/40000 = 6.872675, extending un-replayed mixed_n42_L68725).
       Recorded on the reported lane only at V0/C1; every verified lower bound is unchanged.
+      Evidence update, 2026-12-25: T-180 was promoted to V3/C3 on 20 December 2026 (#1350,
+      a complete replay of all 136 records in 1.51 CPU-hours, with companion T-456), after
+      this entry was reviewed on 10 December; the sentences above and the external
+      review's note of 7 December that call it V0/C1 and not replayed at about 5,000
+      CPU-hours describe it as of those dates. The 62 rows stay at V0/C1: the reflected
+      corner modifications of the 60 family_cut rows and the n = 28 and n = 42 base
+      certificates have not been replayed (T-388, think-x1rp).
     source_reviewed: '2026-12-10'
   - id: E-n209-evand-1194-exact-report
     claim: derived-structure
@@ -80703,14 +80717,15 @@ evidence:
         0 escape tokens, rebuilt all 86/86 proof modules on standard axioms only, confirmed
         C output digests on all 6 computational modules, and recomputed 9/27 decide +native
         evaluations (returning true); 18/27 evaluations (~11 to 15 CPU-h) remain unbuilt
-        here and no open-source licence is present (F4).
+        here, and no open-source licence was present (F4) until the author added the MIT
+        licence on 25 December 2026 (c3952fcc, comment 8070015533).
     limitations: >-
       FFMeat/packing-28-unit-squares@d0f86062a086 (jlevy/squares#1357, OpenAI Codex
-      disclosed, no licence yet per F4) reports Lean 4.36.0 theorem
+      disclosed; MIT licence added on 25 December 2026 at c3952fcc, which by the author's
+      comment 8070015533 covers the files at the pin, F4) reports Lean 4.36.0 theorem
       Sq28.squares_in_squares_28 proving s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) and
       uniqueness of Ellsworth’s packing via 27 decide +native evaluations. Held at V0/C1
-      pending completion of the remaining 18/27 evaluations (~11 to 15 CPU-h) and licence
-      clarification.
+      pending completion of the remaining 18/27 evaluations (~11 to 15 CPU-h).
     source_reviewed: '2026-12-23'
 
   - id: E-n028-ffmeat-1357-lean-partial-replay
@@ -80748,7 +80763,9 @@ evidence:
       assumptions:
         - >-
           The remaining 18/27 decide +native compiled evaluations (~11 to 15 CPU-h) have
-          not yet been recomputed locally, and no open-source licence is attached (F4).
+          not yet been recomputed locally. No open-source licence was attached (F4) until
+          the author added the MIT licence on 25 December 2026 (c3952fcc, comment
+          8070015533).
       audit_record: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
     limitations: >-
       Scoped strictly to the Stage 4 blind distinct-family Claude audit and partial replay

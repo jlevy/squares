@@ -5371,3 +5371,89 @@ repositories:
       `git ls-tree -l`, three digests by `git cat-file` and `git show` of the folder's
       README.md, SHA256SUMS, NOTICE.txt, verification.log and verify.py. Not imported,
       nothing retained, nothing checked, nothing run.
+  # The intake pass of 25 December 2026, second slice, lane K (lane-k-1225b, under the
+  # epic think-sy2r): the triage of issues 1449 and 1450, and the watched commits of
+  # JoostdeWinter/square-packing that no issue reports.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 4a6ea0134d7c72ff1d7f2255d597e2cd94510a4b
+    read_on: '2026-12-25'
+    bead: think-jpdt
+    note: >-
+      The three commits past the 801599e read that lane I left to the next sweep:
+      acb23a7 (09:30:02Z on 25 December 2026, "Add lower bounds for 281, 315 and 316
+      squares"; 43 files, 4,463 added lines, the folder three_lower_bounds_dec25 and two
+      lines of the root README), 8b5aeb3 (09:30:23Z, one line of the folder's SHA256SUMS)
+      and 4a6ea01 (09:38:04Z, "Name the AI model for the bounds of 281 and 315", one line
+      each of the folder's README.md and SHA256SUMS), each with a Co-Authored-By trailer
+      naming Claude Opus 5.6. The folder is 42 files and 53,294,303 bytes, three guide.xz
+      files among them of 33,327,784, 8,195,988 and 6,577,804 bytes. By its README it
+      claims s(281) > 278171/16384 = 16.978210, s(315) > 73467/4096 = 17.936279 and s(316)
+      > 147411/8192 = 17.994506, above main's T-441, T-440 and T-457 at those counts, by
+      board weights checked by a C program adapted from Karakuş's (#1424) and asa.jp's
+      (#1399) checkers, the logs giving 170.1, 93.4 and 309.3 s on two threads. No issue
+      reports them, so think-jpdt, an import bead with no issue, holds them; at 281 and 316
+      they are below the exact values #1447 claims. Read from a clone made without a
+      checkout, by `git log`, `git show --stat` and `git ls-tree -l`, and `git show` of the
+      folder's README.md, NOTICE.md, the two evidence logs and the second check's log. Not
+      imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 4d6eee8452be668e85e58aa1da9be3ebe4be094e
+    read_on: '2026-12-25'
+    bead: think-9g32
+    note: >-
+      One commit past the 4a6ea01 read: the head 4d6eee8 (13:46:23Z on 25 December 2026,
+      "Add an exact packing of 295 squares"), with a Co-Authored-By trailer naming Claude
+      Opus 5.6; 10 files, 6,692 lines added and 1 removed. It adds n295_dec25/, 9 files and
+      161,958 bytes (README.md, SHA256SUMS, a figure, the Witness/v2 file n295.yaml, the
+      exact centres n295_exact.json, verification.log, verify.py and two search programs
+      under search/), and changes the root README, which says the folder replaces the
+      packing of 16 November in n295/ (#1007, T-313). Issue 1449, opened 17 minutes later by
+      the account JoostdeWinter641, reports it by a link to the branch; triage is pending on
+      think-9g32. The eight SHA256SUMS lines match the blobs. The three commits before it
+      are the read above, held on think-jpdt. Read from a clone made without a checkout, by
+      `git log`, `git show --stat`, `git ls-tree -l`, `git cat-file` and `git show` of the
+      folder's README.md, SHA256SUMS, verification.log, verify.py and the headers of the
+      two coordinate files. Not imported, nothing retained, nothing checked beyond the
+      eight digests, nothing run.
+  # The intake pass of 25 December 2026, second slice, lane L (lane-l-1225b, think-yema,
+  # under the epic think-sy2r): FFMeat's licence comment on issue 1357 and the read of
+  # main after #1445.
+  - url: https://github.com/FFMeat/packing-28-unit-squares
+    read_through: c3952fcc407c0e0e6264f6d68cc0f77548622fc9
+    read_on: '2026-12-25'
+    note: >-
+      One commit past the 701037a read: the head c3952fc (15:34:04Z on 25 December 2026,
+      "Add the MIT licence"), which adds LICENSE (1,063 bytes, the standard MIT text with
+      "Copyright (c) 2026 FFMeat") and changes no other path. The author's comment on
+      jlevy/squares#1357 five seconds later (8070015533) says the licence covers all of
+      their files there, those at the pin d0f86062 included, and that no proof file has
+      changed; the entry for #1357 records it, and T-465 and its source records now carry
+      the licence. From the pin to this head only LICENSE and the four documentation files
+      of 701037a differ, and the trees lean/, proof/, solver/ and audit/ are the same
+      objects, so no Lean file and no check.py changes. Nothing new to import. Read from a
+      clone made without a checkout at 16:37Z, by `git log`, `git diff --name-status`,
+      `git rev-parse` of the four trees and `git show` of LICENSE; nothing retained, nothing
+      run.
+  - url: https://github.com/jlevy/squares
+    read_through: f259be8078f4c3bd0d1c2128ec93dbbf298de63a
+    read_on: '2026-12-25'
+    note: >-
+      Main through #1445: the 47 commits past the 7bbc704 read, one merge of 25 December by
+      the owner (16:17:34Z), #1445, the first slice of this intake pass (epic think-sy2r),
+      its records lanes A to J and the review fixes on claude/determined-rubin-yjfy2a. It
+      enters issues 1436, 1438 to 1440, 1443, 1444 and 1446 to 1448 at triage pending;
+      records the project's replies, follow-ups and closes of 25 December, the stalled-bead
+      dispositions of lane D, the reviewed dates of 58 by-hand sources and the record fixes
+      of lane H (T-394's licence, the text of T-468, T-387 and T-388, #1143's replay owner);
+      and retains #1444's source in
+      packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/ (993 files) and
+      registers it as T-530 (s(43) = 7) and T-531 (s(248) = 16), both V0/C0 as reported,
+      with n-043.md, n-248.md and the generated frontier views. Beside the records it
+      changes the frontier-count tripwire in packing/src/sqpack/cli/validate.py, the pinned
+      data revision in release.py and four tests. Each result it registers came from an
+      issue the record holds; main reports none of its own from outside the project.
+      Nothing to import. Read by `git log`, `git diff --name-only` and the pull request's
+      description through `gh api`. This lane records FFMeat's comment of 25 December on
+      issue 1357 and the licence it reports, with the read above, dated evidence updates on
+      the two T-180 conditional reports (think-x1rp), and what #1447's queued result waits
+      on; it changes no triage state, rung or bound, and registers nothing.

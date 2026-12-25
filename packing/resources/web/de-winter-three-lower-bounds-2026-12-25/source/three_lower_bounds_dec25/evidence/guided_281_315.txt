@@ -1,0 +1,48 @@
+Manifest integrity passed for 39 files.
+
+================ s(281) [guided] ================
+SHA256 60ffa8370d0ff9f5305936d7b717aa071a5582443b8f1199aef949abedc64edd
+Target N 281 Board K 17 Gap h 42
+Side 278171/16384 16.97821044921875
+Mass 2985714082143184758259584 / 10625324586456701730816 = 280.99979985071224
+Gap to target 5538154032364843/27670116110564327424
+Upright knots per axis 769 unordered pairs 296065
+Upright minimum excess 172667397858724289/1328165573307087716352 0.00013000442213600543 at starts 16363/8192 0
+Mode guided threads 2
+Board 556342/32768, mass 280.999799850712218...
+column  1/8  certified 3592114  outside 6598
+column  2/8  certified 8083326  outside 12899
+column  3/8  certified 12668532  outside 19991
+column  4/8  certified 17570302  outside 28420
+column  5/8  certified 22688332  outside 37557
+column  6/8  certified 28149916  outside 47132
+column  7/8  certified 33935636  outside 57396
+column  8/8  certified 38561890  outside 117365
+roots 248832 splits 38430423 first 34212128 direct 4349762 outside 117365 open 0 minimum 70437
+PASS tilted cover for 281 at 556342/32768
+PASS  s(281) > 278171/16384 = 16.97821044921875   elapsed 170.1 s
+
+================ s(315) [guided] ================
+SHA256 4df9b18267cd8e3b326794a208f019aa4b6a44dec933afb55106db8d2816b5c5
+Target N 315 Board K 18 Gap h 116
+Side 73467/4096 17.936279296875
+Mass 3346975118588895918326016 / 10625324586456701730816 = 314.99979989835157
+Gap to target 922805974447431/4611686018427387904
+Upright knots per axis 817 unordered pairs 334153
+Upright minimum excess 9592035681763119/73786976294838206464 0.00012999632405907564 at starts 57141/8192 57141/8192
+Mode guided threads 2
+Board 587736/32768, mass 314.999799898351544...
+column  1/9  certified 2721816  outside 4181
+column  2/9  certified 6333983  outside 9126
+column  3/9  certified 10109118  outside 14105
+column  4/9  certified 14109748  outside 19878
+column  5/9  certified 18147126  outside 25278
+column  6/9  certified 22436091  outside 30694
+column  7/9  certified 26882831  outside 35831
+column  8/9  certified 31278122  outside 41025
+column  9/9  certified 32497959  outside 81247
+roots 314928 splits 32264278 first 29456434 direct 3041525 outside 81247 open 0 minimum 156109
+PASS tilted cover for 315 at 587736/32768
+PASS  s(315) > 73467/4096 = 17.936279296875   elapsed 93.4 s
+
+BOTH PROOFS PASSED.

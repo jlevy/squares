@@ -68147,11 +68147,11 @@ results:
     landed: '2026-12-23'
     headline: FFMeat reports Lean 4 optimality and uniqueness proof for s(28) (Ellsworth)
     claim: |
-      FFMeat (after David Ellsworth; 21 December 2026, FFMeat/packing-28-unit-squares, 121 Lean 4.36.0 files, OpenAI Codex disclosed, no open-source licence yet per F4, issue 1357) reports a Lean 4 formalization Sq28.squares_in_squares_28 proving exact optimality and uniqueness (up to board symmetry and relabeling) of David Ellsworth’s 2025 packing at n = 28, with exact algebraic side s(28) = L_* = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586… (where t in (0.27, 0.28) solves t^6 + 8t^5 - 13t^4 - 4t^3 + 3t^2 - 4t + 1 = 0), plus a stability bound up to side 5.82445.
+      FFMeat (after David Ellsworth; 21 December 2026, FFMeat/packing-28-unit-squares, 121 Lean 4.36.0 files, OpenAI Codex disclosed, MIT licence added by the author on 25 December 2026 answering F4, issue 1357) reports a Lean 4 formalization Sq28.squares_in_squares_28 proving exact optimality and uniqueness (up to board symmetry and relabeling) of David Ellsworth’s 2025 packing at n = 28, with exact algebraic side s(28) = L_* = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586… (where t in (0.27, 0.28) solves t^6 + 8t^5 - 13t^4 - 4t^3 + 3t^2 - 4t + 1 = 0), plus a stability bound up to side 5.82445.
 
       The blind distinct-family Stage 4 Claude review (lane-r1357) found zero defects: proved statement fidelity via blind Mathlib bridge R1357.claim_of_checks, independently checked Ellsworth’s packing in Q(t) at exact L_*, scanned all 121 Lean files for 0 escape tokens, rebuilt all 86/86 proof modules and 5 test files in Lean’s kernel on standard axioms only, matched C-emission outputs on all 6 computational modules, checked the 9,094-class enumeration independently, and recomputed 9/27 decide +native evaluations returning true.
 
-      Because 18/27 decide +native evaluations (~11 to 15 CPU-h) remain unbuilt locally and no open-source licence is attached (F4), T-465 stands at V0/C1 and keeps n = 28 open on the verified lane.
+      Because 18/27 decide +native evaluations (~11 to 15 CPU-h) remain unbuilt locally, T-465 stands at V0/C1 and keeps n = 28 open on the verified lane.
     scope:
       n_values:
       - 28
@@ -68178,7 +68178,7 @@ results:
       86-module kernel rebuild and 9/27 evaluation audit
       (E-n028-ffmeat-1357-lean-partial-replay, claim: derived-structure). Stands at V0/C1
       because 18/27 decide +native evaluations (~11 to 15 CPU-h) have not yet been rebuilt
-      locally and an explicit open-source licence is requested (F4).
+      locally.
     reviews:
       - path: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
         kind: adversarial
@@ -68209,8 +68209,8 @@ results:
       - what: >-
           Complete local replay of the remaining 18/27 decide +native evaluations and
           Sq28.Solution at FFMeat/packing-28-unit-squares@d0f86062a086 (with -M5800 on
-          Linux per F3) plus explicit open-source licence (F4) and owner disposition on
-          decide +native evaluation class for V3/C3 promotion.
+          Linux per F3) and owner disposition on decide +native evaluation class for V3/C3
+          promotion.
         rung: C3
         link: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
         estimated_cost:
@@ -68227,11 +68227,21 @@ results:
       reported_lower_bound to 5.82444461667405 while keeping status: open and
       verified_lower_bound at T-440 (574678933893/100000000000). Explicit licence requested
       (F4); zero third-party bytes retained in Git under OR-18.
+
+      Licence (finding F4), 2026-12-25: on 25 December 2026 the author added the MIT
+      licence to FFMeat/packing-28-unit-squares (comment 8070015533 on the issue), saying it
+      covers all of their files there, those at the reviewed revision included, and that no
+      proof file has changed; between that revision and the licence commit only LICENSE and
+      four documentation files differ, as the entry for #1357 in result-requests.yaml
+      records with both commits. As registered on 23 December, the claim said no licence
+      was attached and the composition, unfinished_confirmations and next_rung listed one
+      as wanted; the claim now records the licence and the other three no longer list it.
+      No rung moves, and nothing of the source is retained.
     next_rung: >-
-      Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h), resolving
-      licence terms (F4), and settling owner disposition on compiled decide +native
-      evaluations would lift T-465 toward V3/C3; a second adversarial review and human
-      oversight record would reach V4/C4.
+      Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h) and
+      settling owner disposition on compiled decide +native evaluations would lift T-465
+      toward V3/C3; a second adversarial review and human oversight record would reach
+      V4/C4.
   - id: T-466
     kind: optimality
     registered: '2026-12-23'

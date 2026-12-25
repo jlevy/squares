@@ -2821,7 +2821,9 @@ review.
   proof for $s(28) = (7 + 6t - t^2)/(1 + 2t - t^2)$ (`T-465`, `V0/C1`, `S5`, after David
   Ellsworth, [jlevy/squares#1357](https://github.com/jlevy/squares/issues/1357),
   `FFMeat/packing-28-unit-squares@d0f86062a086`, zero third-party bytes retained under
-  OR-18), with Stage 4 blind Claude audit receipts in
+  OR-18; the author added the MIT licence on 25 December 2026 at `c3952fcc`, which by
+  [the author’s comment](https://github.com/jlevy/squares/issues/1357#issuecomment-8070015533)
+  covers the files at the pin), with Stage 4 blind Claude audit receipts in
   [web/ffmeat-1357-review-2026-12-23/](web/ffmeat-1357-review-2026-12-23/README.md).
 
 - **[Vachharajani s38 and families Lean 2026-12-23]** pins Poojan Vachharajani’s Lean 4
@@ -2850,6 +2852,15 @@ review.
   `ybkim95/squares-lower-bounds@229359883bbc`, zero third-party bytes retained under
   OR-18), with Stage 4 cover, orbit-count, and sampled-exclusion receipts in
   [web/lower-bounds-1363-1373-review-2026-12-23/](web/lower-bounds-1363-1373-review-2026-12-23/README.md).
+
+- **[de Winter three lower bounds 2026-12-25]** pins Joost de Winter’s strict lower
+  bounds $s(281) > 278171/16384$, $s(315) > 73467/4096$ and $s(316) > 147411/8192$, by
+  tables of weights on fine cells and grid lines checked by a branch-and-bound C program
+  changed from Hakan Karakuş’s eight-deletions checker, after Poojan Vachharajani,
+  asa.jp and Karakuş (`JoostdeWinter/square-packing@4d6eee8452be`,
+  `three_lower_bounds_dec25/`, MIT, no issue; import bead `think-jpdt`), retained in
+  [web/de-winter-three-lower-bounds-2026-12-25/](web/de-winter-three-lower-bounds-2026-12-25/README.md)
+  with its three guides pinned by digest under OR-18.
 
 - **Public Kaggle upper bounds at 46 counts (#1358 and #1362):** Stage 4 dual-route
   exact rational verification receipts (46/46 valid, queued for beyond-324 batch

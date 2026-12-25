@@ -1,0 +1,62 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-25T17:08Z",
+  "git_scope": "A clone without blobs of JoostdeWinter/square-packing, a watched repository, and a sparse checkout of the root LICENSE and README.md and the folder three_lower_bounds_dec25/ at 4d6eee8 (committed 2026-12-25T13:46:23Z, 'Add an exact packing of 295 squares'), the head of main by git ls-remote at 17:08Z on 25 December 2026, for the import bead think-jpdt (no issue; lane-n-1225b of the second slice of the intake pass of 25 December, epic think-sy2r). The folder is first in acb23a7 (09:30:02Z, 'Add lower bounds for 281, 315 and 316 squares'), amended by 8b5aeb3 (09:30:23Z, one line of SHA256SUMS) and 4a6ea01 (09:38:04Z, 'Name the AI model for the bounds of 281 and 315'), and unchanged at the head, whose one commit past 4a6ea01 adds n295_dec25/ (#1449, think-9g32) and a paragraph to the root README, and repoints its n295 thumbnail: the folder's Git tree is 8cbc77f1805243c8ec29c4d9714791f1fad84573 at both. The scope is the licence, the root README and the whole folder, 44 files. Every file is retained but the licence, which another packet already retains byte for byte, and the three guide.xz files, the compressed subdivision trees of the guided replay (48,101,576 bytes together), which are pinned by digest only (OR-18). All 39 lines of the folder's SHA256SUMS hold against the checkout. No source program ran in writing this packet.",
+  "sources": [
+    {
+      "id": "de-winter-three-lower-bounds-2026-12-25",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "main",
+      "source_commit": "4d6eee8452be668e85e58aa1da9be3ebe4be094e",
+      "committed_utc": "2026-12-25T13:46:23Z",
+      "git_tree": "54ca710c243e0a35fc4648c33396f2469d474ebd",
+      "archived_path": "packing/resources/web/de-winter-three-lower-bounds-2026-12-25/source",
+      "subtree_manifest": "packing/resources/web/de-winter-three-lower-bounds-2026-12-25/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "README.md",
+        "three_lower_bounds_dec25"
+      ],
+      "subtree_file_count": 44,
+      "subtree_total_bytes": 53333315,
+      "retained_file_count": 40,
+      "retained_total_bytes": 5230667,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "LICENSE",
+          "bytes": 1072,
+          "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+          "reason": "Joost de Winter's MIT licence, byte-identical to the LICENSE the de-winter-upper-bounds-227-229-260-2026-10-17 packet retains.",
+          "identical_to": "packing/resources/web/de-winter-upper-bounds-227-229-260-2026-10-17/source/LICENSE"
+        },
+        {
+          "path": "three_lower_bounds_dec25/n316/guide.xz",
+          "bytes": 33327784,
+          "sha256": "b44aa4740af36fdcc9ba1dbcdd25ecac7dcd9aba7dbf07fb8cdf7ecd02f12e58",
+          "reason": "An xz-compressed guide, the subdivision tree a guided replay reads (33,327,784, 8,195,988 and 6,577,804 bytes for 316, 281 and 315), each over OR-18's 5 MiB per-blob ceiling (packing/devtools/added-blobs.yaml) and 48,101,576 bytes together; pinned by SHA-256 only. The proof does not rest on it: by the folder's README the guides only store how the boxes were divided, every inequality is computed again, and 'full' mode builds the division without them. A guided replay fetches them from the pin and checks them against this manifest; a hosted data release is owed only if the record comes to rely on them."
+        },
+        {
+          "path": "three_lower_bounds_dec25/proofs/s281/guide.xz",
+          "bytes": 8195988,
+          "sha256": "d64a0ce516b0b69a399eae41de5fb6bb46ca016b94c417fd001a794a38fcbb9b",
+          "reason": "An xz-compressed guide, the subdivision tree a guided replay reads (33,327,784, 8,195,988 and 6,577,804 bytes for 316, 281 and 315), each over OR-18's 5 MiB per-blob ceiling (packing/devtools/added-blobs.yaml) and 48,101,576 bytes together; pinned by SHA-256 only. The proof does not rest on it: by the folder's README the guides only store how the boxes were divided, every inequality is computed again, and 'full' mode builds the division without them. A guided replay fetches them from the pin and checks them against this manifest; a hosted data release is owed only if the record comes to rely on them."
+        },
+        {
+          "path": "three_lower_bounds_dec25/proofs/s315/guide.xz",
+          "bytes": 6577804,
+          "sha256": "e5ec751b3d330c09812b8dfbd1d2ee94c613da7dc7eb3045c987dbb61ad37b52",
+          "reason": "An xz-compressed guide, the subdivision tree a guided replay reads (33,327,784, 8,195,988 and 6,577,804 bytes for 316, 281 and 315), each over OR-18's 5 MiB per-blob ceiling (packing/devtools/added-blobs.yaml) and 48,101,576 bytes together; pinned by SHA-256 only. The proof does not rest on it: by the folder's README the guides only store how the boxes were divided, every inequality is computed again, and 'full' mode builds the division without them. A guided replay fetches them from the pin and checks them against this manifest; a hosted data release is owed only if the record comes to rely on them."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by LICENSE at the pin (byte-identical to the LICENSE the de-winter-upper-bounds-227-229-260-2026-10-17 packet retains, and to three_lower_bounds_dec25/n316/licenses/Joost-MIT.txt). By the folder's NOTICE.md and n316/NOTICE.md the checkers are changed copies of Hakan Karaku\u015f's eight-deletions code (Hakkush-07/square-packing at 182e923, verification/external/eight-deletions, issue 1424; code Apache License 2.0, text CC BY 4.0), with asa.jp's squares-k2-minus-8 checker at c393827 (issue 1399; MIT, Copyright (c) 2026 asa.jp) and Joost de Winter's s476_proof at 97b89e9 (issue 1416; MIT) as predecessors; the licence texts are in n316/licenses/ and, by NOTICE.md, apply to the programs in both places.",
+      "claims": [
+        "three_lower_bounds_dec25/README.md: s(281) > 278171/16384 = 16.978210 (board of side 17, grid-line spacing 1 - 42/32768), by a table of weights proofs/s281/cover_281.txt checked by verifier/ and verify_all.py; registered bound 16.97 (T-441), gain 0.008210.",
+        "three_lower_bounds_dec25/README.md: s(315) > 73467/4096 = 17.936279 (side 18, spacing 1 - 116/32768), table proofs/s315/cover_315.txt, same checker; registered bound 17.92741787 (T-440), gain 0.008861.",
+        "three_lower_bounds_dec25/README.md and n316/README.md: s(316) > 147411/8192 = 17.994506 (side 18, spacing 1 - 10/32768), table n316/cover_316.txt checked by n316/verify.py, with the argument in n316/NOTE.md; registered bound 17.975 (T-457), gain 0.019507.",
+        "Each bound by a weight on fine cells and on grid lines of spacing slightly below one under which every open unit square inside the board weighs at least 1 and the board less than n, proved for all positions and rotations by a branch-and-bound C program in integer arithmetic; evidence/guided_281_315.txt and guided_316.txt log guided runs on two threads ending PASS in 170.1 s, 93.4 s and 309.3 s.",
+        "Credit, as README.md states it: the method and the checker go back to Poojan Vachharajani, asa.jp (issue 1399) and Hakan Karaku\u015f (issue 1424); the bound for 316 was produced with GPT-6.3 Astra (OpenAI), those for 281 and 315 with Gemini Neon (Google) from the package for 316, and Claude Opus 5.6 (Anthropic) repeated the complete checks and wrote second_check/, all under the direction of Joost de Winter. n316/NOTICE.md says the search, modifications, replay and note for 316 were produced with OpenAI ChatGPT and Codex."
+      ]
+    }
+  ]
+}
