@@ -3228,7 +3228,7 @@ sources:
     - 322
     - 323
     - 324
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-09-29'
   disposition: current-report
   replay_disposition: case-specific
@@ -3368,7 +3368,7 @@ sources:
     - 105
     - 110
     - 131
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-07-29'
   disposition: superseded-covered
   replay_disposition: public-certificate-missing
@@ -3484,7 +3484,7 @@ sources:
   scope:
     n_values:
     - 153
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-10-07'
   disposition: current-report
   replay_disposition: case-specific
@@ -8804,7 +8804,7 @@ sources:
     - 996
     - 997
     - 998
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-10-19'
   disposition: current-report
   replay_disposition: case-specific
@@ -11817,7 +11817,7 @@ sources:
   source_key: '[Kim exact forms 2026-10-25]'
   scope:
     n_values: [88, 126, 172, 199, 263]
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-10-25'
   disposition: current-report
   replay_disposition: case-specific
@@ -11864,7 +11864,7 @@ sources:
   source_key: '[Kim s297 2026-10-25]'
   scope:
     n_values: [297]
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-10-25'
   disposition: current-report
   replay_disposition: case-specific
@@ -14026,7 +14026,7 @@ sources:
   scope:
     n_values:
     - 259
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-11-19'
   disposition: current-report
   replay_disposition: case-specific
@@ -14049,7 +14049,7 @@ sources:
   scope:
     n_values:
     - 90
-  reviewed: '2026-11-21'
+  reviewed: '2026-12-25'
   source_date: '2026-11-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -14073,7 +14073,7 @@ sources:
   scope:
     n_values:
     - 179
-  reviewed: '2026-11-21'
+  reviewed: '2026-12-25'
   source_date: '2026-11-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -14097,7 +14097,7 @@ sources:
   scope:
     n_values:
     - 232
-  reviewed: '2026-11-21'
+  reviewed: '2026-12-25'
   source_date: '2026-11-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -14123,7 +14123,7 @@ sources:
     - 264
     - 295
     - 297
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-18'
   disposition: current-report
   replay_disposition: case-specific
@@ -14156,7 +14156,7 @@ sources:
   local: cases/register_candidates/think-4z8z-2026-11-23/
   source_key: '[squares project regularized n127 2026-11-23]'
   scope: {n_values: [127]}
-  reviewed: '2026-11-23'
+  reviewed: '2026-12-25'
   source_date: '2026-11-23'
   disposition: current-report
   replay_disposition: case-specific
@@ -14177,7 +14177,7 @@ sources:
   local: cases/register_candidates/think-huum-2026-11-23/
   source_key: '[squares project regularized n305 2026-11-23]'
   scope: {n_values: [305]}
-  reviewed: '2026-11-23'
+  reviewed: '2026-12-25'
   source_date: '2026-11-23'
   disposition: current-report
   replay_disposition: case-specific
@@ -14223,7 +14223,7 @@ sources:
   local: resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/
   source_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
   scope: {n_values: [18]}
-  reviewed: '2026-12-02'
+  reviewed: '2026-12-25'
   source_date: '2026-11-27'
   disposition: current-report
   replay_disposition: case-specific
@@ -14365,7 +14365,7 @@ sources:
   local: resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/
   source_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
   scope: {n_values: [18]}
-  reviewed: '2026-12-06'
+  reviewed: '2026-12-25'
   source_date: '2026-12-04'
   disposition: current-report
   replay_disposition: case-specific
@@ -14395,7 +14395,7 @@ sources:
   local: resources/web/de-winter-n157-exact-side-2026-12-02/
   source_key: '[de Winter n157 exact side 2026-12-02]'
   scope: {n_values: [157]}
-  reviewed: '2026-12-06'
+  reviewed: '2026-12-25'
   source_date: '2026-12-02'
   disposition: current-report
   replay_disposition: case-specific
@@ -14422,7 +14422,7 @@ sources:
   local: resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/
   source_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
   scope: {n_values: [18]}
-  reviewed: '2026-12-06'
+  reviewed: '2026-12-25'
   source_date: '2026-12-03'
   disposition: current-report
   replay_disposition: case-specific
@@ -14451,7 +14451,7 @@ sources:
   local: resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/
   source_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
   scope: {n_values: [83, 84, 86]}
-  reviewed: '2026-12-20'
+  reviewed: '2026-12-25'
   source_date: '2026-12-02'
   disposition: current-report
   replay_disposition: case-specific
@@ -14520,7 +14520,7 @@ sources:
   local: resources/web/de-winter-exact-sides-11-2026-12-02/
   source_key: '[de Winter exact sides 11 2026-12-02]'
   scope: {n_values: [55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261]}
-  reviewed: '2026-12-06'
+  reviewed: '2026-12-25'
   source_date: '2026-12-02'
   disposition: current-report
   replay_disposition: case-specific
@@ -14551,7 +14551,7 @@ sources:
   source_key: '[He derived lower bounds 2026-11-28]'
   scope:
     n_values: [110, 111, 112, 122, 123, 124, 125, 126]
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-28'
   disposition: current-report
   replay_disposition: case-specific
@@ -14641,7 +14641,7 @@ sources:
   scope:
     n_values:
     - 228
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-25'
   source_date: '2026-11-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -14665,7 +14665,7 @@ sources:
   local: resources/web/de-winter-1060-1063-2026-11-21/algebraic/
   source_key: '[de Winter exact constructions 1061 2026-11-21]'
   scope: {n_values: [109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295]}
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -14706,7 +14706,7 @@ sources:
     - 304
     - 307
     - 308
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -14788,7 +14788,7 @@ sources:
     - 146
     - 147
     - 148
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-19'
   disposition: current-report
   replay_disposition: case-specific
@@ -14844,7 +14844,7 @@ sources:
     - 134
     - 135
     - 137
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-19'
   disposition: superseded-covered
   replay_disposition: case-specific
@@ -14917,7 +14917,7 @@ sources:
     - 189
     - 217
     - 218
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -15036,7 +15036,7 @@ sources:
     - 316
     - 317
     - 318
-  reviewed: '2026-12-07'
+  reviewed: '2026-12-25'
   source_date: '2026-11-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -15155,7 +15155,7 @@ sources:
     n_values:
     - 146
     - 293
-  reviewed: '2026-12-08'
+  reviewed: '2026-12-25'
   source_date: '2026-12-08'
   disposition: current-report
   replay_disposition: case-specific
@@ -15186,7 +15186,7 @@ sources:
   scope:
     n_values:
     - 227
-  reviewed: '2026-12-08'
+  reviewed: '2026-12-25'
   source_date: '2026-12-08'
   disposition: current-report
   replay_disposition: case-specific
@@ -15219,7 +15219,7 @@ sources:
   scope:
     n_values:
     - 31
-  reviewed: '2026-12-10'
+  reviewed: '2026-12-25'
   source_date: '2026-12-09'
   disposition: current-report
   replay_disposition: case-specific
@@ -15247,7 +15247,7 @@ sources:
     n_values:
     - 161
     - 188
-  reviewed: '2026-12-10'
+  reviewed: '2026-12-25'
   source_date: '2026-12-10'
   disposition: current-report
   replay_disposition: case-specific
@@ -15275,7 +15275,7 @@ sources:
   scope:
     n_values:
     - 20
-  reviewed: '2026-12-10'
+  reviewed: '2026-12-25'
   source_date: '2026-11-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -15505,7 +15505,7 @@ sources:
   scope:
     n_values:
     - 209
-  reviewed: '2026-12-11'
+  reviewed: '2026-12-25'
   source_date: '2026-12-11'
   disposition: current-report
   replay_disposition: case-specific
@@ -15565,7 +15565,7 @@ sources:
   scope:
     n_values:
     - 38
-  reviewed: '2026-12-13'
+  reviewed: '2026-12-25'
   source_date: '2026-12-12'
   disposition: current-report
   replay_disposition: case-specific
@@ -15597,7 +15597,7 @@ sources:
     - 161
     - 188
     - 217
-  reviewed: '2026-12-13'
+  reviewed: '2026-12-25'
   source_date: '2026-12-12'
   disposition: current-report
   replay_disposition: case-specific
@@ -15631,7 +15631,7 @@ sources:
   scope:
     n_values:
     - 30
-  reviewed: '2026-12-13'
+  reviewed: '2026-12-25'
   source_date: '2026-12-13'
   disposition: current-report
   replay_disposition: case-specific
@@ -15745,7 +15745,7 @@ sources:
     - 285
     - 319
     - 320
-  reviewed: '2026-12-13'
+  reviewed: '2026-12-25'
   source_date: '2026-12-12'
   disposition: current-report
   replay_disposition: case-specific
@@ -16161,7 +16161,7 @@ sources:
     - 316
     - 317
     - 318
-  reviewed: '2026-12-15'
+  reviewed: '2026-12-25'
   source_date: '2026-12-14'
   disposition: current-report
   replay_disposition: case-specific
@@ -16226,7 +16226,7 @@ sources:
     - 206
     - 240
     - 292
-  reviewed: '2026-12-15'
+  reviewed: '2026-12-25'
   source_date: '2026-12-14'
   disposition: current-report
   replay_disposition: case-specific
@@ -16260,7 +16260,7 @@ sources:
     - 273
     - 304
     - 308
-  reviewed: '2026-12-15'
+  reviewed: '2026-12-25'
   source_date: '2026-12-14'
   disposition: current-report
   replay_disposition: case-specific
@@ -16351,7 +16351,7 @@ sources:
   scope:
     n_values:
     - 28
-  reviewed: '2026-12-15'
+  reviewed: '2026-12-25'
   source_date: '2026-12-15'
   disposition: current-report
   replay_disposition: case-specific
@@ -16730,7 +16730,7 @@ sources:
   source_key: '[Gold14526 n18 n19 lower 2026-12-16]'
   scope:
     n_values: [18, 19]
-  reviewed: '2026-12-19'
+  reviewed: '2026-12-25'
   source_date: '2026-12-16'
   disposition: current-report
   replay_disposition: case-specific
@@ -16758,7 +16758,7 @@ sources:
   source_key: '[Gold14526 n28 lower stability parallel 2026-12-17]'
   scope:
     n_values: [28]
-  reviewed: '2026-12-19'
+  reviewed: '2026-12-25'
   source_date: '2026-12-17'
   disposition: current-report
   replay_disposition: case-specific
@@ -16786,7 +16786,7 @@ sources:
   source_key: '[Gold14526 n38 lower and staircase 2026-12-16]'
   scope:
     n_values: [38]
-  reviewed: '2026-12-19'
+  reviewed: '2026-12-25'
   source_date: '2026-12-16'
   disposition: current-report
   replay_disposition: case-specific
@@ -16919,7 +16919,7 @@ sources:
   source_key: '[Gold14526 n18 verification 2026-12-20]'
   scope:
     n_values: [18]
-  reviewed: '2026-12-20'
+  reviewed: '2026-12-25'
   source_date: '2026-12-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -16969,7 +16969,7 @@ sources:
                291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303,
                304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316,
                317, 318, 319, 320, 321, 322, 323]
-  reviewed: '2026-12-20'
+  reviewed: '2026-12-25'
   source_date: '2026-12-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -16999,7 +16999,7 @@ sources:
   source_key: '[de Winter nine lower bounds 2026-12-20]'
   scope:
     n_values: [112, 113, 135, 136, 160, 161, 187, 188, 316]
-  reviewed: '2026-12-20'
+  reviewed: '2026-12-25'
   source_date: '2026-12-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -17037,7 +17037,7 @@ sources:
   source_key: '[de Winter k2m8 family 2026-12-20]'
   scope:
     n_values: [833, 891, 892, 952, 953]
-  reviewed: '2026-12-20'
+  reviewed: '2026-12-25'
   source_date: '2026-12-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -17067,7 +17067,7 @@ sources:
   source_key: '[de Winter s31 chords verification 2026-12-20]'
   scope:
     n_values: [31]
-  reviewed: '2026-12-20'
+  reviewed: '2026-12-25'
   source_date: '2026-12-20'
   disposition: current-report
   replay_disposition: case-specific
@@ -17101,7 +17101,7 @@ sources:
   scope:
     n_values:
     - 110
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-22'
   disposition: current-report
   replay_disposition: case-specific
@@ -17131,7 +17131,7 @@ sources:
   scope:
     n_values:
     - 29
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -17166,7 +17166,7 @@ sources:
     - 892
     - 952
     - 953
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-23'
   disposition: current-report
   replay_disposition: case-specific
@@ -17198,7 +17198,7 @@ sources:
     - 106
     - 152
     - 177
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -17261,7 +17261,7 @@ sources:
     - 305
     - 306
     - 308
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-23'
   disposition: current-report
   replay_disposition: case-specific
@@ -17292,7 +17292,7 @@ sources:
   scope:
     n_values:
     - 30
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-22'
   disposition: current-report
   replay_disposition: case-specific
@@ -17324,7 +17324,7 @@ sources:
   scope:
     n_values:
     - 28
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-21'
   disposition: current-report
   replay_disposition: case-specific
@@ -17365,7 +17365,7 @@ sources:
     - 317
     - 319
     - 477
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-23'
   disposition: current-report
   replay_disposition: case-specific
@@ -17398,7 +17398,7 @@ sources:
     - 29
     - 41
     - 42
-  reviewed: '2026-12-23'
+  reviewed: '2026-12-25'
   source_date: '2026-12-23'
   disposition: current-report
   replay_disposition: case-specific
