@@ -51458,6 +51458,7 @@ issues:
       verification: V3
       confirmation: C2
       status: confirmed
+    beads: [think-785i]
   close_when: T-446, T-447, and T-448 merge to main, deploy, and the closing Stage 7 reply is 
     posted on GitHub.
   notes: >-
@@ -51592,10 +51593,14 @@ issues:
     The project's follow-up of 25 December 2026 (16:40:40Z, issuecomment-8071352068),
     posted from the jlevy account by coord-1225 (think-sy2r) and recorded by
     lane-m-1225b; read_through moves to it. Its text is `check_requests --draft 1314` as
-    rendered on main at f259be8078, unedited. It restates T-446 at V3/C3, confirmed,
-    superseded, T-447 at V3/C3, confirmed, and T-448 at V3/C2, status confirmed
-    (replayed, short of confirmation), with its next rung. It does not name think-785i,
-    which owns the rest of T-448's validation, so a reply naming it is still owed.
+    rendered on main at f259be8078. It restates T-446 at V3/C3, confirmed, superseded,
+    T-447 at V3/C3, confirmed, and T-448 at V3/C2, status confirmed (replayed, short of
+    confirmation), with its next rung. As posted it did not name think-785i, which owns
+    the rest of T-448's validation: `--draft` names a validation bead only on an open
+    issue, while replies_due asks for it on a closed one too (think-k64d). The coordinator
+    edited the comment at 17:04:08Z to add "Owned by `think-785i`." after T-448's next
+    rung, the drafts' own wording, and changed nothing else; the reply as recorded is the
+    edited one.
   closed: '2026-12-20'
 - number: 1318
   title: 'Smaller certified upper bounds for n = 544, 581 and 902'

@@ -16,4 +16,11 @@ reason: >-
   ids, rungs, status, position and beads its text states, read_through moved to it and a
   note, and the three closed issues their state and closed date. Registers no result,
   changes no triage state, rung, register field or claim status, and modifies no paper
-  content or layout. The paper keeps its current version (v0.2.7).
+  content or layout. The coordinator's edit of the #1314 follow-up, which adds the bead
+  it names, is recorded in the same entry. Against f259be8078:
+  devtools.compare_paper_renders rendered the survey into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the tree at
+  ab62fa4c9f with that edit applied and once with f259be8078's copy of
+  result-requests.yaml swapped in, which also covers lanes K and L's changes to the file.
+  Its 43 files are byte-identical across the three renders. No PDF was printed. The
+  paper keeps its current version (v0.2.7).
