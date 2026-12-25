@@ -3,9 +3,9 @@ type: is
 id: is-01maq32ztv8p7x1n6qd3ff84kk
 title: "PR #1451 (merge): intake second slice of 2026-12-25, records, News, triage, think-jpdt import"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 14
+version: 15
 delegate: coord-1225
 labels: []
 dependencies: []
@@ -26,6 +26,10 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-25T17:13:29.178Z
-updated_at: 2026-12-25T18:38:02.488Z
+updated_at: 2026-12-25T20:04:26.121Z
 started_at: 2026-12-25T17:13:29.999Z
+closed_at: 2026-12-25T20:04:26.121Z
+close_reason: PR 1451 merged at 19:21Z as cc75b65483 after reviews A (senior), B (correctness) and C (follow-up), every finding dispositioned; deploy verified (11,066 of 11,066); stage 7 replies posted and recorded in PR 1452.
+resolution: null
+duplicate_of: null
 ---
