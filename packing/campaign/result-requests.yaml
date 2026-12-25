@@ -59061,3 +59061,317 @@ issues:
     named, and Gemini Neon and Claude Opus 5.6 disclosed; whether the import waits for
     #1443's archive, from which the starting layout was read; the licence, CC BY 4.0 by
     the folder's notices; and the path into the partition.
+- number: 1449
+  title: 's(295) ≤ (17 + 13√2)/2 = 17.692388155426: smaller exact upper bound'
+  author: JoostdeWinter641
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    The account JoostdeWinter641 reports an exact packing of 295 squares at side (17 +
+    13√2)/2 = 17.692388155425…, 139 squares upright and 156 at 45 degrees, found by Claude
+    Opus 5.6 under Joost de Winter's direction from no packing of 295, with a Witness/v2
+    file, its checker and the search programs in n295_dec25/ of JoostdeWinter/square-packing
+    at 4d6eee8452be668e85e58aa1da9be3ebe4be094e. It is 0.005655 below main's side, T-370's
+    17.6980429293570371, and ties a Kaggle per-puzzle score that, by the issue, came first
+    and has no public coordinates. Triage is pending: nothing is retained, checked or
+    registered.
+  read_through: '2026-12-25T14:03:51Z'
+  results:
+  - key: n295-upper-bound-q-sqrt2
+    claim: >-
+      s(295) ≤ (17 + 13√2)/2 = 17.692388155425117…, printed rounded up at 12 places as
+      17.692388155426, by an exact packing with every coordinate a + b√2 for rational a
+      and b, 139 squares parallel to the box and 156 at 45 degrees, all 43,365 pairs
+      accepted by the folder's checker and by devtools.check_algebraic_witness_independent
+      (as stated); stated as 0.005655 below the SquareMath value of 25 December 2026 and as
+      a tie with the Kaggle per-puzzle leaderboard's 17.692388155425.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score the issue says came first without
+      public coordinates is owner decision 21 (think-oz4f, #1418's think-d0nk), and whether
+      JoostdeWinter641 and JoostdeWinter are recorded as one author is owner decision 17
+      (think-zp5u, think-bpb5, think-3gdu); both are the owner's (think-9g32).
+    queued: true
+    bead: think-9g32
+  beads: [think-9g32]
+  answer_bead: think-9g32
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-9g32, lane-k-1225b,
+    under think-sy2r); the issue had no comment and no label when read at 16:40Z, and this
+    lane added the intake label at 16:40Z. No case label exists for 295, and none was made.
+    The account JoostdeWinter641 (user id 142662415, author association NONE) opened #1365
+    and #1366 too; the commit it links is by Joost de Winter (31475448, the account
+    JoostdeWinter), and on #1365 at 07:48:36Z that account wrote "Yes, both accounts are
+    mine". Whether the two are recorded as one author is owner decision 17 and is not
+    decided here.
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
+    16:33Z. The issue links https://github.com/JoostdeWinter/square-packing/tree/main/n295_dec25,
+    a branch and no commit, so the pin is this lane's: the head,
+    4d6eee8452be668e85e58aa1da9be3ebe4be094e (13:46:23Z on 25 December 2026, "Add an exact
+    packing of 295 squares", with a Co-Authored-By trailer naming Claude Opus 5.6), by `git
+    ls-remote`, 17 minutes before the issue and the one commit that holds the folder. It
+    changes 10 files, 6,692 lines added and 1 removed: the folder's nine and the root
+    README, which says the folder "replaces the packing of 16 November in n295" (side
+    17.699693441716, #1007's, T-313). By `git ls-tree -l`, n295_dec25/ is 161,958 bytes:
+    README.md (2,132), SHA256SUMS (637), n295.png (82,973), n295.yaml (39,704),
+    n295_exact.json (19,518), search/search.cpp (13,791), search/squeeze.cpp (676),
+    verification.log (553) and verify.py (1,974). All eight SHA256SUMS lines match the
+    blobs by `git cat-file`. The Witness/v2 file is W-dewinter-n295, n = 295, side [17/2,
+    13/2] over the root of x² − 2 in [1, 2], method exact-algebraic, "Upper bound only. No
+    statement on optimality." The folder has no licence file; the repository's LICENSE is
+    MIT, and its README releases files under MIT "except where a folder names another
+    licence". Read: README.md, SHA256SUMS, verification.log, verify.py and the headers of
+    n295.yaml and n295_exact.json; the search programs not opened. Nothing retained,
+    nothing run.
+
+    The issue, as stated and not checked. Its table: SquareMath, 25 December 2026,
+    17.698042929357, shorter by 0.005655; Kaggle per-puzzle leaderboard, 25 December 2026,
+    17.692388155425, "tie". "Kaggle teams reached this score first. I found no public
+    coordinates for it." The construction: "A block of 45-degree squares, 13 rows wide,
+    lies between four corners of straight squares. The corners of the block are cut off,
+    its outer rows are shifted, and straight squares fill the space along the walls. No
+    packing of 295 squares was used as a starting point. The public packings of 203 and 368
+    squares served to test the search, and the shape of the 203-square packing suggested
+    cutting the corners of the block." AI use: "Claude Opus 5.6 wrote the search, found
+    the packing and prepared the folder, under my direction." The folder README adds that
+    the search built layouts of 294 squares, added one square at any angle and shrank the
+    box, and that at the smallest side a linear program with all angles fixed at 0 and 45
+    degrees gave the exact coordinates; "No optimality or priority claim is made."
+    verification.log records verify.py ("43365 pairs checked, 918 touching") and
+    `python3 -m devtools.check_algebraic_witness_independent n295.yaml` at jlevy/squares
+    c8d397bd, "VERIFIED: 295 squares, 1206 pairs decided exactly, 42159 separated by the
+    sweep", minimum pair gap 0.
+
+    What main holds at 295, as facts at f259be8078. 295 is in the corpus and open:
+    packing/frontier/n-295.md has both upper lanes at
+    553063841542407407713002634126943154245598172199431219026070886235005022643269/31250000000000000000000000000000000000000000000000000000000000000000000000000
+    = 17.6980429293570371 (T-370, V3/C3: Sergio Fernández Rubio's (GeiserX) packing with
+    de Winter's exact certificate, #1037, the house W-known-best-n295) and both lower lanes
+    at 434129473/25000000 = 17.36517892 (T-440). The claim's exact side is 0.005654773932
+    below T-370's by this lane's arithmetic, the issue's 0.005655; the issue's SquareMath
+    value is T-370's side rounded to 12 places. Earlier sides held at 295: T-324
+    (Polkovskyi, #1009) 17.6981150187, 0.005726863274 above the claim; T-313 (de Winter,
+    #1007) 17.699693441716, 0.007305286291 above; T-193's (22 + 22√2)/3, 0.011844635311
+    above. The Kaggle print is 1.18e-13 below the claim's exact side, so the tie is within
+    its twelfth place; the leaderboard was not fetched.
+
+    The report-order ledger at 295, as facts. The start is T-370's side on both lanes. The
+    one other open issue that names 295 is #593 (Polkovskyi, triage done), whose side there,
+    17.7042327907360288, 0.011844635 above this claim, the record keeps as trailing an
+    earlier report (other-70); no other entry of this file holds an open report at 295,
+    and of the 114 open issues and pull requests read at 16:35Z only #593 and this issue
+    name the count.
+    So no other report stands between the start and this claim, which is below every
+    member of the standing side; what is left is the Kaggle score, which the issue calls a
+    tie reached first and for which no coordinates are public. How such a score counts is
+    owner decision 21 (think-oz4f), the question #1418 (think-d0nk) and #1448 left open at
+    their counts. By the issue the arrangement starts from no packing of 295, so it is not
+    a re-certification of main's packing; devtools.measure_identity was not run.
+
+    Pricing: one Witness/v2 file of 295 squares and 43,365 pairs over Q(√2) on main's two
+    exact routes for a number field (packing-witness verify, through sqpack.field, and
+    devtools.check_algebraic_witness_independent), seconds by the source's log, and the
+    folder's own verify.py in exact a + b√2 arithmetic. Retention is about 0.16 MB. Inside
+    the corpus a validated side below the house is adopted under the house rule, and its
+    regularization runs in the pull request that adopts it (stage 5). The exact check is
+    cheap and was not run at triage.
+
+    Open for the owner in think-9g32, not decided: the order at 295 against the Kaggle
+    score (decision 21); the author, JoostdeWinter641 or Joost de Winter as one profile
+    (decision 17); the credit, Joost de Winter for the packing with Claude Opus 5.6
+    disclosed as its finder and the public 203 and 368 packings named as test inputs; and
+    the licence, MIT by the repository's LICENSE.
+- number: 1450
+  title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
+  author: asa20261224
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    The account asa20261224 (credit name "asa.jp") reports s(k² − 9) = k for every integer
+    k ≥ 34, and so s(n) = k for k² − 9 ≤ n ≤ k², first at 1147, as the Lean 4.37.1
+    theorems SqCover.main and SqCover.main_range, by five measure certificates checked by
+    116 native_decide evaluations and again by a separate exact C checker, in
+    asa20261224/squares-k2-minus-9 at 34762ab8fe3381e00acc0c5625812952dcd6c756 (MIT), with
+    Claude Opus 5.6 disclosed as the author of the mathematics and code. It continues
+    #1399, which it implies for k ≥ 34. Every count is above 1024, where the record holds
+    no case; main holds only lower bounds below k for k² − 9 and the grid above. Triage is
+    pending: nothing is retained, built or registered.
+  read_through: '2026-12-25T14:06:18Z'
+  results:
+  - key: exact-family-k2-minus-9-k34-onwards-lean
+    claim: >-
+      s(k² − 9) = k for every integer k ≥ 34, and so s(n) = k for every n with k² − 9 ≤ n
+      ≤ k² (s(1147) = 34, s(1216) = 35, s(1287) = 36 and s(1360) = 37 the first cases), as
+      the Lean 4 theorems SqCover.main and SqCover.main_range, by five measures on the k by
+      k container with total mass below k² − 9 (k = 34, 35, 36 and 37, and one pattern of 18
+      rows for every k ≥ 38), checked by 116 native_decide evaluations and by a separate C
+      program in exact integers.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built or run
+      here. The kind and rung of a Lean proof resting on compiled evaluations, the replay,
+      the credit, the scope of a family whose every count is above 1024, its relation to
+      #1399, which waits on the owner at triage (think-bqrb), and the order against
+      Karakuş's earlier statement for k ≥ 4030 are the owner's (think-o9hf).
+    queued: true
+    bead: think-o9hf
+  beads: [think-o9hf]
+  answer_bead: think-o9hf
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-o9hf, lane-k-1225b,
+    under think-sy2r); the issue had no comment and no label when read at 16:40Z, and this
+    lane added the intake label at 16:40Z. No case label exists for 1147 or any count of
+    the family, and none was made. The account asa20261224 (user id 372836275, author
+    association NONE) gives the credit name "asa.jp", as in #1399.
+
+    The pin is the issue's: https://github.com/asa20261224/squares-k2-minus-9 at
+    34762ab8fe3381e00acc0c5625812952dcd6c756, the head of main by `git ls-remote` at 16:33Z
+    on 25 December 2026. By `git log`: 15 commits, all authored by asa20261224 under the
+    account's noreply address between 13:53:16Z and 14:03:58Z on 25 December 2026 (dated
+    at +09:00), none with a co-author trailer; the issue was opened at 14:06:18Z. The tree
+    holds 204 files, 3,689,896 bytes: LICENSE (MIT, "Copyright (c) 2026 asa.jp"), PROOF.md
+    (38,010 bytes), README.md and SHA256SUMS at the root; certificates/ (5 files, 1,516,198
+    bytes: cover_k34.txt to cover_k37.txt and cover_c9.txt); exact/ (20 files: verify_exact.c
+    of 384 lines, test_exact.c and .py, first_open.c, tamper.py, agree.py and 14 logs); and
+    lean/ (175 files: 160 Lean files, among them 104 modules under SqCover/K34 to K39,
+    the 94 search rows and a data and a tests module for each side; the certificates
+    again, axioms.txt, build.log, the nanoda inputs and logs under external/, and the
+    lakefile, manifest and toolchain leanprover/lean4:v4.37.1).
+    There is no coq/ folder. All 203 lines of SHA256SUMS hold against a checkout of the pin
+    (`sha256sum -c`), and they list every file but SHA256SUMS itself. A grep of the 160
+    Lean files finds no sorry or admit and no axiom declaration. Read: the README, PROOF.md
+    sections 1 to 3 and 6 to 10, the statements of main, main_range and Packs, lean/axioms.txt
+    (isLeast_of_tests and isLeast_large on propext, Classical.choice and Quot.sound alone;
+    main on those three and 116 computations), lean/build.log and the closing lines of the C
+    logs. Nothing retained, nothing built or run.
+
+    The issue, as stated and not checked. The theorems SqCover.main (k : ℕ) (hk : 34 ≤ k) :
+    IsLeast {L : ℝ | Packs (k ^ 2 - 9) L} k and SqCover.main_range, the same for every n with
+    k ^ 2 - 9 ≤ n ≤ k ^ 2, where Packs n L places n closed unit squares, each with its own
+    centre and angle, in [0, L]² with pairwise disjoint interiors. The certificates:
+    non-negative measures on the open k by k container, area densities on cells of side 1/12
+    and densities on the integer lines, under which every closed unit square has measure at
+    least 1; k² less the mass is 9.003014352… at k = 34, 9.003004418… at 35, 9.003006776… at
+    36, 9.003028233… at 37 and 9.003002802… for every k ≥ 38 (PROOF.md gives each as an exact
+    fraction over 150994944). The Lean checking: 116 native_decide evaluations, "about 39
+    core-hours in total", no sorry and no axiom of the author's own; the conditional theorems
+    isLeast_of_tests and isLeast_large on the three standard axioms only; nanoda 0.4.31
+    accepting those two with everything they use (39,040 declarations) and main with the 116
+    evaluations as additional axioms (39,752 declarations). The C checker, "about 380 lines",
+    "checks the same certificates with other coordinates and other inequalities", proved by
+    hand in PROOF.md sections 4 and 5, and stops at any overflow: 2,323,592,213,
+    2,441,679,478, 2,568,798,849, 2,725,853,014 and 4,025,227,896 bounds, no open box. Some
+    upright squares along the walls have measure exactly 1 in the pattern for k ≥ 38; their
+    neighbourhood is covered by strip_place in Lean and by section 4 of PROOF.md for the C
+    program. Stated as shared: the certificates and the symmetries; "All programs and proofs
+    have one author (Claude)." Stated as not done: the kernel alone has not checked the
+    computations, the compiler is trusted for the 116, nobody else has rerun the checkers, no
+    human has checked the proof line by line, and k < 34 is not treated (PROOF.md: the linear
+    program for k = 33 "still reaches about 9.10"). Lineage: the periodic measure of T-443
+    (Vachharajani, after Karakuş and chelokot), the measures computed from scratch; the Lean
+    proof builds on Mathlib and on #1399's Lean proof. Suggested credit "asa.jp after
+    Vachharajani". AI use: Claude Opus 5.6 was asked to continue #1399, the reporter approved
+    its plan, and it found the measures and wrote the proofs, the programs and the report;
+    the reporter has not checked the proof or the code line by line.
+
+    Against #1399's source, as facts. 36 paths of asa20261224/squares-k2-minus-8 at
+    c393827 have the same blob here, among them lean/SqCover/Packing.lean (Packs, which the
+    review of #1399 found equal to its blind predicate, F2), Lower.lean, Theorem.lean
+    (isLeast_of_tests), Search.lean, SqCheck/Checker.lean and SqCheck/Tables.lean. 30
+    differ, among them LargeTheorem.lean (isLeast_large, now for a number of rows L, 18
+    here, where #1399's was fixed at 12), Main.lean, the Strip and SqWall modules and
+    exact/verify_exact.c, whose SHA-256 here is
+    0c7ffb302cafe728286dfc5c83484355b361d5df0b5510736d095bd7c1c2faed, not the
+    b6b4fd2e05813b34abff773b9c907656f91541847c5e6ef86c1dc896221a6efc that the reviews of
+    #1405 and #1416 read; `diff` gives 43 changed lines, mostly a lemma region per row. The
+    README says the C runs for k = 35, 36 and 37 used an earlier version that differs only
+    in the edge lemma. The nanoda check of main with its evaluations as axioms is one that
+    #1399's addendum listed as not done for #1399.
+
+    What main holds from n = 1147 up, as facts at f259be8078. The corpus ends at 324 and
+    the published partition at 1024 (corpus/n-325-1024/witnesses/v1). Rows beyond 324 are
+    tracked with no ceiling (D1, think-f2io), but the 2,061 beyond-horizon rows of
+    frontier/source-coverage.yaml reach 998, and the walk above 1024 (think-llit,
+    docs/project/specs/active/plan-2026-10-24-rows-above-1024.md) has recorded none. In
+    results.yaml no scope reaches past 1082: T-442 and T-443 list it as k = 33 of k² − 7,
+    T-443's composition saying its scope matches the overlap with T-442 while "the theorem
+    proves every integer k ≥ 22"; T-298's scope is "its projection onto n ≤ 324"; and the
+    asymptotic entries carry {asymptotic: true}. So no count of this claim is a case, a
+    partition count or a row of the record. Registered there in families: T-443 (V3/C3),
+    s(k² − 7) = k for every k ≥ 22, which with the grid gives s(n) = k for k² − 7 ≤ n ≤ k²,
+    so main_range's new counts are k² − 9 and k² − 8 for each k ≥ 34; T-467 (V0/C1), its
+    Lean formalization; T-427 (k² − 6, k ≥ 14) and T-298 (k² − 5, k ≥ 7). Lower bounds at
+    d = 9: T-458 (V3/C2, #1352), s(k² − 9) > k − 1.75/k for k ≥ 32, and T-462 (V3/C2,
+    #1379), s(k² − d) > k − (d − σ)/(2(k − 13.92)) for k ≥ 32 and 8 ≤ d ≤ 7 + ⌊(k −
+    13.92)/5⌋; their finite counts are 832 to 953, below 1024 and untouched. The claim
+    contradicts neither: both bound s from below by a number below k. Upper side: the k by k
+    grid. Göbel's construction at k² − 9 is above k by at least 0.3848 for 34 ≤ k ≤ 101
+    (devtools.goebel_construction.side; 34 + √2/2 at 1147), and the 5,186 rows of
+    JoostdeWinter/square-packing's above1000/records.csv at 4d6eee8, which the record does
+    not hold, have none at k² − 9 to k² for k ≥ 34. No retained claim record under
+    campaign/issue-intake or in a packet's acquisition record names a count from k² − 9 to
+    k² for 34 ≤ k ≤ 60, and the queued reports above 1024 of #715, #719, #732, #763, #799
+    and #836, which wait on think-llit and the owner, were not read here at these counts.
+
+    Other reports at these counts, as facts. #1399 (the same account, 23 December, triage
+    pending on think-bqrb, its stage 4 review on main with all 54 evaluations replayed)
+    claims s(k² − 8) = k for every k ≥ 24; this claim implies it for k ≥ 34 by
+    monotonicity, so at each k² − 8 from 1148 up #1399 reported first. #1447 (Karakuş,
+    think-qpaz) states s(k² − 8) = k for every k ≥ 16, taking #1399 as a hypothesis for k ≥
+    24. #1421 (de Winter, think-pryh) claims s(k² − 9) > k − 1/(2(k − 19.10)) for k ≥ 30
+    (its j = 1), conditional on #1399's covering inequality; for k ≥ 34 this claim is the
+    stronger statement. Karakuş's results page in Hakkush-07/square-packing, since e00f2f5
+    (09:57:10Z on 24 December 2026) and unchanged at the head eded2dc, states s(k² − d) = k
+    whenever 23³d⁸ ≤ (2k)³ and "The direct nine-deletion bound starts at k=4030", with its
+    geometric and analytic reductions as "paper proofs", Lean for the deduction and exact
+    checks of the scalar bounds; no issue reports it, and the watch read holds it on
+    think-c2ve. So for k ≥ 4030 that statement is earlier, as the issue says ("I found no
+    earlier claim for 34 ≤ k < 4030"), and the runbook's report-order rule, written for
+    upper bounds, does not order exact values. Ryu's reported preprints
+    (frontier/asymptotic-waste-bounds.yaml, #414) give s(k² − c) = k only for k ≥ 4.62·10¹²,
+    with squares disjoint as closed sets.
+
+    Pricing, from the source's figures. Lean: the 116 compiled evaluations, 94 of them
+    searches whose Lake times in lean/build.log sum to 141,416 s, 39.3 hours, run up to six
+    at a time on four cores and two machines; the README puts a search on a free core at
+    about 20 minutes, about 31 hours for the 94; the issue says about 39 core-hours. For
+    #1399 the replay here took 19,834 CPU-seconds against the author's 25,642 s. So a replay
+    is of the order of 30 to 40 CPU-hours, with Mathlib from its cache: a computation in
+    CPU-hours, which this pass, with no compute cap set, does not start. C: five runs of
+    1,119, 4,090, 3,607, 6,364 and 2,591 s of wall, 17,771 s in all, with OpenMP on a thread
+    count the source does not give, so its CPU-hours are not stated. Cheap: the checksums
+    and the source scan (both done here), lean/Axioms.lean against lean/axioms.txt after a
+    build, the five masses as exact rationals by this project's own program, as #1399's
+    review did (F6), and the tamper and agreement tests. No maintained tool here decides a
+    measure certificate's covering inequality; #1399's review programs
+    (packing/resources/web/asa-1399-review-2026-12-23/programs) checked tilted squares at
+    sample points only, so a clean-room checker is a W7 slice. Retention is about 3.7 MB.
+
+    Why stages 2 and 3 were not taken here: this continues #1399, whose own triage waits on
+    the owner (think-bqrb) with the kind and rung of a compiled-evaluation proof and the
+    scope of a family beyond 324 among its questions, and implies it for k ≥ 34; no count
+    of this claim is one the record holds; and for k ≥ 4030 Karakuş's held statement is
+    earlier. T-530 and T-531 were registered as reported under the kind rule for a
+    proof-assistant proof of a value the record does not hold, at counts inside the corpus.
+
+    Open for the owner in think-o9hf, not decided: the kind and rung of an exact family
+    whose Lean proof rests on 116 compiled evaluations, with T-466, T-530 and T-531 as
+    precedents; whether it waits for #1399's disposition and how the two are recorded, one
+    entry each or #1399's at k ≥ 34 named as this one's consequence; the scope in
+    results.yaml of a family whose first count is 1147, above every case, partition count
+    and row the record holds; the replay plan, the 116 evaluations at about 30 to 40
+    CPU-hours or the C checker, and whether a second checker by the same author and model
+    counts; the order for k ≥ 4030 against Karakuş's statement on think-c2ve; the credit,
+    "asa.jp after Vachharajani" as suggested, for work the issue says Claude Opus 5.6 did
+    and the reporter has not checked line by line; and retention of the source and its MIT
+    licence.
