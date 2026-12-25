@@ -5285,3 +5285,48 @@ repositories:
       1424 with triage pending on think-6vw5 and the read of Hakkush-07/square-packing
       above. It changes no other triage state, no rung and no register field, and
       registers nothing.
+  # The intake pass of 25 December 2026, lane A (lane-a-1225, think-yf63, under the epic
+  # think-sy2r): the triage of issues 1436, 1438, 1439, 1440, 1443 and 1444.
+  - url: https://github.com/pj-mathematician/square-packing-proofs
+    read_through: 980c674917ade2f718cd2294c0753ab3517909c8
+    read_on: '2026-12-25'
+    bead: think-6r7x
+    note: >-
+      Two commits past the 3f9048c read. f086496 (21:30:00Z on 24 December 2026, tag
+      v1.5.1, "v1.5.1: s(43) = 7, s(248) = 16 and s(521) = 23 in Lean", by Poojan
+      Vachharajani) adds s43/ (521 files), s248/ (6,584) and s521/ (1,885), each a pinned
+      Lake project with a README, receipts and MANIFEST.sha256, and changes README.md,
+      CITATION.cff and .zenodo.json: 8,993 files, 315,393 lines added and 9 removed by `git
+      diff --stat`, the earlier folders unchanged by its message. Its message says the three
+      theorems rest on propext, Classical.choice, Quot.sound and 269, 6,145 and 1,537
+      native_decide evaluations, "which trust Lean's compiler". The head 980c674 (22:56:58Z,
+      "update zenodo doi") changes one line of README.md, the DOI badge, to
+      10.5281/zenodo.25615335. jlevy/squares#1444, opened at 22:57:13Z, reports the three
+      theorems pinned at f086496 and is entered in result-requests.yaml with triage pending
+      on think-6r7x. Against the record: n = 43 and n = 248 are open in the corpus (T-441's
+      6.94363044577 < s(43) <= 7 and 15.9645 <= s(248) <= 16), and s(521) = 23, beyond 324,
+      is #1405's unregistered claim, so all three are new to the register. Read from a
+      clone made without a checkout and without file contents, by `git log`, `git diff
+      --stat`, `git ls-tree` and `git show` of the root README's diff and of s43/README.md
+      and s521/README.md; no Lean file opened. Not imported, nothing retained, nothing
+      checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 7bbc704904dbac91db008bb9f50c8404a4c4f630
+    read_on: '2026-12-25'
+    note: >-
+      Main through #1442: the 30 commits past the a55b72d read, nine merges of 24 December
+      by the owner, each of a branch of this project: #1429 (the records pass of lane-t1385
+      with the triage of issue 1424 and the two reads above it), #1431 (the stage 4 review
+      of issue 1421, a review document and its packet, no register change), #1433 (site
+      timing), #1425 and #1426 (the document map and the retirement of SYNOPSIS.md), #1427
+      (a pre-push validation tier), #1430 (the historical literature timeline: T-477 to
+      T-529, 53 register entries backfilling pre-project milestones published from 1975 to
+      11 August 2026, all landed 24 December, none reported by an issue, on think-pz9e), #1441 (an activity-chart font fix) and #1442 (a sharded slow
+      validation lane). None carries a result reported from outside the project, and none
+      changes a triage state or a case's standing bound; #1430 changes packing/frontier/
+      n-026.md, RESULTS.md, INVENTORY.md, VERIFIERS.md, evidence.yaml and
+      asymptotic-waste-bounds.yaml with its backfill. Nothing to import. Read by `git log
+      --first-parent`, `git diff --name-only` and the pull requests' metadata through `gh
+      api`. This pass (think-yf63) enters issues 1436, 1438, 1439, 1440, 1443 and 1444 with
+      triage pending and the read of pj-mathematician/square-packing-proofs above; it
+      changes no other triage state, no rung and no register field, and registers nothing.
