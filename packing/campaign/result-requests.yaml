@@ -52868,6 +52868,23 @@ issues:
       position: current
     beads:
     - think-94pq
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8074991262
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -59749,7 +59766,14 @@ issues:
     bead: think-9g32
   beads: [think-9g32]
   answer_bead: think-9g32
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1449#issuecomment-8074990902
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n295-upper-bound-q-sqrt2
+    beads: [think-oz4f, think-d0nk, think-zp5u, think-bpb5, think-3gdu, think-9g32]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-9g32, lane-k-1225b,
@@ -59877,7 +59901,14 @@ issues:
     bead: think-o9hf
   beads: [think-o9hf]
   answer_bead: think-o9hf
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1450#issuecomment-8074991076
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: exact-family-k2-minus-9-k34-onwards-lean
+    beads: [think-bqrb, think-o9hf]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-o9hf, lane-k-1225b,
