@@ -331,18 +331,24 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The three 23 December S5 items (Joost de Winter's audited s(30) = 6 proof T-464 at
-    # V3/C2, FFMeat's reported Lean 4 s(28) proof T-465 at V0/C1, and Poojan Vachharajani's
-    # reported Lean 4 s(38) and infinite-family proofs T-466/T-467 at V0/C1) lead the box.
-    # Earlier S5 items stay in the archive.
+    # The three newest S5 items lead the box: Poojan Vachharajani's reported Lean 4 proofs
+    # of s(43) = 7 and s(248) = 16 (T-530/T-531 at V0/C0, 25 December), then the first two
+    # of 23 December, Joost de Winter's audited s(30) = 6 proof T-464 at V3/C2 and FFMeat's
+    # reported Lean 4 s(28) proof T-465 at V0/C1. Earlier S5 items, the same author's
+    # s(38) and infinite-family proofs T-466/T-467 among them, stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
+        "vachharajani-t530-t531-s43-s248-lean",
         "de-winter-t464-s30-audited",
         "ffmeat-t465-s28-lean-reported",
-        "vachharajani-t466-t467-s38-families-lean",
     ]
+    s43 = cards["vachharajani-t530-t531-s43-s248-lean"]
+    assert 'datetime="2026-12-25"' in s43
+    assert "T-530" in s43
+    assert "T-531" in s43
+    assert "V0/C0" in s43
     s30 = cards["de-winter-t464-s30-audited"]
     assert 'datetime="2026-12-23"' in s30
     assert "T-464" in s30
@@ -351,7 +357,7 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     assert 'datetime="2026-12-23"' in s28
     assert "T-465" in s28
     assert "V0/C1" in s28
-    s38 = cards["vachharajani-t466-t467-s38-families-lean"]
+    s38 = archive_cards["vachharajani-t466-t467-s38-families-lean"]
     assert 'datetime="2026-12-23"' in s38
     assert "T-466" in s38
     assert "T-467" in s38
@@ -487,6 +493,9 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
         "vachharajani-t466-t467-s38-families-lean": (
             ("Poojan Vachharajani", "poojan-vachharajani"),
         ),
+        "vachharajani-t530-t531-s43-s248-lean": (
+            ("Poojan Vachharajani", "poojan-vachharajani"),
+        ),
     }
     home = news_highlights.render(document)
     archive = render_changelog.render_news(document)
@@ -501,9 +510,10 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
+        assert "vachharajani-t530-t531-s43-s248-lean" in cards
         assert "de-winter-t464-s30-audited" in cards
-        assert "vachharajani-t466-t467-s38-families-lean" in cards
         if every:
+            assert "vachharajani-t466-t467-s38-families-lean" in cards
             assert "bystrov-s18-lean4-formalization-t451" in cards
             assert "wlo2-de-winter-t382-s31-proved" in cards
             assert "wlo2-s27-exact-optimality" in cards
