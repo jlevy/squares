@@ -909,6 +909,29 @@ def _normalize_decimal_str(value: Decimal) -> str:
     return text or "0"
 
 
+def _compact_pose_bundle_credit(raw: str) -> str:
+    """Extract a short contributor + year credit from a verbose pose-bundle provenance line."""
+    text = raw.strip()
+    if not text:
+        return ""
+    for prefix in (
+        "Regularized drawing at the published side, turned to its canonical pose, ",
+        "Regularized drawing at the published side, ",
+        "Turned to its canonical pose, ",
+    ):
+        text = text.removeprefix(prefix)
+    year_match = re.search(r"\b(19\d{2}|20\d{2})(?:-\d{2}-\d{2})?\b", text)
+    year = year_match.group(1) if year_match else ""
+    head = text.split(". Regularized by", 1)[0]
+    head = re.split(r",\s*(?:franciscouzo/|GeiserX/|Kaggle\b)|;\s*earlier\b", head, maxsplit=1)[
+        0
+    ].strip()
+    head = re.sub(r"\s+\b(?:19\d{2}|20\d{2})(?:-\d{2}-\d{2})?\b.*$", "", head).strip(" ,;.")
+    if head and year:
+        return f"{head} {year}"
+    return head or year or text
+
+
 def build_extended_frontier_payload(
     *,
     available_max_n: int = 1024,
@@ -1034,7 +1057,11 @@ def build_extended_frontier_payload(
             claim_only = False
             upper_text = decimal_text(v_ub_val)
             upper_approx = ""
-            upper_credit = "" if is_int_grid else str(m_entry.get("credit") or "")
+            upper_credit = (
+                ""
+                if is_int_grid
+                else _compact_pose_bundle_credit(str(m_entry.get("credit") or ""))
+            )
             verified_upper_text = decimal_text(v_ub_val)
             verified_upper_same = not provisional
             up_id = v_ub_exact or v_ub_val

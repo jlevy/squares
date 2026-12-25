@@ -102,9 +102,17 @@ _PLAIN_TOKENS: tuple[tuple[str, str], ...] = (
     (r"\theta", "\u03b8"),
     (r"\kappa", "\u03ba"),
     (r"\lambda", "\u03bb"),
+    (r"\rho", "\u03c1"),
+    (r"\phi", "\u03c6"),
+    (r"\psi", "\u03c8"),
     (r"\sigma", "\u03c3"),
     (r"\tau", "\u03c4"),
     (r"\chi", "\u03c7"),
+    (r"\ell", "\u2113"),
+    (r"\ldots", "\u2026"),
+    (r"\setminus", " \u2216 "),
+    (r"\cup", " \u222a "),
+    (r"\cap", " \u2229 "),
     (r"\Delta", "\u0394"),
     (r"\Theta", "\u0398"),
     (r"\Omega", "\u03a9"),
@@ -136,7 +144,8 @@ _PLAIN_TOKENS: tuple[tuple[str, str], ...] = (
     (r"\bigl", ""),
     (r"\bigr", ""),
 )
-_URL_SPLIT_RE = re.compile(r"(https?://\S+)")
+URL_SPLIT_RE = re.compile(r"(https?://\S+)")
+_URL_SPLIT_RE = URL_SPLIT_RE
 _ASCII_LE_RE = re.compile(r"(?<![<>=!])<=(?!=)")
 _ASCII_GE_RE = re.compile(r"(?<![<>=!])>=(?!=)")
 _ASCII_APPROX_RE = re.compile(r"(?<![~=])~=(?!=)")
@@ -418,7 +427,7 @@ def _replace_braced_commands(text: str) -> str:
             m = _CMD_RE.match(text, i)
             if m is not None:
                 cmd = m.group(1)
-                if cmd in ("text", "mathrm", "operatorname", "overline"):
+                if cmd in ("text", "mathrm", "operatorname", "overline", "mathbf", "mathit"):
                     arg = read_braced(text, m.end())
                     if arg is not None:
                         out.append(_replace_braced_commands(arg[0]))
@@ -451,11 +460,21 @@ def _replace_braced_commands(text: str) -> str:
                         i = second[1]
                         continue
                 if cmd == "sqrt":
-                    arg = read_braced(text, m.end())
+                    pos = m.end()
+                    root_idx: str | None = None
+                    if pos < n and text[pos] == "[":
+                        end_bracket = text.find("]", pos + 1)
+                        if end_bracket != -1:
+                            root_idx = plain_formula(text[pos + 1 : end_bracket])
+                            pos = end_bracket + 1
+                    arg = read_braced(text, pos)
                     if arg is not None:
                         inner = plain_formula(arg[0])
                         wrapped = inner if re.fullmatch(r"[A-Za-z0-9]", inner) else f"({inner})"
-                        out.append(f"\u221a{wrapped}")
+                        if root_idx is not None:
+                            out.append(f"{wrapped}^(1/{root_idx})")
+                        else:
+                            out.append(f"\u221a{wrapped}")
                         i = arg[1]
                         continue
         if text[i] in ("^", "_") and i + 1 < n and text[i + 1] == "{":
@@ -465,7 +484,9 @@ def _replace_braced_commands(text: str) -> str:
                 inner = plain_formula(arg[0])
                 if op == "^" and inner == "*":
                     out.append("*")
-                elif re.fullmatch(r"[A-Za-z0-9]+", inner):
+                elif re.fullmatch(r"[A-Za-z0-9]+", inner) or (
+                    len(inner) == 1 and inner.isalpha()
+                ):
                     out.append(f"{op}{inner}")
                 else:
                     out.append(f"{op}({inner})")
@@ -484,16 +505,21 @@ def plain_formula(tex: str) -> str:
     """
     text = _replace_braced_commands(tex)
     text = re.sub(
-        "(?<=[A-Za-z0-9)\u2016])\\\\(max|min|log|ln|sup|inf|deg|lim)\\b", r" \1", text
+        "(?<=[A-Za-z0-9)\u2016])\\\\(max|min|log|ln|sup|inf|deg|lim)(?![A-Za-z])",
+        r" \1",
+        text,
     )
-    text = re.sub(r"\\(max|min|log|ln|sup|inf|deg|lim)\b", r"\1", text)
+    text = re.sub(r"\\(max|min|log|ln|sup|inf|deg|lim)(?![A-Za-z])", r"\1", text)
     for src, dst in _PLAIN_TOKENS:
         text = re.sub(rf"{re.escape(src)}(?![A-Za-z])", dst, text)
     for src, dst in ((r"\,", " "), (r"\;", " "), (r"\:", " "), (r"\ ", " "), (r"\!", "")):
         text = text.replace(src, dst)
-    text = text.replace(r"\{", "{").replace(r"\}", "}")
+    lbrace_sentinel = "\x00LBRACE\x00"
+    rbrace_sentinel = "\x00RBRACE\x00"
+    text = text.replace(r"\{", lbrace_sentinel).replace(r"\}", rbrace_sentinel)
     text = text.replace("^*", "*")
     text = text.replace("{", "").replace("}", "")
+    text = text.replace(lbrace_sentinel, "{").replace(rbrace_sentinel, "}")
     text = normalize_ascii_math_prose(text)
     text = re.sub(r"(\d+/\d+)([A-Za-z])", r"(\1)\2", text)
     text = re.sub(r"\s+", " ", text).strip()

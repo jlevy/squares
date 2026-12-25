@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from devtools import render_asymptotics, render_overview, site_navigation
+from devtools import render_asymptotics, render_overview, site_navigation, tex_plain
 
 
 def test_asymptotics_page_renders_three_actors_four_svgs_and_all_canonical_anchors() -> None:
@@ -352,10 +352,12 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
     assert "_{" not in pending_html
     assert "<sup>" in pending_html
 
-    # C2: v4_c4_gap buckets are mutually exclusive, sum to total, derive rungs strictly
-    # from result_ids, and require V>=4 and C>=4 for V4/C4 oversight.
+    # C2 / R5: v4_c4_gap buckets are mutually exclusive, sum to total, derive rungs strictly
+    # from result_ids, separate analytic/elementary/literature from unreviewed reports,
+    # include 2025 related_results (A-025), and require V>=4 and C>=4 for V4/C4 oversight.
     gap = render_asymptotics.compute_v4_c4_gap(asym, gen)
     assert gap["v4_c4"] == 0
+    assert gap["non_rung_proven"] >= 4
     assert (
         gap["v4_c4"]
         + gap["v3_c3"]
@@ -364,6 +366,7 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
         + gap["v3_c0"]
         + gap["replay_pending"]
         + gap["reviewed_unregistered"]
+        + gap["non_rung_proven"]
         + gap["unrated"]
         == gap["total"]
     )
@@ -380,7 +383,11 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
             {"id": "A-903", "year": 2026, "result_ids": ["T-903"]},
             {"id": "A-904", "year": 2026, "result_ids": ["T-904"]},
             {"id": "A-905", "year": 2026, "evidence_class": "review_audited"},
-        ]
+        ],
+        "related_results": [
+            {"id": "A-906", "year": 2025, "evidence_class": "analytic"},
+            {"id": "A-907", "year": 2026, "evidence_class": "unreviewed_report"},
+        ],
     }
     syn_gap = render_asymptotics.compute_v4_c4_gap(
         synthetic_asym, None, results_by_id=synthetic_results
@@ -390,7 +397,66 @@ def test_headings_sidebar_toc_pending_intake_and_v4_c4_accounting() -> None:
     assert syn_gap["v3_c0"] == 1
     assert syn_gap["replay_pending"] == 1
     assert syn_gap["reviewed_unregistered"] == 1
-    assert syn_gap["total"] == 5
+    assert syn_gap["non_rung_proven"] == 1
+    assert syn_gap["unrated"] == 1
+    assert syn_gap["total"] == 7
+
+
+def test_tex_plain_operators_braces_roots_and_url_safety() -> None:
+    """Direct unit tests for devtools.tex_plain and URL-safe plain-script formatting."""
+    g005 = r"\lim_{k \to \infty} [s(k^2 + \lceil c k\rceil) - k] = \tfrac{c}{2} \ (0 < c < 2)"
+    rendered = tex_plain.plain_formula(g005)
+    assert "\\" not in rendered
+    assert rendered.startswith("lim_(k to \u221e) [s(k^2 + \u2308c k\u2309) - k] = c/2")
+
+    for tex, expected in (
+        (r"\log_2 k", "log_2 k"),
+        (r"\sup_{\delta \in (0, 1]} S^*(\delta)", "sup_(\u03b4 \u2208 (0, 1]) S*(\u03b4)"),
+        (r"\inf_{x > 0} W(x)", "inf_(x > 0) W(x)"),
+        (r"\max_{i} \alpha_i", "max_i \u03b1_i"),
+        (r"\deg_{\mathbb{Q}}(s(n))", "deg_\u211a(s(n))"),
+    ):
+        out = tex_plain.plain_formula(tex)
+        assert "\\" not in out
+        assert out == expected
+
+    set_out = tex_plain.plain_formula(
+        r"\mathcal{M}_{11} / (D_4 \times S_{11}) \cong \{\mathrm{pt}\}"
+    )
+    assert "{pt}" in set_out
+    assert "\\" not in set_out
+
+    assert tex_plain.plain_formula(r"\sqrt[3]{k}") == "k^(1/3)"
+    assert tex_plain.plain_formula(r"\sqrt[3]{k + 1}") == "(k + 1)^(1/3)"
+    sym = tex_plain.plain_formula(
+        r"\rho \phi \psi \ell \ldots A \setminus (B \cup C) \cap \mathbf{R}"
+    )
+    assert "\\" not in sym
+    for ch in (
+        "\u03c1",
+        "\u03c6",
+        "\u03c8",
+        "\u2113",
+        "\u2026",
+        "\u2216",
+        "\u222a",
+        "\u2229",
+        "R",
+    ):
+        assert ch in sym
+
+    sample = (
+        "For k >= 2, delta <= 5/sqrt(2) - 3 ~= 0.53553 "
+        "(see https://example.com/v_2?a<=b&x^2=1#1245)."
+    )
+    out_norm = tex_plain.normalize_ascii_math_prose(sample)
+    assert "k \u2265 2" in out_norm
+    assert "delta \u2264 5/\u221a2 - 3 \u2248 0.53553" in out_norm
+    assert "https://example.com/v_2?a<=b&x^2=1#1245" in out_norm
+
+    cards_html = render_asymptotics.executive_frontier_cards()
+    assert "Lean-verified (V3/C3" not in cards_html
+    assert "Review-audited Lean lower bound (unregistered" in cards_html
 
 
 def test_asymptotics_notes_render_as_native_row_popovers() -> None:

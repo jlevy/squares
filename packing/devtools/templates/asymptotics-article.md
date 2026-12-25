@@ -29,11 +29,13 @@ reviewed here.
 **Symbol key.** $W_m(x)$ is the minimum waste over packings using at most $m$ square
 orientations modulo $\pi/2$; $\delta_k := s(k^2 + 1) - k$ is the grid-optimality shelf
 width; $n_2 := \min\{k \ge 1 : s(k^2 + 1) \le k + 1/2\}$; $S^*(\delta)$ is the maximal
-one-wall defect function of [G-002](#G-002); $\nu(a, b)$ denotes the supremum over
-strictly smaller rectangles in [G-001](#G-001)/[Q-009](#Q-009) and the closed-box count
-in [G-024](#G-024) (each row states its convention); $c^*(a, b)$ is the rectangular
-deficiency analog; and $\Delta$ is the boundary-deficiency constant in [Q-009](#Q-009)
-or maximum degree in [G-022](#G-022).
+piecewise-affine wall-savings function of [G-002](#G-002); $\nu(a, b)$ denotes the
+supremum over strictly smaller rectangles in [G-001](#G-001)/[Q-009](#Q-009) and the
+closed-box count in [G-024](#G-024) (each row states its convention); $c^*(a, b)$ is the
+rectangular deficiency analog; $\Delta(t) = t + 1 - \lceil t\rceil$ is the
+boundary-deficiency function in [G-001](#G-001)/[Q-009](#Q-009); and $\Delta$ is maximum
+point-ply (the maximum number of squares containing a single point, $\Delta \le \omega$)
+in [G-022](#G-022).
 
 {{FRONTIER_CARDS}}
 
@@ -53,9 +55,9 @@ Fifty-one years of upper bounds descending from
 [Erdős and Graham’s $O(x^{7/11})$ (1975)](#A-001) to [Bui (2025)](#A-006) and
 [McClenagan (2024 thesis / February 2026 arXiv)](#A-007) $O(x^{3/5})$ met
 [Hakan Karakuş’s November 2026 Lean lower bound](#A-013) $W(k + 1/2) \ge c\,k^{3/5}$
-(independently audited in a retained review; Lean replay pending registration),
-establishing $W(k + 1/2) = \Theta(k^{3/5})$ and settling all three
-[Chung–Graham 2020 challenges](#Q-002).
+(locally built and replayed in Lean with an independent packing bridge; awaiting
+registration in `results.yaml`), establishing $W(k + 1/2) = \Theta(k^{3/5})$ and
+settling all three [Chung–Graham 2020 challenges](#Q-002).
 
 Two gaps remain: [Karakuş’s Lean constant](#A-013) is **ineffective** (proved by
 compactness), while [Bui’s](#A-006) and [McClenagan’s](#A-007) upper bounds are
@@ -92,8 +94,8 @@ while $\lim_{x \to 1^-} W(x) = c^*(1) + 1 = 1$).
 [Karakuş’s Lean proof of $c^*(k) \ge c\,k^{3/8}$](#A-014) (review-audited Lean proof,
 ineffective constant) and
 [Hiroaki Hosono’s uniform $c^*(K) \le \lceil 25 K^{3/8}\rceil - 2$](#A-024) for every
-$K \ge 2$ ([`#1249`](https://github.com/jlevy/squares/issues/1249), `V3/C1` with
-clean-room checks) pin the order at $c^*(k) = \Theta(k^{3/8})$.
+$K \ge 2$ ([`#1249`](https://github.com/jlevy/squares/issues/1249), review-audited with
+clean-room checks, unregistered) pin the order at $c^*(k) = \Theta(k^{3/8})$.
 [Sungjoon Ryu’s cube-root bound](#A-011) remains the sharpest **effective** lower bound:
 the preprint states finite thresholds at $0.06\,k^{1/3}$ ($k \ge 3.5\times 10^{17}$),
 $0.0625\,k^{1/3}$ ($k \ge 10^{21}$), and $\liminf (k^2 - M(k))/k^{1/3} \ge 0.06285$,
@@ -211,12 +213,13 @@ record). Separately, all 2025–2026 results are unrefereed preprints or reposit
 al. [T-517](result/t-517.html) are journal-refereed papers sitting at `V3/C1`). Both
 standing two-sided orders, $W(k + 1/2) = \Theta(k^{3/5})$ and
 $c^*(k) = \Theta(k^{3/8})$, pair review-audited Lean ineffective lower bounds with
-unrefereed, unformalized upper bounds (`V3/C1`). Short local Lean replays can promote
-[Daniel’s above-integer proof](#A-031)
+unrefereed, unformalized upper bounds (`V3/C1` on [T-499](result/t-499.html) and
+[T-500](result/t-500.html) for $W$; review-audited unregistered [`A-024`](#A-024) for
+$c^*$). Short local Lean replays can promote [Daniel’s above-integer proof](#A-031)
 ([`#1245`](https://github.com/jlevy/squares/issues/1245)), [Bian’s $5/9$ bound](#A-015)
 ([`#1143`](https://github.com/jlevy/squares/issues/1143)), Karakuş’s
-[T-386](result/t-386.html), and [T-395](result/t-395.html) Lean (`think-iie2`). Although
-[T-424](result/t-424.html)–[T-427](result/t-427.html),
+[T-386](result/t-386.html), and [T-395](result/t-395.html) Lean.
+Although [T-424](result/t-424.html)–[T-427](result/t-427.html),
 [T-382](result/t-382.html)/[T-459](result/t-459.html), and [T-437](result/t-437.html),
 [T-439](result/t-439.html), [T-442](result/t-442.html), [T-443](result/t-443.html)
 closed $c = 4\ldots 7$ at `V3/C3` above threshold and

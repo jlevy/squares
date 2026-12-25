@@ -555,13 +555,22 @@ def _format_plain_scripts(
 ) -> str:
     """HTML-escape plain prose, normalize ASCII math/scripts, and auto-link references."""
     normalized = tex_plain.normalize_ascii_math_prose(text)
-    escaped = _esc(normalized)
-    escaped = _BRACED_SUP_RE.sub(r"<sup>\1</sup>", escaped)
-    escaped = _BRACED_SUB_RE.sub(r"<sub>\1</sub>", escaped)
-    escaped = _SIMPLE_EXP_RE.sub(r"\1<sup>\2</sup>", escaped)
-    escaped = _SIMPLE_SUB_RE.sub(r"\1<sub>\2</sub>", escaped)
-    formatted = _DEG_Q_RE.sub("deg<sub>\u211a</sub>", escaped)
-    return _link_prose_refs(formatted, self_id=self_id) if link_refs else formatted
+    pieces = tex_plain.URL_SPLIT_RE.split(normalized)
+    rendered: list[str] = []
+    for idx, piece in enumerate(pieces):
+        if idx % 2 == 1:
+            rendered.append(_esc(piece))
+            continue
+        escaped = _esc(piece)
+        escaped = _BRACED_SUP_RE.sub(r"<sup>\1</sup>", escaped)
+        escaped = _BRACED_SUB_RE.sub(r"<sub>\1</sub>", escaped)
+        escaped = _SIMPLE_EXP_RE.sub(r"\1<sup>\2</sup>", escaped)
+        escaped = _SIMPLE_SUB_RE.sub(r"\1<sub>\2</sub>", escaped)
+        formatted = _DEG_Q_RE.sub("deg<sub>\u211a</sub>", escaped)
+        rendered.append(
+            _link_prose_refs(formatted, self_id=self_id) if link_refs else formatted
+        )
+    return "".join(rendered)
 
 
 def _split_text_math_html(
@@ -1264,6 +1273,7 @@ def compute_v4_c4_gap(
     v3_c0 = 0
     replay_pending = 0
     reviewed_unregistered = 0
+    non_rung_proven = 0
     unrated = 0
     rows: list[Mapping[str, Any]] = []
     if asym:
@@ -1272,6 +1282,7 @@ def compute_v4_c4_gap(
             "lower_bounds",
             "deficiency_upper_bounds",
             "above_integer_bounds",
+            "related_results",
             "fixed_deficit_families",
         ):
             rows.extend(canonical_asymptotic_rows(asym, section))
@@ -1284,7 +1295,7 @@ def compute_v4_c4_gap(
     for row in rows:
         year = row.get("year")
         is_wave = (isinstance(year, int) and year >= 2025) or (
-            year is None and int(row.get("deficit", 0)) >= 1
+            year is None and int(row.get("deficit", 0)) >= 4
         )
         if not is_wave:
             continue
@@ -1307,6 +1318,8 @@ def compute_v4_c4_gap(
                 replay_pending += 1
         elif row.get("evidence_class") == "review_audited":
             reviewed_unregistered += 1
+        elif row.get("evidence_class") in ("elementary", "analytic", "literature"):
+            non_rung_proven += 1
         else:
             unrated += 1
     return {
@@ -1318,6 +1331,7 @@ def compute_v4_c4_gap(
         "v3_c0": v3_c0,
         "replay_pending": replay_pending,
         "reviewed_unregistered": reviewed_unregistered,
+        "non_rung_proven": non_rung_proven,
         "unrated": unrated,
     }
 
@@ -2593,9 +2607,9 @@ def executive_frontier_cards() -> str:
             "Regime 1 \u00b7 Wasted Space",
             _math("W(k + 1/2) = \\Theta(k^{3/5})"),
             (
-                "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); upper "
-                "O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed (V3/C1). Best "
-                "published explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> "
+                "Review-audited Lean lower bound (unregistered, ineffective <em>c</em>); "
+                "upper O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed (V3/C1). "
+                "Best published explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> "
                 "(pending Karaku\u015f 1800\u2009<em>L</em><sup>3/5</sup> for "
                 "<em>L</em> \u2265 2000<sup>5</sup>)."
             ),
@@ -2605,8 +2619,8 @@ def executive_frontier_cards() -> str:
             "Regime 2 \u00b7 Deficiency",
             _math("c^*(k) = \\Theta(k^{3/8})"),
             (
-                "Lower bound Lean-verified (V3/C3, ineffective <em>c</em>); best "
-                "effective lower: \u230a0.06285\u2009<em>k</em><sup>1/3</sup>\u230b "
+                "Review-audited Lean lower bound (unregistered, ineffective <em>c</em>); "
+                "best effective lower: \u230a0.06285\u2009<em>k</em><sup>1/3</sup>\u230b "
                 "(<em>k</em> \u2265 10<sup>24</sup>, review-checked). Uniform upper: "
                 "\u230825\u2009<em>K</em><sup>3/8</sup>\u2309 \u2212 2 (<em>K</em> \u2265 2)."
             ),
@@ -3398,7 +3412,8 @@ def _format_dynamic_metric(
             f"{v4_gap['v3_c0']} at V3/C0",
             f"{v4_gap['replay_pending']} awaiting replay",
             f"{v4_gap['reviewed_unregistered']} review-audited unregistered",
-            f"{v4_gap['unrated']} unrated",
+            f"{v4_gap['non_rung_proven']} analytic/elementary/literature",
+            f"{v4_gap['unrated']} reported unregistered",
         ]
         non_zero = [b for b in buckets if not b.startswith("0 ")]
         detail = ", ".join(non_zero) if non_zero else "none rated"
