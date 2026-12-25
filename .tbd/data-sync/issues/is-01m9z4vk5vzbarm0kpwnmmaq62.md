@@ -5,14 +5,14 @@ title: "Import Mira: a third optimal packing of 18 unit squares at side (7 + sqr
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T10:02:37.627Z
-updated_at: 2026-12-16T10:02:37.627Z
+updated_at: 2026-12-25T16:42:25.287Z
 ---
 Found by the records pass of 16 December 2026 (lane rec1216, think-xyjd) on the watch read of Mira-Cult/math. NOT imported, NOT reviewed, nothing checked, nothing run; the repository was cloned without a checkout and read with git log and git show.
 
@@ -25,3 +25,7 @@ What bears on the record, under notes/geometry/unit-square-packing-18/ (the sour
 - The paper's history table and its section on de Winter's s(20) = 5 cite the Squares Project's register; they state no new bound.
 
 For this bead's owner, with the project owner deciding each question: whether the seven-tilt layout is recorded (as the six-tilt one was, a second realization at the known optimal side, no bound changing) and its file retained under the repository's licence; whether T-383's source gains the paper (HexagonMath 2612.02774) as a citation; how the author's name is written now that the source says "Mira". No issue on jlevy/squares reports it. think-b8tg (the proof.md correction of 14 December) and think-8x11 (T-383's retention, another session's) are separate and were not touched.
+
+## Notes
+
+2026-12-25 lane-l-1225b (think-yema, the second slice of the intake pass of 25 December 2026, epic think-sy2r; read against main f259be8078): the watch row for Mira-Cult/math. The head is still 85b63806bb4c38a7615f8bb7b33cc95835236d92 (`git ls-remote` at 16:35Z, and a clone made without a checkout at 16:41Z), the commit of the read of 17 December, which names this bead; nothing past it to read. notes/geometry/unit-square-packing-18/ was last changed by 330796c, the commit this bead describes, and replay/seven-tilt18.json and replay/seven_tilt18.py are still there. One fact for the retention question in the description, read today and not in it: the root LICENSE.md (f2954b0, 12 December 2026) puts original Lean files under MIT and original papers, notes, prose and figures under CC BY 4.0, and says "Files outside these categories, such as other software and machine tables, are not covered unless they have a specific license"; the folder carries no licence file of its own (`git ls-tree -r`). By that text the paper is CC BY 4.0, and the layout file and its Python checker carry no licence. The three questions of the description (record the seven-tilt layout, cite the paper on T-383, the author's name) are still the owner's, and none is on the list of owner decisions in pull request 1445. Nothing imported, retained or run. Listed for the coordinator; unclaimed.

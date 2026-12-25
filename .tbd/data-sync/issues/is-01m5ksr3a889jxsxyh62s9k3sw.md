@@ -5,7 +5,7 @@ title: "Import chelokot: Bend proofs of s(1) to s(9) at e1e9ef5 (no issue)"
 kind: task
 status: open
 priority: 3
-version: 6
+version: 7
 delegate: null
 labels:
   - result-import
@@ -14,7 +14,7 @@ parent_id: is-01m5khvjtdjf8q14f59bmd8c1k
 hold: null
 hold_until: null
 created_at: 2026-10-23T07:14:02.695Z
-updated_at: 2026-11-17T21:50:56.954Z
+updated_at: 2026-12-25T16:42:26.116Z
 started_at: 2026-10-31T05:54:28.388Z
 ---
 Deferral from think-7l2j (c-lean-1023, 23 October 2026). chelokot/square-packing-archive's 34 commits from 753079eb to its head e1e9ef5de4cf419f62cd7971f7a8faaffaa7771e (4 to 7 October 2026) prove s(1) to s(9) in Bend as well, s(5) = 2 + sqrt 2 / 2 among them (9309180, 4a98d63, merged in PR #33), and at 878596b move the Lean proofs of s(1) to s(4) and s(6) to s(9) to Bend. Lean's Square5.lean and NearSquare.lean are unchanged at the head. These are routes in a second proof checker to values the record holds by published proofs, and to s(2) to s(5), whose Lean proofs think-7l2j imports (register kind pending think-4o9c).
@@ -32,3 +32,5 @@ blocked_on: none
 - **Disposition proposed.** Import as evidence, not as new results: every value is one the record already holds by published proofs, and s(2) to s(5) also by the Lean proofs think-7l2j imports. Stage 2 is a packet at e1e9ef5 of bend/ (20 files), docs/bend-formalization.md, scripts/generate-bend-*.py, scripts/bend-certificates.json and the README/CI lines that state the checker, plus the bend-math submodule at 9d1fb38 (its own source, which the sweep would then watch); stage 3 is a `reported` proof-assistant-checked evidence entry per count with the Bend trust boundary above, cited by the case records and not changing any rung. Price: about one agent-hour for the packet and entries; a replay here (bun, Bend 2 at 1487e77, Lean v4.34.0) is minutes to an hour of CPU by the source's CI, unmeasured, and would be a reproduction with the producer's checker. Not done in this lane (budget); this bead keeps the commits until a packet pins them or a read declines them.
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (d) live work nobody is doing. The head is still e1e9ef5 (the 17 November sweep's Watched repositories row), bold-ritchie-l5's stage 1 triage of 31 October stands (Bend 2 is a proof checker with its own trust boundary; every value is one the record already holds), and no lane took stage 2. Next: a packet at e1e9ef5 of bend/, the bend-math submodule at 9d1fb38, docs/bend-formalization.md and the scripts/generate-bend-*.py generators, then a `reported` proof-assistant-checked evidence entry per count citing that boundary, no rung change; or an intake-watch read declining them. About one to two agent-hours; a replay with Bend 2 at 1487e77 under bun is unmeasured (the source's CI suggests under one CPU-hour). Listed for the coordinator; unclaimed.
+
+2026-12-25 lane-l-1225b (think-yema, the second slice of the intake pass of 25 December 2026, epic think-sy2r; read against main f259be8078): the watch row for chelokot/square-packing-archive. The head is still e1e9ef5de4cf419f62cd7971f7a8faaffaa7771e (`git ls-remote` at 16:35Z, and a clone made without a checkout at 16:41Z), the commit of the read of 23 October, which names this bead; nothing past it to read. The stage 1 triage of 31 October and the next step of the 17 November audit stand unchanged: a packet at e1e9ef5 of bend/, the bend-math submodule at 9d1fb38, docs/bend-formalization.md and the scripts/generate-bend-*.py generators, then a reported proof-assistant-checked evidence entry per count citing Bend 2's trust boundary, no rung change, or an intake-watch read declining them; about one to two agent-hours, and a replay with Bend 2 under bun unmeasured. The root's LICENSE (Apache-2.0), LICENSE-DATA (CC BY 4.0 for the archive's metadata and original visualizations) and NOTICE are present at the head, so retention is not held by a licence. No owner question holds it; it waits for a lane. Nothing imported, retained or run. Listed for the coordinator; unclaimed.

@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-25: six new issues, two watch reads, stage-7 follow-
 kind: epic
 status: in_progress
 priority: 1
-version: 30
+version: 35
 delegate: coord-1225
 labels:
   - result-import
@@ -32,10 +32,14 @@ child_order_hints:
   - is-01mapcxnf8b2nwa6t4c2dhpn1p
   - is-01mapcxskvkkpkfdyf3f4razxn
   - is-01maphtxjp4wz185gvvqj4xwym
+  - is-01maq0z11tp94h25yjt33g6hsj
+  - is-01maq16fmxef62re1wm14n39d7
+  - is-01maq16g7q0cfbqdgxztg8r1qn
+  - is-01maq19seaypke07nhwdgj7gy3
 hold: null
 hold_until: null
 created_at: 2026-12-25T06:19:07.988Z
-updated_at: 2026-12-25T12:11:58.931Z
+updated_at: 2026-12-25T16:43:35.286Z
 started_at: 2026-12-25T06:21:01.374Z
 ---
 Pass of 2026-12-25 on branch claude/determined-rubin-yjfy2a from origin/main 7bbc704904 (sweep of 2026-12-25: 33 unowned, 115 stalled, 8 closeable, 60 not checked). Out of scope: issues 1432, 1434, 1435 and the 1279 comment, which draft PR jlevy/squares#1437 (claude/intake-records-1224g) carries. No compute cap set by the owner for this pass: no replay measured in CPU-hours.
@@ -43,3 +47,5 @@ Pass of 2026-12-25 on branch claude/determined-rubin-yjfy2a from origin/main 7bb
 ## Notes
 
 11:20Z: lanes I and J merged and pushed (head f4ba4df3ef). #1447 (think-qpaz) and #1448 (think-oz4f) at triage pending on owner questions 20 and 21; de Winter's comments read in (owner questions 17 to 19). PR waits on the owner.
+
+2026-12-25 16:17Z-16:45Z (coord-1225): PR 1445 merged as f259be8078 (merge commit) after reviews A (senior), B (correctness), C and D (follow-ups); 13 findings fixed. Deploy 8846588000 at 16:28:59Z verified: check_published_site 11,065/11,065; live T-530/T-531 rows V0/C0 S5. Stage 7 posted from main f259be8078 drafts: 17 acknowledgements (1399 1402 1405 1416 1418 1421 1422 1424 1436 1438 1439 1440 1443 1444 1446 1447 1448), 9 follow-ups (419 846 1042 1055 1060 1278 1314 1355 1361), final comments and closes of 918 919 1143 (16:40:49Z-16:40:57Z). Left: 557 565 570 (held, draft refused), 678 (owner decision 16), 1373 (owner question), 1410 (think-1aod reserves the answer for the owner), 1279 (unread comment with draft PR 1437). Posted list: /tmp/claude-0/s/284238112650/scratchpad/stage7/posted.tsv. Second slice on branch claude/determined-rubin-yjfy2a from f259be8078: News item b00e00e967; lanes K (#1449, #1450 triage, de Winter read), L (#1357 comment and licence, think-x1rp, five watch reads, #1447's blocker), M (record the 29 replies and 3 closes).
