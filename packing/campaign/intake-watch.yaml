@@ -5330,3 +5330,44 @@ repositories:
       api`. This pass (think-yf63) enters issues 1436, 1438, 1439, 1440, 1443 and 1444 with
       triage pending and the read of pj-mathematician/square-packing-proofs above; it
       changes no other triage state, no rung and no register field, and registers nothing.
+  # The intake pass of 25 December 2026, lane I (lane-i-1225, think-cko6, under the epic
+  # think-sy2r): the triage of issues 1447 and 1448.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: eded2dcbab72b6fbb4a9354e29db55b1489490a9
+    read_on: '2026-12-25'
+    bead: think-qpaz
+    note: >-
+      One commit past the 182e923 read: the head eded2dc (08:42:42Z on 25 December 2026,
+      "s(281)=17, s(316)=18"), 29 files, 4,039 lines added and 45 removed. It adds
+      verification/external/eight-deletions/selectors, 17 files and 1,516,225 bytes
+      (PROOF.md, README.md, NOTICE, verify.sh, verify.cpp, recheck.cpp, probe.cpp, budget.py,
+      corner.py, crosscheck.py, a de Winter MIT notice, and for sides 17 and 18 the tables
+      cover.txt of 691,085 and 774,692 bytes with credits.txt and exceptions.txt), and
+      SquarePacking/Finite/EightDeletions/Selectors.lean; it changes EightDeletions.lean,
+      Finite.lean, verification/Axioms.lean and Signatures.lean, the eight-deletions
+      Check.lean and README.md, results/square-packing.md, the README, docs/lean.md,
+      docs/verification.md and the verification workflow. Issue 1447, opened 26 minutes
+      later, reports it and asks for this pin; triage is pending on think-qpaz. Read from a
+      clone made without a checkout, by `git log`, `git diff --stat`, `git ls-tree -l` and
+      `git show` of the folder's README.md, NOTICE, verify.sh, credits and exceptions
+      files, PROOF.md's headings and the theorem statements of the two Lean modules. Not
+      imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 801599ee1bdecb2228fcf93977fbcf4e1034846b
+    read_on: '2026-12-25'
+    bead: think-oz4f
+    note: >-
+      One commit past the 2236f8f read: 801599e (09:24:57Z on 25 December 2026, "Add a
+      certified packing of 341 squares"), with a Co-Authored-By trailer naming Claude Opus
+      5.6; 12 files, 1,337 added lines. It adds n341/, 11 files and 285,883 bytes (README.md,
+      SHA256SUMS, the certificate n341.pin, the Witness/v2 file n341.yaml, a figure,
+      verification.log, verify.py, verify_vertices.py and three notices), and three lines of
+      the root README. Issue 1448, opened ten minutes later, reports it by a link to the branch;
+      triage is pending on think-oz4f. The read stops here: the head when read, 4a6ea01
+      (09:38:04Z), is three commits later, acb23a7, 8b5aeb3 and 4a6ea01, which add and
+      amend three_lower_bounds_dec25/ (lower bounds at 281, 315 and 316 by its README) and
+      leave n341/ unchanged; no issue reported them when read, and they are left to the next
+      sweep. Read from a clone made without a checkout, by `git log`, `git diff --stat`,
+      `git ls-tree -l`, three digests by `git cat-file` and `git show` of the folder's
+      README.md, SHA256SUMS, NOTICE.txt, verification.log and verify.py. Not imported,
+      nothing retained, nothing checked, nothing run.
