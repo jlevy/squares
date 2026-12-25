@@ -30,11 +30,15 @@ reason: >-
   saying T-180 was promoted to V3/C3 on 20 December 2026. #1447: its queued result names
   think-6vw5 in blocked_on, with a note. intake-watch.yaml gains the reads of
   FFMeat/packing-28-unit-squares at c3952fcc and of main at f259be8078. No result is
-  added, and no rung, status, bound, house or credit holder changes. The measurement is
-  the coordinator's, run before merge: devtools.compare_paper_renders against f259be8078
-  with that commit's copies of the twelve changed paths swapped in (the three above,
-  packing/campaign/intake-watch.yaml, packing/frontier/evidence.yaml,
+  added, and no rung, status, bound, house or credit holder changes. Against f259be8078:
+  devtools.compare_paper_renders rendered the four papers into empty site directories,
+  the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the tree at
+  bf899b2b67 and once with f259be8078's copies of the twelve changed paths swapped in
+  (the three above, packing/campaign/intake-watch.yaml, packing/frontier/evidence.yaml,
   packing/frontier/RESULTS.md, packing/frontier/n-028.md, packing/resources/README.md,
   packing/resources/bibliography.yaml,
   packing/resources/web/ffmeat-1357-review-2026-12-23/README.md,
-  packing/site-changelog.yaml and CHANGELOG.md).
+  packing/site-changelog.yaml and CHANGELOG.md), which also covers lane K's triage of
+  1449 and 1450 and the T-530 and T-531 News item. The 55 files of the lower-bounds
+  explainer and the 43 of each other paper are byte-identical across the three renders.
+  No PDF was printed. Each paper keeps its current version.
