@@ -178,8 +178,15 @@ def test_the_overviews_sans_surfaces_set_sans_math_and_its_math_headline_serif(
     for surface in ("card headline", "card note", "popover headline", "table cell"):
         assert rows[(surface, SANS_TEXT, SANS_MATH)]["count"] > 0, surface
         assert rows[(surface, SANS_TEXT, SANS_MATH)]["alone"] == 0, surface
-    headline = rows[("popover headline", SANS_TEXT, SERIF_MATH)]
-    assert headline["count"] == headline["alone"] >= 1
+    # The overview lists the register's most recent rows, so how many of their headlines
+    # are mathematics alone is a fact about the data, read from the page as written: on
+    # 2026-12-25 T-530 and T-531 moved T-436's `s(19) = ...` off it and left none. Each
+    # one the writer marks is set serif and alone, and nothing else is.
+    marked = site_renders.html("index.html").count(
+        '<p class="site-popover-value" data-math-face="serif"'
+    )
+    headline = rows.get(("popover headline", SANS_TEXT, SERIF_MATH), {"count": 0, "alone": 0})
+    assert headline["count"] == headline["alone"] == marked
     assert ("card headline", SANS_TEXT, SERIF_MATH) not in rows
 
 
