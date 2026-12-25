@@ -3,9 +3,18 @@ type: is
 id: is-01mapr4a3hdbt56x1tyz9a6nzg
 title: "Handoff: final correctness, clarity, relevance, and landing review of Stack #1339"
 kind: task
-status: open
+status: in_progress
 priority: 1
-version: 1
+version: 3
+delegate: claude-final-review-1339
+labels:
+  - handoff
+dependencies: []
+hold: null
+hold_until: null
+created_at: 2026-12-25T14:01:58.128Z
+updated_at: 2026-12-25T19:31:38.933Z
+started_at: 2026-12-25T18:50:34.394Z
 definition:
   text: |
     # Handoff: Final Pre-Landing Review of Stack `#1339` (Asymptotics, General Theorems, Dual Frontier, and `n = 1..1,024`)
@@ -72,10 +81,9 @@ definition:
     - **Git/tbd rerere:** Prefix git/tbd commands with `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=rerere.enabled GIT_CONFIG_VALUE_0=false` if needed.
     - **Local preview:** `http://127.0.0.1:8766/` was running from the prior session's daemon; if stopped, serve the already-built directory `/Users/levy/.gemini/antigravity/brain/d3fb0c99-e272-4cc0-8a70-a2e2eb8f67e5/scratch/site-preview` or rebuild via `cd packing && uv run --frozen --all-extras --group dev python -m devtools.preview_site --serve --port 8766`.
   source: inline
-labels:
-  - handoff
-dependencies: []
-created_at: 2026-12-25T14:01:58.128Z
-updated_at: 2026-12-25T14:01:58.128Z
 ---
 Complete handoff for final independent pre-landing review of formal GitHub Stack #1339 (PRs #1274, #1335, #1336, #1337, #1338 at 224a51f68d on main 7bbc704904).
+
+## Notes
+
+2026-12-25 final pre-landing review done at 224a51f68d. Verdict: not ready to land; no Blocker, no claim to withdraw. Reviews: #1274 D (6509938410), #1335 E (6509938510), #1336 E (6509938609), #1337 D (6509938694), #1338 F (6509938777, whole-stack assessment and landing steps). main moved to cc75b65483 (#1445, #1451): L2 and L3 conflict in release.py, validate.py, test_n1024_validation_readiness.py; reported-open counts resolve to 37/105/196/784. Trial merge (not pushed) passes the records tier and the affected tests. Open: rebase, dispositions for these reviews and for #1336 D1/D2 and the #1274 review C nit, CI on new heads. No merge without the user's confirmation.
