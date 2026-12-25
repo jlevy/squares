@@ -5,14 +5,14 @@ title: "Import and review DrTorkal's update on issue 1253: MIT licence statement
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T10:02:36.746Z
-updated_at: 2026-12-16T10:02:36.746Z
+updated_at: 2026-12-25T06:52:53.317Z
 ---
 Found by the records pass of 16 December 2026 (lane rec1216, think-xyjd) on the sweep row for issue 1253. The issue is closed and its four claims are registered (T-417 to T-420); no open bead owned it (the entry's beads list was empty). NOT imported, NOT reviewed, nothing downloaded, nothing unpacked, nothing run.
 
@@ -28,3 +28,7 @@ For this bead's owner, with the project owner deciding each question:
 2. Whether the update is retained and reviewed: fetch the zip into an empty directory, measure bytes and SHA-256, confirm the embedded commit, diff it against a4f58d0e, and say whether F3 to F5 are answered and whether any certificate or table changed. Whether that is a stage 4 addendum by the original reviewer's lane or a fresh one.
 3. Whether T-417 to T-420 gain evidence, a new source pin or retention notes from it. No rung is expected to move by the comment's own account (claims unchanged).
 4. The reply on the issue (it is closed; the sweep will list a follow-up as owed once the comment is read into the entry).
+
+## Notes
+
+2026-12-25 lane-c-1225 (think-omsn, intake pass think-sy2r; read against main 7bbc704904, deployment 8829560214 checked): posted the follow-up on #1253 (https://github.com/jlevy/squares/issues/1253#issuecomment-8058802257) that the author's comment of 16 December owed: T-417 to T-420 at V3/C3, confirmed, and the update acknowledged and not imported, its retention (finding F2) and review the owner's here; recorded in lane/c commit 4026772e5e. check_bead_tree --before-close finds no record naming this bead, but it still owns that decision and the update's import and review, so left open.

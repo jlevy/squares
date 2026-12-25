@@ -5,7 +5,7 @@ title: "Import Mishapolk: 122 upper bounds at 105–1568, incl. 105 and 204 in t
 kind: task
 status: open
 priority: 1
-version: 26
+version: 27
 delegate: null
 labels:
   - result-import
@@ -16,7 +16,7 @@ child_order_hints:
 hold: blocked
 hold_until: null
 created_at: 2026-10-22T06:11:32.271Z
-updated_at: 2026-11-17T21:52:36.604Z
+updated_at: 2026-12-25T06:42:04.032Z
 started_at: 2026-10-22T06:11:33.610Z
 ---
 Issue #719 (https://github.com/jlevy/squares/issues/719), opened 2026-10-22T05:30:47Z by Mishapolk (Mikhail Polk; repository Mishapolk/square-packing-records): 122 claimed strict improvements at N in [105, 1568], two in the case corpus (105: 5.18e-12 below the catalogue witness; 204: 1.006e-8 below T-225, the house since #718), 112 beyond the horizon at or below 1024, 8 above 1024 (1061-1568; owner decision D1, think-f2io). Many margins are ~1e-12 (likely re-solves of existing arrangements); several are 1e-4 to 2e-3 (447, 553, 601, 652, 701). Stage 0 owner; stage 1 triage (read-only, priced) first.
@@ -276,3 +276,5 @@ blocked_on: think-f2io, think-9vr8
 blocked_on: think-f2io, think-9vr8, jlevy/squares#719 (the author's answers)
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (c) waits on the author and the owner. #719's two questions of 24 October (the lineage and licence of certificates/n204.cert) are awaited 24 days, past the 14 at which stage 0 asks for a decision: chase, withdraw with a note, or keep waiting. Since 16 November the house at 204 is T-306 (#1001), so the answer can no longer change 204's house, only the credit of #719's T-229/T-231 entries there; recommended to the coordinator: one chase on #719, then withdraw with a note if unanswered. #719's eight rows above 1024 (think-9vr8) now wait only on think-llit's R1; per-row credit at 1061, 1413 and 1489 stays on D5 (think-f2io). The blocked_on line of 2 November stands.
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the author: #719's two questions of 24 October 2026 (the review of T-231 of 23 October, RF-1 and RF-3: which program wrote certificates/n204.cert and from which input, and whether the MIT licence of 17cc220 and the grant on the issue cover n204.cert at 12fc4667). Checked on GitHub today: no comment on #719 since the project's follow-up of 24 October 07:02Z, so none from Mishapolk in 62 days, and no chase was posted. Since 16 November the house at 204 is T-306, so the answers bear only on the credit and retention basis of #719's T-229/T-231 entries there. Proposed to the coordinator: one chase on #719, then withdraw both with a note after 14 more days unanswered. The blocked_on line of 2 November stands; #719's eight rows above 1024 (think-9vr8) wait on think-llit's R1.

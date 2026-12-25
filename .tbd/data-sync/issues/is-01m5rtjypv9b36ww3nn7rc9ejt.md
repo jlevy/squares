@@ -5,7 +5,7 @@ title: "Validate Daniel's s(29) degree-7213 minimal polynomial (T-246, #816, #81
 kind: task
 status: open
 priority: 3
-version: 11
+version: 12
 delegate: null
 labels:
   - result-import
@@ -14,7 +14,7 @@ parent_id: is-01m4padgs7fh6ze3tbh57d5ar1
 hold: blocked
 hold_until: null
 created_at: 2026-10-25T06:04:54.875Z
-updated_at: 2026-11-17T21:52:50.344Z
+updated_at: 2026-12-25T06:41:43.659Z
 started_at: 2026-10-25T15:41:58.506Z
 ---
 The validation of Evan Daniel's degree-7213 minimal polynomial of the s(29) record side, T-246, from the release exact-data-2026-10-12 of evand/square-packing (tag commit 31523f87316bdfda00f5459dd9077928e264f133), tracked by the owner's issue #816 and delivered on draft PR #817 (branch claude/friendly-einstein-gf9z0h-s29-validation), owner w-s29-validate-1025.
@@ -43,3 +43,5 @@ The validation of Evan Daniel's degree-7213 minimal polynomial of the s(29) reco
 2026-10-31 (L5, #816 follow-up issuecomment-6543105784, recorded on #858): for #816's next follow-up, from #858's review A. A1: the owner list there credits all three decisions to F-2; only registering s(29) <= S* and moving n = 29's lanes is F-2's; funding the deterministic identities and re-pricing the exact route first is F-1's; the Monte Carlo ruling comes from the review's Rungs section; cite "F-1, F-2 and the review's Rungs section". A2: "about 3.2 of its 5" counts receipts only; review A of #817 also ran tools on the asset (check_exact_side_packing 35 CPU-s, price 7 CPU-s, its six-identity check 754 CPU-s, the 812-place bracket 10.6 CPU-min, about 1,430 CPU-s), so about 3.6 of 5, 0.4 of it review A's reproductions; say so, or that the tally is by receipts. A3: the reply's T-246 bullet quoted the old next_rung ("no number of primes would"); #858 corrects next_rung (either deterministic route, exact division or the modular route against the resultant bound, would earn C3; the replay's random primes fall short), so the next follow-up carries the corrected sentence.
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (c) waits on the owner since the #816 follow-up of 31 October (issuecomment-6543105784): whether to register s(29) <= S* below T-195 and re-kind T-246, and whether to fund the deterministic identities (about 23 CPU-h for one, under the cap; about 717 for all six, above it). The six steps are done or priced; `check_requests --report` shows no reply due on #816. The 17 November declines (think-l7j0) do not cover these. Re-put to the owner through the coordinator. Held (hold blocked).
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the owner since the #816 follow-up of 31 October 2026 (issuecomment-6543105784): whether to register s(29) <= S* below T-195 and re-kind T-246, and whether to fund the deterministic identities (about 23 CPU-h for one, above this item's 5 CPU-h cap of 25 October; about 717 for all six). The six steps are done or priced. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then.

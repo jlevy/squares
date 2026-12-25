@@ -5,7 +5,7 @@ title: "Import #1042's comment 7022143149: de Winter's 155 lower bounds from 18 
 kind: task
 status: in_progress
 priority: 2
-version: 6
+version: 7
 delegate: codex-intake-1119-01a1fb
 labels: []
 dependencies: []
@@ -17,7 +17,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-11-20T17:13:35.041Z
-updated_at: 2026-11-23T00:59:53.815Z
+updated_at: 2026-12-25T06:52:14.768Z
 started_at: 2026-11-22T23:26:20.297Z
 ---
 Found in stage 1 of think-fv42 (lane c15-lower, 20 November 2026). Joost de Winter's comment 7022143149 on jlevy/squares#1042 (created 21:02:44Z on 19 November 2026, edited 02:02:32Z on 20 November) requests registration of 155 strict improvements to lower bounds on s(n), at counts 18, 20, 26-31, 37-43, 50-58, 65-75, 82-94, 101-115, 122-125, 128-138, 145-148, 152-163, 179-189, 207-218, 235-240, 242-246, 248, 267-272, 274-279, 281, 301-313 (the comment's own list; 19 was withdrawn after T-194).
@@ -31,3 +31,5 @@ This is an import of its own (runbook stage 1, step 2): triage, report order aft
 ## Notes
 
 23:44 UTC. Custody of the exact 48,944-byte archive and its four members verified, and its source packet and maintained walk inputs are staged in codex/intake-1042-1061-source-triage-20261122. Of 155 claims, 61 family-cut rows depend on T-180. Scoped exact triage finds 148 primary rows and seven consequences; later #1060 D strengthens all 153 common endpoints. Full historical/current-case walk and proof review remain.
+
+2026-12-25 lane-c-1225 (think-omsn, intake pass think-sy2r; read against main 7bbc704904, deployment 8829560214 checked): did not post the follow-up #1042 owes (T-374 superseded since the final reply of 11 December). Its draft repeats T-387's next_rung on main, that C3 "would require either a complete replay of T-180 (about 5,000 CPU-hours, held over compute policy) plus full corner-modification replay and mathematical review", while main's T-180 has stood at V3/C3 since 20 December 2026, its full replay of all 136 records brought to 1.51 CPU-hours (#1350). T-387's next_rung needs correcting on main before the follow-up is rendered and posted. check_bead_tree --before-close finds no record naming this bead, but the #1042 follow-up is still owed and T-387's C3 names no other owner, so left open.

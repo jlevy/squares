@@ -5,14 +5,14 @@ title: "Answer #918 and #919 (adnuubhai-ux): empty registration-request template
 kind: task
 status: open
 priority: 3
-version: 8
+version: 9
 delegate: null
 labels: []
 dependencies: []
-hold: blocked
+hold: null
 hold_until: null
 created_at: 2026-11-06T22:59:17.627Z
-updated_at: 2026-11-17T21:52:50.843Z
+updated_at: 2026-12-25T06:41:51.145Z
 started_at: 2026-11-06T22:59:21.247Z
 ---
 jlevy/squares#918 and #919 were opened 6 s apart at 22:36Z on 6 Nov 2026 by adnuubhai-ux, both the registration template with nothing filled in. Ask the author on #918 for the claim, the certificate at a pinned public commit or DOI, and the credit name; triage (stage 1) once they answer. #919 is a duplicate of #918. Lane L54.
@@ -25,3 +25,6 @@ Acks posted 2026-11-06 (#918 issuecomment-6697905579, #919 issuecomment-66979065
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (c) waits on the author: #918's author has not answered the 6 November request for the claim, a pinned certificate and the credit name (gh, 21:40Z: the only comment on #918 is the request; no labels). The 14 days stage 0 allows fall on 20 November; then the coordinator decides to close #918 with a final comment or keep waiting. #919, its duplicate opened 6 s later, waits on the owner's ruling on closing duplicates. Held, no claim.
 blocked_on: jlevy/squares#918 (the author's answer), the owner's ruling on closing #919 as a duplicate
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Stage 1 triage of #918 and #919 recorded (triage done in result-requests.yaml): on GitHub today both bodies are still the empty template, unedited since 6 November 2026, each with the acknowledgement as its only comment and no label; no result, so nothing to import or label. The author has not answered in 49 days. Both are now closeable by the rule: #918 for want of a submission, as its close_when allows, and #919 with it (its close_when leaves the close to the owner or a pass, and closing for want of a submission needs no rule for duplicates). The final comments are the pass's to draft from main after this change merges, post and record. Hold lifted; nothing is awaited.
+blocked_on: none

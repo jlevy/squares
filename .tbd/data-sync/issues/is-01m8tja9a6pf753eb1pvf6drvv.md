@@ -3,19 +3,19 @@ type: is
 id: is-01m8tja9a6pf753eb1pvf6drvv
 title: "Import Michael Lingzhi Li: s(26) = (7 + 3 sqrt 2)/2 exact value, with s(26) >= 28/5, 279/50 and 1113/200 (issue 1114)"
 kind: task
-status: in_progress
+status: open
 priority: 1
-version: 3
-delegate: antigravity-coordinator
+version: 4
+delegate: null
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
-hold: null
+hold: blocked
 hold_until: null
 created_at: 2026-12-02T05:05:56.549Z
-updated_at: 2026-12-10T21:36:45.179Z
+updated_at: 2026-12-25T06:41:53.613Z
 started_at: 2026-12-10T21:36:45.178Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1114 (MichaelLLi, opened 2026-11-27, one author comment of 2026-11-27T19:39:50Z). Facts only; no verdict.
@@ -60,3 +60,5 @@ Request entry: packing/campaign/result-requests.yaml, issue 1114, triage pending
 ## Notes
 
 2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1114 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the owner: #1114's ask of 11 December 2026 (issuecomment-7627651359), whether the two-stage producer build earns T-384's exact value V3 under the rule for producer builds, queued for the owner since the re-review of 11 December. The review of 16 December (think-h94p) lists the owner's other questions on it. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then. The claim of antigravity-coordinator, an ended coordinator session of an earlier pass (no update since 10 December), is released and the bead held, so it names no one acting while it waits.

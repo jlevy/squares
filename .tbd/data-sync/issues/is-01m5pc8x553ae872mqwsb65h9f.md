@@ -5,7 +5,7 @@ title: "Import #763 (PR A, W1): Couzo's 964ee2b at or below 1024 — packet, led
 kind: task
 status: open
 priority: 1
-version: 20
+version: 21
 delegate: null
 labels: []
 dependencies: []
@@ -13,7 +13,7 @@ parent_id: is-01m5khvjtdjf8q14f59bmd8c1k
 hold: blocked
 hold_until: null
 created_at: 2026-10-24T07:16:16.676Z
-updated_at: 2026-11-17T21:52:08.493Z
+updated_at: 2026-12-25T06:42:00.052Z
 started_at: 2026-10-24T07:16:25.387Z
 ---
 Plan and verdicts: think-cnn7's notes (triage of 24 Oct). After #769 (PR C) and #757, both merged. Licence: the owner's presumption of permission (think-m8f4 follows up the exact licence). PR B (review, V3/C3, adoption and regularization at 268 and 303) follows.
@@ -114,3 +114,5 @@ blocked_on: think-llit, think-2z2n
 blocked_on: think-llit, think-2z2n, jlevy/squares#763 (the author's answers)
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (c) waits on the author, and (b) in part. #763's five credit questions of 24 and 25 October are awaited 23 to 24 days, past the 14 at which stage 0 asks the coordinator to chase, withdraw with a note, or keep waiting. 683 (think-2z2n) is settled by think-gmoj of 17 November: a deletion bound gets a row only where a report claims the count with its own certificate file, and #763 states 683 as 684's certificate less one square, so it gets none; think-8gvd (w4) names think-2z2n. New: `check_requests --report` at f9ddfeeef lists #763 as reply due, because T-240 at 268 and 303 is now superseded where the 31 October reply said current; a follow-up from main is owed (with the chase, if the coordinator chooses one). #763's rows above 1024 are think-llit's R3. Listed for the coordinator. The blocked_on line of 2 November stands.
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the author: #763's five credit questions of 24 and 25 October 2026. Checked on GitHub today: the project's follow-up of 18 November (issuecomment-6967037416) repeated all five, and no comment has followed it, so none from Couzo in 61 days, 37 since the chase. Proposed to the coordinator: withdraw the five with a note on #763's entry, keeping the credits the record gives now and saying in the next reply that an answer would still be read in. #763's rows above 1024 are think-llit's R3; think-2z2n, which the blocked_on line of 2 November names, closed on 18 November after the owner's answer of 17 November (think-gmoj).

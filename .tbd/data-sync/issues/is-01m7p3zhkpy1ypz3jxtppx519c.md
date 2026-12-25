@@ -5,7 +5,7 @@ title: "Import #1021, #1022: Joost de Winter's s(268) <= 16.870013850405 and s(2
 kind: task
 status: in_progress
 priority: 1
-version: 18
+version: 19
 delegate: c2-imports
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01m7khxdfnc5tynb8cjr4z7862
 hold: null
 hold_until: null
 created_at: 2026-11-18T01:22:44.981Z
-updated_at: 2026-11-20T17:07:57.126Z
+updated_at: 2026-12-25T06:52:33.905Z
 started_at: 2026-11-18T01:23:11.221Z
 ---
 
@@ -46,3 +46,5 @@ R-1021 (blind review), 07:18Z: lane r1021b-1118 handed back before hosted CI fin
 2026-11-20T12:45Z c2-imports: draft PR #1048 (claude/intake-2026-11-20-import-1021), head 484e392ced, main a9e5261a2 merged; T-331 (268), T-332 (270), T-333 (299) provisional after #1024's T-328 to T-330; all three adopted and regularized in the pass of 20 November; stamps and pin at c3aa6d5773/484e392ced, to be redone after #1024 merges (retain_history on main's 20 November archive). Local: records and edit tiers green but the expected contiguity gap; hosted CI running.
 
 2026-11-20T17:10Z c2-imports: PR #1048 green on main 7a3b186a2 (head abdeb73873; packing-required run 44777222780, pages-required run 44777222634), labels intake and S3. Final merge after #1024: archive combined with adopt_houses.retain_history (127, 268, 270, 299), LATER_PASSES unioned, SCREEN_FINDINGS n=1..324 (126, 2985, 302, 7449), paper comparison re-measured (explainer register count 333 vs 330 only), stamps unchanged (2026-11-20), DATA_REVISION re-pinned to 64a48c24. Not merged; stage 7 replies remain (the coordinator's).
+
+2026-12-25 lane-c-1225 (think-omsn, intake pass think-sy2r; read against main 7bbc704904, deployment 8829560214 checked): posted the follow-up on #1022 (https://github.com/jlevy/squares/issues/1022#issuecomment-8058691888): T-332 at V3/C3, confirmed, now superseded (current in the final reply of 20 November); recorded in lane/c commit 1360e64efc. Still named in the validation of #1022's result, so left open; its other items are lane D's.

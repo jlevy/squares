@@ -5,7 +5,7 @@ title: "Import JoostdeWinter: s(20) > 99/20 = 4.95, a raised lower bound by Bent
 kind: task
 status: open
 priority: 1
-version: 9
+version: 10
 delegate: null
 labels:
   - result-import
@@ -16,7 +16,7 @@ child_order_hints:
 hold: blocked
 hold_until: null
 created_at: 2026-11-20T21:09:45.773Z
-updated_at: 2026-12-13T04:12:27.582Z
+updated_at: 2026-12-25T06:52:21.033Z
 started_at: 2026-11-20T22:43:14.476Z
 ---
 Issue jlevy/squares#1055 (Joost de Winter, 2026-11-20T19:58:09Z): s(20) > 99/20 = 4.95, against the case page's 393/80 = 4.9125 (Hosono) and the 4.912808 of his own #1039 and #1042, which the issue says this supersedes at 20.
@@ -45,3 +45,5 @@ The source is pinned and the issue already carries intake. Retention and the val
 
 2026-12-13 intake pass (epic think-gvta), coordinator: the blockers the sweep read are resolved (jlevy/squares#1039 closed 2026-12-09; think-fv42 closed; T-374 registered). Issue #1227 (2026-12-12, import bead think-uu1r) reports s(20) = 5 from the same author and the same Bentz-mark method, superseding 99/20 and 99951/20000 (think-guls) if it holds. The remaining blocker for this import is the Mira-Cult licence that T-383 assigns to think-8x11. Held until #1227 is decided: if it is accepted, the owner decides whether 99/20 and 99951/20000 are registered as history or closed; if it fails, this bead resumes on the licence path. The previous delegate (codex-intake-1119-01a1fb) is released.
 blocked_on: think-uu1r, think-8x11
+
+2026-12-25 lane-c-1225 (think-omsn, intake pass think-sy2r; read against main 7bbc704904, deployment 8829560214 checked): did not post the follow-up #1055 owes after the author's comment of 16 December ("Closing as superseded by #1227: s(20) = 5 is now proved and registered (T-397)."). The draft says the review, replay and registration of the s(20) > 99/20 claim "remain open on think-6ul3" and that the other claims stay blocked on think-guls, and does not mention T-397, which main registers at V3/C3 and which supersedes every reported bound below 5; the entry's note leaves whether the author's close withdraws those results, and what reply it is owed, to this bead, think-guls and the owner. That decision belongs in the record before a reply is rendered. Hold on think-uu1r unchanged.

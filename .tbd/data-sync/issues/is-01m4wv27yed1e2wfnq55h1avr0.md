@@ -5,7 +5,7 @@ title: "Import wand125: s(37) >= 2599/400, s(39) >= 533/80, s(44) >= 2799/400 (c
 kind: task
 status: open
 priority: 1
-version: 24
+version: 25
 delegate: null
 labels:
   - result-import
@@ -20,7 +20,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-10-14T09:14:31.758Z
-updated_at: 2026-11-04T15:59:25.354Z
+updated_at: 2026-12-25T06:53:19.697Z
 started_at: 2026-10-14T09:14:41.660Z
 ---
 Found by the 2026-10-14 watch survey (think-fxs7): problems/square-lower-bounds/certificates/mixed_n37_L64975 (7a42c16, 2026-10-13T03:18Z), mixed_n39_L66625 (dfb2cf8, 03:01Z), mixed_n44_L69975 (9f24185, 03:01Z), mixed_n145_L1224 (22f06b3, 06:18Z). Against main: 37 above 161/25 = 6.44; 39 above 133/20 = 6.65; 44 above 2789/400 = 6.9725; 145 above the reported 12.2138669 (Green DS7, disputed in #308) and the verified 12.0434, and by monotonicity lifting 146-149. The 37/39/44 bundles take the T-142/T-143 route (think-i85v): stages 1-2 with the release assets, a priced stage 4 replay with sqverify-fast from reviewed source over all directions with whole-net controls, held for an owner budget.
@@ -64,3 +64,5 @@ Renumbered on 14 October at review A3 of #602 (records PR, branch claude/wizardl
 > T-179 is now confirmed (V3/C3, current). The complete replay here of wand125's mixed_n145_L1224, from 2 to 4 November 2026, ran the source's replay function and unchanged checker (code/unified_linear_verify.cpp, byte for byte T-080's) at all 201 angles. It used the candidate and certificate retained from the release asset, and every angle returned the certificate's own record (34.2 CPU-hours; linear-merge FULL_REPLAY_MATCHES_SHIPPED). The route's control accepts the original and refuses two mutated measures at net index 35, each provably uncovered there in exact arithmetic. With the mathematical review of 14 October, s(n) >= 306/25 = 12.24 is now the verified lower bound at n = 145 to 149, and the reported one at 145 to 148. At 149, Hosono's closed form (T-180) stays the reported bound. The confirmation is a reproduction with the producer's own checker; no second implementation stands beside it. Merged in #889 (<merge sha>). This closes the tracking issue.
 
 T-176's move (#446) is a separate follow-up, also rendered from main after merge: check_requests --draft 446.
+
+2026-12-25 lane-c-1225 (think-omsn, intake pass think-sy2r; read against main 7bbc704904, deployment 8829560214 checked): posted the follow-up on #779 (https://github.com/jlevy/squares/issues/779#issuecomment-8058690677): T-179 at V3/C3, confirmed, now superseded (current in the final reply of 4 November); recorded in lane/c commit 1360e64efc. The #446 follow-up of the same pass (https://github.com/jlevy/squares/issues/446#issuecomment-8058800399) names this bead for T-177's census. Left open for its other items, which are lane D's.

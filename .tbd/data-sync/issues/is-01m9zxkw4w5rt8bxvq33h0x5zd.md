@@ -5,14 +5,16 @@ title: "Import Joost de Winter: upper bound at n = 373, side 19.800019930720 (12
 kind: task
 status: open
 priority: 2
-version: 2
+version: 3
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+hold: blocked
+hold_until: null
 created_at: 2026-12-16T17:15:19.068Z
-updated_at: 2026-12-16T17:15:36.768Z
+updated_at: 2026-12-25T06:41:47.414Z
 ---
 Import bead for jlevy/squares issue 1302 (JoostdeWinter, opened 2026-12-16T16:57:20Z, no comment when read), entered in packing/campaign/result-requests.yaml with triage pending by lane-t1302 on branch claude/intake-2026-12-16-triage-1302. Stage 4 blind review: think-zym8 (lane-r1302, branch claude/intake-2026-12-16-review-1302).
 
@@ -39,3 +41,7 @@ Open for the owner, not decided:
 Not done by the triage: nothing retained, replayed, verified or registered.
 
 blocked_on: none
+
+## Notes
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Stage 1 triage of #1302 recorded (triage done in result-requests.yaml): pin da4722b8, the one claim, the map to the n = 325 to 1024 corpus partition, report order (#715's 19.823062082838 is earlier and larger) and price. The queued result now names think-31o1, whose batched partition publish lists 373 at da4722b8. Waits on the owner, since 16 December 2026, for credit and the request to credit pablodiegoo's dataset, the dataset's licence and the retention of the starting blocks, the kind of the result (option D's measurement, not run), the Kaggle tie, the witness's claim value and the author's unpublished earlier certificate. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then.

@@ -5,7 +5,7 @@ title: "Answer and close #811, the owner's tracker of exact side polynomials"
 kind: task
 status: open
 priority: 3
-version: 6
+version: 7
 labels:
   - result-import
 dependencies: []
@@ -13,7 +13,7 @@ parent_id: is-01m4padgs7fh6ze3tbh57d5ar1
 hold: blocked
 hold_until: null
 created_at: 2026-10-25T06:05:01.633Z
-updated_at: 2026-11-17T21:52:51.888Z
+updated_at: 2026-12-25T06:41:55.525Z
 ---
 Owns the replies and the close of https://github.com/jlevy/squares/issues/811, the owner's tracker for exact side values (opened 2026-10-25T05:41:58Z, labels intake and tracker): the minimal polynomials of record sides and the exact forms built from them.
 
@@ -28,3 +28,5 @@ The issue says "We will update this issue as each item lands on main." A follow-
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (c)/(d). #811 (the owner's tracker) closes when every item it lists has landed, been declined or moved. Landed: T-246 (#812, #817), Kim's polynomials (#804, think-9vai closed), the numeric side at 29 (think-je8y closed); #403 and #435 are closed. Not landed, and nobody is on them: n = 55 and n = 71 eliminations (think-phh8, think-1blg) and n = 83's root count (think-chsu), all untouched since 8 October, and the algebraic house writer (think-ot5c, claimed by c-houses-1023, silent since 31 October). Put to the owner: fund those four or move them out of #811 to issues of their own so it can close; the next follow-up also owes the s(29) row correction (3.90e-799, not 5.43e-20). Held on the four beads, so the sweep names the quiet one at the root.
 blocked_on: think-phh8, think-1blg, think-chsu, think-ot5c
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the owner since 17 November 2026: #811 (the owner's tracker of exact side polynomials) closes when every item it lists has landed, been declined or moved. Not landed and nobody on them: the n = 55 and n = 71 eliminations (think-phh8, think-1blg) and n = 83's root count (think-chsu), untouched since 8 October, and the algebraic house writer (think-ot5c, claimed by c-houses-1023, silent since 31 October). Decision: fund those four, or move them out of #811 to issues of their own so it can close. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then. The blocked_on line of 17 November stands; the sweep names the quiet bead at its root.

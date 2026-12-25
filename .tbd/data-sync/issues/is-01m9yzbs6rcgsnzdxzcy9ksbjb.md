@@ -3,18 +3,18 @@ type: is
 id: is-01m9yzbs6rcgsnzdxzcy9ksbjb
 title: Review Li's reply of 16 Dec on issue 1114 (four answers, commit c0386a1)
 kind: task
-status: in_progress
+status: open
 priority: 2
-version: 3
-delegate: lane-r1114b
+version: 4
+delegate: null
 labels:
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
-hold: null
+hold: blocked
 hold_until: null
 created_at: 2026-12-16T08:26:36.632Z
-updated_at: 2026-12-16T09:03:36.866Z
+updated_at: 2026-12-25T06:41:53.026Z
 started_at: 2026-12-16T08:26:37.880Z
 ---
 
@@ -31,3 +31,5 @@ Owner questions listed in the review, none decided: whether the build is a compl
 Record edits owed after PR 1283 (lane-t1278) merges: a note in the 1114 entry for this review and a summary that reaches 16 December; the CPU-hours wording of the three lower boards' costs; a note on the watch row; T-384 next_rung after the owner decides; a reply on the issue by the coordinator.
 
 Bead left open for the coordinator.
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the owner: #1114's ask of 16 December 2026 (issuecomment-7763465032), whether the two-machine build of 12 to 14 December counts as a complete producer build or the rule needs the last two files compiled on the machine that built the facts; also the review's other questions: what is retained and whether the pin moves to c0386a19, whether anything is built here, a one-machine rebuild by the author, a measured pilot of the main board, a reviewer of another model family, and who answers the author. The follow-up of 20 December and the author's comment of 20 December 14:52Z are read into #1114's entry. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then. The claim of lane-r1114b, an ended lane (no update since 16 December), is released and the bead held.

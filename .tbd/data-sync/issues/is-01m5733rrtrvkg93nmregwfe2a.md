@@ -5,7 +5,7 @@ title: "Import JoostdeWinter: s(n) < ⌈√n⌉ at 18 counts from n = 509 to 156
 kind: task
 status: open
 priority: 2
-version: 17
+version: 18
 delegate: null
 labels:
   - result-import
@@ -16,7 +16,7 @@ child_order_hints:
 hold: blocked
 hold_until: null
 created_at: 2026-10-18T08:47:34.680Z
-updated_at: 2026-11-17T21:48:55.005Z
+updated_at: 2026-12-25T06:52:08.325Z
 started_at: 2026-10-18T13:04:20.646Z
 ---
 W1 intake 2026-10-18, parent think-xmxb. https://github.com/jlevy/squares/issues/666
@@ -132,3 +132,5 @@ blocked_on: think-llit, think-f2io
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (e) think-f2io is dropped from this wait. The plan this walk follows (docs/project/specs/active/plan-2026-10-24-rows-above-1024.md) says of D5 'No row waits on this answer; the credit is added later', of D3 'Nothing above 1024 depends on it', and of D4 that the record's disposition stands (host data/couzo-715-certificates-v1; the owner publishes it before R1 merges, or chooses Git before R1's first commit), so the owner's open items hold no row. think-llit's hold is lifted today and its R1 listed for the coordinator as runnable work nobody is on. #666's eight rows above 1024 are R1's. The requests entry's `blocked: owner-decision` reason, where it names D4 and D5, is now stale and is flagged to the coordinator for R1's records change. Held on think-llit alone.
 blocked_on: think-llit
+
+2026-12-25 lane-c-1225 (think-omsn, intake pass think-sy2r; read against main 7bbc704904, deployment 8829560214 checked): posted the follow-up on #666 (https://github.com/jlevy/squares/issues/666#issuecomment-8058801326) that the author's comment of 16 December owed: the eleven rows at or below 1024 recorded and superseded on entry, the eight above 1024 waiting on think-llit's R1; recorded in lane/c commit 4026772e5e. It decides nothing this bead holds: the eight queued rows above 1024, child think-zfn7, and what the author's comment and close do to them, which stays the owner's. Left open.

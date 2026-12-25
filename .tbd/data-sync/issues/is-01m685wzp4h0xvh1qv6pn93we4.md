@@ -5,7 +5,7 @@ title: "Import Mohsen Karimi: 5,134 upper bounds at n = 1182-9946, filled-end tw
 kind: task
 status: open
 priority: 2
-version: 20
+version: 21
 delegate: null
 labels:
   - result-import
@@ -18,7 +18,7 @@ child_order_hints:
 hold: blocked
 hold_until: null
 created_at: 2026-10-31T05:11:14.372Z
-updated_at: 2026-11-17T21:52:12.799Z
+updated_at: 2026-12-25T06:42:00.679Z
 started_at: 2026-10-31T05:13:12.006Z
 ---
 New 2026-10-30 issue https://github.com/jlevy/squares/issues/847 (mohsensbu-jpg, 21:56:32Z): Mohsen Karimi's filled-end record set V2.0, 5,134 upper bounds at n = 1182 to 9946, a new construction: the two-band L packing of #836 with the band ends filled by axis-parallel layers. It supersedes V1.0, posted on #836 (comment 6433611255, 2026-10-27T04:16:22Z). Same author as #799 (think-5dc3) and #836 (think-7yrs); a different construction, which two_strip_checker does not read, so it needs W9 (think-fuwd). Stage 0 owner: bold-ritchie-l4 (intake pass 2026-10-31, think-3guf).
@@ -139,3 +139,5 @@ blocked_on: think-llit
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (e) and (c). think-f2io is dropped from this wait. The plan this walk follows (docs/project/specs/active/plan-2026-10-24-rows-above-1024.md) says of D5 'No row waits on this answer; the credit is added later', of D3 'Nothing above 1024 depends on it', and of D4 that the record's disposition stands (host data/couzo-715-certificates-v1; the owner publishes it before R1 merges, or chooses Git before R1's first commit), so the owner's open items hold no row. think-llit's hold is lifted today and its R1 listed for the coordinator as runnable work nobody is on. V2.0's 5,134 rows wait only on R1's walk (W9, think-fuwd, closed 1 November). V1.0's 4,571 rows also wait on the owner's Q-847a (does a deposit its author asked, before any intake, to be ignored still count as a report?), open since 31 October and re-put to the owner through the coordinator; R1 can carry V1.0 as a hold. Named in full, as stage 0 requires, so this bead earns no held exemption and shows again after seven days.
 blocked_on: think-llit, the owner's Q-847a (V1.0's rows only)
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the owner for V1.0: Q-847a, open since 31 October 2026, whether a published deposit its author asked, before any intake, to be ignored (#836's V1.0, 4,571 rows) still counts as an earlier report in report order. V2.0's 5,134 rows (#847) wait only on think-llit's walk, which nobody has started since 18 November; R1 can carry V1.0 as a hold. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then. The blocked_on line of 17 November stands, naming think-llit and the owner's Q-847a.

@@ -5,7 +5,7 @@ title: "Import wand125 release data/n17-m2048064-v1 (2026-10-13): one n = 17 sub
 kind: task
 status: open
 priority: 2
-version: 6
+version: 7
 labels:
   - result-import
 dependencies: []
@@ -13,7 +13,7 @@ parent_id: is-01m4padgs7fh6ze3tbh57d5ar1
 hold: blocked
 hold_until: null
 created_at: 2026-10-14T10:07:57.558Z
-updated_at: 2026-11-17T21:52:42.349Z
+updated_at: 2026-12-25T06:41:59.342Z
 ---
 wand125's GitHub release data/n17-m2048064-v1 (2026-10-13) holds one n = 17 sub-pattern certificate for jlevy/squares#413. Found by the squares-43 watch read of 2026-10-14 (think-5pn5); no bead covered it. Unowned: the n = 17 work belongs to the stoic-clarke session's lanes (see think-1s3i, BC-416 / H-267, the certified isolated sub-pattern residue on the minimal n17 cover). Stage 1: pin the release asset by digest, map the certificate to the sub-pattern ladder, price its replay. Do not run anything above 30 minutes without a status.
 
@@ -29,3 +29,5 @@ Owner: this bead (the release). It also answers #413's subpatterns-33-standing-s
 
 2026-11-17 w5-audit-1117r (think-uz0m, the stalled-bead audit of the 17 November intake pass, think-p02d; read against main f9ddfeeef): (c) waits on the owner. The owner's n = 17 intake hold of 13 October (pending T-153, Overbeck's s(17) = L) still stands, checked today: T-153 reads V0/C1 in packing/frontier/results.yaml, its ten trees (about 21 CPU-h, under the cap) and its capture recomputation (about 1,273 CPU-h) are unrun (think-lqtu), and none of the eight 17 November decisions (think-b0w5, -fibh, -gmoj, -k2lh, -l7j0, -x30l, -0mup, -k8vt) touches n = 17. The hold is 35 days old; whether to keep it, lift it for T-153's ten trees, or lift it goes to the owner through the coordinator (think-uz0m's report). Nothing here runs until then. Retaining wand125's data/n17-m2048064-v1 (row 4; replay about 21.7 CPU-h and 6.2 GB) stays queued. Now held the way #413's entry already queues it (blocked_on think-x4v4): hold blocked, no claim.
 blocked_on: think-x4v4
+
+2026-12-25 lane-d-1225 (think-x8t4, stalled-bead dispositions of the intake pass of 25 December 2026, epic think-sy2r; read against main 7bbc704904): Waits on the owner: the n = 17 intake hold of 13 October 2026 (pending T-153, Overbeck's s(17) = L, #557), and whether to keep it, lift it for T-153's ten trees (about 21 CPU-h, under the cap; think-lqtu) or lift it. T-153 still reads V0/C1 on main, and no decision since 13 October touches n = 17. Retaining wand125's data/n17-m2048064-v1 (#413 row 4; replay about 21.7 CPU-h and 6.2 GB) stays queued. Its blocked_on line names think-x4v4, the hold's own bead, paused for the owner's hold, so the wait is the owner's and shows again after seven days. Checked today: no answer from the owner on GitHub (no comment but the project's own since then) or in the record. Listed in lane d's owner-decision list for the coordinator. Nothing here runs until then.

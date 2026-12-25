@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-25: six new issues, two watch reads, stage-7 follow-
 kind: epic
 status: in_progress
 priority: 1
-version: 14
+version: 16
 delegate: coord-1225
 labels:
   - result-import
@@ -22,10 +22,12 @@ child_order_hints:
   - is-01manym32t9r4zsyj2p1y62t9s
   - is-01manym41seqxz1m2e15rjp2ng
   - is-01manym51p02n71n2182yyana1
+  - is-01map05chc9a4wdqhmpdfqbzsa
+  - is-01map05eh7wemrm3mentxev84b
 hold: null
 hold_until: null
 created_at: 2026-12-25T06:19:07.988Z
-updated_at: 2026-12-25T06:37:39.417Z
+updated_at: 2026-12-25T07:03:09.607Z
 started_at: 2026-12-25T06:21:01.374Z
 ---
 Pass of 2026-12-25 on branch claude/determined-rubin-yjfy2a from origin/main 7bbc704904 (sweep of 2026-12-25: 33 unowned, 115 stalled, 8 closeable, 60 not checked). Out of scope: issues 1432, 1434, 1435 and the 1279 comment, which draft PR jlevy/squares#1437 (claude/intake-records-1224g) carries. No compute cap set by the owner for this pass: no replay measured in CPU-hours.
