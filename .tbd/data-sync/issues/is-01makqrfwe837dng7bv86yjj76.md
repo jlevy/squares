@@ -5,11 +5,15 @@ title: "Import Joost de Winter: upper bounds at 17 counts (342, 370, 405, 409, 4
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-24T09:57:47.534Z
-updated_at: 2026-12-24T09:57:47.534Z
+updated_at: 2026-12-25T23:45:02.130Z
 ---
+
+## Notes
+
+2026-12-25 23:45Z (coord-1225, review A1 of jlevy/squares PR 1456): #1418's not_registered said "no certificate has been checked here", a sentence kept from triage that the stage 4 review merged in pull request 1423 (11:20:14Z on 24 December) had made untrue; the acknowledgement of 25 December (issuecomment-8071327436, 16:39:24Z) carried it to the author. PR 1456 replaces it with what that review checked and marks the statement outdated on that reply. A follow-up is owed after PR 1456 merges (stage 7): its draft from main opens with the correction. check_requests --report does not count it due (triage pending with a reply), so this note carries it.
