@@ -60126,3 +60126,83 @@ issues:
     unedited. It says triage is pending and gives the reason this entry records for the one
     result, not registered and queued on think-o9hf, with the owner's questions in words
     and the wait on #1399 (think-bqrb).
+- number: 1453
+  title: 'Larger lower bound for 315: s(315) > 17.936279'
+  author: JoostdeWinter
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(315) > 73467/4096 = 17.936279296875, a strict lower bound for
+    every rotation, against T-440's 17.92741787, by a board weight on a side-18 board checked
+    by a branch-and-bound C program in integer arithmetic, in proofs/s315 of the folder
+    three_lower_bounds_dec25 of JoostdeWinter/square-packing, with Gemini Neon, GPT-6.3
+    Astra and Claude Opus 5.6 disclosed. The folder is retained at 4d6eee8 (pull request
+    1451, think-jpdt); the bound is not registered.
+  read_through: '2026-12-25T20:35:24Z'
+  results:
+  - key: s315-lower-bound
+    claim: >-
+      s(315) > 73467/4096 = 17.936279296875, valid for all rotations: no 315 unit squares
+      fit in a square of side 73467/4096, by a weight on fine cells and on grid lines of
+      spacing 1 - 116/32768 over a board of side 18 whose total stays below 315 for every
+      placement, proved by the C checker of proofs/s315 (cover_315.txt).
+    source: body
+    not_registered: >-
+      The folder is retained at 4d6eee8452be668e85e58aa1da9be3ebe4be094e, the head when this
+      issue was read, in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/; the
+      bound is not registered and nothing has been run here. The proof rests on a changed
+      copy of #1424's C coverage checker, outside Lean, and whether a result resting on such
+      a checker is registered before that checker is audited is the owner's question
+      (think-6vw5). The registration is prepared on think-jpdt and waits on that answer; the
+      replay is think-tx37.
+    queued: true
+    bead: think-jpdt
+    blocked_on:
+    - think-6vw5
+  beads: [think-jpdt]
+  answer_bead: think-jpdt
+  replies: []
+  close_when: The record registers the bound or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-jpdt, coord-1225, under
+    think-sy2r); the issue had no comment and no label when read at 20:58Z, and this pass
+    added the intake label at 20:59:08Z. No case label exists for 315, and none was made.
+    The account JoostdeWinter (user id 31475448, author association NONE) gives the credit
+    name Joost de Winter.
+
+    The pin is the packet's: the issue links to the folder at tree/main of
+    https://github.com/JoostdeWinter/square-packing, whose head by `git ls-remote` at 20:58Z
+    is 4d6eee8452be668e85e58aa1da9be3ebe4be094e, the revision pull request 1451 retained
+    (stage 2 by lane-n-1225b, merged in cc75b65483). The folder first appeared in
+    acb23a7cd5a03835d2dc6358d0fe85ecf13ebe00 (09:30:02Z on 25 December 2026) and is
+    unchanged since 4a6ea0134d7c; the sweep after #1445 found it with no issue, and
+    think-jpdt has held its triage and import since. The issue cites that bead.
+
+    What the issue claims and what the folder holds. The issue is about 315 alone: the folder
+    also proves s(281) > 278171/16384 and s(316) > 147411/8192, and the issue leaves them
+    out because #1447 claims s(281) = 17 and s(316) = 18, which are stronger. Those two
+    bounds stay on think-jpdt with the rest of the folder, as the bead's triage proposed;
+    the issue's scope is a fact for the owner's question, not a withdrawal the record acts
+    on. At 315 = 18² − 9 the record holds T-440 (V3/C3, #1325 Claim B) as both lower lanes,
+    and no other open report states a bound; #1450's k² − 9 family starts at k = 34. The
+    report-order rule is for upper bounds and does not decide lower bounds. The gain is
+    73467/4096 − 17.92741787 = 0.008861426875.
+
+    Credit as stated: the method and the checker after Poojan Vachharajani, asa.jp (#1399)
+    and Hakan Karakuş (#1424); Gemini Neon produced the bound from a proof for 316 made with
+    GPT-6.3 Astra, and Claude Opus 5.6 repeated the complete check. The folder's NOTICE.md
+    names the checkers as changed copies of Karakuş's eight-deletions code at 182e923
+    (Apache-2.0, text CC BY 4.0), asa.jp's squares-k2-minus-8 checker at c393827 (MIT) and de
+    Winter's s476_proof (MIT).
+
+    Where it stands. Stage 2 is done. Stage 3, T-532 for the folder's three bounds at V0/C0
+    with S3 drafted, was prepared by lane-n-1225b and held by the coordinator, because
+    registering it would decide in effect decision 20 of the owner's list on pull request
+    1451: whether a result resting on a coverage checker outside Lean is registered before
+    an audit (think-6vw5, think-qpaz). Its hand-written diff is kept on think-jpdt. The
+    replay of 315 is priced by the source at 93.4 s of guided wall on two threads, with the
+    guide fetched from the pin, since the packet pins the guides by digest under OR-18 and
+    does not host them; the guide-free full mode is not priced (think-tx37, not run). The
+    acknowledgement follows the merge of the pull request that carries this entry (stage 7).
