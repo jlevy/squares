@@ -5,7 +5,7 @@ title: "Import Mohsen Karimi: global uniqueness of Goebel's n = 5 optimum up to 
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: lane-p-1225b
 labels:
   - result-import
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-25T06:35:54.655Z
-updated_at: 2026-12-25T22:37:05.423Z
+updated_at: 2026-12-25T23:00:04.558Z
 started_at: 2026-12-25T22:37:05.423Z
 ---
 Triage (stage 1) of jlevy/squares#1440, entered in packing/campaign/result-requests.yaml with triage pending by lane-a-1225 (think-yf63) on 25 December 2026. Mohsen Karimi (mohsensbu-jpg, ORCID 0009-0004-1055-8267) reports, in the preprint 'Optimality and Uniqueness of the Five-Square Packing via a Central Disk and a Quadrant Pigeonhole' (preprints.org 202612.1460, 14 December 2026, not peer-reviewed): (1) an alternative analytic proof of s(5) >= 2 + 1/sqrt(2) without unavoidable points; (2) global uniqueness: up to the container's symmetries the only optimal packing of five is Goebel's; (3) a central-disk theorem, L >= 2 + sqrt(2) r for 0 < r < 4 - 2 sqrt(2), with equality only for the four corner squares. Joost de Winter's comment (issuecomment-8044767420) attaches a one-page shorter proof by GPT 6.3 Astra and says the disk theorem holds for every r > 0. On main: s(5) is proved (T-237, V3/C3) and formalized (T-238, V0/C0, think-7l2j); T-012 and T-014 (V3/C3) are local rigidity at fixed side, and T-014 and the case record n-005 say global uniqueness is not established. So (2) is new to the record and (1) a second route. Both PDFs and the preprint page answered HTTP 403 to this session; nothing retained, checked or run. Open for the owner: novelty against the literature, kind (an optimality-class uniqueness theorem and a simplification), a mathematical review (cheap: a short analytic proof), and how de Winter's shorter proof and wider disk theorem are recorded.
@@ -48,3 +48,7 @@ blocked_on: none
 
 2026-12-25 (lane-j-1225, think-h5ct): de Winter's comment of 07:48:18Z (issuecomment-8060149601) is read into the #1440 entry on lane/j. read_through moves to it, and the summary and notes are updated. It declines Karimi's proposal of a joint paper "because of other work". It lets Karimi use the one-page proof in his paper and asks that the paper "mention there that GPT 6.3 Astra developed it". It asks nothing of the project, reports no result, states no side and carries no attachment, so no claim, triage, pricing or open question changes. As de Winter's own statement it bears on the owner's open question here: how the one-page proof and the disk theorem for every radius are recorded, and with what credit. It names GPT 6.3 Astra as the maker again, declines co-authorship and leaves the use to Karimi. Nothing is decided.
 Draft above: not stale in substance. It renders the results' claims and reasons, and this read changed none of them, so a re-render from main after the merge gives the same lists. The reply still covers what the draft covers. It may add one sentence saying that de Winter's comment of 25 December is read and asks nothing of the project. Nothing posted.
+
+2026-12-25 23:00Z (lane-p-1225b, under think-sy2r): Karimi's comment of 22:36:06Z (issuecomment-8078084701), an FYI on seven unit squares in a golden rectangle (width φ·H) with Zenodo DOI 10.5281/zenodo.25641875, is read into the #1440 entry on branch lane-p-1225b at efc0999346 (not pushed), with the no-public-change record 2026-12-25-lane-p-1225b-read-1440.yaml; read_through moves to it. It is outside the record's scope: the container is a rectangle, not a square, and read for a square it gives only s(7) > 2.449, below the area bound sqrt(7) and T-086's s(7) = 3. It asks nothing, so no ask is entered, and no claim, triage, pricing, question or bead changes. The Zenodo record was read once through its API as data (preprint v1.0, CC BY 4.0, Mohsen Karimi with his ORCID, created 22:15:23Z, "continues" preprints.org 202612.1460); its two files were not fetched.
+Reading the comment owes the issue a follow-up after the merge (stage 7), re-rendered from main with check_requests --draft 1440; check_requests --report lists none due, as for #1449. Draft above: still not stale in its lists. The reply may add one sentence that the comment of 22:36Z is read, is outside the record's scope and asks nothing. Nothing posted.
+blocked_on: none
