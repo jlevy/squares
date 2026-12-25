@@ -565,7 +565,7 @@ class AsymptoticCredit:
 
 
 def _with_year(detail: str, year: object) -> str:
-    cleaned = detail.strip()
+    cleaned = detail.strip().rstrip(".")
     if cleaned and year:
         return f"{cleaned} ({year})"
     if cleaned:
@@ -574,8 +574,24 @@ def _with_year(detail: str, year: object) -> str:
 
 
 def _first_sentence(text: str) -> str:
-    """Extract the opening sentence without splitting on decimals or URL dots."""
-    return re.split(r"\.(?:\s|$)", text.strip(), maxsplit=1)[0].strip()
+    """Extract the opening sentence without splitting inside parentheses or on initials."""
+    stripped = text.strip()
+    depth = 0
+    n = len(stripped)
+    for idx, ch in enumerate(stripped):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch == "." and depth == 0:
+            after_ok = idx + 1 == n or stripped[idx + 1].isspace()
+            if not after_ok:
+                continue
+            prefix = stripped[:idx]
+            if re.search(r"(?:\b[A-Z]|\bet al)$", prefix):
+                continue
+            return prefix.strip()
+    return stripped
 
 
 def _apply_role_prefix(entry_id: str, label: str, role: str) -> str:
@@ -588,6 +604,8 @@ def _apply_role_prefix(entry_id: str, label: str, role: str) -> str:
         body = label[len(head) :]
         if body.startswith(prefix):
             return label
+        if body.startswith("Exact "):
+            body = "exact " + body[len("Exact ") :]
         return f"{head}{prefix}{body}"
     return label if label.startswith(prefix) else f"{prefix}{label}"
 
