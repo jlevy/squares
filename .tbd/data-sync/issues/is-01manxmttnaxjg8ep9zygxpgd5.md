@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-25: six new issues, two watch reads, stage-7 follow-
 kind: epic
 status: in_progress
 priority: 1
-version: 28
+version: 29
 delegate: coord-1225
 labels:
   - result-import
@@ -34,11 +34,11 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-25T06:19:07.988Z
-updated_at: 2026-12-25T10:46:10.299Z
+updated_at: 2026-12-25T11:18:07.137Z
 started_at: 2026-12-25T06:21:01.374Z
 ---
 Pass of 2026-12-25 on branch claude/determined-rubin-yjfy2a from origin/main 7bbc704904 (sweep of 2026-12-25: 33 unowned, 115 stalled, 8 closeable, 60 not checked). Out of scope: issues 1432, 1434, 1435 and the 1279 comment, which draft PR jlevy/squares#1437 (claude/intake-records-1224g) carries. No compute cap set by the owner for this pass: no replay measured in CPU-hours.
 
 ## Notes
 
-10:45Z (hourly check): PR head 2250374ecf green and mergeable, waiting on the owner. New since the sweeps: issues 1447 (Hakkush-07) and 1448 (de Winter) on lane I (think-cko6, wt-i), de Winter's comments on 1440, 1365, 1278 and 1436 on lane J (think-h5ct, wt-j).
+11:20Z: lanes I and J merged and pushed (head f4ba4df3ef). #1447 (think-qpaz) and #1448 (think-oz4f) at triage pending on owner questions 20 and 21; de Winter's comments read in (owner questions 17 to 19). PR waits on the owner.
