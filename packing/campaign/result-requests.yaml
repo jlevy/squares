@@ -55740,3 +55740,630 @@ issues:
     of the source and its licence; and whether the four held commits of think-c2ve are
     read now that the account files issues again. The stage 4 review is think-s34h's
     (lane-r1424), run separately and blind; this lane reviewed nothing.
+- number: 1436
+  title: Five issues are waiting for zip files that the intake could not download
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: other
+  triage: pending
+  summary: >-
+    Joost de Winter lists six GitHub attachments of five other issues, #1279, #1402, #1405
+    (two files), #1422 and #1432, that the intake notes record as refused with HTTP 403 or
+    that carry the same kind of link, says the links work in a normal browser, and asks
+    that they be read as the files of #1358 and #1362 were, or downloaded once by hand, and
+    which place the project prefers for such files in future. It reports no result of its
+    own. Triage is pending and nothing is fetched.
+  read_through: '2026-12-24T13:04:14Z'
+  results: []
+  asks:
+  - what: >-
+      Read the six attachments the body lists, as the files of #1358 and #1362 were read,
+      or download them once by hand.
+    state: queued
+    source: body
+    bead: think-dx1y
+  - what: Say which place the project prefers for files like these in future.
+    state: queued
+    source: body
+    bead: think-dx1y
+  beads: [think-dx1y]
+  answer_bead: think-dx1y
+  replies: []
+  close_when: >-
+    Each of the six files is obtained or its disposition is recorded on its own issue, and
+    a reply on GitHub says where contributors should put such files.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
+    the issue had no comment and no label when read at 06:30Z. It is a request about other
+    issues' material and reports no new item for intake, so it is not marked intake and
+    this lane added no label. The account JoostdeWinter (id 31475448, author association
+    NONE) is Joost de Winter, whose many issues this file holds; the body ends "Claude Opus
+    5.6 compiled this list from the intake notes."
+
+    The six files, as the issue names them, against this file. #1279, "184 public
+    packings": https://github.com/user-attachments/files/36645266/Squares-1279.zip, which
+    #1279's entry records as answering HTTP 403; queued on think-224f. #1402, "lower bounds
+    at 1012 to 1015": .../36782220/Tessera_Contraction_Proofs.zip, not fetched by #1402's
+    entry; queued on think-kyu0. #1405, "s(521) = 23":
+    .../36782659/Tessera_s521_exact_certificate.zip and the supplement
+    .../36782810/Tessera_s521_verification_supplement.zip, both refused, and the stage 4
+    review of #1405 (think-85jv) ran without the witness for that reason; queued on
+    think-quz9. #1422, "53 public packings": .../36804748/Squares-53.zip, refused once;
+    queued on think-dil7. #1432, "34 public packings": .../36808288/Squares-34.zip, an issue
+    of 24 December that this file does not hold yet and that another lane of this pass
+    owns; this lane did not read it. The issue adds: "Where a count appears in more than
+    one of #1279, #1422 and #1432, the newest issue has the shortest side." That is the
+    issue's statement, not checked, and it bears on the report-order ledger at those
+    counts.
+
+    #1358 and #1362, as facts: both entries record their attachments as refused with HTTP
+    403 at triage. The stage 4 review packet
+    packing/resources/web/de-winter-1358-1362-review-2026-12-23 later read both archives,
+    Squares-1358.zip (255,299 bytes, SHA-256
+    63dad161bfaf4b9c09c38951c1af7056aa863c1bd3446346f1560cd187370218) and Squares-43.1.zip
+    (3,072,812 bytes, SHA-256
+    b015227c6d9c19e180219beadac7bd3466141762b951e0018bdda63e514be92d), and keeps receipts
+    only; neither it nor its review says by which route the archives were obtained. So
+    "read later" is the record's state, and how is not recorded.
+
+    This session, as facts: on 25 December 2026 the attachments of #1440 and #1443 were
+    each requested once and answered HTTP 403 with the message "This GitHub API path is not
+    available: sessions are bound to their configured repositories", so the route the issue
+    asks about is still closed to this kind of session. None of the six files was
+    requested. #1439, point 5, makes the related suggestion that Report a Result ask for a
+    public GitHub repository.
+
+    Open in think-dx1y, not decided here: who fetches the six files and by what route, each
+    file's retention and import then belonging to the bead of its own issue; and the answer
+    on where contributors should put files, together with #1439's point 5.
+- number: 1438
+  title: 'Contributor profiles: 185 registered results are missing, for 30 people'
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: other
+  triage: pending
+  summary: >-
+    Joost de Winter reports that the Contributor Profiles page counts 281 results where the
+    register held 476, that 185 registered results are missing for at least one of their
+    authors (22 at S5 and 11 at S4), for 11 people with a profile and 19 without, and traces
+    it to unresolved spans in packing/contributors/occurrences.yaml, which the profile pages
+    skip; he asks that the identity reviews be completed and the missing people added. It
+    reports no result. Triage is pending.
+  read_through: '2026-12-24T13:18:42Z'
+  results: []
+  asks:
+  - what: >-
+      Complete the pending identity reviews, so that each profile counts the registered
+      results of its person.
+    state: queued
+    source: body
+    bead: think-3gdu
+  - what: Add the people without a profile whom the issue lists.
+    state: queued
+    source: body
+    bead: think-3gdu
+  beads: [think-3gdu]
+  answer_bead: think-3gdu
+  replies: []
+  close_when: >-
+    The profiles show the missing results, or the record says why each does not, and a
+    reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
+    the issue had no comment and no label when read at 06:30Z. It reports a defect in pages
+    rendered from the record and no new item for intake, so it is not marked intake, and
+    this lane added no label; the kind is other, as for the record's earlier reports on the
+    site and its tools (#538, #550, #554). The body ends "Claude Opus 5.6 made this
+    comparison."
+
+    The issue, as stated and not checked. Its two tables give, per person, the registered
+    results missing from the profiles: with a profile, Joost de Winter 72, Evan Daniel 15,
+    Mykhailo Polkovskyi 13, Gold14526 9, Hakan Karakuş 6, Poojan Vachharajani 6, DrTorkal 4,
+    David Park 2, and Viktor Bystrov, Hiroaki Hosono and Migael Strydom 1 each; without one,
+    Özden 26, JoeGun 5, Yim 4, Sergio Fernández Rubio (GeiserX), wlo2 and zengxiaohan66-ui 3
+    each, Khalili and Gharabaghi, Michael Lingzhi Li and Ono 2 each, and cyanseek, FFMeat,
+    He, jazivxt, Lee, Mira Cult, Samanyu-dev, unnir and Yubin Kim 1 each, every row with its
+    T-ids. On the author himself: "367 of the unresolved entries have my name. 'de Winter'
+    and 'Joost de Winter' in these entries are me. The accounts JoostdeWinter and
+    JoostdeWinter641 are both mine." That is an identity statement by the person, which an
+    identity review can cite. His profile text gives T-397 as V0/C1 where the register has
+    V3/C3, and does not mention T-425, T-426 and T-429; "The levels stated on the other
+    profiles agree with the register." Layout: 21 links in his row carry the same label,
+    jlevy/squares, and five in Gold14526's; nine rows show only a name (alexchilton,
+    aqibrazadev, Hong Duc Bui, Martin Gardner, Trevor Green, Mats Gustafsson, kyleluecke,
+    Magnus Thulin and Kirill Tymchishin).
+
+    What main holds, as facts at 7bbc704904. The register has 529 entries since #1430
+    added T-477 to T-529 on 24 December; it had 476 before, the issue's figure. In
+    packing/contributors/occurrences.yaml 1,534 spans are resolved, 1,018 unresolved and 70
+    marked non-person, and 1,005 of the unresolved carry the note "Identity review
+    pending."; packing/contributors/people/ holds 90 person records, the issue's 90
+    profiles. The page's 281 and the 185 were not recomputed here, and the profiles were
+    not rendered.
+
+    Open in think-3gdu, not decided here: whether the identity reviews are done in one pass,
+    which is attribution work under attribution.md and not intake; how a person's own
+    statement of identity is recorded as evidence; the stale rung of T-397 in a profile's
+    text; and the two layout points.
+- number: 1439
+  title: 'Website review: outdated statements in the README, About page, tutorials and posters'
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: other
+  triage: pending
+  summary: >-
+    Joost de Winter's review of the site's main pages against the register: the README,
+    About page and both tutorials still treat n = 17 as unsettled and omit T-417, the
+    tutorials give T-154 as V0/C1 where the register has V3/C1, the README and About page
+    omit the main results since late November, the posters of 14 December undercount the
+    proved cases, the Visual Atlas text says "all 324 cases", Report a Result does not say
+    where to put files, and two names lose their diacritics. It reports no result. Triage
+    is pending.
+  read_through: '2026-12-24T13:33:31Z'
+  results: []
+  asks:
+  - what: >-
+      Bring the README, the About page, both tutorials and the posters up to date with the
+      register (points 1 to 3).
+    state: queued
+    source: body
+    bead: think-bne9
+  - what: >-
+      Correct the Visual Atlas text, say on Report a Result where to put files, and print
+      Karakuş and Özden with their diacritics (points 4 to 6).
+    state: queued
+    source: body
+    bead: think-bne9
+  beads: [think-bne9]
+  answer_bead: think-bne9
+  replies: []
+  close_when: >-
+    The pages are brought up to date, or the record says why a point stands, and a reply
+    records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
+    the issue had no comment and no label when read at 06:30Z. It reviews published pages
+    and reports no new item for intake, so it is not marked intake, and this lane added no
+    label. The body ends "Claude Opus 5.6 made this review."
+
+    The issue, as stated. Point 1: the case page gives s(17) as proved by DrTorkal's T-417
+    (V3/C3, 15 December), while the README ("Seventeen squares reported proved", with the
+    old lower bound 4.66044275), the About page (only the proofs of Overbeck and
+    Fitzharding), the tutorial (the verified status "remains open") and the advanced
+    tutorial (the replay of T-153 and T-154 open) do not mention it, and both tutorials give
+    V0/C1 for T-154. Point 2: the README's newest result is T-298 of 13 November and the
+    About page's the two n = 17 proofs of 12 October, leaving out T-367, T-382, T-383,
+    T-397, T-417, T-421, T-424 to T-427, T-436, T-437, T-439, T-442 and T-443 at V3/C3, and
+    T-464 at V3/C2. Point 3: the posters of 14 December count 50 proved cases for 1 to 100
+    and 82 for 1 to 324, against 57 and 121 on the case pages, and show 17, 19, 20, 31, 75
+    and 94 as open. Point 4: the Visual Atlas says "all 324 cases" and can show 1 to 1,024.
+    Point 5: Report a Result does not say where to put files; attachments could not be
+    downloaded (#1436). Point 6: "Hakan Karakuş is also printed as Karakus, and Doğa Özden
+    as Ozden, for example on the All Results page."
+
+    Spot-checked on main at 7bbc704904, as facts: README.md heads its n = 17 paragraph
+    "Seventeen squares reported proved" (line 85) and cites Guzhou0806's s(17) > 4.66044275
+    (line 100), and the newest result it links is T-298 (line 84); TUTORIAL.md says the
+    verified status "remains open" (line 277); TUTORIAL-ADVANCED.md says T-153 and T-154
+    "both remain V0/C1/S5" (lines 1775 to 1776); the register holds T-153 at V0/C1, T-154 at
+    V3/C1, T-417 at V3/C3 and T-464 at V3/C2. So points 1 and 2 hold where checked. The
+    About page, the posters, the Visual Atlas, Report a Result and All Results were not
+    rendered, and their sources (among them packing/devtools/templates/about-article.md,
+    atlas-article.md and report-results.md) were not opened.
+
+    Open in think-bne9, not decided here: the documentation pass that brings these pages up
+    to the register, a W8 pass at a block boundary (OR-7) and not intake; whether the
+    posters are regenerated now; the wording on where contributors put files, together
+    with #1436; and the spellings, which attribution.md governs.
+- number: 1440
+  title: 'Global uniqueness of the n = 5 optimum and an alternative proof of s(5) = 2 + 1/sqrt(2): registration request'
+  author: mohsensbu-jpg
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Mohsen Karimi reports, in a preprint of 14 December 2026 (preprints.org 202612.1460,
+    not peer-reviewed), that Göbel's packing is the only optimal packing of five unit
+    squares up to symmetry, with an alternative analytic proof of s(5) ≥ 2 + 1/√2 that uses
+    no unavoidable points and the central-disk theorem it rests on. A comment by Joost de
+    Winter attaches a one-page shorter proof by GPT 6.3 Astra and says the disk theorem
+    holds for every positive radius. Main holds s(5) and the local rigidity of Göbel's
+    packing at fixed side, and says global uniqueness is not established. Triage is
+    pending: both PDFs were refused, and nothing is retained, checked or registered.
+  read_through: '2026-12-24T22:48:37Z'
+  results:
+  - key: n5-uniqueness-and-alternative-proof
+    claim: >-
+      Up to the symmetries of the container, the only optimal packing of five unit squares
+      is Göbel's: four axis-parallel squares in the corners and the fifth turned 45° in the
+      centre. With it, an alternative analytic proof of s(5) ≥ 2 + 1/√2 without unavoidable
+      points, by a central-disk theorem (for 0 < r < 4 − 2√2, a unit square inside Q_L =
+      [−L/2, L/2]² that avoids the central disk of radius r forces L ≥ 2 + √2·r, with
+      equality only for the four axis-parallel corner squares) and a pigeonhole on the
+      quadrants of the five centres.
+    source: body
+    not_registered: >-
+      Triage is pending. Neither the preprint nor the attached copy was fetched, and no
+      step has been checked. Global uniqueness at n = 5 would be new to the record, which
+      says it is not established (T-014); the lower bound is a second route to T-237's
+      value. Kind, novelty against the literature and credit are the owner's (think-52j2).
+    queued: true
+    bead: think-52j2
+  - key: n5-one-page-proof-and-disk-theorem-all-radii
+    claim: >-
+      A one-page proof based on the quadrant argument, made by GPT 6.3 Astra, which also
+      shows that the central-disk theorem holds for every positive radius, with the same
+      equality cases.
+    source: https://github.com/jlevy/squares/issues/1440#issuecomment-8044767420
+    not_registered: >-
+      Triage is pending. The attachment was refused and nothing is checked. It is Joost de
+      Winter's comment on Karimi's report, not Karimi's claim; whether it is recorded with
+      his, on its own or not at all is the owner's (think-52j2).
+    queued: true
+    bead: think-52j2
+  beads: [think-52j2]
+  answer_bead: think-52j2
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body and its three comments, the
+    latest of 22:48:37Z (think-yf63, lane-a-1225); the issue had no label when read at
+    06:30Z, and this lane added the intake label. No case label exists for n = 5, and none
+    was made. The account mohsensbu-jpg (id 328887627, author association NONE) is Mohsen
+    Karimi, whose earlier issues #799, #836 and #847, upper bounds beyond 1024 by two-strip
+    constructions, this file holds. His first comment (18:59:40Z) adds his ORCID,
+    0009-0004-1055-8267, "in case it is useful for attribution", offers to clarify any
+    step, "especially the equality case in Lemma 6", and asks for a pointer if uniqueness
+    is already recorded.
+
+    Where the source is: "Optimality and Uniqueness of the Five-Square Packing via a
+    Central Disk and a Quadrant Pigeonhole", https://www.preprints.org/manuscript/202612.1460,
+    posted 14 December 2026 and "not peer-reviewed" by the issue, with a copy attached as
+    https://github.com/user-attachments/files/36818319/preprints-249708-presentation.pdf.
+    On 25 December 2026 the preprint page answered HTTP 403 (an Access Denied page from its
+    content network) and the attachment HTTP 403 from this session's proxy, one request
+    each, so no version, DOI or digest is pinned and no page was read. Stage 1 still owes
+    the pin.
+
+    The issue, as stated and not checked. The three claims are those above. "The value
+    s(5) = 2 + 1/sqrt(2), Goebel's construction, and the classical optimality proof are not
+    claimed as new. The proposed contribution is the alternative lower-bound argument, the
+    disk theorem, and especially the classification of all equality cases." The outline:
+    the disk theorem from one trigonometric inequality with its equality cases; for r = 1/2
+    the same inequality, read through the separating-axis theorem, bounds two unit squares
+    whose centres lie in a common closed quadrant; two of the five centres share a closed
+    quadrant by pigeonhole, which gives the bound; in the equality case that pair is a
+    corner square and the central diamond, and the equality case of the disk theorem forces
+    the other three squares into the other corners. "The proof is analytic; numerical
+    evaluations were used only as sanity checks." The body discloses no AI use. On novelty:
+    "I have not found a prior published proof explicitly classifying all optimal
+    five-square packings. If such a classification already exists in the literature, I
+    would be grateful for the reference". Credit: "Please credit: Mohsen Karimi".
+
+    The other comments. Joost de Winter (19:59:49Z): "Göbel's 1979 paper indeed appears to
+    leave the question of uniqueness open. GPT 6.3 Astra developed a shorter proof based on
+    your quadrant argument. Interestingly, it also shows that your central disk theorem
+    holds for any positive radius, including the same equality cases." It attaches
+    https://github.com/user-attachments/files/36820613/Squares-1440.2.pdf, which answered
+    HTTP 403 here as well. Karimi (22:48:37Z) proposes to de Winter a joint paper; it asks
+    nothing of the project.
+
+    What main holds at n = 5, as facts at 7bbc704904. s(5) = 2 + 1/√2 is proved: T-237
+    (V3/C3), Göbel's Proposition 1 and Friedman's Theorem 2, both by four unavoidable
+    points; T-238 (V0/C0) is chelokot's Lean proof, whose import think-7l2j holds. T-012
+    and T-014 (both V3/C3, kind rigidity) are the fixed-side second-order rigidity and the
+    isolation of Göbel's labelled pose, both local; T-014's notes and the rigidity note of
+    packing/frontier/n-005.md list "global uniqueness" and "any other n = 5 optimal
+    packing" among what is not established. T-261 (V3/C1) counts n = 5 among its local
+    minima. The register has a kind uniqueness, "every packing that attains s(n)
+    classified", held so far by T-112 (n = 11) and T-418 (n = 17). So the classification
+    would be new to the record if it stands, the lower bound a second route to T-237 (a
+    simplification by the stage 1 table), and the disk theorem a lemma of both. The record
+    says nothing on whether the literature holds such a classification; the issue's
+    caveat and de Winter's reading of Göbel are the only statements on it here.
+
+    Pricing: an analytic argument of a few pages, so a stage 4 mathematical review that
+    reads the preprint, with exact checks of the trigonometric inequality and of the
+    equality case of Lemma 6 where they help; no compute of note. It needs the PDF first.
+
+    Open for the owner in think-52j2, not decided: how the preprint is obtained and pinned
+    (a version, or a DOI, with a checksum); novelty against the literature; the kind, a
+    uniqueness entry and a simplification of T-237, or one entry; whether de Winter's
+    one-page proof and his disk theorem for every radius are recorded, and with what
+    credit; and the credit line, Mohsen Karimi with his ORCID.
+- number: 1443
+  title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
+  author: JoostdeWinter
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports seven upper bounds, at 304, 334, 648, 755, 757, 929 and 992,
+    from Nevska's (Jeoffrey Dewever) public Kaggle dataset of 101 exact rational packings:
+    six on Nevska's own coordinates and one, at 757, refined by GPT 6.3 Astra about 1.06e-12
+    below the Kaggle record, each below the standing side on main, with exact certificates
+    and two verifiers in an attached archive. He asks that Nevska be credited and the 757
+    refinement recorded separately. The attachment answered HTTP 403. Triage is pending:
+    nothing is retained, checked or registered.
+  read_through: '2026-12-24T20:20:50Z'
+  results:
+  - key: nevska-six-public-packings
+    claim: >-
+      s(304) ≤ 17.918005472825851902, s(334) ≤ 18.784042342658865066, s(648) ≤
+      25.899637347303005096, s(755) ≤ 27.907306470284548333, s(929) ≤
+      30.900110760234894502 and s(992) ≤ 31.909461731572973908, rounded up, by Nevska's
+      original exact rational packings, each equal to the best side of the Kaggle
+      per-puzzle leaderboard within 1e-50 by the issue.
+    source: body
+    not_registered: >-
+      Triage is pending. The certificates are only in the attachment, which answered HTTP
+      403; nothing is retained or checked. Other open reports at 304, 334, 755, 929 and 992
+      (#1279, #1362) put the order to the report-order ledger; credit is the owner's
+      (think-764l).
+    queued: true
+    bead: think-764l
+  - key: n757-refinement
+    claim: >-
+      s(757) ≤ 27.931770954392655199, rounded up, by a refinement of Nevska's packing
+      (27.931770954394278143) by GPT 6.3 Astra that changes which squares touch in a tilted
+      strip and adjusts the centres and angles, about 1.064e-12 below the Kaggle record of
+      Tyler Vigen (27.931770954393718863).
+    source: body
+    not_registered: >-
+      Triage is pending; the certificate is in the same refused attachment. Whether a
+      refinement 1.06e-12 below the best public side is a new result or a restatement is
+      option D's measure (think-b0w5), not taken; credit is the owner's (think-764l).
+    queued: true
+    bead: think-764l
+  beads: [think-764l]
+  answer_bead: think-764l
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
+    the issue had no comment and no label when read at 06:30Z (it shows an update at
+    21:12:48Z on 24 December with no comment, and one reaction), and this lane added the
+    intake label. No case label exists for these counts. The account JoostdeWinter is Joost
+    de Winter; the packings are Nevska's (Jeoffrey Dewever).
+
+    Where the material is. The attachment
+    https://github.com/user-attachments/files/36821104/Nevska-Seven-Refined.zip "contains
+    the exact .pin certificates, Witness/v2 files, verification reports, comparison tables
+    and standalone verification scripts", run by `python check_all.py`. It was requested
+    once on 25 December 2026 and answered HTTP 403 ("sessions are bound to their
+    configured repositories"), so its size, digest and contents are not measured. The
+    source behind it is Nevska's dataset,
+    https://www.kaggle.com/datasets/nevska/squares-in-squares-explorer-files ("101
+    packings, including exact rational coordinates and a verification script"), and the
+    comparison is with the Kaggle per-puzzle leaderboard notebook at scriptVersionId
+    387587130 ("version 106"). The dataset page answered HTTP 200 with a page shell, and
+    two requests to Kaggle's public API for its metadata answered HTTP 429; no version,
+    file or licence of the dataset was read, and nothing is pinned. Stage 1 owes the pin,
+    the dataset at a named version with file checksums.
+
+    The issue, as stated and not checked. "The certified upper bounds are rounded upwards.
+    All differences were calculated using the unrounded rational values. A match means
+    agreement within 1e-50." "All 101 original packings passed exact rational
+    verification. For the seven attached packings, both the center-basis verifier and the
+    independent corner verifier passed all 1,804,668 square pairs." "These results also
+    improve on #1279 for 304, 755, 757 and 992, and #1362 for 334 and 929." Credit: "Please
+    credit Nevska (Jeoffrey Dewever) for the original packings, with the additional GPT 6.3
+    Astra-based refinement recorded separately for n = 757. The earlier packing credits,
+    including Malyshev Danil and others for 757, are preserved in the attachment."
+    Licences: "Nevska has made the packings available under Apache 2.0 or CC BY 4.0. The
+    attached conversion uses CC BY 4.0." AI use: "Nevska used Claude Opus 5.5 and Gemini
+    Carbon for the original packings. GPT 6.3 Astra made the refinement for n = 757 and
+    assisted with the conversion, verification and comparisons."
+
+    What main holds at the seven counts, as facts at 7bbc704904. 304 is in the corpus: the
+    case record packing/frontier/n-304.md holds the verified upper bound
+    17.92094409334024207 (exact rational), Evan Daniel's packing certified by de Winter's
+    enclosure of #1063 (T-369, V3/C3), and the lower bound 17.63169539 (T-440). The other
+    six are beyond 324, where the standing side is the published witness of
+    corpus/n-325-1024/witnesses/v1, by its manifest.json fetched on 25 December 2026
+    (749,613 bytes, SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5, the digest of 23
+    December): 334, 18.786944251906077 (Amund Kristiansen, #798); 648, 25.899654294861666
+    (avazaku); 755, 27.907796556554374 (avazaku); 757, 27.931787796602322
+    (malyshevdanil); 929, 30.900125457916550 (avazaku); and 992, 31.909717804685148
+    (malyshevdanil), each verified on both routes, the last five Kaggle notebook packings
+    by way of evand/square-packing at 06d9a459. The issue's column "Current SquareMath"
+    agrees with these to its printed digits. The claims lie below them by about 2.939e-3
+    (304), 2.902e-3 (334), 1.695e-5 (648), 4.901e-4 (755), 1.684e-5 (757), 1.470e-5 (929)
+    and 2.561e-4 (992), by this lane's arithmetic on the printed claims against the exact
+    standing sides (at 304, against its 20-digit print).
+
+    Against other entries of this file, as facts. #1279 (queued on think-224f) lists 304,
+    755, 757 and 992 among its 183 counts, with no side recorded and no certificate read.
+    #1362's sides at 334, 18.784456694425248461423861, and at 929,
+    30.900112027112364000000119, passed both exact routes in the stage 4 review packet
+    packing/resources/web/de-winter-1358-1362-review-2026-12-23 and wait, unregistered, for
+    the partition publish of think-31o1; the claims here lie below them by about 4.144e-4
+    and 1.267e-6. 648 is in neither. None of the 53 counts of #1422 is among the seven, and
+    #1432 (34 counts, not yet in this file and another lane's) was not read here. At 304,
+    #1277's packing was withdrawn by its author as a tie with samanyu1808's public Kaggle
+    packing and is not registered. So at six of the seven counts the report-order ledger
+    has more than one open report, and at 648 this one alone. By the issue's own measure
+    six of the seven equal the leaderboard's best side, so whether the leaderboard's
+    holder at each count is Nevska or another entrant is a credit question the issue does
+    not answer.
+
+    At 757 three sides are stated: Nevska's 27.931770954394278143, the Kaggle record
+    27.931770954393718863 (Tyler Vigen), and the refinement 27.931770954392655199, which is
+    1.0637e-12 below the record and 1.6229e-12 below Nevska's by this lane's arithmetic. The
+    standing packing on main is malyshevdanil's. Under option D (think-b0w5) a
+    re-certification of a standing packing is new only if it beats its predecessor shrunk
+    to first contact; whether the refinement re-certifies Nevska's or Vigen's arrangement,
+    and its contraction margin, are not measured, and devtools.contraction_margin and
+    devtools.measure_identity need the files.
+
+    Pricing: seven Witness/v2 files on both exact routes, as the review of #1358 and #1362
+    ran on 46 counts; cheap once the archive is in hand. 304 is in the corpus, so its
+    adoption would owe the regularization runs in the same pull request (the house rule);
+    the six beyond 324 go to the partition publish.
+
+    Open for the owner in think-764l, not decided: how the attachment is obtained and
+    retained, and Nevska's dataset pinned at a version (Apache-2.0 or CC BY 4.0 as stated);
+    the report-order ledger at 304, 334, 755, 757, 929 and 992; the credit, Nevska for the
+    packings and the 757 refinement recorded separately with the earlier credits kept;
+    option D at 757; and the house at 304.
+- number: 1444
+  title: 's(43) = 7, s(248) = 16 and s(521) = 23 in Lean 4 (v1.5.1): registration request'
+  author: pj-mathematician
+  opened: '2026-12-24'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Poojan Vachharajani reports three Lean 4 theorems, s(43) = 7, s(248) = 16 (the case k =
+    16 of s(k² − 8) = k) and s(521) = 23 (the case k = 23, first reported by Tessera in
+    #1405), in folders s43, s248 and s521 of pj-mathematician/square-packing-proofs at
+    f086496c8a744ba3d31d08ccfaab34cf351f7640 (tag v1.5.1, Apache-2.0, Zenodo
+    10.5281/zenodo.25615335), each resting on the three standard axioms and on 269, 6,145
+    and 1,537 native_decide evaluations, with recorded builds of 361.5, 39 and 461
+    CPU-hours. Main holds no exact value at the three counts. Triage is pending: nothing
+    is retained, checked or registered.
+  read_through: '2026-12-24T22:57:13Z'
+  results:
+  - key: n43-exact-value-lean
+    claim: >-
+      s(43) = 7, the Lean theorem SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7:
+      45 marks after Bentz (2010), two of them left over, give 269 cases up to symmetry,
+      each excluded by a search written and proved correct in Lean and run as 269 compiled
+      evaluations (268 of runWide and one of runDeep for the case (6, 25)); the part
+      without evaluations is stated alone as isOptimal_43_of_evaluations, on the three
+      standard axioms.
+    source: body
+    not_registered: >-
+      Triage is pending. Nothing is retained, checked or run; the recorded build is 361.5
+      CPU-hours, above the owner's 40 CPU-hour item cap. Kind, rung and credit are the
+      owner's (think-6r7x).
+    queued: true
+    bead: think-6r7x
+  - key: n248-exact-value-lean
+    claim: >-
+      s(248) = 16, the case k = 16 of s(k² − 8) = k, the Lean theorem
+      H248c0.isOptimal_248 : SqPack.IsOptimal 248 16: a table of weights on lines and
+      shifted rows (Karakuş's directional selectors, with rows also at the half heights) in
+      the open square of side 16, pitch 1/20, of total mass 247484159600/997920000 =
+      247.999999599 < 248, checked by a program proved sound in Lean in 6,145 compiled
+      evaluations.
+    source: body
+    not_registered: >-
+      Triage is pending. Nothing is retained, checked or run; the recorded build is 39
+      CPU-hours. Kind, rung and credit are the owner's (think-6r7x).
+    queued: true
+    bead: think-6r7x
+  - key: n521-exact-value-lean
+    claim: >-
+      s(521) = 23, the case k = 23 of s(k² − 8) = k, the Lean theorem
+      Astra521.isOptimal_521 : SqPack.IsOptimal 521 23: a table of weights in the open
+      square of side 23 of total mass 2604939959/5000000 = 520.98799180 < 521, checked by a
+      program proved sound in Lean in 1,537 compiled evaluations; offered as a Lean proof
+      of the value Tessera reported first in #1405.
+    source: body
+    not_registered: >-
+      Triage is pending. Nothing is retained, checked or run; the recorded build is 461
+      CPU-hours, above the cap. #1405's value at this count is itself unregistered, its
+      triage pending on think-quz9; the order, and whether this is an exact value or a
+      formalization of #1405's, are the owner's (think-6r7x).
+    queued: true
+    bead: think-6r7x
+  beads: [think-6r7x]
+  answer_bead: think-6r7x
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225);
+    the issue had no comment and no label when read at 06:30Z, and this lane added the
+    intake label. No case label exists for 43, 248 or 521, and none was made, as for #1405,
+    #1416 and #1424. The account pj-mathematician (id 55710610, author association NONE)
+    is Poojan Vachharajani, whose earlier issues #1261, #1306, #1331 and #1375 this file
+    holds.
+
+    The pin, as facts, from a clone made without a checkout and without file contents
+    (`--filter=blob:none`). The tag v1.5.1 (tag object 02c2768f9f3a) points at f086496,
+    "v1.5.1: s(43) = 7, s(248) = 16 and s(521) = 23 in Lean", dated 21:30:00Z on 24
+    December 2026, by Poojan Vachharajani, one commit past 3f9048c, the read of 23 December
+    under think-5xc6. By `git diff --stat` it changes 8,993 files, 315,393 lines added and
+    9 removed: 521 files under s43/, 6,584 under s248/ and 1,885 under s521/, and README.md,
+    CITATION.cff and .zenodo.json; its message says the earlier folders are unchanged. The
+    head, 980c674917ade2f718cd2294c0753ab3517909c8 (22:56:58Z, "update zenodo doi"), changes
+    one line of README.md, the DOI badge, from 10.5281/zenodo.25553525 to
+    10.5281/zenodo.25615335, the DOI the issue gives. s43/ holds AUDIT.md, BUILD.md,
+    LICENSE, MANIFEST.sha256, PROOF.md, README.md, REVIEW.md, SOURCES.sha256,
+    THIRD_PARTY.md, lean/, outside/, receipts/, third_party/ and tools/; s248/ and s521/
+    each hold BASE.txt, CFILES.sha256, EXPECTED.txt, HEAD.txt, KIT.txt, LICENSE, LINK.txt,
+    MANIFEST.sha256, NAMES.txt, README.md, RUNS.txt, lean/, receipts/, third_party/ and
+    tools/. Read: the two commit messages, the root README's diff and the opening sections
+    of s43/README.md and s521/README.md; no Lean file was opened, nothing is retained and
+    nothing was run.
+
+    The issue, as stated and not checked. "All three theorems are at `native_decide`
+    grade. `#print axioms` reports `propext`, `Classical.choice`, `Quot.sound` and one
+    axiom for each compiled evaluation, and nothing else. The sources contain no `sorry`
+    and declare no axiom." Lean's kernel checks the geometry, the reduction to finitely
+    many cases or to a finite table of weights, the program and its soundness; the
+    compiler is trusted for the answers true. Recorded runs: 43, 361.5 CPU-hours of Lean
+    evaluation on machines of 192 virtual processors, `bash tools/run_all.sh` ending
+    "done: CHECK PASS"; 248, 39 CPU-hours, 24 minutes on 192 virtual processors,
+    `bash tools/rebuild.sh` ending "VERDICT H248c0.isOptimal_248: PROVED"; 521, 461
+    CPU-hours, 3 hours on 192, ending "VERDICT Astra521.isOptimal_521: PROVED". For 248
+    and 521 the program is compiled once from the C files Lean writes (pinned by
+    CFILES.sha256) into a shared library every evaluation loads; for 43 Lake compiles it.
+    s43/ also has "two C++ programs outside Lean that decide the same 269 cases" and
+    REVIEW.md, which s43/README.md calls the report of the reviewer, GPT-6.2 Astra, that
+    "calls itself independent, but it comes from inside this project". Lineage: for 43,
+    Bentz's marks, the set-up with left-over marks of Mira Cult as used by de Winter, wlo2
+    (#1132), M. L. Li (#1114) and FFMeat (#1357), and a search after de Winter's check.cc
+    (#1355, MIT); for 248, Karakuş's directional selectors (#1333), with new half-height
+    rows and two shift functions; for 521, "Tessera submitted the value first (#1405)";
+    the vendored Apache-2.0 library square-packing-archive (chelokot). Credit: "Poojan
+    Vachharajani (`pj-mathematician`)". AI use: "developed with AI assistance from
+    Anthropic Claude Opus 5.6, Anthropic Claude Fable 5.2 and OpenAI GPT-6.2 Astra
+    (reviewer), directed and verified by the author." The closing asks for registration
+    and says "a replay of the Lean builds can be tracked on your side".
+
+    What main holds, as facts at 7bbc704904. 43 is open: 6.94363044577 < s(43) ≤ 7, the
+    lower bound T-441's (de Winter, V3/C3), the issue's figure, and the upper the grid.
+    43 = 7² − 6, and s(k² − 6) = k is on main for k ≥ 9 only (T-424 to T-427), so the case
+    k = 7 is new; its consequences by monotonicity, 44 to 49, are on main already (T-252
+    at 44, among others). 248 is open: 15.9645 ≤ s(248) ≤ 16 (T-441, the case record
+    packing/frontier/n-248.md), above T-458's s(k² − 8) > k − 0.95/k, 15.940625 at k = 16; no other report
+    of s(248) = 16 is in this file. 521 is beyond 324: 22.9589 ≤ s(521) ≤ 23 (T-441, with
+    T-458 giving 22.958696 at k = 23), and the standing side is the grid, 23, in the
+    partition's manifest of 25 December 2026. The family s(k² − 8) = k in this file: #1399,
+    k ≥ 24 (think-bqrb); #1405, k = 23 (think-quz9); #1416, k = 22 (think-5gtf); #1424, k =
+    19, 20 and 21 (think-6vw5); none registered, all with triage pending. This issue adds k
+    = 16 and a second certificate at k = 23.
+
+    Against #1405, as facts. #1405 (Tessera868, 22:59:56Z on 23 December) claims s(521) =
+    23 by a covering measure of mass 40277894071985/77309411328 = 520.9960001 checked by
+    asa.jp's verify_exact.c; its attachments were refused, and its stage 4 review on main
+    ran without the witness (think-85jv). This issue's table at side 23 has mass
+    520.98799180, so it is not Tessera's, its checker is the Lean program and not asa.jp's,
+    and it is public in a repository. Earlier Lean registrations of this author's native
+    and kernel proofs stand at V0/C1 pending a replay: T-428, T-444, T-466 (s(38),
+    native_decide grade, kind optimality) and T-467.
+
+    Pricing, from the issue's figures. A full rebuild is 361.5 + 39 + 461 CPU-hours; the
+    kernel part of s(43) "builds in a few minutes". A replay of s43 or s521 is above the
+    owner's 40 CPU-hour item cap and goes to a validation bead; s248's 39 CPU-hours is
+    within it, and still a computation in CPU-hours, which this pass does not start. Routes that decide the certificates without
+    Lean's compiler: a clean-room cover checker for the tables of 248 and 521, as the review
+    of #1261 ran for s(190) in 91.82 s of wall time, and for 43 the two C++ programs
+    outside Lean, which are the author's. A static audit of the Lean sources, for `sorry`,
+    axioms and the statement, is cheap.
+
+    The watch read of pj-mathematician/square-packing-proofs through 980c674 in
+    intake-watch.yaml names think-6r7x. Open for the owner in think-6r7x, not decided: the
+    kind and rung of three native_decide-grade proofs, with T-466 as precedent; the replay
+    plan under the cap and which independent route decides each certificate; for 521, the
+    order against #1405 and whether one exact value is recorded with two proofs; the
+    credit, the author's with Bentz's marks, de Winter's search, Karakuş's selectors and
+    chelokot's library named; and retention of a release of about 9,000 files.
