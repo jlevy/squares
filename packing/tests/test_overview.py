@@ -2638,7 +2638,7 @@ def test_every_record_link_is_on_main_or_a_site_page(overview: overview_data.Ove
         for link in result.records:
             assert (
                 link.url.startswith(f"{REPO_URL}/blob/{DEFAULT_BRANCH}/")
-                or link.url == "frontier.html"
+                or link.url in {"frontier.html", "asymptotics.html"}
                 or re.fullmatch(r"cases/\d+\.html", link.url)
             ), (result.id, link)
 
@@ -6459,6 +6459,8 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
             label = html.escape(link.label)
             if link.url == "frontier.html":
                 label = "Finite Frontier"
+            elif link.url == "asymptotics.html":
+                label = "Asymptotic Frontier"
             elif match := re.fullmatch(r"cases/(\d+)\.html", link.url):
                 label = "Case record, " + overview_data.math_html(f"n = {match.group(1)}")
             elif match := re.fullmatch(r"evidence (\d+)", link.label):
