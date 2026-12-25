@@ -5,7 +5,7 @@ title: "Import JoostdeWinter: s(20) > 99/20 = 4.95, a raised lower bound by Bent
 kind: task
 status: open
 priority: 1
-version: 10
+version: 11
 delegate: null
 labels:
   - result-import
@@ -16,7 +16,7 @@ child_order_hints:
 hold: blocked
 hold_until: null
 created_at: 2026-11-20T21:09:45.773Z
-updated_at: 2026-12-25T06:52:21.033Z
+updated_at: 2026-12-25T09:14:50.353Z
 started_at: 2026-11-20T22:43:14.476Z
 ---
 Issue jlevy/squares#1055 (Joost de Winter, 2026-11-20T19:58:09Z): s(20) > 99/20 = 4.95, against the case page's 393/80 = 4.9125 (Hosono) and the 4.912808 of his own #1039 and #1042, which the issue says this supersedes at 20.
@@ -47,3 +47,5 @@ The source is pinned and the issue already carries intake. Retention and the val
 blocked_on: think-uu1r, think-8x11
 
 2026-12-25 lane-c-1225 (think-omsn, intake pass think-sy2r; read against main 7bbc704904, deployment 8829560214 checked): did not post the follow-up #1055 owes after the author's comment of 16 December ("Closing as superseded by #1227: s(20) = 5 is now proved and registered (T-397)."). The draft says the review, replay and registration of the s(20) > 99/20 claim "remain open on think-6ul3" and that the other claims stay blocked on think-guls, and does not mention T-397, which main registers at V3/C3 and which supersedes every reported bound below 5; the entry's note leaves whether the author's close withdraws those results, and what reply it is owed, to this bead, think-guls and the owner. That decision belongs in the record before a reply is rendered. Hold on think-uu1r unchanged.
+
+2026-12-25 lane-h-1225 (think-jwrg, intake pass think-sy2r; local branch lane/h, not yet merged): #1055's entry in packing/campaign/result-requests.yaml now names T-397 (#1227, s(20) = 5, V3/C3 on main since 15 December 2026) in each of its four unregistered results, as implying them, with the author's close of 16 December as superseded by #1227. The results stay queued on this bead and think-guls: this bead's note of 13 December leaves to the owner, #1227 being accepted, whether 99/20 and 99951/20000 are registered as history or their imports closed, and no record gives that decision. So neither bead is closed and the hold is unchanged. The follow-up #1055 owes is rendered from main with check_requests --draft 1055 after the change merges.
