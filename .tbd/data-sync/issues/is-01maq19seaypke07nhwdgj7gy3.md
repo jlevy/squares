@@ -3,15 +3,19 @@ type: is
 id: is-01maq19seaypke07nhwdgj7gy3
 title: "Import Joost de Winter: s(281) > 278171/16384 = 16.978210, s(315) > 73467/4096 = 17.936279 and s(316) > 147411/8192 = 17.994506 by board weights and a C checker, JoostdeWinter/square-packing three_lower_bounds_dec25 at 4a6ea01 (first in acb23a7); 281 and 316 below #1447's exact claims (no issue)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-n-1225b
 labels:
   - result-import
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-25T16:42:14.858Z
-updated_at: 2026-12-25T16:42:14.858Z
+updated_at: 2026-12-25T17:05:41.039Z
+started_at: 2026-12-25T17:05:41.039Z
 ---
 A result in a watched repository with no issue, found by the post-merge sweep of 25 December 2026 (main f259be8078) and opened by lane-k-1225b under think-sy2r: the runbook's disposition for it is an import bead and then a packet at the head (Intake Sources, watched repositories; stage 0). Nothing on GitHub reports it; nothing is retained, checked or run.
 
