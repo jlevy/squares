@@ -9,6 +9,22 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-25"></a>
+
+### 2026-12-25
+
+<a id="changelog-entry-vachharajani-t530-t531-s43-s248-lean"></a>
+
+#### Reported Lean 4 Proofs of $s(43) = 7$ and $s(248) = 16$ (T-530, T-531)
+
+Significance S5: Registers as reported Poojan Vachharajani’s Apache-2.0 Lean 4 proofs (issue 1444, release v1.5.1) that s(43) = 7, the case k = 7, and s(248) = 16, the case k = 16 of s(k squared minus 8) = k (T-530 and T-531, V0/C0, S5), each met by the grid with squares left out; both rest on compiled evaluations (269 and 6,145, recorded at 361.5 and 39 CPU-hours) that no one here has replayed, so counts 43 and 248 stay open on the verified lane at T-441.
+
+[Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) reports Lean 4 proofs that $s(43) = 7$ (`T-530`) and $s(248) = 16$ (`T-531`), both `S5`, each met by the square grid with squares left out. Both are registered as reported (`V0/C0`): the source is retained at release `v1.5.1`, and neither proof has been rebuilt or reviewed here.
+
+**Reported, retained, not yet rebuilt (`V0/C0`).** For 43 squares (`T-530`), W. Bentz’s 45 marks give 269 cases up to symmetry, each excluded by a search program proved correct in Lean and run as 269 `native_decide` evaluations (361.5 CPU-hours by the source). For 248 squares (`T-531`), a weight table in the square of side 16 of total mass below 248, after H. Karakuş’s directional selectors, is checked by a program proved sound in Lean in 6,145 evaluations (39 CPU-hours). Both theorems trust Lean’s compiler and runtime for those answers as well as its kernel. The packet keeps 989 source files at `f086496`; each folder’s manifest holds, and no retained Lean file contains `sorry`, `admit` or an `axiom` declaration. The verified lanes stay at `T-441` ($6.94363044577 < s(43) \le 7$, $15.9645 \le s(248) \le 16$) until a replay or review lands. The release’s third claim, $s(521) = 23$, which issue 1405 reported first, waits on the owner’s decision on order and kind.
+
+Issues, PRs and supporting records: [Issue \#1444](https://github.com/jlevy/squares/issues/1444) · [PR \#1445](https://github.com/jlevy/squares/pull/1445).
+
 <a id="changelog-date-2026-12-23"></a>
 
 ### 2026-12-23
