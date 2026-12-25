@@ -51600,7 +51600,10 @@ issues:
     issue, while replies_due asks for it on a closed one too (think-k64d). The coordinator
     edited the comment at 17:04:08Z to add "Owned by `think-785i`." after T-448's next
     rung, the drafts' own wording, and changed nothing else; the reply as recorded is the
-    edited one.
+    edited one. At 17:40:51Z it was edited again, after review A of pull request 1451
+    (A7), to carry a visible note above its footer, as the record's earlier in-place edits
+    do: "(Edited 25 December 2026, 17:04Z: names the bead that owns T-448's validation,
+    `think-785i`. Nothing else changed.)". The note is the only change of that edit.
   closed: '2026-12-20'
 - number: 1318
   title: 'Smaller certified upper bounds for n = 544, 581 and 902'
@@ -53048,7 +53051,19 @@ issues:
     requested)"; that item''s prose of 23 December stands. No rung, status, bound or credit
     moves, and nothing of the source is retained: whether to retain it now that it carries
     a licence, the other half of F4 (no tag), and the questions above stay with
-    think-94pq.'
+    think-94pq.
+
+    Added on 25 December 2026 after review A of pull request 1451 (A5 and A6; think-b4g8 and
+    think-reda, under think-810u). The News item ffmeat-t465-s28-lean-reported changes after
+    all: its rationale no longer calls licence clarification pending, and its details no
+    longer name clarifying the licence as a next step and close with a dated sentence that
+    FFMeat added the MIT licence at c3952fcc, so its prose of 23 December does not stand as
+    the paragraph above says. T-465''s claim reads "answering F4" where it read "per F4". The
+    final reply of 06:45:58Z still names "resolving licence terms (F4)" among what remains,
+    a step this pull request retires from T-465''s next_rung, so a follow-up saying so is
+    posted on this issue after the pull request merges (stage 7). `check_requests --report`
+    lists none due because replies_due compares days, and so takes the author''s comment of
+    15:34:09Z as answered by the reply of the same morning (think-piw4, noted on think-k64d).'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -59726,10 +59741,10 @@ issues:
     source: body
     not_registered: >-
       Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. The order against a Kaggle score the issue says came first without
-      public coordinates is owner decision 21 (think-oz4f, #1418's think-d0nk), and whether
-      JoostdeWinter641 and JoostdeWinter are recorded as one author is owner decision 17
-      (think-zp5u, think-bpb5, think-3gdu); both are the owner's (think-9g32).
+      checked here. How a Kaggle score the issue says came first without public
+      coordinates counts in the report order (think-oz4f, #1418's think-d0nk), and whether
+      JoostdeWinter641 and JoostdeWinter are recorded as one author (think-zp5u,
+      think-bpb5, think-3gdu), are the owner's (think-9g32).
     queued: true
     bead: think-9g32
   beads: [think-9g32]
@@ -59743,8 +59758,8 @@ issues:
     The account JoostdeWinter641 (user id 142662415, author association NONE) opened #1365
     and #1366 too; the commit it links is by Joost de Winter (31475448, the account
     JoostdeWinter), and on #1365 at 07:48:36Z that account wrote "Yes, both accounts are
-    mine". Whether the two are recorded as one author is owner decision 17 and is not
-    decided here.
+    mine". Whether the two are recorded as one author is decision 17 of the owner's list on
+    pull request 1451 and is not decided here.
 
     The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
     16:33Z. The issue links https://github.com/JoostdeWinter/square-packing/tree/main/n295_dec25,
@@ -59806,9 +59821,10 @@ issues:
     So no other report stands between the start and this claim, which is below every
     member of the standing side; what is left is the Kaggle score, which the issue calls a
     tie reached first and for which no coordinates are public. How such a score counts is
-    owner decision 21 (think-oz4f), the question #1418 (think-d0nk) and #1448 left open at
-    their counts. By the issue the arrangement starts from no packing of 295, so it is not
-    a re-certification of main's packing; devtools.measure_identity was not run.
+    decision 21 of the owner's list on pull request 1451 (think-oz4f), the question #1418
+    (think-d0nk) and #1448 left open at their counts. By the issue the arrangement starts
+    from no packing of 295, so it is not a re-certification of main's packing;
+    devtools.measure_identity was not run.
 
     Pricing: one Witness/v2 file of 295 squares and 43,365 pairs over Q(√2) on main's two
     exact routes for a number field (packing-witness verify, through sqpack.field, and
