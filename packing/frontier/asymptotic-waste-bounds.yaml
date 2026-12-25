@@ -151,7 +151,7 @@ upper_bounds:
       transcription carried until 2026-10-02 (D-515) is not in its PDF.
   - id: A-004
     actor: W
-    regime: "All large x (best explicit constant, 2016 arXiv preprint; pending Karakuş 6e51f3b claims 1800 L^{3/5} for L >= 2000^5)"
+    regime: "All large x (best explicit constant, 2016 arXiv preprint; pending A-045 claims 1800 L^{3/5} for L >= 2000^5)"
     display_bound: "W(x) \\le (16\\sqrt{2} + 38)\\,x^{5/8}"
     effectiveness: explicit
     standing: historical
@@ -1725,7 +1725,7 @@ pending_intake:
     source_ref: "Hakkush-07/square-packing@8be3389 (GridThreshold.lean; issue #1245 comment 1); later pin 6e51f3b4 (OrientationThreshold.lean)"
     bead: think-unl7
     issue: 1245
-    status_note: "Unregistered and unreviewed; awaits its own intake packet and Stage 4 mathematical and Lean review before entering verified bounds. Keep the conditional upper bound at 8be3389 distinct from the later unconditional upper claim at 6e51f3b4 (A-045)."
+    status_note: "Not yet reviewed or registered. At 8be3389 the upper bound assumes the O(x^{3/5}) waste estimate; the unconditional upper claim is in the later commit 6e51f3b4 (A-045)."
 
   - id: A-045
     actor: W
@@ -1736,7 +1736,7 @@ pending_intake:
     date: "2026-12-22"
     source_ref: "Hakkush-07/square-packing@6e51f3b4fa4dfd233ae5b3d99cdba45ed1c8ac5a (Orientations.lean, OrientationThreshold.lean)"
     bead: think-c2ve
-    status_note: "Tracked in intake-watch.yaml under think-c2ve; unregistered, unimported, and unreviewed. Successful verification would supply explicit constants for W_2(L) = O(L^{2/3}), W_3(L) = O(L^{3/5}), and the sharp unrestricted 3/5 exponent (Q-005, Q-021); retains pending evidence grade until Stage 4 mathematical and Lean replay."
+    status_note: "Not yet imported, reviewed or registered. If it holds, it supplies explicit constants for W_2(L) = O(L^{2/3}), W_3(L) = O(L^{3/5}), and the sharp unrestricted 3/5 exponent (Q-005, Q-021)."
 
   - id: A-046
     actor: c_star
@@ -1747,7 +1747,7 @@ pending_intake:
     date: "2026-12-24"
     source_ref: "Hakkush-07/square-packing@e00f2f5c7b7fa3924c8d628f318e2586b1ad5581"
     bead: think-c2ve
-    status_note: "Tracked in intake-watch.yaml under think-c2ve (read from git log/diff summary only on 2026-12-24); not imported, nothing checked, nothing run. Awaits owner import decision and Stage 4 review."
+    status_note: "Read only from the commit log and diff summary on 24 December 2026; nothing imported, checked or run."
 
   - id: A-033
     actor: W
@@ -1758,7 +1758,8 @@ pending_intake:
     date: "2026-12-12"
     source_ref: "Hakkush-07/square-packing@79e7a2e"
     bead: think-s786
-    status_note: Tracked in intake-watch.yaml under think-s786; unregistered and unreviewed (also tracks revised diagonal-mode W(k + 1/2) Lean proof 7390ca3 under think-nxp7).
+    # Also tracks the revised diagonal-mode W(k + 1/2) Lean proof 7390ca3 (think-nxp7).
+    status_note: "Not yet reviewed or registered."
 
   - id: A-034
     actor: c_star
@@ -1769,7 +1770,7 @@ pending_intake:
     date: "2026-10-18"
     source_ref: "evand/square-packing@13da782"
     bead: think-pf37
-    status_note: Tracked under think-pf37; superseded numerically everywhere on k >= 3*10^5 by Hosono's uniform ceil(25 K^{3/8}) - 2 (#1249), retained as historical Lean milestone context.
+    status_note: "Hosono's uniform ceil(25 K^{3/8}) - 2 (A-024) is smaller at every k >= 3*10^5; kept as an earlier Lean milestone."
 
   - id: A-043
     actor: W
@@ -1780,7 +1781,7 @@ pending_intake:
     date: "2026-12-14"
     source_ref: "evand/square-packing@c314477a (AboveInt/ExplicitCoarse.lean)"
     bead: think-ubio
-    status_note: Tracked in intake-watch.yaml under think-ubio; first reported explicit-constant Lean lower bound of Roth-Vaughan order sqrt(k). Unregistered and unreviewed; awaits intake and Stage 4 Lean review.
+    status_note: "The first reported Lean lower bound of Roth-Vaughan order sqrt(k) with an explicit constant. Not yet reviewed or registered."
 
   - id: A-044
     actor: W
@@ -1791,7 +1792,7 @@ pending_intake:
     date: "2026-11-10"
     source_ref: "TheSnakeFang/squarepack-certs@be93eb16 (wedge/, DOI 10.5281/zenodo.24099178)"
     bead: think-0fa1
-    status_note: Tracked in intake-watch.yaml under think-0fa1 as an AI-assisted draft note without formal or program certificates; unregistered and unreviewed.
+    status_note: "An AI-assisted draft note without formal or program certificates. Not yet reviewed or registered."
 
 related_results:
   - id: A-025
