@@ -36,13 +36,25 @@ properties:
         actor: {enum: [W, c_star, s, structural, adjacent]}
         title: {type: string, minLength: 1}
         statement: {type: string, minLength: 1}
+        table_bound: {type: string, minLength: 1}
+        display_equation:
+          type: object
+          additionalProperties: false
+          required: [display]
+          properties:
+            prefix: {type: string}
+            display: {type: string, minLength: 1}
+            suffix: {type: string}
+        popover_prose: {type: string, minLength: 1}
         status:
           enum:
             - open_conjecture
             - open_question
             - pending_review
+            - partially_resolved
             - settled
             - disproved
+            - reported_disproved
             - known_context
         scope:
           enum:
@@ -68,7 +80,7 @@ properties:
         related_ids:
           type: array
           uniqueItems: true
-          items: {type: string, pattern: '^(A|G|E|T)-[0-9]{3}$'}
+          items: {type: string, pattern: '^(A|G|E|T)-[0-9]{3,}$'}
         review_artifacts:
           type: array
           uniqueItems: true

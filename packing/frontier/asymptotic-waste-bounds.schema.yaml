@@ -13,28 +13,42 @@ type: object
 additionalProperties: false
 required: [quantity, definition, open_problem, upper_bounds, lower_bounds, relevance_to_small_n]
 $defs:
-  rungs:
-    type: object
-    additionalProperties: false
-    required: [V, C]
-    properties:
-      V: {type: integer, minimum: 0, maximum: 5}
-      C: {type: integer, minimum: 0, maximum: 5}
-      S: {type: integer, minimum: 1, maximum: 5}
   actor:
     enum: [W, c_star, s, adjacent]
   effectiveness:
     enum: [explicit, effective_in_principle, ineffective, none]
   standing:
     enum: [current, historical, erroneous, pending_intake]
+  evidence_class:
+    enum: [elementary, analytic, literature, review_audited, unreviewed_report]
+    description: >
+      Non-rung evidence classification for rows without load-bearing `result_ids`.
+      Rows with `result_ids` derive V/C/S rungs directly from `results.yaml` and must
+      not set `evidence_class`; hand-typed `rungs` are forbidden on every row.
   result_ids:
     type: array
     uniqueItems: true
-    items: {type: string, pattern: '^T-[0-9]{3}$'}
+    items: {type: string, pattern: '^T-[0-9]{3,}$'}
   contributors:
     type: array
     uniqueItems: true
     items: {type: string, pattern: '^[a-z0-9-]+$'}
+  contributor_roles:
+    type: object
+    additionalProperties:
+      enum: [author, formalization, verification, correction]
+    description: Optional role overrides keyed by contributor slug for profile credits.
+  display_equation:
+    type: object
+    additionalProperties: false
+    required: [display]
+    description: >
+      Optional full-size display-math equation for detail popovers (replaces any
+      renderer-side override table so statement and display form stay side by side).
+    properties:
+      prefix: {type: string}
+      display: {type: string, minLength: 1}
+      suffix: {type: string}
 properties:
   quantity: {type: string}
   definition: {type: string}
@@ -52,6 +66,9 @@ properties:
         actor: {$ref: '#/$defs/actor'}
         regime: {type: string, minLength: 1}
         display_bound: {type: string, minLength: 1}
+        table_bound: {type: string, minLength: 1}
+        display_equation: {$ref: '#/$defs/display_equation'}
+        short_title: {type: string, minLength: 1}
         bound: {type: string, minLength: 1}
         exponent:
           type: number
@@ -64,6 +81,7 @@ properties:
             belongs in deficiency_upper_bounds, which has no such floor.
         authors: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"], description: Path under resources/, without extension.}
@@ -73,11 +91,12 @@ properties:
           description: Present only on a bound whose published proof is known to be flawed.
         effectiveness: {$ref: '#/$defs/effectiveness'}
         standing: {$ref: '#/$defs/standing'}
-        rungs: {$ref: '#/$defs/rungs'}
+        evidence_class: {$ref: '#/$defs/evidence_class'}
         review_artifact: {type: string, minLength: 1}
         issue: {type: integer, minimum: 1}
         lean_ref: {type: string, minLength: 1}
         result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
         note: {type: string}
   lower_bounds:
     type: array
@@ -95,6 +114,9 @@ properties:
         actor: {$ref: '#/$defs/actor'}
         regime: {type: string, minLength: 1}
         display_bound: {type: string, minLength: 1}
+        table_bound: {type: string, minLength: 1}
+        display_equation: {$ref: '#/$defs/display_equation'}
+        short_title: {type: string, minLength: 1}
         bound: {type: string, minLength: 1}
         exponent:
           type: [number, "null"]
@@ -102,6 +124,7 @@ properties:
         side_condition: {type: string}
         authors: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"]}
@@ -121,11 +144,12 @@ properties:
             this dataset exists to prevent.
         effectiveness: {$ref: '#/$defs/effectiveness'}
         standing: {$ref: '#/$defs/standing'}
-        rungs: {$ref: '#/$defs/rungs'}
+        evidence_class: {$ref: '#/$defs/evidence_class'}
         review_artifact: {type: string, minLength: 1}
         issue: {type: integer, minimum: 1}
         lean_ref: {type: string, minLength: 1}
         result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
         corollary: {type: string}
         complementary_case: {type: string}
         note: {type: string}
@@ -146,6 +170,9 @@ properties:
         actor: {$ref: '#/$defs/actor'}
         regime: {type: string, minLength: 1}
         display_bound: {type: string, minLength: 1}
+        table_bound: {type: string, minLength: 1}
+        display_equation: {$ref: '#/$defs/display_equation'}
+        short_title: {type: string, minLength: 1}
         bound: {type: string, minLength: 1}
         exponent:
           type: number
@@ -157,6 +184,7 @@ properties:
         side_condition: {type: string, minLength: 1}
         authors: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"]}
@@ -172,11 +200,12 @@ properties:
             the source gives none.
         effectiveness: {$ref: '#/$defs/effectiveness'}
         standing: {$ref: '#/$defs/standing'}
-        rungs: {$ref: '#/$defs/rungs'}
+        evidence_class: {$ref: '#/$defs/evidence_class'}
         review_artifact: {type: string, minLength: 1}
         issue: {type: integer, minimum: 1}
         lean_ref: {type: string, minLength: 1}
         result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
         corollary: {type: string}
         complementary_case: {type: string}
         note: {type: string}
@@ -194,7 +223,7 @@ properties:
             current window rests on a frozen comparison. The linked result must
             attribute this row's source_key.
           properties:
-            result: {type: string, pattern: '^T-[0-9]{3}$'}
+            result: {type: string, pattern: '^T-[0-9]{3,}$'}
             review_bead: {type: string, pattern: '^think-[a-z0-9]{4}$'}
             assessment:
               type: object
@@ -242,19 +271,24 @@ properties:
         id: {type: string, pattern: '^A-[0-9]{3}$'}
         direction: {enum: [upper, lower]}
         display_bound: {type: string, minLength: 1}
+        table_bound: {type: string, minLength: 1}
+        display_equation: {$ref: '#/$defs/display_equation'}
+        short_title: {type: string, minLength: 1}
         regime: {type: string, minLength: 1}
         exponent: {type: [number, "null"]}
         authors: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         effectiveness: {$ref: '#/$defs/effectiveness'}
         standing: {$ref: '#/$defs/standing'}
-        rungs: {$ref: '#/$defs/rungs'}
+        evidence_class: {$ref: '#/$defs/evidence_class'}
         review_artifact: {type: string, minLength: 1}
         issue: {type: integer, minimum: 1}
         lean_ref: {type: string, minLength: 1}
         result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
         note: {type: string, minLength: 1}
   fixed_deficit_families:
     type: array
@@ -271,15 +305,17 @@ properties:
         deficit: {type: integer, minimum: 0}
         theorem_range: {type: string, minLength: 1}
         small_k_status: {type: string, minLength: 1}
-        standing: {enum: [verified, reported, partial, open]}
-        rungs: {$ref: '#/$defs/rungs'}
+        standing: {enum: [verified, elementary, reported, partial, open]}
+        evidence_class: {$ref: '#/$defs/evidence_class'}
         proof_route: {type: string, minLength: 1}
         result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
         review_artifacts:
           type: array
           uniqueItems: true
           items: {type: string, minLength: 1}
         contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
         note: {type: string, minLength: 1}
   pending_intake:
     type: array
@@ -290,13 +326,18 @@ properties:
     items:
       type: object
       additionalProperties: false
-      required: [id, actor, claim, authors, date, source_ref, status_note]
+      required: [id, actor, short_label, claim, authors, date, source_ref, status_note]
       properties:
         id: {type: string, pattern: '^A-[0-9]{3}$'}
         actor: {$ref: '#/$defs/actor'}
+        short_label:
+          type: string
+          minLength: 1
+          description: Short neutral label for site tables and contributor profile links (without raw claim text).
         claim: {type: string, minLength: 1}
         authors: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
         date: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$'}
         source_ref: {type: string, minLength: 1}
         bead: {type: string, pattern: '^think-[a-z0-9]{4}$'}
@@ -315,11 +356,17 @@ properties:
           pattern: '^A-[0-9]{3}$'
           description: Optional pointer when a legacy row has its canonical displayed record in another section.
         actor: {$ref: '#/$defs/actor'}
+        table_bound: {type: string, minLength: 1}
+        short_title: {type: string, minLength: 1}
         result: {type: string}
         authors: {type: array, minItems: 1, items: {type: string}}
         contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
         year: {type: [integer, "null"]}
         source_key: {type: string}
         local: {type: [string, "null"]}
         standing: {$ref: '#/$defs/standing'}
+        evidence_class: {$ref: '#/$defs/evidence_class'}
+        result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
         note: {type: string}

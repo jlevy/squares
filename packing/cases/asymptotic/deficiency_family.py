@@ -79,6 +79,10 @@ BIBLIOGRAPHY = ROOT / "resources/bibliography.yaml"
 SECTION = "deficiency_upper_bounds"
 #: The least k from which every k is decided by `tail_holds` rather than one by one.
 TAIL = 91
+#: First k from which Hosono's uniform Theorem 1 strictly beats every competitor forever.
+HOSONO_TAIL = 145_265
+#: First k where the continuous inequality 25 k^{3/8} < 4 sqrt(2k - 7) holds algebraically.
+HOSONO_TAIL_CERT = 145_534
 AMS = "[Arslanov et al.]"
 FANG = "[Fang excess theorem 2026-10-13]"
 RYU = "[squarepacker k2-minus-c-upper 2026]"
@@ -341,6 +345,148 @@ def tail_holds(k: int = TAIL) -> bool:
     return 722 * k > 34266 and 19 * k > 159 and (19 * k - 159) ** 2 > 168**2 * (k - 4)
 
 
+def hosono_tail_holds(k: int = HOSONO_TAIL) -> bool:
+    """Whether Hosono's Theorem 1 strictly beats Daniel and Fang Theorem A for all k' >= k.
+
+    For k' >= HOSONO_TAIL_CERT, 25 (k')^{3/8} < 4 sqrt(2k' - 7), equivalently
+    65536 (2k' - 7)^4 > 25^8 (k')^3; dividing by (k')^3 yields 65536 (2 - 7/k')^4 k' > 25^8,
+    which is strictly increasing for k' > 7/2. Every k' in [k, HOSONO_TAIL_CERT] is
+    decided directly in exact integers."""
+    if k < 7:
+        return False
+    cert_k = max(k, HOSONO_TAIL_CERT)
+    if 65_536 * (2 * cert_k - 7) ** 4 <= (25**8) * (cert_k**3):
+        return False
+    return all(
+        wand125_theorem_1(n) < min(daniel_layers(n), fang_theorem_a.theorem_a(n))
+        for n in range(k, cert_k + 1)
+    )
+
+
+def leader_summary(*, upper_k: int = 1_000_000) -> dict[str, Any]:
+    """Exact recomputed crossover and leader summary for theorem-wide c*(k) upper bounds.
+
+    Emits the canonical crossovers and counts used by the Asymptotic Frontier page, its
+    captions, and the register consistency tests so no hand-typed number drifts."""
+    if upper_k < HOSONO_TAIL_CERT:
+        raise ValueError(f"upper_k must be at least {HOSONO_TAIL_CERT}, got {upper_k}")
+    if not hosono_tail_holds(HOSONO_TAIL):
+        raise FamilyError(f"Hosono tail lemma does not hold from k = {HOSONO_TAIL}")
+
+    t163_strict: list[int] = []
+    t163_ties: list[int] = []
+    for k in range(15, TAIL):
+        t163_val = fang.theorem_two(k)
+        others = min(
+            ryu_theorem_1_3(k),
+            daniel_layers(k),
+            fang_theorem_a.theorem_a(k),
+            wand125_theorem_1(k),
+        )
+        if t163_val < others:
+            t163_strict.append(k)
+        elif t163_val == others:
+            t163_ties.append(k)
+
+    fang_a_first_sole = next(
+        k
+        for k in range(7, TAIL)
+        if fang_theorem_a.theorem_a(k)
+        < min(
+            daniel_layers(k),
+            ryu_theorem_1_3(k),
+            wand125_theorem_1(k),
+            *([] if k < 15 else [fang.theorem_two(k)]),
+        )
+    )
+
+    hosono_beats_daniel_first: int | None = None
+    daniel_last_strict_vs_hosono = 0
+    daniel_last_tie_vs_hosono = 0
+    fang_a_last_strict_vs_hosono = 0
+    fang_a_last_tie_vs_hosono = 0
+    hosono_first_global_tie: int | None = None
+    hosono_first_strict_global_lead: int | None = None
+    last_non_hosono_global = 0
+    hosono_beats_ryu14_first: int | None = None
+    last_non_hosono_ryu14 = 0
+    hosono_beats_daniel_ks: list[int] = []
+
+    for k in range(7, HOSONO_TAIL_CERT + 1):
+        h = wand125_theorem_1(k)
+        d = daniel_layers(k)
+        fa = fang_theorem_a.theorem_a(k)
+        r14 = fang.ryu(k)
+        if h < r14:
+            if hosono_beats_ryu14_first is None:
+                hosono_beats_ryu14_first = k
+        else:
+            last_non_hosono_ryu14 = k
+        if h < d:
+            if hosono_beats_daniel_first is None:
+                hosono_beats_daniel_first = k
+            hosono_beats_daniel_ks.append(k)
+        elif d < h:
+            daniel_last_strict_vs_hosono = k
+        else:
+            daniel_last_tie_vs_hosono = k
+        if fa < h:
+            fang_a_last_strict_vs_hosono = k
+        elif fa == h:
+            fang_a_last_tie_vs_hosono = k
+        best_other = min(d, fa)
+        if h == best_other and hosono_first_global_tie is None:
+            hosono_first_global_tie = k
+        if h < best_other:
+            if hosono_first_strict_global_lead is None:
+                hosono_first_strict_global_lead = k
+        else:
+            last_non_hosono_global = k
+
+    hosono_wins_vs_daniel_through_last_daniel_win = sum(
+        1 for k in hosono_beats_daniel_ks if k <= daniel_last_strict_vs_hosono
+    )
+
+    fang_a_wins = 0
+    daniel_wins = 0
+    ties = 0
+    for k in range(7, upper_k):
+        a = fang_theorem_a.theorem_a(k)
+        b = daniel_layers(k)
+        if a < b:
+            fang_a_wins += 1
+        elif b < a:
+            daniel_wins += 1
+        else:
+            ties += 1
+
+    return {
+        "t163_strict_runs": _runs(t163_strict),
+        "t163_ties_with_daniel": t163_ties,
+        "fang_a_first_sole_lead": fang_a_first_sole,
+        "hosono_first_beats_ryu_1_4": hosono_beats_ryu14_first,
+        "hosono_always_beats_ryu_1_4_from": last_non_hosono_ryu14 + 1,
+        "hosono_first_beats_daniel": hosono_beats_daniel_first,
+        "hosono_wins_vs_daniel_through_daniel_last_win": (
+            hosono_wins_vs_daniel_through_last_daniel_win
+        ),
+        "daniel_last_strict_win_vs_hosono": daniel_last_strict_vs_hosono,
+        "daniel_last_tie_vs_hosono": daniel_last_tie_vs_hosono,
+        "fang_a_last_strict_win_vs_hosono": fang_a_last_strict_vs_hosono,
+        "fang_a_last_tie_vs_hosono": fang_a_last_tie_vs_hosono,
+        "hosono_first_global_tie": hosono_first_global_tie,
+        "hosono_first_strict_global_lead": hosono_first_strict_global_lead,
+        "hosono_permanent_strict_lead_from": last_non_hosono_global + 1,
+        "hosono_tail_certified_from": HOSONO_TAIL_CERT,
+        "daniel_vs_fang_a_range": [7, upper_k - 1],
+        "daniel_vs_fang_a_counts": {
+            "fang_a_wins": fang_a_wins,
+            "daniel_wins": daniel_wins,
+            "ties": ties,
+        },
+    }
+
+
 def _collapsed(value: object) -> str:
     return " ".join(str(value).split()) if value is not None else ""
 
@@ -489,7 +635,15 @@ def load() -> tuple[dict[str, Any], dict[str, object]]:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    parser.parse_args(argv)
+    parser.add_argument(
+        "--summary",
+        action="store_true",
+        help="Emit the exact recomputed crossover and leader table as JSON and exit.",
+    )
+    args = parser.parse_args(argv)
+    if args.summary:
+        print(json.dumps(leader_summary(), indent=2, sort_keys=True))
+        return 0
     ledger, dated = load()
     failed = False
     for result, recorded, recomputed in recorded_assessments(ledger, dated):
