@@ -72,7 +72,7 @@ The most significant since August 2026:
   splitting-field Galois group $S_{18}$), open questions, and documented historical
   errata. None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4`
   record (mechanized evidence, two retained adversarial reviews, and a retained human
-  oversight record), and separately all 2025–2026 asymptotic results are unrefereed
+  oversight record), and separately all 2025–2026 asymptotic bounds are unrefereed
   preprints or repositories.
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
@@ -114,8 +114,8 @@ The most significant since August 2026:
   [T-444](packing/frontier/RESULTS.md) at `V0/C1`), and added uniform $c = 8$ shrinkage
   lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`), joined by
   unregistered exact reviews for `#1399` ($k \ge 24$, native Lean evaluations replayed
-  locally), `#1416` ($k = 22$, complete local C checker replay), and `#1405` (reported
-  $k = 23$, witness unavailable to that review).
+  locally) and `#1416` ($k = 22$, complete local C checker replay).
+  `#1405` and a later Lean release report $k = 23$; neither has been checked here.
 - **Seventeen, eighteen, and nineteen squares settled:** on 15 December 2026 DrTorkal
   proved that John Bidwell’s 1998 packing is optimal, establishing
   $s(17) = 4.67553009360455\ldots$ at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
