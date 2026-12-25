@@ -397,3 +397,19 @@ def test_math_correctness_review_invariants() -> None:
     assert "68073/547596200" in q_by_id["Q-025"]["current_state"]
     assert r"k \ge 2" in q_by_id["Q-012"]["statement"]
     assert "(2k - 1)^2 + 4" in above_by_id["A-030"]["display_bound"]
+
+    # Round 5 invariants: weak ceiling in G-019, 0.4877 in Q-016, no m-collision in Q-021,
+    # G-016 formalization role for Hosono, and fixed_deficit_families verified rung guard.
+    assert r"\le 38200/9977" in theorems_by_id["G-019"]["table_bound"]
+    assert "0.4877" in q_by_id["Q-016"]["current_state"]
+    assert "(b + 1)" in q_by_id["Q-021"]["current_state"]
+    assert theorems_by_id["G-016"]["contributor_roles"]["hiroaki-hosono"] == "formalization"
+
+    bad_asym = copy.deepcopy(asym)
+    bad_asym["fixed_deficit_families"][0]["standing"] = "verified"
+    bad_asym["fixed_deficit_families"][0]["result_ids"] = []
+    bad_asym["fixed_deficit_families"][0]["evidence_class"] = "elementary"
+    errs = validate_schemas.asymptotic_register_checks(
+        bad_asym, general_doc=gen, questions_doc=qs
+    )
+    assert any("standing 'verified' requires load-bearing result_ids" in e for e in errs)

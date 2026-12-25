@@ -110,7 +110,7 @@ questions:
       - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
       - docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md
 
-  # --- Actor 1 (W): Wasted Space Open Questions ---
+  # --- Regime 1 (W): Wasted Space Open Questions ---
   - id: Q-004
     actor: W
     title: Effective lower constant for W(k + 1/2) >= c k^{3/5}
@@ -228,7 +228,7 @@ questions:
       for real (a, b) remains open.
     related_ids: [G-001, G-024, E-001, T-427]
 
-  # --- Actor 2 (c*): Deficiency Open Questions ---
+  # --- Regime 2 (c*): Deficiency Open Questions ---
   - id: Q-010
     actor: c_star
     title: Effective k^{3/8} lower constant and limiting ratio c*(k) / k^{3/8}
@@ -367,7 +367,7 @@ questions:
       - docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
       - docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md
 
-  # --- Actor 3 (s): Row Behavior & Plateaus ---
+  # --- Regime 3 (s): Row Behavior & Plateaus ---
   - id: Q-015
     actor: s
     title: Sharp above-integer exponent for delta_k = s(k^2 + 1) - k
@@ -414,7 +414,8 @@ questions:
       Couzo index, the Göbel centered-square plateau delta_k <= 5/sqrt(2) - 3 ~= 0.53553 holds
       across k = 8..24 and breaks at k = 25 (n = 626, side 27/2 + 17 sqrt(2)/2 ~= 25.5208,
       credited in the archived Kingbird catalogue to David Ellsworth, Jan 2025), then remains
-      at 0.5208 for k = 25..41 before dropping to 0.4880 at k = 42.
+      at 0.5208 for k = 25..41 before dropping to 0.4877 at k = 42 (0.4880 in the
+      superseded archived Kingbird table).
     dynamic_metric: n2_bracket
     related_ids: [A-028, G-003, G-010, T-395, T-494]
 
@@ -466,7 +467,7 @@ questions:
     attributed_to: Squares Project (X-049 F1-F3); Evan Daniel (problems.html §5)
     current_state: >
       All known fixed-shape 45-degree families (Göbel, Friedman) are transient (X-049): Joost
-      de Winter (#1270, V3/C3, awaiting n > 324 registration under think-31o1) beat Göbel's
+      de Winter (#1270, review-audited, awaiting n > 324 registration under think-31o1) beat Göbel's
       centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)),
       while Ellsworth's first win over a Göbel diagonal strip (a = 44, n = 2043) was a one-off
       optimization. Göbel's strips have linear waste coefficient kappa ~= 1 (waste ~= kappa k);
@@ -503,7 +504,7 @@ questions:
 
   - id: Q-021
     actor: structural
-    title: Bounded-orientation waste W_m(k + beta) and unbounded angle diversity
+    title: Bounded-orientation waste and unbounded angle diversity
     statement: "\\text{For } \\le m \\text{ orientations (mod } \\pi/2\\text{) and fixed } \\beta \\in (0, 1)\\text{: } m \\ge 2 \\text{ answered negatively } (W_2(k+\\beta) = O(k^{2/3})); \\ m = 1, \\text{ sharp exponent per fixed } m, \\text{ and } \\mathrm{OptimaNeedManyAngles} \\text{ remain open.}"
     table_bound: "m \\ge 2\\text{: } W_2(k+\\beta) = O(k^{2/3}) \\text{ (no linear waste); } m = 1,\\; \\text{sharp exponent per } m, \\text{ & angle diversity open.}"
     status: partially_resolved
@@ -511,21 +512,21 @@ questions:
     attributed_to: Evan Daniel (problems.html §4, 2026)
     current_state: >
       Split between m >= 2 (answered negatively) and m = 1 / sharp exponents / OptimaNeedManyAngles
-      (still open). For m >= 2 orientations modulo pi/2: linear waste W_m(k + beta) = Omega(k)
-      is FALSE. A single-tilt band construction using only two orientations (0 and one tilt
-      theta satisfying (m + 1) cos theta + sin theta <= m + beta, with a perpendicular band in
-      the same orientation class modulo pi/2, end triangles filled by upright squares, and an
-      upright (k - m)^2 core — the first level of Erdős-Graham 1975 and matching Kearney-Shiu
-      2002 §5) wastes tan theta ~= sqrt(2(1 - beta)/m) per tilted column and gives
-      W_2(k + beta) = O(k^{2/3}) at m ~= k^{2/3} (independently verified in exact rational
+      (still open). For m >= 2 orientations modulo π/2: linear waste W_m(k + β) = Ω(k)
+      is FALSE. A single-tilt band construction of width b squares using only two orientations
+      (0 and one tilt θ satisfying (b + 1) cos θ + sin θ <= b + β, with a perpendicular band in
+      the same orientation class modulo π/2, end triangles filled by upright squares, and an
+      upright (k - b)^2 core — the first level of Erdős-Graham 1975 and matching Kearney-Shiu
+      2002 §5) wastes tan θ ~= sqrt(2(1 - β)/b) per tilted column and gives
+      W_2(k + β) = O(k^{2/3}) at b ~= k^{2/3} (independently verified in exact rational
       arithmetic at L = 100.5, 200.5, 500.5 with 2 orientation classes beating the upright
       grid, contradicting FewAnglesWasteLinearly in Conjectures.lean for every m >= 2).
-      Classical linear Omega(k) waste applies specifically to Göbel's and Friedman's fixed-shape
+      Classical linear Ω(k) waste applies specifically to Göbel's and Friedman's fixed-shape
       45-degree families (X-049), not to single-tilt bands or Karimi's variable-tilt L-families
-      (G-026). Open parts: (1) m = 1 (upright grid gives W_1(k + beta) <= 2 beta k + beta^2,
-      and at beta = 0.9 rotated 45-degree diamonds strictly beat the upright grid while still
-      wasting Theta(k); whether W_1(k + beta) = Omega(k) for every beta in (0, 1) is open);
-      (2) the sharp exponent alpha_m in W_m(k + beta) = Theta(k^{alpha_m}) for each fixed
+      (G-026). Open parts: (1) m = 1 (upright grid gives W_1(k + β) <= 2βk + β^2,
+      and at β = 0.9 rotated 45-degree diamonds strictly beat the upright grid while still
+      wasting Θ(k); whether W_1(k + β) = Ω(k) for every β in (0, 1) is open);
+      (2) the sharp exponent α_m in W_m(k + β) = Θ(k^{α_m}) for each fixed
       m >= 2 (two orientations achieve 2/3, and in pending intake A-045 / think-c2ve,
       Hakan Karakuş's unreviewed Lean commit 6e51f3b4 claims explicit W_2(L) <= 36 L^{2/3}
       for L >= 4,000,000^3 and W_3(L) <= 1800 L^{3/5} for L >= 2000^5); and

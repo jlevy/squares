@@ -46,7 +46,7 @@ theorems:
     display_equation:
       display: "s(N) \\ge \\frac{1}{2} + \\sqrt{N - \\lfloor\\sqrt{N}\\rfloor + \\frac{1}{4}} > \\sqrt{N}"
       suffix: "\\text{For every non-square } N \\ge 8."
-    scope: Every non-square integer N >= 8 (plus rectangle bound nu(a, b) < ab - max(Delta(a), Delta(b)) for a, b >= 3)
+    scope: Every non-square integer N >= 8 (plus rectangle bound ν(a, b) < ab − max(Δ(a), Δ(b)) for a, b >= 3)
     authors: [Hakan Karakuş]
     contributors: [hakan-karakus]
     year: 2026
@@ -119,7 +119,7 @@ theorems:
     status: literature
     evidence_class: literature
     repo_refs: [packing/resources/papers/el-moumni-1999-optimal-packings-unit-squares.raw.md]
-    note: Published Proposition 3 holds independently of the defects recorded in Theorem 1 (E-007).
+    note: Published Proposition 3 holds independently of the defects recorded in Theorem 1 (E-007); registered entry T-484 bundles Theorem 1 alongside Propositions 2–3, so G-004 stays classified as literature rather than linking T-484 as a load-bearing verification rung.
 
   - id: G-005
     theme: universal_bounds
@@ -210,7 +210,7 @@ theorems:
       - packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md
       - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
       - docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
-    note: "Historical backfill T-470 (s(10) = 3 + 1/sqrt(2), V3/C0), T-472 (exact Q(sqrt(2)) replays at n = 38, 40, 52, 65, 82, V3/C3), and T-501 (Göbel 1979 Table 1, V3/C0) supply direct registered Göbel records. In the retained Couzo index (packing/resources/web/couzo-issue763-2026-10-23/), the Göbel centered-square plateau delta_k <= 5/sqrt(2) - 3 ~= 0.53553 holds across k = 8..24, breaking at k = 25 (n = 626, side 27/2 + 17 sqrt(2)/2 ~= 25.5208, credited in the archived Kingbird catalogue to David Ellsworth, Jan 2025). Every fixed-shape 45-degree family wastes linear area Omega(k) and is provably beaten by O(x^{3/5}) constructions for large n (X-049): Joost de Winter (#1270, V3/C3, awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), far below Ellsworth's win over the a = 44 diagonal strip at n = 2043. Separately, Gold14526 (T-450 / #1286 Claim C3, V3/C3, S2) proved that fixing 29 Göbel staircase cells at n = 38 forces the restricted threshold 6 + 1/sqrt(2)."
+    note: "Historical backfill T-470 (s(10) = 3 + 1/sqrt(2), V3/C0), T-472 (exact Q(sqrt(2)) replays at n = 38, 40, 52, 65, 82, V3/C3), and T-501 (Göbel 1979 Table 1, V3/C0) supply direct registered Göbel records. In the retained Couzo index (packing/resources/web/couzo-issue763-2026-10-23/), the Göbel centered-square plateau delta_k <= 5/sqrt(2) - 3 ~= 0.53553 holds across k = 8..24, breaking at k = 25 (n = 626, side 27/2 + 17 sqrt(2)/2 ~= 25.5208, credited in the archived Kingbird catalogue to David Ellsworth, Jan 2025). Every fixed-shape 45-degree family wastes linear area Omega(k) and is provably beaten by O(x^{3/5}) constructions for large n (X-049): Joost de Winter (#1270, review-audited, awaiting n > 324 registration under think-31o1) beat Göbel's centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)), far below Ellsworth's win over the a = 44 diagonal strip at n = 2043. Separately, Gold14526 (T-450 / #1286 Claim C3, V3/C3, S2) proved that fixing 29 Göbel staircase cells at n = 38 forces the restricted threshold 6 + 1/sqrt(2)."
 
   - id: G-011
     theme: construction_families
@@ -276,8 +276,8 @@ theorems:
     statement: "\\text{The splitting fields of } s(11) \\text{ and } s(17) \\text{ have Galois groups } S_8 \\text{ and } S_{18} \\text{ (non-solvable)}; \\text{ record exact sides reach } S_{26910} \\text{ at } n = 304."
     table_bound: "\\text{Splitting field of } s(11) \\text{ has group } S_8\\text{, } s(17) \\text{ has } S_{18}\\text{; records reach } S_{26910} \\ (n = 304)."
     scope: Exact optimal s(11) (T-060 V3/C3; S_8 verified in X-050 FIB-C08) and s(17) (T-420 V3/C3) plus exact best-known algebraic sides T-410 (V3/C2), T-415..T-416 (V3/C1)
-    authors: [DrTorkal, John Bidwell, Joost de Winter]
-    contributors: [drtorkal, john-bidwell, joost-de-winter]
+    authors: [Walter Trump, Manasseh Ahmed, Joshua Levy, DrTorkal, John Bidwell, Joost de Winter]
+    contributors: [walter-trump, manasseh-ahmed, joshua-levy, drtorkal, john-bidwell, joost-de-winter]
     year: 2026
     status: verified
     result_ids: [T-060, T-420, T-410, T-415, T-416]
@@ -313,6 +313,8 @@ theorems:
     scope: "Exact optimal moduli classifications for n = 11 (T-060 V3/C3, T-112 V3/C2, partial Lean T-452 V0/C1) and n = 17 (T-417..T-419 V3/C3)"
     authors: [Walter Trump, Manasseh Ahmed, Joshua Levy, DrTorkal, Hiroaki Hosono]
     contributors: [walter-trump, manasseh-ahmed, joshua-levy, drtorkal, hiroaki-hosono]
+    contributor_roles:
+      hiroaki-hosono: formalization
     year: 2026
     status: verified
     result_ids: [T-060, T-112, T-417, T-418, T-419]
@@ -356,7 +358,7 @@ theorems:
     theme: duality_and_obstructions
     title: 1-body point-depth ceiling and torus-relaxation obstruction
     statement: "\\text{Point covers cannot certify any side } \\ge \\tfrac{38200}{9977} \\approx 3.8288 < s(11); \\quad s_{\\mathrm{torus}}(11) \\le \\tfrac{11}{3} < s(11), \\ s_{\\mathrm{torus}}(17) \\le 4.25 < s(17)."
-    table_bound: "\\text{Point-cover ceiling } < 38200/9977 < s(11); \\ s_{\\mathrm{torus}}(11) \\le 11/3 < s(11)"
+    table_bound: "\\text{Point-cover ceiling } \\le 38200/9977 < s(11); \\ s_{\\mathrm{torus}}(11) \\le 11/3 < s(11)"
     display_equation:
       display: "\\begin{aligned} \\text{Point covers cannot certify side } &\\ge \\frac{38200}{9977} \\approx 3.8288 < s(11) \\approx 3.8771, \\\\ s_{\\mathrm{torus}}(11) &\\le \\frac{11}{3} < s(11), \\qquad s_{\\mathrm{torus}}(17) \\le 4.25 < s(17).\\end{aligned}"
     scope: Analytical method obstructions for pure 1-body point-depth covers (X-027 witness upper bound 38200/9977) and seamless torus relaxations (X-050); no formal register entry
