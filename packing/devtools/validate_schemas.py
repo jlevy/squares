@@ -324,6 +324,52 @@ def cross_checks() -> list[str]:
     return errs
 
 
+def _rung_int(label: object) -> int | None:
+    if (
+        isinstance(label, str)
+        and len(label) >= 2
+        and label[0] in {"V", "C"}
+        and label[1:].isdigit()
+    ):
+        return int(label[1:])
+    return None
+
+
+def derive_row_rungs(
+    row: Mapping[str, Any],
+    results_by_id: Mapping[str, Mapping[str, Any]],
+) -> dict[str, int] | None:
+    """Derive conservative V/C/S rungs from a row's load-bearing ``result_ids``.
+
+    Rule (E8): ``V = min(V)``, ``C = min(C)``, and ``S = max(S)`` across the registered
+    results named in ``row["result_ids"]``. Returns ``None`` when the row names no
+    load-bearing registered results (or when any referenced id is missing)."""
+    result_ids = row.get("result_ids") or []
+    if not result_ids:
+        return None
+    v_vals: list[int] = []
+    c_vals: list[int] = []
+    s_vals: list[int] = []
+    for rid in result_ids:
+        record = results_by_id.get(str(rid))
+        if record is None:
+            return None
+        v_num = _rung_int(record.get("verification"))
+        c_num = _rung_int(record.get("confirmation"))
+        if v_num is None or c_num is None:
+            return None
+        v_vals.append(v_num)
+        c_vals.append(c_num)
+        sig = record.get("significance")
+        score = sig.get("score") if isinstance(sig, Mapping) else sig
+        if isinstance(score, int):
+            s_vals.append(score)
+    out: dict[str, int] = {"V": min(v_vals), "C": min(c_vals)}
+    if s_vals:
+        out["S"] = max(s_vals)
+    return out
+
+
 def asymptotic_register_checks(
     asymptotic_doc: Mapping[str, Any] | None = None,
     *,
@@ -355,8 +401,17 @@ def asymptotic_register_checks(
         return ["open-questions: root document must be a mapping"]
 
     results_doc = safe_load((FRONTIER / "results.yaml").read_text(encoding="utf-8"))
-    known_results = {row["id"] for row in results_doc["results"]}
+    results_by_id = {row["id"]: row for row in results_doc["results"]}
+    known_results = set(results_by_id)
     known_people = {path.stem for path in CONTRIBUTORS.glob("*.md")}
+    case_rigidity: dict[int, str | None] = {}
+    for case in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        doc = safe_load(case.read_text(encoding="utf-8").split("---\n")[1])
+        packing = doc["packing"]
+        rig = packing.get("rigidity")
+        case_rigidity[int(packing["n"])] = (
+            str(rig["property"]) if isinstance(rig, Mapping) and rig.get("property") else None
+        )
     repo_root = REPO.resolve()
 
     asym_ids: list[str] = []
@@ -476,16 +531,75 @@ def asymptotic_register_checks(
     known_related_ids = asym_canonical_ids | set(gen_ids) | known_results
 
     for where, row in asym_rows + gen_rows + q_rows:
+        if "rungs" in row:
+            errs.append(f"{where}: hand-typed rungs are forbidden; derive V/C from result_ids")
+        result_ids = list(row.get("result_ids") or [])
+        alt_result_ids = list(row.get("alternate_result_ids") or [])
         errs.extend(
             f"{where}: unknown result_id {rid}"
-            for rid in (row.get("result_ids") or [])
+            for rid in result_ids
             if rid not in known_results
         )
         errs.extend(
+            f"{where}: unknown alternate_result_id {rid}"
+            for rid in alt_result_ids
+            if rid not in known_results
+        )
+        overlap = sorted(set(result_ids) & set(alt_result_ids))
+        if overlap:
+            errs.append(f"{where}: result_ids and alternate_result_ids overlap: {overlap}")
+        is_alias = bool(row.get("canonical_id"))
+        is_non_evidence_section = where.startswith(
+            ("asymptotic.pending_intake:", "general-theorems.errata:", "open-questions:")
+        )
+        if not is_alias and not is_non_evidence_section:
+            has_results = bool(result_ids)
+            has_ev_class = bool(row.get("evidence_class"))
+            if has_results and has_ev_class:
+                errs.append(
+                    f"{where}: rows with result_ids derive V/C rungs "
+                    "and must not set evidence_class"
+                )
+            if not has_results and not has_ev_class:
+                errs.append(
+                    f"{where}: rows without result_ids must declare a non-rung evidence_class"
+                )
+        if where.startswith("general-theorems:") and not where.startswith(
+            "general-theorems.errata:"
+        ):
+            if row.get("status") == "verified":
+                derived = derive_row_rungs(row, results_by_id)
+                if not result_ids or derived is None or derived["V"] < 3 or derived["C"] < 1:
+                    errs.append(
+                        f"{where}: status 'verified' requires load-bearing result_ids "
+                        "with derived V >= 3 and C >= 1"
+                    )
+            for claim in row.get("rigidity_claims") or []:
+                if not isinstance(claim, Mapping):
+                    continue
+                n_val = claim.get("n")
+                prop = claim.get("property")
+                if not isinstance(n_val, int) or n_val not in case_rigidity:
+                    errs.append(f"{where}: rigidity_claims references unknown case n={n_val!r}")
+                elif case_rigidity[n_val] != prop:
+                    errs.append(
+                        f"{where}: rigidity_claims n={n_val} states {prop!r}, "
+                        f"but n-{n_val:03d}.md records {case_rigidity[n_val]!r}"
+                    )
+        contributors = list(row.get("contributors") or [])
+        errs.extend(
             f"{where}: unknown contributor {slug!r}"
-            for slug in (row.get("contributors") or [])
+            for slug in contributors
             if slug not in known_people
         )
+        roles = row.get("contributor_roles") or {}
+        if isinstance(roles, Mapping):
+            unknown_role_slugs = sorted(set(roles) - set(contributors))
+            if unknown_role_slugs:
+                errs.append(
+                    f"{where}: contributor_roles names slugs not in contributors: "
+                    f"{unknown_role_slugs}"
+                )
         review_paths: list[str] = []
         if row.get("review_artifact"):
             review_paths.append(str(row["review_artifact"]))

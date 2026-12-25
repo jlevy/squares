@@ -107,12 +107,13 @@ def test_open_questions_cite_evan_daniel_and_erdos_106() -> None:
     assert "https://www.erdosproblems.com/106" in urls
     by_id = {q["id"]: q for q in doc["questions"]}
     assert by_id["Q-001"]["status"] == "disproved"
-    assert by_id["Q-025"]["status"] == "disproved"
+    assert by_id["Q-021"]["status"] == "partially_resolved"
+    assert by_id["Q-025"]["status"] == "reported_disproved"
     assert any(q.get("dynamic_metric") == "first_open_plateau" for q in doc["questions"])
     assert any(q.get("dynamic_metric") == "c_star_staircase" for q in doc["questions"])
 
 
-def test_schema_rejects_missing_id_empty_rungs_and_duplicate_array_items() -> None:
+def test_schema_rejects_missing_id_hand_typed_rungs_and_duplicate_array_items() -> None:
     asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
     asym_validator = _validator("asymptotic-waste-bounds.schema.yaml")
 
@@ -120,19 +121,30 @@ def test_schema_rejects_missing_id_empty_rungs_and_duplicate_array_items() -> No
     del bad_no_id["upper_bounds"][0]["id"]
     assert list(asym_validator.iter_errors(bad_no_id))
 
+    # E8: hand-typed rungs are rejected by the schema on every section.
     bad_rungs = copy.deepcopy(asym)
-    bad_rungs["lower_bounds"][0]["rungs"] = {}
+    bad_rungs["lower_bounds"][0]["rungs"] = {"V": 5, "C": 5, "S": 5}
     assert list(asym_validator.iter_errors(bad_rungs))
 
     bad_dupes = copy.deepcopy(asym)
     bad_dupes["lower_bounds"][0]["contributors"] = ["hakan-karakus", "hakan-karakus"]
     assert list(asym_validator.iter_errors(bad_dupes))
 
+    # E26: pending_intake requires neutral short_label.
+    bad_pending = copy.deepcopy(asym)
+    del bad_pending["pending_intake"][0]["short_label"]
+    assert list(asym_validator.iter_errors(bad_pending))
+
+    # E35: 4-digit T-1000 result IDs are accepted by schema patterns.
+    four_digit = copy.deepcopy(asym)
+    four_digit["upper_bounds"][0]["result_ids"] = ["T-1000"]
+    assert list(asym_validator.iter_errors(four_digit)) == []
+
     gen = _load_without_softschema("general-theorems.yaml")
     gen_validator = _validator("general-theorems.schema.yaml")
 
     bad_gen_rungs = copy.deepcopy(gen)
-    bad_gen_rungs["theorems"][0]["rungs"] = {"S": 3}
+    bad_gen_rungs["theorems"][0]["rungs"] = {"V": 3, "C": 3}
     assert list(gen_validator.iter_errors(bad_gen_rungs))
 
     bad_gen_theme = copy.deepcopy(gen)
@@ -144,6 +156,45 @@ def test_schema_rejects_missing_id_empty_rungs_and_duplicate_array_items() -> No
     bad_q = copy.deepcopy(qs)
     bad_q["questions"][0]["related_ids"] = ["A-013", "A-013"]
     assert list(q_validator.iter_errors(bad_q))
+
+
+def test_cross_checks_enforce_e1_rigidity_e8_rungs_and_e26_roles() -> None:
+    """Negative tests for Review E1 (rigidity_claims), E8 (derived rungs), and E26 (roles)."""
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    gen = _load_without_softschema("general-theorems.yaml")
+    qs = _load_without_softschema("open-questions.yaml")
+
+    # E1: claiming n=40 is locally-rigid contradicts n-040.md (rigidity.property: undetermined).
+    bad_gen = copy.deepcopy(gen)
+    g15 = next(row for row in bad_gen["theorems"] if row["id"] == "G-015")
+    g15["rigidity_claims"] = [{"n": 40, "property": "locally-rigid"}]
+    # E8: status='verified' with no result_ids fails, and hand-typed rungs fail.
+    g06 = next(row for row in bad_gen["theorems"] if row["id"] == "G-006")
+    g06["status"] = "verified"
+    g06["rungs"] = {"V": 3, "C": 3}
+    # E26: contributor_roles referencing a slug absent from contributors fails.
+    g02 = next(row for row in bad_gen["theorems"] if row["id"] == "G-002")
+    g02["contributor_roles"]["evan-daniel"] = "verification"
+
+    bad_asym = copy.deepcopy(asym)
+    # E8: row with result_ids cannot also set evidence_class; row without result_ids needs it.
+    bad_asym["upper_bounds"][0]["evidence_class"] = "literature"
+    a09 = next(row for row in bad_asym["lower_bounds"] if row["id"] == "A-009")
+    del a09["evidence_class"]
+    # E8: overlapping result_ids and alternate_result_ids fail.
+    a17 = next(row for row in bad_asym["deficiency_upper_bounds"] if row["id"] == "A-017")
+    a17["alternate_result_ids"] = ["T-163"]
+
+    errs = validate_schemas.asymptotic_register_checks(
+        bad_asym, general_doc=bad_gen, questions_doc=qs
+    )
+    assert any("rigidity_claims n=40 states 'locally-rigid'" in e for e in errs)
+    assert any("status 'verified' requires load-bearing result_ids" in e for e in errs)
+    assert any("hand-typed rungs are forbidden" in e for e in errs)
+    assert any("contributor_roles names slugs not in contributors" in e for e in errs)
+    assert any("must not set evidence_class" in e for e in errs)
+    assert any("must declare a non-rung evidence_class" in e for e in errs)
+    assert any("result_ids and alternate_result_ids overlap" in e for e in errs)
 
 
 def test_cross_checks_reject_missing_id_bypass_and_invalid_references() -> None:
@@ -256,43 +307,93 @@ def test_no_unquoted_yaml_hash_truncation(data_file: str) -> None:
 
 
 def test_math_correctness_review_invariants() -> None:
-    """Guards key corrections from think-10om / think-lp4u across the three registers."""
+    """Guards Review E and computed mathematical invariants across the three registers."""
+    from cases.asymptotic import deficiency_family as family  # noqa: PLC0415
+
     asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
     gen = _load_without_softschema("general-theorems.yaml")
     qs = _load_without_softschema("open-questions.yaml")
+    results_doc = yaml.safe_load((FRONTIER / "results.yaml").read_text(encoding="utf-8"))
+    results_by_id = {row["id"]: row for row in results_doc["results"]}
 
+    upper_by_id = {row["id"]: row for row in asym["upper_bounds"]}
+    lower_by_id = {row["id"]: row for row in asym["lower_bounds"]}
+    defic_by_id = {row["id"]: row for row in asym["deficiency_upper_bounds"]}
     pending_by_id = {row["id"]: row for row in asym["pending_intake"]}
     above_by_id = {row["id"]: row for row in asym["above_integer_bounds"]}
     fixed_by_id = {row["id"]: row for row in asym["fixed_deficit_families"]}
+    related_by_id = {row["id"]: row for row in asym["related_results"]}
     theorems_by_id = {row["id"]: row for row in gen["theorems"]}
     errata_by_id = {row["id"]: row for row in gen["errata"]}
     q_by_id = {row["id"]: row for row in qs["questions"]}
 
-    # think-m52h: G-002 reflects T-180 V3/C3 via T-456
-    assert theorems_by_id["G-002"]["status"] == "verified"
-    assert theorems_by_id["G-002"]["rungs"] == {"V": 3, "C": 3, "S": 4}
-    assert "T-456" in theorems_by_id["G-002"]["result_ids"]
+    # E8: zero hand-typed rungs anywhere; rungs derive conservatively from results.yaml.
+    assert validate_schemas.derive_row_rungs(theorems_by_id["G-002"], results_by_id) == {
+        "V": 3,
+        "C": 3,
+        "S": 4,
+    }
+    assert validate_schemas.derive_row_rungs(fixed_by_id["A-038"], results_by_id) == {
+        "V": 3,
+        "C": 0,
+        "S": 4,
+    }
+    assert validate_schemas.derive_row_rungs(upper_by_id["A-006"], results_by_id) == {
+        "V": 3,
+        "C": 1,
+        "S": 5,
+    }
+    assert validate_schemas.derive_row_rungs(upper_by_id["A-007"], results_by_id) == {
+        "V": 3,
+        "C": 1,
+        "S": 4,
+    }
+    assert "T-498" in related_by_id["A-025"]["result_ids"]
+    assert "T-493" in lower_by_id["A-008"]["result_ids"]
+    assert "T-499" in above_by_id["A-029"]["result_ids"]
+    assert "T-500" in above_by_id["A-029"]["result_ids"]
+    assert "T-480" in theorems_by_id["G-020"]["result_ids"]
 
-    # think-t34s: A-030 carries the exact T-083 radical, not an O(k^{-3}) remainder
-    assert "O(k^{-3})" not in above_by_id["A-030"]["display_bound"]
-    assert "(2k - 1)^2 + 4" in above_by_id["A-030"]["display_bound"]
+    # E1: G-015 rigidity claims match n-005, n-028, n-040 case records.
+    g15_claims = {c["n"]: c["property"] for c in theorems_by_id["G-015"]["rigidity_claims"]}
+    assert g15_claims == {5: "locally-rigid", 28: "locally-rigid", 40: "undetermined"}
 
-    # think-mt3q: Q-012 restricted to k >= 2
-    assert r"k \ge 2" in q_by_id["Q-012"]["statement"]
+    # E3: Karimi split out of G-011 into standalone G-026 (not transient, 5,601 counts).
+    assert theorems_by_id["G-011"]["authors"] == ["Erich Friedman"]
+    assert theorems_by_id["G-026"]["authors"] == ["Mohsen Karimi"]
+    assert theorems_by_id["G-026"]["status"] != "transient"
+    assert "5,601" in theorems_by_id["G-026"]["scope"]
 
-    # think-ob6y: pending explicit Karakuş 6e51f3b4 claims surfaced under pending_intake
+    # E9/E12: deficiency_family.leader_summary() matches A-019, A-020, and A-024 regimes.
+    summary = family.leader_summary()
+    assert f"{summary['hosono_first_beats_daniel']:,}" in defic_by_id["A-019"]["regime"]
+    assert f"{summary['daniel_last_strict_win_vs_hosono']:,}" in defic_by_id["A-019"]["regime"]
+    assert f"{summary['daniel_last_tie_vs_hosono']:,}" in defic_by_id["A-019"]["regime"]
+    assert f"{summary['fang_a_last_strict_win_vs_hosono']:,}" in defic_by_id["A-020"]["regime"]
+    assert f"{summary['fang_a_last_tie_vs_hosono']:,}" in defic_by_id["A-020"]["regime"]
+    assert f"{summary['hosono_first_global_tie']:,}" in defic_by_id["A-024"]["regime"]
+    assert f"{summary['hosono_first_strict_global_lead']:,}" in defic_by_id["A-024"]["regime"]
+    assert f"{summary['hosono_permanent_strict_lead_from']:,}" in defic_by_id["A-024"]["regime"]
+
+    # E15: no stale "NOT IN THE REGISTER" notes remain in asymptotic-waste-bounds.yaml.
+    raw_asym = (FRONTIER / "asymptotic-waste-bounds.yaml").read_text(encoding="utf-8")
+    assert "NOT IN THE REGISTER" not in raw_asym
+
+    # E16: E-001/002/004 no longer refuted; E-008 separates D-304 from archive slips.
+    assert errata_by_id["E-001"]["status"] == "proof_flawed"
+    assert errata_by_id["E-002"]["status"] == "proof_flawed"
+    assert errata_by_id["E-004"]["status"] == "unproved"
+    assert errata_by_id["E-008"]["defect_ids"] == ["D-304"]
+
+    # E14 / E26 / E28 / E29 / E30 / E31: pending hypotheses, authors, years, and citations.
+    assert "more than k^2" in pending_by_id["A-032"]["claim"]
     assert "A-045" in pending_by_id
-    assert "1800 L^{3/5}" in pending_by_id["A-045"]["claim"]
-    assert "36 L^{2/3}" in pending_by_id["A-045"]["claim"]
-
-    # think-58m8: Erdős #106 rational check recorded cleanly in Q-025
+    assert "A-046" in pending_by_id
+    assert theorems_by_id["G-012"]["authors"] == ["Greg Martin"]
+    assert theorems_by_id["G-022"]["year"] == 2022
+    assert "Göbel" not in q_by_id["Q-003"]["attributed_to"]
+    assert "Conjecture 6.21" not in q_by_id["Q-007"]["current_state"]
+    assert "T-464" in q_by_id["Q-013"]["related_ids"]
     assert "68073/547596200" in q_by_id["Q-025"]["current_state"]
-    assert "136" in q_by_id["Q-025"]["current_state"]
-
-    # think-81kr & think-yw7e: historical backfill IDs and D-304
-    assert "T-471" in fixed_by_id["A-038"]["result_ids"]
-    assert {"T-470", "T-472"}.issubset(set(theorems_by_id["G-010"]["result_ids"]))
-    assert "T-476" in theorems_by_id["G-011"]["result_ids"]
-    assert theorems_by_id["G-011"]["year"] == 1997
-    assert "T-470" in errata_by_id["E-005"]["result_ids"]
-    assert "D-304" in errata_by_id["E-008"]["defect_ids"]
+    assert r"k \ge 2" in q_by_id["Q-012"]["statement"]
+    assert "(2k - 1)^2 + 4" in above_by_id["A-030"]["display_bound"]

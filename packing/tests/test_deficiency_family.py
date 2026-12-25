@@ -190,3 +190,30 @@ def test_reflowing_a_row_is_not_a_restatement() -> None:
             if isinstance(row.get(field), str):
                 row[field] = "\n  ".join(row[field].split())
     assert family.assess(ledger, fang_row(ledger), dated)["smallest"] == [[15, 34], [36, 39]]
+
+
+def test_hosono_tail_lemma_and_leader_summary() -> None:
+    """E9/E12: exact recomputation of every crossover and leader count."""
+    assert family.hosono_tail_holds(family.HOSONO_TAIL)
+    assert not family.hosono_tail_holds(family.HOSONO_TAIL - 1)
+    summary = family.leader_summary()
+    assert summary["t163_strict_runs"] == [[15, 33], [36, 38]]
+    assert summary["t163_ties_with_daniel"] == [34, 39]
+    assert summary["fang_a_first_sole_lead"] == 45
+    assert summary["hosono_first_beats_ryu_1_4"] == 8_469
+    assert summary["hosono_always_beats_ryu_1_4_from"] == 9_030
+    assert summary["hosono_first_beats_daniel"] == 143_652
+    assert summary["hosono_wins_vs_daniel_through_daniel_last_win"] == 360
+    assert summary["daniel_last_strict_win_vs_hosono"] == 144_725
+    assert summary["daniel_last_tie_vs_hosono"] == 145_264
+    assert summary["fang_a_last_strict_win_vs_hosono"] == 144_318
+    assert summary["fang_a_last_tie_vs_hosono"] == 144_856
+    assert summary["hosono_first_global_tie"] == 143_917
+    assert summary["hosono_first_strict_global_lead"] == 144_454
+    assert summary["hosono_permanent_strict_lead_from"] == 145_265
+    assert summary["hosono_tail_certified_from"] == 145_534
+    assert summary["daniel_vs_fang_a_counts"] == {
+        "fang_a_wins": 495_210,
+        "daniel_wins": 255_215,
+        "ties": 249_568,
+    }
