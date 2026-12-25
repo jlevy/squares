@@ -60023,9 +60023,11 @@ results:
 
       2026-12-25: the claim's T-180 sentence and the composition, which as registered on
       10 December called T-180 V0/C1 and unreplayed at roughly 5,000 CPU-hours, now say
-      that it has stood at V3/C3 since 20 December 2026 (#1350, T-456), as next_rung and
-      T-180's own record do. The rung does not move: the un-replayed reflected corner
-      modifications hold the entry at V0/C1 (reviews A4 and B1 of pull request 1445).
+      that it was V0/C1 at registration and was promoted to V3/C3 on 20 December 2026
+      (#1350, T-456), as next_rung and T-180's own record have it. The rung does not
+      move: the un-replayed reflected corner modifications hold the entry at V0/C1
+      (reviews A4 and B1 of pull request 1445, then review C3, which wrote the promotion
+      as an event rather than as a standing state).
     next_rung: >-
       T-180 has stood at V3/C3 since 20 December 2026 (#1350: a complete replay of all
       136 records in 1.51 CPU-hours, with companion T-456), so the coverage these rows
@@ -60181,11 +60183,12 @@ results:
 
       2026-12-25: the claim's two T-180 sentences and the composition, which as
       registered on 10 December called T-180 V0/C1 and unreplayed at about 5,000
-      CPU-hours, now say that it has stood at V3/C3 since 20 December 2026 (#1350,
-      T-456), as next_rung and T-180's own record do. The rung does not move: the
-      un-replayed reflected corner modifications of the 60 family_cut rows, and the
-      n = 28 and n = 42 base certificates, hold the entry at V0/C1 (reviews A4 and B1 of
-      pull request 1445).
+      CPU-hours, now say that it was V0/C1 at registration and was promoted to V3/C3 on
+      20 December 2026 (#1350, T-456), as next_rung and T-180's own record have it. The
+      rung does not move: the un-replayed reflected corner modifications of the 60
+      family_cut rows, and the n = 28 and n = 42 base certificates, hold the entry at
+      V0/C1 (reviews A4 and B1 of pull request 1445, then review C3, which wrote the
+      promotion as an event rather than as a standing state).
     next_rung: >-
       T-180 has stood at V3/C3 since 20 December 2026 (#1350: a complete replay of all
       136 records in 1.51 CPU-hours, with companion T-456), so the coverage the 60
