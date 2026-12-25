@@ -16,20 +16,22 @@ outputs:
   - papers/square-packing-methods-survey.html
   - papers/square-packing-methods-survey.md
 reason: >-
-  The addressing of reviews A, B and C of pull request 1445 on 25 December 2026
-  (think-5plg, think-u4ad), record text only. In packing/frontier/results.yaml the claims
-  and compositions of T-387 and T-388 say that T-180, V0/C1 and unreplayed when they were
-  registered, was promoted to V3/C3 on 20 December 2026 (#1350), each entry with a dated
-  note saying what changed (995ac3708e for findings A4 and B1, and a885c31b69 for C3,
-  which writes the promotion as an event), and RESULTS.md is regenerated from it. In
-  packing/campaign/result-requests.yaml last_reviewed moves to 2026-12-25 and two later
-  comments on #1440 are read into its entry (51e3352be7, A3 and B3). No result is added,
-  and no rung, status, bound, house or credit holder changes. Against 2250374ecf, whose
-  results.yaml and RESULTS.md are those of the reviewed head f4ba4df3ef:
-  devtools.compare_paper_renders rendered each paper into empty site directories, the
-  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from the tree and once
-  with 2250374ecf's copies of results.yaml, RESULTS.md and result-requests.yaml swapped
-  in, first from the tree at 51e3352be7 and again from the tree at a885c31b69, after C3.
-  In both runs all four papers are byte-identical across the three renders: the
-  explainer's 55 files and the other three papers' 43 each. No PDF was printed. Every
-  paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
+  The addressing of reviews A, B, C and D of pull request 1445 on 25 December 2026
+  (think-5plg, think-u4ad, think-sx84), record text only. In
+  packing/frontier/results.yaml the claims and compositions of T-387 and T-388 say that
+  T-180, V0/C1 and unreplayed when they were registered, was promoted to V3/C3 on 20
+  December 2026 (#1350), and RESULTS.md is regenerated from it. Findings A4 and B1
+  rewrote that text at 995ac3708e and gave each entry a dated note saying what changed;
+  C3 wrote the promotion as an event at a885c31b69; and D1 brought both notes into line
+  with that wording, naming C3, at fdc57a11e9. In packing/campaign/result-requests.yaml
+  last_reviewed moves to 2026-12-25 and two later comments on #1440 are read into its
+  entry (51e3352be7, A3 and B3). No result is added, and no rung, status, bound, house
+  or credit holder changes. Against 2250374ecf, whose results.yaml and RESULTS.md are
+  those of the reviewed head f4ba4df3ef: devtools.compare_paper_renders rendered each
+  paper into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from the tree and once with 2250374ecf's copies of
+  results.yaml, RESULTS.md and result-requests.yaml swapped in, three times over: from
+  the tree at 51e3352be7, again at a885c31b69 after C3, and again at fdc57a11e9 after
+  D1. In all three runs all four papers are byte-identical across the three renders:
+  the explainer's 55 files and the other three papers' 43 each. No PDF was printed.
+  Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
