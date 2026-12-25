@@ -5,7 +5,7 @@ title: "Handoff: final correctness, clarity, relevance, and landing review of St
 kind: task
 status: in_progress
 priority: 1
-version: 2
+version: 3
 delegate: claude-final-review-1339
 labels:
   - handoff
@@ -13,7 +13,7 @@ dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-25T14:01:58.128Z
-updated_at: 2026-12-25T18:50:34.394Z
+updated_at: 2026-12-25T19:31:38.933Z
 started_at: 2026-12-25T18:50:34.394Z
 definition:
   text: |
@@ -83,3 +83,7 @@ definition:
   source: inline
 ---
 Complete handoff for final independent pre-landing review of formal GitHub Stack #1339 (PRs #1274, #1335, #1336, #1337, #1338 at 224a51f68d on main 7bbc704904).
+
+## Notes
+
+2026-12-25 final pre-landing review done at 224a51f68d. Verdict: not ready to land; no Blocker, no claim to withdraw. Reviews: #1274 D (6509938410), #1335 E (6509938510), #1336 E (6509938609), #1337 D (6509938694), #1338 F (6509938777, whole-stack assessment and landing steps). main moved to cc75b65483 (#1445, #1451): L2 and L3 conflict in release.py, validate.py, test_n1024_validation_readiness.py; reported-open counts resolve to 37/105/196/784. Trial merge (not pushed) passes the records tier and the affected tests. Open: rebase, dispositions for these reviews and for #1336 D1/D2 and the #1274 review C nit, CI on new heads. No merge without the user's confirmation.
