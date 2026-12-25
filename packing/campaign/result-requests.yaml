@@ -51636,8 +51636,7 @@ issues:
       jonathan1506) and reoptimizes the joint.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained, and no certificate has
-      been checked here. Credit for a composite of third-party public packings, the
+      The source files are not retained. The stage 4 review merged on main in pull request 1320 checked the packing exactly, by two exact routes, this repository's verifier and a clean-room one, and found it valid; no rung is registered and nothing is adopted. Credit for a composite of third-party public packings, the
       Kaggle sources' licences and retention, the kind of the result and how the
       earlier leaderboard score is recorded are the owner's, in think-wyhb.
     queued: true
@@ -51651,8 +51650,7 @@ issues:
       no 581-square coordinates.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained, and no certificate has
-      been checked here. Credit, the licence and retention of the end pattern's
+      The source files are not retained. The stage 4 review merged on main in pull request 1320 checked the packing exactly, by two exact routes, this repository's verifier and a clean-room one, and found it valid; no rung is registered and nothing is adopted. Credit, the licence and retention of the end pattern's
       source, the kind of the result and how the earlier leaderboard score is recorded
       are the owner's, in think-wyhb.
     queued: true
@@ -51666,8 +51664,7 @@ issues:
       issue says most of its gain over SquareMath was already public.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained, and no certificate has
-      been checked here. Credit for a refinement of a third-party public layout, that
+      The source files are not retained. The stage 4 review merged on main in pull request 1320 checked the packing exactly, by two exact routes, this repository's verifier and a clean-room one, and found it valid; no rung is registered and nothing is adopted. Credit for a refinement of a third-party public layout, that
       layout's licence and retention, the kind of the result and how the earlier
       leaderboard score is recorded are the owner's, in think-wyhb.
     queued: true
@@ -51914,6 +51911,17 @@ issues:
     scores, the gain already public, the `claim` value and the AI statement. Nothing
     is registered or decided here; triage stays pending and the results stay queued
     on think-wyhb.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r; review A1 of pull request
+    1456): not_registered no longer says "no certificate has been checked here", a
+    sentence kept from triage that the review merged in pull request 1320 had made
+    untrue; it now says that review checked each of the three packings, one per result,
+    exactly, by two exact routes (sqpack.witness.exact_verify and a clean-room verifier
+    that review wrote from the folder's READMEs), and found each valid, and that no rung
+    is registered and nothing is adopted. It also drops "Triage is pending", which this
+    entry's triage field, done, contradicts. No triage state, rung, bead or question
+    changes. The sentence was never posted on this issue: neither of its two replies, of
+    17 and 19 December, carries it, so no reply is owed for it.
 - number: 1326
   title: 's(211) ≤ 14.9932696843936748: an asymmetric pinwheel'
   author: JoostdeWinter
@@ -56316,8 +56324,7 @@ issues:
       arrangements found with GPT-6.3 Astra from starting packings of jazivxt. No record and no optimality
       is claimed.'
     source: body
-    not_registered: 'Triage is pending. The source files are not retained, and no certificate has been
-      checked here. All five counts are beyond the n <= 324 corpus. Credit between the Kaggle name the
+    not_registered: 'Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1393 checked each of its five packings exactly, by two exact routes, this repository''s verifier and a clean-room one, and found each valid; no rung is registered and nothing is adopted. All five counts are beyond the n <= 324 corpus. Credit between the Kaggle name the
       issue gives, the account that posted it, the AI system it names and the author of the starting packings,
       the licences and retention, the kind of each result, and the report order at 707 against #1278 and
       at 762 against #1369 and #1362 are the owner''s, in think-157g. The exact verification is think-2st4''s.'
@@ -56533,7 +56540,17 @@ issues:
     public packings the issue itself names (the review''s F5 and F11, owner questions 8
     and 6). Whether the reply''s rung and acceptance become the record''s is the owner''s,
     with the questions above: triage stays pending, the result stays queued on think-157g,
-    and nothing is registered.'
+    and nothing is registered.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r; review A1 of pull request
+    1456): not_registered no longer says "no certificate has been checked here", a
+    sentence kept from triage that the review merged in pull request 1393 had made
+    untrue; it now says that review checked each of the five packings exactly, by two
+    exact routes (sqpack.witness.exact_verify and the clean-room Fraction verifier of
+    the #1318 packet), and found each valid, and that no rung is registered and nothing
+    is adopted. No triage state, rung, bead or question changes. The sentence was never
+    posted on this issue: neither of its two replies of 23 December carries it, so no
+    reply is owed for it.'
 - number: 1395
   title: Smaller certified upper bounds for 14 counts between 342 and 999
   author: JoostdeWinter
@@ -56566,8 +56583,7 @@ issues:
       at every count.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for packings that start from third parties' public packings,
+      Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1396 checked each of its fourteen packings exactly, by two exact routes, this repository's verifier and a clean-room one, and found each valid; no rung is registered and nothing is adopted. Credit for packings that start from third parties' public packings,
       the sources' licences and retention, the kind of each result, the report order
       against the Kaggle scores without coordinates and against #1278, #1279, #1362 and
       #1369, and the path into the n = 325 to 1024 partition are the owner's, in
@@ -56785,6 +56801,16 @@ issues:
     issues, registration and its path, the acceptability of the licences, the witness's
     `claim` value, which AI statement the record carries, and whether its measurement of
     lineage across counts becomes a maintained tool.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r; review A1 of pull request
+    1456): not_registered no longer says "no certificate has been checked here", a
+    sentence kept from triage that the review merged in pull request 1396 had made
+    untrue; it now says that review checked each of the fourteen packings exactly, by
+    two exact routes (sqpack.witness.exact_verify and the clean-room Fraction verifier
+    of the #1318 packet), and found each valid, and that no rung is registered and
+    nothing is adopted. No triage state, rung, bead or question changes. The sentence
+    was never posted on this issue: its one reply, the acknowledgement of 23 December,
+    does not carry it, so no reply is owed for it.
 - number: 1399
   title: 's(k² − 8) = k for every integer k ≥ 24 (Lean 4): registration request'
   author: asa20261224
@@ -57797,8 +57823,7 @@ issues:
       Kaggle scores, whose coordinates are not public, at the other 15 counts.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained, and no certificate has been
-      checked here. Credit for packings that start from third parties' public packings,
+      Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1423 checked each of its seventeen packings exactly, by two exact routes, this repository's verifier and a clean-room one, and found each valid; no rung is registered and nothing is adopted. Credit for packings that start from third parties' public packings,
       the sources' licences and retention, the kind of each result, the report order
       against #1395, #1369, #1281, #1362 and #1279 and against the Kaggle scores without
       coordinates, and the path into the n = 325 to 1024 partition are the owner's
@@ -57815,6 +57840,11 @@ issues:
     reported:
     - result: upper-bounds-seventeen-counts
     beads: [think-d0nk]
+    outdated:
+    - >-
+      that no certificate had been checked here; the stage 4 review merged in pull
+      request 1423 on 24 December had checked each of the seventeen packings exactly, by
+      two exact routes, and found each valid
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-1lj1, lane-t1385);
@@ -58028,6 +58058,19 @@ issues:
     to it. Its text is `check_requests --draft 1418` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reason this entry records for the
     one result, not registered and queued on think-d0nk.
+
+    Added on 25 December 2026 (coord-1225, under think-sy2r; review A1 of pull request
+    1456): not_registered no longer says "no certificate has been checked here", a
+    sentence kept from triage that the review merged in pull request 1423 had made
+    untrue; it now says that review checked each of the seventeen packings exactly, by
+    two exact routes (sqpack.witness.exact_verify and the clean-room Fraction verifier
+    of the #1318 packet), and found each valid, and that no rung is registered and
+    nothing is adopted. No triage state, rung, bead or question changes. The
+    acknowledgement of 25 December (16:39:24Z, issuecomment-8071327436) did carry it,
+    posted after that review merged at 11:20:14Z on 24 December; the statement is marked
+    outdated on that reply, so check_requests counts a reply due and the next follow-up,
+    drafted from main, says what the record now holds. That follow-up is owed after pull
+    request 1456 merges (stage 7).
 - number: 1421
   title: 'Larger lower bounds for seven counts between 775 and 1015'
   author: JoostdeWinter
@@ -58802,6 +58845,21 @@ issues:
       his, on its own or not at all is the owner's (think-52j2).
     queued: true
     bead: think-52j2
+  - key: seven-squares-golden-rectangle
+    claim: >-
+      Seven unit squares in a golden rectangle of height H and width φH: a Göbel-type
+      packing gives H ≤ (5 + √2)/φ² ≈ 2.4500116, and a computer-assisted certificate
+      (interval branch-and-bound, in MATLAB, C and Python implementations stated to
+      agree) claims that seven unit squares do not fit for H ≤ 2.449; equality at (5 +
+      √2)/φ² is stated as not proved, reduced to an inequality in seven tilt angles with
+      numerical evidence only (Zenodo 10.5281/zenodo.25641875).
+    source: https://github.com/jlevy/squares/issues/1440#issuecomment-8078084701
+    not_registered: >-
+      Outside the record's scope, which is s(n), the least side of a square that holds n
+      unit squares: this container is a rectangle. Read for a square of side H, which
+      lies inside that rectangle, it would give only s(7) > 2.449, below the s(7) = 3
+      the record holds (T-086), so nothing is queued and nothing was checked.
+    queued: false
   beads: [think-52j2]
   answer_bead: think-52j2
   replies:
@@ -58952,9 +59010,7 @@ issues:
     and width φH. Read for a square, it would give only s(7) > 2.449, since a square of
     side H lies inside that rectangle, which is below the area bound √7 ≈ 2.6458 and the
     s(7) = 3 the record holds (packing/frontier/n-007.md, verified by chelokot's Lean
-    theorem, T-086). So, as with the rectangle theorem that #1228's entry keeps out of
-    scope, nothing is entered under results or asks, and no claim, triage, pricing,
-    question or bead changes.
+    theorem, T-086). So, as #1228's entry does with the rectangle theorem it keeps out of scope (half-integer-rectangles, queued false), the statement is entered under results as seven-squares-golden-rectangle, sourced to the comment, with queued false and a not_registered giving that reason; nothing is entered under asks, and no other claim, triage, pricing, question or bead changes. (The lane's first record entered nothing under results; review A2 of pull request 1456 found that #1228's entry does enter its theorem, and that without an entry the follow-up's draft would repeat the acknowledgement.)
 
     The DOI's record, as data. Zenodo's API answered one read-only request for
     https://zenodo.org/api/records/25641875 at 22:46Z with HTTP 200 and 8,270 bytes of
@@ -58972,8 +59028,7 @@ issues:
     (Conjecture T)". Nothing in it was checked.
 
     Reading the comment into this entry owes the issue a follow-up after the pull request
-    that carries it merges (stage 7), drafted from main with `check_requests --draft
-    1440`, which may add that the comment is read and is outside the record's scope.
+    that carries it merges (stage 7), drafted from main with `check_requests --draft 1440`, which lists that statement as not registered, with its reason.
     `check_requests --report` lists none due, because replies_due returns nothing for an
     issue whose triage is pending once it has a reply, so this note and think-52j2 carry
     it. Nothing was posted.
@@ -60397,10 +60452,7 @@ issues:
       s(52) ≥ 7.59788518, s(53) ≥ 7.67599426, s(54) ≥ 7.73856132, s(56) ≥ 7.8612148,
       s(73) ≥ 8.89284678, s(88) ≥ 9.72604364, s(89) ≥ 9.7775365 and s(90) ≥ 9.82545282,
       for unit squares rotated freely: for each count, weight is placed on straight
-      horizontal and vertical segments inside a board of that side, every unit square in
-      the board at any position and angle is claimed to contain weight at least T, and the
-      total weight is less than nT, so n disjoint unit squares do not fit
-      (witnesses/<n>.txt, PROOF.md). The folder's verify.py checks the file digests,
+      horizontal and vertical segments inside a board of that side, every closed unit square in the board, at any position and angle, is claimed to contain weight at least T, and the total weight is less than nT; by PROOF.md's scaling step, n unit squares then fit in no smaller board, so s(n) ≥ L (witnesses/<n>.txt, PROOF.md). The folder's verify.py checks the file digests,
       recomputes the weights with exact integers and covers all positions and angles with
       the main program, src/check.cpp; with --cross it also runs the second, simpler
       program, src/cross.cpp.
@@ -60413,7 +60465,7 @@ issues:
       src/cross.cpp follows the estimates of the 18 December package of #1325 with free
       heights in place of a regular grid. Neither has been audited here, and whether a
       result resting on a coverage checker outside Lean is registered before that checker
-      is audited is the owner's question (think-6vw5). What will be checked: a replay of
+      is audited is the owner's question (think-6vw5). The registration is prepared and held on think-md5c and waits on that answer. What will be checked: a replay of
       verify.py with --cross and the damage tests (about 0.36 CPU-hours by the folder's
       figures; think-0u6g), and a review of the argument in PROOF.md and of both programs
       against the audited checker of the 18 December package.
@@ -60492,8 +60544,7 @@ issues:
     2 is done: the folder is retained at the head in
     packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/ (26 files, all 24
     lines of its SHA256SUMS holding), with the key [de Winter eight lower bounds
-    2026-12-25]. The registration is queued on think-md5c and waits on the owner's
-    question of think-6vw5. The acknowledgement follows the merge of the pull
+    2026-12-25]. The registration is prepared and held on think-md5c and waits on the owner's question of think-6vw5: lane-o-1225b's commit 774c445a58, not merged, would register the bounds as T-532 at V0/C0, and its hand-written part is kept in think-md5c's notes as a format-patch against b0098dbf0e (71,507 bytes, SHA-256 758e39c94e01…), gzipped and base64-encoded, the rest being generator output. T-532 is also the id of think-jpdt's held registration, so whichever lands second takes the next free id. The acknowledgement follows the merge of the pull
     request that carries this entry (stage 7).
 - number: 1455
   title: Smaller certified upper bounds for 704, 759 and 966
@@ -60676,7 +60727,7 @@ issues:
     27.9699609242481481 (avazaku, a Kaggle competition notebook, source date 2026-12-01);
     at 966, 315663524249376009/10^16 = 31.5663524249376009 (Sergio Fernández Rubio
     (GeiserX), source date 2026-11-18). The issue's SquareMath values are these sides
-    rounded at 12 places, the README's at 14. By this lane's arithmetic on the exact
+    rounded at 12 places, the README's rounded up at 14. By this lane's arithmetic on the exact
     sides, the claims lie below them by 0.002693192412 at 704, 0.005444598256 at 759 and
     0.003193059935 at 966, cut at 12 places, which round to the issue's figures; each
     stated bound is the 12-place ceiling of the side in its certificate; and each Kaggle
@@ -60691,7 +60742,7 @@ issues:
     Against other entries of this file and the issue's statements, as facts. At 759,
     #1418 (the same author, 24 December, triage pending, queued on think-d0nk) claims
     s(759) ≤ 27.965809428794, which its stage 4 review, merged in #1423, verified
-    exactly. This claim is 0.001293102803 below that bound by the printed digits, and
+    exactly. This claim is 0.001293102802 below that bound by the printed digits, and
     about 0.0012931028 below its exact side by the two exact gains against the standing
     side (0.005444598256 here, 0.004151495454 in that review). The issue says this
     packing "replaces my longer one in #1418", and the source's root README says it

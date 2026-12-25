@@ -8499,7 +8499,11 @@ sources:
       estimates and the second program come from lower_bounds_dec18 (#1325), made with
       GPT-6.3 Astra, and that the weighted sets build on Hiroaki Hosono, Hakan Karakuş and
       the project's contributors. Retained in web/de-winter-eight-lower-bounds-2026-12-25/
-      (26 files, the root licence pinned as identical to another packet's).
+      (26 files, the root licence pinned as identical to another packet's). Park is credited
+      as the [de Winter k2m7 15-18 and lower bounds 2026-12-18] key credits him, by the MIT
+      notice credits/notices/Park-LICENSE.txt, one of the licence texts of the earlier
+      packages the second program builds on; the folder's prose names only Hosono and
+      Karakuş.
   - key: '[Erdős–Graham 1975]'
     authors: [Erdős, Graham]
     year: 1975

@@ -773,6 +773,12 @@ credit.
   Credit is read from the source’s own files, now and not after the review, and names
   each person as [epistemics.md](../../epistemics.md#parallel-projects-and-their-credit)
   says: by name, not by a handle.
+  A new key’s credit and authors are name spans the contributor census must hold, so run
+  `python -m devtools.contributor_census --reconcile` from `packing/` with the key: it
+  enters each span in `packing/contributors/occurrences.yaml`, unresolved for identity
+  review. The records tier does not run the census test that refuses an unreviewed span;
+  hosted suite-d does, and failed on 25 December 2026 when a retention left the step
+  out.
 
 ## Stage 3: Record
 
