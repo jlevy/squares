@@ -5457,3 +5457,21 @@ repositories:
       issue 1357 and the licence it reports, with the read above, dated evidence updates on
       the two T-180 conditional reports (think-x1rp), and what #1447's queued result waits
       on; it changes no triage state, rung or bound, and registers nothing.
+  # The intake pass of 25 December 2026, stage 7 for PR 1451 (coord-1225, under the epic
+  # think-sy2r): the read of main after #1451.
+  - url: https://github.com/jlevy/squares
+    read_through: cc75b654831d1e3a5bcef39f2f0e419ab4c0141b
+    read_on: '2026-12-25'
+    note: >-
+      Main through #1451: the 24 commits past the f259be80 read, one merge of 25 December
+      (19:21Z), #1451, the second slice of this intake pass (epic think-sy2r), its lanes K
+      to N and the fixes of its reviews A to C on claude/determined-rubin-yjfy2a. It enters
+      issues 1449 and 1450 at triage pending; records the 29 replies and 3 closes of 16:39Z
+      to 16:41Z and the News item for T-530 and T-531; records FFMeat's MIT licence on
+      T-465; and retains de Winter's three_lower_bounds_dec25 at 4d6eee8 in
+      packing/resources/web/de-winter-three-lower-bounds-2026-12-25/ (40 files, the three
+      guides pinned by digest), whose registration is held for the owner (think-jpdt).
+      Beside the records it changes two News tests, the runbook's News step, the pinned data
+      revision in release.py and four no-public-change records. It registers no result, and
+      main reports none of its own from outside the project. Nothing to import. Read by `git
+      log` and the pull request's description through `gh api`.

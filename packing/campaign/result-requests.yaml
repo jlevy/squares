@@ -52810,7 +52810,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-25T15:34:09Z'
+  read_through: '2026-12-25T19:49:35Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52868,6 +52868,28 @@ issues:
       position: current
     beads:
     - think-94pq
+    outdated:
+    - 'lists resolving licence terms (F4) among what remains for T-465; FFMeat added an MIT licence
+      at c3952fcc, and T-465''s next_rung no longer names the step'
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8074991262
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    corrects:
+    - https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53063,7 +53085,20 @@ issues:
     a step this pull request retires from T-465''s next_rung, so a follow-up saying so is
     posted on this issue after the pull request merges (stage 7). `check_requests --report`
     lists none due because replies_due compares days, and so takes the author''s comment of
-    15:34:09Z as answered by the reply of the same morning (think-piw4, noted on think-k64d).'
+    15:34:09Z as answered by the reply of the same morning (think-piw4, noted on think-k64d).
+
+    The project''s follow-up of 25 December 2026 (19:49:35Z, issuecomment-8074991262),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of cc75b65483
+    was verified; read_through moves to it. As posted, its text was `check_requests --draft
+    1357` as rendered on main at cc75b65483: it restates T-465 at V0/C1, reviewed and
+    current, for both results, and gives what remains without the licence step, but did not
+    say that the step was retired, so the promise of the paragraph above was met only by
+    omission. At 20:23Z on the same day it was edited to add a paragraph that says so, with
+    a visible note: the final reply listed resolving licence terms (F4) among what remains,
+    FFMeat has since added an MIT licence at c3952fcc, which the record gives as T-465''s
+    licence, and no rung, status or bound moves. The reply as recorded is the edited one.
+    The final reply''s statement of the step is marked outdated, and this follow-up names
+    that reply in corrects.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -54132,7 +54167,15 @@ issues:
     person''s statement of identity enters the contributor records is think-3gdu''s (#1438).
     The question at 735, whether this packing replaces #1278''s or follows it by report
     order, and every other owner question above stay open. Triage stays pending and the
-    four results stay queued on think-zp5u.'
+    four results stay queued on think-zp5u.
+
+    Added on 25 December 2026 after review B of pull request 1452 (coord-1225, under
+    think-sy2r). Reading this comment into the entry owes the issue a follow-up, re-rendered
+    from main, which stage 7 of pull request 1451 did not post: `check_requests --report`
+    lists none due, because replies_due returns nothing for an issue whose triage is
+    pending once it has a reply, and think-zp5u''s note of lane J, which records that the
+    follow-up is owed, was not read at that stage. It is posted with #1449''s follow-up
+    after pull request 1452 merges (stage 7).'
 - number: 1366
   title: 's(464) ≤ 21.976800836198, s(509) ≤ 22.985368650718 and s(817) ≤ 28.983614747965: smaller certified
     upper bounds'
@@ -59728,7 +59771,7 @@ issues:
     17.6980429293570371, and ties a Kaggle per-puzzle score that, by the issue, came first
     and has no public coordinates. Triage is pending: nothing is retained, checked or
     registered.
-  read_through: '2026-12-25T14:03:51Z'
+  read_through: '2026-12-25T19:54:02Z'
   results:
   - key: n295-upper-bound-q-sqrt2
     claim: >-
@@ -59747,9 +59790,24 @@ issues:
       think-bpb5, think-3gdu), are the owner's (think-9g32).
     queued: true
     bead: think-9g32
+  asks:
+  - what: Record JoostdeWinter641 and JoostdeWinter as one author, Joost de Winter
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1449#issuecomment-8075074426
+    bead: think-9g32
+    note: >-
+      Whether the two accounts are recorded as one author is the owner's question; nothing
+      is decided here.
   beads: [think-9g32]
   answer_bead: think-9g32
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1449#issuecomment-8074990902
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n295-upper-bound-q-sqrt2
+    beads: [think-oz4f, think-d0nk, think-zp5u, think-bpb5, think-3gdu, think-9g32]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-9g32, lane-k-1225b,
@@ -59839,6 +59897,32 @@ issues:
     (decision 17); the credit, Joost de Winter for the packing with Claude Opus 5.6
     disclosed as its finder and the public 203 and 368 packings named as test inputs; and
     the licence, MIT by the repository's LICENSE.
+
+    The project's acknowledgement of 25 December 2026 (19:49:34Z,
+    issuecomment-8074990902), its first reply on the issue, posted from the jlevy account by
+    coord-1225 (think-sy2r) after the deploy of cc75b65483 was verified. Its text is
+    `check_requests --draft 1449` as rendered on main at cc75b65483, unedited. It says
+    triage is pending and gives the reason this entry records for the one result, not
+    registered and queued on think-9g32, with the owner's questions on the report order and
+    on one author in words.
+
+    The author's comment of 19:54:02Z (issuecomment-8075074426), the issue's second, after
+    the acknowledgement, read on 25 December 2026 by 19:58Z by coord-1225; read_through
+    moves to it. It says: "JoostdeWinter641 and JoostdeWinter are both my accounts. Please
+    record them as one author, Joost de Winter." With the JoostdeWinter account's "Yes,
+    both accounts are mine" on #1365 at 07:48:36Z, each account has now said so from
+    itself. It reports no result and changes no claim. Unlike that comment on #1365, which
+    answered the project's question from an account other than the issue's, this one is
+    the issue author's own request, so it is entered under asks, queued on think-9g32,
+    which holds the question for this entry; think-3gdu (#1438) holds how a person's
+    statement of identity enters the contributor records. Whether the two accounts are
+    recorded as one author stays decision 17 of the owner's list on pull request 1451
+    (think-zp5u, think-bpb5, think-3gdu, think-9g32) and is not decided here. Reading the
+    comment into this entry, and queuing the request, owes the issue a follow-up after pull
+    request 1452 merges (stage 7), drafted from main with `check_requests --draft 1449`.
+    `check_requests --report` lists none due, because replies_due returns nothing for an
+    issue whose triage is pending once it has a reply, so this note and think-9g32 carry
+    it.
 - number: 1450
   title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
   author: asa20261224
@@ -59856,7 +59940,7 @@ issues:
     #1399, which it implies for k ≥ 34. Every count is above 1024, where the record holds
     no case; main holds only lower bounds below k for k² − 9 and the grid above. Triage is
     pending: nothing is retained, built or registered.
-  read_through: '2026-12-25T14:06:18Z'
+  read_through: '2026-12-25T19:49:35Z'
   results:
   - key: exact-family-k2-minus-9-k34-onwards-lean
     claim: >-
@@ -59877,7 +59961,14 @@ issues:
     bead: think-o9hf
   beads: [think-o9hf]
   answer_bead: think-o9hf
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1450#issuecomment-8074991076
+    date: '2026-12-25'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: exact-family-k2-minus-9-k34-onwards-lean
+    beads: [think-bqrb, think-o9hf]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-o9hf, lane-k-1225b,
@@ -60027,3 +60118,97 @@ issues:
     "asa.jp after Vachharajani" as suggested, for work the issue says Claude Opus 5.6 did
     and the reporter has not checked line by line; and retention of the source and its MIT
     licence.
+
+    The project's acknowledgement of 25 December 2026 (19:49:35Z,
+    issuecomment-8074991076), its first reply on the issue, posted from the jlevy account by
+    coord-1225 (think-sy2r) after the deploy of cc75b65483 was verified; read_through moves
+    to it. Its text is `check_requests --draft 1450` as rendered on main at cc75b65483,
+    unedited. It says triage is pending and gives the reason this entry records for the one
+    result, not registered and queued on think-o9hf, with the owner's questions in words
+    and the wait on #1399 (think-bqrb).
+- number: 1453
+  title: 'Larger lower bound for 315: s(315) > 17.936279'
+  author: JoostdeWinter
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(315) > 73467/4096 = 17.936279296875, a strict lower bound for
+    every rotation, against T-440's 17.92741787, by a board weight on a side-18 board checked
+    by a branch-and-bound C program in integer arithmetic, in proofs/s315 of the folder
+    three_lower_bounds_dec25 of JoostdeWinter/square-packing, with Gemini Neon, GPT-6.3
+    Astra and Claude Opus 5.6 disclosed. The folder is retained at 4d6eee8 (pull request
+    1451, think-jpdt); the bound is not registered.
+  read_through: '2026-12-25T20:35:24Z'
+  results:
+  - key: s315-lower-bound
+    claim: >-
+      s(315) > 73467/4096 = 17.936279296875, valid for all rotations: no 315 unit squares
+      fit in a square of side 73467/4096, 18 grid spacings of 1 − 116/32768, by a weight on
+      fine cells and on the grid lines (proofs/s315/cover_315.txt) under which every open
+      unit square inside weighs at least 1 and the whole square less than 315, checked by
+      the folder's verifier (verifier/verify.py with the C sources in verifier/src) for the
+      weight of the square, every upright square and every box of tilted squares.
+    source: body
+    not_registered: >-
+      The folder was retained by pull request 1451 at
+      4d6eee8452be668e85e58aa1da9be3ebe4be094e, which is still the head of the repository,
+      in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/, with its SHA256SUMS
+      checked. The bound is not registered, and no checker has been run here. The checker
+      is a changed copy of #1424's C coverage checker, which has not been audited here, and
+      whether a result resting on such a checker is registered before the checker is
+      audited is the owner's question (think-6vw5). The registration is prepared on
+      think-jpdt and waits on that answer. What will be checked: a replay of the guided run
+      (93.4 s on two threads by the folder's log; think-tx37), and a review of the argument
+      and of the checker against #1424's.
+    queued: true
+    bead: think-jpdt
+    blocked_on:
+    - think-6vw5
+  beads: [think-jpdt]
+  answer_bead: think-jpdt
+  replies: []
+  close_when: The record registers the bound or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-jpdt, coord-1225, under
+    think-sy2r); the issue had no comment and no label when read at 20:58Z, and this pass
+    added the intake label at 20:59:08Z. No case label exists for 315, and none was made.
+    The account JoostdeWinter (user id 31475448, author association NONE) gives the credit
+    name Joost de Winter.
+
+    The pin is the packet's: the issue links to the folder at tree/main of
+    https://github.com/JoostdeWinter/square-packing, whose head by `git ls-remote` at 20:58Z
+    is 4d6eee8452be668e85e58aa1da9be3ebe4be094e, the revision pull request 1451 retained
+    (stage 2 by lane-n-1225b, merged in cc75b65483). The folder first appeared in
+    acb23a7cd5a03835d2dc6358d0fe85ecf13ebe00 (09:30:02Z on 25 December 2026) and is
+    unchanged since 4a6ea0134d7c; the sweep after #1445 found it with no issue, and
+    think-jpdt has held its triage and import since. The issue cites that bead.
+
+    What the issue claims and what the folder holds. The issue is about 315 alone: the folder
+    also claims s(281) > 278171/16384 and s(316) > 147411/8192, and the issue leaves them
+    out because #1447 claims s(281) = 17 and s(316) = 18, which are stronger. Those two
+    bounds stay on think-jpdt with the rest of the folder, as the bead's triage proposed;
+    the issue's scope is a fact for the owner's question, not a withdrawal the record acts
+    on. At 315 = 18² − 9 the record holds T-440 (V3/C3, #1325 Claim B) as both lower lanes,
+    and no other open report states a bound; #1450's k² − 9 family starts at k = 34. The
+    report-order rule is for upper bounds and does not decide lower bounds. The gain is
+    73467/4096 − 17.92741787 = 0.008861426875.
+
+    Credit as stated: the method and the checker after Poojan Vachharajani, asa.jp (#1399)
+    and Hakan Karakuş (#1424); Gemini Neon produced the bound from a proof for 316 made with
+    GPT-6.3 Astra, and Claude Opus 5.6 repeated the complete check. The folder's NOTICE.md
+    says verifier/ and verify_all.py are changed copies of the programs in n316, and
+    n316/NOTICE.md names Karakuş's eight-deletions code at 182e923 (Apache-2.0, text CC BY
+    4.0) as the code those are changed from, with asa.jp's squares-k2-minus-8 checker at
+    c393827 (MIT) and de Winter's s476_proof (MIT) as predecessors.
+
+    Where it stands. Stage 2 is done. Stage 3, T-532 for the folder's three bounds at V0/C0
+    with S3 drafted, was prepared by lane-n-1225b and held by the coordinator, because
+    registering it would decide in effect decision 20 of the owner's list on pull request
+    1451: whether a result resting on a coverage checker outside Lean is registered before
+    an audit (think-6vw5, think-qpaz). Its hand-written diff is kept on think-jpdt. The
+    replay of 315 is priced by the source at 93.4 s of guided wall on two threads, with the
+    guide fetched from the pin, since the packet pins the guides by digest under OR-18 and
+    does not host them; the guide-free full mode is not priced (think-tx37, not run). The
+    acknowledgement follows the merge of the pull request that carries this entry (stage 7).
