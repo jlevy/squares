@@ -3871,7 +3871,7 @@ issues:
     sides. The body also links ten previously imported first-update packings. The author 
     identifies AI assistance under his direction and review, and seed packing credit to 
     Ellsworth/Kingbird and Couzo.
-  read_through: '2026-10-08T02:52:36Z'
+  read_through: '2026-12-25T06:46:15Z'
   results:
   - key: nine-updated-packings
     claim: Reported improvements at n = 88, 108, 179, 180, 199, 207, 236, 263 and 302 from 
@@ -3980,6 +3980,29 @@ issues:
     - https://github.com/jlevy/squares/issues/422#issuecomment-6048876876
     - https://github.com/jlevy/squares/issues/422#issuecomment-6050615059
     - https://github.com/jlevy/squares/issues/422#issuecomment-6051113157
+  - url: https://github.com/jlevy/squares/issues/422#issuecomment-8058798473
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: nine-updated-packings
+      id: T-116
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: nine-updated-packings
+      id: E-squish-second-update-2026-10-07-exact-replay
+      status: confirmed
+    - result: ten-first-update-packings
+      id: T-115
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: ten-first-update-packings
+      id: E-squish-update-2026-10-07-exact-replay
+      status: confirmed
   close_when: All nine second-update packings have complete independent replay and appropriately
     mapped fresh scoped reviews, have merged and deployed, and an accurate final author reply 
     identifies the published assurance. The reported import alone does not close this request.
@@ -3993,6 +4016,20 @@ issues:
     "T116", which means T-116 but is not the id as check_requests --github matches it, so that 
     reply is recorded without an id (31 October 2026, think-6m6e); the final reply minutes later
     names T-116.
+
+    The follow-up posted at 2026-12-25T06:46:15Z (issuecomment-8058798473) was rendered
+    with `check_requests --draft 422` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was checked
+    (`check_published_site` passed 11,000 of 11,002 checks, the other two being browser
+    checks this host could not launch) and the results page served each id it names at
+    the rungs and position the reply states. It names
+    E-squish-second-update-2026-10-07-exact-replay and
+    E-squish-update-2026-10-07-exact-replay, which no posted reply had named
+    (think-93nb), and reports T-116 and T-115 at V3/C3, confirmed, now superseded on the
+    frontier, a position the final reply of 8 October did not state; the supersessions
+    give it a reason of its own beyond naming the ids, as the follow-up of 5 October on
+    issue 238 had.
 - number: 428
   title: 'n=68 exact certificate refinement below the retrieved rational ceiling: registration request'
   author: lollipoll
@@ -4116,7 +4153,7 @@ issues:
     (T-232, not reported here), and its n28 287/50 is passed by the source's later 2297/400 
     (T-142, not reported here), which both lanes take since its adoption in the pass of 17 
     November.
-  read_through: '2026-10-16T09:00:31Z'
+  read_through: '2026-12-25T06:46:20Z'
   results:
   - key: fine-net-n19
     claim: Author reports lower bound 1931/400 for n=19 using all 2073 declared net directions.
@@ -5075,6 +5112,207 @@ issues:
       confirmation: C3
       status: confirmed
       position: superseded
+  - url: https://github.com/jlevy/squares/issues/446#issuecomment-8058800399
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: fine-net-n19
+      id: T-233
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-n19
+      id: E-wand125-fine-net-446-n19-48275-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-n20
+      id: T-233
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-n20
+      id: E-wand125-fine-net-446-n20-49125-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-n26
+      id: T-233
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-n26
+      id: E-wand125-fine-net-446-n26-5555-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-n27
+      id: E-wand125-fine-net-lower-bounds-446-report
+      status: recorded
+    - result: fine-net-n28
+      id: E-wand125-fine-net-lower-bounds-446-report
+      status: recorded
+    - result: fine-net-n29
+      id: E-wand125-fine-net-lower-bounds-446-report
+      status: recorded
+    - result: fine-net-n31
+      id: E-wand125-fine-net-lower-bounds-446-report
+      status: recorded
+    - result: fine-net-n27-5655-followup
+      id: T-233
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-n27-5655-followup
+      id: E-wand125-fine-net-n27-5655-followup-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-n29-582-followup
+      id: T-132
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-n29-582-followup
+      id: E-wand125-fine-net-n29-582-followup-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-n37-n39-n44-1016
+      id: T-176
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-n37-n39-n44-1016
+      id: T-177
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: superseded
+    - result: fine-net-n37-n39-n44-1016
+      id: T-178
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-200
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-201
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-202
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-203
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-204
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-205
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-206
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-207
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-208
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-209
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-210
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-211
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-212
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-213
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-214
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-215
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-216
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: fine-net-18-1016
+      id: T-217
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: fine-net-18-1016
+      id: E-wand125-fine-net-n108-1062-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-18-1016
+      id: E-wand125-fine-net-n68-853-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-18-1016
+      id: E-wand125-fine-net-n84-94225-sqverify-fast-replay
+      status: confirmed
+    - result: fine-net-18-1016
+      id: E-wand125-fine-net-n85-9475-sqverify-fast-replay
+      status: confirmed
+    beads: [think-f40c, think-u0av]
   close_when: Accurate source-only disposition reaches main and the remaining independent 
     native/review obligations have explicit dispositions. Source-byte custody alone does not 
     close this request.
@@ -5160,6 +5398,19 @@ issues:
     deployed (job 126843142200) and passed its verify-deployment job (126843527100), and
     edited to the one moved entry; it read back identical to what was posted. The issue
     stays closed.
+
+    The follow-up posted at 2026-12-25T06:46:20Z (issuecomment-8058800399) was rendered
+    with `check_requests --draft 446` from main at 7bbc704904 and posted with one edit,
+    three repeated copies of the T-233 correction line removed (the draft writes one for
+    each result that maps to T-233) by lane-c-1225 of the 25 December 2026 intake pass
+    (think-sy2r, think-omsn), after the Pages deployment of that commit (deployment
+    8829560214, run 51659349336) was checked (`check_published_site` passed 11,000 of
+    11,002 checks, the other two being browser checks this host could not launch) and
+    the results page served each id it names at the rungs and position the reply states.
+    It reports as superseded on the frontier the 24 positions earlier replies gave as
+    current or pending adoption (T-233, T-132, T-176, T-178, T-200 to T-215 and T-217),
+    restates the other entries' states, and names think-f40c and think-u0av for the
+    censuses that remain.
 - number: 451
   title: '105, 108, 127, 131, 155, 180, 228, 306: registration request'
   author: franciscouzo
@@ -13291,7 +13542,7 @@ issues:
     by a later report. The 8 above 1024 wait on think-llit's walk above 1024: the owner
     answered on 23 October that counts above 1024 are tracked (D1, think-f2io). Closed on
     20 December 2026 after Joost de Winter noted all counts up to 1000 are superseded.
-  read_through: '2026-12-16T12:15:18Z'
+  read_through: '2026-12-25T06:46:23Z'
   results:
   - key: n464
     claim: s(464) <= 21.988813022694, rounded upward; exact certificate side is authoritative.
@@ -13586,6 +13837,31 @@ issues:
     - result: n1413
     - result: n1489
     - result: n1568
+  - url: https://github.com/jlevy/squares/issues/666#issuecomment-8058801326
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n464
+    - result: n509
+    - result: n555
+    - result: n603
+    - result: n654
+    - result: n706
+    - result: n760
+    - result: n817
+    - result: n875
+    - result: n935
+    - result: n998
+    - result: n1061
+    - result: n1128
+    - result: n1196
+    - result: n1266
+    - result: n1339
+    - result: n1413
+    - result: n1489
+    - result: n1568
+    beads: [think-llit]
   close_when: Every claim or correction has a reviewed disposition on main, pending validation 
     has a priced owner, any changed house is regularized in its adoption, and the author has 
     received a reply verified against main and the deployed site.
@@ -13617,6 +13893,18 @@ issues:
     the record. Whether the issue is closed as superseded, and what the comment does
     to the queued rows and to the rows above 1024 that wait on think-f2io, is the
     owner's with think-3m10, not decided here; no triage state changes.
+
+    The follow-up posted at 2026-12-25T06:46:23Z (issuecomment-8058801326) was rendered
+    with `check_requests --draft 666` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was checked
+    (`check_published_site` passed 11,000 of 11,002 checks, the other two being browser
+    checks this host could not launch) and the results page served each id it names at
+    the rungs and position the reply states. It follows the reading of the author's
+    comment of 16 December (issuecomment-7770279827) with the record's state, the eleven
+    rows at or below 1024 recorded and superseded on entry, which agrees with the
+    comment, and the eight above 1024 still waiting on think-llit's R1; it decides
+    nothing of what think-3m10 holds for the owner.
 - number: 668
   title: 'Improved upper bounds for n = 227, 229, 260: registration request'
   author: JoostdeWinter
@@ -27708,7 +27996,7 @@ issues:
     with both strong generators' regularization in the same pull request. The five
     questions of its final comment are informational: the issue's own start side and the
     review's measurement settle the start. Claude assistance disclosed.
-  read_through: '2026-10-25T04:16:24Z'
+  read_through: '2026-12-25T06:46:18Z'
   results:
   - key: n182
     claim: >-
@@ -27744,9 +28032,37 @@ issues:
     - result: n182
       id: E-evand-n182-certificate-report
       status: reviewed
+  - url: https://github.com/jlevy/squares/issues/806#issuecomment-8058799395
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n182
+      id: T-243
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: superseded
+    - result: n182
+      id: E-evand-n182-exact-feasibility
+      status: confirmed
+    - result: n182
+      id: E-evand-n182-review-exact-feasibility
+      status: confirmed
   close_when: >-
     The result is registered, reviewed and adopted at 182 with its drawing regularized, and
     the reply on main says so; nothing the author asked for is queued.
+  notes: >-
+    The follow-up posted at 2026-12-25T06:46:18Z (issuecomment-8058799395) was rendered
+    with `check_requests --draft 806` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was checked
+    (`check_published_site` passed 11,000 of 11,002 checks, the other two being browser
+    checks this host could not launch) and the results page served each id it names at
+    the rungs and position the reply states. It names E-evand-n182-exact-feasibility and
+    E-evand-n182-review-exact-feasibility, which no posted reply had named (think-93nb),
+    and reports T-243 at V3/C3, confirmed, now superseded on the frontier, a position
+    the final reply of 25 October did not state.
 - number: 810
   title: "s(12) = 4 in Lean: Jatloe12SquaresFormalized (Jatloe's proof; Gurevitch, Lewis, Ahmed):
     tracking an unreported result"
@@ -47093,7 +47409,7 @@ issues:
     closed, states an MIT licence for the submission and for an update it attaches
     (DrTorkal-s17-update.zip, said to address F3 to F5 with the claims unchanged);
     neither is checked, and the update is queued on think-l7ga.
-  read_through: '2026-12-16T08:57:30Z'
+  read_through: '2026-12-25T06:46:26Z'
   results:
   - key: s17-optimality
     claim: >-
@@ -47217,6 +47533,34 @@ issues:
       verification: V3
       confirmation: C3
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1253#issuecomment-8058802257
+    date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: s17-optimality
+      id: T-417
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: s17-six-ball
+      id: T-418
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: s17-stability-barrier
+      id: T-419
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: s17-galois-s18
+      id: T-420
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: review-update-2026-12-16
+    beads: [think-l7ga]
   close_when: >-
     T-417..T-420 (all V3/C3, with S5 News card for T-417) merge to main, deploy, and the
     owner posts the closing Stage 7 reply on GitHub.
@@ -47257,6 +47601,17 @@ issues:
     the closed issue. The answer bead moves from think-ykt7 to think-l7ga: think-ykt7
     is a bead of another lane (asymptotic waste and finite transfer, last updated on 12
     October) that never tracked this issue, so the follow-up now owed had no owner.
+
+    The follow-up posted at 2026-12-25T06:46:26Z (issuecomment-8058802257) was rendered
+    with `check_requests --draft 1253` from main at 7bbc704904 and posted unedited by
+    lane-c-1225 of the 25 December 2026 intake pass (think-sy2r, think-omsn), after the
+    Pages deployment of that commit (deployment 8829560214, run 51659349336) was checked
+    (`check_published_site` passed 11,000 of 11,002 checks, the other two being browser
+    checks this host could not launch) and the results page served each id it names at
+    the rungs and position the reply states. It follows the reading of the author's
+    comment of 16 December (issuecomment-7764795851) with T-417 to T-420 at V3/C3,
+    confirmed, T-417 current, and the update acknowledged and not imported, its
+    retention and review the owner's in think-l7ga.
 - number: 1260
   title: 's(28) > 5.74608 by an integer rectangle measure, plus local isolation of the Ellsworth packing:
     registration request'
