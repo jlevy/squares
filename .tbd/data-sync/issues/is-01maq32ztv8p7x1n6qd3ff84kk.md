@@ -5,14 +5,26 @@ title: "PR #1451 (merge): intake second slice of 2026-12-25, records, News, tria
 kind: task
 status: in_progress
 priority: 1
-version: 2
+version: 13
 delegate: coord-1225
 labels: []
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+child_order_hints:
+  - is-01maq4g04tdbcnner8422cps89
+  - is-01maq4g1vp800hd3m41yrzs0zm
+  - is-01maq4g3ftpg87n3tgz7v87x0t
+  - is-01maq4g51ahj3mvwzz28j6dgev
+  - is-01maq4g6nqzqpnq7qhn6dn4xza
+  - is-01maq4g8ca33gr2f9szjmazzd3
+  - is-01maq4g9sabdsbcwpmpbdnhjgm
+  - is-01maq4gb9cmdyxbw11ej1xen71
+  - is-01maq4gd3e4rryqy9zq0xhc40x
+  - is-01maq4gqx61yryepy7x16aayfm
+  - is-01maq4gs1pxd8ttjt7357yrne8
 hold: null
 hold_until: null
 created_at: 2026-12-25T17:13:29.178Z
-updated_at: 2026-12-25T17:13:29.999Z
+updated_at: 2026-12-25T17:38:29.558Z
 started_at: 2026-12-25T17:13:29.999Z
 ---
