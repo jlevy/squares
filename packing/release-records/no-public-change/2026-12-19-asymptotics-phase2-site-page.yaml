@@ -5,6 +5,7 @@ components:
   - paper:square-packing-methods-survey
 paths:
   - packing/devtools/assemble_n1024_lower_bounds.py
+  - packing/devtools/overview_data.py
   - packing/devtools/overview_sections.py
   - packing/devtools/render_asymptotics.py
   - packing/devtools/render_case_pages.py
