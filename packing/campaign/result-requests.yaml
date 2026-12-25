@@ -58624,3 +58624,320 @@ issues:
     stay a read on think-c2ve; the review and the W7 tool; and the credit, Hakan Karakuş for
     the comparison with the public authors of credits.csv named and ChatGPT and Codex
     disclosed.
+- number: 1447
+  title: 'Exact value: s(k^2-8)=k for k=17, 18'
+  author: Hakkush-07
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Hakan Karakuş reports two exact values, s(281) = 17 and s(316) = 18, the cases k = 17
+    and 18 of s(k² − 8) = k, by directional-selector certificates refitted from Poojan
+    Vachharajani's side-16 table of #1444 and checked by a new C++ subdivision over every
+    position and angle, with a Lean deduction that takes the mass and the coverage as
+    hypotheses, in verification/external/eight-deletions/selectors of
+    Hakkush-07/square-packing at eded2dcbab72b6fbb4a9354e29db55b1489490a9; ChatGPT and
+    Codex are disclosed. Main holds 16.97 and 17.975 as lower bounds and the grid as upper
+    bound, and no exact value at either count. Triage is pending: nothing is retained,
+    checked or registered.
+  read_through: '2026-12-25T09:08:55Z'
+  results:
+  - key: exact-s281-s316
+    claim: >-
+      s(281) = 17 and s(316) = 18, the cases k = 17 and 18 of s(k² − 8) = k: lower bounds
+      equal to the side of the grid with eight cells removed, from selector certificates of
+      mass 280378745800/997920000 = 280.963149150 and 315326047760/997920000 =
+      315.983293009, each below its count; and, combined with #1444 at k = 16, #1424 at 19
+      to 21, #1416 at 22, #1405 at 23 and #1399 for k ≥ 24, s(k² − 8) = k for every integer
+      k ≥ 16.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and no certificate, proof
+      or program has been checked here. The coverage rests on a new C++ checker adapted from
+      #1333's, outside Lean, and whether values resting on such a checker are registered
+      before it is audited is the question think-6vw5 holds for #1424; the combined
+      statement assumes five reports, of which only #1444's s(248) = 16 is registered.
+      Registration, the family statement and credit are the owner's (think-qpaz).
+    queued: true
+    bead: think-qpaz
+  beads: [think-qpaz]
+  answer_bead: think-qpaz
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-qpaz, lane-i-1225,
+    under think-sy2r); the issue had no comment and no label when read at 10:40Z, and this
+    lane added the intake label. No case label exists for 281 or 316, and none was made.
+    The account Hakkush-07 (id 68596831, author association NONE) is Hakan Karakuş, whose
+    issues #1117, #1228, #1309, #1333, #1424 and #1446 this file holds.
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
+    10:45Z. The issue asks for a pin, "Please pin commit
+    eded2dcbab72b6fbb4a9354e29db55b1489490a9", and that commit is the head of
+    Hakkush-07/square-packing by `git ls-remote` (08:42:42Z on 25 December 2026,
+    "s(281)=17, s(316)=18"), one commit past the 182e923 read: 29 files, 4,039 lines added
+    and 45 removed. It adds verification/external/eight-deletions/selectors, 17 files and
+    1,516,225 bytes by `git ls-tree -l`: PROOF.md (16,337), README.md (5,992), NOTICE
+    (1,439), verify.sh (1,281), verify.cpp (14,291), recheck.cpp (1,005), probe.cpp (473),
+    budget.py (1,896), corner.py (1,712), crosscheck.py (4,141),
+    notices/Joost-de-Winter-MIT.txt (1,072), and for each side the table cover.txt
+    (691,085 bytes for 17, 774,692 for 18), credits.txt (16 and 8 point masses) and
+    exceptions.txt (46 and 5 selected boxes); and SquarePacking/Finite/EightDeletions/
+    Selectors.lean (9,310 bytes). It changes SquarePacking/Finite/EightDeletions.lean and
+    Finite.lean, verification/Axioms.lean and Signatures.lean,
+    verification/external/eight-deletions/Check.lean and README.md,
+    results/square-packing.md, the README, docs/lean.md, docs/verification.md and the
+    verification workflow. Read: the issue, the folder's README.md and NOTICE, both
+    credits.txt and exceptions.txt files, verify.sh, PROOF.md's headings, and the theorem
+    statements of Selectors.lean and EightDeletions.lean. Nothing retained, nothing run;
+    the CI run the issue links was not read.
+
+    The issue, as stated and not checked. Its table: 281, earlier lower bound 16.97 (de
+    Winter, #1330), exact value 17, certificate mass about 280.963149150; 316, 17.974,
+    18, 315.983293009. "These fill the gap between Poojan Vachharajani’s result at k = 16
+    (#1444) and my earlier submission for k = 19 to 21 (#1424)", and with #1416, #1405
+    and #1399 "this gives s(k² − 8) = k for every integer k ≥ 16." The proof idea: a
+    directional selector prescribes a value in each projection, a tile claims it if every
+    prescribed value lies in the tile's projection, and two disjoint closed tiles cannot
+    claim the same selector; "I reflected a half-unit strip at the center for side 17 and
+    repeated a unit strip for side 18. I then refitted the weights and added a few point
+    masses"; "Each new certificate can be checked without assuming the side-16 equality."
+    The checking: "The C++ checker uses integer bounds with directed rounding. Each board
+    passed a full subdivision over all centers and angles, split into five slope bands":
+    side 17, 128,000 initial boxes, 72,095,531 nodes, none unresolved, 14 min 31 s of CI;
+    side 18, 144,500, 75,410,157, none, 15 min 20 s. The command is `bash
+    verification/external/eight-deletions/selectors/verify.sh`, ending in `open 0` and
+    `PASS s(281) = 17` and `PASS s(316) = 18`, with `lake build
+    SquarePacking.Finite.EightDeletions` and `lake env lean --run
+    verification/external/eight-deletions/Check.lean` for the Lean part; the exact masses
+    are 280378745800/997920000 and 315326047760/997920000. Its scope: "Lean proves the
+    point test, disjoint counting and the packing deduction assuming the stated mass and
+    single-tile coverage. `Check.lean` evaluates the masses from the same files.
+    Continuous coverage and the justification of the rounding bounds remain external to
+    Lean. The combined theorem takes the other contributors’ results as hypotheses." "The
+    full runs and the rechecks of 51 selected boxes use the same C++ code. A separate
+    Python calculation checked the field bounds against exact rational projections at 720
+    sample placements." The reporter asks for review of "the near-zero slope estimates in
+    §5 and the mass interpolation in §6" of PROOF.md. Credit and AI use: "Please credit
+    Hakan Karakuş for the two new certificates. I adapted my seven-deletion checker
+    (#1333), which draws on Joost de Winter’s work on directional selectors. ChatGPT and
+    Codex assisted with the mathematics, certificate search, implementation,
+    verification, Lean formalization and writing."
+
+    The source, as read. The folder README gives margins of 36,774,200 and 16,672,240
+    ticks at 997,920,000 ticks per unit, which this lane's arithmetic confirms against the
+    stated masses (281 and 316 units less the masses), and says the full subdivision "uses
+    up to 12 threads and can take several minutes". NOTICE calls the folder an
+    "AI-assisted research draft" prepared on 25 December 2026; the tables "expand and
+    reoptimize" Vachharajani's s248/lean/SqPack/H248c0/Data.lean and Table.dat at
+    f086496 (Apache-2.0); the checker "adapts the integrated-selector approach and integer
+    bounds" of Karakuş's seven-deletion checker at 182e923 (Apache-2.0), with "half-integer
+    heights, separate shifts in the two upper quadrants, new shear subdivisions and new
+    truncation, summation and exceptional-cell tests"; that checker acknowledges de
+    Winter's refit.cpp (MIT, lower_bounds_dec18 at 3448143); "No author of a previous
+    result is being represented as having checked this extension." In Lean,
+    minimumSide_281 and minimumSide_316 take `w.mass = 280378745800` (and 315326047760)
+    and `w.Covers`, the continuous check, as hypotheses; minimumSide_281_interval and
+    minimumSide_316_interval extend each to 281 ≤ n ≤ 289 and 316 ≤ n ≤ 324; and
+    minimumSide_eight_deletions takes the masses and coverages of sides 17 to 21 and the
+    values at 248, 476 and 521 and for k ≥ 24 as hypotheses.
+
+    What main holds at the two counts, as facts at the pass branch (2250374ecf). Both are
+    open in the corpus with the grid above, E-basic-grid-upper. packing/frontier/n-281.md:
+    both lower lanes 1697/100 = 16.97 (T-441, de Winter, #1330, V3/C3), the issue's figure.
+    packing/frontier/n-316.md: both lower lanes 719/40 = 17.975 (T-457, de Winter, #1351,
+    V3/C3), above T-441's 8987/500 = 17.974, the issue's figure. T-458's s(k² − 8) > k −
+    0.95/k gives 16.944118 and 17.947222. So the gaps the claim would close are 0.03 and
+    0.025. Every count from 282 to 289 and from 317 to 324 is already proved on both lanes,
+    so the interval theorems add nothing there, and 281 and 316 are the open counts at
+    sides 17 and 18. Of the 10 register entries scoped to either count, none states an
+    exact value of s(n) there, and the claim contradicts nothing on main.
+
+    The family s(k² − 8) = k in this record, as facts. k = 16: T-531 (#1444, V0/C0,
+    registered this pass as reported), whose table is the start of these two and on which
+    neither value depends, by the source. k = 19, 20 and 21: #1424 (think-6vw5), the same
+    author's, triage pending, with the owner's questions open. k = 22: #1416 (think-5gtf).
+    k = 23: #1405 (think-quz9) and #1444's second certificate (think-6r7x). k ≥ 24: #1399
+    (think-bqrb). Only T-531 is registered. The deficit-seven family, for comparison: the
+    same author's C++ charge boards of #1333 (T-437, k = 11 to 14) were registered at V3/C3
+    with the stage 4 review that audited every C++, Python and Lean file of that release;
+    de Winter's T-439 covers k = 15 to 18. And T-298 (Khalili and Gharabaghi, s(k² − 5) =
+    k for k ≥ 7) was registered as reported at V0, before its replay.
+
+    Another report at these counts, as facts. JoostdeWinter/square-packing at acb23a7
+    (09:30:02Z on 25 December 2026, "Add lower bounds for 281, 315 and 316 squares", 21
+    minutes after this issue), with 8b5aeb3 and 4a6ea01 changing its checksums and README,
+    adds three_lower_bounds_dec25/, whose README claims s(281) > 278171/16384 = 16.978210,
+    s(315) > 73467/4096 = 17.936279 and s(316) > 147411/8192 = 17.994506 by board measures
+    checked by a C verifier, crediting the method to Vachharajani, asa.jp (#1399) and
+    Karakuş (#1424). No issue reported those commits when read, and the read of that
+    repository in intake-watch.yaml stops at 801599e (#1448), so they are left to the next
+    sweep. They are lower bounds below the values claimed here and raise no order
+    question with them.
+
+    The verifier, as facts. #1333's checker is the one main's review read; this folder's
+    verify.cpp is its adaptation with the changes NOTICE lists, so the two values rest on a
+    checker main has not read, and the full runs and the box rechecks share its code; the
+    Python crosscheck is a sample of 720 placements, and the Lean part is a deduction from
+    hypotheses, as for #1424. How far verify.cpp differs from 182e923's seven-deletion
+    checker is not measured here.
+
+    Pricing. The full replay is verify.sh at both sides, the two subdivisions above:
+    about 30 minutes of CI and "several minutes" on up to 12 threads by the source, of the
+    order of CPU-hours, which this pass does not start. `verify.sh --diagnostics` (the
+    hashes, the integer budgets, rechecks of the 51 selected boxes and the rational
+    crosscheck) and the exact masses from the tables are cheap. No maintained tool here
+    decides the coverage of a selector table, so an independent route is a W7 slice; a
+    stage 4 review would read PROOF.md §§4 to 6 and verify.cpp against #1333's reviewed
+    checker, and the statements of Selectors.lean and EightDeletions.lean. Retention is
+    1.5 MB, under OR-18's threshold.
+
+    Why stages 2 and 3 were not taken here. The kind is optimality by epistemics.md's rule
+    for a lower bound that meets the upper, and the rung as reported would be V0/C0 by the
+    predicates, in two entries, one per exact value. But think-6vw5 holds for the owner,
+    for the same author's values at k = 19 to 21 on a new C verifier with the coverage
+    outside Lean, whether such values are registered before the verifier is audited, and
+    this issue's values rest on the same kind of evidence. T-531's registration this pass
+    rested on the kind rule's clause for a proof-assistant proof, which does not reach an
+    external coverage check.
+
+    Open for the owner in think-qpaz, not decided: registration as reported now or after a
+    stage 4 review that audits verify.cpp and the §5 and §6 estimates, together with
+    think-6vw5's answer for #1424; the replay on a validation bead; the family statement,
+    for k ≥ 16, which takes five other reports as hypotheses and one of them registered;
+    the credit, Hakan Karakuş for the two certificates, with Vachharajani's table and de
+    Winter's selector work named and ChatGPT and Codex disclosed; and retention, the
+    repository README giving Apache-2.0 for the Lean source and verification scripts and CC
+    BY 4.0 for its Markdown, and the folder README Apache-2.0 for the starting table and
+    the checker it adapts. If registered, each value would settle an open case inside the
+    corpus, as T-531 does at 248.
+- number: 1448
+  title: 's(341) ≤ 18.936435544052: smaller certified upper bound'
+  author: JoostdeWinter
+  opened: '2026-12-25'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports a certified packing of 341 squares with side 18.936435544052,
+    rounded up, 0.005422 below the standing side on main, built by Gemini Neon from
+    Nevska's (Jeoffrey Dewever) packing of 304 squares (#1443) with a row of 37 added,
+    with an exact certificate, a Witness/v2 file and two integer checkers in n341/ of
+    JoostdeWinter/square-packing. It ties within 4e-12 a Kaggle per-puzzle score whose
+    coordinates are not public and which, by the issue, came first. Triage is pending:
+    nothing is retained, checked or registered.
+  read_through: '2026-12-25T09:35:15Z'
+  results:
+  - key: n341-upper-bound
+    claim: >-
+      s(341) ≤ 18.936435544052, rounded up at 12 places, by an exact rational packing of
+      side 591763610751613/31250000000000 = 18.936435544051616 (n341/README.md), stated as
+      0.005422 below the SquareMath value of 25 December 2026, 0.005305 below the best
+      public coordinates found (jazivxt, #1422), and tied within 4e-12 with the Kaggle
+      per-puzzle leaderboard's 18.936435544048 (version 106).
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score reached first without public
+      coordinates and against #1422 and #1279, credit for a packing built on #1443's
+      unregistered 304, and the path into the n = 325 to 1024 partition are the owner's
+      (think-oz4f).
+    queued: true
+    bead: think-oz4f
+  beads: [think-oz4f]
+  answer_bead: think-oz4f
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 25 December 2026 from the issue body (think-oz4f, lane-i-1225,
+    under think-sy2r); the issue had no comment and no label when read at 10:40Z, and this
+    lane added the intake label. No case label exists for 341, and none was made. The
+    account JoostdeWinter (id 31475448, author association NONE) is Joost de Winter.
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
+    10:45Z. The issue links https://github.com/JoostdeWinter/square-packing/tree/main/n341,
+    a branch and no commit, so the pin is this lane's: the head,
+    4a6ea0134d7c72ff1d7f2255d597e2cd94510a4b (09:38:04Z on 25 December 2026, "Name the AI
+    model for the bounds of 281 and 315"), by `git ls-remote`. The folder first appears in
+    801599ee1bdecb2228fcf93977fbcf4e1034846b (09:24:57Z, "Add a certified packing of 341
+    squares", with a Co-Authored-By trailer naming Claude Opus 5.6), ten minutes before the
+    issue and one commit past the 2236f8f read: 12 files and 1,337 added lines, the
+    folder's 11 and the root README. The three commits after it, acb23a7, 8b5aeb3 and
+    4a6ea01, add and amend three_lower_bounds_dec25/ (see #1447's entry) and leave n341/
+    unchanged blob for blob. By `git ls-tree -l`, n341/ is 285,883 bytes: README.md
+    (2,124), SHA256SUMS (821), n341.pin (15,694), n341.yaml (55,451), n341.png (167,110),
+    verification.log (821), verify.py (1,001), verify_vertices.py (1,424), and
+    notices/CC-BY-4.0.txt (18,657), notices/NOTICE.txt (735) and
+    notices/Squares-Project-LICENSE.txt (22,045). The SHA256SUMS lines for README.md,
+    n341.pin (f1ef54bd…) and n341.yaml (67f5ad40…) match the blobs by `git cat-file`, and
+    the certificate's header gives n = 341 and side 189364355440516160/10^16, the README's
+    exact side. Read: README.md, SHA256SUMS, notices/NOTICE.txt, verification.log and
+    verify.py; the certificate's rows, the witness and verify_vertices.py not opened.
+    Nothing retained, nothing run.
+
+    The issue, as stated and not checked. Its table: SquareMath, 25 December 2026,
+    18.941857358964, shorter by 0.005422; best public coordinates found (jazivxt, the
+    pointer #1422), 18.941740102376, 0.005305; Kaggle per-puzzle leaderboard, version 106,
+    18.936435544048, "tie, within 4e-12". "Kaggle teams reached this score first. Their
+    coordinates are not public." "Both checkers and the Squares Project verifier accept all
+    57,970 pairs." Credit: "The packing starts from the packing of 304 squares by Nevska
+    (Jeoffrey Dewever), see #1443. Please keep this credit." AI use: "Gemini Neon made the
+    packing. Claude Opus 5.6 checked it and prepared the folder." The folder README adds
+    that one row of 37 squares was added from wall to wall to Nevska's 304, which "equals
+    the best Kaggle score for 304", and everything optimized again to 18.93643968, and that
+    a search near the bottom left corner and the ends of the two tilted groups removed the
+    remaining 4e-6; "Gemini Neon (Google) made the packing and its certificate, using the
+    optimization code of this repository. Claude Opus 5.6 (Anthropic) checked it with a
+    separately written exact program"; "No optimality or priority claim is made."
+    verification.log records `packing-witness verify --rational-backend gmp --json
+    n341.yaml` at jlevy/squares c8d397bd with Python 3.14.6, passing, 57,970 pairs, side
+    591763610751613/31250000000000, witness id W-n341-20261225. NOTICE.txt: Nevska offers
+    the 304 packing under Apache-2.0 or CC BY 4.0 and it is used under CC BY 4.0, and "It
+    was read from the archive attached to https://github.com/jlevy/squares/issues/1443",
+    the archive that answered HTTP 403 to this pass (#1443's entry), so the starting
+    packing is not in hand here.
+
+    What main holds at 341, as facts at the pass branch (2250374ecf). 341 is beyond 324,
+    and results.yaml holds no upper bound scoped to it (T-454, de Winter's lower bounds, is
+    the one entry that names it). The standing packing is the published witness of
+    corpus/n-325-1024/witnesses/v1, by its manifest.json fetched on 25 December 2026
+    (749,613 bytes, SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5): side
+    4735464339740911/250000000000000 = 18.941857358963645, Sergio Fernández Rubio
+    (GeiserX), GeiserX/squares-in-squares at 71e8a1c9, source date 2026-11-18, verified on
+    both routes, no claim-only note. The issue's SquareMath figure is that side rounded up,
+    and the claim's exact side is 0.005421814912 below it by this lane's arithmetic.
+    Göbel's construction at 341, 10 + 13√2/2 = 19.1924 by devtools.goebel_construction
+    (the Göbel square of 349, less eight), is above both. Couzo's certificate of 02f9690 at
+    18.951882408720 is a row of the history walk (#715's restatement of it is not
+    recorded), above the standing side.
+
+    Against other entries of this file, as facts. #1422 (think-dil7) names 341 among its 53
+    counts with the side unknown here, its attachment refused; this issue puts that
+    packing, jazivxt's, at 18.94174010237644, 0.005304558 above the claim. #1279
+    (think-224f) lists 183 counts from 304 to 998 in a CSV this file does not hold, so
+    whether 341 is among them is unknown. No other entry here names 341, nor do #1443's
+    seven counts or the 34 of #1432 (on draft PR jlevy/squares#1437's branch at 8767850,
+    read only). So at 341 the report-order ledger has #1422 before this one, and the
+    Kaggle score, which the issue puts 3.6e-12 below the claim's exact side and calls
+    first, has no coordinates to certify. The arrangement starts from another count's
+    packing, so it is not a re-certification of main's packing; whether it restates the
+    Kaggle holder's unpublished one cannot be measured.
+
+    Pricing: one Witness/v2 file of 341 squares and 57,970 pairs on main's two exact routes
+    (sqpack.verify and devtools.check_rational_witness_independent), seconds, and the
+    source's two Python checkers on the .pin file. Retention is under 0.3 MB. Beyond 324 a
+    recorded bound goes to the partition publish, as #1443's six counts do.
+
+    Why stages 2 and 3 were not taken here: as for this author's #1418 (think-d0nk), the
+    order against a Kaggle score without public coordinates, credit for a packing built on
+    others' packings, here Nevska's of #1443, itself unregistered and unretrieved
+    (think-764l), and the path into the n = 325 to 1024 partition are the owner's. The
+    exact check is cheap and was not run at triage.
+
+    Open for the owner in think-oz4f, not decided: the order at 341 against the Kaggle
+    score, #1422 and #1279; the credit, Joost de Winter for the packing with Nevska's 304
+    named, and Gemini Neon and Claude Opus 5.6 disclosed; whether the import waits for
+    #1443's archive, from which the starting layout was read; the licence, CC BY 4.0 by
+    the folder's notices; and the path into the partition.
