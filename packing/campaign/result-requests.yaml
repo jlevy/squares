@@ -50581,12 +50581,10 @@ issues:
       id: T-465
       verification: V0
       confirmation: C1
-      status: recorded
     - result: n28-uniqueness-and-stability
       id: T-465
       verification: V0
       confirmation: C1
-      status: recorded
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -50716,7 +50714,14 @@ issues:
     addendum supersedes as a statement of what has been run; and they say the review "scanned all
     121 Lean files for 0 escape tokens", where the review''s own table has "one hit in the Lean
     files, a comment" from a search of all 158 files at the pin. T-465 stays at V0/C1; whether its
-    text or its rung changes is the owner''s and the import lane''s, and this note decides neither.'
+    text or its rung changes is the owner''s and the import lane''s, and this note decides neither.
+
+    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was
+    recorded with status: recorded beside each id it names, but its text states only the rungs
+    ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
+    registration. The status field is removed from that reply''s items, so that the record holds
+    only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
+    recorded.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -52892,17 +52897,14 @@ issues:
       id: T-468
       verification: V0
       confirmation: C1
-      status: recorded
     - result: n41-lower-137-over-20
       id: T-468
       verification: V0
       confirmation: C1
-      status: recorded
     - result: n42-lower-69-over-10
       id: T-468
       verification: V0
       confirmation: C1
-      status: recorded
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: Yubin Kim (MIT), with the page https://ybkim95.github.io/. The
@@ -53016,7 +53018,14 @@ issues:
     the owner, as the notes above list them, is whether a replay by the source''s engine alone is
     enough at 41 and 42, and this record does not say that it was answered. The licence and
     attribution request is a question to the reporter; no answer is on the thread. The reply stands
-    as posted and nothing here corrects it.'
+    as posted and nothing here corrects it.
+
+    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was
+    recorded with status: recorded beside each id it names, but its text states only the rungs
+    ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
+    registration. The status field is removed from that reply''s items, so that the record holds
+    only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
+    recorded.'
 - number: 1375
   title: 's(38) = 6 + √2/2, s(317) = 18, s(477) = 22, s(k^2-5) = k for k >= 9, and s(k^2-7) = k for k
     >= 22 fully in Lean (Lean 4): registration request'
@@ -53091,22 +53100,18 @@ issues:
       id: T-466
       verification: V0
       confirmation: C1
-      status: recorded
     - result: lean-cells-317-477
       id: T-467
       verification: V0
       confirmation: C1
-      status: recorded
     - result: exact-family-k2-minus-5-k9-onwards-lean
       id: T-467
       verification: V0
       confirmation: C1
-      status: recorded
     - result: exact-family-k2-minus-7-k22-onwards-lean
       id: T-467
       verification: V0
       confirmation: C1
-      status: recorded
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223), in a second
     look after the pass that entered #1357 to #1373; it had no comment. The import bead is think-5xc6,
@@ -53251,7 +53256,14 @@ issues:
     Beside "`0` defects": the review''s finding F1, major and open as the note above records it, is
     that the lower bound for 38 rests on 12,031 compiled evaluations of which none was replayed,
     which the reply''s own last paragraph gives as the reason for V0/C1. The reply stands as posted
-    and nothing here corrects it.'
+    and nothing here corrects it.
+
+    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was
+    recorded with status: recorded beside each id it names, but its text states only the rungs
+    ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
+    registration. The status field is removed from that reply''s items, so that the record holds
+    only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
+    recorded.'
 - number: 1379
   title: 'Six strict lower bounds including s(832) > 28.9340142 and a wider contraction range for k² −
     d: registration request'
