@@ -82,11 +82,13 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # Wave 2B (2026-12-19): T-436 (n = 19, preserving T-194 on reported lane), T-437 (114,
 # 137, 162, 189), and T-439 (218, 249, 282, 317) close 9 newly reported-proved cases
 # (+1 in 1..100, +5 in 1..200, +9 in 1..324 and 1..1024).
+# 2026-12-25: T-530 (n = 43) and T-531 (n = 248) at V0/C0 close two counts in this lane
+# only (+1 in 1..100 and 1..200, +2 in 1..324 and 1..1024).
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (62, 38),
-    "n=1..200": (94, 106),
-    "n=1..324": (126, 198),
-    "n=1..1024": (210, 814),
+    "n=1..100": (63, 37),
+    "n=1..200": (95, 105),
+    "n=1..324": (128, 196),
+    "n=1..1024": (212, 812),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"
