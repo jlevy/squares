@@ -773,6 +773,14 @@ credit.
   Credit is read from the source’s own files, now and not after the review, and names
   each person as [epistemics.md](../../epistemics.md#parallel-projects-and-their-credit)
   says: by name, not by a handle.
+  Once the key is in `bibliography.yaml`, run
+  `python -m devtools.contributor_census --reconcile` from `packing/`. It takes no
+  argument: it rewrites `packing/contributors/occurrences.yaml` against every live
+  credit field, enters each new span unresolved for identity review, and exits 3 if it
+  drops a resolved join.
+  The records tier does not run the census test that refuses an unreviewed span, and the
+  hosted pull-request shards do: on 25 December 2026 it was suite-d that failed, when a
+  retention left this step out.
 
 ## Stage 3: Record
 

@@ -5475,3 +5475,52 @@ repositories:
       revision in release.py and four no-public-change records. It registers no result, and
       main reports none of its own from outside the project. Nothing to import. Read by `git
       log` and the pull request's description through `gh api`.
+  # The intake pass of 25 December 2026, third slice, lane O (lane-o-1225b, think-md5c,
+  # under the epic think-sy2r): the triage of issue 1454, and the read of
+  # JoostdeWinter/square-packing through its head.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 7eb5478c23d8986731f4c5a09404d7e188d54be3
+    read_on: '2026-12-25'
+    bead: think-md5c
+    note: >-
+      One commit past the 4d6eee8 read: 7eb5478 (21:37:10Z on 25 December 2026, "Add lower
+      bounds for eight counts between 52 and 90"), 25 files and 3,141 added lines, all in
+      the new folder lower_bounds_dec22_lines (505,988 bytes, Git tree a2c9f357ae28): its
+      README.md, PROOF.md, bounds.csv, SHA256SUMS, LICENSE, verify.py, src/check.cpp,
+      src/cross.cpp, tests/damage.py, tests/probe.cpp, eight witnesses and seven licence
+      texts under credits/. By its README it claims s(n) ≥ L at n = 52, 53, 54, 56, 73,
+      88, 89 and 90, above T-440's bounds, by weights on line segments. Issue 1454, opened
+      94 seconds later, reports it; think-md5c holds its import. The commit carries no
+      Co-Authored-By trailer. Read from a clone made without a checkout, by `git
+      ls-remote` at 22:22:22Z, `git log`, `git show --stat`, `git ls-tree -l`, `git
+      rev-parse` of the folder's tree and `git show` of the folder's README.md, PROOF.md,
+      bounds.csv, SHA256SUMS, licence headers, the first line of each witness and the
+      headers of its programs. The folder is retained at the head in
+      packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/ (stage 2); nothing
+      run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb
+    read_on: '2026-12-25'
+    bead: think-yvvo
+    note: >-
+      One commit past the 7eb5478 read: the head 5ccd72b (22:16:04Z on 25 December 2026,
+      "Add exact packings of 704, 759 and 966 squares"), the head again by `git ls-remote`
+      at 22:37:47Z. It adds n704_n759_n966/ and a paragraph and three thumbnails to the
+      root README, and leaves lower_bounds_dec22_lines unchanged. n704_n759_n966/ is issue
+      1455's (think-yvvo, lane-p-1225b) and is triaged there. No other folder changed
+      since the 4d6eee8 read. Read by `git log` and `git diff --name-only`; nothing run.
+  # The intake pass of 25 December 2026, stage 7 for PR 1452 (coord-1225, under the epic
+  # think-sy2r): the read of main after #1452.
+  - url: https://github.com/jlevy/squares
+    read_through: 7e7cd0de4dcde1b1c0ea9e35f62e1abb6d84bcec
+    read_on: '2026-12-25'
+    note: >-
+      Main through #1452: the 12 commits past the cc75b654 read, among them one merge of 25
+      December (21:42:41Z), #1452, the third slice of this intake pass (epic think-sy2r) and the
+      fixes of its reviews A to C on claude/determined-rubin-yjfy2a. It records the three
+      replies of 19:49Z on issues 1449, 1450 and 1357, the #1357 reply's edit, the
+      author's one-author request on 1449 as a queued ask, the read of main after #1451,
+      and issue 1453's entry at triage done with its bound not registered (think-jpdt);
+      beside the records and the watch list it adds one no-public-change record. It registers no result,
+      and main reports none of its own from outside the project. Nothing to import. Read by
+      `git log` and `git diff --stat` from cc75b654 to 7e7cd0de4d.

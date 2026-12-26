@@ -8479,6 +8479,31 @@ sources:
       second_check/, all under the direction of Joost de Winter. Retained in
       web/de-winter-three-lower-bounds-2026-12-25/ (40 files; the three guide.xz
       subdivision trees, 48,101,576 bytes, pinned by digest under OR-18).
+  - key: '[de Winter eight lower bounds 2026-12-25]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-25'
+    lineage: independent
+    credit: de Winter after Hosono, Karakus, Park
+    note: >-
+      JoostdeWinter/square-packing at 5ccd72bb7602 (lower_bounds_dec22_lines/, first and
+      only in 7eb5478 on 25 December 2026, its README dated 22 December; MIT, with the
+      licence texts of the earlier packages the second program builds on in credits/;
+      jlevy/squares#1454, import bead think-md5c): eight lower bounds by weights on
+      horizontal and vertical line segments at general heights, checked by an exact
+      integer driver and two C++17 programs, s(52) ≥ 7.59788518, s(53) ≥ 7.67599426,
+      s(54) ≥ 7.73856132, s(56) ≥ 7.8612148, s(73) ≥ 8.89284678, s(88) ≥ 9.72604364,
+      s(89) ≥ 9.7775365 and s(90) ≥ 9.82545282. The folder's README says that Claude Opus
+      5.6 did the work under the direction of Joost de Winter, that the method, the
+      estimates and the second program come from lower_bounds_dec18 (#1325), made with
+      GPT-6.3 Astra, and that the weighted sets build on Hiroaki Hosono, Hakan Karakuş and
+      the project's contributors. Retained in web/de-winter-eight-lower-bounds-2026-12-25/
+      (26 files, the root licence pinned as identical to another packet's). Park is credited
+      as the [de Winter k2m7 15-18 and lower bounds 2026-12-18] key credits him, by the MIT
+      notice credits/notices/Park-LICENSE.txt, one of the licence texts of the earlier
+      packages the second program builds on; the folder's prose names only Hosono and
+      Karakuş.
   - key: '[Erdős–Graham 1975]'
     authors: [Erdős, Graham]
     year: 1975
