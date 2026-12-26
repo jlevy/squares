@@ -492,7 +492,7 @@ def _records(
     links: list[Link] = []
     scope = record["scope"]
     if scope.get("asymptotic"):
-        links.append(Link(_asymptotic_label(scope), "frontier.html"))
+        links.append(Link(_asymptotic_label(scope), "asymptotics.html"))
     elif "n_values" in scope:
         n_values = scope["n_values"]
         in_corpus = (

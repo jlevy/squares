@@ -550,6 +550,110 @@ def test_every_site_rule_that_sets_the_sans_face_sets_its_weight() -> None:
     assert "--site-font-weight-sans-light: var(--kpress-font-weight-sans-regular);" in tokens
 
 
+def test_every_site_stylesheet_honors_the_square_corner_and_border_system() -> None:
+    """Enforce the shared frame/corner design system (`paper-design.md`, Borders and corners):
+
+    - Cards, figures, panels, popovers, legends and notices take `--site-surface-radius`
+      (0) and `--site-surface-border` (1px solid var(--kpress-doc-border)).
+    - No ad-hoc length `border-radius` (e.g. `0.35rem`, `6px`) appears in any site sheet;
+      only `0`, `var(--site-surface-radius)`, `var(--kpress-radius-sm...)`, `50%`, and
+      `999px` (scrollbar thumbs) are allowed.
+    - No decorative left-accent callout border (`border-inline-start` / `border-left`
+      thicker than 2px outside geometric triangle pseudo-elements) appears in any sheet.
+    """
+    site_css = (TEMPLATES / "site.css").read_text(encoding="utf-8")
+    assert "--site-surface-radius: 0;" in site_css
+    assert "--site-surface-border: 1px solid var(--kpress-doc-border);" in site_css
+
+    allowed_radius = re.compile(
+        r"^(?:0|var\(--site-surface-radius\)|var\(--kpress-radius-sm(?:,\s*4px)?\)|50%|999px)$"
+    )
+    left_width = re.compile(r"^\s*(\d+(?:\.\d+)?)(px|rem|em)\b")
+    overview_dir = TEMPLATES.parent / "overview"
+    sheets = sorted(TEMPLATES.glob("*.css")) + sorted(overview_dir.glob("*.css"))
+    assert sheets
+
+    for sheet in sheets:
+        css = re.sub(r"/\*.*?\*/", "", sheet.read_text(encoding="utf-8"), flags=re.DOTALL)
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            sel = " ".join(selector.split())
+            for match in re.finditer(r"\bborder-radius\s*:\s*([^;]+);", body):
+                val = " ".join(match.group(1).split())
+                assert allowed_radius.match(val), (
+                    f"{sheet.name} ({sel}): non-system border-radius `{val}`"
+                )
+            if "::before" in sel or "::after" in sel:
+                continue
+            for match in re.finditer(r"\bborder-(?:inline-start|left)\s*:\s*([^;]+);", body):
+                val = " ".join(match.group(1).split())
+                if val == "0":
+                    continue
+                width_m = left_width.match(val)
+                assert width_m is not None, (
+                    f"{sheet.name} ({sel}): unexpected left border `{val}`"
+                )
+                amount, unit = float(width_m.group(1)), width_m.group(2)
+                assert unit == "px", f"{sheet.name} ({sel}): non-px left border `{val}`"
+                assert amount <= 2.0, (
+                    f"{sheet.name} ({sel}): decorative left border `{val}` "
+                    "violates design system"
+                )
+
+    for required_sel in (".site-asym-svg", ".site-asym-callout"):
+        block_m = re.search(
+            rf"{re.escape(required_sel)}\s*\{{([^}}]*)\}}",
+            re.sub(r"/\*.*?\*/", "", site_css, flags=re.DOTALL),
+        )
+        assert block_m is not None, required_sel
+        block = block_m.group(1)
+        assert "border: var(--site-surface-border);" in block
+        assert "border-radius: var(--site-surface-radius);" in block
+        assert "border-inline-start" not in block
+        assert "border-left" not in block
+
+
+def test_every_site_stylesheet_keeps_one_shared_chip_palette() -> None:
+    """Enforce the strict single-chip-palette contract (`paper-design.md`, Color;
+    `think-ynwt`): no page may introduce ad-hoc chip color rules or `data-*-tone` palettes.
+    Every `.site-chip` paints through the shared chip rules in `site.css` (`data-kind`,
+    `data-news-topic`, `data-status`, `data-case-status`, `.site-rung-fill`, or neutral)."""
+    overview_dir = TEMPLATES.parent / "overview"
+    sheets = sorted(TEMPLATES.glob("*.css")) + sorted(overview_dir.glob("*.css"))
+    allowed_chip_paint_selectors = {
+        ".site-chip",
+        (
+            ".site-chip:is([data-case-status], "
+            '[data-status="confirmed"], [data-status="reviewed"])'
+        ),
+        '.site-chip[data-status="incomplete"]',
+        ".site-chip:is([data-news-topic], [data-kind])",
+        '.site-chip[data-status="recorded"]',
+        ".site-filter-options button.site-chip",
+        '.site-filter-options button.site-chip[aria-pressed="true"]',
+    }
+    paint_prop = re.compile(r"\b(?:background|background-color|color|--site-chip-fill)\s*:")
+    tone_attr = re.compile(r"\[data-[a-z0-9-]*tone\b")
+
+    for sheet in sheets:
+        css = re.sub(r"/\*.*?\*/", "", sheet.read_text(encoding="utf-8"), flags=re.DOTALL)
+        assert not tone_attr.search(css), (
+            f"{sheet.name}: ad-hoc data-*-tone attribute forbidden"
+        )
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            sel = " ".join(selector.split())
+            cleaned = sel.replace(":not(.site-chip)", "")
+            if ".site-chip" not in cleaned and ".site-asym-chip" not in cleaned:
+                continue
+            if not paint_prop.search(body):
+                continue
+            assert sheet.name == "site.css", (
+                f"{sheet.name} ({sel}): non-system chip color override violates shared palette"
+            )
+            assert sel in allowed_chip_paint_selectors, (
+                f"{sheet.name} ({sel}): non-system chip color override violates shared palette"
+            )
+
+
 def figure_row(**changes: Any) -> dict[str, Any]:
     """One figure as the probe reports it: a diagram of labels, centred, with a caption."""
     row: dict[str, Any] = {

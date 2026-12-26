@@ -8,18 +8,24 @@ from pathlib import Path
 import pytest
 from nodejs_wheel import node
 
-from devtools import check_site_scripts, overview_sections, render_overview, site_horizons
+from devtools import (
+    check_published_site,
+    check_site_scripts,
+    overview_sections,
+    render_overview,
+    site_horizons,
+)
 from sqpack.known_best import KNOWN_BEST_CORPUS
 
 PACKING_ROOT = Path(__file__).resolve().parents[1]
 ATLAS_VIEW_NODE_TEST = PACKING_ROOT / "tests/node/overview_atlas_view/atlas-view.test.mjs"
 
 
-def test_page_horizons_default_homepage_and_atlas_to_1024_and_others_to_324() -> None:
+def test_page_horizons_default_site_surfaces_to_1024_and_workbench_to_324() -> None:
     expected_defaults = {
         "homepage": 1024,
         "atlas": 1024,
-        "frontier": 324,
+        "frontier": 1024,
         "workbench": 324,
     }
     assert set(site_horizons.PAGE_HORIZONS) == set(expected_defaults)
@@ -37,7 +43,7 @@ def test_resolve_page_horizon_clamps_and_computes_toggle_visibility() -> None:
     expected_defaults = {
         "homepage": 1024,
         "atlas": 1024,
-        "frontier": 324,
+        "frontier": 1024,
         "workbench": 324,
     }
     for page, config_default in expected_defaults.items():
@@ -81,10 +87,16 @@ def test_resolve_page_horizon_clamps_and_computes_toggle_visibility() -> None:
     assert intermediate_atlas.toggle_visible is True
 
     intermediate_frontier = site_horizons.resolve_page_horizon("frontier", corpus_max_n=600)
-    assert intermediate_frontier.default_max_n == 324
+    assert intermediate_frontier.default_max_n == 600
     assert intermediate_frontier.available_max_n == 600
     assert intermediate_frontier.range_stops == (324, 600)
     assert intermediate_frontier.toggle_visible is True
+
+    intermediate_workbench = site_horizons.resolve_page_horizon("workbench", corpus_max_n=600)
+    assert intermediate_workbench.default_max_n == 324
+    assert intermediate_workbench.available_max_n == 600
+    assert intermediate_workbench.range_stops == (324, 600)
+    assert intermediate_workbench.toggle_visible is True
 
     with pytest.raises(KeyError):
         site_horizons.resolve_page_horizon("unknown-page")
@@ -193,3 +205,80 @@ def test_embed_bootstrap_stays_under_ceiling_and_handles_max_n_queries() -> None
         text=True,
     )
     assert completed.returncode == 0, f"{completed.stdout}{completed.stderr}"
+
+
+def test_atlas_frontier_posters_and_forwarders_reflect_1024_horizon() -> None:
+    """Extended `1,024` horizon updates prose, `<meta>` descriptions, and forwarder parity."""
+    # Metadata helpers keep single-line descriptions within DESCRIPTION_LIMIT and preserve 324.
+    assert render_overview.atlas_meta() == render_overview.ATLAS_META
+    assert render_overview.atlas_meta(324) == render_overview.ATLAS_META
+    assert render_overview.frontier_meta() == render_overview.FRONTIER_META
+    assert render_overview.frontier_meta(324) == render_overview.FRONTIER_META
+
+    atlas_1024_meta = render_overview.atlas_meta(1024)
+    frontier_1024_meta = render_overview.frontier_meta(1024)
+    for meta in (atlas_1024_meta, frontier_1024_meta):
+        assert "\n" not in meta.description
+        assert len(meta.description) <= render_overview.DESCRIPTION_LIMIT
+    assert "for 1 to 1,024 unit squares" in atlas_1024_meta.description
+    assert "n = 1 to 1,024" in frontier_1024_meta.description
+    assert (
+        frontier_1024_meta.structured_data[0]["description"] == frontier_1024_meta.description
+    )
+
+    # Atlas page: 1,024 prose + description vs preserved 324 build.
+    atlas_default = render_overview.atlas_page()
+    atlas_324 = render_overview.atlas_page(available_max_n=324)
+    assert atlas_default.html == atlas_324.html
+    assert "all 324 cases" in atlas_324.html
+    assert check_published_site.read_head(atlas_324.html).meta("description") == [
+        render_overview.ATLAS_DESCRIPTION
+    ]
+
+    atlas_1024 = render_overview.atlas_page(available_max_n=1024)
+    assert "all 1,024 cases" in atlas_1024.html
+    assert "all 324 cases" not in atlas_1024.html
+    assert check_published_site.read_head(atlas_1024.html).meta("description") == [
+        atlas_1024_meta.description
+    ]
+
+    # Frontier page: 1,024 description in `<meta name="description">`.
+    frontier_1024 = render_overview.frontier_page(available_max_n=1024)
+    assert check_published_site.read_head(frontier_1024.html).meta("description") == [
+        frontier_1024_meta.description
+    ]
+
+    # Posters page: intro prose includes 1,024 when include_1024=True, keeps 324 otherwise.
+    posters_324 = render_overview.posters_page(include_1024=False)
+    assert "complete 324-case Atlas" in posters_324.html
+    posters_1024 = render_overview.posters_page(include_1024=True)
+    assert (
+        "Download the first 100, 324, or 1,024 best-known packings as a printable PDF."
+        in posters_1024.html
+    )
+    assert "complete 324-case Atlas" not in posters_1024.html
+
+    # Forwarder parity at both 324 and 1024: status.html, cases.html, cases/index.html.
+    forwarders_1024 = {
+        page.name: page.html for page in render_overview.forwarder_pages(available_max_n=1024)
+    }
+    atlas_canonical = render_overview.canonical_url("atlas.html")
+    for name in ("status.html", "cases.html", "cases/index.html"):
+        problems = check_published_site.forwarder_problems(
+            forwarders_1024[name],
+            atlas_canonical,
+            atlas_1024.html,
+            page_url=render_overview.SITE_URL + name,
+        )
+        assert problems == [], (name, problems)
+        assert check_published_site.read_head(forwarders_1024[name]).meta("og:description") == [
+            atlas_1024_meta.description
+        ]
+    for name in ("cases.html", "cases/index.html"):
+        match = re.search(r'data-case-numbers="([^"]+)"', forwarders_1024[name])
+        assert match is not None
+        nums = [int(part) for part in match.group(1).split(",")]
+        assert nums == list(range(1, 1025))
+
+    # Overview Finite Frontier card names n = 1 to 1,024.
+    assert overview_sections.PAGES[0][2] == "Every Case from n = 1 to 1,024"

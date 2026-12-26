@@ -57,7 +57,7 @@ from strif import atomic_output_file
 
 from devtools import assemble_n1024_lower_bounds as lower_bounds
 from devtools import build_atlas_pose_bundle as pose_bundle
-from devtools import check_basic_bounds, render_overview
+from devtools import check_basic_bounds, render_overview, site_navigation
 from devtools import render_frontier_page as frontier
 from sqpack.yamlio import load_yaml
 
@@ -1541,7 +1541,8 @@ def _render_one_case_page(task: _CaseRenderTask, shell: _CasePageShell) -> tuple
         f"{reported_lower_panel}{verified_lower_panel}{gap_panel}</div>"
         f"{reg_html}{blocker_html}{custody_html}"
         f'<p class="site-case-links"><a href="../atlas.html#atlas-n-{n}">'
-        "In the visual atlas</a></p></div>\n"
+        f'In the Visual Atlas</a> <a href="../frontier.html#n-{n}">'
+        "In the Finite Frontier</a></p></div>\n"
         "</article>"
     )
 
@@ -1564,12 +1565,7 @@ def _render_one_case_page(task: _CaseRenderTask, shell: _CasePageShell) -> tuple
         ),
     )
     head_meta = render_overview.head_tags(meta) + "\n" + render_overview.speculation_rules_tag()
-    breadcrumbs = (
-        '<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol>'
-        '<li><a href=".././">Home</a></li>'
-        '<li><a href="../atlas.html">Visual Atlas</a></li>'
-        f'<li aria-current="page">{_esc(title)}</li></ol></nav>'
-    )
+    breadcrumbs = site_navigation.breadcrumbs_html(rel_path, title, root="../")
 
     page_html = (
         shell.template.replace("{{HEAD}}", head_meta + "\n" + shell.assets_head)

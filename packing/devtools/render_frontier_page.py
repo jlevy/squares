@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the frontier atlas page: one table row for every case `n = 1…324`.
+"""Render the Finite Frontier page: rows for `n = 1…324` and optional `325…1,024` extension.
 
 Every row is read from the case's softschema record, the `packing:` envelope of
 `frontier/n-NNN.md` under the enforced `packing.squares:SquarePackingCase/v2` contract,
@@ -909,6 +909,29 @@ def _normalize_decimal_str(value: Decimal) -> str:
     return text or "0"
 
 
+def _compact_pose_bundle_credit(raw: str) -> str:
+    """Extract a short contributor + year credit from a verbose pose-bundle provenance line."""
+    text = raw.strip()
+    if not text:
+        return ""
+    for prefix in (
+        "Regularized drawing at the published side, turned to its canonical pose, ",
+        "Regularized drawing at the published side, ",
+        "Turned to its canonical pose, ",
+    ):
+        text = text.removeprefix(prefix)
+    year_match = re.search(r"\b(19\d{2}|20\d{2})(?:-\d{2}-\d{2})?\b", text)
+    year = year_match.group(1) if year_match else ""
+    head = text.split(". Regularized by", 1)[0]
+    head = re.split(r",\s*(?:franciscouzo/|GeiserX/|Kaggle\b)|;\s*earlier\b", head, maxsplit=1)[
+        0
+    ].strip()
+    head = re.sub(r"\s+\b(?:19\d{2}|20\d{2})(?:-\d{2}-\d{2})?\b.*$", "", head).strip(" ,;.")
+    if head and year:
+        return f"{head} {year}"
+    return head or year or text
+
+
 def build_extended_frontier_payload(
     *,
     available_max_n: int = 1024,
@@ -1034,7 +1057,11 @@ def build_extended_frontier_payload(
             claim_only = False
             upper_text = decimal_text(v_ub_val)
             upper_approx = ""
-            upper_credit = "" if is_int_grid else str(m_entry.get("credit") or "")
+            upper_credit = (
+                ""
+                if is_int_grid
+                else _compact_pose_bundle_credit(str(m_entry.get("credit") or ""))
+            )
             verified_upper_text = decimal_text(v_ub_val)
             verified_upper_same = not provisional
             up_id = v_ub_exact or v_ub_val
@@ -1067,6 +1094,7 @@ def build_extended_frontier_payload(
                 "n": n,
                 "status": status,
                 "reportedStatus": reported_status,
+                "recent": root_k * root_k != n,
                 "upper": upper_text,
                 "upperApprox": upper_approx,
                 "upperCredit": upper_credit,
@@ -1081,7 +1109,7 @@ def build_extended_frontier_payload(
                 "claimOnly": claim_only,
                 "isGrid": is_grid,
                 "caseHref": f"cases/{n}.html",
-                "recordLabel": f"n-{n:04d}.md",
+                "recordLabel": f"case {n}",
             }
         )
 
@@ -1226,10 +1254,29 @@ def frontier_markdown(
 ) -> str:
     """The survey's definitions and complete table, filled from the case records."""
     cases = frontier_cases()
+    proved = sum(case["status"] == "proved" for case in cases)
+    opened = sum(case["status"] == "open" for case in cases)
+    if available_max_n is not None and available_max_n > len(cases) and extra_data_url:
+        available_math = f"{available_max_n:,}".replace(",", "{,}")
+        scope_prose = (
+            f"reported and verified bounds for $n$ up to {available_max_n:,} "
+            f"(with complete case records for $n = 1\\ldots {len(cases)}$: "
+            f"{proved} proved and {opened} open, plus verified packings—five counts "
+            "carry claim-only Kaggle reports falling back to canonical grid "
+            f"witnesses—and verified universal lower bounds through $n = {available_math}$). "
+            f"For $n$ from {len(cases) + 1} to {available_max_n:,} the lower bounds leave out "
+            "four registered theorems that are stronger at some counts, "
+            "[T-441](result/t-441.html), [T-454](result/t-454.html), "
+            "[T-458](result/t-458.html) and [T-462](result/t-462.html), so the gaps shown "
+            "there can be larger than the known ones."
+        )
+    else:
+        scope_prose = (
+            f"reported and verified bounds for $n$ up to {len(cases)}. "
+            f"Of these, {proved} have a proved optimum and {opened} are open."
+        )
     values = {
-        "COUNT": str(len(cases)),
-        "PROVED": str(sum(case["status"] == "proved" for case in cases)),
-        "OPEN": str(sum(case["status"] == "open" for case in cases)),
+        "SCOPE_PROSE": scope_prose,
         "RECENT_SINCE": since_prose(),
         "TABLE": table_html(
             cases,

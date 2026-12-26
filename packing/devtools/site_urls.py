@@ -32,13 +32,33 @@ REPO = PACKING.parent
 REGISTRY = PACKING / "site-urls.yaml"
 DOCUMENT = REPO / "docs/project/site-urls.md"
 FIRST_SITE_DATE = "2026-09-29"
-# The declared registration day for this URL migration, never the render clock. The
-# Changelog page took an address of its own on 26 October 2026; a retained row keeps the
-# day it was first published, so only a new registration reads this.
-REGISTRATION_DATE = "2026-10-26"
+# The declared registration day for the latest URL addition, never the render clock.
+# The Asymptotic Frontier page took an address of its own on 17 December 2026; a
+# retained row keeps the day it was first published, so only a new registration reads
+# this.
+REGISTRATION_DATE = "2026-12-17"
 HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
+    "asymptotics.html": (
+        1_100_000,
+        (
+            "The Asymptotic Frontier page combines four inline SVG figures with "
+            "pure-SVG <tspan> formatted math (multi-k Figure 1, two-panel monthly "
+            "Figure 2, Figure 3's stroke legend and direct leader-linked A-042/Ryu "
+            "envelopes, and Figure 4's formatted small-k panels), live small-k c*(k) "
+            "staircase tables, and prepared KaTeX formulas across eight structured "
+            "register tables (W(x), c*(k), s(n), general theorems, 27 open questions "
+            "with live metrics, pending intake including A-045, and errata) with 88 "
+            "full-measure native row popovers carrying full display-math equations "
+            "and linked T-NNN, register, case, and GitHub issue citations across prose "
+            "and notes; prepared HTML measures 1,038,427 bytes on 25 December 2026 after "
+            "applying Review E and Round 5 audit remediations (derived V/C rungs, Evidence "
+            "and Symbol keys, standalone G-026, A-046, and alternate_result_ids links), "
+            "staying inside the 1,100,000 ceiling with 61,573 bytes of headroom well below "
+            "the hard two-megabyte limit; byte measurement only, timing was not re-measured."
+        ),
+    ),
     "news.html": (
         900_000,
         (

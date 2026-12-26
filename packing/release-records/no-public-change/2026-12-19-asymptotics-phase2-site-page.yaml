@@ -1,0 +1,49 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/assemble_n1024_lower_bounds.py
+  - packing/devtools/overview_data.py
+  - packing/devtools/overview_sections.py
+  - packing/devtools/render_asymptotics.py
+  - packing/devtools/render_case_pages.py
+  - packing/devtools/render_frontier_page.py
+  - packing/devtools/render_n1024_cases.py
+  - packing/devtools/render_overview.py
+  - packing/devtools/result_overview.py
+  - packing/devtools/site_horizons.py
+  - packing/devtools/site_navigation.py
+  - packing/devtools/site_urls.py
+  - packing/devtools/tex_plain.py
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-lower-bounds-explainer.pdf
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-optimality-review.pdf
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/n11-threshold-bound-review.pdf
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+  - papers/square-packing-methods-survey.pdf
+reason: >-
+  Adds the standalone site page asymptotics.html (render_asymptotics.py,
+  render_overview.py, site_urls.py) including pure-SVG formatted math, multi-k
+  Figure 1, monthly-zoom Figure 2, and exact Figure 3 Ryu curves (think-3orh,
+  think-bsi8, think-23ec, think-s9c3), adds an optional sprite=True keyword
+  argument on overview_sections.row_detail() for strict-anchor row popovers,
+  renames and reorders the shared Results navigation items to Visual Atlas ->
+  Finite Frontier -> Asymptotic Frontier -> Results Table (site_navigation.py,
+  render_case_pages.py, render_n1024_cases.py, render_frontier_page.py,
+  result_overview.py, think-7sjq, think-z4jj), and harmonizes the n = 1..1024
+  horizon across Finite Frontier, Visual Atlas, Posters, and n = 325..1024 case
+  pages (site_horizons.py, render_overview.py, render_n1024_cases.py,
+  think-ogmm, think-z4jj) (think-7nv2, PR #1336). Modifies no paper manuscript,
+  mathematical claim, figure, citation, or scholarly paper content (only the
+  shared top-level site navigation chrome updates); all four papers keep their
+  current versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).

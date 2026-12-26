@@ -460,9 +460,10 @@
     const nStr = String(item.n);
     tr.id = `n-${nStr}`;
     tr.dataset.n = nStr;
+    const isRecent = item.recent === true;
     tr.dataset.status = item.status;
     tr.dataset.open = String(item.status === "open");
-    tr.dataset.recent = "false";
+    tr.dataset.recent = String(isRecent);
     tr.dataset.caseRow = nStr;
     tr.dataset.caseHref = item.caseHref;
     tr.dataset.extendedRow = "true";
@@ -485,13 +486,18 @@
     const nLink = doc.createElement("a");
     nLink.href = item.caseHref;
     nLink.setAttribute("data-case", nStr);
-    nLink.setAttribute("aria-label", `n = ${nStr}: open its case record`);
+    nLink.setAttribute(
+      "aria-label",
+      isRecent
+        ? `n = ${nStr}, recent result: open its case record`
+        : `n = ${nStr}: open its case record`,
+    );
     nLink.textContent = nStr;
     nCell.append(nLink);
 
     // 2: Recent
     const recentCell = doc.createElement("td");
-    recentCell.setAttribute("data-value", "0");
+    recentCell.setAttribute("data-value", isRecent ? "1" : "0");
 
     // 3: Status
     const statusCell = doc.createElement("td");
@@ -599,12 +605,7 @@
     fileLink.href = item.caseHref;
     fileLink.setAttribute("data-case", nStr);
     fileLink.textContent = item.recordLabel;
-    const recordLink = doc.createElement("a");
-    recordLink.className = "site-cell-quiet";
-    recordLink.href = item.caseHref;
-    recordLink.setAttribute("data-case", nStr);
-    recordLink.textContent = "Record";
-    recordsCell.append(fileLink, doc.createTextNode(" "), recordLink);
+    recordsCell.append(fileLink);
 
     tr.append(
       thumbCell,
@@ -636,7 +637,8 @@
       Number.isInteger(candidate.n) &&
       typeof candidate.status === "string" &&
       typeof candidate.caseHref === "string" &&
-      typeof candidate.recordLabel === "string"
+      typeof candidate.recordLabel === "string" &&
+      (candidate.recent === undefined || typeof candidate.recent === "boolean")
     );
   }
 

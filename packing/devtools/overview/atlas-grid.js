@@ -309,6 +309,25 @@
       canvasController = null;
       delete grid.dataset.atlasCanvasActive;
       grid.dataset.atlasCanvasFailed = "true";
+      grid.dataset.atlasRange = "324";
+      grid.dataset.atlasMaxN = "324";
+      cells.dataset.atlasMaxN = "324";
+      if (!scoped) {
+        document.documentElement.dataset.siteAtlasMaxN = "324";
+        document.documentElement.removeAttribute("data-site-atlas-follow");
+      }
+      if (ranges instanceof HTMLElement) {
+        for (const tab of ranges.querySelectorAll('[role="tab"]')) {
+          if (!(tab instanceof HTMLButtonElement)) {
+            continue;
+          }
+          const isFallback = tab.dataset.atlasRangeTab === "324";
+          tab.setAttribute("aria-selected", String(isFallback));
+          tab.tabIndex = isFallback ? 0 : -1;
+          tab.disabled = !isFallback;
+        }
+        ranges.style.display = "none";
+      }
       attachFallbackListeners();
       readyToPrepare = true;
       schedule();
@@ -392,6 +411,14 @@
     }
   });
   window.addEventListener("hashchange", () => reveal(location.hash));
-  reveal(location.hash);
+  if (canvasController !== null) {
+    void canvasController.ready
+      .then(() => {
+        reveal(location.hash);
+      })
+      .catch(() => {});
+  } else {
+    reveal(location.hash);
+  }
   grid.dataset.atlasReady = "true";
 })();

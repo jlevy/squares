@@ -1,8 +1,13 @@
-<h1 id="the-frontier-survey" class="site-title">Frontier Survey<a id="the-survey"></a></h1>
+<h1 id="the-frontier-survey" class="site-title">Finite Frontier<a id="the-survey"></a></h1>
 
 For $n$ unit squares, $s(n)$ is the side of the smallest square that holds them without
-overlap. The table compares reported and verified bounds for $n$ up to {{COUNT}}. Of
-these, {{PROVED}} have a proved optimum and {{OPEN}} are open.
+overlap. This table tracks the **finite frontier**—{{SCOPE_PROSE}}
+For the complementary **asymptotic and general-theorem frontier**—wasted space
+$W(k + 1/2)$ (pairing a locally replayed Lean lower bound, whose constant is
+ineffective, with unrefereed, unformalized upper bounds at order $k^{3/5}$), deficiency
+$c^*(k)$ (order $k^{3/8}$, also with an ineffective lower constant), above-integer
+excess $\delta_k = s(k^2 + 1) - k$, structural theorems, and open problems—see
+[Asymptotic Frontier](asymptotics.html).
 
 The *best known packing* and *reported lower* bound are the published values.
 The *verified* columns require an exact proof, algebraic replay, or rigorous

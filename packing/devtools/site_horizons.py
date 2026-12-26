@@ -1,15 +1,15 @@
 """Single-source per-page `max-n` horizon configuration for the Squares website.
 
 Every surface that displays cases — the homepage atlas preview (`index.html`), the
-dedicated Visual Atlas (`atlas.html`), the Frontier Survey (`frontier.html`), and the
+dedicated Visual Atlas (`atlas.html`), the Finite Frontier (`frontier.html`), and the
 interactive Workbench (`workbench/`) — reads its default case horizon, available ceiling,
 and interactive `Range` toggle stops from `PAGE_HORIZONS`.
 
-The homepage (`index.html`) and Visual Atlas (`atlas.html`) default to `1024`
-(`EXTENDED_HORIZON_MAX_N`), clamping automatically to `KNOWN_BEST_CORPUS.last_n` (`324`)
-whenever extended data is not wired so existing `1..324` builds remain unchanged. The
-Frontier Survey (`frontier.html`) and Workbench (`workbench/`) retain `default_max_n = 324`
-pending owner decision `think-vm2u` while offering `1..1024` via the Range toggle.
+The homepage (`index.html`), Visual Atlas (`atlas.html`), and Finite Frontier
+(`frontier.html`) default to `1024` (`EXTENDED_HORIZON_MAX_N`), clamping automatically
+to `KNOWN_BEST_CORPUS.last_n` (`324`) whenever extended data is not wired so existing
+`1..324` builds remain unchanged. The Workbench (`workbench/`) retains
+`default_max_n = 324` while offering `1..1024` via on-demand shard streaming.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from dataclasses import dataclass
 
 from sqpack.known_best import KNOWN_BEST_CORPUS
 
-#: Conservative baseline horizon retained as the default pending owner decision `think-vm2u`.
+#: Baseline tracked case-record corpus horizon (`n = 1..324`); also the Workbench default.
 DEFAULT_HORIZON_MAX_N = 324
 #: Target extended horizon supported by the Phase 4 Canvas renderer and pose bundle.
 EXTENDED_HORIZON_MAX_N = 1024
@@ -62,11 +62,11 @@ class PageHorizon:
 
 #: Single-source per-page horizon policy.
 #:
-#: `homepage` and `atlas` default to `1024` (`EXTENDED_HORIZON_MAX_N`) while clamping
-#: automatically via `resolve_page_horizon` to `<= available_max_n` (so `corpus = 324`
-#: builds keep `324` with zero change, and `--available-max-n 1024` builds open directly
-#: at `1..1024` with the `1..324` / `1..1024` Range toggle). `frontier` and `workbench`
-#: remain at `324` until owner decision `think-vm2u`.
+#: `homepage`, `atlas`, and `frontier` default to `1024` (`EXTENDED_HORIZON_MAX_N`) while
+#: clamping automatically via `resolve_page_horizon` to `<= available_max_n` (so
+#: `corpus = 324` builds keep `324` with zero change, and `--available-max-n 1024` builds
+#: open directly at `1..1024` with the `1..324` / `1..1024` Range toggle). `workbench`
+#: remains at `324`.
 PAGE_HORIZONS: dict[str, PageHorizon] = {
     "homepage": PageHorizon(
         page="homepage",
@@ -84,7 +84,7 @@ PAGE_HORIZONS: dict[str, PageHorizon] = {
     ),
     "frontier": PageHorizon(
         page="frontier",
-        default_max_n=DEFAULT_HORIZON_MAX_N,
+        default_max_n=EXTENDED_HORIZON_MAX_N,
         available_max_n=EXTENDED_HORIZON_MAX_N,
         range_stops=DEFAULT_RANGE_STOPS,
         allow_toggle=True,

@@ -6,19 +6,27 @@ This module provides two maintained, deterministic capabilities:
 1. **Universal lower bounds and exact-family assembly (`n = 325..1024`, or any range
    `n_min..n_max` within `1..1024`):** Produces `SquarePackingCase/v2`-compatible
    `status`, `reported_status`, `verified_lower_bound`, and `reported_lower_bound`
-   payloads with explicit theorem/evidence provenance:
+   payloads with explicit theorem/evidence provenance synchronized with `results.yaml`:
    - `k^2`: trivial area bound (`V3/C3`, `E-basic-area-lower`).
    - `k^2 - 1` (`k >= 3`): Karakus Corollary 1.2 (`T-084`, `V3/C3`).
    - `k^2 - 2` (`k >= 2`): chelokot Lean compensation proof (`T-086`, `V3/C3`, independent
      of Nagamochi's Lemma 1 refuted in `T-085`).
    - `k^2 - 3` (`k >= 6`): Evan Daniel `Valid7` + Lean reduction (`T-064`, `V3/C3`).
-   - `k^2 - 4` (`k >= 5`): Evan Daniel `ValidTilt9` + Lean reduction (`T-081`, `V0/C1`,
-     reported exact `k`; verified floor from Karakus `T-083`).
-   - `k^2 - 5` (`k >= 7`): Khalili & Gharabaghi `Valid11` + Tight-Tile + Lean reduction
-     (`T-298`, `V0/C1`, reported exact `k`; verified floor from Karakus `T-083`).
-   - Remaining non-square counts: verified floor from Karakus Corollary 6.2 (`T-083`,
-     `V3/C3`), reported floor from `max(T-083, T-180)` computed strictly from the 34
-     retained exact rational intervals of Hosono's closed form (`T-180`, `V0/C1`).
+   - `k^2 - 4` (`k >= 11`): verified `V3/C3` by monotonicity from `s(k^2 - 6) = k`
+     (`T-426` on `11 <= k <= 13`, Karakuş `T-427` for all `k >= 14`; earlier reported
+     direct family `T-081` for `k >= 5`).
+   - `k^2 - 5` (`k >= 11`): verified `V3/C3` by monotonicity from `s(k^2 - 6) = k`
+     (`T-426` on `11 <= k <= 13`, Karakuş `T-427` for all `k >= 14`; earlier reported
+     direct family `T-298` for `k >= 7`).
+   - `k^2 - 6` (`k >= 11`): de Winter `T-426` (`V3/C3`, `11 <= k <= 31`) and Karakuş
+     uniform rectangle bound `T-427` (`V3/C3`, all `k >= 14`).
+   - `k^2 - 7` (`k >= 11`): Karakuş `T-437` (`11 <= k <= 14`), de Winter `T-439`
+     (`15 <= k <= 18`), de Winter `T-442` (`19 <= k <= 21`, covering up to `33`), and
+     Vachharajani uniform periodic-measure theorem `T-443` (all `k >= 22`), all `V3/C3`.
+   - Remaining non-square counts (`deficit >= 8`): verified and reported floor from
+     `max(T-083, T-180)` computed strictly from the 34 retained exact rational intervals
+     of Hosono's closed form (`T-180`, promoted to `V3/C3` via de Winter's `T-456` fast
+     C++17+GMP replay) and Karakuş Corollary 6.2 (`T-083`, `V3/C3`).
 
    Includes cross-checks against live `packing/frontier/n-049..n-324.md` records and
    zero-contradiction checks against all in-repo beyond-horizon, classical (Goebel,
@@ -102,6 +110,22 @@ K2M3_VERIFIED_EVIDENCE = ("E-k2m3-evand-valid7-qx2-replay", "E-k2m3-evand-bentz-
 K2M3_REPORTED_EVIDENCE = ("E-k2m3-evand-family-report",)
 K2M4_REPORTED_EVIDENCE = ("E-k2m4-evand-family-report",)
 K2M5_REPORTED_EVIDENCE = ("E-khalili-973-k2m5-family-report",)
+K2M6_DE_WINTER_VERIFIED_EVIDENCE = ("E-de-winter-1290-k2m6-replay",)
+K2M6_DE_WINTER_REPORTED_EVIDENCE = ("E-de-winter-1290-k2m6-report",)
+K2M6_KARAKUS_VERIFIED_EVIDENCE = ("E-karakus-1309-rect-replay",)
+K2M6_KARAKUS_REPORTED_EVIDENCE = ("E-karakus-1309-rect-report",)
+K2M7_KARAKUS_VERIFIED_EVIDENCE = ("E-karakus-1333-k2m7-optimality-replay",)
+K2M7_KARAKUS_REPORTED_EVIDENCE = ("E-karakus-1333-k2m7-optimality-report",)
+K2M7_DE_WINTER_15_18_VERIFIED_EVIDENCE = ("E-de-winter-1325-k2m7-optimality-replay",)
+K2M7_DE_WINTER_15_18_REPORTED_EVIDENCE = ("E-de-winter-1325-k2m7-optimality-report",)
+K2M7_DE_WINTER_19_33_VERIFIED_EVIDENCE = ("E-de-winter-1330-k2m7-optimality-replay",)
+K2M7_DE_WINTER_19_33_REPORTED_EVIDENCE = ("E-de-winter-1330-k2m7-optimality-report",)
+K2M7_VACHHARAJANI_VERIFIED_EVIDENCE = ("E-vachharajani-1331-k2m7-family-replay",)
+K2M7_VACHHARAJANI_REPORTED_EVIDENCE = ("E-vachharajani-1331-k2m7-family-report",)
+T180_VERIFIED_EVIDENCE = (
+    "E-t180-de-winter-1350-fast-replay",
+    "E-t180-de-winter-1350-third-party-replay",
+)
 T180_REPORTED_EVIDENCE = ("E-wand125-closed-form-report",)
 
 UNIVERSAL_VERIFIED_EVIDENCE: frozenset[tuple[str, ...]] = frozenset(
@@ -110,6 +134,13 @@ UNIVERSAL_VERIFIED_EVIDENCE: frozenset[tuple[str, ...]] = frozenset(
         KARAKUS_EVIDENCE,
         CHELOKOT_EVIDENCE,
         K2M3_VERIFIED_EVIDENCE,
+        K2M6_DE_WINTER_VERIFIED_EVIDENCE,
+        K2M6_KARAKUS_VERIFIED_EVIDENCE,
+        K2M7_KARAKUS_VERIFIED_EVIDENCE,
+        K2M7_DE_WINTER_15_18_VERIFIED_EVIDENCE,
+        K2M7_DE_WINTER_19_33_VERIFIED_EVIDENCE,
+        K2M7_VACHHARAJANI_VERIFIED_EVIDENCE,
+        T180_VERIFIED_EVIDENCE,
     }
 )
 UNIVERSAL_REPORTED_EVIDENCE: frozenset[tuple[str, ...]] = frozenset(
@@ -121,6 +152,12 @@ UNIVERSAL_REPORTED_EVIDENCE: frozenset[tuple[str, ...]] = frozenset(
         K2M3_REPORTED_EVIDENCE,
         K2M4_REPORTED_EVIDENCE,
         K2M5_REPORTED_EVIDENCE,
+        K2M6_DE_WINTER_REPORTED_EVIDENCE,
+        K2M6_KARAKUS_REPORTED_EVIDENCE,
+        K2M7_KARAKUS_REPORTED_EVIDENCE,
+        K2M7_DE_WINTER_15_18_REPORTED_EVIDENCE,
+        K2M7_DE_WINTER_19_33_REPORTED_EVIDENCE,
+        K2M7_VACHHARAJANI_REPORTED_EVIDENCE,
         T180_REPORTED_EVIDENCE,
     }
 )
@@ -143,6 +180,9 @@ class ExactFamilySpec:
     proved_year: int | None
     verified_evidence: tuple[str, ...]
     reported_evidence: tuple[str, ...]
+    reported_theorem_id: str | None = None
+    reported_rungs: str | None = None
+    reported_source_key: str | None = None
 
 
 EXACT_FAMILY_SPECS: dict[int, ExactFamilySpec] = {
@@ -201,28 +241,60 @@ EXACT_FAMILY_SPECS: dict[int, ExactFamilySpec] = {
     4: ExactFamilySpec(
         deficit=4,
         family_label="k^2-4",
-        theorem_id="T-081",
-        rungs="V0/C1",
-        verified=False,
+        theorem_id="T-427",
+        rungs="V3/C3",
+        verified=True,
         min_k=5,
-        source_key="[evand square-packing 2026-10-03]",
+        source_key="[Karaku\u015f s75 and k2m6 2026-12-16]",
         proved_by=("Evan Daniel",),
         proved_year=2026,
-        verified_evidence=(),
+        verified_evidence=K2M6_KARAKUS_VERIFIED_EVIDENCE,
         reported_evidence=K2M4_REPORTED_EVIDENCE,
+        reported_theorem_id="T-081",
+        reported_rungs="V0/C1",
+        reported_source_key="[evand square-packing 2026-10-03]",
     ),
     5: ExactFamilySpec(
         deficit=5,
         family_label="k^2-5",
-        theorem_id="T-298",
-        rungs="V0/C1",
-        verified=False,
+        theorem_id="T-427",
+        rungs="V3/C3",
+        verified=True,
         min_k=7,
-        source_key="[Khalili Gharabaghi k2m5 family 2026-11-13]",
+        source_key="[Karaku\u015f s75 and k2m6 2026-12-16]",
         proved_by=("Khalili", "Gharabaghi"),
         proved_year=2026,
-        verified_evidence=(),
+        verified_evidence=K2M6_KARAKUS_VERIFIED_EVIDENCE,
         reported_evidence=K2M5_REPORTED_EVIDENCE,
+        reported_theorem_id="T-298",
+        reported_rungs="V0/C1",
+        reported_source_key="[Khalili Gharabaghi k2m5 family 2026-11-13]",
+    ),
+    6: ExactFamilySpec(
+        deficit=6,
+        family_label="k^2-6",
+        theorem_id="T-427",
+        rungs="V3/C3",
+        verified=True,
+        min_k=11,
+        source_key="[Karaku\u015f s75 and k2m6 2026-12-16]",
+        proved_by=("Hakan Karaku\u015f",),
+        proved_year=2026,
+        verified_evidence=K2M6_KARAKUS_VERIFIED_EVIDENCE,
+        reported_evidence=K2M6_KARAKUS_REPORTED_EVIDENCE,
+    ),
+    7: ExactFamilySpec(
+        deficit=7,
+        family_label="k^2-7",
+        theorem_id="T-443",
+        rungs="V3/C3",
+        verified=True,
+        min_k=11,
+        source_key="[Vachharajani k2m7 family 2026-12-19]",
+        proved_by=("Poojan Vachharajani",),
+        proved_year=2026,
+        verified_evidence=K2M7_VACHHARAJANI_VERIFIED_EVIDENCE,
+        reported_evidence=K2M7_VACHHARAJANI_REPORTED_EVIDENCE,
     ),
 }
 
@@ -305,16 +377,122 @@ def hosono_t180_high_prec(
 
 
 def exact_family_spec_for(n: int) -> ExactFamilySpec | None:
-    """Return the `ExactFamilySpec` applicable to `n`, respecting `min_k`."""
+    """Return the `ExactFamilySpec` applicable to `n`, respecting `min_k` and range splits."""
     k = audit.ceil_sqrt(n)
     deficit = k * k - n
     spec = EXACT_FAMILY_SPECS.get(deficit)
     if spec is None or k < spec.min_k:
         return None
-    return spec
+    result = spec
+    if deficit in {4, 5}:
+        if k < 11:
+            # Below k = 11, individual case records (T-051..T-397) prove k^2 - 4 / k^2 - 5;
+            # the universal family theorem is reported-only (T-081 / T-298).
+            result = ExactFamilySpec(
+                deficit=deficit,
+                family_label=spec.family_label,
+                theorem_id=spec.reported_theorem_id or spec.theorem_id,
+                rungs=spec.reported_rungs or "V0/C1",
+                verified=False,
+                min_k=spec.min_k,
+                source_key=spec.reported_source_key,
+                proved_by=spec.proved_by,
+                proved_year=spec.proved_year,
+                verified_evidence=(),
+                reported_evidence=spec.reported_evidence,
+                reported_theorem_id=spec.reported_theorem_id,
+                reported_rungs=spec.reported_rungs,
+                reported_source_key=spec.reported_source_key,
+            )
+        elif k < 14:
+            # 11 <= k <= 13: verified V3/C3 by monotonicity from de Winter's T-426.
+            result = ExactFamilySpec(
+                deficit=deficit,
+                family_label=spec.family_label,
+                theorem_id="T-426",
+                rungs="V3/C3",
+                verified=True,
+                min_k=spec.min_k,
+                source_key="[de Winter k2m6 and lower bounds 2026-12-16]",
+                proved_by=spec.proved_by,
+                proved_year=spec.proved_year,
+                verified_evidence=K2M6_DE_WINTER_VERIFIED_EVIDENCE,
+                reported_evidence=spec.reported_evidence,
+                reported_theorem_id=spec.reported_theorem_id,
+                reported_rungs=spec.reported_rungs,
+                reported_source_key=spec.reported_source_key,
+            )
+    elif deficit == 6 and k < 14:
+        result = ExactFamilySpec(
+            deficit=6,
+            family_label="k^2-6",
+            theorem_id="T-426",
+            rungs="V3/C3",
+            verified=True,
+            min_k=11,
+            source_key="[de Winter k2m6 and lower bounds 2026-12-16]",
+            proved_by=("Joost de Winter",),
+            proved_year=2026,
+            verified_evidence=K2M6_DE_WINTER_VERIFIED_EVIDENCE,
+            reported_evidence=K2M6_DE_WINTER_REPORTED_EVIDENCE,
+        )
+    elif deficit == 7:
+        if k <= 14:
+            result = ExactFamilySpec(
+                deficit=7,
+                family_label="k^2-7",
+                theorem_id="T-437",
+                rungs="V3/C3",
+                verified=True,
+                min_k=11,
+                source_key="[Karaku\u015f k2m7 11-14 2026-12-19]",
+                proved_by=("Hakan Karaku\u015f",),
+                proved_year=2026,
+                verified_evidence=K2M7_KARAKUS_VERIFIED_EVIDENCE,
+                reported_evidence=K2M7_KARAKUS_REPORTED_EVIDENCE,
+            )
+        elif k <= 18:
+            result = ExactFamilySpec(
+                deficit=7,
+                family_label="k^2-7",
+                theorem_id="T-439",
+                rungs="V3/C3",
+                verified=True,
+                min_k=15,
+                source_key="[de Winter k2m7 15-18 and lower bounds 2026-12-18]",
+                proved_by=("Joost de Winter",),
+                proved_year=2026,
+                verified_evidence=K2M7_DE_WINTER_15_18_VERIFIED_EVIDENCE,
+                reported_evidence=K2M7_DE_WINTER_15_18_REPORTED_EVIDENCE,
+            )
+        elif k <= 21:
+            result = ExactFamilySpec(
+                deficit=7,
+                family_label="k^2-7",
+                theorem_id="T-442",
+                rungs="V3/C3",
+                verified=True,
+                min_k=19,
+                source_key="[de Winter k2m7 19-33 and lower bounds 2026-12-19]",
+                proved_by=("Joost de Winter",),
+                proved_year=2026,
+                verified_evidence=K2M7_DE_WINTER_19_33_VERIFIED_EVIDENCE,
+                reported_evidence=K2M7_DE_WINTER_19_33_REPORTED_EVIDENCE,
+            )
+    return result
 
 
 def _exact_family_note(spec: ExactFamilySpec, n: int, k: int) -> str | None:
+    if spec.deficit == 4 and spec.verified:
+        return (
+            f"{spec.theorem_id} (V3/C3): monotonicity from s(k^2 - 6) = k proves s({n}) = {k} "
+            f"at k = {k}; T-081 (Evan Daniel, V0/C1) holds earlier direct-report priority."
+        )
+    if spec.deficit == 5 and spec.verified:
+        return (
+            f"{spec.theorem_id} (V3/C3): monotonicity from s(k^2 - 6) = k proves s({n}) = {k} "
+            f"at k = {k}; T-298 (Khalili & Gharabaghi, V0/C1) holds direct-report priority."
+        )
     notes = {
         1: (
             f"T-084: Hakan Karaku\u015f's Corollary 1.2 (2026) proves s(k^2 - 1) = k for every "
@@ -331,14 +509,18 @@ def _exact_family_note(spec: ExactFamilySpec, n: int, k: int) -> str | None:
         ),
         4: (
             "T-081: Evan Daniel reports s(k^2 - 4) = k for every integer k >= 5 via ValidTilt9 "
-            f"and a Lean reduction, giving s({n}) = {k} at k = {k}; not yet replayed in full "
-            "here, so the verified lower bound remains Karaku\u015f's T-083."
+            f"and a Lean reduction, giving s({n}) = {k} at k = {k}."
         ),
         5: (
             "T-298: Mohsen Khalili and Sara Gharabaghi report s(k^2 - 5) = k for every integer "
             f"k >= 7 via Valid11, Tight-Tile, and a Lean reduction, giving s({n}) = {k} at "
-            f"k = {k}; not yet replayed in full here, so the verified lower bound remains "
-            "Karaku\u015f's T-083."
+            f"k = {k}."
+        ),
+        6: (
+            f"{spec.theorem_id} (V3/C3): proves s(k^2 - 6) = k, giving s({n}) = {k} at k = {k}."
+        ),
+        7: (
+            f"{spec.theorem_id} (V3/C3): proves s(k^2 - 7) = k, giving s({n}) = {k} at k = {k}."
         ),
     }
     return notes.get(spec.deficit)
@@ -373,6 +555,8 @@ def assemble_lower_bound_entry(
         _floor_places(t180_dec, T180_RATIONAL_PLACES) if t180_dec is not None else None
     )
 
+    use_t180 = t180_dec is not None and (t083_dec is None or t180_dec > t083_dec)
+
     # 1. Verified lower bound lane and status
     if spec is not None and spec.verified:
         status = "proved"
@@ -386,6 +570,19 @@ def assemble_lower_bound_entry(
             "rungs": spec.rungs,
             "source_key": spec.source_key,
             "evidence": list(spec.verified_evidence),
+        }
+    elif use_t180 and t180_dec is not None and t180_dec_30 is not None:
+        status = "open"
+        verified_lb = {
+            "value": _floor_places(t180_dec, T180_DISPLAY_PLACES),
+            "exact_form": _floor_rational_decimal(t180_dec, T180_RATIONAL_PLACES),
+            "evidence": list(T180_VERIFIED_EVIDENCE),
+        }
+        verified_source = {
+            "theorem_id": "T-180",
+            "rungs": "V3/C3",
+            "source_key": "[wand125 closed form 2026-10-14]",
+            "evidence": list(T180_VERIFIED_EVIDENCE),
         }
     elif t083_dec is not None:
         status = "open"
@@ -421,6 +618,13 @@ def assemble_lower_bound_entry(
     if spec is not None:
         reported_status = "proved"
         family = spec.family_label
+        rep_tid = spec.reported_theorem_id or spec.theorem_id
+        rep_rungs = spec.reported_rungs or spec.rungs
+        rep_source_key = (
+            spec.reported_source_key
+            if spec.reported_source_key is not None
+            else spec.source_key
+        )
         if spec.deficit == 0:
             reported_lb: dict[str, Any] = {
                 "value": f"{k}.0",
@@ -440,22 +644,21 @@ def assemble_lower_bound_entry(
                 "kind": "counting",
                 "proved_by": list(spec.proved_by),
                 "proved_year": spec.proved_year,
-                "source_key": spec.source_key,
+                "source_key": rep_source_key,
                 "note": _exact_family_note(spec, n, k),
                 "scope": UNRESTRICTED_SCOPE,
                 "evidence": list(spec.reported_evidence),
             }
         reported_source: dict[str, Any] = {
-            "theorem_id": spec.theorem_id,
-            "rungs": spec.rungs,
-            "source_key": spec.source_key,
+            "theorem_id": rep_tid,
+            "rungs": rep_rungs,
+            "source_key": rep_source_key,
             "evidence": list(spec.reported_evidence),
             "t180_interval": None,
         }
     else:
         reported_status = "open"
         family = "general"
-        use_t180 = t180_dec is not None and (t083_dec is None or t180_dec > t083_dec)
         if use_t180 and t180_dec is not None and t180_dec_30 is not None:
             reported_lb = {
                 "value": _floor_places(t180_dec, T180_DISPLAY_PLACES),
@@ -465,19 +668,19 @@ def assemble_lower_bound_entry(
                 "proved_year": 2026,
                 "source_key": "[wand125 closed form 2026-10-14]",
                 "note": (
-                    "Hiroaki Hosono's closed form (wand125, 13 October 2026, T-180): "
+                    "Hiroaki Hosono's closed form (wand125, 13 October 2026, T-180, promoted "
+                    "to V3/C3 via Joost de Winter's T-456 fast C++17+GMP replay): "
                     "s(N) >= a(N) for every non-square N >= 49, from a measure of line "
                     f"segments on 34 intervals of the fractional part. At n = {n}, "
                     f"k = {k_floor} and interval {t180_iv} give a({n}) = {t180_dec_30}..., "
-                    "here rounded down at 12 and 30 places. The source replayed its "
-                    "certificate with its own checker; no replay has run here."
+                    "here rounded down at 12 and 30 places."
                 ),
                 "scope": UNRESTRICTED_SCOPE,
                 "evidence": list(T180_REPORTED_EVIDENCE),
             }
             reported_source = {
                 "theorem_id": "T-180",
-                "rungs": "V0/C1",
+                "rungs": "V3/C3",
                 "source_key": "[wand125 closed form 2026-10-14]",
                 "evidence": list(T180_REPORTED_EVIDENCE),
                 "t180_interval": t180_iv,

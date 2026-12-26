@@ -51,6 +51,7 @@ from devtools.preview_site import (
     CLIP_WIDTHS,
     CLIPPED,
     HEADER,
+    OVERFLOW,
     REDUCED_MOTION,
     SCROLLBAR_PX,
     baseline_problems,
@@ -65,6 +66,7 @@ PAGES = (
     "index.html",
     "results.html",
     "atlas.html",
+    "asymptotics.html",
     "papers.html",
     "visualize.html",
     "tutorial.html",
@@ -423,3 +425,48 @@ def test_a_name_above_the_links_is_caught(browser: Any, pages: dict[str, Path]) 
     assert len(problems) == 1, problems
     assert problems[0].startswith("the site's name stands -"), problems
     assert problems[0].endswith("px off the baseline of the bar's links"), problems
+
+
+def test_toc_wide_bleed_uses_left_margin_and_centers_on_wide_screens(
+    browser: Any, pages: dict[str, Path]
+) -> None:
+    """On a page with KPress's docked left TOC rail (`asymptotics.html`), wide figures
+    and tables never overflow horizontally, stay at least 3rem (48px) clear of the TOC,
+    bleed left into the emerging margin between the TOC and the centred text as the
+    window widens, and centre symmetrically on the prose column once the left margin
+    holds half their bleed (`think-elyj`)."""
+    toc_gap_px = 48.0
+    for width in (390, 768, 1200, 1280, 1440, 1600, 1920, 2560):
+        page = browser.new_page(
+            viewport={"width": width, "height": 900}, reduced_motion=REDUCED_MOTION
+        )
+        try:
+            page.goto(pages["asymptotics.html"].as_uri(), wait_until="load")
+            assert page.evaluate(OVERFLOW) == 0, f"horizontal overflow at {width}px"
+            assert clipped(page) == [], f"clipped wide block at {width}px"
+            prose = page.locator(".site-page p").first.bounding_box()
+            fig = page.locator(".site-asym-figure.site-wide").first.bounding_box()
+            tbl = page.locator(
+                ".site-page .site-wide:has(> .site-table-wrap)"
+            ).first.bounding_box()
+            assert prose is not None
+            assert fig is not None
+            assert tbl is not None
+            prose_center = prose["x"] + prose["width"] / 2
+            fig_center = fig["x"] + fig["width"] / 2
+            tbl_center = tbl["x"] + tbl["width"] / 2
+            if width >= 1280:
+                toc = page.locator(".kpress-toc").bounding_box()
+                assert toc is not None
+                toc_right = toc["x"] + toc["width"]
+                assert fig["x"] >= toc_right + toc_gap_px - 1.0, (width, fig, toc)
+                assert tbl["x"] >= toc_right + toc_gap_px - 1.0, (width, tbl, toc)
+            if width >= 1600:
+                assert fig["x"] < prose["x"] - 100.0, (width, fig, prose)
+                assert tbl["x"] < prose["x"] - 100.0, (width, tbl, prose)
+            if width >= 1920:
+                assert abs(fig_center - prose_center) <= 1.0, (width, fig_center, prose_center)
+            if width >= 2560:
+                assert abs(tbl_center - prose_center) <= 1.0, (width, tbl_center, prose_center)
+        finally:
+            page.close()

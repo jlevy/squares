@@ -17,6 +17,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | assets/images/*.{hash}.png | — | asset-file | overview | 2026-10-02 | 2026-10-22 | live |
 | assets/images/tutorial-{trump11,kingbird29}-overview.{hash}.svg | — | asset-file | overview | 2026-10-22 | 2026-10-22 | live |
 | assets/{css,js,fonts}/*.{hash}.{ext} | — | asset-file | shared | 2026-09-29 | 2026-10-22 | live |
+| asymptotics.html | asymptotics.html | page | overview | 2026-12-17 | 2026-12-17 | live |
 | atlas-data/frontier-cases-325-1024.json | atlas-data/frontier-cases-325-1024.json | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
 | atlas-data/meta.json | atlas-data/meta.json | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
 | atlas-data/poses-1-324.bin | atlas-data/poses-1-324.bin | asset-file | overview | 2026-12-14 | 2026-12-14 | live |
@@ -2438,6 +2439,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 
 | Physical path | Bytes | Reason |
 | --- | ---: | --- |
+| asymptotics.html | 1,100,000 | The Asymptotic Frontier page combines four inline SVG figures with pure-SVG <tspan> formatted math (multi-k Figure 1, two-panel monthly Figure 2, Figure 3's stroke legend and direct leader-linked A-042/Ryu envelopes, and Figure 4's formatted small-k panels), live small-k c*(k) staircase tables, and prepared KaTeX formulas across eight structured register tables (W(x), c*(k), s(n), general theorems, 27 open questions with live metrics, pending intake including A-045, and errata) with 88 full-measure native row popovers carrying full display-math equations and linked T-NNN, register, case, and GitHub issue citations across prose and notes; prepared HTML measures 1,038,427 bytes on 25 December 2026 after applying Review E and Round 5 audit remediations (derived V/C rungs, Evidence and Symbol keys, standalone G-026, A-046, and alternate_result_ids links), staying inside the 1,100,000 ceiling with 61,573 bytes of headroom well below the hard two-megabyte limit; byte measurement only, timing was not re-measured. |
 | atlas.html | 400,000 | On 22 October 2026 the standalone 324-case Visual Atlas measures 295,318 bytes with every drawing visible by default and one shared case popover. The 400,000-byte ceiling leaves 104,682 bytes above this measurement. The complete bounds table has its own Frontier Survey budget. |
 | cases/11.html | 500,000 | Complete n=11 proof/certificate record and prepared bounds measure 416,870 bytes. |
 | cases/127.html | 340,000 | Full house history through Wave 2A's adoption of T-430 (#1277, 19 December 2026); prepared HTML measures 292,153 bytes locally, leaving only 7,847 bytes below the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 as a measured choice, leaving 47,847 bytes of headroom for one more adoption; its timing was not re-measured. |

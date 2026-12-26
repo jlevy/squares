@@ -31,8 +31,8 @@ from typing import Any
 
 import pytest
 
-from devtools import build_atlas_pose_bundle as bundle_builder
 from devtools import (
+    assemble_n1024_lower_bounds,
     check_site_scripts,
     preview_site,
     render_frontier_page,
@@ -40,6 +40,7 @@ from devtools import (
     render_overview,
     site_urls,
 )
+from devtools import build_atlas_pose_bundle as bundle_builder
 from sqpack.probes import applied, probe
 from tests import site_browser
 
@@ -59,6 +60,7 @@ EXPECTED_CASE_KEYS: frozenset[str] = frozenset(
         "n",
         "status",
         "reportedStatus",
+        "recent",
         "upper",
         "upperApprox",
         "upperCredit",
@@ -353,11 +355,11 @@ def test_extended_frontier_html_budget_and_json_schema(
 
     # 2. Range tabs and data attributes are stamped onto the frontier tools bar.
     assert 'data-frontier-extra="atlas-data/frontier-cases-325-1024.json"' in frontier_html
-    assert 'data-default-max-n="324"' in frontier_html
+    assert 'data-default-max-n="1024"' in frontier_html
     assert 'data-available-max-n="1024"' in frontier_html
     assert "data-frontier-ranges" in frontier_html
-    assert 'data-frontier-range="324" aria-selected="true"' in frontier_html
-    assert 'data-frontier-range="1024" aria-selected="false"' in frontier_html
+    assert 'data-frontier-range="324" aria-selected="false"' in frontier_html
+    assert 'data-frontier-range="1024" aria-selected="true"' in frontier_html
     assert ">1\u2013324</button>" in frontier_html
     assert ">1\u20131024</button>" in frontier_html
 
@@ -372,7 +374,7 @@ def test_extended_frontier_html_budget_and_json_schema(
     assert 50_000 < len(raw_json) < 350_000, f"unexpected JSON size: {len(raw_json):,} bytes"
 
     parsed = json.loads(raw_json.decode("utf-8"))
-    assert parsed["defaultMaxN"] == 324
+    assert parsed["defaultMaxN"] == 1024
     assert parsed["availableMaxN"] == 1024
     cases = parsed["cases"]
     assert len(cases) == 700
@@ -381,13 +383,15 @@ def test_extended_frontier_html_budget_and_json_schema(
         assert set(entry) == EXPECTED_CASE_KEYS
         assert entry["status"] in {"open", "proved"}
         assert entry["reportedStatus"] in {"open", "proved"}
+        assert isinstance(entry["recent"], bool)
         assert entry["caseHref"] == f"cases/{entry['n']}.html"
-        assert entry["recordLabel"] == f"n-{entry['n']:04d}.md"
+        assert entry["recordLabel"] == f"case {entry['n']}"
 
     by_n = {entry["n"]: entry for entry in cases}
     assert by_n[325]["status"] == "open"
+    assert by_n[325]["recent"] is True
     assert by_n[325]["upperCredit"] == "PingYou Ltd (BuddenPing) 2026"
-    assert by_n[356]["status"] == "open"
+    assert by_n[356]["status"] == "proved"
     assert by_n[356]["reportedStatus"] == "proved"
     assert by_n[358]["status"] == "proved"
     assert by_n[358]["gap"] == "0"
@@ -400,7 +404,17 @@ def test_extended_frontier_html_budget_and_json_schema(
     assert by_n[843]["upperCredit"] == "avazaku 2026"
     assert by_n[999]["upperCredit"] == "malyshevdanil 2026"
     assert by_n[1024]["status"] == "proved"
+    assert by_n[1024]["recent"] is False
     assert by_n[1024]["isGrid"] is True
+
+    # Pose-bundle fallback without witness manifest also emits compact credits.
+    fallback_payload = render_frontier_page.build_extended_frontier_payload(
+        available_max_n=1024,
+        pose_bundle_files=built.files,
+    )
+    fallback_325 = next(row for row in fallback_payload["cases"] if row["n"] == 325)
+    assert len(fallback_325["upperCredit"]) <= 64
+    assert "Regularized drawing" not in fallback_325["upperCredit"]
 
     # 4. Script inventory and preview allowlist accept the extended build cleanly.
     _, failures = check_site_scripts.inventory(site_dir)
@@ -411,6 +425,18 @@ def test_extended_frontier_html_budget_and_json_schema(
         extended_max_n=1024,
         corpus_last_n=324,
     )
+
+    # 5. Extended case pages emit matching Results > Visual Atlas breadcrumbs and footer links.
+    case_325_html = (site_dir / "cases" / "325.html").read_text(encoding="utf-8")
+    assert (
+        '<nav class="site-breadcrumbs" aria-label="Breadcrumb"><ol>'
+        "<li><span>Results</span></li>"
+        '<li><a href="../atlas.html">Visual Atlas</a></li>'
+        '<li><span aria-current="page">'
+        "325 Unit Squares in a Square: Bounds and Best Packing</span></li></ol></nav>"
+    ) in case_325_html
+    assert '<a href="../atlas.html#atlas-n-325">In the Visual Atlas</a>' in case_325_html
+    assert '<a href="../frontier.html#n-325">In the Finite Frontier</a>' in case_325_html
 
 
 @pytest.mark.skipif(
@@ -431,7 +457,7 @@ def test_live_700_staged_frontier_json_payload() -> None:
     assert b"<" not in raw
     assert 100_000 <= len(raw) <= 350_000, f"live JSON size: {len(raw):,} bytes"
     parsed = json.loads(raw.decode("utf-8"))
-    assert parsed["defaultMaxN"] == 324
+    assert parsed["defaultMaxN"] == 1024
     assert parsed["availableMaxN"] == 1024
     cases = parsed["cases"]
     assert len(cases) == 700
@@ -480,8 +506,12 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
         page.on("request", on_request)
 
         try:
-            # 1. Initial load: 324 rows, zero extra fetch, Web Vitals within budget.
+            # 1. Initial load: defaults to 1..1024, fetches JSON once, Web Vitals within budget.
             page.goto(f"{base}/frontier.html", wait_until="load")
+            page.locator("tr#n-1024").wait_for(state="attached", timeout=10_000)
+            page.locator('.site-table-tools[data-frontier-max-n="1024"]').wait_for(
+                state="attached", timeout=10_000
+            )
             page.wait_for_timeout(200)
             vitals = page.evaluate(VITALS_READ)
             assert vitals is not None
@@ -494,25 +524,8 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
                 f"blockingMs={vitals['blockingMs']:.1f}ms"
             )
 
-            state_324 = page.evaluate(TABLE_STATE)
-            assert state_324["visibleRows"] == 324
-            assert state_324["totalRows"] == 324
-            assert state_324["extendedRows"] == 0
-            assert state_324["countText"] == "324 cases"
-            assert state_324["selectedRange"] == "324"
-            assert state_324["nMaxMaxAttr"] == "324"
-            assert state_324["nMaxPlaceholder"] == "324"
-            assert json_requests == []
-
-            # 2. Click `1-1024` Range tab -> lazily loads JSON once and shows 1,024 rows.
             tab_1024 = page.locator('button[data-frontier-range="1024"]')
             tab_324 = page.locator('button[data-frontier-range="324"]')
-            tab_1024.click()
-            page.locator("tr#n-1024").wait_for(state="attached", timeout=10_000)
-            page.locator('.site-table-tools[data-frontier-max-n="1024"]').wait_for(
-                state="attached", timeout=10_000
-            )
-            page.wait_for_timeout(100)
 
             state_1024 = page.evaluate(TABLE_STATE)
             assert len(json_requests) == 1
@@ -525,7 +538,7 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             assert state_1024["nMinMaxAttr"] == "1024"
             assert state_1024["nMaxMaxAttr"] == "1024"
             assert state_1024["nMaxPlaceholder"] == "1024"
-            assert "max-n=1024" in state_1024["urlSearch"]
+            assert "max-n" not in state_1024["urlSearch"]
 
             # 3. Status filter (`proved` / `open`) works across extended rows.
             status_select = page.locator('.site-table-tools select[data-filter="status"]')
@@ -588,7 +601,7 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             page.keyboard.press("Escape")
             page.wait_for_timeout(100)
 
-            # 6. Toggle back to `1-324` -> hides extended rows immediately & resets bounds.
+            # 6. Toggle down to `1-324` -> hides extended rows immediately & sets ?max-n=324.
             tab_324.click()
             page.wait_for_timeout(100)
             state_back = page.evaluate(TABLE_STATE)
@@ -598,7 +611,7 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             assert state_back["selectedRange"] == "324"
             assert state_back["nMaxMaxAttr"] == "324"
             assert state_back["nMaxPlaceholder"] == "324"
-            assert "max-n" not in state_back["urlSearch"]
+            assert "max-n=324" in state_back["urlSearch"]
 
             # 7. Re-expanding to `1-1024` uses memory cache without re-fetching JSON.
             tab_1024.click()
@@ -606,20 +619,30 @@ def test_live_chromium_frontier_n1024_toggle_filter_popover_and_vitals(
             state_cached = page.evaluate(TABLE_STATE)
             assert state_cached["visibleRows"] == 1024
             assert state_cached["countText"] == "1024 cases"
+            assert "max-n" not in state_cached["urlSearch"]
             assert len(json_requests) == 1
 
-            # 8. Direct `?max-n=1024` navigation loads extended rows automatically.
+            # 8. Direct `?max-n=324` navigation opens at 324 without fetching extended JSON.
+            direct_json_requests: list[str] = []
             direct_page = context.new_page()
             direct_page.on("console", on_console)
             direct_page.on("pageerror", on_pageerror)
+            direct_page.on(
+                "request",
+                lambda req: (
+                    direct_json_requests.append(req.url)
+                    if "frontier-cases-325-1024.json" in req.url
+                    else None
+                ),
+            )
             try:
-                direct_page.goto(f"{base}/frontier.html?max-n=1024", wait_until="load")
-                direct_page.locator("tr#n-1024").wait_for(state="attached", timeout=10_000)
-                direct_page.wait_for_timeout(100)
+                direct_page.goto(f"{base}/frontier.html?max-n=324", wait_until="load")
+                direct_page.wait_for_timeout(150)
                 direct_state = direct_page.evaluate(TABLE_STATE)
-                assert direct_state["visibleRows"] == 1024
-                assert direct_state["countText"] == "1024 cases"
-                assert direct_state["selectedRange"] == "1024"
+                assert direct_state["visibleRows"] == 324
+                assert direct_state["countText"] == "324 cases"
+                assert direct_state["selectedRange"] == "324"
+                assert direct_json_requests == []
             finally:
                 direct_page.close()
 
@@ -689,3 +712,16 @@ def test_live_chromium_atlas_n1024_web_vitals(
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_extended_page_names_the_registered_lower_bounds_it_leaves_out() -> None:
+    """The assembler for n = 325..1024 does not use four registered, stronger theorems.
+
+    The page says so (Review E of #1336, E2); this goes when `think-6k5p` folds them in."""
+    source = Path(assemble_n1024_lower_bounds.__file__).read_text(encoding="utf-8")
+    page = render_overview.frontier_page(available_max_n=1024).html
+    lead = page[: page.index('id="frontier-table"')]
+    assert "leave out four registered theorems" in " ".join(lead.split())
+    for result in ("T-441", "T-454", "T-458", "T-462"):
+        assert result not in source
+        assert f'href="result/{result.lower()}.html"' in lead

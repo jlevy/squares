@@ -11,8 +11,8 @@ code span:
 
 - a link to another rendered document becomes its page, anchor kept;
 - a link to a record the site shows on a page of its own becomes that page
-  (`record_aliases`): the results register is the results table, a result's row there
-  when the link's text is its id; the status table is the frontier atlas; a case file
+  (`record_aliases`): the results register is the Results Table, a result's row there
+  when the link's text is its id; the status table is the Finite Frontier; a case file
   is that case's record. A link whose text names the register's file, as
   `` `RESULTS.md` `` does, still opens the file (`_record_links`);
 - any other relative link becomes the file's link on `main`, `blob/` for a file and
@@ -186,8 +186,8 @@ DOCUMENTS: tuple[SiteDocument, ...] = (
 _BY_SOURCE = {doc.source.relative_to(REPO).as_posix(): doc for doc in DOCUMENTS}
 
 #: The three generated views of the record that the site shows on a page of its own,
-#: built from the same record: the results register is the results table, the status
-#: table is the frontier atlas, and the changelog is the Changelog page. None of the
+#: built from the same record: the results register is the Results Table, the status
+#: table is the Finite Frontier, and the changelog is the Changelog page. None of the
 #: files is served as a page, so a link to one leads to the page that shows what it
 #: holds.
 RECORD_PAGES: dict[str, str] = {
@@ -627,7 +627,7 @@ def rewrite_overview_blocks(page: str) -> str:
     The block is written for GitHub, so its links are repository paths. Each becomes
     the site's own page for what it names where the site has one, by the rule every
     document's page follows (`record_aliases`, `_record_links`): a result's row in the
-    results table, the results table for the register, the frontier atlas for the status
+    results table, the Results Table for the register, the Finite Frontier for the status
     table, a case's record for its case file, and a reader document's page. Any other
     path becomes its link on `main`, checked against the tree, as on a document's page.
     Nothing outside a shared block is rewritten.

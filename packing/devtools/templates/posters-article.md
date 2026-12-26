@@ -6,7 +6,7 @@
 
 <div class="site-navigation-copy">
 
-Download the first hundred packings or the complete 324-case Atlas as a printable PDF.
+{{POSTERS_INTRO}}
 The posters label their bounds and identify open cases; the linked case records in the
 [Visual Atlas](atlas.html) carry the current evidence.
 

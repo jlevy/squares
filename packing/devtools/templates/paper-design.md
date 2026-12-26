@@ -126,7 +126,7 @@ headings. H1 and H2 labels use Title Case; mathematical symbols, identifiers, an
 names retain their case.
 Display-label corrections preserve existing anchor IDs.
 Navigation, buttons, filters, table contents and metadata retain their sans roles.
-All Results opens with its title and actions directly above the table, without an
+Results Table opens with its title and actions directly above the table, without an
 introductory explanation of the register.
 
 Secondary metadata such as dates, breadcrumbs, captions and provenance may use KPress’s
@@ -213,12 +213,16 @@ table to its output and every ratio to 4.5:1.
 | `open` | `oklch(84.0% 0.083 95)` `#dbcb8c` | 10.9:1 | `oklch(34.2% 0.070 95)` `#443800` | 9.9:1 |
 | `recorded` | `oklch(84.0% 0.063 95)` `#d7cb9c` | 10.9:1 | `oklch(34.2% 0.050 95)` `#413818` | 9.9:1 |
 
-Result-kind tags in All Results and News topic tags share the same neutral background
-and corresponding colored topic ink.
-Verification, confirmation, status and significance keep their separate palettes.
-Topic backgrounds intentionally match; the shared label and colored ink identify each
-topic. `devtools.rung_scale` checks gamut and at least 4.5:1 text contrast in both
-themes.
+Result-kind tags in Results Table, bound-direction chips in Asymptotic Frontier, and
+News topic tags share the same neutral background and corresponding colored topic ink
+(`data-kind` and `data-news-topic`). Verification, confirmation, status and significance
+keep their separate palettes.
+No page may invent a local chip colour palette or `data-*-tone` fill: every `.site-chip`
+across the site reuses `data-kind`, `data-news-topic`, `data-status`,
+`data-case-status`, `.site-rung-fill`, or the default neutral chip fill, enforced across
+every site stylesheet by `tests/test_site_glyphs.py` (`think-ynwt`). Topic backgrounds
+intentionally match; the shared label and colored ink identify each topic.
+`devtools.rung_scale` checks gamut and at least 4.5:1 text contrast in both themes.
 
 | Topic | Light fill | Text contrast | Dark fill | Text contrast |
 | --- | --- | --- | --- | --- |
@@ -972,11 +976,12 @@ contributor articles use their component sheets and the same text tokens.
   The whole button opens its list.
   Its first entry leads to substantive content: Visual Atlas, Tutorials, or The Squares
   Project. Results, Learn and About have no category page or URL. Results contains Visual
-  Atlas (`atlas.html`), Frontier Survey (`frontier.html`), All Results (`results.html`),
-  Verification (`verification.html`), and Report a Result (`report.html`), in that
-  order. About contains The Squares Project, Contributor Profiles, and Project
-  Documentation. The hierarchy and destination paths live in `site_navigation.py`;
-  `site-nav.html` supplies the shared shell.
+  Atlas (`atlas.html`), Finite Frontier (`frontier.html`), Asymptotic Frontier
+  (`asymptotics.html`), Results Table (`results.html`), Verification
+  (`verification.html`), and Report a Result (`report.html`), in that order.
+  About contains The Squares Project, Contributor Profiles, and Project Documentation.
+  The hierarchy and destination paths live in `site_navigation.py`; `site-nav.html`
+  supplies the shared shell.
   Learn puts Tutorials first, followed by Papers.
   The Tutorials page ends with a shared **Read Papers** action to `papers.html`.
 
@@ -1033,7 +1038,7 @@ contributor articles use their component sheets and the same text tokens.
   Tables and figures keep their wider tracks.
   `site_navigation.py` supplies the same ancestry for the visible trail and structured
   BreadcrumbList data.
-  Cases belong to Results → Visual Atlas, result articles to Results → All Results,
+  Cases belong to Results → Visual Atlas, result articles to Results → Results Table,
   profiles to About → Contributor Profiles, chapters to About → Research Synopsis, and
   verification guidance to Results.
   Paper details link their Papers catalogue; the tutorial articles link their Tutorials
@@ -1293,8 +1298,9 @@ contributor articles use their component sheets and the same text tokens.
   margin above and starts `--site-page-top` under the header.
   A page that has a title (the Frontier page, the Results page, the Papers page, the
   canonical case record) sets it in the hero, centred.
-  The Frontier page’s title is “Frontier Survey”, the Results page’s “Results” and the
-  Explanations page’s “Explanations”; each stood over a subtitle the owner dictated on 1
+  The Frontier page’s title is “Finite Frontier” (originally “Frontier Survey”), the
+  Results page’s “Results Table” (originally “Results”), and the Papers page’s “Papers”
+  (originally “Explanations”); each stood over a subtitle the owner dictated on 1
   October (“A survey of everything known for cases $n = 1, \ldots, 324$”, “A survey of
   all reviewed results”, “Papers and interactive explanations for specific results”) and
   dropped on 2 October as adding little (`think-wz9d`); the page descriptions in each
@@ -1352,18 +1358,21 @@ contributor articles use their component sheets and the same text tokens.
   the dark theme.
 
 - **Names.** The page at `atlas.html` and its navigation entry are **Visual Atlas**. It
-  opens with all 324 packings visible, with no local section navigation.
-  **Frontier Survey**, at `frontier.html`, is a separate Results destination with the
-  same title in its menu, heading, and breadcrumb.
-  Its complete 324-row bounds table follows a concise key to the reported/verified
-  distinction, verification requirements, gap, decimals, and table controls.
+  opens with all tracked packings visible (up to $n = 1{,}024$ via the Canvas pose
+  bundle with a `1–324` / `1–1024` Range chooser, falling back to all 324 static SVG
+  tiles), with no local section navigation.
+  **Finite Frontier**, at `frontier.html`, is a separate Results destination with the
+  same title in its menu, heading, and breadcrumb, paired with **Asymptotic Frontier**
+  (`asymptotics.html`). Its bounds table (324 static rows plus `325–1,024` via the
+  extended JSON index) follows a concise key to the reported/verified distinction,
+  verification requirements, gap, decimals, and table controls.
   Audits and case histories belong in the case records.
-  A **Frontier Row** action reaches `#n-N` in the survey table; an **Atlas Tile** action
-  reaches `#atlas-n-N` in the graphical grid.
+  A **Frontier Row** action reaches `#n-N` in the frontier table; an **Atlas Tile**
+  action reaches `#atlas-n-N` in the graphical grid.
   The homepage preview, posters and film also draw from the Atlas.
   Legacy Atlas survey fragments (`#the-frontier-survey`, `#the-survey`,
-  `#best-known-results`, `#frontier-table`, and `#n-N`) reach the corresponding Frontier
-  Survey fragment with query state preserved.
+  `#best-known-results`, `#frontier-table`, and `#n-N`) reach the corresponding Finite
+  Frontier fragment with query state preserved.
   The homepage’s former survey fragments reach the same page.
   `status.html` retains its Atlas forwarding destination.
 
@@ -1397,6 +1406,17 @@ contributor articles use their component sheets and the same text tokens.
   Colors indicate angle.
   Darker colors mean more common shared faces.”
   The introduction and project card follow the hero.
+
+- **Borders and corners.** Every framed surface on the site—cards, figures, panels,
+  popovers, legends, and callout notices—uses square corners and one hairline border
+  through `--site-surface-radius` (`0`) and `--site-surface-border`
+  (`1px solid var(--kpress-doc-border)`). Rounded corners are restricted to interactive
+  form controls (`--kpress-radius-sm`), circular play controls (`50%`), and scrollbar
+  thumbs (`999px`); arbitrary pixel or `rem` radii on boxes or figures are prohibited.
+  Left borders (`border-inline-start` / `border-left`) mark selection or current-item
+  state, navigation dividers, or tooltips (`<= 2px`), never decorative emphasis stripes
+  on callout boxes. `tests/test_site_glyphs.py` enforces both rules across every site
+  stylesheet (`think-af9z`).
 
 - **Cards.** A card is a summary with square corners, a thin border, a caps label, a
   value and a supporting note.
@@ -1725,10 +1745,10 @@ contributor articles use their component sheets and the same text tokens.
   shows less. The **download** icon uses `--site-arrow-download`: a downward shaft and
   open head above a horizontal baseline, with the same box, stroke and round caps.
   Use it for explicit file-download actions; the homepage **Download PDF** action sits
-  immediately before **Explore the Atlas** and downloads the complete 1–324 poster.
-  PDF cards continue to open their documents in the browser.
-  Every in-place expand/collapse action uses this pair, such as the recent table’s
-  **Earlier results** (**Action under a table or grid**, below).
+  immediately before **Explore the Atlas** and downloads the complete Atlas poster
+  (1–1,024 when staged, otherwise 1–324). PDF cards continue to open their documents in
+  the browser. Every in-place expand/collapse action uses this pair, such as the recent
+  table’s **Earlier results** (**Action under a table or grid**, below).
   - Inline markup carries `<span class="site-icon-arrow" data-arrow="right">`, written
     only by `overview_sections.arrow_icon(direction)`: a case record’s steps to its
     neighbours (left before the case’s count, right after it), which the left and right
@@ -1797,10 +1817,10 @@ contributor articles use their component sheets and the same text tokens.
 - **Rating ladders.** Verification Ladders is the first section of the Verification page
   (`verification.html`) since 2026-10-22, when the site navigation plan
   (`docs/project/specs/active/plan-2026-10-22-site-navigation.md`) took the rating,
-  evidence, credit and status guide off All Results; it was a section of the Results
-  page, under its table, from 2026-10-02 (the owner, `think-hqb3`), and the homepage’s
-  section between Recent Results and the atlas before that (**All Results**, below, for
-  the Verification page’s place).
+  evidence, credit and status guide off Results Table (then All Results); it was a
+  section of the Results page, under its table, from 2026-10-02 (the owner,
+  `think-hqb3`), and the homepage’s section between Recent Results and the atlas before
+  that (**Results Table**, below, for the Verification page’s place).
   A table of results carries a legend of every rung’s mark right above it, which links
   this section (**Recent results**, below; `think-42dx`, in place of the key of the same
   grid the homepage kept under its table from 2026-10-02). Its diagram, `.site-ladders`,
@@ -1872,8 +1892,9 @@ contributor articles use their component sheets and the same text tokens.
     40px from the window at 1024 and 768 pixels and 16px at 390, which is 8px
     (`--site-wide-gutter`) inside the page’s content area wherever the page clips.
 
-- **Atlas grid.** The complete grid at `atlas.html` holds every tracked case, n = 1 to
-  324, as a cached square SVG image with its n beneath.
+- **Atlas grid.** The complete grid at `atlas.html` holds every tracked case (324 cached
+  square SVG tiles in static fallback, and up to $n = 1{,}024$ via the Canvas pose
+  bundle) with its $n$ beneath.
   The artwork uses dark ink on a white canvas in both page themes.
   The grid fills the available page width less its edge gutters, and its cells keep a
   readable size (at least 6.4rem, 4.6rem on a phone, at the Medium size; **Atlas
@@ -1909,7 +1930,8 @@ contributor articles use their component sheets and the same text tokens.
   ending at $k^2$. The perfect squares $1, 4, 9, 16, \ldots$ are the cases whose best
   packing is the $k \times k$ grid itself, and their tiles are numbered in the text’s
   colour at the medium weight.
-  Eighteen rows show all 324 cases, the last 35 tiles wide.
+  Eighteen rows show cases 1 to 324 (the 18th row 35 tiles wide), and 32 rows show 1 to
+  1,024 (the 32nd row 63 tiles wide) when the extended pose bundle is wired.
   A one-line key under the triangle said what the rows are until 2026-10-02, when the
   owner dropped it as obvious (`think-l38m`), with the line under the expander that said
   every case is in the frontier survey and has a case record: each tile opens its case
@@ -2129,8 +2151,8 @@ contributor articles use their component sheets and the same text tokens.
   font’s inset. Packing drawings and explanatory text keep their geometry.
   The printed posters put “recent result (since August, 2026)” after the degree key,
   with only “recent result” in red, the suffix in black, and no count.
-  Both 100- and 324-case SVG, PNG and PDF exports share that legend (`think-rxkc`). A
-  case whose default picture is its retained derived view in
+  The 100-, 324-, and 1,024-case SVG, PNG and PDF exports share that legend
+  (`think-rxkc`). A case whose default picture is its retained derived view in
   `atlas/known-best/regularized/` (X-049; the regularization policy’s section 12, as
   `atlas/known-best/default-drawings.json` records it) uses that drawing directly,
   without a website layer badge, label or legend link.
@@ -2178,8 +2200,9 @@ contributor articles use their component sheets and the same text tokens.
   overview, view/size/scale controls, color legend, complete row and segment placement,
   with responsive Small/Medium sizing and Row drawing scale by default.
   Preserve drawing geometry and colors with case-number labels (`think-hyd6`,
-  `think-ngcg`). Show all 324 cases, as the dedicated page does, in Triangle by default;
-  Grid sets them in rectangular rows for the chosen size and width.
+  `think-ngcg`). Show all tracked cases (324 static SVG tiles, expanding to 1,024 via
+  the Canvas pose bundle and Range chooser), as the dedicated page does, in Triangle by
+  default; Grid sets them in rectangular rows for the chosen size and width.
   Both pages use the same tile markup, `SiteAtlasView` layout and animation.
   Center the complete canvas when it fits; when it is wider than the viewport, preserve
   the complete rows and horizontal panning to either endpoint.
@@ -2220,7 +2243,7 @@ contributor articles use their component sheets and the same text tokens.
   navigation; their breadcrumbs return to About, with **Profiles** as the additional
   parent on each person’s page.
   Learn holds Tutorial, Papers, PDFs, Visuals, and Resources sections.
-  About no longer carries Reading and Research; omit redundant Frontier Survey and
+  About no longer carries Reading and Research; omit redundant Finite Frontier and
   Workbench cards from both pages (`think-h21i`).
 
 - **Atlas expander.** Retired on 2026-10-22 (the owner): both surfaces now show all 324
@@ -2271,6 +2294,17 @@ contributor articles use their component sheets and the same text tokens.
   pixels at 1024 and 407.5 at 768 with every row showing.
   The rule takes any `.site-wide` that is or holds a `.site-table-wrap`, so a new table
   bleeds with no rule of its own.
+  On pages carrying KPress’s docked left contents rail (`>= 75rem` container width,
+  where the three-column grid centres the reading column beside the fixed 15rem rail and
+  3rem gap), wide figures, `.site-wide` data tables, and wide KPress tables never anchor
+  right-only (`think-elyj`). Instead, the TOC grid declares shared geometry tokens
+  (`--site-toc-rail`, `--site-toc-gap`, `--site-toc-doc-gutter`, `--site-toc-col2`,
+  `--site-toc-left-track`, `--site-toc-bleed-left-max`, and `--site-toc-safe-room`): a
+  wide block caps its width inside the safe span between the 3rem TOC clearance and the
+  matching right document gutter, bleeds left by `min((width - 100%) / 2, left-max)` so
+  any margin opening between the TOC and the centred text is used immediately, and
+  becomes strictly centred on the reading column as soon as the left margin reaches half
+  its bleed, with zero TOC collision and zero horizontal overflow at every width.
 
 - **Video playback.** A paused film has a large keyboard-accessible Play video target
   over its picture, with a prominent central play icon.
@@ -2421,9 +2455,9 @@ contributor articles use their component sheets and the same text tokens.
     It is readable without scripts and supplies the article fetched into the case
     popover. `static_content_page` supplies the styled shell, navigation, colophon and
     shared article overlays; the record remains readable and printable on its own.
-  - **The directory.** `atlas.html` is the graphical case directory, with all 324
-    packings visible by default.
-    The separate `frontier.html` provides the complete bounds table.
+  - **The directory.** `atlas.html` is the graphical case directory, with all tracked
+    packings visible by default (1 to 1,024 with the pose bundle, 1 to 324 in static
+    fallback). The separate `frontier.html` provides the complete finite bounds table.
     Old `cases/`, `cases/index.html`, and `cases.html` directory links forward there
     while preserving case selections.
     Individual case-record addresses remain canonical.
@@ -2444,7 +2478,7 @@ contributor articles use their component sheets and the same text tokens.
     mathematical prose retains the shared reading measure.
     The standalone page keeps its compact drawing width.
     There is no **All cases** control.
-    The sticky footer offers **Case Record**, **Frontier Survey Row**, and **Atlas
+    The sticky footer offers **Case Record**, **Finite Frontier Row**, and **Atlas
     Diagram** destinations, all with the same right-arrow design.
     Case changes update every destination.
     The packing diagram is centered directly below the Case Record eyebrow and above the
@@ -2502,11 +2536,12 @@ contributor articles use their component sheets and the same text tokens.
     registered case selections (**Document cards and moved pages**, below).
 
 - **Visuals.** The homepage groups its print and film under **Visuals**. One centered
-  featured card, up to 42rem wide, shows the complete 324-case triangle poster without
-  cropping and links directly to its PDF. Its high-resolution PNG comes from the
-  canonical builder and is published through `SiteAssets.image_file`, so the immutable
-  fingerprint changes with its bytes rather than reusing a cached Grid picture
-  (`think-t2yf`). Posters retains both the 100- and 324-case PDF cards.
+  featured card, up to 42rem wide, shows the complete triangle poster (1,024-case when
+  staged, otherwise 324-case) without cropping and links directly to its PDF. Its
+  high-resolution PNG comes from the canonical builder and is published through
+  `SiteAssets.image_file`, so the immutable fingerprint changes with its bytes rather
+  than reusing a cached Grid picture (`think-t2yf`). Posters retains the 100- and
+  324-case PDF cards and adds the 1,024-case PDF card when staged.
   Their eyebrow label is “PDF”. The homepage video is a native inline player with
   controls, `playsinline` and `preload="none"`, showing the retained poster until
   clicked. It does not autoplay.
@@ -3009,11 +3044,11 @@ pointer and by keyboard, and measures its label at 1280, 768 and 390 pixels.
   structured and a little less verbose”, the survey’s account moved into the Frontier
   page, Recent Results slimmed to the essentials and its table, and “cards that point to
   the frontier and the results pages where appropriate”.
-  That left the Frontier page’s card in a section of its own, Frontier Survey, beside a
-  card to the recent cases (`frontier.html?recent=true`, the query the table script
-  presets a filter from), until the owner dropped the section later the same day and
-  moved the card to every case up to the page cards (`think-ec5k`); the query still
-  works, and nothing on the homepage links it.
+  That left the Frontier page’s card in a section of its own, then called Frontier
+  Survey, beside a card to the recent cases (`frontier.html?recent=true`, the query that
+  presets a filter), until the owner dropped the section later the same day and moved
+  the card to every case up to the page cards (`think-ec5k`); the query still works, and
+  nothing on the homepage links it.
   `tests/test_overview.py` holds each section’s prose to one paragraph of its own where
   this applies, the cards to their pages, and the three pages to saying each thing once.
 
@@ -3025,8 +3060,8 @@ pointer and by keyboard, and measures its label at 1280, 768 and 390 pixels.
   and we should move that to changelog not put it on the homepage” — and for the home
   page to carry a button to it.
   Each day holds every result that arrived, at any significance, by its `landed`
-  (`added_entry`, its id linking to its row in All Results, and the day’s link opening
-  All Results on that day, `?added=`); each count whose house best packing changed,
+  (`added_entry`, its id linking to its row in Results Table, and the day’s link opening
+  Results Table on that day, `?added=`); each count whose house best packing changed,
   under the result that holds it now, which the line calls the record packing, since
   *house best* reads as a term a reader has to look up (the owner, 26 October 2026); and
   each source’s dated beyond-horizon rows, one line a source with its count, its span of
@@ -3093,11 +3128,11 @@ pointer and by keyboard, and measures its label at 1280, 768 and 390 pixels.
   One **All Results** action follows the table and links to `results.html#all-results`.
   The homepage omits the verification legend; the full explanation is on Verification.
 
-- **All Results.** Results is a menu container with no landing page.
-  All Results (`results.html`) is the one complete sortable, filterable result table.
+- **Results Table.** Results is a menu container with no landing page.
+  Results Table (`results.html`) is the one complete sortable, filterable result table.
   Its menu label, H1, browser title, breadcrumbs, and result-record ancestry agree.
-  Visual Atlas, Frontier Survey, and Verification share one action row below the table,
-  with no collection actions above it.
+  Visual Atlas, Finite Frontier, Asymptotic Frontier, and Verification share one action
+  row below the table, with no collection actions above it.
   Filters start with significance at All, no maximum age and Hide superseded clear, so
   every registered result shows once, newest first.
   Each row keeps its own ID (`#t-018`), shared result popover, and ordinary canonical
@@ -3105,13 +3140,15 @@ pointer and by keyboard, and measures its label at 1280, 768 and 390 pixels.
   action. `recent-results.html` and `all-results.html` are compatibility forwarders to
   `results.html`, preserving queries and result-row fragments.
   Old recent section fragments map to `#all-results` on the complete table.
-  Visual Atlas (`atlas.html`) provides the graphical case directory; Frontier Survey
-  (`frontier.html`) provides the complete bounds table and its reading key.
+  Visual Atlas (`atlas.html`) provides the graphical case directory; Finite Frontier
+  (`frontier.html`) provides the complete finite bounds table and its reading key;
+  Asymptotic Frontier (`asymptotics.html`) covers asymptotic bounds, general theorems,
+  open problems, and historical errata.
   Verification (`verification.html`) contains verification, evidence, credit and status
   guidance and links to Project Epistemics (`epistemics.html`). Legacy verification
   fragments retain their Verification targets.
   Each substantive destination has its own page and a plain current breadcrumb item
-  under Results. Result article trails link All Results; cases link Visual Atlas.
+  under Results. Result article trails link Results Table; cases link Visual Atlas.
   `site_navigation.py` supplies the same ancestry for visible and structured trails.
 
 - **Document cards and moved pages.** Repository-document pages also use the papers’
@@ -3248,7 +3285,7 @@ type-filter pills; **By Significance** paints each `S5..S1` tier as one solid ba
 
 ## Result Overview
 
-A result’s row, in the homepage preview and All Results, opens a popover with the full
+A result’s row, in the homepage preview and Results Table, opens a popover with the full
 overview of that result.
 `devtools/result_overview.py` writes the popover’s body, `result_popover_html`, and
 [site-result.css](site-result.css) holds its styles, apart from `site.css` and linked
