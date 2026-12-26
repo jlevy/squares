@@ -59210,15 +59210,9 @@ issues:
     issue whose triage is pending once it has a reply, so this note and think-52j2 carry
     it. Nothing was posted.
 
-    The project's follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941),
-    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    The project's follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941), owed for Karimi's comment of 22:36:06Z as the paragraph above says, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
     9c71cc828f, the merge of pull request 1456, was verified (check_published_site,
-    11,066 of 11,066); read_through moves to it. Its text is `check_requests --draft
-    1440` as rendered on main at 9c71cc828f, unedited. It reports the issue's two claims
-    and the third result read in from Karimi's comment of 25 December,
-    issuecomment-8078084701, the golden-rectangle bound, as outside the record's scope
-    with the reason, and says the questions of the first two are the owner's
-    (think-52j2).
+    11,066 of 11,066); read_through moves to it, and that follow-up is no longer owed. As posted, its text was `check_requests --draft 1440` as rendered on main at 9c71cc828f, unedited. It reports the body's claim and de Winter's one-page proof (issuecomment-8044767420), both queued on think-52j2 with their questions the owner's, and the third result, read in from Karimi's comment of 25 December, issuecomment-8078084701, the golden-rectangle bound, as outside the record's scope with the reason. Review A2 of pull request 1457 found that neither reply had answered Karimi's question of 12:05:31Z on 25 December, whether his three materials would be sufficient for registration, which the note above from review B3 of pull request 1445 says a reply answers. The follow-up was edited at 01:36Z on 26 December, with a visible note, to add one paragraph answering it: that is not decided here; whether and how the claims are registered, with their kind, novelty and credit, is the owner's question (think-52j2), and nothing has been decided. Nothing else in it changed, and no reply is owed for the question now.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -61039,7 +61033,6 @@ issues:
     request 1456, was verified (check_published_site, 11,066 of 11,066); read_through
     moves to it. Its text is `check_requests --draft 1455` as rendered on main at
     9c71cc828f, unedited. It gives the three claims and says triage is pending: the
-    source is pinned and not retained, nothing has been checked here, and the order
-    against Kaggle scores without public coordinates, credit for packings built on
+    source is pinned and not retained, nothing has been checked here, and the order of the 759 against #1418's (think-d0nk), the order against Kaggle scores without public coordinates, credit for packings built on
     public ones, the kind, the licences and retention, and the path into the n = 325 to
     1024 partition are the owner's (think-yvvo).

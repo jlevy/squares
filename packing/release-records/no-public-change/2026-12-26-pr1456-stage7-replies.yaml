@@ -14,7 +14,12 @@ reason: >-
   1399, 1405, 1416 and 1421 that open with the corrections the record had marked
   outdated, each naming its 25 December acknowledgement in corrects. Each entry has a
   dated note and read_through moved to the reply. No triage state, result, rung, bead or
-  question changes, and nothing is registered. The survey's render reads this file for
-  its counts, so the change was measured with compare_paper_renders against main at
-  9c71cc828f: twice from the working tree and once with main's copy swapped in, 43 files
-  byte-identical across the three renders.
+  question changes, and nothing is registered. Review A of pull request 1457 found that
+  neither reply on 1440 had answered Karimi's question of 25 December, whether his three
+  materials suffice for registration; the 1440 follow-up was edited at 01:36Z with a
+  visible note to add one paragraph answering it (the owner's question, not decided),
+  and its note says so. The same review's fixes complete 1455's note and reword the
+  watch entry. The survey's render reads this file for its counts, so the change was
+  measured with compare_paper_renders against main at 9c71cc828f: twice from the working
+  tree and once with main's copy swapped in, 43 files byte-identical across the three
+  renders, before and again after review A's fixes.
