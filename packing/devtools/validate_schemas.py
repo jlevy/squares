@@ -19,11 +19,14 @@ separately for an independent check of either profile.
 
 from __future__ import annotations
 
+import collections
 import functools
 import json
 import pathlib
 import re
 import sys
+from collections.abc import Mapping
+from typing import Any
 
 import yaml
 from jsonschema_rs import Draft202012Validator
@@ -279,6 +282,7 @@ def cross_checks() -> list[str]:
         for b in a.get(side, [])
         if b["confidence"] == "reconstructed" and not b.get("note")
     )
+    errs.extend(asymptotic_register_checks(a))
     evidence_document = safe_load((FRONTIER / "evidence.yaml").read_text(encoding="utf-8"))
     evidence_records = evidence_document["evidence"]
     evidence_ids = [record["id"] for record in evidence_records]
@@ -317,6 +321,337 @@ def cross_checks() -> list[str]:
     dupes = {k for k in keys if keys.count(k) > 1}
     if dupes:
         errs.append(f"source-availability: key in both lists or duplicated: {sorted(dupes)}")
+    return errs
+
+
+def _rung_int(label: object) -> int | None:
+    if (
+        isinstance(label, str)
+        and len(label) >= 2
+        and label[0] in {"V", "C"}
+        and label[1:].isdigit()
+    ):
+        return int(label[1:])
+    return None
+
+
+def derive_row_rungs(
+    row: Mapping[str, Any],
+    results_by_id: Mapping[str, Mapping[str, Any]],
+) -> dict[str, int] | None:
+    """Derive conservative V/C/S rungs from a row's load-bearing ``result_ids``.
+
+    Rule (E8): ``V = min(V)``, ``C = min(C)``, and ``S = max(S)`` across the registered
+    results named in ``row["result_ids"]``. Returns ``None`` when the row names no
+    load-bearing registered results (or when any referenced id is missing)."""
+    result_ids = row.get("result_ids") or []
+    if not result_ids:
+        return None
+    v_vals: list[int] = []
+    c_vals: list[int] = []
+    s_vals: list[int] = []
+    for rid in result_ids:
+        record = results_by_id.get(str(rid))
+        if record is None:
+            return None
+        v_num = _rung_int(record.get("verification"))
+        c_num = _rung_int(record.get("confirmation"))
+        if v_num is None or c_num is None:
+            return None
+        v_vals.append(v_num)
+        c_vals.append(c_num)
+        sig = record.get("significance")
+        score = sig.get("score") if isinstance(sig, Mapping) else sig
+        if isinstance(score, int):
+            s_vals.append(score)
+    out: dict[str, int] = {"V": min(v_vals), "C": min(c_vals)}
+    if s_vals:
+        out["S"] = max(s_vals)
+    return out
+
+
+def asymptotic_register_checks(
+    asymptotic_doc: Mapping[str, Any] | None = None,
+    *,
+    general_doc: Mapping[str, Any] | None = None,
+    questions_doc: Mapping[str, Any] | None = None,
+) -> list[str]:
+    """Cross-file invariants for asymptotic, general-theorem, and open-question registers."""
+    errs: list[str] = []
+    asym = (
+        safe_load((FRONTIER / "asymptotic-waste-bounds.yaml").read_text(encoding="utf-8"))
+        if asymptotic_doc is None
+        else asymptotic_doc
+    )
+    gen = (
+        safe_load((FRONTIER / "general-theorems.yaml").read_text(encoding="utf-8"))
+        if general_doc is None
+        else general_doc
+    )
+    questions = (
+        safe_load((FRONTIER / "open-questions.yaml").read_text(encoding="utf-8"))
+        if questions_doc is None
+        else questions_doc
+    )
+    if not isinstance(asym, Mapping):
+        return ["asymptotic-waste-bounds: root document must be a mapping"]
+    if not isinstance(gen, Mapping):
+        return ["general-theorems: root document must be a mapping"]
+    if not isinstance(questions, Mapping):
+        return ["open-questions: root document must be a mapping"]
+
+    results_doc = safe_load((FRONTIER / "results.yaml").read_text(encoding="utf-8"))
+    results_by_id = {row["id"]: row for row in results_doc["results"]}
+    known_results = set(results_by_id)
+    known_people = {path.stem for path in CONTRIBUTORS.glob("*.md")}
+    case_rigidity: dict[int, str | None] = {}
+    for case in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        doc = safe_load(case.read_text(encoding="utf-8").split("---\n")[1])
+        packing = doc["packing"]
+        rig = packing.get("rigidity")
+        case_rigidity[int(packing["n"])] = (
+            str(rig["property"]) if isinstance(rig, Mapping) and rig.get("property") else None
+        )
+    repo_root = REPO.resolve()
+
+    asym_ids: list[str] = []
+    asym_canonical_ids: set[str] = set()
+    asym_aliases: list[tuple[str, str, Mapping[str, Any]]] = []
+    asym_rows: list[tuple[str, Mapping[str, Any]]] = []
+    seen_deficits: list[int] = []
+    for section in (
+        "upper_bounds",
+        "lower_bounds",
+        "deficiency_upper_bounds",
+        "above_integer_bounds",
+        "fixed_deficit_families",
+        "pending_intake",
+        "related_results",
+    ):
+        for idx, row in enumerate(asym.get(section) or []):
+            if not isinstance(row, Mapping):
+                errs.append(f"asymptotic.{section}[{idx}]: entry must be a mapping")
+                continue
+            row_id = row.get("id")
+            where = f"asymptotic.{section}:{row_id or f'index-{idx}'}"
+            if not isinstance(row_id, str) or not row_id:
+                errs.append(f"{where}: missing required id")
+            else:
+                asym_ids.append(row_id)
+                if not row.get("canonical_id"):
+                    asym_canonical_ids.add(row_id)
+                else:
+                    asym_aliases.append((where, str(row["canonical_id"]), row))
+            asym_rows.append((where, row))
+            if section == "upper_bounds":
+                if "constant" in row:
+                    errs.append(f"{where}: must not carry a constant key")
+                if (row.get("status") == "erroneous") != (row.get("standing") == "erroneous"):
+                    errs.append(f"{where}: status/standing erroneous mismatch")
+            if section == "fixed_deficit_families" and isinstance(row.get("deficit"), int):
+                seen_deficits.append(row["deficit"])
+
+    dupe_deficits = sorted(
+        d for d, cnt in collections.Counter(seen_deficits).items() if cnt > 1
+    )
+    if dupe_deficits:
+        errs.append(f"asymptotic.fixed_deficit_families: duplicate deficits: {dupe_deficits}")
+
+    for where, target_id, row in asym_aliases:
+        if target_id not in asym_canonical_ids:
+            errs.append(f"{where}: canonical_id {target_id!r} must name a canonical A-NNN row")
+        if row.get("contributors"):
+            errs.append(
+                f"{where}: aliased row with canonical_id {target_id!r} "
+                "must not carry contributors"
+            )
+
+    theme_keys = [
+        str(theme["key"])
+        for theme in (gen.get("themes") or [])
+        if isinstance(theme, Mapping) and "key" in theme
+    ]
+    dupe_themes = sorted(k for k, cnt in collections.Counter(theme_keys).items() if cnt > 1)
+    if dupe_themes:
+        errs.append(f"general-theorems.themes: duplicate keys: {dupe_themes}")
+    declared_themes = set(theme_keys)
+
+    gen_ids: list[str] = []
+    gen_rows: list[tuple[str, Mapping[str, Any]]] = []
+    for idx, row in enumerate(gen.get("theorems") or []):
+        if not isinstance(row, Mapping):
+            errs.append(f"general-theorems.theorems[{idx}]: entry must be a mapping")
+            continue
+        rid = row.get("id")
+        where = f"general-theorems:{rid or f'index-{idx}'}"
+        if not isinstance(rid, str) or not rid:
+            errs.append(f"{where}: missing required id")
+        else:
+            gen_ids.append(rid)
+        theme = row.get("theme")
+        if theme not in declared_themes:
+            errs.append(f"{where}: undeclared theme {theme!r}")
+        gen_rows.append((where, row))
+    for idx, row in enumerate(gen.get("errata") or []):
+        if not isinstance(row, Mapping):
+            errs.append(f"general-theorems.errata[{idx}]: entry must be a mapping")
+            continue
+        rid = row.get("id")
+        where = f"general-theorems.errata:{rid or f'index-{idx}'}"
+        if not isinstance(rid, str) or not rid:
+            errs.append(f"{where}: missing required id")
+        else:
+            gen_ids.append(rid)
+        gen_rows.append((where, row))
+
+    q_ids: list[str] = []
+    q_rows: list[tuple[str, Mapping[str, Any]]] = []
+    for idx, row in enumerate(questions.get("questions") or []):
+        if not isinstance(row, Mapping):
+            errs.append(f"open-questions.questions[{idx}]: entry must be a mapping")
+            continue
+        qid = row.get("id")
+        where = f"open-questions:{qid or f'index-{idx}'}"
+        if not isinstance(qid, str) or not qid:
+            errs.append(f"{where}: missing required id")
+        else:
+            q_ids.append(qid)
+        q_rows.append((where, row))
+
+    for label, id_list in (
+        ("asymptotic-waste-bounds", asym_ids),
+        ("general-theorems", gen_ids),
+        ("open-questions", q_ids),
+    ):
+        dupes = sorted(item for item, cnt in collections.Counter(id_list).items() if cnt > 1)
+        if dupes:
+            errs.append(f"{label}: duplicate ids: {dupes}")
+
+    # open-questions.related_ids may only link canonical A-NNN anchors, G/E-NNN, or T-NNN.
+    known_related_ids = asym_canonical_ids | set(gen_ids) | known_results
+
+    for where, row in asym_rows + gen_rows + q_rows:
+        if "rungs" in row:
+            errs.append(f"{where}: hand-typed rungs are forbidden; derive V/C from result_ids")
+        result_ids = list(row.get("result_ids") or [])
+        alt_result_ids = list(row.get("alternate_result_ids") or [])
+        errs.extend(
+            f"{where}: unknown result_id {rid}"
+            for rid in result_ids
+            if rid not in known_results
+        )
+        errs.extend(
+            f"{where}: unknown alternate_result_id {rid}"
+            for rid in alt_result_ids
+            if rid not in known_results
+        )
+        overlap = sorted(set(result_ids) & set(alt_result_ids))
+        if overlap:
+            errs.append(f"{where}: result_ids and alternate_result_ids overlap: {overlap}")
+        is_alias = bool(row.get("canonical_id"))
+        is_non_evidence_section = where.startswith(
+            ("asymptotic.pending_intake:", "general-theorems.errata:", "open-questions:")
+        )
+        if not is_alias and not is_non_evidence_section:
+            has_results = bool(result_ids)
+            has_ev_class = bool(row.get("evidence_class"))
+            if has_results and has_ev_class:
+                errs.append(
+                    f"{where}: rows with result_ids derive V/C rungs "
+                    "and must not set evidence_class"
+                )
+            if not has_results and not has_ev_class:
+                errs.append(
+                    f"{where}: rows without result_ids must declare a non-rung evidence_class"
+                )
+        if (
+            where.startswith("asymptotic.fixed_deficit_families:")
+            and row.get("standing") == "verified"
+        ):
+            derived = derive_row_rungs(row, results_by_id)
+            c_vals = [
+                c_num
+                for rid in result_ids
+                if rid in results_by_id
+                and (c_num := _rung_int(results_by_id[rid].get("confirmation"))) is not None
+            ]
+            if (
+                not result_ids
+                or derived is None
+                or derived["V"] < 3
+                or not c_vals
+                or max(c_vals) < 1
+            ):
+                errs.append(
+                    f"{where}: standing 'verified' requires load-bearing result_ids "
+                    "with derived V >= 3 and at least one result at C >= 1"
+                )
+        if where.startswith("general-theorems:") and not where.startswith(
+            "general-theorems.errata:"
+        ):
+            if row.get("status") == "verified":
+                derived = derive_row_rungs(row, results_by_id)
+                if not result_ids or derived is None or derived["V"] < 3 or derived["C"] < 1:
+                    errs.append(
+                        f"{where}: status 'verified' requires load-bearing result_ids "
+                        "with derived V >= 3 and C >= 1"
+                    )
+            for claim in row.get("rigidity_claims") or []:
+                if not isinstance(claim, Mapping):
+                    continue
+                n_val = claim.get("n")
+                prop = claim.get("property")
+                if not isinstance(n_val, int) or n_val not in case_rigidity:
+                    errs.append(f"{where}: rigidity_claims references unknown case n={n_val!r}")
+                elif case_rigidity[n_val] != prop:
+                    errs.append(
+                        f"{where}: rigidity_claims n={n_val} states {prop!r}, "
+                        f"but n-{n_val:03d}.md records {case_rigidity[n_val]!r}"
+                    )
+        contributors = list(row.get("contributors") or [])
+        errs.extend(
+            f"{where}: unknown contributor {slug!r}"
+            for slug in contributors
+            if slug not in known_people
+        )
+        roles = row.get("contributor_roles") or {}
+        if isinstance(roles, Mapping):
+            unknown_role_slugs = sorted(set(roles) - set(contributors))
+            if unknown_role_slugs:
+                errs.append(
+                    f"{where}: contributor_roles names slugs not in contributors: "
+                    f"{unknown_role_slugs}"
+                )
+        row_results = {
+            *(row.get("result_ids") or []),
+            *(row.get("alternate_result_ids") or []),
+        }
+        for slug, credit in (row.get("contributor_credits") or {}).items():
+            if slug not in contributors:
+                errs.append(f"{where}: contributor_credits names {slug!r}, not a contributor")
+            if credit.get("result_id") not in row_results:
+                errs.append(
+                    f"{where}: contributor_credits for {slug!r} cites "
+                    f"{credit.get('result_id')}, not one of the row's results"
+                )
+        review_paths: list[str] = []
+        if row.get("review_artifact"):
+            review_paths.append(str(row["review_artifact"]))
+        review_paths.extend(str(p) for p in (row.get("review_artifacts") or []))
+        review_paths.extend(str(p) for p in (row.get("repo_refs") or []))
+        for rel in review_paths:
+            rel_path = pathlib.PurePosixPath(rel)
+            if rel_path.is_absolute() or ".." in rel_path.parts or "\\" in rel:
+                errs.append(f"{where}: path must be repository-relative without '..': {rel}")
+                continue
+            target = (repo_root / rel).resolve()
+            if not target.is_relative_to(repo_root) or not target.is_file():
+                errs.append(f"{where}: path does not exist: {rel}")
+        errs.extend(
+            f"{where}: unknown or non-canonical related_id {ref}"
+            for ref in (row.get("related_ids") or [])
+            if ref not in known_related_ids
+        )
     return errs
 
 

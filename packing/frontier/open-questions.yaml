@@ -1,0 +1,689 @@
+# Structured catalogue of open problems, conjectures, pending-review claims, and
+# recently settled landmarks across square packing asymptotics and general theorems.
+softschema:
+  contract: packing.squares:OpenQuestions/v1
+  schema: open-questions.schema.yaml
+  status: enforced
+
+summary: >
+  The open-problem frontier for square packing beyond single finite counts: organized by
+  actor (W, c*, s, structural, adjacent), carrying explicit status tags (open conjecture,
+  open question, pending review, partially resolved, settled, disproved, reported
+  disproved, known context), scope badges, attributions, and Lean proposition links.
+  Incorporates and updates Evan Daniel's Open Problems page (problems.html) and
+  Sqpack/Conjectures.lean against the repository's December 2026 verified record.
+
+sources_acknowledged:
+  - name: Evan Daniel, Square Packing Atlas — Open Problems and Conjectures
+    url: https://evand.github.io/square-packing/problems.html
+    revised: "2026-10-07 (with 2026-10-10 edits)"
+    note: >
+      Adopted the conjecture/question/known taxonomy, scope badges, attribution discipline,
+      compact c*(k) staircase comparison, non-integer plateau ladder, complexity/angle/tiling
+      questions, plateau-optimality definition, and neighbouring-problem pointers; updated
+      several items superseded by November-December 2026 proofs (SqrtWaste disproved,
+      c*(k) = Theta(k^{3/8}), Hosono 25 K^{3/8}, Daniel AboveInt, Q-021 split for m >= 2,
+      and phantom 10^{-100} Roth-Vaughan constant D-092).
+  - name: Evan Daniel, Sqpack/Conjectures.lean
+    url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    revised: "2026-10"
+    note: Formal Lean 4 Prop statements over Sqpack/Spec.lean linked directly below.
+  - name: T. F. Bloom, Erdős Problems (#106)
+    url: https://www.erdosproblems.com/106
+    revised: "2026-08-28 (accessed 2026-12-17)"
+    note: "Primary tracker for Erdős Problem #106 (f(17) > 4 disproof report, Baek-Koizumi-Ueoro 2024, Singh 2026)."
+
+questions:
+  # --- Recently Settled / Disproved Landmarks ---
+  - id: Q-001
+    actor: W
+    title: Square-root waste speculation (Erdős-Graham 1975 / Friedman Conjecture 2)
+    statement: "W(x) = O(x^{1/2}) \\text{ for all large } x."
+    table_bound: "W(x) = O(x^{1/2})"
+    status: disproved
+    scope: large_n
+    attributed_to: Paul Erdős and Ronald Graham (1975); Erich Friedman (DS7, 1998)
+    current_state: >
+      Disproved in November 2026 by Hakan Karakuş's locally built and replayed Lean theorem
+      W(k + 1/2) >= c k^{3/5} (A-013, #1117, ineffective constant, reviewed but unregistered)
+      and independently by Huilong Bian's Lean theorem W(L) >= c_delta L^{5/9} (A-015, #1143,
+      requiring fixed 0 < delta <= 1/2, delta <= {L} <= 1 - delta, and L >= L_delta depending
+      on delta). Both supersede Roth and Vaughan's (1978, T-493) purely geometric path/chain
+      bound W(a) >> (a ||a||)^{1/2} (valid for a(a - floor(a)) > 1/6; on a = k + k^{-2},
+      W(a) = o((a ||a||)^{1/2})) and the open status on Evan Daniel's October 2026
+      problems.html.
+    lean_conjecture:
+      symbol: SqrtWaste
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [A-008, A-013, A-015, T-493]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
+      - docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
+
+  - id: Q-002
+    actor: W
+    title: Chung-Graham (2009 & 2020) wasted-space challenges
+    statement: "W(x) = o(x^{3/5}) \\text{ (Ch. 1)}, \\ W(x) = O(x^{3/5 - c}) \\text{ for some fixed } c > 0 \\text{ (Ch. 2)}, \\ W(N + \\tfrac{1}{2}) \\gg N^{1/2 + c} \\text{ for some fixed } c > 0 \\text{ (Ch. 3)}."
+    table_bound: "W(x) = o(x^{3/5}), \\; O(x^{3/5-c}), \\; W(N + 1/2) \\gg N^{1/2+c} \\ (\\text{some fixed } c > 0)"
+    display_equation:
+      display: "\\begin{aligned} W(x) &= o(x^{3/5}) \\ \\text{(Ch. 1)}, \\qquad W(x) = O(x^{3/5-c}) \\ \\text{for some fixed } c > 0 \\ \\text{(Ch. 2)}, \\\\ W\\!\\left(N + \\frac{1}{2}\\right) &\\gg N^{1/2+c} \\ \\text{for some fixed } c > 0 \\ \\text{(Ch. 3)}.\\end{aligned}"
+    status: settled
+    scope: large_n
+    attributed_to: Fan Chung and Ronald Graham (2009, 2020)
+    prize: "\\$100 / \\$250 / \\$500 (2020); \\$100 / \\$1,000 (2009)"
+    current_state: >
+      All three 2020 challenges and both 2009 challenges are settled in exponent: Karakuş's
+      locally replayed Lean bound W(k + 1/2) >= c k^{3/5} (A-013) proves Challenge 3 with
+      c = 1/10 and refutes Challenges 1 and 2 for every fixed c > 0 (the strict c > 0
+      hypothesis is essential, since at c = 0 Challenge 2 becomes W(x) = O(x^{3/5}));
+      Wang-Dong-Li (5/8, T-496) and independent proofs by Bui (2025, T-499) and McClenagan
+      (2024 thesis / 2026 arXiv, T-500) (3/5) answered the 2009 upper-exponent drop. Note:
+      Karakuş's constant is ineffective, none has this project's V4/C4 record (mechanized
+      evidence, two retained adversarial reviews, and a human oversight record), and
+      separately the 2025-2026 bounds remain unrefereed preprints or repositories.
+    lean_conjecture:
+      symbol: ThreeFifthsWaste
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [A-004, A-006, A-007, A-013, A-015, T-496, T-499, T-500]
+    review_artifacts: [docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md]
+
+  - id: Q-003
+    actor: c_star
+    title: Divergence of deficiency c*(k) -> infinity
+    statement: "\\lim_{k \\to \\infty} c^*(k) = \\infty, \\text{ i.e. for every } c \\ge 1, \\ s(k^2 - c) = k \\text{ for all large } k."
+    table_bound: "c^*(k) \\to \\infty \\text{ (} s(k^2 - c) = k \\text{ for large } k\\text{)}"
+    popover_prose: "As k grows without bound, c*(k) diverges: for every c >= 1, s(k^2 - c) = k for all sufficiently large k."
+    status: settled
+    scope: large_n
+    attributed_to: Erich Friedman (DS7); Fan Chung and Ronald Graham (2009)
+    current_state: >
+      Settled in 2026: Sungjoon Ryu proved explicit lower bounds up to 0.06285 k^{1/3} from
+      k >= 10^{24} (A-011, reviewed unregistered) and Hakan Karakuş proved c*(k) >= c k^{3/8}
+      in Lean (A-014, locally replayed, ineffective constant), matched above by Hiroaki
+      Hosono's uniform c*(K) <= ceil(25 K^{3/8}) - 2 for every K >= 2 (A-024, clean-room
+      exact Fraction checks across all 2,778 intervals and rational tail).
+    lean_conjecture:
+      symbol: CStarUnbounded
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [A-011, A-012, A-014, A-024]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
+      - docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md
+
+  # --- Regime 1 (W): Wasted Space Open Questions ---
+  - id: Q-004
+    actor: W
+    title: Effective lower constant for W(k + 1/2) >= c k^{3/5}
+    statement: "\\text{Find an explicit } c > 0 \\text{ and threshold } k_0 \\text{ with } W(k + \\tfrac{1}{2}) \\ge c\\,k^{3/5} \\text{ for all } k \\ge k_0."
+    table_bound: "\\text{Explicit } c > 0, k_0 \\text{ with } W(k + 1/2) \\ge c\\,k^{3/5} \\ (k \\ge k_0)"
+    display_equation:
+      prefix: "\\text{Find an explicit } c > 0 \\text{ and threshold } k_0 \\text{ with}"
+      display: "W\\!\\left(k + \\frac{1}{2}\\right) \\ge c\\,k^{3/5} \\qquad (\\forall k \\ge k_0)."
+    status: open_question
+    scope: large_n
+    attributed_to: Squares Project (2026)
+    current_state: >
+      Karakuş's locally replayed Lean proof (A-013) uses compactness-by-contradiction in
+      OrientationStability.lean and yields no explicit constant. Bian's smooth-kernel L^{5/9}
+      proof (#1143, A-015) is effective in principle but existentially quantified in Lean and
+      weaker in exponent. Evan Daniel's unreviewed AboveInt/ExplicitCoarse.lean (A-043,
+      think-ubio) reports the first explicit Lean lower bound of Roth-Vaughan order,
+      W(k + 1/2) >= sqrt(k)/28000 for all k >= 1, without compactness (awaiting Stage 4 review).
+    related_ids: [A-013, A-015, A-043]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
+      - docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
+
+  - id: Q-005
+    actor: W
+    title: Formalized, peer-reviewed, explicit-constant upper bound W(x) <= C x^{3/5}
+    statement: "\\text{Prove } W(x) \\le C\\,x^{3/5} \\text{ for } x \\ge x_0 \\text{ with explicit } (C, x_0) \\text{ and machine-checked verification.}"
+    table_bound: "\\text{Explicit, verified } W(x) \\le C\\,x^{3/5} \\ (x \\ge x_0)"
+    status: open_question
+    scope: large_n
+    attributed_to: Squares Project (2026)
+    current_state: >
+      Neither Bui (2025, T-499 V3/C1) nor McClenagan (2024 thesis / 2026 arXiv, T-500 V3/C1)
+      states an explicit constant C or threshold x_0, and neither is formalized in Lean or
+      refereed. Wang, Dong, and Li (2016 arXiv preprint, T-496) (16 sqrt(2) + 38) x^{5/8}
+      remains the strongest reviewed upper bound with an explicit constant (no explicit x_0
+      printed). In pending intake (A-045, think-c2ve, unreviewed), Hakan Karakuş's pinned
+      Lean commit 6e51f3b4 reports W_3(L) <= 1800 L^{3/5} and unrestricted W(L) <= 1800 L^{3/5}
+      for L >= 2000^5; if verified at Stage 4, that would supply an explicit constant at the
+      sharp 3/5 exponent.
+    lean_conjecture:
+      symbol: ThreeFifthsWaste
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [A-004, A-006, A-007, A-045, T-496, T-499, T-500]
+
+  - id: Q-006
+    actor: W
+    title: Limiting constant and fractional-part profile of W(k + r) / k^{3/5}
+    statement: "\\text{Does } \\lim_{k \\to \\infty} W(k + r) / k^{3/5} \\text{ exist for } r \\in (0, 1), \\text{ and how does it depend on } r?"
+    table_bound: "\\text{Does } W(k + r)/k^{3/5} \\text{ converge for } r \\in (0, 1)?"
+    display_equation:
+      prefix: "\\text{Does the rescaled waste limit}"
+      display: "\\lim_{k \\to \\infty} \\frac{W(k + r)}{k^{3/5}}"
+      suffix: "\\text{exist for } r \\in (0, 1)\\text{, and how does it depend on } r?"
+    status: open_question
+    scope: large_n
+    attributed_to: Squares Project (2026)
+    current_state: >
+      Both upper and lower bounds now match at order k^{3/5} for every fixed r in (0, 1),
+      leaving existence of the limit and the profile in r completely open.
+    related_ids: [A-006, A-007, A-013]
+
+  - id: Q-007
+    actor: W
+    title: Bui's trapezoid-waste obstruction and good-squares tilt conjectures
+    statement: "\\text{Impossibility of } o(x^{1 - \\gamma/2}) \\text{ waste in right trapezoids (arXiv:2508.04603v2 §6.3 Conj. 1), path-waste } c'\\min(1, r^2)\\theta \\text{ (arXiv:2504.09489 Conj. 1), and shrinking good-square tilt } 10^{-10} \\text{ to } o(1)."
+    table_bound: "\\text{No } o(x^{1-\\gamma/2}) \\text{ right-trapezoid waste (2508.04603v2 Conj. 1), path-waste (2504.09489 Conj. 1), tilt } 10^{-10} \\to o(1)"
+    status: open_conjecture
+    scope: large_n
+    attributed_to: Hong Duc Bui (arXiv:2504.09489 Conj. 1; arXiv:2508.04603v2 §6.3 Conj. 1)
+    current_state: >
+      In arXiv:2508.04603v2 (§6.3, Conjecture 1), Bui conjectures a lower-bound obstruction:
+      waste o(x^{1 - gamma/2}) is impossible (i.e., Omega(x^{1 - gamma/2}) waste is forced)
+      for right trapezoids of height x with base difference Theta(x^{1 - gamma}) and
+      0 < gamma < 1 (Kevin Fang's unreviewed draft note wedge/, A-044 / think-0fa1, claims an
+      explicit 7e-6 sqrt(L R) slab bound toward this conjecture). Separately, in
+      arXiv:2504.09489 (Good-Squares Theorem, T-498 V3/C0, unrefereed), Bui establishes
+      W(x) = Theta(W*(x)) at fixed tilt 10^{-10}, states Conjecture 1 on path-waste
+      c' min(1, r^2) theta, and leaves open shrinking the tilt cutoff to O(1/log x) or
+      O(x^{-eps}).
+    related_ids: [A-006, A-025, A-044, T-498]
+
+  - id: Q-008
+    actor: W
+    title: Unit-square covering waste C(x) = O(x^{3/5}) and away-from-integers comparison with W(x)
+    statement: "\\text{Does covering waste } C(x) = N_{\\mathrm{cov}}(x) - x^2 \\text{ satisfy } C(x) = O(x^{3/5}) \\text{ for all } x, \\text{ and } C(x) = \\Theta(W(x)) \\text{ on domains bounded away from integers (e.g. } x = k + \\tfrac{1}{2}\\text{)}?"
+    table_bound: "C(x) = O(x^{3/5}) \\text{ (all } x\\text{), and } C(x) = \\Theta(W(x)) \\text{ away from integers (e.g. } k + 1/2\\text{)}?"
+    status: open_question
+    scope: large_n
+    attributed_to: Fan Chung and Ronald Graham (2009 §5)
+    current_state: >
+      Because Chung-Graham (2020) Theorem 2 inherited their W_5 flaw (E-002), the best valid
+      upper bound on C(x) remains Wang-Dong-Li's (16 sqrt(2) + 38) x^{5/8} (2016, large x,
+      no printed x_0). Unrestricted pointwise C(x) = Theta(W(x)) is false: at x = k + k^{-2}
+      (k >= 3) with d = x^2 - k^2 = 2/k + k^{-4}, the grid and area bound force N(x) = k^2 so
+      W(x) = d -> 0, whereas the integer covering count is at least k^2 + 1 so C(x) >= 1 - d.
+      Both the separate C(x) = O(x^{3/5}) upper-bound question and the order comparison
+      C(x) = Theta(W(x)) away from integers (for instance at half-integers x = k + 1/2)
+      remain open.
+    related_ids: [G-021, E-002]
+
+  - id: Q-009
+    actor: W
+    title: Full two-sided rectangle waste bound without Nagamochi's Lemma 1
+    statement: "\\text{Does } \\nu(a, b) < ab - \\Delta(a) - \\Delta(b) \\text{ hold for large } a, b \\text{ despite Lemma 1 being false?}"
+    table_bound: "\\nu(a, b) < ab - \\Delta(a) - \\Delta(b) \\text{ for large } a, b?"
+    status: open_question
+    scope: large_n
+    attributed_to: Hakan Karakuş (2026 §7)
+    current_state: >
+      Karakuş's strip measure (T-083 / G-001) recovers the one-sided max(Delta(a), Delta(b))
+      bound cleanly, and Karakuş's registered T-427 (G-024, V3/C3, S5) proves nu(a, b) <= ab - 7
+      for all integers a, b >= 14 with unrestricted aspect ratio (alongside unreviewed Hosono
+      watches Rect4 / think-d5m3 and rectangle-closed-form); the general two-sided sum bound
+      for real (a, b) remains open.
+    related_ids: [G-001, G-024, E-001, T-427]
+
+  # --- Regime 2 (c*): Deficiency Open Questions ---
+  - id: Q-010
+    actor: c_star
+    title: Effective k^{3/8} lower constant and limiting ratio c*(k) / k^{3/8}
+    statement: "\\text{Find an explicit } c > 0 \\text{ with } c^*(k) \\ge c\\,k^{3/8} \\text{ for } k \\ge k_0, \\text{ and decide whether } \\lim_{k \\to \\infty} c^*(k)/k^{3/8} \\text{ exists.}"
+    table_bound: "\\text{Explicit } c^*(k) \\ge c\\,k^{3/8}\\text{; does } c^*(k)/k^{3/8} \\text{ converge?}"
+    display_equation:
+      prefix: "\\text{Find an explicit } c > 0 \\text{ with } c^*(k) \\ge c\\,k^{3/8} \\ (k \\ge k_0)\\text{, and decide whether}"
+      display: "\\lim_{k \\to \\infty} \\frac{c^*(k)}{k^{3/8}}"
+      suffix: "\\text{exists.}"
+    status: open_question
+    scope: large_n
+    attributed_to: Squares Project (2026)
+    current_state: >
+      Hosono (#1249, A-024) drove the upper constant to <= 21.65 asymptotically (<= 25 for
+      all K >= 2), whereas Karakuş's locally replayed Lean k^{3/8} lower bound (A-014) is
+      ineffective and the strongest reviewed effective lower bound remains Ryu's cube-root
+      bound (A-011): the preprint states finite cutoffs 0.06 k^{1/3} from 3.5*10^{17},
+      0.0625 k^{1/3} from 10^{21}, and liminf >= 0.06285 for k^2 - M(k), while the project
+      review (review-2026-11-02-ryu-quarter-cube-strongest-tier.md F6) explicitly checked the
+      finite cutoff k >= 10^{24} for strict k^2 - M(k) > 0.06285 k^{1/3}, giving the integer
+      deficiency projection c*(k) >= floor(0.06285 k^{1/3}) for every k >= 10^{24}. In pending
+      intake (A-046, think-c2ve, unreviewed), Karakuş's 24 Dec 2026 commit e00f2f5c reports
+      liminf D(k)/k^{3/8} >= 8.21721907 and explicit deletion bound s(k^2 - d) = k whenever
+      23^3 d^8 <= (2k)^3; not yet imported or checked.
+    related_ids: [A-011, A-014, A-024, A-046]
+
+  - id: Q-011
+    actor: c_star
+    title: Friedman's Conjecture 1 (monotonicity of c*(k))
+    statement: "c^*(k + 1) \\ge c^*(k) \\text{ for all } k \\ge 1, \\text{ i.e. } s(k^2 - c) = k \\implies s((k+1)^2 - c) = k + 1."
+    table_bound: "c^*(k + 1) \\ge c^*(k) \\ (\\forall k \\ge 1)"
+    popover_prose: "For all k >= 1, c*(k + 1) >= c*(k); equivalently, s(k^2 - c) = k implies s((k + 1)^2 - c) = k + 1."
+    status: open_conjecture
+    scope: all_k
+    attributed_to: Erich Friedman (DS7 Conjecture 1, 1998)
+    current_state: >
+      True for all best-known packings through k = 18 and now proved at V3/C3 for every fixed
+      deficit c <= 7 above threshold (c = 0..3 direct; c = 6 for all k >= 9 via T-421 and
+      T-424..T-427, which also close the k >= 9 tails of c = 4 and c = 5 by monotonicity
+      alongside earlier small-k covers; and c = 7 for all k >= 11 via T-437, T-439, T-442,
+      T-443, with T-444 Lean cells at V0/C1). Does not follow from c*(k) -> infinity.
+    lean_conjecture:
+      symbol: FriedmanMonotone
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    dynamic_metric: c_star_staircase
+    related_ids: [T-064, T-081, T-298, T-424, T-425, T-426, T-427, T-437, T-439, T-442, T-443, A-039, A-040, A-041, A-042]
+
+  - id: Q-012
+    actor: c_star
+    title: Unit steps of the deficiency staircase (c*(k+1) <= c*(k) + 1 for k >= 2)
+    statement: "c^*(k + 1) \\le c^*(k) + 1 \\text{ for every } k \\ge 2."
+    table_bound: "c^*(k + 1) \\le c^*(k) + 1 \\ (\\forall k \\ge 2)"
+    status: open_question
+    scope: all_k
+    attributed_to: Evan Daniel (problems.html §1, 2026)
+    current_state: >
+      Restricted to k >= 2: at k = 1 the literal inequality is false because s(1) = 1 and
+      s(2) = 2 give c*(1) = 0 and c*(2) = 2, violating 2 <= 1 (flagging the same k >= 2
+      boundary guard needed in the linked Lean proposition CStarUnitSteps). Smallest decisive
+      instance: with c*(5) = 5 (T-397, V3/C3) and c*(4) in {3, 4}, the inequality at k = 4
+      holds if and only if s(12) = 4 (the exact same smallest open case as Q-013). Steps of
+      two (c*(k + 1) <= c*(k) + 2) are elementary via an L-border and proved in Lean
+      (CStarStepsOfTwo, G-007). Unit steps for k >= 2 together with FriedmanMonotone would
+      force c*(k) to climb by 0 or 1 at each k >= 2 and rule out gaps in s(k^2 - k) = k.
+    lean_conjecture:
+      symbol: CStarUnitSteps
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [G-007, T-397]
+
+  - id: Q-013
+    actor: c_star
+    title: Exact last k with s(k^2 - k) = k
+    statement: "\\text{Which } k \\in \\{4, 7, 8, 9\\} \\text{ satisfy } s(k^2 - k) = k? \\text{ (} k = 6 \\text{ stands at V3/C2 via T-464.)}"
+    table_bound: "\\text{Which } k \\in \\{4, 7, 8, 9\\} \\text{ satisfy } s(k^2 - k) = k? \\ (k = 6\\text{: T-464 V3/C2})"
+    status: open_question
+    scope: finitely_many_k
+    attributed_to: Erich Friedman (DS7); Evan Daniel (problems.html §1)
+    current_state: >
+      Proved true at V3/C3 for k = 2, 3, and 5 (s(20) = 5, T-397, V3/C3, Dec 2026); at k = 6,
+      Joost de Winter's s(30) = 6 stands registered at V3/C2/S5 (T-464, 23 Dec 2026, full
+      2,751-class exact replay plus audited prose Group-Width Lemma; open in the C3 lane).
+      Proved false for k = 10 (s(90) <= 9.99404 < 10, verified Nov 2026 in n-090.md), k = 11
+      (Joost de Winter's verified upper bound T-460, V3/C3, establishes
+      s(110) <= 10.994566127503 < 10.994567 < 11, superseding Cantrell 2025 / T-174; exact
+      optimum s(110) remains open), and every k >= 12 (Arslanov, Mustafin, and Shangitbayev
+      2021, T-517). Smallest open case is s(12) = 4 (decides c*(4) in {3, 4}); s(72) < 9
+      (k = 9) is the leading packing target on the upper side.
+    lean_conjecture:
+      symbol: GridMinusRowOptimal
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [G-009, T-245, T-385, T-397, T-460, T-464, T-517]
+
+  - id: Q-014
+    actor: c_star
+    title: Fixed-deficit frontier and replay backlog (c = 4..7 small k, c = 8+)
+    statement: "\\text{Decide small } k \\ (s(12), c = 6 \\text{ at } k = 6\\text{--}8, c = 7 \\text{ at } k = 7\\text{--}10); \\text{ verify exact } c = 8; \\text{ replay direct covers T-081, T-298 and Lean T-428, T-444.}"
+    table_bound: "\\text{Decide } s(12)\\text{, small-}k\\text{ cases } c = 6, 7\\text{; verify } c = 8\\text{; replay backlog.}"
+    status: open_question
+    scope: family
+    attributed_to: Squares Project (2026)
+    current_state: >
+      c = 0..7 are now verified V3/C3 above threshold: 19 Dec 2026 registrations T-424..T-427
+      completed c = 6 for all k >= 9 (closing the k >= 9 tails of c = 4 and c = 5 by
+      monotonicity alongside earlier small-k covers), T-437 (11 <= k <= 14), T-439
+      (15 <= k <= 18), T-442 (19 <= k <= 33), and T-443 (uniform k >= 22) closed c = 7 for
+      every k >= 11 at V3/C3, and promotion of wlo2's s(31) = 6 (T-382 with de Winter's fast
+      verification T-459, 20 Dec 2026) closed the last c = 5 gap so c = 5 holds at V3/C3 for
+      every k >= 5. At c = 6, k = 6 (s(30) = 6), Joost de Winter's T-464 stands registered at
+      V3/C2/S5 (n-030.md remains open in the C3 lane); at c = 6, k = 7..8 (n = 43, 58),
+      Karakuş's unreviewed 24 Dec commit e00f2f5c (A-046, think-c2ve) also reports new lower
+      bounds 868/125 and 19951/2500 (not yet checked). Direct periodic covers T-081 (c = 4,
+      226 CPU-h), T-298 (c = 5, 145-180 CPU-h), and Vachharajani's Lean formalizations T-428
+      (c = 6, k >= 11, ~1,700 CPU-h, think-gyoy) and T-444 (c = 7 Lean cells k = 19..21)
+      remain V0/C1 as independent-route replays. At c = 8, registered shrinkage results T-458
+      (de Winter, V3/C2) and T-462 (cyanseek, V3/C2) remain at V3/C2; alongside them,
+      unregistered exact c = 8 reviews record asa.jp's #1399 (k >= 24; 2026-12-24 addendum
+      replayed all 54 native Lean evaluations locally, retaining compiler / native_decide
+      trust and assigning no new register rung), de Winter's #1416 (k = 22, s(476) = 22
+      complete local C checker replay resting on verify_exact.c, unregistered), Tessera's
+      #1405 (reported k = 23, s(521) = 23, witness unavailable to that review, unchecked and
+      unregistered), and Karakuş's #1424 (k = 19..21 entered at triage, unreviewed).
+    related_ids: [T-064, T-081, T-298, T-382, T-397, T-421, T-424, T-425, T-426, T-427, T-428, T-437, T-439, T-442, T-443, T-444, T-458, T-459, T-462, T-464, A-039, A-040, A-041, A-042, A-046]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+      - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
+      - docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md
+      - docs/project/reviews/review-2026-12-16-karakus-1309-s75-and-rectangle-bound.md
+      - docs/project/reviews/review-2026-12-19-karakus-1333-k2-minus-7-11-to-14.md
+      - docs/project/reviews/review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds.md
+      - docs/project/reviews/review-2026-12-19-de-winter-1330-k2-minus-7-19-to-33.md
+      - docs/project/reviews/review-2026-12-19-vachharajani-1331-k2-minus-7-family.md
+      - docs/project/reviews/review-2026-12-20-de-winter-1352-k2-minus-8-family.md
+      - docs/project/reviews/review-2026-12-20-de-winter-1355-s31-chords-verification.md
+      - docs/project/reviews/review-2026-12-23-cyanseek-1379-contraction-bounds.md
+      - docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+      - docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
+      - docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md
+
+  # --- Regime 3 (s): Row Behavior & Plateaus ---
+  - id: Q-015
+    actor: s
+    title: Sharp above-integer exponent for delta_k = s(k^2 + 1) - k
+    statement: "\\text{Determine } \\beta \\text{ with } \\delta_k = s(k^2 + 1) - k = \\Theta(k^{-\\beta}) \\text{ and width of exact grid optimality on } [k, k + \\delta_k)."
+    table_bound: "\\text{Exponent } \\beta \\text{ in } \\delta_k = \\Theta(k^{-\\beta}) \\text{ and shelf } [k, k + \\delta_k)"
+    status: pending_review
+    scope: large_n
+    attributed_to: Michael J. Kearney and Peter Shiu (2002 §1); Hong Duc Bui (2025 Q1)
+    current_state: >
+      Reviewed bracket is Omega(k^{-1/2}) <= delta_k <= O(k^{-2/5}) (Evan Daniel #1245 A-031,
+      audited mathematics with unbuilt Lean replay, against Bui T-499 and McClenagan T-500,
+      both V3/C1 unrefereed; Daniel's unreviewed ExplicitCoarse.lean, A-043 / think-ubio,
+      also reports explicit (1/2600) m^{1/3} k^{-2/3} without compactness). In pending intake,
+      Hakan Karakuş's 14 Dec commit 8be3389 (A-032) claims a Lean proof closing the lower
+      bound to delta_k asymp k^{-2/5} and exact grid optimality on [k, k + c k^{-2/5}), and
+      his 24 Dec commit e00f2f5c (A-046, think-c2ve) further reports the uniform estimate
+      s(k^2 + m) = k + m/(2k) + Theta(k^{-2/5}) for 1 <= m <= k; both await intake and Stage 4
+      review.
+    related_ids: [A-028, A-029, A-031, A-032, A-043, A-046]
+    review_artifacts: [docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md]
+
+  - id: Q-016
+    actor: s
+    title: "Exact half-unit threshold n_2 = min{k : s(k^2 + 1) <= k + 1/2}"
+    statement: "\\text{Determine the smallest } k \\text{ with } s(k^2 + 1) \\le k + \\tfrac{1}{2} \\text{ and where tilted strips break the } 5/\\sqrt{2} - 3 \\text{ plateau.}"
+    table_bound: "\\text{Smallest } k \\text{ with } s(k^2 + 1) \\le k + 1/2 \\text{ (breaking } 5/\\sqrt{2} - 3\\text{)}"
+    display_equation:
+      prefix: "\\text{Determine the smallest } k \\text{ with}"
+      display: "s(k^2 + 1) \\le k + \\frac{1}{2}"
+      suffix: "\\text{and where tilted strips break the } 5/\\sqrt{2} - 3 \\text{ plateau.}"
+    status: open_question
+    scope: finitely_many_k
+    attributed_to: Michael J. Kearney and Peter Shiu (2002)
+    current_state: >
+      Refereed bracket: 4 <= n_2 <= 43 (Kearney-Shiu 2002, T-494). With Karakuş's T-395
+      (V3/C3, unrefereed, proving s(37) > 6.5): n_2 >= 7. With the retained rational
+      certificate at n = 1765 = 42^2 + 1 (packing found by Károly Hajba in Nov 2024,
+      improved by David Ellsworth in Nov 2024, certificate supplied by Francisco Couzo on
+      #763 at packing/resources/web/couzo-issue763-2026-10-23/source/certificates/best/n1765.cert
+      and replayed on both exact routes during review think-10om — 4,173 candidate pairs of
+      1,556,730 checked with zero failures, giving side < 42.5, rounded up to 42.487684364192;
+      outside this repository's n <= 324 formal registration horizon and n <= 1024 atlas
+      horizon, awaiting beyond-1024 tracking under think-llit): n_2 <= 42. In the retained
+      Couzo index, the Göbel centered-square plateau delta_k <= 5/sqrt(2) - 3 ~= 0.53553 holds
+      across k = 8..24 and breaks at k = 25 (n = 626, side 27/2 + 17 sqrt(2)/2 ~= 25.5208,
+      credited in the archived Kingbird catalogue to David Ellsworth, Jan 2025), then remains
+      at 0.5208 for k = 25..41 before dropping to 0.4877 at k = 42 (0.4880 in the
+      superseded archived Kingbird table).
+    dynamic_metric: n2_bracket
+    related_ids: [A-028, G-003, G-010, T-395, T-494]
+
+  - id: Q-017
+    actor: s
+    title: Existence of a non-integer plateau s(n) = s(n + 1) not in Z
+    statement: "\\exists n \\ge 1 \\text{ with } s(n) = s(n + 1) \\notin \\mathbb{Z}?"
+    table_bound: "\\exists\\, n \\ge 1 \\text{ with } s(n) = s(n + 1) \\notin \\mathbb{Z}?"
+    status: open_question
+    scope: one_n
+    attributed_to: Evan Daniel (problems.html §3, 2026)
+    current_state: >
+      Only one non-integer record-table plateau candidate remains in the small-n atlas
+      (n = 290, 291 at 14 + (5/2) sqrt(2)), after n = 232 and 295 (Oct 2026), n = 147 (Nov 2026),
+      and n = 264 (Dec 2026, T-390) were broken. The first open plateau not yet ruled out by
+      verified lower and upper bounds is computed dynamically from frontier/.
+    lean_conjecture:
+      symbol: NonIntegerPlateauExists
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    dynamic_metric: first_open_plateau
+
+  - id: Q-018
+    actor: s
+    title: Non-integer plateau finiteness ladder
+    statement: "\\text{Are there only finitely many non-integer plateaus, bounded plateau lengths } L, \\text{ or finitely many occurrences of each fractional part } \\beta?"
+    table_bound: "\\text{Finitely many plateaus, bounded length } L\\text{, or finite per } \\beta?"
+    status: open_conjecture
+    scope: all_n
+    attributed_to: Evan Daniel (problems.html §3, 2026); David Ellsworth
+    current_state: >
+      Daniel's ConjecturesProofs.lean formalizes the implication chain linking
+      NoNonIntegerPlateau -> FinitelyManyPlateaus -> PlateausBounded and
+      FinitelyManyPlateausPerFract + PlateauFractsFinite -> FinitelyManyPlateaus. Fixed-shape
+      45-degree families (Göbel, Friedman) waste linear area Omega(k) and therefore hold
+      optima only finitely often (X-049), supporting the per-fractional-part form; bounding
+      the set of plateau fractional parts is the open gap.
+    lean_conjecture:
+      symbol: FinitelyManyPlateaus
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [G-010, G-011]
+
+  - id: Q-019
+    actor: s
+    title: Finiteness of optimal templates and beating Göbel's strips by an explicit family
+    statement: "\\text{Does a finite template list generate all optima (or up to a constant in } s(n) - \\sqrt{n}\\text{), and does an explicit fixed-shape family with linear waste coefficient } \\kappa < 1 \\text{ (waste } \\approx \\kappa k\\text{) beat Göbel strips below } n = 2043?"
+    table_bound: "\\text{Finite template list? Explicit waste } \\approx \\kappa k \\ (\\kappa < 1) \\text{ beating Göbel below } n = 2043?"
+    status: open_question
+    scope: family
+    attributed_to: Squares Project (X-049 F1-F3); Evan Daniel (problems.html §5)
+    current_state: >
+      All known fixed-shape 45-degree families (Göbel, Friedman) are transient (X-049): Joost
+      de Winter (#1270, review-audited, awaiting n > 324 registration under think-31o1) beat Göbel's
+      centered-tilted-square family at n = 636 (s(636) <= 25.7274226... < 13 + 9 sqrt(2)),
+      while Ellsworth's first win over a Göbel diagonal strip (a = 44, n = 2043) was a one-off
+      optimization. Göbel's strips have linear waste coefficient kappa ~= 1 (waste ~= kappa k);
+      whether an explicit fixed-shape family achieves linear coefficient kappa < 1 beating the
+      strips from a modest n (ideally below 2043), whether Göbel strips are optimal among
+      2-angle fixed-shape families, and where 5+-angle regimes spread down each interval remain
+      open.
+    related_ids: [G-010, G-011]
+    review_artifacts: [docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md]
+
+  # --- Structural, Algebraic, Moduli & Epistemic Open Questions ---
+  - id: Q-020
+    actor: structural
+    title: Algebraic degree growth, radical constructibility, and rational non-integer optima
+    statement: "\\text{Does } \\deg_{\\mathbb{Q}}(s(n)) \\to \\infty \\text{ along } s(n) \\notin \\mathbb{Z}? \\text{ Is there a last square-root-only optimum or any rational non-integer optimum?}"
+    table_bound: "\\text{Does } \\deg_{\\mathbb{Q}}(s(n)) \\to \\infty \\text{ along } s(n) \\notin \\mathbb{Z}?\\text{ Any rational non-integer optimum?}"
+    popover_prose: "Does the algebraic degree deg_Q(s(n)) grow without bound along s(n) not in Z? Is there a last square-root-only optimum or any rational non-integer optimum?"
+    status: open_question
+    scope: large_n
+    attributed_to: Evan Daniel (problems.html §4, 2026); DrTorkal (2026)
+    current_state: >
+      s(11) has degree 8 with Galois group S_8 (first proved non-radical optimum, T-060 /
+      X-050 FIB-C08), s(17) has degree 18 with Galois group S_{18} (second proved non-radical
+      optimum, T-420), and best-known records reach irreducible degree 26,910 (T-415 at
+      n = 304); current rational non-integer records in 1..324 stand at n = 50 (53/7),
+      n = 171 (95/7), n = 198 (102/7), and n = 230 (643/41), none proved optimal, after
+      earlier rational records at n = 261 and n = 293 were superseded by higher-degree
+      algebraic packings (including T-377, irreducible degree 2,717 with Galois group S_{2717}
+      at n = 293).
+    lean_conjecture:
+      symbol: DegreeTendsToInfinity
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [G-013, G-014, T-060, T-415, T-420]
+
+  - id: Q-021
+    actor: structural
+    title: Bounded-orientation waste and unbounded angle diversity
+    statement: "\\text{For } \\le m \\text{ orientations (mod } \\pi/2\\text{) and fixed } \\beta \\in (0, 1)\\text{: } m \\ge 2 \\text{ answered negatively } (W_2(k+\\beta) = O(k^{2/3})); \\ m = 1, \\text{ sharp exponent per fixed } m, \\text{ and } \\mathrm{OptimaNeedManyAngles} \\text{ remain open.}"
+    table_bound: "m \\ge 2\\text{: } W_2(k+\\beta) = O(k^{2/3}) \\text{ (no linear waste); } m = 1,\\; \\text{sharp exponent per } m, \\text{ & angle diversity open.}"
+    status: partially_resolved
+    scope: large_n
+    attributed_to: Evan Daniel (problems.html §4, 2026)
+    current_state: >
+      Split between m >= 2 (answered negatively) and m = 1 / sharp exponents / OptimaNeedManyAngles
+      (still open). For m >= 2 orientations modulo π/2: linear waste W_m(k + β) = Ω(k)
+      is FALSE. A single-tilt band construction of width b squares using only two orientations
+      (0 and one tilt θ satisfying (b + 1) cos θ + sin θ <= b + β, with a perpendicular band in
+      the same orientation class modulo π/2, end triangles filled by upright squares, and an
+      upright (k - b)^2 core — the first level of Erdős-Graham 1975 and matching Kearney-Shiu
+      2002 §5) wastes tan θ ~= sqrt(2(1 - β)/b) per tilted column and gives
+      W_2(k + β) = O(k^{2/3}) at b ~= k^{2/3} (independently verified in exact rational
+      arithmetic at L = 100.5, 200.5, 500.5 with 2 orientation classes beating the upright
+      grid, contradicting FewAnglesWasteLinearly in Conjectures.lean for every m >= 2).
+      Classical linear Ω(k) waste applies specifically to Göbel's and Friedman's fixed-shape
+      45-degree families (X-049), not to single-tilt bands or Karimi's variable-tilt L-families
+      (G-026). Open parts: (1) m = 1 (upright grid gives W_1(k + β) <= 2βk + β^2,
+      and at β = 0.9 rotated 45-degree diamonds strictly beat the upright grid while still
+      wasting Θ(k); whether W_1(k + β) = Ω(k) for every β in (0, 1) is open);
+      (2) the sharp exponent α_m in W_m(k + β) = Θ(k^{α_m}) for each fixed
+      m >= 2 (two orientations achieve 2/3, and in pending intake A-045 / think-c2ve,
+      Hakan Karakuş's unreviewed Lean commit 6e51f3b4 claims explicit W_2(L) <= 36 L^{2/3}
+      for L >= 4,000,000^3 and W_3(L) <= 1800 L^{3/5} for L >= 2000^5); and
+      (3) OptimaNeedManyAngles (whether optimal packings require unboundedly many distinct
+      orientations as n -> infinity).
+    lean_conjecture:
+      symbol: OptimaNeedManyAngles
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [A-006, A-007, A-028, A-045, G-010, G-011, G-026]
+
+  - id: Q-022
+    actor: structural
+    title: Tilings of non-square optima are never optimal (small q < K(n))
+    statement: "s(q^2 n) < q\\,s(n) \\text{ for every non-square } n \\text{ and every } q \\ge 2 \\text{ (unconditionally proved for } q \\ge \\lceil 1/(s(n) - \\sqrt{n})\\rceil\\text{; open for small } q\\text{).}"
+    table_bound: "n \\text{ non-square} \\implies s(q^2 n) < q\\,s(n) \\ (2 \\le q < \\lceil 1/(s(n)-\\sqrt{n})\\rceil \\text{ open})"
+    popover_prose: "For every non-square n, strict sub-multiplicativity s(q^2 n) < q s(n) holds unconditionally for every q >= ceil(1 / (s(n) - sqrt(n))); the open question is whether it holds for the finitely many smaller q >= 2 (especially q = 2)."
+    status: open_conjecture
+    scope: all_n
+    attributed_to: Evan Daniel (problems.html §4, 2026-10-07)
+    current_state: >
+      Unconditionally proved with an explicit threshold K(n) = ceil(1 / (s(n) - sqrt(n))) for
+      every non-square n (weaker than s(n) not in Z) with no waste hypothesis: for any integer
+      q >= 1 / (s(n) - sqrt(n)), s(q^2 n) <= ceil(q sqrt(n)) < q sqrt(n) + 1 <= q s(n) (G-008).
+      Only the finitely many q with 2 <= q < K(n) remain open, especially q = 2; empirically
+      supported across all non-integer records with 4n <= 323 and tested by Daniel at n = 241,
+      273, 307 (s(4n) strictly beats 2 s(n)).
+    lean_conjecture:
+      symbol: TilingsNeverOptimal
+      url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
+    related_ids: [G-008]
+
+  - id: Q-023
+    actor: structural
+    title: Plateau-optimality with free motion, growth of alternatives, symmetry, and stability
+    statement: "\\text{Do non-optimal plateau-optimal packings with free motion exist? How fast do unreachable alternatives grow? Are optima eventually asymmetric and stable?}"
+    table_bound: "\\text{Free-motion plateau optima, alternative growth, asymmetry/stability?}"
+    status: open_question
+    scope: large_n
+    attributed_to: Evan Daniel (problems.html §4 & §6, 2026); David Ellsworth
+    current_state: >
+      Semialgebraic curve selection makes plateau-optimality a connected-component property.
+      Optimal moduli can be a single point (n = 11, G-016) or a closed 6-ball D^6 (n = 17,
+      T-418), while at n = 18 Mira Cult (T-383, promoted V3/C3 with Gold14526 T-455) establishes
+      both Hämäläinen's 8-tilt and a 6-tilt optimal packing over Q(sqrt(7)), and at n = 19
+      Migael Strydom (T-436, V3/C3) certifies optimal packings in at least two distinct cell
+      occupancy classes (W and A) without classifying full M_19; at n = 28, Gold14526 (T-447,
+      V3/C3) proved centre-only stability radius 7/16 and a reconfiguration escape barrier
+      strictly above s_{28} + 0.0002; at n = 149 Daniel's exploratory discrete model
+      (goebel_alt, not yet a theorem) finds hundreds (>470) of distinct layouts sharing the
+      Göbel strip side, each fixing the remaining squares uniquely in the model. Unreviewed
+      watches include de Winter's ten_squares/ (5-parameter n = 10 component, think-lffy) and
+      Mira's third n = 18 optimal layout (think-x05n). Quantitative grid-escape distance for
+      c > c*(k) and general stability remain open.
+    related_ids: [G-015, G-016, T-383, T-418, T-419, T-423, T-436, T-447]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-17-gold14526-1314-n28-lower-and-stability.md
+      - docs/project/reviews/review-2026-12-19-strydom-1329-s19.md
+
+  - id: Q-024
+    actor: structural
+    title: Verification, Lean replay, and V4/C4 oversight frontier
+    statement: "\\text{Zero asymptotic theorems carry this project's V4/C4 record (mechanized evidence, two adversarial reviews, human oversight), and several audited Lean/certificate proofs await replay.}"
+    table_bound: "\\text{Zero asymptotic theorems have V4/C4 oversight; several replays pending.}"
+    status: open_question
+    scope: program_wide
+    attributed_to: Squares Project (epistemics.md)
+    current_state: >
+      Short-wall local Lean replays (~2-5 min each) can immediately promote Daniel #1245, Bian
+      #1143, Karakuş T-386, and T-395 Lean (think-iie2). Heavy independent-route replays remain
+      pending for direct covers T-081 (226 CPU-h) and T-298 (145-180 CPU-h, though c = 4..7 are
+      now closed at V3/C3 above threshold), Vachharajani Lean T-428 (c = 6, ~1,700 CPU-h,
+      think-gyoy) and T-444 (c = 7 Lean cells k = 19..21), Lee T-385 (#1142 HOL Light s(12) = 4),
+      Bystrov T-451 (#1293 Lean s(18), ~13.6 CPU-h, though n = 18 is now proved V3/C3 via
+      T-383/T-455), and Hosono T-452 (#1297 Lean n = 11 eight layouts, 42 witness modules).
+      Hosono's 34-interval closed-form bound T-180 has graduated out of this backlog to
+      V3/C3/S4 via Joost de Winter's fast C++17+GMP verification T-456 (#1350, 0.11 CPU-h fast /
+      1.51 CPU-h UBSan across all 34 families). None of the asymptotic theorems carries this
+      project's V4/C4 record (mechanized evidence, two retained adversarial reviews, and a
+      human oversight record); separately, the 2025-2026 bounds remain unrefereed preprints
+      or repositories (whereas older literature such as Kearney-Shiu T-494 and Arslanov et al.
+      T-517 is journal-refereed at V3/C1).
+    dynamic_metric: v4_c4_gap
+    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, T-081, T-180, T-298, T-383, T-385, T-428, T-444, T-451, T-452, T-456]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+      - docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+      - docs/project/reviews/review-2026-12-20-de-winter-1350-t180-fast-verification.md
+
+  # --- Adjacent Problems ---
+  - id: Q-025
+    actor: adjacent
+    title: "Erdős Problem #106 (maximum sum of sides f(n) of n squares in a unit square)"
+    statement: "\\text{Erdős (~1935, reported in Erdős-Graham 1975) conjectured } f(k^2 + 1) = k \\text{ for all } k \\ge 1 \\text{ (equivalently circumference sum } 4k\\text{); also ask when } f(n+1) = f(n)."
+    table_bound: "f(k^2 + 1) = k \\text{ (reported disproved at } n = 17\\text{); when does } f(n + 1) = f(n)?"
+    status: reported_disproved
+    scope: all_k
+    attributed_to: Paul Erdős (~1935; reported in Erdős and Graham 1975, with D. J. Newman proving k = 2)
+    current_state: >
+      Reported disproved for k >= 4; checked once in review (think-10om), witness not retained
+      in this repository. Against the external rational construction
+      (https://github.com/Sprite143/erdos-106-counterexample, construct.py;
+      a = 96363407/219038480, u = 211886647/1095192400, rotation (cos, sin) = (255/257, 32/257)),
+      review think-10om reported all 68 vertices inside [0, 1]^2, separating axes across all
+      136 unordered pairs, and total side length 2190452873/547596200 = 4 + 68073/547596200 > 4
+      (k = 4), with elementary border propagation preserving a positive lower bound on
+      k(f(k^2 + 1) - k) for every k >= 4; because neither the witness nor a checker/receipt is
+      archived in this repository, status stays reported disproved rather than archived V3/C3.
+      Baek, Koizumi, and Ueoro (2024, arXiv:2411.07274) proved the axis-parallel analogue
+      g(k^2 + 1) = k; D. J. Newman proved f(5) = 2, while f(10) = 3 and the plateau question
+      f(n + 1) = f(n) remain open.
+    external_url: https://github.com/Sprite143/erdos-106-counterexample
+    related_ids: [A-027]
+
+  - id: Q-026
+    actor: adjacent
+    title: Rectangle deficiency monotonicity c*(a, b) and higher-dimensional cubes s_3(k^3 - c) = k
+    statement: "\\text{Is rectangle deficiency } c^*(a, b) \\text{ nondecreasing in } a \\text{ and } b \\text{ separately? Does } s_3(k^3 - c) = k \\text{ hold for large } k?"
+    table_bound: "\\text{Is } c^*(a, b) \\text{ monotone in } a, b?\\text{ Does } s_3(k^3 - c) = k \\text{ for large } k?"
+    status: open_conjecture
+    scope: all_k
+    attributed_to: Evan Daniel (problems.html §8, 2026)
+    current_state: >
+      Rectangle monotonicity is a half-step toward Friedman's conjecture. For 2D integer
+      rectangles, Karakuş's registered T-427 (G-024, V3/C3) proves nu(s_1, s_2) <= ab - 7 for
+      every box strictly smaller than a x b in both dimensions (s_1 < a and s_2 < b, integers
+      a, b >= 14, unrestricted aspect ratio), which establishes c*(a, b) >= 6 under the
+      strict-both-sides definition (note: Daniel's GridOptimalRect also excludes boxes with
+      one side equal and the other strictly smaller, a case T-427 as registered does not
+      cover), alongside Hosono's unreviewed Rect4 (think-d5m3). For cubes and hypercubes
+      (outside this 2D repository's verification scope), unreviewed external commits by
+      Karakuş report pure-Lean proofs of s_d(k^d - 1) = k, W_3(L) = O(L^{3/2}),
+      W_d(x) >= C_d W_2(x), c_d*(k) >= 1 + floor(a_d c_2*(k)), and c_3*(k) = O(k^{7/5})
+      (79e7a2e), plus a computer-assisted proof of s_3(k^3 - 7) = k for k >= 5 (a0a6adb,
+      Dec 16, Lean taking external C++/Python certificates as hypotheses), while Hosono
+      reports small-n 3D/dD exact values; general higher-dimensional deficits and sharp
+      exponents remain open.
+    external_url: https://evand.github.io/square-packing/problems.html
+    related_ids: [G-009, G-024, T-427]
+
+  - id: Q-027
+    actor: adjacent
+    title: Piercing asymptotic density and Wegner's conjecture for arbitrary-size axis-parallel squares
+    statement: "\\text{Does } \\pi(U_n) \\sim \\tfrac{2}{\\sqrt{3}} n^2? \\text{ Does Wegner's } \\tau \\le 2\\nu - 1 \\text{ hold for arbitrary-size axis-parallel squares?}"
+    table_bound: "\\pi(U_n) \\sim (2/\\sqrt{3})\\,n^2?\\text{ Wegner's } \\tau \\le 2\\nu - 1 \\text{ for arbitrary-size squares?}"
+    display_equation:
+      prefix: "\\text{Does}"
+      display: "\\pi(U_n) \\sim \\frac{2}{\\sqrt{3}}\\,n^2?"
+      suffix: "\\text{Does Wegner's } \\tau \\le 2\\nu - 1 \\text{ hold for arbitrary-size axis-parallel squares?}"
+    status: open_conjecture
+    scope: all_n
+    attributed_to: Bojan Bašić and Anna Slivková (2018); Gerd Wegner (1965); Marco Caoduro and András Sebő (2022)
+    current_state: >
+      On piercing density, Karakuş's unregistered Lean commit f87a048 (noted in G-022) reports
+      rho_2 = 2/sqrt(3) (unreviewed here; c2dc512 also reports 3D cube piercing bounds
+      52/3 <= tau*_3(3) <= 18). Wegner's conjecture was refuted in 2026 for axis-parallel
+      rectangles by Ajwani et al.'s 4m(5m - 2) family (m >= 2, whose m = 2 member is the
+      64-rectangle example with nu = 16, tau >= 32, gap 2, with gap tending to 5/2, G-023),
+      while remaining open for arbitrary-size axis-parallel squares; Caoduro and Sebő's
+      (2022) Q1-Q6 on rotated-square hitting and coloring constants also remain open.
+    related_ids: [G-022, G-023, T-087]
