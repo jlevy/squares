@@ -1,0 +1,20 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 for PR 1456 (think-sy2r, coord-1225): records in
+  packing/campaign/result-requests.yaml the eight replies posted at 01:11Z on 26
+  December 2026 after the deploy of 9c71cc828f was verified (check_published_site,
+  11,066 of 11,066), each the check_requests draft from main at that commit, unedited:
+  the acknowledgements of 1454 and 1455, a follow-up on 1440, and follow-ups on 1418,
+  1399, 1405, 1416 and 1421 that open with the corrections the record had marked
+  outdated, each naming its 25 December acknowledgement in corrects. Each entry has a
+  dated note and read_through moved to the reply. No triage state, result, rung, bead or
+  question changes, and nothing is registered. The survey's render reads this file for
+  its counts, so the change was measured with compare_paper_renders against main at
+  9c71cc828f: twice from the working tree and once with main's copy swapped in, 43 files
+  byte-identical across the three renders.

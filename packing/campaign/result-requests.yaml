@@ -56831,7 +56831,7 @@ issues:
     c393827610a703c1f017c534c4a9905e49971070 (MIT as stated), with Claude Opus 5.6
     disclosed as the author of the mathematics and code. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1406 found no defect, and its addendum, merged in pull request 1413, replayed all 54 evaluations. Main holds only lower bounds below k for this family
     (T-458, T-462) and the grid at each count, so the claim contradicts nothing on main.
-  read_through: '2026-12-25T16:39:13Z'
+  read_through: '2026-12-26T01:11:16Z'
   results:
   - key: exact-family-k2-minus-8-k24-onwards-lean
     claim: >-
@@ -56865,6 +56865,15 @@ issues:
       the 54 compiled evaluations to the theorem by Lean's kernel and a second checker,
       and its addendum, merged in pull request 1413 the same day, had replayed all 54
       evaluations
+  - url: https://github.com/jlevy/squares/issues/1399#issuecomment-8080978642
+    date: '2026-12-26'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: exact-family-k2-minus-8-k24-onwards-lean
+    beads: [think-bqrb]
+    corrects:
+    - https://github.com/jlevy/squares/issues/1399#issuecomment-8071323486
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-ddr6, lane-t1385);
@@ -57069,6 +57078,16 @@ issues:
     for an issue whose triage is pending once it has a reply, so this note and
     think-bqrb carry it. That follow-up is owed after pull request 1456 merges (stage
     7).
+
+    The project's follow-up of 26 December 2026 (01:11:16Z, issuecomment-8080978642),
+    which carries the correction owed since the acknowledgement of 25 December
+    (issuecomment-8071323486), posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 9c71cc828f, the merge of pull request 1456, was verified
+    (check_published_site, 11,066 of 11,066); read_through moves to it. Its text is
+    `check_requests --draft 1399` as rendered on main at 9c71cc828f, unedited. It opens
+    with the correction under Corrections to earlier replies and otherwise restates the
+    entry: triage is pending and nothing is registered. It names that acknowledgement in
+    `corrects`, so the correction is no longer owed.
 - number: 1402
   title: 'Four strict lower bounds at 1012–1015 and sharper uniform contraction budgets: registration
     request'
@@ -57282,7 +57301,7 @@ issues:
     asa20261224/squares-k2-minus-8 at c393827610a703c1f017c534c4a9905e49971070, the source
     of #1399. The witness and a later supplement are GitHub attachments, with no
     repository; this session could not fetch them. Triage is pending: nothing is retained or registered, and the claim is not checked, its witness unread; the stage 4 review merged in pull request 1411 audited the checker it names and found no defect. Main holds 22.9589 ≤ s(521) ≤ 23.
-  read_through: '2026-12-25T16:39:18Z'
+  read_through: '2026-12-26T01:11:19Z'
   results:
   - key: n521-exact-value
     claim: >-
@@ -57313,6 +57332,15 @@ issues:
       unreviewed; the stage 4 review merged in pull request 1411 on 24 December had read
       all of that checker and tested it and found no defect, though without the witness
       the claim itself is not checked
+  - url: https://github.com/jlevy/squares/issues/1405#issuecomment-8080979458
+    date: '2026-12-26'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n521-exact-value
+    beads: [think-quz9]
+    corrects:
+    - https://github.com/jlevy/squares/issues/1405#issuecomment-8071325417
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body and its one comment, the
@@ -57484,6 +57512,16 @@ issues:
     --report does not count it due, because replies_due returns nothing for an issue
     whose triage is pending once it has a reply, so this note and think-quz9 carry it.
     That follow-up is owed after pull request 1456 merges (stage 7).
+
+    The project's follow-up of 26 December 2026 (01:11:19Z, issuecomment-8080979458),
+    which carries the correction owed since the acknowledgement of 25 December
+    (issuecomment-8071325417), posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 9c71cc828f, the merge of pull request 1456, was verified
+    (check_published_site, 11,066 of 11,066); read_through moves to it. Its text is
+    `check_requests --draft 1405` as rendered on main at 9c71cc828f, unedited. It opens
+    with the correction under Corrections to earlier replies and otherwise restates the
+    entry: triage is pending and nothing is registered. It names that acknowledgement in
+    `corrects`, so the correction is no longer owed.
 - number: 1410
   title: Where is the n=738 layout behind 27.6569702?
   author: viftode4
@@ -57641,7 +57679,7 @@ issues:
     JoostdeWinter/square-packing at 97b89e9a519832ac046898290b77a35e8565c92a; GPT-6.3
     Astra is disclosed as the maker of the table and Claude Opus 5.6 as repeating the
     runs. The two named files exist at the pin with the stated SHA-256 values. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1419 ran the unmodified checker over the whole table to PROVED. Main holds 21.957 ≤ s(476) ≤ 22.
-  read_through: '2026-12-25T16:39:21Z'
+  read_through: '2026-12-26T01:11:22Z'
   results:
   - key: n476-exact-value
     claim: >-
@@ -57672,6 +57710,15 @@ issues:
       stage 4 review merged in pull request 1419 on 24 December had compiled the
       unmodified checker and run it over the whole table, which ended in PROVED with no
       region open
+  - url: https://github.com/jlevy/squares/issues/1416#issuecomment-8080980334
+    date: '2026-12-26'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n476-exact-value
+    beads: [think-5gtf]
+    corrects:
+    - https://github.com/jlevy/squares/issues/1416#issuecomment-8071326441
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-c1a0, lane-t1385);
@@ -57844,6 +57891,16 @@ issues:
     count it due, because replies_due returns nothing for an issue whose triage is
     pending once it has a reply, so this note and think-5gtf carry it. That follow-up is
     owed after pull request 1456 merges (stage 7).
+
+    The project's follow-up of 26 December 2026 (01:11:22Z, issuecomment-8080980334),
+    which carries the correction owed since the acknowledgement of 25 December
+    (issuecomment-8071326441), posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 9c71cc828f, the merge of pull request 1456, was verified
+    (check_published_site, 11,066 of 11,066); read_through moves to it. Its text is
+    `check_requests --draft 1416` as rendered on main at 9c71cc828f, unedited. It opens
+    with the correction under Corrections to earlier replies and otherwise restates the
+    entry: triage is pending and nothing is registered. It names that acknowledgement in
+    `corrects`, so the correction is no longer owed.
 - number: 1418
   title: Smaller certified upper bounds for 17 counts between 342 and 975
   author: JoostdeWinter
@@ -57859,7 +57916,7 @@ issues:
     91e42d4063328cdf33bc66b3e1a76f2c9587a198, as an exact integer certificate and a
     Witness/v2 file per count with two offline checkers; GPT-6.3 Astra and Claude Opus 5.6
     are disclosed. Every claim is below the standing side. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1423 verified all seventeen packings exactly.
-  read_through: '2026-12-25T16:39:24Z'
+  read_through: '2026-12-26T01:11:14Z'
   results:
   - key: upper-bounds-seventeen-counts
     claim: >-
@@ -57897,6 +57954,15 @@ issues:
       that no certificate had been checked here; the stage 4 review merged in pull
       request 1423 on 24 December had checked each of the seventeen packings exactly, by
       two exact routes, and found each valid
+  - url: https://github.com/jlevy/squares/issues/1418#issuecomment-8080977790
+    date: '2026-12-26'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: upper-bounds-seventeen-counts
+    beads: [think-d0nk]
+    corrects:
+    - https://github.com/jlevy/squares/issues/1418#issuecomment-8071327436
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-1lj1, lane-t1385);
@@ -58122,6 +58188,16 @@ issues:
     posted after that review merged at 11:20:14Z on 24 December; the statement is marked
     outdated on that reply, so the next follow-up, drafted from main, says what the record now holds. check_requests --report does not count it due, because replies_due returns nothing for an issue whose triage is pending once it has a reply, so this note and think-d0nk carry it. That follow-up is owed after pull
     request 1456 merges (stage 7).
+
+    The project's follow-up of 26 December 2026 (01:11:14Z, issuecomment-8080977790),
+    which carries the correction owed since the acknowledgement of 25 December
+    (issuecomment-8071327436), posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 9c71cc828f, the merge of pull request 1456, was verified
+    (check_published_site, 11,066 of 11,066); read_through moves to it. Its text is
+    `check_requests --draft 1418` as rendered on main at 9c71cc828f, unedited. It opens
+    with the correction under Corrections to earlier replies and otherwise restates the
+    entry: triage is pending and nothing is registered. It names that acknowledgement in
+    `corrects`, so the correction is no longer owed.
 - number: 1421
   title: 'Larger lower bounds for seven counts between 775 and 1015'
   author: JoostdeWinter
@@ -58137,7 +58213,7 @@ issues:
     ten-page note, programs and a second set of programs; GPT-6.3 Astra and Claude Opus
     5.6 are disclosed. The bounds rest on the covering inequality of #1399, which main has
     reviewed and replayed and not registered. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1431 found no defect, given the covering inequality of #1399.
-  read_through: '2026-12-25T16:39:28Z'
+  read_through: '2026-12-26T01:11:24Z'
   results:
   - key: lower-bounds-seven-counts-strip-contraction
     claim: >-
@@ -58168,6 +58244,15 @@ issues:
       that no proof or program had been checked here; the stage 4 review merged in pull
       request 1431 on 24 December had found no defect, given the covering inequality of
       #1399, by reading the note's proof, recomputing its arithmetic exactly and testing its central lemma by sampling, and had read in full and run the source's five programs, among them the interval prover of its cost table
+  - url: https://github.com/jlevy/squares/issues/1421#issuecomment-8080981212
+    date: '2026-12-26'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: lower-bounds-seven-counts-strip-contraction
+    beads: [think-bqrb, think-pryh]
+    corrects:
+    - https://github.com/jlevy/squares/issues/1421#issuecomment-8071328479
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385);
@@ -58294,6 +58379,16 @@ issues:
     --report does not count it due, because replies_due returns nothing for an issue
     whose triage is pending once it has a reply, so this note and think-pryh carry it.
     That follow-up is owed after pull request 1456 merges (stage 7).
+
+    The project's follow-up of 26 December 2026 (01:11:24Z, issuecomment-8080981212),
+    which carries the correction owed since the acknowledgement of 25 December
+    (issuecomment-8071328479), posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 9c71cc828f, the merge of pull request 1456, was verified
+    (check_published_site, 11,066 of 11,066); read_through moves to it. Its text is
+    `check_requests --draft 1421` as rendered on main at 9c71cc828f, unedited. It opens
+    with the correction under Corrections to earlier replies and otherwise restates the
+    entry: triage is pending and nothing is registered. It names that acknowledgement in
+    `corrects`, so the correction is no longer owed.
 - number: 1422
   title: 'Pointer: shorter public Kaggle packings at 53 counts'
   author: JoostdeWinter
@@ -58887,7 +58982,7 @@ issues:
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-25T22:36:06Z'
+  read_through: '2026-12-26T01:11:11Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -58943,6 +59038,15 @@ issues:
     reported:
     - result: n5-uniqueness-and-alternative-proof
     - result: n5-one-page-proof-and-disk-theorem-all-radii
+    beads: [think-52j2]
+  - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8080976941
+    date: '2026-12-26'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n5-uniqueness-and-alternative-proof
+    - result: n5-one-page-proof-and-disk-theorem-all-radii
+    - result: seven-squares-golden-rectangle
     beads: [think-52j2]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
@@ -59105,6 +59209,16 @@ issues:
     `check_requests --report` lists none due, because replies_due returns nothing for an
     issue whose triage is pending once it has a reply, so this note and think-52j2 carry
     it. Nothing was posted.
+
+    The project's follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    9c71cc828f, the merge of pull request 1456, was verified (check_published_site,
+    11,066 of 11,066); read_through moves to it. Its text is `check_requests --draft
+    1440` as rendered on main at 9c71cc828f, unedited. It reports the issue's two claims
+    and the third result read in from Karimi's comment of 25 December,
+    issuecomment-8078084701, the golden-rectangle bound, as outside the record's scope
+    with the reason, and says the questions of the first two are the owner's
+    (think-52j2).
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -60518,7 +60632,7 @@ issues:
     folder lower_bounds_dec22_lines of JoostdeWinter/square-packing, with Claude Opus 5.6
     named for the work and GPT-6.3 Astra for the method and the second program. The
     bounds are not registered.
-  read_through: '2026-12-25T21:38:44Z'
+  read_through: '2026-12-26T01:11:06Z'
   results:
   - key: lower-bounds-52-to-90
     claim: >-
@@ -60548,7 +60662,14 @@ issues:
     - think-6vw5
   beads: [think-md5c, think-0u6g]
   answer_bead: think-md5c
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1454#issuecomment-8080975049
+    date: '2026-12-26'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: lower-bounds-52-to-90
+    beads: [think-6vw5, think-md5c, think-0u6g]
   close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-md5c, lane-o-1225b,
@@ -60619,6 +60740,19 @@ issues:
     lines of its SHA256SUMS holding), with the key [de Winter eight lower bounds
     2026-12-25]. The registration is prepared and held on think-md5c and waits on the owner's question of think-6vw5: lane-o-1225b's commit 774c445a58, not merged, would register the bounds as T-532 at V0/C0, and its hand-written part is kept in think-md5c's notes as a format-patch against b0098dbf0e (71,507 bytes, SHA-256 758e39c94e01…), gzipped and base64-encoded, the rest being generator output. T-532 is also the id of think-jpdt's held registration, so whichever lands second takes the next free id. The acknowledgement follows the merge of the pull
     request that carries this entry (stage 7).
+
+    The project's acknowledgement of 26 December 2026 (01:11:06Z,
+    issuecomment-8080975049), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 9c71cc828f, the merge of pull
+    request 1456, was verified (check_published_site, 11,066 of 11,066); read_through
+    moves to it. Its text is `check_requests --draft 1454` as rendered on main at
+    9c71cc828f, unedited. It gives the claim and says the bounds are not registered: the
+    folder is retained at its pin, no program in it has been run here, both programs are
+    new and unaudited, whether a result resting on a coverage checker outside Lean is
+    registered before that checker is audited is the owner's question (think-6vw5), the
+    registration is prepared and held on think-md5c, and what will be checked is the
+    replay of verify.py with --cross and the damage tests (think-0u6g) and a review of
+    PROOF.md and of both programs.
 - number: 1455
   title: Smaller certified upper bounds for 704, 759 and 966
   author: JoostdeWinter
@@ -60637,7 +60771,7 @@ issues:
     starts from samanyu1808's public 904 with a layer of 62 inserted. Kaggle team scores
     whose coordinates are not public are shorter at all three counts. Triage is pending:
     nothing is retained, checked or registered.
-  read_through: '2026-12-25T22:20:26Z'
+  read_through: '2026-12-26T01:11:08Z'
   results:
   - key: n704-upper-bound
     claim: >-
@@ -60697,7 +60831,16 @@ issues:
     bead: think-yvvo
   beads: [think-yvvo]
   answer_bead: think-yvvo
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1455#issuecomment-8080976025
+    date: '2026-12-26'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n704-upper-bound
+    - result: n759-upper-bound
+    - result: n966-upper-bound
+    beads: [think-yvvo, think-d0nk]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-yvvo, lane-p-1225b,
@@ -60889,3 +61032,14 @@ issues:
     from, the 704 through another count; the licences, CC BY 4.0 for the dataset by the
     folder's notices and MIT for the repository, and what may be retained; and the path
     into the n = 325 to 1024 partition.
+
+    The project's acknowledgement of 26 December 2026 (01:11:08Z,
+    issuecomment-8080976025), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 9c71cc828f, the merge of pull
+    request 1456, was verified (check_published_site, 11,066 of 11,066); read_through
+    moves to it. Its text is `check_requests --draft 1455` as rendered on main at
+    9c71cc828f, unedited. It gives the three claims and says triage is pending: the
+    source is pinned and not retained, nothing has been checked here, and the order
+    against Kaggle scores without public coordinates, credit for packings built on
+    public ones, the kind, the licences and retention, and the path into the n = 325 to
+    1024 partition are the owner's (think-yvvo).
