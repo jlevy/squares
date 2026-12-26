@@ -77,12 +77,13 @@ open_problem: >
   A-032 and A-045). On the fixed-deficit frontier, V3/C3 registrations now close every
   deficit through c = 7 above threshold: c = 4 for all k >= 5, c = 5 for every k >= 5
   (once T-382/T-459 closed s(31) = 6 alongside T-397 and monotonicity from c = 6),
-  c = 6 for every k >= 9 (T-421, T-424..T-427; Lean T-428 at V0/C1), and c = 7 for
-  every k >= 11 (T-437, T-439, T-442, T-443; Lean cells T-444 at V0/C1). At c = 8,
-  T-458 and T-462 (V3/C2) establish uniform shrinkage lower bounds while unregistered
-  exact reviews cover #1399 (k >= 24 native Lean replay retaining compiler trust) and
-  #1416 (k = 22 C checker replay). #1405 and a later Lean release report k = 23; neither
-  has been checked here.
+  c = 6 for every k >= 9 (T-421, T-424..T-427; Lean T-428 at V0/C1; reported s(43) = 7
+  T-530 at V0/C0), and c = 7 for every k >= 11 (T-437, T-439, T-442, T-443; Lean cells
+  T-444 at V0/C1). At c = 8, T-458 and T-462 (V3/C2) establish uniform shrinkage lower
+  bounds and T-531 (V0/C0) registers a reported Lean proof of s(248) = 16 (k = 16), while
+  unregistered exact reviews cover #1399 (k >= 24 native Lean replay retaining compiler
+  trust) and #1416 (k = 22 C checker replay). #1405 and Vachharajani's #1444 release
+  report k = 23; neither has been checked here.
 
 upper_bounds:
   - id: A-001
@@ -1690,11 +1691,11 @@ fixed_deficit_families:
   - id: A-041
     deficit: 6
     theorem_range: "All k >= 9 registered V3/C3 (T-424 k = 9; T-425 k = 10; T-426 11 <= k <= 31; T-421 k = 14; T-427 uniform a, b >= 14 giving all k >= 14)"
-    small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 6 (s(30) = 6) stands at V3/C2 via T-464 (open in C3 lane); k = 4 (s(10) = 3 + sqrt(2)/2 < 4) and k = 5 (s(19) = 3 + 4 sqrt(2)/3 < 5, T-436 V3/C3) false; k = 7, 8 (n = 43, 58) open (unreviewed A-046 lower claims pending)"
+    small_k_status: "k >= 9 all V3/C3 (T-421, T-424..T-427); k = 6 (s(30) = 6) stands at V3/C2 via T-464 (open in C3 lane); k = 4 (s(10) = 3 + sqrt(2)/2 < 4) and k = 5 (s(19) = 3 + 4 sqrt(2)/3 < 5, T-436 V3/C3) false; k = 7, 8 (n = 43, 58) open (Vachharajani T-530 reports s(43) = 7 at V0/C0; unreviewed A-046 lower claims pending)"
     standing: verified
-    proof_route: "Karakuş s(75) = 9 (T-424, V3/C3) and uniform rectangle bound a, b >= 14 giving all k >= 14 (T-427, V3/C3); de Winter s(94) = 10 and 11 <= k <= 31 (T-425, T-426, V3/C3) plus s(30) = 6 at k = 6 (T-464, V3/C2); Vachharajani s(190) = 14 (T-421, V3/C3) and Lean k >= 11 formalization (T-428, V0/C1, replay deferred under think-gyoy)."
+    proof_route: "Karakuş s(75) = 9 (T-424, V3/C3) and uniform rectangle bound a, b >= 14 giving all k >= 14 (T-427, V3/C3); de Winter s(94) = 10 and 11 <= k <= 31 (T-425, T-426, V3/C3) plus s(30) = 6 at k = 6 (T-464, V3/C2); Vachharajani s(190) = 14 (T-421, V3/C3), Lean k >= 11 formalization (T-428, V0/C1, replay deferred under think-gyoy), and reported s(43) = 7 (T-530, V0/C0)."
     result_ids: [T-421, T-424, T-425, T-426, T-427]
-    alternate_result_ids: [T-428, T-464]
+    alternate_result_ids: [T-428, T-464, T-530]
     review_artifacts:
       - docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md

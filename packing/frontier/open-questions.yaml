@@ -337,20 +337,24 @@ questions:
       every k >= 11 at V3/C3, and promotion of wlo2's s(31) = 6 (T-382 with de Winter's fast
       verification T-459, 20 Dec 2026) closed the last c = 5 gap so c = 5 holds at V3/C3 for
       every k >= 5. At c = 6, k = 6 (s(30) = 6), Joost de Winter's T-464 stands registered at
-      V3/C2/S5 (n-030.md remains open in the C3 lane); at c = 6, k = 7..8 (n = 43, 58),
+      V3/C2/S5 (n-030.md remains open in the C3 lane); at c = 6, k = 7 (n = 43), Poojan
+      Vachharajani's T-530 (#1444, v1.5.1) reports a Lean proof of s(43) = 7 at V0/C0
+      (n-043.md remains open on the verified lane), and at k = 7..8 (n = 43, 58),
       Karakuş's unreviewed 24 Dec commit e00f2f5c (A-046, think-c2ve) also reports new lower
       bounds 868/125 and 19951/2500 (not yet checked). Direct periodic covers T-081 (c = 4,
       226 CPU-h), T-298 (c = 5, 145-180 CPU-h), and Vachharajani's Lean formalizations T-428
       (c = 6, k >= 11, ~1,700 CPU-h, think-gyoy) and T-444 (c = 7 Lean cells k = 19..21)
       remain V0/C1 as independent-route replays. At c = 8, registered shrinkage results T-458
-      (de Winter, V3/C2) and T-462 (cyanseek, V3/C2) remain at V3/C2; alongside them,
+      (de Winter, V3/C2) and T-462 (cyanseek, V3/C2) remain at V3/C2, and Vachharajani's
+      T-531 (#1444, v1.5.1, V0/C0) registers the first exact c = 8 report in the corpus
+      (s(248) = 16, k = 16, unchecked here); alongside them,
       unregistered exact c = 8 reviews record asa.jp's #1399 (k >= 24; 2026-12-24 addendum
       replayed all 54 native Lean evaluations locally, retaining compiler / native_decide
       trust and assigning no new register rung) and de Winter's #1416 (k = 22, s(476) = 22
       complete local C checker replay resting on verify_exact.c, unregistered). Not checked
-      here: Tessera's #1405 and a later Lean release (k = 23, s(521) = 23), and Karakuş's
-      #1424 (k = 19..21, entered at triage).
-    related_ids: [T-064, T-081, T-298, T-382, T-397, T-421, T-424, T-425, T-426, T-427, T-428, T-437, T-439, T-442, T-443, T-444, T-458, T-459, T-462, T-464, A-039, A-040, A-041, A-042, A-046]
+      here: Tessera's #1405 and Vachharajani's #1444 release (k = 23, s(521) = 23), and
+      Karakuş's #1424 (k = 19..21, entered at triage).
+    related_ids: [T-064, T-081, T-298, T-382, T-397, T-421, T-424, T-425, T-426, T-427, T-428, T-437, T-439, T-442, T-443, T-444, T-458, T-459, T-462, T-464, T-530, T-531, A-039, A-040, A-041, A-042, A-046]
     review_artifacts:
       - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
       - docs/project/reviews/review-2026-12-16-de-winter-1290-k2-minus-6-and-lower-bounds.md
@@ -440,8 +444,8 @@ questions:
   - id: Q-018
     actor: s
     title: Non-integer plateau finiteness ladder
-    statement: "\\text{Are there only finitely many non-integer plateaus, bounded plateau lengths } L, \\text{ or finitely many occurrences of each fractional part } \\beta?"
-    table_bound: "\\text{Finitely many plateaus, bounded length } L\\text{, or finite per } \\beta?"
+    statement: "\\text{Are there only finitely many non-integer plateaus, bounded plateau lengths } L, \\text{ or finitely many occurrences of each fractional part } r \\in (0, 1)?"
+    table_bound: "\\text{Finitely many plateaus, bounded length } L\\text{, or finite per fractional part } r?"
     status: open_conjecture
     scope: all_n
     attributed_to: Evan Daniel (problems.html §3, 2026); David Ellsworth
@@ -505,28 +509,28 @@ questions:
   - id: Q-021
     actor: structural
     title: Bounded-orientation waste and unbounded angle diversity
-    statement: "\\text{For } \\le m \\text{ orientations (mod } \\pi/2\\text{) and fixed } \\beta \\in (0, 1)\\text{: } m \\ge 2 \\text{ answered negatively } (W_2(k+\\beta) = O(k^{2/3})); \\ m = 1, \\text{ sharp exponent per fixed } m, \\text{ and } \\mathrm{OptimaNeedManyAngles} \\text{ remain open.}"
-    table_bound: "m \\ge 2\\text{: } W_2(k+\\beta) = O(k^{2/3}) \\text{ (no linear waste); } m = 1,\\; \\text{sharp exponent per } m, \\text{ & angle diversity open.}"
+    statement: "\\text{For } \\le m \\text{ orientations (mod } \\pi/2\\text{) and fixed } r \\in (0, 1)\\text{: } m \\ge 2 \\text{ answered negatively } (W_2(k+r) = O(k^{2/3})); \\ m = 1, \\text{ sharp exponent per fixed } m, \\text{ and } \\mathrm{OptimaNeedManyAngles} \\text{ remain open.}"
+    table_bound: "m \\ge 2\\text{: } W_2(k+r) = O(k^{2/3}) \\text{ (fixed } 0 < r < 1\\text{); } m = 1,\\; \\text{sharp exponent per } m, \\text{ & angle diversity open.}"
     status: partially_resolved
     scope: large_n
     attributed_to: Evan Daniel (problems.html §4, 2026)
     current_state: >
       Split between m >= 2 (answered negatively) and m = 1 / sharp exponents / OptimaNeedManyAngles
-      (still open). For m >= 2 orientations modulo π/2: linear waste W_m(k + β) = Ω(k)
-      is FALSE. A single-tilt band construction of width b squares using only two orientations
-      (0 and one tilt θ satisfying (b + 1) cos θ + sin θ <= b + β, with a perpendicular band in
-      the same orientation class modulo π/2, end triangles filled by upright squares, and an
-      upright (k - b)^2 core — the first level of Erdős-Graham 1975 and matching Kearney-Shiu
-      2002 §5) wastes tan θ ~= sqrt(2(1 - β)/b) per tilted column and gives
-      W_2(k + β) = O(k^{2/3}) at b ~= k^{2/3} (independently verified in exact rational
-      arithmetic at L = 100.5, 200.5, 500.5 with 2 orientation classes beating the upright
-      grid, contradicting FewAnglesWasteLinearly in Conjectures.lean for every m >= 2).
+      (still open). For m >= 2 orientations modulo π/2 and fixed r in (0, 1): linear waste
+      W_m(k + r) = Ω(k) is FALSE. A single-tilt band construction of width b squares using
+      only two orientations (0 and one tilt θ satisfying (b + 1) cos θ + sin θ <= b + r, with
+      a perpendicular band in the same orientation class modulo π/2, end triangles filled by
+      upright squares, and an upright (k - b)^2 core — the first level of Erdős-Graham 1975
+      and matching Kearney-Shiu 2002 §5) wastes tan θ ~= sqrt(2(1 - r)/b) per tilted column
+      and gives W_2(k + r) = O(k^{2/3}) at b ~= k^{2/3} (independently verified in exact
+      rational arithmetic at L = 100.5, 200.5, 500.5 with 2 orientation classes beating the
+      upright grid, contradicting FewAnglesWasteLinearly in Conjectures.lean for every m >= 2).
       Classical linear Ω(k) waste applies specifically to Göbel's and Friedman's fixed-shape
       45-degree families (X-049), not to single-tilt bands or Karimi's variable-tilt L-families
-      (G-026). Open parts: (1) m = 1 (upright grid gives W_1(k + β) <= 2βk + β^2,
-      and at β = 0.9 rotated 45-degree diamonds strictly beat the upright grid while still
-      wasting Θ(k); whether W_1(k + β) = Ω(k) for every β in (0, 1) is open);
-      (2) the sharp exponent α_m in W_m(k + β) = Θ(k^{α_m}) for each fixed
+      (G-026). Open parts: (1) m = 1 (upright grid gives W_1(k + r) <= 2rk + r^2,
+      and at r = 0.9 rotated 45-degree diamonds strictly beat the upright grid while still
+      wasting Θ(k); whether W_1(k + r) = Ω(k) for every r in (0, 1) is open);
+      (2) the sharp exponent α_m in W_m(k + r) = Θ(k^{α_m}) for each fixed
       m >= 2 (two orientations achieve 2/3, and in pending intake A-045 / think-c2ve,
       Hakan Karakuş's unreviewed Lean commit 6e51f3b4 claims explicit W_2(L) <= 36 L^{2/3}
       for L >= 4,000,000^3 and W_3(L) <= 1800 L^{3/5} for L >= 2000^5); and
@@ -595,7 +599,8 @@ questions:
     attributed_to: Squares Project (epistemics.md)
     current_state: >
       Short-wall local Lean replays (~2-5 min each) can immediately promote Daniel #1245, Bian
-      #1143, Karakuş T-386, and T-395 Lean (think-iie2). Heavy independent-route replays remain
+      #1143, and Karakuş T-386, and independently compile the Lean companion to already-verified
+      T-395 (V3/C3, think-iie2). Heavy independent-route replays remain
       pending for direct covers T-081 (226 CPU-h) and T-298 (145-180 CPU-h, though c = 4..7 are
       now closed at V3/C3 above threshold), Vachharajani Lean T-428 (c = 6, ~1,700 CPU-h,
       think-gyoy) and T-444 (c = 7 Lean cells k = 19..21), Lee T-385 (#1142 HOL Light s(12) = 4),
