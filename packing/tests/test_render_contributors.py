@@ -1388,3 +1388,47 @@ def test_credit_mathematics_is_set_as_html_and_escaped() -> None:
         "\u03b1<sub>i</sub> on k<sup>2</sup>, \u03b4<sub>43</sub>, 10<sup>-5</sup>, "
         "K_max and verify_exact.c &lt;b&gt;</li>"
     ) in article
+
+
+def test_asymptotic_credits_default_results_and_pending_refs_stay_verbatim() -> None:
+    """Default results=None loads register results lazily; pending source_ref stays verbatim."""
+    asym = load_yaml(render_contributors.ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
+    gen = load_yaml(render_contributors.GENERAL_YAML.read_text(encoding="utf-8"))
+    by_person = render_contributors.asymptotic_credits_by_profile(asym, gen)
+    g016_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "G-016")
+    assert (g016_hosono.detail, g016_hosono.standing) == ("T-452, V0/C1", "reported")
+
+    with pytest.raises(ValueError, match="unknown T-999"):
+        render_contributors.asymptotic_credits_by_profile(
+            {},
+            {
+                "theorems": [
+                    {
+                        "id": "G-909",
+                        "title": "Synthetic",
+                        "contributors": ["mira"],
+                        "contributor_credits": {
+                            "mira": {"label": "Lean proof", "result_id": "T-999"}
+                        },
+                    }
+                ]
+            },
+            results=(),
+        )
+
+    article = render_contributors.contributor_article(
+        load_contributors().by_id["mira"],
+        (),
+        results=(),
+        asymptotics={
+            "mira": (
+                render_contributors.AsymptoticCredit(
+                    entry_id="A-909",
+                    label="A-909: Pending claim \u2014 delta_k bound",
+                    detail="2026-12-26 (user/repo@abc (delta_bound_2.lean))",
+                    standing="pending_unreviewed",
+                ),
+            )
+        },
+    )
+    assert "2026-12-26 (user/repo@abc (delta_bound_2.lean)) (unreviewed)</li>" in article

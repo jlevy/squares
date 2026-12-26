@@ -621,7 +621,7 @@ def _apply_role_prefix(entry_id: str, label: str, role: str) -> str:
 def asymptotic_credits_by_profile(
     asym_doc: Mapping[str, Any],
     gen_doc: Mapping[str, Any],
-    results: Sequence[Mapping[str, Any]] = (),
+    results: Sequence[Mapping[str, Any]] | None = None,
 ) -> dict[str, tuple[AsymptoticCredit, ...]]:
     """Index asymptotic-waste-bounds and general-theorems entries by contributor slug.
 
@@ -633,8 +633,21 @@ def asymptotic_credits_by_profile(
     row states. That credit carries the rungs of its own result in ``results``, never the
     row's standing.
     """
-    results_by_id = {str(record["id"]): record for record in results}
+    results_by_id: dict[str, Mapping[str, Any]] | None = (
+        {str(record["id"]): record for record in results} if results is not None else None
+    )
     by_profile: dict[str, list[AsymptoticCredit]] = {}
+
+    def _lookup_result(entry_id: str, slug_str: str, result_id: str) -> Mapping[str, Any]:
+        nonlocal results_by_id
+        if results_by_id is None:
+            results_by_id = {str(record["id"]): record for record in _register_results()}
+        record = results_by_id.get(result_id)
+        if record is None:
+            raise ValueError(
+                f"{entry_id}: contributor_credits for {slug_str!r} cites unknown {result_id}"
+            )
+        return record
 
     def _add(row: Mapping[str, Any], credit: AsymptoticCredit) -> None:
         raw_roles = row.get("contributor_roles")
@@ -644,7 +657,8 @@ def asymptotic_credits_by_profile(
         for slug in row.get("contributors") or ():
             slug_str = str(slug)
             if own := own_credits.get(slug_str):
-                record = results_by_id[str(own["result_id"])]
+                result_id = str(own["result_id"])
+                record = _lookup_result(credit.entry_id, slug_str, result_id)
                 rungs = (str(record["verification"]), str(record["confirmation"]))
                 # The rule `validate_schemas` holds a verified row's results to.
                 verified = rungs[0] >= "V3" and rungs[1] >= "C1"
@@ -652,7 +666,7 @@ def asymptotic_credits_by_profile(
                     AsymptoticCredit(
                         entry_id=credit.entry_id,
                         label=clean_prose_scripts(f"{credit.entry_id}: {own['label']}"),
-                        detail=f"{own['result_id']}, {'/'.join(rungs)}",
+                        detail=f"{result_id}, {'/'.join(rungs)}",
                         standing="verified" if verified else "reported",
                     )
                 )
@@ -829,8 +843,7 @@ def _credit_html(text: str) -> str:
     """A credit's plain-text mathematics as HTML: Greek letters, powers and subscripts.
 
     A bare subscript is a number or a single letter; the ``_`` in a file name stays."""
-    greek = _GREEK_WORD.sub(lambda match: _GREEK[match[1]], text.replace("_", " _"))
-    marked = html.escape(greek.replace(" _", "_"))
+    marked = html.escape(_GREEK_WORD.sub(lambda match: _GREEK[match[1]], text))
     marked = re.sub(r"\^\(([^()]+)\)|\^(-?\d+)", r"<sup>\1\2</sup>", marked)
     return re.sub(
         r"_\(([^()]+)\)|(?<=[A-Za-z\u0391-\u03c9])_(\d+|[^\W\d_](?!\w))",
@@ -1255,7 +1268,15 @@ def contributor_article(
                 f'<a href="asymptotics.html#{html.escape(item.entry_id)}">'
                 f"{_credit_html(item.label)}</a>"
             )
-            detail = f" \u2014 {_credit_html(item.detail)}" if item.detail else ""
+            if item.detail:
+                detail_html = (
+                    html.escape(item.detail)
+                    if item.standing == "pending_unreviewed"
+                    else _credit_html(item.detail)
+                )
+                detail = f" \u2014 {detail_html}"
+            else:
+                detail = ""
             status = f" ({html.escape(standing)})" if standing else ""
             pieces.append(f"<li>{link}{detail}{status}</li>")
         pieces.append("</ul></section>")
