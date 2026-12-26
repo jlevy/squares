@@ -5,11 +5,15 @@ title: "Case pages 325 to 1024 take their lower bounds from devtools.assemble_n1
 kind: bug
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-24T13:00:05.442Z
-updated_at: 2026-12-24T13:00:05.442Z
+updated_at: 2026-12-26T14:37:22.049Z
 ---
+
+## Notes
+
+26 December (think-23sr): T-395 (Karakuş, V3/C3) also belongs in this list. s(k^2 + k - 5) > k + 1/2 for every k >= 6, sharper for k >= 16, beats the assembled bound at 56 counts from 325 to 1024, 44 of them not covered by T-441, T-454, T-458 or T-462. Its scope n_values stop at 304, so a scan by n_values alone misses it. PR #1336 names all five on frontier.html, and its test derives the list from results.yaml.
