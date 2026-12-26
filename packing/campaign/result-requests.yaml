@@ -51918,9 +51918,7 @@ issues:
     untrue; it now says that review checked each of the three packings, one per result,
     exactly, by two exact routes (sqpack.witness.exact_verify and a clean-room verifier
     that review wrote from the folder's READMEs), and found each valid, and that no rung
-    is registered and nothing is adopted. It also drops "Triage is pending", which this
-    entry's triage field, done, contradicts. No triage state, rung, bead or question
-    changes. The sentence was never posted on this issue: neither of its two replies, of
+    is registered and nothing is adopted. It also drops "Triage is pending", which this entry's triage field, done, contradicts; the two earlier notes that say "triage stays pending" are superseded the same way, since the field, done since the entry was made, is what check_requests reads. No triage state, rung, bead or question changes. The sentence was never posted on this issue: neither of its two replies, of
     17 and 19 December, carries it, so no reply is owed for it.
 - number: 1326
   title: 's(211) ≤ 14.9932696843936748: an asymmetric pinwheel'
@@ -56327,7 +56325,7 @@ issues:
     not_registered: 'Triage is pending, and the source files are not retained. The stage 4 review merged on main in pull request 1393 checked each of its five packings exactly, by two exact routes, this repository''s verifier and a clean-room one, and found each valid; no rung is registered and nothing is adopted. All five counts are beyond the n <= 324 corpus. Credit between the Kaggle name the
       issue gives, the account that posted it, the AI system it names and the author of the starting packings,
       the licences and retention, the kind of each result, and the report order at 707 against #1278 and
-      at 762 against #1369 and #1362 are the owner''s, in think-157g. The exact verification is think-2st4''s.'
+      at 762 against #1369 and #1362 are the owner''s, in think-157g. The exact verification was think-2st4''s and is on main.'
     queued: true
     bead: think-157g
   beads:
@@ -56839,8 +56837,7 @@ issues:
       integers.
     source: body
     not_registered: >-
-      Triage is pending. The source is not retained and nothing has been built, run or
-      checked here. The kind and rung of a Lean proof resting on compiled evaluations, the
+      Triage is pending. The source is not retained. The stage 4 review merged on main in pull request 1406 found no defect: it found the statement to be the one claimed and checked the passage from the 54 compiled evaluations to the theorem by Lean's kernel and by a second checker, and its addendum, merged in pull request 1413, replayed all 54 evaluations here, each returning true, and built the theorem from them. No rung is registered and nothing is adopted. The kind and rung of a Lean proof resting on compiled evaluations, the
       replay, the credit, the scope of a family beyond 324 and the wording against the
       reported asymptotic bounds are the owner's (think-bqrb).
     queued: true
@@ -56855,6 +56852,13 @@ issues:
     reported:
     - result: exact-family-k2-minus-8-k24-onwards-lean
     beads: [think-bqrb]
+    outdated:
+    - >-
+      that nothing had been built, run or checked here; the stage 4 review merged in
+      pull request 1406 on 24 December had found no defect, checking the passage from
+      the 54 compiled evaluations to the theorem by Lean's kernel and a second checker,
+      and its addendum, merged in pull request 1413 the same day, had replayed all 54
+      evaluations
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body (think-ddr6, lane-t1385);
@@ -57047,6 +57051,19 @@ issues:
     to it. Its text is `check_requests --draft 1399` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reason this entry records for the
     one result, not registered and queued on think-bqrb.
+
+    Added on 26 December 2026 (coord-1225, under think-sy2r; review B1 of pull request
+    1456): not_registered no longer says "nothing has been built, run or checked here",
+    wording kept from triage that the review merged in pull request 1406 at 01:19:33Z on
+    24 December, with its addendum merged in pull request 1413 at 03:37:55Z had made
+    untrue; it now says what that review did. No triage state, rung, bead or question
+    changes. The acknowledgement of 25 December (16:39:13Z, issuecomment-8071323486)
+    carried it, after that review had merged; the statement is marked outdated on that
+    reply, so the next follow-up, drafted from main, says what the record now holds.
+    check_requests --report does not count it due, because replies_due returns nothing
+    for an issue whose triage is pending once it has a reply, so this note and
+    think-bqrb carry it. That follow-up is owed after pull request 1456 merges (stage
+    7).
 - number: 1402
   title: 'Four strict lower bounds at 1012–1015 and sharper uniform contraction budgets: registration
     request'
@@ -57272,9 +57289,7 @@ issues:
       457,914,638 interval-bound calls with zero unresolved boxes.
     source: body
     not_registered: >-
-      Triage is pending. The witness is a GitHub attachment that was not fetched; nothing
-      is retained and nothing has been run or checked here. Retrieval and retention, the
-      kind and rung, the dependence on the unreviewed checker of #1399, the credit and the
+      Triage is pending. The witness is a GitHub attachment that was not fetched, nothing is retained, and the claim is not checked. The stage 4 review merged on main in pull request 1411, made without the witness, read all of the checker the claim names, tested it against exact values and with planted certificates, none of which it accepted, ran two synthetic files of side 23 on it unmodified, and found no defect; it did not prove the checker sound. Retrieval and retention, the kind and rung, the dependence on that checker, which is #1399's, the credit and the
       scope beyond 324 are the owner's (think-quz9).
     queued: true
     bead: think-quz9
@@ -57288,6 +57303,12 @@ issues:
     reported:
     - result: n521-exact-value
     beads: [think-quz9]
+    outdated:
+    - >-
+      that nothing had been run or checked here and that the checker of #1399 was
+      unreviewed; the stage 4 review merged in pull request 1411 on 24 December had read
+      all of that checker and tested it and found no defect, though without the witness
+      the claim itself is not checked
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 23 December 2026 from the issue body and its one comment, the
@@ -57447,6 +57468,18 @@ issues:
     to it. Its text is `check_requests --draft 1405` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reason this entry records for the
     one result, not registered and queued on think-quz9.
+
+    Added on 26 December 2026 (coord-1225, under think-sy2r; review B1 of pull request
+    1456): not_registered no longer says "nothing has been run or checked here", wording
+    kept from triage that the review merged in pull request 1411 at 03:09:03Z on 24
+    December had made untrue; it now says what that review did. It also no longer calls
+    the checker of #1399 unreviewed. No triage state, rung, bead or question changes.
+    The acknowledgement of 25 December (16:39:18Z, issuecomment-8071325417) carried it,
+    after that review had merged; the statement is marked outdated on that reply, so the
+    next follow-up, drafted from main, says what the record now holds. check_requests
+    --report does not count it due, because replies_due returns nothing for an issue
+    whose triage is pending once it has a reply, so this note and think-quz9 carry it.
+    That follow-up is owed after pull request 1456 merges (stage 7).
 - number: 1410
   title: Where is the n=738 layout behind 27.6569702?
   author: viftode4
@@ -57616,8 +57649,7 @@ issues:
       open.
     source: body
     not_registered: >-
-      Triage is pending. The source is not retained and nothing has been built, run or
-      checked here beyond two file digests. The kind and rung, the credit, the order
+      Triage is pending. The source is not retained. The stage 4 review merged on main in pull request 1419 compiled the unmodified checker and ran it once over the whole table: it tested 538,222,840 regions, left none open and ended in `PROVED: s(22^2-8) = s(476) = 22`, every line equal to the author's logs apart from the seconds. The claim then rests on the soundness of that C checker, which the review merged in pull request 1411 read in full and tested and did not prove. No rung is registered and nothing is adopted. The kind and rung, the credit, the order
       against #1399 and #1405 and the scope beyond 324 are the owner's (think-5gtf).
     queued: true
     bead: think-5gtf
@@ -57631,6 +57663,12 @@ issues:
     reported:
     - result: n476-exact-value
     beads: [think-5gtf]
+    outdated:
+    - >-
+      that nothing had been built, run or checked here beyond two file digests; the
+      stage 4 review merged in pull request 1419 on 24 December had compiled the
+      unmodified checker and run it over the whole table, which ended in PROVED with no
+      region open
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-c1a0, lane-t1385);
@@ -57791,6 +57829,18 @@ issues:
     to it. Its text is `check_requests --draft 1416` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reason this entry records for the
     one result, not registered and queued on think-5gtf.
+
+    Added on 26 December 2026 (coord-1225, under think-sy2r; review B1 of pull request
+    1456): not_registered no longer says "nothing has been built, run or checked here
+    beyond two file digests", wording kept from triage that the review merged in pull
+    request 1419 at 10:01:12Z on 24 December had made untrue; it now says what that
+    review did. No triage state, rung, bead or question changes. The acknowledgement of
+    25 December (16:39:21Z, issuecomment-8071326441) carried it, after that review had
+    merged; the statement is marked outdated on that reply, so the next follow-up,
+    drafted from main, says what the record now holds. check_requests --report does not
+    count it due, because replies_due returns nothing for an issue whose triage is
+    pending once it has a reply, so this note and think-5gtf carry it. That follow-up is
+    owed after pull request 1456 merges (stage 7).
 - number: 1418
   title: Smaller certified upper bounds for 17 counts between 342 and 975
   author: JoostdeWinter
@@ -58096,8 +58146,7 @@ issues:
       ≤ k − 20, and s(k² − 8 − j) > k − j/(2(k − 18.69)) for k ≥ 32 and 5j ≤ k − 19.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained, and no proof or program has
-      been checked here. The bounds are conditional on the covering inequality of #1399
+      Triage is pending. The source files are not retained. The stage 4 review merged on main in pull request 1431 found no defect: given the covering inequality of #1399, it found each of the seven bounds and both general bounds to follow from the note, as far as one reading of its ten-page proof, an exact recomputation of its arithmetic and a sampling test of its central lemma can establish. No rung is registered and nothing is adopted. The bounds are conditional on the covering inequality of #1399
       for k ≥ 26, which is itself queued and not registered (think-bqrb). Whether they
       wait for #1399, their kind and scope, the credit, and the order against #1402 and
       T-462 are the owner's (think-pryh).
@@ -58113,6 +58162,12 @@ issues:
     reported:
     - result: lower-bounds-seven-counts-strip-contraction
     beads: [think-bqrb, think-pryh]
+    outdated:
+    - >-
+      that no proof or program had been checked here; the stage 4 review merged in pull
+      request 1431 on 24 December had found no defect, given the covering inequality of
+      #1399, by reading the note's proof, recomputing its arithmetic exactly and testing
+      its central lemma by sampling
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385);
@@ -58220,6 +58275,25 @@ issues:
     unedited. It says triage is pending and gives the reason this entry records for the
     one result, not registered and queued on think-pryh, naming think-bqrb for the
     covering inequality of #1399 that the bounds are conditional on.
+
+    Added on 26 December 2026 (coord-1225, under think-sy2r; review B1 of pull request
+    1456): not_registered no longer says "no proof or program has been checked here",
+    wording kept from triage that the review merged in pull request 1431 at 13:11:02Z on
+    24 December had made untrue; it now says what that review did. This entry had not
+    recorded that review:
+    docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md.
+    Its verdict, as it states it: "No defect found. Given the covering inequality of
+    issue 1399, each of the seven bounds and both general bounds follows from the note,
+    as far as one reading of a ten-page hand proof, an exact recomputation of its
+    arithmetic and a sampling test of its central lemma can establish." It marks the
+    covering inequality of issue 1399 for k ≥ 26 as not verified there, taken from that
+    issue's review and unregistered. No triage state, rung, bead or question changes.
+    The acknowledgement of 25 December (16:39:28Z, issuecomment-8071328479) carried it,
+    after that review had merged; the statement is marked outdated on that reply, so the
+    next follow-up, drafted from main, says what the record now holds. check_requests
+    --report does not count it due, because replies_due returns nothing for an issue
+    whose triage is pending once it has a reply, so this note and think-pryh carry it.
+    That follow-up is owed after pull request 1456 merges (stage 7).
 - number: 1422
   title: 'Pointer: shorter public Kaggle packings at 53 counts'
   author: JoostdeWinter
@@ -59002,7 +59076,7 @@ issues:
     pigeonhole method alone cannot reach the bound here, and two natural relaxations of
     the reduction fail, with explicit counter-points)". It ends "Paper + certificates +
     code: https://doi.org/10.5281/zenodo.25641875". It asks nothing of the project,
-    changes neither claim above and carries no attachment.
+    changes neither of the two claims above and carries no attachment.
 
     It reports no result in this project's scope. The record is of s(n), the least side
     of a square that holds n unit squares, and this container is a rectangle of height H
