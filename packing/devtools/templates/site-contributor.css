@@ -14,6 +14,7 @@
 .site-contributor-sources > ul,
 .site-contributor-credits,
 .site-contributor-resources,
+.site-contributor-asymptotics,
 .site-contributor-news,
 .site-contributor-references,
 .site-profile-summary {
@@ -32,6 +33,7 @@
 .site-contributor-links,
 .site-contributor-credits,
 .site-contributor-resources,
+.site-contributor-asymptotics,
 .site-contributor-news,
 .site-contributor-references,
 .site-profile-summary {
@@ -46,6 +48,7 @@
     .site-contributor-sources,
     .site-contributor-credits,
     .site-contributor-resources,
+    .site-contributor-asymptotics,
     .site-contributor-news,
     .site-contributor-references
   )

@@ -997,3 +997,340 @@ def test_profile_directory_intro_is_serif_and_accounts_remain_whole_at_narrow_wi
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_asymptotic_and_general_theorems_credit_on_profiles() -> None:
+    import ast  # noqa: PLC0415
+
+    from devtools import render_overview  # noqa: PLC0415
+
+    # Pure-YAML input contract (think-kqi1 / think-zxxr): render_contributors must declare
+    # deduplicated inputs including both registers and never import cases.asymptotic.
+    declared_inputs = render_contributors.inputs()
+    assert len(declared_inputs) == len(set(declared_inputs))
+    assert render_contributors.ASYMPTOTIC_YAML in declared_inputs
+    assert render_contributors.GENERAL_YAML in declared_inputs
+    assert render_contributors.PACKING / "devtools/tex_plain.py" in declared_inputs
+    assert not hasattr(render_contributors, "_plain_formula")
+    assert not hasattr(render_contributors, "_replace_braced_commands")
+    tree = ast.parse(Path(render_contributors.__file__).read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                assert not alias.name.startswith("cases.asymptotic")
+        elif isinstance(node, ast.ImportFrom):
+            module = node.module or ""
+            assert not module.startswith("cases.asymptotic")
+            if module == "cases":
+                for alias in node.names:
+                    assert alias.name != "asymptotic"
+
+    pages = {page.name: page.html for page in render_contributors.contributor_pages()}
+
+    # Every emitted asymptotics.html#<id> fragment across ALL profiles must resolve to a live
+    # DOM anchor on the actual rendered asymptotics.html page (A2 / A4), and no rendered
+    # #asymptotic-theorems section may leak raw LaTeX backslashes, braces, or glued operators.
+    asymptotics_html = render_overview.asymptotics_page().html
+    live_dom_ids = set(re.findall(r'\bid="([AGE]-\d{3})"', asymptotics_html))
+    emitted_ids: set[str] = set()
+    for path, body in pages.items():
+        if not path.startswith("profiles/") or path == "profiles/index.html":
+            continue
+        for fragment in re.findall(r'href="\.\./asymptotics\.html#([^"]+)"', body):
+            assert fragment in live_dom_ids, f"{path} links to missing anchor #{fragment}"
+            emitted_ids.add(fragment)
+        section_match = re.search(
+            r'<section id="asymptotic-theorems">.*?</section>', body, flags=re.DOTALL
+        )
+        if section_match:
+            section_text = re.sub(r"<[^>]+>", "", section_match.group(0))
+            assert "\\" not in section_text, f"raw LaTeX leaked in {path}: {section_text}"
+            assert "^{" not in section_text, f"raw TeX superscript in {path}: {section_text}"
+            assert "_{" not in section_text, f"raw TeX subscript in {path}: {section_text}"
+            for bad in ("cmin(", "cmax(", "0.033log", "0.0353log", "c^*("):
+                assert bad not in section_text, f"malformed formula {bad!r} in {path}"
+    assert emitted_ids, "expected at least one contributor profile to link to asymptotics.html"
+
+    # Spot-check representative asymptotic, general-theorem, and erratum-correction authors.
+    expected_links = {
+        "profiles/hakan-karakus.html": (
+            "A-013",
+            "A-014",
+            "A-030",
+            "A-032",
+            "A-041",
+            "A-042",
+            "A-045",
+            "A-046",
+            "G-001",
+            "G-003",
+            "G-024",
+            "E-001",
+        ),
+        "profiles/ryu-sungjoon.html": ("A-011", "A-018", "A-023"),
+        "profiles/hiroaki-hosono.html": ("A-024", "A-038", "G-002", "G-016", "E-004"),
+        "profiles/evan-daniel.html": ("A-019", "A-031", "A-038", "A-043", "G-007", "G-008"),
+        "profiles/hong-duc-bui.html": ("A-006", "A-025", "A-029", "G-005", "E-002"),
+        "profiles/kevin-fang.html": ("A-017", "A-020", "A-044"),
+        "profiles/kf-roth.html": ("A-008",),
+        "profiles/rc-vaughan.html": ("A-008",),
+        "profiles/michael-j-kearney.html": ("A-028", "A-038"),
+        "profiles/andrey-vlasenko.html": ("A-037", "E-001"),
+        "profiles/poojan-vachharajani.html": ("A-041", "A-042"),
+        "profiles/joost-de-winter.html": ("A-041", "A-042", "G-002", "G-025"),
+        "profiles/david-park.html": ("G-025",),
+    }
+    for path, anchors in expected_links.items():
+        body = pages[path]
+        assert '<section id="asymptotic-theorems">' in body
+        assert "Asymptotic and General Theorems" in body
+        for anchor in anchors:
+            assert f'href="../asymptotics.html#{anchor}"' in body
+
+    # Kearney & Shiu A-028, Ryu A-011 (\Rightarrow -> plain text without host arrow glyph),
+    # and verified G-002 standing across both Hosono and de Winter profiles.
+    assert (
+        "3/(2k)<sup>1/3</sup> + 3/(2k)<sup>2/3</sup>"
+        in pages["profiles/michael-j-kearney.html"]
+    )
+    assert (
+        "implies c*(k) \u2265 \u230a0.06285 k<sup>1/3</sup>\u230b"
+        in pages["profiles/ryu-sungjoon.html"]
+    )
+    for path in ("profiles/hiroaki-hosono.html", "profiles/joost-de-winter.html"):
+        assert re.search(
+            r'href="\.\./asymptotics\.html#G-002"[^>]*>G-002:[^<]*</a>(?:(?!</li>).)*\(verified\)</li>',
+            pages[path],
+        )
+
+    # E16 / E26: Explicit non-author roles (formalization, verification, correction),
+    # never "(refuted)" on a corrector's profile, and neutral short labels on pending claims.
+    # A contributor who did less than the row states is credited with their own result.
+    assert (
+        "A-017: Lean formalization of Kevin Fang&#x27;s bound"
+        in pages["profiles/evan-daniel.html"]
+    )
+    assert (
+        "A-038: Alternate Lean proof of s(k<sup>2</sup> - 3) = k"
+        in pages["profiles/hiroaki-hosono.html"]
+    )
+    assert "G-002: Verification of " in pages["profiles/joost-de-winter.html"]
+    for corrector_profile in (
+        "profiles/hakan-karakus.html",
+        "profiles/andrey-vlasenko.html",
+        "profiles/hong-duc-bui.html",
+        "profiles/hiroaki-hosono.html",
+        "profiles/evan-daniel.html",
+    ):
+        sec = re.search(
+            r'<section id="asymptotic-theorems">.*?</section>',
+            pages[corrector_profile],
+            flags=re.DOTALL,
+        )
+        assert sec is not None
+        assert "(refuted)" not in sec.group(0)
+        assert "(proof flawed)" not in sec.group(0)
+        assert "erratum correction" not in sec.group(0)
+        assert "Correction to " in sec.group(0)
+
+    for pending_profile in (
+        "profiles/hakan-karakus.html",
+        "profiles/evan-daniel.html",
+        "profiles/kevin-fang.html",
+    ):
+        for link_text in re.findall(
+            r'href="\.\./asymptotics\.html#A-(?:032|033|034|043|044|045|046)"[^>]*>([^<]+)</a>',
+            pages[pending_profile],
+        ):
+            assert link_text.startswith("A-")
+            assert ": Pending claim \u2014 " in link_text
+            assert len(link_text) < 160, f"overlong pending link text: {link_text!r}"
+        assert "(unreviewed)" in pages[pending_profile]
+
+    # Contributors with no asymptotic or general-theorem credits omit the section cleanly.
+    assert '<section id="asymptotic-theorems">' not in pages["profiles/mira.html"]
+
+
+def test_asymptotic_credits_edge_cases_formula_and_html_escaping() -> None:
+    # Nested fractions, sqrt, operator spacing, and delimiter cleanup (A1).
+    asym_doc = {
+        "upper_bounds": [
+            {
+                "id": "A-901",
+                "display_bound": r"W(x) \le (16\sqrt{2} + 38)\,x^{5/8}",
+                "authors": ["Test"],
+                "contributors": ["mira"],
+                "standing": "current",
+            },
+            # Boundary-aware TeX control words, implication macros, and grouped subscripts.
+            {
+                "id": "A-906",
+                "display_bound": (
+                    r"\left(s_{k+1}\right) \leq \nu(a, b) \Rightarrow c^*(k) \geq k"
+                ),
+                "authors": ["Test"],
+                "contributors": ["mira"],
+                "standing": "current",
+            },
+            # Missing id must be skipped defensively rather than raising KeyError (A3).
+            {
+                "bound": "x",
+                "authors": ["Test"],
+                "contributors": ["mira"],
+            },
+        ],
+        "lower_bounds": [
+            # Aliased row (canonical_id set) must be skipped (A2).
+            {
+                "id": "A-902",
+                "canonical_id": "A-903",
+                "actor": "s",
+                "bound": "alias",
+                "contributors": ["mira"],
+            },
+            {
+                "id": "A-903",
+                "actor": "W",
+                "display_bound": (
+                    r"W(x) \ge c\min(p, p^{3/5}); \ W(k + \tfrac{1}{2}) \ge c\,k^{3/5}"
+                ),
+                "regime": "",
+                "year": None,
+                "contributors": ["mira"],
+                "standing": "historical",
+            },
+        ],
+        "above_integer_bounds": [
+            {
+                "id": "A-904",
+                "direction": "upper",
+                "display_bound": r"\delta_k < \frac{3}{(2k)^{1/3}} + \frac{3}{(2k)^{2/3}}",
+                "regime": "All k >= 1",
+                "year": 2002,
+                "contributors": ["mira"],
+                "standing": "current",
+            }
+        ],
+        "related_results": [
+            {
+                "id": "A-905",
+                "actor": "W",
+                "result": "Sharp bound delta_8 < 0.536 holds. Second sentence.",
+                "year": 2025,
+                "contributors": ["mira"],
+                "standing": "current",
+            }
+        ],
+    }
+    by_person = render_contributors.asymptotic_credits_by_profile(asym_doc, {})
+    assert isinstance(by_person["mira"], tuple)
+    by_id = {item.entry_id: item for item in by_person["mira"]}
+    assert set(by_id) == {"A-901", "A-903", "A-904", "A-905", "A-906"}
+    assert "(16\u221a2 + 38) x^(5/8)" in by_id["A-901"].label
+    assert "(s_(k+1)) \u2264 \u03bd(a, b) implies c*(k) \u2265 k" in by_id["A-906"].label
+    assert "c min(p, p^(3/5))" in by_id["A-903"].label
+    assert "W(k + 1/2)" in by_id["A-903"].label
+    assert by_id["A-903"].detail == ""
+    assert "3/(2k)^(1/3) + 3/(2k)^(2/3)" in by_id["A-904"].label
+    # Decimal 0.536 must NOT truncate the opening sentence (A3).
+    assert by_id["A-905"].detail == "Sharp bound delta_8 < 0.536 holds (2025)"
+
+    # Empty detail omits dangling em-dash and special HTML characters are escaped (A3 / A4).
+    mira = load_contributors().by_id["mira"]
+    article = render_contributors.contributor_article(
+        mira,
+        (),
+        results=(),
+        asymptotics={
+            "mira": (
+                render_contributors.AsymptoticCredit(
+                    entry_id="A-903",
+                    label='A-903: <b> & "quote"',
+                    detail="",
+                    standing="historical",
+                ),
+                render_contributors.AsymptoticCredit(
+                    entry_id="A-905",
+                    label="A-905: Clean",
+                    detail="x < y & z",
+                    standing="current",
+                ),
+            )
+        },
+    )
+    assert "<b>" not in article
+    assert "&lt;b&gt; &amp; &quot;quote&quot;</a> (historical)</li>" in article
+    assert "x &lt; y &amp; z (current)</li>" in article
+
+
+def test_round5_profile_credits_keep_initials_balanced_parens_and_roles() -> None:
+    """E-004 keeps 'David R. MacIver' and balanced parens; G-015/A-038/G-016 polish holds."""
+    asym = load_yaml(render_contributors.ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
+    gen = load_yaml(render_contributors.GENERAL_YAML.read_text(encoding="utf-8"))
+    results = load_yaml(render_contributors.RESULTS.read_text(encoding="utf-8"))["results"]
+    by_person = render_contributors.asymptotic_credits_by_profile(asym, gen, results)
+
+    for slug in ("david-r-maciver", "evan-daniel", "hiroaki-hosono"):
+        e004 = next(c for c in by_person[slug] if c.entry_id == "E-004")
+        assert "David R. MacIver" in e004.detail
+        assert e004.detail.count("(") == e004.detail.count(")")
+        assert e004.standing == "correction"
+
+    g015 = next(c for c in by_person["joshua-levy"] if c.entry_id == "G-015")
+    assert ". (" not in g015.detail
+
+    a038_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "A-038")
+    assert (a038_hosono.detail, a038_hosono.standing) == ("T-250, V0/C0", "reported")
+
+    g016_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "G-016")
+    assert g016_hosono.label == (
+        "G-016: Partial Lean formalization of global uniqueness at n = 11"
+    )
+    assert "17" not in g016_hosono.label + g016_hosono.detail
+    assert (g016_hosono.detail, g016_hosono.standing) == ("T-452, V0/C1", "reported")
+    jatloe = next(c for c in by_person["jatloe"] if c.entry_id == "A-039")
+    assert (jatloe.detail, jatloe.standing) == ("T-245, V0/C0", "reported")
+    # The row's own provers keep the row's title and standing.
+    g016_drtorkal = next(c for c in by_person["drtorkal"] if c.entry_id == "G-016")
+    assert g016_drtorkal.standing == "verified"
+
+    # An erratum keeps its caveat, and its year is stated once.
+    e002_bui = next(c for c in by_person["hong-duc-bui"] if c.entry_id == "E-002")
+    assert "itself stands via independent proofs" in e002_bui.detail
+    assert not e002_bui.detail.endswith("(2025)")
+
+    g005_bui = next(c for c in by_person["hong-duc-bui"] if c.entry_id == "G-005")
+    assert "\\" not in g005_bui.label
+    assert "\\" not in g005_bui.detail
+
+
+@pytest.mark.parametrize("abbreviation", ["Thm. 2", "Fig. 3", "e.g. n = 5", "Bui et al. gave"])
+def test_a_related_results_first_sentence_keeps_its_abbreviations(abbreviation: str) -> None:
+    row = {
+        "id": "A-907",
+        "actor": "W",
+        "result": f"By {abbreviation} the bound holds. A second sentence.",
+        "contributors": ["mira"],
+    }
+    credited = render_contributors.asymptotic_credits_by_profile({"related_results": [row]}, {})
+    assert credited["mira"][0].detail == f"By {abbreviation} the bound holds"
+
+
+def test_credit_mathematics_is_set_as_html_and_escaped() -> None:
+    article = render_contributors.contributor_article(
+        load_contributors().by_id["mira"],
+        (),
+        results=(),
+        asymptotics={
+            "mira": (
+                render_contributors.AsymptoticCredit(
+                    entry_id="A-908",
+                    label="A-908: delta_k < K^(3/8)",
+                    detail="alpha_i on k^2 and 10^-5 <b>",
+                    standing="correction",
+                ),
+            )
+        },
+    )
+    assert "\u03b4<sub>k</sub> &lt; K<sup>3/8</sup></a>" in article
+    assert "\u03b1<sub>i</sub> on k<sup>2</sup> and 10<sup>-5</sup> &lt;b&gt;</li>" in article

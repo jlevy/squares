@@ -26,6 +26,7 @@ from devtools.overview_data import RESULTS
 from devtools.profile_links import link_prose, profile_names, public_names
 from devtools.profile_records import current_record_ids, record_input_paths
 from devtools.record_presentation import record_index, record_tally
+from devtools.render_asymptotics import canonical_asymptotic_rows
 from devtools.render_overview import (
     PACKING,
     REPO,
@@ -49,6 +50,7 @@ from devtools.site_tallies import (
     tally_results,
     years_active,
 )
+from devtools.tex_plain import clean_prose_scripts, plain_formula
 from sqpack.contributor_occurrences import MANIFEST as OCCURRENCES_MANIFEST
 from sqpack.contributors import (
     PEOPLE_DIR,
@@ -73,6 +75,8 @@ if TYPE_CHECKING:
 #: a published address; the occurrence manifest and the schemas sit beside it.
 CONTRIBUTORS = PACKING / PEOPLE_DIR
 MANIFEST = PACKING / OCCURRENCES_MANIFEST
+ASYMPTOTIC_YAML = PACKING / "frontier/asymptotic-waste-bounds.yaml"
+GENERAL_YAML = PACKING / "frontier/general-theorems.yaml"
 DIRECTORY_PATH = f"{PROFILES_DIR}/index.html"
 DIRECTORY_SCRIPT = PACKING / "devtools/overview/profile-directory.js"
 _LINK_LABELS = {
@@ -117,27 +121,35 @@ def evidence_paths() -> tuple[Path, ...]:
 
 
 def inputs() -> tuple[Path, ...]:
-    return (
-        Path(__file__).resolve(),
-        DIRECTORY_SCRIPT,
-        TABLE_SCRIPT,
-        PACKING / "devtools/profile_links.py",
-        PACKING / "devtools/site_icons.py",
-        PACKING / "devtools/site_resources.py",
-        PACKING / "devtools/site_tallies.py",
-        PACKING / "devtools/record_presentation.py",
-        *record_input_paths(),
-        PACKING / "devtools/github_references.py",
-        PACKING / "devtools/overview_sections.py",
-        PACKING / "frontier/source-coverage.yaml",
-        REPO / "epistemics.md",
-        PACKING / "devtools/render_changelog.py",
-        PACKING / "site-changelog.yaml",
-        PACKING / "site-changelog.schema.yaml",
-        CONTRIBUTORS.parent,
-        PACKING / "devtools/templates/site-contributor.css",
-        RESULTS,
-        *evidence_paths(),
+    return tuple(
+        dict.fromkeys(
+            (
+                Path(__file__).resolve(),
+                DIRECTORY_SCRIPT,
+                TABLE_SCRIPT,
+                PACKING / "devtools/profile_links.py",
+                PACKING / "devtools/render_asymptotics.py",
+                PACKING / "devtools/tex_plain.py",
+                PACKING / "devtools/site_icons.py",
+                PACKING / "devtools/site_resources.py",
+                PACKING / "devtools/site_tallies.py",
+                PACKING / "devtools/record_presentation.py",
+                *record_input_paths(),
+                PACKING / "devtools/github_references.py",
+                PACKING / "devtools/overview_sections.py",
+                PACKING / "frontier/source-coverage.yaml",
+                ASYMPTOTIC_YAML,
+                GENERAL_YAML,
+                REPO / "epistemics.md",
+                PACKING / "devtools/render_changelog.py",
+                PACKING / "site-changelog.yaml",
+                PACKING / "site-changelog.schema.yaml",
+                CONTRIBUTORS.parent,
+                PACKING / "devtools/templates/site-contributor.css",
+                RESULTS,
+                *evidence_paths(),
+            )
+        )
     )
 
 
@@ -511,6 +523,320 @@ def _related_news() -> dict[str, list[tuple[str, str, str]]]:
     return news_by_profile(news_entries(load()))
 
 
+_ASYMPTOTIC_STANDING_LABELS: dict[str, str] = {
+    "current": "current",
+    "historical": "historical",
+    "erroneous": "erroneous",
+    "pending_intake": "pending intake",
+    "pending_unreviewed": "unreviewed",
+    "verified": "verified",
+    "reported": "reported",
+    "partial": "partial",
+    "open": "open",
+    "elementary": "elementary",
+    "analytic": "analytic",
+    "literature": "literature",
+    "adjacent": "adjacent",
+    "transient": "transient",
+    # The label already says "Correction to".
+    "correction": "",
+    "refuted": "refuted",
+    "proof_flawed": "proof flawed",
+    "unproved": "unproved",
+    "repaired": "repaired",
+    "phantom_constant": "phantom constant",
+    "gap_recorded": "gap recorded",
+}
+
+_ROLE_PREFIXES: dict[str, str] = {
+    "formalization": "Formalization of ",
+    "verification": "Verification of ",
+    "correction": "Correction to ",
+}
+
+
+@dataclass(frozen=True)
+class AsymptoticCredit:
+    """One asymptotic or general-theorem register entry credited on a contributor profile."""
+
+    entry_id: str
+    label: str
+    detail: str
+    standing: str
+
+
+def _with_year(detail: str, year: object) -> str:
+    cleaned = detail.strip().rstrip(".")
+    if cleaned and year and str(year) not in cleaned:
+        return f"{cleaned} ({year})"
+    if cleaned:
+        return cleaned
+    return f"({year})" if year else ""
+
+
+#: What a period closes besides a sentence: an initial, or one of these abbreviations.
+_ABBREVIATION = re.compile(
+    r"(?:\b[A-Z]|\bet al|\be\.g|\bi\.e|\bcf|\bvs|\b(?:Thm|Prop|Cor|Fig|Sec|Eq|No))$"
+)
+
+
+def _first_sentence(text: str) -> str:
+    """Extract the opening sentence without splitting inside parentheses or on initials."""
+    stripped = text.strip()
+    depth = 0
+    n = len(stripped)
+    for idx, ch in enumerate(stripped):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch == "." and depth == 0:
+            after_ok = idx + 1 == n or stripped[idx + 1].isspace()
+            if not after_ok:
+                continue
+            prefix = stripped[:idx]
+            if _ABBREVIATION.search(prefix):
+                continue
+            return prefix.strip()
+    return stripped
+
+
+def _apply_role_prefix(entry_id: str, label: str, role: str) -> str:
+    """Prefix a credit label with its explicit non-author role when declared in YAML."""
+    prefix = _ROLE_PREFIXES.get(role)
+    if not prefix:
+        return label
+    head = f"{entry_id}: "
+    if label.startswith(head):
+        body = label[len(head) :]
+        if body.startswith(prefix):
+            return label
+        if body.startswith("Exact "):
+            body = "exact " + body[len("Exact ") :]
+        return f"{head}{prefix}{body}"
+    return label if label.startswith(prefix) else f"{prefix}{label}"
+
+
+def asymptotic_credits_by_profile(
+    asym_doc: Mapping[str, Any],
+    gen_doc: Mapping[str, Any],
+    results: Sequence[Mapping[str, Any]] = (),
+) -> dict[str, tuple[AsymptoticCredit, ...]]:
+    """Index asymptotic-waste-bounds and general-theorems entries by contributor slug.
+
+    Reads pure YAML only (never importing ``cases.asymptotic``, preserving hosted shard A's
+    input boundary from think-kqi1) and shares ``canonical_asymptotic_rows`` with
+    ``render_asymptotics`` and ``devtools.tex_plain`` for plain-text formula conversion.
+
+    A row's ``contributor_credits`` names what a contributor did when it is less than the
+    row states. That credit carries the rungs of its own result in ``results``, never the
+    row's standing.
+    """
+    results_by_id = {str(record["id"]): record for record in results}
+    by_profile: dict[str, list[AsymptoticCredit]] = {}
+
+    def _add(row: Mapping[str, Any], credit: AsymptoticCredit) -> None:
+        raw_roles = row.get("contributor_roles")
+        roles = raw_roles if isinstance(raw_roles, Mapping) else {}
+        detail = clean_prose_scripts(credit.detail)
+        own_credits = row.get("contributor_credits") or {}
+        for slug in row.get("contributors") or ():
+            slug_str = str(slug)
+            if own := own_credits.get(slug_str):
+                record = results_by_id[str(own["result_id"])]
+                verification = str(record["verification"])
+                by_profile.setdefault(slug_str, []).append(
+                    AsymptoticCredit(
+                        entry_id=credit.entry_id,
+                        label=clean_prose_scripts(f"{credit.entry_id}: {own['label']}"),
+                        detail=(f"{own['result_id']}, {verification}/{record['confirmation']}"),
+                        standing="reported" if verification == "V0" else "verified",
+                    )
+                )
+                continue
+            role = str(roles.get(slug_str, "author"))
+            label = clean_prose_scripts(_apply_role_prefix(credit.entry_id, credit.label, role))
+            by_profile.setdefault(slug_str, []).append(
+                AsymptoticCredit(
+                    entry_id=credit.entry_id,
+                    label=label,
+                    detail=detail,
+                    standing=credit.standing,
+                )
+            )
+
+    def _row_id(row: Mapping[str, Any]) -> str | None:
+        rid = row.get("id")
+        return rid if isinstance(rid, str) and rid else None
+
+    for row in canonical_asymptotic_rows(asym_doc, "upper_bounds"):
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        formula = plain_formula(str(row.get("display_bound") or row["bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: W(x) upper bound \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "historical")),
+            ),
+        )
+
+    for row in canonical_asymptotic_rows(asym_doc, "lower_bounds"):
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        actor = row.get("actor")
+        prefix = "W(x) lower bound" if actor == "W" else "c*(k) lower bound"
+        formula = plain_formula(str(row.get("display_bound") or row["bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: {prefix} \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "historical")),
+            ),
+        )
+
+    for row in canonical_asymptotic_rows(asym_doc, "deficiency_upper_bounds"):
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        formula = plain_formula(str(row.get("display_bound") or row["bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: c*(k) upper bound \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "historical")),
+            ),
+        )
+
+    for row in canonical_asymptotic_rows(asym_doc, "above_integer_bounds"):
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        direction = "upper" if row.get("direction") == "upper" else "lower"
+        formula = plain_formula(str(row["display_bound"]))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: Above-integer {direction} bound \u2014 {formula}",
+                detail=_with_year(str(row.get("regime", "")), row.get("year")),
+                standing=str(row.get("standing", "current")),
+            ),
+        )
+
+    for row in canonical_asymptotic_rows(asym_doc, "fixed_deficit_families"):
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        deficit = int(row["deficit"])
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: Exact family s(k\u00b2 \u2212 {deficit}) = k",
+                detail=str(row["theorem_range"]),
+                standing=str(row.get("standing", "partial")),
+            ),
+        )
+
+    for row in canonical_asymptotic_rows(asym_doc, "pending_intake"):
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        headline = str(row.get("short_label") or row["claim"]).strip()
+        headline = re.sub(r"\s*\(pending review\)\s*$", "", headline)
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: Pending claim \u2014 {headline}",
+                detail=f"{row['date']} ({row['source_ref']})",
+                standing="pending_unreviewed",
+            ),
+        )
+
+    for row in canonical_asymptotic_rows(asym_doc, "related_results"):
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        actor = row.get("actor")
+        kind = "W(x) structural reduction" if actor == "W" else "Related adjacent result"
+        first_sentence = _first_sentence(str(row.get("result", "")))
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: {kind}",
+                detail=_with_year(first_sentence, row.get("year")),
+                standing=str(row.get("standing", "current")),
+            ),
+        )
+
+    for row in gen_doc.get("theorems") or ():
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: {row['title']}",
+                detail=_with_year(str(row.get("scope", "")), row.get("year")),
+                standing=str(row.get("status", "literature")),
+            ),
+        )
+
+    for row in gen_doc.get("errata") or ():
+        rid = _row_id(row)
+        if not rid or not row.get("contributors"):
+            continue
+        _add(
+            row,
+            AsymptoticCredit(
+                entry_id=rid,
+                label=f"{rid}: Correction to {row['subject']}",
+                detail=_with_year(str(row.get("finding", "")), row.get("year")),
+                standing="correction",
+            ),
+        )
+
+    return {slug: tuple(items) for slug, items in by_profile.items()}
+
+
+_GREEK_WORD = re.compile(r"(?<![A-Za-z])(alpha|beta|delta|Delta|Omega|Theta)(?![A-Za-z])")
+_GREEK: dict[str, str] = {
+    "alpha": "\u03b1",
+    "beta": "\u03b2",
+    "delta": "\u03b4",
+    "Delta": "\u0394",
+    "Omega": "\u03a9",
+    "Theta": "\u0398",
+}
+
+
+def _credit_html(text: str) -> str:
+    """A credit's plain-text mathematics as HTML: Greek letters, powers and subscripts."""
+    greek = _GREEK_WORD.sub(lambda match: _GREEK[match[1]], text.replace("_", " _"))
+    marked = html.escape(greek.replace(" _", "_"))
+    marked = re.sub(r"\^\(([^()]+)\)|\^(-?\d+)", r"<sup>\1\2</sup>", marked)
+    return re.sub(r"_\(([^()]+)\)|(?<=[A-Za-z\u0391-\u03c9])_(\w)", r"<sub>\1\2</sub>", marked)
+
+
+@cache
+def _asymptotic_credits() -> Mapping[str, tuple[AsymptoticCredit, ...]]:
+    asym_doc = load_yaml(ASYMPTOTIC_YAML.read_text(encoding="utf-8"))
+    gen_doc = load_yaml(GENERAL_YAML.read_text(encoding="utf-8"))
+    return asymptotic_credits_by_profile(asym_doc, gen_doc, _register_results())
+
+
 @dataclass(frozen=True)
 class _PublicLink:
     kind: str
@@ -873,9 +1199,11 @@ def contributor_article(
     occurrences: Sequence[CreditOccurrence],
     *,
     results: Sequence[Mapping[str, Any]] | None = None,
+    asymptotics: Mapping[str, Sequence[AsymptoticCredit]] | None = None,
 ) -> str:
     """The same complete article is served standalone and extracted by the popover."""
     records = _register_results() if results is None else results
+    asym_credits = _asymptotic_credits() if asymptotics is None else asymptotics
     name = html.escape(contributor.display_name)
     pieces = [
         f'<article class="site-contributor" data-contributor-id="{contributor.id}">',
@@ -906,6 +1234,22 @@ def contributor_article(
     pieces.append(resource_list(contributor.id))
     work = credited_work(contributor.id, occurrences, results=records).parts
     pieces.extend(work)
+    if person_asymptotics := asym_credits.get(contributor.id):
+        pieces.append(
+            '<section id="asymptotic-theorems">'
+            '<h2 class="site-navigation-heading">Asymptotic and General Theorems</h2>'
+            '<ul class="site-contributor-asymptotics">'
+        )
+        for item in person_asymptotics:
+            standing = _ASYMPTOTIC_STANDING_LABELS.get(item.standing, item.standing)
+            link = (
+                f'<a href="asymptotics.html#{html.escape(item.entry_id)}">'
+                f"{_credit_html(item.label)}</a>"
+            )
+            detail = f" \u2014 {_credit_html(item.detail)}" if item.detail else ""
+            status = f" ({html.escape(standing)})" if standing else ""
+            pieces.append(f"<li>{link}{detail}{status}</li>")
+        pieces.append("</ul></section>")
     if news := _related_news().get(contributor.id):
         pieces.append(
             '<section><h2 class="site-navigation-heading">Related News</h2>'
