@@ -1,11 +1,11 @@
 ---
 type: is
 id: is-01maq19seaypke07nhwdgj7gy3
-title: "Import Joost de Winter: s(281) > 278171/16384 = 16.978210, s(315) > 73467/4096 = 17.936279 and s(316) > 147411/8192 = 17.994506 by board weights and a C checker, JoostdeWinter/square-packing three_lower_bounds_dec25 at 4a6ea01 (first in acb23a7); 281 and 316 below #1447's exact claims (no issue)"
+title: "Import Joost de Winter: s(281) > 278171/16384 = 16.978210, s(315) > 73467/4096 = 17.936279 and s(316) > 147411/8192 = 17.994506 by board weights and a C checker, JoostdeWinter/square-packing three_lower_bounds_dec25 at 4a6ea01 (first in acb23a7); 281 and 316 below #1447's exact claims (#1453 at 315; no issue for 281 and 316)"
 kind: task
 status: in_progress
 priority: 2
-version: 9
+version: 10
 delegate: coord-1225
 labels:
   - result-import
@@ -16,7 +16,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-25T16:42:14.858Z
-updated_at: 2026-12-25T20:58:48.560Z
+updated_at: 2026-12-25T21:21:44.773Z
 started_at: 2026-12-25T17:05:41.039Z
 ---
 A result in a watched repository with no issue, found by the post-merge sweep of 25 December 2026 (main f259be8078) and opened by lane-k-1225b under think-sy2r: the runbook's disposition for it is an import bead and then a packet at the head (Intake Sources, watched repositories; stage 0). Nothing on GitHub reports it; nothing is retained, checked or run.
@@ -605,3 +605,5 @@ index 991181640d..2a178169e0 100644
 2026-12-25 19:10Z (coord-1225, after review C1 and C5 of PR 1451): the 18:50Z note is inexact, and this replaces it. verify_all.py parses its mode, then in every mode hashes every file SHA256SUMS lists, so without the guides it stops at the first guide line (n316/guide.xz) before either proof starts. A guide-free replay from the retained copy runs, in the folder: `grep -v 'guide\.xz$' SHA256SUMS | sha256sum -c` (36 lines, the programs among them); then `python3 -B verifier/verify.py proofs/sN/cover_N.txt --target N full` for N = 281 and 315, comparing the printed SHA256 with SHA256SUMS; and `python3 -B n316/verify.py` (full by default when no guide is present; it checks its own table digest and reads no manifest). The packet README says so since the commit after b466952a4d.
 
 2026-12-25 20:58Z (coord-1225): lane-n-1225b finished at the merge of PR 1451 and its worktree is gone; the coordinator takes the delegate. Issue #1453 (JoostdeWinter, 20:35:24Z) now reports the 315 bound alone, s(315) > 73467/4096 = 17.936279296875 against T-440's 17.92741787, citing this bead and the folder at tree/main (head 4d6eee8452be668e85e58aa1da9be3ebe4be094e by ls-remote at 20:59Z, the packet's pin). It says 281 and 316 are left out because #1447 claims s(281) = 17 and s(316) = 18. Its stage 1 record is entered on PR 1452 with this bead as the answer bead; registration stays held on owner decision 20 (think-6vw5).
+
+2026-12-25 21:21Z (coord-1225), after review C4 and C5 of PR 1452: the ls-remote read in the note above was by 20:58:48Z, as #1453's entry says (20:58Z); this replaces 20:59Z. The title now names #1453 at 315. When stage 3 is redone, the held patch above changes where it says the folder came with no issue: the evidence limitations and the notes and prose of n-281, n-315 and n-316 name #1453 for 315, and the packet README's 'No issue reports the folder' and its Request row, the bibliography note ('no issue, import bead think-jpdt') and packing/resources/README.md's entry are updated to name it. Those files are on main as of PR 1451 and are left unchanged by PR 1452, whose change is records only.
