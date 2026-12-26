@@ -16,6 +16,8 @@ const sliders = ["kslider-one", "phi-one", "kslider-two", "phi-two"].map((id) =>
   },
 }));
 const initial = sliders.map((slider) => slider.value);
+/** @type {(() => void)|null} */
+let parsed = null;
 const control = {
   timing: {
     /** @type {number|null} */
@@ -26,7 +28,15 @@ const control = {
 };
 Object.assign(globalThis, {
   __mathLoadControl: control,
-  document: { querySelectorAll: () => sliders },
+  document: {
+    readyState: "loading",
+    /** @param {string} name @param {() => void} callback */
+    addEventListener(name, callback) {
+      assert.equal(name, "DOMContentLoaded");
+      parsed = callback;
+    },
+    querySelectorAll: () => sliders,
+  },
   window: {
     dispatchEvent() {
       sliders.forEach((slider, i) => {
@@ -36,9 +46,12 @@ Object.assign(globalThis, {
   },
 });
 
-const targets = /** @type {() => readonly { id: string, value: string }[]} */ (
+const pending = /** @type {() => Promise<readonly { id: string, value: string }[]>} */ (
   probe("devtools/probes/check_math_loading/early_events.js")
 )();
+assert.equal(control.timing.earlyEventsStarted, null, "input waits for the document");
+/** @type {() => void} */ (/** @type {unknown} */ (parsed))();
+const targets = await pending;
 assert.ok(typeof control.timing.earlyEventsStarted === "number");
 assert.ok(typeof control.timing.earlyEventsCompleted === "number");
 assert.ok(control.timing.earlyEventsCompleted >= control.timing.earlyEventsStarted);

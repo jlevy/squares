@@ -1,8 +1,15 @@
 // Early input, before fonts are released: moves every slider twice and fires the resize and
 // print events the page listens to, then returns the frozen values each slider was left at.
 // Playwright retains this snapshot outside the page, independently of boot resets.
-/** @returns {ReadonlyArray<Readonly<{ id: string, value: string }>>} */
-() => {
+// It waits for the document inside the page, so a busy runner's round trip is not part of the
+// time the fonts are held.
+/** @returns {Promise<ReadonlyArray<Readonly<{ id: string, value: string }>>>} */
+async () => {
+  if (document.readyState === "loading") {
+    await new Promise((resolve) => {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(resolve, 0), { once: true });
+    });
+  }
   const control = globalThis.__mathLoadControl;
   if (control) {
     control.timing.earlyEventsStarted = performance.now();

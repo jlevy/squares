@@ -1,9 +1,13 @@
-// Installed before parsing: holds successful font loads until `__mathLoadControl.release()`.
+// Installed before parsing: holds successful font loads until `__mathLoadControl.release()`,
+// or for `holdMs` after the first font request, whichever comes first. The runtime shows native
+// MathML when its fonts take longer than `FACE_WAIT_MS`; a hold past that would time how fast
+// the runner answers Playwright and report the page's intended recovery as an early paint.
 // Gate successful loads only when CSS actually matches a declared face. Empty
 // unicode-range/system-family results remain immediate. CSS and the independent
 // oracle can decode fonts normally; this tests the explicit readiness contract.
 // `prepare_n11_lower_bounds_explainer_math.check_geometry` separately holds real font requests.
-() => {
+/** @param {{ holdMs: number }} options */
+({ holdMs }) => {
   /** @type {(value?: unknown) => void} */
   let release = () => undefined;
   const gate = new Promise((resolve) => {
@@ -23,12 +27,21 @@
       released: null,
     },
     release() {
+      if (this.released) {
+        return;
+      }
       this.timing.released = performance.now();
       this.released = true;
       release();
     },
   });
   globalThis.__mathLoadControl = control;
+  const requested = () => {
+    if (control.timing.firstFontCall === null) {
+      control.timing.firstFontCall = performance.now();
+      setTimeout(() => control.release(), holdMs);
+    }
+  };
   document.addEventListener(
     "DOMContentLoaded",
     () => {
@@ -42,7 +55,7 @@
   // Some pinned Chromium versions have no global FontFaceSet constructor.
   /** @param {Parameters<FontFaceSet["load"]>} args */
   fontSet.load = function (...args) {
-    control.timing.firstFontCall ??= performance.now();
+    requested();
     const promise = loadSet.apply(this, args);
     if (control.released) {
       return promise;
@@ -59,7 +72,7 @@
   const loadFace = FontFace.prototype.load;
   /** @this {FontFace} @param {unknown[]} args */
   FontFace.prototype.load = function (...args) {
-    control.timing.firstFontCall ??= performance.now();
+    requested();
     if (control.released) {
       return loadFace.apply(this, /** @type {[]} */ (args));
     }
