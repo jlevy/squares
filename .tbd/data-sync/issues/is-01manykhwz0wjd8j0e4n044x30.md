@@ -5,7 +5,7 @@ title: "Import Mohsen Karimi: global uniqueness of Goebel's n = 5 optimum up to 
 kind: task
 status: in_progress
 priority: 2
-version: 9
+version: 10
 delegate: coord-1225
 labels:
   - result-import
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-25T06:35:54.655Z
-updated_at: 2026-12-26T01:36:55.846Z
+updated_at: 2026-12-26T01:59:40.686Z
 started_at: 2026-12-25T22:37:05.423Z
 ---
 Triage (stage 1) of jlevy/squares#1440, entered in packing/campaign/result-requests.yaml with triage pending by lane-a-1225 (think-yf63) on 25 December 2026. Mohsen Karimi (mohsensbu-jpg, ORCID 0009-0004-1055-8267) reports, in the preprint 'Optimality and Uniqueness of the Five-Square Packing via a Central Disk and a Quadrant Pigeonhole' (preprints.org 202612.1460, 14 December 2026, not peer-reviewed): (1) an alternative analytic proof of s(5) >= 2 + 1/sqrt(2) without unavoidable points; (2) global uniqueness: up to the container's symmetries the only optimal packing of five is Goebel's; (3) a central-disk theorem, L >= 2 + sqrt(2) r for 0 < r < 4 - 2 sqrt(2), with equality only for the four corner squares. Joost de Winter's comment (issuecomment-8044767420) attaches a one-page shorter proof by GPT 6.3 Astra and says the disk theorem holds for every r > 0. On main: s(5) is proved (T-237, V3/C3) and formalized (T-238, V0/C0, think-7l2j); T-012 and T-014 (V3/C3) are local rigidity at fixed side, and T-014 and the case record n-005 say global uniqueness is not established. So (2) is new to the record and (1) a second route. Both PDFs and the preprint page answered HTTP 403 to this session; nothing retained, checked or run. Open for the owner: novelty against the literature, kind (an optimality-class uniqueness theorem and a simplification), a mathematical review (cheap: a short analytic proof), and how de Winter's shorter proof and wider disk theorem are recorded.
@@ -56,3 +56,5 @@ blocked_on: none
 2026-12-26 01:13Z (coord-1225): the follow-up on #1440 is posted (issuecomment-8080976941, 01:11Z) after the deploy of 9c71cc828f (PR 1456's merge) was verified; the next records PR records it.
 
 2026-12-26 01:36Z (coord-1225, review A2 of PR 1457): Karimi's question of 12:05:31Z on 25 December, whether his three materials suffice for registration, had not been answered by either reply. The follow-up issuecomment-8080976941 was edited at 01:36Z with a visible note to add one paragraph: it is the owner's question, nothing decided. It stays item 18 of the owner list; the reply after the owner decides answers it.
+
+2026-12-26 01:59Z (coord-1225, review B1 and B2 of PR 1457): the reply that follows the owner's decision on #1440 answers Karimi's question of 25 December, as the 01:36Z paragraph promises ("a reply follows when it is"). In it, name the proof as "the one-page proof Joost de Winter attached", not "Joost de Winter's one-page proof": the comment 8044767420 says an AI model developed it, and its credit is one of this bead's questions.
