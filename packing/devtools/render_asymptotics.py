@@ -2763,7 +2763,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
             )
         links: list[str] = []
         if row.get("review_artifact"):
-            links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
+            links.append(_repo_link(str(row["review_artifact"]), "Review"))
         if row.get("lean_ref"):
             links.append(f"Lean: <code>{_esc(row['lean_ref'])}</code>")
         if row.get("result_ids"):
@@ -2828,10 +2828,10 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         "</select></label>\n"
         '  <label>Constant <select data-filter="weffectiveness">'
         '<option value="">All</option>'
-        '<option value="explicit">Explicit constant</option>'
+        '<option value="explicit">Explicit</option>'
         '<option value="effective_in_principle">Effective in principle</option>'
-        '<option value="ineffective">Ineffective constant</option>'
-        '<option value="none">No constant</option>'
+        '<option value="ineffective">Ineffective</option>'
+        '<option value="none">None</option>'
         "</select></label>\n"
         f'  <span class="site-count" aria-live="polite" data-noun="bounds">'
         f"{count} bounds</span>\n"
@@ -2907,7 +2907,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
             detail_rows.append(("Notes", _format_plain_scripts(str(row["note"]), self_id=rid)))
         links: list[str] = []
         if row.get("review_artifact"):
-            links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
+            links.append(_repo_link(str(row["review_artifact"]), "Review"))
         if row.get("lean_ref"):
             links.append(f"Lean: <code>{_esc(row['lean_ref'])}</code>")
         if row.get("result_ids"):
@@ -2970,8 +2970,8 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         "</select></label>\n"
         '  <label>Constant <select data-filter="ceffectiveness">'
         '<option value="">All</option>'
-        '<option value="explicit">Explicit constant</option>'
-        '<option value="ineffective">Ineffective constant</option>'
+        '<option value="explicit">Explicit</option>'
+        '<option value="ineffective">Ineffective</option>'
         "</select></label>\n"
         f'  <span class="site-count" aria-live="polite" data-noun="bounds">'
         f"{count} bounds</span>\n"
@@ -3111,7 +3111,7 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
         disp = str(row["display_bound"])
         links: list[str] = []
         if row.get("review_artifact"):
-            links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
+            links.append(_repo_link(str(row["review_artifact"]), "Review"))
         if row.get("lean_ref"):
             links.append(f"Lean: <code>{_esc(row['lean_ref'])}</code>")
         if row.get("result_ids"):
@@ -3258,7 +3258,7 @@ def _render_theorems_table(
                 _result_links(row["alternate_result_ids"], prefix="Alternate routes: ")
             )
         if row.get("review_artifact"):
-            links.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
+            links.append(_repo_link(str(row["review_artifact"]), "Review"))
         links.extend(_repo_link(str(ref)) for ref in row.get("repo_refs", []))
         if row.get("external_url"):
             links.append(
@@ -3589,7 +3589,7 @@ def errata_table(gen: Mapping[str, Any]) -> str:
         if row.get("result_ids"):
             refs.append(_result_links(row["result_ids"]))
         if row.get("review_artifact"):
-            refs.append(_repo_link(str(row["review_artifact"]), "Stage 4 review"))
+            refs.append(_repo_link(str(row["review_artifact"]), "Review"))
         refs.extend(_repo_link(str(ref)) for ref in row.get("repo_refs", []))
         ref_html = f'<div class="site-cell-quiet">{" \u00b7 ".join(refs)}</div>' if refs else ""
         claim_html = _format_plain_scripts(str(row["claim"]), self_id=eid)

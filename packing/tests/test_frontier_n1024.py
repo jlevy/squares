@@ -723,15 +723,17 @@ def test_extended_page_names_the_registered_lower_bounds_it_leaves_out() -> None
     above 324 or is stated for every k. It goes when `think-6k5p` folds them in."""
     source = Path(assemble_n1024_lower_bounds.__file__).read_text(encoding="utf-8")
     register = load_yaml((PACKING / "frontier/results.yaml").read_text(encoding="utf-8"))
-    every_k = re.compile(r"\b(?:all|every)(?: integers?)? k\b")
+    every_k = re.compile(r"\b(?:all|every)(?: integers?)? `?k`?\b")
     left_out = []
     for record in register["results"]:
-        if record["kind"] != "lower-bound" or record["id"] in source:
+        if record["kind"] not in {"lower-bound", "optimality"} or record["id"] in source:
             continue
         if record["verification"] < "V3" or record["confirmation"] < "C2":
             continue
-        counts = record["scope"].get("n_values") or ()
-        if any(n > 324 for n in counts) or every_k.search(record["claim"]):
+        scope = record["scope"]
+        counts = scope.get("n_values") or ()
+        n_max = int(scope.get("n_max") or 0)
+        if any(n > 324 for n in counts) or n_max > 324 or every_k.search(record["claim"]):
             left_out.append(record["id"])
     # T-395 proves s(k^2 + k - 5) > k + 1/2 for every k >= 6; the table shows less.
     assert "T-395" in left_out
@@ -743,5 +745,6 @@ def test_extended_page_names_the_registered_lower_bounds_it_leaves_out() -> None
     note = " ".join(lead.split()).split("the lower bounds leave out", 1)[1]
     note = note.split("so the gaps shown", 1)[0]
     assert re.findall(r'href="result/(t-\d+)\.html"', note) == [r.lower() for r in left_out]
-    words = {4: "four", 5: "five", 6: "six"}
-    assert note.strip().startswith(f"{words[len(left_out)]} registered theorems")
+    words = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+    count_word = words.get(len(left_out), str(len(left_out)))
+    assert note.strip().startswith(f"{count_word} registered theorems")

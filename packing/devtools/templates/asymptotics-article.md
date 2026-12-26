@@ -128,13 +128,16 @@ $c = 5$ for every $k \ge 5$. At [$c = 7$](#A-042), [T-437](result/t-437.html),
 close every $k \ge 11$ at `V3/C3` (with Vachharajani’s Lean cells $k = 19\ldots 21$
 registered as [T-444](result/t-444.html) at `V0/C1`, cross-confirmed via
 [T-442](result/t-442.html)); at $c = 6, k = 6$, [T-464](result/t-464.html) registers
-[$s(30) = 6$](cases/30.html) at `V3/C2/S5` distinct from the `C3`-open small-$k$ cases.
-At $c = 8$, [T-458](result/t-458.html) and [T-462](result/t-462.html) (`V3/C2`) give the
-first uniform infinite shrinkage bounds below $k$, joined by unregistered exact reviews
-for `#1399` ($k \ge 24$, all 54 native Lean evaluations replayed locally, retaining
-compiler trust and assigning no new rung) and `#1416` ($k = 22$, complete local C
-checker replay). `#1405` and a later Lean release report $k = 23$; neither has been
-checked here ([Q-014](#Q-014)).
+[$s(30) = 6$](cases/30.html) at `V3/C2/S5` distinct from the `C3`-open small-$k$ cases
+(with Vachharajani’s [T-530](result/t-530.html) reporting [$s(43) = 7$](cases/43.html)
+at `V0/C0`). At $c = 8$, [T-458](result/t-458.html) and [T-462](result/t-462.html)
+(`V3/C2`) give the first uniform infinite shrinkage bounds below $k$ and
+[T-531](result/t-531.html) (`V0/C0`) registers Vachharajani’s reported Lean proof of
+[$s(248) = 16$](cases/248.html), joined by unregistered exact reviews for `#1399`
+($k \ge 24$, all 54 native Lean evaluations replayed locally, retaining compiler trust
+and assigning no new rung) and `#1416` ($k = 22$, complete local C checker replay).
+`#1405` and Vachharajani’s `#1444` release report $k = 23$; neither has been checked
+here ([Q-014](#Q-014)).
 
 {{FIXED_DEFICIT_TABLE}}
 
@@ -218,9 +221,10 @@ unrefereed, unformalized upper bounds (`V3/C1` on [T-499](result/t-499.html) and
 [T-500](result/t-500.html) for $W$; review-audited unregistered [`A-024`](#A-024) for
 $c^*$). Short local Lean replays can promote [Daniel’s above-integer proof](#A-031)
 ([`#1245`](https://github.com/jlevy/squares/issues/1245)), [Bian’s $5/9$ bound](#A-015)
-([`#1143`](https://github.com/jlevy/squares/issues/1143)), and Karakuş’s Lean results
-[T-386](result/t-386.html) and [T-395](result/t-395.html).
-Although [T-424](result/t-424.html)–[T-427](result/t-427.html),
+([`#1143`](https://github.com/jlevy/squares/issues/1143)), and Karakuş’s Lean
+formalization [T-386](result/t-386.html) (and independently compile the Lean companion
+to already-verified [T-395](result/t-395.html)). Although
+[T-424](result/t-424.html)–[T-427](result/t-427.html),
 [T-382](result/t-382.html)/[T-459](result/t-459.html), and [T-437](result/t-437.html),
 [T-439](result/t-439.html), [T-442](result/t-442.html), [T-443](result/t-443.html)
 closed $c = 4\ldots 7$ at `V3/C3` above threshold and

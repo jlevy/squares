@@ -72,6 +72,7 @@ FRONTIER_INPUTS: tuple[Path, ...] = (
     PACKING / "devtools" / "flip_regularization.py",
     BOUND_CITATIONS,
     PACKING / "resources" / "bibliography.yaml",
+    PACKING / "devtools" / "assemble_n1024_lower_bounds.py",
     PACKING / "devtools" / "render_research_tables.py",
     PACKING / "devtools" / "render_recent_results.py",
     PACKING / "devtools" / "build_bound_citations.py",
