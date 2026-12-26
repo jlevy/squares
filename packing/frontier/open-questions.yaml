@@ -346,10 +346,10 @@ questions:
       (de Winter, V3/C2) and T-462 (cyanseek, V3/C2) remain at V3/C2; alongside them,
       unregistered exact c = 8 reviews record asa.jp's #1399 (k >= 24; 2026-12-24 addendum
       replayed all 54 native Lean evaluations locally, retaining compiler / native_decide
-      trust and assigning no new register rung), de Winter's #1416 (k = 22, s(476) = 22
-      complete local C checker replay resting on verify_exact.c, unregistered), Tessera's
-      #1405 (reported k = 23, s(521) = 23, witness unavailable to that review, unchecked and
-      unregistered), and Karakuş's #1424 (k = 19..21 entered at triage, unreviewed).
+      trust and assigning no new register rung) and de Winter's #1416 (k = 22, s(476) = 22
+      complete local C checker replay resting on verify_exact.c, unregistered). Not checked
+      here: Tessera's #1405 and a later Lean release (k = 23, s(521) = 23), and Karakuş's
+      #1424 (k = 19..21, entered at triage).
     related_ids: [T-064, T-081, T-298, T-382, T-397, T-421, T-424, T-425, T-426, T-427, T-428, T-437, T-439, T-442, T-443, T-444, T-458, T-459, T-462, T-464, A-039, A-040, A-041, A-042, A-046]
     review_artifacts:
       - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md

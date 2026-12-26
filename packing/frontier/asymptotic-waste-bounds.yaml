@@ -80,9 +80,9 @@ open_problem: >
   c = 6 for every k >= 9 (T-421, T-424..T-427; Lean T-428 at V0/C1), and c = 7 for
   every k >= 11 (T-437, T-439, T-442, T-443; Lean cells T-444 at V0/C1). At c = 8,
   T-458 and T-462 (V3/C2) establish uniform shrinkage lower bounds while unregistered
-  exact reviews cover #1399 (k >= 24 native Lean replay retaining compiler trust),
-  #1416 (k = 22 C checker replay), and #1405 (reported k = 23, witness unavailable to
-  that review).
+  exact reviews cover #1399 (k >= 24 native Lean replay retaining compiler trust) and
+  #1416 (k = 22 C checker replay). #1405 and a later Lean release report k = 23; neither
+  has been checked here.
 
 upper_bounds:
   - id: A-001
@@ -1145,7 +1145,8 @@ deficiency_upper_bounds:
       Kevin Fang's later Theorem A (next row), ceil(sqrt(32k)), is smaller at 495,210 of
       7 <= k < 10^6; this row is smaller at 255,215 and keeps the 249,568 ties as the earlier
       report, and from k = 89 the two never differ by more than 2. T-163 is smaller at 15 to
-      33 and 36 to 38 and holds the ties at 34 and 39, and Ryu's Theorem 1.6 values, his
+      33 and 36 to 38 and holds the ties at 34 and 39; Arslanov et al.'s k - 1 (T-517, from
+      k = 12) is smaller at 12 to 27 and 29 to 31; and Ryu's Theorem 1.6 values, his
       Theorem 1.2 from 1.6*10^7 and his k^{3/8} rows are smaller where they apply. Daniel's own c*(k) < 18.9 k^{2/5} +
       35.7 k^{1/5} + 122 for k >= 3*10^5, in Lean at 13da782 and smaller from about
       7.4*10^5, is not registered (think-pf37).

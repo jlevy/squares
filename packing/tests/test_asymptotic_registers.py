@@ -215,6 +215,15 @@ def test_a_contributor_credit_names_a_contributor_and_a_result_of_its_row() -> N
     assert any("G-016" in e and "T-250, not one of the row's results" in e for e in errs)
     assert any("G-016" in e and "'evan-daniel', not a contributor" in e for e in errs)
 
+    # T-163 is Kevin Fang's own theorem, not Evan Daniel's formalization of it.
+    misread = copy.deepcopy(asym)
+    a17 = next(r for r in misread["deficiency_upper_bounds"] if r["id"] == "A-017")
+    a17["contributor_credits"]["evan-daniel"]["result_id"] = "T-163"
+    errs = validate_schemas.asymptotic_register_checks(
+        misread, general_doc=gen, questions_doc=qs
+    )
+    assert any("A-017" in e and "T-163, one of the row's load-bearing" in e for e in errs)
+
 
 def test_cross_checks_reject_missing_id_bypass_and_invalid_references() -> None:
     asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
@@ -398,6 +407,39 @@ def test_math_correctness_review_invariants() -> None:
     assert f"from 40 to {tie - 1:,} but" in corollary
     assert f"ties it first at {tie:,}, is first smaller at" in corollary
     assert f"every k from {summary['hosono_permanent_strict_lead_from']:,}" in corollary
+    ryu_wins = [
+        k
+        for k, value in family.fang_theorem_a.RYU_THEOREM_1_6.items()
+        if 40 <= k < tie and value < family.daniel_layers(k)
+    ]
+    assert ryu_wins == [10**5]
+    assert "but Ryu's Theorem 1.6 value at 10^5." in corollary
+    arslanov = [k for k in range(12, 200) if k - 1 < family.daniel_layers(k)]
+    assert arslanov == [*range(12, 28), 29, 30, 31]
+    case = " ".join(defic_by_id["A-019"]["complementary_case"].split())
+    assert "k - 1 (T-517, from k = 12) is smaller at 12 to 27 and 29 to 31" in case
+    a17_note = " ".join(defic_by_id["A-017"]["record_scope"]["assessment"]["note"].split())
+    assert (
+        f"is first smaller than Daniel's bound at k = {summary['hosono_first_beats_daniel']:,}"
+        f", and is smaller at every k from {summary['hosono_permanent_strict_lead_from']:,}."
+    ) in a17_note
+    # G-026: the deficiency bounds that lead over Karimi's counts, K = 35 to 100.
+    fang_two = [
+        k
+        for k in range(35, 101)
+        if family.fang.theorem_two(k)
+        <= min(family.daniel_layers(k), family.fang_theorem_a.theorem_a(k))
+    ]
+    assert fang_two == [36, 37, 38, 39]
+    assert all(
+        min(family.daniel_layers(k), family.fang_theorem_a.theorem_a(k))
+        < min(family.wand125_theorem_1(k), family.ryu_theorem_1_3(k), k - 1)
+        for k in range(35, 101)
+    )
+    assert (
+        "Daniel, A-019, and Fang, A-020, the smallest at K = 35 to 100 except 36 to 39, "
+        "where Fang's Theorem 2, A-017, is smaller or ties"
+    ) in theorems_by_id["G-026"]["note"]
     least = " ".join(defic_by_id["A-020"]["corollary"].split())
     assert f"the family at {summary['fang_a_strictly_least_count']:,} of 42" in least
     assert f"{summary['daniel_last_tie_vs_hosono']:,}" in defic_by_id["A-019"]["regime"]

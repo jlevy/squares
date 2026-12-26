@@ -629,6 +629,12 @@ def asymptotic_register_checks(
         for slug, credit in (row.get("contributor_credits") or {}).items():
             if slug not in contributors:
                 errs.append(f"{where}: contributor_credits names {slug!r}, not a contributor")
+            if credit.get("result_id") in (row.get("result_ids") or []):
+                # The row rests on these, so its standing is already their authors' credit.
+                errs.append(
+                    f"{where}: contributor_credits for {slug!r} cites "
+                    f"{credit.get('result_id')}, one of the row's load-bearing result_ids"
+                )
             if credit.get("result_id") not in row_results:
                 errs.append(
                     f"{where}: contributor_credits for {slug!r} cites "
