@@ -51918,8 +51918,15 @@ issues:
     untrue; it now says that review checked each of the three packings, one per result,
     exactly, by two exact routes (sqpack.witness.exact_verify and a clean-room verifier
     that review wrote from the folder's READMEs), and found each valid, and that no rung
-    is registered and nothing is adopted. It also drops "Triage is pending", which this entry's triage field, done, contradicts; the two earlier notes that say "triage stays pending" are superseded the same way, since the field, done since the entry was made, is what check_requests reads. No triage state, rung, bead or question changes. The sentence was never posted on this issue: neither of its two replies, of
+    is registered and nothing is adopted. It also drops "Triage is pending", which this entry's triage field, done, contradicts. No triage state, rung, bead or question changes. The sentence was never posted on this issue: neither of its two replies, of
     17 and 19 December, carries it, so no reply is owed for it.
+
+    Added on 26 December 2026 (coord-1225, under think-sy2r; reviews B3 and C1 of pull
+    request 1456): the two notes of 17 December that say "triage stays pending" were
+    true when written. The field read pending from triage (ab55379fbd) and has read done
+    since the record sync of 20 December 2026 (774bdf85e6, 02:10:27Z), which moved
+    #1279, #1281 and #1318 from pending to done; the field is what check_requests reads,
+    so those notes are superseded by it and are left as written.
 - number: 1326
   title: 's(211) ≤ 14.9932696843936748: an asymmetric pinwheel'
   author: JoostdeWinter
@@ -56822,8 +56829,7 @@ issues:
     certificate formalized in Lean 4.37.1 with 54 native_decide evaluations and checked
     again by a separate exact C program, in asa20261224/squares-k2-minus-8 at
     c393827610a703c1f017c534c4a9905e49971070 (MIT as stated), with Claude Opus 5.6
-    disclosed as the author of the mathematics and code. Triage is pending: nothing is
-    retained, checked or registered. Main holds only lower bounds below k for this family
+    disclosed as the author of the mathematics and code. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1406 found no defect, and its addendum, merged in pull request 1413, replayed all 54 evaluations. Main holds only lower bounds below k for this family
     (T-458, T-462) and the grid at each count, so the claim contradicts nothing on main.
   read_through: '2026-12-25T16:39:13Z'
   results:
@@ -57055,8 +57061,7 @@ issues:
     Added on 26 December 2026 (coord-1225, under think-sy2r; review B1 of pull request
     1456): not_registered no longer says "nothing has been built, run or checked here",
     wording kept from triage that the review merged in pull request 1406 at 01:19:33Z on
-    24 December, with its addendum merged in pull request 1413 at 03:37:55Z had made
-    untrue; it now says what that review did. No triage state, rung, bead or question
+    24 December, with its addendum merged in pull request 1413 at 03:37:55Z, had made untrue; it now says what that review did. No triage state, rung, bead or question
     changes. The acknowledgement of 25 December (16:39:13Z, issuecomment-8071323486)
     carried it, after that review had merged; the statement is marked outdated on that
     reply, so the next follow-up, drafted from main, says what the record now holds.
@@ -57276,8 +57281,7 @@ issues:
     on twelve start columns with the exact integer checker of
     asa20261224/squares-k2-minus-8 at c393827610a703c1f017c534c4a9905e49971070, the source
     of #1399. The witness and a later supplement are GitHub attachments, with no
-    repository; this session could not fetch them. Triage is pending: nothing is retained,
-    checked or registered. Main holds 22.9589 ≤ s(521) ≤ 23.
+    repository; this session could not fetch them. Triage is pending: nothing is retained or registered, and the claim is not checked, its witness unread; the stage 4 review merged in pull request 1411 audited the checker it names and found no defect. Main holds 22.9589 ≤ s(521) ≤ 23.
   read_through: '2026-12-25T16:39:18Z'
   results:
   - key: n521-exact-value
@@ -57289,7 +57293,7 @@ issues:
       457,914,638 interval-bound calls with zero unresolved boxes.
     source: body
     not_registered: >-
-      Triage is pending. The witness is a GitHub attachment that was not fetched, nothing is retained, and the claim is not checked. The stage 4 review merged on main in pull request 1411, made without the witness, read all of the checker the claim names, tested it against exact values and with planted certificates, none of which it accepted, ran two synthetic files of side 23 on it unmodified, and found no defect; it did not prove the checker sound. Retrieval and retention, the kind and rung, the dependence on that checker, which is #1399's, the credit and the
+      Triage is pending. The witness is a GitHub attachment that was not fetched, nothing is retained, and the claim is not checked. The stage 4 review merged on main in pull request 1411, made without the witness, read all of the checker the claim names, tested it against exact values and with planted certificates, none of which it accepted, ran two synthetic files of side 23 on it unmodified, and found no defect; it did not prove the checker sound, and its test of the checker's bounds would not show errors of second order. Retrieval and retention, the kind and rung, the dependence on that checker, which is #1399's, the credit and the
       scope beyond 324 are the owner's (think-quz9).
     queued: true
     bead: think-quz9
@@ -57636,8 +57640,7 @@ issues:
     checker, unchanged from the source of #1399, in folder s476_proof of
     JoostdeWinter/square-packing at 97b89e9a519832ac046898290b77a35e8565c92a; GPT-6.3
     Astra is disclosed as the maker of the table and Claude Opus 5.6 as repeating the
-    runs. The two named files exist at the pin with the stated SHA-256 values. Triage is
-    pending: nothing is retained, run or registered. Main holds 21.957 ≤ s(476) ≤ 22.
+    runs. The two named files exist at the pin with the stated SHA-256 values. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1419 ran the unmodified checker over the whole table to PROVED. Main holds 21.957 ≤ s(476) ≤ 22.
   read_through: '2026-12-25T16:39:21Z'
   results:
   - key: n476-exact-value
@@ -57649,7 +57652,7 @@ issues:
       open.
     source: body
     not_registered: >-
-      Triage is pending. The source is not retained. The stage 4 review merged on main in pull request 1419 compiled the unmodified checker and ran it once over the whole table: it tested 538,222,840 regions, left none open and ended in `PROVED: s(22^2-8) = s(476) = 22`, every line equal to the author's logs apart from the seconds. The claim then rests on the soundness of that C checker, which the review merged in pull request 1411 read in full and tested and did not prove. No rung is registered and nothing is adopted. The kind and rung, the credit, the order
+      Triage is pending. The source is not retained. The stage 4 review merged on main in pull request 1419 compiled the unmodified checker and ran it once over the whole table: it tested 538,222,840 regions, left none open and ended in `PROVED: s(22^2-8) = s(476) = 22`, every line equal to the author's logs apart from the seconds. The claim then rests on the soundness of that C checker, which the review merged in pull request 1411 read in full and tested and did not prove, with one stated gap in what its test can see. No rung is registered and nothing is adopted. The kind and rung, the credit, the order
       against #1399 and #1405 and the scope beyond 324 are the owner's (think-5gtf).
     queued: true
     bead: think-5gtf
@@ -57855,8 +57858,7 @@ issues:
     folder seventeen_packings_dec24 of JoostdeWinter/square-packing at
     91e42d4063328cdf33bc66b3e1a76f2c9587a198, as an exact integer certificate and a
     Witness/v2 file per count with two offline checkers; GPT-6.3 Astra and Claude Opus 5.6
-    are disclosed. Every claim is below the standing side. Triage is pending: nothing is
-    retained, checked or registered.
+    are disclosed. Every claim is below the standing side. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1423 verified all seventeen packings exactly.
   read_through: '2026-12-25T16:39:24Z'
   results:
   - key: upper-bounds-seventeen-counts
@@ -58134,8 +58136,7 @@ issues:
     of JoostdeWinter/square-packing at 2236f8f613735057a82aeb81a700e8d48ab3f61f, with a
     ten-page note, programs and a second set of programs; GPT-6.3 Astra and Claude Opus
     5.6 are disclosed. The bounds rest on the covering inequality of #1399, which main has
-    reviewed and replayed and not registered. Triage is pending: nothing is retained,
-    checked or registered.
+    reviewed and replayed and not registered. Triage is pending: nothing is retained or registered; the stage 4 review merged in pull request 1431 found no defect, given the covering inequality of #1399.
   read_through: '2026-12-25T16:39:28Z'
   results:
   - key: lower-bounds-seven-counts-strip-contraction
@@ -58146,7 +58147,7 @@ issues:
       ≤ k − 20, and s(k² − 8 − j) > k − j/(2(k − 18.69)) for k ≥ 32 and 5j ≤ k − 19.
     source: body
     not_registered: >-
-      Triage is pending. The source files are not retained. The stage 4 review merged on main in pull request 1431 found no defect: given the covering inequality of #1399, it found each of the seven bounds and both general bounds to follow from the note, as far as one reading of its ten-page proof, an exact recomputation of its arithmetic and a sampling test of its central lemma can establish. No rung is registered and nothing is adopted. The bounds are conditional on the covering inequality of #1399
+      Triage is pending. The source files are not retained. The stage 4 review merged on main in pull request 1431 found no defect: given the covering inequality of #1399, it found each of the seven bounds and both general bounds to follow from the note, as far as one reading of its ten-page proof, an exact recomputation of its arithmetic and a sampling test of its central lemma can establish. It also read in full and ran the source's five programs, among them the interval prover of the cost table. No rung is registered and nothing is adopted. The bounds are conditional on the covering inequality of #1399
       for k ≥ 26, which is itself queued and not registered (think-bqrb). Whether they
       wait for #1399, their kind and scope, the credit, and the order against #1402 and
       T-462 are the owner's (think-pryh).
@@ -58166,8 +58167,7 @@ issues:
     - >-
       that no proof or program had been checked here; the stage 4 review merged in pull
       request 1431 on 24 December had found no defect, given the covering inequality of
-      #1399, by reading the note's proof, recomputing its arithmetic exactly and testing
-      its central lemma by sampling
+      #1399, by reading the note's proof, recomputing its arithmetic exactly and testing its central lemma by sampling, and had read in full and run the source's five programs, among them the interval prover of its cost table
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385);
