@@ -333,9 +333,8 @@ def test_export_synthetic_square_packing_case_v2_records(tmp_path: Path) -> None
     assert report["validation_errors"] == 0
     assert report["claim_only_count"] == 1
     assert report["regularized_count"] == 1
-    # Proved: 358 (k^2-3), 359 (k^2-2), 360 (k^2-1), 1024 (k^2).
-    assert report["by_status"] == {"open": 6, "proved": 4}
-    # Reported proved adds 357 (k^2-4) and 356 (k^2-5).
+    # Proved: 356 (k^2-5), 357 (k^2-4), 358 (k^2-3), 359 (k^2-2), 360 (k^2-1), 1024 (k^2).
+    assert report["by_status"] == {"open": 4, "proved": 6}
     assert report["by_reported_status"] == {"open": 4, "proved": 6}
 
     # Re-parse every written `.md` file from disk and validate against schema.

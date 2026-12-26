@@ -125,6 +125,12 @@ body {
   --site-font-size-sans-base: calc(var(--kpress-font-size-base) * var(--site-font-scale-sans));
   --site-font-size-support: calc(var(--site-font-size-sans-base) * var(--paper-support-scale));
   --site-font-size-note: calc(var(--site-font-size-sans-base) * var(--paper-note-scale));
+  /* Shared frame and corner tokens (`paper-design.md`, Borders and corners):
+     cards, figures, panels, popovers, legends and notices all share square corners
+     and one hairline border. Non-zero radii are reserved for interactive controls
+     (`--kpress-radius-sm`), circular play controls (`50%`), and scrollbar thumbs. */
+  --site-surface-radius: 0;
+  --site-surface-border: 1px solid var(--kpress-doc-border);
   --site-tag-font-size: var(--site-font-size-note);
   --site-tag-leading: 1.45;
   --site-tag-height: calc(var(--site-tag-font-size) * var(--site-tag-leading));
@@ -231,6 +237,93 @@ body {
   --site-table-bleed-from: 74rem;
   --site-table-max: var(--site-results-table-max);
 }
+/* When a page carries KPress's sticky left TOC rail (`min-width: 75rem`), `site.css`
+   below centres the reading column in a three-column grid
+   (`minmax(15rem, 1fr) <col2> minmax(0, 1fr)` with 3rem gaps). Anchoring `.site-wide`
+   blocks flush left (`margin-inline: 0`) left a wide empty band between the TOC and
+   the prose on large displays and overflowed past the right viewport edge. Instead,
+   derive exact left/right bleed from the grid's own tokens (`think-elyj`): stay at
+   least `--site-toc-gap` (3rem) clear of the TOC on the left and `--site-toc-doc-gutter`
+   inside the right edge, bleed left up to `--site-toc-bleed-left-max` as space opens
+   between the TOC and the centred text, and centre symmetrically on the prose column
+   once half the bleed fits in that left margin. */
+@container kpress-doc (min-width: 75rem) {
+  .kpress .kpress-content-with-toc:has(.kpress-toc) .site-page .site-wide:not(.site-cards-frame) {
+    --site-wide-room: max(100%, var(--site-toc-safe-room));
+    --site-toc-block-width: min(var(--site-wide), var(--site-wide-room));
+    --site-toc-bleed-left: min(
+      max(0px, calc((var(--site-toc-block-width) - 100%) / 2)),
+      var(--site-toc-bleed-left-max)
+    );
+    inline-size: var(--site-toc-block-width);
+    margin-inline-end: calc(
+      max(0px, var(--site-toc-block-width) - 100% - var(--site-toc-bleed-left)) *
+      -1
+    );
+    margin-inline-start: calc(var(--site-toc-bleed-left) * -1);
+    max-width: var(--site-toc-block-width);
+  }
+  .kpress
+    .kpress-content-with-toc:has(.kpress-toc)
+    .site-page
+    .site-wide:is(.site-table-wrap, :has(> .site-table-wrap)) {
+    --site-table-grow: max(0px, calc(100cqw - var(--site-table-bleed-from)));
+    --site-table-wide: min(
+      var(--site-table-max),
+      var(--site-wide-room),
+      calc(var(--site-wide) + var(--site-table-grow))
+    );
+    --site-toc-bleed-left: min(
+      max(0px, calc((var(--site-table-wide) - 100%) / 2)),
+      var(--site-toc-bleed-left-max)
+    );
+    inline-size: var(--site-table-wide);
+    margin-inline-end: calc(
+      max(0px, var(--site-table-wide) - 100% - var(--site-toc-bleed-left)) *
+      -1
+    );
+    margin-inline-start: calc(var(--site-toc-bleed-left) * -1);
+    max-width: var(--site-table-wide);
+  }
+  .kpress
+    .kpress-content-with-toc:has(.kpress-toc)
+    .kpress-table-wrap[data-kpress-table-scale="wide"] {
+    --site-wide-room: max(100%, var(--site-toc-safe-room));
+    --site-table-grow: max(0px, calc(100cqw - var(--site-table-bleed-from)));
+    --site-table-wide: min(
+      var(--site-table-max),
+      var(--site-wide-room),
+      calc(var(--site-wide) + var(--site-table-grow))
+    );
+    --site-toc-bleed-left: min(
+      max(0px, calc((var(--site-table-wide) - 100%) / 2)),
+      var(--site-toc-bleed-left-max)
+    );
+    inline-size: var(--site-table-wide);
+    left: 0;
+    margin-inline-end: calc(
+      max(0px, var(--site-table-wide) - 100% - var(--site-toc-bleed-left)) *
+      -1
+    );
+    margin-inline-start: calc(var(--site-toc-bleed-left) * -1);
+    max-width: var(--site-table-wide);
+    min-width: 100%;
+    transform: none;
+    width: var(--site-table-wide);
+  }
+  /* A KPress table wrap nested inside a site wide table wrapper fills its wrapper
+     rather than applying KPress's own wide-table bleed rule a second time. */
+  .kpress .kpress-content-with-toc:has(.kpress-toc) .site-table-wrap .kpress-table-wrap,
+  .kpress
+    .kpress-content-with-toc:has(.kpress-toc)
+    .site-table-wrap
+    .kpress-table-wrap[data-kpress-table-scale="wide"] {
+    inline-size: 100%;
+    margin-inline: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+}
 .site-hero {
   text-align: center;
 }
@@ -248,9 +341,13 @@ body {
    column's own top padding is that token, and its first block, a hero or a document's
    title, brings no margin of its own. */
 @media screen {
+  .kpress-doc {
+    --site-toc-doc-gutter: var(--kpress-doc-gutter);
+  }
   /* Wide blocks use the page container's width. Keep their outer clip at that
      width too; the layout and text wrappers retain the reading-column cap. */
   .kpress-page-main > .kpress-doc:has(.site-page) {
+    --site-toc-doc-gutter: var(--site-reading-gutter);
     max-width: none;
     padding-inline: var(--site-reading-gutter);
   }
@@ -450,8 +547,8 @@ body {
   --site-card-pad-block: 0.9rem;
   --site-card-pad-start: 1rem;
   --site-card-pad-end: 1rem;
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -710,8 +807,8 @@ body {
    cross, Escape, or a click outside. */
 .site-popover {
   background: var(--kpress-doc-bg);
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   box-shadow: 0 0.5rem 2rem var(--site-shadow);
   color: var(--kpress-doc-text);
   font-family: var(--kpress-font-sans);
@@ -1010,7 +1107,7 @@ body {
   line-height: 0;
 }
 /* Heading capitals and tracking belong to words, not mathematical variables. */
-.site-page :where(h1, h2, h3, h4) .kpress-math {
+.site-page :where(h1, h2, h3, h4, th) .kpress-math {
   font-variant-caps: normal;
   letter-spacing: normal;
   text-transform: none;
@@ -1084,6 +1181,9 @@ body {
   font-size: var(--site-font-size-control);
   font-weight: var(--site-font-weight-sans-light);
   margin-block: var(--site-table-space) 0.5rem;
+}
+.site-table-tools[hidden] {
+  display: none;
 }
 @media screen {
   .kpress-table-wrap,
@@ -1584,8 +1684,8 @@ body {
    framed as a card or a case's note is, so it reads as a key and not as more of the bar
    above the table, where it stood until 2026-10-04 (the owner). */
 .site-rung-legend {
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   color: var(--site-support-color);
   display: grid;
   font-family: var(--kpress-font-sans);
@@ -1716,7 +1816,7 @@ body {
    after a formula, where with the last piece a box 148 of 214 widths had one. A News
    item's prose takes the same rule: at 390 pixels the 19-square entry's formula had sent
    its period to a line of its own. */
-:is(.site-results .site-col-result, .site-news-prose)
+:is(.site-results .site-col-result, .site-news-prose, .site-asym-formula)
 :is(.kpress-math-inline, .katex-html > .base:last-child) {
   display: inline;
 } /* A result's records, its case link, the register, its evidence, source and reviews,
@@ -3642,18 +3742,40 @@ html[data-site-nav-enhanced="true"]
    reading column on the page once the pane is wide enough, so the text sits under the
    centred navigation rather than drifting left of it. The two outer tracks share the
    spare width: the rail's never drops below its own 15rem, so on a pane too narrow to
-   centre, the column simply sits as close to centre as the rail allows. */
+   centre, the column simply sits as close to centre as the rail allows. The shared
+   `--site-toc-*` geometry tokens drive both the grid tracks and the wide-bleed rules
+   above so left/right bleed stays exact by construction (`think-elyj`). */
 @container kpress-doc (min-width: 75rem) {
   .kpress .kpress-content-with-toc:has(.kpress-toc) {
-    grid-template-columns:
-      minmax(15rem, 1fr)
-      min(calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)), calc(100cqw - 20rem))
-      minmax(0, 1fr);
+    --site-toc-rail: 15rem;
+    --site-toc-gap: 3rem;
+    --site-toc-col2: min(
+      calc(var(--kpress-measure) + 2 * var(--kpress-column-inset)),
+      calc(100cqw - 20rem)
+    );
+    --site-toc-left-track: max(
+      var(--site-toc-rail),
+      calc(
+        (100cqw - 2 * var(--site-toc-doc-gutter) - var(--site-toc-col2) - 2 * var(--site-toc-gap)) /
+        2
+      )
+    );
+    --site-toc-bleed-left-max: calc(
+      var(--site-toc-left-track) -
+      var(--site-toc-rail) +
+      var(--kpress-column-inset)
+    );
+    --site-toc-safe-room: max(
+      0px,
+      calc(100cqw - 2 * var(--site-toc-doc-gutter) - var(--site-toc-rail) - var(--site-toc-gap))
+    );
+    column-gap: var(--site-toc-gap);
+    grid-template-columns: minmax(var(--site-toc-rail), 1fr) var(--site-toc-col2) minmax(0, 1fr);
     justify-content: stretch;
   }
   .kpress .kpress-content-with-toc:has(.kpress-toc) > .kpress-toc {
     grid-column: 1;
-    inline-size: 15rem;
+    inline-size: var(--site-toc-rail);
     justify-self: start;
   }
 }
@@ -4008,8 +4130,8 @@ html[data-site-nav-enhanced="true"]
 .site-filter-trigger,
 .site-filter-options button {
   align-items: center;
-  border: 1px solid var(--kpress-doc-border);
-  border-radius: 0;
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
   color: var(--kpress-doc-text);
   cursor: pointer;
   display: flex;
@@ -4265,4 +4387,260 @@ html[data-site-nav-enhanced="true"]
 .kpress .site-navigation-copy {
   font-family: var(--kpress-font-prose);
   font-weight: 400;
+}
+
+/* ---------- Asymptotics & General Theorems (`asymptotics.html`) ---------- */
+.site-asym-figure {
+  margin-block: 1.5rem;
+}
+/* On a phone a figure keeps the width its labels need and scrolls in its own box. */
+.site-asym-scroll {
+  overflow-x: auto;
+}
+.site-asym-svg {
+  background: var(--kpress-doc-bg);
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
+  display: block;
+  height: auto;
+  min-width: 40rem;
+  width: 100%;
+}
+.site-asym-figure figcaption {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-font-size-note);
+  font-weight: var(--site-font-weight-sans-light);
+  margin-block-start: 0.55rem;
+}
+.site-asym-svg .asym-axis {
+  stroke: var(--kpress-doc-text);
+  stroke-width: 1.25;
+}
+.site-asym-svg .asym-grid {
+  stroke: var(--kpress-doc-border);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-tick {
+  stroke: var(--kpress-doc-muted);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-brace {
+  stroke: var(--kpress-doc-accent);
+  stroke-width: 2;
+}
+.site-asym-svg .asym-jump {
+  stroke: var(--site-bound-upper);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.8;
+}
+.site-asym-svg .asym-zone-s {
+  fill: color-mix(in oklch, var(--kpress-doc-accent) var(--site-chip-tint), transparent);
+}
+.site-asym-svg .asym-zone-cstar {
+  fill: color-mix(in oklch, var(--site-bound-upper) var(--site-chip-tint), transparent);
+}
+.site-asym-svg .asym-curve-accent {
+  fill: none;
+  stroke: var(--kpress-doc-accent);
+  stroke-width: 2.2;
+}
+.site-asym-svg .asym-curve-upper {
+  fill: none;
+  stroke: var(--site-bound-upper);
+  stroke-width: 2.2;
+}
+.site-asym-svg .asym-curve-lower {
+  fill: none;
+  stroke: var(--site-bound-lower);
+  stroke-width: 2.2;
+}
+.site-asym-svg .asym-curve-muted {
+  fill: none;
+  stroke: var(--kpress-doc-muted);
+  stroke-width: 1.5;
+}
+.site-asym-svg .asym-dot-accent {
+  fill: var(--kpress-doc-accent);
+}
+.site-asym-svg .asym-dot-upper {
+  fill: var(--site-bound-upper);
+}
+.site-asym-svg .asym-dot-lower {
+  fill: var(--site-bound-lower);
+}
+.site-asym-svg .asym-dot-muted {
+  fill: var(--kpress-doc-muted);
+}
+.site-asym-svg .asym-leader {
+  fill: none;
+  stroke: var(--kpress-doc-muted);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-leader-upper {
+  fill: none;
+  stroke: var(--site-bound-upper);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-leader-lower {
+  fill: none;
+  stroke: var(--site-bound-lower);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-leader-accent {
+  fill: none;
+  stroke: var(--kpress-doc-accent);
+  stroke-width: 1;
+}
+.site-asym-svg .asym-dot-open {
+  fill: var(--kpress-doc-bg);
+  stroke: var(--site-bound-upper);
+  stroke-width: 2;
+}
+.site-asym-svg .asym-dot-err {
+  fill: var(--kpress-doc-bg);
+  stroke: var(--site-new-result);
+  stroke-width: 2.2;
+}
+.site-asym-svg text {
+  font-family: var(--kpress-font-sans);
+  font-size: 11px;
+  font-weight: var(--site-font-weight-sans-light);
+}
+.site-asym-svg .asym-var {
+  font-style: italic;
+}
+.site-asym-svg .asym-sym {
+  font-family: "KPress Math Text Sans", KaTeX_Main, serif;
+  font-style: normal;
+}
+.site-asym-svg .asym-greek {
+  font-family: "KPress Math Text Sans", KaTeX_Math, serif;
+  font-style: italic;
+}
+.site-asym-svg .asym-sup,
+.site-asym-svg .asym-sub {
+  font-size: 8px;
+}
+.site-asym-svg .asym-label {
+  fill: var(--kpress-doc-text);
+}
+.site-asym-svg .asym-label-muted,
+.site-asym-svg .asym-annot-muted {
+  fill: var(--kpress-doc-muted);
+}
+.site-asym-svg .asym-annot-upper {
+  fill: var(--site-bound-upper);
+  font-weight: var(--site-font-weight-sans-bold);
+}
+.site-asym-svg .asym-annot-lower {
+  fill: var(--site-bound-lower);
+  font-weight: var(--site-font-weight-sans-bold);
+}
+.site-asym-svg .asym-annot-s {
+  fill: var(--kpress-doc-accent);
+  font-weight: var(--site-font-weight-sans-bold);
+}
+.site-asym-svg .asym-annot-err {
+  fill: var(--site-new-result);
+  font-weight: var(--site-font-weight-sans-bold);
+}
+.site-asym-formula {
+  font-weight: var(--site-font-weight-sans-medium);
+  margin-block-end: 0.2rem;
+}
+.kpress .site-asym-table :is(th, td) {
+  min-width: 0;
+  padding-inline: 0.28rem;
+}
+.kpress .site-asym-table .site-asym-chip {
+  overflow-wrap: normal;
+  white-space: nowrap;
+  word-break: normal;
+}
+.kpress .site-asym-table .site-asym-chip-wrap {
+  line-height: var(--paper-heading-leading);
+  overflow-wrap: normal;
+  padding-block: 0.15em;
+  text-align: left;
+  white-space: normal;
+  word-break: normal;
+}
+.kpress .site-asym-table td.site-asym-theme {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-tag-font-size);
+  font-weight: var(--site-font-weight-sans-medium);
+  line-height: var(--paper-heading-leading);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.kpress .site-table td.site-asym-authors {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.kpress .site-asym-staircase :is(th, td) {
+  min-width: 0;
+  padding-inline: 0.45rem;
+}
+.kpress .site-asym-staircase th[scope="row"] {
+  white-space: nowrap;
+}
+.site-popover .site-detail .kpress-math-display {
+  margin-block: 0.45rem;
+}
+.site-asym-overline {
+  text-decoration: overline;
+}
+.site-asym-rungs {
+  align-items: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.site-asym-notes-row {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  margin-block-start: 0.35rem;
+}
+.site-asym-row-links {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-font-size-control);
+  font-weight: var(--site-font-weight-sans-light);
+}
+.site-asym-notes-trigger {
+  color: var(--site-support-color);
+  font-family: var(--kpress-font-sans);
+  font-size: var(--site-font-size-control);
+  font-weight: var(--site-font-weight-sans-medium);
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+  transition: var(--site-hover-transition);
+}
+.kpress .site-table tbody tr[data-row-popover]:is(:hover, :focus-visible) .site-asym-notes-trigger,
+.site-row-open:is(:hover, :focus-visible) .site-asym-notes-trigger {
+  color: var(--kpress-doc-accent);
+}
+.site-asym-callout {
+  background: var(--kpress-doc-bg);
+  border: var(--site-surface-border);
+  border-radius: var(--site-surface-radius);
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+}
+.kpress .site-asym-callout > h3 {
+  font-family: var(--kpress-font-sans);
+  font-size: 0.95rem;
+  font-weight: var(--site-font-weight-sans-medium);
+  margin-block: 0 0.5rem;
+}
+.kpress .site-asym-callout > ul {
+  margin-block: 0;
+  padding-inline-start: 1.2rem;
+}
+.kpress .site-asym-callout li {
+  margin-block: 0.45rem;
 }

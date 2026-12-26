@@ -840,7 +840,7 @@ def case_section(result: Result, overview: Overview, cases: Sequence[int]) -> st
             '<h3 class="site-result-heading">Asymptotic scope</h3>'
             '<p class="site-result-note">This result states an asymptotic theorem rather '
             "than a bound at a finite set of counts; see the "
-            '<a href="frontier.html">frontier survey</a> and '
+            '<a href="asymptotics.html">Asymptotic Frontier</a> and '
             f"{_path_link(FRONTIER / 'asymptotic-waste-bounds.yaml')}.</p></section>"
         )
     in_corpus = [n for n in cases if n in overview.cases]
@@ -857,8 +857,8 @@ def case_section(result: Result, overview: Overview, cases: Sequence[int]) -> st
         parts.append(
             f'<p class="site-result-note">Beyond the {len(overview.cases)}-case corpus, '
             f"this result covers {len(beyond)} {plural} "
-            f"({math_html(f'n = {compress(beyond)}')}); individual case records above "
-            f"{horizon} are not yet materialized.</p>"
+            f"({math_html(f'n = {compress(beyond)}')}); individual complete case "
+            f"records (n-NNN.md) above {horizon} are not yet in the tracked corpus.</p>"
         )
     if not parts:
         raise SystemExit(f"{result.id}: scope has no cases")
@@ -1123,8 +1123,10 @@ def links_section(result: Result, overview: Overview, cases: Sequence[int]) -> s
     in_corpus = [n for n in cases if n in overview.cases]
     record = result.record
     site: list[str] = []
-    if not in_corpus or is_broad(in_corpus):
-        site.append(_link("frontier.html", "Frontier Survey"))
+    if record["scope"].get("asymptotic"):
+        site.append(_link("asymptotics.html", "Asymptotic Frontier"))
+    elif not in_corpus or is_broad(in_corpus):
+        site.append(_link("frontier.html", "Finite Frontier"))
     else:
         for n in in_corpus:
             site.append(_link(case_url(n), f"Case record, {math_html(f'n = {n}')}"))

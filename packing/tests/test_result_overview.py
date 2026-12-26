@@ -815,13 +815,27 @@ def test_beyond_horizon_results_render_without_dead_case_links(
     overview: overview_data.Overview, bodies: dict[str, str]
 ) -> None:
     """Beyond-horizon results (T-442..T-444) render a clean summary note and zero dead
-    cases/<n>.html links for counts above the 324-case materialized corpus."""
+    cases/<n>.html links for counts above the 324-case tracked proof-record corpus."""
     for result_id in ("T-442", "T-443", "T-444"):
         body = bodies[result_id]
-        assert "not yet materialized" in body
+        assert "not yet in the tracked corpus" in body
         assert "cases/354.html" not in body
         assert "cases/477.html" not in body
         assert 'href="frontier.html"' in body
+        result_overview.check_links(result_id, body, overview)
+
+
+def test_asymptotic_result_pages_link_to_asymptotics_page(
+    overview: overview_data.Overview, bodies: dict[str, str]
+) -> None:
+    """E23: asymptotic results point readers at asymptotics.html, not frontier.html."""
+    for result_id in ("T-491", "T-494", "T-499", "T-500"):
+        body = bodies[result_id]
+        assert '<a href="asymptotics.html">Asymptotic Frontier</a>' in body
+        assert '<a href="frontier.html">frontier survey</a>' not in body
+        links = body.split('class="site-result-section site-result-links"', 1)[1]
+        assert '<a href="asymptotics.html">Asymptotic Frontier</a>' in links
+        assert '<a href="frontier.html">Finite Frontier</a>' not in links
         result_overview.check_links(result_id, body, overview)
 
 
@@ -1004,6 +1018,7 @@ def test_every_site_link_is_a_served_page_and_a_real_fragment(
                 assert not fragment or fragment in cases, href
             else:
                 assert page in {
+                    render_overview.ASYMPTOTICS_PAGE,
                     overview_sections.LOWER_BOUNDS_PAPER,
                     overview_sections.OPTIMALITY_PAPER,
                 }, href

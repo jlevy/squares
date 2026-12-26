@@ -39,7 +39,7 @@ def test_canonical_atlas_targets_keep_every_tile_addressable_without_scripts() -
     # reveals hidden tiles or hides a button that needs the script.
     fallback = grid.split("<noscript>", 1)[1].split("</noscript>", 1)[0]
     assert fallback == (
-        '<p><a href="frontier.html">Every packing and bound in the frontier survey</a></p>'
+        '<p><a href="frontier.html">Every packing and bound in the finite frontier</a></p>'
     )
     tiles = grid.split('<div class="site-atlas-cells"', 1)[1].split("<noscript>", 1)[0]
     assert " hidden" not in tiles

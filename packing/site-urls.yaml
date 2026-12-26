@@ -77,6 +77,14 @@ urls:
   lastmod: '2026-10-22'
   status: live
   pattern: assets/(?:css/[a-zA-Z0-9_-]+\.[0-9a-f]{16}\.css|js/[a-zA-Z0-9_-]+\.[0-9a-f]{16}\.js|fonts/[a-zA-Z0-9_-]+\.[0-9a-f]{16}\.woff2)
+- path: asymptotics.html
+  canonical: asymptotics.html
+  kind: page
+  generator: devtools.render_overview:render_all
+  producer: overview
+  first_published: '2026-12-17'
+  lastmod: '2026-12-17'
+  status: live
 - path: atlas-data/frontier-cases-325-1024.json
   canonical: atlas-data/frontier-cases-325-1024.json
   kind: asset-file

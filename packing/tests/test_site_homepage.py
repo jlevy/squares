@@ -810,7 +810,7 @@ def results_navigation_seen(browser: Any) -> dict[int, dict[str, Any]]:
             initial = page.evaluate(STATE)
             all_results = page.locator("a[data-all-results]")
             sync_api.expect(all_results).to_have_text(
-                re.compile("^All Results$", re.IGNORECASE)
+                re.compile("^Results Table$", re.IGNORECASE)
             )
             bounds = all_results.bounding_box()
             assert bounds is not None
@@ -822,7 +822,7 @@ def results_navigation_seen(browser: Any) -> dict[int, dict[str, Any]]:
             destination = f"{origin}results.html?s=4#all-results"
             sync_api.expect(page).to_have_url(destination)
             sync_api.expect(
-                page.get_by_role("heading", name="All Results", exact=True)
+                page.get_by_role("heading", name="Results Table", exact=True)
             ).to_be_visible()
             sync_api.expect(page.locator("#all-results")).to_be_in_viewport()
             keyboard_destination = page.url

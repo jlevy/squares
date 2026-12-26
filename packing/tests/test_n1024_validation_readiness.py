@@ -293,7 +293,7 @@ def test_frontier_counts_and_screen_excluded_ready_for_n1024() -> None:
         for entry in entries_325_1024
         if "E-nagamochi-lower" in entry["verified_lower_bound"]["evidence"]
     )
-    assert (verified_open_325_1024, reported_open_325_1024, nagamochi_325_1024) == (644, 616, 0)
+    assert (verified_open_325_1024, reported_open_325_1024, nagamochi_325_1024) == (588, 588, 0)
 
     c324 = validate.FRONTIER_COUNTS["n=1..324"]
     assert c324 == (203, 196, 0)
@@ -302,6 +302,6 @@ def test_frontier_counts_and_screen_excluded_ready_for_n1024() -> None:
         c324[1] + reported_open_325_1024,
         c324[2] + nagamochi_325_1024,
     )
-    assert expected_1024 == (847, 812, 0)
+    assert expected_1024 == (791, 784, 0)
     assert validate.FRONTIER_COUNTS["n=1..1024"] == expected_1024
     assert validate.SCREEN_EXCLUDED["n=1..1024"] == ()
