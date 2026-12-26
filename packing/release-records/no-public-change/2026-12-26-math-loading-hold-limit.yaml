@@ -1,0 +1,28 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/check_math_loading.py
+  - packing/devtools/probes/check_math_loading/early_events.js
+  - packing/devtools/probes/check_math_loading/hold_fonts.js
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-lower-bounds-explainer.pdf
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-optimality-review.pdf
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/n11-threshold-bound-review.pdf
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+  - papers/square-packing-methods-survey.pdf
+reason: >-
+  The browser check of delayed math fonts holds them for at most 2.4 seconds, inside the
+  three seconds the page itself waits before it shows native MathML, and sends its early
+  input from inside the page (think-gmle). Only the check changes: no page, script, style,
+  font, manuscript or paper output differs, and all four papers keep their current versions
+  (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).

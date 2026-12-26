@@ -6,6 +6,7 @@ one per test below; each script loads the probe files it tests.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -22,6 +23,10 @@ from devtools.check_math_loading import (
 )
 
 NODE = Path(__file__).resolve().parent / "node" / "math_loading"
+KPRESS_MATH_RUNTIME = (
+    Path(__file__).resolve().parents[2]
+    / "vendor/kpress/src/kpress/format/static/katex/katex-math-runtime.js"
+)
 
 
 def run_node(script: str) -> None:
@@ -148,6 +153,24 @@ def test_a_vacuous_or_incomplete_probe_cannot_pass() -> None:
 
 def test_font_hold_intercepts_both_apis_without_a_fontfaceset_global() -> None:
     run_node("font-hold.mjs")
+
+
+def test_the_font_hold_ends_before_the_page_recovers_on_its_own() -> None:
+    """Past the runtime's own wait, native MathML is the intended result and not a fault."""
+    runtime = KPRESS_MATH_RUNTIME.read_text(encoding="utf-8")
+    wait = re.search(r"\bFACE_WAIT_MS = (\d+);", runtime)
+    assert wait is not None
+    assert int(wait[1]) >= check_math_loading.HOLD_LIMIT_MS + 500
+
+
+def test_early_input_after_the_hold_is_reported_and_not_passed() -> None:
+    report = clean_report()
+    report["timing"] = {"earlyEventsCompleted": 2300.0, "released": 2400.0}
+    assert loading_findings(report) == []
+    report["timing"] = {"earlyEventsCompleted": 2500.0, "released": 2400.0}
+    assert loading_findings(report) == [
+        "the font hold ended before the early input was complete"
+    ]
 
 
 def test_required_fonts_split_families_and_include_hidden_staging() -> None:

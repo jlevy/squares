@@ -86,6 +86,11 @@ class LoadingReport(TypedDict):
 #: delivery, while remaining well below the runtime's failure-recovery timeout.
 OBSERVATION_MS = 200
 
+#: The longest the probe holds fonts, from the page's first request. It must stay under the
+#: runtime's own `FACE_WAIT_MS` (3,000 ms), after which native MathML is the intended result;
+#: the margin covers the layout a render does between starting its wait and asking for a font.
+HOLD_LIMIT_MS = 2400
+
 
 #: Installed before parsing, after `MATH_LIBRARY_INIT`: samples animation frames, so hidden
 #: staging nodes do not count as a paint (`probes/check_math_loading/first_paint.js`).
@@ -93,7 +98,9 @@ FIRST_PAINT_SCRIPT = applied(probe(PROBES, "check_math_loading/first_paint"))
 
 #: Installed before parsing: holds successful font loads until released
 #: (`probes/check_math_loading/hold_fonts.js`).
-HOLD_FONTS_SCRIPT = applied(probe(PROBES, "check_math_loading/hold_fonts"))
+HOLD_FONTS_SCRIPT = applied(
+    probe(PROBES, "check_math_loading/hold_fonts"), {"holdMs": HOLD_LIMIT_MS}
+)
 
 EARLY_EVENTS = probe(PROBES, "check_math_loading/early_events")
 READOUTS = probe(PROBES, "check_math_loading/readouts")
@@ -113,6 +120,10 @@ def loading_findings(report: LoadingReport) -> list[str]:
         findings.append("the font probe checked no rendered glyphs")
     if report["sliders"] == 0:
         findings.append("the early-input control exercised no sliders")
+    timing = report.get("timing", {})
+    completed, released = timing.get("earlyEventsCompleted"), timing.get("released")
+    if completed is not None and released is not None and completed > released:
+        findings.append("the font hold ended before the early input was complete")
     if report["early_math"] is not None:
         findings.append(f"math appeared before font readiness: {report['early_math']}")
     if report["fallback"] is not None:
@@ -220,7 +231,7 @@ def check_loading(
             page.add_init_script(MATH_LIBRARY_INIT)
             page.add_init_script(FIRST_PAINT_SCRIPT)
             url = page_url(path)
-            page.goto(url, wait_until="domcontentloaded")
+            page.goto(url, wait_until="commit")
             targets: list[EarlyTarget] = page.evaluate(EARLY_EVENTS)
             page.set_viewport_size({"width": max(1, width - 1), "height": 720})
             page.set_viewport_size({"width": width, "height": 720})
