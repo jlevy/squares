@@ -5,16 +5,17 @@ title: "Get Stack #1339 merge-ready: rebase, address reviews D/E/E/D/F"
 kind: task
 status: open
 priority: 1
-version: 4
+version: 5
 labels: []
 dependencies: []
 parent_id: is-01mapr4a3hdbt56x1tyz9a6nzg
 child_order_hints:
   - is-01maqdhkm1penp4vpzx28x36rm
 created_at: 2026-12-25T19:48:35.170Z
-updated_at: 2026-12-25T21:08:45.267Z
+updated_at: 2026-12-26T05:02:22.978Z
 ---
 
 ## Notes
 
-Stack rebased on main cc75b65483 and pushed: #1274 77e2a736c7, #1335 03b515c310, #1336 7648898057, #1337 0ba90dc958, #1338 049befc6e5. Findings fixed or deferred (think-dbxe, think-u57y, think-mj1g, think-6k5p); dispositions posted. Hosted CI green on four heads; #1336 needs one re-run of failed jobs (sweeps: 503 fetching uv; font-loading webkit: think-gmle, also red on main), which the session cannot start (403). Do not merge without the owner's word.
+2026-12-26: merge-ready. Stack rebased on main 64160cf451 and pushed: #1274 78e29d9572, #1335 f0d878a9d2, #1336 a6da89790b, #1337 48acf4537e, #1338 668c0cd695. Hosted CI is green on all five heads, all five are mergeable/clean, and no review threads are open. Findings fixed or deferred (think-dbxe, think-u57y, think-mj1g, think-6k5p); dispositions posted. The font-loading (webkit) failure is fixed on #1335 (think-gmle).
+Remaining: the owner's confirmation to merge, then merge L1 to L5 with merge commits and move the plan spec to specs/done/. Do not merge without the owner's word.
