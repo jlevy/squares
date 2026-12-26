@@ -1752,7 +1752,7 @@ governed by distinct proof methods:
   reports explicit upper bounds $W_2(L) \le 36\thinspace L^{2/3}$ for
   $L \ge 4{,}000{,}000^3$, $W_3(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$, and
   unrestricted $W(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$, awaiting intake and
-  Stage 4 review.)
+  independent review.)
 - **Lower bounds by geometric chains, Fourier rigidity, smooth kernels, and Sobolev
   stability.** Roth and Vaughan (1978) introduced a purely geometric path-and-chain
   argument (splitting connecting strips around “good” squares of tilt $\le 10^{-10}$
@@ -1793,10 +1793,12 @@ governed by distinct proof methods:
   and `T-442` ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at
   `V3/C3`, with unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`,
   values cross-confirmed via `T-442`); `T-464` registered $s(30) = 6$ ($k = 6, c = 6$)
-  at `V3/C2/S5`; and `T-458` and `T-462` (`V3/C2`) added uniform $c = 8$ contraction
-  lower bounds, joined by unregistered exact reviews for `#1399` ($k \ge 24$, native
-  Lean evaluations replayed locally) and `#1416` ($k = 22$, complete local C checker
-  replay). `#1405` and a later Lean release report $k = 23$; neither has been checked
+  at `V3/C2/S5` (with Vachharajani `T-530` reporting $s(43) = 7$ at `V0/C0`); and
+  `T-458` and `T-462` (`V3/C2`) added uniform $c = 8$ contraction lower bounds alongside
+  Vachharajani’s reported `T-531` ($s(248) = 16$, `V0/C0`), joined by unregistered exact
+  reviews for `#1399` ($k \ge 24$, native Lean evaluations replayed locally) and `#1416`
+  ($k = 22$, complete local C checker replay).
+  `#1405` and Vachharajani’s `#1444` release report $k = 23$; neither has been checked
   here.
 - **Effective constants versus asymptotic exponents, and transience of finite
   families.** Because compactness proofs yield no numerical $c$ or starting threshold

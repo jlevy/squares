@@ -111,11 +111,14 @@ The most significant since August 2026:
   registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$
   ([T-437, T-439, T-442, T-443](packing/frontier/RESULTS.md), with Vachharajani’s
   unbuilt Lean cells $k = 19\ldots 21$ registered as
-  [T-444](packing/frontier/RESULTS.md) at `V0/C1`), and added uniform $c = 8$ shrinkage
-  lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`), joined by
-  unregistered exact reviews for `#1399` ($k \ge 24$, native Lean evaluations replayed
-  locally) and `#1416` ($k = 22$, complete local C checker replay).
-  `#1405` and a later Lean release report $k = 23$; neither has been checked here.
+  [T-444](packing/frontier/RESULTS.md) at `V0/C1`), added uniform $c = 8$ shrinkage
+  lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`) and Vachharajani’s
+  reported Lean proofs of $s(43) = 7$ and $s(248) = 16$
+  ([T-530, T-531](packing/frontier/RESULTS.md), `V0/C0`), joined by unregistered exact
+  reviews for `#1399` ($k \ge 24$, native Lean evaluations replayed locally) and `#1416`
+  ($k = 22$, complete local C checker replay).
+  `#1405` and Vachharajani’s `#1444` release report $k = 23$; neither has been checked
+  here.
 - **Seventeen, eighteen, and nineteen squares settled:** on 15 December 2026 DrTorkal
   proved that John Bidwell’s 1998 packing is optimal, establishing
   $s(17) = 4.67553009360455\ldots$ at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
