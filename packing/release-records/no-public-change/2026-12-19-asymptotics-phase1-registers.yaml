@@ -1,0 +1,26 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/validate_schemas.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-lower-bounds-explainer.pdf
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-optimality-review.pdf
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/n11-threshold-bound-review.pdf
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+  - papers/square-packing-methods-survey.pdf
+reason: >-
+  Adds cross-register validation in packing/devtools/validate_schemas.py for the
+  asymptotic-waste-bounds, general-theorems, and open-questions registers
+  (think-kpvh, PR #1335). Alters no paper manuscript, figure, renderer, or public
+  paper output; all four papers keep their current versions (v0.4.36, v0.1.11,
+  v0.1.4, and v0.2.7).

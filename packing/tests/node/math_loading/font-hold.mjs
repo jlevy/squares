@@ -39,7 +39,18 @@ const document = {
 Object.assign(globalThis, { document });
 assert.equal("FontFaceSet" in globalThis, false);
 
-/** @type {() => void} */ (probe("devtools/probes/check_math_loading/hold_fonts.js"))();
+/** @type {{ callback: () => void, delay: number }[]} */
+const timers = [];
+Object.assign(globalThis, {
+  /** @param {() => void} callback @param {number} delay */
+  setTimeout(callback, delay) {
+    timers.push({ callback, delay });
+  },
+});
+const hold = /** @type {(options: { holdMs: number }) => void} */ (
+  probe("devtools/probes/check_math_loading/hold_fonts.js")
+);
+hold({ holdMs: 2400 });
 /** @type {{ heldLoads: number, timing: { firstFontCall: number|null, firstHeldLoad: number|null, domContentLoaded: number|null, released: number|null }, release(): void, nativeLoad(spec: string): Promise<unknown> }} */
 const control = Reflect.get(globalThis, "__mathLoadControl");
 const FontFace = Reflect.get(globalThis, "FontFace");
@@ -78,6 +89,14 @@ control.release();
 assert.equal(typeof control.timing.released, "number");
 await Promise.all(requests);
 assert.equal(matchedDone, true);
+const released = control.timing.released;
+assert.deepEqual(
+  timers.map(({ delay }) => delay),
+  [2400],
+  "one limit, counted from the first request",
+);
+timers[0]?.callback();
+assert.equal(control.timing.released, released, "the limit cannot move an earlier release");
 assert.equal(document.fonts.check("16px missing", "x"), false);
 assert.deepEqual(calls, [
   ["set", "12px test"],
@@ -85,3 +104,13 @@ assert.deepEqual(calls, [
   ["set", "16px test"],
   ["face", "face argument"],
 ]);
+
+// Without a release from outside, the limit alone ends the hold.
+hold({ holdMs: 2400 });
+/** @type {typeof control & { released: boolean }} */
+const limited = Reflect.get(globalThis, "__mathLoadControl");
+const late = document.fonts.load("14px test");
+assert.equal(limited.released, false);
+timers[1]?.callback();
+assert.equal(limited.released, true);
+await late;
