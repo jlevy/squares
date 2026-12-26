@@ -4,7 +4,8 @@
 known result on the square packing problem**, including the many new results since
 August 2026, several of them first found here and since built on by many others.
 Its atlas lists the best known packing and the current upper and lower bounds for every
-case $n = 1\ldots324$, each with its source and credit.
+case $n = 1\ldots1{,}024$ (with complete case records for $n = 1\ldots324$), each with
+its source and credit.
 It also includes documentation, papers, tools, and agent-based third-party validation
 that rates how far each new result has been verified.
 Its homepage links every other major resource on square packing.
@@ -12,10 +13,11 @@ All of it is generated from the record in this repository.
 
 **On the website:** [News](https://squaremath.org/news.html) ·
 [Changelog](https://squaremath.org/changelog.html) ·
-[Atlas](https://squaremath.org/atlas.html) ·
-[Results](https://squaremath.org/results.html) ·
-[Frontier Survey](https://squaremath.org/atlas.html#the-frontier-survey) ·
-[Explanations](https://squaremath.org/papers.html) ·
+[Visual Atlas](https://squaremath.org/atlas.html) ·
+[Finite Frontier](https://squaremath.org/frontier.html) ·
+[Asymptotic Frontier](https://squaremath.org/asymptotics.html) ·
+[Results Table](https://squaremath.org/results.html) ·
+[Papers](https://squaremath.org/papers.html) ·
 [About](https://squaremath.org/about.html)
 
 [![The best known packings of n = 1 to 324 unit squares, one row for each perfect square, from the atlas on The Squares Project website](docs/images/atlas-triangle-1-324.png)](https://squaremath.org/)
@@ -52,9 +54,26 @@ proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
 The website lists the [recent results](https://squaremath.org/#recent-results) and
 [every result](https://squaremath.org/results.html), this project’s and others’, each
 with its credit and
-[verification rating](https://squaremath.org/results.html#verification-ladders).
+[verification rating](https://squaremath.org/verification.html#verification-ladders).
 The most significant since August 2026:
 
+- **Asymptotic and general-theorem frontier
+  ([Asymptotic Frontier](https://squaremath.org/asymptotics.html)):** complementing the
+  finite $n \le 1{,}024$ frontier (with complete case records through $n = 324$), the
+  site tracks large-`n` bounds on wasted space $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$
+  (Karakuş review-audited Lean lower bound with ineffective constant; Bui 2025 and
+  McClenagan 2024 thesis / February 2026 arXiv unrefereed, unformalized `V3/C1` upper
+  bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş
+  review-audited Lean lower bound; Hosono’s unformalized uniform
+  $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$, review-audited with clean-room
+  checks, unregistered), above-integer excess $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s
+  `#1245` lower bound, audited math with Lean replay pending), structural theorems
+  (`T-417`–`T-420` closing $s(17)$ at `V3/C3` with $D^6$ moduli and minimal-polynomial
+  splitting-field Galois group $S_{18}$), open questions, and documented historical
+  errata. None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4`
+  record (mechanized evidence, two retained adversarial reviews, and a retained human
+  oversight record), and separately all 2025–2026 asymptotic bounds are unrefereed
+  preprints or repositories.
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
   Astra-assisted proof
@@ -69,37 +88,51 @@ The most significant since August 2026:
   The [case record](packing/frontier/n-011.md) and
   [review](docs/project/reviews/review-2026-09-29-n11-optimality.md) state what the
   confirmation depends on.
-- **An infinite family of exact values:** Evan Daniel proved $s(k^2 - 3) = k$ for every
-  $k \ge 6$ ([T-064](packing/frontier/RESULTS.md)), and the exact values $s(21) = 5$,
-  $s(32) = 6$, $s(45) = 7$ and $s(60) = 8$
-  ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)), independently of this
-  project. His $s(k^2 - 4) = k$ for every $k \ge 5$
-  ([T-081](https://squaremath.org/result/t-081.html)) added nine reported bounds,
-  $n = 96, 117, \ldots, 320$. The family awaits a full replay here.
-  Benjamin Greff independently established $s(96) = 10$
-  ([T-191](https://squaremath.org/result/t-191.html)).
-- **A reported family for deficit five:** Mohsen Khalili and Sara Gharabaghi report
-  $s(k^2 - 5) = k$ for every integer $k \ge 7$, adding reported bounds for eight open
-  counts, from $116$ to $319$. The project records it at V0/C1 pending a full replay
-  ([T-298](https://squaremath.org/result/t-298.html)).
-- **Seventeen squares reported proved:** on 12 October 2026 two proofs were published,
-  by separate routes, that John Bidwell’s 1998 packing is optimal, so that
-  $s(17) = 4.67553009360455\ldots$. Marc Leonard Overbeck (Kleddamag) published what he
-  calls a candidate proof, one that holds if the 210 obligations it lists hold
-  ([T-153](packing/frontier/RESULTS.md),
-  [#557](https://github.com/jlevy/squares/issues/557)); its README says the mathematics,
-  engines, certificates, checkers, reviews and text were produced by AI systems under
-  his direction, Codex (OpenAI) and Claude (Anthropic).
-  Oscar Fitzharding (ofitzharding) published a Lean 4 proof that leaves no premise open
-  within its stated trust boundary ([T-154](packing/frontier/RESULTS.md),
-  [#565](https://github.com/jlevy/squares/issues/565)); its README says the project “was
-  developed with substantial assistance from Claude and Codex”.
-  The project has partly replayed T-153, which remains at V0/C1. T-154 is at V3/C1 based
-  on the inspected source build, with independent confirmation of the complete build
-  pending. The [case record](packing/frontier/n-017.md) keeps the verified bracket with
-  Guzhou0806’s lower bound $s(17) > 4.66044275$ ([T-093](packing/frontier/RESULTS.md))
-  and the upper bound of Bidwell’s packing, certified exactly from Overbeck’s rational
-  witness ([T-065](packing/frontier/RESULTS.md)).
+- **Infinite fixed-deficit families through $c = 7$:** Evan Daniel proved
+  $s(k^2 - 3) = k$ for every $k \ge 6$ ([T-064](packing/frontier/RESULTS.md)) and
+  $s(21) = 5$, $s(32) = 6$, $s(45) = 7$, and $s(60) = 8$
+  ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)). Direct periodic covers
+  for $c = 4$ (Evan Daniel, [T-081](https://squaremath.org/result/t-081.html)) and
+  $c = 5$ (Mohsen Khalili and Sara Gharabaghi,
+  [T-298](https://squaremath.org/result/t-298.html)) remain `V0/C1` pending full
+  independent replay, alongside Benjamin Greff’s verified $s(95) = s(96) = 10$
+  ([T-191](https://squaremath.org/result/t-191.html)). On 19 December 2026, a series of
+  `V3/C3` registrations—Poojan Vachharajani’s $s(190) = 14$
+  ([T-421](packing/frontier/RESULTS.md)), Hakan Karakuş’s $s(75) = 9$ and uniform
+  $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all $k \ge 14$
+  ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s $s(94) = 10$ and
+  $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md))—settled
+  $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$. By monotonicity, those proofs also
+  close the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3`, combining with earlier
+  small-`k` `V3/C3` covers to settle $c = 4$ for every $k \ge 5$ and $c = 5$ for every
+  $k \ge 5$ once `wlo2`’s $s(31) = 6$ ([T-382](packing/frontier/RESULTS.md)) reached
+  `V3/C3` via [T-459](packing/frontier/RESULTS.md), while Vachharajani’s Lean
+  formalization ([T-428](packing/frontier/RESULTS.md)) remains `V0/C1`. Subsequent
+  registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$
+  ([T-437, T-439, T-442, T-443](packing/frontier/RESULTS.md), with Vachharajani’s
+  unbuilt Lean cells $k = 19\ldots 21$ registered as
+  [T-444](packing/frontier/RESULTS.md) at `V0/C1`), and added uniform $c = 8$ shrinkage
+  lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`), joined by
+  unregistered exact reviews for `#1399` ($k \ge 24$, native Lean evaluations replayed
+  locally) and `#1416` ($k = 22$, complete local C checker replay).
+  `#1405` and a later Lean release report $k = 23$; neither has been checked here.
+- **Seventeen, eighteen, and nineteen squares settled:** on 15 December 2026 DrTorkal
+  proved that John Bidwell’s 1998 packing is optimal, establishing
+  $s(17) = 4.67553009360455\ldots$ at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
+  together with the exact optimal moduli space $D^6$ and non-solvable Galois group
+  $S_{18}$ for the splitting field of its minimal polynomial
+  ([T-418–T-420](packing/frontier/RESULTS.md)). Earlier on 12 October 2026, two separate
+  routes had reported the same value: Marc Leonard Overbeck’s conditional candidate
+  proof ([T-153](packing/frontier/RESULTS.md),
+  [#557](https://github.com/jlevy/squares/issues/557), remaining at `V0/C1`) and Oscar
+  Fitzharding’s Lean 4 proof ([T-154](packing/frontier/RESULTS.md),
+  [#565](https://github.com/jlevy/squares/issues/565), at `V3/C1` pending an independent
+  full build). On 19–20 December 2026, Migael Strydom settled $s(19) = 3 + 4\sqrt{2}/3$
+  at `V3/C3` ([T-436](packing/frontier/RESULTS.md)), and Mira Cult’s
+  $s(18) = (7 + \sqrt{7})/2$ reached `V3/C3` via Gold14526’s independent replay and
+  audit ([T-383, T-455](packing/frontier/RESULTS.md), alongside Viktor Bystrov’s Lean 4
+  formalization [T-451](packing/frontier/RESULTS.md) at `V0/C1`). The
+  [case records](packing/frontier/STATUS.md) hold the proved values and evidence chains.
 
 ## Papers
 

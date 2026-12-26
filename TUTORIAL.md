@@ -2,7 +2,7 @@
 
 - Human oversight: [**Joshua Levy**](https://x.com/ojoshe)
 - Agents: **Opus 5**, **Fable 5**, **Fable 5.1**, **Opus 5.5**, and **GPT-6 Astra**
-- First published October 1, 2026 · Last revised October 22, 2026
+- First published October 1, 2026 · Last revised December 25, 2026
 
 How small a square can hold eleven unit squares?
 A $4\times4$ grid leaves five spaces empty.
@@ -27,8 +27,9 @@ They are computed in the exact number field and clipped to the participating squ
 This basic tutorial develops the geometry and the distinctions needed to read a packing
 result. The [advanced tutorial](TUTORIAL-ADVANCED.md) develops linear programming, exact
 arithmetic, search, regularization, and computer-assisted proofs.
-Result statuses below were checked against the repository’s register on 14 October 2026;
-the [case records](packing/frontier/README.md) hold the maintained bounds.
+Result statuses below were checked against the repository’s register on 25 December 2026
+(with earlier finite-search examples retaining their cited campaign snapshots); the
+[case records](packing/frontier/README.md) hold the maintained bounds.
 
 ## 1. The Problem
 
@@ -267,23 +268,20 @@ and expert-review requirements for raising its formal-verification rung have not
 met in the retained record.
 These distinctions are in the [results register](packing/frontier/RESULTS.md).
 
-At seventeen squares the register keeps a different boundary.
-Marc Leonard Overbeck’s candidate optimality proof (**T-153**) and Oscar Fitzharding’s
-separate Lean formalization (**T-154**) both concern Bidwell’s side, approximately
-$4.6755300936$. Both remain **`V0/C1`**, despite their `S5` significance.
-Reviews and partial checks are retained, but the complete replays needed for
-confirmation are outstanding.
-The [seventeen-square case](packing/frontier/n-017.md) therefore distinguishes its
-reported status from its verified status, which remains open.
-Its verified bracket is
-
-$$
-4.66044275 < s(17)
-\le \frac{23377650468022754758171074269267527}{5000000000000000000000000000000000}.
-$$
-
-The right side is about $4.675530093604551$. It is a verified rational upper bound; that
-does not turn the reported equality into a confirmed one.
+At seventeen squares, the register shows how a reported claim transitions to a verified
+one. On 12 October 2026, Marc Leonard Overbeck’s candidate optimality proof (**T-153**)
+and Oscar Fitzharding’s separate Lean formalization (**T-154**) both reported Bidwell’s
+side, approximately $4.6755300936$; because full replays of those packets remained
+outstanding, the verified lane kept $n = 17$ open at
+$4.66044275 < s(17) \le 4.675530093604551$ until an independent route closed it.
+On 15 December 2026, DrTorkal’s proof (**T-417**, `V3/C3`) independently closed $s(17)$
+at Bidwell’s exact degree-18 algebraic side—together with **T-418** through **T-420**
+classifying all optimal $n = 17$ packings as a closed six-ball $D^6$ and proving that
+the splitting field of the minimal polynomial of $s(17)$ has Galois group $S_{18}$ (not
+solvable by radicals).
+By contrast, at twelve squares (**T-245**, **T-385**), $s(12) = 4$ remains reported
+rather than verified in the [case record](packing/frontier/n-012.md): a reported claim
+never silently becomes a confirmed equality without passing replay.
 
 Many recent improvements concern larger constructions rather than optimality.
 For example, Daniil Ostashev’s **T-158** supplies exact rational certificates for 175,
@@ -296,7 +294,7 @@ credits the constructions and the earlier pieces they build on.
 Two quantities help avoid misreading progress:
 
 - The **bound gap** is the distance between the verified upper and lower bounds.
-  It is zero at eleven and remains positive in the verified seventeen-square record.
+  It is zero at eleven and seventeen and remains positive at open cases such as twelve.
 - A **search gap** compares one run’s best side with a named standing best.
   A run can remain far from the optimum even after somebody else has proved its value.
 
@@ -332,9 +330,83 @@ Then follow its evidence link.
 A claim about one packing is often much easier to establish than a claim about every
 possible packing.
 
-## 7. Further Reading
+## 7. What Happens as `n` Grows
 
-<a id="contents"></a> <a id="the-state-of-n--11-in-one-table"></a>
+Everything above looks at one finite count $n$ at a time—the **finite frontier**. A
+complementary **asymptotic and general-theorem frontier** asks how optimal packings
+behave as $n$ and the container side $x$ grow without bound.
+(In asymptotic notation below, $O(\cdot)$ gives an upper order of growth up to a
+constant factor, $\Omega(\cdot)$ gives a lower order, and $\Theta(\cdot)$ means the
+quantity is bounded both above and below by positive constant multiples of the reference
+function—not merely matching in exponent, since $k^a$ and $k^a \log k$ share an exponent
+without having the same order.)
+
+Let $N(x)$ be the largest number of unit squares that fit in a square of side $x$. As
+$x$ moves across one integer cycle $[k, k + 1]$, three distinct questions appear, each
+with its own scaling law:
+
+- **Wasted space $W(x) := x^2 - N(x)$ (away from integers):** An axis-parallel grid in a
+  square of side $k + \tfrac{1}{2}$ leaves area $O(k)$ uncovered.
+  Tilting squares does far better: the standing order at half-integer samples (and at
+  every fixed $k + r$ with $0 < r < 1$) is $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$,
+  combining unrefereed, unformalized `V3/C1` upper bounds of Bui (2025) and McClenagan
+  (2024 thesis / February 2026 arXiv preprint, neither stating an explicit constant)
+  with Karakuş’s review-audited Lean lower bound (November 2026, ineffective constant).
+- **Deficiency $c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace$ (just below
+  integers):** Uniform lower bounds on $W(x)$ vanish as $x \to k^-$, where the grid is
+  optimal until more than $c^{\ast}(k)$ squares are removed.
+  The standing order is $c^{\ast}(k) = \Theta(k^{3/8})$, pairing Karakuş’s
+  review-audited Lean lower bound (ineffective constant) with Hiroaki Hosono’s
+  unformalized uniform upper bound $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for
+  every $K \ge 2$ (`#1249`, review-audited with clean-room checks, unregistered).
+- **Side excess just above integers $\delta_k := s(k^2 + 1) - k$ (and mid-row
+  behavior):** Adding one square past a $k \times k$ grid forces a small jump
+  $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$—combining Evan Daniel’s `#1245` lower
+  bound (audited math, Lean replay pending) with the unrefereed, unformalized `V3/C1`
+  $O(k^{3/5})$ upper-bound corollary (and a December 2026 Lean claim of
+  $\Theta(k^{-2/5})$ awaiting review)—while across the middle of a row
+  $s(k^2 + \lceil c k\rceil) - k \to c/2$.
+
+None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
+(mechanized evidence, two retained adversarial reviews, and a retained human oversight
+record); separately, all 2025–2026 asymptotic bounds are unrefereed preprints or
+repositories.
+
+Two distinctions prevent misreading asymptotic results:
+
+1. **Effective versus ineffective constants.** A proof by compactness can establish the
+   exact exponent—such as $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ or
+   $c^{\ast}(k) \ge c\thinspace k^{3/8}$—without producing any numerical value for $c$
+   or the starting threshold $k_0$. Bounds with explicit constants therefore stay useful
+   even after the exponent is matched:
+
+   - Wang, Dong, and Li’s $W(x) \le (16\sqrt{2} + 38)\thinspace x^{5/8}$, from a 2016
+     arXiv preprint, has the strongest explicit constant reviewed here, though it prints
+     no starting threshold.
+     A Lean commit by Karakuş claims $1800\thinspace L^{3/5}$ for $L \ge 2000^5$ and
+     awaits review.
+   - Ryu’s $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ holds for every
+     $k \ge 10^{24}$.
+   - Hosono’s $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ holds for every $K \ge 2$.
+
+2. **Small-`n` patterns are transient.** Clean geometric families such as Göbel’s
+   $45^{\circ}$ strips and Friedman’s off-centre constructions hold many early records,
+   yet their angles do not change as $k$ grows, so they waste linear area $\Omega(k)$
+   and eventually lose to $O(k^{3/5})$ constructions.
+   Two orientations are enough to do better if the tilt may shrink: writing $W_m(x)$ for
+   the minimum waste with at most $m$ orientations modulo $\pi/2$, a band tilted by an
+   angle of order $k^{-1/3}$ gives $W_2(k + r) = O(k^{2/3})$ for each fixed $0 < r < 1$.
+   Lean work by Karakuş, not yet reviewed, claims $W_2(L) \le 36\thinspace L^{2/3}$ for
+   $L \ge 4{,}000{,}000^3$ and $W_3(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$.
+
+See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) for
+the complete tables, crossover plots, general theorems, open problems, and documented
+historical errata.
+
+## 8. Further Reading
+
+<a id="7-further-reading"></a> <a id="contents"></a>
+<a id="the-state-of-n--11-in-one-table"></a>
 <a id="how-a-weighted-atomic-lower-bound-proof-works"></a>
 <a id="how-the-finite-covering-lp-searches-for-atoms"></a>
 <a id="why-condition-on-corner-squares"></a> <a id="2-the-configuration-space"></a>
@@ -370,6 +442,7 @@ possible packing.
 | --- | --- |
 | Linear programs, exact arithmetic, search and proofs | [Advanced Tutorial: Square Packing, Search, and Proof](TUTORIAL-ADVANCED.md) |
 | Current bounds, sources and witnesses for each size | [The frontier](packing/frontier/README.md) |
+| Large-`n` asymptotics, general theorems, open problems and errata | [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) |
 | How historical record packings were found | [How Record Square Packings Are Found](https://squaremath.org/papers/square-packing-methods-survey.html) |
 | The complete eleven-square argument | [Eleven-Square Optimality](https://squaremath.org/papers/n11-optimality-review.html) |
 | Evidence grades, confirmation and credit | [Epistemics](epistemics.md) |

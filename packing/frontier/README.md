@@ -1,9 +1,15 @@
 # Frontier: What Is Known About `s(n)`, Case by Case
 
 $s(n)$ is the side of the smallest square holding $n$ non-overlapping unit squares.
-This folder is the structured claim register for each $n \le 324$. Each case keeps the
-best bounds reported by the named public sources separate from the strongest bounds
-supported by formal evidence.
+This folder holds both halves of the project’s knowledge frontier: the **finite
+frontier**—one structured claim record per count $n \le 324$ (`n-001.md` … `n-324.md`
+and [`STATUS.md`](STATUS.md))—and the **asymptotic and general-theorem frontier**
+([`asymptotic-waste-bounds.yaml`](asymptotic-waste-bounds.yaml),
+[`general-theorems.yaml`](general-theorems.yaml), and
+[`open-questions.yaml`](open-questions.yaml), published at
+[squaremath.org/asymptotics.html](https://squaremath.org/asymptotics.html)). Each finite
+case keeps the best bounds reported by the named public sources separate from the
+strongest bounds supported by formal evidence.
 It also records numerical checks, verification origin, conflicts, blockers, review date,
 and links into the local literature archive.
 
@@ -84,6 +90,8 @@ at `status: enforced`.
 | `n-001.md` … `n-324.md` | `frontmatter-md` | `square-packing-case.schema.yaml` |
 | `search-strategies.yaml`, `proof-strategies.yaml` | `pure-yaml` | `strategy-catalogue.schema.yaml` |
 | `asymptotic-waste-bounds.yaml` | `pure-yaml` | `asymptotic-waste-bounds.schema.yaml` |
+| `general-theorems.yaml` | `pure-yaml` | `general-theorems.schema.yaml` |
+| `open-questions.yaml` | `pure-yaml` | `open-questions.schema.yaml` |
 | `source-availability.yaml` | `pure-yaml` | `source-availability.schema.yaml` |
 | `evidence.yaml` | `pure-yaml` | `frontier-evidence.schema.yaml` |
 | `source-coverage.yaml` | `pure-yaml` | `source-coverage.schema.yaml` |
@@ -176,7 +184,7 @@ The ones that carry the most weight:
   writes it.
 - `reported_status` is the source-set view; `status` is `proved` only when the verified
   bounds match exactly.
-  There are currently 85 proved and 239 open formal cases.
+  There are currently 121 proved and 203 open formal cases.
 - `reported_upper_bound.catalogue_rigid` transcribes what the catalogue says about
   rigidity, in the catalogue’s own three-valued vocabulary: `rigid`, `semi-rigid`, or
   `not-stated`. `not-stated` is source silence and never a claim that a packing can
@@ -574,8 +582,8 @@ certificate’s replay command.
    gives: `validate_schemas` and `check_results` on the records, then
    `render_results --update`, `render_evidence_inventory --update`,
    `render_research_tables` and `render_results_headline`; never edit inside a generated
-   view’s markers. The site’s overview renders the results table, the recent results and
-   the frontier survey from the same records (`render_overview`).
+   view’s markers. The site’s overview renders the Results Table, the recent results and
+   the Finite Frontier from the same records (`render_overview`).
    `packing-validate --records` runs those checks and the related record checks; it does
    not replace certificate replay or the full checkpoint.
    Complete the remaining publication steps too: regenerate affected atlas exports,
@@ -754,6 +762,11 @@ among them.
 
 ## Cross-References
 
+- Asymptotic bounds, general theorems, open problems, and historical errata:
+  [`asymptotic-waste-bounds.yaml`](asymptotic-waste-bounds.yaml),
+  [`general-theorems.yaml`](general-theorems.yaml),
+  [`open-questions.yaml`](open-questions.yaml), and
+  [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html)
 - The narrative and mathematics:
   [Square-Packing Research Report](../../docs/project/research/research-2026-08-22-packing-11-unit-squares.md)
 - Algorithms, verification, and tooling:

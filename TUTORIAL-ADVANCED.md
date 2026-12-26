@@ -2,7 +2,7 @@
 
 - Human oversight: [**Joshua Levy**](https://x.com/ojoshe)
 - Agents: **Opus 5**, **Fable 5**, **Fable 5.1**, **Opus 5.5**, and **GPT-6 Astra**
-- First published October 14, 2026 · Last revised October 22, 2026
+- First published October 14, 2026 · Last revised December 25, 2026
 
 A packing certificate answers whether a specified arrangement fits.
 An optimality proof must also exclude every smaller arrangement, including ones no
@@ -19,8 +19,10 @@ square counts. The sections below develop the methods, retaining their assumptio
 examples and limits.
 The vocabulary and notation tables collect the definitions.
 
-**Evidence date: 14 October 2026.** The [results register](packing/frontier/RESULTS.md)
-and [case records](packing/frontier/README.md) own current claims and statuses.
+**Evidence date: 25 December 2026** (with earlier finite-search tables retaining their
+October 2026 campaign snapshots).
+The [results register](packing/frontier/RESULTS.md) and
+[case records](packing/frontier/README.md) own current claims and statuses.
 Search measurements remain tied to their cited experiments.
 In particular, a later proof of an optimum does not validate an earlier search strategy,
 and an intake review does not adopt a bound.
@@ -1724,6 +1726,103 @@ decides, so the search is cheap and only the proof is exact.
 A compiled evaluator for the per-node bounds is the obvious further speed-up, and at
 $n = 17$ it is unbuilt.
 
+### Asymptotic and Infinite-Family Proof Methods
+
+The certificate machinery above decides one finite count $n$ at a time.
+As $n$ and the container side $x$ grow without bound, the problem splits across one
+integer cycle $x \in [k, k + 1]$ into three regimes—wasted space $W(x) = x^2 - N(x)$
+away from integers, deficiency
+$c^{\ast}(k) = \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace$ at the left-hand limit
+$x \to k^-$, and side excess $\delta_k = s(k^2 + 1) - k$ just above integers—each
+governed by distinct proof methods:
+
+- **Upper bounds by tilted strips and trapezoid chaining.** Erdős and Graham (1975)
+  tilted thin strips of unit squares to reduce waste from $O(x)$ to $O(x^{7/11})$.
+  Refinements by Montgomery, Chung and Graham (2009), and Wang, Dong, and Li (2016 arXiv
+  preprint, strongest explicit constant $(16\sqrt{2} + 38)\thinspace x^{5/8}$) chained
+  tilted blocks recursively.
+  McClenagan (2024 thesis; February 2026 arXiv preprint, `T-500`) and, after Arslanov
+  and Bui (2025) identified a flaw in Chung and Graham’s (2020) $W_5$ recursion, Bui
+  (August 2025, `T-499`) independently gave unrefereed, unformalized `V3/C1`
+  $O(x^{3/5})$ constructions without explicit constants, complemented by Bui’s
+  good-squares reduction $W(x) = \Theta(W^{\ast}(x))$ restricting tilts to
+  $\le 10^{-10}$. (Separately, letting $W_m(x)$ denote minimum waste over packings using
+  at most $m$ square orientations modulo $\pi/2$, a pending unreviewed December 2026
+  Lean watch by Karakuş (`A-045`, `Orientations.lean` and `OrientationThreshold.lean`)
+  reports explicit upper bounds $W_2(L) \le 36\thinspace L^{2/3}$ for
+  $L \ge 4{,}000{,}000^3$, $W_3(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$, and
+  unrestricted $W(L) \le 1800\thinspace L^{3/5}$ for $L \ge 2000^5$, awaiting intake and
+  Stage 4 review.)
+- **Lower bounds by geometric chains, Fourier rigidity, smooth kernels, and Sobolev
+  stability.** Roth and Vaughan (1978) introduced a purely geometric path-and-chain
+  argument (splitting connecting strips around “good” squares of tilt $\le 10^{-10}$
+  into parallel strips via their Fundamental Lemma and selecting separated left-to-right
+  chains—no trigonometric sums appear in the paper) to prove
+  $W(a) \gg (a\lVert a\rVert)^{1/2}$ whenever $a(a - \lfloor a\rfloor) > 1/6$, with no
+  explicit constant (on $a = k + k^{-2}$, $W(a) = o((a\lVert a\rVert)^{1/2})$; Göbel
+  1979 is the earliest printed source identified for the folklore $10^{-100}$, `D-092`).
+  In November 2026, Huilong Bian (`#1143`, review-audited Lean proof, unregistered) used
+  an explicit compactly supported smooth kernel—effective in principle—to prove
+  $W(L) \ge c_\delta L^{5/9}$ for every fixed $0 < \delta \le 1/2$,
+  $\delta \le \lbrace L\rbrace \le 1 - \delta$, and sufficiently large $L \ge L_\delta$
+  depending on $\delta$, while Hakan Karakuş (`#1117`, review-audited Lean proof)
+  combined Fourier mixed-mode rigidity with a compactness-by-contradiction step to prove
+  the sharp exponents $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
+  $c^{\ast}(k) \ge c\thinspace k^{3/8}$ with **ineffective** constants.
+  Just above integer sides, Evan Daniel (`#1245`, audited math, Lean replay pending)
+  combined an effective signed tile bound with slit-immune Sobolev stability to prove
+  $\delta_k \ge c\thinspace k^{-1/2}$ and exact grid optimality on
+  $[k, k + c k^{-1/2})$.
+- **Fixed-deficit exact families $s(k^2 - c) = k$.** Uniform proofs decide all $k$ above
+  a threshold in one finite check by several complementary techniques: Karakuş’s
+  strip-measure rectangle bound (`T-084`, $c = 1$), chelokot’s Lean compensation proof
+  over Nagamochi’s measure (`T-086`, $c = 2$), and periodic corner-and-wall covers
+  (`T-064` for $c = 3$, plus direct periodic covers `T-081` for $c = 4$ and `T-298` with
+  the Tight-Tile Lemma for $c = 5$, both remaining `V0/C1` pending independent replay).
+  At $c = 6$, `T-421` ($s(190) = 14$) and 19 December 2026 registrations
+  `T-424`–`T-427`—Hakan Karakuş’s $s(75) = 9$ (`T-424`) and uniform $a, b \ge 14$
+  rectangle bound giving all $k \ge 14$ (`T-427`), plus Joost de Winter’s $s(94) = 10$
+  (`T-425`) and $11 \le k \le 31$ (`T-426`)—settle $s(k^2 - 6) = k$ at `V3/C3` for every
+  $k \ge 9$ (closing the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3` by
+  monotonicity—joining earlier small-`k` `V3/C3` covers to settle $c = 4$ for all
+  $k \ge 5$ and $c = 5$ for every $k \ge 5$ once `wlo2`’s $s(31) = 6$ (`T-382`, audited
+  in `T-459`) reached `V3/C3`, while Poojan Vachharajani’s Lean $k \ge 11$ formalization
+  `T-428` stays `V0/C1` pending ~1,700 CPU-h replay).
+  At $c = 7$, subsequent registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every
+  $k \ge 11$: Karakuş `T-437` ($11 \le k \le 14$), de Winter `T-439` ($15 \le k \le 18$)
+  and `T-442` ($19 \le k \le 33$), and Vachharajani `T-443` (uniform $k \ge 22$ at
+  `V3/C3`, with unbuilt Lean cells $k = 19\ldots 21$ registered as `T-444` at `V0/C1`,
+  values cross-confirmed via `T-442`); `T-464` registered $s(30) = 6$ ($k = 6, c = 6$)
+  at `V3/C2/S5`; and `T-458` and `T-462` (`V3/C2`) added uniform $c = 8$ contraction
+  lower bounds, joined by unregistered exact reviews for `#1399` ($k \ge 24$, native
+  Lean evaluations replayed locally) and `#1416` ($k = 22$, complete local C checker
+  replay). `#1405` and a later Lean release report $k = 23$; neither has been checked
+  here.
+- **Effective constants versus asymptotic exponents, and transience of finite
+  families.** Because compactness proofs yield no numerical $c$ or starting threshold
+  $k_0$, explicit-constant and finite-range bounds—Wang, Dong, and Li’s
+  $(16\sqrt{2} + 38)\thinspace x^{5/8} \approx 60.63\thinspace x^{5/8}$ (2016 arXiv
+  preprint, strongest explicit constant, no printed starting threshold $x_0$; Karakuş’s
+  pending December 2026 Lean watch `A-045` claims $1800\thinspace L^{3/5}$ for
+  $L \ge 2000^5$), Sungjoon Ryu’s $k^2 - M(k) > 0.06285\thinspace k^{1/3}$ for
+  closed-set-disjoint $M(k)$ (giving
+  $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ for $k \ge 10^{24}$, cutoff
+  checked in the project review against the preprint’s $\liminf$), and Hiroaki Hosono’s
+  uniform $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$ (`#1249`,
+  review-audited with clean-room checks, unregistered)—remain indispensable.
+  At the same time, the named nonintegral classical fixed-angle construction families
+  (Göbel’s strips, centered tilted squares, and Friedman’s off-centre constructions)
+  waste $\Omega(k)$ area and are provably transient against $O(k^{3/5})$ packings
+  ([X-049](packing/campaign/explorations/X-049-families-shading-and-the-large-n-limit.md));
+  by contrast, Mohsen Karimi’s per-`n` tilted L-families (`G-026`, after Ryu’s L-shaped
+  geometry) vary band angles per count rather than fixing one angle, achieving sublinear
+  waste near integer sides.
+  None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4` record
+  (mechanized evidence, two retained adversarial reviews, and a retained human oversight
+  record); separately, all 2025–2026 asymptotic bounds are unrefereed preprints or
+  repositories (whereas older papers such as Kearney–Shiu `T-494` and Arslanov et al.
+  `T-517` are journal-refereed at `V3/C1`).
+
 ## 8. Results and Open Questions
 
 The established claims below state their limits; the open questions are ranked by how
@@ -1771,12 +1870,16 @@ states the equality inference and its scope.
 The source of the eleven-square Lean formalization reports a complete check, while the
 retained local build covers the statement closure and upper half.
 Its reported compiler-trusting `native_decide` facts and incomplete local replay do not
-raise T-060’s rung.
-At seventeen squares, T-153’s conditional candidate proof and T-154’s
-separate Lean proof both remain `V0/C1/S5`. T-154 does not formalize T-153’s argument.
-Its source reports a build of a theorem with no open certificate premise, trusting the
-Lean compiler and native evaluator for 13,343 finite facts.
-The project has read and sampled parts but has not reproduced the complete build.
+raise T-060’s rung. At seventeen squares, DrTorkal closed $s(17)$ at Bidwell’s exact
+degree-18 algebraic side at `V3/C3` on 15 December 2026 (`T-417`), classifying the
+optimal moduli space as $D^6$ (`T-418`) and proving that the splitting field of the
+minimal polynomial of $s(17)$ has Galois group $S_{18}$ (`T-420`). The two earlier
+October 2026 reports remain at their separate rungs pending full replays: `T-153`’s
+conditional candidate proof at `V0/C1/S5` and `T-154`’s separate Lean proof at
+`V3/C1/S5`. `T-154` does not formalize `T-153`’s argument; its source reports a build of
+a theorem with no open certificate premise, trusting the Lean compiler and native
+evaluator for 13,343 finite facts, and the project has read and sampled parts without
+reproducing the complete build.
 The [Lean packet](packing/resources/web/fitzharding-n17-lean-2026-10-13/README.md) and
 [candidate packet](packing/resources/web/kleddamag-n17-candidate-2026-10-12/README.md)
 keep those boundaries explicit.
@@ -1840,30 +1943,59 @@ different endpoint under a different toolchain.
 Reproducibility checks therefore need to distinguish portable mathematical predicates
 from endpoint measurements tied to a particular toolchain.
 
-**7. Confirming the two reports that $s(17)$ is Bidwell’s side.** Two source packets
-were published on 12 October 2026, by separate routes: Marc Leonard Overbeck’s candidate
-proof ([T-153](packing/frontier/RESULTS.md)) and Oscar Fitzharding’s Lean 4 proof
-([T-154](packing/frontier/RESULTS.md)). Reviews here read parts of both and found no
-mathematical defect in what they read, but neither has been replayed in full, so both
-stand at `V0/C1` as reported results.
-The verified bracket has the strict lower bound $18641771/4000000=4.66044275$ and the
-rational upper bound
-$23377650468022754758171074269267527/5000000000000000000000000000000000$
-([case record](packing/frontier/n-017.md)). What is open is that replay: T-153’s capture
-recomputation and ten of its thirteen trees, and a complete build of T-154’s Lean proof.
-This project’s own route to a proof by the shape that settled $n = 11$, with its cover
-and its local half proved and its global half and capture not, was suspended on 13
-October, the owner judging it likely subsumed by Overbeck’s proof
-([owner decisions](docs/project/reviews/review-2026-10-13-owner-decisions.md)).
-[§7](#7-global-optimality-by-exclusion-and-capture) explains the machinery in general,
-and [the `n = 17` explainer](docs/project/guides/n17-optimality-explainer.md) gives that
-route’s numbers, records and status.
+**7. Confirming the earlier October reports for $s(17)$ alongside the December
+closure.** On 12 October 2026 two source packets reported Bidwell’s side for $s(17)$ by
+separate routes: Marc Leonard Overbeck’s candidate proof
+([T-153](packing/frontier/RESULTS.md), `V0/C1`) and Oscar Fitzharding’s Lean 4 proof
+([T-154](packing/frontier/RESULTS.md), `V3/C1`), while full replays remained
+outstanding. On 15 December 2026, DrTorkal independently closed $s(17)$ at Bidwell’s
+exact degree-18 algebraic side at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
+together with [T-418](packing/frontier/RESULTS.md)–[T-420](packing/frontier/RESULTS.md)
+classifying the optimal moduli space as a closed six-ball $D^6$ and proving that the
+splitting field of the minimal polynomial of $s(17)$ has Galois group $S_{18}$ (not
+solvable by radicals).
+Replaying `T-153` and `T-154` remains open as independent verification routes;
+[§7](#7-global-optimality-by-exclusion-and-capture) explains the exclusion-and-capture
+machinery in general, and
+[the `n = 17` explainer](docs/project/guides/n17-optimality-explainer.md) preserves the
+earlier suspended route’s numbers and status.
+
+**8. Asymptotic and general-theorem open questions.** Beyond individual finite counts,
+open problems span all three asymptotic regimes and structural theorems: finding
+effective constants for $W(k + \tfrac{1}{2}) \ge c\thinspace k^{3/5}$ and
+$c^{\ast}(k) \ge c\thinspace k^{3/8}$; formalizing an explicit-constant upper bound
+$W(x) \le C\thinspace x^{3/5}$; settling whether covering waste satisfies
+$C(x) = O(x^{3/5})$; Friedman’s Conjecture 1, that $c^{\ast}(k + 1) \ge c^{\ast}(k)$,
+and Evan Daniel’s unit-step question, that $c^{\ast}(k + 1) \le c^{\ast}(k) + 1$ for all
+$k \ge 2$ (false at $k = 1$ since $c^{\ast}(1) = 0$ and $c^{\ast}(2) = 2$); confirming
+the sharp above-integer order of $\delta_k = s(k^2 + 1) - k$ (pending review of
+Karakuş’s `#1245` / `A-045` Lean claims) and narrowing the bracket on
+$n_2 := \min\lbrace k \ge 1 : s(k^2 + 1) \le k + 1/2\rbrace$—refereed $4 \le n_2 \le 43$
+(Kearney–Shiu 2002), lifted to $n_2 \ge 7$ by Karakuş’s unrefereed `T-395` (`V3/C3`) and
+tightened to $n_2 \le 42$ by the retained certificate at $n = 1765 = 42^2 + 1$ (packing
+found by Károly Hajba, improved by David Ellsworth, certified by Francisco Couzo);
+deciding non-integer plateaus, algebraic degree growth along $s(n) \notin \mathbb{Z}$,
+bounded-orientation waste $W_m(x)$ (where $m \ge 2$ already gives
+$W_2(k + r) = O(k^{2/3})$ for fixed $0 < r < 1$, via a band whose single tilt shrinks
+like $k^{-1/3}$, leaving $m = 1$ and the sharp exponent per fixed $m$ open), small-`q`
+tiling strictness $s(q^2 n) < q\thinspace s(n)$ below the unconditional threshold
+$q \ge \lceil 1/(s(n) - \sqrt{n})\rceil$ for non-square $n$, and plateau-optimality with
+free motion; and closing the `V4/C4` oversight gap across all 2025–2026 asymptotic
+theorems (separately from journal refereeing).
+See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html),
+Evan Daniel’s
+[Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html),
+and
+[`Sqpack/Conjectures.lean`](https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean).
 
 Items 1 and 2 decide whether the cartography strategy is sound.
 Items 3, 5, and 6 have concrete experimental or engineering paths.
 Item 4 is what remains at $n = 11$ now that T-060 has determined $s(11)$: a shorter
 proof is mathematical work, not an engineering task whose tractability is established.
-Item 7 awaits the complete replays named in the register for each report.
+Item 7 awaits the complete replays named in the register for each earlier October
+report, now that `T-417`–`T-420` close $s(17)$ at `V3/C3`. Item 8 sets the standing
+asymptotic and structural research frontier across wasted space, deficiency, row
+behavior, and `V4/C4` oversight.
 
 ## 9. Vocabulary
 
@@ -1949,6 +2081,11 @@ Three words carry controlled multiple senses—**cell**, **quench** and
 | **verification / confirmation** | The evidence carried by a result’s source, and the verification established beyond its producing run, on the V and C scales |
 | **significance / novelty** | A dated judgment of importance, and the origin or novelty assessment supported by the retained source search; neither substitutes for verification |
 | **contraction factor** | The ratio of an owner’s residual extent after a round of kernel updates to its extent before. The rounds capture needs grow like the logarithm of the radius divided by the logarithm of this factor, so a factor near one is a stall, whatever the radius |
+| **wasted space** | $W(x) := x^2 - N(x)$, the uncovered area left by an optimal packing of unit squares in $[0, x]^2$; half-integer samples $x = k + \tfrac{1}{2}$ attain the worst-case order |
+| **deficiency** | $c^{\ast}(k) := \max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace = \lim_{x \to k^-} W(x) - 1$, how many squares can be removed from the $k \times k$ grid before tilting fits in a smaller box |
+| **ineffective constant** | An existential constant $c > 0$ (or threshold $k_0$) proved by compactness or contradiction with no explicit numerical value extracted |
+| **plateau-optimality** | Evan Daniel’s connected-component local-optimality condition: no continuous motion that never enlarges the box reaches a smaller box (justified by semialgebraic curve selection) |
+| **transient family** | A construction family whose finite set of angles does not depend on $k$ (such as Göbel’s $45^{\circ}$ strips) whose waste grows linearly in $k$ and is therefore beaten by sublinear $O(k^{3/5})$ constructions for all large $k$ |
 
 ## 10. Notation
 
@@ -2008,9 +2145,16 @@ appear inside $o_{ik}$.
 | $U$, $U'$ | positive rationals | The exclusion cap, a rational side just above the known one, and the capture cap, closer still |
 | $G(c, s)$ | real-valued function | The depth-width wall lemma’s bound on the separating gap of two squares with centres in a wall cell, for the separating normal $(c, s)$; the cell has capacity one when $\max G < 0$ |
 | $d$, $w$ | positive rationals | In [§7](#7-global-optimality-by-exclusion-and-capture) only: a wall cell’s depth from the wall and width along it |
-| $k$ | integer | In [§7](#7-global-optimality-by-exclusion-and-capture) only: the arity of a sub-pattern, its number of cells |
+| $k$ | integer | Sub-pattern arity (number of cells) in [§7](#7-global-optimality-by-exclusion-and-capture) exclusion/capture; integer grid side or tiling factor in asymptotics and [§8](#8-results-and-open-questions) |
 | $r$ | positive rational | A local theorem’s radius: how far, in each non-slider coordinate, its conclusion reaches from the known packing |
 | $g$ | positive real | The contraction factor of one round of capture |
+| $N(x)$, $M(x)$ | integers | Maximum interior-disjoint unit squares in $[0, x]^2$, and maximum closed-set-disjoint unit squares in $[0, x]^2$, where $M(k) = \max_{y < k} N(y)$ for integers $k \ge 2$ |
+| $W(x)$, $C(x)$ | nonnegative reals | Packing wasted area $x^2 - N(x)$ and unit-square covering waste $N_{\mathrm{cov}}(x) - x^2$, where $N_{\mathrm{cov}}(x)$ is the minimum number of unit squares covering $[0, x]^2$ |
+| $W_m(x)$ | nonnegative real | Minimum wasted area $x^2 - N_m(x)$ over packings using at most $m$ square orientations modulo $\pi/2$ |
+| $c^{\ast}(k)$ | nonnegative integer | Grid deficiency $\max\lbrace c \ge 0 : s(k^2 - c) = k\rbrace$, equal to $k^2 - M(k) - 1$ for integers $k \ge 2$ |
+| $\delta_k$ | positive real | Just-above-integer excess $s(k^2 + 1) - k$ |
+| $n_2$ | positive integer | Threshold $\min\lbrace k \ge 1 : s(k^2 + 1) \le k + 1/2\rbrace$ (refereed $4 \le n_2 \le 43$; `T-395` gives $\ge 7$; $n = 1765$ certificate gives $\le 42$) |
+| $\lVert x \rVert$ | real in $[0, \tfrac{1}{2}]$ | Distance from $x$ to the nearest integer |
 
 Two collisions are worth naming because they come from outside this document.
 Smale’s **α-theory**, in [§3](#3-exact-arithmetic-and-reconstruction), has nothing to do
@@ -2114,7 +2258,29 @@ likewise has no retained first-party document:
 - Trump (1979), the $n = 11$ construction that is still the standing upper bound
 - Friedman, *Packing Unit Squares in Squares: A Survey and New Results* (DS7)—the survey
   the frontier corpus is checked against
-- Erdős and Graham (1975), the asymptotic waste line of work
+- Erdős and Graham (1975), the founding asymptotic waste upper bound
+  $W(x) = O(x^{7/11})$
+- Roth and Vaughan (1978), the geometric path-and-chain lower bound
+  $W(a) \gg (a\lVert a\rVert)^{1/2}$ for $a(a - \lfloor a\rfloor) > 1/6$ (no
+  trigonometric sums; Göbel 1979 is the earliest printed source identified for the
+  folklore $10^{-100}$ constant, `D-092`)
+- Kearney and Shiu (2002), explicit above-integer bounds on $\delta_k = s(k^2 + 1) - k$
+  and refereed bracket $4 \le n_2 \le 43$ (lifted to $n_2 \ge 7$ by Karakuş’s unrefereed
+  `T-395` at `V3/C3` and tightened to $n_2 \le 42$ by the retained $n = 1765$
+  certificate for Károly Hajba’s packing, improved by David Ellsworth and certified by
+  Francisco Couzo)
+- Chung and Graham (2009) and Wang, Dong, and Li (2016), upper bounds on packing and
+  covering waste through the best reviewed explicit constant
+  $(16\sqrt{2} + 38)\thinspace x^{5/8}$ (Wang, Dong, and Li, an arXiv preprint)
+- Bui (2025a, 2025b) and McClenagan (2024 thesis / February 2026 arXiv preprint), the
+  Good-Squares Theorem and independent unrefereed $O(x^{3/5})$ upper bounds repairing
+  Chung and Graham (2020)
+- Evan Daniel,
+  [Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html)
+  and
+  [`Sqpack/Conjectures.lean`](https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean),
+  open-problem taxonomy and Lean problem statements across $c^{\ast}(k)$, plateaus,
+  complexity, and local optimality
 - Nagamochi (2005), historical general lower bounds.
   The later counterexample to Lemma 1 and Karakuş’s replacement proof must accompany
   their use; [T-083 to T-085](packing/frontier/RESULTS.md) record the scopes.
@@ -2156,7 +2322,7 @@ An optional system is used only to rederive one constant.
 | If you want | Read |
 | --- | --- |
 | the state of the program, and every result with its status | [`RESULTS.md`](packing/frontier/RESULTS.md) and [`STATUS.md`](packing/frontier/STATUS.md) |
-| the two reported proofs of $s(17)$ and what each still waits on | [The `n = 17` case record](packing/frontier/n-017.md) |
+| the `V3/C3` proof of $s(17)$ (`T-417`–`T-420`) and the two earlier October reports | [The `n = 17` case record](packing/frontier/n-017.md) |
 | this project’s own route to an $n = 17$ optimality proof, suspended on 13 October 2026, with its numbers, records and status | [The `n = 17` explainer](docs/project/guides/n17-optimality-explainer.md) |
 | what is in the directory and how to run it | [`README.md`](README.md) |
 | every rule the directory runs on, and which are machine-checked | [`conventions.md`](conventions.md) |
@@ -2168,6 +2334,7 @@ An optional system is used only to rederive one constant.
 | implementation methods and solver tooling | [Algorithms and Tooling](docs/project/research/research-2026-08-22-square-packing-algorithms-and-tooling.md) |
 | why pointing should beat scaling | [A Search Philosophy](docs/project/research/research-2026-08-23-search-philosophy-and-landscape-cartography.md) |
 | what is known for every $n \le 324$ | [`frontier/`](packing/frontier/README.md) |
+| large-`n` asymptotics, general theorems, open problems, and historical errata | [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html) and [`asymptotic-waste-bounds.yaml`](packing/frontier/asymptotic-waste-bounds.yaml) |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
