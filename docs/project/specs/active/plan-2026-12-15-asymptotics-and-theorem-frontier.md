@@ -211,7 +211,8 @@ and pending intake items tracked in
 
 Where this inventory gives a rung to a theorem cited by issue number and no `T-NNN`, it
 is the reviewer’s reading at the cutoff.
-The registers hold those rows as `review_audited` and unregistered, with no rung.
+The registers hold those rows as `review_audited` and unregistered, with no derived
+rung.
 
 #### Actor 1: Wasted Space $W(x)$
 
@@ -400,7 +401,7 @@ The registers hold those rows as `review_audited` and unregistered, with no rung
   §3 inequality-direction contradiction (`D-304`, `H-037`).
 - **System-wide epistemic caveat:** None of the asymptotic theorems has this project’s
   `V4/C4` record (mechanized evidence, two distinct adversarial AI reviews, and a
-  retained human oversight record); separately, the 2025–2026 asymptotic theorems are
+  retained human oversight record); separately, the 2025–2026 asymptotic bounds are
   unrefereed preprints or repositories, and both standing two-sided orders
   ($W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$) combine
   `V3/C3` ineffective Lean lower bounds with unrefereed upper bounds (unformalized in
