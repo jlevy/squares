@@ -146,9 +146,9 @@ three distinct asymptotic regimes appear, each governed by its own actor and exp
 
 | Actor | Definition | Regime | Standing order (2026-12-15) | Epistemic caveat |
 | --- | --- | --- | --- | --- |
-| **Wasted space $W(x)$** | $W(x) := x^2 - N(x)$ | Continuous side $x$ away from integers, worst at half-integers $x = k + \tfrac{1}{2}$ | $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ | Lower bound Lean-verified (`V3/C3`, ineffective $c$); upper bound $O(x^{3/5})$ unformalized, unrefereed, no explicit constant |
-| **Deficiency $c^*(k)$** | $c^*(k) := \max\{c \ge 0 : s(k^2 - c) = k\} = \lim_{x \to k^-} W(x) - 1$ | Left-hand limit $x \to k^-$, where $\lVert x \rVert \to 0$ kills uniform $W(x)$ lower bounds | $c^*(k) = \Theta(k^{3/8})$ | Lower bound Lean-verified (`V3/C3`, ineffective $c, K$; best effective lower bound is $0.06285\,k^{1/3}$ from $10^{24}$); uniform upper bound $\lceil 25 K^{3/8}\rceil - 2$ holds for all $K \ge 2$ (`V3/C1` with `C3`-grade clean-room checks) |
-| **Side function $s(n)$** | $s(n) := \inf\{x > 0 : N(x) \ge n\}$ | Discrete counts across a row $n = k^2 + d$: just above integers $\delta_k = s(k^2 + 1) - k$, mid-row $n = k^2 + \lceil c k\rceil$, global envelope $s(n) - \sqrt{n}$, and universal finite-$n$ lower bounds | Global $s(n) - \sqrt{n} = O(n^{-1/5})$, mid-row $\Theta(k^{-2/5})$; just above $k$: $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$ *(pending Karakuş `#1245` comment claims $\Theta(k^{-2/5})$)* | Above-integer Lean `#1245` is `V0/C1` unbuilt (`V3/C1` audited math, ineffective $c$); every closed-form atlas family is provably transient (`X-049`) |
+| **Wasted space $W(x)$** | $W(x) := x^2 - N(x)$ | Continuous side $x$ away from integers, worst at half-integers $x = k + \tfrac{1}{2}$ | $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ | Lower bound review-audited in Lean (unregistered, ineffective $c$); upper bound $O(x^{3/5})$ unformalized, unrefereed, no explicit constant |
+| **Deficiency $c^*(k)$** | $c^*(k) := \max\{c \ge 0 : s(k^2 - c) = k\} = \lim_{x \to k^-} W(x) - 1$ | Left-hand limit $x \to k^-$, where $\lVert x \rVert \to 0$ kills uniform $W(x)$ lower bounds | $c^*(k) = \Theta(k^{3/8})$ | Lower bound review-audited in Lean (unregistered, ineffective $c, K$; best effective lower bound is $0.06285\,k^{1/3}$ from $10^{24}$); uniform upper bound $\lceil 25 K^{3/8}\rceil - 2$ holds for all $K \ge 2$ (review-audited with clean-room checks, unregistered) |
+| **Side function $s(n)$** | $s(n) := \inf\{x > 0 : N(x) \ge n\}$ | Discrete counts across a row $n = k^2 + d$: just above integers $\delta_k = s(k^2 + 1) - k$, mid-row $n = k^2 + \lceil c k\rceil$, global envelope $s(n) - \sqrt{n}$, and universal finite-$n$ lower bounds | Global $s(n) - \sqrt{n} = O(n^{-1/5})$, mid-row $\Theta(k^{-2/5})$; just above $k$: $\Omega(k^{-1/2}) \le \delta_k \le O(k^{-2/5})$ *(pending Karakuş `#1245` comment claims $\Theta(k^{-2/5})$)* | Above-integer Lean `#1245` is audited math with Lean unbuilt (unregistered, ineffective $c$); classical fixed-angle families (Göbel, Friedman) are provably transient (`X-049`) |
 
 Uniform waste lower bounds keyed to
 $\lVert x \rVert = \operatorname{dist}(x, \mathbb{Z})$ vanish at both endpoints of
@@ -300,18 +300,18 @@ rung.
   exact Theorem 1.6 point certificates at $10^5, 10^6, 10^7, 3.825\times 10^7,$ and
   $10^8$ (all independently verified clean-room) still undercut $25 K^{3/8}$ at those
   five values.
-- **Fixed-deficit exact families $s(k^2 - c) = k$:** $c = 0$ (`V3/C3`); $c = 1$ (`T-084`
-  Karakuş `V3/C3`, Lean `T-386` `V0/C1`, chelokot Lean `think-5i1z`); $c = 2$ (`T-086`
-  chelokot Lean `V3/C3`); $c = 3$ (`T-064` Daniel `V3/C3`, Hosono Lean `T-250` `V0/C0`);
-  $c = 4$ (`T-081` Daniel `V0/C1` for $k \ge 8$, `think-hwpr` 118–435 CPU-h independent
-  route / 226 CPU-h `qx2_zm.py` replay pending; individual $k = 5\ldots10$ all `V3/C3`;
-  $k = 4$, i.e. $s(12) = 4$, reported `T-245`/`T-385`, open); $c = 5$ (`T-298` Khalili
-  and Gharabaghi `V0/C1` for $k \ge 10$, `think-0h7r` pending; $k = 5$ `T-397`, $k = 6$
-  `T-382`/`T-459` `V3/C3`, $k = 7\ldots10$ `V3/C3`, plus monotonicity from $c = 6$ for
-  $k \ge 9$, settling every $k \ge 5$ at `V3/C3`); $c = 6$ (`T-421`, `T-424`–`T-427`
-  registered `V3/C3`, `S5` for every $k \ge 9$, `T-428` Lean $k \ge 11$ at `V0/C1`,
-  `T-464` $s(30) = 6$ at `V3/C2`); $c = 7$ (`T-437`, `T-439`, `T-442`, `T-443`
-  registered `V3/C3`, `S5` for every $k \ge 11$, with `T-444` Lean cells
+- **Fixed-deficit exact families $s(k^2 - c) = k$:** $c = 0$ (elementary); $c = 1$
+  (`T-084` Karakuş `V3/C3`, Lean `T-386` `V0/C1`, chelokot Lean `think-5i1z`); $c = 2$
+  (`T-086` chelokot Lean `V3/C3`); $c = 3$ (`T-064` Daniel `V3/C3`, Hosono Lean `T-250`
+  `V0/C0`); $c = 4$ (`T-081` Daniel `V0/C1` for $k \ge 8$, `think-hwpr` 118–435 CPU-h
+  independent route / 226 CPU-h `qx2_zm.py` replay pending; individual $k = 5\ldots10$
+  all `V3/C3`; $k = 4$, i.e. $s(12) = 4$, reported `T-245`/`T-385`, open); $c = 5$
+  (`T-298` Khalili and Gharabaghi `V0/C1` for $k \ge 10$, `think-0h7r` pending; $k = 5$
+  `T-397`, $k = 6$ `T-382`/`T-459` `V3/C3`, $k = 7\ldots10$ `V3/C3`, plus monotonicity
+  from $c = 6$ for $k \ge 9$, settling every $k \ge 5$ at `V3/C3`); $c = 6$ (`T-421`,
+  `T-424`–`T-427` registered `V3/C3`, `S5` for every $k \ge 9$, `T-428` Lean $k \ge 11$
+  at `V0/C1`, `T-464` $s(30) = 6$ at `V3/C2`); $c = 7$ (`T-437`, `T-439`, `T-442`,
+  `T-443` registered `V3/C3`, `S5` for every $k \ge 11$, with `T-444` Lean cells
   $k = 19\ldots21$ at `V0/C1`). See `packing/frontier/asymptotic-waste-bounds.yaml` for
   the live table.
 
@@ -404,8 +404,8 @@ rung.
   retained human oversight record); separately, the 2025–2026 asymptotic bounds are
   unrefereed preprints or repositories, and both standing two-sided orders
   ($W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$ and $c^*(k) = \Theta(k^{3/8})$) combine
-  `V3/C3` ineffective Lean lower bounds with unrefereed upper bounds (unformalized in
-  the case of $W(x)$).
+  review-audited ineffective Lean lower bounds with unrefereed upper bounds
+  (unformalized in the case of $W(x)$).
 
 ### 3. Review and Citation of Evan Daniel’s Open Problems Page
 
@@ -505,9 +505,9 @@ views of one problem:
 
 In
 [`packing/devtools/site_navigation.py`](../../../../packing/devtools/site_navigation.py),
-add `NavigationItem("asymptotics", "Asymptotics", "asymptotics.html")` inside the
-`Results` menu right after `All Results`, bringing `Results` to six items (matching
-`Learn`), with breadcrumb `Results → Asymptotics`
+add `NavigationItem("asymptotics", "Asymptotic Frontier", "asymptotics.html")` inside
+the `Results` menu right before `Results Table`, bringing `Results` to six items
+(matching `Learn`), with breadcrumb `Results → Asymptotic Frontier`
 (`_PARENTS["asymptotics.html"] = ("results",)`).
 
 ### 2. Page Architecture for `asymptotics.html`
@@ -665,13 +665,13 @@ breaking existing tests:
 - **Exact site build touchpoints:**
   - New renderer and template: `packing/devtools/render_asymptotics.py` and
     `packing/devtools/templates/asymptotics-article.md`.
-  - Navigation and homepage: `packing/devtools/site_navigation.py` (add `Asymptotics`
-    under `Results`), `packing/devtools/render_overview.py` (call `render_asymptotics`
-    in the site build and register all new template/data inputs in
+  - Navigation and homepage: `packing/devtools/site_navigation.py` (add
+    `Asymptotic Frontier` under `Results`), `packing/devtools/render_overview.py` (call
+    `render_asymptotics` in the site build and register all new template/data inputs in
     `render_overview.inputs()` / `RENDER_INPUTS`).
-  - URL inventory and document registry: `packing/devtools/site_urls.py`,
-    `packing/site-urls.yaml`, `docs/project/site-urls.md` (`site_urls --write` and
-    `--check --history-ref origin/main`), and `site_documents.RECORD_PAGES`.
+  - URL inventory: `packing/devtools/site_urls.py`, `packing/site-urls.yaml`, and
+    `docs/project/site-urls.md` (`site_urls --write` and
+    `--check --history-ref origin/main`).
   - Cross-links: bottom `.site-action-row` of `frontier.html` and `results.html`, plus
     `tutorials.html` and `resources.html` (preserving canonical GitHub URLs in
     `render_changelog._target()` per `test_changelog.py`).
@@ -775,9 +775,8 @@ followed by prose/tutorial updates and optional register unification.
   (`Results → Asymptotic Frontier`), `render_overview.py` (including
   `render_overview.inputs()` / `RENDER_INPUTS`), `site_urls.py`
   (`packing/site-urls.yaml` and `docs/project/site-urls.md`),
-  `site_documents.RECORD_PAGES`, `.github/workflows/pages.yml` (both `push` and
-  `pull_request` paths), and cross-links on `frontier.html`, `results.html`,
-  `tutorials.html`, and `resources.html`.
+  `.github/workflows/pages.yml` (both `push` and `pull_request` paths), and cross-links
+  on `frontier.html`, `results.html`, `tutorials.html`, and `resources.html`.
 - [x] Update `packing/devtools/templates/frontier-article.md` (`frontier.html`) to frame
   finite vs. asymptotic frontiers and surface the standing asymptotic summary callout.
 
@@ -793,7 +792,7 @@ followed by prose/tutorial updates and optional register unification.
     preserving historical text verbatim).
 - [x] Revise tutorials and learning pages:
   - [`TUTORIAL.md`](../../../../TUTORIAL.md) (add “What Happens as $n$ Grows”, refresh
-    stale §5 $n = 17$ example, add §7 links).
+    stale §5 $n = 17$ example, add §8 Further Reading links).
   - [`TUTORIAL-ADVANCED.md`](../../../../TUTORIAL-ADVANCED.md) (add Asymptotic and
     Infinite-Family Proof Methods section, split §8 Results and Open Questions into
     finite and asymptotic/general frontiers citing Evan Daniel’s open-problems page,
