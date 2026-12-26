@@ -1284,7 +1284,7 @@ def test_round5_profile_credits_keep_initials_balanced_parens_and_roles() -> Non
 
     g016_hosono = next(c for c in by_person["hiroaki-hosono"] if c.entry_id == "G-016")
     assert g016_hosono.label == (
-        "G-016: Partial Lean formalization of global uniqueness at n = 11"
+        "G-016: Lean proof of s(11) and its eight optimal layouts, partly rebuilt here"
     )
     assert "17" not in g016_hosono.label + g016_hosono.detail
     assert (g016_hosono.detail, g016_hosono.standing) == ("T-452, V0/C1", "reported")
@@ -1304,7 +1304,58 @@ def test_round5_profile_credits_keep_initials_balanced_parens_and_roles() -> Non
     assert "\\" not in g005_bui.detail
 
 
-@pytest.mark.parametrize("abbreviation", ["Thm. 2", "Fig. 3", "e.g. n = 5", "Bui et al. gave"])
+@pytest.mark.parametrize(
+    ("verification", "confirmation", "standing"),
+    [
+        ("V3", "C2", "verified"),
+        ("V3", "C1", "verified"),
+        ("V3", "C0", "reported"),
+        ("V2", "C3", "reported"),
+        ("V0", "C1", "reported"),
+    ],
+)
+def test_a_credit_reads_verified_only_at_the_rungs_a_verified_row_needs(
+    verification: str, confirmation: str, standing: str
+) -> None:
+    row = {
+        "id": "G-907",
+        "title": "A theorem",
+        "contributors": ["mira"],
+        "contributor_credits": {"mira": {"label": "A Lean proof", "result_id": "T-907"}},
+    }
+    result = {"id": "T-907", "verification": verification, "confirmation": confirmation}
+    credited = render_contributors.asymptotic_credits_by_profile(
+        {}, {"theorems": [row]}, [result]
+    )
+    assert credited["mira"][0].standing == standing
+    assert credited["mira"][0].detail == f"T-907, {verification}/{confirmation}"
+
+
+@pytest.mark.parametrize(
+    "abbreviation",
+    [
+        "Thm. 2",
+        "Prop. 2",
+        "Cor. 1",
+        "Fig. 3",
+        "Figs. 3 and 4",
+        "Sec. 2",
+        "Sect. 2",
+        "Eq. 5",
+        "Eqs. 5 and 6",
+        "No. 7",
+        "Ref. 4",
+        "p. 5",
+        "pp. 5-6",
+        "e.g. n = 5",
+        "i.e. n = 5",
+        "Bui et al. gave",
+        "cf. Roth",
+        "(Cf. Roth) and approx. 5",
+        "J. Roth",
+        "vs. Roth",
+    ],
+)
 def test_a_related_results_first_sentence_keeps_its_abbreviations(abbreviation: str) -> None:
     row = {
         "id": "A-907",
@@ -1326,11 +1377,14 @@ def test_credit_mathematics_is_set_as_html_and_escaped() -> None:
                 render_contributors.AsymptoticCredit(
                     entry_id="A-908",
                     label="A-908: delta_k < K^(3/8)",
-                    detail="alpha_i on k^2 and 10^-5 <b>",
+                    detail="alpha_i on k^2, delta_43, 10^-5, K_max and verify_exact.c <b>",
                     standing="correction",
                 ),
             )
         },
     )
     assert "\u03b4<sub>k</sub> &lt; K<sup>3/8</sup></a>" in article
-    assert "\u03b1<sub>i</sub> on k<sup>2</sup> and 10<sup>-5</sup> &lt;b&gt;</li>" in article
+    assert (
+        "\u03b1<sub>i</sub> on k<sup>2</sup>, \u03b4<sub>43</sub>, 10<sup>-5</sup>, "
+        "K_max and verify_exact.c &lt;b&gt;</li>"
+    ) in article

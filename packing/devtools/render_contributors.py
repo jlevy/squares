@@ -576,7 +576,8 @@ def _with_year(detail: str, year: object) -> str:
 
 #: What a period closes besides a sentence: an initial, or one of these abbreviations.
 _ABBREVIATION = re.compile(
-    r"(?:\b[A-Z]|\bet al|\be\.g|\bi\.e|\bcf|\bvs|\b(?:Thm|Prop|Cor|Fig|Sec|Eq|No))$"
+    r"(?:\b[A-Z]|\bet al|\be\.g|\bi\.e|\b[Cc]f|\bvs|\bpp?"
+    r"|\b(?:Thm|Prop|Cor|Fig|Sect?|Eq|Ref|Ch)s?|\b(?:No|[Aa]pprox|[Rr]esp))$"
 )
 
 
@@ -644,13 +645,15 @@ def asymptotic_credits_by_profile(
             slug_str = str(slug)
             if own := own_credits.get(slug_str):
                 record = results_by_id[str(own["result_id"])]
-                verification = str(record["verification"])
+                rungs = (str(record["verification"]), str(record["confirmation"]))
+                # The rule `validate_schemas` holds a verified row's results to.
+                verified = rungs[0] >= "V3" and rungs[1] >= "C1"
                 by_profile.setdefault(slug_str, []).append(
                     AsymptoticCredit(
                         entry_id=credit.entry_id,
                         label=clean_prose_scripts(f"{credit.entry_id}: {own['label']}"),
-                        detail=(f"{own['result_id']}, {verification}/{record['confirmation']}"),
-                        standing="reported" if verification == "V0" else "verified",
+                        detail=f"{own['result_id']}, {'/'.join(rungs)}",
+                        standing="verified" if verified else "reported",
                     )
                 )
                 continue
@@ -823,11 +826,17 @@ _GREEK: dict[str, str] = {
 
 
 def _credit_html(text: str) -> str:
-    """A credit's plain-text mathematics as HTML: Greek letters, powers and subscripts."""
+    """A credit's plain-text mathematics as HTML: Greek letters, powers and subscripts.
+
+    A bare subscript is a number or a single letter; the ``_`` in a file name stays."""
     greek = _GREEK_WORD.sub(lambda match: _GREEK[match[1]], text.replace("_", " _"))
     marked = html.escape(greek.replace(" _", "_"))
     marked = re.sub(r"\^\(([^()]+)\)|\^(-?\d+)", r"<sup>\1\2</sup>", marked)
-    return re.sub(r"_\(([^()]+)\)|(?<=[A-Za-z\u0391-\u03c9])_(\w)", r"<sub>\1\2</sub>", marked)
+    return re.sub(
+        r"_\(([^()]+)\)|(?<=[A-Za-z\u0391-\u03c9])_(\d+|[^\W\d_](?!\w))",
+        r"<sub>\1\2</sub>",
+        marked,
+    )
 
 
 @cache
