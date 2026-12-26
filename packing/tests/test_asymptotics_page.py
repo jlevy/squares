@@ -6,6 +6,7 @@ import itertools
 import math
 import re
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import pytest
 
@@ -408,7 +409,11 @@ def test_tex_plain_operators_braces_roots_and_url_safety() -> None:
     joined = r"a \le b\quad\text{and}\quad c \ge d"
     assert tex_plain.plain_formula(joined) == "a \u2264 b and c \u2265 d"
     aligned = r"\begin{aligned} a &= b \\ c &= d\end{aligned}"
-    assert tex_plain.plain_formula(aligned) == "a = b ; c = d"
+    assert tex_plain.plain_formula(aligned) == "a = b; c = d"
+    comma = r"\begin{aligned} a&\le b, \\ c &= d,\quad\\ e &> f\end{aligned}"
+    assert tex_plain.plain_formula(comma) == "a \u2264 b; c = d; e > f"
+    cases = r"\begin{cases} 1 & x \ge 0 \\ 0 & x < 0 \end{cases}"
+    assert tex_plain.plain_formula(cases) == "1 x \u2265 0; 0 x < 0"
 
     rendered = tex_plain.plain_formula(g005)
     assert "\\" not in rendered
@@ -1313,12 +1318,26 @@ def test_exponents_read_as_fractions_and_kickers_carry_no_mathematics() -> None:
         "\u22121/2",
         "1",
     ]
-    assert label(0.6306) == "0.6306"
+    # Montgomery's (3 - sqrt(3))/2 is not 7/11, though the two are close.
+    assert [label(e) for e in (0.6306, 0.63397)] == ["0.6306", "0.6340"]
     body = render_overview.asymptotics_page().html
-    kickers = re.findall(r'<(?:p|span|div) class="site-card-label"[^>]*>([^<]*A-0[^<]*)<', body)
-    assert len(kickers) >= 30
+    kickers = re.findall(
+        r'<(?:p|span|div) class="site-card-label"[^>]*>([^<]*[AGQ]-0[^<]*)<', body
+    )
+    assert {k.split("-0")[0].strip()[-1] for k in kickers} == {"A", "G", "Q"}
     # The kicker is set in capitals, where W(x) and c*(k) would read as W(X) and C*(K).
     assert not [k for k in kickers if "(x)" in k or "(k)" in k]
+    # Table heads are capitals too, but keep the case of their mathematics; and on a phone
+    # a figure scrolls at the width its labels need.
+    css = (Path(render_overview.__file__).parent / "templates/site.css").read_text(
+        encoding="utf-8"
+    )
+    assert re.search(
+        r":where\(h1, h2, h3, h4, th\) \.kpress-math \{[^}]*text-transform: none;", css
+    )
+    assert re.search(r"\.site-asym-scroll \{\s*overflow-x: auto;", css)
+    assert re.search(r"\.site-asym-svg \{[^}]*min-width: 40rem;", css)
+    assert body.count('<div class="site-asym-scroll">') == 4
     # The unreviewed list is for readers: no tracker ids, watch files or review stages.
     start = body.index('<div id="pending-intake"')
     pending = body[start : body.index("</ul></div>", start)]

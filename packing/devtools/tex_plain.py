@@ -505,8 +505,8 @@ def plain_formula(tex: str) -> str:
     """
     # A spacing or alignment command ends at the word it precedes only while that word is
     # still a command of its own, so these go before `\\text{...}` is expanded.
-    text = re.sub(r"\\(?:begin|end)\{aligned\}|(?<!\\)&", "", tex)
-    text = text.replace(r"\\", "; ")
+    text = re.sub(r"\\(?:begin|end)\{[a-z]+\*?\}|(?<!\\)&", " ", tex)
+    text = re.sub(r"(?:[,;](?:\s|\\q?quad(?![A-Za-z]))*|\s*)\\\\\s*", "; ", text)
     text = re.sub(r"\\q?quad(?![A-Za-z])", " ", text)
     text = _replace_braced_commands(text)
     text = re.sub(

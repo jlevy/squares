@@ -42,6 +42,7 @@ from devtools import (
 )
 from devtools import build_atlas_pose_bundle as bundle_builder
 from sqpack.probes import applied, probe
+from sqpack.yamlio import load_yaml
 from tests import site_browser
 
 PACKING = Path(__file__).resolve().parents[1]
@@ -715,13 +716,32 @@ def test_live_chromium_atlas_n1024_web_vitals(
 
 
 def test_extended_page_names_the_registered_lower_bounds_it_leaves_out() -> None:
-    """The assembler for n = 325..1024 does not use four registered, stronger theorems.
+    """The assembler for n = 325..1024 does not use every registered lower bound.
 
-    The page says so (Review E of #1336, E2); this goes when `think-6k5p` folds them in."""
+    The page names each one it leaves out (Review E of #1336, E2). The list is read from
+    the register: a confirmed lower bound, not used by the assembler, that lists a count
+    above 324 or is stated for every k. It goes when `think-6k5p` folds them in."""
     source = Path(assemble_n1024_lower_bounds.__file__).read_text(encoding="utf-8")
+    register = load_yaml((PACKING / "frontier/results.yaml").read_text(encoding="utf-8"))
+    every_k = re.compile(r"\b(?:all|every)(?: integers?)? k\b")
+    left_out = []
+    for record in register["results"]:
+        if record["kind"] != "lower-bound" or record["id"] in source:
+            continue
+        if record["verification"] < "V3" or record["confirmation"] < "C2":
+            continue
+        counts = record["scope"].get("n_values") or ()
+        if any(n > 324 for n in counts) or every_k.search(record["claim"]):
+            left_out.append(record["id"])
+    # T-395 proves s(k^2 + k - 5) > k + 1/2 for every k >= 6; the table shows less.
+    assert "T-395" in left_out
+    shown = assemble_n1024_lower_bounds.assemble_lower_bounds(n_min=457, n_max=457)
+    assert float(shown["records"][0]["verified_lower_bound"]["value"]) < 21.5
+
     page = render_overview.frontier_page(available_max_n=1024).html
     lead = page[: page.index('id="frontier-table"')]
-    assert "leave out four registered theorems" in " ".join(lead.split())
-    for result in ("T-441", "T-454", "T-458", "T-462"):
-        assert result not in source
-        assert f'href="result/{result.lower()}.html"' in lead
+    note = " ".join(lead.split()).split("the lower bounds leave out", 1)[1]
+    note = note.split("so the gaps shown", 1)[0]
+    assert re.findall(r'href="result/(t-\d+)\.html"', note) == [r.lower() for r in left_out]
+    words = {4: "four", 5: "five", 6: "six"}
+    assert note.strip().startswith(f"{words[len(left_out)]} registered theorems")
