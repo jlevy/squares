@@ -80,16 +80,24 @@ class LoadingReport(TypedDict):
     font_resources: NotRequired[list[dict[str, object]]]
     readout_details: NotRequired[list[Readout]]
     console: NotRequired[list[str]]
+    attempts: NotRequired[int]
 
 
 #: Keep font loading pending long enough for several paints and an initial ResizeObserver
 #: delivery, while remaining well below the runtime's failure-recovery timeout.
 OBSERVATION_MS = 200
 
-#: The longest the probe holds fonts, from the page's first request. It must stay under the
-#: runtime's own `FACE_WAIT_MS` (3,000 ms), after which native MathML is the intended result;
-#: the margin covers the layout a render does between starting its wait and asking for a font.
-HOLD_LIMIT_MS = 2400
+#: The runtime's own `FACE_WAIT_MS`: a render that has waited this long for its fonts shows
+#: native MathML, which is the intended result.
+RUNTIME_WAIT_MS = 3000
+
+#: When the probe releases fonts by itself, counted from the page's first request. A busy page
+#: runs this timer late, but it is due before the runtime's own, so it still runs first; the
+#: margin is for the render that starts just before the first request.
+HOLD_LIMIT_MS = 2700
+
+#: How often a page is loaded before a hold that proved nothing is reported.
+ATTEMPTS = 3
 
 
 #: Installed before parsing, after `MATH_LIBRARY_INIT`: samples animation frames, so hidden
@@ -109,6 +117,25 @@ _REPORT = probe(PROBES, "check_math_loading/report")
 _RELEASE = probe(PROBES, "check_math_loading/release")
 
 
+def hold_problem(report: LoadingReport) -> str | None:
+    """Why this run's font hold proves nothing about the page, if it does not.
+
+    Fonts released early leave the input or the resize untested. Fonts held past the
+    runtime's own wait make it show native MathML as it should."""
+    timing = report.get("timing", {})
+    released = timing.get("released")
+    if released is None:
+        return None
+    for name, what in (("earlyEventsCompleted", "input"), ("resizeObserved", "resize")):
+        completed = timing.get(name)
+        if completed is not None and completed > released:
+            return f"the font hold ended before the early {what} was complete"
+    requested = timing.get("firstFontCall")
+    if requested is not None and released - requested >= RUNTIME_WAIT_MS:
+        return "the font hold outlasted the runtime's own wait"
+    return None
+
+
 def loading_findings(report: LoadingReport) -> list[str]:
     """Judge observations independently of the runtime's font-family allowlist."""
     findings: list[str] = []
@@ -120,10 +147,8 @@ def loading_findings(report: LoadingReport) -> list[str]:
         findings.append("the font probe checked no rendered glyphs")
     if report["sliders"] == 0:
         findings.append("the early-input control exercised no sliders")
-    timing = report.get("timing", {})
-    completed, released = timing.get("earlyEventsCompleted"), timing.get("released")
-    if completed is not None and released is not None and completed > released:
-        findings.append("the font hold ended before the early input was complete")
+    if (problem := hold_problem(report)) is not None:
+        findings.append(problem)
     if report["early_math"] is not None:
         findings.append(f"math appeared before font readiness: {report['early_math']}")
     if report["fallback"] is not None:
@@ -212,7 +237,27 @@ def check_loading(
     browser_name: Literal["chromium", "firefox", "webkit"] = "chromium",
     artifacts: Path | None = None,
 ) -> LoadingReport:
-    """Load a page with delayed fonts and exercise events before releasing them."""
+    """Load a page with delayed fonts and exercise events before releasing them.
+
+    A run whose hold proves nothing (`hold_problem`) is repeated, and reported only when
+    every attempt ends that way. A run with a sound hold is judged as it stands."""
+    attempt = 0
+    while True:
+        attempt += 1
+        report = _load_once(path, width=width, browser_name=browser_name, artifacts=artifacts)
+        report["attempts"] = attempt
+        if attempt == ATTEMPTS or hold_problem(report) is None:
+            return report
+
+
+def _load_once(
+    path: Path | str,
+    *,
+    width: int,
+    browser_name: Literal["chromium", "firefox", "webkit"],
+    artifacts: Path | None,
+) -> LoadingReport:
+    """One load of the page, its fonts held while the early events run."""
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
 
     with sync_playwright() as driver:
@@ -291,6 +336,10 @@ NEGATIVE_FIXTURES = {
             "native MathML was visible before enhancement:",
             "math faces were not ready at first visible paint:",
         ),
+    ),
+    "resize-paint": (
+        _head_script("check_math_loading/fault_resize_paint"),
+        ("math appeared before font readiness: x + 1 = y",),
     ),
     "dropped-early-input": (
         _head_script("check_math_loading/fault_dropped_early_input"),

@@ -24,11 +24,22 @@ const control = {
     earlyEventsStarted: null,
     /** @type {number|null} */
     earlyEventsCompleted: null,
+    /** @type {number|null} */
+    resizeObserved: null,
   },
 };
+/** The document's width at each frame. @type {string[]} */
+const widths = [];
+const documentElement = { style: { width: "" } };
 Object.assign(globalThis, {
   __mathLoadControl: control,
+  /** @param {() => void} callback */
+  requestAnimationFrame(callback) {
+    widths.push(documentElement.style.width);
+    queueMicrotask(callback);
+  },
   document: {
+    documentElement,
     readyState: "loading",
     /** @param {string} name @param {() => void} callback */
     addEventListener(name, callback) {
@@ -55,6 +66,11 @@ const targets = await pending;
 assert.ok(typeof control.timing.earlyEventsStarted === "number");
 assert.ok(typeof control.timing.earlyEventsCompleted === "number");
 assert.ok(control.timing.earlyEventsCompleted >= control.timing.earlyEventsStarted);
+const narrowed = "calc(100% - 1px)";
+assert.deepEqual(widths, [narrowed, narrowed], "the narrower size lasts two frames");
+assert.equal(documentElement.style.width, "");
+assert.ok(typeof control.timing.resizeObserved === "number");
+assert.ok(control.timing.resizeObserved >= control.timing.earlyEventsCompleted);
 assert.equal(Object.isFrozen(targets), true);
 assert.equal(new Set(targets.map((target) => target.value)).size, sliders.length);
 for (const [i, target] of targets.entries()) {

@@ -6,7 +6,9 @@ components:
 paths:
   - packing/devtools/check_math_loading.py
   - packing/devtools/probes/check_math_loading/early_events.js
+  - packing/devtools/probes/check_math_loading/fault_resize_paint.js
   - packing/devtools/probes/check_math_loading/hold_fonts.js
+  - packing/devtools/probes/check_math_loading/types.d.ts
 outputs:
   - papers/n11-lower-bounds-explainer.html
   - papers/n11-lower-bounds-explainer.md
@@ -21,8 +23,13 @@ outputs:
   - papers/square-packing-methods-survey.md
   - papers/square-packing-methods-survey.pdf
 reason: >-
-  The browser check of delayed math fonts holds them for at most 2.4 seconds, inside the
-  three seconds the page itself waits before it shows native MathML, and sends its early
-  input from inside the page (think-gmle). Only the check changes: no page, script, style,
-  font, manuscript or paper output differs, and all four papers keep their current versions
+  The browser check of delayed math fonts now releases them on a timer set for 2.7 seconds
+  after the page's first font request, inside the three seconds the page waits before it
+  shows native MathML; a busy page can run that timer later. The wait for the document and
+  a change of the document's width moved into the page, a run whose fonts were released too
+  early or held too long is repeated up to twice, and a fault that paints mathematics from a
+  ResizeObserver joins the self-test (think-gmle, think-23sr). Only the check changes. The
+  paper build imports two names from it, MATH_LIBRARY and OBSERVATION_MS, and both are
+  unchanged since main at 64160cf451; no page, script, style, font or manuscript is touched.
+  The papers were not rendered again for this record. All four keep their current versions
   (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).

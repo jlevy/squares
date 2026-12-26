@@ -24,6 +24,7 @@
       domContentLoaded: null,
       earlyEventsStarted: null,
       earlyEventsCompleted: null,
+      resizeObserved: null,
       released: null,
     },
     release() {
