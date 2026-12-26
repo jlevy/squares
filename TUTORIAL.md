@@ -385,14 +385,16 @@ Two distinctions prevent misreading asymptotic results:
      no starting threshold.
      A Lean commit by Karakuş claims $1800\thinspace L^{3/5}$ for $L \ge 2000^5$ and
      awaits review.
-   - Ryu’s $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ holds for every
-     $k \ge 10^{24}$.
-   - Hosono’s $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ holds for every $K \ge 2$.
+   - Ryu’s $c^{\ast}(k) \ge \lfloor 0.06285\thinspace k^{1/3}\rfloor$ starts at
+     $k = 10^{24}$. His preprint gives this coefficient only as a limit; the starting
+     point comes from this project’s review.
+   - Hosono’s $c^{\ast}(K) \le \lceil 25 K^{3/8}\rceil - 2$ covers every $K \ge 2$. It
+     has been audited here but is not yet a registered result.
 
 2. **Small-`n` patterns are transient.** Clean geometric families such as Göbel’s
    $45^{\circ}$ strips and Friedman’s off-centre constructions hold many early records,
-   yet their angles do not change as $k$ grows, so they waste linear area $\Omega(k)$
-   and eventually lose to $O(k^{3/5})$ constructions.
+   yet their angles do not change as $k$ grows, and these two kinds are proved to waste
+   linear area $\Omega(k)$, so they eventually lose to $O(k^{3/5})$ constructions.
    Two orientations are enough to do better if the tilt may shrink: writing $W_m(x)$ for
    the minimum waste with at most $m$ orientations modulo $\pi/2$, a band tilted by an
    angle of order $k^{-1/3}$ gives $W_2(k + r) = O(k^{2/3})$ for each fixed $0 < r < 1$.
