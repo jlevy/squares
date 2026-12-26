@@ -5,12 +5,13 @@ title: Set the plain-text mathematics in the asymptotic register's regimes and s
 kind: task
 status: open
 priority: 3
-version: 2
+version: 3
+spec_path: docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md
 labels: []
 dependencies: []
-parent_id: is-01maqbyzq3zq4vdxe8rr364kqa
+parent_id: is-01m9y19c16eympgsh56cdyhc3q
 created_at: 2026-12-25T20:16:13.952Z
-updated_at: 2026-12-26T14:37:42.492Z
+updated_at: 2026-12-26T18:55:50.567Z
 ---
 Regime and scope strings still print ASCII such as a(a - floor(a)) > 1/6 (A-008), k >= 4.62*10^12 (A-010, A-021 to A-023) and alpha_i * delta (G-002) on asymptotics.html. PR #1338 sets powers, subscripts and Greek letters on profiles only. Left from review E, finding E7, of PR #1336.
 

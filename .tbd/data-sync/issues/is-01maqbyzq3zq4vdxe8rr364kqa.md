@@ -3,16 +3,20 @@ type: is
 id: is-01maqbyzq3zq4vdxe8rr364kqa
 title: "Get Stack #1339 merge-ready: rebase, address reviews D/E/E/D/F"
 kind: task
-status: open
+status: closed
 priority: 1
-version: 6
+version: 7
 labels: []
 dependencies: []
 parent_id: is-01mapr4a3hdbt56x1tyz9a6nzg
 child_order_hints:
   - is-01maqdhkm1penp4vpzx28x36rm
 created_at: 2026-12-25T19:48:35.170Z
-updated_at: 2026-12-26T14:56:57.740Z
+updated_at: 2026-12-26T18:55:50.926Z
+closed_at: 2026-12-26T18:55:50.926Z
+close_reason: "Stack #1339 merged to main at 8df48af792 on 26 December; what is left is tracked in think-6k5p, think-mj1g, think-cjyf, think-dbxe and think-u57y"
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
