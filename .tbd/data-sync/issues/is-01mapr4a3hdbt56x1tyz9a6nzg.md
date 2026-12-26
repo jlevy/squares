@@ -3,21 +3,9 @@ type: is
 id: is-01mapr4a3hdbt56x1tyz9a6nzg
 title: "Handoff: final correctness, clarity, relevance, and landing review of Stack #1339"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 5
-delegate: claude-final-review-1339
-labels:
-  - handoff
-dependencies: []
-child_order_hints:
-  - is-01maqbyzq3zq4vdxe8rr364kqa
-  - is-01mas9mnckt96h70t98r528ffc
-hold: null
-hold_until: null
-created_at: 2026-12-25T14:01:58.128Z
-updated_at: 2026-12-26T13:46:28.626Z
-started_at: 2026-12-25T18:50:34.394Z
+version: 6
 definition:
   text: |
     # Handoff: Final Pre-Landing Review of Stack `#1339` (Asymptotics, General Theorems, Dual Frontier, and `n = 1..1,024`)
@@ -84,6 +72,23 @@ definition:
     - **Git/tbd rerere:** Prefix git/tbd commands with `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=rerere.enabled GIT_CONFIG_VALUE_0=false` if needed.
     - **Local preview:** `http://127.0.0.1:8766/` was running from the prior session's daemon; if stopped, serve the already-built directory `/Users/levy/.gemini/antigravity/brain/d3fb0c99-e272-4cc0-8a70-a2e2eb8f67e5/scratch/site-preview` or rebuild via `cd packing && uv run --frozen --all-extras --group dev python -m devtools.preview_site --serve --port 8766`.
   source: inline
+delegate: claude-final-review-1339
+labels:
+  - handoff
+dependencies: []
+child_order_hints:
+  - is-01maqbyzq3zq4vdxe8rr364kqa
+  - is-01mas9mnckt96h70t98r528ffc
+hold: null
+hold_until: null
+review: null
+created_at: 2026-12-25T14:01:58.128Z
+updated_at: 2026-12-26T18:18:07.702Z
+started_at: 2026-12-25T18:50:34.394Z
+closed_at: 2026-12-26T18:18:07.702Z
+close_reason: "Independent pre-merge audit, polish commits, green hosted CI across all five PRs, and atomic merge-commit landing of Stack #1339 completed at main 8df48af792"
+resolution: null
+duplicate_of: null
 ---
 Complete handoff for final independent pre-landing review of formal GitHub Stack #1339 (PRs #1274, #1335, #1336, #1337, #1338 at 224a51f68d on main 7bbc704904).
 
