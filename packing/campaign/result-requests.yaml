@@ -49369,8 +49369,11 @@ issues:
     teams report shorter sides at six of the counts without public coordinates. Three
     comments by the author on 16 December (09:02:47Z, 10:15:56Z and 17:44:49Z)
     replace the packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller
-    stated sides, in the same folder at later commits.
-  read_through: '2026-12-25T16:40:37Z'
+    stated sides, in the same folder at later commits. His comment of 26 December asks
+    that 735, 912 and 978 be left out of the joint upload, shorter packings being in
+    #1365, #1369 and #1362, that the eight pinwheels carry the credits of his comment of
+    23 December, and that only the latest version at each count be recorded.
+  read_through: '2026-12-26T12:38:23Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49465,7 +49468,9 @@ issues:
       blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
       partition, which names this count at 4d837b77. A later report states a smaller side
       here, #1365 at 27.596043116632; the report-order ledger decides at stage 3 which is
-      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      recorded. The author's comment of 26 December asks that this count be left out of
+      the joint upload, the shorter packing being in #1365; whether it is left out is the
+      owner's. Credit, the kind of the result, the Kaggle comparison, the retention and
       licence of the inputs and whether an earlier version is recorded stay open for the
       owner in think-8f45.
     queued: true
@@ -49503,9 +49508,12 @@ issues:
       (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
       passes, the last at 4d837b77) found every version valid on both exact routes, with no
       blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. A later report states a smaller side
-      here, #1369 at 30.687510516320; the report-order ledger decides at stage 3 which is
-      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      partition, which names this count at 4d837b77. Later reports state smaller sides
+      here, #1362 at 30.687609589453 and #1369 at 30.687510516320, each of which a stage
+      4 review on main checked exactly; the report-order ledger decides at stage 3 which
+      are recorded. The author's comment of 26 December asks that this count be left out
+      of the joint upload, the shorter packing being in #1369; whether it is left out is
+      the owner's. Credit, the kind of the result, the Kaggle comparison, the retention and
       licence of the inputs and whether an earlier version is recorded stay open for the
       owner in think-8f45.
     queued: true
@@ -49544,9 +49552,13 @@ issues:
       (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
       passes, the last at 4d837b77) found every version valid on both exact routes, with no
       blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Credit, the kind of the result, the
-      Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
+      partition, which names this count at 4d837b77. A later report states a smaller side
+      here, #1362 at 31.748891296977, which a stage 4 review on main checked exactly; the
+      report-order ledger decides at stage 3 which is recorded. The author's comment of 26
+      December asks that this count be left out of the joint upload, the shorter packing
+      being in #1362; whether it is left out is the owner's. Credit, the kind of the
+      result, the Kaggle comparison, the retention and licence of the inputs and whether an
+      earlier version is recorded stay open for the owner in think-8f45.
     queued: true
     bead: think-31o1
   - key: n999-upper
@@ -49589,6 +49601,28 @@ issues:
       version is recorded stay open for the owner in think-8f45.
     queued: true
     bead: think-31o1
+  asks:
+  - what: Leave out 735, 912 and 978 from this issue in the joint upload
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
+    bead: think-8f45
+    note: >-
+      Whether these three counts are left out of the batched publish, and how the report
+      order treats them, is the owner's question; nothing is decided here.
+  - what: Use the credits of the comment of 23 December for the eight pinwheels
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
+    bead: think-8f45
+    note: >-
+      Which credit line the import carries at the eight pinwheel counts is the owner's
+      question; nothing is decided here.
+  - what: Record only the latest version at each count
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
+    bead: think-8f45
+    note: >-
+      Whether any earlier version is recorded is the owner's question; nothing is decided
+      here.
   beads: [think-8f45, think-uq5s]
   answer_bead: think-8f45
   replies:
@@ -49937,6 +49971,43 @@ issues:
     the eleven counts as not registered, queued in think-31o1's batched publish, with
     the owner's questions in think-8f45. It states no rung, so the rungs the
     confirmation stated stand.
+
+    The author's comment of 26 December 2026 (12:38:23Z, issuecomment-8093157625), read
+    on 27 December 2026 (think-8f45, lane-q-1227, under think-sy2r); read_through moves to
+    it. It reads in full: "For the joint upload, please leave out 735, 912 and 978 from
+    this issue. Shorter packings are now in #1365, #1369 and #1362. The other eight are
+    pinwheels. Please use the credits in my comment of 23 December. Only the latest
+    version of each needs to be recorded." It reports no result, states no side and
+    carries no attachment. Its three requests are entered as queued asks on think-8f45,
+    as #1449's request to record two accounts as one author was (think-9g32): unlike the
+    comment of 25 December, which asked about the state of the publish and which a reply
+    answered, they ask what the record holds, which is the owner's. Against the record,
+    as facts. "The joint upload" is think-31o1's batched publish of the n = 325 to 1024
+    partition, which has not run: packing/storage/published-partitions.yaml still pins
+    corpus/n-325-1024/witnesses/v1 at 8df48af792. At 735, #1365 (opened by the account
+    JoostdeWinter641 on 22 December, queued on think-zp5u) states 27.596043116632,
+    0.002666752667 below this issue's 27.598709869299; whether JoostdeWinter641 and
+    JoostdeWinter are recorded as one author is the owner's (think-9g32). At 912, #1369
+    (cubres, 22 December, think-odhd) states 30.687510516320, 0.000484636697 below this
+    issue's 30.687995153017, and #1362 (the author's pointer of 21 December to public
+    packings by others, think-31o1) holds 30.687609589452831256783893, 0.000385563564
+    below it; the reviews merged in pull requests 1376 and 1392 checked both exactly. At
+    978, #1362 holds 31.748891296976607604211704, 0.000022286450 below this issue's
+    31.748913583427, which the review merged in pull request 1392 checked exactly
+    (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md).
+    The not_registered of n912-upper and n978-upper did not name #1362 and now do, and
+    those of the three counts name the ask. "The credits in my comment of 23 December" are
+    those of issuecomment-8001339181, read above: question (a). "Only the latest version
+    of each" bears on question (g), whether any earlier version is recorded, at the six
+    counts whose packings the comments of 16 December replaced. Leaving out three counts
+    and recording only the latest versions bear on the owner's rule of 14 October that
+    each report in order is recorded while it is stronger than the last; the nearest
+    answers are think-8m4k's of 23 October (a watched certificate its author withdrew from
+    an issue, claiming a lower file later, is not a report) and the question open on #847,
+    whether a deposit its author asked to be ignored still counts as a report, and neither
+    is applied here. No result, side, verification or triage state changes. A reply is
+    owed after the pull request that carries this read merges, giving the three asks as
+    queued for the owner; think-8f45 carries it.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -60764,8 +60835,12 @@ issues:
     layer of 55 squares inserted, the 704 is that 759 with a layer removed, and the 966
     starts from samanyu1808's public 904 with a layer of 62 inserted. Kaggle team scores
     whose coordinates are not public are shorter at all three counts. Triage is pending:
-    nothing is retained, checked or registered.
-  read_through: '2026-12-26T01:11:08Z'
+    nothing is retained, checked or registered. His comment of 26 December replaces the
+    three packings with shorter ones in the same folder at a later commit, bf0abe9, states
+    s(704) ≤ 26.954730210327, s(759) ≤ 27.964510886106 and s(966) ≤ 31.562661445573,
+    says jazivxt's public packing of 704 of the same day has the same side to within
+    1e-11, and corrects the Kaggle teams.
+  read_through: '2026-12-26T09:52:29Z'
   results:
   - key: n704-upper-bound
     claim: >-
@@ -60778,12 +60853,17 @@ issues:
       optimized again.
     source: body
     not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. The order against a Kaggle score without public coordinates; credit
-      for a packing that descends, through the 759, from prvsiyan's public 704; whether it
-      is a new packing or a refinement of that 704, which the record does not hold; the
-      licences and retention; and the path into the n = 325 to 1024 partition are the
-      owner's (think-yvvo).
+      Triage is pending. The author's comment of 26 December (09:52:29Z) replaces this
+      count's certificate and witness and states s(704) ≤ 26.954730210327 (rounded up at
+      12 places), 0.000756 below the side above, which is the issue body's; it says
+      jazivxt's public packing of 26 December has the same side to within 1e-11, and gives
+      the Kaggle per-puzzle leaderboard's best as 26.954711874243 (Sunstone North Lab). The
+      source is pinned and not retained, and neither certificate has been checked here.
+      The order against a Kaggle score without public coordinates and against jazivxt's
+      public packing; credit for a packing that descends, through the 759, from prvsiyan's
+      public 704; whether it is a new packing or a refinement of that 704, which the record
+      does not hold; the licences and retention; and the path into the n = 325 to 1024
+      partition are the owner's (think-yvvo).
     queued: true
     bead: think-yvvo
   - key: n759-upper-bound
@@ -60797,11 +60877,15 @@ issues:
       inserting one layer of 55 squares, then searched and optimized again.
     source: body
     not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. The order against the same author's earlier 759 of #1418 (think-d0nk)
-      and against a Kaggle score without public coordinates; credit for a packing built on
-      prvsiyan's public 704; the kind of the result; the licences and retention; and the
-      path into the n = 325 to 1024 partition are the owner's (think-yvvo).
+      Triage is pending. The author's comment of 26 December (09:52:29Z) replaces this
+      count's certificate and witness and states s(759) ≤ 27.964510886106 (rounded up at
+      12 places), 0.000005 below the side above, which is the issue body's, and gives the
+      Kaggle per-puzzle leaderboard's best as 27.962342769010 (Tyler Vigen). The source is
+      pinned and not retained, and neither certificate has been checked here. The order
+      against the same author's earlier 759 of #1418 (think-d0nk) and against a Kaggle
+      score without public coordinates; credit for a packing built on prvsiyan's public
+      704; the kind of the result; the licences and retention; and the path into the n =
+      325 to 1024 partition are the owner's (think-yvvo).
     queued: true
     bead: think-yvvo
   - key: n966-upper-bound
@@ -60816,11 +60900,15 @@ issues:
       squares within 0.12 of a position of that 904 after alignment.
     source: body
     not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. The order against a Kaggle score without public coordinates; credit
-      for a packing built on samanyu1808's public 904 and the improvements of others; the
-      kind of the result; the licences and retention; and the path into the n = 325 to
-      1024 partition are the owner's (think-yvvo).
+      Triage is pending. The author's comment of 26 December (09:52:29Z) replaces this
+      count's certificate and witness and states s(966) ≤ 31.562661445573 (rounded up at
+      12 places), 0.000498 below the side above, which is the issue body's, and gives the
+      Kaggle per-puzzle leaderboard's best as 31.561880578259 (Cats and boxes). The source
+      is pinned and not retained, and neither certificate has been checked here. The order
+      against a Kaggle score without public coordinates; credit for a packing built on
+      samanyu1808's public 904 and the improvements of others; the kind of the result; the
+      licences and retention; and the path into the n = 325 to 1024 partition are the
+      owner's (think-yvvo).
     queued: true
     bead: think-yvvo
   beads: [think-yvvo]
@@ -61036,6 +61124,74 @@ issues:
     source is pinned and not retained, nothing has been checked here, and the order of the 759 against #1418's (think-d0nk), the order against Kaggle scores without public coordinates, credit for packings built on
     public ones, the kind, the licences and retention, and the path into the n = 325 to
     1024 partition are the owner's (think-yvvo).
+
+    The author's comment of 26 December 2026 (09:52:29Z, issuecomment-8090153558), read
+    on 27 December 2026 (think-yvvo, lane-q-1227, under think-sy2r); read_through moves to
+    it. It says: "I have replaced the three packings in the folder with shorter ones.
+    Please use these for this issue." Its table gives the issue's side, the new side
+    rounded up and the gain: 704, 26.955486382570, 26.954730210327, 0.000756; 759,
+    27.964516325992, 27.964510886106, 0.000005; 966, 31.563159365002, 31.562661445573,
+    0.000498. "The Squares Project verifier (commit 7e7cd0de) and the two checkers in the
+    folder accept all three." "On 26 December, jazivxt also published shorter packings of
+    these counts, collected in goodpjw2008's Union Register. The sides there are
+    26.954730210323, 27.964512920798 and 31.563017803887. At 704 this is the same side as
+    mine to within 1e-11." "A correction to the Kaggle teams in the issue text: the best
+    scores are 26.954711874243 by Sunstone North Lab at 704, 27.962342769010 by Tyler
+    Vigen at 759 and 31.561880578259 by Cats and boxes at 966." "Claude Opus 5.6
+    (Anthropic) found the shorter packings under my direction." It is entered as the
+    comments replacing packings on #1278 were (16 December): the result keys stand, each
+    claim stays the body's, and each not_registered gives the new side. The request to use
+    the new packings is that replacement and is not entered as an ask.
+
+    The source, as facts, from the read of JoostdeWinter/square-packing through d195a28
+    in intake-watch.yaml. bf0abe9 (09:50:36Z on 26 December, two minutes before the
+    comment, with no Co-Authored-By trailer) changes 14 files of n704_n759_n966/: the
+    README, SHA256SUMS, and the certificate, witness, log and figure of each count;
+    credits.csv and the notices are unchanged. The folder's tree moves from b09d83e8 to
+    5535b895 (20 files, 1,456,656 bytes) and is the same at the head d195a28. All 19
+    SHA256SUMS lines match the blobs at d195a28, and the copy at 5ccd72b also has 19,
+    all matching, where the paragraph above says 18. The new certificates give the sides
+    269547302103262660802/10^19 at 704 (the witness gives it in lowest terms,
+    134773651051631330401/(5·10^18)), 279645108861052960527/10^19 at 759 and
+    315626614455727012881/10^19 at 966, and each stated bound is the 12-place ceiling of
+    its side. The logs record `packing-witness verify --rational-backend gmp --json` at
+    jlevy/squares 7e7cd0de with Python 3.14.6 and gmpy2 2.3.1 passing for W-n704-20261226,
+    W-n759-20261226 and W-n966-20261226, over the same 247,456, 287,661 and 466,095 pairs
+    as before. The README now says the side at 704 equals the best public coordinates
+    found on 26 December "to within 1e-11", and "At 704 the arrangement there is nearly
+    the same as here"; that the packings of 25 December "are kept in commit 5ccd72b"; that
+    the packing of 759 "also replaces the one in seventeen_packings_dec24"; and that 339
+    of the 360 tilted squares of the 966 lie within 0.12 of a tilted square of the public
+    904. Not checked; nothing retained or run. The entry's pin, 5ccd72b, stands for the
+    body's packings, and the new ones are read at d195a28.
+
+    Against the record, by the stated digits. The new sides lie below the standing
+    witnesses by 0.003449364655, 0.005450038142 and 0.003690979364, cut at 12 places, and
+    below the body's by 0.000756172243, 0.000005439886 and 0.000497919429. At 759 the new
+    side is 0.001298542688 below #1418's 27.965809428794. The corrected Kaggle scores lie
+    below the new sides by 0.000018336084, 0.002168117096 and 0.000780867314. At 704,
+    per_n.csv of goodpjw2008's dataset at version 296, fetched for #1460 (SHA-256
+    b4ddf02a…1ba235b1), gives 26.954730210323078, credited by its credit line to jazivxt's
+    notebook "Boxed In Sub" of 05:33 UTC on 26 December with the dataset's own hopper:
+    3.19e-12 below the
+    new side, a public packing earlier than bf0abe9 and below its side by less than one
+    unit in the 11th place, which the record does not hold. At 759 and 966 the same file
+    gives 27.96451292082094 and 31.56301780559028, above the new sides by 0.000002034716
+    and 0.000356360018. The acknowledgement of 26 December (issuecomment-8080976025) gave
+    the body's sides and the earlier Kaggle teams; it is not marked outdated, since it
+    reported the claims as they then stood. A follow-up is owed after the pull request
+    that carries this read merges, giving the new sides and the corrected teams;
+    `check_requests --report` does not list it as due, since the issue already has a
+    reply, so think-yvvo carries it.
+
+    Open for the owner in think-yvvo, beside the questions above, not decided: whether
+    the packings of 25 December at 5ccd72b are recorded as earlier steps with these after
+    them, or these alone, as the comment asks; at 704, the order and credit against
+    jazivxt's public packing of 05:33 UTC on 26 December, earlier than bf0abe9 and, by the
+    dataset's floating-point figure, shorter by 3.19e-12, the README calling the
+    arrangements nearly the same; and the Kaggle comparison under the corrected teams.
+    Pricing is unchanged: the same counts and
+    1,001,212 pairs, of the order of ten CPU-minutes.
 - number: 1458
   title: Smaller certified upper bounds for 378, 412, 413 and 547
   author: JoostdeWinter

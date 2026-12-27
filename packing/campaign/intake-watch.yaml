@@ -5585,3 +5585,13 @@ repositories:
       2,226,080 bytes, tree cf0348c811e5), the certified packings at 342, 457, 553, 602,
       653 and 802 that jlevy/squares#1459 reports; no packet retains it, and think-hrj5
       imports it once the owner's questions in its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: d195a28736859a7d4ecf3ee71029f51f2d2808e1
+    read_on: '2026-12-27'
+    bead: think-yvvo
+    note: >-
+      Read through d195a28, as above. bf0abe9 replaces the three packings of
+      n704_n759_n966/ (14 files changed, tree 5535b895fcc1), the shorter packings at 704,
+      759 and 966 that the author's comment of 09:52:29Z on jlevy/squares#1455 reports; no
+      packet retains the folder, and think-yvvo imports it once the owner's questions in
+      its entry are answered.
