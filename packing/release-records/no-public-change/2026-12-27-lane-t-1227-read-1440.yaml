@@ -1,0 +1,20 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane T of 27 December 2026 (lane-t-1227, think-52j2 under think-sy2r): reads
+  Mohsen Karimi's comment of 19:32:52Z on 26 December on issue 1440
+  (issuecomment-8101477560), which asks how a bound for seven squares in a golden
+  rectangle, outside the record's scope, could be recorded, into that entry of
+  packing/campaign/result-requests.yaml, with a clause of its summary, a sentence added
+  to the seven-squares-golden-rectangle not_registered and three paragraphs of its
+  notes, and moves read_through to it. Registers no result, changes no triage state,
+  rung, register field, ask or claim status, and modifies no paper content or layout.
+  Not measured by this lane, which the pass's rules leave the render comparison to the
+  coordinator: devtools.compare_paper_renders against the base, with this record's change
+  in the tree, is owed before merge, and this record is to be completed with its result
+  or replaced.

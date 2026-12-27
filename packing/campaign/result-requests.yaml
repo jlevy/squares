@@ -58978,11 +58978,13 @@ issues:
     Karimi accepted that credit, set out what he claims as new and asked whether three
     materials would do for registration, and de Winter agreed to the note's inclusion.
     That evening Karimi pointed, for information, to a Zenodo preprint on seven unit
-    squares in a golden rectangle, which is outside the record's scope and asks nothing.
+    squares in a golden rectangle, which is outside the record's scope and asks nothing;
+    on 26 December he asked whether it could be recorded as an out-of-scope result with a
+    note on its implication for s(7), or where else.
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-26T01:11:11Z'
+  read_through: '2026-12-26T19:32:52Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -59026,7 +59028,9 @@ issues:
       Outside the record's scope, which is s(n), the least side of a square that holds n
       unit squares: this container is a rectangle. Read for a square of side H, which
       lies inside that rectangle, it would give only s(7) > 2.449, below the s(7) = 3
-      the record holds (T-086), so nothing is queued and nothing was checked.
+      the record holds (T-086), so it does not raise the record's lower bound on s(7).
+      It is recorded here, out of scope, with that implication; nothing is queued and
+      nothing was checked.
     queued: false
   beads: [think-52j2]
   answer_bead: think-52j2
@@ -59213,6 +59217,51 @@ issues:
     The project's follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941), owed for Karimi's comment of 22:36:06Z as the paragraph above says, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
     9c71cc828f, the merge of pull request 1456, was verified (check_published_site,
     11,066 of 11,066); read_through moves to it, and that follow-up is no longer owed. As posted, its text was `check_requests --draft 1440` as rendered on main at 9c71cc828f, unedited. It reports the body's claim and de Winter's one-page proof (issuecomment-8044767420), both queued on think-52j2 with their questions the owner's, and the third result, read in from Karimi's comment of 25 December, issuecomment-8078084701, the golden-rectangle bound, as outside the record's scope with the reason. Review A2 of pull request 1457 found that neither reply had answered Karimi's question of 12:05:31Z on 25 December, whether his three materials would be sufficient for registration, which the note above from review B3 of pull request 1445 says a reply answers. The follow-up was edited at 01:36Z on 26 December, with a visible note, to add one paragraph answering it: that is not decided here; whether and how the claims are registered, with their kind, novelty and credit, is the owner's question (think-52j2), and nothing has been decided. Nothing else in it changed, and no reply is owed for the question now.
+
+    Karimi's comment of 26 December 2026 (19:32:52Z, issuecomment-8101477560), the issue's
+    tenth, read at 01:58:10Z on 27 December (think-52j2, lane-t-1227, under think-sy2r);
+    read_through moves to it. It answers the follow-up of 01:11:11Z, which reported the
+    golden-rectangle statement as outside the record's scope. On the result: "I am not
+    claiming a complete proof. What I have is a certified interval of width 10^{-3} for
+    the relevant quantity, together with exact rational certificates and reproducible
+    code", with the remaining gap "estimated to take about three years" of computation at
+    his resources. He accepts that "it is not an s(n) result in the strict sense", and
+    says "the result has a direct implication for the lower bound on s(7): it gives a
+    certified bound that improves the current recorded lower bound". He asks "whether this
+    can be recorded as an out-of-scope result with implications for s(7), similar in
+    spirit to the treatment suggested for #1228, rather than as a main s(n) result", and
+    "for guidance on the correct format and venue": "1. Is it appropriate to record this
+    as an out-of-scope result with a note on its implication for s(7)? 2. If not, what
+    precise ask or format would make it actionable for this project? 3. If this tracker
+    is not the right place, where would you recommend recording such rectangle-based
+    certified bounds?" He says "I am not asking you to verify the mathematics or to
+    endorse the result", and invites anyone with the computing resources to close the
+    gap with him. Its pointer to the materials reads "[insert Zenodo DOI / GitHub link]",
+    a placeholder left unfilled; the DOI of his comment of 25 December is
+    10.5281/zenodo.25641875. It gives his ORCID again, carries no attachment, states no
+    side and reports no new result.
+
+    Against the record, as facts. The record holds s(7) = 3 (packing/frontier/n-007.md,
+    T-086), so its lower bound on s(7) is 3. A square of side H lies inside the golden
+    rectangle of height H, so the certified H > 2.449 gives only s(7) > 2.449, which
+    raises no bound the record holds; the comment's statement that it improves the
+    recorded lower bound is not what the record says. On his first question, the record
+    already does what it asks: the statement is entered under results as
+    seven-squares-golden-rectangle, with queued false, and its not_registered gives the
+    implication for s(7), as #1228's entry does with its rectangle theorem
+    (half-integer-rectangles); this read adds to it that the record's lower bound is not
+    raised. His second and third questions, whether a result outside the scope of s(n)
+    could be recorded in some other form here, what ask would make it actionable, and
+    where else such bounds could go, are not this pass's to answer: they are the owner's,
+    put on think-52j2 and not decided. Nothing is entered as an ask, as with his question
+    of 25 December, since a reply answers it. No claim, triage, pricing or bead changes,
+    and nothing was fetched.
+
+    Reading the comment into this entry owes the issue a follow-up after the pull request
+    that carries it merges (stage 7), drafted on think-52j2 and rendered from main with
+    `check_requests --draft 1440`. `check_requests --report` lists none due, since
+    replies_due returns nothing for an issue whose triage is pending once it has a reply,
+    so this note and think-52j2 carry it. Nothing was posted.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
