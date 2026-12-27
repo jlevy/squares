@@ -17425,6 +17425,7 @@ sources:
     n_values:
     - 43
     - 248
+    - 521
   reviewed: '2026-12-25'
   source_date: '2026-12-24'
   disposition: current-report
@@ -17437,6 +17438,7 @@ sources:
   evidence:
   - E-n043-vachharajani-1444-s43-lean-report
   - E-n248-vachharajani-1444-s248-lean-report
+  - E-n521-vachharajani-1444-s521-lean-report
   notes: >-
     T-530 (s(43) = 7) and T-531 (s(248) = 16), both V0/C0 with S5 drafted, at
     pj-mathematician/square-packing-proofs@f086496 (tag v1.5.1, Apache-2.0), Lean 4.36.0
@@ -17661,6 +17663,993 @@ sources:
     T-539 (n = 5; V3/C2, S3): global uniqueness proof for Gobel's optimal five-square
     packing at s(5) = 2 + 1/sqrt(2); both PDFs fetched locally and audited line by
     line, with zero third-party PDF bytes retained in Git under OR-18.
+- id: asa-1399-k2m8-lean-2026-12-23
+  title: asa.jp’s Lean 4 proof of s(k² − 8) = k for every k ≥ 24 (issue 1399)
+  role: source-repository
+  url: https://github.com/asa20261224/squares-k2-minus-8/tree/c393827610a703c1f017c534c4a9905e49971070
+  local: resources/web/asa-1399-review-2026-12-23/
+  source_key: '[asa.jp k2m8 Lean 2026-12-23]'
+  scope:
+    n_values:
+    - 568
+    - 617
+    - 668
+    - 721
+    - 776
+    - 833
+    - 892
+    - 953
+    - 1016
+  reviewed: '2026-12-27'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/asa-1399-review-2026-12-23/README.md
+  - docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+  evidence:
+  - E-asa-1399-k2m8-lean-report
+  - E-asa-1399-k2m8-lean-full-replay
+  notes: 'T-540 (V3/C2, S5): all 54/54 native_decide evaluations replayed to true in PR #1413; Lean 4.37.1
+    compiler trust disclosed under A3.'
+- id: de-winter-1416-s476-exact-2026-12-24
+  title: Joost de Winter’s finite covering certificate for s(476) = 22 (issue 1416)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/97b89e9a519832ac046898290b77a35e8565c92a/s476_proof
+  local: resources/web/de-winter-1416-review-2026-12-24/
+  source_key: '[de Winter s476 exact 2026-12-24]'
+  scope:
+    n_values:
+    - 476
+  reviewed: '2026-12-27'
+  source_date: '2026-12-24'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-1416-review-2026-12-24/README.md
+  - docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
+  evidence:
+  - E-de-winter-1416-s476-report
+  - E-de-winter-1416-s476-replay
+  notes: 'T-541 (V3/C2, S5): complete 11-column single-process replay of unmodified verify_exact.c in
+    PR #1419 (538,222,840 bounds, 0 open).'
+- id: tessera-1405-s521-exact-2026-12-23
+  title: Tessera’s finite covering certificate for s(521) = 23 (issue 1405)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1405
+  local: resources/web/tessera-1405-review-2026-12-24/
+  source_key: '[Tessera s521 exact 2026-12-23]'
+  scope:
+    n_values:
+    - 521
+  reviewed: '2026-12-27'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md
+  - docs/project/reviews/review-2026-12-27-tessera-1405-s521-replay-addendum.md
+  evidence:
+  - E-tessera-1405-s521-report
+  - E-tessera-1405-s521-replay
+  notes: 'T-542 (V3/C2, S5): full 12-column Apple Clang UBSan replay of unmodified verify_exact.c in Wave
+    6 PR 0 (457,914,638 bounds, 0 open, 6/6 controls).'
+- id: de-winter-1421-strip-contraction-2026-12-24
+  title: Joost de Winter’s seven strip-contraction lower bounds 775..1015 (issue 1421)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/2236f8f613735057a82aeb81a700e8d48ab3f61f/seven_lower_bounds_dec24
+  local: resources/web/de-winter-1421-review-2026-12-24/
+  source_key: '[de Winter strip contraction 2026-12-24]'
+  scope:
+    n_values:
+    - 775
+    - 832
+    - 891
+    - 951
+    - 952
+    - 1014
+    - 1015
+  reviewed: '2026-12-27'
+  source_date: '2026-12-24'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-1421-review-2026-12-24/README.md
+  - docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md
+  evidence:
+  - E-de-winter-1421-strip-report
+  - E-de-winter-1421-strip-proof
+  notes: 'T-543 (V3/C2, S4): audited strip-contraction lower bounds at 7 counts + 2 general bounds, unblocked
+    by T-540 (#1399).'
+- id: tessera-1402-contraction-1012-1015-2026-12-23
+  title: Tessera’s contraction lower bounds at 1012..1015 and k ≥ 42 budgets (issue 1402)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1402
+  local: resources/web/tessera-1402-review-2026-12-27/
+  source_key: '[Tessera contraction 1012-1015 2026-12-23]'
+  scope:
+    n_values:
+    - 1012
+    - 1013
+    - 1014
+    - 1015
+  reviewed: '2026-12-27'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md
+  evidence:
+  - E-tessera-1402-contraction-report
+  - E-tessera-1402-contraction-proof
+  notes: 'T-544 (V3/C2, S3): audited unconditionally on T-443/T-458/T-462 with all 8/8 exact Python scripts
+    replayed in Wave 6 PR 0.'
+- id: karakus-1424-k2m8-19-21-2026-12-24
+  title: Hakan Karakuş’s reported exact values s(353)=19, s(392)=20, s(433)=21 (issue 1424)
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/182e923753df4b49286f67a5726b23400e8812ce/verification/external/eight-deletions
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[Karakuş k2m8 19-21 2026-12-24]'
+  scope:
+    n_values:
+    - 353
+    - 392
+    - 433
+  reviewed: '2026-12-27'
+  source_date: '2026-12-24'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-karakus-1424-k2m8-report
+  notes: 'T-546 (V0/C0, S5): registered immediately under owner decision A3 pending local audit and replay
+    (think-6vw5).'
+- id: karakus-1447-k2m8-17-18-2026-12-25
+  title: Hakan Karakuş’s reported exact values s(281)=17 and s(316)=18 (issue 1447)
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/eded2dcbab72b6fbb4a9354e29db55b1489490a9/verification/external/eight-deletions/selectors
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[Karakuş k2m8 17-18 2026-12-25]'
+  scope:
+    n_values:
+    - 281
+    - 316
+  reviewed: '2026-12-27'
+  source_date: '2026-12-25'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-281.md
+  - frontier/n-316.md
+  evidence:
+  - E-karakus-1447-k2m8-report
+  notes: 'T-547 (V0/C0, S5): registered immediately under owner decision A3 pending local audit and replay
+    (think-qpaz).'
+- id: asa-1450-k2m9-lean-2026-12-25
+  title: asa.jp’s reported Lean 4 proof of s(k² − 9) = k for k ≥ 32 and cover limits (issue 1450)
+  role: source-repository
+  url: https://github.com/asa20261224/squares-k2-minus-9
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[asa.jp k2m9 Lean 2026-12-25]'
+  scope:
+    n_values:
+    - 20
+    - 43
+    - 74
+    - 93
+    - 1015
+    - 1080
+    - 1147
+    - 1216
+    - 1287
+    - 1360
+  reviewed: '2026-12-27'
+  source_date: '2026-12-25'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-asa-1450-k2m9-lean-report
+  - E-asa-1450-cover-limits-report
+  notes: 'T-548 (V0/C0, S5) and T-549 (V0/C0, S3): registered immediately under A3 pending local audit
+    and replay (think-o9hf).'
+- id: de-winter-1461-673-lower-2026-12-26
+  title: Joost de Winter’s reported 673 raised lower bounds 102..1000 (issue 1461)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1461
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[de Winter 673 lower bounds 2026-12-26]'
+  scope:
+    n_values:
+    - 102
+    - 103
+    - 104
+    - 105
+    - 106
+    - 107
+    - 108
+    - 109
+    - 110
+    - 111
+    - 112
+    - 113
+    - 122
+    - 123
+    - 124
+    - 125
+    - 126
+    - 127
+    - 128
+    - 129
+    - 130
+    - 131
+    - 132
+    - 133
+    - 134
+    - 135
+    - 136
+    - 145
+    - 146
+    - 147
+    - 148
+    - 149
+    - 150
+    - 151
+    - 152
+    - 153
+    - 154
+    - 155
+    - 156
+    - 157
+    - 158
+    - 159
+    - 160
+    - 161
+    - 170
+    - 171
+    - 172
+    - 173
+    - 174
+    - 175
+    - 176
+    - 177
+    - 178
+    - 179
+    - 180
+    - 181
+    - 182
+    - 183
+    - 184
+    - 185
+    - 186
+    - 187
+    - 188
+    - 197
+    - 198
+    - 199
+    - 200
+    - 201
+    - 202
+    - 203
+    - 204
+    - 205
+    - 206
+    - 207
+    - 208
+    - 209
+    - 210
+    - 211
+    - 212
+    - 213
+    - 214
+    - 215
+    - 216
+    - 217
+    - 229
+    - 230
+    - 231
+    - 232
+    - 233
+    - 234
+    - 235
+    - 236
+    - 237
+    - 238
+    - 239
+    - 240
+    - 241
+    - 242
+    - 243
+    - 244
+    - 245
+    - 246
+    - 247
+    - 258
+    - 259
+    - 260
+    - 261
+    - 262
+    - 263
+    - 264
+    - 265
+    - 266
+    - 267
+    - 268
+    - 269
+    - 270
+    - 271
+    - 272
+    - 273
+    - 274
+    - 275
+    - 276
+    - 277
+    - 278
+    - 279
+    - 280
+    - 295
+    - 296
+    - 297
+    - 298
+    - 299
+    - 300
+    - 301
+    - 302
+    - 303
+    - 304
+    - 305
+    - 306
+    - 307
+    - 308
+    - 309
+    - 310
+    - 311
+    - 312
+    - 313
+    - 314
+    - 315
+    - 327
+    - 328
+    - 329
+    - 330
+    - 331
+    - 332
+    - 333
+    - 334
+    - 335
+    - 336
+    - 337
+    - 338
+    - 339
+    - 340
+    - 341
+    - 342
+    - 343
+    - 344
+    - 345
+    - 346
+    - 347
+    - 348
+    - 349
+    - 350
+    - 351
+    - 352
+    - 364
+    - 365
+    - 366
+    - 367
+    - 368
+    - 369
+    - 370
+    - 371
+    - 372
+    - 373
+    - 374
+    - 375
+    - 376
+    - 377
+    - 378
+    - 379
+    - 380
+    - 381
+    - 382
+    - 383
+    - 384
+    - 385
+    - 386
+    - 387
+    - 388
+    - 389
+    - 390
+    - 391
+    - 404
+    - 405
+    - 406
+    - 407
+    - 408
+    - 409
+    - 410
+    - 411
+    - 412
+    - 413
+    - 414
+    - 415
+    - 416
+    - 417
+    - 418
+    - 419
+    - 420
+    - 421
+    - 422
+    - 423
+    - 424
+    - 425
+    - 426
+    - 427
+    - 428
+    - 429
+    - 430
+    - 431
+    - 432
+    - 443
+    - 444
+    - 446
+    - 447
+    - 448
+    - 449
+    - 450
+    - 451
+    - 452
+    - 453
+    - 454
+    - 455
+    - 456
+    - 457
+    - 458
+    - 459
+    - 460
+    - 461
+    - 462
+    - 463
+    - 464
+    - 465
+    - 466
+    - 467
+    - 468
+    - 469
+    - 470
+    - 471
+    - 472
+    - 473
+    - 474
+    - 475
+    - 486
+    - 487
+    - 488
+    - 489
+    - 490
+    - 491
+    - 492
+    - 493
+    - 494
+    - 495
+    - 496
+    - 497
+    - 498
+    - 499
+    - 500
+    - 501
+    - 502
+    - 503
+    - 504
+    - 505
+    - 506
+    - 507
+    - 508
+    - 509
+    - 510
+    - 511
+    - 512
+    - 513
+    - 514
+    - 515
+    - 516
+    - 517
+    - 518
+    - 519
+    - 520
+    - 532
+    - 533
+    - 534
+    - 535
+    - 536
+    - 537
+    - 538
+    - 539
+    - 540
+    - 541
+    - 542
+    - 543
+    - 544
+    - 545
+    - 546
+    - 547
+    - 548
+    - 549
+    - 550
+    - 551
+    - 552
+    - 553
+    - 554
+    - 555
+    - 556
+    - 557
+    - 558
+    - 559
+    - 560
+    - 561
+    - 562
+    - 563
+    - 564
+    - 565
+    - 566
+    - 567
+    - 580
+    - 581
+    - 582
+    - 583
+    - 584
+    - 585
+    - 586
+    - 587
+    - 588
+    - 589
+    - 590
+    - 591
+    - 592
+    - 593
+    - 594
+    - 595
+    - 596
+    - 597
+    - 598
+    - 599
+    - 600
+    - 601
+    - 602
+    - 603
+    - 604
+    - 605
+    - 606
+    - 607
+    - 608
+    - 609
+    - 610
+    - 611
+    - 612
+    - 613
+    - 614
+    - 615
+    - 616
+    - 629
+    - 630
+    - 631
+    - 632
+    - 633
+    - 634
+    - 635
+    - 636
+    - 637
+    - 638
+    - 639
+    - 640
+    - 641
+    - 642
+    - 643
+    - 644
+    - 645
+    - 646
+    - 647
+    - 648
+    - 649
+    - 650
+    - 651
+    - 652
+    - 653
+    - 654
+    - 655
+    - 656
+    - 657
+    - 658
+    - 659
+    - 660
+    - 661
+    - 662
+    - 663
+    - 664
+    - 665
+    - 666
+    - 667
+    - 679
+    - 680
+    - 681
+    - 682
+    - 683
+    - 684
+    - 685
+    - 686
+    - 687
+    - 688
+    - 689
+    - 690
+    - 691
+    - 692
+    - 693
+    - 694
+    - 695
+    - 696
+    - 697
+    - 698
+    - 699
+    - 700
+    - 701
+    - 702
+    - 703
+    - 704
+    - 705
+    - 706
+    - 707
+    - 708
+    - 709
+    - 710
+    - 711
+    - 712
+    - 713
+    - 714
+    - 715
+    - 716
+    - 717
+    - 718
+    - 719
+    - 720
+    - 732
+    - 733
+    - 734
+    - 735
+    - 736
+    - 737
+    - 738
+    - 739
+    - 740
+    - 741
+    - 742
+    - 743
+    - 744
+    - 745
+    - 746
+    - 747
+    - 748
+    - 749
+    - 750
+    - 751
+    - 752
+    - 753
+    - 754
+    - 755
+    - 756
+    - 757
+    - 758
+    - 759
+    - 760
+    - 761
+    - 762
+    - 763
+    - 764
+    - 765
+    - 766
+    - 767
+    - 768
+    - 769
+    - 770
+    - 771
+    - 772
+    - 773
+    - 774
+    - 775
+    - 787
+    - 788
+    - 789
+    - 790
+    - 791
+    - 792
+    - 793
+    - 794
+    - 795
+    - 796
+    - 797
+    - 798
+    - 799
+    - 800
+    - 801
+    - 802
+    - 803
+    - 804
+    - 805
+    - 806
+    - 807
+    - 808
+    - 809
+    - 810
+    - 811
+    - 812
+    - 813
+    - 814
+    - 815
+    - 816
+    - 817
+    - 818
+    - 819
+    - 820
+    - 821
+    - 822
+    - 823
+    - 824
+    - 825
+    - 826
+    - 827
+    - 828
+    - 829
+    - 830
+    - 831
+    - 832
+    - 845
+    - 846
+    - 847
+    - 848
+    - 849
+    - 850
+    - 851
+    - 852
+    - 853
+    - 854
+    - 855
+    - 856
+    - 857
+    - 858
+    - 859
+    - 860
+    - 861
+    - 862
+    - 863
+    - 864
+    - 865
+    - 866
+    - 867
+    - 868
+    - 869
+    - 870
+    - 871
+    - 872
+    - 873
+    - 874
+    - 875
+    - 876
+    - 877
+    - 878
+    - 879
+    - 880
+    - 881
+    - 882
+    - 883
+    - 884
+    - 885
+    - 886
+    - 887
+    - 888
+    - 889
+    - 890
+    - 891
+    - 904
+    - 905
+    - 906
+    - 907
+    - 908
+    - 909
+    - 910
+    - 911
+    - 912
+    - 913
+    - 914
+    - 915
+    - 916
+    - 917
+    - 918
+    - 919
+    - 920
+    - 921
+    - 922
+    - 923
+    - 924
+    - 925
+    - 926
+    - 927
+    - 928
+    - 929
+    - 930
+    - 931
+    - 932
+    - 933
+    - 934
+    - 935
+    - 936
+    - 937
+    - 938
+    - 939
+    - 940
+    - 941
+    - 942
+    - 943
+    - 944
+    - 945
+    - 946
+    - 947
+    - 948
+    - 949
+    - 950
+    - 951
+    - 952
+    - 965
+    - 966
+    - 967
+    - 968
+    - 969
+    - 970
+    - 971
+    - 972
+    - 973
+    - 974
+    - 975
+    - 976
+    - 977
+    - 978
+    - 979
+    - 980
+    - 981
+    - 982
+    - 983
+    - 984
+    - 985
+    - 986
+    - 987
+    - 988
+    - 989
+    - 990
+    - 991
+    - 992
+    - 993
+    - 994
+    - 995
+    - 996
+    - 997
+    - 998
+    - 999
+    - 1000
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-de-winter-1461-673-lower-report
+  notes: 'T-550 (V0/C0, S4): 673 lower bounds from 102 to 1000 registered immediately under A3 pending
+    local audit and replay (think-rgn5).'
+- id: ffmeat-1462-s40-lean-2026-12-26
+  title: FFMeat’s reported Lean 4 optimality proof for s(40) = 4 + 2√2 (issue 1462)
+  role: source-repository
+  url: https://github.com/FFMeat/packing-40-unit-squares/tree/bdbb40757e1f20e85f843e656bbfe03a88526cbf
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[FFMeat s40 exact Lean 2026-12-26]'
+  scope:
+    n_values:
+    - 40
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-040.md
+  evidence:
+  - E-ffmeat-1462-s40-lean-report
+  notes: 'T-551 (V0/C0, S5): registered immediately under A3 pending local Lean audit and replay (think-ccbc).'
+- id: ffmeat-1463-s29-lean-2026-12-26
+  title: FFMeat’s reported Lean 4 optimality proof for s(29) (issue 1463)
+  role: source-repository
+  url: https://github.com/FFMeat/packing-29-unit-squares
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[FFMeat s29 exact Lean 2026-12-26]'
+  scope:
+    n_values:
+    - 29
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-029.md
+  evidence:
+  - E-ffmeat-1463-s29-lean-report
+  notes: 'T-552 (V0/C0, S5): registered immediately under A3 pending local Lean audit and replay (think-cptn).'
+- id: bailey-1466-s41-s42-lower-2026-12-26
+  title: Ender Bailey’s reported lower bounds s(42) ≥ 6.95 and s(41) ≥ 6.90 (issue 1466)
+  role: source-repository
+  url: https://github.com/ender-bailey/square-packing-results
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[Bailey s41 s42 lower 2026-12-26]'
+  scope:
+    n_values:
+    - 41
+    - 42
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-041.md
+  - frontier/n-042.md
+  evidence:
+  - E-bailey-1466-s41-s42-report
+  notes: 'T-553 (V0/C0, S3): registered immediately under A3; lean-42 Marks checker soundness built in
+    Wave 6 PR 0 while full case replays stay open on think-qnhe.'
+- id: budnitz-1468-s354-line-charge-2026-12-26
+  title: Jacob Budnitz’s reported line-charge certificate for s(354) = 19 (issue 1468)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1468
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[Budnitz s354 line charge 2026-12-26]'
+  scope:
+    n_values:
+    - 354
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-budnitz-1468-s354-report
+  notes: 'T-554 (V0/C0, S2): registered immediately under A3 pending local audit and replay (think-lk13).'
+- id: asa-k2m10-lean-2026-12-27
+  title: asa.jp’s Lean 4 proof of s(k² − 10) = k for every k ≥ 42 (upstream)
+  role: source-repository
+  url: https://github.com/asa20261224/squares-k2-minus-10/tree/8c7ba69290
+  local: resources/web/wave6-lean-formalizations-review-2026-12-27/
+  source_key: '[asa.jp k2m10 Lean 2026-12-27]'
+  scope:
+    n_values:
+    - 1754
+  reviewed: '2026-12-27'
+  source_date: '2026-12-27'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+  evidence:
+  - E-asa-k2m10-lean-report
+  notes: 'T-555 (V0/C1, S4): read-only statement and cover mass-deficit audit completed in Wave 6 PR 0;
+    full local replay tracked on think-fzru.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

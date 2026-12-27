@@ -212,7 +212,9 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # T-539, from 2026-12-27 (Wave 6 PR 1, #1440): Mohsen Karimi's global uniqueness proof
     # for Göbel's n = 5 packing, claiming uniqueness rather than a new bound.
     assert without["T-539"] == "uniqueness"
-    assert len(without) == 51
+    # T-549, from 2026-12-27 (Wave 6 PR 2, #1450): asa.jp single-measure cover limits.
+    assert without["T-549"] == "method-limit"
+    assert len(without) == 52
 
 
 def test_standing_agrees_with_the_recent_rows(

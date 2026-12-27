@@ -4396,6 +4396,24 @@ def _wave6_pr1_n90_lower_body_projection(body: str) -> str:
     return _flat(WAVE6_PR1_N90_PARAGRAPH_RE.sub("", body, count=1))
 
 
+def _wave6_pr2_n29_reported_front_projection(held: dict[str, Any]) -> None:
+    """Check Wave 6 PR 2's (27 Dec 2026, T-552, #1463) n = 29 reported-lane registration."""
+    assert held["source_reviewed"] == "2026-12-27", "n=29"
+    held["source_reviewed"] = "2026-12-23"
+    assert held["reported_status"] == "proved", "n=29"
+    held["reported_status"] = "open"
+    assert held["reported_lower_bound"]["source_key"] == "[FFMeat s29 exact Lean 2026-12-26]", (
+        "n=29"
+    )
+    assert held["reported_lower_bound"]["evidence"] == ["E-ffmeat-1463-s29-lean-report"], "n=29"
+    held["evidence"] = [e for e in held["evidence"] if e != "E-ffmeat-1463-s29-lean-report"]
+    held["reported_lower_bound"] = {
+        **held["reported_lower_bound"],
+        "source_key": WAVE5B_N29_RESOURCE["key"],
+        "evidence": ["E-yubin-kim-1373-lower-report"],
+    }
+
+
 def _wave5b_n29_lower_front_projection(held: dict[str, Any]) -> None:
     """Check Wave 5B's (23 Dec 2026, T-468) n = 29 reported lower-bound registration."""
     assert held["reported_lower_bound"]["source_key"] == WAVE5B_N29_RESOURCE["key"], "n=29"
@@ -4629,6 +4647,7 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if move.n == 90:
             _wave6_pr1_n90_lower_front_projection(held)
         if move.n == 29:
+            _wave6_pr2_n29_reported_front_projection(held)
             _wave5b_n29_lower_front_projection(held)
             _wave5a_n29_lower_front_projection(held)
         if move.n not in ADOPTED_AFTER_WAVE2B:

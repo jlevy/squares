@@ -1,0 +1,32 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/site_resources.py
+  - packing/frontier/n-029.md
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Wave 6 PR 2 (think-752p): registers five Stage-4-verified beyond-horizon results
+  at V3/C2 — T-540 (#1399, asa.jp s(k^2 - 8) = k for k >= 24), T-541 (#1416, de Winter
+  s(476) = 22), T-542 (#1405, Tessera s(521) = 23), T-543 (#1421, de Winter seven
+  strip-contraction lower bounds), and T-544 (#1402, Tessera unconditional 1012..1015
+  contraction bounds) — together with eleven un-audited C/Lean reports registered
+  immediately at V0/C0 or V0/C1 under owner decision A3 (T-545..T-555), updating six
+  in-horizon reported lanes only without touching any verified bound or house packing,
+  and lands the News entry for merged PR #1477. Changes no paper methods, no n = 11
+  bound, no verified frontier bound, and no paper layout; all four papers keep their
+  current versions: v0.4.36, v0.1.11, v0.1.4, and v0.2.7.

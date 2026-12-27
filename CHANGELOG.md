@@ -9,6 +9,22 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-27"></a>
+
+### 2026-12-27
+
+<a id="changelog-entry-wave6-pr1-lean-formalizations-t465-t537-t538"></a>
+
+#### Confirmed Lean 4 Milestones at $n = 17$, $n = 19$, and $n = 28$ (T-465, T-537, T-538)
+
+Significance S5: Promotes FFMeat’s complete 27/27 compiled-evaluation replay of Ellsworth’s n = 28 optimality and uniqueness proof to V3/C2 (T-465, S5) under owner decision A3, and registers Marc Leonard Overbeck’s kernel-checked Lean 4.36.0 formalizations without compiled evaluations for s(17) optimality plus the 6-DOF allBest family (T-537, V3/C3, S4) and s(19) = 3 + (4/3) sqrt(2) (T-538, V3/C3, S4), alongside eleven raised verified lower bounds (T-534, T-535), Ender Bailey’s n = 72 Lean formalization (T-536), and Mohsen Karimi’s n = 5 global uniqueness proof (T-539).
+
+Three high-significance Lean 4 milestones reached confirmed status: FFMeat’s full 27/27 `decide +native` replay for $s(28)$ optimality and uniqueness (`T-465`, `V3/C2`, `S5`) and [Marc Leonard Overbeck](packing/contributors/people/marc-leonard-overbeck.md)’s kernel-checked Lean 4 formalizations without `native_decide` for $s(17)$ and `allBest` (`T-537`, `V3/C3`, `S4`) and $s(19) = 3 + 4\sqrt{2}/3$ (`T-538`, `V3/C3`, `S4`), joined by eleven raised lower bounds (`T-534`, `T-535`), Ender Bailey’s $n = 72$ Lean formalization (`T-536`), and Mohsen Karimi’s $n = 5$ global uniqueness proof (`T-539`).
+
+**Kernel-checked Lean 4 without `native_decide` (`V3/C3`).** Both `Kleddamag/seventeen-squares-lean` (`T-537`, reviewed under narrow owner exception `think-v5er` without reopening `#557`) and `Kleddamag/nineteen-squares-lean` (`T-538`), together with Ender Bailey’s `Packings.N072.packs` (`T-536`), passed isolated Lean 4.36.0 builds and standalone `leanchecker` runs on standard axioms only. **Compiled `decide +native` replay (`V3/C2`).** With all 27/27 `decide +native` evaluations replayed in PR `#1409`, `T-465` moves to `V3/C2` disclosing Lean 4.36.0 compiler trust while keeping $n = 28$ open on the `C3` verified lane. **Lower bounds and uniqueness.** Joost de Winter raised eleven open verified lower bounds across $n = 52..90$ (`T-534`) and $n = 281, 315, 316$ (`T-535`), and Mohsen Karimi’s audited analytic proof (`T-539`, `V3/C2`) establishes global uniqueness of Göbel’s five-square packing.
+
+Issues, PRs and supporting records: [Issue \#1357](https://github.com/jlevy/squares/issues/1357) · [Issue \#1440](https://github.com/jlevy/squares/issues/1440) · [Issue \#1453](https://github.com/jlevy/squares/issues/1453) · [Issue \#1454](https://github.com/jlevy/squares/issues/1454) · [Issue \#1464](https://github.com/jlevy/squares/issues/1464) · [Issue \#1465](https://github.com/jlevy/squares/issues/1465) · [Issue \#1467](https://github.com/jlevy/squares/issues/1467) · [PR \#1477](https://github.com/jlevy/squares/pull/1477).
+
 <a id="changelog-date-2026-12-25"></a>
 
 ### 2026-12-25

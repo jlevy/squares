@@ -2929,6 +2929,34 @@ review.
   `T-539`, `V3/C2`, bead `think-52j2`), with SHA-256 digests and audit pointer in
   [web/karimi-1440-n5-uniqueness-2026-12-24/](web/karimi-1440-n5-uniqueness-2026-12-24/README.md).
 
+- **[asa.jp k2m8 Lean 2026-12-23]** — asa.jp (asa20261224), asa20261224/squares-k2-minus-8@c393827610a703c1f017c534c4a9905e49971070 (MIT licence, jlevy/squares#1399; Claude Opus 5.6 disclosed): Lean 4.37.1 proof of s(k^2 - 8) = k for every integer k >= 24 (SqCover.main and SqCover.main_range) via three area-and-line measure certificates and 54 native_decide evaluations, all 54 replayed here in PR #1413.
+
+- **[de Winter s476 exact 2026-12-24]** — Joost de Winter, JoostdeWinter/square-packing@97b89e9a519832ac046898290b77a35e8565c92a (s476_proof/, MIT licence, jlevy/squares#1416; GPT-6.3 Astra and Claude Opus 5.6 disclosed): finite area-and-line covering certificate cover_k22.txt proving s(476) = 22 using asa.jp's unmodified exact C checker verify_exact.c, replayed in full here in PR #1419.
+
+- **[Tessera s521 exact 2026-12-23]** — Tessera (Tessera868), jlevy/squares#1405 (MIT licence on code/certificates, CC BY 4.0 on text; OpenAI ChatGPT Dot disclosed): finite area-and-line covering certificate side23-cover.txt proving s(521) = 23 using asa.jp's unmodified verify_exact.c, replayed across all 12 columns under Apple Clang UBSan in Wave 6 PR 0.
+
+- **[de Winter strip contraction 2026-12-24]** — Joost de Winter, JoostdeWinter/square-packing@2236f8f613735057a82aeb81a700e8d48ab3f61f (seven_lower_bounds_dec24/, MIT licence, jlevy/squares#1421; GPT-6.3 Astra and Claude Opus 5.6 disclosed): strip-contraction argument on asa.jp's k >= 26 cover giving 7 strict lower bounds at n = 775, 832, 891, 951, 952, 1014, 1015 and two general bounds for s(k^2 - 8 - j).
+
+- **[Tessera contraction 1012-1015 2026-12-23]** — Tessera (Tessera868), jlevy/squares#1402 (Tessera_Contraction_Proofs.zip, MIT licence; OpenAI ChatGPT Dot and GPT-6.2 Astra disclosed): exact trapezoid integral, widened inset a_0 = 10.75, and matched-angle rule on T-443/T-458/T-462 proving strict lower bounds at n = 1012, 1013, 1014, 1015 and sharper uniform contraction budgets for k >= 42.
+
+- **[Karakuş k2m8 19-21 2026-12-24]** — Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@182e923753df4b49286f67a5726b23400e8812ce (verification/external/eight-deletions/, jlevy/squares#1424; ChatGPT and Codex disclosed): reported covering certificates for s(353) = 19, s(392) = 20, and s(433) = 21.
+
+- **[Karakuş k2m8 17-18 2026-12-25]** — Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@eded2dcbab72b6fbb4a9354e29db55b1489490a9 (verification/external/eight-deletions/selectors/, jlevy/squares#1447; ChatGPT and Codex disclosed): reported directional-selector certificates for s(281) = 17 and s(316) = 18.
+
+- **[asa.jp k2m9 Lean 2026-12-25]** — asa.jp (asa20261224), asa20261224/squares-k2-minus-9 (MIT licence, jlevy/squares#1450): reported Lean 4.37.1 proof of s(k^2 - 9) = k for every integer k >= 32 (158 native_decide evaluations) plus single-measure cover limits at (k, c) = (5,5), (7,6), (9,7), and (10,7).
+
+- **[de Winter 673 lower bounds 2026-12-26]** — Joost de Winter, JoostdeWinter/square-packing (lower_bounds_dec26_walls/, MIT licence, jlevy/squares#1461): reported 673 raised weak lower bounds from n = 102 to n = 1000 via cell-and-segment weights including 62 periodic wall patterns.
+
+- **[FFMeat s40 exact Lean 2026-12-26]** — FFMeat, FFMeat/packing-40-unit-squares@bdbb40757e1f20e85f843e656bbfe03a88526cbf (tag v1.0, MIT licence, jlevy/squares#1462): reported Lean 4 optimality proof Packing40.squares_in_squares_40 for Göbel's packing s(40) = 4 + 2*sqrt(2).
+
+- **[FFMeat s29 exact Lean 2026-12-26]** — FFMeat, FFMeat/packing-29-unit-squares@73578bcc (MIT licence, jlevy/squares#1463): reported Lean 4 optimality proof squares_in_squares_29 and Sq29.least_side for the known 29-square packing (5.9338334626759 < s(29) < 5.9338334626779).
+
+- **[Bailey s41 s42 lower 2026-12-26]** — Ender Bailey, ender-bailey/square-packing-results (MIT licence, jlevy/squares#1466): reported 45-mark computer-assisted lower bounds s(42) >= 6.95 (improving 6.94) and s(41) >= 6.90 with dual C++/Numba checkers and companion lean-42 soundness library.
+
+- **[Budnitz s354 line charge 2026-12-26]** — Jacob Budnitz (budnitzjacob-design), jlevy/squares#1468: reported line-segment measure certificate charges/354/lines.txt proving s(354) = 19, submitted with an attribution and certificate registration request.
+
+- **[asa.jp k2m10 Lean 2026-12-27]** — asa.jp (asa20261224), asa20261224/squares-k2-minus-10@8c7ba69290 (MIT licence, think-fzru): Lean 4.37.1 proof of s(k^2 - 10) = k for every integer k >= 42 (n = 1,754 first; 248 native_decide evaluations, exact mass deficit 83902855/8388608 > 10), audited read-only in Wave 6 PR 0.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

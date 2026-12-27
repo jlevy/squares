@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1380** evidence records. **805** are formal; **763** of those were established here. **29** are samples, counted separately.
-- **565** rest on an argument made elsewhere, of which **14** have been read by nobody here.
+- **1401** evidence records. **810** are formal; **768** of those were established here. **29** are samples, counted separately.
+- **581** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **22** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1278,7 +1278,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-karakus-1333-lower-replay` | 4 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 4 of 4: All 4 strict lower-bound boards (n = 42, 57, 74, 93) replayed locally under GCC 14.2.0 with signed-overflow sanitization (diff-0 against reference/), exact clean-room budget recomputation, full mathematical audit of the n = 93 strict perturbation proof (0 disks/point masses), and mutant control rejection. | `V-karakus-1333-source-verify`, `V-karakus-1333-review-exact` |
 | `E-de-winter-1325-k2m7-optimality-report` | 4 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1325-k2m7-optimality-replay` | 4 | exact-value | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 4 of 4: All 4 exact counts (n = 218, 249, 282, 317) passed both audited C++17 checkers (charges.cpp and replay.cpp --cross) under full UBSan, clean-room recomputation of all 724 SHA256SUMS digests and exact integer charge budgets, and 2/2 charge mutant rejections. | `V-de-winter-1325-source-verify`, `V-de-winter-1325-review-exact` |
-| `E-de-winter-1325-lower-report` | 169 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1325-lower-report` | 168 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1325-lower-replay` | 171 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 205 of 205: All 205 lower-bound claims (202 strict area proofs visiting 534,005,566 leaves and 3 weak charge proofs) plus both unused-area corollaries replayed locally in full from audited source, with UBSan spot checks on n = 58 and n = 271, clean-room 724-file manifest and budget verification, and 3/3 mutant rejections. | `V-de-winter-1325-source-verify`, `V-de-winter-1325-review-exact` |
 | `E-de-winter-1330-lower-report` | 2 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1330-lower-replay` | 6 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 25 of 25: All 25 lower-bound certificates (2 strict area, 2 non-strict selector, 12 repeating-grid, 9 shortened-grid) replayed offline from audited source (0 failures, exact roots and max depths), with accounting cross-checks, 40,000 UBSan unit tests, and 5/5 UBSan negative mutants rejected. | `V-de-winter-1330-source-check40`, `V-de-winter-1330-review-replay` |
@@ -1344,7 +1344,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-vachharajani-1375-families-lean-partial-replay` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
 | `E-n043-vachharajani-1444-s43-lean-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-n248-vachharajani-1444-s248-lean-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
-| `E-yubin-kim-1373-lower-report` | 3 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
+| `E-yubin-kim-1373-lower-report` | 0 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-yubin-kim-1373-review-audit` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
 | `E-n007-bajmoczy-unpublished-claim` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
 | `E-n006-stromquist-memo1-proof` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
@@ -1393,7 +1393,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-n028-ffmeat-1357-lean-full-replay` | 1 | exact-value | verified | its theorem, within the recorded execution trust boundary | here | - | previously-published | producer’s code | full, 27 of 27: All 86/86 kernel-checked Lean proof modules and all 27/27 decide +native evaluations in FFMeat/packing-28-unit-squares (PR | `V-ffmeat-1357-lean-replay` |
 | `E-de-winter-1454-lower-report` | 8 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1454-lower-replay` | 8 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 8 of 8: All 8 line-segment lower-bound witnesses (n = 52, 53, 54, 56, 73, 88, 89, 90) replayed on both check.cpp and cross.cpp under Apple Clang including UBSan and damaged controls. | `V-de-winter-1454-line-checkers` |
-| `E-de-winter-1453-lower-report` | 3 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1453-lower-report` | 1 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1453-lower-replay` | 3 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 3 of 3: All 3 strict lower-bound covers (n = 281, 315, 316) replayed under Apple Clang --strict with 0 open boxes, clean-room exact mass/upright checks, and 3/3 direct C negative controls. | `V-de-winter-1453-cover-replay` |
 | `E-bailey-1467-n72-lean-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-bailey-1467-n72-lean-replay` | 0 | upper-bound | verified | its theorem, within the recorded execution trust boundary | here | - | previously-published | producer’s code | full, 1 of 1: Complete Lean 4.36.0 lake build and standalone leanchecker re-verification of Packings.N072.packs on standard axioms only. | `V-wave6-lean-4-36-kernel` |
@@ -1403,13 +1403,34 @@ results, it is a statement about what this repository has itself examined.
 | `E-kleddamag-1465-n19-lean-replay` | 0 | exact-value | verified | its theorem, within the recorded execution trust boundary | here | - | previously-published | producer’s code | full, 201 of 201: Complete Lean 4.36.0 lake build (6,676 jobs) and standalone leanchecker re-verification across all Nineteen/*.lean modules for goal and Own.goal_iff on standard axioms only. | `V-wave6-lean-4-36-kernel` |
 | `E-karimi-1440-n5-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
 | `E-karimi-1440-n5-proof-audit` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | not applicable | full: Complete line-by-line audit of Karimi’s 12-page preprint (Theorem 2, Proposition 4, Lemmas 5-6, Theorem 7) and the 1-page elementary inscribed-square proof Squares-1440.2.pdf covering all radii r > 0. | `V-karimi-1440-proof-audit` |
+| `E-asa-1399-k2m8-lean-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-asa-1399-k2m8-lean-full-replay` | 0 | exact-value | verified | its theorem, within the recorded execution trust boundary | here | - | previously-published | producer’s code | full, 54 of 54: All 54/54 native_decide evaluations (14 tests + 40 searches across k=24, k=25, and k>=26 pattern) plus nanoda kernel re-check of 39,035 declarations and blind statement bridge. | `V-asa-1399-lean-replay` |
+| `E-de-winter-1416-s476-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1416-s476-replay` | 0 | exact-value | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 11 of 11: Complete 11-column single-process replay of unmodified verify_exact.c (538,222,840 bounds, 0 open) plus clean-room exact mass, upright check, and 5/5 planted negative controls. | `V-asa-verify-exact-c-replay` |
+| `E-tessera-1405-s521-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-tessera-1405-s521-replay` | 0 | exact-value | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 12 of 12: Complete 12-column (0..11) Apple Clang UBSan replay of unmodified verify_exact.c on side23-cover.txt (457,914,638 bounds, 0 open) plus clean-room upright check and 6/6 negative controls. | `V-asa-verify-exact-c-replay` |
+| `E-de-winter-1421-strip-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
+| `E-de-winter-1421-strip-proof` | 0 | lower-bound | verified | whatever its theorem states | here | - | previously-published | not applicable | full, 7 of 7: All 7 finite strict lower bounds (775, 832, 891, 951, 952, 1014, 1015) and both general affine bounds (26,294 pairs checked) audited and recomputed cleanly given T-540's k >= 26 cover. | `V-de-winter-1421-strip-audit` |
+| `E-tessera-1402-contraction-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
+| `E-tessera-1402-contraction-proof` | 0 | lower-bound | verified | whatever its theorem states | here | - | previously-published | not applicable | full, 4 of 4: All 4 finite strict lower bounds (1012, 1013, 1014, 1015), uniform k >= 42 budget dominance, 8/8 exact Python scripts, and 10/10 negative controls. | `V-tessera-1402-contraction-audit` |
+| `E-n521-vachharajani-1444-s521-lean-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-karakus-1424-k2m8-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-karakus-1447-k2m8-report` | 2 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-asa-1450-k2m9-lean-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-asa-1450-cover-limits-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1461-673-lower-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-ffmeat-1462-s40-lean-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-ffmeat-1463-s29-lean-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-bailey-1466-s41-s42-report` | 2 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-budnitz-1468-s354-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-asa-k2m10-lean-report` | 0 | exact-value | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 538, verified 830
-- **method**: exact-algebraic 495, interval-certified 269, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 10, proof-audited 18, published-proof 38, reported 538
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1311
-- **relationship to the producer's code**: generator 9, independent-implementation 502, not-applicable 91, same-implementation 689, shared-components 68, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 554, verified 835
+- **method**: exact-algebraic 495, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 554
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1332
+- **relationship to the producer's code**: generator 9, independent-implementation 502, not-applicable 95, same-implementation 706, shared-components 68, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

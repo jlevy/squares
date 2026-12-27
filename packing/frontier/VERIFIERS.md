@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **455** programs: **100** external and **355** first-party; **325** decide claims and **130** check premises.
-- **987** of **1380** evidence entries name the programs that verified them: 502 independently re-implemented, 385 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 32 no relation: a proof, a derivation or a report.
+- **459** programs: **102** external and **357** first-party; **329** decide claims and **130** check premises.
+- **992** of **1401** evidence entries name the programs that verified them: 502 independently re-implemented, 388 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -487,6 +487,10 @@ second implementation agrees.
 | [`V-de-winter-1453-cover-replay`](#v-de-winter-1453-cover-replay) | verifier/verify.py | Joost de Winter | external | decides | 1 | 1 |
 | [`V-wave6-lean-4-36-kernel`](#v-wave6-lean-4-36-kernel) | Lean 4.36.0 kernel (lake build) and leanchecker | Lean FRO | external | decides | 3 | 3 |
 | [`V-karimi-1440-proof-audit`](#v-karimi-1440-proof-audit) | Stage 4 line-by-line analytic proof audit of jlevy/squares#1440 | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-asa-1399-lean-replay`](#v-asa-1399-lean-replay) | Lean 4.37.1 kernel + native_decide replay and nanoda check of asa20261224/squares-k2-minus-8 | asa.jp | external | decides | 1 | 1 |
+| [`V-asa-verify-exact-c-replay`](#v-asa-verify-exact-c-replay) | asa.jp exact/verify_exact.c (replayed on #1416 s(476) and #1405 s(521)) | asa.jp | external | decides | 2 | 2 |
+| [`V-de-winter-1421-strip-audit`](#v-de-winter-1421-strip-audit) | Stage 4 clean-room strip-contraction audit (r1421_check.py, r1421_slabs.py, r1421_tiles.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-tessera-1402-contraction-audit`](#v-tessera-1402-contraction-audit) | Stage 4 audit and local replay of Tessera_Contraction_Proofs.zip exact Python scripts | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -8728,6 +8732,63 @@ Line-by-line mathematical audit of Mohsen Karimi's 12-page preprint (Theorem 2, 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-karimi-1440-n5-proof-audit` | audited here | not applicable | full: Complete line-by-line audit of Karimi’s 12-page preprint (Theorem 2, Proposition 4, Lemmas 5-6, Theorem 7) and the 1-page elementary inscribed-square proof Squares-1440.2.pdf covering all radii r > 0. | T-539 |
+
+### `V-asa-1399-lean-replay`
+
+**Lean 4.37.1 kernel + native_decide replay and nanoda check of asa20261224/squares-k2-minus-8** · asa.jp · external · decides · Lean 4 · proof-assistant-checked
+
+Complete local Lean 4.37.1 replay (PR #1413) of asa20261224/squares-k2-minus-8@c3938276: kernel proof modules checked on standard axioms only and independently re-checked by nanoda (39,035 declarations), plus all 54/54 native_decide evaluations (14 tests + 40 searches, 19,817.1 CPU-s) returning true with all negative controls rejected.
+
+- Source: [`docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md`](../../docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md), [`packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/summary.json`](../../packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/summary.json)
+- Versions run: SHA-256 `7edf8e0238be…`, revision `c393827610a7` (Retained summary.json receipt of the complete 54/54 native_decide replay in PR #1413 (upstream Lean files external under OR-18).)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-asa-1399-k2m8-lean-full-replay` | replayed here | reproduced with the producer’s code | full, 54 of 54: All 54/54 native_decide evaluations (14 tests + 40 searches across k=24, k=25, and k>=26 pattern) plus nanoda kernel re-check of 39,035 declarations and blind statement bridge. | T-540 |
+
+### `V-asa-verify-exact-c-replay`
+
+**asa.jp exact/verify_exact.c (replayed on #1416 s(476) and #1405 s(521))** · asa.jp · external · decides · C · interval-certified
+
+Unmodified exact-integer C covering checker verify_exact.c (SHA-256 b6b4fd2e...) from asa20261224/squares-k2-minus-8@c3938276, audited in review-2026-12-24-tessera-1405-s521-exact.md and replayed locally in full on #1416 s(476) = 22 (11 columns, 538,222,840 bounds, 0 open, PR #1419) and on #1405 s(521) = 23 (12 columns under Apple Clang UBSan, 457,914,638 bounds, 0 open, PR #1476).
+
+- Source: [`docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md`](../../docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md), [`packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-complete.log`](../../packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-complete.log), [`packing/resources/web/tessera-1405-review-2026-12-24/replay-2026-12-27/verify-exact-columns-0-11.log`](../../packing/resources/web/tessera-1405-review-2026-12-24/replay-2026-12-27/verify-exact-columns-0-11.log)
+- Versions run: SHA-256 `e35330f47885…`, revision `97b89e9a5198` (Retained k22-complete.log for #1416 single-process replay; verify_exact.c (b6b4fd2e...) external under OR-18.); SHA-256 `16065fc8e556…`, revision `c393827610a7` (Retained verify-exact-columns-0-11.log for #1405 12-column Apple Clang UBSan replay.)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1416-s476-replay` | replayed here | reproduced with the producer’s code | full, 11 of 11: Complete 11-column single-process replay of unmodified verify_exact.c (538,222,840 bounds, 0 open) plus clean-room exact mass, upright check, and 5/5 planted negative controls. | T-541 |
+| `E-tessera-1405-s521-replay` | replayed here | reproduced with the producer’s code | full, 12 of 12: Complete 12-column (0..11) Apple Clang UBSan replay of unmodified verify_exact.c on side23-cover.txt (457,914,638 bounds, 0 open) plus clean-room upright check and 6/6 negative controls. | T-542 |
+
+### `V-de-winter-1421-strip-audit`
+
+**Stage 4 clean-room strip-contraction audit (r1421_check.py, r1421_slabs.py, r1421_tiles.py)** · Squares Project (Levy) · first-party · decides · Python · proof-audited, exact-algebraic
+
+Blind Stage 4 review suite (PR #1431) independently re-deriving Strip-Contraction.pdf, recomputing all 7 finite margins and 26,294 general-bound pairs in exact rational arithmetic, running the producer's 196-entry turn-cost interval program, and sampling 992,947 poses with zero violations.
+
+- Source: [`packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_check.py`](../../packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_check.py), [`packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_slabs.py`](../../packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_slabs.py), [`packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_tiles.py`](../../packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_tiles.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md`](../../docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Blind Stage 4 review lane lane-r1421 (think-djhy); frozen before inspecting source code.), with its own prompt and code; authorship in common with the producer’s: system-family, Source used GPT-6.3 Astra for the note/code and Claude Opus 5.6 for secondary checks; lane-r1421 was a separately prompted blind Claude review.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1421-strip-proof` | audited here | not applicable | full, 7 of 7: All 7 finite strict lower bounds (775, 832, 891, 951, 952, 1014, 1015) and both general affine bounds (26,294 pairs checked) audited and recomputed cleanly given T-540's k >= 26 cover. | T-543 |
+
+### `V-tessera-1402-contraction-audit`
+
+**Stage 4 audit and local replay of Tessera_Contraction_Proofs.zip exact Python scripts** · Squares Project (Levy) · first-party · decides · Python, prose · proof-audited, exact-algebraic
+
+Line-by-line mathematical audit of TECHNICAL_NOTE.md, WIDE_CONTRACTION.md, and MATCHED_ANGLE.md against T-443/T-458/T-462 paired with local CPython 3.14.7 replay of all 8 exact Fraction scripts (matched_check.py, matched_geometry_test.py, standalone.py, wide_check.py, uniform_proof.py, tuned_uniform.py, audit_finite_lower.py, uniform_audit.py) and all 10 negative controls refused.
+
+- Source: [`docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md`](../../docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md), [`packing/resources/web/tessera-1402-review-2026-12-27/scripts-replay.log`](../../packing/resources/web/tessera-1402-review-2026-12-27/scripts-replay.log)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md`](../../docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Gemini (Google DeepMind) (Wave 6 Stage 4 archive and proof audit lane (think-752p).), with its own prompt and code; authorship in common with the producer’s: none, Producer used OpenAI ChatGPT Dot and GPT-6.2 Astra; Wave 6 Stage 4 audit ran on Gemini.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-tessera-1402-contraction-proof` | audited here | not applicable | full, 4 of 4: All 4 finite strict lower bounds (1012, 1013, 1014, 1015), uniform k >= 42 budget dominance, 8/8 exact Python scripts, and 10/10 negative controls. | T-544 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
