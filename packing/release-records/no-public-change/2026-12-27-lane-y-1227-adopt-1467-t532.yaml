@@ -34,8 +34,9 @@ reason: >-
   entry, Q-013 and issue 1467's request entry. Changes no paper methods, no n = 11 bound
   and no layout. Measured by lane Y on lane-y-1227 against main at 738ae7d8c2 three
   times: at 07f7decca6; at 08c4150304 with packing/src/sqpack/release.py re-pinned to
-  07f7decc as 3e21f322b0 later re-pins it, the tree of 99cf764c71, a commit the branch's
-  rebuild replaced; and at 9b2f486779, the last commit before this record, whose
+  07f7decc as 3e21f322b0 later re-pins it, plus this record's first draft, which is no
+  render input (a local commit the branch's rebuild replaced, never pushed); and at
+  9b2f486779, the last commit before this record, whose
   release.py is main's. devtools.compare_paper_renders rendered each paper into empty
   site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
   from that tree and once with 738ae7d8c2's copies swapped in of every file the branch had

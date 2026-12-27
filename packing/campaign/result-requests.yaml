@@ -63836,8 +63836,9 @@ issues:
       Reported as stated and not checked here. It rests on the second claim's window, on
       D(m) ≍ m^{3/8}, whose lower half is Karakuş's A-014 and upper half Ryu's A-022 and
       A-023 and Hosono's A-024 (all review_audited; the Lean Θ(k^{3/8}) at 5debee2 is
-      think-kp2d's and unreviewed), and on G-007's step D(t + 1) ≤ D(t) + 2. Its equality
-      cases are at n = k² − 1, where s(n) = k is an integer (T-084), so they lie outside
+      think-kp2d's and unreviewed), and on G-007's step D(t + 1) ≤ D(t) + 2. The equality
+      cases it gives, one for each multiplier in the union, are at n = k² − 1, where
+      s(n) = k is an integer (T-084), so they lie outside
       Q-022 as corrected, which assumes s(n) ∉ Z (D-524, think-ihnq): the record already
       holds one, s(32) = 6 = 2 s(8) (T-051 and T-084, both V3/C3), and this claim would give
       infinitely many for each fixed q. The limsup formula ties L(k) to the ratio of Q-010.
@@ -63929,6 +63930,7 @@ issues:
     27 December 2026, think-ihnq (lane-aa-1227): the ask on Q-022's wording is done. Q-022
     again assumes s(n) ∉ Z, keeps G-008's unconditional eventual strictness for every
     non-square n, and names the equality s(32) = 6 = 2 s(8); the defect is D-524. The
-    paragraph on Q-022's wording above, the fourth result's note that Q-022 says every
-    non-square n, and the ask's place among the owner's open questions describe the
-    record before that fix.
+    paragraph on Q-022's wording above and the ask's place among the owner's open
+    questions describe the record before that fix; the fourth result's note, which said
+    Q-022 covers every non-square n, was reworded to the corrected Q-022 in review A2 of
+    the pass's next pull request.
