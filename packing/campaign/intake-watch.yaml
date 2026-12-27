@@ -5544,3 +5544,44 @@ repositories:
       in result-import.md (the census --reconcile step) and four no-public-change records. It
       registers no result, and main reports none of its own from outside the project. Nothing
       to import. Read by `git log` and `git diff --stat` from 7e7cd0de4d to 9c71cc828f.
+  # The intake pass of 27 December 2026, lane Q (lane-q-1227, under the epic think-sy2r):
+  # the triage of issues 1458 to 1460, and the read of JoostdeWinter/square-packing
+  # through its head.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: d195a28736859a7d4ecf3ee71029f51f2d2808e1
+    read_on: '2026-12-27'
+    bead: think-1img
+    note: >-
+      Four commits past the 5ccd72b read, all of 26 December 2026 and each authored and
+      committed by Joost de Winter, to the head d195a28 (10:00:06Z), the head again by `git
+      ls-remote` at 01:59:53Z on 27 December: 311 files, 29,163 lines added and 2,469
+      removed. e8ce991 (05:38:10Z, "Add an exact packing of 378 squares") adds n378/ (12
+      files, 269,977 bytes, Git tree 134f5c1dd872) and three lines of the root README;
+      7708421 (09:39:22Z, "Add exact packings of 412, 413 and 547 squares") adds
+      n412_n413_n547/ (20 files, 740,950 bytes, tree 4efdf8b9cccd) and five lines of the
+      root README; each carries a Co-Authored-By trailer naming Claude Opus 5.6. Both
+      folders are the source of jlevy/squares#1458, triaged there; this read is
+      think-1img's, the import of #1458, and the reads below name the other beads. bf0abe9
+      (09:50:36Z) adds kaggle_level_dec26/, #1459's, and changes 14 files of
+      n704_n759_n966/, #1455's, and the root README by nine lines added and three removed.
+      d195a28 (10:00:06Z, "Add 673 lower bounds between n = 102 and n = 1000") adds
+      lower_bounds_dec26_walls/ (232 files, 4,841,072 bytes, tree 6148c1b9012a), which
+      jlevy/squares#1461 reports; that issue is not triaged in this lane, no read here
+      owns the folder, and its import needs a read of its own. Neither bf0abe9 nor d195a28
+      carries a trailer. Each folder the four commits add has the same Git tree at the head
+      as at the commit that adds it; no other folder changed, seventeen_packings_dec24 and
+      lower_bounds_dec22_lines among them. The push times were not read: the session's API
+      access does not reach that repository. Read from a clone made without a checkout, by
+      `git ls-remote`, `git log`, `git diff --stat`, `git show --name-status`, `git
+      ls-tree -l`, `git rev-parse` of each folder's tree and `git show` of the READMEs,
+      SHA256SUMS, credits, notices, logs and the header line of each certificate. Not
+      imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: d195a28736859a7d4ecf3ee71029f51f2d2808e1
+    read_on: '2026-12-27'
+    bead: think-hrj5
+    note: >-
+      Read through d195a28, as above. bf0abe9 adds kaggle_level_dec26/ (32 files,
+      2,226,080 bytes, tree cf0348c811e5), the certified packings at 342, 457, 553, 602,
+      653 and 802 that jlevy/squares#1459 reports; no packet retains it, and think-hrj5
+      imports it once the owner's questions in its entry are answered.
