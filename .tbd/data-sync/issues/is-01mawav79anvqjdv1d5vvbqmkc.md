@@ -5,7 +5,7 @@ title: "Owner decision: an exception to the October hold, so #1464's two Lean th
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-ag-1227
 labels:
   - result-import
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T18:05:15.433Z
-updated_at: 2026-12-27T18:24:17.360Z
+updated_at: 2026-12-27T18:50:49.125Z
 started_at: 2026-12-27T18:05:17.619Z
 ---
 Kleddamag asks on jlevy/squares#1464 (issuecomment-8115559694, 08:10:07Z, 27 December 2026) for an exception to the October hold so the two Lean theorems of seventeen-squares-lean (a10c84f) can be reviewed, separately from #557's computation, as an additional formalization beside the existing results. The decision is the owner's.
@@ -36,3 +36,5 @@ Facts that bear on it, from the record at 155fb71192 and GitHub, read today:
 What the owner decides (this bead): whether #1464 is excepted from the hold; if it is, think-pprr's open questions follow (the kind beside T-417 and T-154, how allBest stands beside T-418, the rung, the credit, the replay), and the two results' blocked_on think-x4v4 and the entry's block are rewritten. If it is not, the entry stays held with the n = 17 intake. The ask is recorded as a queued ask on this bead in #1464's entry (source the comment), and read_through moves to 08:10:07Z.
 
 Reply: none is due by `check_requests` (replies_due returns nothing for an entry with triage pending once a reply is posted, and the comment's day equals the last reply's, 27 December). Stage 7 of result-import.md counts reading a comment into the record as touching the issue, so a follow-up stating the ask and that it is with the owner is owed after the merge of the pull request that carries this entry, unless the owner answers first.
+
+2026-12-27 (Wave 6 / think-752p, owner decision A4): OWNER GRANTED NARROW EXCEPTION. Kleddamag's request on jlevy/squares#1464 (issuecomment-8115559694) is granted: review and build Kleddamag/seventeen-squares-lean (a10c84f, goal and allBest, ~10m Lean 4 without native_decide) as an additional formalization beside existing results without reopening #557 or lifting the general n = 17 standing hold (think-x4v4).
