@@ -71661,10 +71661,10 @@ results:
     proves_kind: optimality
     registered: '2026-12-27'
     landed: '2026-12-27'
-    headline: Overbeck formalizes `s(19) = 3 + 4√2/3` in Lean 4 without `native_decide`
+    headline: Overbeck formalizes `s(19) = 3 + 4√2/3 = 4.885618…` in Lean 4 without `native_decide`
     claim: 'Marc Leonard Overbeck (Kleddamag; 26 December 2026, Kleddamag/nineteen-squares-lean,
       MIT + Apache-2.0 on Wainwright/Packing.lean z and d after Migael Strydom, jlevy/squares#1465; AI assistance
-      Claude Opus 5.6 disclosed) formalizes exact Wainwright optimality s(19) = 3 + 4*sqrt(2)/3 in Lean
+      Claude Opus 5.6 disclosed) formalizes exact Wainwright optimality s(19) = 3 + 4*sqrt(2)/3 = 4.88561808316412… in Lean
       4.36.0 without native_decide (Nineteen.Main.goal, matching T-436 and T-194), together with a coordinate-free
       Euclidean isometry equivalence (Nineteen.Own.goal_iff).
 

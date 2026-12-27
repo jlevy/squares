@@ -209,7 +209,10 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # T-480, from 2026-12-24 (think-pz9e): Stromquist 1984 Memo III 0°/45° restricted
     # optimality at n = 11 (Gardner conjecture), claiming no unrestricted bound on s(11).
     assert without["T-480"] == "restricted-optimality"
-    assert len(without) == 50
+    # T-539, from 2026-12-27 (Wave 6 PR 1, #1440): Mohsen Karimi's global uniqueness proof
+    # for Göbel's n = 5 packing, claiming uniqueness rather than a new bound.
+    assert without["T-539"] == "uniqueness"
+    assert len(without) == 51
 
 
 def test_standing_agrees_with_the_recent_rows(

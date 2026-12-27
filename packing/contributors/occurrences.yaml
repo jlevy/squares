@@ -38883,7 +38883,7 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[de Winter three lower bounds 2026-12-25]'
     field: /credit
-  expected_text: de Winter after Vachharajani, asa.jp, Karakus
+  expected_text: de Winter after Vachharajani, asa.jp
   start: 0
   end: 9
   label: de Winter
@@ -38895,7 +38895,7 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[de Winter three lower bounds 2026-12-25]'
     field: /credit
-  expected_text: de Winter after Vachharajani, asa.jp, Karakus
+  expected_text: de Winter after Vachharajani, asa.jp
   start: 16
   end: 28
   label: Vachharajani
@@ -38907,22 +38907,10 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[de Winter three lower bounds 2026-12-25]'
     field: /credit
-  expected_text: de Winter after Vachharajani, asa.jp, Karakus
+  expected_text: de Winter after Vachharajani, asa.jp
   start: 30
   end: 36
   label: asa.jp
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter three lower bounds 2026-12-25]'
-    field: /credit
-  expected_text: de Winter after Vachharajani, asa.jp, Karakus
-  start: 38
-  end: 45
-  label: Karakus
   role: prerequisite
   disposition: unresolved
   evidence: []

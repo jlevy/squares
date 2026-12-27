@@ -2899,6 +2899,36 @@ review.
   in
   [web/de-winter-1358-1362-review-2026-12-23/](web/de-winter-1358-1362-review-2026-12-23/README.md).
 
+- **[Bailey issue 1467 n72 Lean 2026-12-26]** pins Ender Bailey’s kernel-checked
+  Lean 4.36.0 formalization `Packings.N072.packs` without `native_decide` for `T-532`
+  at $n = 72$ (`ender-bailey/square-packing-results@50b18cdae2e1`, `lean/N072.lean`,
+  MIT, [jlevy/squares#1467](https://github.com/jlevy/squares/issues/1467); `T-536`,
+  `V3/C3`, bead `think-u0z9`), with local `lake build` and `leanchecker` receipts in
+  [web/wave6-lean-formalizations-review-2026-12-27/](web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log).
+
+- **[Kleddamag s17 Lean 2026-12-26]** pins Marc Leonard Overbeck’s kernel-checked
+  Lean 4.36.0 formalization without `native_decide` of $s(17)$ optimality (`goal`) and
+  the 6-DOF optimal-packing family (`allBest`) (`Kleddamag/seventeen-squares-lean@a10c84f6`,
+  MIT, [jlevy/squares#1464](https://github.com/jlevy/squares/issues/1464); `T-537`,
+  `V3/C3`, reviewed under narrow owner exception `think-v5er` / `think-752p` A4 without
+  reopening `#557`), with local build and `leanchecker` receipts in
+  [web/wave6-lean-formalizations-review-2026-12-27/](web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log).
+
+- **[Kleddamag s19 Lean 2026-12-26]** pins Marc Leonard Overbeck’s kernel-checked
+  Lean 4.36.0 formalization without `native_decide` of $s(19) = 3 + 4\sqrt{2}/3$
+  (`goal`) and coordinate-free Euclidean isometry equivalence (`Own.goal_iff`)
+  (`Kleddamag/nineteen-squares-lean@0903f2fd`, MIT + Apache-2.0,
+  [jlevy/squares#1465](https://github.com/jlevy/squares/issues/1465); `T-538`, `V3/C3`,
+  bead `think-qvw8`), with local build and `leanchecker` receipts in
+  [web/wave6-lean-formalizations-review-2026-12-27/](web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log).
+
+- **[Karimi n5 uniqueness 2026-12-24]** pins Mohsen Karimi’s 12-page preprint and the
+  attached 1-page elementary inscribed-square companion proof `Squares-1440.2.pdf`
+  proving global uniqueness of Göbel’s optimal five-square packing at
+  $s(5) = 2 + 1/\sqrt{2}$ ([jlevy/squares#1440](https://github.com/jlevy/squares/issues/1440);
+  `T-539`, `V3/C2`, bead `think-52j2`), with SHA-256 digests and audit pointer in
+  [web/karimi-1440-n5-uniqueness-2026-12-24/](web/karimi-1440-n5-uniqueness-2026-12-24/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
