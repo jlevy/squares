@@ -177,7 +177,7 @@ theorems:
     status: elementary
     evidence_class: elementary
     external_url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/ConjecturesProofs.lean
-    note: "Elementary: repeating an s(n) packing in a q x q array gives s(q^2 n) <= q s(n) (formalized externally in Evan Daniel's ConjecturesProofs.lean as tilingBound; not built here). Eventual strictness is unconditional and explicit for every non-square n (weaker than s(n) not in Z) with no O(k^{3/5}) waste hypothesis: because s(n) > sqrt(n), any integer q >= 1 / (s(n) - sqrt(n)) satisfies s(q^2 n) <= ceil(q sqrt(n)) < q sqrt(n) + 1 <= q s(n). Only the finitely many q < K(n) remain open (Q-022)."
+    note: "Elementary: repeating an s(n) packing in a q x q array gives s(q^2 n) <= q s(n) (formalized externally in Evan Daniel's ConjecturesProofs.lean as tilingBound; not built here). Eventual strictness is unconditional and explicit for every non-square n (weaker than s(n) not in Z) with no O(k^{3/5}) waste hypothesis: because s(n) > sqrt(n), any integer q >= 1 / (s(n) - sqrt(n)) satisfies s(q^2 n) <= ceil(q sqrt(n)) < q sqrt(n) + 1 <= q s(n). Below K(n) strictness is not proved in general: Q-022 conjectures it for every q >= 2 when s(n) is not an integer, and an integral s(n) can give equality there, as s(32) = 6 = 2 s(8) (T-051, T-084)."
 
   - id: G-009
     theme: transfer_laws
