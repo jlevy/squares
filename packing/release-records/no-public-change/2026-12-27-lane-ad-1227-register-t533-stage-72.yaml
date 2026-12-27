@@ -45,5 +45,8 @@ reason: >-
   routine register totals, from 532 results to 533 and from 34 apparently new to 35,
   which is T-533's. The site deploys continuously from main and needs no disposition
   (think-wdqo); its pages that read the register, the results register, the asymptotics
-  page and the case page at 72, change with it, and it gains result/t-533.html. No PDF is
+  page and the case page at 72, change with it, and it gains result/t-533.html. The
+  branch's later commit 76eb9538fb, after the measurement, changes only
+  packing/frontier/n-072.md, RESULTS.md, VERIFIERS.md and a test, none of them a declared
+  input of any paper, so check_release_impact names no further candidate. No PDF is
   printed, and every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
