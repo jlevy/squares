@@ -8687,6 +8687,60 @@ sources:
       web/n17-github-certificates-2026/; Mira's Mira-acc/17squares v1.1.0 (commit
       0872d3ac, 11 August 2026, CITATION.cff author "Mira") proves s(17) > 4.468292 via
       a 122,626,747-node exact 16-point subdivision certificate, replayed here in full.
+  - key: '[Bailey issue 1467 n72 Lean 2026-12-26]'
+    authors: [Bailey]
+    credit: Ender Bailey
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-26'
+    lineage: independent
+    note: >-
+      Ender Bailey, ender-bailey/square-packing-results@50b18cdae2e1aac9221c0ec362d213eafeb172c5
+      (lean/N072.lean, MIT licence, jlevy/squares#1467 comment 8105166119; Claude Opus 5.6
+      disclosed): kernel-checked Lean 4.36.0 formalization without native_decide proving
+      Packings.N072.packs : Sq26.Packs 72 (8999562863581 / 10^12), matching T-532's exact
+      side internally via decide +kernel against Michael Lingzhi Li's Sq26.Packs definition.
+  - key: '[Kleddamag s17 Lean 2026-12-26]'
+    authors: [Overbeck]
+    credit: Marc Leonard Overbeck
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-26'
+    lineage: independent
+    note: >-
+      Marc Leonard Overbeck (Kleddamag), Kleddamag/seventeen-squares-lean at commit
+      a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (MIT licence, jlevy/squares#1464; AI assistance
+      Claude Opus 5.6 disclosed): kernel-checked Lean 4.36.0 formalization without native_decide
+      proving s(17) equals Bidwell's degree-18 side (Seventeen.Main.goal) and characterizing every
+      optimal 17-square packing up to box symmetry and relabeling (Seventeen.Main.allBest).
+  - key: '[Kleddamag s19 Lean 2026-12-26]'
+    authors: [Overbeck]
+    credit: Marc Leonard Overbeck
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-26'
+    lineage: independent
+    note: >-
+      Marc Leonard Overbeck (Kleddamag), Kleddamag/nineteen-squares-lean at commit
+      0903f2fdf2b1464f74a7b4130f057431fe030f11 (MIT + Apache-2.0 on Wainwright/Packing.lean z, d
+      after Migael Strydom, jlevy/squares#1465; AI assistance Claude Opus 5.6 disclosed):
+      kernel-checked Lean 4.36.0 formalization without native_decide proving
+      s(19) = 3 + 4*sqrt(2)/3 (Nineteen.Main.goal) and coordinate-free Euclidean isometry
+      equivalence (Own.goal_iff).
+  - key: '[Karimi n5 uniqueness 2026-12-24]'
+    authors: [Karimi]
+    credit: Mohsen Karimi
+    year: 2026
+    venue: preprint and GitHub issue
+    dated: '2026-12-24'
+    lineage: independent
+    note: >-
+      Mohsen Karimi (ORCID 0009-0004-1055-8267), 'Optimality and Uniqueness of the Five-Square
+      Packing via a Central Disk and a Quadrant Pigeonhole' (12 pp., jlevy/squares#1440, ChatGPT
+      assistance disclosed) together with the attached 1-page elementary companion proof
+      Squares-1440.2.pdf extending the central-disk bound to all radii r > 0 and proving global
+      uniqueness of Gobel's five-square packing at s(5) = 2 + 1/sqrt(2).
+
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -8771,3 +8825,4 @@ credited_names:
   Yubin Kim: Yubin Kim
   Ender Bailey: Bailey
   YiMing Zhang: Zhang
+  Mohsen Karimi: Karimi

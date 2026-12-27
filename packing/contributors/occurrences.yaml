@@ -39191,6 +39191,102 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey issue 1467 n72 Lean 2026-12-26]'
+    field: /authors/0
+  expected_text: Bailey
+  start: 0
+  end: 6
+  label: Bailey
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey issue 1467 n72 Lean 2026-12-26]'
+    field: /credit
+  expected_text: Ender Bailey
+  start: 0
+  end: 12
+  label: Ender Bailey
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kleddamag s17 Lean 2026-12-26]'
+    field: /authors/0
+  expected_text: Overbeck
+  start: 0
+  end: 8
+  label: Overbeck
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kleddamag s17 Lean 2026-12-26]'
+    field: /credit
+  expected_text: Marc Leonard Overbeck
+  start: 0
+  end: 21
+  label: Marc Leonard Overbeck
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kleddamag s19 Lean 2026-12-26]'
+    field: /authors/0
+  expected_text: Overbeck
+  start: 0
+  end: 8
+  label: Overbeck
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kleddamag s19 Lean 2026-12-26]'
+    field: /credit
+  expected_text: Marc Leonard Overbeck
+  start: 0
+  end: 21
+  label: Marc Leonard Overbeck
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karimi n5 uniqueness 2026-12-24]'
+    field: /authors/0
+  expected_text: Karimi
+  start: 0
+  end: 6
+  label: Karimi
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karimi n5 uniqueness 2026-12-24]'
+    field: /credit
+  expected_text: Mohsen Karimi
+  start: 0
+  end: 13
+  label: Mohsen Karimi
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

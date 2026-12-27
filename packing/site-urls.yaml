@@ -6163,7 +6163,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/170.html
   canonical: cases/170.html
@@ -6339,7 +6339,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/190.html
   canonical: cases/190.html
@@ -7139,7 +7139,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/280.html
   canonical: cases/280.html
@@ -7155,7 +7155,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/282.html
   canonical: cases/282.html
@@ -7459,7 +7459,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/316.html
   canonical: cases/316.html
@@ -7467,7 +7467,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/317.html
   canonical: cases/317.html
@@ -9091,7 +9091,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/50.html
   canonical: cases/50.html
@@ -9275,7 +9275,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/520.html
   canonical: cases/520.html
@@ -9363,7 +9363,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/530.html
   canonical: cases/530.html
@@ -9451,7 +9451,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/540.html
   canonical: cases/540.html
@@ -9627,7 +9627,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/560.html
   canonical: cases/560.html
@@ -11139,7 +11139,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/730.html
   canonical: cases/730.html
@@ -12467,7 +12467,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/880.html
   canonical: cases/880.html
@@ -12555,7 +12555,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/890.html
   canonical: cases/890.html
@@ -12651,7 +12651,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/900.html
   canonical: cases/900.html
@@ -38237,7 +38237,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-23'
-  lastmod: '2026-12-23'
+  lastmod: '2026-12-27'
   status: live
   identity:
     kind: optimality
@@ -38253,11 +38253,37 @@ urls:
     evidence:
     - E-n028-ffmeat-1357-lean-report
     - E-n028-ffmeat-1357-lean-partial-replay
+    - E-n028-ffmeat-1357-lean-full-replay
     artifacts:
     - docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
     - packing/resources/web/ffmeat-1357-review-2026-12-23/README.md
     - packing/resources/web/ffmeat-1357-review-2026-12-23/out/selftest.json
     - packing/resources/web/ffmeat-1357-review-2026-12-23/out/lean-controls.txt
+    - packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/summary.json
+    - packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/axioms.txt
+  amendments:
+  - date: '2026-12-27'
+    reason: 'Promoted T-465 from V0/C1 to V3/C2 under owner decision A3 (think-752p), adding E-n028-ffmeat-1357-lean-full-replay
+      and its PR #1409 replay receipts while keeping n = 28 open on the C3 verified lane.'
+    previous:
+      kind: optimality
+      scope:
+        n_values:
+        - 28
+      established: null
+      attribution:
+        source_keys:
+        - '[FFMeat s28 exact Lean 2026-12-21]'
+        published: '2026-12-21'
+      builds_on: null
+      evidence:
+      - E-n028-ffmeat-1357-lean-report
+      - E-n028-ffmeat-1357-lean-partial-replay
+      artifacts:
+      - docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+      - packing/resources/web/ffmeat-1357-review-2026-12-23/README.md
+      - packing/resources/web/ffmeat-1357-review-2026-12-23/out/selftest.json
+      - packing/resources/web/ffmeat-1357-review-2026-12-23/out/lean-controls.txt
 - path: result/t-466.html
   canonical: result/t-466.html
   kind: result
@@ -40206,6 +40232,167 @@ urls:
     - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
     - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/README.md
     - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
+- path: result/t-534.html
+  canonical: result/t-534.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 52
+      - 53
+      - 54
+      - 56
+      - 73
+      - 88
+      - 89
+      - 90
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter eight lower bounds 2026-12-25]'
+      published: '2026-12-25'
+    builds_on: null
+    evidence:
+    - E-de-winter-1454-lower-report
+    - E-de-winter-1454-lower-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-de-winter-1454-eight-lower-bounds.md
+    - packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/review-2026-12-27/verify-cross.log
+    - packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/review-2026-12-27/ubsan-and-controls.log
+- path: result/t-535.html
+  canonical: result/t-535.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 281
+      - 315
+      - 316
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter three lower bounds 2026-12-25]'
+      published: '2026-12-25'
+    builds_on: null
+    evidence:
+    - E-de-winter-1453-lower-report
+    - E-de-winter-1453-lower-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-de-winter-1453-three-lower-bounds.md
+    - packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/s315-guided-audit-second-check.log
+    - packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/c-controls-and-s281.log
+    - packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/s316-guided.log
+- path: result/t-536.html
+  canonical: result/t-536.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 72
+    established: null
+    attribution:
+      source_keys:
+      - '[Bailey issue 1467 n72 Lean 2026-12-26]'
+      published: '2026-12-26'
+    builds_on: null
+    evidence:
+    - E-bailey-1467-n72-lean-report
+    - E-bailey-1467-n72-lean-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    - packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+- path: result/t-537.html
+  canonical: result/t-537.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 17
+    established: null
+    attribution:
+      source_keys:
+      - '[Kleddamag s17 Lean 2026-12-26]'
+      published: '2026-12-26'
+    builds_on: null
+    evidence:
+    - E-kleddamag-1464-n17-lean-report
+    - E-kleddamag-1464-n17-lean-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    - packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+- path: result/t-538.html
+  canonical: result/t-538.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 19
+    established: null
+    attribution:
+      source_keys:
+      - '[Kleddamag s19 Lean 2026-12-26]'
+      published: '2026-12-26'
+    builds_on: null
+    evidence:
+    - E-kleddamag-1465-n19-lean-report
+    - E-kleddamag-1465-n19-lean-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    - packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+- path: result/t-539.html
+  canonical: result/t-539.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: uniqueness
+    scope:
+      n_values:
+      - 5
+    established: null
+    attribution:
+      source_keys:
+      - '[Karimi n5 uniqueness 2026-12-24]'
+      published: '2026-12-24'
+    builds_on: null
+    evidence:
+    - E-karimi-1440-n5-report
+    - E-karimi-1440-n5-proof-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md
 - path: results.html
   canonical: results.html
   kind: page

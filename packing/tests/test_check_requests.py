@@ -2139,7 +2139,9 @@ def test_the_live_record_blocks_each_issue_the_review_of_26_october_lists() -> N
     (think-7k8p). #1012 left them on 20 November, when
     its author attached the exact file at 109 and withdrew the pointer at 270 (think-tei5),
     leaving the import queued on think-wvr8. #1464 joined them on 27 December, its Lean
-    report at n = 17 held with the n = 17 intake (think-pprr, blocked on think-x4v4). Each
+    report at n = 17 held with the n = 17 intake (think-pprr, blocked on think-x4v4), and
+    left later on 27 December under the owner's narrow exception A4 (think-v5er, think-752p)
+    without reopening #557 or lifting think-x4v4 for other n = 17 issues. Each
     carries its type, and the label taxonomy names every type the record uses."""
     by_type: dict[str, set[int]] = {}
     for entry in check_requests.load_record()["issues"]:
@@ -2149,7 +2151,7 @@ def test_the_live_record_blocks_each_issue_the_review_of_26_october_lists() -> N
     assert {kind: len(numbers) for kind, numbers in by_type.items()} == {
         "owner-decision": 20,
         "owner-reply": 2,
-        "standing-hold": 10,
+        "standing-hold": 9,
         "author": 1,
         "compute": 4,
     }

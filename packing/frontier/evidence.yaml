@@ -82261,3 +82261,369 @@ evidence:
       producer also used (F11 of the review). Exact finite feasibility establishes the
       stated upper bound; the KKT minimum's local minimality, which the run's report
       states, and optimality stay open. Not a human oversight record.
+
+  - id: E-n028-ffmeat-1357-lean-full-replay
+    claim: exact-value
+    scope:
+      n_values:
+      - 28
+    assurance: verified
+    method: proof-assistant-checked
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[FFMeat s28 exact Lean 2026-12-21]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/summary.json
+    axioms_receipt: packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/axioms.txt
+    replay: 'Replayed in PR #1409 (docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+      addendum of 24 December 2026): rebuilt all 86/86 kernel proof modules on standard axioms only and
+      recomputed all 27/27 decide +native evaluations (18.28 CPU-h total, 14.97 CPU-h for the remaining
+      18, all returning true with 9/9 first-replay modules byte-identical and matching 30-name axiom list).
+      Under owner decision A3 (think-752p, 2026-12-27), T-465 stands at V3/C2 with Lean 4.36.0 compiler/runtime
+      trust disclosed in composition.'
+    replay_status: passed
+    verifiers:
+    - V-ffmeat-1357-lean-replay
+    independence_record: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
+    independence:
+      coverage:
+        extent: full
+        unit: All 86/86 kernel-checked Lean proof modules and all 27/27 decide +native evaluations in FFMeat/packing-28-unit-squares (PR #1409 full replay).
+        checked: 27
+        of: 27
+    limitations: All 27 decide +native computations ran here to true, but Lean's kernel treats compiled
+      decide +native evaluations as axioms (27 _native.decide.ax_1_1 names), so soundness trusts Lean 4.36.0's
+      compiler and runtime in addition to its kernel; T-465 is therefore held at V3/C2 rather than C3 and
+      leaves n = 28 open on the C3 verified lane.
+  - id: E-de-winter-1454-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 52
+      - 53
+      - 54
+      - 56
+      - 73
+      - 88
+      - 89
+      - 90
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter eight lower bounds 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's report in jlevy/squares#1454 (25 December 2026, MIT licence) of eight
+      weak 1D line-segment lower bounds at n = 52, 53, 54, 56, 73, 88, 89, and 90; local replay and audit
+      are recorded in E-de-winter-1454-lower-replay.
+  - id: E-de-winter-1454-lower-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 52
+      - 53
+      - 54
+      - 56
+      - 73
+      - 88
+      - 89
+      - 90
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter eight lower bounds 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/review-2026-12-27/verify-cross.log
+    replay: 'From packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/:
+      ran verify.py --cross --jobs 8 --cxx clang++ (check 25 s wall, cross 218.44 s wall / 1,118.0 s CPU,
+      all 8 counts PASS), tests/damage.py --cxx clang++ (4/4 ALL REFUSED), and Apple Clang UBSan -fsanitize=signed-integer-overflow,shift
+      -fsanitize-undefined-trap-on-error across all 8 witnesses plus damaged controls on both check.cpp
+      and cross.cpp (all refused), backed by line-by-line re-derivation in docs/project/reviews/review-2026-12-27-de-winter-1454-eight-lower-bounds.md.'
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1454-line-checkers
+    independence_record: docs/project/reviews/review-2026-12-27-de-winter-1454-eight-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: All 8 line-segment lower-bound witnesses (n = 52, 53, 54, 56, 73, 88, 89, 90) replayed on both check.cpp and cross.cpp under Apple Clang including UBSan and damaged controls.
+        checked: 8
+        of: 8
+    limitations: Reproduced with the producer's independently audited C++17 implementations (check.cpp and
+      cross.cpp, which share PROOF.md section 3 estimates while using separate 64-bit SIMD vs __int128 scalar
+      arithmetic); not formalized in a proof assistant.
+  - id: E-de-winter-1453-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 281
+      - 315
+      - 316
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter three lower bounds 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-three-lower-bounds-2026-12-25/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's report in jlevy/squares#1453 (and retained folder three_lower_bounds_dec25/
+      at JoostdeWinter/square-packing@4d6eee8452be, MIT) of strict lower bounds s(281) > 278171/16384, s(315)
+      > 73467/4096, and s(316) > 147411/8192; local replay and audit are in E-de-winter-1453-lower-replay.
+  - id: E-de-winter-1453-lower-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 281
+      - 315
+      - 316
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter three lower bounds 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/s315-guided-audit-second-check.log
+    replay: With the three upstream guide.xz files verified against SHA256SUMS (39/39 OK) outside Git under
+      OR-18, ran verifier/verify.py and n316/verify.py with Apple /usr/bin/clang --threads 1 --strict (-fsanitize=undefined,bounds
+      -fsanitize-undefined-trap-on-error) on s(281) (148.0 s, 38,561,890 certified, 0 open), s(315) (167.6
+      s, 32,497,959 certified, 0 open), and s(316) (556.3 s, 139,176,550 certified, 0 open), plus audit
+      spot checks, second_check/run.py, clean-room exact mass and upright checks, and 3/3 direct C negative
+      controls refused (docs/project/reviews/review-2026-12-27-de-winter-1453-three-lower-bounds.md).
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1453-cover-replay
+    independence_record: docs/project/reviews/review-2026-12-27-de-winter-1453-three-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: All 3 strict lower-bound covers (n = 281, 315, 316) replayed under Apple Clang --strict with 0 open boxes, clean-room exact mass/upright checks, and 3/3 direct C negative controls.
+        checked: 3
+        of: 3
+    limitations: Reproduced with the producer's independently audited C/Python verifier under fatal UBSan/bounds
+      traps; the three guide.xz streams (48.1 MB total) are pinned by SHA-256 outside Git under OR-18.
+  - id: E-bailey-1467-n72-lean-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 72
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Bailey issue 1467 n72 Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/lean/N072.lean
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Ender Bailey's Lean 4.36.0 formalization Packings.N072.packs in jlevy/squares#1467 (ender-bailey/square-packing-results@50b18cdae2e1,
+      MIT); local build and leanchecker replay are in E-bailey-1467-n72-lean-replay.
+  - id: E-bailey-1467-n72-lean-replay
+    claim: upper-bound
+    scope:
+      n_values:
+      - 72
+    assurance: verified
+    method: proof-assistant-checked
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Bailey issue 1467 n72 Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    build_receipt: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    axioms_receipt: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    replay: 'Built ender-bailey/lean under isolated Lean 4.36.0 / Mathlib fc4f59e577 (90.44 s wall; #print
+      axioms Packings.N072.packs printed [propext, Classical.choice, Quot.sound] only, zero native_decide)
+      and re-checked with lake env leanchecker N072 (84.66 s, PASS; docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md).'
+    replay_status: passed
+    verifiers:
+    - V-wave6-lean-4-36-kernel
+    independence_record: docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    independence:
+      coverage:
+        extent: full
+        unit: Complete Lean 4.36.0 lake build and standalone leanchecker re-verification of Packings.N072.packs on standard axioms only.
+        checked: 1
+        of: 1
+    limitations: Formalizes T-532's exact side internally via decide +kernel and exposes the 12-decimal
+      ceiling 8999562863581/10^12 against Sq26.Packs; upper bound only, no optimality claimed.
+  - id: E-kleddamag-1464-n17-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 17
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Kleddamag s17 Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Marc Leonard Overbeck's report in jlevy/squares#1464 (Kleddamag/seventeen-squares-lean
+      at a10c84f6794a, MIT) of kernel-checked Lean 4.36.0 theorems Seventeen.Main.goal and Seventeen.Main.allBest;
+      local build and leanchecker replay are in E-kleddamag-1464-n17-lean-replay.
+  - id: E-kleddamag-1464-n17-lean-replay
+    claim: exact-value
+    scope:
+      n_values:
+      - 17
+    assurance: verified
+    method: proof-assistant-checked
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Kleddamag s17 Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    build_receipt: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    axioms_receipt: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    replay: 'Under owner narrow exception A4 (think-v5er, think-752p, without reopening #557), verified
+      148/148 files.txt SHA-256 digests on Kleddamag/seventeen-squares-lean@a10c84f6794a, built Seventeen
+      cleanly under Lean 4.36.0 / Mathlib fc4f59e577 (6,526 jobs, 239.03 s wall, 458.49 s user; #guard_msgs
+      confirms [propext, Classical.choice, Quot.sound] only, zero native_decide), and ran leanchecker across
+      every Seventeen/*.lean module (PASS; docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md).'
+    replay_status: passed
+    verifiers:
+    - V-wave6-lean-4-36-kernel
+    independence_record: docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    independence:
+      coverage:
+        extent: full
+        unit: Complete Lean 4.36.0 lake build (6,526 jobs) and standalone leanchecker re-verification across all Seventeen/*.lean modules for goal and allBest on standard axioms only.
+        checked: 148
+        of: 148
+    limitations: Formalizes s(17) = Bidwell's degree-18 side and the 6-DOF optimal-packing family (AllBest
+      for n = 17, without the 6-ball homeomorphism of T-418) in Lean 4.36.0 kernel + leanchecker.
+  - id: E-kleddamag-1465-n19-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 19
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Kleddamag s19 Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Marc Leonard Overbeck's report in jlevy/squares#1465 (Kleddamag/nineteen-squares-lean at
+      0903f2fdf2b1, MIT + Apache-2.0) of kernel-checked Lean 4.36.0 theorems Nineteen.Main.goal and Own.goal_iff
+      for s(19) = 3 + 4*sqrt(2)/3; local replay is in E-kleddamag-1465-n19-lean-replay.
+  - id: E-kleddamag-1465-n19-lean-replay
+    claim: exact-value
+    scope:
+      n_values:
+      - 19
+    assurance: verified
+    method: proof-assistant-checked
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Kleddamag s19 Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    build_receipt: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    axioms_receipt: packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log
+    replay: 'Verified 201/201 files.txt SHA-256 digests on Kleddamag/nineteen-squares-lean@0903f2fdf2b1,
+      built Nineteen cleanly under Lean 4.36.0 / Mathlib fc4f59e577 (6,676 jobs, 617.03 s wall, 1,251.92
+      s user; #guard_msgs confirms [propext, Classical.choice, Quot.sound] only, zero native_decide), and
+      ran leanchecker across every Nineteen/*.lean module (PASS; docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md).'
+    replay_status: passed
+    verifiers:
+    - V-wave6-lean-4-36-kernel
+    independence_record: docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    independence:
+      coverage:
+        extent: full
+        unit: Complete Lean 4.36.0 lake build (6,676 jobs) and standalone leanchecker re-verification across all Nineteen/*.lean modules for goal and Own.goal_iff on standard axioms only.
+        checked: 201
+        of: 201
+    limitations: Formalizes Wainwright optimality s(19) = 3 + 4*sqrt(2)/3 (alongside T-436 and T-194) and
+      coordinate-free Euclidean isometry equivalence in Lean 4.36.0 kernel + leanchecker.
+  - id: E-karimi-1440-n5-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 5
+    assurance: reported
+    reported_method: published-proof
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[Karimi n5 uniqueness 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Mohsen Karimi's 12-page preprint and the attached 1-page companion note Squares-1440.2.pdf
+      in jlevy/squares#1440; line-by-line proof audit is recorded in E-karimi-1440-n5-proof-audit.
+  - id: E-karimi-1440-n5-proof-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 5
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Karimi n5 uniqueness 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    replay_status: passed
+    verifiers:
+    - V-karimi-1440-proof-audit
+    proof:
+      source: docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md
+      theorem: 'Theorem 7 (Karimi preprint) and Step 01-03 (Squares-1440.2.pdf): global uniqueness of Gobel''s
+        optimal 5-square packing at s(5) = 2 + 1/sqrt(2)'
+      scope: Five closed unit squares with pairwise disjoint interiors in [-L/2, L/2]^2 with arbitrary rotations.
+      pinpoints: Karimi preprint (SHA-256 d3a70553...) Theorem 2, Proposition 4, Lemmas 5-6, Theorem 7 (pp.
+        4-9); companion note Squares-1440.2.pdf (SHA-256 6a199d29...) Steps 01-03 (p. 1).
+      assumptions:
+      - Closed unit squares with pairwise disjoint interiors and arbitrary rotations in an axis-aligned
+        square container.
+      - Boundary contact permitted.
+      audit_record: docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md
+    limitations: Pure analytic proof audited line by line here (both the 12-page preprint and the 1-page
+      inscribed-square extension to all disk radii r > 0); not formalized in a proof assistant.
+    replay: Fetch both attached PDFs from jlevy/squares#1440, verify SHA-256 digests (d3a705531f... for
+      the 12-page preprint and 6a199d29b4... for Squares-1440.2.pdf), and audit Theorem 2, Proposition 4,
+      Lemmas 5-6, Theorem 7, and Steps 01-03 of the 1-page inscribed-square extension line by line against
+      docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md.
+    independence_record: docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md
+    independence:
+      coverage:
+        extent: full
+        unit: Complete line-by-line audit of Karimi’s 12-page preprint (Theorem 2, Proposition 4, Lemmas
+          5-6, Theorem 7) and the 1-page elementary inscribed-square proof Squares-1440.2.pdf covering all
+          radii r > 0.
