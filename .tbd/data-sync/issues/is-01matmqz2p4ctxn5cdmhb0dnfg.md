@@ -5,14 +5,18 @@ title: Import Ender Bailey's upper bounds at 1,130 to 1,416 below the grid's sid
 kind: task
 status: open
 priority: 2
-version: 2
+version: 5
+delegate: null
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-27T02:19:45.622Z
-updated_at: 2026-12-27T18:16:40.642Z
+updated_at: 2026-12-27T18:53:53.751Z
+started_at: 2026-12-27T18:53:27.158Z
 ---
 Import of the upper bounds that ender-bailey/square-packing-results adds past the pin of #1467's packet (50b18cdae2e1), read by lane-t-1227 on 27 December 2026 at the head e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z) with `git log` and `git diff --stat` only; no file past the pin was opened beyond the README's table, nothing retained or checked, no program run. No issue reports them.
 
@@ -24,4 +28,4 @@ Stage 1 owes: the pin, the scope check against the record's horizon partitions (
 
 ## Notes
 
-lane-ag-1227, 2026-12-27 (intake pass of 27 December 2026, epic think-sy2r, coord-1225): two more counts of the same series past the e4e32a3 read, owned here; no new bead. 27f4538 (authored and committed by Ender Bailey at 02:49:50Z on 27 December, "Add packings of 1,492 and 1,571 squares", with a Co-Authored-By trailer naming Claude Opus 5.6) adds n1492/ (2 files, 509,660 bytes, Git tree 0366f4467345) and n1571/ (2 files, 537,814 bytes, tree 84e06780eff1), a cert.json and an SVG each, unchanged at the head 7c9f40c, and 20 lines of the root README. As the README states it, not checked: s(1492) <= 38.996363794764 and s(1571) <= 39.998481921499, below the grid's 39 and 40, from de Winter's pinwheel packing of 1,000 squares as the earlier seven are; two more derived counts by a border, 1,569 (39.996364, from 1,492) and 1,570 (39.998482, from 1,571), so 17 derived counts in all; all nine certificates pass the repository's checker and the Squares Project's independent one, by the README; for 1,492 and 1,571 the sources it compared give nothing below the grid. intake-watch.yaml's read of 7c9f40c names this bead for the two folders. The same pass's other finds at that head are lean-42/ (#1466's, think-qnhe) and lean-general/ (think-els5). Read from a clone made without a checkout; nothing retained, checked or run.
+lane-ag-1227, 2026-12-27 (intake pass of 27 December 2026, epic think-sy2r, coord-1225): two more counts of the same series past the e4e32a3 read, owned here; no new bead. 27f4538 (authored and committed by Ender Bailey at 02:49:50Z on 27 December, "Add packings of 1,492 and 1,571 squares", with a Co-Authored-By trailer naming Claude Opus 5.6) adds n1492/ (2 files, 509,660 bytes, Git tree 0366f4467345) and n1571/ (2 files, 537,814 bytes, tree 84e06780eff1), a cert.json and an SVG each, unchanged at the head 7c9f40c, with 13 lines added and 7 removed in the root README. As the README states it, not checked: s(1492) <= 38.996363794764 and s(1571) <= 39.998481921499, below the grid's 39 and 40, from de Winter's pinwheel packing of 1,000 squares as the earlier seven are; two more derived counts, 1,569 (39.996364, by a border on 1,492) and 1,570 (39.998482, from 1,571), so 17 derived counts in all; all nine certificates pass the repository's checker and the Squares Project's independent one, by the README; for 1,492 and 1,571 the sources it compared give nothing below the grid. intake-watch.yaml's read of 7c9f40c names this bead for the two folders. The same pass's other finds at that head are lean-42/ (#1466's, think-qnhe) and lean-general/ (think-els5). Read from a clone made without a checkout; nothing retained, checked or run.
