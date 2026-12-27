@@ -82148,6 +82148,21 @@ evidence:
       1799912572716001991838837223701/200000000000000000000000000000, the regularizer's view
       at the side of its certified KKT solve of T-532's witness, held at row 3 of the decision
       table. The separate replay decides feasibility.
+    external_review:
+      state: informally-verified
+      date: '2026-12-27'
+      reviewed_by: >-
+        AI agent (Claude), a tbd-strong-max sub-agent at maximum reasoning, separately
+        prompted, source-only, not the import lane: the stage 4 review of think-vaoh
+      note: >-
+        docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
+        accepts the bound with minor changes and no blocking finding: two clean-room exact
+        methods of its own decide every wall and all 2,556 pairs of the certificate
+        (E-squares-project-regularized-n72-review-exact-feasibility), T-532's contraction
+        margin and the option D comparison are recomputed exactly, and the identity, the
+        first-order condition at the run's KKT point and the novelty against every count
+        are measured. The KKT minimum's second-order statement and the solver's gate were
+        not checked.
   - id: E-squares-project-regularized-n72-exact-feasibility
     claim: upper-bound
     scope:
@@ -82168,13 +82183,13 @@ evidence:
       unordered pairs, with the least wall clearance 1/(2*10^20) and the least pair gap about
       1.0e-20 on both routes, and the duplicated square and the square moved outside the box
       were refused. The six sharp controls (receipts/sharp-controls-n072.json) came out as
-      expected on both routes. The generator run's report also records the separate exact
-      half-angle area decision. About 27 CPU-seconds in all.
+      expected on both routes. The generator run's report also records its separate exact
+      half-angle area decision, which this replay reads as a premise and does not run.
+      About 27 CPU-seconds in all.
     replay_status: passed
     verifiers:
     - V-sqpack-verify
     - V-check-rational-witness-independent
-    - V-check-half-angle-area
     independence:
       coverage:
         extent: full
@@ -82185,3 +82200,56 @@ evidence:
     limitations: >-
       Exact finite feasibility establishes the stated upper bound. It leaves contact-system
       minimality and optimality open.
+  - id: E-squares-project-regularized-n72-review-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [72]
+    source_key: '[squares project regularized n72 2026-12-27]'
+    certificate: packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert
+    source_reviewed: '2026-12-27'
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    replay: >-
+      The stage 4 review lane of think-vaoh, 27 December 2026, CPython 3.14.7 under python
+      -I, through
+      packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_run_all.sh.
+      s4n72_verify.py selftest decided 13 of 13 constructed cases and found its Methods A
+      and B agreeing on all 12,000 random pairs at, past and clear of contact. s4n72_verify.py
+      verify read the retained certificates/n-072.cert exactly and accepted it at its
+      stated side: every square a unit square inside the box, the least wall clearance
+      1/(2*10^20) with no corner on a wall, and all 2,556 unordered pairs interior-disjoint
+      by both methods, with no touching pair and no disagreement (2,402 of them also by the
+      disc filter) and the least pair gap about 1.0e-20, at squares 1 and 20 counted from
+      0. It accepted the run's view-solved.yaml.gz too, whose every centre, basis and side
+      equal the certificate's. s4n72_verify.py controls decided eight mutants as planned:
+      the tightest pair at exact contact and the box at the packing's extent accepted, and
+      that pair 1e-60 past contact, the box 1e-60 inside the extent, a duplicated square, a
+      square 1e-60 through a wall and a basis 1e-60 off unit length refused.
+      s4n72_margin.py recomputed T-532's contraction margin exactly, 6.281245921993632e-40
+      with squares 2 and 14 (counted from 0) touching first, and found the side below T-532
+      shrunk to first contact (within_margin false). Receipts in the packet's
+      stage4-review/out/; about 30 CPU-seconds for these steps. A second run of
+      s4n72_run_all.sh from the packet's own copies on 27 December 2026 (think-vaoh)
+      reproduced every receipt in out/, less CPU times and file paths.
+    replay_status: passed
+    verifiers:
+    - V-squares-project-n72-review-exact
+    - V-squares-project-n72-review-margin
+    independence_record: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          The n = 72 certificate, every square's corners against the walls and all 2,556
+          unordered pairs on both of the review's methods, with eight controls; for option
+          D, all 2,556 pairs of T-532's certificate.
+        checked: 1
+        of: 1
+    limitations: >-
+      Independently re-implemented, clean-room, by a Claude agent, a system family the
+      producer also used (F11 of the review). Exact finite feasibility establishes the
+      stated upper bound; the KKT minimum's local minimality, which the run's report
+      states, and optimality stay open. Not a human oversight record.

@@ -40193,6 +40193,7 @@ urls:
     evidence:
     - E-squares-project-regularized-n72-report
     - E-squares-project-regularized-n72-exact-feasibility
+    - E-squares-project-regularized-n72-review-exact-feasibility
     - E-squares-project-axis-regularizer-method
     artifacts:
     - packing/cases/register_candidates/think-vaoh-2026-12-27/README.md
@@ -40203,6 +40204,8 @@ urls:
     - packing/cases/register_candidates/think-vaoh-2026-12-27/measure/identity-n072.json
     - packing/cases/regularized_drawings/think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/report.json.gz
     - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/README.md
+    - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
 - path: results.html
   canonical: results.html
   kind: page

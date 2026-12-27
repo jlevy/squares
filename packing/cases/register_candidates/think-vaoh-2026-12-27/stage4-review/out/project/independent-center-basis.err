@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/284238112650/scratchpad/s4-n72/programs/s4n72_runmod.py", line 34, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-0/s/284238112650/scratchpad/s4-n72/programs/s4n72_runmod.py", line 30, in main
+    runpy.run_module(module, run_name="__main__", alter_sys=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 231, in run_module
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/wt-s4/packing/devtools/check_rational_witness_independent.py", line 313, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/user/wt-s4/packing/devtools/check_rational_witness_independent.py", line 300, in main
+    result = check(args.witness)
+  File "/home/user/wt-s4/packing/devtools/check_rational_witness_independent.py", line 231, in check
+    squares, side = parse(path)
+                    ~~~~~^^^^^^
+  File "/home/user/wt-s4/packing/devtools/check_rational_witness_independent.py", line 46, in parse
+    raise ValueError("independent checker accepts rational corner witnesses only")
+ValueError: independent checker accepts rational corner witnesses only

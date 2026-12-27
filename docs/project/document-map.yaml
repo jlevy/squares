@@ -279,3 +279,9 @@ exclusions:
       A regularization selection's Markdown report, retained byte for byte as
       devtools.regularize_select wrote it, beside its JSON report, as the run evidence
       of the pull request that admitted its views: a run output, not project prose.
+  - pattern: packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/frozen/review-before-comparison.md
+    reason: >-
+      The stage 4 review of T-533's bound as it stood before it read the import lane's
+      review, frozen by digest and kept byte for byte beside its programs as the record
+      of its order of work; its links were written for docs/project/reviews/, where the
+      mapped review is.

@@ -71260,23 +71260,31 @@ results:
       Shrunk until its squares first touch, T-532 gains only 6.281246e-40
       (devtools.contraction_margin), so this side lies about 5.86e25 times that margin
       below it, and under the owner’s option D of 17 November 2026 (think-b0w5) it is a new
-      result, not a restatement. The next count’s verified upper bound, the 9 × 9 grid’s 9
-      at 73, lies above it, and no earlier certificate states this side, so the bound is
-      new.
+      result, not a restatement. The verified upper bound at every larger count lies above
+      it, the least being the 9 × 9 grid’s 9 at 73, and no earlier certificate states this
+      side, so the bound is new; every smaller count’s verified upper bound already lies
+      below it, so it lowers none.
 
       It is T-532’s packing re-solved. The adoption run of 27 December 2026
       (adopt-2026-12-27-n72-evand, think-307l) solved T-532’s witness with Evan Daniel’s
       exact solver to a certified KKT local minimum, strict modulo 15 exact flat motions,
-      at 8.99956286358000995910…, and this certificate is his regularizer’s view at that
+      as the run’s report records it and nothing here replays, at
+      8.99956286358000995910…, and this certificate is his regularizer’s view at that
       minimum, about 9.0e-20 above it, which the selection held at row 3 of the decision
-      table. The 72 centres pair one to one with T-532’s under the identity, with 2 moves
+      table.
+
+      The 72 centres pair one to one with T-532’s under the identity, with 2 moves
       beyond 0.001 and a largest move of 0.2656313; the square T-532 turns by under 1e-3
-      degrees is axis-aligned here, and the 32 tilted squares keep their angles within
-      1e-4 degrees.
+      degrees is axis-aligned here, and the 32 tilted squares turn by at most 1.98e-12
+      degrees, the 16 distinct angles they take in T-532 brought to 6, each shared exactly,
+      as the stage 4 review measured.
 
       Both maintained exact routes accept it over all 2,556 pairs and refuse its two
       full-certificate mutants, reproduced with the producer’s code, and the six sharp
-      controls come out as expected on both routes. Ender Bailey’s packing keeps its
+      controls come out as expected on both routes. The stage 4 review decides it again,
+      independently re-implemented, clean-room, by a Claude agent, a system family the
+      producer also used: two exact methods of its own accept every wall and all 2,556
+      pairs, and its eight controls come out as planned. Ender Bailey’s packing keeps its
       credit, after Joost de Winter and jazivxt, as T-532 gives it. The Squares Project
       made this regularization using Evan Daniel’s exact solver and conservative
       coincidence regularizer (MIT).
@@ -71300,8 +71308,10 @@ results:
       scored: '2026-12-27'
       by: >-
         the import lane lane-ac-1227 (think-vaoh), a draft that the stage 4 review of 27
-        December 2026 (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md)
-        keeps
+        December 2026
+        (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+        keeps, as the import lane's own confirming review
+        (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md) does
     novelty: apparently-novel
     builds_on:
       credit:
@@ -71325,6 +71335,7 @@ results:
     evidence:
     - E-squares-project-regularized-n72-report
     - E-squares-project-regularized-n72-exact-feasibility
+    - E-squares-project-regularized-n72-review-exact-feasibility
     - E-squares-project-axis-regularizer-method
     artifacts:
     - packing/cases/register_candidates/think-vaoh-2026-12-27/README.md
@@ -71335,16 +71346,39 @@ results:
     - packing/cases/register_candidates/think-vaoh-2026-12-27/measure/identity-n072.json
     - packing/cases/regularized_drawings/think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/report.json.gz
     - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/README.md
+    - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
     controls:
     - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/exact-certification-n072.json.xz
     - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/sharp-controls-n072.json
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/out/controls-regularized.json
     next_rung: >-
       The house rule’s adoption at 72 in the pass’s next pull request, on 28 December 2026
       (think-vaoh), staged in select_houses.PENDING_ADOPTION because the adoption of 27
       December (think-307l) moved 72 to T-532 and a day’s archive holds one prior state a
-      count; V4 and C4 require a second distinct adversarial review and documented human
-      oversight.
+      count. V4 and C4 require a second accepted adversarial review, by a reviewer distinct
+      from the stage 4 review’s (another model family, or a separately prompted lane with no
+      shared context), and a retained human oversight record; the import lane’s confirming
+      review counts toward neither.
     reviews:
+    - path: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
+      kind: adversarial
+      reviewer: >-
+        AI agent (Claude), a tbd-strong-max sub-agent at maximum reasoning, separately
+        prompted, source-only, not the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: >-
+        The certificate-to-bound argument from the native format, decided by two exact
+        methods of its own with self-tests and eight controls; the maintained routes and the
+        replay rerun; T-532 shrunk to first contact under option D, recomputed exactly; the
+        identity with T-532, the tilt classes and the certificate against the run's KKT
+        point; a first-order check of that point; novelty at every count above and below
+        72; and the credit.
+      verdict: accepted
+      covers:
+      - T-533
     - path: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
       kind: confirming
       reviewer: >-

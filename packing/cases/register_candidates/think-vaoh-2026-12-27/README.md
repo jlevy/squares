@@ -38,17 +38,20 @@ file to that digest and that side wherever it is read.
   outside the box. The six sharp controls come out as expected on both routes.
 - **It is a new result under option D** (think-b0w5). `devtools.contraction_margin`
   shrinks T-532’s certificate until its squares first touch, by
-  $6.281246 \times 10^{-40}$ (pair 3 and 15 binds); this certificate gains
-  $3.683730 \times 10^{-14}$ over T-532, about $5.86 \times 10^{25}$ times that margin,
-  and `within_margin` is false.
+  $6.281246 \times 10^{-40}$ (squares 3 and 15 bind, in the house ids counted from 1,
+  which T-532’s certificate and its review number 2 and 14, from 0); this certificate
+  gains $3.683730 \times 10^{-14}$ over T-532, about $5.86 \times 10^{25}$ times that
+  margin, and `within_margin` is false.
 - **It is T-532’s packing.** `devtools.measure_identity` pairs the two one to one under
   the identity: 5 squares move beyond $10^{-9}$, 2 beyond $10^{-3}$ and 1 beyond
   $10^{-1}$, by at most 0.2656; the one square T-532 turns by under $10^{-3}$ degrees is
-  axis-aligned here, and its 32 tilted squares keep their angles within $10^{-4}$
-  degrees.
-- **The bound is new.** The next count’s verified upper bound is the $9 \times 9$ grid’s
-  side, 9, above this side, so no larger count’s certificate proves it, and no earlier
-  certificate in the record states this side.
+  axis-aligned here. Its 32 tilted squares turn by at most $1.98 \times 10^{-12}$ degrees
+  ($10^{-4}$ is the tool’s threshold), and the 16 distinct angles they take in T-532
+  come to 6 here, each shared exactly, as the stage 4 review measured.
+- **The bound is new.** The verified upper bound at every larger count lies above this
+  side, the least being the $9 \times 9$ grid’s 9 at 73, so no larger count’s
+  certificate proves it, and no earlier certificate in the record states this side.
+  Every smaller count’s verified upper bound already lies below it, so it lowers none.
 
 All three sides, T-532’s, the KKT minimum’s and this certificate’s, round up to
 8.999562863581 at 12 places; at 16 places this side is 8.9995628635800100.
@@ -72,7 +75,11 @@ python -m devtools.measure_identity --n 72 \
 
 On 27 December 2026 they took about 34 CPU-seconds in all.
 The
-[mathematical review](../../../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md)
+[stage 4 review](../../../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+decides the bound again with programs of its own, kept with their receipts in
+[`stage4-review/`](stage4-review/programs/README.md), and recomputes the comparison with
+T-532; the import lane’s
+[confirming review](../../../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md)
 records the finite claim, the comparison with T-532 and the credit.
 
 <!-- This document follows common-doc-guidelines.md.

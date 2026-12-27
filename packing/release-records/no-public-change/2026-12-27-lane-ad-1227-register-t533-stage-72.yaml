@@ -14,6 +14,7 @@ paths:
   - packing/frontier/n-267.md
   - packing/frontier/results.yaml
   - packing/frontier/source-coverage.yaml
+  - packing/pyproject.toml
 outputs:
   - papers/n11-lower-bounds-explainer.html
   - papers/n11-lower-bounds-explainer.md
@@ -60,5 +61,12 @@ reason: >-
   0393a10929 with the same tool and browser, swapping in 0393a10929's copies of the
   eleven files that change, the test and this record aside, all four papers are
   byte-identical across the three renders (55, 43, 43 and 43 files), so the dispositions
-  stand. No PDF is printed, and every paper keeps its version: v0.4.36, v0.1.11, v0.1.4
-  and v0.2.7.
+  stand. Retaining T-533's stage 4 review and its programs (reviews A2, A4, B2 and F1 to
+  F12 of PR 1475) then adds the review to T-533's reviews, evidence, artifacts and
+  controls in results.yaml, rewords its claim, significance attribution and next rung,
+  adds the review's evidence entry to the coverage entry in source-coverage.yaml, and
+  excludes the review's programs from ruff and basedpyright in packing/pyproject.toml.
+  Measured against 155fb71192 with the same tool and browser, swapping in 155fb71192's
+  copies of those three files, all four papers are byte-identical across the three
+  renders (55, 43, 43 and 43 files), so the dispositions stand. No PDF is printed, and
+  every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

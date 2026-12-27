@@ -16538,6 +16538,105 @@ verifiers:
       Receipts in packing/resources/web/de-winter-1368-review-2026-12-23/out/ and
       packing/resources/web/de-winter-1368-pass2-review-2026-12-23/out/.
 
+  - id: V-squares-project-n72-review-exact
+    program: s4n72_verify.py (with s4n72_geom.py)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      The stage 4 review's clean-room standard-library exact checker of T-533's
+      regularized certificate at 72 (think-vaoh), in int and fractions.Fraction: it reads
+      Evan Daniel's n S / x y t format, the square-packing-certificate/1 JSON and the
+      center-basis Witness/v2 YAML with parsers of its own, takes each square's edge
+      direction exactly from its half-angle tangent, tests the four corners against the
+      walls and every unordered pair by Method A (separating axes on the four edge
+      normals) and Method B (exact Sutherland-Hodgman clipping and the shoelace area),
+      with a disc filter checked against both. Its selftest decides 13 constructed cases
+      and holds the two methods to agree on 12,000 random pairs at, past and clear of
+      contact; its controls decide eight mutants of the certificate at exact contact and
+      1e-60 past it.
+    source:
+      - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_verify.py
+      - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py
+    independence_record: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
+    independence:
+      read: [mathematics, certificate-format, producer-output]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: >-
+            the separately prompted, source-only stage 4 review lane of think-vaoh, a
+            tbd-strong-max sub-agent at maximum reasoning, not the import lane
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The producing adoption run (think-307l) and the import lane (lane-ac-1227) were
+          Claude agents, and Bailey's issue says Claude did T-532's search; the prompt and
+          the files are the review lane's own. Its authors read the certificate formats in
+          the files themselves and the run's receipt, report, view and KKT point as data,
+          and opened none of sqpack.verify, sqpack.witness, devtools.check_half_angle_area,
+          Evan Daniel's verify_cert.py, solver or regularizer; a traceback printed four
+          lines of devtools.check_rational_witness_independent's refusal of a center-basis
+          input after this checker had written its receipts.
+    note: >-
+      Written and run on 27 December 2026 for
+      docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md,
+      and kept, with everything it printed, in the think-vaoh-2026-12-27 batch packet's
+      stage4-review/, whose programs/README.md gives the SHA-256 of each program as it
+      ran. s4n72_identity.py, s4n72_kkt.py and s4n72_novelty.py, kept beside it, measure
+      or check the record's novelty premises and decide nothing about the bound;
+      s4n72_corners.py, s4n72_runmod.py, s4n72_project.sh, s4n72_receipts.py and
+      s4n72_run_all.sh convert, run the project's checkers, compare receipts and drive
+      the run. None of those is registered.
+
+  - id: V-squares-project-n72-review-margin
+    program: s4n72_margin.py (with s4n72_geom.py)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      The stage 4 review's clean-room exact computation of option D's comparison for
+      T-533 (think-b0w5): T-532's uniform-contraction margin as
+      devtools.contraction_margin's docstring specifies it, with centres scaled about the
+      origin and rotations fixed, the first-contact factor the largest ratio of half-width
+      sum to projection over every pair, the contracted packing decided at its box and
+      refused 1e-60 past first contact, and the new side compared with the contracted one
+      exactly. It decides a premise of the result's novelty and nothing about the bound,
+      which s4n72_verify.py decides.
+    source:
+      - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_margin.py
+      - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py
+    independence_record: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md
+    independence:
+      read: [mathematics, specification, certificate-format, producer-output]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: >-
+            the separately prompted, source-only stage 4 review lane of think-vaoh, a
+            tbd-strong-max sub-agent at maximum reasoning, not the import lane
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          As V-squares-project-n72-review-exact's. The specification is the module
+          docstring of devtools.contraction_margin, read with its import lines and not its
+          implementation.
+    note: >-
+      Written and run on 27 December 2026 for the same review and kept beside
+      s4n72_verify.py in the batch packet's stage4-review/; its receipt is out/margin.json.
+
 
 
 

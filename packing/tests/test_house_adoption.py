@@ -2955,6 +2955,7 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             (
                 "E-squares-project-regularized-n72-report",
                 "E-squares-project-regularized-n72-exact-feasibility",
+                "E-squares-project-regularized-n72-review-exact-feasibility",
             ),
             "[squares project regularized n72 2026-12-27]",
             "**Pending house adoption, 27 December 2026.**",

@@ -1,0 +1,11 @@
+witness-verify-gmp exit=0 wall=0.7s
+witness-verify-fraction exit=0 wall=0.9s
+independent-center-basis exit=1 wall=0.1s
+corners-copy exit=0 wall=0.1s
+independent-corners exit=0 wall=0.4s
+witness-verify-corners-gmp exit=0 wall=0.8s
+witness-verify-corners-fraction exit=0 wall=0.9s
+replay exit=0 wall=11.5s
+contraction exit=0 wall=3.5s
+identity exit=0 wall=1.4s
+worktree changes: 0

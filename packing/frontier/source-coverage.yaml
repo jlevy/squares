@@ -14208,6 +14208,7 @@ sources:
   evidence:
   - E-squares-project-regularized-n72-report
   - E-squares-project-regularized-n72-exact-feasibility
+  - E-squares-project-regularized-n72-review-exact-feasibility
   notes: >-
     T-533 records the finite upper bound from the regularized view at the side of Evan
     Daniel’s certified KKT solve of T-532’s witness, made with his MIT-licensed solver and

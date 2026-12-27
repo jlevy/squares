@@ -1,0 +1,119 @@
+{
+ "cases": [
+  {
+   "case": "side by side, touching",
+   "accepted": true,
+   "expected": true,
+   "touching": 1,
+   "ok": true
+  },
+  {
+   "case": "side by side, 1e-30 overlap",
+   "accepted": false,
+   "expected": false,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "diagonal corner contact",
+   "accepted": true,
+   "expected": true,
+   "touching": 1,
+   "ok": true
+  },
+  {
+   "case": "identical squares",
+   "accepted": false,
+   "expected": false,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "3-4-5 corner on an edge",
+   "accepted": true,
+   "expected": true,
+   "touching": 1,
+   "ok": true
+  },
+  {
+   "case": "3-4-5 corner 1e-30 inside the edge",
+   "accepted": false,
+   "expected": false,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "3-4-5 corner 1e-30 clear of the edge",
+   "accepted": true,
+   "expected": true,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "square 1e-40 through the left wall",
+   "accepted": false,
+   "expected": false,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "square exactly at the corner",
+   "accepted": true,
+   "expected": true,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "box 1e-40 too small",
+   "accepted": false,
+   "expected": false,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "basis 1e-30 off unit",
+   "accepted": false,
+   "expected": false,
+   "touching": 0,
+   "ok": true
+  },
+  {
+   "case": "tilted squares sharing an edge",
+   "accepted": true,
+   "expected": true,
+   "touching": 1,
+   "ok": true
+  },
+  {
+   "case": "tilted squares sharing an edge, 1e-30 overlap",
+   "accepted": false,
+   "expected": false,
+   "touching": 0,
+   "ok": true
+  }
+ ],
+ "cases_ok": 13,
+ "cases_total": 13,
+ "pair_agreement": {
+  "agree": 12000,
+  "disagree": 0,
+  "kinds": {
+   "random": 3000,
+   "contact": 3000,
+   "past contact": 3000,
+   "clear": 3000
+  },
+  "outcomes": {
+   "clear: apart": 3000,
+   "contact: apart": 248,
+   "contact: touching": 2752,
+   "past contact: apart": 248,
+   "past contact: overlapping": 2752,
+   "random: apart": 1654,
+   "random: overlapping": 1346
+  },
+  "examples": []
+ },
+ "all_ok": true,
+ "cpu_seconds": 3.59
+}
