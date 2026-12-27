@@ -52823,7 +52823,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-25T19:49:35Z'
+  read_through: '2026-12-26T10:24:48Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52844,6 +52844,28 @@ issues:
     - T-465
     validation:
     - think-94pq
+  - key: review-answers-v1-1-2026-12-26
+    claim: >-
+      The author's comment of 26 December 2026 answers the four questions of the stage 4
+      review: tag v1.0 marks the reviewed revision d0f86062 and the MIT licence was added in
+      c3952fcc; version 1.1 (88a67e21, tag v1.1) removes the memory limits from the Lean
+      check, Global.AllMasks having needed 4.9 GB on Linux; lean/candidates.py, now in the
+      repository, writes ContactData.lean and DualData.lean from the contact rows in stress.py
+      and the multipliers in proof/stress.json; and the row numbers in proof/stress.json start
+      at 0 and follow the order of contactHints. It states that the Lean proof files are those
+      of the reviewed revision, that the full check of version 1.1 passed on Linux with all 27
+      evaluations returning true and the same 30 axioms, and that both C++ programs reproduced
+      the published ledgers.
+    source: https://github.com/jlevy/squares/issues/1357#issuecomment-8090726845
+    not_registered: >-
+      No new bound or value: answers to the review's questions and a second complete build by
+      the author, both about T-465, whose stage 4 review on main read the proof and, with its
+      addendum of 24 December, replayed all 27 evaluations, each returning true. Read here
+      from the repository, running nothing: tag v1.0 is d0f86062, tag v1.1 is 88a67e21, and
+      no Lean file differs between them. Whether the second build and the answers become an
+      evidence update on T-465 is think-94pq's.
+    queued: true
+    bead: think-94pq
   beads:
   - think-94pq
   - think-9s5t
@@ -52903,6 +52925,10 @@ issues:
       position: current
     corrects:
     - https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
+    outdated:
+    - 'that replaying the remaining 18 of the 27 decide +native evaluations was still queued for
+      T-465; the addendum of 24 December 2026 to the stage 4 review (#1409) reports all 18
+      replayed, each returning true, as the author''s comment of 26 December points out'
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53111,7 +53137,56 @@ issues:
     FFMeat has since added an MIT licence at c3952fcc, which the record gives as T-465''s
     licence, and no rung, status or bound moves. The reply as recorded is the edited one.
     The final reply''s statement of the step is marked outdated, and this follow-up names
-    that reply in corrects.'
+    that reply in corrects.
+
+    The author''s comment of 26 December 2026 (10:24:48Z, issuecomment-8090726845), the first
+    since the follow-up of 25 December, read on 27 December 2026 by lane-s-1227 (under
+    think-sy2r); read_through moves to it, and it is mapped as review-answers-v1-1-2026-12-26,
+    queued on think-94pq. As it states: it answers the four questions for the author of the
+    stage 4 review. 1: "Tag `v1.0` marks the reviewed revision `d0f86062`. The MIT licence was
+    added in `c3952fcc`." 2: "Version 1.1 (`88a67e21`, tag `v1.1`) removes the memory limits
+    from the Lean check. `Global.AllMasks` needed 4.9 GB on Linux." 3: "`lean/candidates.py`
+    is now in the repository. It writes `ContactData.lean` and `DualData.lean` from the
+    contact rows in `stress.py` and the multipliers in `proof/stress.json`." 4: "Yes. The row
+    numbers in `proof/stress.json` start at 0 and follow the order of `contactHints`." Then:
+    "The Lean proof files are the same as in the reviewed revision. The full check of version
+    1.1 passed on Linux: all 27 evaluations returned `true`, and the final theorem has the
+    same 30 axioms. Both C++ programs reproduced the published ledgers." And: "The review
+    addendum of 24 December reports that the remaining 18 evaluations also returned `true`.
+    The comment of 25 December still lists them as queued." It reports no new result and
+    asks for nothing.
+
+    Checked against the repository, from a bare clone made at 02:00Z on 27 December, running
+    nothing. The head, by `git ls-remote` at 02:00:35Z, is
+    88a67e21ef5fb26ed8111cec418ac49975413746 (10:24:22Z on 26 December 2026, "Version 1.1: no
+    memory or job limits, candidates.py, second full run on Linux", with a Co-Authored-By
+    trailer naming Claude Opus 5.6), one commit past c3952fcc; tags v1.0 and v1.1 are
+    lightweight tags on d0f86062 and 88a67e21. From c3952fcc it changes 13 files, 283 lines
+    added and 164 removed: it adds lean/candidates.py (119 lines, "This script has no proof
+    authority"); removes -M2200 and -M3800 from lean/check.py and lean/finite.py and the cap
+    of four jobs from verify.py and audit/run.py; updates the source fingerprint in
+    audit/audit_release.py; replaces results/lean-full.txt with a full run on Linux x86-64
+    (Lean 4.36.0 at 611c117b, Mathlib fc4f59e5; "PASS. full rebuild of 116 modules. Replayed
+    114 modules. Native evaluations 27 elapsed 44869.34 seconds") and updates
+    results/README.md, verification.json, artifacts.json and SHA256SUMS; and deletes
+    results/wall-time.txt. By `git diff --name-only` no .lean file differs from the pin
+    d0f86062 to 88a67e21, and proof/ and solver/ are the same trees. The new results/README.md
+    says the six generated C files of this build equal those of the first build on another
+    processor and system, and that both C++ programs ran completely on Linux with GCC 13.3.0,
+    their ledgers byte for byte the published ones.
+
+    As facts against main at 8df48af792. The review document''s Questions for the Author are
+    the four the comment answers. The author''s last point holds: the follow-up of 25 December
+    lists "Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h)" among
+    what is still queued, rendered from T-465''s next_rung, which still says so, while the
+    review''s addendum of 24 December (#1409) reports all 18 replayed and returning true;
+    the 24 December note above records the same staleness in T-465''s text. That statement is
+    marked outdated on the follow-up. No rung, status, bound or credit moves, and nothing of
+    the source is retained. A follow-up is owed after the merge of the pull request that
+    carries this note (stage 7): it is drafted on think-94pq, should not repeat the 18 as
+    queued, and is posted only once main says the same; whether T-465''s next_rung, claim and
+    evidence entries change, and whether the second build becomes an evidence update, are
+    think-94pq''s and the owner''s, and this note decides neither.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
