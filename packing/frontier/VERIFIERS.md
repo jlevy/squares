@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **447** programs: **96** external and **351** first-party; **319** decide claims and **128** check premises.
-- **978** of **1364** evidence entries name the programs that verified them: 501 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
+- **450** programs: **96** external and **354** first-party; **320** decide claims and **130** check premises.
+- **980** of **1367** evidence entries name the programs that verified them: 502 independently re-implemented, 379 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 180 | 210 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 168 | 199 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 181 | 211 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 169 | 200 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -479,6 +479,9 @@ second implementation agrees.
 | [`V-de-winter-1385-source-exact`](#v-de-winter-1385-source-exact) | check.py and second_check.py | Joost de Winter | external | decides | 1 | 1 |
 | [`V-de-winter-1385-review-independent`](#v-de-winter-1385-review-independent) | Stage 4 independent exact-interval Krawczyk and local-minimality verifier | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1368-source-solver`](#v-de-winter-1368-source-solver) | run.py | Joost de Winter | external | decides | 2 | 1 |
+| [`V-squares-project-n72-review-exact`](#v-squares-project-n72-review-exact) | s4n72_verify.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-squares-project-n72-review-margin`](#v-squares-project-n72-review-margin) | s4n72_margin.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-squares-project-n72-review-novelty`](#v-squares-project-n72-review-novelty) | s4n72_novelty.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -1839,6 +1842,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
 | `E-n026-stromquist-memo3-exact-upper` | replayed here | independently re-implemented, clean-room | full: all 325 square pairs and 104 wall inequalities for n = 26 | T-505 |
 | `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
+| `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
 
 ### `V-check-rational-witness-independent`
 
@@ -2021,6 +2025,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
 | `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
+| `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -8601,6 +8606,54 @@ External exact integer branching solvers (plus.cc, direct.cc, sight.cc, 8 header
 | --- | --- | --- | --- | --- |
 | `E-n030-de-winter-1368-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-464 |
 | `E-n030-de-winter-1368-pass2-proof-audit` | audited here | not applicable | full, 2,751 of 2,751: Full 2,751/2,751-class local replay with bit-identical canonical SHA-256 parity, strict fatal UBSan across moving.cpp (1,666/1,666) and all 11 active solver modes, 8/8 negative mutant controls, and distinct-family Gemini line-by-line audit of the Group-Width Lemma (Rays.md, SharpRays.md s1, Moving.md, ProofNinth.md, RankSpan.md) and all 13 C++ search rules. | T-464 |
+
+### `V-squares-project-n72-review-exact`
+
+**s4n72_verify.py (with s4n72_geom.py)** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+The stage 4 review's clean-room standard-library exact checker of T-533's regularized certificate at 72 (think-vaoh), in int and fractions.Fraction: it reads Evan Daniel's n S / x y t format, the square-packing-certificate/1 JSON and the center-basis Witness/v2 YAML with parsers of its own, takes each square's edge direction exactly from its half-angle tangent, tests the four corners against the walls and every unordered pair by Method A (separating axes on the four edge normals) and Method B (exact Sutherland-Hodgman clipping and the shoelace area), with a disc filter checked against both. Its selftest decides 13 constructed cases and holds the two methods to agree on 12,000 random pairs at, past and clear of contact; its controls decide eight mutants of the certificate at exact contact and 1e-60 past it.
+
+- Source: [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_verify.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_verify.py), [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+- Independence: its authors read mathematics, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, The producing adoption run (think-307l) and the import lane (lane-ac-1227) were Claude agents, and Bailey's issue says Claude did T-532's search; the prompt and the files are the review lane's own. Its authors read the certificate formats in the files themselves and the run's receipt, report, view and KKT point as data, and opened none of sqpack.verify, sqpack.witness, devtools.check_half_angle_area, Evan Daniel's verify_cert.py, solver or regularizer; a traceback printed four lines of devtools.check_rational_witness_independent's refusal of a center-basis input after this checker had written its receipts.
+- Note: Written and run on 27 December 2026 for docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, and kept, with everything it printed, in the think-vaoh-2026-12-27 batch packet's stage4-review/, whose programs/README.md gives the SHA-256 of each program as it ran. s4n72_margin.py and s4n72_novelty.py, kept beside it, check premises of the result's novelty and decide nothing about the bound; each is registered, as V-squares-project-n72-review-margin and V-squares-project-n72-review-novelty. s4n72_identity.py and s4n72_kkt.py measure and decide nothing; s4n72_corners.py, s4n72_runmod.py, s4n72_project.py, s4n72_receipts.py and s4n72_run_all.py convert, run the project's checkers, compare receipts and drive the run, the two runners being Python ports, made after the review, of the shell runners it ran, whose text is kept as stage4-review/frozen/s4n72_project.sh.txt and stage4-review/frozen/s4n72_run_all.sh.txt. None of those is registered.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
+
+### `V-squares-project-n72-review-margin`
+
+**s4n72_margin.py (with s4n72_geom.py)** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+The stage 4 review's clean-room exact computation of option D's comparison for T-533 (think-b0w5): T-532's uniform-contraction margin as devtools.contraction_margin's docstring specifies it, with centres scaled about the origin and rotations fixed, the first-contact factor the largest ratio of half-width sum to projection over every pair, the contracted packing decided at its box and refused 1e-60 past first contact, and the new side compared with the contracted one exactly. It decides a premise of the result's novelty and nothing about the bound, which s4n72_verify.py decides.
+
+- Source: [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_margin.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_margin.py), [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+- Independence: its authors read mathematics, specification, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, As V-squares-project-n72-review-exact's. The specification is the module docstring of devtools.contraction_margin, read with its import lines and not its implementation.
+- Note: Written and run on 27 December 2026 for the same review and kept beside s4n72_verify.py in the batch packet's stage4-review/; its receipt is out/margin.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
+
+### `V-squares-project-n72-review-novelty`
+
+**s4n72_novelty.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic, numerical-multiprecision
+
+The stage 4 review's clean-room scan of the record for T-533's novelty at 72 (think-vaoh), on main and the pull request's head, read as data: every blob of both trees streamed through git cat-file --batch, .gz and .xz decompressed, and searched for the side's numerator, its decimal to 21 places and its 16- and 14-place ceilings; every case record's front matter read with PyYAML's safe loader and each verified and reported upper bound compared with the side, exactly for integers, fractions and decimals, by its stated isolating interval for a root form and at 60 digits for a closed form in square roots; and the register entries at 72 and the upper-bound, optimality and exact-side entries at 73 to 81 listed. It checks the premises that no earlier certificate states the side, that no larger count's verified upper bound lies at or below it and that no smaller count's lies above it, and decides nothing about the bound, which s4n72_verify.py decides.
+
+- Source: [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_novelty.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_novelty.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, As V-squares-project-n72-review-exact's. It reads the repository's records at both revisions as data, through git, and imports none of the project's code.
+- Note: Written and run on 27 December 2026 for the same review and kept beside s4n72_verify.py in the batch packet's stage4-review/; its receipt is out/novelty.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

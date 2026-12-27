@@ -1,0 +1,14 @@
+[
+ {
+  "retained": "/home/user/wt-s4/packing/cases/register_candidates/think-vaoh-2026-12-27/measure/contraction-n072.json",
+  "rerun": "/tmp/claude-0/s/284238112650/scratchpad/s4-n72/out/project/contraction.json",
+  "equal_less_cpu_seconds_and_label": true,
+  "differences": []
+ },
+ {
+  "retained": "/home/user/wt-s4/packing/cases/register_candidates/think-vaoh-2026-12-27/measure/identity-n072.json",
+  "rerun": "/tmp/claude-0/s/284238112650/scratchpad/s4-n72/out/project/identity.json",
+  "equal_less_cpu_seconds_and_label": true,
+  "differences": []
+ }
+]

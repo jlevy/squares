@@ -7390,6 +7390,22 @@ def _staged_house(n: int) -> tuple[select_houses.Pending, select_houses.Candidat
     return (staged, found[0]) if found else None
 
 
+def _confirmed_how(result: str) -> str:
+    """Which confirmation a record's "confirmed here" names for `result`: the label of the
+    relation the register derives from its confirming runs (`check_results.
+    confirmation_code`), as epistemics.md's "The word confirmed says which kind" asks of
+    case records (reviews A8 and B3 of #1475)."""
+    from devtools.check_results import confirmation_code  # noqa: PLC0415
+    from devtools.verifier_registry import LABELS  # noqa: PLC0415
+
+    entry = next(e for e in _register() if e["id"] == result)
+    evidence = select_houses.load_evidence()
+    code = confirmation_code(entry, [evidence[ref] for ref in entry["evidence"]])
+    if code is None:
+        raise AdoptionError(f"{result}: no confirming run, so no record calls it confirmed")
+    return LABELS[code]
+
+
 def staged_sentences(
     n: int, side: exact_sides.Side, *, named: set[str], below: str, keeps: str
 ) -> list[str]:
@@ -7419,8 +7435,9 @@ def staged_sentences(
     )
     margin = _sci(exact_sides.lower_gap(side, candidate.side))
     described = (
-        f"{staged.house}’s {kind} `{margin}` below {below}, is confirmed here and "
-        f"accepted by the [review of {reviewed}](../../{review})."
+        f"{staged.house}’s {kind}, `{margin}` below {below}, is confirmed here, "
+        f"{_confirmed_how(staged.house)}, and accepted by the "
+        f"[review of {reviewed}](../../{review})."
     )
     if named:
         return [described]

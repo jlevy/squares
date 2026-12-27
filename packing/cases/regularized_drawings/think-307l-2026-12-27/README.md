@@ -48,7 +48,7 @@ shared sides (house and stage), against the axis tool’s view of the new witnes
 
 | n | View drawn | Goals before → after | Shared sides before → after | Evan Daniel’s driver |
 | ---: | --- | --- | --- | --- |
-| 72 | grid-slack’s half-degree view, admitted at row 10 | 1, 3, 0, 7, 7 → 1, 2, 0, 7, 7 | 134, 138 → 134, 138 | certified KKT local minimum 3.684 × 10⁻¹⁴ below the side, held at row 3 and queued for registration (think-vaoh) |
+| 72 | grid-slack’s half-degree view, admitted at row 10 | 1, 3, 0, 7, 7 → 1, 2, 0, 7, 7 | 134, 138 → 134, 138 | certified KKT local minimum 3.684 × 10⁻¹⁴ below the side, held at row 3, registered as T-533 and staged for the adoption of 28 December (think-vaoh) |
 
 - **The views.** Grid-slack’s three runs each drew the same view, admitted at row 10,
   one to one with the witness (2 squares moved, the largest by 0.266), with one uneven
@@ -78,8 +78,9 @@ shared sides (house and stage), against the axis tool’s view of the new witnes
   generator has run on the new witness, so no run is owed in this pull request; the
   drawing follow-up is think-6efc. It closes when 72’s default drawing meets those goals
   against the grid, or when an owner decision or a settlement says why it cannot.
-  The registration of the smaller packing (think-vaoh) moves the house again, and that
-  house’s regularization decides the drawing anew.
+  The registration of the smaller packing (T-533, think-vaoh) moves the house again in
+  the adoption of 28 December 2026, and that house’s regularization decides the drawing
+  anew.
 - The flip record decides the new picture’s pose (`flip_regularization --n 72`): a
   mirror left-right, by quadrants.
 

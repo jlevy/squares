@@ -519,6 +519,13 @@ DECLARED_CONSUMERS = {
         "to show the house equals it and the candidate is below it; it reads the field as "
         "a ceiling the record proves, never as s(n)"
     ),
+    "packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/"
+    "s4n72_novelty.py": (
+        "T-533's stage 4 review's retained novelty program compares each case's verified "
+        "and reported upper lanes with the new side at 72, to show no larger count's "
+        "ceiling already proves it and no smaller count's lies above it; it reads the "
+        "field as a ceiling the record proves, never as s(n)"
+    ),
     "docs/project/reviews/review-2026-10-13-verification-gaps.md": (
         "the verification-gaps review measures each drawn side and each reported side "
         "against the field as U, the best side the record verifies exactly; it reads it "

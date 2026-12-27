@@ -29,6 +29,7 @@ def test_n127_project_house_rebuilds_the_registered_certificate() -> None:
     [
         (register_candidates.N127, "T-341", reports.PROJECT_N127_KEY),
         (register_candidates.N305, "T-342", reports.PROJECT_N305_KEY),
+        (register_candidates.N72, "T-533", reports.PROJECT_N72_KEY),
     ],
 )
 def test_project_house_binds_receipts_to_geometry_instead_of_certificate_bytes(

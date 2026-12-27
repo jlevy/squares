@@ -1775,7 +1775,9 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     October 2026 took 105 to issue 719's, and the adoption of 25 October 2026 took 268 to
     issue 763's. The same pass validated Evan Daniel's 268 (T-242) and staged it for its next
     pull request, and the adoption of 26 October 2026 (think-3anz) took it off
-    (`ADOPTED_NEXT_DAY`)."""
+    (`ADOPTED_NEXT_DAY`). The adoption of 27 December 2026 moved 72 to T-532, and the
+    project's regularization of it, T-533, registered the same day, is staged for the
+    adoption of 28 December 2026 under its own bead (think-vaoh)."""
     for n, (result, day) in ADOPTED_NEXT_DAY.items():
         assert n in houses.LATER_PASSES[day]
         assert (houses.ADOPTED[n], houses.adopted_on(n)) == MOVED_AFTER_NEXT_DAY.get(
@@ -1791,6 +1793,8 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
             if algebraic
             else ("think-3iqa", select.NEXT_PULL_REQUEST)
             if pending.house == "T-369"
+            else (select.DECEMBER_28_BEAD, select.NEXT_PULL_REQUEST)
+            if pending.house == "T-533"
             else (select.ADOPTION_BEAD, select.NEXT_PULL_REQUEST)
         )
         assert (pending.bead, pending.why) == expected, n
@@ -1832,8 +1836,13 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # algebraic-side writer (`NO_WRITER`). On 27 December 2026 the stage 4 review accepted
     # Ender Bailey's 72 (T-532), staged for the pass's next pull request under think-307l
     # once its reader landed (think-l4w2), and the adoption of the same day under
-    # think-307l took it off.
-    assert sorted(select.PENDING_ADOPTION) == [88, 106, 126, 152, 177, 266, 267, 301]
+    # think-307l took it off. The project's regularization of T-532, registered the same
+    # day as T-533 (think-vaoh), is smaller, and 72 is staged again for it, for the
+    # adoption of 28 December 2026, since one day's archive holds one prior state a count.
+    assert sorted(select.PENDING_ADOPTION) == [72, 88, 106, 126, 152, 177, 266, 267, 301]
+    assert select.PENDING_ADOPTION[72] == select.Pending(
+        house="T-533", bead="think-vaoh", why=select.NEXT_PULL_REQUEST
+    )
     assert (houses.ADOPTED[72], houses.adopted_on(72)) == ("T-532", "2026-12-27")
     assert 72 in houses.LATER_PASSES["2026-12-27"]
 
@@ -2937,6 +2946,19 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             ),
             "[de Winter issue 1248 exact polys 2026-12-14]",
             "Since 15 December 2026 the register also holds [`T-416`]",
+        ),
+    ),
+    # T-533, the project's regularization of T-532, registered the day 72 moved to T-532
+    # and staged for the adoption of 28 December 2026 (think-vaoh).
+    (72, "T-532"): (
+        (
+            (
+                "E-squares-project-regularized-n72-report",
+                "E-squares-project-regularized-n72-exact-feasibility",
+                "E-squares-project-regularized-n72-review-exact-feasibility",
+            ),
+            "[squares project regularized n72 2026-12-27]",
+            "**Pending house adoption, 27 December 2026.**",
         ),
     ),
 }
@@ -6023,10 +6045,12 @@ def test_a_rational_side_reader_stages_without_fabricating_a_writer(
     assert adopt.plan(selected) == []
     monkeypatch.setattr(adopt, "_staged_house", lambda _n: (staged, selected[7].house))
     monkeypatch.setattr(adopt, "_review", lambda _: ("docs/review.md", "21 November 2026"))
+    monkeypatch.setattr(adopt, "_confirmed_how", lambda _: "independently re-implemented")
     sentence = adopt.staged_sentences(
         7, Fraction(4), named=set(), below="this house", keeps="this house"
     )
     assert "rational certificate" in sentence[0]
+    assert "is confirmed here, independently re-implemented, and accepted" in sentence[0]
     monkeypatch.setattr(
         select,
         "PENDING_ADOPTION",

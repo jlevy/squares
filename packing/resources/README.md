@@ -2079,6 +2079,8 @@ The maintained writer adopted the 11 improving houses ($105, 130, 156, 180, 182,
   [exact refinement at 127 squares](../cases/register_candidates/think-4z8z-2026-11-23/README.md).
 - **[squares project regularized n305 2026-11-23]** records the
   [exact refinement at 305 squares](../cases/register_candidates/think-huum-2026-11-23/README.md).
+- **[squares project regularized n72 2026-12-27]** records the
+  [exact regularization at 72 squares](../cases/register_candidates/think-vaoh-2026-12-27/README.md).
 
 ## Exact side polynomials for 83, 84, and 86 squares
 

@@ -1,0 +1,24 @@
+{
+ "file": "/home/user/wt-s4/packing/cases/regularized_drawings/think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/solve/witness.exact.txt",
+ "sha256": "ad581bb50eb2dc814e749a5c2c46662baf48a4038c1c1c04ff7f0fba0f5d4ab7",
+ "side": "8.999562863580009959104190489868922256077",
+ "tolerance": "1e-40",
+ "least_wall_value": "-6.6391e-77",
+ "least_pair_separation": "-7.9936e-70",
+ "largest_active_pair_separation": "8.2796e-70",
+ "least_inactive_pair_separation": "1.7315e-6",
+ "active_wall_constraints": 60,
+ "touching_pairs": 150,
+ "active_constraints": 323,
+ "variables": 217,
+ "squares_with_no_active_constraint": [
+  35
+ ],
+ "nnls_residual_binary64": 8.752410332128228e-17,
+ "nnls_support": 171,
+ "least_squares_residual_80_digits_on_support": "4.6261e-77",
+ "multipliers_on_support_min": "0.00077980369",
+ "multipliers_on_support_max": "0.28899707",
+ "multipliers_all_positive": true,
+ "cpu_seconds": 36.9
+}

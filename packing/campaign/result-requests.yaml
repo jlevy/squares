@@ -63341,8 +63341,10 @@ issues:
     #1318 review's clean-room verifier accept the packing, with the maintained sharp
     controls as expected. It is registered as T-532 at V3/C3, and the stage 4 review of 27
     December accepts it (think-ej2q); the adoption of the same day makes it the house at 72
-    and regularizes it (think-307l). The Lean project was not built.
-  read_through: '2026-12-27T07:03:13Z'
+    and regularizes it (think-307l). The project's regularization of it, 3.684e-14 smaller,
+    is registered the same day as T-533 and staged for the adoption of 28 December, the
+    packing keeping Bailey's credit (think-vaoh). The Lean project was not built.
+  read_through: '2026-12-27T17:29:48Z'
   results:
   - key: n72-upper-bound
     claim: >-
@@ -63369,8 +63371,8 @@ issues:
       the owner's (think-u0z9).
     queued: true
     bead: think-u0z9
-  beads: [think-307l, think-ej2q, think-u0z9, think-l4w2]
-  answer_bead: think-307l
+  beads: [think-307l, think-ej2q, think-u0z9, think-l4w2, think-vaoh]
+  answer_bead: think-vaoh
   replies:
   - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8114428542
     date: '2026-12-27'
@@ -63383,6 +63385,19 @@ issues:
       confirmation: C3
       status: confirmed
       position: pending adoption
+    - result: n72-lean-statement
+    beads: [think-u0z9]
+  - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8126249820
+    date: '2026-12-27'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n72-upper-bound
+      id: T-532
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
     - result: n72-lean-statement
     beads: [think-u0z9]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -63539,6 +63554,46 @@ issues:
     removed stays the owner's question; the Lean statement stays queued (think-u0z9). The
     acknowledgement above names T-532 as pending adoption, so a follow-up reply is owed once
     this is on main.
+
+    Registration of the smaller packing (27 December 2026, lane-ac-1227 and lane-ad-1227,
+    think-vaoh): the row 3 view is registered as T-533, s(72) <=
+    1799912572716001991838837223701/(2 x 10^29), 8.9995628635800100 at 16 places and
+    8.999562863581 at 12, the same 12-place print as T-532, by
+    devtools.register_candidates (batch think-vaoh-2026-12-27, the T-341 path), whose
+    certificate is the run's regularize.cert, retained under
+    packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes accept it on
+    the replay, and the producing run's report records the half-angle area check accepting
+    it (outputs.solved.routes.half_angle in its report.json.gz under
+    packing/cases/regularized_drawings/think-307l-2026-12-27/), at V3/C3, S1; the confirming
+    review is the import lane's own, not blind
+    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md), and its
+    stage 4 review, separately prompted, source-only and at maximum reasoning, accepts it
+    with minor changes and is listed first in T-533's reviews as adversarial
+    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, its
+    programs under the batch's stage4-review/). T-532 shrunk
+    to first contact gains 6.281e-40, so by option D the gain is new, and 73's ceiling is the
+    grid, so it does not follow by monotonicity. It is one to one with T-532 under the
+    identity, moving two squares beyond 1e-3, so the packing keeps Ender Bailey's credit and
+    the regularization is the project's, with Evan Daniel's method (MIT); the bibliography
+    key is [squares project regularized n72 2026-12-27]. The house at 72 moves to it by the
+    house rule in the pass's next pull request, the adoption of 28 December 2026
+    (think-vaoh), staged in select_houses.PENDING_ADOPTION: the adoption of 27 December
+    moved 72 to T-532, and a day's archive holds one prior state a count. T-532 stays the
+    house until then. The follow-up reply owed above should name the house the frontier
+    holds when it is posted.
+
+    The follow-up reply of 27 December 2026 (17:29:48Z, issuecomment-8126249820), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 0405d388ba, the
+    merge of pull request 1471, was verified (check_published_site, 11,086 of 11,086);
+    read_through moves to it. Its text is `check_requests --draft 1467` as rendered on main
+    at 0405d388ba, unedited. It corrects the first reply's position for T-532 from pending
+    adoption to current, the house at 72 since that merge, and keeps the Lean statement as
+    retained and not built (think-u0z9). It does not name the smaller packing registered
+    beside T-532, which was not on main when it was posted; the reply after the adoption of
+    28 December 2026 names it. think-307l closed with this reply, after its two open
+    children, the Lean build check and the witness reader (think-u0z9, think-fqr1), moved
+    under think-sy2r; the answer bead moves to think-vaoh, which owns that adoption and the
+    reply after it.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design
@@ -63742,7 +63797,7 @@ issues:
     body, from inputs in Hakkush-07/square-packing at 5debee2 and Alex Gerko's preprint
     2611.01452v1, with OpenAI Codex disclosed. The issue and the cited files are retained
     (think-sb7j); nothing is checked or registered.
-  read_through: '2026-12-27T04:52:50Z'
+  read_through: '2026-12-27T17:29:51Z'
   results:
   - key: simultaneous-strictness-positive-lower-density
     claim: >-
@@ -63847,7 +63902,17 @@ issues:
       The defect is D-524.
   beads: [think-sb7j]
   answer_bead: think-sb7j
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1470#issuecomment-8126250749
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: simultaneous-strictness-positive-lower-density
+    - result: nonintegral-exceptional-multipliers-k-one-twelfth
+    - result: uniform-strict-intervals-density-h
+    - result: block-union-deficiency-limsup
+    beads: [think-sb7j, think-ihnq]
   close_when: >-
     The record gives each claim's disposition and the answer to the ask on Q-022's
     wording, and a reply records both on GitHub.
@@ -63911,3 +63976,13 @@ issues:
     questions describe the record before that fix; the fourth result's note, which said
     Q-022 covers every non-square n, was reworded to the corrected Q-022 in review D2 of
     pull request 1471.
+
+    The project's first reply (27 December 2026, 17:29:51Z, issuecomment-8126250749),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    0405d388ba, the merge of pull request 1471, was verified (check_published_site, 11,086
+    of 11,086); read_through moves to it. Its text is `check_requests --draft 1470` as
+    rendered on main at 0405d388ba, with one paragraph added by hand before "On `main`",
+    which the reply marks as edited before posting: the draft renders no completed ask, so
+    the added paragraph reports the ask on Q-022's wording as done (D-524, think-ihnq,
+    merged in pull request 1471). It gives the four claims as received and not registered,
+    each with what it rests on and its questions for the owner (think-sb7j).

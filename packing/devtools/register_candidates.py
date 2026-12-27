@@ -237,7 +237,31 @@ N305 = Batch(
     author="Joost de Winter, regularized by the Squares Project with Evan Daniel's solver",
     rational_backend="gmp",
 )
-BATCHES = {batch.name: batch for batch in (RUU2, N127, N305)}
+#: The vendored driver's regularized view of T-532's house at 72, at the side of its
+#: certified KKT solve, held at row 3 by the adoption run of 27 December 2026
+#: (think-307l) and registered on think-vaoh. Its run's receipt names the file's digest.
+N72 = Batch(
+    name="think-vaoh-2026-12-27",
+    bead="think-vaoh",
+    witness_prefix="W-register-candidate-1227-n",
+    claim_limitations=(
+        "A finite rational certificate for Ender Bailey's 72-square packing, "
+        "regularized by this project with Evan Daniel's solver and regularizer. "
+        "It certifies an upper bound and nothing more."
+    ),
+    candidates=(
+        Candidate(
+            72,
+            REGULARIZED,
+            "T-532",
+            "7a26fd33d0892ef0024fcc32ac170d2403c974a8541537c8cf2e13748d609aaf",
+            report="think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/report.json.gz",
+        ),
+    ),
+    date="2026-12-27",
+    author="Ender Bailey, regularized by the Squares Project with Evan Daniel's regularizer",
+)
+BATCHES = {batch.name: batch for batch in (RUU2, N127, N305, N72)}
 #: Where ``retain`` finds each kind's file: the run directory's solve, or the review's
 #: written construction.
 REVIEW_FILES = {293: "n293-s260-plus-L-17top+16.cert"}

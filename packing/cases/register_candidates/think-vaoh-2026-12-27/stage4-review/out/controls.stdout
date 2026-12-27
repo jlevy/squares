@@ -1,0 +1,77 @@
+{
+ "certificate": "/home/user/wt-s4/packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert",
+ "sha256": "7a26fd33d0892ef0024fcc32ac170d2403c974a8541537c8cf2e13748d609aaf",
+ "tightest_pair_0based": [
+  1,
+  20
+ ],
+ "tightest_separation": "662881413213223379257095023533418756446569497344564696029530936901149093102076301397/66288141321322404216036587109425427151804744241457145889191420742752900000000000000000000000000000000000",
+ "controls": [
+  {
+   "control": "unchanged",
+   "expected_accept": true,
+   "accepted": true,
+   "least_separation": 9.99999999999999e-21,
+   "least_wall": 5e-21,
+   "as_expected": true
+  },
+  {
+   "control": "tightest pair closed to exact contact",
+   "expected_accept": true,
+   "accepted": true,
+   "least_separation": 0.0,
+   "least_wall": 5e-21,
+   "as_expected": true
+  },
+  {
+   "control": "tightest pair 1e-60 past contact",
+   "expected_accept": false,
+   "accepted": false,
+   "least_separation": -1e-60,
+   "least_wall": 5e-21,
+   "as_expected": true
+  },
+  {
+   "control": "box at the packing's extent",
+   "expected_accept": true,
+   "accepted": true,
+   "least_separation": 9.99999999999999e-21,
+   "least_wall": 0.0,
+   "as_expected": true
+  },
+  {
+   "control": "box 1e-60 inside the packing's extent",
+   "expected_accept": false,
+   "accepted": false,
+   "least_separation": 9.99999999999999e-21,
+   "least_wall": -1e-60,
+   "as_expected": true
+  },
+  {
+   "control": "last square replaced by the first",
+   "expected_accept": false,
+   "accepted": false,
+   "least_separation": -1.0,
+   "least_wall": 5e-21,
+   "as_expected": true
+  },
+  {
+   "control": "square 6 pushed 1e-60 through the left wall",
+   "expected_accept": false,
+   "accepted": false,
+   "least_separation": 9.99999999999999e-21,
+   "least_wall": -1e-60,
+   "as_expected": true
+  },
+  {
+   "control": "square 1 basis 1e-60 off unit length",
+   "expected_accept": false,
+   "accepted": false,
+   "least_separation": 9.99999999999999e-21,
+   "least_wall": 5e-21,
+   "as_expected": true
+  }
+ ],
+ "all_as_expected": true,
+ "cpu_seconds": 10.93
+}
