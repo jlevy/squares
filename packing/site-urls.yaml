@@ -40170,6 +40170,39 @@ urls:
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/sources.json
       - packing/resources/web/bailey-1467-review-2026-12-27/README.md
       - docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md
+- path: result/t-533.html
+  canonical: result/t-533.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 72
+    established: '2026-12-27'
+    attribution: null
+    builds_on:
+      credit:
+      - Daniel
+      source_keys:
+      - '[Daniel regularizer 2026-10-11]'
+    evidence:
+    - E-squares-project-regularized-n72-report
+    - E-squares-project-regularized-n72-exact-feasibility
+    - E-squares-project-axis-regularizer-method
+    artifacts:
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/README.md
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/exact-certification-n072.json.xz
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/sharp-controls-n072.json
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/measure/contraction-n072.json
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/measure/identity-n072.json
+    - packing/cases/regularized_drawings/think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/report.json.gz
+    - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
 - path: results.html
   canonical: results.html
   kind: page

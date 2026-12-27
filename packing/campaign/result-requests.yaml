@@ -63341,7 +63341,9 @@ issues:
     #1318 review's clean-room verifier accept the packing, with the maintained sharp
     controls as expected. It is registered as T-532 at V3/C3, and the stage 4 review of 27
     December accepts it (think-ej2q); the adoption of the same day makes it the house at 72
-    and regularizes it (think-307l). The Lean project was not built.
+    and regularizes it (think-307l). The project's regularization of it, 3.684e-14 smaller,
+    is registered the same day as T-533 and staged for the adoption of 28 December, the
+    packing keeping Bailey's credit (think-vaoh). The Lean project was not built.
   read_through: '2026-12-27T07:03:13Z'
   results:
   - key: n72-upper-bound
@@ -63369,7 +63371,7 @@ issues:
       the owner's (think-u0z9).
     queued: true
     bead: think-u0z9
-  beads: [think-307l, think-ej2q, think-u0z9, think-l4w2]
+  beads: [think-307l, think-ej2q, think-u0z9, think-l4w2, think-vaoh]
   answer_bead: think-307l
   replies:
   - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8114428542
@@ -63539,6 +63541,27 @@ issues:
     removed stays the owner's question; the Lean statement stays queued (think-u0z9). The
     acknowledgement above names T-532 as pending adoption, so a follow-up reply is owed once
     this is on main.
+
+    Registration of the smaller packing (27 December 2026, lane-ac-1227 and lane-ad-1227,
+    think-vaoh): the row 3 view is registered as T-533, s(72) <=
+    1799912572716001991838837223701/(2 x 10^29), 8.9995628635800100 at 16 places and
+    8.999562863581 at 12, the same 12-place print as T-532, by
+    devtools.register_candidates (batch think-vaoh-2026-12-27, the T-341 path), whose
+    certificate is the run's regularize.cert, retained under
+    packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes and the
+    half-angle area check accept it on the replay, at V3/C3, S1; the confirming review is
+    the import lane's own, not blind
+    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md). T-532 shrunk
+    to first contact gains 6.281e-40, so by option D the gain is new, and 73's ceiling is the
+    grid, so it does not follow by monotonicity. It is one to one with T-532 under the
+    identity, moving two squares beyond 1e-3, so the packing keeps Ender Bailey's credit and
+    the regularization is the project's, with Evan Daniel's method (MIT); the bibliography
+    key is [squares project regularized n72 2026-12-27]. The house at 72 moves to it by the
+    house rule in the pass's next pull request, the adoption of 28 December 2026
+    (think-vaoh), staged in select_houses.PENDING_ADOPTION: the adoption of 27 December
+    moved 72 to T-532, and a day's archive holds one prior state a count. T-532 stays the
+    house until then. The follow-up reply owed above should name the house the frontier
+    holds when it is posted.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design

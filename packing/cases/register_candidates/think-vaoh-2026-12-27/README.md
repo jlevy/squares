@@ -2,14 +2,17 @@
 
 T-533 certifies a packing of 72 unit squares at side
 $1799912572716001991838837223701/(2 \times 10^{29}) = 8.99956286358000995919\ldots$,
-$3.684 \times 10^{-14}$ below T-532, Ender Bailey’s packing and the case’s house best
-packing from 27 December 2026 until this registration.
-It is T-532’s own packing, regularized by this project with Evan Daniel’s solver and
-regularizer: the adoption run of 27 December 2026 solved T-532’s witness to a certified
-KKT local minimum, and the regularizer’s view at that side is this certificate.
-The selection held it at row 3 of the regularization policy’s decision table, as a
-register candidate
+$3.684 \times 10^{-14}$ below T-532, Ender Bailey’s packing and the case’s house from 27
+December 2026. It is T-532’s own packing, regularized by this project with Evan Daniel’s
+solver and regularizer: the adoption run of 27 December 2026 solved T-532’s witness to a
+certified KKT local minimum, and the regularizer’s view at that side is this
+certificate. The selection held it at row 3 of the regularization policy’s decision
+table, as a register candidate
 ([Register Candidates](../../../../docs/project/guides/regularization-process.md#register-candidates)).
+The house rule adopts it at 72 in the pass’s next pull request, the adoption of 28
+December 2026 (think-vaoh), and `select_houses.PENDING_ADOPTION` stages the count until
+then: the adoption of 27 December moved 72 to T-532 (think-307l), and a day’s archive of
+prior states holds one state a count, so T-532 stays the house until then.
 
 | File | What | SHA-256 |
 | --- | --- | --- |

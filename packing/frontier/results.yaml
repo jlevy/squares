@@ -71254,12 +71254,14 @@ results:
       That side is 8.99956286358000995919… and rounds up to 8.9995628635800100 at 16 places
       and to 8.999562863581 at 12, the 12-place print of T-532’s side too. It is
       3.684e-14 below T-532, Ender Bailey’s packing (jlevy/squares#1467), the case’s
-      house best packing from 27 December 2026 until this result. Shrunk until its squares
-      first touch, T-532 gains only 6.281246e-40 (devtools.contraction_margin), so this
-      side lies about 5.86e25 times that margin below it, and under the owner’s option D
-      of 17 November 2026 (think-b0w5) it is a new result, not a restatement. The next
-      count’s verified upper bound, the 9 × 9 grid’s 9 at 73, lies above it, and no
-      earlier certificate states this side, so the bound is new.
+      house best packing from 27 December 2026 until this result.
+
+      Shrunk until its squares first touch, T-532 gains only 6.281246e-40
+      (devtools.contraction_margin), so this side lies about 5.86e25 times that margin
+      below it, and under the owner’s option D of 17 November 2026 (think-b0w5) it is a new
+      result, not a restatement. The next count’s verified upper bound, the 9 × 9 grid’s 9
+      at 73, lies above it, and no earlier certificate states this side, so the bound is
+      new.
 
       It is T-532’s packing re-solved. The adoption run of 27 December 2026
       (adopt-2026-12-27-n72-evand, think-307l) solved T-532’s witness with Evan Daniel’s
@@ -71332,7 +71334,12 @@ results:
     controls:
     - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/exact-certification-n072.json.xz
     - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/sharp-controls-n072.json
-    next_rung: V4 and C4 require a second distinct adversarial review and documented human oversight.
+    next_rung: >-
+      The house rule’s adoption at 72 in the pass’s next pull request, on 28 December 2026
+      (think-vaoh), staged in select_houses.PENDING_ADOPTION because the adoption of 27
+      December (think-307l) moved 72 to T-532 and a day’s archive holds one prior state a
+      count; V4 and C4 require a second distinct adversarial review and documented human
+      oversight.
     reviews:
     - path: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
       kind: confirming
