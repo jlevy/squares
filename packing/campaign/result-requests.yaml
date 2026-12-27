@@ -63932,5 +63932,5 @@ issues:
     non-square n, and names the equality s(32) = 6 = 2 s(8); the defect is D-524. The
     paragraph on Q-022's wording above and the ask's place among the owner's open
     questions describe the record before that fix; the fourth result's note, which said
-    Q-022 covers every non-square n, was reworded to the corrected Q-022 in review A2 of
-    the pass's next pull request.
+    Q-022 covers every non-square n, was reworded to the corrected Q-022 in review D2 of
+    pull request 1471.

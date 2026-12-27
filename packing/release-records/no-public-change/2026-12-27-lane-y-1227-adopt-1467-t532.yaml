@@ -49,7 +49,7 @@ reason: >-
   paper:square-packing-methods-survey in 43 files each, and
   paper:n11-lower-bounds-explainer in 55, since the adoption adds no register entry.
   Measured by the coordinator (coord-1225) on the pass's tree at 4ec4c57bab, the
-  integrated branch with the fixes to reviews A and B of the pass's next pull request and
+  integrated branch with the fixes to reviews D and E of pull request 1471 and
   before its re-pin, against pull request 1471's head at 574fc8c84f:
   devtools.compare_paper_renders rendered each paper into empty site directories, the
   math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
