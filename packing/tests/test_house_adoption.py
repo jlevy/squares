@@ -3022,6 +3022,10 @@ LATER_CITATIONS: dict[tuple[int, str], tuple[str, ...]] = {
     (29, "T-195"): ("E-n029-wand125-rect-579-sqverify-fast-replay",),
     (68, "T-174"): ("E-n068-wand125-rect-8495-sqverify-fast-replay",),
     (70, "T-174"): ("E-n070-wand125-rect-862-sqverify-fast-replay",),
+    (72, "T-532"): (
+        "E-bailey-1467-n72-lean-report",
+        "E-bailey-1467-n72-lean-replay",
+    ),
     (86, "T-174"): ("E-n086-wand125-rect-9355-sqverify-fast-replay",),
     (241, "T-182"): ("E-fang-excess-pieces-exact-replay",),
     (273, "T-174"): ("E-fang-excess-pieces-exact-replay",),
@@ -4357,6 +4361,41 @@ WAVE5B_T463_RESOURCE: dict[str, Any] = {
 }
 
 
+WAVE6_PR1_N90_PARAGRAPH_RE = re.compile(
+    r"\*\*Lower bound raised, 27 December 2026 \(T-534, #1454\)\.\*\*.*?"
+    r"review-2026-12-27-de-winter-1454-eight-lower-bounds\.md\)\."
+)
+
+
+def _wave6_pr1_n90_lower_front_projection(held: dict[str, Any]) -> None:
+    """Check Wave 6 PR 1's (27 Dec 2026, T-534, #1454) n = 90 lower adoption."""
+    assert held["source_reviewed"] == "2026-12-27", "n=90"
+    held["source_reviewed"] = "2026-12-19"
+    assert held["verified_lower_bound"]["evidence"] == ["E-de-winter-1454-lower-replay"], "n=90"
+    assert (
+        held["reported_lower_bound"]["source_key"]
+        == "[de Winter eight lower bounds 2026-12-25]"
+    ), "n=90"
+    assert held["reported_lower_bound"]["evidence"] == ["E-de-winter-1454-lower-report"], "n=90"
+    wave6_evs = ("E-de-winter-1454-lower-report", "E-de-winter-1454-lower-replay")
+    held["evidence"] = [e for e in held["evidence"] if e not in wave6_evs]
+    held["verified_lower_bound"] = {
+        **held["verified_lower_bound"],
+        "evidence": ["E-de-winter-1325-lower-replay"],
+    }
+    held["reported_lower_bound"] = {
+        **held["reported_lower_bound"],
+        "source_key": WAVE2B_RESOURCE["key"],
+        "evidence": ["E-de-winter-1325-lower-report"],
+    }
+
+
+def _wave6_pr1_n90_lower_body_projection(body: str) -> str:
+    """Strip Wave 6 PR 1's T-534 paragraph from n-090's body."""
+    assert len(WAVE6_PR1_N90_PARAGRAPH_RE.findall(body)) == 1, "n=90"
+    return _flat(WAVE6_PR1_N90_PARAGRAPH_RE.sub("", body, count=1))
+
+
 def _wave5b_n29_lower_front_projection(held: dict[str, Any]) -> None:
     """Check Wave 5B's (23 Dec 2026, T-468) n = 29 reported lower-bound registration."""
     assert held["reported_lower_bound"]["source_key"] == WAVE5B_N29_RESOURCE["key"], "n=29"
@@ -4587,6 +4626,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         held, wrote = _front(committed), _front(written)
         if move.n in WAVE5B_T463_COUNTS:
             _wave5b_t463_exact_front_projection(move.n, held)
+        if move.n == 90:
+            _wave6_pr1_n90_lower_front_projection(held)
         if move.n == 29:
             _wave5b_n29_lower_front_projection(held)
             _wave5a_n29_lower_front_projection(held)
@@ -4605,6 +4646,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if (move.n, move.house.result) in LATER_CITATIONS:
             _later_citation_projection((move.n, move.house.result), held)
         historical_body = _body(committed)
+        if move.n == 90:
+            historical_body = _wave6_pr1_n90_lower_body_projection(historical_body)
         if move.n == 29:
             historical_body = _wave5a_n29_lower_body_projection(historical_body)
         if move.n not in ADOPTED_AFTER_WAVE2B:
