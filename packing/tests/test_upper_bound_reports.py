@@ -16,6 +16,7 @@ import subprocess
 from collections.abc import Callable, Collection, Mapping
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
@@ -820,13 +821,14 @@ def test_json_too_deep_for_the_parser_is_refused_as_json(
 
     C8 of the review of pull request 1469. How deep an array must be to exhaust the
     parser's stack depends on the machine: 100,000 levels did here and parsed on the hosted
-    runner. So the parser is made to raise it.
+    runner. So the parser is made to raise it, through this module's name for `json` only.
     """
 
     def too_deep(*_args: object, **_kwargs: object) -> object:
         raise RecursionError("maximum recursion depth exceeded while decoding a JSON array")
 
-    monkeypatch.setattr(reports.json, "loads", too_deep)
+    parser = SimpleNamespace(loads=too_deep, JSONDecodeError=json.JSONDecodeError)
+    monkeypatch.setattr(reports, "json", parser)
     with pytest.raises(reports.ReportError, match="invalid certificate JSON"):
         reports.parse_certificate(b"[[]]", 2, "squish-json")
 

@@ -197,7 +197,7 @@ def test_the_declaration_reads_the_sources_own_certificate() -> None:
         (reports.REPO / SOURCE).read_bytes(), N, "bailey-cert-json"
     )
     witness = (reports.REPO / SOURCE).with_name("n072_witness.yaml").read_bytes()
-    with pytest.raises(reports.ReportError):
+    with pytest.raises(reports.ReportError, match="as its schema"):
         reports.parse_certificate(witness, N, "witness-corners")
     (house,) = declaration["houses"]
     assert (house["n"], house["reader"], house["verified_value"]) == (N, "grid", "9")

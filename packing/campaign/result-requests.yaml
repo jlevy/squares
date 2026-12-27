@@ -63005,9 +63005,10 @@ issues:
     source: https://github.com/jlevy/squares/issues/1467#issuecomment-8105166119
     not_registered: >-
       Retained and not built here. A proof checked by a proof assistant of a bound the
-      record holds is a formalization entry by the runbook's table, as T-154 is at 17 and as
-      #1465's proof at 19 is recorded. Whether it is registered beside T-532, at which rung
-      once its build is checked, and its credit are the owner's (think-u0z9).
+      record holds, here T-532's at its 12-place ceiling, is a formalization entry by the
+      runbook's table, as T-154 is at 17 and as #1465's proof at 19 is queued. Whether it is
+      registered beside T-532, at which rung once its build is checked, and its credit are
+      the owner's (think-u0z9).
     queued: true
     bead: think-u0z9
   beads: [think-307l, think-ej2q, think-u0z9, think-l4w2]
