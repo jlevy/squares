@@ -62718,9 +62718,11 @@ issues:
     not_registered: >-
       Triage is pending. The source is not retained and nothing has been built or run here.
       The record holds the value as T-436 (Strydom) and Fitzharding's earlier Lean proof as
-      T-194. A second certificate of a held value checked by a proof assistant is a
-      formalization entry, as T-154 is at 17; its rung, its replay (about 870 CPU-seconds of
-      build by the source) and the credit are the owner's (think-qvw8).
+      T-194. A second certificate of a held value checked by a proof assistant is recorded
+      as a formalization entry, as the issue asks and as T-154 is at 17; where such a proof
+      is also a shorter or cleaner route, either kind fits and the owner chooses. That
+      choice, its rung, its replay (about 870 CPU-seconds of build by the source) and the
+      credit are the owner's (think-qvw8).
     queued: true
     bead: think-qvw8
   beads: [think-qvw8]
@@ -62793,10 +62795,15 @@ issues:
     Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
     in think-qvw8, not decided: the rung; the credit,
     Overbeck after Wainwright, with Fitzharding's and Strydom's proofs before it, for work the
-    issue says AI agents did; and whether the replay and retention go ahead. The kind is the
-    runbook's (result-import.md, the table's row for a second certificate of a held value):
-    a formalization entry, as T-154 is at 17 beside T-153, so it is not left open (coord-1225,
-    27 December 2026, after review A2 of pull request 1469). The
+    issue says AI agents did; whether the replay and retention go ahead; and, if its route
+    counts as shorter or cleaner, simplification in place of formalization. The kind follows
+    the runbook's table (result-import.md, the row for a second certificate of a held value)
+    and the issue's own ask: a formalization entry, as T-154 is at 17 beside T-153
+    (coord-1225, 27 December 2026, after review A2 of pull request 1469). epistemics.md's
+    Result Kinds adds that where a second proof checked by a proof assistant is also
+    shorter, cleaner or more elementary, either kind fits and the owner chooses at
+    registration; this source's point is a short proof without native_decide, so that
+    choice stays the owner's (after review C3). The
     acknowledgement is drafted on think-qvw8 and follows the merge of the pull request that
     carries this entry (stage 7).
 - number: 1466
@@ -62997,9 +63004,10 @@ issues:
       Lingzhi Li's definition Sq26.Packs (MIT).
     source: https://github.com/jlevy/squares/issues/1467#issuecomment-8105166119
     not_registered: >-
-      Retained and not built here. A formal proof of the same bound at its 12-place ceiling
-      would be evidence for that bound rather than a result of its own; its build check is
-      queued (think-u0z9).
+      Retained and not built here. A proof checked by a proof assistant of a bound the
+      record holds is a formalization entry by the runbook's table, as T-154 is at 17 and as
+      #1465's proof at 19 is recorded. Whether it is registered beside T-532, at which rung
+      once its build is checked, and its credit are the owner's (think-u0z9).
     queued: true
     bead: think-u0z9
   beads: [think-307l, think-ej2q, think-u0z9, think-l4w2]
@@ -63123,8 +63131,12 @@ issues:
     retained receipt apart from the measured time. select_houses reads T-532's exact side at
     72, 89995628635800467964949993500516855554773/10^40, and stages its adoption for the
     pass's next pull request under think-307l, as the house rule allows; the case record
-    says so and keeps the grid until then. A reader for the source's corners witness, which
-    the schema refuses for its ids from 0, is not written.
+    says so and keeps the grid until then. A reader for the source's corners witness is not
+    written: this repository's loader refuses the witness for its missing claim block and its
+    ids from 0, and its softschema line names no schema file (review F3). The packet's
+    exact-certification receipt and frozen claim record were written on 27 December 2026
+    (certify, about 4 s, and check-claims --write, after review C1 of pull request 1469), so
+    check, check-claims and register-plan pass on it.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design

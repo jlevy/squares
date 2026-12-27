@@ -514,8 +514,8 @@ This review decides none of these.
 3. **The witness the import keeps.** Whether the record admits the source’s witness with
    a `claim` block added and its ids renumbered, as this review’s copy did, or asks the
    author for a file that loads (F3).
-4. **The account.** Whether `JoostdeWinter641` is recorded as Joost de Winter (owner
-   decision 17); here it only asked that the issue be reopened.
+4. **The account.** Whether `JoostdeWinter641` is recorded as Joost de Winter
+   (think-zp5u, think-9g32); here it only asked that the issue be reopened.
 5. **Significance.** Whether answering one member of a named open question, here $k = 9$
    of Q-013, earns S4, given `T-303` at $k = 10$ and `T-460`’s rationale.
 
