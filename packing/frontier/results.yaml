@@ -68151,7 +68151,7 @@ results:
 
       The blind distinct-family Stage 4 Claude review (lane-r1357) found zero defects: proved statement fidelity via blind Mathlib bridge R1357.claim_of_checks, independently checked Ellsworth’s packing in Q(t) at exact L_*, scanned all 121 Lean files for 0 escape tokens, rebuilt all 86/86 proof modules and 5 test files in Lean’s kernel on standard axioms only, matched C-emission outputs on all 6 computational modules, checked the 9,094-class enumeration independently, and recomputed 9/27 decide +native evaluations returning true.
 
-      Because 18/27 decide +native evaluations (~11 to 15 CPU-h) remain unbuilt locally, T-465 stands at V0/C1 and keeps n = 28 open on the verified lane.
+      The review’s addendum of 24 December 2026 (#1409) replayed the remaining 18/27 decide +native evaluations, all 18 returning true, at a measured 14.97 CPU-hours, so each of the 27 has returned true here, and Lean’s axiom report for Sq28.squares_in_squares_28 names the same 30 names, in the same order, as the producer’s. Lean’s kernel checks none of the 27, which enter the theorem as axioms; while the owner’s disposition on such compiled evaluations is open, T-465 stands at V0/C1 and keeps n = 28 open on the verified lane.
     scope:
       n_values:
       - 28
@@ -68177,8 +68177,10 @@ results:
       Stage 4 review as its external_review (informally-verified), paired with the
       86-module kernel rebuild and 9/27 evaluation audit
       (E-n028-ffmeat-1357-lean-partial-replay, claim: derived-structure). Stands at V0/C1
-      because 18/27 decide +native evaluations (~11 to 15 CPU-h) have not yet been rebuilt
-      locally.
+      while the owner’s disposition on compiled decide +native evaluations remains open;
+      the replay of the remaining 18/27 ran on 23 and 24 December 2026 (the review’s
+      addendum of 24 December, #1409), all 18 returning true, and no evidence entry
+      records it yet.
     reviews:
       - path: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
         kind: adversarial
@@ -68207,20 +68209,15 @@ results:
     - packing/resources/web/ffmeat-1357-review-2026-12-23/out/lean-controls.txt
     unfinished_confirmations:
       - what: >-
-          Complete local replay of the remaining 18/27 decide +native evaluations and
-          Sq28.Solution at FFMeat/packing-28-unit-squares@d0f86062a086 (with -M5800 on
-          Linux per F3) and owner disposition on decide +native evaluation class for V3/C3
-          promotion.
+          The owner’s disposition on the evidence class of compiled decide +native
+          evaluations, which Lean’s kernel does not check and which enter
+          Sq28.squares_in_squares_28 as axioms (F1), with whether a second route is wanted
+          first (the source’s two C++ checkers, or a search written independently), and an
+          evidence entry for the replay of the review’s addendum of 24 December 2026
+          (#1409), for V3/C3 promotion. No evaluation remains to be run: all 27 have
+          returned true here.
         rung: C3
-        link: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
-        estimated_cost:
-          cpu_hours: 11
-          cpu_hours_high: 15
-          basis: >-
-            Scaled from the 8 first-pass evaluations completed locally (1.6 to 2.1x author
-            timings) across the remaining 18/27 evaluations in
-            docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md.
-          priced: '2026-12-23'
+        link: think-94pq
     notes: >-
       Registered on 23 December 2026 for jlevy/squares#1357 (FFMeat after David Ellsworth)
       at V0/C1 (S5). Updates packing/frontier/n-028.md reported_status to proved and
@@ -68237,11 +68234,30 @@ results:
       was attached and the composition, unfinished_confirmations and next_rung listed one
       as wanted; the claim now records the licence and the other three no longer list it.
       No rung moves, and nothing of the source is retained.
+
+      Replay of the 18, 2026-12-27: the review’s addendum of 24 December 2026 (#1409,
+      lane-r1357 under think-f2nh) replayed the 18 decide +native evaluations the review
+      had left unrun, and all 18 returned true, at a measured 14.97 CPU-hours; the nine of
+      the first replay were run again and returned true, each with a compiled module
+      byte-identical to the first replay’s, and Lean’s axiom report for the top theorem
+      names the same 30 names as the producer’s.
+
+      As registered on 23 December, the claim, composition, unfinished_confirmations and
+      next_rung said the 18 remained to be replayed, at an estimated 11 to 15 CPU-hours;
+      the intake pass of 27 December 2026 (think-sy2r) changed them to say the replay ran
+      and what V3/C3 still needs, and the evidence entries, the case record and the
+      coverage and bibliography notes no longer say the 18 are pending. No rung moves;
+      whether one does is the owner’s, on think-94pq.
     next_rung: >-
-      Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h) and
-      settling owner disposition on compiled decide +native evaluations would lift T-465
-      toward V3/C3; a second adversarial review and human oversight record would reach
-      V4/C4.
+      The review’s addendum of 24 December 2026 (#1409, think-f2nh) replayed the remaining
+      18/27 decide +native evaluations, all 18 returning true, at a measured 14.97
+      CPU-hours; with the nine of the first replay run again, all 27 were computed within
+      one run (18.28 CPU-hours) and returned true, and Lean’s axiom report for
+      Sq28.squares_in_squares_28 names the same 30 names, in the same order, as the
+      producer’s. V3/C3 would need the owner’s disposition on compiled decide +native
+      evaluations, which Lean’s kernel does not check and which enter the theorem as
+      axioms, with whether a second route is wanted first, and an evidence entry for that
+      replay; a second adversarial review and a human oversight record would reach V4/C4.
   - id: T-466
     kind: optimality
     registered: '2026-12-23'

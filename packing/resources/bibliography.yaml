@@ -8388,7 +8388,8 @@ sources:
       docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md verified
       statement fidelity via blind bridge R1357.claim_of_checks, verified Ellsworth’s
       packing in Q(t), rebuilt all 86/86 kernel proof modules on standard axioms only, and
-      recomputed 9/27 decide +native evaluations (18/27 remaining, ~11 to 15 CPU-h).
+      recomputed 9/27 decide +native evaluations; its addendum of 24 December 2026 replayed
+      the other 18/27, all returning true, at a measured 14.97 CPU-hours.
       Registered as T-465 (V0/C1, S5; keeps n = 28 open on the verified lane). First-party
       receipts in web/ffmeat-1357-review-2026-12-23/ (zero third-party bytes in Git under OR-18).
   - key: '[Vachharajani s38 and families Lean 2026-12-23]'
