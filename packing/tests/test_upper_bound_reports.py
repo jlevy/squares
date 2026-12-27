@@ -811,11 +811,24 @@ def test_an_adapter_refuses_options_and_unknown_formats_are_refused() -> None:
         reports.parse_certificate(EVAND + b"0 0 0\n", 2, "evand-cert")
     with pytest.raises(reports.ReportError, match="duplicate JSON key"):
         reports.parse_certificate(b'{"n": 2, "n": 2}', 2, "squish-json")
-    # Nesting deep enough to exhaust the parser's stack is refused as JSON, not raised
-    # as a RecursionError (C8 of the review of pull request 1469).
-    deep = b"[" * 100_000 + b"]" * 100_000
+
+
+def test_json_too_deep_for_the_parser_is_refused_as_json(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A RecursionError from the parser is refused as invalid JSON, not raised.
+
+    C8 of the review of pull request 1469. How deep an array must be to exhaust the
+    parser's stack depends on the machine: 100,000 levels did here and parsed on the hosted
+    runner. So the parser is made to raise it.
+    """
+
+    def too_deep(*_args: object, **_kwargs: object) -> object:
+        raise RecursionError("maximum recursion depth exceeded while decoding a JSON array")
+
+    monkeypatch.setattr(reports.json, "loads", too_deep)
     with pytest.raises(reports.ReportError, match="invalid certificate JSON"):
-        reports.parse_certificate(deep, 2, "squish-json")
+        reports.parse_certificate(b"[[]]", 2, "squish-json")
 
 
 def test_a_new_adapter_needs_only_its_entry_and_receives_its_declared_options(
