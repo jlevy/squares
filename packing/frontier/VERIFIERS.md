@@ -26,7 +26,7 @@ second implementation agrees.
 ## The Short Version
 
 - **447** programs: **96** external and **351** first-party; **319** decide claims and **128** check premises.
-- **978** of **1364** evidence entries name the programs that verified them: 501 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
+- **979** of **1366** evidence entries name the programs that verified them: 501 independently re-implemented, 379 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 180 | 210 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 168 | 199 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 181 | 211 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 169 | 200 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -129,7 +129,7 @@ second implementation agrees.
 | [`V-audit-clipped-corner-transfer`](#v-audit-clipped-corner-transfer) | devtools.audit_clipped_corner_transfer | Squares Project (Levy) | first-party | decides | 2 | 1 |
 | [`V-audit-continuous-pose`](#v-audit-continuous-pose) | devtools.audit_continuous_pose | Squares Project (Levy) | first-party | decides | 5 | 2 |
 | [`V-audit-n40-new-supports`](#v-audit-n40-new-supports) | devtools.audit_n40_new_supports | Squares Project (Levy) | first-party | decides | 3 | 1 |
-| [`V-check-half-angle-area`](#v-check-half-angle-area) | devtools.check_half_angle_area | Squares Project (Levy) | first-party | decides | 40 | 41 |
+| [`V-check-half-angle-area`](#v-check-half-angle-area) | devtools.check_half_angle_area | Squares Project (Levy) | first-party | decides | 41 | 42 |
 | [`V-k3-n17-capture-row-checker`](#v-k3-n17-capture-row-checker) | k3_capture_row.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-k3-n17-root-isolation`](#v-k3-n17-root-isolation) | k3_root_isolation.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-sq17-review2-trace-checker`](#v-sq17-review2-trace-checker) | hpfast.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
@@ -1839,6 +1839,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
 | `E-n026-stromquist-memo3-exact-upper` | replayed here | independently re-implemented, clean-room | full: all 325 square pairs and 104 wall inequalities for n = 26 | T-505 |
 | `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
+| `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
 
 ### `V-check-rational-witness-independent`
 
@@ -2021,6 +2022,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
 | `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
+| `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -2617,6 +2619,7 @@ Decides a rational centre and half-angle certificate, or a rational centre-basis
 | `E-pingyou-622-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: the certificate at n = 29 that T-195 cites, every wall and every pair decided by both maintained routes, again by the third route and again by the review's clean-room checker; the kernel's controls are retained in the packet's receipt and the other two checks' in review/outputs/ | T-195 |
 | `E-squares-project-regularized-n127-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-341 |
 | `E-squares-project-regularized-n305-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-342 |
+| `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
 
 ### `V-k3-n17-capture-row-checker`
 

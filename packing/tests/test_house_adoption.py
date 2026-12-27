@@ -2948,6 +2948,18 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "Since 15 December 2026 the register also holds [`T-416`]",
         ),
     ),
+    # T-533, the project's regularization of T-532, registered the day 72 moved to T-532
+    # and staged for the adoption of 28 December 2026 (think-vaoh).
+    (72, "T-532"): (
+        (
+            (
+                "E-squares-project-regularized-n72-report",
+                "E-squares-project-regularized-n72-exact-feasibility",
+            ),
+            "[squares project regularized n72 2026-12-27]",
+            "**Pending house adoption, 27 December 2026.**",
+        ),
+    ),
 }
 
 #: History a registration after an adopted count's last pass rewrote in the record's body,
