@@ -17999,6 +17999,18 @@ occurrences:
   evidence: []
   note: Identity review pending.
 - origin:
+    path: packing/frontier/n-072.md
+    record_key: '72'
+    field: /reported_upper_bound/found_by/0
+  expected_text: Ender Bailey
+  start: 0
+  end: 12
+  label: Ender Bailey
+  role: construction-finder
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
     path: packing/frontier/n-073.md
     record_key: '73'
     field: /reported_lower_bound/proved_by/0
