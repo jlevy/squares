@@ -43,6 +43,10 @@ Since bead `think-l4w2`, [acquisition/report.json](acquisition/report.json) decl
 certificate to that module, which reads `source/n072/n072.cert.json` with its
 `bailey-cert-json` adapter; its `sharp-controls --check` decides the retained sharp
 controls again and finds them unchanged.
+Its `certify` wrote the maintained three-job
+[exact certification receipt](receipts/exact-certification.json.xz) on 27 December 2026,
+and `check-claims --write` the frozen [claim record](acquisition/claims.json), so `check`,
+`check-claims` and `register-plan` run on the packet as on any other.
 The source’s witness is still read only by the packet program.
 
 - **Both maintained exact routes**, `sqpack.witness.exact_verify` and
