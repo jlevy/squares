@@ -19,15 +19,29 @@ them.
 ## Running Everything
 
 ```bash
-programs/s4n72_run_all.sh PACKING_ROOT REPO MAIN_REV HEAD_REV OUT_DIR
+packing/.venv/bin/python -I programs/s4n72_run_all.py PACKING_ROOT REPO MAIN_REV HEAD_REV OUT_DIR
 ```
 
 `PACKING_ROOT` is the pull request’s `packing/` directory at `HEAD_REV`, and `REPO` a
 clone that holds both revisions, for the record scan.
-The review ran it as
+The review ran the shell original as
 `s4n72_run_all.sh /home/user/wt-s4/packing /home/user/squares 0405d388ba 0393a10929 out`
 (the full SHAs are in `out/novelty.json`): 2 min 14 s of wall time and 2 min 10 s of
 CPU. `out/timings.txt` gives each step’s time.
+
+The two runners, `s4n72_run_all.py` and `s4n72_project.py`, were ported from shell to
+Python after the review, line for line, for the repository’s rule that no shell entry
+point stands outside `packing/resources/`; the review’s text names the shell originals
+it ran, kept byte for byte as `../frozen/s4n72_run_all.sh.txt` and
+`../frozen/s4n72_project.sh.txt`. The receipts in `../out/` came from the shell runners.
+The ports were run once, on 27 December 2026, from the commit that adds them, as
+`s4n72_run_all.py PACKING_ROOT /home/user/squares 0405d388ba 0393a10929 OUT_DIR` into an
+empty directory: 2 min 4 s of wall time and 2 min 6 s of CPU. Every JSON receipt it
+wrote, 31 files with the `.stdout` copies and the project steps’ outputs, equals the one
+in `../out/` apart from CPU times, wall times and absolute paths;
+`project/inputs.sha256` holds the same three digests, `timings.txt` and
+`project/steps.txt` the same steps in the same order with the same exits, and the
+worktree had no changes.
 
 ## Which Programs Decide
 
@@ -37,14 +51,16 @@ CPU. `out/timings.txt` gives each step’s time.
 | `s4n72_margin.py` | option D’s comparison: `T-532`’s exact contraction margin, and whether the new side lies below `T-532` shrunk to first contact | 143 |
 | `s4n72_novelty.py` | nothing about the bound; it checks the record’s novelty premises (a premise check) | 296 |
 | `s4n72_identity.py`, `s4n72_kkt.py` | nothing; they measure | 258, 190 |
-| `s4n72_corners.py`, `s4n72_runmod.py`, `s4n72_project.sh`, `s4n72_receipts.py`, `s4n72_run_all.sh` | nothing; they convert, run the project’s checkers, compare receipts and drive the run | 85, 34, 65, 60, 36 |
+| `s4n72_corners.py`, `s4n72_runmod.py`, `s4n72_project.py`, `s4n72_receipts.py`, `s4n72_run_all.py` (the runners are ports of `../frozen/s4n72_project.sh.txt` and `../frozen/s4n72_run_all.sh.txt`, 65 and 36 lines) | nothing; they convert, run the project’s checkers, compare receipts and drive the run | 85, 34, 121, 62, 92 |
 
 `s4n72_geom.py` with `s4n72_verify.py` is registered in
 [`verifiers.yaml`](../../../../../frontier/verifiers.yaml) as
-`V-squares-project-n72-review-exact`, and `s4n72_margin.py` as
-`V-squares-project-n72-review-margin`, a premise check of the result’s novelty; the
-evidence entry `E-squares-project-regularized-n72-review-exact-feasibility` cites both.
-The other programs decide nothing, and no evidence entry cites them.
+`V-squares-project-n72-review-exact`, and `s4n72_margin.py` and `s4n72_novelty.py` as
+`V-squares-project-n72-review-margin` and `V-squares-project-n72-review-novelty`,
+premise checks of the result’s novelty; the evidence entry
+`E-squares-project-regularized-n72-review-exact-feasibility` cites all three.
+The other programs decide nothing and check no premise, and no evidence entry cites
+them.
 
 ## The Programs
 
@@ -161,11 +177,12 @@ The other programs decide nothing, and no evidence entry cites them.
 - **Printed:** the copy, SHA-256
   `15af0e6371a57028af3ef05b08d691b5129395887075e7b5c8631e1c07e53070`.
 
-### `s4n72_runmod.py`, `s4n72_project.sh` and `s4n72_receipts.py`
+### `s4n72_runmod.py`, `s4n72_project.py` and `s4n72_receipts.py`
 
 - **Do:** decide nothing.
   `s4n72_runmod.py` runs a project module under `-I` with the packing root on the path.
-  `s4n72_project.sh PACKING_ROOT OUT_DIR` runs the project’s checkers for comparison:
+  `s4n72_project.py PACKING_ROOT OUT_DIR`, the port of the shell runner the review ran
+  (`../frozen/s4n72_project.sh.txt`), runs the project’s checkers for comparison:
   `packing-witness verify` with both backends on the view and the corners copy,
   `devtools.check_rational_witness_independent`, the batch’s `check --replay`,
   `devtools.contraction_margin` and `devtools.measure_identity`, with the batch README’s
@@ -181,22 +198,23 @@ The other programs decide nothing, and no evidence entry cites them.
 
 ## Independence Facts
 
-For `verifiers.yaml`, for the two deciding programs:
+For `verifiers.yaml`, for the three registered programs:
 
-| Field | `s4n72_geom.py` with `s4n72_verify.py` | `s4n72_margin.py` (with `s4n72_geom.py`) |
-| --- | --- | --- |
-| `read` | `mathematics`, `certificate-format`, `producer-output` | `mathematics`, `certificate-format`, `specification`, `producer-output` |
-| `clean_room` | `true` | `true` |
-| `shares` | `[]` | `[]` |
-| `written_by` | AI, Claude (Anthropic), a tbd-strong-max sub-agent at maximum reasoning, the separately prompted source-only stage 4 review lane of `think-vaoh` | the same |
-| `overlaps_producer` | `extent: system-family`, `separate_prompt: true`, `separate_code: true` | the same |
+| Field | `s4n72_geom.py` with `s4n72_verify.py` | `s4n72_margin.py` (with `s4n72_geom.py`) | `s4n72_novelty.py` |
+| --- | --- | --- | --- |
+| `read` | `mathematics`, `certificate-format`, `producer-output` | `mathematics`, `certificate-format`, `specification`, `producer-output` | `mathematics`, `producer-output` |
+| `clean_room` | `true` | `true` | `true` |
+| `shares` | `[]` | `[]` | `[]` |
+| `written_by` | AI, Claude (Anthropic), a tbd-strong-max sub-agent at maximum reasoning, the separately prompted source-only stage 4 review lane of `think-vaoh` | the same | the same |
+| `overlaps_producer` | `extent: system-family`, `separate_prompt: true`, `separate_code: true` | the same | the same |
 
 - **What “read” covers.** The authors read the certificate formats in the files
   themselves (the certificate’s comment line states its reading), and the producing
   run’s receipt, report, selection record, view and KKT point, as data and for
   comparison. For the margin, the specification is the module docstring of
   `packing/devtools/contraction_margin.py`, read with the module’s import lines and not
-  its implementation.
+  its implementation. The novelty scan reads the repository’s records at both revisions
+  as data, through git.
 - **Code seen, disclosed.** A traceback printed four lines of
   `packing/devtools/check_rational_witness_independent.py` (46, 231, 300 and 313), its
   refusal of a centre-basis input, after the verifier had written its receipts and
@@ -217,7 +235,9 @@ For `verifiers.yaml`, for the two deciding programs:
 
 ## Digests
 
-SHA-256 of the programs that produced the receipts in `../out/`:
+SHA-256 of the programs that produced the receipts in `../out/`, the two shell runners
+under the names they ran by and kept as text under `../frozen/`, then of the files
+written after the review:
 
 | Program | SHA-256 |
 | --- | --- |
@@ -229,9 +249,12 @@ SHA-256 of the programs that produced the receipts in `../out/`:
 | `s4n72_novelty.py` | `0a94dce82c6b3040d43ecd7c4f02d1c6f649350d212641a2507d300f2d2c0820` |
 | `s4n72_corners.py` | `e6f9d96336770d2ed4493870e39e9a88c0650abea7dcf6cd4e24a4ac4f2871fa` |
 | `s4n72_runmod.py` | `3ed4e11d7241fa87bdc5c542d6f93d44975432e92939456dee4e00211159e6fd` |
-| `s4n72_project.sh` | `534b2b26bc8f5ea913e2a1b415799999b8a128170d1b20a6bc7e2de80a7d1a7d` |
-| `s4n72_receipts.py` | `e57cd326cd51dc8c99c51478ef7b9bf3474b3c421ec4d8d039e5f4da87a55990` |
-| `s4n72_run_all.sh` | `aad304ab17b8aa703c9479a8222fb71f6c4cf528a052a95ec81b356f355ac43f` |
+| `s4n72_project.sh`, kept as `../frozen/s4n72_project.sh.txt` | `534b2b26bc8f5ea913e2a1b415799999b8a128170d1b20a6bc7e2de80a7d1a7d` |
+| `s4n72_receipts.py` as it ran | `e57cd326cd51dc8c99c51478ef7b9bf3474b3c421ec4d8d039e5f4da87a55990` |
+| `s4n72_run_all.sh`, kept as `../frozen/s4n72_run_all.sh.txt` | `aad304ab17b8aa703c9479a8222fb71f6c4cf528a052a95ec81b356f355ac43f` |
+| `s4n72_project.py`, the port (after the review) | `b60e83d282767ed23e1d0459267ff8565d8b76e715105bf5cf65816fbfde31f5` |
+| `s4n72_run_all.py`, the port (after the review) | `6e46024abb660a85e53c37ce1fcd1d0731c99c5ec41de6c4a59f68de68b94f80` |
+| `s4n72_receipts.py` as kept, its docstring naming the port (after the review) | `ab9d1f4c929dd312963e058f529dc379f6b5f2b012a32ef295b0f427defc56cf` |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

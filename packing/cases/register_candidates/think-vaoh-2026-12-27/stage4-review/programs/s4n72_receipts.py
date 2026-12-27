@@ -1,11 +1,13 @@
 """Compare the batch's retained measurement receipts with this review's reruns of them.
 
-Decides nothing. ``s4n72_project.sh`` reruns ``devtools.contraction_margin`` and
-``devtools.measure_identity`` with the batch README's commands, except that it labels the
-registered certificate ``regularized``; this program maps the retained receipt's label for
-that certificate (read from the receipt itself: the ``against`` certificate in a contraction
-receipt, the ``evand-cert`` input in an identity receipt) to the rerun's, drops
-``cpu_seconds``, and reports whether the two are otherwise equal, with the paths that differ.
+Decides nothing. ``s4n72_project.py`` (the port of ``s4n72_project.sh``, the shell runner
+the review ran, whose text is kept as ``../frozen/s4n72_project.sh.txt``) reruns
+``devtools.contraction_margin`` and ``devtools.measure_identity`` with the batch README's
+commands, except that it labels the registered certificate ``regularized``; this program
+maps the retained receipt's label for that certificate (read from the receipt itself: the
+``against`` certificate in a contraction receipt, the ``evand-cert`` input in an identity
+receipt) to the rerun's, drops ``cpu_seconds``, and reports whether the two are otherwise
+equal, with the paths that differ.
 
 Usage::
 

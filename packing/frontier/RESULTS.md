@@ -2964,7 +2964,7 @@ The programs behind each result, by its cited evidence: who ran each check, how 
 - **T-533** — confirmed, independently re-implemented
   - `E-squares-project-regularized-n72-report`, the source’s own run: no program held
   - `E-squares-project-regularized-n72-exact-feasibility`, replayed here, reproduced with the producer’s code; full, 1 of 1: all walls and unordered square pairs in the retained packing: `V-sqpack-verify`, `V-check-rational-witness-independent` (first-party)
-  - `E-squares-project-regularized-n72-review-exact-feasibility`, replayed here, independently re-implemented, clean-room; full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate.: `V-squares-project-n72-review-exact` (first-party); `V-squares-project-n72-review-margin` (first-party, premises)
+  - `E-squares-project-regularized-n72-review-exact-feasibility`, replayed here, independently re-implemented, clean-room; full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate.: `V-squares-project-n72-review-exact` (first-party); `V-squares-project-n72-review-margin`, `V-squares-project-n72-review-novelty` (first-party, premises)
   - `E-squares-project-axis-regularizer-method`, the source’s own run: no verification code
 
 ## Next actions

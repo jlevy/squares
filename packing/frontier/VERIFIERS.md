@@ -25,7 +25,7 @@ second implementation agrees.
 
 ## The Short Version
 
-- **449** programs: **96** external and **353** first-party; **320** decide claims and **129** check premises.
+- **450** programs: **96** external and **354** first-party; **320** decide claims and **130** check premises.
 - **980** of **1367** evidence entries name the programs that verified them: 502 independently re-implemented, 379 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
 
 ## Programs
@@ -481,6 +481,7 @@ second implementation agrees.
 | [`V-de-winter-1368-source-solver`](#v-de-winter-1368-source-solver) | run.py | Joost de Winter | external | decides | 2 | 1 |
 | [`V-squares-project-n72-review-exact`](#v-squares-project-n72-review-exact) | s4n72_verify.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-squares-project-n72-review-margin`](#v-squares-project-n72-review-margin) | s4n72_margin.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-squares-project-n72-review-novelty`](#v-squares-project-n72-review-novelty) | s4n72_novelty.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -8616,7 +8617,7 @@ The stage 4 review's clean-room standard-library exact checker of T-533's regula
 - Versions run: this repository's commits, which Git holds
 - What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
 - Independence: its authors read mathematics, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, The producing adoption run (think-307l) and the import lane (lane-ac-1227) were Claude agents, and Bailey's issue says Claude did T-532's search; the prompt and the files are the review lane's own. Its authors read the certificate formats in the files themselves and the run's receipt, report, view and KKT point as data, and opened none of sqpack.verify, sqpack.witness, devtools.check_half_angle_area, Evan Daniel's verify_cert.py, solver or regularizer; a traceback printed four lines of devtools.check_rational_witness_independent's refusal of a center-basis input after this checker had written its receipts.
-- Note: Written and run on 27 December 2026 for docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, and kept, with everything it printed, in the think-vaoh-2026-12-27 batch packet's stage4-review/, whose programs/README.md gives the SHA-256 of each program as it ran. s4n72_identity.py, s4n72_kkt.py and s4n72_novelty.py, kept beside it, measure or check the record's novelty premises and decide nothing about the bound; s4n72_corners.py, s4n72_runmod.py, s4n72_project.sh, s4n72_receipts.py and s4n72_run_all.sh convert, run the project's checkers, compare receipts and drive the run. None of those is registered.
+- Note: Written and run on 27 December 2026 for docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, and kept, with everything it printed, in the think-vaoh-2026-12-27 batch packet's stage4-review/, whose programs/README.md gives the SHA-256 of each program as it ran. s4n72_margin.py and s4n72_novelty.py, kept beside it, check premises of the result's novelty and decide nothing about the bound; each is registered, as V-squares-project-n72-review-margin and V-squares-project-n72-review-novelty. s4n72_identity.py and s4n72_kkt.py measure and decide nothing; s4n72_corners.py, s4n72_runmod.py, s4n72_project.py, s4n72_receipts.py and s4n72_run_all.py convert, run the project's checkers, compare receipts and drive the run, the two runners being Python ports, made after the review, of the shell runners it ran, whose text is kept as stage4-review/frozen/s4n72_project.sh.txt and stage4-review/frozen/s4n72_run_all.sh.txt. None of those is registered.
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
@@ -8633,6 +8634,22 @@ The stage 4 review's clean-room exact computation of option D's comparison for T
 - What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
 - Independence: its authors read mathematics, specification, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, As V-squares-project-n72-review-exact's. The specification is the module docstring of devtools.contraction_margin, read with its import lines and not its implementation.
 - Note: Written and run on 27 December 2026 for the same review and kept beside s4n72_verify.py in the batch packet's stage4-review/; its receipt is out/margin.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
+
+### `V-squares-project-n72-review-novelty`
+
+**s4n72_novelty.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic, numerical-multiprecision
+
+The stage 4 review's clean-room scan of the record for T-533's novelty at 72 (think-vaoh), on main and the pull request's head, read as data: every blob of both trees streamed through git cat-file --batch, .gz and .xz decompressed, and searched for the side's numerator, its decimal to 21 places and its 16- and 14-place ceilings; every case record's front matter read with PyYAML's safe loader and each verified and reported upper bound compared with the side, exactly for integers, fractions and decimals, by its stated isolating interval for a root form and at 60 digits for a closed form in square roots; and the register entries at 72 and the upper-bound, optimality and exact-side entries at 73 to 81 listed. It checks the premises that no earlier certificate states the side, that no larger count's verified upper bound lies at or below it and that no smaller count's lies above it, and decides nothing about the bound, which s4n72_verify.py decides.
+
+- Source: [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_novelty.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_novelty.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, As V-squares-project-n72-review-exact's. It reads the repository's records at both revisions as data, through git, and imports none of the project's code.
+- Note: Written and run on 27 December 2026 for the same review and kept beside s4n72_verify.py in the batch packet's stage4-review/; its receipt is out/novelty.json.
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
