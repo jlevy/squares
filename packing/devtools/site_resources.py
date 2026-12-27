@@ -820,6 +820,30 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " (T-453, V3/C3, #1328)."
         ),
     ),
+    (
+        "https://github.com/ender-bailey/square-packing-results",
+        "Ender Bailey",
+        (
+            "Exact rational packing and kernel-checked Lean 4 formalization for s(72) below "
+            "the grid (T-532, T-536, V3/C3, #1467), plus lean-general and lean-42."
+        ),
+    ),
+    (
+        "https://github.com/Kleddamag/seventeen-squares-lean",
+        "Marc Leonard Overbeck",
+        (
+            "Kernel-checked Lean 4 formalization without native_decide of s(17) optimality and "
+            "the 6-DOF optimal-packing family allBest (T-537, V3/C3, #1464)."
+        ),
+    ),
+    (
+        "https://github.com/Kleddamag/nineteen-squares-lean",
+        "Marc Leonard Overbeck",
+        (
+            "Kernel-checked Lean 4 formalization without native_decide of s(19) = 3 + 4√2/3 "
+            "and coordinate-free Euclidean isometry equivalence (T-538, V3/C3, #1465)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.
@@ -1216,7 +1240,34 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Ender Bailey",
         (
             "Exact rational upper bound s(72) <= 8.999562863581, 4.37e-4 below the 9 x 9 grid "
-            "(T-532, V3/C3)."
+            "(T-532, T-536, V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1440",
+        "Issue #1440: n = 5 global uniqueness",
+        "Mohsen Karimi",
+        (
+            "Global uniqueness of Göbel's optimal five-square packing at s(5) = 2 + 1/√2 "
+            "via central disk and quadrant pigeonhole (T-539, V3/C2)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1453",
+        "Issue #1453: strict lower bounds at n = 281, 315, 316",
+        "Joost de Winter",
+        (
+            "Exact-integer rational-board area-and-line cover lower bounds at n = 281, 315, "
+            "and 316 (T-535, V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1454",
+        "Issue #1454: eight lower bounds at n = 52..90",
+        "Joost de Winter",
+        (
+            "Symmetric 1D line-segment measure lower bounds raising n = 52, 53, 54, 56, 73, "
+            "88, 89, and 90 (T-534, V3/C3)."
         ),
     ),
 )

@@ -776,7 +776,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/167.html | cases/167.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/168.html | cases/168.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/169.html | cases/169.html | record | overview | 2026-10-03 | 2026-12-24 | live |
-| cases/17.html | cases/17.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/17.html | cases/17.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/170.html | cases/170.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/171.html | cases/171.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/172.html | cases/172.html | record | overview | 2026-10-03 | 2026-12-24 | live |
@@ -798,7 +798,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/187.html | cases/187.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/188.html | cases/188.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/189.html | cases/189.html | record | overview | 2026-10-03 | 2026-12-24 | live |
-| cases/19.html | cases/19.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/19.html | cases/19.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/190.html | cases/190.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/191.html | cases/191.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/192.html | cases/192.html | record | overview | 2026-10-03 | 2026-12-24 | live |
@@ -898,9 +898,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/277.html | cases/277.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/278.html | cases/278.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/279.html | cases/279.html | record | overview | 2026-10-03 | 2026-12-24 | live |
-| cases/28.html | cases/28.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/28.html | cases/28.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/280.html | cases/280.html | record | overview | 2026-10-03 | 2026-12-24 | live |
-| cases/281.html | cases/281.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/281.html | cases/281.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/282.html | cases/282.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/283.html | cases/283.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/284.html | cases/284.html | record | overview | 2026-10-03 | 2026-12-24 | live |
@@ -938,8 +938,8 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/312.html | cases/312.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/313.html | cases/313.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/314.html | cases/314.html | record | overview | 2026-10-03 | 2026-12-24 | live |
-| cases/315.html | cases/315.html | record | overview | 2026-10-03 | 2026-12-24 | live |
-| cases/316.html | cases/316.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/315.html | cases/315.html | record | overview | 2026-10-03 | 2026-12-27 | live |
+| cases/316.html | cases/316.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/317.html | cases/317.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/318.html | cases/318.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/319.html | cases/319.html | record | overview | 2026-10-03 | 2026-12-24 | live |
@@ -1142,7 +1142,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/497.html | cases/497.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/498.html | cases/498.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/499.html | cases/499.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/5.html | cases/5.html | record | overview | 2026-10-03 | 2026-12-10 | live |
+| cases/5.html | cases/5.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/50.html | cases/50.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/500.html | cases/500.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/501.html | cases/501.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1165,7 +1165,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/517.html | cases/517.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/518.html | cases/518.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/519.html | cases/519.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/52.html | cases/52.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/52.html | cases/52.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/520.html | cases/520.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/521.html | cases/521.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/522.html | cases/522.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1176,7 +1176,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/527.html | cases/527.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/528.html | cases/528.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/529.html | cases/529.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/53.html | cases/53.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/53.html | cases/53.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/530.html | cases/530.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/531.html | cases/531.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/532.html | cases/532.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1187,7 +1187,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/537.html | cases/537.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/538.html | cases/538.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/539.html | cases/539.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/54.html | cases/54.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/54.html | cases/54.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/540.html | cases/540.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/541.html | cases/541.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/542.html | cases/542.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1209,7 +1209,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/557.html | cases/557.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/558.html | cases/558.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/559.html | cases/559.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/56.html | cases/56.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/56.html | cases/56.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/560.html | cases/560.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/561.html | cases/561.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/562.html | cases/562.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1398,7 +1398,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/727.html | cases/727.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/728.html | cases/728.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/729.html | cases/729.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/73.html | cases/73.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/73.html | cases/73.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/730.html | cases/730.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/731.html | cases/731.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/732.html | cases/732.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1564,7 +1564,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/877.html | cases/877.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/878.html | cases/878.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/879.html | cases/879.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/88.html | cases/88.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/88.html | cases/88.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/880.html | cases/880.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/881.html | cases/881.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/882.html | cases/882.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1575,7 +1575,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/887.html | cases/887.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/888.html | cases/888.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/889.html | cases/889.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/89.html | cases/89.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/89.html | cases/89.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/890.html | cases/890.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/891.html | cases/891.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/892.html | cases/892.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -1587,7 +1587,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/898.html | cases/898.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/899.html | cases/899.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/9.html | cases/9.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/90.html | cases/90.html | record | overview | 2026-10-03 | 2026-12-24 | live |
+| cases/90.html | cases/90.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/900.html | cases/900.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/901.html | cases/901.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/902.html | cases/902.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -2318,7 +2318,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-462.html | result/t-462.html | result | overview | 2026-12-23 | 2026-12-23 | live |
 | result/t-463.html | result/t-463.html | result | overview | 2026-12-23 | 2026-12-23 | live |
 | result/t-464.html | result/t-464.html | result | overview | 2026-12-23 | 2026-12-23 | live |
-| result/t-465.html | result/t-465.html | result | overview | 2026-12-23 | 2026-12-23 | live |
+| result/t-465.html | result/t-465.html | result | overview | 2026-12-23 | 2026-12-27 | live |
 | result/t-466.html | result/t-466.html | result | overview | 2026-12-23 | 2026-12-23 | live |
 | result/t-467.html | result/t-467.html | result | overview | 2026-12-23 | 2026-12-23 | live |
 | result/t-468.html | result/t-468.html | result | overview | 2026-12-23 | 2026-12-23 | live |
@@ -2387,6 +2387,12 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-531.html | result/t-531.html | result | overview | 2026-12-25 | 2026-12-25 | live |
 | result/t-532.html | result/t-532.html | result | overview | 2026-12-27 | 2026-12-27 | live |
 | result/t-533.html | result/t-533.html | result | overview | 2026-12-27 | 2026-12-27 | live |
+| result/t-534.html | result/t-534.html | result | overview | 2026-12-27 | 2026-12-27 | live |
+| result/t-535.html | result/t-535.html | result | overview | 2026-12-27 | 2026-12-27 | live |
+| result/t-536.html | result/t-536.html | result | overview | 2026-12-27 | 2026-12-27 | live |
+| result/t-537.html | result/t-537.html | result | overview | 2026-12-27 | 2026-12-27 | live |
+| result/t-538.html | result/t-538.html | result | overview | 2026-12-27 | 2026-12-27 | live |
+| result/t-539.html | result/t-539.html | result | overview | 2026-12-27 | 2026-12-27 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |
@@ -2474,6 +2480,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | papers/n11-threshold-bound-review.html | 900,000 | The 401-formula review measures 823,322 bytes after sharing font geometry. Its 842,245-byte edition passed three-run desktop/mobile, light/dark and no-JS checks with CLS ≤0.050 and LCP ≤836 ms. The ceiling leaves headroom above the measured edition. |
 | result/t-003.html | 325,000 | Measured 302,633 bytes locally on 24 December 2026 after the T-477..T-529 historical literature backfill (think-pz9e); ceiling set to 325,000 (22,367 bytes headroom, well below the two-megabyte hard limit). |
 | result/t-007.html | 1,340,000 | Complete broad scope history and prepared exact bounds measure 711,115 bytes. Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run 44221820600), and 811,974 once T-314 to T-326 (#1009) are listed at their thirteen counts (run 44221608402), about 1.3 KB a result, past the 800,000 ceiling, so the ceiling moves to 850,000 as a measured choice, room for about 29 more listed results. On 7 December 2026, once T-347 to T-354 (#1135) are listed at their eight counts, hosted run 47770935477 measures 851,590 bytes, past 850,000, so the ceiling moves to 900,000 as a measured choice, room for about 37 more listed results at 1.3 KB. On 7 December 2026, once Wave B (T-372 to T-375) joins the register, hosted run 47907146488 measures 900,587 bytes, past 900,000, so the ceiling moved to 950,000 as a measured choice, leaving 49,413 bytes of headroom. On 15 December 2026, once Wave 2B (T-398 to T-402) joins the register, hosted CI on PR #1256 measures 955,789 bytes, past 950,000, so the ceiling moved to 1,000,000 as a measured choice, leaving 44,211 bytes of headroom. On 19 December 2026, once T-424..T-429 (s(k^2 - 6) = k family and n = 106) join the register, hosted CI on PR #1340 measures 1,017,626 bytes (ceiling 1,050,000); Wave 2B (T-436..T-444) measures 1,044,875 bytes locally (ceiling 1,100,000). On 23 December 2026, once Wave 5B (T-463..T-468) joins the register, it measures 1,108,668 bytes locally, so the ceiling moves to 1,150,000 as a measured choice leaving 41,332 bytes of headroom. Those are byte measurements only; the timing is owed under think-v4me. |
+| result/t-016.html | 400,000 | The Nagamochi 2005 whole-corpus lower-bound result fragment renders links and standing rows across the entire frontier; measured 305,181 bytes in hosted CI (PR #1477, 27 December 2026) after Wave 6 PR 1 added T-534..T-539, crossing the 300,000-byte default result-fragment budget. Raising the ceiling to 400,000 leaves headroom for subsequent Wave 6 registrations while staying well under the 2,000,000-byte hard limit; byte measurement only. |
 | result/t-019.html | 455,000 | Complete broad scope history and prepared exact bounds measure 299,697 bytes on main on 4 November 2026, 303 under the 300,000 result budget, and 300,264 once T-233 joined the results its counts rest on (n = 19): moving the ceiling to 350,000. On 19 December 2026, once T-424..T-429 join the register, the page measures 348,335 bytes (1,665 bytes under 350,000), so the ceiling moves to 390,000 as a measured choice leaving 41,665 bytes of headroom. Its timing was not re-measured; result/t-046.html's growth of the same kind is think-rp0d. |
 | result/t-045.html | 430,000 | Broad lower-bound scope history and prepared exact bounds measure 302,367 bytes in hosted CI on 15 December 2026 (PR #1268) once Wave 4 registers T-417..T-423 and promotes T-397 across its counts (ceiling 350,000), and 353,118 bytes locally on 23 December 2026 once Wave 5B registers T-463..T-468 across its counts, so the ceiling moves to 390,000 as a measured choice leaving 36,882 bytes of headroom. Byte measurement only; timing is owed under think-v4me. |
 | result/t-046.html | 700,000 | Complete broad scope history and prepared exact bounds measure 355,078 bytes. On 31 October 2026 the page measures 401,561 bytes, past the 400,000 ceiling with T-252 listed at n = 44 among its 48 counts' register results; the ceiling moves to 450,000 as a measured choice, about 30 more listed results at 1.5 KB each. On 10 December 2026, once T-382 through T-386 joined the register (PR #1190 overview CI), the page measures 454,567 bytes, past 450,000, so the ceiling moved to 500,000 and then 540,000. On 23 December 2026, once Wave 5B (T-463..T-468) joins its counts, it measures 557,535 bytes locally, so the ceiling moves to 595,000 as a measured choice leaving 37,465 bytes of headroom. Its timing was not re-measured. How the page scales is think-rp0d. |

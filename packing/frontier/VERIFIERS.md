@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **450** programs: **96** external and **354** first-party; **320** decide claims and **130** check premises.
-- **980** of **1367** evidence entries name the programs that verified them: 502 independently re-implemented, 379 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
+- **455** programs: **100** external and **355** first-party; **325** decide claims and **130** check premises.
+- **987** of **1380** evidence entries name the programs that verified them: 502 independently re-implemented, 385 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 32 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -482,6 +482,11 @@ second implementation agrees.
 | [`V-squares-project-n72-review-exact`](#v-squares-project-n72-review-exact) | s4n72_verify.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-squares-project-n72-review-margin`](#v-squares-project-n72-review-margin) | s4n72_margin.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-squares-project-n72-review-novelty`](#v-squares-project-n72-review-novelty) | s4n72_novelty.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-ffmeat-1357-lean-replay`](#v-ffmeat-1357-lean-replay) | Lean 4.36.0 kernel and native_decide replay of FFMeat/packing-28-unit-squares | FFMeat | external | decides | 1 | 1 |
+| [`V-de-winter-1454-line-checkers`](#v-de-winter-1454-line-checkers) | verify.py | Joost de Winter | external | decides | 1 | 1 |
+| [`V-de-winter-1453-cover-replay`](#v-de-winter-1453-cover-replay) | verifier/verify.py | Joost de Winter | external | decides | 1 | 1 |
+| [`V-wave6-lean-4-36-kernel`](#v-wave6-lean-4-36-kernel) | Lean 4.36.0 kernel (lake build) and leanchecker | Lean FRO | external | decides | 3 | 3 |
+| [`V-karimi-1440-proof-audit`](#v-karimi-1440-proof-audit) | Stage 4 line-by-line analytic proof audit of jlevy/squares#1440 | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -8654,6 +8659,75 @@ The stage 4 review's clean-room scan of the record for T-533's novelty at 72 (th
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
+
+### `V-ffmeat-1357-lean-replay`
+
+**Lean 4.36.0 kernel and native_decide replay of FFMeat/packing-28-unit-squares** · FFMeat · external · decides · Lean 4 · proof-assistant-checked
+
+Lean 4.36.0 build of FFMeat/packing-28-unit-squares (jlevy/squares#1357, MIT licence) replayed here in PR #1409 (18.28 CPU-h total): all 86/86 proof modules checked in Lean's kernel on standard axioms only, plus all 27/27 decide +native evaluations replayed to true with byte-identical module hashes and matching 30-name axiom list.
+
+- Source: [`docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md`](../../docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md), [`packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/summary.json`](../../packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/summary.json)
+- Versions run: SHA-256 `95b6d959a67a…`, revision `d0f86062` (Retained summary.json receipt for the full PR)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n028-ffmeat-1357-lean-full-replay` | replayed here | reproduced with the producer’s code | full, 27 of 27: All 86/86 kernel-checked Lean proof modules and all 27/27 decide +native evaluations in FFMeat/packing-28-unit-squares (PR | T-465 |
+
+### `V-de-winter-1454-line-checkers`
+
+**verify.py, src/check.cpp, and src/cross.cpp** · Joost de Winter · external · decides · C++, Python · interval-certified
+
+External exact-integer 1D line-segment lower-bound verifiers in JoostdeWinter/square-packing@5ccd72bb7602 (lower_bounds_dec22_lines/, MIT, jlevy/squares#1454): 64-bit SIMD check.cpp (299 lines) and __int128 scalar cross.cpp (122 lines), audited line by line and replayed locally across all 8 counts (n = 52..90) under Apple Clang including -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error with all damage controls refused on both binaries.
+
+- Source: [`packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp`](../../packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp), [`packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/cross.cpp`](../../packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/cross.cpp), [`packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/review-2026-12-27/verify-cross.log`](../../packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/review-2026-12-27/verify-cross.log)
+- Versions run: SHA-256 `f9c5616eae49…`, revision `5ccd72bb7602` (Retained src/check.cpp from JoostdeWinter/square-packing lower_bounds_dec22_lines/ (MIT) replayed alongside cross.cpp under Apple Clang UBSan.)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1454-lower-replay` | replayed here | reproduced with the producer’s code | full, 8 of 8: All 8 line-segment lower-bound witnesses (n = 52, 53, 54, 56, 73, 88, 89, 90) replayed on both check.cpp and cross.cpp under Apple Clang including UBSan and damaged controls. | T-534 |
+
+### `V-de-winter-1453-cover-replay`
+
+**verifier/verify.py, verifier/src/replay.c, and n316/verify.py** · Joost de Winter · external · decides · C, Python · interval-certified
+
+External exact-integer area-and-line cover verifier in JoostdeWinter/square-packing@4d6eee8452be (three_lower_bounds_dec25/, MIT, jlevy/squares#1453), audited line by line across cover.h, replay.c, and audit.py and replayed locally with Apple Clang --strict (-fsanitize=undefined,bounds -fsanitize-undefined-trap-on-error) across s(281), s(315), and s(316) with 0 open boxes, clean-room exact mass and upright verification, and 3/3 direct C negative controls refused.
+
+- Source: [`packing/resources/web/de-winter-three-lower-bounds-2026-12-25/source/three_lower_bounds_dec25/verifier/src/cover.h`](../../packing/resources/web/de-winter-three-lower-bounds-2026-12-25/source/three_lower_bounds_dec25/verifier/src/cover.h), [`packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/s315-guided-audit-second-check.log`](../../packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/s315-guided-audit-second-check.log)
+- Versions run: SHA-256 `183a799b9b5c…`, revision `4d6eee8452be` (Retained verifier/src/cover.h from JoostdeWinter/square-packing three_lower_bounds_dec25/ (MIT); large guide.xz files pinned by SHA-256 outside Git under OR-18.)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1453-lower-replay` | replayed here | reproduced with the producer’s code | full, 3 of 3: All 3 strict lower-bound covers (n = 281, 315, 316) replayed under Apple Clang --strict with 0 open boxes, clean-room exact mass/upright checks, and 3/3 direct C negative controls. | T-535 |
+
+### `V-wave6-lean-4-36-kernel`
+
+**Lean 4.36.0 kernel (lake build) and leanchecker** · Lean FRO · external · decides · Lean 4 · proof-assistant-checked
+
+Lean 4.36.0 kernel typechecker and standalone leanchecker re-verifier executed locally on macOS arm64 against Mathlib fc4f59e577 for kernel-only formalizations with zero native_decide and standard axioms [propext, Classical.choice, Quot.sound] only: #1467 (Packings.N072.packs), #1464 (Seventeen.Main.goal and allBest), and #1465 (Nineteen.Main.goal and Own.goal_iff).
+
+- Source: [`docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md`](../../docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md), [`packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log`](../../packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log)
+- Versions run: SHA-256 `7ff1241f17b9…`, revision `fc4f59e577` (Retained lean-builds-summary.log receipt for isolated Lean 4.36.0 lake build and standalone leanchecker runs on)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-bailey-1467-n72-lean-replay` | replayed here | reproduced with the producer’s code | full, 1 of 1: Complete Lean 4.36.0 lake build and standalone leanchecker re-verification of Packings.N072.packs on standard axioms only. | T-536 |
+| `E-kleddamag-1464-n17-lean-replay` | replayed here | reproduced with the producer’s code | full, 148 of 148: Complete Lean 4.36.0 lake build (6,526 jobs) and standalone leanchecker re-verification across all Seventeen/*.lean modules for goal and allBest on standard axioms only. | T-537 |
+| `E-kleddamag-1465-n19-lean-replay` | replayed here | reproduced with the producer’s code | full, 201 of 201: Complete Lean 4.36.0 lake build (6,676 jobs) and standalone leanchecker re-verification across all Nineteen/*.lean modules for goal and Own.goal_iff on standard axioms only. | T-538 |
+
+### `V-karimi-1440-proof-audit`
+
+**Stage 4 line-by-line analytic proof audit of jlevy/squares#1440** · Squares Project (Levy) · first-party · decides · prose · proof-audited
+
+Line-by-line mathematical audit of Mohsen Karimi's 12-page preprint (Theorem 2, Proposition 4, Lemmas 5-6, Theorem 7) and the 1-page elementary inscribed-square companion proof Squares-1440.2.pdf (Steps 01-03), establishing global uniqueness of Göbel's optimal five-square packing at s(5) = 2 + 1/sqrt(2) at V3/C2.
+
+- Source: [`docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md`](../../docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md`](../../docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md)
+- Independence: its authors read mathematics; it shares none of the producer’s code; written by Gemini (Google DeepMind) (Wave 6 Stage 4 line-by-line proof audit lane (think-752p)), with its own prompt and code; authorship in common with the producer’s: none, Producer used OpenAI ChatGPT; this Stage 4 audit was conducted independently on Gemini from the two attached PDFs.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karimi-1440-n5-proof-audit` | audited here | not applicable | full: Complete line-by-line audit of Karimi’s 12-page preprint (Theorem 2, Proposition 4, Lemmas 5-6, Theorem 7) and the 1-page elementary inscribed-square proof Squares-1440.2.pdf covering all radii r > 0. | T-539 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

@@ -40,6 +40,17 @@ REGISTRATION_DATE = "2026-12-17"
 HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
+    "result/t-016.html": (
+        400_000,
+        (
+            "The Nagamochi 2005 whole-corpus lower-bound result fragment renders links and "
+            "standing rows across the entire frontier; measured 305,181 bytes in hosted CI "
+            "(PR #1477, 27 December 2026) after Wave 6 PR 1 added T-534..T-539, crossing "
+            "the 300,000-byte default result-fragment budget. Raising the ceiling to 400,000 "
+            "leaves headroom for subsequent Wave 6 registrations while staying well under "
+            "the 2,000,000-byte hard limit; byte measurement only."
+        ),
+    ),
     "asymptotics.html": (
         1_100_000,
         (

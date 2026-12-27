@@ -17510,6 +17510,157 @@ sources:
     with the maintained sharp controls and the #1318 clean-room verifier, 4.371e-4 below
     the 9 x 9 grid; adopted as the house at 72 on 27 December 2026 (think-307l), in both
     upper lanes of the case record. The commits past the pin are think-h7gv's.
+- id: de-winter-1454-eight-lower-bounds-2026-12-25
+  title: Joost de Winter’s eight line-segment lower bounds at n = 52..90 (issue 1454)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1454
+  local: resources/web/de-winter-eight-lower-bounds-2026-12-25/
+  source_key: '[de Winter eight lower bounds 2026-12-25]'
+  scope:
+    n_values:
+    - 52
+    - 53
+    - 54
+    - 56
+    - 73
+    - 88
+    - 89
+    - 90
+  reviewed: '2026-12-27'
+  source_date: '2026-12-25'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-eight-lower-bounds-2026-12-25/README.md
+  - docs/project/reviews/review-2026-12-27-de-winter-1454-eight-lower-bounds.md
+  evidence:
+  - E-de-winter-1454-lower-report
+  - E-de-winter-1454-lower-replay
+  notes: >-
+    T-534 (n = 52, 53, 54, 56, 73, 88, 89, 90; V3/C3, S3): symmetric 1D line-segment
+    lower bounds replayed locally on check.cpp and cross.cpp under Apple Clang UBSan
+    with all damage controls refused; raises both verified and reported lower lanes.
+- id: de-winter-1453-three-lower-bounds-2026-12-25
+  title: Joost de Winter’s strict lower bounds at n = 281, 315 and 316 (issue 1453)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1453
+  local: resources/web/de-winter-three-lower-bounds-2026-12-25/
+  source_key: '[de Winter three lower bounds 2026-12-25]'
+  scope:
+    n_values:
+    - 281
+    - 315
+    - 316
+  reviewed: '2026-12-27'
+  source_date: '2026-12-25'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-three-lower-bounds-2026-12-25/README.md
+  - docs/project/reviews/review-2026-12-27-de-winter-1453-three-lower-bounds.md
+  evidence:
+  - E-de-winter-1453-lower-report
+  - E-de-winter-1453-lower-replay
+  notes: >-
+    T-535 (n = 281, 315, 316; V3/C3, S3): strict rational-board grid-line cover lower
+    bounds replayed locally under Apple Clang --strict with 0 open boxes, clean-room
+    mass/upright verification, and 3/3 direct C negative controls refused; raises both
+    lower lanes across all three cases.
+- id: kleddamag-1464-s17-lean-2026-12-26
+  title: Marc Leonard Overbeck’s kernel-checked Lean 4 formalization of s(17) and allBest (issue 1464)
+  role: source-repository
+  url: https://github.com/Kleddamag/seventeen-squares-lean/tree/a10c84f6794ab8b398bc09aa08c7849a20bdb4a2
+  local: resources/web/wave6-lean-formalizations-review-2026-12-27/
+  source_key: '[Kleddamag s17 Lean 2026-12-26]'
+  scope:
+    n_values:
+    - 17
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+  evidence:
+  - E-kleddamag-1464-n17-lean-report
+  - E-kleddamag-1464-n17-lean-replay
+  notes: >-
+    T-537 (n = 17; V3/C3, S4): kernel-checked Lean 4.36.0 formalization of Bidwell
+    optimality and 6-DOF allBest without native_decide, rebuilt and re-verified by
+    leanchecker locally under owner narrow exception A4 (think-v5er, think-pprr)
+    without reopening #557.
+- id: kleddamag-1465-s19-lean-2026-12-26
+  title: Marc Leonard Overbeck’s kernel-checked Lean 4 formalization of s(19) (issue 1465)
+  role: source-repository
+  url: https://github.com/Kleddamag/nineteen-squares-lean/tree/0903f2fdf2b1464f74a7b4130f057431fe030f11
+  local: resources/web/wave6-lean-formalizations-review-2026-12-27/
+  source_key: '[Kleddamag s19 Lean 2026-12-26]'
+  scope:
+    n_values:
+    - 19
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+  evidence:
+  - E-kleddamag-1465-n19-lean-report
+  - E-kleddamag-1465-n19-lean-replay
+  notes: >-
+    T-538 (n = 19; V3/C3, S4): kernel-checked Lean 4.36.0 formalization of Wainwright
+    optimality s(19) = 3 + 4*sqrt(2)/3 and coordinate-free isometry equivalence
+    Own.goal_iff without native_decide, rebuilt and re-verified by leanchecker locally.
+- id: bailey-1467-n72-lean-2026-12-26
+  title: Ender Bailey’s Lean 4 formalization of s(72) ≤ 8.999562863581 (issue 1467)
+  role: source-repository
+  url: https://github.com/ender-bailey/square-packing-results/tree/50b18cdae2e1aac9221c0ec362d213eafeb172c5/lean
+  local: resources/web/wave6-lean-formalizations-review-2026-12-27/
+  source_key: '[Bailey issue 1467 n72 Lean 2026-12-26]'
+  scope:
+    n_values:
+    - 72
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+  evidence:
+  - E-bailey-1467-n72-lean-report
+  - E-bailey-1467-n72-lean-replay
+  notes: >-
+    T-536 (n = 72; V3/C3, S3): kernel-checked Lean 4.36.0 formalization of T-532's
+    sub-grid packing (Packings.N072.packs) without native_decide, rebuilt and
+    re-verified by leanchecker locally; settles #1467 n72-lean-statement.
+- id: karimi-1440-n5-uniqueness-2026-12-24
+  title: Mohsen Karimi’s global uniqueness proof for five unit squares (issue 1440)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1440
+  local: resources/web/karimi-1440-n5-uniqueness-2026-12-24/
+  source_key: '[Karimi n5 uniqueness 2026-12-24]'
+  scope:
+    n_values:
+    - 5
+  reviewed: '2026-12-27'
+  source_date: '2026-12-24'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md
+  evidence:
+  - E-karimi-1440-n5-report
+  - E-karimi-1440-n5-proof-audit
+  notes: >-
+    T-539 (n = 5; V3/C2, S3): global uniqueness proof for Gobel's optimal five-square
+    packing at s(5) = 2 + 1/sqrt(2); both PDFs fetched locally and audited line by
+    line, with zero third-party PDF bytes retained in Git under OR-18.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

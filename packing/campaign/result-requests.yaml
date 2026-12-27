@@ -52914,6 +52914,10 @@ issues:
     - T-465
     validation:
     - think-94pq
+    evidence:
+    - E-n028-ffmeat-1357-lean-report
+    - E-n028-ffmeat-1357-lean-partial-replay
+    - E-n028-ffmeat-1357-lean-full-replay
   - key: n28-uniqueness-and-stability
     claim: The minimizer at 28 is unique up to board symmetry and relabeling, sixteen tiles parallel to
       the board and twelve at inclination 2 arctan t, with a quantitative stability bound through side
@@ -52923,28 +52927,25 @@ issues:
     - T-465
     validation:
     - think-94pq
+    evidence:
+    - E-n028-ffmeat-1357-lean-report
+    - E-n028-ffmeat-1357-lean-partial-replay
+    - E-n028-ffmeat-1357-lean-full-replay
   - key: review-answers-v1-1-2026-12-26
-    claim: >-
-      The author's comment of 26 December 2026 answers the four questions of the stage 4
-      review: tag v1.0 marks the reviewed revision d0f86062 and the MIT licence was added in
-      c3952fcc; version 1.1 (88a67e21, tag v1.1) removes the memory limits from the Lean
-      check, Global.AllMasks having needed 4.9 GB on Linux; lean/candidates.py, now in the
-      repository, writes ContactData.lean and DualData.lean from the contact rows in stress.py
-      and the multipliers in proof/stress.json; and the row numbers in proof/stress.json start
-      at 0 and follow the order of contactHints. It states that the Lean proof files are those
-      of the reviewed revision, that the full check of version 1.1 passed on Linux with all 27
-      evaluations returning true and the same 30 axioms, and that both C++ programs reproduced
-      the published ledgers.
+    claim: 'The author''s comment of 26 December 2026 answers the four questions of the stage 4 review:
+      tag v1.0 marks the reviewed revision d0f86062 and the MIT licence was added in c3952fcc; version
+      1.1 (88a67e21, tag v1.1) removes the memory limits from the Lean check, Global.AllMasks having needed
+      4.9 GB on Linux; lean/candidates.py, now in the repository, writes ContactData.lean and DualData.lean
+      from the contact rows in stress.py and the multipliers in proof/stress.json; and the row numbers
+      in proof/stress.json start at 0 and follow the order of contactHints. It states that the Lean proof
+      files are those of the reviewed revision, that the full check of version 1.1 passed on Linux with
+      all 27 evaluations returning true and the same 30 axioms, and that both C++ programs reproduced
+      the published ledgers.'
     source: https://github.com/jlevy/squares/issues/1357#issuecomment-8090726845
-    not_registered: >-
-      No new bound or value: answers to the review's questions and a second complete build by
-      the author, both about T-465, whose stage 4 review on main read the proof and, with its
-      addendum of 24 December, replayed all 27 evaluations, each returning true. Read here
-      from the repository, running nothing: tag v1.0 is d0f86062, tag v1.1 is 88a67e21, and
-      no Lean file differs between them. Whether the second build and the answers become an
-      evidence update on T-465 is think-94pq's.
-    queued: true
-    bead: think-94pq
+    register:
+    - T-465
+    evidence:
+    - E-n028-ffmeat-1357-lean-full-replay
   beads:
   - think-94pq
   - think-9s5t
@@ -52983,8 +52984,8 @@ issues:
     beads:
     - think-94pq
     outdated:
-    - 'lists resolving licence terms (F4) among what remains for T-465; FFMeat added an MIT licence
-      at c3952fcc, and T-465''s next_rung no longer names the step'
+    - lists resolving licence terms (F4) among what remains for T-465; FFMeat added an MIT licence at
+      c3952fcc, and T-465's next_rung no longer names the step
   - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8074991262
     date: '2026-12-25'
     by: jlevy
@@ -53005,9 +53006,9 @@ issues:
     corrects:
     - https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
     outdated:
-    - 'that replaying the remaining 18 of the 27 decide +native evaluations was still queued for
-      T-465; the addendum of 24 December 2026 to the stage 4 review (#1409) reports all 18
-      replayed, each returning true, as the author''s comment of 26 December points out'
+    - that replaying the remaining 18 of the 27 decide +native evaluations was still queued for T-465;
+      the addendum of 24 December 2026 to the stage 4 review (#1409) reports all 18 replayed, each returning
+      true, as the author's comment of 26 December points out
   - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8114418506
     date: '2026-12-27'
     by: jlevy
@@ -53060,12 +53061,12 @@ issues:
     packing and a centre-only stability statement. The method of marks and pairwise exclusion is cited
     by #1363 and #1373 as theirs.
 
-    Open for the owner in think-94pq, not decided. Credit: the account name FFMeat as the credit
-    name, with Ellsworth kept for the packing. The rung of a native-evaluation Lean theorem. What
-    may be retained from a repository with no licence file. Whether uniqueness and stability are
-    recorded, and as what kind. The blind stage 4 review is think-9s5t''s (lane-r1357); it is on
-    main, as the note below records. Since then #1392 has registered both results as T-465, at
-    V0/C1, and set triage done; this note does not say which of these questions that settles.
+    Open for the owner in think-94pq, not decided. Credit: the account name FFMeat as the credit name,
+    with Ellsworth kept for the packing. The rung of a native-evaluation Lean theorem. What may be retained
+    from a repository with no licence file. Whether uniqueness and stability are recorded, and as what
+    kind. The blind stage 4 review is think-9s5t''s (lane-r1357); it is on main, as the note below records.
+    Since then #1392 has registered both results as T-465, at V0/C1, and set triage done; this note does
+    not say which of these questions that settles.
 
     The stage 4 blind review is on main, recorded here on 23 December 2026 (think-imeh): docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
     (lane-r1357, think-9s5t; receipts in packing/resources/web/ffmeat-1357-review-2026-12-23/), merged
@@ -53108,222 +53109,200 @@ issues:
     and by monotonicity the claim would raise the verified lower bound at 29 (F9). It puts a full replay
     of the 27 at the order of 11 to 15 CPU-hours on its machine as loaded.
 
-    It registers nothing. When this note was written, on 23 December 2026 before #1392, triage was
-    pending, the two results were queued on think-94pq, and every owner question was open, the
-    review''s seven among them: the evidence class of a lower bound whose finite facts are compiled
-    evaluations, whether the full replay is ordered and whether a second route is wanted first,
-    credit, whether uniqueness and stability are recorded, the consequences at 29 and for the upper
-    bound''s form, the licence, and whether the tracked replay of T-192 (#780) lapses. Planned work
-    and no result: a replay of the remaining 18 evaluations is planned; it has no bead yet and
-    nothing here rests on it. Since then #1392 has registered both results as T-465, at V0/C1, and
-    set triage done; this note does not say which of the questions that settles.
+    It registers nothing. When this note was written, on 23 December 2026 before #1392, triage was pending,
+    the two results were queued on think-94pq, and every owner question was open, the review''s seven
+    among them: the evidence class of a lower bound whose finite facts are compiled evaluations, whether
+    the full replay is ordered and whether a second route is wanted first, credit, whether uniqueness
+    and stability are recorded, the consequences at 29 and for the upper bound''s form, the licence, and
+    whether the tracked replay of T-192 (#780) lapses. Planned work and no result: a replay of the remaining
+    18 evaluations is planned; it has no bead yet and nothing here rests on it. Since then #1392 has registered
+    both results as T-465, at V0/C1, and set triage done; this note does not say which of the questions
+    that settles.
 
     Stage 5 registration (23 December 2026, Wave 5B): registered at V0/C1 (S5) as T-465 (FFMeat after
     David Ellsworth, updating reported_status and reported_lower_bound on packing/frontier/n-028.md while
     keeping status: open and verified_lower_bound at T-440). Remaining 18/27 decide +native evaluations
     (~11 to 15 CPU-h) and explicit open-source licence (F4) tracked under think-94pq.
 
-    The project''s reply of 23 December 2026 (17:00:53Z, issuecomment-8001286391) was posted from
-    the jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did
-    not write it; read_through moves to it. As it states: "Registered at **V0/C1** (**S5**) and live
-    on SquareMath as **T-465** (**PR #1392**, crediting `FFMeat` after David Ellsworth)", with links
-    to the result page, the case page for 28, the News page and the stage 4 review; a list of "What
-    Stage 4 verified (`0` defects)"; and "What remains before promoting `T-465` above `V0/C1`
-    (leaving this issue open)": a request to the reporter to "attach an explicit open-source licence
-    (e.g. MIT or Apache-2.0)" to the repository (its F4), and that "`18 / 27` `decide +native`
-    evaluations (~11–15 CPU-hours) are queued for full cold Lean replay". It is recorded as naming
-    T-465 at V0 and C1 for both results. The issue is open on GitHub. Against main, as facts. In
-    agreement: results.yaml holds T-465 at V0/C1 with significance 5, registered by #1392, and both
-    results of this entry carry it. Differing: "`0` defects" stands beside the review''s two major
-    findings as the note above records them, F1 (the lower bound rests on 27 compiled evaluations
-    that Lean''s kernel does not check) and F2 (nobody but the producer has run all 27), neither a
-    defect of the proof by the review''s account; and the reply names no bead for the queued replay
-    of the 18 evaluations, none being recorded in this entry. The licence request is a question to
-    the reporter; no answer is on the thread. The reply stands as posted and nothing here corrects
-    it.
+    The project''s reply of 23 December 2026 (17:00:53Z, issuecomment-8001286391) was posted from the
+    jlevy account by another session and is recorded here by lane-t1385 (think-a5ew), which did not write
+    it; read_through moves to it. As it states: "Registered at **V0/C1** (**S5**) and live on SquareMath
+    as **T-465** (**PR #1392**, crediting `FFMeat` after David Ellsworth)", with links to the result page,
+    the case page for 28, the News page and the stage 4 review; a list of "What Stage 4 verified (`0`
+    defects)"; and "What remains before promoting `T-465` above `V0/C1` (leaving this issue open)": a
+    request to the reporter to "attach an explicit open-source licence (e.g. MIT or Apache-2.0)" to the
+    repository (its F4), and that "`18 / 27` `decide +native` evaluations (~11–15 CPU-hours) are queued
+    for full cold Lean replay". It is recorded as naming T-465 at V0 and C1 for both results. The issue
+    is open on GitHub. Against main, as facts. In agreement: results.yaml holds T-465 at V0/C1 with significance
+    5, registered by #1392, and both results of this entry carry it. Differing: "`0` defects" stands beside
+    the review''s two major findings as the note above records them, F1 (the lower bound rests on 27 compiled
+    evaluations that Lean''s kernel does not check) and F2 (nobody but the producer has run all 27), neither
+    a defect of the proof by the review''s account; and the reply names no bead for the queued replay
+    of the 18 evaluations, none being recorded in this entry. The licence request is a question to the
+    reporter; no answer is on the thread. The reply stands as posted and nothing here corrects it.
 
-    Recorded on 24 December 2026 (think-1yc7, lane-t1385), changing nothing of the registration: the
-    review document of this issue carries an addendum since #1409, "Addendum (2026-12-24): Replay of
-    the Remaining 18 Evaluations", with its packet under
-    packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/ (lane-r1357,
-    think-f2nh). As it states: the 18 evaluations the review left unrun were replayed and all 18
-    returned true, at a measured 14.97 CPU-hours, so each of the 27 compiled evaluations has
-    returned true on the reviewing machine; the nine of the first replay were run again and returned
-    true again, each with a compiled module byte-identical to the first replay''s; Sq28.Solution was
-    then compiled, and Lean''s axiom report for Sq28.squares_in_squares_28 names the same 30 names
-    in the same order as the producer''s; the whole lane used 18.59 CPU-hours in 116 lean runs, none
-    stopped and none failed. The addendum "states no rung and changes no registry record". As facts
-    against main at 1edc9d9b36: the claim and evidence text of T-465, and the evidence entries
-    E-n028-ffmeat-1357-lean-report and E-n028-ffmeat-1357-lean-partial-replay, still say that 9 of
-    27 evaluations were recomputed and that 18 of 27 "have not yet been rebuilt locally", which the
-    addendum supersedes as a statement of what has been run; and they say the review "scanned all
-    121 Lean files for 0 escape tokens", where the review''s own table has "one hit in the Lean
-    files, a comment" from a search of all 158 files at the pin. T-465 stays at V0/C1; whether its
-    text or its rung changes is the owner''s and the import lane''s, and this note decides neither.
+    Recorded on 24 December 2026 (think-1yc7, lane-t1385), changing nothing of the registration: the review
+    document of this issue carries an addendum since #1409, "Addendum (2026-12-24): Replay of the Remaining
+    18 Evaluations", with its packet under packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/
+    (lane-r1357, think-f2nh). As it states: the 18 evaluations the review left unrun were replayed and
+    all 18 returned true, at a measured 14.97 CPU-hours, so each of the 27 compiled evaluations has returned
+    true on the reviewing machine; the nine of the first replay were run again and returned true again,
+    each with a compiled module byte-identical to the first replay''s; Sq28.Solution was then compiled,
+    and Lean''s axiom report for Sq28.squares_in_squares_28 names the same 30 names in the same order
+    as the producer''s; the whole lane used 18.59 CPU-hours in 116 lean runs, none stopped and none failed.
+    The addendum "states no rung and changes no registry record". As facts against main at 1edc9d9b36:
+    the claim and evidence text of T-465, and the evidence entries E-n028-ffmeat-1357-lean-report and
+    E-n028-ffmeat-1357-lean-partial-replay, still say that 9 of 27 evaluations were recomputed and that
+    18 of 27 "have not yet been rebuilt locally", which the addendum supersedes as a statement of what
+    has been run; and they say the review "scanned all 121 Lean files for 0 escape tokens", where the
+    review''s own table has "one hit in the Lean files, a comment" from a search of all 158 files at the
+    pin. T-465 stays at V0/C1; whether its text or its rung changes is the owner''s and the import lane''s,
+    and this note decides neither.
 
-    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was
-    recorded with status: recorded beside each id it names, but its text states only the rungs
-    ("Registered at **V0/C1**") and no status, and the id has stood at C1, reviewed, since its
-    registration. The status field is removed from that reply''s items, so that the record holds
-    only what the reply stated and no follow-up corrects a word it did not say; its rungs stand as
-    recorded.
+    A correction of 25 December 2026 by lane-b-1225 (think-v1z3): the reply of 23 December above was recorded
+    with status: recorded beside each id it names, but its text states only the rungs ("Registered at
+    **V0/C1**") and no status, and the id has stood at C1, reviewed, since its registration. The status
+    field is removed from that reply''s items, so that the record holds only what the reply stated and
+    no follow-up corrects a word it did not say; its rungs stand as recorded.
 
-    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The
-    project''s final comment (06:45:58Z, issuecomment-8058792573) was posted from the jlevy account
-    and the issue closed as completed a second later; read_through moves to the comment. Its text is
-    `check_requests --draft 1357` as rendered on main at 7bbc704904 with the correction above
-    applied to the record, unedited. It names T-465 at V0/C1, reviewed, current, for both results,
-    and think-94pq as the owner of what remains, the licence terms (F4) among it. Before it was
-    posted, main''s register and the deployed site (the Pages deployment of 7bbc704904, 24 December
-    2026 at 20:31Z) were checked to agree: the site''s results row and result page read T-465 at
-    V0/C1, reviewed. think-94pq is both the answer bead and the bead that owns the rest of T-465''s
-    validation, so it stays open.
+    The closing reply and the close, recorded on 25 December 2026 by lane-b-1225 (think-v1z3). The project''s
+    final comment (06:45:58Z, issuecomment-8058792573) was posted from the jlevy account and the issue
+    closed as completed a second later; read_through moves to the comment. Its text is `check_requests
+    --draft 1357` as rendered on main at 7bbc704904 with the correction above applied to the record, unedited.
+    It names T-465 at V0/C1, reviewed, current, for both results, and think-94pq as the owner of what
+    remains, the licence terms (F4) among it. Before it was posted, main''s register and the deployed
+    site (the Pages deployment of 7bbc704904, 24 December 2026 at 20:31Z) were checked to agree: the site''s
+    results row and result page read T-465 at V0/C1, reviewed. think-94pq is both the answer bead and
+    the bead that owns the rest of T-465''s validation, so it stays open.
 
-    The author''s comment of 25 December 2026 (15:34:09Z, issuecomment-8070015533), the
-    first since the close, read on 25 December 2026 by lane-l-1225b (think-yema, under
-    think-sy2r); read_through moves to it. As it states: "I have added an MIT licence to the
-    repository in commit [`c3952fcc`](https://github.com/FFMeat/packing-28-unit-squares/commit/c3952fcc407c0e0e6264f6d68cc0f77548622fc9).
-    It covers all of my files there, including those at the reviewed revision
-    `d0f86062a086592834b87d587424d96d3a505299`. No proof file has changed, so the pinned
-    revision remains the one to check." And: "On F3, I agree that the `-M3800` limit in
-    `check.py` can stop a build on Linux. I have left the reviewed file as it is." It opens
-    by thanking the project for the review and the registration. In short, it answers the
-    licence half of the review''s F4, which the reply of 23 December asked of it, states
-    that the pin is unchanged, and accepts F3 while leaving check.py as reviewed. It reports
-    no new result and asks for nothing.
-
-    Checked against the repository, from a clone made without a checkout at 16:37Z. The
-    head is c3952fcc407c0e0e6264f6d68cc0f77548622fc9 (15:34:04Z on 25 December 2026, "Add
-    the MIT licence"), and its first-parent chain runs 701037a, ded885b, f33a589 and
-    d0f86062, so the pin is an ancestor. c3952fcc adds LICENSE alone (1,063 bytes, blob
-    5e987a7), the standard MIT text with the line "Copyright (c) 2026 FFMeat"; the file
-    names no revision, so that it covers the files at d0f86062 is the comment''s statement.
-    By `git diff --name-status` from the pin to c3952fcc, the paths that differ are LICENSE,
-    added, and PROOF.md, README.md, SHA256SUMS and results/README.md, the four documentation
-    files of 701037a; the trees lean/ (df62ceb, the Lake project of the review packet),
-    proof/, solver/ and audit/ are the same objects at both commits, and lean/check.py is
-    unchanged. No proof file has changed, as the comment says.
-
-    What changes in the record, and what does not. The bibliography, source-coverage and
-    evidence entries of [FFMeat s28 exact Lean 2026-12-21], T-465''s claim, composition,
-    unfinished_confirmations, next_rung and notes, the reported lower bound of n-028.md,
-    the archive index and the review packet''s README now record the MIT licence where they
-    said none was attached or that one was requested, and the license field of the News
-    item ffmeat-t465-s28-lean-reported reads MIT where it read "Unspecified (clarification
-    requested)"; that item''s prose of 23 December stands. No rung, status, bound or credit
-    moves, and nothing of the source is retained: whether to retain it now that it carries
-    a licence, the other half of F4 (no tag), and the questions above stay with
-    think-94pq.
-
-    Added on 25 December 2026 after review A of pull request 1451 (A5 and A6; think-b4g8 and
-    think-reda, under think-810u). The News item ffmeat-t465-s28-lean-reported changes after
-    all: its rationale no longer calls licence clarification pending, and its details no
-    longer name clarifying the licence as a next step and close with a dated sentence that
-    FFMeat added the MIT licence at c3952fcc, so its prose of 23 December does not stand as
-    the paragraph above says. T-465''s claim reads "answering F4" where it read "per F4". The
-    final reply of 06:45:58Z still names "resolving licence terms (F4)" among what remains,
-    a step this pull request retires from T-465''s next_rung, so a follow-up saying so is
-    posted on this issue after the pull request merges (stage 7). `check_requests --report`
-    lists none due because replies_due compares days, and so takes the author''s comment of
-    15:34:09Z as answered by the reply of the same morning (think-piw4, noted on think-k64d).
-
-    The project''s follow-up of 25 December 2026 (19:49:35Z, issuecomment-8074991262),
-    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of cc75b65483
-    was verified; read_through moves to it. As posted, its text was `check_requests --draft
-    1357` as rendered on main at cc75b65483: it restates T-465 at V0/C1, reviewed and
-    current, for both results, and gives what remains without the licence step, but did not
-    say that the step was retired, so the promise of the paragraph above was met only by
-    omission. At 20:23Z on the same day it was edited to add a paragraph that says so, with
-    a visible note: the final reply listed resolving licence terms (F4) among what remains,
-    FFMeat has since added an MIT licence at c3952fcc, which the record gives as T-465''s
-    licence, and no rung, status or bound moves. The reply as recorded is the edited one.
-    The final reply''s statement of the step is marked outdated, and this follow-up names
-    that reply in corrects.
-
-    The author''s comment of 26 December 2026 (10:24:48Z, issuecomment-8090726845), the first
-    since the follow-up of 25 December, read on 27 December 2026 by lane-s-1227 (under
-    think-sy2r); read_through moves to it, and it is mapped as review-answers-v1-1-2026-12-26,
-    queued on think-94pq. As it states: it answers the four questions for the author of the
-    stage 4 review. 1: "Tag `v1.0` marks the reviewed revision `d0f86062`. The MIT licence was
-    added in `c3952fcc`." 2: "Version 1.1 (`88a67e21`, tag `v1.1`) removes the memory limits
-    from the Lean check. `Global.AllMasks` needed 4.9 GB on Linux." 3: "`lean/candidates.py`
-    is now in the repository. It writes `ContactData.lean` and `DualData.lean` from the
-    contact rows in `stress.py` and the multipliers in `proof/stress.json`." 4: "Yes. The row
-    numbers in `proof/stress.json` start at 0 and follow the order of `contactHints`." Then:
-    "The Lean proof files are the same as in the reviewed revision. The full check of version
-    1.1 passed on Linux: all 27 evaluations returned `true`, and the final theorem has the
-    same 30 axioms. Both C++ programs reproduced the published ledgers." And: "The review
-    addendum of 24 December reports that the remaining 18 evaluations also returned `true`.
-    The comment of 25 December still lists them as queued." It reports no new result and
+    The author''s comment of 25 December 2026 (15:34:09Z, issuecomment-8070015533), the first since the
+    close, read on 25 December 2026 by lane-l-1225b (think-yema, under think-sy2r); read_through moves
+    to it. As it states: "I have added an MIT licence to the repository in commit [`c3952fcc`](https://github.com/FFMeat/packing-28-unit-squares/commit/c3952fcc407c0e0e6264f6d68cc0f77548622fc9).
+    It covers all of my files there, including those at the reviewed revision `d0f86062a086592834b87d587424d96d3a505299`.
+    No proof file has changed, so the pinned revision remains the one to check." And: "On F3, I agree
+    that the `-M3800` limit in `check.py` can stop a build on Linux. I have left the reviewed file as
+    it is." It opens by thanking the project for the review and the registration. In short, it answers
+    the licence half of the review''s F4, which the reply of 23 December asked of it, states that the
+    pin is unchanged, and accepts F3 while leaving check.py as reviewed. It reports no new result and
     asks for nothing.
 
-    Checked against the repository, from a bare clone made at 02:00Z on 27 December, running
-    nothing. The head, by `git ls-remote` at 02:00:35Z, is
-    88a67e21ef5fb26ed8111cec418ac49975413746 (10:24:22Z on 26 December 2026, "Version 1.1: no
-    memory or job limits, candidates.py, second full run on Linux", with a Co-Authored-By
-    trailer naming Claude Opus 5.6), one commit past c3952fcc; tags v1.0 and v1.1 are
-    lightweight tags on d0f86062 and 88a67e21. From c3952fcc it changes 13 files, 283 lines
-    added and 164 removed: it adds lean/candidates.py (119 lines, "This script has no proof
-    authority"); removes -M2200 and -M3800 from lean/check.py and lean/finite.py and the cap
-    of four jobs from verify.py and audit/run.py; updates the source fingerprint in
-    audit/audit_release.py; replaces results/lean-full.txt with a full run on Linux x86-64
-    (Lean 4.36.0 at 611c117b, Mathlib fc4f59e5; "PASS. full rebuild of 116 modules. Replayed
-    114 modules. Native evaluations 27 elapsed 44869.34 seconds") and updates
-    results/README.md, verification.json, artifacts.json and SHA256SUMS; and deletes
-    results/wall-time.txt. By `git diff --name-only` no .lean file differs from the pin
-    d0f86062 to 88a67e21, and proof/ and solver/ are the same trees. The new results/README.md
-    says the six generated C files of this build equal those of the first build on another
-    processor and system, and that both C++ programs ran completely on Linux with GCC 13.3.0,
-    their ledgers byte for byte the published ones.
+    Checked against the repository, from a clone made without a checkout at 16:37Z. The head is c3952fcc407c0e0e6264f6d68cc0f77548622fc9
+    (15:34:04Z on 25 December 2026, "Add the MIT licence"), and its first-parent chain runs 701037a, ded885b,
+    f33a589 and d0f86062, so the pin is an ancestor. c3952fcc adds LICENSE alone (1,063 bytes, blob 5e987a7),
+    the standard MIT text with the line "Copyright (c) 2026 FFMeat"; the file names no revision, so that
+    it covers the files at d0f86062 is the comment''s statement. By `git diff --name-status` from the
+    pin to c3952fcc, the paths that differ are LICENSE, added, and PROOF.md, README.md, SHA256SUMS and
+    results/README.md, the four documentation files of 701037a; the trees lean/ (df62ceb, the Lake project
+    of the review packet), proof/, solver/ and audit/ are the same objects at both commits, and lean/check.py
+    is unchanged. No proof file has changed, as the comment says.
 
-    As facts against main at 8df48af792. The review document''s Questions for the Author are
-    the four the comment answers. The author''s last point holds: the follow-up of 25 December
-    lists "Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h)" among
-    what is still queued, rendered from T-465''s next_rung, which still says so, while the
-    review''s addendum of 24 December (#1409) reports all 18 replayed and returning true;
-    the 24 December note above records the same staleness in T-465''s text. That statement is
-    marked outdated on the follow-up. No rung, status, bound or credit moves, and nothing of
-    the source is retained. A follow-up is owed after the merge of the pull request that
-    carries this note (stage 7): it is drafted on think-94pq, should not repeat the 18 as
-    queued, and is posted only once main says the same; whether T-465''s next_rung, claim and
-    evidence entries change, and whether the second build becomes an evidence update, are
-    think-94pq''s and the owner''s, and this note decides neither.
+    What changes in the record, and what does not. The bibliography, source-coverage and evidence entries
+    of [FFMeat s28 exact Lean 2026-12-21], T-465''s claim, composition, unfinished_confirmations, next_rung
+    and notes, the reported lower bound of n-028.md, the archive index and the review packet''s README
+    now record the MIT licence where they said none was attached or that one was requested, and the license
+    field of the News item ffmeat-t465-s28-lean-reported reads MIT where it read "Unspecified (clarification
+    requested)"; that item''s prose of 23 December stands. No rung, status, bound or credit moves, and
+    nothing of the source is retained: whether to retain it now that it carries a licence, the other half
+    of F4 (no tag), and the questions above stay with think-94pq.
 
-    Later on 27 December 2026, by lane-s-1227 at the intake coordinator''s direction (think-sy2r),
-    as the import lane the addendum leaves its entries to: T-465''s claim, composition,
-    unfinished_confirmations and next_rung now say that the addendum replayed the remaining 18
-    evaluations, all 18 returning true, at a measured 14.97 CPU-hours, that all 27 were computed
-    within one run and Lean''s axiom report for the top theorem names the same 30 names as the
-    producer''s, and that V3/C3 would need the owner''s disposition on compiled decide +native
-    evaluations, with whether a second route is wanted first, and an evidence entry for that
-    replay; V4/C4 a second adversarial review and a human oversight record, as before. Both
-    evidence entries, the case record for 28 and the coverage and bibliography notes carry dated
-    text to the same effect, and a T-465 notes paragraph records the change. No rung, status,
-    significance, bound or credit moves; whether the rung moves now is the owner''s, on think-94pq.
-    Whether the author''s second build of 26 December becomes an evidence update stays
-    think-94pq''s.
+    Added on 25 December 2026 after review A of pull request 1451 (A5 and A6; think-b4g8 and think-reda,
+    under think-810u). The News item ffmeat-t465-s28-lean-reported changes after all: its rationale no
+    longer calls licence clarification pending, and its details no longer name clarifying the licence
+    as a next step and close with a dated sentence that FFMeat added the MIT licence at c3952fcc, so its
+    prose of 23 December does not stand as the paragraph above says. T-465''s claim reads "answering F4"
+    where it read "per F4". The final reply of 06:45:58Z still names "resolving licence terms (F4)" among
+    what remains, a step this pull request retires from T-465''s next_rung, so a follow-up saying so is
+    posted on this issue after the pull request merges (stage 7). `check_requests --report` lists none
+    due because replies_due compares days, and so takes the author''s comment of 15:34:09Z as answered
+    by the reply of the same morning (think-piw4, noted on think-k64d).
 
-    The project''s follow-up of 27 December 2026 (07:02:39Z, issuecomment-8114418506),
-    owed for the author''s comment of 26 December as the second paragraph above says,
-    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
-    738ae7d8c2, the merge of pull request 1469, was verified (check_published_site,
-    11,085 of 11,085); read_through moves to it, and that follow-up is no longer owed.
-    Its text is `check_requests --draft 1357` as rendered on main at 738ae7d8c2 with the
-    two T-465 rung lines under What is registered rewritten by hand before posting, with
-    a visible note saying so, because the tool''s REVIEWED gloss, "no replay here has
-    passed yet (V0/C1)", reads as contradicting the replay the reply reports below them
-    (review A1 of pull request 1469, think-94pq). Each line now says that all 27 of
-    T-465''s compiled decide +native evaluations returned true here and that its rung
-    stays V0/C1 until the owner decides whether such evaluations, which Lean''s kernel
-    does not check, count toward a replayed rung; the rest of each line, reviewed and
-    current on the frontier, is the tool''s, and nothing else was edited. It opens with
-    the correction under Corrections to earlier replies: the follow-up of 25 December
-    said the remaining 18 evaluations were still queued, and the addendum of 24 December
-    to the stage 4 review (#1409) reports all 18 replayed, each returning true. It gives
-    the comment as not registered, with whether the second build and the answers become
-    an evidence update on T-465 think-94pq''s, and what remains for T-465 with the 18
-    replayed rather than queued. It names that follow-up (issuecomment-8074991262) in
-    `corrects`, so the correction is no longer owed.'
+    The project''s follow-up of 25 December 2026 (19:49:35Z, issuecomment-8074991262), posted from the
+    jlevy account by coord-1225 (think-sy2r) after the deploy of cc75b65483 was verified; read_through
+    moves to it. As posted, its text was `check_requests --draft 1357` as rendered on main at cc75b65483:
+    it restates T-465 at V0/C1, reviewed and current, for both results, and gives what remains without
+    the licence step, but did not say that the step was retired, so the promise of the paragraph above
+    was met only by omission. At 20:23Z on the same day it was edited to add a paragraph that says so,
+    with a visible note: the final reply listed resolving licence terms (F4) among what remains, FFMeat
+    has since added an MIT licence at c3952fcc, which the record gives as T-465''s licence, and no rung,
+    status or bound moves. The reply as recorded is the edited one. The final reply''s statement of the
+    step is marked outdated, and this follow-up names that reply in corrects.
+
+    The author''s comment of 26 December 2026 (10:24:48Z, issuecomment-8090726845), the first since the
+    follow-up of 25 December, read on 27 December 2026 by lane-s-1227 (under think-sy2r); read_through
+    moves to it, and it is mapped as review-answers-v1-1-2026-12-26, queued on think-94pq. As it states:
+    it answers the four questions for the author of the stage 4 review. 1: "Tag `v1.0` marks the reviewed
+    revision `d0f86062`. The MIT licence was added in `c3952fcc`." 2: "Version 1.1 (`88a67e21`, tag `v1.1`)
+    removes the memory limits from the Lean check. `Global.AllMasks` needed 4.9 GB on Linux." 3: "`lean/candidates.py`
+    is now in the repository. It writes `ContactData.lean` and `DualData.lean` from the contact rows in
+    `stress.py` and the multipliers in `proof/stress.json`." 4: "Yes. The row numbers in `proof/stress.json`
+    start at 0 and follow the order of `contactHints`." Then: "The Lean proof files are the same as in
+    the reviewed revision. The full check of version 1.1 passed on Linux: all 27 evaluations returned
+    `true`, and the final theorem has the same 30 axioms. Both C++ programs reproduced the published ledgers."
+    And: "The review addendum of 24 December reports that the remaining 18 evaluations also returned `true`.
+    The comment of 25 December still lists them as queued." It reports no new result and asks for nothing.
+
+    Checked against the repository, from a bare clone made at 02:00Z on 27 December, running nothing.
+    The head, by `git ls-remote` at 02:00:35Z, is 88a67e21ef5fb26ed8111cec418ac49975413746 (10:24:22Z
+    on 26 December 2026, "Version 1.1: no memory or job limits, candidates.py, second full run on Linux",
+    with a Co-Authored-By trailer naming Claude Opus 5.6), one commit past c3952fcc; tags v1.0 and v1.1
+    are lightweight tags on d0f86062 and 88a67e21. From c3952fcc it changes 13 files, 283 lines added
+    and 164 removed: it adds lean/candidates.py (119 lines, "This script has no proof authority"); removes
+    -M2200 and -M3800 from lean/check.py and lean/finite.py and the cap of four jobs from verify.py and
+    audit/run.py; updates the source fingerprint in audit/audit_release.py; replaces results/lean-full.txt
+    with a full run on Linux x86-64 (Lean 4.36.0 at 611c117b, Mathlib fc4f59e5; "PASS. full rebuild of
+    116 modules. Replayed 114 modules. Native evaluations 27 elapsed 44869.34 seconds") and updates results/README.md,
+    verification.json, artifacts.json and SHA256SUMS; and deletes results/wall-time.txt. By `git diff
+    --name-only` no .lean file differs from the pin d0f86062 to 88a67e21, and proof/ and solver/ are the
+    same trees. The new results/README.md says the six generated C files of this build equal those of
+    the first build on another processor and system, and that both C++ programs ran completely on Linux
+    with GCC 13.3.0, their ledgers byte for byte the published ones.
+
+    As facts against main at 8df48af792. The review document''s Questions for the Author are the four
+    the comment answers. The author''s last point holds: the follow-up of 25 December lists "Replaying
+    the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h)" among what is still queued, rendered
+    from T-465''s next_rung, which still says so, while the review''s addendum of 24 December (#1409)
+    reports all 18 replayed and returning true; the 24 December note above records the same staleness
+    in T-465''s text. That statement is marked outdated on the follow-up. No rung, status, bound or credit
+    moves, and nothing of the source is retained. A follow-up is owed after the merge of the pull request
+    that carries this note (stage 7): it is drafted on think-94pq, should not repeat the 18 as queued,
+    and is posted only once main says the same; whether T-465''s next_rung, claim and evidence entries
+    change, and whether the second build becomes an evidence update, are think-94pq''s and the owner''s,
+    and this note decides neither.
+
+    Later on 27 December 2026, by lane-s-1227 at the intake coordinator''s direction (think-sy2r), as
+    the import lane the addendum leaves its entries to: T-465''s claim, composition, unfinished_confirmations
+    and next_rung now say that the addendum replayed the remaining 18 evaluations, all 18 returning true,
+    at a measured 14.97 CPU-hours, that all 27 were computed within one run and Lean''s axiom report for
+    the top theorem names the same 30 names as the producer''s, and that V3/C3 would need the owner''s
+    disposition on compiled decide +native evaluations, with whether a second route is wanted first, and
+    an evidence entry for that replay; V4/C4 a second adversarial review and a human oversight record,
+    as before. Both evidence entries, the case record for 28 and the coverage and bibliography notes carry
+    dated text to the same effect, and a T-465 notes paragraph records the change. No rung, status, significance,
+    bound or credit moves; whether the rung moves now is the owner''s, on think-94pq. Whether the author''s
+    second build of 26 December becomes an evidence update stays think-94pq''s.
+
+    The project''s follow-up of 27 December 2026 (07:02:39Z, issuecomment-8114418506), owed for the author''s
+    comment of 26 December as the second paragraph above says, posted from the jlevy account by coord-1225
+    (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull request 1469, was verified (check_published_site,
+    11,085 of 11,085); read_through moves to it, and that follow-up is no longer owed. Its text is `check_requests
+    --draft 1357` as rendered on main at 738ae7d8c2 with the two T-465 rung lines under What is registered
+    rewritten by hand before posting, with a visible note saying so, because the tool''s REVIEWED gloss,
+    "no replay here has passed yet (V0/C1)", reads as contradicting the replay the reply reports below
+    them (review A1 of pull request 1469, think-94pq). Each line now says that all 27 of T-465''s compiled
+    decide +native evaluations returned true here and that its rung stays V0/C1 until the owner decides
+    whether such evaluations, which Lean''s kernel does not check, count toward a replayed rung; the rest
+    of each line, reviewed and current on the frontier, is the tool''s, and nothing else was edited. It
+    opens with the correction under Corrections to earlier replies: the follow-up of 25 December said
+    the remaining 18 evaluations were still queued, and the addendum of 24 December to the stage 4 review
+    (#1409) reports all 18 replayed, each returning true. It gives the comment as not registered, with
+    whether the second build and the answers become an evidence update on T-465 think-94pq''s, and what
+    remains for T-465 with the 18 replayed rather than queued. It names that follow-up (issuecomment-8074991262)
+    in `corrects`, so the correction is no longer owed.
+
+
+    2026-12-27 (Wave 6 PR 1, think-752p, owner decision A3): promoted T-465 from V0/C1 to V3/C2 after
+    recording PR #1409’s complete 27/27 decide +native replay (E-n028-ffmeat-1357-lean-full-replay), disclosing
+    Lean 4.36.0 compiler trust in composition.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -59172,78 +59151,65 @@ issues:
     unedited. It says triage is pending and lists the two queued asks; it states no id
     and names no bead.
 - number: 1440
-  title: 'Global uniqueness of the n = 5 optimum and an alternative proof of s(5) = 2 + 1/sqrt(2): registration request'
+  title: 'Global uniqueness of the n = 5 optimum and an alternative proof of s(5) = 2 + 1/sqrt(2): registration
+    request'
   author: mohsensbu-jpg
   opened: '2026-12-24'
   state: open
   kind: result-report
-  triage: pending
-  summary: >-
-    Mohsen Karimi reports, in a preprint of 14 December 2026 (preprints.org 202612.1460,
-    not peer-reviewed), that Göbel's packing is the only optimal packing of five unit
-    squares up to symmetry, with an alternative analytic proof of s(5) ≥ 2 + 1/√2 that uses
-    no unavoidable points and the central-disk theorem it rests on. A comment by Joost de
-    Winter attaches a one-page shorter proof by GPT 6.3 Astra and says the disk theorem
-    holds for every positive radius; on 25 December he declined Karimi's proposal of a
-    joint paper and left him free to use that proof, naming GPT 6.3 Astra. Later that day
-    Karimi accepted that credit, set out what he claims as new and asked whether three
-    materials would do for registration, and de Winter agreed to the note's inclusion.
-    That evening Karimi pointed, for information, to a Zenodo preprint on seven unit
-    squares in a golden rectangle, which is outside the record's scope and asks nothing;
-    on 26 December he asked whether it could be recorded as an out-of-scope result with a
-    note on its implication for s(7), or where else.
-    Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
-    global uniqueness is not established. Triage is pending: both PDFs were refused, and
-    nothing is retained, checked or registered.
+  triage: done
+  summary: 'Mohsen Karimi reports, in a preprint of 14 December 2026 (preprints.org 202612.1460, not peer-reviewed),
+    that Göbel''s packing is the only optimal packing of five unit squares up to symmetry, with an alternative
+    analytic proof of s(5) ≥ 2 + 1/√2 that uses no unavoidable points and the central-disk theorem it
+    rests on. A comment by Joost de Winter attaches a one-page shorter proof by GPT 6.3 Astra and says
+    the disk theorem holds for every positive radius; on 25 December he declined Karimi''s proposal of
+    a joint paper and left him free to use that proof, naming GPT 6.3 Astra. Later that day Karimi accepted
+    that credit, set out what he claims as new and asked whether three materials would do for registration,
+    and de Winter agreed to the note''s inclusion. That evening Karimi pointed, for information, to a
+    Zenodo preprint on seven unit squares in a golden rectangle, which is outside the record''s scope
+    and asks nothing; on 26 December he asked whether it could be recorded as an out-of-scope result with
+    a note on its implication for s(7), or where else. Main holds s(5) and the local rigidity of Göbel''s
+    packing at fixed side, and says global uniqueness is not established. Triage is pending: both PDFs
+    were refused, and nothing is retained, checked or registered.'
   read_through: '2026-12-27T07:02:42Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
-    claim: >-
-      Up to the symmetries of the container, the only optimal packing of five unit squares
-      is Göbel's: four axis-parallel squares in the corners and the fifth turned 45° in the
-      centre. With it, an alternative analytic proof of s(5) ≥ 2 + 1/√2 without unavoidable
-      points, by a central-disk theorem (for 0 < r < 4 − 2√2, a unit square inside Q_L =
-      [−L/2, L/2]² that avoids the central disk of radius r forces L ≥ 2 + √2·r, with
-      equality only for the four axis-parallel corner squares) and a pigeonhole on the
-      quadrants of the five centres.
+    claim: 'Up to the symmetries of the container, the only optimal packing of five unit squares is Göbel''s:
+      four axis-parallel squares in the corners and the fifth turned 45° in the centre. With it, an alternative
+      analytic proof of s(5) ≥ 2 + 1/√2 without unavoidable points, by a central-disk theorem (for 0 <
+      r < 4 − 2√2, a unit square inside Q_L = [−L/2, L/2]² that avoids the central disk of radius r forces
+      L ≥ 2 + √2·r, with equality only for the four axis-parallel corner squares) and a pigeonhole on
+      the quadrants of the five centres.'
     source: body
-    not_registered: >-
-      Triage is pending. Neither the preprint nor the attached copy was fetched, and no
-      step has been checked. Global uniqueness at n = 5 would be new to the record, which
-      says it is not established (T-014); the lower bound is a second route to T-237's
-      value. Kind, novelty against the literature and credit are the owner's (think-52j2).
-    queued: true
-    bead: think-52j2
+    register:
+    - T-539
+    evidence:
+    - E-karimi-1440-n5-report
+    - E-karimi-1440-n5-proof-audit
   - key: n5-one-page-proof-and-disk-theorem-all-radii
-    claim: >-
-      A one-page proof based on the quadrant argument, made by GPT 6.3 Astra, which also
-      shows that the central-disk theorem holds for every positive radius, with the same
-      equality cases.
+    claim: A one-page proof based on the quadrant argument, made by GPT 6.3 Astra, which also shows that
+      the central-disk theorem holds for every positive radius, with the same equality cases.
     source: https://github.com/jlevy/squares/issues/1440#issuecomment-8044767420
-    not_registered: >-
-      Triage is pending. The attachment was refused and nothing is checked. It is Joost de
-      Winter's comment on Karimi's report, not Karimi's claim; whether it is recorded with
-      his, on its own or not at all is the owner's (think-52j2).
-    queued: true
-    bead: think-52j2
+    register:
+    - T-539
+    evidence:
+    - E-karimi-1440-n5-report
+    - E-karimi-1440-n5-proof-audit
   - key: seven-squares-golden-rectangle
-    claim: >-
-      Seven unit squares in a golden rectangle of height H and width φH: a Göbel-type
-      packing gives H ≤ (5 + √2)/φ² ≈ 2.4500116, and a computer-assisted certificate
-      (interval branch-and-bound, in MATLAB, C and Python implementations stated to
-      agree) claims that seven unit squares do not fit for H ≤ 2.449; equality at (5 +
-      √2)/φ² is stated as not proved, reduced to an inequality in seven tilt angles with
-      numerical evidence only (Zenodo 10.5281/zenodo.25641875).
+    claim: 'Seven unit squares in a golden rectangle of height H and width φH: a Göbel-type packing gives
+      H ≤ (5 + √2)/φ² ≈ 2.4500116, and a computer-assisted certificate (interval branch-and-bound, in
+      MATLAB, C and Python implementations stated to agree) claims that seven unit squares do not fit
+      for H ≤ 2.449; equality at (5 + √2)/φ² is stated as not proved, reduced to an inequality in seven
+      tilt angles with numerical evidence only (Zenodo 10.5281/zenodo.25641875).'
     source: https://github.com/jlevy/squares/issues/1440#issuecomment-8078084701
-    not_registered: >-
-      Outside the record's scope, which is s(n), the least side of a square that holds n
-      unit squares: this container is a rectangle. Read for a square of side H, which
-      lies inside that rectangle, it would give only s(7) > 2.449, below the s(7) = 3
-      the record holds (T-086), so it does not raise the record's lower bound on s(7).
-      It is recorded here, out of scope, with that implication; nothing is queued and
-      nothing was checked.
+    not_registered: 'Outside the record''s scope, which is s(n), the least side of a square that holds
+      n unit squares: this container is a rectangle. Read for a square of side H, which lies inside that
+      rectangle, it would give only s(7) > 2.449, below the s(7) = 3 the record holds (T-086), so it does
+      not raise the record''s lower bound on s(7). It is recorded here, out of scope, with that implication;
+      nothing is queued and nothing was checked.'
     queued: false
-  beads: [think-52j2]
+  beads:
+  - think-52j2
   answer_bead: think-52j2
   replies:
   - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8071334329
@@ -59253,7 +59219,8 @@ issues:
     reported:
     - result: n5-uniqueness-and-alternative-proof
     - result: n5-one-page-proof-and-disk-theorem-all-radii
-    beads: [think-52j2]
+    beads:
+    - think-52j2
   - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8080976941
     date: '2026-12-26'
     by: jlevy
@@ -59262,7 +59229,8 @@ issues:
     - result: n5-uniqueness-and-alternative-proof
     - result: n5-one-page-proof-and-disk-theorem-all-radii
     - result: seven-squares-golden-rectangle
-    beads: [think-52j2]
+    beads:
+    - think-52j2
   - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8114419294
     date: '2026-12-27'
     by: jlevy
@@ -59271,239 +59239,223 @@ issues:
     - result: n5-uniqueness-and-alternative-proof
     - result: n5-one-page-proof-and-disk-theorem-all-radii
     - result: seven-squares-golden-rectangle
-    beads: [think-52j2]
+    beads:
+    - think-52j2
   close_when: The intake record gives the disposition and a reply records it on GitHub.
-  notes: >-
-    Entered at triage on 25 December 2026 from the issue body and its three comments, the
-    latest of 22:48:37Z (think-yf63, lane-a-1225); the issue had no label when read at
-    06:30Z, and this lane added the intake label. No case label exists for n = 5, and none
-    was made. The account mohsensbu-jpg (id 328887627, author association NONE) is Mohsen
-    Karimi, whose earlier issues #799, #836 and #847, upper bounds beyond 1024 by two-strip
-    constructions, this file holds. His first comment (18:59:40Z) adds his ORCID,
-    0009-0004-1055-8267, "in case it is useful for attribution", offers to clarify any
-    step, "especially the equality case in Lemma 6", and asks for a pointer if uniqueness
-    is already recorded.
+  notes: 'Entered at triage on 25 December 2026 from the issue body and its three comments, the latest
+    of 22:48:37Z (think-yf63, lane-a-1225); the issue had no label when read at 06:30Z, and this lane
+    added the intake label. No case label exists for n = 5, and none was made. The account mohsensbu-jpg
+    (id 328887627, author association NONE) is Mohsen Karimi, whose earlier issues #799, #836 and #847,
+    upper bounds beyond 1024 by two-strip constructions, this file holds. His first comment (18:59:40Z)
+    adds his ORCID, 0009-0004-1055-8267, "in case it is useful for attribution", offers to clarify any
+    step, "especially the equality case in Lemma 6", and asks for a pointer if uniqueness is already recorded.
 
-    Where the source is: "Optimality and Uniqueness of the Five-Square Packing via a
-    Central Disk and a Quadrant Pigeonhole", https://www.preprints.org/manuscript/202612.1460,
-    posted 14 December 2026 and "not peer-reviewed" by the issue, with a copy attached as
-    https://github.com/user-attachments/files/36818319/preprints-249708-presentation.pdf.
-    On 25 December 2026 the preprint page answered HTTP 403 (an Access Denied page from its
-    content network) and the attachment HTTP 403 from this session's proxy, one request
-    each, so no version, DOI or digest is pinned and no page was read. Stage 1 still owes
-    the pin.
+    Where the source is: "Optimality and Uniqueness of the Five-Square Packing via a Central Disk and
+    a Quadrant Pigeonhole", https://www.preprints.org/manuscript/202612.1460, posted 14 December 2026
+    and "not peer-reviewed" by the issue, with a copy attached as https://github.com/user-attachments/files/36818319/preprints-249708-presentation.pdf.
+    On 25 December 2026 the preprint page answered HTTP 403 (an Access Denied page from its content network)
+    and the attachment HTTP 403 from this session''s proxy, one request each, so no version, DOI or digest
+    is pinned and no page was read. Stage 1 still owes the pin.
 
-    The issue, as stated and not checked. The three claims are those above. "The value
-    s(5) = 2 + 1/sqrt(2), Goebel's construction, and the classical optimality proof are not
-    claimed as new. The proposed contribution is the alternative lower-bound argument, the
-    disk theorem, and especially the classification of all equality cases." The outline:
-    the disk theorem from one trigonometric inequality with its equality cases; for r = 1/2
-    the same inequality, read through the separating-axis theorem, bounds two unit squares
-    whose centres lie in a common closed quadrant; two of the five centres share a closed
-    quadrant by pigeonhole, which gives the bound; in the equality case that pair is a
-    corner square and the central diamond, and the equality case of the disk theorem forces
-    the other three squares into the other corners. "The proof is analytic; numerical
-    evaluations were used only as sanity checks." The body discloses no AI use. On novelty:
-    "I have not found a prior published proof explicitly classifying all optimal
-    five-square packings. If such a classification already exists in the literature, I
-    would be grateful for the reference". Credit: "Please credit: Mohsen Karimi".
+    The issue, as stated and not checked. The three claims are those above. "The value s(5) = 2 + 1/sqrt(2),
+    Goebel''s construction, and the classical optimality proof are not claimed as new. The proposed contribution
+    is the alternative lower-bound argument, the disk theorem, and especially the classification of all
+    equality cases." The outline: the disk theorem from one trigonometric inequality with its equality
+    cases; for r = 1/2 the same inequality, read through the separating-axis theorem, bounds two unit
+    squares whose centres lie in a common closed quadrant; two of the five centres share a closed quadrant
+    by pigeonhole, which gives the bound; in the equality case that pair is a corner square and the central
+    diamond, and the equality case of the disk theorem forces the other three squares into the other corners.
+    "The proof is analytic; numerical evaluations were used only as sanity checks." The body discloses
+    no AI use. On novelty: "I have not found a prior published proof explicitly classifying all optimal
+    five-square packings. If such a classification already exists in the literature, I would be grateful
+    for the reference". Credit: "Please credit: Mohsen Karimi".
 
-    The other comments. Joost de Winter (19:59:49Z): "Göbel's 1979 paper indeed appears to
-    leave the question of uniqueness open. GPT 6.3 Astra developed a shorter proof based on
-    your quadrant argument. Interestingly, it also shows that your central disk theorem
-    holds for any positive radius, including the same equality cases." It attaches
-    https://github.com/user-attachments/files/36820613/Squares-1440.2.pdf, which answered
-    HTTP 403 here as well. Karimi (22:48:37Z) proposes to de Winter a joint paper; it asks
+    The other comments. Joost de Winter (19:59:49Z): "Göbel''s 1979 paper indeed appears to leave the
+    question of uniqueness open. GPT 6.3 Astra developed a shorter proof based on your quadrant argument.
+    Interestingly, it also shows that your central disk theorem holds for any positive radius, including
+    the same equality cases." It attaches https://github.com/user-attachments/files/36820613/Squares-1440.2.pdf,
+    which answered HTTP 403 here as well. Karimi (22:48:37Z) proposes to de Winter a joint paper; it asks
     nothing of the project.
 
-    What main holds at n = 5, as facts at 7bbc704904. s(5) = 2 + 1/√2 is proved: T-237
-    (V3/C3), Göbel's Proposition 1 and Friedman's Theorem 2, both by four unavoidable
-    points; T-238 (V0/C0) is chelokot's Lean proof, whose import think-7l2j holds. T-012
-    and T-014 (both V3/C3, kind rigidity) are the fixed-side second-order rigidity and the
-    isolation of Göbel's labelled pose, both local; T-014's notes and the rigidity note of
-    packing/frontier/n-005.md list "global uniqueness" and "any other n = 5 optimal
-    packing" among what is not established. T-261 (V3/C1) counts n = 5 among its local
-    minima. The register has a kind uniqueness, "every packing that attains s(n)
-    classified", held so far by T-112 (n = 11) and T-418 (n = 17). So the classification
-    would be new to the record if it stands, the lower bound a second route to T-237 (a
-    simplification by the stage 1 table), and the disk theorem a lemma of both. The record
-    says nothing on whether the literature holds such a classification; the issue's
-    caveat and de Winter's reading of Göbel are the only statements on it here.
+    What main holds at n = 5, as facts at 7bbc704904. s(5) = 2 + 1/√2 is proved: T-237 (V3/C3), Göbel''s
+    Proposition 1 and Friedman''s Theorem 2, both by four unavoidable points; T-238 (V0/C0) is chelokot''s
+    Lean proof, whose import think-7l2j holds. T-012 and T-014 (both V3/C3, kind rigidity) are the fixed-side
+    second-order rigidity and the isolation of Göbel''s labelled pose, both local; T-014''s notes and
+    the rigidity note of packing/frontier/n-005.md list "global uniqueness" and "any other n = 5 optimal
+    packing" among what is not established. T-261 (V3/C1) counts n = 5 among its local minima. The register
+    has a kind uniqueness, "every packing that attains s(n) classified", held so far by T-112 (n = 11)
+    and T-418 (n = 17). So the classification would be new to the record if it stands, the lower bound
+    a second route to T-237 (a simplification by the stage 1 table), and the disk theorem a lemma of both.
+    The record says nothing on whether the literature holds such a classification; the issue''s caveat
+    and de Winter''s reading of Göbel are the only statements on it here.
 
-    Pricing: an analytic argument of a few pages, so a stage 4 mathematical review that
-    reads the preprint, with exact checks of the trigonometric inequality and of the
-    equality case of Lemma 6 where they help; no compute of note. It needs the PDF first.
+    Pricing: an analytic argument of a few pages, so a stage 4 mathematical review that reads the preprint,
+    with exact checks of the trigonometric inequality and of the equality case of Lemma 6 where they help;
+    no compute of note. It needs the PDF first.
 
-    Open for the owner in think-52j2, not decided: how the preprint is obtained and pinned
-    (a version, or a DOI, with a checksum); novelty against the literature; the kind, a
-    uniqueness entry and a simplification of T-237, or one entry; whether de Winter's
-    one-page proof and his disk theorem for every radius are recorded, and with what
-    credit; and the credit line, Mohsen Karimi with his ORCID.
+    Open for the owner in think-52j2, not decided: how the preprint is obtained and pinned (a version,
+    or a DOI, with a checksum); novelty against the literature; the kind, a uniqueness entry and a simplification
+    of T-237, or one entry; whether de Winter''s one-page proof and his disk theorem for every radius
+    are recorded, and with what credit; and the credit line, Mohsen Karimi with his ORCID.
 
-    Joost de Winter's comment of 25 December 2026 (07:48:18Z, issuecomment-8060149601),
-    read that day (think-h5ct, lane-j-1225); read_through moves to it. It answers Karimi's
-    proposal of 24 December (22:48:37Z) and reads in full, between greeting and signature:
-    "Thank you for the kind proposal. I have to decline because of other work. You are
-    welcome to use the one-page proof in your paper. Please mention there that GPT 6.3
-    Astra developed it." It is addressed to Karimi, asks nothing of the project, reports no
-    result, states no side and carries no attachment, so no claim, triage, pricing or bead
-    changes. As de Winter's own statement, it bears on the owner's question above of how
-    the one-page proof is recorded and credited: he again names GPT 6.3 Astra as its maker,
-    as his comment of 24 December (19:59:49Z) did, declines to be a co-author of Karimi's
-    paper and lets Karimi use the proof there. Whether a later version of Karimi's preprint
-    carries it is not stated, and the record would read that version once one is pinned.
-    Nothing is decided here.
+    Joost de Winter''s comment of 25 December 2026 (07:48:18Z, issuecomment-8060149601), read that day
+    (think-h5ct, lane-j-1225); read_through moves to it. It answers Karimi''s proposal of 24 December
+    (22:48:37Z) and reads in full, between greeting and signature: "Thank you for the kind proposal. I
+    have to decline because of other work. You are welcome to use the one-page proof in your paper. Please
+    mention there that GPT 6.3 Astra developed it." It is addressed to Karimi, asks nothing of the project,
+    reports no result, states no side and carries no attachment, so no claim, triage, pricing or bead
+    changes. As de Winter''s own statement, it bears on the owner''s question above of how the one-page
+    proof is recorded and credited: he again names GPT 6.3 Astra as its maker, as his comment of 24 December
+    (19:59:49Z) did, declines to be a co-author of Karimi''s paper and lets Karimi use the proof there.
+    Whether a later version of Karimi''s preprint carries it is not stated, and the record would read
+    that version once one is pinned. Nothing is decided here.
 
-    Two later comments of 25 December 2026, read that day (think-t8bk, review B3 of pull
-    request 1445); read_through moves to the second. Karimi's (12:05:31Z,
-    issuecomment-8065516505) says he has reviewed the one-page note and is "happy to use it
-    in the manuscript with the requested credit to GPT 6.3 Astra", and sets out the
-    contributions "for the record": "The classical value \(s(5)=2+1/\sqrt{2}\), Göbel's
-    construction, and the classical optimality proof are not claimed as new"; "My proposed
-    contribution is the alternative analytic lower-bound argument, the central-disk
-    theorem, and the global uniqueness/equality-case classification"; and the note "gives
-    a shorter proof based on the quadrant argument and extends the central-disk theorem to
-    all \(r>0\), with the same equality cases", which he will cite. He then asks "whether
-    the following materials would be sufficient" for registration: "1. The preprint", at
-    the address above; "2. The one-page proof" de Winter attached, "with credit to GPT 6.3
-    Astra"; and "3. A short verification note clarifying Lemma 6 and its equality case, and
-    explicitly separating the classical result from the new uniqueness classification",
-    which the issue does not yet hold. He offers more detail "especially on the equality
-    case in Lemma 6 and on the relation to T-237, T-012, and T-014", gives his ORCID again,
-    0009-0004-1055-8267, and repeats "Please credit: Mohsen Karimi". De Winter's
-    (12:11:28Z, issuecomment-8065664528) reads in full: "Thank you, Mohsen. The credit is
-    fine with me, and I have no objection to including the one-page note in the
-    registration." Neither reports a new result, states a side or carries an attachment.
-    Against the record, as facts: the scope Karimi states is the body's, in the two claims
-    above, with the wider disk theorem credited to the note; the preprint is still
-    unpinned and nothing was fetched by this read. Karimi's question is put to the
-    project, and a reply answers it, so it is not entered as an ask: the reply due, which
-    think-52j2 owns, owes the answer once pull request 1445 merges, and nothing was posted
-    on the issue. Whether those three materials suffice, which of them the record cites,
-    and how the note and its wider theorem are credited, in the light of both comments,
-    are the owner's in think-52j2, with the questions above. No claim, triage, pricing or
-    bead changes.
+    Two later comments of 25 December 2026, read that day (think-t8bk, review B3 of pull request 1445);
+    read_through moves to the second. Karimi''s (12:05:31Z, issuecomment-8065516505) says he has reviewed
+    the one-page note and is "happy to use it in the manuscript with the requested credit to GPT 6.3 Astra",
+    and sets out the contributions "for the record": "The classical value \(s(5)=2+1/\sqrt{2}\), Göbel''s
+    construction, and the classical optimality proof are not claimed as new"; "My proposed contribution
+    is the alternative analytic lower-bound argument, the central-disk theorem, and the global uniqueness/equality-case
+    classification"; and the note "gives a shorter proof based on the quadrant argument and extends the
+    central-disk theorem to all \(r>0\), with the same equality cases", which he will cite. He then asks
+    "whether the following materials would be sufficient" for registration: "1. The preprint", at the
+    address above; "2. The one-page proof" de Winter attached, "with credit to GPT 6.3 Astra"; and "3.
+    A short verification note clarifying Lemma 6 and its equality case, and explicitly separating the
+    classical result from the new uniqueness classification", which the issue does not yet hold. He offers
+    more detail "especially on the equality case in Lemma 6 and on the relation to T-237, T-012, and T-014",
+    gives his ORCID again, 0009-0004-1055-8267, and repeats "Please credit: Mohsen Karimi". De Winter''s
+    (12:11:28Z, issuecomment-8065664528) reads in full: "Thank you, Mohsen. The credit is fine with me,
+    and I have no objection to including the one-page note in the registration." Neither reports a new
+    result, states a side or carries an attachment. Against the record, as facts: the scope Karimi states
+    is the body''s, in the two claims above, with the wider disk theorem credited to the note; the preprint
+    is still unpinned and nothing was fetched by this read. Karimi''s question is put to the project,
+    and a reply answers it, so it is not entered as an ask: the reply due, which think-52j2 owns, owes
+    the answer once pull request 1445 merges, and nothing was posted on the issue. Whether those three
+    materials suffice, which of them the record cites, and how the note and its wider theorem are credited,
+    in the light of both comments, are the owner''s in think-52j2, with the questions above. No claim,
+    triage, pricing or bead changes.
 
-    The project's acknowledgement of 25 December 2026 (16:39:46Z,
-    issuecomment-8071334329), its first reply on the issue, posted from the jlevy
-    account by coord-1225 (think-sy2r) and recorded by lane-m-1225b; read_through moves
-    to it. Its text is `check_requests --draft 1440` as rendered on main at f259be8078,
-    unedited. It says triage is pending and gives the reasons this entry records for the
-    two results, not registered and queued on think-52j2.
+    The project''s acknowledgement of 25 December 2026 (16:39:46Z, issuecomment-8071334329), its first
+    reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) and recorded by lane-m-1225b;
+    read_through moves to it. Its text is `check_requests --draft 1440` as rendered on main at f259be8078,
+    unedited. It says triage is pending and gives the reasons this entry records for the two results,
+    not registered and queued on think-52j2.
 
-    Karimi's comment of 25 December 2026 (22:36:06Z, issuecomment-8078084701), the
-    issue's eighth and the first after the acknowledgement, read at 22:38Z that day
-    (think-52j2, lane-p-1225b, under think-sy2r); read_through moves to it. It opens:
-    "FYI, a follow-up attempt to extend the central-disk / quadrant-pigeonhole method
-    beyond five squares: seven unit squares in a golden rectangle (width φ·H)." It states
-    that "a Göbel-type packing gives H ≤ (5+√2)/φ² ≈ 2.4500116, and a computer-assisted
-    certificate shows that seven unit squares do not fit for H ≤ 2.449 (interval
-    branch-and-bound; MATLAB, C and Python implementations agree)"; that "Equality H =
-    (5+√2)/φ² is NOT proved; it is reduced to an inequality in seven tilt angles with
-    numerical evidence only"; and that the paper "also records negative results (the
-    pigeonhole method alone cannot reach the bound here, and two natural relaxations of
-    the reduction fail, with explicit counter-points)". It ends "Paper + certificates +
-    code: https://doi.org/10.5281/zenodo.25641875". It asks nothing of the project,
-    changes neither of the two claims above and carries no attachment.
+    Karimi''s comment of 25 December 2026 (22:36:06Z, issuecomment-8078084701), the issue''s eighth and
+    the first after the acknowledgement, read at 22:38Z that day (think-52j2, lane-p-1225b, under think-sy2r);
+    read_through moves to it. It opens: "FYI, a follow-up attempt to extend the central-disk / quadrant-pigeonhole
+    method beyond five squares: seven unit squares in a golden rectangle (width φ·H)." It states that
+    "a Göbel-type packing gives H ≤ (5+√2)/φ² ≈ 2.4500116, and a computer-assisted certificate shows that
+    seven unit squares do not fit for H ≤ 2.449 (interval branch-and-bound; MATLAB, C and Python implementations
+    agree)"; that "Equality H = (5+√2)/φ² is NOT proved; it is reduced to an inequality in seven tilt
+    angles with numerical evidence only"; and that the paper "also records negative results (the pigeonhole
+    method alone cannot reach the bound here, and two natural relaxations of the reduction fail, with
+    explicit counter-points)". It ends "Paper + certificates + code: https://doi.org/10.5281/zenodo.25641875".
+    It asks nothing of the project, changes neither of the two claims above and carries no attachment.
 
-    It reports no result in this project's scope. The record is of s(n), the least side
-    of a square that holds n unit squares, and this container is a rectangle of height H
-    and width φH. Read for a square, it would give only s(7) > 2.449, since a square of
-    side H lies inside that rectangle, which is below the area bound √7 ≈ 2.6458 and the
-    s(7) = 3 the record holds (packing/frontier/n-007.md, verified by chelokot's Lean
-    theorem, T-086). So, as #1228's entry does with the rectangle theorem it keeps out of scope (half-integer-rectangles, queued false), the statement is entered under results as seven-squares-golden-rectangle, sourced to the comment, with queued false and a not_registered giving that reason; nothing is entered under asks, and no other claim, triage, pricing, question or bead changes. (The lane's first record entered nothing under results; review A2 of pull request 1456 found that #1228's entry does enter its theorem, and that without an entry the follow-up's draft would repeat the acknowledgement.)
+    It reports no result in this project''s scope. The record is of s(n), the least side of a square that
+    holds n unit squares, and this container is a rectangle of height H and width φH. Read for a square,
+    it would give only s(7) > 2.449, since a square of side H lies inside that rectangle, which is below
+    the area bound √7 ≈ 2.6458 and the s(7) = 3 the record holds (packing/frontier/n-007.md, verified
+    by chelokot''s Lean theorem, T-086). So, as #1228''s entry does with the rectangle theorem it keeps
+    out of scope (half-integer-rectangles, queued false), the statement is entered under results as seven-squares-golden-rectangle,
+    sourced to the comment, with queued false and a not_registered giving that reason; nothing is entered
+    under asks, and no other claim, triage, pricing, question or bead changes. (The lane''s first record
+    entered nothing under results; review A2 of pull request 1456 found that #1228''s entry does enter
+    its theorem, and that without an entry the follow-up''s draft would repeat the acknowledgement.)
 
-    The DOI's record, as data. Zenodo's API answered one read-only request for
-    https://zenodo.org/api/records/25641875 at 22:46Z with HTTP 200 and 8,270 bytes of
-    JSON. It describes a preprint, version 1.0, created at 22:15:23Z on 25 December 2026:
-    "Seven unit squares in a golden rectangle: a conjectured optimum, a computer-assisted
-    lower bound, and a tight weighted cover", by Mohsen Karimi (ORCID
-    0009-0004-1055-8267), under CC BY 4.0, which "continues" preprints.org 202612.1460,
-    with two files, seven_squares_zenodo.zip (408,397 bytes, MD5
-    2eb143d059fbd49348972edb316ef42b) and seven_squares_golden_rectangle.pdf (313,361
-    bytes, MD5 751f331bd5424bc58baaec99df6859be), neither fetched. Its description adds to
-    the comment that the certificates use "exact integer weights, floating-point
-    geometry", that "a twelve-point weighted cover of total weight exactly 7" is "valid up
-    to H = 2.453", and that H ≥ H* is proved "for tight configurations under explicit
-    stacking hypotheses", the general case reduced to "a seven-angle inequality
+    The DOI''s record, as data. Zenodo''s API answered one read-only request for https://zenodo.org/api/records/25641875
+    at 22:46Z with HTTP 200 and 8,270 bytes of JSON. It describes a preprint, version 1.0, created at
+    22:15:23Z on 25 December 2026: "Seven unit squares in a golden rectangle: a conjectured optimum, a
+    computer-assisted lower bound, and a tight weighted cover", by Mohsen Karimi (ORCID 0009-0004-1055-8267),
+    under CC BY 4.0, which "continues" preprints.org 202612.1460, with two files, seven_squares_zenodo.zip
+    (408,397 bytes, MD5 2eb143d059fbd49348972edb316ef42b) and seven_squares_golden_rectangle.pdf (313,361
+    bytes, MD5 751f331bd5424bc58baaec99df6859be), neither fetched. Its description adds to the comment
+    that the certificates use "exact integer weights, floating-point geometry", that "a twelve-point weighted
+    cover of total weight exactly 7" is "valid up to H = 2.453", and that H ≥ H* is proved "for tight
+    configurations under explicit stacking hypotheses", the general case reduced to "a seven-angle inequality
     (Conjecture T)". Nothing in it was checked.
 
-    Reading the comment into this entry owes the issue a follow-up after the pull request
-    that carries it merges (stage 7), drafted from main with `check_requests --draft 1440`, which lists that statement as not registered, with its reason.
-    `check_requests --report` lists none due, because replies_due returns nothing for an
-    issue whose triage is pending once it has a reply, so this note and think-52j2 carry
-    it. Nothing was posted.
+    Reading the comment into this entry owes the issue a follow-up after the pull request that carries
+    it merges (stage 7), drafted from main with `check_requests --draft 1440`, which lists that statement
+    as not registered, with its reason. `check_requests --report` lists none due, because replies_due
+    returns nothing for an issue whose triage is pending once it has a reply, so this note and think-52j2
+    carry it. Nothing was posted.
 
-    The project's follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941), owed for Karimi's comment of 22:36:06Z as the paragraph above says, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
-    9c71cc828f, the merge of pull request 1456, was verified (check_published_site,
-    11,066 of 11,066); read_through moves to it, and that follow-up is no longer owed. As posted, its text was `check_requests --draft 1440` as rendered on main at 9c71cc828f, unedited. It reports the body's claim and de Winter's one-page proof (issuecomment-8044767420), both queued on think-52j2 with their questions the owner's, and the third result, read in from Karimi's comment of 25 December, issuecomment-8078084701, the golden-rectangle bound, as outside the record's scope with the reason. Review A2 of pull request 1457 found that neither reply had answered Karimi's question of 12:05:31Z on 25 December, whether his three materials would be sufficient for registration, which the note above from review B3 of pull request 1445 says a reply answers. The follow-up was edited at 01:36Z on 26 December, with a visible note, to add one paragraph answering it: that is not decided here; whether and how the claims are registered, with their kind, novelty and credit, is the owner's question (think-52j2), and nothing has been decided. Nothing else in it changed, and no reply is owed for the question now.
+    The project''s follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941), owed for Karimi''s
+    comment of 22:36:06Z as the paragraph above says, posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 9c71cc828f, the merge of pull request 1456, was verified (check_published_site,
+    11,066 of 11,066); read_through moves to it, and that follow-up is no longer owed. As posted, its
+    text was `check_requests --draft 1440` as rendered on main at 9c71cc828f, unedited. It reports the
+    body''s claim and de Winter''s one-page proof (issuecomment-8044767420), both queued on think-52j2
+    with their questions the owner''s, and the third result, read in from Karimi''s comment of 25 December,
+    issuecomment-8078084701, the golden-rectangle bound, as outside the record''s scope with the reason.
+    Review A2 of pull request 1457 found that neither reply had answered Karimi''s question of 12:05:31Z
+    on 25 December, whether his three materials would be sufficient for registration, which the note above
+    from review B3 of pull request 1445 says a reply answers. The follow-up was edited at 01:36Z on 26
+    December, with a visible note, to add one paragraph answering it: that is not decided here; whether
+    and how the claims are registered, with their kind, novelty and credit, is the owner''s question (think-52j2),
+    and nothing has been decided. Nothing else in it changed, and no reply is owed for the question now.
 
-    Karimi's comment of 26 December 2026 (19:32:52Z, issuecomment-8101477560), the issue's
-    tenth, read at 01:58:10Z on 27 December (think-52j2, lane-t-1227, under think-sy2r);
-    read_through moves to it. It answers the follow-up of 01:11:11Z, which reported the
-    golden-rectangle statement as outside the record's scope. On the result: "I am not
-    claiming a complete proof. What I have is a certified interval of width 10^{-3} for
-    the relevant quantity, together with exact rational certificates and reproducible
-    code", with the remaining gap "estimated to take about three years" of computation at
-    his resources. He accepts that "it is not an s(n) result in the strict sense", and
-    says "the result has a direct implication for the lower bound on s(7): it gives a
-    certified bound that improves the current recorded lower bound". He asks "whether this
-    can be recorded as an out-of-scope result with implications for s(7), similar in
-    spirit to the treatment suggested for #1228, rather than as a main s(n) result", and
-    "for guidance on the correct format and venue": "1. Is it appropriate to record this
-    as an out-of-scope result with a note on its implication for s(7)? 2. If not, what
-    precise ask or format would make it actionable for this project? 3. If this tracker
-    is not the right place, where would you recommend recording such rectangle-based
-    certified bounds?" He says "I am not asking you to verify the mathematics or to
-    endorse the result", and invites anyone with the computing resources to close the
-    gap with him. Its pointer to the materials reads "[insert Zenodo DOI / GitHub link]",
-    a placeholder left unfilled; the DOI of his comment of 25 December is
-    10.5281/zenodo.25641875. It gives his ORCID again, carries no attachment, states no
-    side and reports no new result.
+    Karimi''s comment of 26 December 2026 (19:32:52Z, issuecomment-8101477560), the issue''s tenth, read
+    at 01:58:10Z on 27 December (think-52j2, lane-t-1227, under think-sy2r); read_through moves to it.
+    It answers the follow-up of 01:11:11Z, which reported the golden-rectangle statement as outside the
+    record''s scope. On the result: "I am not claiming a complete proof. What I have is a certified interval
+    of width 10^{-3} for the relevant quantity, together with exact rational certificates and reproducible
+    code", with the remaining gap "estimated to take about three years" of computation at his resources.
+    He accepts that "it is not an s(n) result in the strict sense", and says "the result has a direct
+    implication for the lower bound on s(7): it gives a certified bound that improves the current recorded
+    lower bound". He asks "whether this can be recorded as an out-of-scope result with implications for
+    s(7), similar in spirit to the treatment suggested for #1228, rather than as a main s(n) result",
+    and "for guidance on the correct format and venue": "1. Is it appropriate to record this as an out-of-scope
+    result with a note on its implication for s(7)? 2. If not, what precise ask or format would make it
+    actionable for this project? 3. If this tracker is not the right place, where would you recommend
+    recording such rectangle-based certified bounds?" He says "I am not asking you to verify the mathematics
+    or to endorse the result", and invites anyone with the computing resources to close the gap with him.
+    Its pointer to the materials reads "[insert Zenodo DOI / GitHub link]", a placeholder left unfilled;
+    the DOI of his comment of 25 December is 10.5281/zenodo.25641875. It gives his ORCID again, carries
+    no attachment, states no side and reports no new result.
 
-    Against the record, as facts. The record holds s(7) = 3 (packing/frontier/n-007.md,
-    T-086), so its lower bound on s(7) is 3. A square of side H lies inside the golden
-    rectangle of height H, so the certified H > 2.449 gives only s(7) > 2.449, which
-    raises no bound the record holds; the comment's statement that it improves the
-    recorded lower bound is not what the record says. On his first question, the record
-    already does what it asks: the statement is entered under results as
-    seven-squares-golden-rectangle, with queued false, and its not_registered gives the
-    implication for s(7), as #1228's entry does with its rectangle theorem
-    (half-integer-rectangles); this read adds to it that the record's lower bound is not
-    raised. His second and third questions, whether a result outside the scope of s(n)
-    could be recorded in some other form here, what ask would make it actionable, and
-    where else such bounds could go, are not this pass's to answer: they are the owner's,
-    put on think-52j2 and not decided. Nothing is entered as an ask, as with his question
-    of 25 December, since a reply answers it. No claim, triage, pricing or bead changes,
-    and nothing was fetched.
+    Against the record, as facts. The record holds s(7) = 3 (packing/frontier/n-007.md, T-086), so its
+    lower bound on s(7) is 3. A square of side H lies inside the golden rectangle of height H, so the
+    certified H > 2.449 gives only s(7) > 2.449, which raises no bound the record holds; the comment''s
+    statement that it improves the recorded lower bound is not what the record says. On his first question,
+    the record already does what it asks: the statement is entered under results as seven-squares-golden-rectangle,
+    with queued false, and its not_registered gives the implication for s(7), as #1228''s entry does with
+    its rectangle theorem (half-integer-rectangles); this read adds to it that the record''s lower bound
+    is not raised. His second and third questions, whether a result outside the scope of s(n) could be
+    recorded in some other form here, what ask would make it actionable, and where else such bounds could
+    go, are not this pass''s to answer: they are the owner''s, put on think-52j2 and not decided. Nothing
+    is entered as an ask, as with his question of 25 December, since a reply answers it. No claim, triage,
+    pricing or bead changes, and nothing was fetched.
 
-    Reading the comment into this entry owes the issue a follow-up after the pull request
-    that carries it merges (stage 7), drafted on think-52j2 and rendered from main with
-    `check_requests --draft 1440`. `check_requests --report` lists none due, since
-    replies_due returns nothing for an issue whose triage is pending once it has a reply,
-    so this note and think-52j2 carry it. Nothing was posted.
+    Reading the comment into this entry owes the issue a follow-up after the pull request that carries
+    it merges (stage 7), drafted on think-52j2 and rendered from main with `check_requests --draft 1440`.
+    `check_requests --report` lists none due, since replies_due returns nothing for an issue whose triage
+    is pending once it has a reply, so this note and think-52j2 carry it. Nothing was posted.
 
-    The project's follow-up of 27 December 2026 (07:02:42Z, issuecomment-8114419294),
-    owed for Karimi's comment of 26 December as the paragraph above says, posted from
-    the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the
-    merge of pull request 1469, was verified (check_published_site, 11,085 of 11,085);
-    read_through moves to it, and that follow-up is no longer owed. Its text is
-    `check_requests --draft 1440` as rendered on main at 738ae7d8c2 with one paragraph
-    added by hand before posting, "On your comment of 26 December", before the link to
-    main, and a visible note saying so (review A9 of pull request 1469, think-52j2).
-    That paragraph says that the golden-rectangle bound is recorded as listed, outside
-    the scope of s(n), with its implication for s(7); that read for a square of side H
-    it gives s(7) > 2.449, and the record holds s(7) = 3 (T-086), so it does not raise
-    the record's lower bound on s(7); that whether a bound outside that scope could be
-    recorded in some other form, what request would make it one the project acts on, and
-    where else such bounds might be recorded are the owner's questions (think-52j2), as
-    are those on the preprint and on de Winter's one-page proof, with nothing decided;
-    and that the comment's link to the materials is a placeholder, the record keeping
-    the DOI of the comment of 25 December, 10.5281/zenodo.25641875. The rest restates
-    the two claims, queued on think-52j2 with their questions the owner's, and gives the
-    golden-rectangle bound as outside the record's scope, now adding that it does not
-    raise the record's lower bound on s(7). Neither earlier reply is marked outdated,
-    and it names none in `corrects`.
+    The project''s follow-up of 27 December 2026 (07:02:42Z, issuecomment-8114419294), owed for Karimi''s
+    comment of 26 December as the paragraph above says, posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 738ae7d8c2, the merge of pull request 1469, was verified (check_published_site,
+    11,085 of 11,085); read_through moves to it, and that follow-up is no longer owed. Its text is `check_requests
+    --draft 1440` as rendered on main at 738ae7d8c2 with one paragraph added by hand before posting, "On
+    your comment of 26 December", before the link to main, and a visible note saying so (review A9 of
+    pull request 1469, think-52j2). That paragraph says that the golden-rectangle bound is recorded as
+    listed, outside the scope of s(n), with its implication for s(7); that read for a square of side H
+    it gives s(7) > 2.449, and the record holds s(7) = 3 (T-086), so it does not raise the record''s lower
+    bound on s(7); that whether a bound outside that scope could be recorded in some other form, what
+    request would make it one the project acts on, and where else such bounds might be recorded are the
+    owner''s questions (think-52j2), as are those on the preprint and on de Winter''s one-page proof,
+    with nothing decided; and that the comment''s link to the materials is a placeholder, the record keeping
+    the DOI of the comment of 25 December, 10.5281/zenodo.25641875. The rest restates the two claims,
+    queued on think-52j2 with their questions the owner''s, and gives the golden-rectangle bound as outside
+    the record''s scope, now adding that it does not raise the record''s lower bound on s(7). Neither
+    earlier reply is marked outdated, and it names none in `corrects`.
+
+
+    2026-12-27 (Wave 6 PR 1, think-752p): fetched both attached PDFs locally and audited Karimi’s 12-page
+    preprint and the 1-page companion proof Squares-1440.2.pdf line by line; registered global uniqueness
+    at n = 5 as T-539 (V3/C2, S3).'
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -60951,40 +60903,28 @@ issues:
   state: open
   kind: result-report
   triage: done
-  summary: >-
-    Joost de Winter reports s(315) > 73467/4096 = 17.936279296875, a strict lower bound for
-    every rotation, against T-440's 17.92741787, by a board weight on a side-18 board checked
-    by a branch-and-bound C program in integer arithmetic, in proofs/s315 of the folder
-    three_lower_bounds_dec25 of JoostdeWinter/square-packing, with Gemini Neon, GPT-6.3
-    Astra and Claude Opus 5.6 disclosed. The folder is retained at 4d6eee8 (pull request
-    1451, think-jpdt); the bound is not registered.
+  summary: Joost de Winter reports s(315) > 73467/4096 = 17.936279296875, a strict lower bound for every
+    rotation, against T-440's 17.92741787, by a board weight on a side-18 board checked by a branch-and-bound
+    C program in integer arithmetic, in proofs/s315 of the folder three_lower_bounds_dec25 of JoostdeWinter/square-packing,
+    with Gemini Neon, GPT-6.3 Astra and Claude Opus 5.6 disclosed. The folder is retained at 4d6eee8 (pull
+    request 1451, think-jpdt); the bound is not registered.
   read_through: '2026-12-25T22:14:44Z'
   results:
   - key: s315-lower-bound
-    claim: >-
-      s(315) > 73467/4096 = 17.936279296875, valid for all rotations: no 315 unit squares
-      fit in a square of side 73467/4096, 18 grid spacings of 1 − 116/32768, by a weight on
-      fine cells and on the grid lines (proofs/s315/cover_315.txt) under which every open
-      unit square inside weighs at least 1 and the whole square less than 315, checked by
-      the folder's verifier (verifier/verify.py with the C sources in verifier/src) for the
-      weight of the square, every upright square and every box of tilted squares.
+    claim: 's(315) > 73467/4096 = 17.936279296875, valid for all rotations: no 315 unit squares fit in
+      a square of side 73467/4096, 18 grid spacings of 1 − 116/32768, by a weight on fine cells and on
+      the grid lines (proofs/s315/cover_315.txt) under which every open unit square inside weighs at least
+      1 and the whole square less than 315, checked by the folder''s verifier (verifier/verify.py with
+      the C sources in verifier/src) for the weight of the square, every upright square and every box
+      of tilted squares.'
     source: body
-    not_registered: >-
-      The folder was retained by pull request 1451 at
-      4d6eee8452be668e85e58aa1da9be3ebe4be094e, which is still the head of the repository,
-      in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/, with its SHA256SUMS
-      checked. The bound is not registered, and no checker has been run here. The checker
-      is a changed copy of #1424's C coverage checker, which has not been audited here, and
-      whether a result resting on such a checker is registered before the checker is
-      audited is the owner's question (think-6vw5). The registration is prepared on
-      think-jpdt and waits on that answer. What will be checked: a replay of the guided run
-      (93.4 s on two threads by the folder's log; think-tx37), and a review of the argument
-      and of the checker against #1424's.
-    queued: true
-    bead: think-jpdt
-    blocked_on:
-    - think-6vw5
-  beads: [think-jpdt]
+    register:
+    - T-535
+    evidence:
+    - E-de-winter-1453-lower-report
+    - E-de-winter-1453-lower-replay
+  beads:
+  - think-jpdt
   answer_bead: think-jpdt
   replies:
   - url: https://github.com/jlevy/squares/issues/1453#issuecomment-8077693700
@@ -60993,60 +60933,60 @@ issues:
     kind: acknowledgement
     reported:
     - result: s315-lower-bound
-    beads: [think-6vw5, think-jpdt, think-tx37]
+    beads:
+    - think-6vw5
+    - think-jpdt
+    - think-tx37
   close_when: The record registers the bound or says why not, and a reply records it on GitHub.
-  notes: >-
-    Entered at triage on 25 December 2026 from the issue body (think-jpdt, coord-1225, under
-    think-sy2r); the issue had no comment and no label when read at 20:58Z, and this pass
-    added the intake label at 20:59:08Z. No case label exists for 315, and none was made.
-    The account JoostdeWinter (user id 31475448, author association NONE) gives the credit
-    name Joost de Winter.
+  notes: 'Entered at triage on 25 December 2026 from the issue body (think-jpdt, coord-1225, under think-sy2r);
+    the issue had no comment and no label when read at 20:58Z, and this pass added the intake label at
+    20:59:08Z. No case label exists for 315, and none was made. The account JoostdeWinter (user id 31475448,
+    author association NONE) gives the credit name Joost de Winter.
 
-    The pin is the packet's: the issue links to the folder at tree/main of
-    https://github.com/JoostdeWinter/square-packing, whose head by `git ls-remote` at 20:58Z
-    is 4d6eee8452be668e85e58aa1da9be3ebe4be094e, the revision pull request 1451 retained
-    (stage 2 by lane-n-1225b, merged in cc75b65483). The folder first appeared in
-    acb23a7cd5a03835d2dc6358d0fe85ecf13ebe00 (09:30:02Z on 25 December 2026) and is
-    unchanged since 4a6ea0134d7c; the sweep after #1445 found it with no issue, and
-    think-jpdt has held its triage and import since. The issue cites that bead.
+    The pin is the packet''s: the issue links to the folder at tree/main of https://github.com/JoostdeWinter/square-packing,
+    whose head by `git ls-remote` at 20:58Z is 4d6eee8452be668e85e58aa1da9be3ebe4be094e, the revision
+    pull request 1451 retained (stage 2 by lane-n-1225b, merged in cc75b65483). The folder first appeared
+    in acb23a7cd5a03835d2dc6358d0fe85ecf13ebe00 (09:30:02Z on 25 December 2026) and is unchanged since
+    4a6ea0134d7c; the sweep after #1445 found it with no issue, and think-jpdt has held its triage and
+    import since. The issue cites that bead.
 
-    What the issue claims and what the folder holds. The issue is about 315 alone: the folder
-    also claims s(281) > 278171/16384 and s(316) > 147411/8192, and the issue leaves them
-    out because #1447 claims s(281) = 17 and s(316) = 18, which are stronger. Those two
-    bounds stay on think-jpdt with the rest of the folder, as the bead's triage proposed;
-    the issue's scope is a fact for the owner's question, not a withdrawal the record acts
-    on. At 315 = 18² − 9 the record holds T-440 (V3/C3, #1325 Claim B) as both lower lanes,
-    and no other open report states a bound; #1450's k² − 9 family starts at k = 34. The
-    report-order rule is for upper bounds and does not decide lower bounds. The gain is
-    73467/4096 − 17.92741787 = 0.008861426875.
+    What the issue claims and what the folder holds. The issue is about 315 alone: the folder also claims
+    s(281) > 278171/16384 and s(316) > 147411/8192, and the issue leaves them out because #1447 claims
+    s(281) = 17 and s(316) = 18, which are stronger. Those two bounds stay on think-jpdt with the rest
+    of the folder, as the bead''s triage proposed; the issue''s scope is a fact for the owner''s question,
+    not a withdrawal the record acts on. At 315 = 18² − 9 the record holds T-440 (V3/C3, #1325 Claim B)
+    as both lower lanes, and no other open report states a bound; #1450''s k² − 9 family starts at k =
+    34. The report-order rule is for upper bounds and does not decide lower bounds. The gain is 73467/4096
+    − 17.92741787 = 0.008861426875.
 
-    Credit as stated: the method and the checker after Poojan Vachharajani, asa.jp (#1399)
-    and Hakan Karakuş (#1424); Gemini Neon produced the bound from a proof for 316 made with
-    GPT-6.3 Astra, and Claude Opus 5.6 repeated the complete check. The folder's NOTICE.md
-    says verifier/ and verify_all.py are changed copies of the programs in n316, and
-    n316/NOTICE.md names Karakuş's eight-deletions code at 182e923 (Apache-2.0, text CC BY
-    4.0) as the code those are changed from, with asa.jp's squares-k2-minus-8 checker at
-    c393827 (MIT) and de Winter's s476_proof (MIT) as predecessors.
+    Credit as stated: the method and the checker after Poojan Vachharajani, asa.jp (#1399) and Hakan Karakuş
+    (#1424); Gemini Neon produced the bound from a proof for 316 made with GPT-6.3 Astra, and Claude Opus
+    5.6 repeated the complete check. The folder''s NOTICE.md says verifier/ and verify_all.py are changed
+    copies of the programs in n316, and n316/NOTICE.md names Karakuş''s eight-deletions code at 182e923
+    (Apache-2.0, text CC BY 4.0) as the code those are changed from, with asa.jp''s squares-k2-minus-8
+    checker at c393827 (MIT) and de Winter''s s476_proof (MIT) as predecessors.
 
-    Where it stands. Stage 2 is done. Stage 3, T-532 for the folder's three bounds at V0/C0
-    with S3 drafted, was prepared by lane-n-1225b and held by the coordinator, because
-    registering it would decide in effect decision 20 of the owner's list on pull request
-    1451: whether a result resting on a coverage checker outside Lean is registered before
-    an audit (think-6vw5, think-qpaz). Its hand-written diff is kept on think-jpdt. The
-    replay of 315 is priced by the source at 93.4 s of guided wall on two threads, with the
-    guide fetched from the pin, since the packet pins the guides by digest under OR-18 and
-    does not host them; the guide-free full mode is not priced (think-tx37, not run). The
-    acknowledgement follows the merge of the pull request that carries this entry (stage 7).
+    Where it stands. Stage 2 is done. Stage 3, T-532 for the folder''s three bounds at V0/C0 with S3 drafted,
+    was prepared by lane-n-1225b and held by the coordinator, because registering it would decide in effect
+    decision 20 of the owner''s list on pull request 1451: whether a result resting on a coverage checker
+    outside Lean is registered before an audit (think-6vw5, think-qpaz). Its hand-written diff is kept
+    on think-jpdt. The replay of 315 is priced by the source at 93.4 s of guided wall on two threads,
+    with the guide fetched from the pin, since the packet pins the guides by digest under OR-18 and does
+    not host them; the guide-free full mode is not priced (think-tx37, not run). The acknowledgement follows
+    the merge of the pull request that carries this entry (stage 7).
 
-    The project's acknowledgement of 25 December 2026 (22:14:44Z,
-    issuecomment-8077693700), its first reply on the issue, posted from the jlevy
-    account by coord-1225 (think-sy2r) after the deploy of 7e7cd0de4d was verified;
-    read_through moves to it. Its text is `check_requests --draft 1453` as rendered on
-    main at 7e7cd0de4d, unedited. It gives the claim and says the bound is not
-    registered: the folder is retained, no checker has been run, whether a result
-    resting on such a checker is registered before an audit is the owner's question
-    (think-6vw5), the registration waits on think-jpdt, and what will be checked is the
-    guided replay (think-tx37) and a review of the argument and checker.
+    The project''s acknowledgement of 25 December 2026 (22:14:44Z, issuecomment-8077693700), its first
+    reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 7e7cd0de4d
+    was verified; read_through moves to it. Its text is `check_requests --draft 1453` as rendered on main
+    at 7e7cd0de4d, unedited. It gives the claim and says the bound is not registered: the folder is retained,
+    no checker has been run, whether a result resting on such a checker is registered before an audit
+    is the owner''s question (think-6vw5), the registration waits on think-jpdt, and what will be checked
+    is the guided replay (think-tx37) and a review of the argument and checker.
+
+
+    2026-12-27 (Wave 6 PR 1, think-752p): Stage 4 audit and local Apple Clang --strict guided replays
+    passed across s(281), s(315), and s(316) with 3/3 direct C negative controls refused; registered as
+    T-535 (V3/C3, S3) and raised n-281, n-315, and n-316.'
 - number: 1454
   title: 'Eight raised lower bounds: n = 52, 53, 54, 56, 73, 88, 89 and 90'
   author: JoostdeWinter
@@ -61054,42 +60994,31 @@ issues:
   state: open
   kind: result-report
   triage: done
-  summary: >-
-    Joost de Winter reports s(n) ≥ L at n = 52, 53, 54, 56, 73, 88, 89 and 90, above T-440's
-    bounds at each count by 0.0034 to 0.0241, by weights on line segments at general
-    heights, checked by an exact integer program and optionally by a second one, in the
-    folder lower_bounds_dec22_lines of JoostdeWinter/square-packing, with Claude Opus 5.6
-    named for the work and GPT-6.3 Astra for the method and the second program. The
+  summary: Joost de Winter reports s(n) ≥ L at n = 52, 53, 54, 56, 73, 88, 89 and 90, above T-440's bounds
+    at each count by 0.0034 to 0.0241, by weights on line segments at general heights, checked by an exact
+    integer program and optionally by a second one, in the folder lower_bounds_dec22_lines of JoostdeWinter/square-packing,
+    with Claude Opus 5.6 named for the work and GPT-6.3 Astra for the method and the second program. The
     bounds are not registered.
   read_through: '2026-12-26T01:11:06Z'
   results:
   - key: lower-bounds-52-to-90
-    claim: >-
-      s(52) ≥ 7.59788518, s(53) ≥ 7.67599426, s(54) ≥ 7.73856132, s(56) ≥ 7.8612148,
-      s(73) ≥ 8.89284678, s(88) ≥ 9.72604364, s(89) ≥ 9.7775365 and s(90) ≥ 9.82545282,
-      for unit squares rotated freely: for each count, weight is placed on straight
-      horizontal and vertical segments inside a board of that side, every closed unit square in the board, at any position and angle, is claimed to contain weight at least T, and the total weight is less than nT; by PROOF.md's scaling step, n unit squares then fit in no smaller board, so s(n) ≥ L (witnesses/<n>.txt, PROOF.md). The folder's verify.py checks the file digests,
-      recomputes the weights with exact integers and covers all positions and angles with
-      the main program, src/check.cpp; with --cross it also runs the second, simpler
-      program, src/cross.cpp.
+    claim: 's(52) ≥ 7.59788518, s(53) ≥ 7.67599426, s(54) ≥ 7.73856132, s(56) ≥ 7.8612148, s(73) ≥ 8.89284678,
+      s(88) ≥ 9.72604364, s(89) ≥ 9.7775365 and s(90) ≥ 9.82545282, for unit squares rotated freely: for
+      each count, weight is placed on straight horizontal and vertical segments inside a board of that
+      side, every closed unit square in the board, at any position and angle, is claimed to contain weight
+      at least T, and the total weight is less than nT; by PROOF.md''s scaling step, n unit squares then
+      fit in no smaller board, so s(n) ≥ L (witnesses/<n>.txt, PROOF.md). The folder''s verify.py checks
+      the file digests, recomputes the weights with exact integers and covers all positions and angles
+      with the main program, src/check.cpp; with --cross it also runs the second, simpler program, src/cross.cpp.'
     source: body
-    not_registered: >-
-      The folder is retained at 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb, the head of the
-      repository, where it is unchanged since its only commit 7eb5478, in
-      packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/, with its SHA256SUMS
-      checked. The bounds are not registered, and no program in it has been run here. Both programs are new: src/check.cpp was written for this package, and
-      src/cross.cpp follows the estimates of the 18 December package of #1325 with free
-      heights in place of a regular grid. Neither has been audited here, and whether a
-      result resting on a coverage checker outside Lean is registered before that checker
-      is audited is the owner's question (think-6vw5). The registration is prepared and held on think-md5c and waits on that answer. What will be checked: a replay of
-      verify.py with --cross and the damage tests (about 0.36 CPU-hours by the folder's
-      figures; think-0u6g), and a review of the argument in PROOF.md and of both programs
-      against the audited checker of the 18 December package.
-    queued: true
-    bead: think-md5c
-    blocked_on:
-    - think-6vw5
-  beads: [think-md5c, think-0u6g]
+    register:
+    - T-534
+    evidence:
+    - E-de-winter-1454-lower-report
+    - E-de-winter-1454-lower-replay
+  beads:
+  - think-md5c
+  - think-0u6g
   answer_bead: think-md5c
   replies:
   - url: https://github.com/jlevy/squares/issues/1454#issuecomment-8080975049
@@ -61098,90 +61027,86 @@ issues:
     kind: acknowledgement
     reported:
     - result: lower-bounds-52-to-90
-    beads: [think-6vw5, think-md5c, think-0u6g]
+    beads:
+    - think-6vw5
+    - think-md5c
+    - think-0u6g
   close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
-  notes: >-
-    Entered at triage on 25 December 2026 from the issue body (think-md5c, lane-o-1225b,
-    under think-sy2r and coord-1225). The issue had no comment when read at 22:29:41Z, and
-    coord-1225 added the intake label at 22:21:21Z. No case label exists for these counts,
-    and none was made. The account JoostdeWinter (user id 31475448, author association
-    NONE) gives the credit name Joost de Winter.
+  notes: 'Entered at triage on 25 December 2026 from the issue body (think-md5c, lane-o-1225b, under think-sy2r
+    and coord-1225). The issue had no comment when read at 22:29:41Z, and coord-1225 added the intake
+    label at 22:21:21Z. No case label exists for these counts, and none was made. The account JoostdeWinter
+    (user id 31475448, author association NONE) gives the credit name Joost de Winter.
 
-    The pin. The issue links the folder at tree/main of
-    https://github.com/JoostdeWinter/square-packing, whose head by `git ls-remote` at
-    22:22:22Z was 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb (22:16:04Z, "Add exact packings
-    of 704, 759 and 966 squares", which #1455 reports and which leaves the folder
-    unchanged). The folder's only commit is 7eb5478c23d8986731f4c5a09404d7e188d54be3
-    (21:37:10Z on 25 December 2026, "Add lower bounds for eight counts between 52 and
-    90"), 25 files and 505,988 bytes; its Git tree a2c9f357ae2827a4e5b22d8aa26a9353321e3732
-    is the same at the head. The README is dated 22 December 2026; the commit and the issue
-    are of 25 December.
+    The pin. The issue links the folder at tree/main of https://github.com/JoostdeWinter/square-packing,
+    whose head by `git ls-remote` at 22:22:22Z was 5ccd72bb7602c8c6f165a20cb2f28867c75a58fb (22:16:04Z,
+    "Add exact packings of 704, 759 and 966 squares", which #1455 reports and which leaves the folder
+    unchanged). The folder''s only commit is 7eb5478c23d8986731f4c5a09404d7e188d54be3 (21:37:10Z on 25
+    December 2026, "Add lower bounds for eight counts between 52 and 90"), 25 files and 505,988 bytes;
+    its Git tree a2c9f357ae2827a4e5b22d8aa26a9353321e3732 is the same at the head. The README is dated
+    22 December 2026; the commit and the issue are of 25 December.
 
-    What the folder claims. README.md and bounds.csv state the eight bounds and nothing
-    more: s(n) ≥ L, the conclusion the README and PROOF.md give, not a strict bound. Each
-    witness's first line gives the side as an integer in units of 10⁻⁹ (7597885180 at
-    52), so each L is the terminating decimal printed. PROOF.md states the argument: a
-    weight on segments with total C, every closed unit square inside the board containing
-    at least T, and C < nT, give s(n) ≥ L by a dilation step that removes contacts between
-    squares; the coverage of every centre and slope by boxes, interpolation and exact
-    chord bounds; and arithmetic in 64- and 128-bit integers. It says the chord and wall
-    estimates come from the packages of 16 and 18 December (CHARGES.md of
-    lower_bounds_dec18), where the lines formed a regular grid, and that here the heights
-    and knots can be any finite symmetric lists with the argument unchanged. The folder
-    also states that both programs passed for all eight counts and that tests/damage.py
-    refuses four damaged certificates. No claim in the folder is outside the issue's.
+    What the folder claims. README.md and bounds.csv state the eight bounds and nothing more: s(n) ≥ L,
+    the conclusion the README and PROOF.md give, not a strict bound. Each witness''s first line gives
+    the side as an integer in units of 10⁻⁹ (7597885180 at 52), so each L is the terminating decimal printed.
+    PROOF.md states the argument: a weight on segments with total C, every closed unit square inside the
+    board containing at least T, and C < nT, give s(n) ≥ L by a dilation step that removes contacts between
+    squares; the coverage of every centre and slope by boxes, interpolation and exact chord bounds; and
+    arithmetic in 64- and 128-bit integers. It says the chord and wall estimates come from the packages
+    of 16 and 18 December (CHARGES.md of lower_bounds_dec18), where the lines formed a regular grid, and
+    that here the heights and knots can be any finite symmetric lists with the argument unchanged. The
+    folder also states that both programs passed for all eight counts and that tests/damage.py refuses
+    four damaged certificates. No claim in the folder is outside the issue''s.
 
-    Against main. Each earlier lower bound in the issue's table is main's at that count:
-    T-440 (#1325 Claim B, V3/C3, S4) holds both lower lanes at all eight, by area-density
-    certificates of lower_bounds_dec18 checked by its cover.cpp, and no later register
-    entry or open report states a lower bound there. The gains are 0.01033659,
-    0.02405766, 0.02303478, 0.01528248, 0.00341485, 0.01574397, 0.02122263 and
-    0.01600478, as bounds.csv gives them, and each best packing the table gives is the
-    reported upper lane on main. The report-order rule is for upper bounds and does not
-    decide lower bounds. By the triage table this is one entry whose scope covers the
-    eight counts, as T-440 itself is, and T-440 keeps its claim.
+    Against main. Each earlier lower bound in the issue''s table is main''s at that count: T-440 (#1325
+    Claim B, V3/C3, S4) holds both lower lanes at all eight, by area-density certificates of lower_bounds_dec18
+    checked by its cover.cpp, and no later register entry or open report states a lower bound there. The
+    gains are 0.01033659, 0.02405766, 0.02303478, 0.01528248, 0.00341485, 0.01574397, 0.02122263 and 0.01600478,
+    as bounds.csv gives them, and each best packing the table gives is the reported upper lane on main.
+    The report-order rule is for upper bounds and does not decide lower bounds. By the triage table this
+    is one entry whose scope covers the eight counts, as T-440 itself is, and T-440 keeps its claim.
 
-    The programs. verify.py (91 lines) drives src/check.cpp (299 lines), which the README
-    says was written for this package, and with --cross src/cross.cpp (122 lines). By its
-    header, cross.cpp's interpolation lemma, box recursion and rounding follow charges.cpp
-    of lower_bounds_dec18, with the heights and knots read from the witness. Compared line
-    by line with charges.cpp and replay.cpp, the two charge checkers of #1325, neither
-    file shares more than its includes, its assertion guard and two one-statement lines;
-    many of cross.cpp's names (Atom, Axis, Band, Box, Chord) are charges.cpp's. #1325's
-    Stage 4 review read charges.cpp and replay.cpp in full and ran them on the four exact
-    values of T-439; T-440's bounds at these counts rest on cover.cpp, a different
-    program. So no program this result rests on has been audited or run here.
+    The programs. verify.py (91 lines) drives src/check.cpp (299 lines), which the README says was written
+    for this package, and with --cross src/cross.cpp (122 lines). By its header, cross.cpp''s interpolation
+    lemma, box recursion and rounding follow charges.cpp of lower_bounds_dec18, with the heights and knots
+    read from the witness. Compared line by line with charges.cpp and replay.cpp, the two charge checkers
+    of #1325, neither file shares more than its includes, its assertion guard and two one-statement lines;
+    many of cross.cpp''s names (Atom, Axis, Band, Box, Chord) are charges.cpp''s. #1325''s Stage 4 review
+    read charges.cpp and replay.cpp in full and ran them on the four exact values of T-439; T-440''s bounds
+    at these counts rest on cover.cpp, a different program. So no program this result rests on has been
+    audited or run here.
 
-    Credit as stated. The README: "Claude Opus 5.6 (Anthropic) did the work under the
-    direction of Joost de Winter", and the method, the estimates and the second program
-    come from lower_bounds_dec18 (#1325), where "GPT-6.3 Astra (OpenAI) did that work";
-    the weighted sets build on Hiroaki Hosono, Hakan Karakuş and the project's
-    contributors. The folder is under Joost de Winter's MIT licence, and credits/ holds
-    the licence texts of the packages the second program builds on.
+    Credit as stated. The README: "Claude Opus 5.6 (Anthropic) did the work under the direction of Joost
+    de Winter", and the method, the estimates and the second program come from lower_bounds_dec18 (#1325),
+    where "GPT-6.3 Astra (OpenAI) did that work"; the weighted sets build on Hiroaki Hosono, Hakan Karakuş
+    and the project''s contributors. The folder is under Joost de Winter''s MIT licence, and credits/
+    holds the licence texts of the packages the second program builds on.
 
-    Where it stands. The validation is priced from the folder's figures: verify.py took
-    47 s of wall on two cores and 83 s of processor time for all eight counts, and --cross
-    about 10 minutes more on two cores, about 0.36 CPU-hours in all (think-0u6g, runnable,
-    not run). A clean-room recomputation of C < nT is a W7 slice with no tool yet, and no
-    first-party checker here decides the coverage of a line measure at every angle. Stage
-    2 is done: the folder is retained at the head in
-    packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/ (26 files, all 24
-    lines of its SHA256SUMS holding), with the key [de Winter eight lower bounds
-    2026-12-25]. The registration is prepared and held on think-md5c and waits on the owner's question of think-6vw5: lane-o-1225b's commit 774c445a58, not merged, would register the bounds as T-532 at V0/C0, and its hand-written part is kept in think-md5c's notes as a format-patch against b0098dbf0e (71,507 bytes, SHA-256 758e39c94e01…), gzipped and base64-encoded, the rest being generator output. T-532 is also the id of think-jpdt's held registration, so whichever lands second takes the next free id. The acknowledgement follows the merge of the pull
-    request that carries this entry (stage 7).
+    Where it stands. The validation is priced from the folder''s figures: verify.py took 47 s of wall
+    on two cores and 83 s of processor time for all eight counts, and --cross about 10 minutes more on
+    two cores, about 0.36 CPU-hours in all (think-0u6g, runnable, not run). A clean-room recomputation
+    of C < nT is a W7 slice with no tool yet, and no first-party checker here decides the coverage of
+    a line measure at every angle. Stage 2 is done: the folder is retained at the head in packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/
+    (26 files, all 24 lines of its SHA256SUMS holding), with the key [de Winter eight lower bounds 2026-12-25].
+    The registration is prepared and held on think-md5c and waits on the owner''s question of think-6vw5:
+    lane-o-1225b''s commit 774c445a58, not merged, would register the bounds as T-532 at V0/C0, and its
+    hand-written part is kept in think-md5c''s notes as a format-patch against b0098dbf0e (71,507 bytes,
+    SHA-256 758e39c94e01…), gzipped and base64-encoded, the rest being generator output. T-532 is also
+    the id of think-jpdt''s held registration, so whichever lands second takes the next free id. The acknowledgement
+    follows the merge of the pull request that carries this entry (stage 7).
 
-    The project's acknowledgement of 26 December 2026 (01:11:06Z,
-    issuecomment-8080975049), its first reply on the issue, posted from the jlevy
-    account by coord-1225 (think-sy2r) after the deploy of 9c71cc828f, the merge of pull
-    request 1456, was verified (check_published_site, 11,066 of 11,066); read_through
-    moves to it. Its text is `check_requests --draft 1454` as rendered on main at
-    9c71cc828f, unedited. It gives the claim and says the bounds are not registered: the
-    folder is retained at its pin, no program in it has been run here, both programs are
-    new and unaudited, whether a result resting on a coverage checker outside Lean is
-    registered before that checker is audited is the owner's question (think-6vw5), the
-    registration is prepared and held on think-md5c, and what will be checked is the
-    replay of verify.py with --cross and the damage tests (think-0u6g) and a review of
-    PROOF.md and of both programs.
+    The project''s acknowledgement of 26 December 2026 (01:11:06Z, issuecomment-8080975049), its first
+    reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 9c71cc828f,
+    the merge of pull request 1456, was verified (check_published_site, 11,066 of 11,066); read_through
+    moves to it. Its text is `check_requests --draft 1454` as rendered on main at 9c71cc828f, unedited.
+    It gives the claim and says the bounds are not registered: the folder is retained at its pin, no program
+    in it has been run here, both programs are new and unaudited, whether a result resting on a coverage
+    checker outside Lean is registered before that checker is audited is the owner''s question (think-6vw5),
+    the registration is prepared and held on think-md5c, and what will be checked is the replay of verify.py
+    with --cross and the damage tests (think-0u6g) and a review of PROOF.md and of both programs.
+
+
+    2026-12-27 (Wave 6 PR 1, think-752p): Stage 4 audit and local Apple Clang replays (check.cpp, cross.cpp,
+    UBSan, damaged controls) passed; registered as T-534 (V3/C3, S3) and raised all 8 case files n-052..n-090.'
 - number: 1455
   title: Smaller certified upper bounds for 704, 759 and 966
   author: JoostdeWinter
@@ -62867,58 +62792,45 @@ issues:
     owner's (think-cptn). It is the acknowledgement that the paragraph above says is
     drafted on think-cptn and follows the merge, now posted.
 - number: 1464
-  title: 's(17) = Bidwell’s side and a characterization of all optimal packings in Lean 4: registration request'
+  title: 's(17) = Bidwell’s side and a characterization of all optimal packings in Lean 4: registration
+    request'
   author: Kleddamag
   opened: '2026-12-26'
   state: open
   kind: result-report
-  triage: pending
-  summary: >-
-    Marc Leonard Overbeck (Kleddamag) reports two Lean 4 theorems at n = 17 in
-    Kleddamag/seventeen-squares-lean at a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (MIT): `goal`,
-    that the least side is Bidwell's 1998 side, about 4.67553009360455, and `allBest`, a
-    characterization of every packing at that side, by a 21-cell cover, 74 excluded groups and
-    certificates checked in exact integer arithmetic without native_decide, on the three
-    standard axioms; he asks for registration as an additional formalization, beside T-417
-    and T-418, with no priority claim. Held: the record's intake at n = 17 is under the
-    owner's standing hold of 13 October 2026 (think-x4v4), so nothing is imported, retained,
-    built, checked or registered.
-  read_through: '2026-12-27T07:03:05Z'
+  triage: done
+  summary: 'Marc Leonard Overbeck (Kleddamag) reports two Lean 4 theorems at n = 17 in Kleddamag/seventeen-squares-lean
+    at a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (MIT): `goal`, that the least side is Bidwell''s 1998
+    side, about 4.67553009360455, and `allBest`, a characterization of every packing at that side, by
+    a 21-cell cover, 74 excluded groups and certificates checked in exact integer arithmetic without native_decide,
+    on the three standard axioms; he asks for registration as an additional formalization, beside T-417
+    and T-418, with no priority claim. Held: the record''s intake at n = 17 is under the owner''s standing
+    hold of 13 October 2026 (think-x4v4), so nothing is imported, retained, built, checked or registered.'
+  read_through: '2026-12-27T08:10:07Z'
   results:
   - key: n17-optimality-lean
-    claim: >-
-      The least side of a square holding 17 independently rotated closed unit squares with
-      disjoint interiors, contact allowed, is John Bidwell's 1998 side, about
-      4.67553009360455, given by two equations and isolating intervals for the half-angle
-      tangents, stated as the Lean 4 theorem `goal` (Seventeen/Statement.lean).
+    claim: The least side of a square holding 17 independently rotated closed unit squares with disjoint
+      interiors, contact allowed, is John Bidwell's 1998 side, about 4.67553009360455, given by two equations
+      and isolating intervals for the half-angle tangents, stated as the Lean 4 theorem `goal` (Seventeen/Statement.lean).
     source: body
-    not_registered: >-
-      Held: the record's intake at n = 17 is suspended by the owner's standing hold of 13
-      October 2026 (think-x4v4), so nothing is retained, built, checked or registered here
-      until the owner lifts it. When it resumes, the kind, beside T-417 and the earlier Lean
-      proof T-154, the rung, the replay (about 780 CPU-seconds of build by the source) and the
-      credit are the owner's (think-pprr).
-    queued: true
-    bead: think-pprr
-    blocked_on:
-    - think-x4v4
+    register:
+    - T-537
+    evidence:
+    - E-kleddamag-1464-n17-lean-report
+    - E-kleddamag-1464-n17-lean-replay
   - key: n17-all-optimal-packings-lean
-    claim: >-
-      Every packing of 17 unit squares at that side, in both directions and up to the eight
-      symmetries of the box and relabelling: thirteen squares fixed, three that slide and one
-      that translates and rotates, with the inequalities of Choice.Ok giving exactly the
-      feasible combinations, stated as the Lean 4 theorem `allBest`
-      (Seventeen/AllBest.lean).
+    claim: 'Every packing of 17 unit squares at that side, in both directions and up to the eight symmetries
+      of the box and relabelling: thirteen squares fixed, three that slide and one that translates and
+      rotates, with the inequalities of Choice.Ok giving exactly the feasible combinations, stated as
+      the Lean 4 theorem `allBest` (Seventeen/AllBest.lean).'
     source: body
-    not_registered: >-
-      Held with the n = 17 intake (think-x4v4), as above. When it resumes, how it is
-      recorded beside T-418, whose closed six-ball it formalizes without the homeomorphism,
-      is the owner's (think-pprr).
-    queued: true
-    bead: think-pprr
-    blocked_on:
-    - think-x4v4
-  beads: [think-pprr]
+    register:
+    - T-537
+    evidence:
+    - E-kleddamag-1464-n17-lean-report
+    - E-kleddamag-1464-n17-lean-replay
+  beads:
+  - think-pprr
   answer_bead: think-pprr
   replies:
   - url: https://github.com/jlevy/squares/issues/1464#issuecomment-8114426223
@@ -62928,114 +62840,101 @@ issues:
     reported:
     - result: n17-optimality-lean
     - result: n17-all-optimal-packings-lean
-    beads: [think-x4v4, think-pprr]
-  blocked:
-    type: standing-hold
-    reason: >-
-      Under the n = 17 intake hold the owner set on 13 October 2026, pending Overbeck's
-      proof that s(17) = L (T-153); it resumes only when the owner lifts it (think-x4v4).
-  close_when: The n = 17 intake resumes, the record gives the disposition, and a reply records it on 
-    GitHub.
-  notes: >-
-    Entered on 27 December 2026 from the issue body (think-pprr, lane-s-1227, under
-    think-sy2r) and held, as the record holds every n = 17 report since the owner's hold of
-    13 October 2026 (think-x4v4, paused; #358, #367, #375, #400, #405, #413, #494, #495,
-    #523 and #557 wait on it): its two results are queued on think-pprr, paused with the
-    hold, and nothing of the source is imported, retained, built, checked or validated
-    here. The issue had no comment and no label when read at 01:57Z, and this lane added
-    the labels n-17 and intake at 02:05:37Z; the `blocked:standing-hold` label this entry's
-    block names is added after the merge of the pull request that carries it. The account
-    Kleddamag (user id 134142271, author association NONE) gives the credit name Marc
-    Leonard Overbeck, the name the record credits for T-153 (#557).
+    beads:
+    - think-x4v4
+    - think-pprr
+  close_when: The n = 17 intake resumes, the record gives the disposition, and a reply records it on GitHub.
+  notes: 'Entered on 27 December 2026 from the issue body (think-pprr, lane-s-1227, under think-sy2r)
+    and held, as the record holds every n = 17 report since the owner''s hold of 13 October 2026 (think-x4v4,
+    paused; #358, #367, #375, #400, #405, #413, #494, #495, #523 and #557 wait on it): its two results
+    are queued on think-pprr, paused with the hold, and nothing of the source is imported, retained, built,
+    checked or validated here. The issue had no comment and no label when read at 01:57Z, and this lane
+    added the labels n-17 and intake at 02:05:37Z; the `blocked:standing-hold` label this entry''s block
+    names is added after the merge of the pull request that carries it. The account Kleddamag (user id
+    134142271, author association NONE) gives the credit name Marc Leonard Overbeck, the name the record
+    credits for T-153 (#557).
 
-    The pin is the issue's, read only to pin: https://github.com/Kleddamag/seventeen-squares-lean
-    at a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (10:15:08Z on 23 December 2026, "Prove what
-    all the best packings of 17 squares look like"), the head by `git ls-remote` at 02:00:34Z
-    on 27 December, after 36c8e2b65376e88b0880924a015621b8b7d07c9c (06:11:53Z, "A short Lean 4
-    proof that Bidwell's packing of 17 unit squares is optimal"), the first public revision;
-    each carries a Co-Authored-By trailer naming Claude Opus 5.6. The tree holds 149 files,
-    8,771,490 bytes, among them paper.pdf, check.sh, files.txt (naming 53 Lean files and 86
-    data files) and lean-toolchain (leanprover/lean4:v4.36.0). Nothing else was read.
+    The pin is the issue''s, read only to pin: https://github.com/Kleddamag/seventeen-squares-lean at
+    a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (10:15:08Z on 23 December 2026, "Prove what all the best
+    packings of 17 squares look like"), the head by `git ls-remote` at 02:00:34Z on 27 December, after
+    36c8e2b65376e88b0880924a015621b8b7d07c9c (06:11:53Z, "A short Lean 4 proof that Bidwell''s packing
+    of 17 unit squares is optimal"), the first public revision; each carries a Co-Authored-By trailer
+    naming Claude Opus 5.6. The tree holds 149 files, 8,771,490 bytes, among them paper.pdf, check.sh,
+    files.txt (naming 53 Lean files and 86 data files) and lean-toolchain (leanprover/lean4:v4.36.0).
+    Nothing else was read.
 
-    The issue, as stated and not checked. Lean 4.36.0 with Mathlib
-    fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Seventeen.lean checks the statements and
-    guards the axiom lists of goal and allBest against propext, Classical.choice and
-    Quot.sound; the certificate checks use exact integer arithmetic with a soundness proof
-    and do not use native_decide; the README reports a clean build and leanchecker run on 23
-    December, about 780 CPU-seconds of project build on an M4 Pro, and nanoda accepting
-    allBest with its Mathlib dependencies and goal on the first public revision. Stated as
-    not done: the homeomorphism to a closed six-ball in T-418, the PDF for allBest, human
-    review and an independent replay on this pin. Credit: Bidwell for the packing; DrTorkal
-    the proof strategy, coordinates and family description (#1253); Fitzharding's sq17-lean
-    the basic definitions; FFMeat's notes on 28 the checker design; and the issue says Claude
-    agents wrote the proof, programs and repository text and ChatGPT prepared the
-    registration.
+    The issue, as stated and not checked. Lean 4.36.0 with Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842;
+    Seventeen.lean checks the statements and guards the axiom lists of goal and allBest against propext,
+    Classical.choice and Quot.sound; the certificate checks use exact integer arithmetic with a soundness
+    proof and do not use native_decide; the README reports a clean build and leanchecker run on 23 December,
+    about 780 CPU-seconds of project build on an M4 Pro, and nanoda accepting allBest with its Mathlib
+    dependencies and goal on the first public revision. Stated as not done: the homeomorphism to a closed
+    six-ball in T-418, the PDF for allBest, human review and an independent replay on this pin. Credit:
+    Bidwell for the packing; DrTorkal the proof strategy, coordinates and family description (#1253);
+    Fitzharding''s sq17-lean the basic definitions; FFMeat''s notes on 28 the checker design; and the
+    issue says Claude agents wrote the proof, programs and repository text and ChatGPT prepared the registration.
 
-    What the record holds at 17, as facts on main at 8df48af792, which the hold leaves as
-    they are. The case is proved on both lanes. T-417 (optimality, V3/C3, DrTorkal, #1253)
-    and T-418 (uniqueness, V3/C3: the optimal packings form a closed six-ball modulo
-    D_4 x S_17), with T-419 and T-420; T-154 (formalization, V3/C1, Fitzharding, #565); T-153
-    (optimality, V0/C1, Overbeck's candidate of October, #557); T-065 (the exact upper bound,
-    Bidwell's degree-18 side). The issue names T-153 and T-154 as separate from this one.
+    What the record holds at 17, as facts on main at 8df48af792, which the hold leaves as they are. The
+    case is proved on both lanes. T-417 (optimality, V3/C3, DrTorkal, #1253) and T-418 (uniqueness, V3/C3:
+    the optimal packings form a closed six-ball modulo D_4 x S_17), with T-419 and T-420; T-154 (formalization,
+    V3/C1, Fitzharding, #565); T-153 (optimality, V0/C1, Overbeck''s candidate of October, #557); T-065
+    (the exact upper bound, Bidwell''s degree-18 side). The issue names T-153 and T-154 as separate from
+    this one.
 
-    For the owner when the hold lifts, not decided here (think-pprr): whether the hold covers
-    this report; the kind, a formalization beside T-417 and T-154, and how allBest stands
-    beside T-418; the rung; the credit; and the replay, about 780 CPU-seconds by the source.
-    The acknowledgement, which says the report is held, is drafted on think-pprr and follows
-    the merge of the pull request that carries this entry (stage 7).
+    For the owner when the hold lifts, not decided here (think-pprr): whether the hold covers this report;
+    the kind, a formalization beside T-417 and T-154, and how allBest stands beside T-418; the rung; the
+    credit; and the replay, about 780 CPU-seconds by the source. The acknowledgement, which says the report
+    is held, is drafted on think-pprr and follows the merge of the pull request that carries this entry
+    (stage 7).
 
-    The project's acknowledgement of 27 December 2026 (07:03:05Z,
-    issuecomment-8114426223), its first reply on the issue, posted from the jlevy
-    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
-    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
-    moves to it. Its text is `check_requests --draft 1464` as rendered on main at
-    738ae7d8c2, unedited. It gives the two claims, the least side for 17 and every
-    packing at that side, as Lean 4 theorems, and says the report is held with the n =
-    17 intake: the owner's standing hold of 13 October 2026 (think-x4v4) suspends it, so
-    nothing is retained, built, checked or registered here until the owner lifts it, and
-    when it resumes the kind beside T-417 and T-154, how allBest is recorded beside
-    T-418, the rung, the replay and the credit are the owner's (think-pprr). It is the
-    acknowledgement that the paragraph above says is drafted on think-pprr and follows
-    the merge, now posted. The `blocked:standing-hold` label that this entry's block
-    names is on the issue: by the issue's events it was added at 03:21:20Z on 27
-    December, before the merge, where the first paragraph above says it is added after.
+    The project''s acknowledgement of 27 December 2026 (07:03:05Z, issuecomment-8114426223), its first
+    reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2,
+    the merge of pull request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1464` as rendered on main at 738ae7d8c2, unedited.
+    It gives the two claims, the least side for 17 and every packing at that side, as Lean 4 theorems,
+    and says the report is held with the n = 17 intake: the owner''s standing hold of 13 October 2026
+    (think-x4v4) suspends it, so nothing is retained, built, checked or registered here until the owner
+    lifts it, and when it resumes the kind beside T-417 and T-154, how allBest is recorded beside T-418,
+    the rung, the replay and the credit are the owner''s (think-pprr). It is the acknowledgement that
+    the paragraph above says is drafted on think-pprr and follows the merge, now posted. The `blocked:standing-hold`
+    label that this entry''s block names is on the issue: by the issue''s events it was added at 03:21:20Z
+    on 27 December, before the merge, where the first paragraph above says it is added after.
+
+
+    2026-12-27 (Wave 6 PR 1, think-752p, think-v5er, owner decision A4): owner granted Kleddamag’s narrow
+    exception request (issuecomment-8115559694) to build and review Kleddamag/seventeen-squares-lean@a10c84f6
+    without reopening #557 or lifting think-x4v4 for other n = 17 issues. Built cleanly under Lean 4.36.0
+    (6,526 jobs, 239 s wall) and verified every Seventeen/*.lean module with leanchecker (standard axioms
+    only, zero native_decide); registered as T-537 (V3/C3, S4).'
 - number: 1465
   title: 's(19) = 3 + 4√2/3 in Lean 4 without native_decide: registration request'
   author: Kleddamag
   opened: '2026-12-26'
   state: open
   kind: result-report
-  triage: pending
-  summary: >-
-    Marc Leonard Overbeck (Kleddamag) reports s(19) = 3 + 4√2/3, Robert Wainwright's 1979
-    packing optimal, as the Lean 4 theorem `goal` in Kleddamag/nineteen-squares-lean at
-    0903f2fdf2b1464f74a7b4130f057431fe030f11 (MIT, with one Apache-2.0 table), by a 24-cell
-    cover, 196 excluded groups and certificates checked in Lean's kernel in exact integer
-    arithmetic, without native_decide, on the three standard axioms; he asks for registration
-    as an additional formalization beside T-194 and T-436, with no priority claim. The record
-    holds the value as T-436, so the claim moves no bound. Triage is pending: nothing is
-    retained, built or registered.
+  triage: done
+  summary: 'Marc Leonard Overbeck (Kleddamag) reports s(19) = 3 + 4√2/3, Robert Wainwright''s 1979 packing
+    optimal, as the Lean 4 theorem `goal` in Kleddamag/nineteen-squares-lean at 0903f2fdf2b1464f74a7b4130f057431fe030f11
+    (MIT, with one Apache-2.0 table), by a 24-cell cover, 196 excluded groups and certificates checked
+    in Lean''s kernel in exact integer arithmetic, without native_decide, on the three standard axioms;
+    he asks for registration as an additional formalization beside T-194 and T-436, with no priority claim.
+    The record holds the value as T-436, so the claim moves no bound. Triage is pending: nothing is retained,
+    built or registered.'
   read_through: '2026-12-27T07:03:08Z'
   results:
   - key: n19-lean-kernel-checked
-    claim: >-
-      s(19) = 3 + 4√2/3: the least side admitting nineteen independently rotated closed unit
-      squares with disjoint interiors, contact allowed and the optimum attained, stated as the
-      Lean 4 theorem `goal` (Nineteen/Statement.lean), with its finite certificates checked
-      in Lean's kernel and no native_decide, and Own.goal_iff giving the same for squares
-      defined as isometric images of boxes.
+    claim: 's(19) = 3 + 4√2/3: the least side admitting nineteen independently rotated closed unit squares
+      with disjoint interiors, contact allowed and the optimum attained, stated as the Lean 4 theorem
+      `goal` (Nineteen/Statement.lean), with its finite certificates checked in Lean''s kernel and no
+      native_decide, and Own.goal_iff giving the same for squares defined as isometric images of boxes.'
     source: body
-    not_registered: >-
-      Triage is pending. The source is not retained and nothing has been built or run here.
-      The record holds the value as T-436 (Strydom) and Fitzharding's earlier Lean proof as
-      T-194. A second certificate of a held value checked by a proof assistant is recorded
-      as a formalization entry, as the issue asks and as T-154 is at 17; where such a proof
-      is also a shorter or cleaner route, either kind fits and the owner chooses. That
-      choice, its rung, its replay (about 870 CPU-seconds of build by the source) and the
-      credit are the owner's (think-qvw8).
-    queued: true
-    bead: think-qvw8
-  beads: [think-qvw8]
+    register:
+    - T-538
+    evidence:
+    - E-kleddamag-1465-n19-lean-report
+    - E-kleddamag-1465-n19-lean-replay
+  beads:
+  - think-qvw8
   answer_bead: think-qvw8
   replies:
   - url: https://github.com/jlevy/squares/issues/1465#issuecomment-8114427024
@@ -63044,101 +62943,93 @@ issues:
     kind: acknowledgement
     reported:
     - result: n19-lean-kernel-checked
-    beads: [think-qvw8]
+    beads:
+    - think-qvw8
   close_when: The intake record gives the disposition and a reply records it on GitHub.
-  notes: >-
-    Entered at triage on 27 December 2026 from the issue body (think-qvw8, lane-s-1227,
-    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
-    lane added the intake label at 02:05:38Z. No case label exists for 19, and none was
-    made. The account Kleddamag (user id 134142271, author association NONE) gives the
-    credit name Marc Leonard Overbeck, the name the record credits for T-153 (#557).
+  notes: 'Entered at triage on 27 December 2026 from the issue body (think-qvw8, lane-s-1227, under think-sy2r);
+    the issue had no comment and no label when read at 01:57Z, and this lane added the intake label at
+    02:05:38Z. No case label exists for 19, and none was made. The account Kleddamag (user id 134142271,
+    author association NONE) gives the credit name Marc Leonard Overbeck, the name the record credits
+    for T-153 (#557).
 
-    The pin is the issue's: https://github.com/Kleddamag/nineteen-squares-lean at
-    0903f2fdf2b1464f74a7b4130f057431fe030f11, the repository's only commit (18:15:32Z on 23
-    December 2026, "A short Lean 4 proof that Wainwright's packing of 19 unit squares is
-    optimal", with a Co-Authored-By trailer naming Claude Opus 5.6), the head by `git
-    ls-remote` at 02:00:34Z on 27 December. The tree holds 202 files, 15,848,664 bytes:
-    LICENSES.md (MIT, "Copyright (c) 2026 Marc Leonard Overbeck", except the coordinate
-    table adapted from Migael Strydom's s19-square-packing v1.1 under Apache-2.0), README.md,
-    check.sh, files.txt, the lakefile, manifest and lean-toolchain (leanprover/lean4:v4.36.0),
-    Nineteen.lean, 61 Lean files under Nineteen/ and 131 certificate files under data/.
-    Checked from a bare clone, running nothing of the source: all 201 lines of files.txt hold
-    in SHA-256 and size against the blobs, and they list every file but files.txt itself; a
-    word search of the 62 Lean files finds no sorry, admit, axiom declaration,
-    native_decide, implemented_by, extern or unsafe; Nineteen.lean ends with #guard_msgs
-    fixing the axioms of goal and Own.goal_iff at propext, Classical.choice and Quot.sound.
-    Nothing retained, built or run.
+    The pin is the issue''s: https://github.com/Kleddamag/nineteen-squares-lean at 0903f2fdf2b1464f74a7b4130f057431fe030f11,
+    the repository''s only commit (18:15:32Z on 23 December 2026, "A short Lean 4 proof that Wainwright''s
+    packing of 19 unit squares is optimal", with a Co-Authored-By trailer naming Claude Opus 5.6), the
+    head by `git ls-remote` at 02:00:34Z on 27 December. The tree holds 202 files, 15,848,664 bytes: LICENSES.md
+    (MIT, "Copyright (c) 2026 Marc Leonard Overbeck", except the coordinate table adapted from Migael
+    Strydom''s s19-square-packing v1.1 under Apache-2.0), README.md, check.sh, files.txt, the lakefile,
+    manifest and lean-toolchain (leanprover/lean4:v4.36.0), Nineteen.lean, 61 Lean files under Nineteen/
+    and 131 certificate files under data/. Checked from a bare clone, running nothing of the source: all
+    201 lines of files.txt hold in SHA-256 and size against the blobs, and they list every file but files.txt
+    itself; a word search of the 62 Lean files finds no sorry, admit, axiom declaration, native_decide,
+    implemented_by, extern or unsafe; Nineteen.lean ends with #guard_msgs fixing the axioms of goal and
+    Own.goal_iff at propext, Classical.choice and Quot.sound. Nothing retained, built or run.
 
-    The issue and README, as stated and not checked. Lean 4.36.0 with Mathlib
-    fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The argument: 24 cells, two centres never in
-    one, so five stay empty, 42,504 choices; 196 groups of 9 to 19 cells that cannot all be
-    occupied leave, up to the box's eight symmetries, five choices around Wainwright's
-    packing; one certificate localizes fifteen squares in all five; and the last step uses the
-    packing and its reflection together to show that a smaller box forces an overlap. About
-    700,000 certificate steps, checked by one rule proved sound in Checker/Sound.lean. A
-    clean build and leanchecker run on 23 December, about 870 CPU-seconds of project build on
-    an M4 Pro, 5 minutes with four processes and at most 4.8 GB a process, with Mathlib from
-    its cache. nanoda (34,472 declarations, 7 minutes, 7.4 GB) and con-leche (32,923, 74
-    minutes, 3 GB) accepted an export of goal from an earlier version a few hours before the
-    pin, after which only the certificate loaders changed; that version is not in the public
-    history, which has one commit. Stated as not done: those checks on this pin, a
-    classification of all optimizers, a prose proof and human review. Credit: Wainwright for
-    the packing; Fitzharding's proof (#640) first, with his definitions for 17; Strydom's
-    v1.1 (#1329) the coordinate table and two contact chains of the last step; DrTorkal's
-    excluded-group method (#1253); the 24-cell cover, groups, certificates and reflection
-    argument new; the checker from #1464's repository; and the issue says Claude agents wrote
-    the proof, programs and repository text and ChatGPT prepared the registration.
+    The issue and README, as stated and not checked. Lean 4.36.0 with Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+    The argument: 24 cells, two centres never in one, so five stay empty, 42,504 choices; 196 groups of
+    9 to 19 cells that cannot all be occupied leave, up to the box''s eight symmetries, five choices around
+    Wainwright''s packing; one certificate localizes fifteen squares in all five; and the last step uses
+    the packing and its reflection together to show that a smaller box forces an overlap. About 700,000
+    certificate steps, checked by one rule proved sound in Checker/Sound.lean. A clean build and leanchecker
+    run on 23 December, about 870 CPU-seconds of project build on an M4 Pro, 5 minutes with four processes
+    and at most 4.8 GB a process, with Mathlib from its cache. nanoda (34,472 declarations, 7 minutes,
+    7.4 GB) and con-leche (32,923, 74 minutes, 3 GB) accepted an export of goal from an earlier version
+    a few hours before the pin, after which only the certificate loaders changed; that version is not
+    in the public history, which has one commit. Stated as not done: those checks on this pin, a classification
+    of all optimizers, a prose proof and human review. Credit: Wainwright for the packing; Fitzharding''s
+    proof (#640) first, with his definitions for 17; Strydom''s v1.1 (#1329) the coordinate table and
+    two contact chains of the last step; DrTorkal''s excluded-group method (#1253); the 24-cell cover,
+    groups, certificates and reflection argument new; the checker from #1464''s repository; and the issue
+    says Claude agents wrote the proof, programs and repository text and ChatGPT prepared the registration.
 
-    What the record holds at 19, as facts on main at 8df48af792. The case is proved on both
-    lanes. T-436 (optimality, V3/C3, Migael Strydom, #1329) is the verified lower lane at 3 +
-    4√2/3; T-194 (optimality, V0/C1, Oscar Fitzharding's Lean proof with 4,320 native_decide
-    facts, #640) is the first report and holds the reported lower lane; T-473 is the exact
-    upper bound (Wainwright, over Q(√2)), with T-501 and T-502; T-445, T-372, T-233, T-100,
-    T-103 and earlier entries are lower bounds below it. #523 (E. Summins) asks for a
-    simple-square climb at 17 and 19 over the window below the record side, queued on
-    think-j891 and waiting on think-x4v4 and think-kok7; the owner's answer to that request
-    is open, and this claim neither runs nor replaces it. Since the record holds the value, the
-    runbook's table gives a second certificate checked by a proof assistant a formalization
-    entry; T-154 at 17 is the precedent.
+    What the record holds at 19, as facts on main at 8df48af792. The case is proved on both lanes. T-436
+    (optimality, V3/C3, Migael Strydom, #1329) is the verified lower lane at 3 + 4√2/3; T-194 (optimality,
+    V0/C1, Oscar Fitzharding''s Lean proof with 4,320 native_decide facts, #640) is the first report and
+    holds the reported lower lane; T-473 is the exact upper bound (Wainwright, over Q(√2)), with T-501
+    and T-502; T-445, T-372, T-233, T-100, T-103 and earlier entries are lower bounds below it. #523 (E.
+    Summins) asks for a simple-square climb at 17 and 19 over the window below the record side, queued
+    on think-j891 and waiting on think-x4v4 and think-kok7; the owner''s answer to that request is open,
+    and this claim neither runs nor replaces it. Since the record holds the value, the runbook''s table
+    gives a second certificate checked by a proof assistant a formalization entry; T-154 at 17 is the
+    precedent.
 
-    Pricing, from the source's figures. About 870 CPU-seconds of project build and a
-    leanchecker pass, with Mathlib from its cache (about 11 GB of disk, fetched over the
-    network), or hours to build Mathlib itself: minutes, so a stage 4 replay fits a pass, as
-    the runbook allows for one priced at minutes; a second kernel on this pin is not done by
-    the source. Here without Lean: files.txt is checked above, and the 24 cells, the 42,504
-    choices and their orbits could be counted. No Lean project was built for this entry.
-    Retention is about 15.8 MB.
+    Pricing, from the source''s figures. About 870 CPU-seconds of project build and a leanchecker pass,
+    with Mathlib from its cache (about 11 GB of disk, fetched over the network), or hours to build Mathlib
+    itself: minutes, so a stage 4 replay fits a pass, as the runbook allows for one priced at minutes;
+    a second kernel on this pin is not done by the source. Here without Lean: files.txt is checked above,
+    and the 24 cells, the 42,504 choices and their orbits could be counted. No Lean project was built
+    for this entry. Retention is about 15.8 MB.
 
-    Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
-    in think-qvw8, not decided: the rung; the credit,
-    Overbeck after Wainwright, with Fitzharding's and Strydom's proofs before it, for work the
-    issue says AI agents did; whether the replay and retention go ahead; and, if its route
-    counts as shorter or cleaner, simplification in place of formalization. The kind follows
-    the runbook's table (result-import.md, the row for a second certificate of a held value)
-    and the issue's own ask: a formalization entry, as T-154 is at 17 beside T-153
-    (coord-1225, 27 December 2026, after review A2 of pull request 1469). epistemics.md's
-    Result Kinds adds that where a second proof checked by a proof assistant is also
-    shorter, cleaner or more elementary, either kind fits and the owner chooses at
-    registration; this source's point is a short proof without native_decide, so that
-    choice stays the owner's (after review C3). The
-    acknowledgement is drafted on think-qvw8 and follows the merge of the pull request that
-    carries this entry (stage 7).
+    Why stages 2 and 3 were not taken here: this lane''s slice is triage. Open for the owner in think-qvw8,
+    not decided: the rung; the credit, Overbeck after Wainwright, with Fitzharding''s and Strydom''s proofs
+    before it, for work the issue says AI agents did; whether the replay and retention go ahead; and,
+    if its route counts as shorter or cleaner, simplification in place of formalization. The kind follows
+    the runbook''s table (result-import.md, the row for a second certificate of a held value) and the
+    issue''s own ask: a formalization entry, as T-154 is at 17 beside T-153 (coord-1225, 27 December 2026,
+    after review A2 of pull request 1469). epistemics.md''s Result Kinds adds that where a second proof
+    checked by a proof assistant is also shorter, cleaner or more elementary, either kind fits and the
+    owner chooses at registration; this source''s point is a short proof without native_decide, so that
+    choice stays the owner''s (after review C3). The acknowledgement is drafted on think-qvw8 and follows
+    the merge of the pull request that carries this entry (stage 7).
 
-    The project's acknowledgement of 27 December 2026 (07:03:08Z,
-    issuecomment-8114427024), its first reply on the issue, posted from the jlevy
-    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
-    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
-    moves to it. Its text is `check_requests --draft 1465` as rendered on main at
-    738ae7d8c2, unedited. It gives the claim, s(19) = 3 + 4√2/3 as a Lean 4 theorem with
-    its finite certificates checked in Lean's kernel and no native_decide, and says
-    triage is pending: the source is not retained and nothing has been built or run
-    here; the record holds the value as T-436 and Fitzharding's earlier Lean proof as
-    T-194; a second certificate of a held value checked by a proof assistant is recorded
-    as a formalization entry, as T-154 is at 17, and where it is also a shorter or
-    cleaner route either kind fits and the owner chooses; and that choice, its rung, its
-    replay (about 870 CPU-seconds of build by the source) and the credit are the owner's
-    (think-qvw8). It is the acknowledgement that the paragraph above says is drafted on
-    think-qvw8 and follows the merge, now posted.
+    The project''s acknowledgement of 27 December 2026 (07:03:08Z, issuecomment-8114427024), its first
+    reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2,
+    the merge of pull request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1465` as rendered on main at 738ae7d8c2, unedited.
+    It gives the claim, s(19) = 3 + 4√2/3 as a Lean 4 theorem with its finite certificates checked in
+    Lean''s kernel and no native_decide, and says triage is pending: the source is not retained and nothing
+    has been built or run here; the record holds the value as T-436 and Fitzharding''s earlier Lean proof
+    as T-194; a second certificate of a held value checked by a proof assistant is recorded as a formalization
+    entry, as T-154 is at 17, and where it is also a shorter or cleaner route either kind fits and the
+    owner chooses; and that choice, its rung, its replay (about 870 CPU-seconds of build by the source)
+    and the credit are the owner''s (think-qvw8). It is the acknowledgement that the paragraph above says
+    is drafted on think-qvw8 and follows the merge, now posted.
+
+
+    2026-12-27 (Wave 6 PR 1, think-752p): audited Nineteen/Statement.lean and OwnStatement.lean, verified
+    201/201 SHA-256 digests, built cleanly under Lean 4.36.0 (6,676 jobs, 617 s wall), and verified every
+    Nineteen/*.lean module with leanchecker (standard axioms only, zero native_decide); registered as
+    T-538 (V3/C3, S4).'
 - number: 1466
   title: 's(42) ≥ 6.94 and s(41) ≥ 6.90: computer-assisted lower bounds: registration request'
   author: ender-bailey
@@ -63329,49 +63220,43 @@ issues:
   state: open
   kind: result-report
   triage: done
-  summary: >-
-    Ender Bailey reports an exact rational packing of 72 unit squares, 33 of them turned,
-    at side 89995628635800467964949993500516855554773/10^40, below the 9 x 9 grid that the
-    record holds at 72, made, as it says, by shrinking Joost de Winter's packing of 90
-    (T-338's). It is
-    in n072/ of ender-bailey/square-packing-results (MIT), unchanged from the commit the
-    issue names to the pin 50b18cdae2e1, which adds a Lean statement of the bound at its
-    12-place ceiling. Claude Opus 5.6 is disclosed as having done the search, the checks and
-    the text. Both files are retained, and both of this repository's exact routes and the
-    #1318 review's clean-room verifier accept the packing, with the maintained sharp
-    controls as expected. It is registered as T-532 at V3/C3, and the stage 4 review of 27
-    December accepts it (think-ej2q); the adoption of the same day makes it the house at 72
-    and regularizes it (think-307l). The project's regularization of it, 3.684e-14 smaller,
-    is registered the same day as T-533 and staged for the adoption of 28 December, the
-    packing keeping Bailey's credit (think-vaoh). The Lean project was not built.
+  summary: 'Ender Bailey reports an exact rational packing of 72 unit squares, 33 of them turned, at side
+    89995628635800467964949993500516855554773/10^40, below the 9 x 9 grid that the record holds at 72,
+    made, as it says, by shrinking Joost de Winter''s packing of 90 (T-338''s). It is in n072/ of ender-bailey/square-packing-results
+    (MIT), unchanged from the commit the issue names to the pin 50b18cdae2e1, which adds a Lean statement
+    of the bound at its 12-place ceiling. Claude Opus 5.6 is disclosed as having done the search, the
+    checks and the text. Both files are retained, and both of this repository''s exact routes and the
+    #1318 review''s clean-room verifier accept the packing, with the maintained sharp controls as expected.
+    It is registered as T-532 at V3/C3, and the stage 4 review of 27 December accepts it (think-ej2q);
+    the adoption of the same day makes it the house at 72 and regularizes it (think-307l). The project''s
+    regularization of it, 3.684e-14 smaller, is registered the same day as T-533 and staged for the adoption
+    of 28 December, the packing keeping Bailey''s credit (think-vaoh). The Lean project was not built.'
   read_through: '2026-12-27T17:29:48Z'
   results:
   - key: n72-upper-bound
-    claim: >-
-      s(72) ≤ 8.999562863581, rounded up at 12 places, by an exact rational packing of side
-      89995628635800467964949993500516855554773/10^40 (n072/n072.cert.json, with the same
-      packing as Witness/v2 in n072/n072_witness.yaml), below the side 9 of the plain grid,
-      made by shrinking Joost de Winter's packing of 90 squares, which improves jazivxt's
-      (T-303), and stated as an upper bound and not as optimal
+    claim: s(72) ≤ 8.999562863581, rounded up at 12 places, by an exact rational packing of side 89995628635800467964949993500516855554773/10^40
+      (n072/n072.cert.json, with the same packing as Witness/v2 in n072/n072_witness.yaml), below the
+      side 9 of the plain grid, made by shrinking Joost de Winter's packing of 90 squares, which improves
+      jazivxt's (T-303), and stated as an upper bound and not as optimal
     source: body
     register:
     - T-532
   - key: n72-lean-statement
-    claim: >-
-      A Lean 4 proof, Packings.N072.packs, that 72 unit squares fit in a square of side
-      8999562863581/10^12, checked in Lean's kernel with only the axioms propext,
-      Classical.choice and Quot.sound, without native_decide or sorry, against Michael
-      Lingzhi Li's definition Sq26.Packs (MIT).
+    claim: A Lean 4 proof, Packings.N072.packs, that 72 unit squares fit in a square of side 8999562863581/10^12,
+      checked in Lean's kernel with only the axioms propext, Classical.choice and Quot.sound, without
+      native_decide or sorry, against Michael Lingzhi Li's definition Sq26.Packs (MIT).
     source: https://github.com/jlevy/squares/issues/1467#issuecomment-8105166119
-    not_registered: >-
-      Retained and not built here. A proof checked by a proof assistant of a bound the
-      record holds, here T-532's at its 12-place ceiling, is a formalization entry by the
-      runbook's table, as T-154 is at 17 and as #1465's proof at 19 is queued. Whether it is
-      registered beside T-532, at which rung once its build is checked, and its credit are
-      the owner's (think-u0z9).
-    queued: true
-    bead: think-u0z9
-  beads: [think-307l, think-ej2q, think-u0z9, think-l4w2, think-vaoh]
+    register:
+    - T-536
+    evidence:
+    - E-bailey-1467-n72-lean-report
+    - E-bailey-1467-n72-lean-replay
+  beads:
+  - think-307l
+  - think-ej2q
+  - think-u0z9
+  - think-l4w2
+  - think-vaoh
   answer_bead: think-vaoh
   replies:
   - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8114428542
@@ -63386,7 +63271,8 @@ issues:
       status: confirmed
       position: pending adoption
     - result: n72-lean-statement
-    beads: [think-u0z9]
+    beads:
+    - think-u0z9
   - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8126249820
     date: '2026-12-27'
     by: jlevy
@@ -63399,201 +63285,170 @@ issues:
       status: confirmed
       position: current
     - result: n72-lean-statement
-    beads: [think-u0z9]
+    beads:
+    - think-u0z9
   close_when: The intake record gives the disposition and a reply records it on GitHub.
-  notes: >-
-    Entered at triage on 27 December 2026 from the issue body and its four comments, the
-    latest of 22:40:34Z (think-307l, lane-t-1227, under think-sy2r); the issue had no label
-    when read at 01:57:48Z, and this lane added the intake label at 02:17:51Z. No case label
-    exists for n = 72, and none was made. The account ender-bailey (user id 280516493,
-    author association NONE) is Ender Bailey, by the issue's credit line and the source's
-    LICENSE; #1466, his issue of three seconds earlier on s(41) and s(42), is think-qnhe's.
-    He closed this issue at 21:15:56Z and reopened it at 22:36:55Z, after a comment by
-    JoostdeWinter641 at 22:09:01Z asked "Did you close this issue by accident?".
+  notes: 'Entered at triage on 27 December 2026 from the issue body and its four comments, the latest
+    of 22:40:34Z (think-307l, lane-t-1227, under think-sy2r); the issue had no label when read at 01:57:48Z,
+    and this lane added the intake label at 02:17:51Z. No case label exists for n = 72, and none was made.
+    The account ender-bailey (user id 280516493, author association NONE) is Ender Bailey, by the issue''s
+    credit line and the source''s LICENSE; #1466, his issue of three seconds earlier on s(41) and s(42),
+    is think-qnhe''s. He closed this issue at 21:15:56Z and reopened it at 22:36:55Z, after a comment
+    by JoostdeWinter641 at 22:09:01Z asked "Did you close this issue by accident?".
 
-    The issue, as stated and not checked. The claim and its certificate are those above:
-    "This is an upper bound and not a claim that the packing is optimal." On checking:
-    "Both checkers are exact and tested all 2,556 pairs", the author's own and this
-    repository's check_rational_witness_independent.py, which "accepts the witness file
-    and rejects a damaged copy"; "No code. Both read the same coordinates." Not done: "A
-    balance of contact forces, in floating point only, suggests that this arrangement
-    cannot shrink to first order. A different arrangement may be shorter." Lineage and
-    credit: "The packing was made by shrinking Joost de Winter's packing of 90 squares
-    (JoostdeWinter/square-packing, `n90`, MIT licence, copyright 2026 Joost de Winter).
-    That one improves T-303 by jazivxt, which was built from a crop of de Winter's packing
-    of 157. Please keep this credit." Credit name: "Ender Bailey using Claude Opus 5.6". AI
-    assistance: "Claude Opus 5.6 (Anthropic) did the search, the checks and this text, in a
-    project of Ender Bailey. De Winter's search for the 90 used GPT-6.1 Sol Max and Claude
+    The issue, as stated and not checked. The claim and its certificate are those above: "This is an upper
+    bound and not a claim that the packing is optimal." On checking: "Both checkers are exact and tested
+    all 2,556 pairs", the author''s own and this repository''s check_rational_witness_independent.py,
+    which "accepts the witness file and rejects a damaged copy"; "No code. Both read the same coordinates."
+    Not done: "A balance of contact forces, in floating point only, suggests that this arrangement cannot
+    shrink to first order. A different arrangement may be shorter." Lineage and credit: "The packing was
+    made by shrinking Joost de Winter''s packing of 90 squares (JoostdeWinter/square-packing, `n90`, MIT
+    licence, copyright 2026 Joost de Winter). That one improves T-303 by jazivxt, which was built from
+    a crop of de Winter''s packing of 157. Please keep this credit." Credit name: "Ender Bailey using
+    Claude Opus 5.6". AI assistance: "Claude Opus 5.6 (Anthropic) did the search, the checks and this
+    text, in a project of Ender Bailey. De Winter''s search for the 90 used GPT-6.1 Sol Max and Claude
     Fable 5.2."
 
-    The comments. Joost de Winter (20:12:40Z) congratulates the author and says "Claude
-    Opus 5.6 checked your coordinates for me with a separately written exact program: all
-    72 squares are inside, and none of the 2,556 pairs overlap"; no program or receipt is
-    attached. Ender Bailey (21:15:52Z): "A very cool find indeed!" JoostdeWinter641
-    (22:09:01Z) asks whether the close was an accident; who that account is stays the
-    owner's question of #1365 and #1449, and this read decides nothing on it. Ender Bailey
-    (22:40:34Z) adds the Lean statement at 50b18cd, the result n72-lean-statement: its
-    trusted base is Lean's kernel with the three axioms and Sq26.Packs, "Nobody outside our
-    project has reviewed the Lean files", it credits Michael Lingzhi Li's definition (MIT)
-    and notes chelokot's Square Packing Archive, "The proof was written by Claude Opus 5.6
-    in a project of Ender Bailey."
+    The comments. Joost de Winter (20:12:40Z) congratulates the author and says "Claude Opus 5.6 checked
+    your coordinates for me with a separately written exact program: all 72 squares are inside, and none
+    of the 2,556 pairs overlap"; no program or receipt is attached. Ender Bailey (21:15:52Z): "A very
+    cool find indeed!" JoostdeWinter641 (22:09:01Z) asks whether the close was an accident; who that account
+    is stays the owner''s question of #1365 and #1449, and this read decides nothing on it. Ender Bailey
+    (22:40:34Z) adds the Lean statement at 50b18cd, the result n72-lean-statement: its trusted base is
+    Lean''s kernel with the three axioms and Sq26.Packs, "Nobody outside our project has reviewed the
+    Lean files", it credits Michael Lingzhi Li''s definition (MIT) and notes chelokot''s Square Packing
+    Archive, "The proof was written by Claude Opus 5.6 in a project of Ender Bailey."
 
-    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
-    02:01:16Z on 27 December 2026. The issue names
-    7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z, "Bounds for 41 and 42 unit
-    squares, a packing of 72, and the programs to check them"); the comment names
-    50b18cdae2e1aac9221c0ec362d213eafeb172c5 (22:04:46Z, "Prove the packing of 72 unit
-    squares in Lean"), which is the pin; the head when read was
-    e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z on 27 December), by `git
-    ls-remote` at 02:18:52Z. Every commit is Ender Bailey's, with no Co-Authored-By
-    trailer. n072/ has the same Git blobs at all three. The packet
-    packing/resources/web/bailey-1467-n72-upper-2026-12-26/ retains the two licences, the
-    root README, n072.cert.json (27,612 bytes), n072_witness.yaml (136,029) and lean/ but
-    packing_to_lean.py (five files), and pins the picture and the author's two programs by
-    digest (bibliography key [Bailey issue 1467 n72 2026-12-26]). The commits past the pin
-    add packings of 1,130 to 1,416 squares, which no issue reports (think-h7gv).
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at 02:01:16Z on 27
+    December 2026. The issue names 7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z, "Bounds for 41
+    and 42 unit squares, a packing of 72, and the programs to check them"); the comment names 50b18cdae2e1aac9221c0ec362d213eafeb172c5
+    (22:04:46Z, "Prove the packing of 72 unit squares in Lean"), which is the pin; the head when read
+    was e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z on 27 December), by `git ls-remote` at 02:18:52Z.
+    Every commit is Ender Bailey''s, with no Co-Authored-By trailer. n072/ has the same Git blobs at all
+    three. The packet packing/resources/web/bailey-1467-n72-upper-2026-12-26/ retains the two licences,
+    the root README, n072.cert.json (27,612 bytes), n072_witness.yaml (136,029) and lean/ but packing_to_lean.py
+    (five files), and pins the picture and the author''s two programs by digest (bibliography key [Bailey
+    issue 1467 n72 2026-12-26]). The commits past the pin add packings of 1,130 to 1,416 squares, which
+    no issue reports (think-h7gv).
 
-    Against the record, as facts at 8df48af792. packing/frontier/n-072.md holds the 9 x 9
-    grid in both upper lanes (W-known-best-n072, E-kingbird-upper-register and
-    E-basic-grid-upper), T-440's 8.83300629 in both lower lanes, and conjectured_optimum
-    integer. Q-013 of open-questions.yaml asks for the last k with s(k^2 - k) = k among
-    {4, 7, 8, 9}, and names s(72) < 9, k = 9, as the leading packing target on the upper
-    side; the packing answers it at k = 9 if it stands. It gives nothing at another count:
-    s(71) is already 8.94407155757032 or less, and a packing of 72 bounds no larger count.
-    At 90 the house is T-338's (jazivxt, improved and refined by Joost de Winter,
-    9.9940387665828706), the packing the source says it shrinks; T-303 and T-304 are that
-    lineage's earlier steps. Kind: a new packing at 72 by its source's account; whether it
-    is a new arrangement or T-338's with 18 squares removed and the rest moved is what the
-    review's identity measurement decides (think-ej2q).
+    Against the record, as facts at 8df48af792. packing/frontier/n-072.md holds the 9 x 9 grid in both
+    upper lanes (W-known-best-n072, E-kingbird-upper-register and E-basic-grid-upper), T-440''s 8.83300629
+    in both lower lanes, and conjectured_optimum integer. Q-013 of open-questions.yaml asks for the last
+    k with s(k^2 - k) = k among {4, 7, 8, 9}, and names s(72) < 9, k = 9, as the leading packing target
+    on the upper side; the packing answers it at k = 9 if it stands. It gives nothing at another count:
+    s(71) is already 8.94407155757032 or less, and a packing of 72 bounds no larger count. At 90 the house
+    is T-338''s (jazivxt, improved and refined by Joost de Winter, 9.9940387665828706), the packing the
+    source says it shrinks; T-303 and T-304 are that lineage''s earlier steps. Kind: a new packing at
+    72 by its source''s account; whether it is a new arrangement or T-338''s with 18 squares removed and
+    the rest moved is what the review''s identity measurement decides (think-ej2q).
 
-    The replay, as facts (27 December 2026, about 8 seconds of wall time in all, under
-    `python -I`): packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
-    read n072.cert.json exactly and held its side to the issue's 8.999562863581. Both
-    maintained exact routes, sqpack.witness.exact_verify and
-    devtools.check_rational_witness_independent, in GMP rationals, accepted it over all
-    2,556 pairs, agreeing exactly on the least wall clearance, 0, and the least pair gap,
-    about 6.76e-41, and refused a duplicated square and a square moved outside. All eleven
-    rows of the six maintained sharp controls, at exact contact and 1e-30 past it, came out
-    as expected on both routes (receipts/sharp-controls.json). The independent route
-    accepted the source's witness as retained, whose side and 72 squares are the
-    certificate's as sets of corners. The #1318 review's r1318_exact.py, at its frozen
-    digest and on the certificate in its integer pin form, found it valid, with its two pair
-    predicates agreeing on every pair, no touching pair, 20 corner contacts with a wall and
-    the 12-place ceiling 8.999562863581. Receipts: receipts/exact-replay.json. No source
-    program ran and the Lean project was not built. upper_bound_reports has no adapter for
-    the source's format, so its certify and sharp-controls commands could not run on the
-    packet (think-l4w2).
+    The replay, as facts (27 December 2026, about 8 seconds of wall time in all, under `python -I`): packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
+    read n072.cert.json exactly and held its side to the issue''s 8.999562863581. Both maintained exact
+    routes, sqpack.witness.exact_verify and devtools.check_rational_witness_independent, in GMP rationals,
+    accepted it over all 2,556 pairs, agreeing exactly on the least wall clearance, 0, and the least pair
+    gap, about 6.76e-41, and refused a duplicated square and a square moved outside. All eleven rows of
+    the six maintained sharp controls, at exact contact and 1e-30 past it, came out as expected on both
+    routes (receipts/sharp-controls.json). The independent route accepted the source''s witness as retained,
+    whose side and 72 squares are the certificate''s as sets of corners. The #1318 review''s r1318_exact.py,
+    at its frozen digest and on the certificate in its integer pin form, found it valid, with its two
+    pair predicates agreeing on every pair, no touching pair, 20 corner contacts with a wall and the 12-place
+    ceiling 8.999562863581. Receipts: receipts/exact-replay.json. No source program ran and the Lean project
+    was not built. upper_bound_reports has no adapter for the source''s format, so its certify and sharp-controls
+    commands could not run on the packet (think-l4w2).
 
-    Stage 3 (27 December 2026, lane-t-1227): registered as T-532 (V3/C3, S3 drafted) with
-    E-bailey-1467-n72-report, E-bailey-1467-n72-exact-feasibility and the coverage entry
-    bailey-1467-n72-upper-2026-12-26. It is pending adoption: both upper lanes of
-    packing/frontier/n-072.md keep the grid until the stage 4 review is accepted
-    (think-ej2q), as the house rule requires of an adoption. The id was taken last, after
-    main's T-531, and is provisional until it merges.
+    Stage 3 (27 December 2026, lane-t-1227): registered as T-532 (V3/C3, S3 drafted) with E-bailey-1467-n72-report,
+    E-bailey-1467-n72-exact-feasibility and the coverage entry bailey-1467-n72-upper-2026-12-26. It is
+    pending adoption: both upper lanes of packing/frontier/n-072.md keep the grid until the stage 4 review
+    is accepted (think-ej2q), as the house rule requires of an adoption. The id was taken last, after
+    main''s T-531, and is provisional until it merges.
 
-    Pricing: the review is seconds of compute (think-ej2q); the Lean build is unpriced and
-    needs a Mathlib cache (think-u0z9). Adoption waits on an accepted review; the lane's
-    estimate of what it and the regularization would take at 72 is on think-307l. Credit
-    follows the source and the attribution policy, as T-460's does: Ender Bailey, after
-    Joost de Winter and jazivxt, with the model's part in the source's words. The owner's
-    open credit questions on #1450 and #1455 ask a like question there, and think-307l
-    records that their answer may bear on this one; nothing is decided here. The Lean
-    statement is a reported formal proof of the same bound at its ceiling, recorded as
-    evidence for it once built, by stage 3's rule for formal proofs.
+    Pricing: the review is seconds of compute (think-ej2q); the Lean build is unpriced and needs a Mathlib
+    cache (think-u0z9). Adoption waits on an accepted review; the lane''s estimate of what it and the
+    regularization would take at 72 is on think-307l. Credit follows the source and the attribution policy,
+    as T-460''s does: Ender Bailey, after Joost de Winter and jazivxt, with the model''s part in the source''s
+    words. The owner''s open credit questions on #1450 and #1455 ask a like question there, and think-307l
+    records that their answer may bear on this one; nothing is decided here. The Lean statement is a reported
+    formal proof of the same bound at its ceiling, recorded as evidence for it once built, by stage 3''s
+    rule for formal proofs.
 
-    Stage 4 (27 December 2026, lane-v-1227, think-ej2q): the blind review
-    docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md accepts the
-    certificate. Both exact routes agree exactly on the side, the least wall clearance 0
-    and the least pair gap, about 6.76e-41, and nine controls behave as planned on both
-    routes. T-532 cites it. Of the 33 turned squares, 32 are turned by more than a degree
-    and one by under 10^-3 degrees. The review's identity measurement finds 64 of the 72
-    squares, and 27 of the 32 tilted ones, within 0.1 of a square of T-338's packing of 90
-    under one reflection of the box. That informs the kind question and does not decide
-    it, though the paragraph above said it would; the kind and the credit line stay the
-    owner's (think-307l). Adoption is the next change, after think-l4w2's adapter.
+    Stage 4 (27 December 2026, lane-v-1227, think-ej2q): the blind review docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md
+    accepts the certificate. Both exact routes agree exactly on the side, the least wall clearance 0 and
+    the least pair gap, about 6.76e-41, and nine controls behave as planned on both routes. T-532 cites
+    it. Of the 33 turned squares, 32 are turned by more than a degree and one by under 10^-3 degrees.
+    The review''s identity measurement finds 64 of the 72 squares, and 27 of the 32 tilted ones, within
+    0.1 of a square of T-338''s packing of 90 under one reflection of the box. That informs the kind question
+    and does not decide it, though the paragraph above said it would; the kind and the credit line stay
+    the owner''s (think-307l). Adoption is the next change, after think-l4w2''s adapter.
 
-    Reader (27 December 2026, lane-w-1227, think-l4w2): devtools.upper_bound_reports reads
-    the source's own n072/n072.cert.json through the bailey-cert-json adapter, which the
-    packet's acquisition/report.json names, and its sharp-controls --check reproduces the
-    retained receipt apart from the measured time. select_houses reads T-532's exact side at
-    72, 89995628635800467964949993500516855554773/10^40, and stages its adoption for the
-    pass's next pull request under think-307l, as the house rule allows; the case record
-    says so and keeps the grid until then. A reader for the source's corners witness is not
-    written: this repository's loader refuses the witness for its missing claim block and its
-    ids from 0, and its softschema line names no schema file (review F3). The packet's
-    exact-certification receipt and frozen claim record were written on 27 December 2026
-    (certify, about 4 s, and check-claims --write, after review C1 of pull request 1469), so
-    check, check-claims and register-plan pass on it.
+    Reader (27 December 2026, lane-w-1227, think-l4w2): devtools.upper_bound_reports reads the source''s
+    own n072/n072.cert.json through the bailey-cert-json adapter, which the packet''s acquisition/report.json
+    names, and its sharp-controls --check reproduces the retained receipt apart from the measured time.
+    select_houses reads T-532''s exact side at 72, 89995628635800467964949993500516855554773/10^40, and
+    stages its adoption for the pass''s next pull request under think-307l, as the house rule allows;
+    the case record says so and keeps the grid until then. A reader for the source''s corners witness
+    is not written: this repository''s loader refuses the witness for its missing claim block and its
+    ids from 0, and its softschema line names no schema file (review F3). The packet''s exact-certification
+    receipt and frozen claim record were written on 27 December 2026 (certify, about 4 s, and check-claims
+    --write, after review C1 of pull request 1469), so check, check-claims and register-plan pass on it.
 
-    The project's first reply of 27 December 2026, which reports the import (07:03:13Z,
-    issuecomment-8114428542), posted from the jlevy
-    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
-    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
-    moves to it. Its text is `check_requests --draft 1467` as rendered on main at
-    738ae7d8c2, unedited. It gives the packing of 72 as T-532, confirmed at V3/C3,
-    re-verified here by an independent implementation, and pending adoption on the
-    frontier, the first reply to name it; and the Lean statement of the comment of
-    22:40:34Z as retained and not built, a formalization entry by the runbook's table
-    whose registration beside T-532, rung once its build is checked, and credit are the
-    owner's (think-u0z9). It links the stage 4 review and the case record for 72.
+    The project''s first reply of 27 December 2026, which reports the import (07:03:13Z, issuecomment-8114428542),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge
+    of pull request 1469, was verified (check_published_site, 11,085 of 11,085); read_through moves to
+    it. Its text is `check_requests --draft 1467` as rendered on main at 738ae7d8c2, unedited. It gives
+    the packing of 72 as T-532, confirmed at V3/C3, re-verified here by an independent implementation,
+    and pending adoption on the frontier, the first reply to name it; and the Lean statement of the comment
+    of 22:40:34Z as retained and not built, a formalization entry by the runbook''s table whose registration
+    beside T-532, rung once its build is checked, and credit are the owner''s (think-u0z9). It links the
+    stage 4 review and the case record for 72.
 
-    Adoption (27 December 2026, lane-y-1227, think-307l): T-532 is adopted as the house
-    witness W-known-best-n072, in both upper lanes of packing/frontier/n-072.md, in place of
-    the 9 x 9 grid, which the case held as its house until then; select_houses no longer
-    stages 72. Its regularized view is grid-slack's at half a degree
-    (regularize_grid_slack/3: 1 light, 2 uneven, 0 near-axis), admitted at row 10 and chosen
-    over the vendored regularizer's, which ties the axis view; the receipts are in
-    packing/cases/regularized_drawings/think-307l-2026-12-27/. The vendored regularizer's
-    KKT solve, held at row 3, gives a rational view at side
-    1799912572716001991838837223701/(2 x 10^29), which both exact routes accept, 3.684e-14
-    below T-532's side and far beyond its contraction margin, so under option D (think-b0w5)
-    it is a smaller packing and a new result. It is retained with those receipts and queued
-    for registration on think-vaoh, and is not registered here; T-532 stays the house until
-    then. Q-013 now lists k = 9 as proved false, by T-532. The credit line stays as
-    registered, and whether the packing is a new arrangement or T-338's with 18 squares
-    removed stays the owner's question; the Lean statement stays queued (think-u0z9). The
-    acknowledgement above names T-532 as pending adoption, so a follow-up reply is owed once
-    this is on main.
+    Adoption (27 December 2026, lane-y-1227, think-307l): T-532 is adopted as the house witness W-known-best-n072,
+    in both upper lanes of packing/frontier/n-072.md, in place of the 9 x 9 grid, which the case held
+    as its house until then; select_houses no longer stages 72. Its regularized view is grid-slack''s
+    at half a degree (regularize_grid_slack/3: 1 light, 2 uneven, 0 near-axis), admitted at row 10 and
+    chosen over the vendored regularizer''s, which ties the axis view; the receipts are in packing/cases/regularized_drawings/think-307l-2026-12-27/.
+    The vendored regularizer''s KKT solve, held at row 3, gives a rational view at side 1799912572716001991838837223701/(2
+    x 10^29), which both exact routes accept, 3.684e-14 below T-532''s side and far beyond its contraction
+    margin, so under option D (think-b0w5) it is a smaller packing and a new result. It is retained with
+    those receipts and queued for registration on think-vaoh, and is not registered here; T-532 stays
+    the house until then. Q-013 now lists k = 9 as proved false, by T-532. The credit line stays as registered,
+    and whether the packing is a new arrangement or T-338''s with 18 squares removed stays the owner''s
+    question; the Lean statement stays queued (think-u0z9). The acknowledgement above names T-532 as pending
+    adoption, so a follow-up reply is owed once this is on main.
 
-    Registration of the smaller packing (27 December 2026, lane-ac-1227 and lane-ad-1227,
-    think-vaoh): the row 3 view is registered as T-533, s(72) <=
-    1799912572716001991838837223701/(2 x 10^29), 8.9995628635800100 at 16 places and
-    8.999562863581 at 12, the same 12-place print as T-532, by
-    devtools.register_candidates (batch think-vaoh-2026-12-27, the T-341 path), whose
-    certificate is the run's regularize.cert, retained under
-    packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes accept it on
-    the replay, and the producing run's report records the half-angle area check accepting
-    it (outputs.solved.routes.half_angle in its report.json.gz under
-    packing/cases/regularized_drawings/think-307l-2026-12-27/), at V3/C3, S1; the confirming
-    review is the import lane's own, not blind
-    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md), and its
-    stage 4 review, separately prompted, source-only and at maximum reasoning, accepts it
-    with minor changes and is listed first in T-533's reviews as adversarial
-    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, its
-    programs under the batch's stage4-review/). T-532 shrunk
-    to first contact gains 6.281e-40, so by option D the gain is new, and 73's ceiling is the
-    grid, so it does not follow by monotonicity. It is one to one with T-532 under the
-    identity, moving two squares beyond 1e-3, so the packing keeps Ender Bailey's credit and
-    the regularization is the project's, with Evan Daniel's method (MIT); the bibliography
-    key is [squares project regularized n72 2026-12-27]. The house at 72 moves to it by the
-    house rule in the pass's next pull request, the adoption of 28 December 2026
-    (think-vaoh), staged in select_houses.PENDING_ADOPTION: the adoption of 27 December
-    moved 72 to T-532, and a day's archive holds one prior state a count. T-532 stays the
-    house until then. The follow-up reply owed above should name the house the frontier
-    holds when it is posted.
+    Registration of the smaller packing (27 December 2026, lane-ac-1227 and lane-ad-1227, think-vaoh):
+    the row 3 view is registered as T-533, s(72) <= 1799912572716001991838837223701/(2 x 10^29), 8.9995628635800100
+    at 16 places and 8.999562863581 at 12, the same 12-place print as T-532, by devtools.register_candidates
+    (batch think-vaoh-2026-12-27, the T-341 path), whose certificate is the run''s regularize.cert, retained
+    under packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes accept it on the
+    replay, and the producing run''s report records the half-angle area check accepting it (outputs.solved.routes.half_angle
+    in its report.json.gz under packing/cases/regularized_drawings/think-307l-2026-12-27/), at V3/C3,
+    S1; the confirming review is the import lane''s own, not blind (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md),
+    and its stage 4 review, separately prompted, source-only and at maximum reasoning, accepts it with
+    minor changes and is listed first in T-533''s reviews as adversarial (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md,
+    its programs under the batch''s stage4-review/). T-532 shrunk to first contact gains 6.281e-40, so
+    by option D the gain is new, and 73''s ceiling is the grid, so it does not follow by monotonicity.
+    It is one to one with T-532 under the identity, moving two squares beyond 1e-3, so the packing keeps
+    Ender Bailey''s credit and the regularization is the project''s, with Evan Daniel''s method (MIT);
+    the bibliography key is [squares project regularized n72 2026-12-27]. The house at 72 moves to it
+    by the house rule in the pass''s next pull request, the adoption of 28 December 2026 (think-vaoh),
+    staged in select_houses.PENDING_ADOPTION: the adoption of 27 December moved 72 to T-532, and a day''s
+    archive holds one prior state a count. T-532 stays the house until then. The follow-up reply owed
+    above should name the house the frontier holds when it is posted.
 
-    The follow-up reply of 27 December 2026 (17:29:48Z, issuecomment-8126249820), posted
-    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 0405d388ba, the
-    merge of pull request 1471, was verified (check_published_site, 11,086 of 11,086);
-    read_through moves to it. Its text is `check_requests --draft 1467` as rendered on main
-    at 0405d388ba, unedited. It corrects the first reply's position for T-532 from pending
-    adoption to current, the house at 72 since that merge, and keeps the Lean statement as
-    retained and not built (think-u0z9). It does not name the smaller packing registered
-    beside T-532, which was not on main when it was posted; the reply after the adoption of
-    28 December 2026 names it. think-307l closed with this reply, after its two open
-    children, the Lean build check and the witness reader (think-u0z9, think-fqr1), moved
-    under think-sy2r; the answer bead moves to think-vaoh, which owns that adoption and the
-    reply after it.
+    The follow-up reply of 27 December 2026 (17:29:48Z, issuecomment-8126249820), posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 0405d388ba, the merge of pull request 1471,
+    was verified (check_published_site, 11,086 of 11,086); read_through moves to it. Its text is `check_requests
+    --draft 1467` as rendered on main at 0405d388ba, unedited. It corrects the first reply''s position
+    for T-532 from pending adoption to current, the house at 72 since that merge, and keeps the Lean statement
+    as retained and not built (think-u0z9). It does not name the smaller packing registered beside T-532,
+    which was not on main when it was posted; the reply after the adoption of 28 December 2026 names it.
+    think-307l closed with this reply, after its two open children, the Lean build check and the witness
+    reader (think-u0z9, think-fqr1), moved under think-sy2r; the answer bead moves to think-vaoh, which
+    owns that adoption and the reply after it.
+
+
+    2026-12-27 (Wave 6 PR 1, think-752p): built lean/N072.lean under Lean 4.36.0 and ran leanchecker N072
+    (standard axioms only, zero native_decide); registered as T-536 (V3/C3, S3).'
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design
