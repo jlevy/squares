@@ -1,0 +1,40 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "zhang-1470-q022-multipliers-2026-12-26",
+  "source_url": "https://github.com/Hakkush-07/square-packing",
+  "source_ref": "refs/heads/main",
+  "source_commit": "5debee2a3b81029fbfd02e76bcaa2fa7701f902f",
+  "retrieved_at_utc": "2026-12-27T07:36:06Z",
+  "git_scope": "A blobless clone of Hakkush-07/square-packing (`git clone --filter=blob:none --no-checkout`) with a sparse checkout of eight files at commit 5debee2a3b81029fbfd02e76bcaa2fa7701f902f (committed 2026-12-26T13:47:40Z by Hakan Karakuş, 'reorganization'), the head of main by `git ls-remote` at 07:36:06Z on 27 December 2026 and the commit at which jlevy/squares#1470 (YiMing Zhang, @arccat-114, opened 2026-12-27T04:52:50Z; import bead think-sb7j) links every input it cites from this repository. The scope is the four cited files, docs/adding-squares.md (lines 92 to 115), docs/wasted-space.md (lines 96 to 106), SquarePacking/WastedSpace/BelowInteger.lean (lines 126 to 128) and docs/grid-deficiency.md (lines 143 to 153), and the root README.md, CITATION.cff, LICENSE and LICENSE-CC-BY-4.0, which state the credit, the AI statement and the licences. The rest of the tree, the Lean modules the cited lines link to and the papers among it, is pinned by the commit alone; this commit's own new results are think-kp2d's. No source program ran, and the Lean file was not built.",
+  "archived_dir": "square-packing",
+  "license": "Apache-2.0 for the Lean source, verification scripts and build configuration (LICENSE), and CC BY 4.0 for the README and the original Markdown documents in docs/, papers/ and verification/ (LICENSE-CC-BY-4.0), by the README at commit 5debee2a3b81029fbfd02e76bcaa2fa7701f902f; CITATION.cff gives Apache-2.0 for the software. The two licence files are byte-identical to the copies the karakus-asymptotic-lean-2026-11-29 packet retains and are pinned to them.",
+  "claims": [
+    "docs/adding-squares.md, lines 92 to 115 (The uniform additive gap): for fixed 0 < eta < 2, uniformly for 1 <= m <= (2 - eta)k as k grows, s(k^2 + m) = sqrt(k^2 + m) + Theta_eta(k^(-2/5)) = k + m/(2k) + Theta_eta(k^(-2/5)), with the same formula for at most three orientations; its lower half uses W(k + r) of order min{kr, k^(3/5)} for 0 < r <= 1/2, which line 113 credits to Gerko's Theorem 3(a) (Hexagon 2611.01452v1). jlevy/squares#1470 uses it with eta = 1: s(j^2 + i) - sqrt(j^2 + i) >> j^(-2/5) for 1 <= i <= j.",
+    "docs/wasted-space.md, lines 96 to 106 (Why the distance to an integer appears): for all real sides a, b > 0, with p = max{a||b||, b||a||}, p << E + E^(5/3) and W(a, b) >> min{p, p^(3/5)}; at each fixed fractional part r, W(k + r) = Theta_r(k^(3/5)), and line 106 says Gerko also obtained the fixed-fraction result. jlevy/squares#1470 uses it as u dist(u, Z) << W(u) + W(u)^(5/3).",
+    "SquarePacking/WastedSpace/BelowInteger.lean, lines 126 to 128: theorem minimumWaste_below_integer_three_eighths, there is c > 0 such that for all large k and every 0 < delta <= 1/2, c k^(3/8) <= minimumWaste (k - delta). jlevy/squares#1470 uses it as W(k - delta) >> k^(3/8) uniformly for 0 < delta <= 1/2. Not built here.",
+    "docs/grid-deficiency.md, lines 143 to 153 (The cost of shrinking a perfectly tiled square): Sungjoon Ryu's packings after O(k^(3/8)) deletions and Hakan Karakuş's matching lower bound of order k^(3/8), and the statement that Lean proves both directions of c*(k) = Theta(k^(3/8)) in SquarePacking/Deficiency/Asymptotics.lean, which is not retained here. jlevy/squares#1470 uses it as D(m) of order m^(3/8).",
+    "README.md and CITATION.cff name Hakan Karakuş as the author; the README says: 'ChatGPT assisted in developing the mathematical arguments. Codex assisted with the Lean formalization.'"
+  ],
+  "scope": [
+    "LICENSE",
+    "LICENSE-CC-BY-4.0",
+    "README.md",
+    "CITATION.cff",
+    "docs/adding-squares.md",
+    "docs/wasted-space.md",
+    "docs/grid-deficiency.md",
+    "SquarePacking/WastedSpace/BelowInteger.lean"
+  ],
+  "pinned_only": [
+    {
+      "match": "LICENSE",
+      "reason": "Byte-identical to the Apache-2.0 licence the karakus-asymptotic-lean-2026-11-29 packet retains; pinned to that copy, not copied.",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/LICENSE"
+    },
+    {
+      "match": "LICENSE-CC-BY-4.0",
+      "reason": "Byte-identical to the CC BY 4.0 licence the karakus-asymptotic-lean-2026-11-29 packet retains; pinned to that copy, not copied.",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/LICENSE-CC-BY-4.0"
+    }
+  ]
+}

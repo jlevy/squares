@@ -1,0 +1,24 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane AA of 27 December 2026 (lane-aa-1227, think-ihnq under think-sy2r and
+  coord-1225): in packing/campaign/result-requests.yaml marks issue 1470's ask, to keep
+  the nonintegral-optimum hypothesis of Daniel's question in Q-022, done under think-ihnq,
+  and adds a dated note to the entry. The same branch restores s(n) not in Z as Q-022's
+  hypothesis in packing/frontier/open-questions.yaml, tightens G-008's note in
+  packing/frontier/general-theorems.yaml, corrects the same sentence in
+  TUTORIAL-ADVANCED.md and adds D-524 to packing/defects.yaml with defects.md, none a
+  publication input by devtools.check_release_impact. Registers no result, changes no
+  rung or claim status, and modifies no paper content or layout. Measured on lane-aa-1227
+  at 0330a51711 against main at 738ae7d8c2: devtools.compare_paper_renders rendered the
+  four papers into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with 738ae7d8c2's copies of
+  result-requests.yaml, open-questions.yaml, general-theorems.yaml and defects.yaml
+  swapped in. The survey's 43 files are byte-identical across the three renders, and the
+  other three papers likewise (55, 43 and 43 files). No PDF is printed, and the survey
+  keeps its version, v0.2.7.

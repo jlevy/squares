@@ -470,6 +470,12 @@ def test_math_correctness_review_invariants() -> None:
     assert "T-464" in q_by_id["Q-013"]["related_ids"]
     assert "68073/547596200" in q_by_id["Q-025"]["current_state"]
     assert r"k \ge 2" in q_by_id["Q-012"]["statement"]
+    # think-ihnq: Q-022 keeps Daniel's s(n) not in Z hypothesis, since s(32) = 6 = 2 s(8)
+    # (T-051, T-084) is equality at a non-square n with an integral optimum.
+    for field in ("statement", "table_bound"):
+        assert q_by_id["Q-022"][field].startswith(r"s(n) \notin \mathbb{Z} \implies ")
+    assert "s(n) is not an integer" in q_by_id["Q-022"]["popover_prose"]
+    assert "s(32) = 6 = 2 s(8)" in q_by_id["Q-022"]["current_state"]
     assert "(2k - 1)^2 + 4" in above_by_id["A-030"]["display_bound"]
 
     # Round 5 invariants: weak ceiling in G-019, 0.4877 in Q-016, no m-collision in Q-021,

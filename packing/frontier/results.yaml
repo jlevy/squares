@@ -71219,6 +71219,8 @@ results:
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072_witness.yaml
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-certification.json.xz
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/claims.json
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/sources.json
       - packing/resources/web/bailey-1467-review-2026-12-27/README.md
       - docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md
@@ -71227,13 +71229,12 @@ results:
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
       - packing/resources/web/bailey-1467-review-2026-12-27/out/controls-n0072.json
     notes: >-
-      Pending adoption. The stage 4 review of this certificate was accepted on 27 December
-      (think-ej2q), so the house rule adopts it and stage 5 regularizes it; until that
-      change the case record keeps the 9 × 9 grid in both upper lanes. Since think-l4w2,
+      Adopted as `W-known-best-n072` on 27 December 2026 (replacing the 9 × 9 grid,
+      think-307l), with strong-generator regularization in the regularized atlas layer:
+      grid-slack’s view, admitted at row 10 and selected over the vendored regularizer’s.
       upper_bound_reports reads the source’s own certificate through its bailey-cert-json
-      adapter, and its sharp controls reproduce the retained receipt; the adoption at 72 is
-      staged for the pass’s next pull request (think-307l).
-      MIT licensed; the source’s Claude Opus 5.6 work is disclosed in its words above.
+      adapter (think-l4w2), and its sharp controls reproduce the retained receipt.
+      MIT licensed; the source’s AI use is disclosed in its words above.
     next_rung: >-
       None for V3/C3. V4 and C4
       need a second accepted adversarial review by a distinct reviewer family and a
@@ -71372,6 +71373,20 @@ regularized_drawings:
         max_move: 0.02716503
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-071-regularized.yaml.gz
+    - n: 72
+      of: T-532
+      by: project
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      side: same
+      identity:
+        basis: measured
+        measured_in: packing/atlas/known-best/regularized/index.json
+        one_to_one: true
+        moved: 2
+        max_move: 0.2656313
+        max_turn_deg: 0.000484059
+      view: packing/atlas/known-best/regularized/n-072-regularized.yaml.gz
     - n: 83
       of: T-155
       by: project

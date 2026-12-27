@@ -114,21 +114,23 @@ GOLDEN_UNITSQUARE: dict[str, set[int]] = {
 GOLDEN_SOURCE_KINDS: dict[str, dict[str, int]] = {
     # 29 moved from Kingbird to PR #622's packet (T-195) on 17 October 2026, the first
     # adoption under the house rule (think-30n2), and 90 from the grid to jazivxt's issue 989
-    # packet on 15 November 2026 (T-303).
+    # packet on 15 November 2026 (T-303), and 72 from the grid to Ender Bailey's issue 1467
+    # packet on 27 December 2026 (T-532, think-307l).
     "n=1..100": {
-        "exact-grid": 63,
+        "exact-grid": 62,
         "kingbird-derived-facts": 29,
-        "packet-derived-facts": 8,
+        "packet-derived-facts": 9,
     },
     # 176 moved from Kingbird to SQUISH's issue 500 packet on 12 October 2026 (think-fvz4),
     # and 183 from the grid to Evan Daniel's issue 680 packet on 19 October (T-220), and 157
     # from the grid to Joost de Winter's issue 958 packet on 11 November (T-293), and 90 from
     # the grid to jazivxt's issue 989 packet on 15 November (T-303). On 21 November 109
-    # moved from Kingbird to Samanyu-dev's canonical packet (T-335).
+    # moved from Kingbird to Samanyu-dev's canonical packet (T-335). On 27 December 72 moved
+    # from the grid to Ender Bailey's issue 1467 packet (T-532).
     "n=1..200": {
-        "exact-grid": 111,
+        "exact-grid": 110,
         "kingbird-derived-facts": 49,
-        "packet-derived-facts": 40,
+        "packet-derived-facts": 41,
     },
     # 232 (from Kingbird) and 308 (from the grid) moved to packet houses in the house
     # adoption of 11 October 2026, and 176 (from Kingbird) on 12 October (think-fvz4), as
@@ -148,10 +150,11 @@ GOLDEN_SOURCE_KINDS: dict[str, dict[str, int]] = {
     # On 22 November n = 202 moved from Kingbird to the GeiserX quadratic packet.
     # On 7 December n = 234 moved from Kingbird to Evan Daniel's issue-1135 packet (T-349).
     # On 11 December n = 298 moved from Kingbird to Joost de Winter's issue-1198 packet (T-390).
+    # On 27 December n = 72 moved from the grid to Ender Bailey's issue-1467 packet (T-532).
     "n=1..324": {
-        "exact-grid": 172,
+        "exact-grid": 171,
         "kingbird-derived-facts": 64,
-        "packet-derived-facts": 88,
+        "packet-derived-facts": 89,
     },
 }
 
@@ -1309,9 +1312,10 @@ def test_retained_poster_preserves_triangle_card_sizes_and_positions() -> None:
                 drawn.setdefault(int(card.attrib["data-row"]) + 1, int(card.attrib["data-n"]))
         # Since the 14 December 2026 redraw (7477d6), no row differs from the current
         # layout. A count that leaves or joins the grid before the next redraw adds its
-        # row here, on purpose.
+        # row here, on purpose. Row 9 since the adoption of 27 December 2026 (think-307l):
+        # 72 left the 9 x 9 grid for T-532, so the poster's grid card at 72 trails it.
         moved = sorted(row for row, first in drawn.items() if by_row[row].first_grid_n != first)
-        assert moved == [], moved
+        assert moved == [9], moved
         by_row = {row: GridTransition(row, first) for row, first in drawn.items()}
     assert [int(card.attrib["data-n"]) for card in cards] == list(range(1, 325))
     for card in cards:
@@ -2516,10 +2520,12 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # At v0.8.0 PRINT_CREDIT_HELD is empty and the 1..324 poster draws from the
     # consolidated PosterCredits/v1 registry, resolving Mishapolk -> Polkovskyi via
     # packing/contributors/people/mykhailo-polkovskyi.md.
+    # The adoption of 27 December 2026 (think-307l) draws 72 from Ender Bailey's issue 1467
+    # packet (T-532), so his name joins it: 34.
     expected_canonical = {
         "Polkovskyi" if name == "Mishapolk" else name for name in expected_names
     }
-    assert len(expected_canonical) == 33
+    assert len(expected_canonical) == 34
     # The adoption of 19 October draws from five more, Evan Daniel's packets at 155, 183
     # (T-220, think-jh4w), 229, 236 and 271, with no new name, and every source it
     # re-housed still holds another count. The adoption of 20 October draws from three
@@ -2630,7 +2636,10 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # Wave 5A (23 December 2026, T-460, #1372 at n = 110) adds one keyed source entry
     # ([de Winter issue 1372 2026-12-22]) while T-174 retains other houses: net +1
     # source (44 -> 45).
-    assert len(expected_sources) == 45
+    # The adoption of 27 December 2026 (T-532, #1467 at n = 72, think-307l) adds one keyed
+    # source entry ([Bailey issue 1467 n72 2026-12-26]) where the grid had none: net +1
+    # source (45 -> 46).
+    assert len(expected_sources) == 46
     assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_canonical
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None
@@ -2655,6 +2664,7 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
         "Ellsworth",
         "Hajba",
         "Schadt",
+        "Bailey",
         "Chang",
         "Chaoweeraprasit",
         "Couzo",
@@ -5055,13 +5065,14 @@ def test_print_information_shares_content_style_and_measured_block_gaps(data_dat
                     "svg:g/svg:text[@data-feature='packing-credit-line']", SVG
                 )
             )
+            # 34 names since Bailey joined at 72 on 27 December 2026 (T-532, think-307l).
             assert (
                 len(
                     packing_text.removeprefix("Best packings due to ")
                     .removesuffix(".")
                     .split(", ")
                 )
-                == 33
+                == 34
             )
         else:
             # Minimal 1..100 diagram drops problem statement and long credit paragraphs.

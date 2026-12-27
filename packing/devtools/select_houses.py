@@ -232,8 +232,9 @@ class Pending:
 #: certificate of issue 1277 (T-430) is 2.589e-3 below T-341 and below T-369's side there.
 #: The stage 4 review of 27 December 2026 (think-ej2q) accepted Ender Bailey's certificate
 #: of issue 1467 (T-532), 4.37e-4 below the 9 x 9 grid at 72; its reader landed under
-#: think-l4w2, and 72 waits for the pass's next pull request, which adopts it under
-#: think-307l.
+#: think-l4w2, and 72 waited for the pass's next pull request, which adopts it under
+#: think-307l. The adoption of 27 December 2026 (think-307l) took 72 off once it adopted
+#: T-532 there, the first packing of 72 squares below the grid.
 PENDING_ADOPTION: dict[int, Pending] = {
     **{
         n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
@@ -242,7 +243,6 @@ PENDING_ADOPTION: dict[int, Pending] = {
     106: Pending(house="T-121", bead=WRITER_BEAD, why=NO_WRITER),
     152: Pending(house="T-122", bead=WRITER_BEAD, why=NO_WRITER),
     177: Pending(house="T-123", bead=WRITER_BEAD, why=NO_WRITER),
-    72: Pending(house="T-532", bead="think-307l", why=NEXT_PULL_REQUEST),
 }
 
 

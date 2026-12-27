@@ -2882,6 +2882,15 @@ review.
   with the replay here on this repository’s two maintained exact routes and the #1318
   review’s clean-room verifier.
 
+- **[Zhang issue 1470 2026-12-27]** pins YiMing Zhang’s partial result on Q-022, four
+  claims about the strict tiling inequality $s(q^2n) < q\,s(n)$ at small multipliers
+  proved in the issue body, after Evan Daniel’s question, Hakan Karakuş, Sungjoon Ryu
+  and Alex Gerko ([jlevy/squares#1470](https://github.com/jlevy/squares/issues/1470);
+  import bead `think-sb7j`), retained in
+  [web/zhang-1470-q022-multipliers-2026-12-26/](web/zhang-1470-q022-multipliers-2026-12-26/README.md)
+  with the issue as fetched and the four inputs it cites from
+  `Hakkush-07/square-packing@5debee2a3b81`, Gerko’s preprint pinned by digest.
+
 - **Public Kaggle upper bounds at 46 counts (#1358 and #1362):** Stage 4 dual-route
   exact rational verification receipts (46/46 valid, queued for beyond-324 batch
   adoption under `think-31o1`, zero third-party witness bytes retained under OR-18) live

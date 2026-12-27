@@ -1791,8 +1791,6 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
             if algebraic
             else ("think-3iqa", select.NEXT_PULL_REQUEST)
             if pending.house == "T-369"
-            else ("think-307l", select.NEXT_PULL_REQUEST)
-            if pending.house == "T-532"
             else (select.ADOPTION_BEAD, select.NEXT_PULL_REQUEST)
         )
         assert (pending.bead, pending.why) == expected, n
@@ -1833,8 +1831,11 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # (n = 177) to V3/C3 (#1361); like T-193's remaining counts, they wait for think-ot5c's
     # algebraic-side writer (`NO_WRITER`). On 27 December 2026 the stage 4 review accepted
     # Ender Bailey's 72 (T-532), staged for the pass's next pull request under think-307l
-    # once its reader landed (think-l4w2).
-    assert sorted(select.PENDING_ADOPTION) == [72, 88, 106, 126, 152, 177, 266, 267, 301]
+    # once its reader landed (think-l4w2), and the adoption of the same day under
+    # think-307l took it off.
+    assert sorted(select.PENDING_ADOPTION) == [88, 106, 126, 152, 177, 266, 267, 301]
+    assert (houses.ADOPTED[72], houses.adopted_on(72)) == ("T-532", "2026-12-27")
+    assert 72 in houses.LATER_PASSES["2026-12-27"]
 
 
 def test_the_retained_integration_diagnostic_keeps_its_executed_bytes() -> None:
@@ -1991,6 +1992,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         298: "T-390",
         211: "T-435",
         110: "T-460",
+        72: "T-532",
     }
     before = {
         **houses.ADOPTED,
@@ -2047,9 +2049,9 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
     # 199 was first adopted on 9 November 2026 (T-284), 157 on 11 November 2026 (T-293) and
     # 147 and 90 on 15 November 2026 (T-302, T-303) and 262 on 18 November 2026 (T-319),
     # after this receipt was retained, as was 109 on 21 November 2026 (T-335),
-    # 202 on 22 November 2026 (T-344), 234 on 7 December 2026 (T-349), and 298 on
-    # 11 December 2026 (T-390).
-    for n in (90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 298, 299):
+    # 202 on 22 November 2026 (T-344), 234 on 7 December 2026 (T-349), 298 on
+    # 11 December 2026 (T-390), and 72 on 27 December 2026 (T-532).
+    for n in (72, 90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 298, 299):
         del before[n]
     assert "183" not in historical["houses"]
     assert "260" not in historical["houses"]
@@ -4259,6 +4261,10 @@ WAVE2B_RESOURCE = {
     "retrieved": True,
 }
 WAVE2A_RE_ADOPTED_DEC19 = frozenset({127, 211, 232, 271, 306, 308})
+#: The counts whose last pass came after Wave 2B's lower adoption of 19 December 2026, so
+#: that T-440 is already in the prior archive the writer is replayed from: 110, re-adopted
+#: on 23 December 2026 (T-460), and 72, first adopted on 27 December 2026 (T-532).
+ADOPTED_AFTER_WAVE2B = frozenset({72, 110})
 WAVE2B_PARAGRAPH_RE = re.compile(
     r"\*\*Lower bound raised, 19 December 2026 \(T-440, #1325\)\.\*\*.*?"
     r"review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds\.md\)\."
@@ -4562,7 +4568,7 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if move.n == 29:
             _wave5b_n29_lower_front_projection(held)
             _wave5a_n29_lower_front_projection(held)
-        if move.n != 110:
+        if move.n not in ADOPTED_AFTER_WAVE2B:
             _wave2b_lower_front_projection(move.n, held, wrote)
         if move.n in T403_PRIOR_SR:
             _t403_lower_front_projection(move.n, held, wrote)
@@ -4579,7 +4585,7 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         historical_body = _body(committed)
         if move.n == 29:
             historical_body = _wave5a_n29_lower_body_projection(historical_body)
-        if move.n != 110:
+        if move.n not in ADOPTED_AFTER_WAVE2B:
             historical_body = _wave2b_lower_body_projection(move.n, historical_body)
         if move.n in T403_PRIOR_SR:
             historical_body = _t403_lower_body_projection(move.n, historical_body)

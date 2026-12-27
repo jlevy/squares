@@ -6,7 +6,7 @@
     <sqpack:profile version="8">
       <sqpack:coordinates>document-table-layout; svg-y-down; no-packing-coordinates</sqpack:coordinates>
       <sqpack:value name="artifact-kind">known-best-non-grid-contact-evidence-profile</sqpack:value>
-      <sqpack:value name="case-count">37</sqpack:value>
+      <sqpack:value name="case-count">38</sqpack:value>
       <sqpack:value name="claim-status">calibration-only-descriptive-no-hypothesis-verdict</sqpack:value>
       <sqpack:value name="generator">python -m devtools.profile_known_best_chunks</sqpack:value>
       <sqpack:value name="primary-sweep">registered-angle-contact</sqpack:value>
@@ -14,14 +14,14 @@
   </metadata>
   <rect width="1500" height="1120" fill="#ffffff" />
   <text x="40" y="44" fill="#17202a" font-size="27" font-weight="700" text-anchor="start">Non-grid contact-assembly profile · n = 1…100 calibration</text>
-  <text x="40" y="73" fill="#5c6673" font-size="16" font-weight="400" text-anchor="start">1,866/1,950 squares in 176 same-angle contact components · 27/37 cases within C≤6, F≤3</text>
+  <text x="40" y="73" fill="#5c6673" font-size="16" font-weight="400" text-anchor="start">1,937/2,022 squares in 186 same-angle contact components · 27/38 cases within C≤6, F≤3</text>
   <text x="1460" y="44" fill="#d95f02" font-size="14" font-weight="700" text-anchor="end">DESCRIPTIVE · NO VERDICT</text>
   <rect x="40" y="92" width="700" height="66" rx="12" fill="#f7f8fa" stroke="#1faa8e" stroke-width="2" />
   <text x="56" y="118" fill="#1faa8e" font-size="16" font-weight="700" text-anchor="start">Broad contact assembly</text>
-  <text x="56" y="143" fill="#17202a" font-size="14" font-weight="400" text-anchor="start">9 fully covered · 28 at least 90% · 34 at least 75% · 36 at least 50%</text>
+  <text x="56" y="143" fill="#17202a" font-size="14" font-weight="400" text-anchor="start">9 fully covered · 29 at least 90% · 35 at least 75% · 37 at least 50%</text>
   <rect x="760" y="92" width="700" height="66" rx="12" fill="#f7f8fa" stroke="#d95f02" stroke-width="2" />
   <text x="776" y="118" fill="#d95f02" font-size="16" font-weight="700" text-anchor="start">Narrow bars / Ls / rectangles</text>
-  <text x="776" y="143" fill="#17202a" font-size="14" font-weight="400" text-anchor="start">3 inside budget · 2 outside · 25 absent · 7 search-capped</text>
+  <text x="776" y="143" fill="#17202a" font-size="14" font-weight="400" text-anchor="start">3 inside budget · 2 outside · 26 absent · 7 search-capped</text>
   <text x="52" y="183" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">n · src</text>
   <text x="144" y="183" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">contact-covered squares</text>
   <text x="432" y="183" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">C</text>
@@ -401,110 +401,110 @@
   <text x="1290" y="632" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">30</text>
   <text x="1342" y="632" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
   <text x="1426" y="632" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
-  <rect x="760" y="653" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#e1e5ea" stroke-width="1" />
-  <circle cx="836" cy="673" r="5" fill="#1faa8e" />
-  <text x="772" y="678" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">82</text>
-  <text x="844" y="677" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
+  <rect x="760" y="653" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#d95f02" stroke-width="1.5" />
+  <circle cx="836" cy="673" r="5" fill="#c3c45f" />
+  <text x="772" y="678" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">72</text>
+  <text x="844" y="677" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
   <rect x="864" y="665" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="665" width="198.000" height="15" rx="7.5" fill="#1faa8e" />
-  <text x="1070" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">82/82</text>
-  <text x="1152" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
-  <text x="1198" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">0</text>
-  <text x="1240" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">25</text>
-  <text x="1290" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
-  <text x="1342" y="678" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">search cap</text>
-  <text x="1426" y="678" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
+  <rect x="864" y="665" width="195.250" height="15" rx="7.5" fill="#c3c45f" />
+  <text x="1070" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">71/72</text>
+  <text x="1152" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">10</text>
+  <text x="1198" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">1</text>
+  <text x="1240" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">20</text>
+  <text x="1290" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
+  <text x="1342" y="678" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
+  <text x="1426" y="678" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
   <rect x="760" y="699" width="700" height="40" rx="7" fill="#ffffff" stroke="#e1e5ea" stroke-width="1" />
   <circle cx="836" cy="719" r="5" fill="#1faa8e" />
-  <text x="772" y="724" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">83</text>
+  <text x="772" y="724" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">82</text>
   <text x="844" y="723" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
   <rect x="864" y="711" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="711" width="188.458" height="15" rx="7.5" fill="#1faa8e" />
-  <text x="1070" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">79/83</text>
+  <rect x="864" y="711" width="198.000" height="15" rx="7.5" fill="#1faa8e" />
+  <text x="1070" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">82/82</text>
   <text x="1152" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
-  <text x="1198" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">4</text>
-  <text x="1240" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">28</text>
-  <text x="1290" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
-  <text x="1342" y="724" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
-  <text x="1426" y="724" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
+  <text x="1198" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">0</text>
+  <text x="1240" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">25</text>
+  <text x="1290" y="724" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
+  <text x="1342" y="724" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">search cap</text>
+  <text x="1426" y="724" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
   <rect x="760" y="745" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#e1e5ea" stroke-width="1" />
-  <circle cx="836" cy="765" r="5" fill="#c3c45f" />
-  <text x="772" y="770" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">84</text>
-  <text x="844" y="769" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
+  <circle cx="836" cy="765" r="5" fill="#1faa8e" />
+  <text x="772" y="770" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">83</text>
+  <text x="844" y="769" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
   <rect x="864" y="757" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="757" width="193.286" height="15" rx="7.5" fill="#c3c45f" />
-  <text x="1070" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">82/84</text>
-  <text x="1152" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">6</text>
-  <text x="1198" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">2</text>
-  <text x="1240" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">30</text>
-  <text x="1290" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">37</text>
+  <rect x="864" y="757" width="188.458" height="15" rx="7.5" fill="#1faa8e" />
+  <text x="1070" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">79/83</text>
+  <text x="1152" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
+  <text x="1198" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">4</text>
+  <text x="1240" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">28</text>
+  <text x="1290" y="770" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
   <text x="1342" y="770" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
-  <text x="1426" y="770" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
+  <text x="1426" y="770" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
   <rect x="760" y="791" width="700" height="40" rx="7" fill="#ffffff" stroke="#e1e5ea" stroke-width="1" />
-  <circle cx="836" cy="811" r="5" fill="#1faa8e" />
-  <text x="772" y="816" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">85</text>
-  <text x="844" y="815" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
+  <circle cx="836" cy="811" r="5" fill="#c3c45f" />
+  <text x="772" y="816" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">84</text>
+  <text x="844" y="815" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
   <rect x="864" y="803" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="803" width="195.671" height="15" rx="7.5" fill="#1faa8e" />
-  <text x="1070" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">84/85</text>
-  <text x="1152" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
-  <text x="1198" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">1</text>
-  <text x="1240" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
-  <text x="1290" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
-  <text x="1342" y="816" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">search cap</text>
+  <rect x="864" y="803" width="193.286" height="15" rx="7.5" fill="#c3c45f" />
+  <text x="1070" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">82/84</text>
+  <text x="1152" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">6</text>
+  <text x="1198" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">2</text>
+  <text x="1240" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">30</text>
+  <text x="1290" y="816" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">37</text>
+  <text x="1342" y="816" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
   <text x="1426" y="816" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
   <rect x="760" y="837" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#e1e5ea" stroke-width="1" />
-  <circle cx="836" cy="857" r="5" fill="#c3c45f" />
-  <text x="772" y="862" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">86</text>
-  <text x="844" y="861" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
+  <circle cx="836" cy="857" r="5" fill="#1faa8e" />
+  <text x="772" y="862" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">85</text>
+  <text x="844" y="861" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
   <rect x="864" y="849" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="849" width="195.698" height="15" rx="7.5" fill="#c3c45f" />
-  <text x="1070" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">85/86</text>
-  <text x="1152" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">6</text>
+  <rect x="864" y="849" width="195.671" height="15" rx="7.5" fill="#1faa8e" />
+  <text x="1070" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">84/85</text>
+  <text x="1152" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
   <text x="1198" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">1</text>
-  <text x="1240" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
-  <text x="1290" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
-  <text x="1342" y="862" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
+  <text x="1240" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
+  <text x="1290" y="862" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
+  <text x="1342" y="862" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">search cap</text>
   <text x="1426" y="862" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
   <rect x="760" y="883" width="700" height="40" rx="7" fill="#ffffff" stroke="#e1e5ea" stroke-width="1" />
-  <circle cx="836" cy="903" r="5" fill="#1faa8e" />
-  <text x="772" y="908" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">87</text>
-  <text x="844" y="907" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
+  <circle cx="836" cy="903" r="5" fill="#c3c45f" />
+  <text x="772" y="908" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">86</text>
+  <text x="844" y="907" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
   <rect x="864" y="895" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="895" width="195.724" height="15" rx="7.5" fill="#1faa8e" />
-  <text x="1070" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">86/87</text>
-  <text x="1152" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
+  <rect x="864" y="895" width="195.698" height="15" rx="7.5" fill="#c3c45f" />
+  <text x="1070" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">85/86</text>
+  <text x="1152" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">6</text>
   <text x="1198" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">1</text>
-  <text x="1240" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
-  <text x="1290" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">38</text>
+  <text x="1240" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
+  <text x="1290" y="908" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
   <text x="1342" y="908" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
   <text x="1426" y="908" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
-  <rect x="760" y="929" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#d95f02" stroke-width="1.5" />
-  <circle cx="836" cy="949" r="5" fill="#c3c45f" />
-  <text x="772" y="954" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">88</text>
-  <text x="844" y="953" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
+  <rect x="760" y="929" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#e1e5ea" stroke-width="1" />
+  <circle cx="836" cy="949" r="5" fill="#1faa8e" />
+  <text x="772" y="954" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">87</text>
+  <text x="844" y="953" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
   <rect x="864" y="941" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="941" width="162.000" height="15" rx="7.5" fill="#c3c45f" />
-  <text x="1070" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">72/88</text>
+  <rect x="864" y="941" width="195.724" height="15" rx="7.5" fill="#1faa8e" />
+  <text x="1070" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">86/87</text>
   <text x="1152" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
-  <text x="1198" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">16</text>
-  <text x="1240" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">31</text>
-  <text x="1290" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">37</text>
+  <text x="1198" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">1</text>
+  <text x="1240" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
+  <text x="1290" y="954" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">38</text>
   <text x="1342" y="954" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
-  <text x="1426" y="954" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
-  <rect x="760" y="975" width="700" height="40" rx="7" fill="#ffffff" stroke="#e1e5ea" stroke-width="1" />
-  <circle cx="836" cy="995" r="5" fill="#1faa8e" />
-  <text x="772" y="1000" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">89</text>
-  <text x="844" y="999" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">K</text>
+  <text x="1426" y="954" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
+  <rect x="760" y="975" width="700" height="40" rx="7" fill="#ffffff" stroke="#d95f02" stroke-width="1.5" />
+  <circle cx="836" cy="995" r="5" fill="#c3c45f" />
+  <text x="772" y="1000" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">88</text>
+  <text x="844" y="999" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
   <rect x="864" y="987" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="987" width="198.000" height="15" rx="7.5" fill="#1faa8e" />
-  <text x="1070" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">89/89</text>
+  <rect x="864" y="987" width="162.000" height="15" rx="7.5" fill="#c3c45f" />
+  <text x="1070" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">72/88</text>
   <text x="1152" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">5</text>
-  <text x="1198" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">0</text>
-  <text x="1240" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">49</text>
-  <text x="1290" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">36</text>
-  <text x="1342" y="1000" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">search cap</text>
-  <text x="1426" y="1000" fill="#1faa8e" font-size="11" font-weight="700" text-anchor="start">yes</text>
+  <text x="1198" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">16</text>
+  <text x="1240" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">31</text>
+  <text x="1290" y="1000" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">37</text>
+  <text x="1342" y="1000" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
+  <text x="1426" y="1000" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
   <text x="40" y="1053" fill="#5c6673" font-size="13" font-weight="400" text-anchor="start">K = retained Kingbird-derived numerical facts · U = six-decimal UnitSquare rendering-derived normalization · C = multi-square contact components · F = free squares · orange outline = detector-sensitive row</text>
   <text x="40" y="1082" fill="#5c6673" font-size="13" font-weight="400" text-anchor="start">Primary detector: same fitted angle, positive edge overlap, contact residual ≤ 0.001. Connectedness is not rigidity; slide counts precede overlap intervals and wall seating.</text>
   <text x="40" y="1107" fill="#d95f02" font-size="13" font-weight="700" text-anchor="start">Calibration only. No claim of global optimality, complete chunk grammar, or H-044 verdict.</text>
