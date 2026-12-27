@@ -5643,8 +5643,8 @@ repositories:
       n704_n759_n966/, #1455's, and the root README by nine lines added and three removed.
       d195a28 (10:00:06Z, "Add 673 lower bounds between n = 102 and n = 1000") adds
       lower_bounds_dec26_walls/ (232 files, 4,841,072 bytes, tree 6148c1b9012a), which
-      jlevy/squares#1461 reports; that issue is not triaged in this lane, no read here
-      owns the folder, and its import needs a read of its own. Neither bf0abe9 nor d195a28
+      jlevy/squares#1461 reports; that issue is triaged in lane R of this pass, and the
+      last read below names its bead. Neither bf0abe9 nor d195a28
       carries a trailer. Each folder the four commits add has the same Git tree at the head
       as at the commit that adds it; no other folder changed, seventeen_packings_dec24 and
       lower_bounds_dec22_lines among them. The push times were not read: the session's API
@@ -5672,3 +5672,13 @@ repositories:
       759 and 966 that the author's comment of 09:52:29Z on jlevy/squares#1455 reports; no
       packet retains the folder, and think-yvvo imports it once the owner's questions in
       its entry are answered.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: d195a28736859a7d4ecf3ee71029f51f2d2808e1
+    read_on: '2026-12-27'
+    bead: think-rgn5
+    note: >-
+      Read through d195a28, as above, by the coordinator (coord-1225). d195a28 adds
+      lower_bounds_dec26_walls/ (232 files, 4,841,072 bytes, tree 6148c1b9012a), the 673
+      raised lower bounds between n = 102 and n = 1000 that jlevy/squares#1461 reports; no
+      packet retains it, and think-rgn5 imports it once the owner's questions in its entry
+      are answered.
