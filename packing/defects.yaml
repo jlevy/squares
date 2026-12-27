@@ -11,7 +11,7 @@ softschema:
   schema: defects.schema.yaml
   envelope: null
   status: enforced
-count: 523
+count: 524
 defects:
 - id: D-001
   title: Fixed-side search never left the grid basin
@@ -17677,3 +17677,44 @@ defects:
     tool, workflow or pytest configuration. The crash depends on timing and has no
     deterministic test.
   recorded_in: packing/devtools/stack_watchdog.py
+- id: D-524
+  title: Q-022 dropped Daniel's s(n) not in Z hypothesis, so the record stated as open a conjecture its own s(32) = 6 = 2 s(8) refutes
+  date: '2026-12-27'
+  layer: record
+  class: soundness
+  direction: flattering
+  detected_by: review
+  latent_for: >-
+    Two days: from c548995874 (2026-12-25), merged to main with #1335 on 2026-12-26 and
+    shown on the Asymptotic Frontier page with #1336 the same day, to the triage of
+    jlevy/squares#1470 on 2026-12-27, whose author asked for the hypothesis back.
+  severity: medium
+  status: fixed
+  bead: think-ihnq
+  what: >-
+    c548995874, addressing review E of the asymptotic registers, rightly made Q-022's
+    eventual part unconditional for every non-square n and q >= K(n) = ceil(1 / (s(n) -
+    sqrt(n))) (G-008), and in the same edit widened the conjecture's own hypothesis from
+    s(n) not in Z to non-square n in its statement, table_bound, popover_prose,
+    current_state and title. As widened, Q-022 said s(q^2 n) < q s(n) for every non-square
+    n and every q >= 2, which the record's T-051 (s(32) = 6) and T-084 (s(8) = 3) refute
+    at n = 8, q = 2. G-008's note sent every non-square n's q < K(n) to Q-022 as open, and
+    TUTORIAL-ADVANCED.md listed the widened question.
+  consequence: >-
+    The public page stated as open, under Evan Daniel's name, a conjecture stronger than
+    his and refuted by two V3/C3 rows of the record, so a reader could have spent work on
+    a question the record already answers in the negative. No bound or value was wrong.
+  fix: >-
+    Q-022's statement, table_bound, popover_prose and current_state assume s(n) not in Z
+    again, as Daniel's TilingsNeverOptimal (Conjectures.lean, lines 170 to 174, retained
+    in packing/resources/web/evand-fang-ryu-lean-2026-10-18/) and Q-022's own statement at
+    c237a2c433 do, and its title reads non-integer optima again. G-008's unconditional
+    eventual strictness for every non-square n is kept, the open part is the finitely many
+    2 <= q < K(n) for s(n) not in Z, and the current state names the equality
+    s(32) = 6 = 2 s(8) below K(8) = 6. G-008's note and TUTORIAL-ADVANCED.md say the same,
+    and #1470's ask is done.
+  regression: >-
+    tests/test_asymptotic_registers.py::test_math_correctness_review_invariants requires
+    Q-022's statement and table_bound to begin with the hypothesis s(n) \notin \mathbb{Z},
+    its popover to state it, and its current state to name s(32) = 6 = 2 s(8).
+  recorded_in: packing/campaign/result-requests.yaml

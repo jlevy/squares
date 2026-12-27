@@ -63809,15 +63809,24 @@ issues:
   - what: >-
       Keep the nonintegral-optimum hypothesis of Daniel's original question in Q-022, the
       small-multiplier question
-    state: queued
+    state: done
     source: body
-    bead: think-sb7j
+    bead: think-ihnq
     note: >-
       As facts: Q-022 states s(q²n) < q s(n) for every non-square n and every q ≥ 2 and is
       attributed to Daniel's problems.html §4, whose statement and Lean
       TilingsNeverOptimal assume that s(n) is not an integer; T-084 (s(8) = 3) and T-051
       (s(32) = 6) give equality at n = 8, q = 2, as Daniel's page says. Whether and how
       Q-022 is reworded is the owner's, and nothing is decided here.
+      Done on 27 December 2026 as a record correction (think-ihnq, lane-aa-1227, under
+      think-sy2r; the defect confirmed by coord-1225): Q-022's statement, table_bound,
+      popover_prose and current_state again assume s(n) ∉ Z, as Daniel's statement and
+      Q-022's own at c237a2c433 do, and its title reads non-integer optima again. What
+      c548995874 got right stays: G-008's unconditional strictness for every non-square n
+      and every q ≥ K(n) = ⌈1/(s(n) − √n)⌉, so the open part is the finitely many
+      2 ≤ q < K(n) for s(n) ∉ Z. Q-022's current state names the equality
+      s(32) = 6 = 2 s(8) (T-051, T-084), below K(8) = 6, and G-008's note says the same.
+      The defect is D-524.
   beads: [think-sb7j]
   answer_bead: think-sb7j
   replies: []
@@ -63876,3 +63885,10 @@ issues:
     first claim's positive lower density and the fourth claim's set equality and limsup
     formula would be recorded; the credit, YiMing Zhang after Daniel, Karakuş, Ryu and
     Gerko, with OpenAI Codex disclosed; and the ask on Q-022's wording.
+
+    27 December 2026, think-ihnq (lane-aa-1227): the ask on Q-022's wording is done. Q-022
+    again assumes s(n) ∉ Z, keeps G-008's unconditional eventual strictness for every
+    non-square n, and names the equality s(32) = 6 = 2 s(8); the defect is D-524. The
+    paragraph on Q-022's wording above, the fourth result's note that Q-022 says every
+    non-square n, and the ask's place among the owner's open questions describe the
+    record before that fix.
