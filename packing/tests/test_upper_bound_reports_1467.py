@@ -170,9 +170,12 @@ def test_the_adapter_reads_within_the_byte_ceiling(monkeypatch: pytest.MonkeyPat
 
 
 def test_the_declaration_reads_the_sources_own_certificate() -> None:
-    """The row is the source's retained JSON, read by the new adapter; the source's corner
-    witness is no same-packing file, since the maintained corner reader refuses it as
-    published, and the review's admitted copy of it is no file of this packet."""
+    """The row is the source's retained JSON, read from its own file by the new adapter.
+
+    No pinned file is read from another packet's copy, so `_upstream` cannot read the row
+    from elsewhere. The source's corner witness is no same-packing file: the maintained
+    corner reader refuses it as published.
+    """
     packet = reports.packet_path(NAME)
     declaration = reports.load_declaration(packet)
     assert declaration["source_key"] == KEY
@@ -189,6 +192,13 @@ def test_the_declaration_reads_the_sources_own_certificate() -> None:
     record = reports.acquisition(packet)
     assert f"{record['archived_path']}/{row['path']}" == SOURCE
     assert reports.packet_path(NAME) / "source" / row["path"] == reports.REPO / SOURCE
+    assert reports._twins(record) == {}  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+    assert reports.read_facts(packet)[N] == reports.parse_certificate(
+        (reports.REPO / SOURCE).read_bytes(), N, "bailey-cert-json"
+    )
+    witness = (reports.REPO / SOURCE).with_name("n072_witness.yaml").read_bytes()
+    with pytest.raises(reports.ReportError):
+        reports.parse_certificate(witness, N, "witness-corners")
     (house,) = declaration["houses"]
     assert (house["n"], house["reader"], house["verified_value"]) == (N, "grid", "9")
     assert declaration["pending"] == []
@@ -199,8 +209,15 @@ def test_the_exact_side_is_the_issues_fraction_and_rounds_up_to_its_print() -> N
     assert certificate.n == len(certificate.poses) == N
     assert certificate.side == SIDE
     assert legacy.ceiling_decimal(SIDE, 12) == PRINTED
-    # 33 of the 72 squares are tilted, as the packet's README and the bibliography say.
-    assert sum(pose.t != 0 for pose in certificate.poses) == 33
+    # 33 of the 72 squares are turned, 32 by more than a degree and one by under 10^-3
+    # degrees, as the packet's README and the bibliography say. A pose's t is the tangent
+    # of half its turn. 873/10^5 is above tan 0.5 degrees, so |t| > 873/10^5 is a turn of
+    # more than a degree; 87/10^7 is below tan(5 * 10^-4 degrees), so |t| < 87/10^7 is a
+    # turn of under 10^-3 degrees.
+    turned = [abs(pose.t) for pose in certificate.poses if pose.t != 0]
+    assert len(turned) == 33
+    assert sum(t > Fraction(873, 10**5) for t in turned) == 32
+    assert sum(t < Fraction(87, 10**7) for t in turned) == 1
     assert f"{float(reports.grid_side(N) - SIDE):.12e}" == "4.371364199532e-04"
 
 

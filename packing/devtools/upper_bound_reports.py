@@ -585,7 +585,8 @@ def _literal(value: object, where: str) -> Fraction:
 def _json(raw: bytes) -> Any:
     try:
         return json.loads(_text(raw), object_pairs_hook=kernel.unique_object)
-    except (json.JSONDecodeError, kernel.ReportError) as error:
+    except (json.JSONDecodeError, RecursionError, kernel.ReportError) as error:
+        # A deeply nested array exhausts the parser's stack before any field is read.
         raise ReportError(f"invalid certificate JSON: {error}") from error
 
 
@@ -2721,6 +2722,10 @@ def check_claims(
     packet: Path, certificates: dict[int, legacy.Certificate] | None = None
 ) -> dict[str, Any]:
     """Hold the frozen record, and its beyond-horizon part, to their rebuild."""
+    _require(
+        (packet / CLAIMS).is_file(),
+        "no frozen claim record: write it with check-claims --write",
+    )
     rebuilt = compare(packet, certificates)
     if _stored(packet / CLAIMS) != rebuilt:
         raise ReportError("frozen claim record differs from its rebuild")
