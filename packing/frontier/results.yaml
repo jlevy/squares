@@ -71229,8 +71229,10 @@ results:
     notes: >-
       Pending adoption. The stage 4 review of this certificate was accepted on 27 December
       (think-ej2q), so the house rule adopts it and stage 5 regularizes it; until that
-      change the case record keeps the 9 × 9 grid in both upper lanes. upper_bound_reports
-      cannot yet read the certificate’s format (think-l4w2), which the adoption needs first.
+      change the case record keeps the 9 × 9 grid in both upper lanes. Since think-l4w2,
+      upper_bound_reports reads the source’s own certificate through its bailey-cert-json
+      adapter, and its sharp controls reproduce the retained receipt; the adoption at 72 is
+      staged for the pass’s next pull request (think-307l).
       MIT licensed; the source’s Claude Opus 5.6 work is disclosed in its words above.
     next_rung: >-
       None for V3/C3. V4 and C4
