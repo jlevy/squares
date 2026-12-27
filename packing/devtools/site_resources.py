@@ -1210,6 +1210,15 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Joost de Winter",
         "Krawczyk exact sides and local minimality for 30 counts below 325 (T-463, V3/C3).",
     ),
+    (
+        "https://github.com/jlevy/squares/issues/1467",
+        "Issue #1467: n = 72 packing below the grid",
+        "Ender Bailey",
+        (
+            "Exact rational upper bound s(72) <= 8.999562863581, 4.37e-4 below the 9 x 9 grid "
+            "(T-532, V3/C3)."
+        ),
+    ),
 )
 
 
