@@ -5,7 +5,7 @@ title: "Import Ender Bailey: s(72) <= 8.999562863581 below the 9 x 9 grid, an ex
 kind: task
 status: in_progress
 priority: 1
-version: 6
+version: 7
 delegate: lane-t-1227
 labels:
   - result-import
@@ -16,10 +16,11 @@ child_order_hints:
   - is-01matmqr46bgjccf2k0ep3sghs
   - is-01matmqxtkewcrtmgvffjt7fm8
   - is-01matmqyeyfpqxc2kehz3y4bpv
+  - is-01matzj7dghpjdp1cdq57ebw2s
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:07:21.368Z
-updated_at: 2026-12-27T02:37:04.087Z
+updated_at: 2026-12-27T05:28:51.884Z
 started_at: 2026-12-27T02:07:25.309Z
 ---
 Triage (stage 1) of jlevy/squares#1467 (ender-bailey, opened 2026-12-26T19:45:15Z; closed by its author at 21:15:56Z and reopened at 22:36:55Z), by lane-t-1227 under think-sy2r (coord-1225), intake pass of 27 December 2026.
