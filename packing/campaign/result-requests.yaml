@@ -49349,7 +49349,7 @@ issues:
     that 735, 912 and 978 be left out of the joint upload, shorter packings being in
     #1365, #1369 and #1362, that the eight pinwheels carry the credits of his comment of
     23 December, and that only the latest version at each count be recorded.
-  read_through: '2026-12-26T12:38:23Z'
+  read_through: '2026-12-27T07:02:36Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49654,6 +49654,23 @@ issues:
     beads: [think-31o1]
   - url: https://github.com/jlevy/squares/issues/1278#issuecomment-8071351168
     date: '2026-12-25'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n343-upper
+    - result: n421-upper
+    - result: n556-upper
+    - result: n707-upper
+    - result: n735-upper
+    - result: n876-upper
+    - result: n912-upper
+    - result: n937-upper
+    - result: n978-upper
+    - result: n999-upper
+    - result: n1000-upper
+    beads: [think-31o1, think-8f45]
+  - url: https://github.com/jlevy/squares/issues/1278#issuecomment-8114417744
+    date: '2026-12-27'
     by: jlevy
     kind: follow-up
     reported:
@@ -49984,6 +50001,21 @@ issues:
     is applied here. No result, side, verification or triage state changes. A reply is
     owed after the pull request that carries this read merges, giving the three asks as
     queued for the owner; think-8f45 carries it.
+
+    The project's follow-up of 27 December 2026 (07:02:36Z, issuecomment-8114417744),
+    owed for the author's comment of 26 December as the paragraph above says, posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2,
+    the merge of pull request 1469, was verified (check_published_site, 11,085 of
+    11,085); read_through moves to it, and that follow-up is no longer owed. Its text is
+    `check_requests --draft 1278` as rendered on main at 738ae7d8c2, unedited. It gives
+    each of the eleven counts as not registered, queued in think-31o1's batched publish,
+    with the owner's questions in think-8f45, naming the later reports that state
+    smaller sides at 707, 735, 912, 978 and 999, and at 735, 912 and 978 the comment's
+    request to leave the count out, whether it is left out being the owner's; and it
+    lists the comment's three requests under what is still queued, each the owner's
+    question with nothing decided. It states no rung, so the rungs the confirmation of
+    17 December stated stand. No earlier reply is marked outdated, and it names none in
+    `corrects`.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -52870,7 +52902,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-26T10:24:48Z'
+  read_through: '2026-12-27T07:02:39Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52976,6 +53008,29 @@ issues:
     - 'that replaying the remaining 18 of the 27 decide +native evaluations was still queued for
       T-465; the addendum of 24 December 2026 to the stage 4 review (#1409) reports all 18
       replayed, each returning true, as the author''s comment of 26 December points out'
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8114418506
+    date: '2026-12-27'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: current
+    - result: review-answers-v1-1-2026-12-26
+    beads:
+    - think-94pq
+    - think-f2nh
+    corrects:
+    - https://github.com/jlevy/squares/issues/1357#issuecomment-8074991262
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53247,7 +53302,29 @@ issues:
     text to the same effect, and a T-465 notes paragraph records the change. No rung, status,
     significance, bound or credit moves; whether the rung moves now is the owner''s, on think-94pq.
     Whether the author''s second build of 26 December becomes an evidence update stays
-    think-94pq''s.'
+    think-94pq''s.
+
+    The project''s follow-up of 27 December 2026 (07:02:39Z, issuecomment-8114418506),
+    owed for the author''s comment of 26 December as the second paragraph above says,
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    738ae7d8c2, the merge of pull request 1469, was verified (check_published_site,
+    11,085 of 11,085); read_through moves to it, and that follow-up is no longer owed.
+    Its text is `check_requests --draft 1357` as rendered on main at 738ae7d8c2 with the
+    two T-465 rung lines under What is registered rewritten by hand before posting, with
+    a visible note saying so, because the tool''s REVIEWED gloss, "no replay here has
+    passed yet (V0/C1)", reads as contradicting the replay the reply reports below them
+    (review A1 of pull request 1469, think-94pq). Each line now says that all 27 of
+    T-465''s compiled decide +native evaluations returned true here and that its rung
+    stays V0/C1 until the owner decides whether such evaluations, which Lean''s kernel
+    does not check, count toward a replayed rung; the rest of each line, reviewed and
+    current on the frontier, is the tool''s, and nothing else was edited. It opens with
+    the correction under Corrections to earlier replies: the follow-up of 25 December
+    said the remaining 18 evaluations were still queued, and the addendum of 24 December
+    to the stage 4 review (#1409) reports all 18 replayed, each returning true. It gives
+    the comment as not registered, with whether the second build and the answers become
+    an evidence update on T-465 think-94pq''s, and what remains for T-465 with the 18
+    replayed rather than queued. It names that follow-up (issuecomment-8074991262) in
+    `corrects`, so the correction is no longer owed.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -59119,7 +59196,7 @@ issues:
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-26T19:32:52Z'
+  read_through: '2026-12-27T07:02:42Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -59180,6 +59257,15 @@ issues:
     beads: [think-52j2]
   - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8080976941
     date: '2026-12-26'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n5-uniqueness-and-alternative-proof
+    - result: n5-one-page-proof-and-disk-theorem-all-radii
+    - result: seven-squares-golden-rectangle
+    beads: [think-52j2]
+  - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8114419294
+    date: '2026-12-27'
     by: jlevy
     kind: follow-up
     reported:
@@ -59397,6 +59483,28 @@ issues:
     `check_requests --draft 1440`. `check_requests --report` lists none due, since
     replies_due returns nothing for an issue whose triage is pending once it has a reply,
     so this note and think-52j2 carry it. Nothing was posted.
+
+    The project's follow-up of 27 December 2026 (07:02:42Z, issuecomment-8114419294),
+    owed for Karimi's comment of 26 December as the paragraph above says, posted from
+    the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the
+    merge of pull request 1469, was verified (check_published_site, 11,085 of 11,085);
+    read_through moves to it, and that follow-up is no longer owed. Its text is
+    `check_requests --draft 1440` as rendered on main at 738ae7d8c2 with one paragraph
+    added by hand before posting, "On your comment of 26 December", before the link to
+    main, and a visible note saying so (review A9 of pull request 1469, think-52j2).
+    That paragraph says that the golden-rectangle bound is recorded as listed, outside
+    the scope of s(n), with its implication for s(7); that read for a square of side H
+    it gives s(7) > 2.449, and the record holds s(7) = 3 (T-086), so it does not raise
+    the record's lower bound on s(7); that whether a bound outside that scope could be
+    recorded in some other form, what request would make it one the project acts on, and
+    where else such bounds might be recorded are the owner's questions (think-52j2), as
+    are those on the preprint and on de Winter's one-page proof, with nothing decided;
+    and that the comment's link to the materials is a placeholder, the record keeping
+    the DOI of the comment of 25 December, 10.5281/zenodo.25641875. The rest restates
+    the two claims, queued on think-52j2 with their questions the owner's, and gives the
+    golden-rectangle bound as outside the record's scope, now adding that it does not
+    raise the record's lower bound on s(7). Neither earlier reply is marked outdated,
+    and it names none in `corrects`.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -60511,7 +60619,7 @@ issues:
     count of the published partition, and s(1080) = 33, and adds a computer-assisted limit
     of single covering measures. Triage is pending: nothing is retained, built or
     registered.
-  read_through: '2026-12-26T05:45:42Z'
+  read_through: '2026-12-27T07:02:44Z'
   results:
   - key: exact-family-k2-minus-9-k34-onwards-lean
     claim: >-
@@ -60576,6 +60684,15 @@ issues:
     reported:
     - result: exact-family-k2-minus-9-k34-onwards-lean
     beads: [think-bqrb, think-o9hf]
+  - url: https://github.com/jlevy/squares/issues/1450#issuecomment-8114420013
+    date: '2026-12-27'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: exact-family-k2-minus-9-k34-onwards-lean
+    - result: exact-family-k2-minus-9-k32-onwards-lean
+    - result: single-measure-cover-limits
+    beads: [think-bqrb, think-o9hf, think-kyu0, think-pryh, think-6vw5]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-o9hf, lane-k-1225b,
@@ -60812,6 +60929,22 @@ issues:
     smaller bounds (think-kyu0, think-pryh); the replay, now 158 evaluations; and the
     limit of single measures, whether and how it is registered and before or after
     verify_packing.c is audited (think-6vw5), with Daniel's earlier limit at side 4.
+
+    The project's follow-up of 27 December 2026 (07:02:44Z, issuecomment-8114420013),
+    owed for the author's comment of 26 December as the second paragraph above says,
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    738ae7d8c2, the merge of pull request 1469, was verified (check_published_site,
+    11,085 of 11,085); read_through moves to it, and that follow-up is no longer owed.
+    Its text is `check_requests --draft 1450` as rendered on main at 738ae7d8c2,
+    unedited. Beside the issue's claim, as the acknowledgement of 25 December gave it,
+    it gives the comment's two results, the family from k = 32 and the limit of single
+    measures, each not registered with triage pending: the source is pinned at the
+    comment's commit and not retained, and nothing has been built or run here. The
+    owner's questions are those of the first result (think-o9hf), with the scope now
+    including 1015, where #1402 and #1421 claim lower bounds below 32 (think-kyu0,
+    think-pryh), and for the limit, whether it is registered before its checker is
+    audited (think-6vw5), its relation to Evan Daniel's earlier limit at side 4, and the
+    credit.
 - number: 1453
   title: 'Larger lower bound for 315: s(315) > 17.936279'
   author: JoostdeWinter
@@ -61072,7 +61205,7 @@ issues:
     s(704) ≤ 26.954730210327, s(759) ≤ 27.964510886106 and s(966) ≤ 31.562661445573,
     says jazivxt's public packing of 704 of the same day has the same side to within
     1e-11, and corrects the Kaggle teams.
-  read_through: '2026-12-26T09:52:29Z'
+  read_through: '2026-12-27T07:02:47Z'
   results:
   - key: n704-upper-bound
     claim: >-
@@ -61150,6 +61283,15 @@ issues:
     date: '2026-12-26'
     by: jlevy
     kind: acknowledgement
+    reported:
+    - result: n704-upper-bound
+    - result: n759-upper-bound
+    - result: n966-upper-bound
+    beads: [think-yvvo, think-d0nk]
+  - url: https://github.com/jlevy/squares/issues/1455#issuecomment-8114420776
+    date: '2026-12-27'
+    by: jlevy
+    kind: follow-up
     reported:
     - result: n704-upper-bound
     - result: n759-upper-bound
@@ -61424,6 +61566,25 @@ issues:
     arrangements nearly the same; and the Kaggle comparison under the corrected teams.
     Pricing is unchanged: the same counts and
     1,001,212 pairs, of the order of ten CPU-minutes.
+
+    The project's follow-up of 27 December 2026 (07:02:47Z, issuecomment-8114420776),
+    owed for the author's comment of 26 December as the second paragraph above says,
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    738ae7d8c2, the merge of pull request 1469, was verified (check_published_site,
+    11,085 of 11,085); read_through moves to it, and that follow-up is no longer owed.
+    Its text is `check_requests --draft 1455` as rendered on main at 738ae7d8c2,
+    unedited. It gives the three claims as the body states them and, for each, the
+    comment's replacement: the new side, rounded up at 12 places (26.954730210327,
+    27.964510886106 and 31.562661445573), its gain on the body's, and the corrected
+    Kaggle best (Sunstone North Lab at 704, Tyler Vigen at 759 and Cats and boxes at
+    966), with jazivxt's public packing of 26 December at 704 at the same side to within
+    1e-11. It says triage is pending, the source pinned and not retained and neither
+    certificate checked here, and that the order against Kaggle scores without public
+    coordinates, against jazivxt's packing at 704 and against #1418's 759 (think-d0nk),
+    credit, the kind, the licences and retention, and the path into the n = 325 to 1024
+    partition are the owner's (think-yvvo). The acknowledgement of 26 December is not
+    marked outdated, as the second paragraph above says, and it names nothing in
+    `corrects`.
 - number: 1458
   title: Smaller certified upper bounds for 378, 412, 413 and 547
   author: JoostdeWinter
@@ -61443,7 +61604,7 @@ issues:
     served as a starting point. The Kaggle per-puzzle leaderboard lists a shorter side at all
     four counts, whose coordinates the author did not find. Triage is pending: nothing is
     retained, checked or registered.
-  read_through: '2026-12-26T09:43:17Z'
+  read_through: '2026-12-27T07:02:50Z'
   results:
   - key: n378-upper-bound
     claim: >-
@@ -61527,7 +61688,17 @@ issues:
     bead: think-1img
   beads: [think-1img]
   answer_bead: think-1img
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1458#issuecomment-8114421497
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n378-upper-bound
+    - result: n412-upper-bound
+    - result: n413-upper-bound
+    - result: n547-upper-bound
+    beads: [think-1img]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body (think-1img, lane-q-1227,
@@ -61671,6 +61842,18 @@ issues:
     licence and retention, MIT by the repository with no folder notice; the order at 413
     against #1362 and at 378, 413 and 547 against the pointers #1279 and #1422; and the path
     into the n = 325 to 1024 partition.
+
+    The project's acknowledgement of 27 December 2026 (07:02:50Z,
+    issuecomment-8114421497), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1458` as rendered on main at
+    738ae7d8c2, unedited. It gives the four claims, at 378, 412, 413 and 547, and says
+    triage is pending: the source is pinned and not retained, nothing has been checked
+    here, and the order against Kaggle scores without public coordinates and against the
+    earlier reports that name these counts (#1279 and #1422 at 378, #1362 and #1422 at
+    413, #1279 at 547), credit and the kind of each result, the licences and retention,
+    and the path into the n = 325 to 1024 partition are the owner's (think-1img).
 - number: 1459
   title: Smaller certified upper bounds for 342, 457, 553, 602, 653 and 802
   author: JoostdeWinter
@@ -61691,7 +61874,7 @@ issues:
     disclosed as having found 342, 553, 602 and 653, and GPT-6.3 Astra 457 and 802, with a
     solver containing code by Evan Daniel. Triage is pending: nothing is retained, checked
     or registered.
-  read_through: '2026-12-26T09:52:52Z'
+  read_through: '2026-12-27T07:02:52Z'
   results:
   - key: n342-upper-bound
     claim: >-
@@ -61814,7 +61997,19 @@ issues:
     bead: think-hrj5
   beads: [think-hrj5]
   answer_bead: think-hrj5
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1459#issuecomment-8114422289
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n342-upper-bound
+    - result: n457-upper-bound
+    - result: n553-upper-bound
+    - result: n602-upper-bound
+    - result: n653-upper-bound
+    - result: n802-upper-bound
+    beads: [think-hrj5]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body (think-hrj5, lane-q-1227,
@@ -62001,6 +62196,19 @@ issues:
     another count; the AI statement, which names two systems and a solver with Evan Daniel's
     code; the licences, CC BY 4.0 for the dataset by the folder's notices and MIT for the
     repository, and what may be retained; and the path into the n = 325 to 1024 partition.
+
+    The project's acknowledgement of 27 December 2026 (07:02:52Z,
+    issuecomment-8114422289), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1459` as rendered on main at
+    738ae7d8c2, unedited. It gives the six claims, at 342, 457, 553, 602, 653 and 802,
+    and says triage is pending: the source is pinned and not retained, nothing has been
+    checked here, and the order against the earlier reports at these counts (#1418 and
+    #1395 at 342, #1279 at 457, #1418 at 553, #1362 at 602 and 802, #1369 and #1279 at
+    653) and against Kaggle scores without public coordinates, credit for the packings
+    built on public ones, the kind of each result, the licences and retention, and the
+    path into the n = 325 to 1024 partition are the owner's (think-hrj5).
 - number: 1460
   title: 'Pointer: shorter public Kaggle packings at 414, 644, 806 and 871'
   author: JoostdeWinter
@@ -62016,7 +62224,7 @@ issues:
     #1395, #1369 and #1432) and within 0.000001 of the best Kaggle score. No credit is
     requested; the dataset's per_n.csv gives each count's credit line. The issue offers no
     certificate. Triage is pending: nothing is retained, checked or registered.
-  read_through: '2026-12-26T09:53:40Z'
+  read_through: '2026-12-27T07:02:55Z'
   results:
   - key: public-packings-414-644-806-871
     claim: >-
@@ -62041,7 +62249,14 @@ issues:
     bead: think-4600
   beads: [think-4600]
   answer_bead: think-4600
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1460#issuecomment-8114423141
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: public-packings-414-644-806-871
+    beads: [think-4600]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body (think-4600, lane-q-1227,
@@ -62169,6 +62384,19 @@ issues:
     version 293 the issue cites; the order against #1395 at 644, #1369 at 806, #1422 at 414
     and #1432 at 871 and against the Kaggle scores; and whether the record makes the exact
     certificates itself.
+
+    The project's acknowledgement of 27 December 2026 (07:02:55Z,
+    issuecomment-8114423141), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1460` as rendered on main at
+    738ae7d8c2, unedited. It gives the pointer to the four public packings, at 414, 644,
+    806 and 871, and says triage is pending: the issue offers no certificate, the two
+    dataset versions it names were fetched and state the four sides in floating point,
+    no packing has been checked and nothing is retained, and credit, the licence and
+    retention, which dataset version is pinned, how a pointer to other people's public
+    packings enters the n = 325 to 1024 partition, and the order against #1395, #1369,
+    #1422 and #1432 and the Kaggle scores are the owner's (think-4600).
 - number: 1461
   title: 673 raised lower bounds between n = 102 and n = 1000
   author: JoostdeWinter
@@ -62184,7 +62412,7 @@ issues:
     lower_bounds_dec26_walls of JoostdeWinter/square-packing at
     d195a28736859a7d4ecf3ee71029f51f2d2808e1 (MIT), with Claude Opus 5.6 named for the
     work. Triage is pending: nothing is retained, run or registered.
-  read_through: '2026-12-26T10:01:25Z'
+  read_through: '2026-12-27T07:02:58Z'
   results:
   - key: lower-bounds-673-counts-102-to-1000
     claim: >-
@@ -62212,7 +62440,14 @@ issues:
     bead: think-rgn5
   beads: [think-rgn5]
   answer_bead: think-rgn5
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1461#issuecomment-8114423941
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: lower-bounds-673-counts-102-to-1000
+    beads: [think-6vw5, think-rgn5]
   close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body (think-rgn5, lane-r-1227,
@@ -62326,6 +62561,19 @@ issues:
     315 against #1453 (think-jpdt) and at 775, 832, 891, 951 and 952 against #1421
     (think-pryh), both the same author's; the credit, with Claude Opus 5.6 named for the
     work; and retention of the folder and its licence.
+
+    The project's acknowledgement of 27 December 2026 (07:02:58Z,
+    issuecomment-8114423941), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1461` as rendered on main at
+    738ae7d8c2, unedited. It gives the claim of 673 lower bounds from 102 to 1000 and
+    says triage is pending: the folder is pinned and not retained, no program in it has
+    been run here, its one checker extends #1454's, which has not been audited here, and
+    whether a result resting on a coverage checker outside Lean is registered before
+    that checker is audited is the owner's question (think-6vw5), as are the kind and
+    scope of one entry for 673 counts, the relation to the earlier bounds at the same
+    counts, among them #1290's unregistered rows, and the credit (think-rgn5).
 - number: 1462
   title: "s(40) = 4 + 2√2, Lean 4 proof of optimality of Göbel's packing: registration request"
   author: FFMeat
@@ -62344,7 +62592,7 @@ issues:
     neither uniqueness nor an outside review, asks to keep Göbel's credit, and says AI systems
     produced the argument, code, checks and text under FFMeat's direction. Triage is
     pending: nothing is retained, built or registered.
-  read_through: '2026-12-26T11:18:17Z'
+  read_through: '2026-12-27T07:03:00Z'
   results:
   - key: n40-exact-value
     claim: >-
@@ -62362,7 +62610,14 @@ issues:
     bead: think-ccbc
   beads: [think-ccbc]
   answer_bead: think-ccbc
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1462#issuecomment-8114424698
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n40-exact-value
+    beads: [think-ccbc]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body (think-ccbc, lane-s-1227,
@@ -62447,6 +62702,18 @@ issues:
     the issue says AI systems did under FFMeat's direction; and retention. The acknowledgement
     is drafted on think-ccbc and follows the merge of the pull request that carries this
     entry (stage 7).
+
+    The project's acknowledgement of 27 December 2026 (07:03:00Z,
+    issuecomment-8114424698), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1462` as rendered on main at
+    738ae7d8c2, unedited. It gives the claim, s(40) = 4 + 2√2 as a Lean 4 theorem, and
+    says triage is pending: the source is not retained and nothing has been built or run
+    here, and the kind and rung of a Lean proof resting on 2,646 compiled evaluations,
+    its replay (217 to 255 processor hours by the source) and the credit are the owner's
+    (think-ccbc). It is the acknowledgement that the paragraph above says is drafted on
+    think-ccbc and follows the merge, now posted.
 - number: 1463
   title: 's(29) = 5.93383346267692…, Lean 4 proof that the known packing is optimal: registration request'
   author: FFMeat
@@ -62467,7 +62734,7 @@ issues:
     claims neither uniqueness nor an outside review, and says AI systems produced the
     argument, code, checks and text under FFMeat's direction. Triage is pending: nothing is
     retained, built or registered.
-  read_through: '2026-12-26T12:02:03Z'
+  read_through: '2026-12-27T07:03:03Z'
   results:
   - key: n29-exact-value
     claim: >-
@@ -62488,7 +62755,14 @@ issues:
     bead: think-cptn
   beads: [think-cptn]
   answer_bead: think-cptn
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1463#issuecomment-8114425481
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n29-exact-value
+    beads: [think-cptn]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body (think-cptn, lane-s-1227,
@@ -62580,6 +62854,19 @@ issues:
     retention, including whether the release certificates are pinned by digest. The
     acknowledgement is drafted on think-cptn and follows the merge of the pull request that
     carries this entry (stage 7).
+
+    The project's acknowledgement of 27 December 2026 (07:03:03Z,
+    issuecomment-8114425481), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1463` as rendered on main at
+    738ae7d8c2, unedited. It gives the claim, the side of the known packing of 29 as a
+    Lean 4 theorem, and says triage is pending: the source is not retained and nothing
+    has been built or run here, and the kind and rung of a Lean proof resting on 1,184
+    compiled evaluations, how it stands beside the record's open questions at 29 (T-246,
+    #816), its replay (about 215 processor hours by the source) and the credit are the
+    owner's (think-cptn). It is the acknowledgement that the paragraph above says is
+    drafted on think-cptn and follows the merge, now posted.
 - number: 1464
   title: 's(17) = Bidwell’s side and a characterization of all optimal packings in Lean 4: registration request'
   author: Kleddamag
@@ -62597,7 +62884,7 @@ issues:
     and T-418, with no priority claim. Held: the record's intake at n = 17 is under the
     owner's standing hold of 13 October 2026 (think-x4v4), so nothing is imported, retained,
     built, checked or registered.
-  read_through: '2026-12-26T17:11:10Z'
+  read_through: '2026-12-27T07:03:05Z'
   results:
   - key: n17-optimality-lean
     claim: >-
@@ -62634,7 +62921,15 @@ issues:
     - think-x4v4
   beads: [think-pprr]
   answer_bead: think-pprr
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1464#issuecomment-8114426223
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n17-optimality-lean
+    - result: n17-all-optimal-packings-lean
+    beads: [think-x4v4, think-pprr]
   blocked:
     type: standing-hold
     reason: >-
@@ -62689,6 +62984,22 @@ issues:
     beside T-418; the rung; the credit; and the replay, about 780 CPU-seconds by the source.
     The acknowledgement, which says the report is held, is drafted on think-pprr and follows
     the merge of the pull request that carries this entry (stage 7).
+
+    The project's acknowledgement of 27 December 2026 (07:03:05Z,
+    issuecomment-8114426223), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1464` as rendered on main at
+    738ae7d8c2, unedited. It gives the two claims, the least side for 17 and every
+    packing at that side, as Lean 4 theorems, and says the report is held with the n =
+    17 intake: the owner's standing hold of 13 October 2026 (think-x4v4) suspends it, so
+    nothing is retained, built, checked or registered here until the owner lifts it, and
+    when it resumes the kind beside T-417 and T-154, how allBest is recorded beside
+    T-418, the rung, the replay and the credit are the owner's (think-pprr). It is the
+    acknowledgement that the paragraph above says is drafted on think-pprr and follows
+    the merge, now posted. The `blocked:standing-hold` label that this entry's block
+    names is on the issue: by the issue's events it was added at 03:21:20Z on 27
+    December, before the merge, where the first paragraph above says it is added after.
 - number: 1465
   title: 's(19) = 3 + 4√2/3 in Lean 4 without native_decide: registration request'
   author: Kleddamag
@@ -62705,7 +63016,7 @@ issues:
     as an additional formalization beside T-194 and T-436, with no priority claim. The record
     holds the value as T-436, so the claim moves no bound. Triage is pending: nothing is
     retained, built or registered.
-  read_through: '2026-12-26T17:11:17Z'
+  read_through: '2026-12-27T07:03:08Z'
   results:
   - key: n19-lean-kernel-checked
     claim: >-
@@ -62727,7 +63038,14 @@ issues:
     bead: think-qvw8
   beads: [think-qvw8]
   answer_bead: think-qvw8
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1465#issuecomment-8114427024
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n19-lean-kernel-checked
+    beads: [think-qvw8]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body (think-qvw8, lane-s-1227,
@@ -62806,6 +63124,22 @@ issues:
     choice stays the owner's (after review C3). The
     acknowledgement is drafted on think-qvw8 and follows the merge of the pull request that
     carries this entry (stage 7).
+
+    The project's acknowledgement of 27 December 2026 (07:03:08Z,
+    issuecomment-8114427024), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1465` as rendered on main at
+    738ae7d8c2, unedited. It gives the claim, s(19) = 3 + 4√2/3 as a Lean 4 theorem with
+    its finite certificates checked in Lean's kernel and no native_decide, and says
+    triage is pending: the source is not retained and nothing has been built or run
+    here; the record holds the value as T-436 and Fitzharding's earlier Lean proof as
+    T-194; a second certificate of a held value checked by a proof assistant is recorded
+    as a formalization entry, as T-154 is at 17, and where it is also a shorter or
+    cleaner route either kind fits and the owner chooses; and that choice, its rung, its
+    replay (about 870 CPU-seconds of build by the source) and the credit are the owner's
+    (think-qvw8). It is the acknowledgement that the paragraph above says is drafted on
+    think-qvw8 and follows the merge, now posted.
 - number: 1466
   title: 's(42) ≥ 6.94 and s(41) ≥ 6.90: computer-assisted lower bounds: registration request'
   author: ender-bailey
@@ -62822,7 +63156,7 @@ issues:
     2f6a42edcf2ed01d38cdf53ca69198f3494ab9f8 (MIT), with Claude Opus 5.6 disclosed as
     having written the programs, run them and written the text. Triage is pending: nothing
     is retained, run or registered.
-  read_through: '2026-12-26T22:40:00Z'
+  read_through: '2026-12-27T07:03:11Z'
   results:
   - key: s42-lower-bound-6.95
     claim: >-
@@ -62869,7 +63203,16 @@ issues:
     queued: false
   beads: [think-qnhe]
   answer_bead: think-qnhe
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1466#issuecomment-8114427773
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: s42-lower-bound-6.95
+    - result: s41-lower-bound-6.90
+    - result: s42-lower-bound-6.94
+    beads: [think-6vw5, think-qnhe]
   close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body and the author's comment of
@@ -62964,6 +63307,22 @@ issues:
     marks and lines, Mira Cult's overlap rule and Kim's earlier use of 45 marks named, and
     the programs, searches and text by Claude Opus 5.6; and retention of the source and its
     licences.
+
+    The project's acknowledgement of 27 December 2026 (07:03:11Z,
+    issuecomment-8114427773), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1466` as rendered on main at
+    738ae7d8c2, unedited. It gives s(42) ≥ 6.95 and s(41) ≥ 6.90 as not registered with
+    triage pending: the source is pinned and not retained and no program has been run
+    here, whether a result resting on search programs outside Lean is registered before
+    they are audited is the owner's question (think-6vw5), and so are the replays, about
+    31 and 148 CPU-hours for both programs by the source's figures, whether a
+    floating-point second program counts as a second check, the relation to Yubin Kim's
+    earlier bounds at 41 and 42 (T-468) and the credit (think-qnhe). It gives the
+    issue's first bound, s(42) ≥ 6.94, as superseded by the author's own 6.95 before
+    anything was reviewed or run here, and so folded into that result with no replay of
+    its own.
 - number: 1467
   title: 's(72) ≤ 8.999562863581, below the grid: registration request'
   author: ender-bailey
@@ -62984,7 +63343,7 @@ issues:
     controls as expected. It is registered as T-532 at V3/C3, and the stage 4 review of 27
     December accepts it (think-ej2q); the case keeps the grid until the adoption that
     follows (think-307l). The Lean project was not built.
-  read_through: '2026-12-26T22:40:34Z'
+  read_through: '2026-12-27T07:03:13Z'
   results:
   - key: n72-upper-bound
     claim: >-
@@ -63013,7 +63372,20 @@ issues:
     bead: think-u0z9
   beads: [think-307l, think-ej2q, think-u0z9, think-l4w2]
   answer_bead: think-307l
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8114428542
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n72-upper-bound
+      id: T-532
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: pending adoption
+    - result: n72-lean-statement
+    beads: [think-u0z9]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 27 December 2026 from the issue body and its four comments, the
@@ -63138,6 +63510,18 @@ issues:
     exact-certification receipt and frozen claim record were written on 27 December 2026
     (certify, about 4 s, and check-claims --write, after review C1 of pull request 1469), so
     check, check-claims and register-plan pass on it.
+
+    The project's acknowledgement of 27 December 2026 (07:03:13Z,
+    issuecomment-8114428542), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1467` as rendered on main at
+    738ae7d8c2, unedited. It gives the packing of 72 as T-532, confirmed at V3/C3,
+    re-verified here by an independent implementation, and pending adoption on the
+    frontier, the first reply to name it; and the Lean statement of the comment of
+    22:40:34Z as retained and not built, a formalization entry by the runbook's table
+    whose registration beside T-532, rung once its build is checked, and credit are the
+    owner's (think-u0z9). It links the stage 4 review and the case record for 72.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design
@@ -63155,7 +63539,7 @@ issues:
     df5bb6e5c61c2cc5902334332bb1736ff25d170e, with OpenAI Codex disclosed. The record
     holds s(354) = 19 as T-442 (de Winter) and T-444 (Vachharajani). Triage is pending:
     nothing is retained, run or registered.
-  read_through: '2026-12-26T22:39:21Z'
+  read_through: '2026-12-27T07:03:16Z'
   results:
   - key: n354-line-charge-certificate
     claim: >-
@@ -63190,7 +63574,14 @@ issues:
       the owner's question, and nothing is decided here.
   beads: [think-lk13]
   answer_bead: think-lk13
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1468#issuecomment-8114429320
+    date: '2026-12-27'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: n354-line-charge-certificate
+    beads: [think-6vw5, think-lk13]
   close_when: >-
     The record gives the certificate's disposition and the answer on credit and priority,
     and a reply records both on GitHub.
@@ -63301,3 +63692,18 @@ issues:
     is made; the credit line, with OpenAI Codex named for the case, the weights, the checks
     and the paper and de Winter for the method and the programs; and retention, with no
     licence stated for the new weights.
+
+    The project's acknowledgement of 27 December 2026 (07:03:16Z,
+    issuecomment-8114429320), its first reply on the issue, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
+    request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
+    moves to it. Its text is `check_requests --draft 1468` as rendered on main at
+    738ae7d8c2, unedited. It gives the claim, s(354) = 19 by a measure on the board's
+    segments, and says triage is pending: the source is pinned and not retained and no
+    program has been run here; the record holds s(354) = 19 as T-442 and its Lean
+    formalization as T-444, and this is a further certificate of that value; and its
+    kind, whether it is registered before the checkers are audited at the limits raised
+    here (think-6vw5), the credit and priority the issue asks about, and the licence of
+    the new weights are the owner's (think-lk13). It lists the issue's request on credit
+    and priority under what is still queued, as the owner's question with nothing
+    decided.

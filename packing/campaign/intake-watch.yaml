@@ -5699,3 +5699,25 @@ repositories:
       The bounds for 41 and 42 in commits 7780952 and 2f6a42e are #1466's (think-qnhe).
       Read by `git log` and `git diff --stat` from 50b18cd to e4e32a3; nothing past the
       pin was retained, checked or run.
+  # The intake pass of 27 December 2026, stage 7 for PR 1469 (coord-1225, under the epic
+  # think-sy2r): the read of main after #1469.
+  - url: https://github.com/jlevy/squares
+    read_through: 738ae7d8c2f76f80a6a0262894e20b0dc7218073
+    read_on: '2026-12-27'
+    note: >-
+      Main through #1469: the 48 commits past the 8df48af7 read, among them one merge of 27
+      December (06:41:21Z), #1469, the daily intake pass of that day (epic think-sy2r), with
+      its six lane merges (Q, R, S twice, T and W) and the fixes of its reviews A to E on
+      claude/determined-rubin-yjfy2a; 97 files, 10,055 lines added and 133 removed. It
+      registers T-532 (#1467, s(72) <= 8.999562863581, V3/C3, S3) with two evidence entries
+      and a coverage entry, retains its packet bailey-1467-n72-upper-2026-12-26 and the packet
+      of the stage 4 review that accepts it (bailey-1467-review-2026-12-27), and stages its
+      adoption at 72 under think-307l with think-l4w2's reader in upper_bound_reports and
+      select_houses; enters issues 1458 to 1468, triage done at 1467 and pending at the rest,
+      #1464 held with the n = 17 intake; reads in the 26 December comments on issues 1278,
+      1357, 1440, 1450 and 1455, with T-465's text on the 18 replayed evaluations; and adds
+      eight reads to this list (the read of main after #1338 among them), a site card for
+      #1467, thirteen no-public-change records and two re-pins of DATA_REVISION. The one
+      result it registers is this pass's import of #1467, and main reports none of its own
+      from outside the project. Nothing to import. Read by `git log` and `git diff --stat`
+      from 8df48af792 to 738ae7d8c2.
