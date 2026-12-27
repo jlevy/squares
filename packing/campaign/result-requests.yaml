@@ -53028,7 +53028,6 @@ issues:
     - result: review-answers-v1-1-2026-12-26
     beads:
     - think-94pq
-    - think-f2nh
     corrects:
     - https://github.com/jlevy/squares/issues/1357#issuecomment-8074991262
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
@@ -63376,7 +63375,7 @@ issues:
   - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8114428542
     date: '2026-12-27'
     by: jlevy
-    kind: acknowledgement
+    kind: import
     reported:
     - result: n72-upper-bound
       id: T-532
@@ -63511,8 +63510,8 @@ issues:
     (certify, about 4 s, and check-claims --write, after review C1 of pull request 1469), so
     check, check-claims and register-plan pass on it.
 
-    The project's acknowledgement of 27 December 2026 (07:03:13Z,
-    issuecomment-8114428542), its first reply on the issue, posted from the jlevy
+    The project's first reply of 27 December 2026, which reports the import (07:03:13Z,
+    issuecomment-8114428542), posted from the jlevy
     account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull
     request 1469, was verified (check_published_site, 11,085 of 11,085); read_through
     moves to it. Its text is `check_requests --draft 1467` as rendered on main at
