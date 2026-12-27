@@ -5,7 +5,8 @@ title: "Import Jacob Budnitz: s(354) = 19 by a second line-charge certificate on
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
+assignee: coord-1225
 delegate: lane-r-1227
 labels:
   - result-import
@@ -15,7 +16,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:10:55.197Z
-updated_at: 2026-12-27T18:25:58.987Z
+updated_at: 2026-12-27T18:26:10.281Z
 started_at: 2026-12-27T02:10:58.643Z
 ---
 Triage (stage 1) of jlevy/squares#1468, entered in packing/campaign/result-requests.yaml with triage pending by lane-r-1227 (under think-sy2r, coord-1225) on 27 December 2026, commit 80625a11e6 on the local branch lane-r-1227. Jacob Budnitz (budnitzjacob-design, id 274722845) reports a line-charge certificate of s(354) >= 19 (with the grid, s(354) = 19) in budnitzjacob-design/portfolio at df5bb6e5c61c2cc5902334332bb1736ff25d170e, committed 00:16:58Z on 19 December 2026 (the committing machine's date; the push time is not known here, since the activity API was refused), and asks for review, a place in the history of n = 354, and an assessment of credit for the earliest documented certificate, or a dated entry with priority pending. OpenAI Codex is disclosed for the case selection, the weights, the checks and the drafts. Nothing retained, built or run.
