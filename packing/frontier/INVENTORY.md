@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1362** evidence records. **795** are formal; **753** of those were established here. **29** are samples, counted separately.
-- **558** rest on an argument made elsewhere, of which **14** have been read by nobody here.
+- **1364** evidence records. **796** are formal; **754** of those were established here. **29** are samples, counted separately.
+- **559** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1385,13 +1385,15 @@ results, it is a statement about what this repository has itself examined.
 | `E-arslanov-2021-k2-minus-k-upper` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
 | `E-brendberg-2023-n68-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
 | `E-cantrell-2023-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
+| `E-bailey-1467-n72-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-bailey-1467-n72-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | `V-sqpack-verify`, `V-check-rational-witness-independent` |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 530, verified 820
-- **method**: exact-algebraic 492, interval-certified 267, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 17, published-proof 38, reported 530
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1296
-- **relationship to the producer's code**: generator 8, independent-implementation 500, not-applicable 89, same-implementation 676, shared-components 68, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 531, verified 821
+- **method**: exact-algebraic 493, interval-certified 267, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 17, published-proof 38, reported 531
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1298
+- **relationship to the producer's code**: generator 8, independent-implementation 501, not-applicable 89, same-implementation 677, shared-components 68, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

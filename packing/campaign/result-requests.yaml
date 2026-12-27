@@ -61101,7 +61101,9 @@ issues:
     12-place ceiling. Claude Opus 5.6 is disclosed as having done the search, the checks and
     the text. Both files are retained, and both of this repository's exact routes, the
     maintained sharp controls and the #1318 review's clean-room verifier accept the
-    packing; the Lean project was not built, and the stage 4 review is queued.
+    packing, so it is registered as T-532 at V3/C3 with its review pending (think-ej2q)
+    and the case keeps the grid until the review is accepted. The Lean project was not
+    built.
   read_through: '2026-12-26T22:40:34Z'
   results:
   - key: n72-upper-bound
@@ -61112,14 +61114,8 @@ issues:
       made by shrinking Joost de Winter's packing of 90 squares, which improves jazivxt's
       (T-303), and stated as an upper bound and not as optimal
     source: body
-    not_registered: >-
-      Not registered yet. The coordinates are retained, and this repository's two exact
-      routes, its six sharp controls and the clean-room verifier of the #1318 review
-      accept them at that side, deciding all 2,556 pairs. That is a replay, not a review:
-      the stage 4 review is queued (think-ej2q), and the case keeps the grid until a review
-      is accepted.
-    queued: true
-    bead: think-307l
+    register:
+    - T-532
   - key: n72-lean-statement
     claim: >-
       A Lean 4 proof, Packings.N072.packs, that 72 unit squares fit in a square of side
@@ -61219,6 +61215,13 @@ issues:
     program ran and the Lean project was not built. upper_bound_reports has no adapter for
     the source's format, so its certify and sharp-controls commands could not run on the
     packet (think-l4w2).
+
+    Stage 3 (27 December 2026, lane-t-1227): registered as T-532 (V3/C3, S3 drafted) with
+    E-bailey-1467-n72-report, E-bailey-1467-n72-exact-feasibility and the coverage entry
+    bailey-1467-n72-upper-2026-12-26. It is pending adoption: both upper lanes of
+    packing/frontier/n-072.md keep the grid until the stage 4 review is accepted
+    (think-ej2q), as the house rule requires of an adoption. The id was taken last, after
+    main's T-531, and is provisional until it merges.
 
     Pricing: the review is seconds of compute (think-ej2q); the Lean build is unpriced and
     needs a Mathlib cache (think-u0z9). Adoption waits on an accepted review; the lane's

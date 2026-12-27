@@ -17454,6 +17454,34 @@ sources:
     declared class samples passed with 0 defects; full 5.3 CPU-h replay and explicit
     licence/attribution pending (F1, F2). Keeps verified lane at T-461, T-440, T-438. Zero
     third-party source bytes retained in Git under OR-18.
+- id: bailey-1467-n72-upper-2026-12-26
+  title: >-
+    Ender Bailey’s packing of 72 squares below the grid (issue 1467)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1467
+  local: resources/web/bailey-1467-n72-upper-2026-12-26/
+  source_key: '[Bailey issue 1467 n72 2026-12-26]'
+  scope:
+    n_values:
+    - 72
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/bailey-1467-n72-upper-2026-12-26/README.md
+  - resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
+  evidence:
+  - E-bailey-1467-n72-report
+  - E-bailey-1467-n72-exact-feasibility
+  notes: >-
+    T-532 (n = 72, V3/C3, S3 drafted, review pending on think-ej2q), pinned at
+    ender-bailey/square-packing-results@50b18cdae2e1aac9221c0ec362d213eafeb172c5 (MIT),
+    with n072/ and lean/ retained. Machine-replayed here on both maintained exact routes
+    with the maintained sharp controls and the #1318 clean-room verifier, 4.371e-4 below
+    the 9 x 9 grid; pending adoption, so the case record keeps the grid in both upper lanes
+    until the review is accepted. The commits past the pin are think-h7gv's.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
