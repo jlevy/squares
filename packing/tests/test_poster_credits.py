@@ -199,9 +199,11 @@ def test_credits_for_horizon_counts_chronology_and_dynamic_provers() -> None:
     g324 = {g.key: g for g in poster_credits.credits_for_horizon(registry, 324)}
     g1024 = {g.key: g for g in poster_credits.credits_for_horizon(registry, 1024)}
 
-    assert len(g100["packings"].names) == 24
-    assert len(g324["packings"].names) == 33
-    assert len(g1024["packings"].names) == 43
+    # Bailey joins every horizon's packings at 72 since the adoption of 27 December 2026
+    # (T-532, think-307l): 24, 33 and 43 before it.
+    assert len(g100["packings"].names) == 25
+    assert len(g324["packings"].names) == 34
+    assert len(g1024["packings"].names) == 44
     # Printed lower_bounds exclude metadata-only method/historical acknowledgments
     # (Burns, Mira, Massaccesi, Tokoharu, Levy), matching credit-attributions.json policy.
     assert len(g100["lower_bounds"].names) == 36
@@ -394,7 +396,7 @@ def test_consolidated_credit_paragraphs_shared_with_known_best_atlas() -> None:
     paragraphs = build_known_best_atlas.consolidated_credit_paragraphs(324)
     assert [p.key for p in paragraphs] == ["packing", "lower-bound", "optimality"]
     assert paragraphs[0].clauses[0].prefix == "Best packings due to"
-    assert len(paragraphs[0].names) == 33
+    assert len(paragraphs[0].names) == 34  # 33 before Bailey joined at 72 (T-532)
     assert paragraphs[1].clauses[0].prefix == "Lower bounds due to"
     assert len(paragraphs[1].names) == 38
     assert len(paragraphs[2].clauses) == 2
@@ -410,7 +412,7 @@ def test_consolidated_credit_paragraphs_shared_with_known_best_atlas() -> None:
         "optimality",
         "formalizations",
     ]
-    assert len(separate[0].names) == 43
+    assert len(separate[0].names) == 44  # 43 before Bailey joined at 72 (T-532)
 
 
 def test_audit_coverage_rejects_active_author_marked_as_acknowledgment(tmp_path: Path) -> None:

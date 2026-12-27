@@ -301,8 +301,8 @@ questions:
   - id: Q-013
     actor: c_star
     title: Exact last k with s(k^2 - k) = k
-    statement: "\\text{Which } k \\in \\{4, 7, 8, 9\\} \\text{ satisfy } s(k^2 - k) = k? \\text{ (} k = 6 \\text{ stands at V3/C2 via T-464.)}"
-    table_bound: "\\text{Which } k \\in \\{4, 7, 8, 9\\} \\text{ satisfy } s(k^2 - k) = k? \\ (k = 6\\text{: T-464 V3/C2})"
+    statement: "\\text{Which } k \\in \\{4, 7, 8\\} \\text{ satisfy } s(k^2 - k) = k? \\text{ (} k = 6 \\text{ stands at V3/C2 via T-464.)}"
+    table_bound: "\\text{Which } k \\in \\{4, 7, 8\\} \\text{ satisfy } s(k^2 - k) = k? \\ (k = 6\\text{: T-464 V3/C2})"
     status: open_question
     scope: finitely_many_k
     attributed_to: Erich Friedman (DS7); Evan Daniel (problems.html §1)
@@ -310,16 +310,18 @@ questions:
       Proved true at V3/C3 for k = 2, 3, and 5 (s(20) = 5, T-397, V3/C3, Dec 2026); at k = 6,
       Joost de Winter's s(30) = 6 stands registered at V3/C2/S5 (T-464, 23 Dec 2026, full
       2,751-class exact replay plus audited prose Group-Width Lemma; open in the C3 lane).
-      Proved false for k = 10 (s(90) <= 9.99404 < 10, verified Nov 2026 in n-090.md), k = 11
+      Proved false for k = 9 (Ender Bailey's verified upper bound T-532, V3/C3, establishes
+      s(72) <= 8.999562863581 < 9, the first packing of 72 below the grid, adopted 27 Dec
+      2026; exact optimum s(72) remains open), k = 10 (s(90) <= 9.99404 < 10, verified Nov
+      2026 in n-090.md), k = 11
       (Joost de Winter's verified upper bound T-460, V3/C3, establishes
       s(110) <= 10.994566127503 < 10.994567 < 11, superseding Cantrell 2025 / T-174; exact
       optimum s(110) remains open), and every k >= 12 (Arslanov, Mustafin, and Shangitbayev
-      2021, T-517). Smallest open case is s(12) = 4 (decides c*(4) in {3, 4}); s(72) < 9
-      (k = 9) is the leading packing target on the upper side.
+      2021, T-517). Smallest open case is s(12) = 4 (decides c*(4) in {3, 4}).
     lean_conjecture:
       symbol: GridMinusRowOptimal
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
-    related_ids: [G-009, T-245, T-385, T-397, T-460, T-464, T-517]
+    related_ids: [G-009, T-245, T-385, T-397, T-460, T-464, T-517, T-532]
 
   - id: Q-014
     actor: c_star

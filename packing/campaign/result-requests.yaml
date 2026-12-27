@@ -63340,8 +63340,8 @@ issues:
     the text. Both files are retained, and both of this repository's exact routes and the
     #1318 review's clean-room verifier accept the packing, with the maintained sharp
     controls as expected. It is registered as T-532 at V3/C3, and the stage 4 review of 27
-    December accepts it (think-ej2q); the case keeps the grid until the adoption that
-    follows (think-307l). The Lean project was not built.
+    December accepts it (think-ej2q); the adoption of the same day makes it the house at 72
+    and regularizes it (think-307l). The Lean project was not built.
   read_through: '2026-12-27T07:03:13Z'
   results:
   - key: n72-upper-bound
@@ -63521,6 +63521,18 @@ issues:
     22:40:34Z as retained and not built, a formalization entry by the runbook's table
     whose registration beside T-532, rung once its build is checked, and credit are the
     owner's (think-u0z9). It links the stage 4 review and the case record for 72.
+
+    Adoption (27 December 2026, lane-y-1227, think-307l): T-532 is adopted as the house
+    witness W-known-best-n072, in both upper lanes of packing/frontier/n-072.md, in place of
+    the 9 x 9 grid, which the case held as its house until then; select_houses no longer
+    stages 72. Its regularized view is grid-slack's at half a degree
+    (regularize_grid_slack/3: 1 light, 2 uneven, 0 near-axis), admitted at row 10 and
+    chosen over the vendored regularizer's, which ties the axis view; the receipts are in
+    packing/cases/regularized_drawings/think-307l-2026-12-27/. Q-013 now lists k = 9 as
+    proved false, by T-532. The credit line stays as registered, and whether the packing is
+    a new arrangement or T-338's with 18 squares removed stays the owner's question; the
+    Lean statement stays queued (think-u0z9). The acknowledgement above names T-532 as
+    pending adoption, so a follow-up reply is owed once this is on main.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design

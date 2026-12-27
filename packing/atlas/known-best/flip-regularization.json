@@ -4,7 +4,7 @@
   "generated_by": "python -m devtools.flip_regularization --update",
   "policy_document": "docs/project/policies/regularization-policy.md",
   "rule": "docs/project/policies/regularization-policy.md#13-flip-regularization",
-  "totals": {"counts":324,"identity":243,"turned":81,"decided_by":{"quadrants":249,"grid-4":53,"grid-8":19,"grid-16":3,"squares":0},"poses":[{"rotate":0,"flip":false,"reads_as":"unchanged","counts":243},{"rotate":90,"flip":false,"reads_as":"quarter turn counter-clockwise","counts":11},{"rotate":180,"flip":false,"reads_as":"half turn","counts":7},{"rotate":270,"flip":false,"reads_as":"quarter turn clockwise","counts":22},{"rotate":0,"flip":true,"reads_as":"mirror across the falling diagonal","counts":16},{"rotate":90,"flip":true,"reads_as":"mirror left-right","counts":5},{"rotate":180,"flip":true,"reads_as":"mirror across the rising diagonal","counts":9},{"rotate":270,"flip":true,"reads_as":"mirror top-bottom","counts":11}]},
+  "totals": {"counts":324,"identity":242,"turned":82,"decided_by":{"quadrants":249,"grid-4":53,"grid-8":19,"grid-16":3,"squares":0},"poses":[{"rotate":0,"flip":false,"reads_as":"unchanged","counts":242},{"rotate":90,"flip":false,"reads_as":"quarter turn counter-clockwise","counts":11},{"rotate":180,"flip":false,"reads_as":"half turn","counts":7},{"rotate":270,"flip":false,"reads_as":"quarter turn clockwise","counts":22},{"rotate":0,"flip":true,"reads_as":"mirror across the falling diagonal","counts":16},{"rotate":90,"flip":true,"reads_as":"mirror left-right","counts":6},{"rotate":180,"flip":true,"reads_as":"mirror across the rising diagonal","counts":9},{"rotate":270,"flip":true,"reads_as":"mirror top-bottom","counts":11}]},
   "entries": [
     {"n":1,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-001.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,1.0,1.0]},
     {"n":2,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-002.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.0,0.0]},
@@ -77,7 +77,7 @@
     {"n":69,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-069.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[0.96432,0.814836,0.949047,0.81392]},
     {"n":70,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-070.svg","rotate":0,"flip":true,"decided_by":"quadrants","quadrants":[0.969961,0.822911,0.935124,0.822085]},
     {"n":71,"drawn":"view","rendering":"packing/atlas/known-best/regularized/rendering/n-071.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,0.832409,0.897964,0.819786]},
-    {"n":72,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-072.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.777778,0.777778]},
+    {"n":72,"drawn":"view","rendering":"packing/atlas/known-best/regularized/rendering/n-072.svg","rotate":90,"flip":true,"decided_by":"quadrants","quadrants":[0.93904,0.881412,0.872725,0.862724]},
     {"n":73,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-073.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.82716,0.777778]},
     {"n":74,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-074.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.876543,0.777778]},
     {"n":75,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-075.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.925926,0.777778]},

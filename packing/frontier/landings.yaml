@@ -18,6 +18,9 @@ houses:
   - n: 70
     result: T-174
     landed: '2026-10-24'
+  - n: 72
+    result: T-532
+    landed: '2026-12-27'
   - n: 84
     result: T-174
     landed: '2026-10-19'

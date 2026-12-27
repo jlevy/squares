@@ -1314,6 +1314,11 @@ def _sources() -> dict[str, Source]:
         # The pass of 23 December 2026 (Wave 5A) moved 110 from T-174 to Joost de Winter's
         # issue 1372 bent-band packing (T-460); T-174 retains its remaining houses.
         packet_source("T-460", "de-winter-1372-n110-upper-2026-12-22"),
+        # The pass of 27 December 2026 (think-307l) moved 72, first adopted here, from the
+        # 9 x 9 grid to Ender Bailey's issue 1467 packing (T-532), which the source says it
+        # made by shrinking Joost de Winter's packing of 90 (T-338): the first packing below
+        # the grid at 72.
+        packet_source("T-532", "bailey-1467-n72-upper-2026-12-26"),
         # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
         # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
         # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
@@ -1500,10 +1505,15 @@ def _sources() -> dict[str, Source]:
 #: 228 from T-301. His certificate of jazivxt's public Kaggle packing gains 1.2298 times
 #: T-301's contraction margin. The measured assignment does not resolve its finder,
 #: publication order or derivation. T-301 keeps no house here.
+#: The pass of 27 December 2026 (think-307l) adopted Ender Bailey's issue 1467 (T-532) at 72,
+#: first adopted here, from the 9 x 9 grid, which no pass had adopted before: the first
+#: packing below the grid at 72, which the source says it made by shrinking Joost de
+#: Winter's packing of 90 (T-338), Bailey its finder after de Winter and jazivxt.
 ADOPTED: dict[int, str] = {
     29: "T-195",
     68: "T-174",
     70: "T-174",
+    72: "T-532",
     84: "T-174",
     86: "T-174",
     90: "T-338",
@@ -1871,6 +1881,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-12-15": frozenset({155, 206, 271, 292, 306, 308}),
     "2026-12-19": frozenset({127, 211, 232, 271, 306, 308}),
     "2026-12-23": frozenset({110}),
+    "2026-12-27": frozenset({72}),
 }
 
 

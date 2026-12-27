@@ -1,0 +1,48 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/select_houses.py
+  - packing/devtools/upper_bound_houses.py
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane Y of 27 December 2026 (lane-y-1227, think-307l under think-sy2r), the
+  adoption of issue 1467: Ender Bailey's packing of 72 squares (T-532, V3/C3, S3) becomes
+  the house at 72 in place of the 9 x 9 grid, with 72 moved from
+  packing/devtools/select_houses.py's PENDING_ADOPTION to
+  packing/devtools/upper_bound_houses.py's ADOPTED, its prose and credit in
+  packing/devtools/adopt_houses.py, grid-slack's regularized view, the screen totals in
+  packing/src/sqpack/cli/validate.py, the regenerated bound citations and composite record
+  for 72, T-532's notes and two artifacts (review D4 of pull request 1469), its coverage
+  entry, Q-013 and issue 1467's request entry. Changes no paper methods, no n = 11 bound
+  and no layout. Measured on this branch against main at 738ae7d8c2 three times: at
+  07f7decca6, at 08c4150304 with the re-pin, and at 9b2f486779, the last commit before
+  this record. devtools.compare_paper_renders rendered each paper into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with 738ae7d8c2's copies swapped in of every file the branch had
+  changed that exists at 738ae7d8c2, the tests aside (forty-one, then forty-three with
+  the workbench check and packing/src/sqpack/release.py, then forty-four with the
+  workflow and packing/contributors/occurrences.yaml, release.py's re-pin not yet made),
+  one paper at a time. All three runs found the same. All four papers are byte-identical
+  across the three renders: paper:n11-optimality-review,
+  paper:n11-threshold-bound-review and paper:square-packing-methods-survey in 43 files
+  each, and paper:n11-lower-bounds-explainer in 55, since the adoption adds no register
+  entry. No PDF is printed, and every paper keeps its version: v0.4.36, v0.1.11, v0.1.4
+  and v0.2.7.
