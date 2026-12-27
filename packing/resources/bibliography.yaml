@@ -8531,6 +8531,29 @@ sources:
       credits-project. Retained in
       web/bailey-1467-n72-upper-2026-12-26/ (10 files, 207,611 bytes; the picture and two
       programs pinned by digest).
+  - key: '[Zhang issue 1470 2026-12-27]'
+    authors: [Zhang]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-27'
+    lineage: builds-on-project
+    credit: Zhang after Daniel, Karakus, Ryu, Gerko
+    note: >-
+      YiMing Zhang's jlevy/squares#1470, opened 2026-12-27T04:52:50Z and not edited (import
+      bead think-sb7j): a partial result on Q-022 in four claims about the strict tiling
+      inequality s(q^2 n) < q s(n) at small multipliers, proved in the issue body with no
+      separate certificate, from Hakan Karakuş's uniform additive gap, phase bound and
+      below-integer bound and Sungjoon Ryu's and Karakuş's grid deficiency in
+      Hakkush-07/square-packing at 5debee2a3b81 (26 December 2026), Proposition 37 and
+      Corollary 2 of Alex Gerko's Hexagon preprint 2611.01452v1, and G-007. Authors read
+      from the issue's credit line, "YiMing Zhang (@arccat-114)", and its lineage
+      paragraph, which names Evan Daniel's question, G-007 and G-008, Karakuş, Ryu and
+      Gerko and claims no priority; OpenAI Codex disclosed for the argument, the source
+      checks and informal reviews. The lineage is read as builds-on-project: the issue
+      states a partial result for this register's Q-022 and G-008 and uses G-007's step as
+      squaremath.org gives it. Retained in web/zhang-1470-q022-multipliers-2026-12-26/ (the
+      issue as fetched and six cited files at 5debee2, the two licences pinned to another
+      packet's copies, the preprint pinned by digest). Not checked.
   - key: '[Erdős–Graham 1975]'
     authors: [Erdős, Graham]
     year: 1975
@@ -8731,3 +8754,4 @@ credited_names:
   FFMeat: FFMeat
   Yubin Kim: Yubin Kim
   Ender Bailey: Bailey
+  YiMing Zhang: Zhang
