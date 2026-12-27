@@ -7,10 +7,11 @@ JSON format of its own, ``square-packing-certificate/1``: ``format``, ``n``, ``s
 and these tests hold the adapter to what it accepts, each field and value it refuses and
 the byte ceiling it reads under. The packet's tests hold that the declaration names the
 source's own retained ``n072/n072.cert.json``, not the stage 4 review's admitted witness
-copy, that its exact side is the issue's fraction and rounds up to the issue's print, and
-that the retained sharp controls, which the lane's packet program wrote in the maintained
-module's format, are the ones the maintained command decides again. Every test reads the
-packet only; none needs the network, and no source program runs.
+copy, that its exact side is the issue's fraction and rounds up to the issue's print, that
+the house reader the register's key names rebuilds it, and that the retained sharp
+controls, which the lane's packet program wrote in the maintained module's format, are the
+ones the maintained command decides again. Every test reads the packet only; none needs
+the network, and no source program runs.
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ import pytest
 
 from devtools import evand_arrangement_reports as kernel
 from devtools import evand_exact_certificates as legacy
+from devtools import select_houses as select
 from devtools import upper_bound_reports as reports
 from devtools import upper_bound_sharp_controls as sharp
 
@@ -200,6 +202,13 @@ def test_the_exact_side_is_the_issues_fraction_and_rounds_up_to_its_print() -> N
     # 33 of the 72 squares are tilted, as the packet's README and the bibliography say.
     assert sum(pose.t != 0 for pose in certificate.poses) == 33
     assert f"{float(reports.grid_side(N) - SIDE):.12e}" == "4.371364199532e-04"
+
+
+def test_the_register_key_reads_the_side_through_its_house_reader() -> None:
+    assert reports.HOUSES[KEY](N) == SIDE
+    assert reports.house_side(KEY, N) == SIDE
+    assert reports.import_packet(KEY) == reports.packet_path(NAME)
+    assert select.exact_side(KEY, N) == SIDE
 
 
 def test_the_retained_sharp_controls_are_the_maintained_modules() -> None:

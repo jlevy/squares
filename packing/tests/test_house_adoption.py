@@ -346,7 +346,7 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     assert 263 in held_counts
     assert houses.ADOPTED[263] == "T-344"
     assert held_counts | {70, 153, 207} | set(T193_BELOW_T186) | t193 | set(OVERTAKEN) == (
-        (set(select.PENDING_ADOPTION) - {106, 127, 152, 177, 308})
+        (set(select.PENDING_ADOPTION) - {72, 106, 127, 152, 177, 308})
         | previous_t174
         | set(OVERTAKEN)
         | set(ALGEBRAIC_ADOPTED)
@@ -1791,6 +1791,8 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
             if algebraic
             else ("think-3iqa", select.NEXT_PULL_REQUEST)
             if pending.house == "T-369"
+            else ("think-307l", select.NEXT_PULL_REQUEST)
+            if pending.house == "T-532"
             else (select.ADOPTION_BEAD, select.NEXT_PULL_REQUEST)
         )
         assert (pending.bead, pending.why) == expected, n
@@ -1829,8 +1831,10 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # 2026 took 292 off: T-323 is below it there (`OVERTAKEN`).
     # On 23 December 2026 Wave 5B promoted T-121 (n = 106), T-122 (n = 152), and T-123
     # (n = 177) to V3/C3 (#1361); like T-193's remaining counts, they wait for think-ot5c's
-    # algebraic-side writer (`NO_WRITER`).
-    assert sorted(select.PENDING_ADOPTION) == [88, 106, 126, 152, 177, 266, 267, 301]
+    # algebraic-side writer (`NO_WRITER`). On 27 December 2026 the stage 4 review accepted
+    # Ender Bailey's 72 (T-532), staged for the pass's next pull request under think-307l
+    # once its reader landed (think-l4w2).
+    assert sorted(select.PENDING_ADOPTION) == [72, 88, 106, 126, 152, 177, 266, 267, 301]
 
 
 def test_the_retained_integration_diagnostic_keeps_its_executed_bytes() -> None:

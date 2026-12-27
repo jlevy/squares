@@ -230,6 +230,10 @@ class Pending:
 #: is 1.36e-3 below T-193's algebraic side there.
 #: The adoption of 19 December 2026 (Wave 2A, think-1ltd) took 127 off: Joost de Winter's
 #: certificate of issue 1277 (T-430) is 2.589e-3 below T-341 and below T-369's side there.
+#: The stage 4 review of 27 December 2026 (think-ej2q) accepted Ender Bailey's certificate
+#: of issue 1467 (T-532), 4.37e-4 below the 9 x 9 grid at 72; its reader landed under
+#: think-l4w2, and 72 waits for the pass's next pull request, which adopts it under
+#: think-307l.
 PENDING_ADOPTION: dict[int, Pending] = {
     **{
         n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
@@ -238,6 +242,7 @@ PENDING_ADOPTION: dict[int, Pending] = {
     106: Pending(house="T-121", bead=WRITER_BEAD, why=NO_WRITER),
     152: Pending(house="T-122", bead=WRITER_BEAD, why=NO_WRITER),
     177: Pending(house="T-123", bead=WRITER_BEAD, why=NO_WRITER),
+    72: Pending(house="T-532", bead="think-307l", why=NEXT_PULL_REQUEST),
 }
 
 

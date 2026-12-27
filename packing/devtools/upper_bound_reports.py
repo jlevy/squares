@@ -2185,6 +2185,9 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     ),
     "[de Winter issue 1326 n211 2026-12-18]": _import("de-winter-1326-n211-upper-2026-12-18"),
     "[de Winter issue 1372 n110 2026-12-22]": _import("de-winter-1372-n110-upper-2026-12-22"),
+    # The intake pass of 27 December 2026 (think-l4w2): Ender Bailey's issue 1467 rational
+    # certificate at 72, read from the source's own retained n072/n072.cert.json.
+    "[Bailey issue 1467 n72 2026-12-26]": _import("bailey-1467-n72-upper-2026-12-26"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }
