@@ -1,0 +1,33 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 4 review lane V of 27 December 2026 (lane-v-1227, think-ej2q under think-sy2r),
+  for issue 1467: the blind review of Ender Bailey's packing of 72 accepted the
+  certificate, so T-532 in packing/frontier/results.yaml gains a reviews entry citing
+  docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md, that document and the
+  review packet's README among its artifacts, the packet's controls receipt among its
+  controls, and composition, notes and next_rung text that no longer say the review is
+  pending. No rung, significance, credit, claim, scope, evidence or status changes, and
+  no case record, house witness or drawing changes. The same lane's other paths, none a
+  publication input: the review document, the packet
+  packing/resources/web/bailey-1467-review-2026-12-27/, the regenerated
+  packing/frontier/RESULTS.md (T-532's next-rung line), and T-532's deferral in
+  packing/devtools/certificate-citation-deferrals.yaml, kept and now owned by think-307l
+  and blocked on think-l4w2. Changes no paper methods, no n = 11 bound and no layout.
+  Not measured by this lane, which the pass's rules leave the render comparison to the
+  coordinator: devtools.compare_paper_renders against the base for all four papers is
+  owed before merge, and this record is to be completed with its result or replaced.
