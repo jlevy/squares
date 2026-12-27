@@ -17342,9 +17342,11 @@ sources:
     (FFMeat/packing-28-unit-squares@d0f86062a086, Lean 4.36.0; MIT licence added by
     FFMeat on 25 December 2026 at c3952fcc, covering the files at the pin by the author's
     comment 8070015533, F4). All 86/86 kernel proof modules, blind statement bridge, Q(t)
-    upper bound, and 9/27 decide +native evaluations rebuilt locally; 18/27 evaluations
-    (~11 to 15 CPU-h) pending. Keeps n = 28 open on the verified lane. Zero third-party source
-    bytes retained in Git under OR-18.
+    upper bound, and 9/27 decide +native evaluations rebuilt locally on 23 December 2026,
+    and the other 18/27 replayed in the review's addendum of 24 December 2026, all
+    returning true, at a measured 14.97 CPU-hours. Keeps n = 28 open on the verified lane
+    while the owner's disposition on compiled decide +native evaluations is open. Zero
+    third-party source bytes retained in Git under OR-18.
 - id: vachharajani-1375-s38-and-families-lean-2026-12-23
   title: >-
     Poojan Vachharajani’s Lean 4 proofs of s(38) = 6 + sqrt(2)/2 and optimality families (issue 1375)
