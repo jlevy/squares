@@ -62960,17 +62960,18 @@ issues:
   kind: result-report
   triage: done
   summary: >-
-    Ender Bailey reports an exact rational packing of 72 unit squares, 33 of them tilted,
+    Ender Bailey reports an exact rational packing of 72 unit squares, 33 of them turned,
     at side 89995628635800467964949993500516855554773/10^40, below the 9 x 9 grid that the
-    record holds at 72, made by shrinking Joost de Winter's packing of 90 (T-338's). It is
+    record holds at 72, made, as it says, by shrinking Joost de Winter's packing of 90
+    (T-338's). It is
     in n072/ of ender-bailey/square-packing-results (MIT), unchanged from the commit the
     issue names to the pin 50b18cdae2e1, which adds a Lean statement of the bound at its
     12-place ceiling. Claude Opus 5.6 is disclosed as having done the search, the checks and
-    the text. Both files are retained, and both of this repository's exact routes, the
-    maintained sharp controls and the #1318 review's clean-room verifier accept the
-    packing, so it is registered as T-532 at V3/C3 with its review pending (think-ej2q)
-    and the case keeps the grid until the review is accepted. The Lean project was not
-    built.
+    the text. Both files are retained, and both of this repository's exact routes and the
+    #1318 review's clean-room verifier accept the packing, with the maintained sharp
+    controls as expected. It is registered as T-532 at V3/C3, and the stage 4 review of 27
+    December accepts it (think-ej2q); the case keeps the grid until the adoption that
+    follows (think-307l). The Lean project was not built.
   read_through: '2026-12-26T22:40:34Z'
   results:
   - key: n72-upper-bound
@@ -63099,6 +63100,17 @@ issues:
     records that their answer may bear on this one; nothing is decided here. The Lean
     statement is a reported formal proof of the same bound at its ceiling, recorded as
     evidence for it once built, by stage 3's rule for formal proofs.
+
+    Stage 4 (27 December 2026, lane-v-1227, think-ej2q): the blind review
+    docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md accepts the
+    certificate. Both exact routes agree exactly on the side, the least wall clearance 0
+    and the least pair gap, about 6.76e-41, and nine controls behave as planned on both
+    routes. T-532 cites it. Of the 33 turned squares, 32 are turned by more than a degree
+    and one by under 10^-3 degrees. The review's identity measurement finds 64 of the 72
+    squares, and 27 of the 32 tilted ones, within 0.1 of a square of T-338's packing of 90
+    under one reflection of the box. That informs the kind question and does not decide
+    it, though the paragraph above said it would; the kind and the credit line stay the
+    owner's (think-307l). Adoption is the next change, after think-l4w2's adapter.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design

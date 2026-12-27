@@ -71142,7 +71142,8 @@ results:
     landed: '2026-12-27'
     headline: "Bailey’s packing of 72 squares below the 9 × 9 grid, shrunk from de Winter’s 90"
     claim: >-
-      Ender Bailey’s exact rational packing of 72 unit squares, 33 of them tilted (26 December
+      Ender Bailey’s exact rational packing of 72 unit squares, 32 of them tilted by more than a
+      degree and one turned by under 10^-3 degrees (26 December
       2026, `ender-bailey/square-packing-results`, `n072/n072.cert.json`, MIT licence,
       `jlevy/squares#1467`), proves
       s(72) <= 8.9995628635800467964949993500516855554773,
@@ -71151,10 +71152,11 @@ results:
       packing until now. It answers at k = 9 the question which k in {4, 7, 8, 9} have
       s(k^2 − k) = k (Q-013), and beats the case’s conjectured integer optimum.
 
-      Both maintained exact routes, the six maintained sharp controls and the #1318 review’s
-      clean-room verifier accept the certificate over all 2,556 pairs, with the least wall
-      clearance 0 and the least pair gap about 6.76e-41 on both routes. The source made it
-      by shrinking Joost de Winter’s packing of 90 squares, which improves jazivxt’s (T-303,
+      Both maintained exact routes and the #1318 review’s clean-room verifier accept the
+      certificate over all 2,556 pairs, with the least wall clearance 0 and the least pair gap
+      about 6.76e-41 on both routes, and the six maintained sharp controls come out as expected
+      on both routes. The source says it made the packing by shrinking Joost de Winter’s
+      packing of 90 squares, which improves jazivxt’s (T-303,
       T-338); credit Ender Bailey, after de Winter and jazivxt. The issue says that Claude
       Opus 5.6 (Anthropic) did the search, the checks and the text in a project of Ender
       Bailey. A Lean statement of the bound at its ceiling, against Michael Lingzhi Li’s
@@ -71175,7 +71177,9 @@ results:
         construction, so no technique is new. It settles no value, since s(72) stays between
         8.83300629 and this side. The review lane may weigh S4 for a named open question.
       scored: '2026-12-27'
-      by: think-307l import (lane-t-1227), draft
+      by: think-307l import (lane-t-1227); S3 is the stage 4 review's view too
+        (docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md), whose S4 question
+        is the owner's
     novelty: previously-published
     attribution:
       source_keys:
