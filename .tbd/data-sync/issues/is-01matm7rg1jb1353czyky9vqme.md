@@ -1,0 +1,50 @@
+---
+type: is
+id: is-01matm7rg1jb1353czyky9vqme
+title: "Import Ender Bailey: s(42) >= 6.95 (raised from 6.94 by comment 8105152090) and s(41) >= 6.90, 45 marks with three and four unused, 3,611 and 37,526 cases closed by two programs (check43 and look42 in C++ integers, a Python and Numba search), ender-bailey/square-packing-results 7780952 and 2f6a42e (#1466)"
+kind: task
+status: in_progress
+priority: 2
+version: 4
+delegate: lane-r-1227
+labels:
+  - result-import
+  - intake
+dependencies: []
+parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
+created_at: 2026-12-27T02:10:54.593Z
+updated_at: 2026-12-27T02:20:38.448Z
+started_at: 2026-12-27T02:10:58.637Z
+---
+Triage (stage 1) of jlevy/squares#1466, entered in packing/campaign/result-requests.yaml with triage pending by lane-r-1227 (under think-sy2r, coord-1225) on 27 December 2026, commit 80625a11e6 on the local branch lane-r-1227. Ender Bailey (ender-bailey, id 280516493) reports s(42) >= 6.94 and s(41) >= 6.90 in the body (pin 7780952924a220e965e23cc7fabf70193699a4f8) and s(42) >= 6.95 in issuecomment-8105152090 of 22:40:00Z on 26 December (pin 2f6a42edcf2ed01d38cdf53ca69198f3494ab9f8), by 45 marks with three and four unused, 3,611 and 37,526 cases, each closed by check43/look42 (C++, integers rounded outwards, adapted from de Winter's s31_chords_dec20 check.cc, the file #1355's review audited) and by src/marks / scripts/finer_marks.py (Python and Numba, floating point with a 1e-8 margin). Claude Opus 5.6 is disclosed (commit trailers and README). The 6.94 result is folded into 6.95 by the same-author pre-stage-4 rule. The head e4e32a3 adds work none of the issue reports (packings above 1024, a Lean check of 72, which #1467 reports); not taken in. Nothing retained, built or run.
+
+Mapping against main 8df48af792: at 42, 6.95 is above T-438's 6.875 and T-468's 6.9 (Kim), below 7; at 41, 6.90 is above T-440's 6.80391 and T-468's 6.85, below 6.92669. s(43) >= 6.95 follows (PROOF.md states the 43-square version): above T-441's 6.94363, below T-530's reported 7.
+
+Owner's questions, not decided: (1) owner decision 20 (think-6vw5): registration of a result resting on search programs outside Lean before they are audited; (2) the replay, 10.6 + 20.9 CPU-hours at 42 and 58 + 90 at 41 by the source, above any cap this pass has; (3) whether a floating-point second program that shares the marks, cases and rules counts as a second check; (4) the relation to T-468's bounds at 41 and 42 by the same 45-mark structure (#1373, held for the owner); (5) the credit "Ender Bailey using Claude Opus 5.6", with de Winter, Bentz, wlo2, Mira Cult and Kim named in the lineage; (6) retention (about 2.5 MB; MIT plus de Winter's MIT notice).
+
+## Notes
+
+lane-r-1227, 2026-12-27: entered #1466 in packing/campaign/result-requests.yaml at triage pending on the local branch lane-r-1227 (from 8df48af792), commit 80625a11e6, with the no-public-change record packing/release-records/no-public-change/2026-12-27-lane-r-1227-triage-1461-1466-1468.yaml; read in the author's comment 8105152090 (22:40:00Z on 26 December) as the s(42) >= 6.95 result, the 6.94 one folded; added the intake label at 02:09Z; posted no comment. Stages 2 and 3 not taken; the reasons and the owner's questions are in the entry's notes and this bead's description.
+
+Draft acknowledgement for jlevy/squares#1466, rendered on 2026-12-27 by `check_requests --draft 1466` from main 8df48af792 with lane-r-1227's packing/campaign/result-requests.yaml at b97bc60542 copied in. NOT POSTED: post it only after the pull request that carries the entry merges, re-rendered from main (stage 7), and record it under the entry's replies.
+
+--- draft begins ---
+Where this request stands in the record on `main`.
+
+Thank you. This is being triaged; the claims are not yet mapped.
+
+**Not registered.**
+
+- s(42) ≥ 6.95 for unit squares rotated freely: 45 marks are placed so that every unit square in the container contains one, each square owns the mark nearest its centre, so three marks are unused, and each of the 3,611 cases up to reflection is closed at side 6.95 by check43/look42.cc, in integers rounded outwards (334,505 steps, 10.6 CPU-hours), and by scripts/finer_marks.py, in floating point with a safety margin (202,476 steps, 20.9 CPU-hours), with the outcomes in results/n042-side-6.95.csv: Triage is pending. The source is pinned and not retained, and no program has been run here. Whether a result resting on search programs outside Lean is registered before they are audited is the owner's question (think-6vw5); the replay, about 31 CPU-hours for both programs by the source's figures, whether a floating-point second program counts as a second check, the relation to Yubin Kim's earlier bound at 42 by 45 marks (T-468) and the credit are the owner's too (think-qnhe).
+- s(41) ≥ 6.90 for unit squares rotated freely, by the same 45 marks with four unused: each of the 37,526 cases up to reflection is closed at side 6.90 by check43 (58 CPU-hours) and by src/marks (90 CPU-hours), with the outcomes in results/n041-side-6.90.csv: Triage is pending. The source is pinned and not retained, and no program has been run here. The owner's questions are those of the bound at 42, with a replay of about 148 CPU-hours for both programs by the source's figures, and Yubin Kim's earlier bound at 41 (T-468) (think-6vw5, think-qnhe).
+- s(42) ≥ 6.94, the issue's first bound at 42, by the same cases closed at side 6.94 by check43 (26 CPU-hours) and by src/marks (35 CPU-hours): Superseded by the author's own s(42) ≥ 6.95 in the comment of 22:40:00Z on 26 December, before anything was reviewed or run here, so it is folded into that result and gets no replay of its own.
+
+**On `main`.** [`packing/frontier/RESULTS.md`](https://github.com/jlevy/squares/blob/main/packing/frontier/RESULTS.md).
+
+This issue stays open while anything above is queued, and a reply follows each change in the record.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+--- draft ends ---

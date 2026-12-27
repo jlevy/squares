@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-25: six new issues, two watch reads, stage-7 follow-
 kind: epic
 status: in_progress
 priority: 1
-version: 44
+version: 57
 delegate: coord-1225
 labels:
   - result-import
@@ -45,10 +45,23 @@ child_order_hints:
   - is-01maqmnp8harpsedfzxdftdkv1
   - is-01maqnkfxmbf42dg3d8bxbc11q
   - is-01maqtrsbn9vphbm2af5yyn5dk
+  - is-01matkzhex7m4xafe8tna7kerp
+  - is-01matkzj5nsxg7et9cke2fbdqp
+  - is-01matkzjtmcyy3dp416z30zj0h
+  - is-01matm188rhb8xxt3hdkydxmzv
+  - is-01matm2me9ym8zgvny61knhcpf
+  - is-01matm2n582z3ytgarbz0cmyzg
+  - is-01matm2tr8g25r6193gc1b8jvp
+  - is-01matm2vc8tyk4esm6e8fawezm
+  - is-01matm7qwjr3v55e3ftraazqwp
+  - is-01matm7rg1jb1353czyky9vqme
+  - is-01matm7s2yey900mm35x2b1ev4
+  - is-01matm91kt40dqk8kea9qvv50v
+  - is-01matmqz2p4ctxn5cdmhb0dnfg
 hold: null
 hold_until: null
 created_at: 2026-12-25T06:19:07.988Z
-updated_at: 2026-12-26T00:07:20.693Z
+updated_at: 2026-12-27T02:19:45.622Z
 started_at: 2026-12-25T06:21:01.374Z
 ---
 Pass of 2026-12-25 on branch claude/determined-rubin-yjfy2a from origin/main 7bbc704904 (sweep of 2026-12-25: 33 unowned, 115 stalled, 8 closeable, 60 not checked). Out of scope: issues 1432, 1434, 1435 and the 1279 comment, which draft PR jlevy/squares#1437 (claude/intake-records-1224g) carries. No compute cap set by the owner for this pass: no replay measured in CPU-hours.
