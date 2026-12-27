@@ -1,0 +1,2 @@
+issue1467 in T-338: m=72 n=90 k=1 capped best flip-x within0.1=64 tilted 27/32
+exit 0, 1 s wall

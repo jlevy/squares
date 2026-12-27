@@ -1,0 +1,282 @@
+{
+ "program": "v1467_run.py",
+ "python": "3.14.7",
+ "n": 72,
+ "issue": 1467,
+ "controls_total": 9,
+ "as_expected": 9,
+ "controls": {
+  "K0_unchanged_corners": {
+   "perturbation": "the subject rewritten as corners, unchanged",
+   "must_be_refused": false,
+   "document": {
+    "file": "control-K0_unchanged_corners.json",
+    "bytes": 132912,
+    "sha256": "1c82c30ef5b5cbc8c4b410db818fc3593f24cc8f92d716da9b87869beccef9e9"
+   },
+   "route1_refused": false,
+   "route1_reason": [],
+   "route1_failure_count": 0,
+   "route1_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route1_least_wall_clearance": "0",
+   "route2_refused": false,
+   "route2_reason": [],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K1_tightest_pair_overlap": {
+   "perturbation": "square 14 moved gap + 1e-30 toward square 2 (0-based)",
+   "must_be_refused": true,
+   "document": {
+    "file": "control-K1_tightest_pair_overlap.json",
+    "bytes": 135432,
+    "sha256": "c37fc905ffdefcad140eced7e31aa9549dcb5c4e5dbffe45fbb9fe124700465a"
+   },
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 2 and 14 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route1_least_pair_gap": "-1/1000000000000000000000000000000",
+   "route1_least_wall_clearance": "0",
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[2, 14]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1/1000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K2_box_shrink": {
+   "perturbation": "side set to the greatest corner coordinate - 1e-30",
+   "must_be_refused": true,
+   "document": {
+    "file": "control-K2_box_shrink.json",
+    "bytes": 132991,
+    "sha256": "1264bbb66451fc844a267746c0a3730ca69dfc41d63aafd3bfb9551787eda698"
+   },
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 19 violates y<=s"
+    ],
+    [
+     "container",
+     "square 19 violates y<=s"
+    ],
+    [
+     "container",
+     "square 25 violates y<=s"
+    ],
+    [
+     "container",
+     "square 25 violates y<=s"
+    ]
+   ],
+   "route1_failure_count": 28,
+   "route1_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route1_least_wall_clearance": "-1/1000000000000000000000000000000",
+   "route2_refused": true,
+   "route2_reason": [
+    "square 19 has a corner outside the container",
+    "square 19 has a corner outside the container",
+    "square 25 has a corner outside the container",
+    "square 25 has a corner outside the container"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route2_least_wall_clearance": "-1/1000000000000000000000000000000",
+   "as_expected": true
+  },
+  "K4_duplicate_square": {
+   "perturbation": "last square given the first square's corners",
+   "must_be_refused": true,
+   "document": {
+    "file": "control-K4_duplicate_square.json",
+    "bytes": 132912,
+    "sha256": "172cac2dc1d1f97186336268b1391fcb04c96e2aaf5268ec951871ac904cb21c"
+   },
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 0 and 71 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route1_least_pair_gap": "-1",
+   "route1_least_wall_clearance": "0",
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[0, 71]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "K5_scale_1e-9": {
+   "perturbation": "every centre and the side multiplied by 1 - 1e-9, each square translated rigidly",
+   "must_be_refused": true,
+   "document": {
+    "file": "control-K5_scale_1e-9.json",
+    "bytes": 143296,
+    "sha256": "b24278711d99197201f9acc9b3d34aa4a06204fb4ed979a412183ce7d4400965"
+   },
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 6 violates x>=0"
+    ],
+    [
+     "container",
+     "square 6 violates x>=0"
+    ],
+    [
+     "container",
+     "square 9 violates y>=0"
+    ],
+    [
+     "container",
+     "square 9 violates y>=0"
+    ]
+   ],
+   "route1_failure_count": 210,
+   "route1_least_pair_gap": "-1580188368957950566189903123910997531196667810656477519517602525979178124212058736493810895717402661915308048291810130304436412053525130615592427555014980611579/1337222520661212998847649891365176485975006638640702009043873281154968246653425012500000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route1_least_wall_clearance": "-1/2000000000",
+   "route2_refused": true,
+   "route2_reason": [
+    "square 6 has a corner outside the container",
+    "square 6 has a corner outside the container",
+    "square 9 has a corner outside the container",
+    "square 9 has a corner outside the container",
+    "150 overlapping pairs, first [[0, 9], [0, 24], [0, 26], [0, 27], [0, 31], [0, 63]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1580188368957950566189903123910997531196667810656477519517602525979178124212058736493810895717402661915308048291810130304436412053525130615592427555014980611579/1337222520661212998847649891365176485975006638640702009043873281154968246653425012500000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route2_least_wall_clearance": "-1/2000000000",
+   "as_expected": true
+  },
+  "KS1_pair_contact": {
+   "perturbation": "square 14 moved by exactly the least gap toward square 2 (0-based), along the pair's best axis",
+   "must_be_refused": false,
+   "document": {
+    "file": "control-KS1_pair_contact.json",
+    "bytes": 135432,
+    "sha256": "110fddd4d9b8af090a17a35d84dc7d1a2cbfcea1badef2d5b9aa8b771696dd03"
+   },
+   "route1_refused": false,
+   "route1_reason": [],
+   "route1_failure_count": 0,
+   "route1_least_pair_gap": "0",
+   "route1_least_wall_clearance": "0",
+   "route2_refused": false,
+   "route2_reason": [],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "0",
+   "route2_least_wall_clearance": "0",
+   "route1_least_pair_gap_is_0": true,
+   "route2_least_pair_gap_is_0": true,
+   "as_expected": true
+  },
+  "KS1_pair_past_1e-60": {
+   "perturbation": "square 14 moved by the least gap + 1e-60 toward square 2 (0-based), along the pair's best axis",
+   "must_be_refused": true,
+   "document": {
+    "file": "control-KS1_pair_past_1e-60.json",
+    "bytes": 135432,
+    "sha256": "090174e427454e113d03ef58f8f1e9dd7432b2506669de59b87a5966c9bd146e"
+   },
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "overlap",
+     "squares 2 and 14 overlap"
+    ]
+   ],
+   "route1_failure_count": 1,
+   "route1_least_pair_gap": "-1/1000000000000000000000000000000000000000000000000000000000000",
+   "route1_least_wall_clearance": "0",
+   "route2_refused": true,
+   "route2_reason": [
+    "1 overlapping pairs, first [[2, 14]]"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "-1/1000000000000000000000000000000000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "as_expected": true
+  },
+  "KS2_box_at_extent": {
+   "perturbation": "side set to the greatest corner coordinate",
+   "must_be_refused": false,
+   "document": {
+    "file": "control-KS2_box_at_extent.json",
+    "bytes": 132991,
+    "sha256": "6fdfd534b746a5c07e1488095b5622b7de28cb0ad168a629453851a098432900"
+   },
+   "route1_refused": false,
+   "route1_reason": [],
+   "route1_failure_count": 0,
+   "route1_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route1_least_wall_clearance": "0",
+   "route2_refused": false,
+   "route2_reason": [],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route2_least_wall_clearance": "0",
+   "route1_least_wall_clearance_is_0": true,
+   "route2_least_wall_clearance_is_0": true,
+   "as_expected": true
+  },
+  "KS2_box_past_1e-60": {
+   "perturbation": "side set to the greatest corner coordinate - 1e-60",
+   "must_be_refused": true,
+   "document": {
+    "file": "control-KS2_box_past_1e-60.json",
+    "bytes": 132991,
+    "sha256": "b8bd92d40eec485fd78ec58abf25eb1e415c04f715c895b543fc6b90ec5d9ee4"
+   },
+   "route1_refused": true,
+   "route1_reason": [
+    [
+     "container",
+     "square 19 violates y<=s"
+    ],
+    [
+     "container",
+     "square 19 violates y<=s"
+    ],
+    [
+     "container",
+     "square 25 violates y<=s"
+    ],
+    [
+     "container",
+     "square 25 violates y<=s"
+    ]
+   ],
+   "route1_failure_count": 28,
+   "route1_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route1_least_wall_clearance": "-1/1000000000000000000000000000000000000000000000000000000000000",
+   "route2_refused": true,
+   "route2_reason": [
+    "square 19 has a corner outside the container",
+    "square 19 has a corner outside the container",
+    "square 25 has a corner outside the container",
+    "square 25 has a corner outside the container"
+   ],
+   "route2_method_ab_disagreements": 0,
+   "route2_least_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "route2_least_wall_clearance": "-1/1000000000000000000000000000000000000000000000000000000000000",
+   "as_expected": true
+  }
+ }
+}

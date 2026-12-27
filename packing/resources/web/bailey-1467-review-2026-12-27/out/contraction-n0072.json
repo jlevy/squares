@@ -1,0 +1,64 @@
+{
+ "format": "contraction-margin-v1",
+ "n": 72,
+ "certificate": {
+  "label": "W-known-best-n072",
+  "input": "witness-corners",
+  "path": "packing/witnesses/known-best/n-072.yaml",
+  "sha256": "dc6632d5fdb5d92283d658e0afd3fb68806012b66a3ff863d6ca71d6a07df83a"
+ },
+ "side": "9",
+ "lambda_star": "1",
+ "one_minus_lambda_star": "0.000000e+00",
+ "binding_pair": [
+  1,
+  2
+ ],
+ "contracted_side": "9",
+ "margin": "0",
+ "margin_float": "0.000000e+00",
+ "certificate_routes": {
+  "exact_verify": {
+   "passed": true,
+   "wall": "0",
+   "gap": "0",
+   "failures": []
+  },
+  "independent": {
+   "passed": true,
+   "wall": "0",
+   "gap": "0",
+   "failures": []
+  }
+ },
+ "routes": {
+  "exact_verify": {
+   "passed": true,
+   "wall": "0",
+   "gap": "0",
+   "failures": []
+  },
+  "independent": {
+   "passed": true,
+   "wall": "0",
+   "gap": "0",
+   "failures": []
+  }
+ },
+ "routes_accept": true,
+ "against": {
+  "certificate": {
+   "label": "issue1467",
+   "input": "witness-center-basis",
+   "path": "n072-center-basis.json",
+   "outside_repository": true,
+   "sha256": "80aa76c7f1724f542b3cf929ed4bfa987bd48322793fb3e4286660d7f0f7b36a"
+  },
+  "side": "89995628635800467964949993500516855554773/10000000000000000000000000000000000000000",
+  "gain": "4371364199532035050006499483144445227/10000000000000000000000000000000000000000",
+  "gain_float": "4.371364e-04",
+  "gain_over_margin": null,
+  "within_margin": false
+ },
+ "cpu_seconds": 0.61
+}

@@ -1,0 +1,2 @@
+grid-72 in T-338: m=72 n=90 k=1 capped best identity within0.1=44 tilted 0/0
+exit 0, 0 s wall

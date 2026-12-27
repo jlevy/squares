@@ -1,0 +1,2 @@
+valid=True wrote resources/web/bailey-1467-review-2026-12-27/out/selftest.json
+exit 0, 0 s wall

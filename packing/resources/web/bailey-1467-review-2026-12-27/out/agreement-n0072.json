@@ -1,0 +1,33 @@
+{
+ "program": "v1467_run.py",
+ "python": "3.14.7",
+ "n": 72,
+ "issue": 1467,
+ "agreement": {
+  "route1_vs_route2_admitted": true,
+  "route1_vs_route2_pin": true,
+  "route1_basis_vs_route2_pin": true,
+  "pin_vs_witness": {
+   "same_side": true,
+   "same_corners_in_order": true,
+   "same_corner_sets": true
+  },
+  "basis_vs_pin": {
+   "same_side": true,
+   "same_corners_in_order": true,
+   "same_corner_sets": true
+  },
+  "certificate_side_is_witness_side": true,
+  "submitted_only_problem_is_ids": true
+ },
+ "bound": {
+  "side": "89995628635800467964949993500516855554773/10000000000000000000000000000000000000000",
+  "side_decimal_50": "8.99956286358004679649499935005168555547730000000000",
+  "claimed12": "8.999562863581",
+  "side_le_claimed": true,
+  "claimed_is_exact_ceil12": true,
+  "below_9_exact": "4371364199532035050006499483144445227/10000000000000000000000000000000000000000",
+  "below_9_decimal_45": "0.000437136419953203505000649948314444522700000",
+  "claimed12_below_9": "437136419/1000000000000"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "program": "v1467_run.py",
+ "python": "3.14.7",
+ "n": 72,
+ "issue": 1467,
+ "standing_file": "n-072.yaml",
+ "bytes": 9410,
+ "sha256": "dc6632d5fdb5d92283d658e0afd3fb68806012b66a3ff863d6ca71d6a07df83a",
+ "standing_witness_id": "W-known-best-n072",
+ "route1_valid": true,
+ "route2_valid": true,
+ "routes_agree_exactly": true,
+ "side": "9",
+ "touching_pairs_route2": 239,
+ "least_pair_gap": "0",
+ "new_side": "89995628635800467964949993500516855554773/10000000000000000000000000000000000000000",
+ "gain_exact": "4371364199532035050006499483144445227/10000000000000000000000000000000000000000",
+ "gain_decimal_45": "0.000437136419953203505000649948314444522700000",
+ "new_strictly_below_standing": true
+}
