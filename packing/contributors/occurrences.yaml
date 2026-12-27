@@ -39027,7 +39027,7 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[Zhang issue 1470 2026-12-27]'
     field: /credit
-  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko
+  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko, Levy
   start: 0
   end: 5
   label: Zhang
@@ -39039,7 +39039,7 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[Zhang issue 1470 2026-12-27]'
     field: /credit
-  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko
+  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko, Levy
   start: 12
   end: 18
   label: Daniel
@@ -39051,7 +39051,7 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[Zhang issue 1470 2026-12-27]'
     field: /credit
-  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko
+  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko, Levy
   start: 20
   end: 27
   label: Karakus
@@ -39063,7 +39063,7 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[Zhang issue 1470 2026-12-27]'
     field: /credit
-  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko
+  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko, Levy
   start: 29
   end: 32
   label: Ryu
@@ -39075,10 +39075,22 @@ occurrences:
     path: packing/resources/bibliography.yaml
     record_key: '[Zhang issue 1470 2026-12-27]'
     field: /credit
-  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko
+  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko, Levy
   start: 34
   end: 39
   label: Gerko
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Zhang issue 1470 2026-12-27]'
+    field: /credit
+  expected_text: Zhang after Daniel, Karakus, Ryu, Gerko, Levy
+  start: 41
+  end: 45
+  label: Levy
   role: prerequisite
   disposition: unresolved
   evidence: []
