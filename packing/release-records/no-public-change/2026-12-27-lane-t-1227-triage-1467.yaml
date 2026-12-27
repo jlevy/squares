@@ -1,0 +1,21 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane T of 27 December 2026 (lane-t-1227, think-307l under think-sy2r): enters
+  issue 1467 in packing/campaign/result-requests.yaml at triage done, Ender Bailey's exact
+  rational packing of 72 unit squares at side 8.999562863581 below the 9 x 9 grid and its
+  Lean statement, both not registered and queued (think-307l and think-u0z9), and adds to
+  packing/campaign/intake-watch.yaml a read of ender-bailey/square-packing-results through
+  its head e4e32a3 for think-h7gv. Its stage 2 retains n072/ and lean/ in
+  packing/resources/web/bailey-1467-n72-upper-2026-12-26/ with the bibliography key, the
+  archive index entry and the census's four unresolved spans, and its stage 4 replay's
+  program and receipts. Registers no result, changes no other entry's triage state, rung,
+  register field or claim status, and modifies no paper content or layout. Not measured
+  by this lane, which the pass's rules leave the render comparison to the coordinator:
+  devtools.compare_paper_renders against the base, with this record's change in the tree,
+  is owed before merge, and this record is to be completed with its result or replaced.

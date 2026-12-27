@@ -1,0 +1,56 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-27T02:01Z",
+  "git_scope": "A sparse blobless clone of ender-bailey/square-packing-results at commit 50b18cdae2e1aac9221c0ec362d213eafeb172c5 (committed 2026-12-26T22:04:46Z, 'Prove the packing of 72 unit squares in Lean'), the commit named by comment 8105166119 on jlevy/squares#1467 (filed 2026-12-26T19:45:15Z by Ender Bailey, @ender-bailey; bead think-307l). The issue names 7780952924a220e965e23cc7fabf70193699a4f8 (2026-12-26T19:08:33Z) for the certificate: n072/ has the same Git blobs at both commits and at the head e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 when read. The scope is the root LICENSE (MIT, Ender Bailey), LICENSE.de-Winter (MIT, Joost de Winter), the root README.md, and the n072/ and lean/ folders. The certificate, its Witness/v2 copy, the Lean statement and checker and the README are retained under the MIT licence; the picture and the author's two programs are pinned by digest only. No source program ran in writing this packet.",
+  "sources": [
+    {
+      "id": "bailey-1467-n72-upper-2026-12-26",
+      "source_url": "https://github.com/ender-bailey/square-packing-results",
+      "source_ref": "50b18cdae2e1aac9221c0ec362d213eafeb172c5",
+      "source_commit": "50b18cdae2e1aac9221c0ec362d213eafeb172c5",
+      "committed_utc": "2026-12-26T22:04:46Z",
+      "git_tree": "70ae514e9876d15ef0c60b744448a4e985861276",
+      "archived_path": "packing/resources/web/bailey-1467-n72-upper-2026-12-26/source",
+      "subtree_manifest": "packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "LICENSE.de-Winter",
+        "README.md",
+        "n072",
+        "lean"
+      ],
+      "subtree_file_count": 13,
+      "subtree_total_bytes": 230584,
+      "retained_file_count": 10,
+      "retained_total_bytes": 207611,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "lean/packing_to_lean.py",
+          "bytes": 1997,
+          "sha256": "b51432d1dcc91eed295c05bad6d12b1aac96dcc16aa9b48696398a1d1c56a785",
+          "reason": "The author's program that writes N072.lean from the certificate; not run and not relied on; pinned by digest only."
+        },
+        {
+          "path": "n072/n072.svg",
+          "bytes": 19929,
+          "sha256": "6dbea4d66c9b25174e5e95d916761e1df8e45aad20f33e4095d13a19a985fac5",
+          "reason": "Picture of the packing, which decides nothing; pinned by digest only."
+        },
+        {
+          "path": "n072/witness.py",
+          "bytes": 1047,
+          "sha256": "9033e75122eab0d443b65e36abd682c927ef41e2d88e4b0c1605ef3046e44600",
+          "reason": "The author's program that writes the Witness/v2 copy from the certificate; not run and not relied on; pinned by digest only."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Ender Bailey, by the root LICENSE at commit 50b18cdae2e1aac9221c0ec362d213eafeb172c5 (1,069 bytes); LICENSE.de-Winter (MIT, copyright (c) 2026 Joost de Winter, 1,072 bytes) covers the parts the README says are adapted from de Winter's work. The author submitted the source in jlevy/squares#1467.",
+      "claims": [
+        "n072/n072.cert.json (format square-packing-certificate/1) states 72 unit squares by rational centres x, y and t = tan(angle/2) in a square of exact side 89995628635800467964949993500516855554773/10^40, printed upward as 8.999562863581 by the issue, below the 9 x 9 grid.",
+        "n072/n072_witness.yaml states the same packing as a rational corners Witness/v2 (id W-n072, squares 0 to 71); its softschema names no schema file and its witness has no claim block.",
+        "lean/N072.lean, written from the certificate by lean/packing_to_lean.py, states the theorem Packings.N072.packs that 72 unit squares fit in side 8999562863581/10^12, checked in Lean 4.36.0's kernel with Mathlib by lean/PackingCheck.lean against Sq26.Packs from MichaelLLi/packing-26-unit-squares at eb9815785e40585624ef3a09f673246af86a99d4; not built here.",
+        "Issue #1467 credits 'Ender Bailey using Claude Opus 5.6', says the packing was made by shrinking Joost de Winter's packing of 90 squares (JoostdeWinter/square-packing n90, MIT), and says Claude Opus 5.6 did the search, the checks and the text in a project of Ender Bailey. No source program ran in writing this packet."
+      ]
+    }
+  ]
+}
