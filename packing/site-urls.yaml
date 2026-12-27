@@ -40138,6 +40138,8 @@ urls:
     - packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
     - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
     - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/sources.json
+    - packing/resources/web/bailey-1467-review-2026-12-27/README.md
+    - docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md
 - path: results.html
   canonical: results.html
   kind: page
