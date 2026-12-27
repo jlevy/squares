@@ -32,17 +32,28 @@ reason: >-
   packing/src/sqpack/cli/validate.py, the regenerated bound citations and composite record
   for 72, T-532's notes and two artifacts (review D4 of pull request 1469), its coverage
   entry, Q-013 and issue 1467's request entry. Changes no paper methods, no n = 11 bound
-  and no layout. Measured on this branch against main at 738ae7d8c2 three times: at
-  07f7decca6, at 08c4150304 with the re-pin, and at 9b2f486779, the last commit before
-  this record. devtools.compare_paper_renders rendered each paper into empty site
-  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
-  this tree and once with 738ae7d8c2's copies swapped in of every file the branch had
-  changed that exists at 738ae7d8c2, the tests aside (forty-one, then forty-three with
-  the workbench check and packing/src/sqpack/release.py, then forty-four with the
-  workflow and packing/contributors/occurrences.yaml, release.py's re-pin not yet made),
-  one paper at a time. All three runs found the same. All four papers are byte-identical
-  across the three renders: paper:n11-optimality-review,
-  paper:n11-threshold-bound-review and paper:square-packing-methods-survey in 43 files
-  each, and paper:n11-lower-bounds-explainer in 55, since the adoption adds no register
-  entry. No PDF is printed, and every paper keeps its version: v0.4.36, v0.1.11, v0.1.4
-  and v0.2.7.
+  and no layout. Measured by lane Y on lane-y-1227 against main at 738ae7d8c2 three
+  times: at 07f7decca6; at 08c4150304 with packing/src/sqpack/release.py re-pinned to
+  07f7decc as 3e21f322b0 later re-pins it, the tree of 99cf764c71, a commit the branch's
+  rebuild replaced; and at 9b2f486779, the last commit before this record, whose
+  release.py is main's. devtools.compare_paper_renders rendered each paper into empty
+  site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
+  from that tree and once with 738ae7d8c2's copies swapped in of every file the branch had
+  changed that exists at 738ae7d8c2, the tests aside: forty-one at 07f7decca6; forty-three
+  at 08c4150304 with the re-pin, adding the workbench check and release.py; and
+  forty-four at 9b2f486779, adding the workflow and packing/contributors/occurrences.yaml
+  and leaving out release.py, main's in that tree. One paper at a time.
+  All three runs found the same. All four papers are byte-identical across the three
+  renders: paper:n11-optimality-review, paper:n11-threshold-bound-review and
+  paper:square-packing-methods-survey in 43 files each, and
+  paper:n11-lower-bounds-explainer in 55, since the adoption adds no register entry.
+  Measured by the coordinator (coord-1225) on the pass's tree at 4ec4c57bab, the
+  integrated branch with the fixes to reviews A and B of the pass's next pull request and
+  before its re-pin, against pull request 1471's head at 574fc8c84f:
+  devtools.compare_paper_renders rendered each paper into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with 574fc8c84f's copies swapped in of the fifty files the pass changed that exist at
+  574fc8c84f, the tests aside. All four papers are byte-identical across the three
+  renders, paper:n11-lower-bounds-explainer in 55 files and the other three in 43 each.
+  No PDF is printed, and every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and
+  v0.2.7.
