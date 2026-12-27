@@ -821,7 +821,8 @@ def test_json_too_deep_for_the_parser_is_refused_as_json(
 
     C8 of the review of pull request 1469. How deep an array must be to exhaust the
     parser's stack depends on the machine: 100,000 levels did here and parsed on the hosted
-    runner. So the parser is made to raise it, through this module's name for `json` only.
+    runner. So the parser is made to raise it, through `upper_bound_reports`' name for `json`
+    only.
     """
 
     def too_deep(*_args: object, **_kwargs: object) -> object:
