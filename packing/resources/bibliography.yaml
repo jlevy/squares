@@ -8552,8 +8552,9 @@ sources:
       checks and informal reviews. The lineage is read as builds-on-project: the issue
       states a partial result for this register's Q-022 and G-008 and uses G-007's step as
       squaremath.org gives it. Retained in web/zhang-1470-q022-multipliers-2026-12-26/ (the
-      issue as fetched and six cited files at 5debee2, the two licences pinned to another
-      packet's copies, the preprint pinned by digest). Not checked.
+      issue as fetched, the four cited files and the README and CITATION.cff at 5debee2,
+      the two licences pinned to another packet's copies, the preprint pinned by digest).
+      Not checked.
   - key: '[Erdős–Graham 1975]'
     authors: [Erdős, Graham]
     year: 1975

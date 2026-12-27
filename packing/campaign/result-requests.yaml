@@ -63526,13 +63526,19 @@ issues:
     witness W-known-best-n072, in both upper lanes of packing/frontier/n-072.md, in place of
     the 9 x 9 grid, which the case held as its house until then; select_houses no longer
     stages 72. Its regularized view is grid-slack's at half a degree
-    (regularize_grid_slack/3: 1 light, 2 uneven, 0 near-axis), admitted at row 10 and
-    chosen over the vendored regularizer's, which ties the axis view; the receipts are in
-    packing/cases/regularized_drawings/think-307l-2026-12-27/. Q-013 now lists k = 9 as
-    proved false, by T-532. The credit line stays as registered, and whether the packing is
-    a new arrangement or T-338's with 18 squares removed stays the owner's question; the
-    Lean statement stays queued (think-u0z9). The acknowledgement above names T-532 as
-    pending adoption, so a follow-up reply is owed once this is on main.
+    (regularize_grid_slack/3: 1 light, 2 uneven, 0 near-axis), admitted at row 10 and chosen
+    over the vendored regularizer's, which ties the axis view; the receipts are in
+    packing/cases/regularized_drawings/think-307l-2026-12-27/. The vendored regularizer's
+    KKT solve, held at row 3, gives a rational view at side
+    1799912572716001991838837223701/(2 x 10^29), which both exact routes accept, 3.684e-14
+    below T-532's side and far beyond its contraction margin, so under option D (think-b0w5)
+    it is a smaller packing and a new result. It is retained with those receipts and queued
+    for registration on think-vaoh, and is not registered here; T-532 stays the house until
+    then. Q-013 now lists k = 9 as proved false, by T-532. The credit line stays as
+    registered, and whether the packing is a new arrangement or T-338's with 18 squares
+    removed stays the owner's question; the Lean statement stays queued (think-u0z9). The
+    acknowledgement above names T-532 as pending adoption, so a follow-up reply is owed once
+    this is on main.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design
@@ -63748,16 +63754,16 @@ issues:
       multipliers at such n.
     source: body
     not_registered: >-
-      Reported as stated and not checked here. The argument is the issue body, retained
-      with the cited inputs in packing/resources/web/zhang-1470-q022-multipliers-2026-12-26/.
-      By the issue it uses only the global bound W(u) ≪ u^{3/5}, which the record holds (A-006
+      Reported as stated and not checked here. The argument is the issue body, retained with
+      the cited inputs in packing/resources/web/zhang-1470-q022-multipliers-2026-12-26/. By
+      the issue it uses only the global bound W(u) ≪ u^{3/5}, which the record holds (A-006
       and A-007, T-499 and T-500), and the matching lower bound at fractional parts in [1/4,
       3/4], which A-013's uniformWaste_three_fifths gives (Karakuş, review_audited) and
       which Gerko's Corollary 2, not held in the record, also states. It settles no count
-      and does not settle Q-022: it gives a set of positive lower density on which Daniel's
-      conjecture holds for every q. Whether a proof given in an issue body is reviewed,
-      where a positive lower density would be recorded (a general-theorems row, Q-022's
-      current state, or both), and the credit are the owner's (think-sb7j).
+      and does not settle Q-022: it would give a set of positive lower density on which
+      Daniel's conjecture holds for every q. Whether a proof given in an issue body is
+      reviewed, where a positive lower density would be recorded (a general-theorems row,
+      Q-022's current state, or both), and the credit are the owner's (think-sb7j).
     queued: true
     bead: think-sb7j
   - key: nonintegral-exceptional-multipliers-k-one-twelfth
@@ -63766,15 +63772,14 @@ issues:
       multiplier q, one with s(q²n) = q s(n), satisfies q = O(k^{1/12}).
     source: body
     not_registered: >-
-      Reported as stated and not checked here. It rests on Karakuş's uniform additive gap
-      at η = 1 (A-046, pending intake on think-c2ve; its lower half cites Gerko's Theorem
+      Reported as stated and not checked here. It rests on Karakuş's uniform additive gap at
+      η = 1 (A-046, pending intake on think-c2ve; its lower half cites Gerko's Theorem
       3(a)), the phase bound (A-013, held), the below-integer bound W(k − δ) ≫ k^{3/8}
       (A-033, pending intake on think-s786), and Gerko's Proposition 37, which the record
-      does not hold, through the issue's left-limit inequality (1). Under Daniel's
-      hypothesis it would narrow Q-022 and change G-008's note, which leaves open every q
-      with 2 ≤ q < K(n): the open multipliers would be O(k^{1/12}). It settles neither.
-      Whether it is reviewed before A-046 and A-033 are, and how it would be recorded, are
-      the owner's (think-sb7j).
+      does not hold, through the issue's left-limit inequality (1). It would narrow Q-022
+      and change G-008's note, which leaves open every q with 2 ≤ q < K(n): the open
+      multipliers would be O(k^{1/12}). It settles neither. Whether it is reviewed before
+      A-046 and A-033 are, and how it would be recorded, are the owner's (think-sb7j).
     queued: true
     bead: think-sb7j
   - key: uniform-strict-intervals-density-h
@@ -63789,9 +63794,9 @@ issues:
       Reported as stated and not checked here. It rests on the global bound and the phase
       bound, which the record holds (A-006, A-007, A-013), and on Gerko's Proposition 37,
       which it does not, through the issue's inequality (1). By the issue, for each fixed q
-      its examples lie below G-008's cutoff ⌈1/(s(n) − √n)⌉, so it would add to G-008's
-      note and narrow Q-022 under Daniel's hypothesis, at q = 2 among others; it settles
-      neither. How it would be recorded is the owner's (think-sb7j).
+      its examples lie below G-008's cutoff ⌈1/(s(n) − √n)⌉, so it would add to G-008's note
+      and narrow Q-022, at q = 2 among others; it settles neither. How it would be recorded
+      is the owner's (think-sb7j).
     queued: true
     bead: think-sb7j
   - key: block-union-deficiency-limsup
@@ -63809,11 +63814,12 @@ issues:
       D(m) ≍ m^{3/8}, whose lower half is Karakuş's A-014 and upper half Ryu's A-022 and
       A-023 and Hosono's A-024 (all review_audited; the Lean Θ(k^{3/8}) at 5debee2 is
       think-kp2d's and unreviewed), and on G-007's step D(t + 1) ≤ D(t) + 2. Its equality
-      cases bear on Q-022's wording, which says every non-square n: the record already
-      holds one, s(32) = 6 = 2 s(8) (T-051 and T-084, both V3/C3), and this claim would
-      give infinitely many for each fixed q. The limsup formula ties L(k) to the ratio of
-      Q-010. It settles no count. How the set equality and the limsup formula would be
-      recorded is the owner's (think-sb7j).
+      cases are at n = k² − 1, where s(n) = k is an integer (T-084), so they lie outside
+      Q-022 as corrected, which assumes s(n) ∉ Z (D-524, think-ihnq): the record already
+      holds one, s(32) = 6 = 2 s(8) (T-051 and T-084, both V3/C3), and this claim would give
+      infinitely many for each fixed q. The limsup formula ties L(k) to the ratio of Q-010.
+      It settles no count. How the set equality and the limsup formula would be recorded is
+      the owner's (think-sb7j).
     queued: true
     bead: think-sb7j
   asks:
