@@ -13,6 +13,9 @@ reason: >-
   moved to the comment, and a dated note giving the bearing on the open lower bounds of
   issues 1402 and 1421 at 1015 and the follow-up owed after merge. The triage state stays
   pending; nothing is registered, and no rung, register field or claim status changes, and
-  no paper content or layout. The paper keeps its current version (v0.2.7). The survey's
-  render reads this file for its counts, and the change has not yet been measured with
-  compare_paper_renders.
+  no paper content or layout. Measured by the coordinator (coord-1225) on the pass's tree
+  at 09272c7ec5 against main at 8df48af792: devtools.compare_paper_renders rendered the
+  survey into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with 8df48af792's copies of the pass's
+  fifteen changed inputs swapped in. Its 43 files are byte-identical across the three
+  renders. No PDF is printed, and the paper keeps its version, v0.2.7.

@@ -15,7 +15,10 @@ reason: >-
   packing/resources/web/bailey-1467-n72-upper-2026-12-26/ with the bibliography key, the
   archive index entry and the census's four unresolved spans, and its stage 4 replay's
   program and receipts. Registers no result, changes no other entry's triage state, rung,
-  register field or claim status, and modifies no paper content or layout. Not measured
-  by this lane, which the pass's rules leave the render comparison to the coordinator:
-  devtools.compare_paper_renders against the base, with this record's change in the tree,
-  is owed before merge, and this record is to be completed with its result or replaced.
+  register field or claim status, and modifies no paper content or layout. Measured by the
+  coordinator (coord-1225) on the pass's tree at 09272c7ec5 against main at 8df48af792:
+  devtools.compare_paper_renders rendered the survey into empty site directories, the math
+  passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once with
+  8df48af792's copies of the pass's fifteen changed inputs swapped in. Its 43 files are
+  byte-identical across the three renders. No PDF is printed, and the paper keeps its
+  version, v0.2.7.

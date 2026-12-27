@@ -9,11 +9,14 @@ reason: >-
   Intake lane S of 27 December 2026 (lane-s-1227, under think-sy2r): reads FFMeat's
   comment of 26 December 2026 into the entry for issue 1357 in
   packing/campaign/result-requests.yaml, a new result key (the answers to the review's
-  four questions and the author's second build, queued on think-94pq), read_through
-  moved, an outdated statement marked on the follow-up of 25 December and a dated note;
-  and adds to packing/campaign/intake-watch.yaml the read of
-  FFMeat/packing-28-unit-squares through its version 1.1. Registers no result, changes no
-  triage state, rung, register field or claim status, and modifies no paper content or
-  layout. The survey's render reads this file for its counts; the measurement with
-  devtools.compare_paper_renders against main at 8df48af792 is left to the coordinator.
-  The paper keeps its current version (v0.2.7).
+  four questions and the author's second build, queued on think-94pq), read_through moved,
+  an outdated statement marked on the follow-up of 25 December and a dated note; and adds
+  to packing/campaign/intake-watch.yaml the read of FFMeat/packing-28-unit-squares through
+  its version 1.1. Registers no result, changes no triage state, rung, register field or
+  claim status, and modifies no paper content or layout. Measured by the coordinator
+  (coord-1225) on the pass's tree at 09272c7ec5 against main at 8df48af792:
+  devtools.compare_paper_renders rendered the survey into empty site directories, the math
+  passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once with
+  8df48af792's copies of the pass's fifteen changed inputs swapped in. Its 43 files are
+  byte-identical across the three renders. No PDF is printed, and the paper keeps its
+  version, v0.2.7.

@@ -26,6 +26,15 @@ reason: >-
   paragraph records the change; the two T-465 evidence entries, the n = 28 case record,
   the coverage and bibliography notes and the entry for #1357 in result-requests.yaml
   carry dated text to the same effect, and RESULTS.md is regenerated. No result is added,
-  and no rung, status, significance, bound, house or credit holder changes. The
-  measurement with devtools.compare_paper_renders against main at 8df48af792 is left to
-  the coordinator. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
+  and no rung, status, significance, bound, house or credit holder changes. Measured by
+  the coordinator (coord-1225) on the pass's tree at 09272c7ec5 against main at
+  8df48af792: devtools.compare_paper_renders rendered each paper into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with 8df48af792's copies of the pass's fifteen changed inputs swapped
+  in. paper:n11-optimality-review, paper:n11-threshold-bound-review and
+  paper:square-packing-methods-survey are byte-identical across the three renders, 43
+  files each; paper:n11-lower-bounds-explainer is deterministic across its 55 files and
+  differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md, in the routine register-total count, from 531 to
+  532, which is T-532's. No PDF is printed, and every paper keeps its version: v0.4.36,
+  v0.1.11, v0.1.4 and v0.2.7.

@@ -10,9 +10,15 @@ reason: >-
   (lane-q-1227, under think-sy2r). On issue 1455, Joost de Winter's comment of 09:52:29Z,
   which replaces his packings at 704, 759 and 966 with shorter ones: each result's
   not_registered gives the new side, the claims stay the issue body's, and the summary,
-  read_through and notes follow (think-yvvo). On issue 1278, his comment of 12:38:23Z: three
-  queued asks for the owner (think-8f45), the summary, read_through and notes, and the
-  not_registered of 735, 912 and 978 naming the ask and, at 912 and 978, #1362's smaller
-  verified sides. Adds to packing/campaign/intake-watch.yaml think-yvvo's read of
+  read_through and notes follow (think-yvvo). On issue 1278, his comment of 12:38:23Z:
+  three queued asks for the owner (think-8f45), the summary, read_through and notes, and
+  the not_registered of 735, 912 and 978 naming the ask and, at 912 and 978, #1362's
+  smaller verified sides. Adds to packing/campaign/intake-watch.yaml think-yvvo's read of
   JoostdeWinter/square-packing through d195a28. Registers no result, changes no triage
   state, rung, register field or claim status, and modifies no paper content or layout.
+  Measured by the coordinator (coord-1225) on the pass's tree at 09272c7ec5 against main
+  at 8df48af792: devtools.compare_paper_renders rendered the survey into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with 8df48af792's copies of the pass's fifteen changed inputs swapped
+  in. Its 43 files are byte-identical across the three renders. No PDF is printed, and the
+  paper keeps its version, v0.2.7.

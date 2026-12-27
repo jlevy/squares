@@ -21,14 +21,22 @@ reason: >-
   docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md, that document and the
   review packet's README among its artifacts, the packet's controls receipt among its
   controls, and composition, notes and next_rung text that no longer say the review is
-  pending. No rung, significance, credit, claim, scope, evidence or status changes, and
-  no case record, house witness or drawing changes. The same lane's other paths, none a
+  pending. No rung, significance, credit, claim, scope, evidence or status changes, and no
+  case record, house witness or drawing changes. The same lane's other paths, none a
   publication input: the review document, the packet
   packing/resources/web/bailey-1467-review-2026-12-27/, the regenerated
   packing/frontier/RESULTS.md (T-532's next-rung line), T-532's unpublished row in
   packing/site-urls.yaml (its identity's artifacts gain the same two paths), and T-532's
-  deferral in packing/devtools/certificate-citation-deferrals.yaml, kept and now owned
-  by think-307l and blocked on think-l4w2. Changes no paper methods, no n = 11 bound and no layout.
-  Not measured by this lane, which the pass's rules leave the render comparison to the
-  coordinator: devtools.compare_paper_renders against the base for all four papers is
-  owed before merge, and this record is to be completed with its result or replaced.
+  deferral in packing/devtools/certificate-citation-deferrals.yaml, kept and now owned by
+  think-307l and blocked on think-l4w2. Changes no paper methods, no n = 11 bound and no
+  layout. Measured by the coordinator (coord-1225) on the pass's tree at 09272c7ec5
+  against main at 8df48af792: devtools.compare_paper_renders rendered each paper into
+  empty site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM),
+  twice from this tree and once with 8df48af792's copies of the pass's fifteen changed
+  inputs swapped in. paper:n11-optimality-review, paper:n11-threshold-bound-review and
+  paper:square-packing-methods-survey are byte-identical across the three renders, 43
+  files each; paper:n11-lower-bounds-explainer is deterministic across its 55 files and
+  differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md, in the routine register-total count, from 531 to
+  532, which is T-532's. No PDF is printed, and every paper keeps its version: v0.4.36,
+  v0.1.11, v0.1.4 and v0.2.7.

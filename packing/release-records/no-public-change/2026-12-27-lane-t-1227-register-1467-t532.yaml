@@ -18,15 +18,21 @@ outputs:
   - papers/square-packing-methods-survey.md
 reason: >-
   Intake lane T of 27 December 2026 (lane-t-1227, think-307l under think-sy2r), stage 3
-  for issue 1467: registers Ender Bailey's exact rational packing of 72 unit squares
-  below the 9 x 9 grid as T-532 (V3/C3, S3 drafted, review pending on think-ej2q) in
+  for issue 1467: registers Ender Bailey's exact rational packing of 72 unit squares below
+  the 9 x 9 grid as T-532 (V3/C3, S3 drafted, review pending on think-ej2q) in
   packing/frontier/results.yaml, with its two evidence entries, the coverage entry
   bailey-1467-n72-upper-2026-12-26 in packing/frontier/source-coverage.yaml, the
   register's last_reviewed moved to 27 December, and the issue's entry in
   packing/campaign/result-requests.yaml pointing at T-532. Pending adoption: no case
-  record, house witness, drawing or verified lane changes. Changes no paper methods, no
-  n = 11 bound and no layout. Not measured by this lane, which the pass's rules leave the
-  render comparison to the coordinator: devtools.compare_paper_renders against the base
-  for all four papers is owed before merge. The register-total count the n = 11 explainer
-  prints is expected to move by one, as in the record of 23 December for T-460 to T-462;
-  this record is to be completed with the measured result or replaced.
+  record, house witness, drawing or verified lane changes. Changes no paper methods, no n
+  = 11 bound and no layout. Measured by the coordinator (coord-1225) on the pass's tree at
+  09272c7ec5 against main at 8df48af792: devtools.compare_paper_renders rendered each
+  paper into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with 8df48af792's copies of the pass's
+  fifteen changed inputs swapped in. paper:n11-optimality-review,
+  paper:n11-threshold-bound-review and paper:square-packing-methods-survey are
+  byte-identical across the three renders, 43 files each; paper:n11-lower-bounds-explainer
+  is deterministic across its 55 files and differs from the baseline only in
+  papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md, in the
+  routine register-total count, from 531 to 532, which is T-532's. No PDF is printed, and
+  every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
