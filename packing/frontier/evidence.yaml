@@ -82120,7 +82120,8 @@ evidence:
         checked: 1
         of: 1
     limitations: >-
-      Machine-replayed here at V3/C3, review pending (think-ej2q): decides finite packing
+      Machine-replayed here at V3/C3, and accepted by the stage 4 review of 27 December 2026
+      (think-ej2q): decides finite packing
       feasibility at the exact side 89995628635800467964949993500516855554773/10^40 only,
       and establishes no local minimality, priority or global optimality. The Lean
       statement in the packet's lean/ was not built (think-u0z9).

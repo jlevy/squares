@@ -63059,7 +63059,7 @@ issues:
     integer. Q-013 of open-questions.yaml asks for the last k with s(k^2 - k) = k among
     {4, 7, 8, 9}, and names s(72) < 9, k = 9, as the leading packing target on the upper
     side; the packing answers it at k = 9 if it stands. It gives nothing at another count:
-    s(71) is already 8.94407155757031 or less, and a packing of 72 bounds no larger count.
+    s(71) is already 8.94407155757032 or less, and a packing of 72 bounds no larger count.
     At 90 the house is T-338's (jazivxt, improved and refined by Joost de Winter,
     9.9940387665828706), the packing the source says it shrinks; T-303 and T-304 are that
     lineage's earlier steps. Kind: a new packing at 72 by its source's account; whether it

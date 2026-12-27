@@ -17478,12 +17478,14 @@ sources:
   - E-bailey-1467-n72-report
   - E-bailey-1467-n72-exact-feasibility
   notes: >-
-    T-532 (n = 72, V3/C3, S3 drafted, review pending on think-ej2q), pinned at
+    T-532 (n = 72, V3/C3, S3, accepted by the stage 4 review of 27 December 2026 on
+    think-ej2q), pinned at
     ender-bailey/square-packing-results@50b18cdae2e1aac9221c0ec362d213eafeb172c5 (MIT),
     with n072/ and lean/ retained. Machine-replayed here on both maintained exact routes
     with the maintained sharp controls and the #1318 clean-room verifier, 4.371e-4 below
-    the 9 x 9 grid; pending adoption, so the case record keeps the grid in both upper lanes
-    until the review is accepted. The commits past the pin are think-h7gv's.
+    the 9 x 9 grid; pending adoption, which is staged for the pass's next pull request
+    (think-307l), so the case record keeps the grid in both upper lanes until then. The
+    commits past the pin are think-h7gv's.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

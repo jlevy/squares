@@ -50,7 +50,9 @@ records the gap).
   receipt format.
 - **The source’s own witness**, as retained, is accepted by the independent route.
   Its side is the certificate’s, and its 72 squares are the certificate’s as sets of
-  four corners. The corner order differs.
+  four corners. Its corner order is the pose order that `upper_bound_reports.pose_corners`
+  and the #1318 clean-room verifier use, and differs from
+  `evand_exact_certificates.corner_squares`’, which the receipt compares against.
 - **The clean-room verifier of the #1318 review**,
   [`r1318_exact.py`](../de-winter-1318-review-2026-12-17/programs/r1318_exact.py) at its
   frozen SHA-256 `41bc8cff…5e03`, accepts the certificate written in its integer `pin`
@@ -63,8 +65,10 @@ records the gap).
 inputs’ SHA-256 digests and the measured times.
 This is a replay of the certificate, not a review. It decides that these coordinates
 are a packing at this side.
-It does not decide novelty, optimality or the Lean proof, and no one outside the
-source’s project has reviewed it.
+It does not decide novelty, optimality or the Lean proof.
+The blind stage 4 review of 27 December 2026
+([`review-2026-12-27-bailey-1467-n72-upper.md`](../../../../docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md),
+think-ej2q) accepted the certificate.
 
 ## Credit as the Source States It
 

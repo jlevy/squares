@@ -68195,7 +68195,9 @@ results:
           Ellsworth’s packing, 121-file escape-token scan, Lean 4.36.0 kernel rebuild of
           all 86/86 proof modules and 5 test files on standard axioms only, 9,094-class
           independent census, C-emission digest parity, and local recomputation of 9/27
-          decide +native evaluations. Remaining 18/27 evaluations (~11 to 15 CPU-h) deferred.
+          decide +native evaluations. Remaining 18/27 evaluations (~11 to 15 CPU-h) deferred;
+          the addendum of 24 December 2026 replayed them, all 18 returning true, at a measured
+          14.97 CPU-hours.
         verdict: accepted
         covers:
           - T-465
@@ -71156,8 +71158,7 @@ results:
       certificate over all 2,556 pairs, with the least wall clearance 0 and the least pair gap
       about 6.76e-41 on both routes, and the six maintained sharp controls come out as expected
       on both routes. The source says it made the packing by shrinking Joost de Winter’s
-      packing of 90 squares, which improves jazivxt’s (T-303,
-      T-338); credit Ender Bailey, after de Winter and jazivxt. The issue says that Claude
+      packing of 90 squares (T-338), which improves jazivxt’s (T-303); credit Ender Bailey, after de Winter and jazivxt. The issue says that Claude
       Opus 5.6 (Anthropic) did the search, the checks and the text in a project of Ender
       Bailey. A Lean statement of the bound at its ceiling, against Michael Lingzhi Li’s
       `Sq26.Packs`, is retained and not built. No optimality is claimed.
@@ -71175,7 +71176,8 @@ results:
         anchor ‘a substantive case result’ and that precedent: the margin, about 4.4e-4,
         carries to no other count, and a shrink of a known packing of 90 continues a known
         construction, so no technique is new. It settles no value, since s(72) stays between
-        8.83300629 and this side. The review lane may weigh S4 for a named open question.
+        8.83300629 and this side. The stage 4 review keeps S3 and leaves S4 for the named open
+        question to the owner.
       scored: '2026-12-27'
       by: think-307l import (lane-t-1227); S3 is the stage 4 review's view too
         (docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md), whose S4 question
@@ -71231,7 +71233,7 @@ results:
       cannot yet read the certificate’s format (think-l4w2), which the adoption needs first.
       MIT licensed; the source’s Claude Opus 5.6 work is disclosed in its words above.
     next_rung: >-
-      None for V3/C3, which the accepted stage 4 review (think-ej2q) completes. V4 and C4
+      None for V3/C3. V4 and C4
       need a second accepted adversarial review by a distinct reviewer family and a
       retained human oversight record; V5 needs a proof-assistant formalization reviewed by
       human experts, toward which the retained Lean statement is a start once built
