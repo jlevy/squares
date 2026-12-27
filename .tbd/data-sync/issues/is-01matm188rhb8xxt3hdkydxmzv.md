@@ -3,9 +3,9 @@ type: is
 id: is-01matm188rhb8xxt3hdkydxmzv
 title: "Import Ender Bailey: s(72) <= 8.999562863581 below the 9 x 9 grid, an exact rational packing shrunk from de Winter's 90 (T-338), with a Lean 4 kernel proof at the 12-place side, ender-bailey/square-packing-results 7780952 and 50b18cd (#1467)"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 10
+version: 11
 delegate: lane-y-1227
 labels:
   - result-import
@@ -20,8 +20,12 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:07:21.368Z
-updated_at: 2026-12-27T13:39:44.079Z
+updated_at: 2026-12-27T17:30:07.825Z
 started_at: 2026-12-27T02:07:25.309Z
+closed_at: 2026-12-27T17:30:07.825Z
+close_reason: "Done: T-532 adopted as the house at 72 and regularized, merged in jlevy/squares#1471 (0405d388ba, 16:57Z 27 December 2026); deploy verified (check_published_site 11,086 of 11,086); the follow-up reply on #1467 posted at 17:29:48Z (issuecomment-8126249820), to be recorded with PR 1475's records. The drawing follow-up is think-6efc; the smaller packing found by the regularization is think-vaoh (T-533, PR 1475)."
+resolution: null
+duplicate_of: null
 ---
 Triage (stage 1) of jlevy/squares#1467 (ender-bailey, opened 2026-12-26T19:45:15Z; closed by its author at 21:15:56Z and reopened at 22:36:55Z), by lane-t-1227 under think-sy2r (coord-1225), intake pass of 27 December 2026.
 
