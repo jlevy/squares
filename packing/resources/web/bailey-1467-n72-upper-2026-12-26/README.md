@@ -35,10 +35,15 @@ No source program ran here, and the Lean project was not built.
 
 [`replay/r1467_replay.py`](replay/r1467_replay.py) reads the two retained coordinate
 files as data, under `python -I`, in about 8 seconds.
-`devtools.upper_bound_reports` has no adapter for the certificate’s format, and its
-`witness-corners` adapter refuses the source’s witness, so the program calls the same
-maintained entry points that `certify` and `sharp-controls` call (bead `think-307l`
-records the gap).
+When the packet was written, `devtools.upper_bound_reports` had no adapter for the
+certificate’s format, and its `witness-corners` adapter refused the source’s witness, so
+the program calls the same maintained entry points that `certify` and `sharp-controls`
+call (bead `think-307l` records the gap).
+Since bead `think-l4w2`, [acquisition/report.json](acquisition/report.json) declares the
+certificate to that module, which reads `source/n072/n072.cert.json` with its
+`bailey-cert-json` adapter; its `sharp-controls --check` decides the retained sharp
+controls again and finds them unchanged.
+The source’s witness is still read only by the packet program.
 
 - **Both maintained exact routes**, `sqpack.witness.exact_verify` and
   `devtools.check_rational_witness_independent`, with GMP rationals, accept the
