@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-27'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -1087,7 +1087,6 @@ issues:
     final comment, and it was closed as completed at 05:11:58Z. The deployed pages were
     not fetched from the session host, whose proxy refuses squaremath.org;
     verify-deployment checked them.
-
 - number: 411
   title: "wand125's repositories moved to wand125/square-packing (old links keep working)"
   author: wand125
@@ -1127,7 +1126,6 @@ issues:
     reported:
     - result: repository-consolidation
   close_when: The canonical source-discovery addition is merged and acknowledged from main.
-
 - number: 375
   title: 'Analytic optima of 48 recent records (s(n) bounds 3e-13 … 5e-11 below the register) and
     exact certificates for every record n ≤ 104: registration request'
@@ -1507,7 +1505,6 @@ issues:
     asymptotic-waste-bounds.yaml when it settles no count n <= 324), its
     computer-assisted lemma replayed and its argument reviewed, and the reply saying so
     is posted from main.
-
 - number: 367
   title: 'n17 sub-pattern branch and bound: a branching rule that cuts the full trees by 10–20× on
     the flagged classes, and what we are working on'
@@ -2078,7 +2075,6 @@ issues:
     no superseding entry (on the register T-374 holds the bound at 18 and T-375 at 41,
     both from other issues), no bead, and no reply in `corrects`, as the follow-up of
     20 November names none. The issue stays closed and read_through is unchanged.
-
 - number: 363
   title: "New lower bound for s(12): 7943/2000 = 3.9715 (Daniel's points re-weighted, building on
     Route B)"
@@ -2136,7 +2132,6 @@ issues:
   close_when: >-
     The s(12) certificate is confirmed or refuted and the reply saying so is posted from
     main.
-
 - number: 358
   title: 'n17: certifying two arity-7 flagged classes with the sub-pattern branch and bound'
   author: wand125
@@ -2285,7 +2280,6 @@ issues:
   close_when: >-
     The owner's call: the umbrella's open beads are closed or moved, and wand125's
     corrections are applied to the paper or answered.
-
 - number: 316
   title: >-
     s(k² − 4) = k for every k ≥ 5: registration request (external certificate + Lean
@@ -2406,7 +2400,6 @@ issues:
     T-081 stays at V0/C1. Retaining them, and the owner's decision on whether a third
     party's full replay of the producer's code moves T-081, as think-n6ga holds the
     same question for #565, are think-s4ul's; the follow-up that reports it is owed.
-
 - number: 309
   title: >-
     New lower bound for s(12): 31360/7901 = 3.969117833… (Daniel's certificate rescaled,
@@ -2458,7 +2451,6 @@ issues:
   close_when: >-
     T-078 is confirmed, which it is at V3/C3, and the reply saying so is posted from
     main.
-
 - number: 308
   title: >-
     E-green-ds7-theorem9-reported-lower (DS7 Theorem 9, Green): the published argument
@@ -2519,7 +2511,6 @@ issues:
     Triaged by lane T (think-abie): the defect is recorded on the evidence entry. The
     certificates the issue lists above G_k at k = 4 to 10 are already registered or
     queued under #281, #282 and #294.
-
 - number: 296
   title: 'T-064 (s(k² − 3) = k): an independent second checker for Valid7, with public records'
   author: wand125
@@ -2609,7 +2600,6 @@ issues:
     T-064 is confirmed (a complete replay of one Valid7 checker, a review of the
     independent checker's method and the Lean reduction built with its axiom receipt) or
     refuted.
-
 - number: 295
   title: 'T-007 (Nagamochi 2005): Lemma 1 is false; published counterexamples and replacement results'
   author: wand125
@@ -2767,7 +2757,6 @@ issues:
   close_when: >-
     The record holds the Lemma 1 defect against T-007, the values it supplies are
     re-derived, and the two replacement sources are registered or declined.
-
 - number: 294
   title: 'Linear point/segment certificates: s(101) ≥ 257/25 = 10.28'
   author: wand125
@@ -2897,7 +2886,6 @@ issues:
       confirmation: C3
       status: confirmed
   close_when: T-073 is confirmed or refuted, and the n = 82 certificate is imported and settled.
-
 - number: 282
   title: 'Mixed rectangle-measure certificates for n = 37, 65, 66, 90, 92 (after T-048): registration
     request'
@@ -3148,7 +3136,6 @@ issues:
     T-069, T-071 and T-072 are confirmed or refuted, and every later certificate posted
     here is imported and settled. The thread is a rolling request: each release is
     imported and answered on its own.
-
 - number: 281
   title: 'Rectangle-density lower bounds raised since T-046 (34 counts in n = 19…95): registration
     request'
@@ -3215,7 +3202,6 @@ issues:
   close_when: >-
     T-068 is confirmed or refuted at all 34 counts. Counts that pass move to replayed
     entries, as T-045 and T-070 did for T-046; add each such entry to this result.
-
 - number: 280
   title: 'Exact value s(59) = 8 (k = 8 of the k² − 5 series): registration request (external certificate)'
   author: wand125
@@ -3260,7 +3246,6 @@ issues:
     1ebd4845 (s(45) = 7) and 781afb3b (s(21) = 5) name this issue. Each is recorded on its
     entry's report evidence from the wand125-record-updates-2026-10-04 packet; no rung
     moves and nothing new was run here, so no reply is owed.
-
 - number: 279
   title: 'Exact value s(77) = 9 (k = 9 of the k² − 4 series): registration request (external certificate)'
   author: wand125
@@ -3300,7 +3285,6 @@ issues:
     (s(21) = 5) name this issue. Each is recorded on its entry's report evidence from the
     wand125-record-updates-2026-10-04 packet; no rung moves and nothing new was run here,
     so no reply is owed.
-
 - number: 256
   title: 'Exact value s(60) = 8 (corollary s(61) = 8): registration request (external certificate)'
   author: evand
@@ -3371,7 +3355,6 @@ issues:
     (9024.2 seconds), corrects the stale README import description, and prints the built zmx2.rs
     source hash beside the historical pin. This records the source explanation; no new census replay,
     source-equivalence decision or assurance promotion was performed.
-
 - number: 247
   title: 'New exact lower bound for s(11): 3.875000003875... with reproducible certificate'
   author: XiaoLiaoShe
@@ -3439,7 +3422,6 @@ issues:
     A correction is posted: the result is T-061, not T-058, at V3/C3, and superseded by
     T-060. Nothing the authors asked for is then queued; the revised Zenodo record they
     offered can be retained without the issue open.
-
 - number: 238
   title: 'Exact values s(21) = 5 and s(32) = 6: registration request (external certificates)'
   author: evand
@@ -3616,7 +3598,6 @@ issues:
     executed wrapper check. The follow-up of 31 October (issuecomment-6539480052) reports them and
     the
     unchanged standing of T-051, T-052 and T-063.
-
 - number: 227
   title: 102 and 103
   author: franciscouzo
@@ -3694,7 +3675,6 @@ issues:
     repository without an issue, as T-092 (think-ipbg), which supersedes T-056 at n =
     208, 209, 228, 263, 272, 303 and 306. No result this issue reports maps to it, so the
     follow-up of 5 October that told the author is recorded against T-056 alone.
-
 - number: 170
   title: Four weighted fractional certificates for n = 26, 29, 39, 40, accepted by 
     `sqpack.fractional.certificate.verify`
@@ -3731,7 +3711,6 @@ issues:
   close_when: >-
     Closed by its author on 25 September. A late reply stating T-044 at V3/C3 is owed and
     keeps it closed.
-
 - number: 401
   title: '18 new packings below record for n = 108–303 (s(n) bounds 4.8e-4 to 7.6e-3 below the reported
     side; updated 2026-10-07): registration request'
@@ -34110,7 +34089,6 @@ issues:
     result, is not this issue's and is not recorded under reported. It reads no comment into
     the record, so `read_through` stays at the final reply. It says that the issue stays
     closed and that the follow-up brings what the record says up to date.
-
 - number: 958
   title: 's(157) below 13 and a new s(132): two pinwheel packings: registration request'
   author: JoostdeWinter
@@ -41539,7 +41517,6 @@ issues:
     which Chilton CSV started the search or whether its 305 rows were T-309. These answers do
     not settle that provenance. The four additional claim rows remain on think-rbyl
     independently of the original certificate's registration and review.
-
 - number: 1055
   title: 'Raised lower bound for n = 20: s(20) > 99/20 = 4.95'
   author: JoostdeWinter
@@ -41759,7 +41736,6 @@ issues:
     December, read into the record after the import reply of 11 December, restating
     T-381 at V3/C3, confirmed, and the four unregistered results with think-6ul3 and
     think-guls as their owners.
-
 - number: 1060
   title: 'Raised lower bounds for 166 counts, including s(129) > 11.49685 and s(318) > 17.97459518711171'
   author: JoostdeWinter
@@ -49369,8 +49345,11 @@ issues:
     teams report shorter sides at six of the counts without public coordinates. Three
     comments by the author on 16 December (09:02:47Z, 10:15:56Z and 17:44:49Z)
     replace the packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller
-    stated sides, in the same folder at later commits.
-  read_through: '2026-12-25T16:40:37Z'
+    stated sides, in the same folder at later commits. His comment of 26 December asks
+    that 735, 912 and 978 be left out of the joint upload, shorter packings being in
+    #1365, #1369 and #1362, that the eight pinwheels carry the credits of his comment of
+    23 December, and that only the latest version at each count be recorded.
+  read_through: '2026-12-26T12:38:23Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49465,7 +49444,9 @@ issues:
       blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
       partition, which names this count at 4d837b77. A later report states a smaller side
       here, #1365 at 27.596043116632; the report-order ledger decides at stage 3 which is
-      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      recorded. The author's comment of 26 December asks that this count be left out of
+      the joint upload, the shorter packing being in #1365; whether it is left out is the
+      owner's. Credit, the kind of the result, the Kaggle comparison, the retention and
       licence of the inputs and whether an earlier version is recorded stay open for the
       owner in think-8f45.
     queued: true
@@ -49503,9 +49484,12 @@ issues:
       (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
       passes, the last at 4d837b77) found every version valid on both exact routes, with no
       blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. A later report states a smaller side
-      here, #1369 at 30.687510516320; the report-order ledger decides at stage 3 which is
-      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
+      partition, which names this count at 4d837b77. Later reports state smaller sides
+      here, #1362 at 30.687609589453 and #1369 at 30.687510516320, each of which a stage
+      4 review on main checked exactly; the report-order ledger decides at stage 3 which
+      are recorded. The author's comment of 26 December asks that this count be left out
+      of the joint upload, the shorter packing being in #1369; whether it is left out is
+      the owner's. Credit, the kind of the result, the Kaggle comparison, the retention and
       licence of the inputs and whether an earlier version is recorded stay open for the
       owner in think-8f45.
     queued: true
@@ -49544,9 +49528,13 @@ issues:
       (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
       passes, the last at 4d837b77) found every version valid on both exact routes, with no
       blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Credit, the kind of the result, the
-      Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
+      partition, which names this count at 4d837b77. A later report states a smaller side
+      here, #1362 at 31.748891296977, which a stage 4 review on main checked exactly; the
+      report-order ledger decides at stage 3 which is recorded. The author's comment of 26
+      December asks that this count be left out of the joint upload, the shorter packing
+      being in #1362; whether it is left out is the owner's. Credit, the kind of the
+      result, the Kaggle comparison, the retention and licence of the inputs and whether an
+      earlier version is recorded stay open for the owner in think-8f45.
     queued: true
     bead: think-31o1
   - key: n999-upper
@@ -49589,6 +49577,28 @@ issues:
       version is recorded stay open for the owner in think-8f45.
     queued: true
     bead: think-31o1
+  asks:
+  - what: Leave out 735, 912 and 978 from this issue in the joint upload
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
+    bead: think-8f45
+    note: >-
+      Whether these three counts are left out of the batched publish, and how the report
+      order treats them, is the owner's question; nothing is decided here.
+  - what: Use the credits of the comment of 23 December for the eight pinwheels
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
+    bead: think-8f45
+    note: >-
+      Which credit line the import carries at the eight pinwheel counts is the owner's
+      question; nothing is decided here.
+  - what: Record only the latest version at each count
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
+    bead: think-8f45
+    note: >-
+      Whether any earlier version is recorded is the owner's question; nothing is decided
+      here.
   beads: [think-8f45, think-uq5s]
   answer_bead: think-8f45
   replies:
@@ -49937,6 +49947,43 @@ issues:
     the eleven counts as not registered, queued in think-31o1's batched publish, with
     the owner's questions in think-8f45. It states no rung, so the rungs the
     confirmation stated stand.
+
+    The author's comment of 26 December 2026 (12:38:23Z, issuecomment-8093157625), read
+    on 27 December 2026 (think-8f45, lane-q-1227, under think-sy2r); read_through moves to
+    it. It reads in full: "For the joint upload, please leave out 735, 912 and 978 from
+    this issue. Shorter packings are now in #1365, #1369 and #1362. The other eight are
+    pinwheels. Please use the credits in my comment of 23 December. Only the latest
+    version of each needs to be recorded." It reports no result, states no side and
+    carries no attachment. Its three requests are entered as queued asks on think-8f45,
+    as #1449's request to record two accounts as one author was (think-9g32): unlike the
+    comment of 25 December, which asked about the state of the publish and which a reply
+    answered, they ask what the record holds, which is the owner's. Against the record,
+    as facts. "The joint upload" is think-31o1's batched publish of the n = 325 to 1024
+    partition, which has not run: packing/storage/published-partitions.yaml still pins
+    corpus/n-325-1024/witnesses/v1 at 8df48af792. At 735, #1365 (opened by the account
+    JoostdeWinter641 on 22 December, queued on think-zp5u) states 27.596043116632,
+    0.002666752667 below this issue's 27.598709869299; whether JoostdeWinter641 and
+    JoostdeWinter are recorded as one author is the owner's (think-9g32). At 912, #1369
+    (cubres, 22 December, think-odhd) states 30.687510516320, 0.000484636697 below this
+    issue's 30.687995153017, and #1362 (the author's pointer of 21 December to public
+    packings by others, think-31o1) holds 30.687609589452831256783893, 0.000385563564
+    below it; the reviews merged in pull requests 1376 and 1392 checked both exactly. At
+    978, #1362 holds 31.748891296976607604211704, 0.000022286450 below this issue's
+    31.748913583427, which the review merged in pull request 1392 checked exactly
+    (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md).
+    The not_registered of n912-upper and n978-upper did not name #1362 and now do, and
+    those of the three counts name the ask. "The credits in my comment of 23 December" are
+    those of issuecomment-8001339181, read above: question (a). "Only the latest version
+    of each" bears on question (g), whether any earlier version is recorded, at the six
+    counts whose packings the comments of 16 December replaced. Leaving out three counts
+    and recording only the latest versions bear on the owner's rule of 14 October that
+    each report in order is recorded while it is stronger than the last; the nearest
+    answers are think-8m4k's of 23 October (a watched certificate its author withdrew from
+    an issue, claiming a lower file later, is not a report) and the question open on #847,
+    whether a deposit its author asked to be ignored still counts as a report, and neither
+    is applied here. No result, side, verification or triage state changes. A reply is
+    owed after the pull request that carries this read merges, giving the three asks as
+    queued for the owner; think-8f45 carries it.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -52823,7 +52870,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-25T19:49:35Z'
+  read_through: '2026-12-26T10:24:48Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52844,6 +52891,28 @@ issues:
     - T-465
     validation:
     - think-94pq
+  - key: review-answers-v1-1-2026-12-26
+    claim: >-
+      The author's comment of 26 December 2026 answers the four questions of the stage 4
+      review: tag v1.0 marks the reviewed revision d0f86062 and the MIT licence was added in
+      c3952fcc; version 1.1 (88a67e21, tag v1.1) removes the memory limits from the Lean
+      check, Global.AllMasks having needed 4.9 GB on Linux; lean/candidates.py, now in the
+      repository, writes ContactData.lean and DualData.lean from the contact rows in stress.py
+      and the multipliers in proof/stress.json; and the row numbers in proof/stress.json start
+      at 0 and follow the order of contactHints. It states that the Lean proof files are those
+      of the reviewed revision, that the full check of version 1.1 passed on Linux with all 27
+      evaluations returning true and the same 30 axioms, and that both C++ programs reproduced
+      the published ledgers.
+    source: https://github.com/jlevy/squares/issues/1357#issuecomment-8090726845
+    not_registered: >-
+      No new bound or value: answers to the review's questions and a second complete build by
+      the author, both about T-465, whose stage 4 review on main read the proof and, with its
+      addendum of 24 December, replayed all 27 evaluations, each returning true. Read here
+      from the repository, running nothing: tag v1.0 is d0f86062, tag v1.1 is 88a67e21, and
+      no Lean file differs between them. Whether the second build and the answers become an
+      evidence update on T-465 is think-94pq's.
+    queued: true
+    bead: think-94pq
   beads:
   - think-94pq
   - think-9s5t
@@ -52903,6 +52972,10 @@ issues:
       position: current
     corrects:
     - https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
+    outdated:
+    - 'that replaying the remaining 18 of the 27 decide +native evaluations was still queued for
+      T-465; the addendum of 24 December 2026 to the stage 4 review (#1409) reports all 18
+      replayed, each returning true, as the author''s comment of 26 December points out'
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53111,7 +53184,70 @@ issues:
     FFMeat has since added an MIT licence at c3952fcc, which the record gives as T-465''s
     licence, and no rung, status or bound moves. The reply as recorded is the edited one.
     The final reply''s statement of the step is marked outdated, and this follow-up names
-    that reply in corrects.'
+    that reply in corrects.
+
+    The author''s comment of 26 December 2026 (10:24:48Z, issuecomment-8090726845), the first
+    since the follow-up of 25 December, read on 27 December 2026 by lane-s-1227 (under
+    think-sy2r); read_through moves to it, and it is mapped as review-answers-v1-1-2026-12-26,
+    queued on think-94pq. As it states: it answers the four questions for the author of the
+    stage 4 review. 1: "Tag `v1.0` marks the reviewed revision `d0f86062`. The MIT licence was
+    added in `c3952fcc`." 2: "Version 1.1 (`88a67e21`, tag `v1.1`) removes the memory limits
+    from the Lean check. `Global.AllMasks` needed 4.9 GB on Linux." 3: "`lean/candidates.py`
+    is now in the repository. It writes `ContactData.lean` and `DualData.lean` from the
+    contact rows in `stress.py` and the multipliers in `proof/stress.json`." 4: "Yes. The row
+    numbers in `proof/stress.json` start at 0 and follow the order of `contactHints`." Then:
+    "The Lean proof files are the same as in the reviewed revision. The full check of version
+    1.1 passed on Linux: all 27 evaluations returned `true`, and the final theorem has the
+    same 30 axioms. Both C++ programs reproduced the published ledgers." And: "The review
+    addendum of 24 December reports that the remaining 18 evaluations also returned `true`.
+    The comment of 25 December still lists them as queued." It reports no new result and
+    asks for nothing.
+
+    Checked against the repository, from a bare clone made at 02:00Z on 27 December, running
+    nothing. The head, by `git ls-remote` at 02:00:35Z, is
+    88a67e21ef5fb26ed8111cec418ac49975413746 (10:24:22Z on 26 December 2026, "Version 1.1: no
+    memory or job limits, candidates.py, second full run on Linux", with a Co-Authored-By
+    trailer naming Claude Opus 5.6), one commit past c3952fcc; tags v1.0 and v1.1 are
+    lightweight tags on d0f86062 and 88a67e21. From c3952fcc it changes 13 files, 283 lines
+    added and 164 removed: it adds lean/candidates.py (119 lines, "This script has no proof
+    authority"); removes -M2200 and -M3800 from lean/check.py and lean/finite.py and the cap
+    of four jobs from verify.py and audit/run.py; updates the source fingerprint in
+    audit/audit_release.py; replaces results/lean-full.txt with a full run on Linux x86-64
+    (Lean 4.36.0 at 611c117b, Mathlib fc4f59e5; "PASS. full rebuild of 116 modules. Replayed
+    114 modules. Native evaluations 27 elapsed 44869.34 seconds") and updates
+    results/README.md, verification.json, artifacts.json and SHA256SUMS; and deletes
+    results/wall-time.txt. By `git diff --name-only` no .lean file differs from the pin
+    d0f86062 to 88a67e21, and proof/ and solver/ are the same trees. The new results/README.md
+    says the six generated C files of this build equal those of the first build on another
+    processor and system, and that both C++ programs ran completely on Linux with GCC 13.3.0,
+    their ledgers byte for byte the published ones.
+
+    As facts against main at 8df48af792. The review document''s Questions for the Author are
+    the four the comment answers. The author''s last point holds: the follow-up of 25 December
+    lists "Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h)" among
+    what is still queued, rendered from T-465''s next_rung, which still says so, while the
+    review''s addendum of 24 December (#1409) reports all 18 replayed and returning true;
+    the 24 December note above records the same staleness in T-465''s text. That statement is
+    marked outdated on the follow-up. No rung, status, bound or credit moves, and nothing of
+    the source is retained. A follow-up is owed after the merge of the pull request that
+    carries this note (stage 7): it is drafted on think-94pq, should not repeat the 18 as
+    queued, and is posted only once main says the same; whether T-465''s next_rung, claim and
+    evidence entries change, and whether the second build becomes an evidence update, are
+    think-94pq''s and the owner''s, and this note decides neither.
+
+    Later on 27 December 2026, by lane-s-1227 at the intake coordinator''s direction (think-sy2r),
+    as the import lane the addendum leaves its entries to: T-465''s claim, composition,
+    unfinished_confirmations and next_rung now say that the addendum replayed the remaining 18
+    evaluations, all 18 returning true, at a measured 14.97 CPU-hours, that all 27 were computed
+    within one run and Lean''s axiom report for the top theorem names the same 30 names as the
+    producer''s, and that V3/C3 would need the owner''s disposition on compiled decide +native
+    evaluations, with whether a second route is wanted first, and an evidence entry for that
+    replay; V4/C4 a second adversarial review and a human oversight record, as before. Both
+    evidence entries, the case record for 28 and the coverage and bibliography notes carry dated
+    text to the same effect, and a T-465 notes paragraph records the change. No rung, status,
+    significance, bound or credit moves; whether the rung moves now is the owner''s, on think-94pq.
+    Whether the author''s second build of 26 December becomes an evidence update stays
+    think-94pq''s.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -57285,7 +57421,6 @@ issues:
     to it. Its text is `check_requests --draft 1402` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reasons this entry records for the
     two results, not registered and queued on think-kyu0.
-
 - number: 1405
   title: 'Exact value s(521) = 23 via a finite covering certificate: registration request'
   author: Tessera868
@@ -58978,11 +59113,13 @@ issues:
     Karimi accepted that credit, set out what he claims as new and asked whether three
     materials would do for registration, and de Winter agreed to the note's inclusion.
     That evening Karimi pointed, for information, to a Zenodo preprint on seven unit
-    squares in a golden rectangle, which is outside the record's scope and asks nothing.
+    squares in a golden rectangle, which is outside the record's scope and asks nothing;
+    on 26 December he asked whether it could be recorded as an out-of-scope result with a
+    note on its implication for s(7), or where else.
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-26T01:11:11Z'
+  read_through: '2026-12-26T19:32:52Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -59026,7 +59163,9 @@ issues:
       Outside the record's scope, which is s(n), the least side of a square that holds n
       unit squares: this container is a rectangle. Read for a square of side H, which
       lies inside that rectangle, it would give only s(7) > 2.449, below the s(7) = 3
-      the record holds (T-086), so nothing is queued and nothing was checked.
+      the record holds (T-086), so it does not raise the record's lower bound on s(7).
+      It is recorded here, out of scope, with that implication; nothing is queued and
+      nothing was checked.
     queued: false
   beads: [think-52j2]
   answer_bead: think-52j2
@@ -59213,6 +59352,51 @@ issues:
     The project's follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941), owed for Karimi's comment of 22:36:06Z as the paragraph above says, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
     9c71cc828f, the merge of pull request 1456, was verified (check_published_site,
     11,066 of 11,066); read_through moves to it, and that follow-up is no longer owed. As posted, its text was `check_requests --draft 1440` as rendered on main at 9c71cc828f, unedited. It reports the body's claim and de Winter's one-page proof (issuecomment-8044767420), both queued on think-52j2 with their questions the owner's, and the third result, read in from Karimi's comment of 25 December, issuecomment-8078084701, the golden-rectangle bound, as outside the record's scope with the reason. Review A2 of pull request 1457 found that neither reply had answered Karimi's question of 12:05:31Z on 25 December, whether his three materials would be sufficient for registration, which the note above from review B3 of pull request 1445 says a reply answers. The follow-up was edited at 01:36Z on 26 December, with a visible note, to add one paragraph answering it: that is not decided here; whether and how the claims are registered, with their kind, novelty and credit, is the owner's question (think-52j2), and nothing has been decided. Nothing else in it changed, and no reply is owed for the question now.
+
+    Karimi's comment of 26 December 2026 (19:32:52Z, issuecomment-8101477560), the issue's
+    tenth, read at 01:58:10Z on 27 December (think-52j2, lane-t-1227, under think-sy2r);
+    read_through moves to it. It answers the follow-up of 01:11:11Z, which reported the
+    golden-rectangle statement as outside the record's scope. On the result: "I am not
+    claiming a complete proof. What I have is a certified interval of width 10^{-3} for
+    the relevant quantity, together with exact rational certificates and reproducible
+    code", with the remaining gap "estimated to take about three years" of computation at
+    his resources. He accepts that "it is not an s(n) result in the strict sense", and
+    says "the result has a direct implication for the lower bound on s(7): it gives a
+    certified bound that improves the current recorded lower bound". He asks "whether this
+    can be recorded as an out-of-scope result with implications for s(7), similar in
+    spirit to the treatment suggested for #1228, rather than as a main s(n) result", and
+    "for guidance on the correct format and venue": "1. Is it appropriate to record this
+    as an out-of-scope result with a note on its implication for s(7)? 2. If not, what
+    precise ask or format would make it actionable for this project? 3. If this tracker
+    is not the right place, where would you recommend recording such rectangle-based
+    certified bounds?" He says "I am not asking you to verify the mathematics or to
+    endorse the result", and invites anyone with the computing resources to close the
+    gap with him. Its pointer to the materials reads "[insert Zenodo DOI / GitHub link]",
+    a placeholder left unfilled; the DOI of his comment of 25 December is
+    10.5281/zenodo.25641875. It gives his ORCID again, carries no attachment, states no
+    side and reports no new result.
+
+    Against the record, as facts. The record holds s(7) = 3 (packing/frontier/n-007.md,
+    T-086), so its lower bound on s(7) is 3. A square of side H lies inside the golden
+    rectangle of height H, so the certified H > 2.449 gives only s(7) > 2.449, which
+    raises no bound the record holds; the comment's statement that it improves the
+    recorded lower bound is not what the record says. On his first question, the record
+    already does what it asks: the statement is entered under results as
+    seven-squares-golden-rectangle, with queued false, and its not_registered gives the
+    implication for s(7), as #1228's entry does with its rectangle theorem
+    (half-integer-rectangles); this read adds to it that the record's lower bound is not
+    raised. His second and third questions, whether a result outside the scope of s(n)
+    could be recorded in some other form here, what ask would make it actionable, and
+    where else such bounds could go, are not this pass's to answer: they are the owner's,
+    put on think-52j2 and not decided. Nothing is entered as an ask, as with his question
+    of 25 December, since a reply answers it. No claim, triage, pricing or bead changes,
+    and nothing was fetched.
+
+    Reading the comment into this entry owes the issue a follow-up after the pull request
+    that carries it merges (stage 7), drafted on think-52j2 and rendered from main with
+    `check_requests --draft 1440`. `check_requests --report` lists none due, since
+    replies_due returns nothing for an issue whose triage is pending once it has a reply,
+    so this note and think-52j2 carry it. Nothing was posted.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -60321,9 +60505,13 @@ issues:
     asa20261224/squares-k2-minus-9 at 34762ab8fe3381e00acc0c5625812952dcd6c756 (MIT), with
     Claude Opus 5.6 disclosed as the author of the mathematics and code. It continues
     #1399, which it implies for k ≥ 34. Every count is above 1024, where the record holds
-    no case; main holds only lower bounds below k for k² − 9 and the grid above. Triage is
-    pending: nothing is retained, built or registered.
-  read_through: '2026-12-25T19:49:35Z'
+    no case; main holds only lower bounds below k for k² − 9 and the grid above. A comment
+    of 26 December extends the theorem to every k ≥ 32 at
+    fe374ed5898eb224bfd5237345328c46210ced64, with the new single sides s(1015) = 32, at a
+    count of the published partition, and s(1080) = 33, and adds a computer-assisted limit
+    of single covering measures. Triage is pending: nothing is retained, built or
+    registered.
+  read_through: '2026-12-26T05:45:42Z'
   results:
   - key: exact-family-k2-minus-9-k34-onwards-lean
     claim: >-
@@ -60340,6 +60528,42 @@ issues:
       the credit, the scope of a family whose every count is above 1024, its relation to
       #1399, which waits on the owner at triage (think-bqrb), and the order against
       Karakuş's earlier statement for k ≥ 4030 are the owner's (think-o9hf).
+    queued: true
+    bead: think-o9hf
+  - key: exact-family-k2-minus-9-k32-onwards-lean
+    claim: >-
+      s(k² − 9) = k for every integer k ≥ 32, the theorems SqCover.main and
+      SqCover.main_range now stated from k = 32 with the same names and definitions, so
+      that s(1015) = 32 and s(1080) = 33 are new single sides, by two further measures on
+      the k by k container (certificates/cover_k32.txt and cover_k33.txt, with k² less the
+      mass 9.000179555… and 9.000501288…), the five measures of the first version
+      unchanged; the main theorem now rests on 158 native_decide evaluations, nanoda 0.4.31
+      accepting it with them as additional axioms, and the C program in exact integers is
+      stated to leave no open box for the two new measures.
+    source: https://github.com/jlevy/squares/issues/1450#issuecomment-8085842285
+    not_registered: >-
+      Triage is pending. The source is pinned at the comment's commit and not retained, and
+      nothing has been built or run here. The owner's questions are those of the first
+      result, and the scope now includes 1015, a count of the published partition up to
+      1024, where #1402 and #1421 claim lower bounds below 32 (think-o9hf, think-kyu0,
+      think-pryh).
+    queued: true
+    bead: think-o9hf
+  - key: single-measure-cover-limits
+    claim: >-
+      For (k, c) = (5, 5), (7, 6), (9, 7) and (10, 7), with (4, 4) as a test, no
+      nonnegative measure on the open k by k container that gives every closed unit square
+      at least 1 has total mass below k² − c, so that no single such measure can prove s(k²
+      − c) = k there, the open cases n = 74 and n = 93 among them: by weighted families of
+      unit squares that cover no point with total weight above 1, checked in integers by
+      limits/verify_packing.c (LIMIT.md). It is not in Lean, and it is stated to say
+      nothing about the value of s(n) itself.
+    source: https://github.com/jlevy/squares/issues/1450#issuecomment-8085842285
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been run
+      here. It bounds a method, not s(n). Whether it is registered before its checker is
+      audited (think-6vw5), its relation to Evan Daniel's earlier limit at side 4, and the
+      credit are the owner's (think-o9hf).
     queued: true
     bead: think-o9hf
   beads: [think-o9hf]
@@ -60509,6 +60733,85 @@ issues:
     unedited. It says triage is pending and gives the reason this entry records for the one
     result, not registered and queued on think-o9hf, with the owner's questions in words
     and the wait on #1399 (think-bqrb).
+
+    Added on 27 December 2026 (lane-r-1227, under think-sy2r and coord-1225): the author's
+    comment of 05:45:42Z on 26 December (issuecomment-8085842285), the issue's only
+    comment besides the acknowledgement, read in as two results; read_through moves to it.
+    Its pin, asa20261224/squares-k2-minus-9 at fe374ed5898eb224bfd5237345328c46210ced64
+    (05:44:02Z on 26 December, "Statement and proof document for every k >= 32; limits of
+    the method; checksums"), is the head by `git ls-remote` at 01:59Z on 27 December, 11
+    commits past 34762ab, all authored by asa20261224 between 05:38:37Z and 05:44:02Z
+    (dated at +09:00), none with a co-author trailer. They add 67 files and change 10: they
+    add certificates/cover_k32.txt and cover_k33.txt with their copies under
+    lean/certificates/, 38 files under lean/SqCover/K32 and K33, Main32.lean and
+    Main33.lean, LIMIT.md, limits/ (verify_packing.c of 163 lines, test_packing.py, the
+    families for K = 4, 5, 7, 9 and 10 and their logs), the C logs for k = 32 and 33 and
+    two agreement logs; and change PROOF.md, README.md, SHA256SUMS, Main.lean,
+    lean/axioms.txt, lean/build.log, the nanoda input and log, lean/README.md and
+    exact/agree.py. exact/verify_exact.c is unchanged, and so are the five certificates of
+    the first version, as the comment says. The tree holds 271 files, 14,582,384 bytes; all
+    270 lines of SHA256SUMS hold against a copy of the pin, and a grep of the 200 Lean files
+    finds no sorry or admit and no axiom declaration. lean/axioms.txt has isLeast_of_tests
+    and isLeast_large on propext, Classical.choice and Quot.sound alone, and main on those
+    three and 158 computations, among them massOK for T32 at 1015 and T33 at 1080. Read:
+    the comment, LIMIT.md, PROOF.md's tables, lean/axioms.txt, lean/build.log and the
+    closing lines of the new C and limits logs. Nothing retained, built or run.
+
+    The comment, as stated and not checked. SqCover.main (k : ℕ) (hk : 32 ≤ k) and
+    main_range now hold from 32, with the same names and definitions. k² less the mass is
+    1358981608/150994944 = 9.000179555681… at k = 32 and 1359030188/150994944 =
+    9.000501288308… at k = 33; each new side takes 17 Lean searches, 6.1 and 6.8 hours added
+    up; the C program computes 2,502,377,950 and 2,314,260,669 bounds with no open box, in
+    3,612 s and 5,366 s by its logs; and the tests against exact rationals (10,000 boxes
+    each, no violation) and the comparison of the two checkers on 12 changed certificates
+    were repeated for the two new ones. The second result, in LIMIT.md: for (K, c) = (4, 4),
+    (5, 5), (7, 6), (9, 7) and (10, 7), every cover of the open K by K container has mass at
+    least K² − c, by families of unit squares each spread uniformly over a small box, with
+    their coverage at most 1 checked by branch and bound in integers (7,771 to 53,382
+    families, 179,524 to 4,598,496 cells, 412 s to 3,850 s by the logs), the duality lemma
+    proved by hand, and limits/test_packing.py sampling the coverage in double precision and
+    damaging each file five ways. "This part is not in Lean." Its K = 4 line is weaker than
+    Evan Daniel's limit at side 4 (no weighted cover of [0, 4]² below 12.2688, in the
+    retained evand-square-packing packet), which LIMIT.md credits as the idea; it likens its
+    averaging to Karakuş's dual averaging and found no such statement for K ≥ 5. The
+    method, lineage and suggested credit are as in the issue, and the comment repeats that
+    nothing is peer reviewed, the compiler is trusted for the evaluations and nobody else
+    has rerun the checkers.
+
+    What changes against main, as facts. The theorem now reaches 1015 = 32² − 9, a count of
+    the published partition (325 to 1024), open on main with both lower lanes Hosono's
+    T-180 at 31.906703133320 and the grid above; and 1080 = 33² − 9, beyond 1024. By
+    main_range the new counts are 1015, 1016, 1080 and 1081, of which 1016 and 1081 are k²
+    − 8 and #1399's (think-bqrb). At 1015 it bears on two open lower bounds: #1402's s(1015)
+    > 31.945913 (Tessera868, 23 December, think-kyu0), and #1421's s(1015) > 31.962850 with
+    its general bound s(k² − 9) > k − 1/(2(k − 19.10)) for k ≥ 30 (de Winter, 24 December,
+    think-pryh, conditional on #1399's covering inequality). The equality would be stronger
+    than both and contradicts neither, each being below 32; both were reported earlier, and
+    the report-order rule decides upper bounds, not this. For k = 32 and 33 it is likewise
+    stronger than the rows of T-458 and T-462 at d = 9, whose registered counts, 832 to 953,
+    it does not reach. Karakuş's held statement from k ≥ 4030 still stands at his head
+    5debee2 (docs/grid-deficiency.md and docs/verification.md, by `git grep`), so the order
+    question there is unchanged (think-c2ve). The second result states no value of s(n);
+    the register's kind for a limit of a method is method-limit (T-003, T-058).
+
+    Pricing, from the source's figures: the Lake times of the 128 searches in lean/build.log
+    now sum to 187,563 s, 52.1 hours, 46,147 s of them for k = 32 and 33; the C program for
+    k = 32 and 33, 8,978 s of wall with OpenMP on a thread count not given; limits/, 8,076 s
+    of wall for its five runs. A Lean replay is of the order of 40 to 55 CPU-hours, which
+    this pass, with no compute cap set, does not start.
+
+    A reply is owed: the comment was read in on 27 December, after the acknowledgement of
+    25 December, so the next follow-up, drafted from main once the pull request that
+    carries this note merges, gives the two new results. check_requests --report does not
+    count it due, because replies_due returns nothing for an issue whose triage is pending
+    once it has a reply, so this note and think-o9hf carry it.
+
+    Open for the owner in think-o9hf, added to the questions above and not decided: the
+    scope of a family whose first count, 1015, is now inside the published partition, with
+    1016 and 1081 #1399's; what is recorded at 1015 against #1402's and #1421's earlier,
+    smaller bounds (think-kyu0, think-pryh); the replay, now 158 evaluations; and the
+    limit of single measures, whether and how it is registered and before or after
+    verify_packing.c is audited (think-6vw5), with Daniel's earlier limit at side 4.
 - number: 1453
   title: 'Larger lower bound for 315: s(315) > 17.936279'
   author: JoostdeWinter
@@ -60764,8 +61067,12 @@ issues:
     layer of 55 squares inserted, the 704 is that 759 with a layer removed, and the 966
     starts from samanyu1808's public 904 with a layer of 62 inserted. Kaggle team scores
     whose coordinates are not public are shorter at all three counts. Triage is pending:
-    nothing is retained, checked or registered.
-  read_through: '2026-12-26T01:11:08Z'
+    nothing is retained, checked or registered. His comment of 26 December replaces the
+    three packings with shorter ones in the same folder at a later commit, bf0abe9, states
+    s(704) ≤ 26.954730210327, s(759) ≤ 27.964510886106 and s(966) ≤ 31.562661445573,
+    says jazivxt's public packing of 704 of the same day has the same side to within
+    1e-11, and corrects the Kaggle teams.
+  read_through: '2026-12-26T09:52:29Z'
   results:
   - key: n704-upper-bound
     claim: >-
@@ -60778,12 +61085,17 @@ issues:
       optimized again.
     source: body
     not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. The order against a Kaggle score without public coordinates; credit
-      for a packing that descends, through the 759, from prvsiyan's public 704; whether it
-      is a new packing or a refinement of that 704, which the record does not hold; the
-      licences and retention; and the path into the n = 325 to 1024 partition are the
-      owner's (think-yvvo).
+      Triage is pending. The author's comment of 26 December (09:52:29Z) replaces this
+      count's certificate and witness and states s(704) ≤ 26.954730210327 (rounded up at
+      12 places), 0.000756 below the side above, which is the issue body's; it says
+      jazivxt's public packing of 26 December has the same side to within 1e-11, and gives
+      the Kaggle per-puzzle leaderboard's best as 26.954711874243 (Sunstone North Lab). The
+      source is pinned and not retained, and neither certificate has been checked here.
+      The order against a Kaggle score without public coordinates and against jazivxt's
+      public packing; credit for a packing that descends, through the 759, from prvsiyan's
+      public 704; whether it is a new packing or a refinement of that 704, which the record
+      does not hold; the licences and retention; and the path into the n = 325 to 1024
+      partition are the owner's (think-yvvo).
     queued: true
     bead: think-yvvo
   - key: n759-upper-bound
@@ -60797,11 +61109,15 @@ issues:
       inserting one layer of 55 squares, then searched and optimized again.
     source: body
     not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. The order against the same author's earlier 759 of #1418 (think-d0nk)
-      and against a Kaggle score without public coordinates; credit for a packing built on
-      prvsiyan's public 704; the kind of the result; the licences and retention; and the
-      path into the n = 325 to 1024 partition are the owner's (think-yvvo).
+      Triage is pending. The author's comment of 26 December (09:52:29Z) replaces this
+      count's certificate and witness and states s(759) ≤ 27.964510886106 (rounded up at
+      12 places), 0.000005 below the side above, which is the issue body's, and gives the
+      Kaggle per-puzzle leaderboard's best as 27.962342769010 (Tyler Vigen). The source is
+      pinned and not retained, and neither certificate has been checked here. The order
+      against the same author's earlier 759 of #1418 (think-d0nk) and against a Kaggle
+      score without public coordinates; credit for a packing built on prvsiyan's public
+      704; the kind of the result; the licences and retention; and the path into the n =
+      325 to 1024 partition are the owner's (think-yvvo).
     queued: true
     bead: think-yvvo
   - key: n966-upper-bound
@@ -60816,11 +61132,15 @@ issues:
       squares within 0.12 of a position of that 904 after alignment.
     source: body
     not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. The order against a Kaggle score without public coordinates; credit
-      for a packing built on samanyu1808's public 904 and the improvements of others; the
-      kind of the result; the licences and retention; and the path into the n = 325 to
-      1024 partition are the owner's (think-yvvo).
+      Triage is pending. The author's comment of 26 December (09:52:29Z) replaces this
+      count's certificate and witness and states s(966) ≤ 31.562661445573 (rounded up at
+      12 places), 0.000498 below the side above, which is the issue body's, and gives the
+      Kaggle per-puzzle leaderboard's best as 31.561880578259 (Cats and boxes). The source
+      is pinned and not retained, and neither certificate has been checked here. The order
+      against a Kaggle score without public coordinates; credit for a packing built on
+      samanyu1808's public 904 and the improvements of others; the kind of the result; the
+      licences and retention; and the path into the n = 325 to 1024 partition are the
+      owner's (think-yvvo).
     queued: true
     bead: think-yvvo
   beads: [think-yvvo]
@@ -61036,3 +61356,1948 @@ issues:
     source is pinned and not retained, nothing has been checked here, and the order of the 759 against #1418's (think-d0nk), the order against Kaggle scores without public coordinates, credit for packings built on
     public ones, the kind, the licences and retention, and the path into the n = 325 to
     1024 partition are the owner's (think-yvvo).
+
+    The author's comment of 26 December 2026 (09:52:29Z, issuecomment-8090153558), read
+    on 27 December 2026 (think-yvvo, lane-q-1227, under think-sy2r); read_through moves to
+    it. It says: "I have replaced the three packings in the folder with shorter ones.
+    Please use these for this issue." Its table gives the issue's side, the new side
+    rounded up and the gain: 704, 26.955486382570, 26.954730210327, 0.000756; 759,
+    27.964516325992, 27.964510886106, 0.000005; 966, 31.563159365002, 31.562661445573,
+    0.000498. "The Squares Project verifier (commit 7e7cd0de) and the two checkers in the
+    folder accept all three." "On 26 December, jazivxt also published shorter packings of
+    these counts, collected in goodpjw2008's Union Register. The sides there are
+    26.954730210323, 27.964512920798 and 31.563017803887. At 704 this is the same side as
+    mine to within 1e-11." "A correction to the Kaggle teams in the issue text: the best
+    scores are 26.954711874243 by Sunstone North Lab at 704, 27.962342769010 by Tyler
+    Vigen at 759 and 31.561880578259 by Cats and boxes at 966." "Claude Opus 5.6
+    (Anthropic) found the shorter packings under my direction." It is entered as the
+    comments replacing packings on #1278 were (16 December): the result keys stand, each
+    claim stays the body's, and each not_registered gives the new side. The request to use
+    the new packings is that replacement and is not entered as an ask.
+
+    The source, as facts, from the read of JoostdeWinter/square-packing through d195a28
+    in intake-watch.yaml. bf0abe9 (09:50:36Z on 26 December, two minutes before the
+    comment, with no Co-Authored-By trailer) changes 14 files of n704_n759_n966/: the
+    README, SHA256SUMS, and the certificate, witness, log and figure of each count;
+    credits.csv and the notices are unchanged. The folder's tree moves from b09d83e8 to
+    5535b895 (20 files, 1,456,656 bytes) and is the same at the head d195a28. All 19
+    SHA256SUMS lines match the blobs at d195a28, and the copy at 5ccd72b also has 19,
+    all matching, where the paragraph above says 18. The new certificates give the sides
+    269547302103262660802/10^19 at 704 (the witness gives it in lowest terms,
+    134773651051631330401/(5·10^18)), 279645108861052960527/10^19 at 759 and
+    315626614455727012881/10^19 at 966, and each stated bound is the 12-place ceiling of
+    its side. The logs record `packing-witness verify --rational-backend gmp --json` at
+    jlevy/squares 7e7cd0de with Python 3.14.6 and gmpy2 2.3.1 passing for W-n704-20261226,
+    W-n759-20261226 and W-n966-20261226, over the same 247,456, 287,661 and 466,095 pairs
+    as before. The README now says the side at 704 equals the best public coordinates
+    found on 26 December "to within 1e-11", and "At 704 the arrangement there is nearly
+    the same as here"; that the packings of 25 December "are kept in commit 5ccd72b"; that
+    the packing of 759 "also replaces the one in seventeen_packings_dec24"; and that 339
+    of the 360 tilted squares of the 966 lie within 0.12 of a tilted square of the public
+    904. Not checked; nothing retained or run. The entry's pin, 5ccd72b, stands for the
+    body's packings, and the new ones are read at d195a28.
+
+    Against the record, by the stated digits. The new sides lie below the standing
+    witnesses by 0.003449364655, 0.005450038142 and 0.003690979364, cut at 12 places, and
+    below the body's by 0.000756172243, 0.000005439886 and 0.000497919429. At 759 the new
+    side is 0.001298542688 below #1418's 27.965809428794. The corrected Kaggle scores lie
+    below the new sides by 0.000018336084, 0.002168117096 and 0.000780867314. At 704,
+    per_n.csv of goodpjw2008's dataset at version 296, fetched for #1460 (SHA-256
+    b4ddf02a…1ba235b1), gives 26.954730210323078, credited by its credit line to jazivxt's
+    notebook "Boxed In Sub" of 05:33 UTC on 26 December with the dataset's own hopper:
+    3.19e-12 below the
+    new side, a public packing earlier than bf0abe9 and below its side by less than one
+    unit in the 11th place, which the record does not hold. At 759 and 966 the same file
+    gives 27.96451292082094 and 31.56301780559028, above the new sides by 0.000002034716
+    and 0.000356360018. The acknowledgement of 26 December (issuecomment-8080976025) gave
+    the body's sides and the earlier Kaggle teams; it is not marked outdated, since it
+    reported the claims as they then stood. A follow-up is owed after the pull request
+    that carries this read merges, giving the new sides and the corrected teams;
+    `check_requests --report` does not list it as due, since the issue already has a
+    reply, so think-yvvo carries it.
+
+    Open for the owner in think-yvvo, beside the questions above, not decided: whether
+    the packings of 25 December at 5ccd72b are recorded as earlier steps with these after
+    them, or these alone, as the comment asks; at 704, the order and credit against
+    jazivxt's public packing of 05:33 UTC on 26 December, earlier than bf0abe9 and, by the
+    dataset's floating-point figure, shorter by 3.19e-12, the README calling the
+    arrangements nearly the same; and the Kaggle comparison under the corrected teams.
+    Pricing is unchanged: the same counts and
+    1,001,212 pairs, of the order of ten CPU-minutes.
+- number: 1458
+  title: Smaller certified upper bounds for 378, 412, 413 and 547
+  author: JoostdeWinter
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports exact rational packings of 378, 412, 413 and 547 squares, each
+    with a side below the SquareMath value of 26 December 2026 and below the shortest public
+    coordinates he found, in folders n378/ and n412_n413_n547/ of
+    JoostdeWinter/square-packing, pinned here at d195a28736859a7d4ecf3ee71029f51f2d2808e1,
+    with an integer certificate and a Witness/v2 file per count, the search programs and two
+    integer checkers; Claude Opus 5.6 is disclosed as having written the search, found the
+    packings and prepared the folders. Each is two bands of tilted squares in an L, a shape
+    the issue says is known from many public Kaggle packings, and it says no public packing
+    served as a starting point. The Kaggle per-puzzle leaderboard lists a shorter side at all
+    four counts, whose coordinates the author did not find. Triage is pending: nothing is
+    retained, checked or registered.
+  read_through: '2026-12-26T09:43:17Z'
+  results:
+  - key: n378-upper-bound
+    claim: >-
+      s(378) ≤ 19.919205982213, rounded up at 12 places, by an exact rational packing of
+      side 1991920598221286908825/10^20 = 19.91920598221286908825 (n378/n378.pin), stated as
+      0.002916 below the SquareMath value of 26 December 2026, below the shortest public
+      coordinates found, 19.920122130205 (alexchilton, shared by Seddik turki), and above
+      the Kaggle per-puzzle leaderboard's 19.916359953596, whose coordinates are not public;
+      two bands of tilted squares in an L, found by a search that pictures of public
+      packings suggested.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score without public coordinates and against
+      the earlier pointers #1279 and #1422, which name this count; credit and the kind of
+      the result, for a packing the issue says started from no public packing, and the
+      folder's README says 305 of its 378 centres lie within 0.1 of a centre of the public
+      packing of 378; the licences and retention; and the path into the n = 325 to 1024
+      partition are the owner's (think-1img).
+    queued: true
+    bead: think-1img
+  - key: n412-upper-bound
+    claim: >-
+      s(412) ≤ 20.793383094244, rounded up at 12 places, by an exact rational packing of
+      side 2079338309424365149881/10^20 = 20.79338309424365149881
+      (n412_n413_n547/certificates/n412.pin), stated as 0.000320 below the SquareMath value
+      of 26 December 2026, below the shortest public coordinates found, 20.793703983221
+      (JoeGun and jazivxt), and above the Kaggle per-puzzle leaderboard's 20.790594816949,
+      whose coordinates are not public; two bands of tilted squares in an L, set up with
+      the tilt angles and row lengths of the public packings of 374, 415 and 456.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score without public coordinates; credit and
+      the kind of the result, for a packing the issue says started from no public packing,
+      and the folder's README says 324 of its 412 centres lie within 0.1 of a centre of
+      the public packing of 412; the licences and retention; and the path into the n = 325
+      to 1024 partition are the owner's (think-1img).
+    queued: true
+    bead: think-1img
+  - key: n413-upper-bound
+    claim: >-
+      s(413) ≤ 20.813406576193, rounded up at 12 places, by an exact rational packing of
+      side 2081340657619241341081/10^20 = 20.81340657619241341081
+      (n412_n413_n547/certificates/n413.pin), stated as 0.003576 below the SquareMath value
+      of 26 December 2026, below the shortest public coordinates found, 20.815945998861
+      (JoeGun and jazivxt), and about 0.000016 above the Kaggle per-puzzle leaderboard's
+      20.813390559534, whose coordinates are not public; two bands of tilted squares in an
+      L, set up with the tilt angles and row lengths of the public packings of 374, 415 and
+      456.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score without public coordinates and against
+      the earlier reports at this count, #1362 and #1422; credit and the kind of the result,
+      for a packing the issue says started from no public packing, and the folder's README
+      says 334 of its 413 centres lie within 0.1 of a centre of the public packing of 413;
+      the licences and retention; and the path into the n = 325 to 1024 partition are the
+      owner's (think-1img).
+    queued: true
+    bead: think-1img
+  - key: n547-upper-bound
+    claim: >-
+      s(547) ≤ 23.855274835657, rounded up at 12 places, by an exact rational packing of
+      side 2385527483565649120579/10^20 = 23.85527483565649120579
+      (n412_n413_n547/certificates/n547.pin), stated as 0.002457 below the SquareMath value
+      of 26 December 2026, below the shortest public coordinates found, 23.857705685729
+      (samanyu1808), and above the Kaggle per-puzzle leaderboard's 23.854605714637, whose
+      coordinates are not public; two bands of tilted squares in an L, set up with the tilt
+      angles and row lengths of the public packings of 374, 415 and 456.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score without public coordinates and against
+      the earlier pointer #1279, which names this count; credit and the kind of the result,
+      for a packing the issue says started from no public packing, and the folder's README
+      says 507 of its 547 centres lie within 0.1 of a centre of the public packing of 547;
+      the licences and retention; and the path into the n = 325 to 1024 partition are the
+      owner's (think-1img).
+    queued: true
+    bead: think-1img
+  beads: [think-1img]
+  answer_bead: think-1img
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-1img, lane-q-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the intake label at 02:06:40Z. No case label exists for 378, 412, 413 or 547,
+    and none was made. The account JoostdeWinter (user id 31475448, author association
+    NONE) is Joost de Winter.
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
+    01:59Z. The issue links https://github.com/JoostdeWinter/square-packing/tree/main/n378
+    and .../tree/main/n412_n413_n547, a branch and no commit, so the pin is this lane's: the
+    head, d195a28736859a7d4ecf3ee71029f51f2d2808e1 (10:00:06Z on 26 December 2026), by
+    `git ls-remote` at 01:59:53Z on 27 December. Two commits add the folders, each authored
+    and committed by Joost de Winter with a Co-Authored-By trailer naming Claude Opus 5.6:
+    e8ce991 (05:38:10Z, "Add an exact packing of 378 squares"), 13 files and 735 added
+    lines, n378/ and three lines of the root README; and 7708421 (09:39:22Z, "Add exact
+    packings of 412, 413 and 547 squares", four minutes before the issue), 21 files and
+    1,784 added lines, n412_n413_n547/ and five lines of the root README. Neither folder
+    changes after: its Git tree is the same object at the commit that adds it and at the
+    head (134f5c1dd872 for n378/, 4efdf8b9cccd for n412_n413_n547/). The push times were
+    not read; the session's API access does not reach that repository. By `git ls-tree -l`,
+    n378/ is 12 files and 269,977 bytes: README.md, SHA256SUMS, n378.pin (20,927), n378.yaml
+    (76,149), n378.png (133,078), verification.log, verify.py, verify_vertices.py and four
+    search programs under search/ (layouts.cpp, reduce.cpp, shrink.py, slp.py; 32,932).
+    n412_n413_n547/ is 20 files and 740,950 bytes: README.md, SHA256SUMS, verify.py,
+    verify_vertices.py; certificates/ (three .pin files, 75,182), witnesses/ (three
+    Witness/v2 files, 268,145), verification/ (three JSON logs, 2,157), figures/ (three
+    PNGs, 353,267) and search/ (four programs, 35,049). All 11 and 19 SHA256SUMS lines match
+    the blobs by `git cat-file`. Neither folder has a notices file; the repository's LICENSE
+    is MIT and its README releases files under MIT "except where a folder names another
+    licence", which neither does. Read: both READMEs and SHA256SUMS, the four logs and the
+    header line of each certificate; the witnesses, checkers, search programs and figures
+    not opened. Nothing retained, nothing run.
+
+    The issue, as stated and not checked. Its table gives for each count the new side
+    rounded up, the SquareMath value of 26 December 2026, shorter than it by, the shortest
+    public coordinates found and the best Kaggle score. 378: 19.919205982213;
+    19.922122601622; 0.002916; 19.920122130205; 19.916359953596. 412: 20.793383094244;
+    20.793703983742; 0.000320; 20.793703983221; 20.790594816949. 413: 20.813406576193;
+    20.816982985617; 0.003576; 20.815945998861; 20.813390559534. 547: 23.855274835657;
+    23.857731851065; 0.002457; 23.857705685729; 23.854605714637. "The Kaggle per-puzzle
+    leaderboard lists a shorter side at all four counts. At 413 the difference is about
+    0.000016. I found no public coordinates for those scores." "Both checkers and the
+    Squares Project verifier accept all four packings, with every pair of squares tested."
+    Credit: "The packings have the general shape of many public Kaggle packings: two bands
+    of tilted squares in an L. Pictures of public packings gave the idea for the search. For
+    412, 413 and 547, the tilt angles and row lengths in the public packings of 374, 415 and
+    456 squares also helped to set up the search. No public packing served as a starting
+    point. The public coordinates in the table are credited to alexchilton, shared by Seddik
+    turki (378), JoeGun and jazivxt (412 and 413) and samanyu1808 (547). See also my
+    pointers #1279 and #1422." AI use: "Claude Opus 5.6 wrote the search, found the packings
+    and prepared the folders."
+
+    The folders, as stated and not checked. n378/README.md gives the exact side as
+    79676823928851476353/4000000000000000000, the certificate's H/D in lowest terms; the
+    Squares Project value at 14 places, 19.92212260162207; the shortest public coordinates
+    as 19.92012213020469, "alexchilton, shared by Seddik turki; also in issue 1422", with a
+    link to a Kaggle notebook version, 0.00091614 longer; and the leaderboard's
+    19.916359953516, 0.00284602 shorter, which differs from the issue's 19.916359953596 in
+    the tenth and eleventh places. "Pictures of the public packings of 333, 336, 343, 378,
+    418, 456 and 460 squares suggested searching for two mirrored bands. Their coordinates
+    were not used as a starting point." "The result has the same general shape as the public
+    packing of 378 squares: 305 of the 378 centres lie within 0.1 of a centre there, and 355
+    within 0.3." n412_n413_n547/README.md names goodpjw2008's union register for the public
+    coordinates, gives the gains below them as 0.000320, 0.002539 and 0.002430, and says:
+    "Kaggle teams reached these scores first, and I found no public coordinates for them";
+    "Compared with the public packing of the same count, 324 of 412, 334 of 413 and 507 of
+    547 centres lie within 0.1 of a centre there." Both say "No optimality or priority claim
+    is made" and that the search programs "run on a clock, so repeated runs differ". The
+    logs record `packing-witness verify --rational-backend gmp --json` passing for
+    W-n378-20261226 at jlevy/squares c8d397bd with Python 3.14.6 and gmpy2 2.3.1, over
+    71,253 pairs, and for W-n412-20261226, W-n413-20261226 and W-n547-20261226 over 84,666,
+    85,078 and 149,331 pairs (those three JSON logs name no commit), each at the side of its
+    certificate.
+
+    What main holds at the four counts, as facts at 8df48af792. All four are beyond 324, and
+    results.yaml holds no upper bound scoped to any of them. The standing packing at each is
+    the published witness of corpus/n-325-1024/witnesses/v1, by its manifest.json fetched at
+    02:02Z on 27 December 2026 (749,613 bytes, SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5, the digest the entries
+    for #1418 and #1455 record), each rational, verified on both routes and with no
+    claim-only note: at 378, 49805306504055163/2500000000000000 = 19.9221226016220652
+    (Sergio Fernández Rubio (GeiserX), source date 2026-11-18); at 412,
+    207937039837424619/10^16 = 20.7937039837424619 (areebbb, 2026-11-23); at 413,
+    41633965971234349/2000000000000000 = 20.8169829856171745 (Sergio Fernández Rubio
+    (GeiserX), 2026-11-18); at 547, 9543092740425801/400000000000000 = 23.8577318510645025
+    (avazaku, 2026-12-01). The issue's SquareMath values are these sides rounded at 12
+    places. By this lane's arithmetic on the exact sides, the claims lie below them by
+    0.002916619409 at 378, 0.000320889498 at 412, 0.003576409424 at 413 and 0.002457015408
+    at 547, cut at 12 places, which round to the issue's figures, and each stated bound is
+    the 12-place ceiling of the side in its certificate. Göbel's construction is above all
+    four, by devtools.goebel_construction: 11 + 13√2/2 = 20.1924 at 378 (the Göbel square
+    of 389), 11 + 7√2 = 20.8995 at 412 and 413 (that of 416) and 13 + 8√2 = 24.3137 at 547
+    (that of 568). The current rows of frontier/source-coverage.yaml at the four counts are
+    above the standing sides: 19.926898904855 (kyleluecke-inos-2026-10-23) at 378,
+    20.822875655538 (couzo-43f666c-2026-10-24) at 412, and #941's 20.8239520077 at 413 and
+    23.8787301198 at 547. At 412 the issue's shortest public coordinates, 20.793703983221,
+    lie 5.21e-10 below the standing side, and the record holds no packing at that figure; at
+    413 its 20.815945998861 lies 0.001036986756 below the standing side, and the record
+    holds none at it either.
+
+    Against other entries of this file, as facts. At 413, #1362 (the same author's pointer
+    of 21 December to public packings, queued on think-31o1) holds a packing verified
+    exactly by the review merged in pull request 1392, 20.816847316330239 (ceiling
+    20.816847316331), and this claim is 0.003440740138 below it; the issue's shortest public
+    coordinates there are 0.000901317470 below #1362's side. At 378 and 413 the pointer
+    #1422 (the same author, 24 December, queued on think-dil7) names the count among its 53,
+    and its attachment was not reachable, so this file holds no side of it there; the
+    README's 19.92012213020469 at 378 is "also in issue 1422". At 378 and 547 the pointer
+    #1279 (the same author, queued on think-224f) names the count among its 183, and this
+    file holds no side of it there. At 412 no other open entry names a side below the
+    standing one. None of the four counts is among those of #1395, #1418 or #1455; #1459,
+    of the same day, names the public packing of 378 among the parts of its 653.
+
+    The report order, as facts. By the owner's rule (result-import.md, "Several Reports at
+    One Count") each claim is below every member of the standing side. At 413 it would be
+    recorded after #1362's verified packing as a further and stronger step; at 378, 413 and
+    547 the pointers #1279 and #1422 came first with sides this file does not hold; at 412
+    it would be the first step after the start. What stands below each claim is the Kaggle
+    score, which the issue says is shorter and has no public coordinates. No ledger was run
+    here.
+
+    Pricing: four Witness/v2 files over Q, of 378, 412, 413 and 547 squares and 390,328
+    pairs, on main's two exact routes (packing-witness verify through sqpack.verify, and
+    devtools.check_rational_witness_independent), and the clean-room Fraction verifier of
+    the #1318 packet on the four .pin certificates, as #1418's review ran its seventeen.
+    That review took 38 minutes of CPU for 3,992,205 pairs with controls, so this is of the
+    order of a few minutes; devtools.contraction_margin and devtools.measure_identity
+    against the standing witness, and identity against the public packings the READMEs
+    compare with, take minutes more, the last needing goodpjw2008's dataset at a stated
+    version. Nothing here needs the source's programs, and no tool is missing. Retention is
+    about 1.0 MB, 0.52 MB without the figures. Beyond 324 a recorded bound goes to the
+    batched partition publish (think-31o1).
+
+    Open for the owner in think-1img, not decided: how the Kaggle scores at the four counts,
+    shorter than each claim and without public coordinates, count in the report order, the
+    question think-oz4f, think-d0nk and think-yvvo hold at other counts; credit and the kind
+    of each result, a new packing or one to be credited after the public packing of the same
+    count, given the issue's statement that no public packing was a starting point and the
+    READMEs' centre matches of 305 of 378, 324 of 412, 334 of 413 and 507 of 547; the
+    licence and retention, MIT by the repository with no folder notice; the order at 413
+    against #1362 and at 378, 413 and 547 against the pointers #1279 and #1422; and the path
+    into the n = 325 to 1024 partition.
+- number: 1459
+  title: Smaller certified upper bounds for 342, 457, 553, 602, 653 and 802
+  author: JoostdeWinter
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports exact rational packings of 342, 457, 553, 602, 653 and 802
+    squares, each with a side below the SquareMath value of 26 December 2026 and below the
+    shortest public coordinates he found, and each within 1e-10 of the best Kaggle
+    per-puzzle score, whose coordinates he did not find, in folder kaggle_level_dec26/ of
+    JoostdeWinter/square-packing, pinned here at d195a28736859a7d4ecf3ee71029f51f2d2808e1,
+    with an integer certificate and a Witness/v2 file per count and two integer checkers.
+    342 changes a few contacts of his 342 of #1418; 457 and 802 change contacts of public
+    packings by prvsiyan and akibshaikh07; 653 joins parts of public packings of 816, 760 and
+    378; and 553 and 602 are that 653 with layers of squares removed. Claude Opus 5.6 is
+    disclosed as having found 342, 553, 602 and 653, and GPT-6.3 Astra 457 and 802, with a
+    solver containing code by Evan Daniel. Triage is pending: nothing is retained, checked
+    or registered.
+  read_through: '2026-12-26T09:52:52Z'
+  results:
+  - key: n342-upper-bound
+    claim: >-
+      s(342) ≤ 18.962240682144, rounded up at 12 places, by an exact rational packing of
+      side 189622406821435109518/10^19 = 18.9622406821435109518
+      (kaggle_level_dec26/certificates/n342.pin), stated as 0.002060 below the SquareMath
+      value of 26 December 2026, 0.0000033 below the shortest public coordinates found,
+      18.962243983264, and within 1e-10 of the Kaggle per-puzzle leaderboard's
+      18.962240682142 (Tyler Vigen), whose coordinates are not public; the author's 342 of
+      #1418 with a few contacts changed, then optimized again.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against the author's earlier 342 of #1418 and of #1395, each
+      of which a stage 4 review on main checked exactly, and against a Kaggle score without
+      public coordinates; whether it is a new result or a restatement of the #1418 packing
+      it changes; credit; the licences and retention; and the path into the n = 325 to
+      1024 partition are the owner's (think-hrj5).
+    queued: true
+    bead: think-hrj5
+  - key: n457-upper-bound
+    claim: >-
+      s(457) ≤ 21.854274404573, rounded up at 12 places, by an exact rational packing of
+      side 218542744045727111287/10^19 = 21.8542744045727111287
+      (kaggle_level_dec26/certificates/n457.pin), stated as 0.005437 below the SquareMath
+      value of 26 December 2026, 0.0000152 below the shortest public coordinates found,
+      21.854289574630, and equal at 12 places to the Kaggle per-puzzle leaderboard's
+      21.854274404573 (Nevska), whose coordinates are not public; prvsiyan's public packing
+      of 457 with one contact changed, then optimized again.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against a Kaggle score without public coordinates and against
+      the earlier pointer #1279, which names this count; credit for a refinement of
+      prvsiyan's public packing and of the authors its credit line names; the kind of the
+      result; the licences and retention; and the path into the n = 325 to 1024 partition
+      are the owner's (think-hrj5).
+    queued: true
+    bead: think-hrj5
+  - key: n553-upper-bound
+    claim: >-
+      s(553) ≤ 23.957096285922, rounded up at 12 places, by an exact rational packing of
+      side 239570962859213239224/10^19 = 23.9570962859213239224
+      (kaggle_level_dec26/certificates/n553.pin), stated as 0.004379 below the SquareMath
+      value of 26 December 2026, 0.0008521 below the shortest public coordinates found,
+      23.957948367160, and within 1e-10 of the Kaggle per-puzzle leaderboard's
+      23.957096285919 (Nevska), whose coordinates are not public; the 653 of the same folder
+      with two layers of squares, 100 squares together, removed.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against the author's earlier 553 of #1418, which a stage 4
+      review on main checked exactly, and against a Kaggle score without public
+      coordinates; credit for a packing that descends, through the 653, from public
+      packings of 816, 760 and 378; the kind of the result; the licences and retention; and
+      the path into the n = 325 to 1024 partition are the owner's (think-hrj5).
+    queued: true
+    bead: think-hrj5
+  - key: n602-upper-bound
+    claim: >-
+      s(602) ≤ 24.964324311014, rounded up at 12 places, by an exact rational packing of
+      side 249643243110138976053/10^19 = 24.9643243110138976053
+      (kaggle_level_dec26/certificates/n602.pin), stated as 0.006573 below the SquareMath
+      value of 26 December 2026, 0.0065717 below the shortest public coordinates found,
+      24.970896014228, and within 1e-10 of the Kaggle per-puzzle leaderboard's
+      24.964324311012 (Nevska), whose coordinates are not public; the 653 of the same folder
+      with one layer of 51 squares removed.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against the earlier pointer #1362's packing at this count,
+      which a stage 4 review on main checked exactly, and against a Kaggle score without
+      public coordinates; credit for a packing that descends, through the 653, from public
+      packings of 816, 760 and 378; the kind of the result; the licences and retention; and
+      the path into the n = 325 to 1024 partition are the owner's (think-hrj5).
+    queued: true
+    bead: think-hrj5
+  - key: n653-upper-bound
+    claim: >-
+      s(653) ≤ 25.973730679394, rounded up at 12 places, by an exact rational packing of
+      side 259737306793936485492/10^19 = 25.9737306793936485492
+      (kaggle_level_dec26/certificates/n653.pin), stated as 0.005569 below the SquareMath
+      value of 26 December 2026, 0.0047554 below the shortest public coordinates found,
+      25.978486112928, and within 1e-10 of the Kaggle per-puzzle leaderboard's
+      25.973730679332 (Tyler Vigen), whose coordinates are not public; parts of the public
+      packings of 816, 760 and 378 joined in a smaller box, 261 of its 266 tilted squares
+      within 0.12 of a tilted square of that 816 after alignment.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against #1369's packing at this count, which a stage 4 review
+      on main checked exactly, against the earlier pointer #1279, which names the count, and
+      against a Kaggle score without public coordinates; credit for a packing that joins
+      public packings of 816 (goodpjw2008 with Ross Wade's hopper, improved by jazivxt,
+      emanuelemiranda and prvsiyan), 760 and 378 (JoeGun first); the kind of the result;
+      the licences and retention; and the path into the n = 325 to 1024 partition are the
+      owner's (think-hrj5).
+    queued: true
+    bead: think-hrj5
+  - key: n802-upper-bound
+    claim: >-
+      s(802) ≤ 28.787912603866, rounded up at 12 places, by an exact rational packing of
+      side 287879126038657515064/10^19 = 28.7879126038657515064
+      (kaggle_level_dec26/certificates/n802.pin), stated as 0.003103 below the SquareMath
+      value of 26 December 2026, 0.0000005 below the shortest public coordinates found,
+      28.787913111688, akibshaikh07's public packing, and equal at 12 places to the Kaggle
+      per-puzzle leaderboard's 28.787912603866 (Electric Weasle), whose coordinates are not
+      public; that public packing with contacts changed, then optimized again, "nearly all
+      of the credit" being its authors'.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been
+      checked here. The order against the earlier pointer #1362's packing at this count,
+      which a stage 4 review on main checked exactly, and against a Kaggle score without
+      public coordinates; credit for a refinement of akibshaikh07's public packing and of
+      the authors its credit line names; whether it is a new result or a restatement of that
+      packing; the licences and retention; and the path into the n = 325 to 1024 partition
+      are the owner's (think-hrj5).
+    queued: true
+    bead: think-hrj5
+  beads: [think-hrj5]
+  answer_bead: think-hrj5
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-hrj5, lane-q-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the intake label at 02:06:41Z. No case label exists for these counts, and
+    none was made. The account JoostdeWinter (user id 31475448, author association NONE) is
+    Joost de Winter.
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
+    01:59Z. The issue links
+    https://github.com/JoostdeWinter/square-packing/tree/main/kaggle_level_dec26, a branch
+    and no commit, so the pin is this lane's: the head,
+    d195a28736859a7d4ecf3ee71029f51f2d2808e1, by `git ls-remote` at 01:59:53Z on 27
+    December. One commit adds the folder, bf0abe9 (09:50:36Z on 26 December 2026, "Add exact
+    packings of 342, 457, 553, 602, 653 and 802 squares and shorten 704, 759 and 966",
+    authored and committed by Joost de Winter, with no Co-Authored-By trailer), two minutes
+    before the issue: 47 files, 7,043 lines added and 2,469 removed, the folder's 32, 14
+    files of n704_n759_n966/ (the shorter packings #1455's comment of 09:52:29Z reports) and
+    the root README, which adds a paragraph on the folder ("The packings of 342 and 553
+    replace those in seventeen_packings_dec24") and points its figures of 342 and 553 at the
+    new folder. The folder's Git tree, cf0348c811e5, is the same object at bf0abe9 and at the
+    head. By `git ls-tree -l`, kaggle_level_dec26/ is 2,226,080 bytes: README.md (4,608),
+    SHA256SUMS (2,660), credits.csv (4,324), verify.py (1,001) and verify_vertices.py
+    (1,424), the same blobs as those of n378/ and n704_n759_n966/; certificates/ (six .pin
+    files, 187,421); witnesses/ (six Witness/v2 files, 916,080); verification/ (six logs,
+    5,430); figures/ (six PNGs, 1,061,612); and notices/CC-BY-4.0.txt (18,657),
+    notices/NOTICE.txt (818) and notices/Squares-Project-LICENSE.txt (22,045). All 31
+    SHA256SUMS lines match the blobs by `git cat-file`. seventeen_packings_dec24/, which
+    holds #1418's 342 and 553, is unchanged since 91e42d4, the pin of #1418. Read: README.md,
+    SHA256SUMS, credits.csv, notices/NOTICE.txt, the six logs and the header line of each
+    certificate; the witnesses, checkers and figures not opened. Nothing retained, nothing
+    run.
+
+    The issue, as stated and not checked. Its table gives for each count the new side
+    rounded up, the SquareMath value of 26 December 2026, shorter than it by, the shortest
+    public coordinates found and the best Kaggle score. 342: 18.962240682144; 18.96430086;
+    0.002060; 18.962243983264; 18.962240682142. 457: 21.854274404573; 21.85971112;
+    0.005437; 21.854289574630; 21.854274404573. 553: 23.957096285922; 23.96147529;
+    0.004379; 23.957948367160; 23.957096285919. 602: 24.964324311014; 24.97089686;
+    0.006573; 24.970896014228; 24.964324311012. 653: 25.973730679394; 25.97930007;
+    0.005569; 25.978486112928; 25.973730679332. 802: 28.787912603866; 28.79101529;
+    0.003103; 28.787913111688; 28.787912603866. "All six sides equal the best Kaggle score
+    to within 1e-10. I found no public coordinates for those scores." "Both checkers and the
+    Squares Project verifier (commit 7e7cd0de) accept all six packings, with every pair of
+    squares tested." "The sides are also below those in the open issues #1279 (457), #1362
+    (802), #1369 (653) and #1418 (342 and 553)." Credit: "342 improves my packing in #1418.
+    457 improves the public packing by prvsiyan. 653 joins parts of the public packings of
+    816, 760 and 378. Most of its tilted squares follow the packing of 816 in goodpjw2008's
+    Union Register, found with Ross Wade's hopper and improved by jazivxt, emanuelemiranda
+    and prvsiyan. The register lists JoeGun as the first author of 760 and 378. 602 and 553
+    are this 653 with one and two layers of squares removed. 802 improves the public packing
+    by akibshaikh07. The gain over that packing is only 0.0000005, and nearly all of the
+    credit belongs to its authors. The full credit lines are in credits.csv." AI use:
+    "Claude Opus 5.6 (Anthropic) found 342, 553, 602 and 653. GPT-6.3 Astra (OpenAI) found
+    457 and 802 with a solver that contains code by Evan Daniel. Claude Opus 5.6 prepared
+    the folder."
+
+    The folder, as stated and not checked. README.md gives the gains below the best public
+    coordinates as 0.0000033, 0.0000152, 0.0008521, 0.0065717, 0.0047554 and 0.0000005 and
+    the Kaggle teams as Tyler Vigen at 342 and 653, Nevska at 457, 553 and 602, and Electric
+    Weasle at 802; "The public comparison uses goodpjw2008's Union Register on Kaggle and
+    the Squares-Feeder collection of 26 December 2026." Its construction table: 342 from the
+    342 of seventeen_packings_dec24, "a few contacts changed, then optimized again"; 457 from
+    prvsiyan's public 457, "one contact changed"; 553 from the folder's 653, "two layers of
+    squares removed, 100 squares together"; 602 from it, "one layer of 51 squares removed";
+    653 from "public packings of 816, 760 and 378", "the parts joined in a smaller box"; 802
+    from akibshaikh07's public 802, "contacts changed". "The packing of 653 owes most to the
+    public packing of 816: 261 of its 266 tilted squares lie within 0.12 of a tilted square
+    there after alignment." "A shorter side here does not change who made the starting
+    packings." "GPT-6.3 Astra (OpenAI) found those of 457 and 802 with a solver that
+    contains code by Evan Daniel (MIT License)." "No optimality or priority claim is made."
+    credits.csv gives for 342 the listed author "Joost de Winter, after prvsiyan, avazaku
+    and jazivxt", the source seventeen_packings_dec24 and the licence CC BY 4.0; for 553 and
+    602 "Joost de Winter, after the sources of 653"; and for 457, 802 and the three sources
+    of 653 the credit lines of goodpjw2008's dataset, each under CC BY 4.0: 457 prvsiyan,
+    after JoeGun, Malyshev Danil, seddiktrk and alessandro daldossi (versions 140 to 307);
+    the 816 "goodpjw2008, with Ross Wade's hopper", after jazivxt, emanuelemiranda and
+    prvsiyan; the 760 JoeGun (jonathan1506); the 378 JoeGun, after windnict, jazivxt,
+    seddiktrk, dosssi4nzk, penguin069 and seddik turki; and 802 akibshaikh07, after JoeGun,
+    jazivxt, seddik turki and penguin069. NOTICE.txt names that dataset under CC BY 4.0,
+    "versions of 25 and 26 December 2026", for the starting packings of 378, 457, 760, 802
+    and 816, with the changes "parts of packings were joined, layers of squares were
+    removed, squares were moved and turned by a numerical search, and the coordinates were
+    converted to exact rational form". The logs record `packing-witness verify
+    --rational-backend gmp --json` at jlevy/squares 7e7cd0de with Python 3.14.6 and gmpy2
+    2.3.1, passing for W-n342-20261226 to W-n802-20261226 over 58,311, 104,196, 152,628,
+    180,901, 212,878 and 321,201 pairs at the sides of the certificates, with a least wall
+    clearance of 0 at 457 and 802.
+
+    What main holds at the six counts, as facts at 8df48af792. All six are beyond 324, and
+    results.yaml holds no upper bound scoped to any of them. The standing packing at each is
+    the published witness of corpus/n-325-1024/witnesses/v1, by its manifest.json fetched at
+    02:02Z on 27 December 2026 (SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5), each rational,
+    verified on both routes and with no claim-only note: at 342,
+    94821504325321671/5000000000000000 = 18.9643008650643342 (prvsiyan, source date
+    2026-11-20); at 457, 109298555640575737/5000000000000000 = 21.8597111281151474 (Sergio
+    Fernández Rubio (GeiserX), 2026-11-18); at 553, 239614752972269907/10^16 =
+    23.9614752972269907 (the same, 2026-11-18); at 602, 249708968681667491/10^16 =
+    24.9708968681667491 (the same, 2026-11-18); at 653, 51958600146642211/2000000000000000
+    = 25.9793000733211055 (malyshevdanil, 2026-11-29); at 802, 287910152995078023/10^16 =
+    28.7910152995078023 (areebbb, 2026-11-23). The issue's SquareMath values are these sides
+    cut at 8 places. By this lane's arithmetic on the exact sides, the claims lie below them
+    by 0.002060182920, 0.005436723542, 0.004379011305, 0.006572557152, 0.005569393927 and
+    0.003102695642, cut at 12 places, which round to the issue's figures, and each stated
+    bound is the 12-place ceiling of the side in its certificate. Göbel's construction is
+    above all six, by devtools.goebel_construction: 10 + 13√2/2 = 19.1924 at 342 (the Göbel
+    square of 349), 12 + 15√2/2 = 22.6066 at 457 (that of 489), 13 + 8√2 = 24.3137 at 553
+    (that of 568), 25 + √2/2 = 25.7071 at 602 (the Göbel strip of 635), 14 + 17√2/2 =
+    26.0208 at 653 (the Göbel square of 653) and 15 + 10√2 = 29.1421 at 802 (that of 820).
+    The current rows of frontier/source-coverage.yaml at the six counts are above the
+    standing sides: #719's 18.9647067231682793 at 342, #798's 21.887025665808 at 457, the
+    yim-certificates rows 23.969145238668 at 553 and 24.981298949631 at 602, Couzo's
+    25.991128755422 of 43f666c at 653 and the lavrentev-cuda-run row 28.809159596152 at 802.
+
+    Against other entries of this file, by the stated digits. At 342, #1418 (the same
+    author, 24 December, queued on think-d0nk) claims 18.962243983265, which its stage 4
+    review merged in pull request 1423 verified exactly, finding that certificate unpadded
+    (F5); this claim is 0.000003301121 below it. The issue's shortest public coordinates at
+    342, 18.962243983264, are that bound one unit lower in the twelfth place; per_n.csv of
+    goodpjw2008's dataset at versions 293 and 296, fetched here for #1460, gives
+    18.962243983264248 at 342 under a credit line that ends with jazivxt's notebook of 12:52
+    UTC on 25 December, and whose packing the issue's figure is, the dataset's or #1418's,
+    is not stated. #1395 (the same author, 23 December, queued on think-8c88, verified in the
+    review merged in pull request 1396) claims 18.964037704964 at 342, and this claim is
+    0.001797022820 below it; the issue does not name #1395. At 553, #1418 claims
+    23.957949945649, verified by the same review, and this claim is 0.000853659727 below it;
+    the issue's shortest public coordinates there, 23.957948367160, are 0.000001578489 below
+    #1418's, and per_n.csv at the same versions gives 23.957948367160473 at 553 under a
+    credit line whose last improvement is jazivxt's notebook of 12:52 UTC on 25 December,
+    with a contact polish; this file holds no packing at that figure. The folder's README says the 342 and the 553 "replace the longer ones in
+    seventeen_packings_dec24", which is unchanged at the head; the issue withdraws nothing of
+    #1418, and, as at 759 of #1455, the statement is not a request and is not entered as an
+    ask, #1418's entry being left as it stands. At 602, #1362 (the same author's pointer of
+    21 December to public packings, queued on think-31o1) holds 24.970896014228651, verified
+    by the review merged in pull request 1392 (ceiling 24.970896014229); this claim is
+    0.006571703215 below it, and the issue's shortest public coordinates there are that side
+    cut at 12 places; the issue does not name #1362 at 602. At 653, #1369 (cubres, 22
+    December, queued on think-odhd) claims 25.978486112956, verified by the review merged in
+    pull request 1376; this claim is 0.004755433562 below it, and the issue's shortest public
+    coordinates there are 2.8e-11 below #1369's, a packing this file does not hold. At 802,
+    #1362 holds 28.787913287066659 (ceiling 28.787913287067), verified by the review merged
+    in pull request 1392; this claim is 0.000000683201 below it, and the issue's shortest
+    public coordinates, akibshaikh07's 28.787913111688, are 0.000000175379 below #1362's. At
+    457 and 653 the pointer #1279 (the same author, queued on think-224f) names the count
+    among its 183, and this file holds no side of it there. The same day's
+    #1458 reports a packing of 378, a different packing from the public 378 that the 653
+    uses.
+
+    The report order, as facts. Each claim is below every member of the standing side. By
+    the owner's rule (result-import.md, "Several Reports at One Count") each would be
+    recorded after the earlier and larger verified reports at its count, as a further and
+    stronger step: #1395 and #1418 at 342, #1418 at 553, #1362 at 602 and 802, and #1369 at
+    653, with the pointer #1279 at 457 and 653 whose sides this file does not hold. At 342,
+    457 and 802 the claim refines a packing it names, and a refinement is a new result only
+    if its side is below that packing shrunk to first contact (option D, think-b0w5);
+    #1418's review found its 342 certificate unpadded (F5), and no margin is measured here,
+    neither that one nor those of prvsiyan's public 457 and akibshaikh07's public 802, which
+    the record does not hold. What stands below or level with each claim is the Kaggle score, which the
+    issue says has no public coordinates. No ledger was run here, and
+    devtools.measure_identity was not run.
+
+    Pricing: six Witness/v2 files over Q, of 342 to 802 squares and 1,030,115 pairs, on
+    main's two exact routes and the clean-room Fraction verifier of the #1318 packet on the
+    six .pin certificates, of the order of ten minutes of CPU by #1418's review (38 minutes
+    for 3,992,205 pairs with controls); devtools.contraction_margin against the earlier
+    packings at 342, 553, 602, 653 and 802, once they are in hand, and
+    devtools.measure_identity against the standing witnesses take minutes more. Identity against the public packings of 457,
+    802 and 816 needs goodpjw2008's dataset at the versions the notice names. Nothing here
+    needs the source's programs, and no tool is missing. Retention is about 2.2 MB, 1.16 MB
+    without the figures. Beyond 324 a recorded bound goes to the batched partition publish
+    (think-31o1).
+
+    Open for the owner in think-hrj5, not decided: how the Kaggle scores at the six counts,
+    level with each claim within 1e-10 and without public coordinates, count in the report
+    order, the question think-oz4f, think-d0nk and think-yvvo hold at other counts; at 342
+    and 553, whether #1418's packings are recorded as earlier steps with these after them, or
+    these in their place as the folder says, and at 342 the order against #1395 too; at 602,
+    653 and 802, the order against #1362 and #1369; credit at each count, Joost de Winter
+    for 342, 553, 602 and 653 with the authors of the public packings that 653 joins, and
+    the credit lines of the dataset for the refinements at 457 and 802, the issue saying
+    nearly all of the credit at 802 is its authors'; the kind of each result, a new packing
+    or a refinement or restatement of the packing it changes, the 553 and 602 through
+    another count; the AI statement, which names two systems and a solver with Evan Daniel's
+    code; the licences, CC BY 4.0 for the dataset by the folder's notices and MIT for the
+    repository, and what may be retained; and the path into the n = 325 to 1024 partition.
+- number: 1460
+  title: 'Pointer: shorter public Kaggle packings at 414, 644, 806 and 871'
+  author: JoostdeWinter
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter points to public packings by other people at 414, 644, 806 and 871 in
+    submission.csv of goodpjw2008's Squares in Squares Union and Register Packings on Kaggle
+    (CC BY 4.0), version 293 for 414, 806 and 871 and version 296 for 644, each stated as
+    below the SquareMath value of 26 December 2026, below the side of an open issue (#1422,
+    #1395, #1369 and #1432) and within 0.000001 of the best Kaggle score. No credit is
+    requested; the dataset's per_n.csv gives each count's credit line. The issue offers no
+    certificate. Triage is pending: nothing is retained, checked or registered.
+  read_through: '2026-12-26T09:53:40Z'
+  results:
+  - key: public-packings-414-644-806-871
+    claim: >-
+      Public packings by other people in submission.csv of goodpjw2008's Squares in Squares
+      Union and Register Packings (CC BY 4.0), version 293 at 414, 806 and 871 and version
+      296 at 644, with sides, rounded up, of 20.831865428315 at 414, 25.839971611117 at 644,
+      28.840751509037 at 806 and 29.925376623284 at 871, stated as below the SquareMath
+      values of 26 December 2026 by 0.008799, 0.006100, 0.006879 and 0.001614, below the
+      sides of #1422 at 414, #1395 at 644, #1369 at 806 and #1432 at 871 by 0.007217,
+      0.000041, 0.000461 and 0.000132, and within 0.000001 of the best Kaggle score at
+      each.
+    source: body
+    not_registered: >-
+      Triage is pending. The issue is a pointer to other people's packings and offers no
+      certificate. The two dataset versions it names were fetched here, and their per_n.csv
+      states the four sides in floating point; no packing has been checked and nothing is
+      retained. Credit for each author by the dataset's credit lines, the licence and
+      retention, which dataset version is pinned, how a pointer to other people's public
+      packings enters the n = 325 to 1024 partition, and the order against #1395, #1369,
+      #1422 and #1432 and the Kaggle scores are the owner's (think-4600).
+    queued: true
+    bead: think-4600
+  beads: [think-4600]
+  answer_bead: think-4600
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-4600, lane-q-1227,
+    under think-sy2r), in the form of the pointers #1362 and #1422; the issue had no
+    comment and no label when read at 01:57Z, and this lane added the intake label at
+    02:06:42Z. The account JoostdeWinter (user id 31475448, author association NONE) is Joost
+    de Winter.
+
+    The issue, as stated. Its table gives for each count the public side rounded up, the
+    SquareMath value of 26 December 2026, shorter than it by, the side in an open issue and
+    shorter than that by. 414: 20.831865428315; 20.84066404; 0.008799; 20.839082264637
+    (#1422); 0.007217. 644: 25.839971611117; 25.84607118; 0.006100; 25.840013067589
+    (#1395); 0.000041. 806: 28.840751509037; 28.84763034; 0.006879; 28.841212606012
+    (#1369); 0.000461. 871: 29.925376623284; 29.92699102; 0.001614; 29.925508311881
+    (#1432); 0.000132. "Public packings by other people are shorter than the SquareMath
+    values at four more counts. They are also shorter than the sides in the open issues. No
+    credit is requested." "All four are within 0.000001 of the best Kaggle score." "The
+    coordinates are in submission.csv of goodpjw2008's Squares in Squares Union and
+    Register Packings (CC BY 4.0)", with links to version 293 for 414, 806 and 871 and
+    version 296 for 644. "The file per_n.csv in the same dataset gives the full credit line
+    for each count. The most recent improvements come from: 414: Krizso Gergely (lucifer19),
+    goodpjw2008 and seddiktrk; 644: avazaku, seddiktrk and goodpjw2008; 806: jazivxt,
+    akibshaikh07, goodpjw2008 and seddiktrk; 871: goodpjw2008 with Ross Wade's hopper,
+    jazivxt, akibshaikh07 and seddiktrk." "GPT-6.3 Astra and Claude Opus 5.6 made the
+    comparison."
+
+    The source, as facts. The Kaggle API answered anonymously at 02:05Z on 27 December 2026:
+    the dataset goodpjw2008/squares-in-squares-union-register-packings is public under
+    "Attribution 4.0 International (CC BY 4.0)", at version 303, last updated
+    2026-12-26T23:31:06Z. Each named version was downloaded once, as untrusted data into an
+    empty directory and read as a zip archive with Python's standard library, nothing
+    extracted or run. Version 293: 7,922,981 bytes, SHA-256
+    f4b4c18b6b4218f00fc7eee69bf89c4f7c3f3dd952cda0369db17cd276e9860f, 44 files, among them
+    submission.csv (26,443,673 bytes, SHA-256
+    270f144ee379fc78509fb1da7ed913eadb054649c0de715364abcd749d5a4ef4) and per_n.csv
+    (345,023 bytes, SHA-256
+    5977ed095b244d9adeb8f3aef4a9cf101c702f491927ca64759c8b008be0c274). Version 296:
+    8,010,111 bytes, SHA-256
+    b4ddf02a97aef3dc869f2d80c62414cc5373927141b2bc26f8f2fecb1ba235b1, 44 files, among them
+    submission.csv (26,454,238 bytes, SHA-256
+    fc4b54d1517b1997628fe1491def0390348a76eb78eff242818c2a06736f023e) and per_n.csv
+    (348,069 bytes, SHA-256
+    9cbb1b0602922a00bf397ef851776a5e3ab3fd9c1d9c87de85e7dbd255f24824). submission.csv holds
+    rows `id,n,square_id,x,y,angle`; no side was computed from them here. per_n.csv's
+    column L_ours gives 20.831865428314938 at 414, 28.840751509036725 at 806 and
+    29.92537662328323 at 871 at version 293, and 25.839971611116585 at 644 at version 296,
+    each of which rounds up at 12 places to the issue's figure. At version 296 it gives the
+    same sides at 414 and 806 and 29.925376087015373 at 871, 0.000000536268 below version
+    293's, so the version the issue cites for 644 already holds a shorter packing at 871
+    than the one it cites there; at version 293 it gives 25.839976854431974 at 644. The
+    credit lines, as per_n.csv gives them: at 414, sigmaborov, jazivxt, akibshaikh07, Krizso
+    Gergely (lucifer19) on 25 December, the dataset's own hopper and contact polish on that
+    row, and seddik turki (seddiktrk) twice on 25 December; at 644 (version 296), Kaliden
+    Aiarys (4 December, "the earliest file we hold with this packing"), alessandro daldossi,
+    jazivxt, penguin069, Sargis Khachatryan (avazaku), seddik turki and the dataset's own
+    hopper and contact polish, its origin column naming Sargis Khachatryan (avazaku); at 806, Malyshev Danil (2 December, "the
+    same packing is in Daksh Bhalala's dataset"), samanyu1808, jazivxt, prvsiyan by way of
+    katsudonchan's notebook, Akib Shaikh (akibshaikh07), the dataset's own hopper and polish
+    and seddik turki on 25 December; at 871, Nevska (5 December), samanyu1808, Sargis
+    Khachatryan (avazaku), Malyshev Danil, alex chilton, alessandro daldossi, prvsiyan,
+    jazivxt, seddik turki, JoeGun, dosssi4nzk and Akib Shaikh with the dataset's own hopper
+    and polish, its origin column naming "this notebook (Ross Wade's hopper, from others'
+    layouts)". Neither archive's other files, its notes or its programs were read beyond
+    their names, sizes and dates.
+
+    What main holds at the four counts, as facts at 8df48af792. All four are beyond 324,
+    and results.yaml holds no upper bound scoped to any of them. The standing packing at each
+    is the published witness of corpus/n-325-1024/witnesses/v1, by its manifest.json
+    fetched at 02:02Z on 27 December 2026 (SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5), each rational,
+    verified on both routes and with no claim-only note: at 414, 10420332024549891/(5·10^14)
+    = 20.8406640490997820 (Sergio Fernández Rubio (GeiserX), source date 2026-11-18); at
+    644, 8076897245995261/312500000000000 = 25.8460711871848352 (the same, 2026-11-18); at
+    806, 36059537933413321/1250000000000000 = 28.8476303467306568 (areebbb, 2026-11-23); at
+    871, 74817477560866823/2500000000000000 = 29.9269910243467292 (avazaku, 2026-12-01). The
+    issue's SquareMath values are these sides cut at 8 places, and the standing sides less
+    the stated ones are 0.008798620785, 0.006099576068, 0.006878837694 and 0.001614401063,
+    which round to the issue's figures. Göbel's construction is above all four, by
+    devtools.goebel_construction: 11 + 7√2 = 20.8995 at 414 (the Göbel square of 416), 14 +
+    17√2/2 = 26.0208 at 644 (that of 653), 15 + 10√2 = 29.1421 at 806 (that of 820) and 16 +
+    10√2 = 30.1421 at 871 (that of 880). The current rows of frontier/source-coverage.yaml
+    at the four counts are above the standing sides: #763's 20.840687358090 at 414 and
+    25.877408476145 at 644, and Couzo's 28.863706009321 at 806 and 29.950496452438 at 871
+    of 43f666c.
+
+    Against other entries of this file, by the stated digits. At 644, #1395 (the same author,
+    23 December, queued on think-8c88) claims 25.840013067589, which the review merged in
+    pull request 1396 verified exactly, and the pointed side is 0.000041456472 below it. At
+    806, #1369 (cubres, 22 December, queued on think-odhd) claims 28.841212606012, which the
+    review merged in pull request 1376 verified exactly, and the pointed side is
+    0.000461096975 below it. At 414, #1422 (the same author's pointer of 24 December, queued
+    on think-dil7) names the count among its 53, its attachment unreachable, so this file
+    holds no side of it there; by the issue's figure the pointed side is 0.007216836322 below
+    it. At 871, #1432 (the same author's pointer of 24 December, "Pointer: shorter public
+    Kaggle packings at 34 more counts") is carried by draft pull request jlevy/squares#1437,
+    has no entry in this file and is not touched by this lane; by the issue's figure the
+    pointed side is 0.000131688597 below its side there. The pointer #1279 (the same author,
+    queued on think-224f) names 644, 806 and 871 among its 183 counts, and this file holds no
+    side of it there. None of the four counts is among the 43 of #1362 or the counts of
+    #1418, #1455, #1458 and #1459.
+
+    The report order, as facts. Each pointed side is below every member of the standing
+    side. These are packings published on Kaggle with no issue of their own, reported here
+    by a pointer; how such a packing is ordered, by the dataset version that first holds it
+    or by the pointer, and whether the earlier and larger reports at 414, 644, 806 and 871
+    are recorded as steps before it, are the questions the pointers #1279, #1362 and #1422
+    raise too. No ledger was run here.
+
+    Pricing: the issue offers no certificate. devtools.upper_bound_reports.kaggle_csv, the
+    record's kaggle-csv adapter, reads a count's rows of submission.csv into a rational pose
+    at its exact extent, and the two exact routes then decide whether that pose is a
+    packing, at 414 to 871 squares and 995,837 pairs in all, minutes of CPU; a
+    layout whose binary64 coordinates overlap when read exactly needs a certificate that
+    neither the issue nor the dataset offers. devtools.measure_identity reads the same rows
+    (`kaggle-csv:`) for identity against the standing witnesses and the packings of #1369
+    and #1395. The two submission.csv files are 53 MB together, and the four counts' rows
+    about 0.2 MB. Beyond 324 a recorded bound goes to the batched partition publish
+    (think-31o1).
+
+    Open for the owner in think-4600, not decided: whether and how a pointer to other
+    people's public packings with no certificate enters the n = 325 to 1024 partition, with
+    #1279 (think-224f), #1362 and #1422 (think-dil7); credit for each author by per_n.csv's
+    credit lines; the dataset's licence, CC BY 4.0, and what may be retained; which
+    version is pinned at each count, given that version 296 holds a shorter 871 than the
+    version 293 the issue cites; the order against #1395 at 644, #1369 at 806, #1422 at 414
+    and #1432 at 871 and against the Kaggle scores; and whether the record makes the exact
+    certificates itself.
+- number: 1461
+  title: 673 raised lower bounds between n = 102 and n = 1000
+  author: JoostdeWinter
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports lower bounds s(n) ≥ L at 673 counts from 102 to 1000, each
+    above the best public value he found on 26 December 2026, by weights on small cells and
+    on lines, 62 of them patterns that repeat along the walls and give 513 of the bounds by
+    whole periods, checked by one exact integer program, in the folder
+    lower_bounds_dec26_walls of JoostdeWinter/square-packing at
+    d195a28736859a7d4ecf3ee71029f51f2d2808e1 (MIT), with Claude Opus 5.6 named for the
+    work. Triage is pending: nothing is retained, run or registered.
+  read_through: '2026-12-26T10:01:25Z'
+  results:
+  - key: lower-bounds-673-counts-102-to-1000
+    claim: >-
+      s(n) ≥ L at 673 counts, 147 from 102 to 315 and 526 from 327 to 1000, with the sides
+      bounds.csv gives (from s(102) ≥ 10.40785 to s(1000) ≥ 31.7224), for unit squares
+      rotated freely: on a board of side L a nonnegative weight on small cells and on
+      horizontal and vertical segments is claimed to give every closed unit square in the
+      board, at any position and angle, at least T, with a total below nT, so that by the
+      scaling step of PROOF.md n unit squares fit in no smaller board. 62 of the weights
+      repeat with period 1 along the walls, so one check on a base board is claimed to cover
+      every board longer by whole periods; they give 513 of the bounds and are stated to
+      apply beyond n = 1000 as well. The other 160 counts, from 102 to 411, have boards of
+      their own. verify.py checks the digests, the patterns and the totals in exact integers
+      and covers all positions and angles on 222 boards with src/check.cpp.
+    source: body
+    not_registered: >-
+      Triage is pending. The folder is pinned and not retained, and no program in it has
+      been run here. Its one checker, src/check.cpp, extends the checker of #1454, which has
+      not been audited here, and whether a result resting on a coverage checker outside Lean
+      is registered before that checker is audited is the owner's question (think-6vw5). The
+      kind and scope of one entry for 673 counts, 526 of them beyond 324, the relation to the
+      earlier bounds at the same counts, among them the unregistered rows of #1290, and the
+      credit are the owner's too (think-rgn5).
+    queued: true
+    bead: think-rgn5
+  beads: [think-rgn5]
+  answer_bead: think-rgn5
+  replies: []
+  close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-rgn5, lane-r-1227,
+    under think-sy2r and coord-1225). The issue had no comment when read at 01:57Z, and
+    this lane added the intake label at 02:09Z. No case label exists for these counts, and
+    none was made. The account JoostdeWinter (user id 31475448, author association NONE)
+    gives the credit name Joost de Winter.
+
+    The pin. The issue links the folder at tree/main of
+    https://github.com/JoostdeWinter/square-packing, whose head by `git ls-remote` at
+    01:59Z on 27 December 2026 was d195a28736859a7d4ecf3ee71029f51f2d2808e1 (10:00:06Z on
+    26 December, "Add 673 lower bounds between n = 102 and n = 1000", no co-author
+    trailer), the folder's only commit, 79 seconds before the issue was opened. It adds 232
+    files and nothing outside the folder, 4,841,072 bytes: LICENSE (MIT, Joost de Winter),
+    PROOF.md, README.md, SHA256SUMS, bounds.csv (673 rows), verify.py (133 lines),
+    src/check.cpp (401 lines), tests/damage.py, tests/larger_board.py, tests/probe.cpp and
+    222 witness files of 4,725,018 bytes. All 231 lines of SHA256SUMS hold against a copy
+    of the pin (`sha256sum -c`). Read: the README, PROOF.md and bounds.csv. Nothing
+    retained, built or run.
+
+    What the folder claims, as stated and not checked. Each bound reads s(n) ≥ L, not a
+    strict bound. bounds.csv gives n, the side, the earlier bound, the gain, the side of the
+    checked board and m, the number of added periods, the side being their sum; each board's
+    first line gives its side in units of 10⁻⁹, so each printed side, of at most five
+    decimals, is exact. 511 counts use a pattern with m from 1 to 15, and 162 use a checked
+    board as it is (m = 0), the 160 own boards from 102 to 411 and two base boards at 443
+    and 444. PROOF.md states the counting argument with the scaling step; the lemma that a
+    pattern periodic between depth c and L₀ − c, with L₀ ≥ 2c + 1 + √2, serves every board
+    L₀ + m, with the total C_m = C₀ + 2mS + m²Q checked in integers against nT; the
+    reduction to centres in a quarter and slopes in [0, 1]; boxes, interpolation and the
+    error terms for lines and for area, with a separate treatment of slopes below 2⁻²⁰;
+    and arithmetic in 64- and 128-bit integers, the error term E computed in floating
+    point and enlarged. The README gives the run of verify.py as 14 minutes on two cores and
+    27 minutes of processor time, and names tests/damage.py, which refuses damaged
+    patterns, tests/larger_board.py, which builds a longer board and checks it directly,
+    and tests/probe.cpp, which compares the program's bounds with the weight in random
+    squares. The search used floating point and is stated to have no role in the proof.
+    There is no second checker. The issue's per-k table agrees with the README's; its 22
+    ranges hold 716 counts, of which 43 have no new bound (101, 226 to 228, 257, 290 to
+    294, 325, 326, 362, 363, 401 to 403, 442, 445, 485, 530, 531, 577 to 579, 626 to 628,
+    677, 678, 730, 731, 785, 786, 842 to 844, 901 to 903 and 962 to 964). The statement that
+    the patterns apply beyond 1000 names no count and no bound, so nothing beyond 1000 is
+    entered.
+
+    Against main at 8df48af792, as facts. Up to 324, `devtools.lower_bound_claims` on the
+    147 claims, transcribed from bounds.csv into a scratch input and not retained, finds
+    every one above both lower lanes of its case record and above the monotone floor: 147
+    new. Both lanes there are de Winter's own, T-440 at 138 counts, T-457 at 8 and T-441
+    at 1; the gains over the stronger lane run from 0.00073842 to 0.03733123, median
+    0.01465918. The issue's earlier bound is that lane at 146 counts; at 315 it is #1453's
+    s(315) > 73467/4096 = 17.936279296875 (de Winter, registration held on think-jpdt),
+    which the claim s(315) ≥ 17.94652 exceeds. From 327 to 1000, where
+    `devtools.lower_bound_claims` reads no case record, by a scratch comparison with the
+    lanes of `devtools.assemble_n1024_lower_bounds` on main: all 526 counts are open,
+    both lanes there are Hosono's closed form T-180, and every claim is above it, by
+    0.0551 to 0.1545, median 0.0846. The issue's earlier bound is above T-180 at all 526.
+    Register entries scoped to these counts and not shown there: T-454 (de Winter) at 88
+    of its 100 counts, where the earlier bound is T-454's at all 88 and every claim exceeds
+    it, by 0.0003 to 0.0358, median 0.0140; T-441 (de Winter) at 352, 391 and 432; T-458
+    (de Winter) at 891 and 952; and T-462 (cyanseek) at 832, 891 and 952. At 775, 832,
+    891, 951 and 952 the earlier bound is #1421's (de Winter, triage pending on
+    think-pryh): 27.96, 28.96, 29.96, 30.9478 and 30.96 against 27.936310, 28.948510,
+    29.954990, 30.918410 and 30.959440. No other open report states a bound at these
+    counts: the exact values claimed at k² − 8 (#1399, #1405, #1416, #1424, #1444 and
+    #1447) are at counts outside the 673, and #1450's family starts at 1015. By the
+    triage table this is one new entry whose scope covers the counts it raises, and each
+    earlier entry keeps its claim.
+
+    Against #1290 and #1434, as facts. #1290 (de Winter, closed on 20 December) states a
+    bound at every one of the 673 counts in lower_bounds_dec16/best.csv, unchanged since
+    9547af0; its rows beyond 324 were closed without a replay and are not registered. Each
+    claim here is above #1290's row at its count: by 0.00491 to 0.05990, median 0.0319, at
+    the 526 counts beyond 324, where the issue's earlier bound is #1290's row at 428. #1434
+    (de Winter, 24 December, not in this record; draft pull request 1437 carries it, and
+    this lane did not touch it) asks for #1290's rows at 457 counts from 442 to 1000 to be
+    registered. This issue raises 433 of those 457 counts above #1290's row; the other 24
+    (442, 445, 485, 530, 531, 577 to 579, 626, 627, 677, 678, 730, 785, 786, 842 to 844,
+    901 to 903 and 962 to 964) have no bound here. Of this issue's 526 counts beyond 324,
+    93 are outside #1434's list: the 88 of T-454's scope and #1421's five.
+
+    The programs. verify.py drives src/check.cpp, which the README says takes the estimates
+    for the lines and the structure of the program from lower_bounds_dec22_lines (#1454)
+    and lower_bounds_dec18 (#1325). Against lower_bounds_dec22_lines/src/check.cpp at the
+    same commit (299 lines), `diff` gives 140 lines added and 38 removed, the area density
+    being new here. #1454's checker has not been audited or run here, and its registration
+    is held on think-md5c for the owner's question of think-6vw5; this one is in the same
+    position.
+
+    Credit as stated: the README, "Claude Opus 5.6 (Anthropic) did the work under the
+    direction of Joost de Winter"; the issue, "Joost de Winter. Claude Opus 5.6 (Anthropic)
+    did the work. The extension by whole periods comes from #1290 and the estimates for
+    lines from #1325 and #1454"; the README adds Poojan Vachharajani's periodic sections
+    of #1261 and Hosono, Karakuş and the project's contributors for the weighted sets.
+
+    Pricing, from the folder's figures: verify.py, 27 minutes of processor time for all
+    673 counts, about 0.45 CPU-hours, with the damage and larger-board tests; a computation
+    in CPU-minutes, not run at triage. A clean-room recomputation of the totals C_m < nT is
+    a W7 slice with no tool yet, and no first-party checker here decides the coverage of a
+    mixed area and line measure at every angle. Retention is about 4.8 MB.
+
+    Why stages 2 and 3 were not taken here: the registration of #1454 by the same author,
+    with the checker this one extends, waits on think-6vw5, and so does this; and the scope
+    beyond 324 and the relation to #1290's rows, which #1434 asks to register, are the
+    owner's.
+
+    Open for the owner in think-rgn5, not decided: whether these bounds are registered
+    before src/check.cpp is audited (think-6vw5); the kind and scope of one entry for 673
+    counts, 526 beyond 324, against T-440, T-441, T-454, T-457, T-458 and T-462, which keep
+    their claims; what is recorded of #1290's unregistered rows at the 433 counts of
+    #1434's list that this raises, with #1434 carried by pull request 1437; the order at
+    315 against #1453 (think-jpdt) and at 775, 832, 891, 951 and 952 against #1421
+    (think-pryh), both the same author's; the credit, with Claude Opus 5.6 named for the
+    work; and retention of the folder and its licence.
+- number: 1462
+  title: "s(40) = 4 + 2√2, Lean 4 proof of optimality of Göbel's packing: registration request"
+  author: FFMeat
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    FFMeat reports s(40) = 4 + 2√2 = 6.8284271247..., that Frits Göbel's 1979 packing of 40
+    unit squares is optimal, as the Lean 4 theorem Packing40.squares_in_squares_40 in
+    FFMeat/packing-40-unit-squares at bdbb40757e1f20e85f843e656bbfe03a88526cbf (tag v1.0,
+    MIT), by a cover of 45 marks, an integer search proved sound in Lean and a local theorem
+    for ten squares near Göbel's packing. The theorem rests on the three standard axioms and
+    2,646 native_decide evaluations, which the issue says trust the Lean compiler; it reports
+    two complete runs of the 2,641 search modules, the second of 217 processor hours, claims
+    neither uniqueness nor an outside review, asks to keep Göbel's credit, and says AI systems
+    produced the argument, code, checks and text under FFMeat's direction. Triage is
+    pending: nothing is retained, built or registered.
+  read_through: '2026-12-26T11:18:17Z'
+  results:
+  - key: n40-exact-value
+    claim: >-
+      s(40) = 4 + 2√2 = 6.8284271247...: Frits Göbel's 1979 packing of 40 unit squares is
+      optimal, for arbitrary real rotations and translations with disjoint interiors and
+      contact allowed, stated as the Lean 4 theorem Packing40.squares_in_squares_40 :
+      IsLeast {L : ℝ | Fits L} (4+2*Real.sqrt 2), with Fits defined over Mathlib alone.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built or run here.
+      The kind and rung of a Lean proof resting on 2,646 compiled evaluations, its replay
+      (the 2,641 search modules, at 217 to 255 processor hours by the source) and the credit
+      are the owner's (think-ccbc).
+    queued: true
+    bead: think-ccbc
+  beads: [think-ccbc]
+  answer_bead: think-ccbc
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-ccbc, lane-s-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the intake label at 02:05:35Z. No case label exists for 40, and none was
+    made. The account FFMeat (user id 46135782, author association NONE) gives the credit
+    name FFMeat, as on #1357.
+
+    The pin is the issue's: https://github.com/FFMeat/packing-40-unit-squares at
+    bdbb40757e1f20e85f843e656bbfe03a88526cbf, tag v1.0, the repository's only commit
+    (11:17:54Z on 26 December 2026, "Version 1.0", no co-author trailer), 23 seconds before
+    the issue, and the head by `git ls-remote` at 02:00:33Z on 27 December. The tree holds 130
+    files, 8,350,824 bytes, under the MIT licence ("Copyright (c) 2026 FFMeat"): PROOF.md,
+    README.md, THIRD_PARTY.md, check.py, kernel.py and generate.py at the root; lean/ (103
+    Lean files, lean/groups/groups.txt of 841,629 bytes, the lakefile and manifest); and
+    results/ (axioms.txt, sources.sha256, modules.sha256, the run logs and modules.tar.xz,
+    6,557,216 bytes, the 2,641 compiled search modules, which generate.py writes from
+    groups.txt and the tree does not hold as sources). Checked from a bare clone, running
+    nothing of the source: the 12 lines of results/sources.sha256 hold against the blobs,
+    and its own SHA-256 is 350fa165807269040a38d34017416d8e70e997514b310c475ac0e4e7dc2786e2,
+    as results/README.md says; a word search of the 103 Lean files finds no sorry, admit or
+    axiom declaration, and native_decide only in lean/Known/K0 to K3. Nothing retained,
+    built or run.
+
+    The issue and repository, as stated and not checked. Lean 4.36.0 (lean-toolchain
+    leanprover/lean4:v4.36.0) with Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; no
+    sorry and no declared axiom; Packing40.squares_in_squares_40 depends on propext,
+    Classical.choice, Quot.sound and 2,646 native_decide evaluations (results/axioms.txt,
+    2,649 lines): 2,641 of the large search, 4 of the known packing and 1 that no case is
+    missing, so "the Lean compiler and what it relies on are therefore trusted for the
+    finite part". The argument: 45 marks in a board of side 6.82843, five unassigned, 1,221,759
+    sets or 306,131 classes up to the two reflections; groups of marks that cannot all be
+    assigned exclude all but four sets, which belong to Göbel's packing, where ten squares
+    confined to small boxes force the side to be at least 4 + 2√2. Runs: the large search
+    computed twice, the first on 25 December (255 processor hours on Linux, 43 modules on a
+    Mac), the second from the sources on Linux (25 December 23:37 to 26 December 12:22, 217
+    processor hours, 12 to 20 processes), started with a separate script and not by
+    `check.py full`, which was tested to its end with the second run's files in place of the
+    search; the compiled files byte-identical. leanchecker accepts all 2,812 modules under the
+    theorem and nanoda the theorem with 36,408 declarations, both taking the evaluations as
+    axioms. `check.py quick` checks everything but the large search in 5 to 14 minutes.
+    Stated as shared: one Lean version and one program for both runs. Stated as not done:
+    `check.py full` has not computed the whole search itself, and nobody outside the project
+    has reviewed or repeated the proof. Uniqueness is not claimed. Lineage: Göbel for the
+    packing; marks and classes after Michael Lingzhi Li (26) and wlo2 (27, 31); positions over
+    angle intervals after Migael Strydom (19); width estimates and pair tests adapted from
+    Joost de Winter (20); groups of marks as in T-465 (28) and Poojan Vachharajani's proof
+    for 38 (T-466, #1375), read before the search began; Yubin Kim's covers for 41 and 42
+    (T-468, #1373) used as a check of the counting. The Lean namespace of the shared search
+    modules is Sq29.
+
+    What the record holds at 40, as facts on main at 8df48af792. The case is open. The
+    verified upper bound is 4 + 2√2 (T-472, V3/C3, Göbel's Q(√2) packings decided exactly;
+    E-n040-gobel-upper), and the reported one the catalogue's 6.82842712474619. Both lower
+    lanes are 6736242977/1000000000 = 6.736242977 (T-440, V3/C3, de Winter, #1325), above
+    T-133, T-145, T-157, T-201 and the density entries T-044, T-045, T-046, T-068, T-074,
+    T-372, T-375 and T-403. T-013 (V3/C3) finds
+    seven first-order flexes of Göbel's packing, each refused at second order, and leaves its
+    rigidity undetermined; the claim states nothing on uniqueness or rigidity. #533 (wand125's
+    two lower-bound checkers at 40) is open. No other report claims an exact value at 40,
+    and the report-order rule, written for upper bounds, does not order exact values. If
+    registered and confirmed, the claim would raise both lower lanes at 40 to the upper
+    bound and move the case to proved, and by monotonicity the verified lower bound at 41,
+    21262232997/3125000000 = 6.80391455904 (T-440), would rise to 4 + 2√2, still below T-468's
+    reported 6.85 there.
+
+    Pricing, from the source's figures. The 2,641 search modules: 217 processor hours in the
+    second run and 255 in the first, 220 to 260 by the README, so a full replay is far above
+    the owner's 40 CPU-hour item cap and needs the owner's budget. Cheaper: `check.py quick`
+    (5 to 14 minutes on one process, with Mathlib from its cache, about 11 GB), which
+    compiles everything but the large search and proves the theorem conditional on it;
+    `check.py sample N`, 3 to 8 minutes a module; kernel.py's leanchecker and nanoda pass,
+    2,402 s by its log; and, here without Lean, the 45 marks, the class counts by Burnside's
+    lemma and the packing at 4 + 2√2, as #1357's review did at 28. No Lean project was built
+    for this entry. Retention is about 8.4 MB.
+
+    Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
+    in think-ccbc, not decided: the kind (an optimality entry for a value the record does not
+    hold, with T-465, T-466 and T-530 as precedents registered as reported); the rung of a
+    Lean proof resting on 2,646 compiled evaluations, which think-94pq holds open for T-465;
+    the replay budget, or a sample; the credit, FFMeat after Göbel as the issue asks, for work
+    the issue says AI systems did under FFMeat's direction; and retention. The acknowledgement
+    is drafted on think-ccbc and follows the merge of the pull request that carries this
+    entry (stage 7).
+- number: 1463
+  title: 's(29) = 5.93383346267692…, Lean 4 proof that the known packing is optimal: registration request'
+  author: FFMeat
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    FFMeat reports that s(29) is the side of the known packing of 29 unit squares, Thomas
+    Schadt's as David Ellsworth improved it with PingYou Ltd's exact certificate, given by its
+    exact contact equations, with 5.9338334626759 < s(29) < 5.9338334626779, as the Lean 4
+    theorems squares_in_squares_29 and Sq29.least_side in FFMeat/packing-29-unit-squares at
+    73578bccf90aaee3b79cbd8427e9f5647119f8a5 (tag v1.0, MIT), by a cover of 33 marks, 20,535
+    classes, pair searches and exact contact-force inequalities, with certificates of 853 MB
+    attached to the release. The theorem rests on the three standard axioms and 1,184
+    native_decide evaluations, which the issue says trust the Lean compiler; it reports two
+    runs of the 1,180 large ones, the second of about 215 processor hours on three machines,
+    claims neither uniqueness nor an outside review, and says AI systems produced the
+    argument, code, checks and text under FFMeat's direction. Triage is pending: nothing is
+    retained, built or registered.
+  read_through: '2026-12-26T12:02:03Z'
+  results:
+  - key: n29-exact-value
+    claim: >-
+      s(29) is the side s of the known packing of 29 unit squares, given by its exact contact
+      equations, with 5.9338334626759 < s < 5.9338334626779, for arbitrary real rotations and
+      translations with disjoint interiors and contact allowed: stated over Mathlib alone as
+      the Lean 4 theorem squares_in_squares_29, that there is such an s for which 29 unit
+      squares fit in the square of side L exactly when s ≤ L, and as Sq29.least_side, that s
+      is the side of the known packing.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built or run here.
+      The kind and rung of a Lean proof resting on 1,184 compiled evaluations, how it stands
+      beside the record's open questions at 29 on the exact side's polynomial (T-246, #816),
+      its replay (the 1,180 large evaluations, at about 215 processor hours by the source,
+      with the 853 MB of release certificates) and the credit are the owner's (think-cptn).
+    queued: true
+    bead: think-cptn
+  beads: [think-cptn]
+  answer_bead: think-cptn
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-cptn, lane-s-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the labels intake and n-29 at 02:05:36Z. The account FFMeat (user id
+    46135782, author association NONE) gives the credit name FFMeat, as on #1357.
+
+    The pin is the issue's: https://github.com/FFMeat/packing-29-unit-squares at
+    73578bccf90aaee3b79cbd8427e9f5647119f8a5, tag v1.0, the repository's only commit
+    (11:58:56Z on 26 December 2026, "Version 1.0", no co-author trailer), 3 minutes before the
+    issue, and the head by `git ls-remote` at 02:00:34Z on 27 December. The tree holds 1,429
+    files, 4,783,600 bytes, under the MIT licence ("Copyright (c) 2026 FFMeat"): PROOF.md,
+    README.md, THIRD_PARTY.md and check.py at the root, figures/, lean/ (1,404 Lean files)
+    and results/ (axioms.txt, quick.txt, times.txt, files.sha256, modules.sha256,
+    release.sha256 and compare.lean). The certificates are not in Git: the release v1.0
+    attaches nine certificate archives, 853,378,583 bytes in all, with modules.tar.zst
+    (1,431,062,799 bytes) and final-theorem-export.txt.zst (631,526,435 bytes), which a
+    check does not need; their sizes were read by HEAD requests and nothing was downloaded,
+    and results/release.sha256 gives their digests. Checked from a bare clone, running
+    nothing of the source: all 1,428 lines of results/files.sha256 hold against the blobs,
+    and they list every file but itself; a word search of the 1,404 Lean files finds no
+    sorry, admit or axiom declaration, native_decide in 1,184 files (313 under
+    lean/full/Ord, 589 under Split, 278 under Whole and four others), and `unsafe` only in
+    results/compare.lean, a program for comparing compiled modules that the proof does not
+    import. Nothing retained, built or run.
+
+    The issue and repository, as stated and not checked. Lean 4.36.0 with Mathlib
+    fc4f59e577feb1a4956671bc04ac18aaaf8cd842; no sorry and no declared axiom;
+    squares_in_squares_29 depends on propext, Classical.choice, Quot.sound and 1,184
+    native_decide evaluations (results/axioms.txt), so "the Lean compiler and what it relies
+    on are therefore trusted for the finite part". The argument: 33 marks in a board of side
+    5.9338335, four unassigned, 40,920 classes or 20,535 up to mirror images; 20,249 closed
+    by an integer search over pairs of squares; the other 286 divided by a tree, 124 of them
+    with exact contact-force inequalities proposed by floating-point optimization and checked
+    exactly in Lean; boxes around the known packing, where a local theorem gives no smaller
+    side. Runs: all 1,180 large evaluations twice, the first on 24 and 25 December on a cloud
+    computer and Colab machines, the second on 26 December from the public folder on three
+    new machines, 214 processor hours with 13 more for 55 run on two, the 1,398 compiled
+    modules agreeing but for the package name and source paths; `check.py full` passed on the
+    machine that gathered the results but has not run on one machine end to end. leanchecker
+    accepted all compiled modules of the first run and nanoda the final theorem with 47,344
+    declarations, both taking the evaluations as axioms. `check.py quick` checks everything
+    but the large evaluations in 6 to 9 minutes with 8 processors. Stated as shared: one Lean
+    version and the same functions for both runs. Stated as not done: nobody outside the
+    project has reviewed or repeated the proof. Uniqueness is not claimed; the README says the
+    packing is not unique. The README prints s = 5.93383346267692918968946061635201913843...,
+    which agrees in every printed place with T-246's σ; the issue says the connection with
+    T-246's polynomial of degree 7213 "is neither used nor proved". Lineage: the packing by
+    Schadt, Ellsworth and PingYou Ltd (#622); covers after Stromquist, Friedman's survey and
+    Wolfram Bentz's 33-point set; classes of unassigned marks after Michael Lingzhi Li (26)
+    and wlo2 (27, 31); angle-dependent bounds after Migael Strydom (19) and Joost de Winter
+    (20); linear contact checks after Gold14526 (#1260, #1314); Yubin Kim's cover of the same
+    type (T-468, #1373) named as independent; some general Lean modules from FFMeat's proof
+    for 28 (#1357).
+
+    What the record holds at 29, as facts on main at 8df48af792. The case is open. The
+    verified and reported upper bound is T-195's exact rational side (V3/C3, PingYou Ltd,
+    #622), printed 5.9338334626769292, 1.57e-36 below T-155's, with T-009 and the upper-bound
+    history T-507, T-509, T-511, T-523 and T-525. The reported lower bound is 589/100 =
+    5.89 (T-468, V0/C1, Yubin Kim, #1373) and the verified one 5849/1000 = 5.849 (T-461,
+    V3/C3, de Winter, #1363). T-246 (exact-side, V0/C0, Evan Daniel) reports the side's
+    degree-7213 minimal polynomial; #816, the owner's tracker of its validation (open,
+    think-10m1), and #545 (open, think-6gti) hold it, and whether s(29) <= S* is registered
+    and T-246 re-kinded, with the deterministic identities funded, is the owner's question
+    there. The claim does not concern that polynomial, so it settles neither half of
+    that question. No other report claims an exact value at 29, and the report-order rule,
+    written for upper bounds, does not order exact values. If registered and confirmed, the
+    claim would raise both lower lanes at 29 to the side of the known packing and move the
+    case to proved, and by monotonicity the verified lower bound at 30, 21011063/3564000 =
+    5.895359988776, would rise to it.
+
+    Pricing, from the source's figures. The 1,180 large evaluations: about 215 processor
+    hours (214 plus 13 for the duplicates of the second run), so a full replay is far above
+    the owner's 40 CPU-hour item cap and needs the owner's budget, with the 853 MB of release
+    certificates fetched by digest (OR-18 keeps them out of Git). Cheaper: `check.py quick`
+    (6 to 9 minutes with 8 processors, 20 with 2, with Mathlib from its cache, about 11 GB),
+    which proves the theorem conditional on the large evaluations; `check.py sample --hours
+    H`; nanoda on the release's export in about a minute and a half and 4.5 GB by the
+    README; and, here without Lean, the 33 marks, the 20,535 classes and the packing at its
+    exact side. No Lean project was built for this entry. Retention is about 4.8 MB of tree.
+
+    Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
+    in think-cptn, not decided: the kind (an optimality entry for a value the record does not
+    hold, and how it stands beside T-246 and #816's question); the rung of a Lean proof
+    resting on 1,184 compiled evaluations, whose second run was divided among three
+    machines, as the open question of #1114's two-machine producer build is put; the replay
+    budget, or a sample; the credit, FFMeat after Schadt, Ellsworth and PingYou Ltd as the
+    issue asks, for work the issue says AI systems did under FFMeat's direction; and
+    retention, including whether the release certificates are pinned by digest. The
+    acknowledgement is drafted on think-cptn and follows the merge of the pull request that
+    carries this entry (stage 7).
+- number: 1464
+  title: 's(17) = Bidwell’s side and a characterization of all optimal packings in Lean 4: registration request'
+  author: Kleddamag
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Marc Leonard Overbeck (Kleddamag) reports two Lean 4 theorems at n = 17 in
+    Kleddamag/seventeen-squares-lean at a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (MIT): `goal`,
+    that the least side is Bidwell's 1998 side, about 4.67553009360455, and `allBest`, a
+    characterization of every packing at that side, by a 21-cell cover, 74 excluded groups and
+    certificates checked in exact integer arithmetic without native_decide, on the three
+    standard axioms; he asks for registration as an additional formalization, beside T-417
+    and T-418, with no priority claim. Held: the record's intake at n = 17 is under the
+    owner's standing hold of 13 October 2026 (think-x4v4), so nothing is imported, retained,
+    built, checked or registered.
+  read_through: '2026-12-26T17:11:10Z'
+  results:
+  - key: n17-optimality-lean
+    claim: >-
+      The least side of a square holding 17 independently rotated closed unit squares with
+      disjoint interiors, contact allowed, is John Bidwell's 1998 side, about
+      4.67553009360455, given by two equations and isolating intervals for the half-angle
+      tangents, stated as the Lean 4 theorem `goal` (Seventeen/Statement.lean).
+    source: body
+    not_registered: >-
+      Held: the record's intake at n = 17 is suspended by the owner's standing hold of 13
+      October 2026 (think-x4v4), so nothing is retained, built, checked or registered here
+      until the owner lifts it. When it resumes, the kind, beside T-417 and the earlier Lean
+      proof T-154, the rung, the replay (about 780 CPU-seconds of build by the source) and the
+      credit are the owner's (think-pprr).
+    queued: true
+    bead: think-pprr
+    blocked_on:
+    - think-x4v4
+  - key: n17-all-optimal-packings-lean
+    claim: >-
+      Every packing of 17 unit squares at that side, in both directions and up to the eight
+      symmetries of the box and relabelling: thirteen squares fixed, three that slide and one
+      that translates and rotates, with the inequalities of Choice.Ok giving exactly the
+      feasible combinations, stated as the Lean 4 theorem `allBest`
+      (Seventeen/AllBest.lean).
+    source: body
+    not_registered: >-
+      Held with the n = 17 intake (think-x4v4), as above. When it resumes, how it is
+      recorded beside T-418, whose closed six-ball it formalizes without the homeomorphism,
+      is the owner's (think-pprr).
+    queued: true
+    bead: think-pprr
+    blocked_on:
+    - think-x4v4
+  beads: [think-pprr]
+  answer_bead: think-pprr
+  replies: []
+  blocked:
+    type: standing-hold
+    reason: >-
+      Under the n = 17 intake hold the owner set on 13 October 2026, pending Overbeck's
+      proof that s(17) = L (T-153); it resumes only when the owner lifts it (think-x4v4).
+  close_when: The n = 17 intake resumes, the record gives the disposition, and a reply records it on 
+    GitHub.
+  notes: >-
+    Entered on 27 December 2026 from the issue body (think-pprr, lane-s-1227, under
+    think-sy2r) and held, as the record holds every n = 17 report since the owner's hold of
+    13 October 2026 (think-x4v4, paused; #358, #367, #375, #400, #405, #413, #494, #495,
+    #523 and #557 wait on it): its two results are queued on think-pprr, paused with the
+    hold, and nothing of the source is imported, retained, built, checked or validated
+    here. The issue had no comment and no label when read at 01:57Z, and this lane added
+    the labels n-17 and intake at 02:05:37Z; the `blocked:standing-hold` label this entry's
+    block names is added after the merge of the pull request that carries it. The account
+    Kleddamag (user id 134142271, author association NONE) gives the credit name Marc
+    Leonard Overbeck, the name the record credits for T-153 (#557).
+
+    The pin is the issue's, read only to pin: https://github.com/Kleddamag/seventeen-squares-lean
+    at a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (10:15:08Z on 23 December 2026, "Prove what
+    all the best packings of 17 squares look like"), the head by `git ls-remote` at 02:00:34Z
+    on 27 December, after 36c8e2b65376e88b0880924a015621b8b7d07c9c (06:11:53Z, "A short Lean 4
+    proof that Bidwell's packing of 17 unit squares is optimal"), the first public revision;
+    each carries a Co-Authored-By trailer naming Claude Opus 5.6. The tree holds 149 files,
+    8,771,490 bytes, among them paper.pdf, check.sh, files.txt (naming 53 Lean files and 86
+    data files) and lean-toolchain (leanprover/lean4:v4.36.0). Nothing else was read.
+
+    The issue, as stated and not checked. Lean 4.36.0 with Mathlib
+    fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Seventeen.lean checks the statements and
+    guards the axiom lists of goal and allBest against propext, Classical.choice and
+    Quot.sound; the certificate checks use exact integer arithmetic with a soundness proof
+    and do not use native_decide; the README reports a clean build and leanchecker run on 23
+    December, about 780 CPU-seconds of project build on an M4 Pro, and nanoda accepting
+    allBest with its Mathlib dependencies and goal on the first public revision. Stated as
+    not done: the homeomorphism to a closed six-ball in T-418, the PDF for allBest, human
+    review and an independent replay on this pin. Credit: Bidwell for the packing; DrTorkal
+    the proof strategy, coordinates and family description (#1253); Fitzharding's sq17-lean
+    the basic definitions; FFMeat's notes on 28 the checker design; and the issue says Claude
+    agents wrote the proof, programs and repository text and ChatGPT prepared the
+    registration.
+
+    What the record holds at 17, as facts on main at 8df48af792, which the hold leaves as
+    they are. The case is proved on both lanes. T-417 (optimality, V3/C3, DrTorkal, #1253)
+    and T-418 (uniqueness, V3/C3: the optimal packings form a closed six-ball modulo
+    D_4 x S_17), with T-419 and T-420; T-154 (formalization, V3/C1, Fitzharding, #565); T-153
+    (optimality, V0/C1, Overbeck's candidate of October, #557); T-065 (the exact upper bound,
+    Bidwell's degree-18 side). The issue names T-153 and T-154 as separate from this one.
+
+    For the owner when the hold lifts, not decided here (think-pprr): whether the hold covers
+    this report; the kind, a formalization beside T-417 and T-154, and how allBest stands
+    beside T-418; the rung; the credit; and the replay, about 780 CPU-seconds by the source.
+    The acknowledgement, which says the report is held, is drafted on think-pprr and follows
+    the merge of the pull request that carries this entry (stage 7).
+- number: 1465
+  title: 's(19) = 3 + 4√2/3 in Lean 4 without native_decide: registration request'
+  author: Kleddamag
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Marc Leonard Overbeck (Kleddamag) reports s(19) = 3 + 4√2/3, Robert Wainwright's 1979
+    packing optimal, as the Lean 4 theorem `goal` in Kleddamag/nineteen-squares-lean at
+    0903f2fdf2b1464f74a7b4130f057431fe030f11 (MIT, with one Apache-2.0 table), by a 24-cell
+    cover, 196 excluded groups and certificates checked in Lean's kernel in exact integer
+    arithmetic, without native_decide, on the three standard axioms; he asks for registration
+    as an additional formalization beside T-194 and T-436, with no priority claim. The record
+    holds the value as T-436, so the claim moves no bound. Triage is pending: nothing is
+    retained, built or registered.
+  read_through: '2026-12-26T17:11:17Z'
+  results:
+  - key: n19-lean-kernel-checked
+    claim: >-
+      s(19) = 3 + 4√2/3: the least side admitting nineteen independently rotated closed unit
+      squares with disjoint interiors, contact allowed and the optimum attained, stated as the
+      Lean 4 theorem `goal` (Nineteen/Statement.lean), with its finite certificates checked
+      in Lean's kernel and no native_decide, and Own.goal_iff giving the same for squares
+      defined as isometric images of boxes.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built or run here.
+      The record holds the value as T-436 (Strydom) and Fitzharding's earlier Lean proof as
+      T-194. A second certificate of a held value checked by a proof assistant is recorded
+      as a formalization entry, as the issue asks and as T-154 is at 17; where such a proof
+      is also a shorter or cleaner route, either kind fits and the owner chooses. That
+      choice, its rung, its replay (about 870 CPU-seconds of build by the source) and the
+      credit are the owner's (think-qvw8).
+    queued: true
+    bead: think-qvw8
+  beads: [think-qvw8]
+  answer_bead: think-qvw8
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-qvw8, lane-s-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the intake label at 02:05:38Z. No case label exists for 19, and none was
+    made. The account Kleddamag (user id 134142271, author association NONE) gives the
+    credit name Marc Leonard Overbeck, the name the record credits for T-153 (#557).
+
+    The pin is the issue's: https://github.com/Kleddamag/nineteen-squares-lean at
+    0903f2fdf2b1464f74a7b4130f057431fe030f11, the repository's only commit (18:15:32Z on 23
+    December 2026, "A short Lean 4 proof that Wainwright's packing of 19 unit squares is
+    optimal", with a Co-Authored-By trailer naming Claude Opus 5.6), the head by `git
+    ls-remote` at 02:00:34Z on 27 December. The tree holds 202 files, 15,848,664 bytes:
+    LICENSES.md (MIT, "Copyright (c) 2026 Marc Leonard Overbeck", except the coordinate
+    table adapted from Migael Strydom's s19-square-packing v1.1 under Apache-2.0), README.md,
+    check.sh, files.txt, the lakefile, manifest and lean-toolchain (leanprover/lean4:v4.36.0),
+    Nineteen.lean, 61 Lean files under Nineteen/ and 131 certificate files under data/.
+    Checked from a bare clone, running nothing of the source: all 201 lines of files.txt hold
+    in SHA-256 and size against the blobs, and they list every file but files.txt itself; a
+    word search of the 62 Lean files finds no sorry, admit, axiom declaration,
+    native_decide, implemented_by, extern or unsafe; Nineteen.lean ends with #guard_msgs
+    fixing the axioms of goal and Own.goal_iff at propext, Classical.choice and Quot.sound.
+    Nothing retained, built or run.
+
+    The issue and README, as stated and not checked. Lean 4.36.0 with Mathlib
+    fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The argument: 24 cells, two centres never in
+    one, so five stay empty, 42,504 choices; 196 groups of 9 to 19 cells that cannot all be
+    occupied leave, up to the box's eight symmetries, five choices around Wainwright's
+    packing; one certificate localizes fifteen squares in all five; and the last step uses the
+    packing and its reflection together to show that a smaller box forces an overlap. About
+    700,000 certificate steps, checked by one rule proved sound in Checker/Sound.lean. A
+    clean build and leanchecker run on 23 December, about 870 CPU-seconds of project build on
+    an M4 Pro, 5 minutes with four processes and at most 4.8 GB a process, with Mathlib from
+    its cache. nanoda (34,472 declarations, 7 minutes, 7.4 GB) and con-leche (32,923, 74
+    minutes, 3 GB) accepted an export of goal from an earlier version a few hours before the
+    pin, after which only the certificate loaders changed; that version is not in the public
+    history, which has one commit. Stated as not done: those checks on this pin, a
+    classification of all optimizers, a prose proof and human review. Credit: Wainwright for
+    the packing; Fitzharding's proof (#640) first, with his definitions for 17; Strydom's
+    v1.1 (#1329) the coordinate table and two contact chains of the last step; DrTorkal's
+    excluded-group method (#1253); the 24-cell cover, groups, certificates and reflection
+    argument new; the checker from #1464's repository; and the issue says Claude agents wrote
+    the proof, programs and repository text and ChatGPT prepared the registration.
+
+    What the record holds at 19, as facts on main at 8df48af792. The case is proved on both
+    lanes. T-436 (optimality, V3/C3, Migael Strydom, #1329) is the verified lower lane at 3 +
+    4√2/3; T-194 (optimality, V0/C1, Oscar Fitzharding's Lean proof with 4,320 native_decide
+    facts, #640) is the first report and holds the reported lower lane; T-473 is the exact
+    upper bound (Wainwright, over Q(√2)), with T-501 and T-502; T-445, T-372, T-233, T-100,
+    T-103 and earlier entries are lower bounds below it. #523 (E. Summins) asks for a
+    simple-square climb at 17 and 19 over the window below the record side, queued on
+    think-j891 and waiting on think-x4v4 and think-kok7; the owner's answer to that request
+    is open, and this claim neither runs nor replaces it. Since the record holds the value, the
+    runbook's table gives a second certificate checked by a proof assistant a formalization
+    entry; T-154 at 17 is the precedent.
+
+    Pricing, from the source's figures. About 870 CPU-seconds of project build and a
+    leanchecker pass, with Mathlib from its cache (about 11 GB of disk, fetched over the
+    network), or hours to build Mathlib itself: minutes, so a stage 4 replay fits a pass, as
+    the runbook allows for one priced at minutes; a second kernel on this pin is not done by
+    the source. Here without Lean: files.txt is checked above, and the 24 cells, the 42,504
+    choices and their orbits could be counted. No Lean project was built for this entry.
+    Retention is about 15.8 MB.
+
+    Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
+    in think-qvw8, not decided: the rung; the credit,
+    Overbeck after Wainwright, with Fitzharding's and Strydom's proofs before it, for work the
+    issue says AI agents did; whether the replay and retention go ahead; and, if its route
+    counts as shorter or cleaner, simplification in place of formalization. The kind follows
+    the runbook's table (result-import.md, the row for a second certificate of a held value)
+    and the issue's own ask: a formalization entry, as T-154 is at 17 beside T-153
+    (coord-1225, 27 December 2026, after review A2 of pull request 1469). epistemics.md's
+    Result Kinds adds that where a second proof checked by a proof assistant is also
+    shorter, cleaner or more elementary, either kind fits and the owner chooses at
+    registration; this source's point is a short proof without native_decide, so that
+    choice stays the owner's (after review C3). The
+    acknowledgement is drafted on think-qvw8 and follows the merge of the pull request that
+    carries this entry (stage 7).
+- number: 1466
+  title: 's(42) ≥ 6.94 and s(41) ≥ 6.90: computer-assisted lower bounds: registration request'
+  author: ender-bailey
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Ender Bailey reports s(42) ≥ 6.94 and s(41) ≥ 6.90, and in a comment three hours later
+    s(42) ≥ 6.95, by 45 marks with three and four of them unused, 3,611 and 37,526 cases
+    each closed by two programs that share no code, one in C++ with integers rounded
+    outwards and one in Python with Numba in floating point with a safety margin, in
+    ender-bailey/square-packing-results at 7780952924a220e965e23cc7fabf70193699a4f8 and
+    2f6a42edcf2ed01d38cdf53ca69198f3494ab9f8 (MIT), with Claude Opus 5.6 disclosed as
+    having written the programs, run them and written the text. Triage is pending: nothing
+    is retained, run or registered.
+  read_through: '2026-12-26T22:40:00Z'
+  results:
+  - key: s42-lower-bound-6.95
+    claim: >-
+      s(42) ≥ 6.95 for unit squares rotated freely: 45 marks are placed so that every unit
+      square in the container contains one, each square owns the mark nearest its centre,
+      so three marks are unused, and each of the 3,611 cases up to reflection is closed at
+      side 6.95 by check43/look42.cc, in integers rounded outwards (334,505 steps, 10.6
+      CPU-hours), and by scripts/finer_marks.py, in floating point with a safety margin
+      (202,476 steps, 20.9 CPU-hours), with the outcomes in results/n042-side-6.95.csv.
+    source: https://github.com/jlevy/squares/issues/1466#issuecomment-8105152090
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and no program has been
+      run here. Whether a result resting on search programs outside Lean is registered
+      before they are audited is the owner's question (think-6vw5); the replay, about 31
+      CPU-hours for both programs by the source's figures, whether a floating-point second
+      program counts as a second check, the relation to Yubin Kim's earlier bound at 42 by
+      45 marks (T-468) and the credit are the owner's too (think-qnhe).
+    queued: true
+    bead: think-qnhe
+  - key: s41-lower-bound-6.90
+    claim: >-
+      s(41) ≥ 6.90 for unit squares rotated freely, by the same 45 marks with four unused:
+      each of the 37,526 cases up to reflection is closed at side 6.90 by check43 (58
+      CPU-hours) and by src/marks (90 CPU-hours), with the outcomes in
+      results/n041-side-6.90.csv.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and no program has been
+      run here. The owner's questions are those of the bound at 42, with a replay of about
+      148 CPU-hours for both programs by the source's figures, and Yubin Kim's earlier bound
+      at 41 (T-468) (think-6vw5, think-qnhe).
+    queued: true
+    bead: think-qnhe
+  - key: s42-lower-bound-6.94
+    claim: >-
+      s(42) ≥ 6.94, the issue's first bound at 42, by the same cases closed at side 6.94 by
+      check43 (26 CPU-hours) and by src/marks (35 CPU-hours).
+    source: body
+    not_registered: >-
+      Superseded by the author's own s(42) ≥ 6.95 in the comment of 22:40:00Z on 26
+      December, before anything was reviewed or run here, so under the runbook's rule of 13
+      December 2026 for a source's own supersession before stage 4 it is folded into that
+      result and gets no replay of its own.
+    queued: false
+  beads: [think-qnhe]
+  answer_bead: think-qnhe
+  replies: []
+  close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body and the author's comment of
+    22:40:00Z on 26 December (issuecomment-8105152090) (think-qnhe, lane-r-1227, under
+    think-sy2r and coord-1225). The issue had that one comment when read at 01:57Z, and
+    this lane added the intake label at 02:09Z. No case label exists for 41 or 42, and
+    none was made. The account ender-bailey (user id 280516493, author association NONE)
+    gives the credit name "Ender Bailey using Claude Opus 5.6". The same account opened
+    #1467 three seconds after this issue, on the packing of 72 at the same commit, which
+    this entry does not take in.
+
+    The pins. The body names 7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z on 26
+    December, "Bounds for 41 and 42 unit squares, a packing of 72, and the programs to
+    check them", with a Co-Authored-By trailer naming Claude Opus 5.6), the repository's
+    first commit: 29 files, 2,386,231 bytes, with no checksum file. The comment names
+    2f6a42edcf2ed01d38cdf53ca69198f3494ab9f8 (21:19:34Z, "Raise the bound for 42 unit
+    squares to 6.95", the same trailer), which adds check43/look42.cc (797 lines) and
+    results/n042-side-6.95.csv and changes the README, .gitignore and
+    results/check_tables.py: 31 files, 2,547,281 bytes. The head by `git ls-remote` at
+    01:59Z on 27 December 2026 was e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z), six
+    commits past 2f6a42e, which add a Lean check of the packing of 72, packings of 1,130,
+    1,198, 1,268, 1,340, 1,341, 1,415 and 1,416 squares and credit changes, and touch
+    nothing under check43/, src/marks/, scripts/ or results/; neither the issue nor the
+    comment reports them, and this entry does not take them in. The repository is not a
+    watched one. LICENSE is MIT in Ender Bailey's name, and LICENSE.de-Winter is Joost de
+    Winter's MIT notice for the adapted parts. Read: the README and src/marks/PROOF.md at
+    both pins, the headers of check43.cc and look42.cc, and the column sums of the 6.95
+    table. Nothing retained, built or run.
+
+    What the source claims, as stated and not checked. PROOF.md states the argument for 43
+    squares, "`check-marks 6.95` shows that 43 unit squares do not fit in a square of side
+    below 6.95", and that with --squares 42 three marks are unused (14,190 triples in 3,611
+    cases) and with 41 four (148,995 sets in 37,526 cases); the scaling step that separates
+    the squares; owners by the mark nearest the centre in the sides' larger distance; 64
+    angle bins with a convex polygon of possible centres per tile and bin; the line rule
+    that seven separate tiles cannot each cut length 1 from a line shorter than 7; the pair
+    rule between grid angles; and a rounding argument with every rule weakened by 10⁻⁸ for
+    the floating-point program. check43/cover43.py is stated to prove the mark claim in
+    exact arithmetic, results/check_tables.py that no case is missing, and
+    check43/controls43.py that the known packings of 37 to 41 squares are not refuted. The
+    tables record outcomes, "To check a case, run it again." Shared by the two programs, as
+    stated: the marks, the cases and the two rules, so that "an error in that argument
+    would affect both", and the author of the second had read the first. Not done, as
+    stated: no outside review, no formal proof, a rounding argument and not exact
+    arithmetic for the second program, the compilers and computers trusted. The sums of the
+    6.95 table's CPU columns, 37,994 and 75,195 seconds, agree with the 10.6 and 20.9
+    CPU-hours the comment states.
+
+    The programs, as facts. check43.cc (674 lines) and look42.cc name as their source
+    s31_chords_dec20/check.cc of JoostdeWinter/square-packing at 8ae6f7c, whose blob there,
+    ff7d566, is the 619-line check.cc at a51d037 that the stage 4 review of #1355 audited
+    (T-459); against it check43.cc has 142 lines added and 87 removed by `diff`, and
+    look42.cc is check43.cc with another choice of splits by its header. The issue credits
+    the code to de Winter's #1330. src/marks and scripts/finer_marks.py are new. Neither
+    program has been audited or run here.
+
+    Against main at 8df48af792, as facts. At 42 the verified lower lane is 55/8 = 6.875
+    (T-438, Karakuş) and the reported lane 69/10 = 6.9 (T-468, Yubin Kim, V0/C1, from
+    #1373), and the upper bound is 7 on both lanes; s(42) ≥ 6.95 is above both lower
+    lanes, by 0.075 and 0.05, and below 7. At 41 the verified lower lane is
+    21262232997/3125000000 = 6.80391455904 (T-440) and the reported lane 137/20 = 6.85
+    (T-468), and the upper bound 6.92669309446881; s(41) ≥ 6.90 is above both lower lanes,
+    by 0.0961 and 0.05, and below the packing. T-468 reports Kim's strict bounds by 45-mark
+    covers with three and four marks omitted, in the same 3,611 and 37,526 classes, and
+    stays at V0/C1 for its licence; #1373 is held for the owner and this lane did not touch
+    it. At 43, s(43) ≥ 6.95 follows by monotonicity, as PROOF.md states it; there the
+    verified lane is 6.94363044577 (T-441) and the reported lane 7 (T-530), so it is above
+    the one and below the other, and by the triage table the parent's scope would cover
+    it. No other open report states a lower bound at 41 or 42.
+
+    The update. The comment raises 42 from 6.94 to 6.95 three hours after the issue,
+    before any stage 4. By the runbook's rule for a same-author supersession before stage
+    4, the 6.94 bound is folded into the 6.95 one and gets no replay of its own; the 6.94
+    tables stay in the repository.
+
+    Pricing, from the source's figures: at 42, 10.6 CPU-hours for look42.cc and 20.9 for
+    finer_marks.py; at 41, 58 for check43 and 90 for src/marks. Each is a computation in
+    CPU-hours, which this pass, with no compute cap set, does not start. Cheap: cover43.py
+    and the mark claim, check_tables.py, the controls, and a reading of both programs and
+    PROOF.md. No maintained tool here decides a mark case.
+
+    Why stages 2 and 3 were not taken here: the programs are outside Lean and unaudited
+    (think-6vw5), the replay is measured in CPU-hours, and the relation to T-468, whose
+    issue is held for the owner, and the credit are the owner's.
+
+    Open for the owner in think-qnhe, not decided: whether these bounds are registered
+    before the programs are audited (think-6vw5); the replay plan, about 31 CPU-hours at 42
+    and 148 at 41, and whether a floating-point second program that shares the argument
+    counts as a second check; the relation to T-468's bounds at 41 and 42 by the same
+    45-mark case structure, whose issue is held; the credit, "Ender Bailey using Claude
+    Opus 5.6", with de Winter's line search and code, Wolfram Bentz's marks, wlo2's unused
+    marks and lines, Mira Cult's overlap rule and Kim's earlier use of 45 marks named, and
+    the programs, searches and text by Claude Opus 5.6; and retention of the source and its
+    licences.
+- number: 1467
+  title: 's(72) ≤ 8.999562863581, below the grid: registration request'
+  author: ender-bailey
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Ender Bailey reports an exact rational packing of 72 unit squares, 33 of them turned,
+    at side 89995628635800467964949993500516855554773/10^40, below the 9 x 9 grid that the
+    record holds at 72, made, as it says, by shrinking Joost de Winter's packing of 90
+    (T-338's). It is
+    in n072/ of ender-bailey/square-packing-results (MIT), unchanged from the commit the
+    issue names to the pin 50b18cdae2e1, which adds a Lean statement of the bound at its
+    12-place ceiling. Claude Opus 5.6 is disclosed as having done the search, the checks and
+    the text. Both files are retained, and both of this repository's exact routes and the
+    #1318 review's clean-room verifier accept the packing, with the maintained sharp
+    controls as expected. It is registered as T-532 at V3/C3, and the stage 4 review of 27
+    December accepts it (think-ej2q); the case keeps the grid until the adoption that
+    follows (think-307l). The Lean project was not built.
+  read_through: '2026-12-26T22:40:34Z'
+  results:
+  - key: n72-upper-bound
+    claim: >-
+      s(72) ≤ 8.999562863581, rounded up at 12 places, by an exact rational packing of side
+      89995628635800467964949993500516855554773/10^40 (n072/n072.cert.json, with the same
+      packing as Witness/v2 in n072/n072_witness.yaml), below the side 9 of the plain grid,
+      made by shrinking Joost de Winter's packing of 90 squares, which improves jazivxt's
+      (T-303), and stated as an upper bound and not as optimal
+    source: body
+    register:
+    - T-532
+  - key: n72-lean-statement
+    claim: >-
+      A Lean 4 proof, Packings.N072.packs, that 72 unit squares fit in a square of side
+      8999562863581/10^12, checked in Lean's kernel with only the axioms propext,
+      Classical.choice and Quot.sound, without native_decide or sorry, against Michael
+      Lingzhi Li's definition Sq26.Packs (MIT).
+    source: https://github.com/jlevy/squares/issues/1467#issuecomment-8105166119
+    not_registered: >-
+      Retained and not built here. A proof checked by a proof assistant of a bound the
+      record holds, here T-532's at its 12-place ceiling, is a formalization entry by the
+      runbook's table, as T-154 is at 17 and as #1465's proof at 19 is queued. Whether it is
+      registered beside T-532, at which rung once its build is checked, and its credit are
+      the owner's (think-u0z9).
+    queued: true
+    bead: think-u0z9
+  beads: [think-307l, think-ej2q, think-u0z9, think-l4w2]
+  answer_bead: think-307l
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body and its four comments, the
+    latest of 22:40:34Z (think-307l, lane-t-1227, under think-sy2r); the issue had no label
+    when read at 01:57:48Z, and this lane added the intake label at 02:17:51Z. No case label
+    exists for n = 72, and none was made. The account ender-bailey (user id 280516493,
+    author association NONE) is Ender Bailey, by the issue's credit line and the source's
+    LICENSE; #1466, his issue of three seconds earlier on s(41) and s(42), is think-qnhe's.
+    He closed this issue at 21:15:56Z and reopened it at 22:36:55Z, after a comment by
+    JoostdeWinter641 at 22:09:01Z asked "Did you close this issue by accident?".
+
+    The issue, as stated and not checked. The claim and its certificate are those above:
+    "This is an upper bound and not a claim that the packing is optimal." On checking:
+    "Both checkers are exact and tested all 2,556 pairs", the author's own and this
+    repository's check_rational_witness_independent.py, which "accepts the witness file
+    and rejects a damaged copy"; "No code. Both read the same coordinates." Not done: "A
+    balance of contact forces, in floating point only, suggests that this arrangement
+    cannot shrink to first order. A different arrangement may be shorter." Lineage and
+    credit: "The packing was made by shrinking Joost de Winter's packing of 90 squares
+    (JoostdeWinter/square-packing, `n90`, MIT licence, copyright 2026 Joost de Winter).
+    That one improves T-303 by jazivxt, which was built from a crop of de Winter's packing
+    of 157. Please keep this credit." Credit name: "Ender Bailey using Claude Opus 5.6". AI
+    assistance: "Claude Opus 5.6 (Anthropic) did the search, the checks and this text, in a
+    project of Ender Bailey. De Winter's search for the 90 used GPT-6.1 Sol Max and Claude
+    Fable 5.2."
+
+    The comments. Joost de Winter (20:12:40Z) congratulates the author and says "Claude
+    Opus 5.6 checked your coordinates for me with a separately written exact program: all
+    72 squares are inside, and none of the 2,556 pairs overlap"; no program or receipt is
+    attached. Ender Bailey (21:15:52Z): "A very cool find indeed!" JoostdeWinter641
+    (22:09:01Z) asks whether the close was an accident; who that account is stays the
+    owner's question of #1365 and #1449, and this read decides nothing on it. Ender Bailey
+    (22:40:34Z) adds the Lean statement at 50b18cd, the result n72-lean-statement: its
+    trusted base is Lean's kernel with the three axioms and Sq26.Packs, "Nobody outside our
+    project has reviewed the Lean files", it credits Michael Lingzhi Li's definition (MIT)
+    and notes chelokot's Square Packing Archive, "The proof was written by Claude Opus 5.6
+    in a project of Ender Bailey."
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
+    02:01:16Z on 27 December 2026. The issue names
+    7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z, "Bounds for 41 and 42 unit
+    squares, a packing of 72, and the programs to check them"); the comment names
+    50b18cdae2e1aac9221c0ec362d213eafeb172c5 (22:04:46Z, "Prove the packing of 72 unit
+    squares in Lean"), which is the pin; the head when read was
+    e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z on 27 December), by `git
+    ls-remote` at 02:18:52Z. Every commit is Ender Bailey's, with no Co-Authored-By
+    trailer. n072/ has the same Git blobs at all three. The packet
+    packing/resources/web/bailey-1467-n72-upper-2026-12-26/ retains the two licences, the
+    root README, n072.cert.json (27,612 bytes), n072_witness.yaml (136,029) and lean/ but
+    packing_to_lean.py (five files), and pins the picture and the author's two programs by
+    digest (bibliography key [Bailey issue 1467 n72 2026-12-26]). The commits past the pin
+    add packings of 1,130 to 1,416 squares, which no issue reports (think-h7gv).
+
+    Against the record, as facts at 8df48af792. packing/frontier/n-072.md holds the 9 x 9
+    grid in both upper lanes (W-known-best-n072, E-kingbird-upper-register and
+    E-basic-grid-upper), T-440's 8.83300629 in both lower lanes, and conjectured_optimum
+    integer. Q-013 of open-questions.yaml asks for the last k with s(k^2 - k) = k among
+    {4, 7, 8, 9}, and names s(72) < 9, k = 9, as the leading packing target on the upper
+    side; the packing answers it at k = 9 if it stands. It gives nothing at another count:
+    s(71) is already 8.94407155757032 or less, and a packing of 72 bounds no larger count.
+    At 90 the house is T-338's (jazivxt, improved and refined by Joost de Winter,
+    9.9940387665828706), the packing the source says it shrinks; T-303 and T-304 are that
+    lineage's earlier steps. Kind: a new packing at 72 by its source's account; whether it
+    is a new arrangement or T-338's with 18 squares removed and the rest moved is what the
+    review's identity measurement decides (think-ej2q).
+
+    The replay, as facts (27 December 2026, about 8 seconds of wall time in all, under
+    `python -I`): packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
+    read n072.cert.json exactly and held its side to the issue's 8.999562863581. Both
+    maintained exact routes, sqpack.witness.exact_verify and
+    devtools.check_rational_witness_independent, in GMP rationals, accepted it over all
+    2,556 pairs, agreeing exactly on the least wall clearance, 0, and the least pair gap,
+    about 6.76e-41, and refused a duplicated square and a square moved outside. All eleven
+    rows of the six maintained sharp controls, at exact contact and 1e-30 past it, came out
+    as expected on both routes (receipts/sharp-controls.json). The independent route
+    accepted the source's witness as retained, whose side and 72 squares are the
+    certificate's as sets of corners. The #1318 review's r1318_exact.py, at its frozen
+    digest and on the certificate in its integer pin form, found it valid, with its two pair
+    predicates agreeing on every pair, no touching pair, 20 corner contacts with a wall and
+    the 12-place ceiling 8.999562863581. Receipts: receipts/exact-replay.json. No source
+    program ran and the Lean project was not built. upper_bound_reports has no adapter for
+    the source's format, so its certify and sharp-controls commands could not run on the
+    packet (think-l4w2).
+
+    Stage 3 (27 December 2026, lane-t-1227): registered as T-532 (V3/C3, S3 drafted) with
+    E-bailey-1467-n72-report, E-bailey-1467-n72-exact-feasibility and the coverage entry
+    bailey-1467-n72-upper-2026-12-26. It is pending adoption: both upper lanes of
+    packing/frontier/n-072.md keep the grid until the stage 4 review is accepted
+    (think-ej2q), as the house rule requires of an adoption. The id was taken last, after
+    main's T-531, and is provisional until it merges.
+
+    Pricing: the review is seconds of compute (think-ej2q); the Lean build is unpriced and
+    needs a Mathlib cache (think-u0z9). Adoption waits on an accepted review; the lane's
+    estimate of what it and the regularization would take at 72 is on think-307l. Credit
+    follows the source and the attribution policy, as T-460's does: Ender Bailey, after
+    Joost de Winter and jazivxt, with the model's part in the source's words. The owner's
+    open credit questions on #1450 and #1455 ask a like question there, and think-307l
+    records that their answer may bear on this one; nothing is decided here. The Lean
+    statement is a reported formal proof of the same bound at its ceiling, recorded as
+    evidence for it once built, by stage 3's rule for formal proofs.
+
+    Stage 4 (27 December 2026, lane-v-1227, think-ej2q): the blind review
+    docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md accepts the
+    certificate. Both exact routes agree exactly on the side, the least wall clearance 0
+    and the least pair gap, about 6.76e-41, and nine controls behave as planned on both
+    routes. T-532 cites it. Of the 33 turned squares, 32 are turned by more than a degree
+    and one by under 10^-3 degrees. The review's identity measurement finds 64 of the 72
+    squares, and 27 of the 32 tilted ones, within 0.1 of a square of T-338's packing of 90
+    under one reflection of the box. That informs the kind question and does not decide
+    it, though the paragraph above said it would; the kind and the credit line stay the
+    owner's (think-307l). Adoption is the next change, after think-l4w2's adapter.
+
+    Reader (27 December 2026, lane-w-1227, think-l4w2): devtools.upper_bound_reports reads
+    the source's own n072/n072.cert.json through the bailey-cert-json adapter, which the
+    packet's acquisition/report.json names, and its sharp-controls --check reproduces the
+    retained receipt apart from the measured time. select_houses reads T-532's exact side at
+    72, 89995628635800467964949993500516855554773/10^40, and stages its adoption for the
+    pass's next pull request under think-307l, as the house rule allows; the case record
+    says so and keeps the grid until then. A reader for the source's corners witness is not
+    written: this repository's loader refuses the witness for its missing claim block and its
+    ids from 0, and its softschema line names no schema file (review F3). The packet's
+    exact-certification receipt and frozen claim record were written on 27 December 2026
+    (certify, about 4 s, and check-claims --write, after review C1 of pull request 1469), so
+    check, check-claims and register-plan pass on it.
+- number: 1468
+  title: s(354) = 19 — historical attribution and certificate registration request
+  author: budnitzjacob-design
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Jacob Budnitz asks for his certificate of s(354) ≥ 19, a measure on line segments of
+    the side-19 board checked by two exact integer programs adapted from Joost de Winter's
+    of 18 December, to be reviewed and added to the history of n = 354, and asks whether
+    that history should credit him with the earliest documented certificate, its commit
+    being dated 00:16:58Z on 19 December 2026, before the commits behind T-442 and T-444.
+    The source is budnitzjacob-design/portfolio at
+    df5bb6e5c61c2cc5902334332bb1736ff25d170e, with OpenAI Codex disclosed. The record
+    holds s(354) = 19 as T-442 (de Winter) and T-444 (Vachharajani). Triage is pending:
+    nothing is retained, run or registered.
+  read_through: '2026-12-26T22:39:21Z'
+  results:
+  - key: n354-line-charge-certificate
+    claim: >-
+      s(354) = 19, the upper bound from the 19 by 19 grid less seven cells and the lower
+      bound by a nonnegative measure on the horizontal and vertical segments of length 1/10
+      of the side-19 board (charges/354/lines.txt and its transpose), of total mass
+      353,807,050,660 in units of 10⁻⁹, under which every closed unit square in the board is
+      claimed to receive at least 999,461,168, so that 354 squares would need 2,202,812 more
+      than the board holds; checked by src/charges.cpp (56,700 roots, 6,254,806 nodes) and
+      by src/replay.cpp through lineproof.py --cross (259,200 roots, 13,032,472 nodes), in
+      exact integers, with the geometric reduction a written argument and no Lean proof.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and no program has been run
+      here. The record holds s(354) = 19 as T-442 (Joost de Winter, from #1330) and its Lean
+      formalization T-444 (Poojan Vachharajani, from #1331), and this is a further
+      certificate of that value. Its kind, whether it is registered before the checkers are
+      audited at the limits raised here (think-6vw5), the credit and priority the issue
+      asks about, and the licence of the new weights are the owner's (think-lk13).
+    queued: true
+    bead: think-lk13
+  asks:
+  - what: >-
+      Credit Jacob Budnitz in the history of n = 354 with the earliest documented
+      certificate of s(354) ≥ 19, or, while priority is unresolved, give it a dated entry
+      with priority marked pending review, keeping T-442 and T-444
+    state: queued
+    source: body
+    bead: think-lk13
+    note: >-
+      Credit and priority between this certificate and the reports of #1330 and #1331 are
+      the owner's question, and nothing is decided here.
+  beads: [think-lk13]
+  answer_bead: think-lk13
+  replies: []
+  close_when: >-
+    The record gives the certificate's disposition and the answer on credit and priority,
+    and a reply records both on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-lk13, lane-r-1227,
+    under think-sy2r and coord-1225). The issue had no comment when read at 01:57Z, and
+    this lane added the intake label at 02:09Z. No case label exists for 354, and none was
+    made. The account budnitzjacob-design (user id 274722845, author association NONE)
+    gives the credit name Jacob Budnitz with https://jacobbudnitz.com/mathematics/square-354;
+    #1468 is the only issue the account has opened here, and nothing in this repository
+    named the account, the repository or the name before it.
+
+    The pin is the issue's: https://github.com/budnitzjacob-design/portfolio at
+    df5bb6e5c61c2cc5902334332bb1736ff25d170e ("Prove 354 unit squares require side 19
+    with exact line charges"), authored and committed 2026-12-18T19:16:58-05:00, that is
+    00:16:58Z on 19 December 2026, by Jacob Budnitz under a local machine address. It is an
+    ancestor of the head fb296cab7ff1ffe2f063d5d9fb42a88380213426 (00:44:38Z on 27
+    December) by `git ls-remote` at 01:59Z, and no later commit changes
+    manuscripts/square-354.pdf, manuscripts/sources/square-354.zip or
+    mathematics/square-354/index.html. The commit changes 12 files of the author's site;
+    the result is the paper (74,784 bytes, SHA-256
+    710988c49e51049df99da1900b48901575e78ed3a7269660932d13cf3d0a81b9) and the source ZIP
+    (136,044 bytes, SHA-256
+    644c71a630967256e4ad1109f215e9104aac1ae77799b59a28d2a8222554d2df), of 30 members:
+    README.md, LICENSE, credits/, src/charges.cpp, src/replay.cpp, charge.py,
+    lineproof.py, charges.csv, charges/354/ (lines.txt, points.txt, selectors.txt),
+    CHARGES.md, SOURCES.md, square.tex, mass.tikz, twitter.tex and replay.txt. The ZIP's
+    LICENSE is the MIT licence in Joost de Winter's name, credits/ holds the notices of the
+    upstream work, and the repository has no licence file at its root; no licence is
+    stated for the new weights. The digests that charges.csv gives for the three
+    certificate files hold. Read: the issue, the paper, README.md, replay.txt,
+    charges.csv, credits/PROVENANCE.md and SOURCES.md. Nothing retained, built or run.
+
+    What the source claims, as stated and not checked. The paper, "354 unit squares
+    require side 19" by Jacob Budnitz, "Compute sponsored by Luminal", dated December 18,
+    2026 (and so is tools/math_publication_dates.json's entry for square-354), gives
+    Theorem 1, s(354) = 19: the grid for the upper bound, and for the lower the scaling of
+    centres by 19/L with the closed squares kept disjoint, and Lemma 2 (computer-assisted),
+    that the measure has total mass 353,807,050,660 and gives every closed unit square in
+    [0, 19]² at least 999,461,168. The weights start from de Winter's array for 317
+    squares, reflected onto the larger board, with the central weights varied under
+    linear constraints from trial squares and unresolved boxes, the cost falling by
+    91,097,660. The check follows de Winter's chord bounds, with both programs checking
+    nonnegativity, the two axial symmetries and the total, and both runs also passing with
+    undefined-behaviour checks (replay.txt). It cites de Winter's table, s(354) >
+    18.963459707 (#1290), and his line certificates for 15 ≤ k ≤ 18 (#1325, T-439), and
+    neither #1330 nor #1331. The issue adds that both checks passed again from the pin in
+    5.65 s and 11.27 s, that both use the same measure and reduction with different
+    subdivisions, and that it makes no Lean claim. AI use, as stated: Jacob Budnitz
+    directed the investigation and set the verification standards; OpenAI Codex selected
+    the case, adapted and optimized the weights, ran the checks, reviewed prior work and
+    drafted the paper and the request.
+
+    The programs, as facts. src/charges.cpp, src/replay.cpp and charge.py differ from
+    those of lower_bounds_dec18 of JoostdeWinter/square-packing at 294c1eb0da only by a
+    comment line, "Adaptation for Budnitz: extend compile-time board and count limits to 20
+    and 393; no changes to coverage logic", and the limits (side ≤ 20 and at most 393
+    tiles where it was 18 and 324, and k ≤ 20 in charge.py's scale check);
+    lineproof.py, CHARGES.md and SOURCES.md are byte-identical. The dec18 charges.cpp and
+    replay.cpp are those the stage 4 review of #1325 audited in full and ran on T-439's
+    four exact values, by their SHA-256 prefixes 05bfeb3964cb32e4 and 7c71319bac3b57ff
+    there. The certificate is not de Winter's: charges/354/lines.txt (SHA-256
+    afe52e1a35c6…) differs from data/354/lines.txt (293d4c392b4e…) in
+    SquareMath-Integer-Proofs.zip of lower_bounds_dec19 at 8a1b4c4, the certificate behind
+    T-442 at 354; the selectors file is the same.
+
+    The record at 354, as facts. s(354) = 19 is T-442 (de Winter, kind optimality,
+    V3/C3, registered and published on 19 December 2026, from #1330), the case k = 19 of
+    s(k² − 7) = k for 19 ≤ k ≤ 33 by per-side line-charge certificates; and T-444
+    (Vachharajani, kind formalization, V0/C1, registered on 19 December, from #1331), a
+    Lean 4 proof of s(354) = 19, s(393) = 20 and s(434) = 21 at tag v1.3.0 of
+    pj-mathematician/square-packing-proofs. Both lanes of the published partition at 354
+    are T-442 and credit Joost de Winter. By the triage table a second certificate of a
+    value the record holds is a new simplification entry, or a formalization entry where a
+    proof assistant checked it; this one is not in a proof assistant.
+
+    The chronology, as facts. Budnitz's commit: 00:16:58Z on 19 December, a date the
+    committing machine sets; the repository's activity log, which would date the push, is
+    refused to this session, so when it became public is not known here, and the issue
+    says the timestamps "alone do not establish the first public release or discovery".
+    Vachharajani's 9f4b7a506a837d799104075f7ef4fee029b1aa19 ("k2minus7-cells (v1.2.0):
+    s(354) = 19, …") is dated 06:10:13Z on 19 December and is an ancestor of the v1.3.0
+    commit e544dcb (09:16:13Z) that T-444 pins. De Winter's
+    8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673, which T-442 rests on, is dated 09:19:45Z.
+    #1330 was opened at 09:46:23Z and #1331 at 09:47:11Z on 19 December; this issue at
+    22:39:21Z on 26 December is the first time the certificate reached this repository.
+    The report-order rule decides upper bounds and does not order exact values; the credit
+    rules of epistemics.md state a parallel result's date beside the record's and read the
+    credit from the source.
+
+    Pricing, from the source's figures: the two checks take seconds (5.65 s and 11.27 s
+    with 8 jobs by the issue; replay.txt gives 12.79 s to 22.12 s), with a C++17 compiler.
+    Cheap: the replay, a reading of the diff of the three changed files against the
+    audited dec18 programs, and of the paper's argument. Retention is about 211 KB.
+
+    Why stages 2 and 3 were not taken here: the kind of a further certificate of a
+    registered value, the credit and priority the issue asks about, and the licence of the
+    new weights are the owner's, and whether the review of #1325 covers its checkers at
+    the raised limits bears on think-6vw5.
+
+    Open for the owner in think-lk13, not decided: whether and how the certificate is
+    registered, a simplification entry by the triage table or otherwise, and before or
+    after a replay and a review of the limits change; whether the audit of #1325 covers
+    charges.cpp and replay.cpp with their limits raised (think-6vw5); credit and priority
+    at 354, the commit dated 00:16:58Z on 19 December against Vachharajani's of 06:10:13Z
+    and de Winter's of 09:19:45Z, none of them dating a public release, with the reports
+    here on 19 and 26 December; whether a dated entry with priority marked pending review
+    is made; the credit line, with OpenAI Codex named for the case, the weights, the checks
+    and the paper and de Winter for the method and the programs; and retention, with no
+    licence stated for the new weights.

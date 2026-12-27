@@ -1700,6 +1700,15 @@ def test_the_slow_marker_is_declared_only_by_measured_nodes() -> None:
         "test_upper_bound_reports_regularized_1020.py": {
             "test_both_routes_meet_contact_and_refuse_1e30_past_it",
         },
+        # 11.45s of call time on 2026-12-27 (think-l4w2, the reader of #1467's certificate),
+        # locally at a load average of 0.3; lane W measured 16.1s in pytest on a loaded
+        # host. It decides the packet's six sharp controls again on both maintained exact
+        # routes in Fraction arithmetic, to reproduce the retained receipt. The adapter's
+        # parsing, its refusals and the exact reading of the side at 72 stay on the
+        # pull-request surface.
+        "test_upper_bound_reports_1467.py": {
+            "test_the_maintained_command_decides_the_retained_sharp_controls_again",
+        },
         # 134.20s of call time on 2026-10-24 (think-jv2s, the sharp-controls subcommand),
         # locally under `nice` on a shared four-core host at a load average of 10 to 20: it
         # admits #719's 204 certificate and decides the subcommand's eleven controls on

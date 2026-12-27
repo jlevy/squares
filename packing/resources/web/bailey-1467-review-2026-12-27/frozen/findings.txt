@@ -1,0 +1,111 @@
+Findings and deviations, lane-v-1227, issue 1467 (n = 72).
+Frozen 2026-12-27 UTC, after the receipts in out/ and before the review prose, and before
+the import lane's replay or the register entry T-532 was read.
+
+VERDICT
+Accepted. The packing of 72 unit squares is valid at the exact side
+S = 89995628635800467964949993500516855554773/10^40 = 8.9995628635800467964949993500516855554773
+on both exact routes, which share no code, on the pin form written from n072.cert.json and on
+the Witness/v2 corners file (in its admitted copy). They agree exactly on the side, the least
+wall clearance (0) and the least pair gap. The certificate and the witness hold the same 72
+squares with the same four corners in file order and the same side. The issue's
+8.999562863581 is the exact 12-place ceiling of S. S is below 9, the standing side at 72 on
+main in both upper lanes, by exactly 4371364199532035050006499483144445227/10^40
+(4.371364199532035050006499483144445227e-4). Nine of nine control documents behaved as
+planned on both routes. The witness file as submitted is refused by this repository's loader
+for its form (F3), not its geometry.
+
+NUMBERS
+Pairs: 2,556 (72 * 71 / 2) on every route; 0 touching, 0 overlapping.
+Least wall clearance: 0 on every route; 20 corner coordinates lie on a wall.
+Least pair gap: squares 2 and 14 (0-based, the source's own ids), exactly
+  148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/
+  2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000
+  = 6.762402e-41, equal on Route 1 (admitted copy and centre-basis copy), Route 2 (pin, admitted
+  copy, centre-basis copy) and the third route (file as submitted).
+Route 2 on the pin: 2,013 pairs by the filter at d2 >= 8, 386 at 2 <= d2 < 8 measured by
+  Method A, 157 at d2 < 2; Method B clipped 85 and found 458 apart; 0 A/B and 0 filter/A
+  disagreements; 0 squares not unit; 0 corners outside.
+Own contraction margin (devtools.contraction_margin): 6.281246e-40, 1 - lambda* = 6.762402e-41,
+  binding pair the same two squares; both maintained routes accept the certificate and the
+  contracted packing.
+
+FINDINGS (all notes, none blocking)
+F1  number system: rational throughout. n072.cert.json (square-packing-certificate/1) gives
+    each square as rational centre x, y and t = tan(theta/2); 39 squares have t = 0, 18
+    distinct t, t from -4.224209e-6 to 0.2641553. Every square is exactly a unit square for
+    every rational t. The least common denominator of side, centres and t is 2.5 * 10^79
+    (not a power of ten); the side's is 10^40. Written as a pin (n H D, x y t) the
+    certificate is the 1318 format exactly.
+F2  encodings and custody: the pin and the Witness/v2 file give the same four corners for all
+    72 squares in file order and the same side; the centre-basis copy gives the same corners
+    again. All ten retained source files match the import packet's subtree manifest; the
+    three pinned-only files (n072.svg, witness.py, packing_to_lean.py) were not opened.
+F3  the witness file as submitted: this repository's loader refuses it at the schema, for
+    two reasons: no claim block (required), and square ids 0 to 71 where the schema asks for
+    integers from 1. Its softschema names no schema. Route 2 reads it and reports only "ids
+    do not run 1..n in file order". The admitted copy changes exactly three things (ids
+    renumbered 1 to 72 in file order; a claim block, reported / exact-algebraic; softschema
+    schema, envelope and status added) and keeps every corner string byte for byte; both
+    routes accept it. devtools.check_rational_witness_independent, which the issue names,
+    accepts the file as submitted (VERIFIED: 72 squares, 2556 pairs), as the issue says.
+    How an imported copy is admitted is the import's to record.
+F4  the issue's figures: the exact side equals the issue's 89995628635800467964949993500516855554773/10^40;
+    8.999562863581 is its exact 12-place ceiling; "2,556 pairs" is reproduced.
+F5  slack: no two squares touch; the closest pair is 6.762e-41 apart and the packing's own
+    uniform contraction margin is 6.281e-40, so the certificate carries about 10^-40 of
+    padding and no more (K5 at 1e-9 is refused). Corners touch walls.
+F6  the standing packing: W-known-best-n072 (72 upright squares at side 9, SHA-256 dc6632d5…f83a)
+    is valid on both routes, 239 touching pairs. On main at 8df48af792, n-072.md holds 9 in
+    both upper lanes (reported: [Kingbird], trivial grid; verified: E-basic-grid-upper),
+    conjectured_optimum integer; the register holds no upper-bound entry scoped to 72; the
+    intake record holds no earlier upper-bound report at 72.
+F7  option D: devtools.contraction_margin --n 72, the house grid against the certificate,
+    both maintained routes on: the grid's lambda* is 1 and its margin 0 (touching squares);
+    gain 4.371364e-4; within_margin false. The packing is not the standing one with padding
+    removed.
+F8  identity against the grid (devtools.measure_identity --n 72): no symmetry pairs the two
+    square for square; under the best assignment 45 of 72 squares move beyond 0.1, the
+    largest by 1.2362; 32 squares of the new packing are tilted beyond 1 degree (23.50 to
+    29.59 degrees, all of one sign), one more is turned by less than 1e-3 degree, 39 are
+    exactly upright.
+F9  lineage against T-338's 90 (W-known-best-n090, side 9.994038766583, SHA-256 9e43dd12…1937):
+    devtools.measure_identity compares one count only and refused (exit 2). r1395_parent.py,
+    unchanged, with per-square shifts 0 or 0.9944759 on each axis: under flip-x, 64 of the
+    72 squares lie within 0.1 of a distinct square of the 90 (38 within 0.01, all 72 within
+    0.25), and 27 of the 32 tilted squares are found within 0.1 and 5 degrees, 4 of them
+    within 1 degree. Grid calibration (72 grid cells in the same box): 44 within 0.1, no
+    tilted square. One shared shift for all squares: 52 within 0.1, 19 tilted found.
+    r1418_parent_tilted.py agrees (flip-x, 27 of 32). Binary64 measurements; they decide
+    nothing, and whether the 72 is a new arrangement or a derived one is not decided here.
+F10 controls: 9 of 9 as planned on both routes. K0, KS1 at exact contact and KS2 at the
+    extent accepted, with least pair gap exactly 0 at KS1 contact and least wall clearance
+    exactly 0 at KS2 (the packing already touches its walls, so KS2 at the extent is the
+    subject). K1 (gap + 1e-30), KS1 past (gap + 1e-60), K2 (extent - 1e-30), KS2 past
+    (extent - 1e-60), K4 (duplicate) and K5 (scale 1e-9) refused by both, each for the
+    failure planted. The third route refuses KS1 past, worst gap exactly -1e-60.
+F11 neighbours: main's upper bound at 71 is 8.94407155757032 and at 73 is 9; adopting S at
+    72 forces no change at either.
+F12 credit and AI statement, as written (issue body): "Credit name. Ender Bailey using Claude
+    Opus 5.6"; "The packing was made by shrinking Joost de Winter's packing of 90 squares
+    (JoostdeWinter/square-packing, n90, MIT licence, copyright 2026 Joost de Winter). That one
+    improves T-303 by jazivxt, which was built from a crop of de Winter's packing of 157.
+    Please keep this credit."; "Claude Opus 5.6 (Anthropic) did the search, the checks and
+    this text, in a project of Ender Bailey. De Winter's search for the 90 used GPT-6.1 Sol
+    Max and Claude Fable 5.2." The README: "Credit: Ender Bailey using Claude Opus 5.6" and
+    "The programs, the searches and this text were made by Claude Opus 5.6 (Anthropic) in a
+    project of Ender Bailey." Licences: LICENSE, MIT, Copyright (c) 2026 Ender Bailey, 1,069
+    bytes; LICENSE.de-Winter, MIT, Copyright (c) 2026 Joost de Winter, 1,072 bytes, the file
+    earlier reviews pinned (324f918c…9c7a).
+F13 what the issue states and this review did not check: de Winter's comment that a
+    separately written exact program checked the coordinates; the author's own checker; the
+    floating-point balance of contact forces; the Lean 4 proof of comment 8105166119 (not
+    built, not read for correctness; its own import).
+F14 accounts: comments came from JoostdeWinter (20:12:40Z) and JoostdeWinter641 (22:09:01Z,
+    asking that the issue be reopened); recorded, not decided.
+
+DEVIATIONS FROM THE FROZEN PLAN
+D1  none in the runs: the driver and the measurement script ran once each, unchanged, in 6.5 s
+    and 9.8 s wall.
+D2  blindness: the two breaches recorded in plan.md section 1 happened before the freeze.
+    No receipt of the import lane was opened before this file was frozen.

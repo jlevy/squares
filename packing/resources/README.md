@@ -2871,6 +2871,17 @@ review.
   `think-md5c`), the folder retained whole in
   [web/de-winter-eight-lower-bounds-2026-12-25/](web/de-winter-eight-lower-bounds-2026-12-25/README.md).
 
+- **[Bailey issue 1467 n72 2026-12-26]** pins Ender Bailey’s exact rational packing of
+  72 unit squares below the 9 x 9 grid, claiming $s(72) \le 8.999562863581$, made by
+  shrinking Joost de Winter’s packing of 90, which improves jazivxt’s, with a Lean
+  statement of the bound against Michael Lingzhi Li’s `Sq26.Packs`
+  (`ender-bailey/square-packing-results@50b18cdae2e1`, `n072/` and `lean/`, MIT,
+  [jlevy/squares#1467](https://github.com/jlevy/squares/issues/1467); import bead
+  `think-307l`), retained in
+  [web/bailey-1467-n72-upper-2026-12-26/](web/bailey-1467-n72-upper-2026-12-26/README.md)
+  with the replay here on this repository’s two maintained exact routes and the #1318
+  review’s clean-room verifier.
+
 - **Public Kaggle upper bounds at 46 counts (#1358 and #1362):** Stage 4 dual-route
   exact rational verification receipts (46/46 valid, queued for beyond-324 batch
   adoption under `think-31o1`, zero third-party witness bytes retained under OR-18) live

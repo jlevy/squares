@@ -121,3 +121,16 @@ deferrals:
       and printed sides, 11/22 first-order local minima, and n = 206's explicit neighbourhood
       box H7, a local-minimality claim on no bound. No case record has a block for local
       minimality yet; case-record citation waits on think-8xy2 alongside T-261.
+  - evidence: E-bailey-1467-n72-exact-feasibility
+    results:
+    - T-532
+    bead: think-307l
+    blocked_on: think-l4w2
+    recorded: '2026-12-27'
+    reason: >-
+      The import lane's replay of Ender Bailey's packing of 72 (#1467), below the 9 x 9 grid
+      the case records hold, on both maintained exact routes with the sharp controls. The
+      house rule adopts a packing only once its entry has an accepted stage 4 review; that
+      review (think-ej2q, docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md)
+      was accepted on 27 December. n-072.md keeps the grid in both upper lanes until the
+      change that adopts it, which cites this evidence and needs think-l4w2's adapter first.

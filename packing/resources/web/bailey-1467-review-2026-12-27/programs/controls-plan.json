@@ -1,0 +1,26 @@
+{
+ "frozen": "2026-12-27, before any route, control or measurement of this review ran",
+ "applies_to": "the packing of 72 of issue 1467, in the admitted corners copy of its Witness/v2 file (the corner strings of the source unchanged)",
+ "routes": [
+  "Route 1: sqpack.witness.exact_verify, GMP rationals, all pairs, through rub_run.route1 of the 23 December packet, unchanged",
+  "Route 2: r1318_exact.py, int and fractions.Fraction, reused unchanged from the 1318 packet, reading each control as JSON"
+ ],
+ "pass_rule": "a control passes when BOTH routes give the expected verdict; a control either route decides otherwise is a finding",
+ "controls_of_the_precedent": {
+  "K0_unchanged_corners": "the subject rewritten as a corners document, unchanged: both must ACCEPT",
+  "K1_tightest_pair_overlap": "planted overlap: one square of the tightest pair moved toward the other, along the pair's best separating axis, by the least pair gap plus 1e-30: both refuse",
+  "K2_box_shrink": "side set to the greatest corner coordinate less 1e-30: both refuse",
+  "K4_duplicate_square": "planted overlap: the last square given the first square's corners: both refuse",
+  "K5_scale_1e-9": "every square's centre multiplied by 1 - 1e-9 with the square translated rigidly, and the side multiplied by 1 - 1e-9: both refuse"
+ },
+ "sharp_additions": {
+  "KS1_pair_contact": "the K1 move by exactly the least pair gap: both ACCEPT, with least pair gap exactly 0 on both",
+  "KS1_pair_past_1e-60": "the K1 move by the least pair gap plus 1e-60: both refuse",
+  "KS2_box_at_extent": "side set to the greatest corner coordinate: both ACCEPT, with least wall clearance exactly 0 on both",
+  "KS2_box_past_1e-60": "side set to the greatest corner coordinate less 1e-60: both refuse"
+ },
+ "why_the_sharp_additions": "The precedent's step of 1e-30 is coarse beside a packing whose least gap may be near 1e-40; a route rounding below 1e-30 and above 1e-60 would pass K1 and K2 and fail KS1 and KS2. The contact rows show the routes accept exact contact, so a refusal past it comes from the overlap.",
+ "note_KS1_contact": "If the moved square crosses a wall or meets a third square, a refusal of KS1_pair_contact is a fact about the control and is reported as such, with the reasons both routes give.",
+ "note_K5": "K5 is refused exactly when the packing's own uniform contraction margin is below 1e-9 of its side; if a route accepts it, the certificate carries more than that much padding, which is a finding about the certificate.",
+ "third_route": "devtools.check_rational_witness_independent, which the issue says accepts the witness and rejects a damaged copy, is run on the source's file as submitted and on the KS1_pair_past_1e-60 document; it is supplementary and decides no control's pass."
+}

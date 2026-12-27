@@ -1,0 +1,96 @@
+{
+ "program": "v1467_run.py",
+ "python": "3.14.7",
+ "n": 72,
+ "issue": 1467,
+ "witness_as_submitted": {
+  "softschema_as_submitted": {
+   "contract": "packing.squares:Witness/v2"
+  },
+  "witness_keys_as_submitted": [
+   "coordinates",
+   "id",
+   "n",
+   "representation",
+   "scalar",
+   "side",
+   "square_size",
+   "squares"
+  ],
+  "schema_problems": [
+   {
+    "at": "witness",
+    "message": "'claim' is a required property"
+   },
+   {
+    "at": "squares.0.id",
+    "message": "0 is not valid under any of the given schemas"
+   }
+  ],
+  "loader_as_submitted": "refused",
+  "valid": false,
+  "error_kind": "schema-invalid",
+  "error": "witness: 'claim' is a required property",
+  "seconds": 0.03,
+  "bytes": 136029,
+  "sha256": "cb2a6d9ebf120d9bed7a60d3bd71537aed7a78e46e780cc51b3d40cdac570192"
+ },
+ "admitted_copy": {
+  "valid": true,
+  "loader_as_submitted": "accepted",
+  "softschema_schema_named": "witness.schema.yaml",
+  "witness_id": "W-n072",
+  "claim_as_submitted": {
+   "coordinate_provenance": "reported",
+   "method": "exact-algebraic",
+   "limitations": "Admitted copy of a review lane: the source's corners unchanged, ids renumbered from 1 and this claim block added so this repository's loader reads it."
+  },
+  "source_as_submitted": null,
+  "representation": "corners",
+  "n": 72,
+  "side": "89995628635800467964949993500516855554773/10000000000000000000000000000000000000000",
+  "pairs_tested": 2556,
+  "touching_pairs": 0,
+  "container_contacts": 20,
+  "minimum_containment_clearance": "0",
+  "minimum_best_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "failure_count": 0,
+  "failures_first": [],
+  "seconds": 0.25,
+  "file": "n072-admitted-corners.json",
+  "bytes": 133000,
+  "sha256": "bfc70e43e9def329610413bcb329420a60eca523bc9d2add970d2e0e96278f57",
+  "changes": [
+   "square ids 0 to 71 in file order renumbered 1 to 72",
+   "witness.claim added: reported, exact-algebraic, a limitations line",
+   "softschema.schema, envelope and status added (witness.schema.yaml, witness, enforced)"
+  ],
+  "corner_strings_unchanged": true
+ },
+ "center_basis_copy": {
+  "valid": true,
+  "loader_as_submitted": "accepted",
+  "softschema_schema_named": "witness.schema.yaml",
+  "witness_id": "W-lane-v-1227-n072-center-basis",
+  "claim_as_submitted": {
+   "coordinate_provenance": "reported",
+   "method": "exact-algebraic",
+   "limitations": "Centre-basis copy of a review lane, built from n072.cert.json: centre (x, y), basis ((1 - t^2)/(1 + t^2), 2t/(1 + t^2)). For the maintained measurement tools; not a result."
+  },
+  "source_as_submitted": null,
+  "representation": "center-basis",
+  "n": 72,
+  "side": "89995628635800467964949993500516855554773/10000000000000000000000000000000000000000",
+  "pairs_tested": 2556,
+  "touching_pairs": 0,
+  "container_contacts": 20,
+  "minimum_containment_clearance": "0",
+  "minimum_best_pair_gap": "148573950255748710782295402944785096205572099649392184240409612181865047816608837250852699647030464831491852079605360340529028299226306325221772355491436451711520214077021375157408502266249677977369/2197058839917805996001093622007451344958791507349911035778514396782335433070868288140175338503128116804221799264867567168317373683532192832827021552654743608903125000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "failure_count": 0,
+  "failures_first": [],
+  "seconds": 0.24,
+  "file": "n072-center-basis.json",
+  "bytes": 36584,
+  "sha256": "80aa76c7f1724f542b3cf929ed4bfa987bd48322793fb3e4286660d7f0f7b36a"
+ }
+}

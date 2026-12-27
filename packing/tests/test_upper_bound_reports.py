@@ -16,6 +16,7 @@ import subprocess
 from collections.abc import Callable, Collection, Mapping
 from fractions import Fraction
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, cast
 
 import pytest
@@ -527,6 +528,21 @@ def test_custody_refuses_a_changed_retained_file(
         reports.read_facts(packet)
 
 
+def test_a_packet_without_its_frozen_claim_record_is_refused_by_name(
+    private: Callable[[str], Path],
+) -> None:
+    """A packet whose claims were never written stops with a ReportError, not a traceback.
+
+    #1467's packet carried its declaration without `acquisition/claims.json` until C1 of
+    the review of pull request 1469, and `check-claims` and `register-plan` then raised
+    FileNotFoundError.
+    """
+    packet = private(COUZO)
+    (packet / reports.CLAIMS).unlink()
+    with pytest.raises(reports.ReportError, match="no frozen claim record"):
+        reports.check_claims(packet)
+
+
 @pytest.mark.parametrize(
     ("mutation", "message"),
     [
@@ -796,6 +812,26 @@ def test_an_adapter_refuses_options_and_unknown_formats_are_refused() -> None:
         reports.parse_certificate(EVAND + b"0 0 0\n", 2, "evand-cert")
     with pytest.raises(reports.ReportError, match="duplicate JSON key"):
         reports.parse_certificate(b'{"n": 2, "n": 2}', 2, "squish-json")
+
+
+def test_json_too_deep_for_the_parser_is_refused_as_json(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A RecursionError from the parser is refused as invalid JSON, not raised.
+
+    C8 of the review of pull request 1469. How deep an array must be to exhaust the
+    parser's stack depends on the machine: 100,000 levels did here and parsed on the hosted
+    runner. So the parser is made to raise it, through `upper_bound_reports`' name for `json`
+    only.
+    """
+
+    def too_deep(*_args: object, **_kwargs: object) -> object:
+        raise RecursionError("maximum recursion depth exceeded while decoding a JSON array")
+
+    parser = SimpleNamespace(loads=too_deep, JSONDecodeError=json.JSONDecodeError)
+    monkeypatch.setattr(reports, "json", parser)
+    with pytest.raises(reports.ReportError, match="invalid certificate JSON"):
+        reports.parse_certificate(b"[[]]", 2, "squish-json")
 
 
 def test_a_new_adapter_needs_only_its_entry_and_receives_its_declared_options(

@@ -38963,6 +38963,54 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey issue 1467 n72 2026-12-26]'
+    field: /authors/0
+  expected_text: Bailey
+  start: 0
+  end: 6
+  label: Bailey
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey issue 1467 n72 2026-12-26]'
+    field: /credit
+  expected_text: Bailey after de Winter, jazivxt
+  start: 0
+  end: 6
+  label: Bailey
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey issue 1467 n72 2026-12-26]'
+    field: /credit
+  expected_text: Bailey after de Winter, jazivxt
+  start: 13
+  end: 22
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey issue 1467 n72 2026-12-26]'
+    field: /credit
+  expected_text: Bailey after de Winter, jazivxt
+  start: 24
+  end: 31
+  label: jazivxt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

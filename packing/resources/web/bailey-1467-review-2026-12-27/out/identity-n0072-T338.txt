@@ -1,0 +1,2 @@
+measure_identity: witness-center-basis:witnesses/known-best/n-090.yaml: n=72: not a rational centre-basis witness of 72 unit squares in the lower-left frame
+exit 2, 1 s wall

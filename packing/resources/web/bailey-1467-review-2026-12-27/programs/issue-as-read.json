@@ -1,0 +1,73 @@
+{
+ "read_at_utc": "2026-12-27T02:41:05Z",
+ "route": "GitHub REST: repos/jlevy/squares/issues/1467, its comments and events, page 1 of 100 each",
+ "issue": {
+  "number": 1467,
+  "title": "s(72) ≤ 8.999562863581, below the grid: registration request",
+  "state": "open",
+  "created_at": "2026-12-26T19:45:15Z",
+  "updated_at": "2026-12-27T02:17:51Z",
+  "closed_at": null,
+  "body": "**Credit name.** Ender Bailey using Claude Opus 5.6\n\n**Claim.** 72 unit squares fit in a square of side 8.999562863581 (rounded up). The record holds 9, the plain grid. This is an upper bound and not a claim that the packing is optimal.\n\n**Certificate.** https://github.com/ender-bailey/square-packing-results, folder `n072`, at commit `7780952924a220e965e23cc7fabf70193699a4f8`, MIT licence. `n072.cert.json` has rational centres and t = tan(angle/2) for each square, `n072_witness.yaml` is the same packing as Witness/v2 with rational corners, and `n072.svg` is a picture. The exact side is 89995628635800467964949993500516855554773/10⁴⁰.\n\n**Checking.** Both checkers are exact and tested all 2,556 pairs.\n\n- Ours: `PYTHONPATH=src python3 -m verify n072/n072.cert.json`, a few seconds.\n- Yours: `check_rational_witness_independent.py` accepts the witness file and rejects a damaged copy.\n\n**What the checkers share.** No code. Both read the same coordinates.\n\n**Not done.** A balance of contact forces, in floating point only, suggests that this arrangement cannot shrink to first order. A different arrangement may be shorter.\n\n**Lineage and credit.** The packing was made by shrinking Joost de Winter's packing of 90 squares (JoostdeWinter/square-packing, `n90`, MIT licence, copyright 2026 Joost de Winter). That one improves T-303 by jazivxt, which was built from a crop of de Winter's packing of 157. Please keep this credit.\n\n**AI assistance.** Claude Opus 5.6 (Anthropic) did the search, the checks and this text, in a project of Ender Bailey. De Winter's search for the 90 used GPT-6.1 Sol Max and Claude Fable 5.2.\n",
+  "html_url": "https://github.com/jlevy/squares/issues/1467",
+  "user": "ender-bailey",
+  "author_association": "NONE",
+  "labels": [
+   "intake"
+  ]
+ },
+ "comments": [
+  {
+   "id": 8102239439,
+   "user": "JoostdeWinter",
+   "author_association": "NONE",
+   "created_at": "2026-12-26T20:12:40Z",
+   "updated_at": "2026-12-26T20:12:40Z",
+   "body": "Congratulations, this is a great result! Getting 72 squares below side 9 is something I had not expected to see ever. Nice to see that the packing of 90 was useful for it, and thank you for the clear credit.\n\nClaude Opus 5.6 checked your coordinates for me with a separately written exact program: all 72 squares are inside, and none of the 2,556 pairs overlap."
+  },
+  {
+   "id": 8103456111,
+   "user": "ender-bailey",
+   "author_association": "NONE",
+   "created_at": "2026-12-26T21:15:52Z",
+   "updated_at": "2026-12-26T21:15:52Z",
+   "body": "A very cool find indeed!"
+  },
+  {
+   "id": 8104462467,
+   "user": "JoostdeWinter641",
+   "author_association": "NONE",
+   "created_at": "2026-12-26T22:09:01Z",
+   "updated_at": "2026-12-26T22:09:01Z",
+   "body": "Did you close this issue by accident? The packing of 72 is not registered yet, so it may be good to reopen it."
+  },
+  {
+   "id": 8105166119,
+   "user": "ender-bailey",
+   "author_association": "NONE",
+   "created_at": "2026-12-26T22:40:34Z",
+   "updated_at": "2026-12-26T22:40:34Z",
+   "body": "**Addition: the packing of 72 is now also proved in Lean 4.** The theorem `Packings.N072.packs` says that 72 unit squares fit in a square of side 8999562863581/10¹². It is the same packing and the same side as above.\n\n- **Files:** folder `lean` in https://github.com/ender-bailey/square-packing-results at commit `50b18cdae2e1aac9221c0ec362d213eafeb172c5`. Run `lake exe cache get && lake build` there (Lean 4.36.0 with Mathlib).\n- **What is trusted:** Lean's kernel, its three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and the definition `Sq26.Packs`. There is no `native_decide` and no `sorry`.\n- **Limits:** this proves the upper bound only. Nobody outside our project has reviewed the Lean files.\n- **Credit:** the definition of a packing is Michael Lingzhi Li's (MIT). chelokot's Square Packing Archive already had a Lean checker for rational packings. We took no code from it, but it showed that the kernel is fast enough. The proof was written by Claude Opus 5.6 in a project of Ender Bailey.\n"
+  }
+ ],
+ "events": [
+  {
+   "created_at": "2026-12-26T21:15:56Z",
+   "event": "closed",
+   "actor": "ender-bailey",
+   "label": null
+  },
+  {
+   "created_at": "2026-12-26T22:36:55Z",
+   "event": "reopened",
+   "actor": "ender-bailey",
+   "label": null
+  },
+  {
+   "created_at": "2026-12-27T02:17:51Z",
+   "event": "labeled",
+   "actor": "jlevy",
+   "label": "intake"
+  }
+ ]
+}
