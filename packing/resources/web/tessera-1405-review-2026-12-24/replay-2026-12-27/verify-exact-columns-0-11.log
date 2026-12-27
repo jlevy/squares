@@ -1,0 +1,61 @@
+=== col 00: rc=0 wall=67.7s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  0 done: bounds 25523301, accepted boxes 10672103, special 6751, open 0, 68 s
+smallest accepted bound: 236087 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 0 to 0 accepted, no claim
+=== col 01: rc=0 wall=94.3s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  1 done: bounds 37077800, accepted boxes 16136769, special 7730, open 0, 94 s
+smallest accepted bound: 12071 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 1 to 1 accepted, no claim
+=== col 02: rc=0 wall=96.4s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  2 done: bounds 38106649, accepted boxes 16239492, special 7585, open 0, 97 s
+smallest accepted bound: 125429 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 2 to 2 accepted, no claim
+=== col 03: rc=0 wall=99.8s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  3 done: bounds 39816623, accepted boxes 17163354, special 9251, open 0, 100 s
+smallest accepted bound: 158201 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 3 to 3 accepted, no claim
+=== col 04: rc=0 wall=92.3s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  4 done: bounds 38964039, accepted boxes 16703494, special 10099, open 0, 92 s
+smallest accepted bound: 30876 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 4 to 4 accepted, no claim
+=== col 05: rc=0 wall=108.9s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  5 done: bounds 43006416, accepted boxes 18759079, special 12022, open 0, 109 s
+smallest accepted bound: 219435 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 5 to 5 accepted, no claim
+=== col 06: rc=0 wall=117.4s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  6 done: bounds 45665348, accepted boxes 19958430, special 12932, open 0, 117 s
+smallest accepted bound: 183616 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 6 to 6 accepted, no claim
+=== col 07: rc=0 wall=113.8s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  7 done: bounds 44276727, accepted boxes 19091898, special 12525, open 0, 114 s
+smallest accepted bound: 37888 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 7 to 7 accepted, no claim
+=== col 08: rc=0 wall=116.0s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  8 done: bounds 50015150, accepted boxes 21716287, special 12774, open 0, 116 s
+smallest accepted bound: 105121 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 8 to 8 accepted, no claim
+=== col 09: rc=0 wall=108.8s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column  9 done: bounds 52525014, accepted boxes 22907180, special 13502, open 0, 109 s
+smallest accepted bound: 351394 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 9 to 9 accepted, no claim
+=== col 10: rc=0 wall=84.9s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column 10 done: bounds 42892942, accepted boxes 18241538, special 88980, open 0, 85 s
+smallest accepted bound: 38048 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 10 to 10 accepted, no claim
+=== col 11: rc=0 wall=0.1s ===
+K^2 - total mass = 4950276164216 / 618475290624 = 8.003999899852917..., so c = 8
+start column 11 done: bounds 44629, accepted boxes 1285, special 51563, open 0, 0 s
+smallest accepted bound: 76688709 ticks of 1/(144*2^44)
+PARTIAL RUN: columns 11 to 11 accepted, no claim
+TOTAL wall=312.0s all_ok=True

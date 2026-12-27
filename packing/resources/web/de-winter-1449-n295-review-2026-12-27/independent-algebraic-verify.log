@@ -1,0 +1,5 @@
+=== #1449 n295 check_algebraic_witness_independent ===
+VERIFIED: 295 squares, 1206 pairs decided exactly, 42159 separated by the sweep
+  side: 1.769238815542511744638431991916e+01
+  field: Q(alpha), alpha the root of a degree-2 polynomial in its stated interval
+  minimum pair gap: 0.000000e+00

@@ -1,0 +1,268 @@
+=== 1. #1467 ender-bailey/lean N072 (build) ===
+
+=== 2. Sequential builds & leanchecker summary ===
+=== 0. #1467 N072 leanchecker (before moving .lake/packages) ===
+real 84.66
+user 5.64
+sys 20.63
+N072 leanchecker PASS
+=== 1. ender-bailey/lean-42 (Marks checker correctness only, skipping 85h Cases.N42.Side) ===
+⚠ [18265/18352] Built Marks.Overlap (50s)
+✔ [18284/18352] Built MarksCheck.Core (2.3s)
+✔ [18296/18352] Built MarksCheck.Core:c.o (4.1s)
+✔ [18298/18352] Built MarksCheck.Core:dynlib (657ms)
+⚠ [18300/18352] Built MarksCheck.Parse (844ms)
+✔ [18306/18352] Built MarksCheck.Parse:c.o (812ms)
+✔ [18307/18352] Built MarksCheck.Parse:dynlib (104ms)
+✔ [18310/18352] Built MarksCheck.Board (786ms)
+✔ [18312/18352] Built MarksCheck.Board:c.o (126ms)
+✔ [18313/18352] Built MarksCheck.Board:dynlib (93ms)
+✔ [18314/18352] Built MarksCheck (674ms)
+✔ [18316/18352] Built MarksCheck:c.o (95ms)
+✔ [18317/18352] Built MarksCheck:shared (113ms)
+⚠ [18336/18352] Built Marks.Geom (8.8s)
+✔ [18338/18352] Built Marks.Cut (6.1s)
+⚠ [18340/18352] Built Marks.Env (13s)
+⚠ [18342/18352] Built Marks.Pair (8.8s)
+⚠ [18344/18352] Built Marks.Lines (18s)
+✔ [18346/18352] Built Marks.Run (8.3s)
+✔ [18348/18352] Built Marks.Start (7.8s)
+✔ [18350/18352] Built Marks.General (107s)
+Build completed successfully (18352 jobs).
+real 341.98
+user 218.77
+sys 172.38
+lean-42 Marks PASS
+=== 2. ender-bailey/lean-general (35 kernel-checked modules) ===
+✔ [365/448] Built Theory.HolePairs (1.4s)
+⚠ [7583/7625] Built Theory.Rows (29s)
+⚠ [18257/18321] Built Theory.Loosen (13s)
+⚠ [18259/18321] Built Theory.Crossing (13s)
+✔ [18261/18321] Built Theory.Levels (30s)
+⚠ [18263/18321] Built Theory.RowPoly (39s)
+⚠ [18265/18321] Built Theory.Row (13s)
+⚠ [18267/18321] Built Theory.Fit (58s)
+⚠ [18269/18321] Built Marks.Overlap (61s)
+⚠ [18271/18321] Built Theory.Upright (11s)
+✔ [18273/18321] Built Theory.Quarter (10s)
+✔ [18274/18321] Built Theory.Contact (10s)
+✔ [18277/18321] Built Theory.Pair (21s)
+⚠ [18279/18321] Built Theory.Turned (150s)
+✔ [18281/18321] Built Theory.Mirror (9.5s)
+⚠ [18282/18321] Built Theory.Budget (140s)
+⚠ [18285/18321] Built Theory.SmallTilt (182s)
+⚠ [18286/18321] Built Theory.Bend (10s)
+⚠ [18289/18321] Built Theory.Pattern (11s)
+⚠ [18291/18321] Built Theory.Middle (14s)
+✔ [18292/18321] Built Theory.OnePerCell (13s)
+✔ [18295/18321] Built Theory.Stuck (533s)
+✔ [18297/18321] Built Theory.Block (379s)
+✔ [18299/18321] Built Theory.Push (20s)
+✔ [18301/18321] Built Theory.TiltBound (17s)
+✔ [18302/18321] Built Theory.Gaps (9.1s)
+✔ [18305/18321] Built Theory.BentBand (420s)
+✔ [18307/18321] Built Theory.Corner (38s)
+✔ [18309/18321] Built Theory.FewestHoles (27s)
+✔ [18311/18321] Built Theory.MoreHoles (13s)
+✔ [18313/18321] Built Theory.Extra (456s)
+✔ [18315/18321] Built Theory.Lone (31s)
+✔ [18317/18321] Built Theory.NearCells (18s)
+ℹ [18319/18321] Built Theory (227s)
+info: Theory.lean:21:0: 'Theory.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:22:0: 'Theory.upright_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:23:0: 'Theory.tilted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:24:0: 'Theory.near_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:25:0: 'Theory.exists_opposingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:26:0: 'Theory.side_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:27:0: 'Theory.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:28:0: 'Theory.loosening_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:29:0: 'Theory.loosened' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:30:0: 'Theory.least_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:31:0: 'Theory.beats_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:32:0: 'Theory.all_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:33:0: 'Theory.near_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:34:0: 'Theory.one_extra_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:35:0: 'Theory.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:36:0: 'Theory.pair_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:37:0: 'Theory.P_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:38:0: 'Theory.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:39:0: 'Theory.row_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:40:0: 'Theory.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:41:0: 'Theory.slack_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:42:0: 'Theory.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:43:0: 'Theory.bend_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:44:0: 'Theory.exists_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:45:0: 'Theory.row_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:46:0: 'Theory.column_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:47:0: 'Theory.column_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:48:0: 'Theory.one_per_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:49:0: 'Theory.upright_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:50:0: 'Theory.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:51:0: 'Theory.whole_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:52:0: 'Theory.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:53:0: 'Theory.chord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:54:0: 'Theory.chords_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:55:0: 'Theory.saving_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:56:0: 'Theory.gain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:57:0: 'Theory.bare_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:58:0: 'Theory.push_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:59:0: 'Theory.push_upwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:60:0: 'Theory.push_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:61:0: 'Theory.hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:62:0: 'Theory.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:63:0: 'Theory.exists_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:64:0: 'Theory.packing_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:65:0: 'Theory.gap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:66:0: 'Theory.gaps_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:67:0: 'Theory.chord_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:68:0: 'Theory.block_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:69:0: 'Theory.block_saving_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:70:0: 'Theory.corner_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:71:0: 'Theory.lone_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:72:0: 'Theory.corner_cost_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:73:0: 'Theory.rot_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:74:0: 'Theory.gaps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:75:0: 'Theory.not_all_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:76:0: 'Theory.small_tilts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:77:0: 'Theory.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:78:0: 'Theory.tilt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:79:0: 'Theory.linear_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:80:0: 'Theory.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:81:0: 'Theory.few_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:82:0: 'Theory.fewest_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theory.lean:83:0: 'Theory.more_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18321 jobs).
+real 1133.93
+user 676.37
+sys 171.84
+lean-general PASS
+=== 3. #1464 seventeen-squares-lean (kleddamag-17) ===
+kleddamag-17 files.txt sha256 PASS
+✔ [5391/5507] Built Seventeen.Checker.Check (764ms)
+✔ [5823/5935] Built Seventeen.Checker.Grid (543ms)
+✔ [6173/6245] Built Seventeen.Statement (2.3s)
+✔ [6217/6321] Built Seventeen.Geometry.Polygon (2.3s)
+✔ [6423/6526] Built Seventeen.Cells.Shapes (388ms)
+✔ [6428/6526] Built Seventeen.Cells.Table (441ms)
+✔ [6432/6526] Built Seventeen.Certificates.CellPlaces (278ms)
+✔ [6434/6526] Built Seventeen.AllBest (2.4s)
+✔ [6436/6526] Built Seventeen.Chain.After (384ms)
+✔ [6438/6526] Built Seventeen.Checker.Load (2.9s)
+✔ [6440/6526] Built Seventeen.Checker.MakeGrid (1.3s)
+✔ [6442/6526] Built Seventeen.Checker.Lanes (3.5s)
+✔ [6443/6526] Built Seventeen.Geometry.Separation (6.1s)
+✔ [6446/6526] Built Seventeen.Certificates.Twins (3.0s)
+✔ [6448/6526] Built Seventeen.Certificates.Grid48 (4.4s)
+✔ [6449/6526] Built Seventeen.Checker.Normals (2.3s)
+✔ [6450/6526] Built Seventeen.Cells.Cells (5.6s)
+✔ [6451/6526] Built Seventeen.Geometry.Ball (2.0s)
+✔ [6456/6526] Built Seventeen.Certificates.TwinsTests (2.6s)
+✔ [6457/6526] Built Seventeen.Chain.Stage1 (6.7s)
+✔ [6458/6526] Built Seventeen.Certificates.Grid116 (19s)
+✔ [6459/6526] Built Seventeen.Chain.Stage3 (121s)
+✔ [6460/6526] Built Seventeen.Certificates.Groups48_4 (129s)
+✔ [6461/6526] Built Seventeen.Certificates.Grid48Tests (3.7s)
+✔ [6462/6526] Built Seventeen.Certificates.Groups48_3 (129s)
+✔ [6463/6526] Built Seventeen.Certificates.Groups48_2 (129s)
+✔ [6464/6526] Built Seventeen.Cells.TableBalls (2.7s)
+✔ [6465/6526] Built Seventeen.Checker.Step (6.4s)
+✔ [6476/6526] Built Seventeen.LastStep.Contacts (5.9s)
+✔ [6477/6526] Built Seventeen.Bidwell.Numbers (3.3s)
+✔ [6478/6526] Built Seventeen.Certificates.Groups48_1 (41s)
+✔ [6479/6526] Built Seventeen.Certificates.Grid116Tests (8.9s)
+✔ [6480/6526] Built Seventeen.Cells.Cover (4.5s)
+✔ [6481/6526] Built Seventeen.Best.Parts (3.4s)
+✔ [6483/6526] Built Seventeen.Checker.Run (3.7s)
+✔ [6490/6526] Built Seventeen.Chain.Stage3Tests (16s)
+✔ [6491/6526] Built Seventeen.Chain.Stage2 (29s)
+✔ [6492/6526] Built Seventeen.LastStep.Angles (4.9s)
+✔ [6493/6526] Built Seventeen.Checker.Sound (5.7s)
+✔ [6498/6526] Built Seventeen.Best.Loose (7.4s)
+✔ [6499/6526] Built Seventeen.Chain.Stage2Tests (7.5s)
+✔ [6501/6526] Built Seventeen.LastStep.NoSmaller (8.6s)
+✔ [6504/6526] Built Seventeen.Bidwell.Family (25s)
+✔ [6506/6526] Built Seventeen.Chain.End (5.5s)
+✔ [6508/6526] Built Seventeen.Meaning.Bridge (3.1s)
+✔ [6510/6526] Built Seventeen.Bidwell.Packing (4.7s)
+✔ [6512/6526] Built Seventeen.Best.Rigid (9.1s)
+✔ [6514/6526] Built Seventeen.Meaning.Captured (3.2s)
+✔ [6516/6526] Built Seventeen.Best.Found (4.3s)
+✔ [6518/6526] Built Seventeen.Certificates.Group1982462 (58s)
+✔ [6520/6526] Built Seventeen.Meaning.Groups (11s)
+✔ [6522/6526] Built Seventeen.Main (2.9s)
+✔ [6524/6526] Built Seventeen (2.0s)
+Build completed successfully (6526 jobs).
+real 239.03
+user 458.49
+sys 70.04
+kleddamag-17 build + leanchecker PASS
+=== 4. #1465 nineteen-squares-lean (kleddamag-19) ===
+kleddamag-19 files.txt sha256 PASS
+✔ [5068/5167] Built Nineteen.Cells.Shapes (498ms)
+✔ [5311/5389] Built Nineteen.Checker.Check (956ms)
+✔ [5733/5821] Built Nineteen.Checker.Grid (725ms)
+✔ [6444/6531] Built Nineteen.Statement (3.5s)
+✔ [6498/6543] Built Nineteen.Geometry.Polygon (3.7s)
+✔ [6500/6543] Built Nineteen.Checker.Load (1.0s)
+✔ [6564/6676] Built Nineteen.Certificates.CellPlaces (366ms)
+✔ [6566/6676] Built Nineteen.Checker.MakeGrid (1.7s)
+✔ [6568/6676] Built Nineteen.OwnStatement (5.6s)
+✔ [6570/6676] Built Nineteen.Checker.Lanes (4.4s)
+✔ [6572/6676] Built Nineteen.Geometry.Separation (7.8s)
+✔ [6574/6676] Built Nineteen.Certificates.Grid48 (4.1s)
+✔ [6575/6676] Built Nineteen.Checker.Normals (3.0s)
+✔ [6578/6676] Built Nineteen.Cells.Cover (3.7s)
+✔ [6580/6676] Built Nineteen.Geometry.Ball (2.9s)
+✔ [6582/6676] Built Nineteen.Wainwright.Packing (4.8s)
+✔ [6584/6676] Built Nineteen.Checker.Step (7.1s)
+✔ [6586/6676] Built Nineteen.LastStep.Contacts (4.0s)
+✔ [6588/6676] Built Nineteen.LastStep.Start (17s)
+✔ [6590/6676] Built Nineteen.Checker.Run (5.1s)
+✔ [6592/6676] Built Nineteen.Checker.Sound (10s)
+✔ [6594/6676] Built Nineteen.Cells.Cells (23s)
+✔ [6596/6676] Built Nineteen.LastStep.Table (5.9s)
+✔ [6598/6676] Built Nineteen.Meaning.Cases (4.6s)
+✔ [6600/6676] Built Nineteen.LastStep.Fifteen (24s)
+✔ [6602/6676] Built Nineteen.Meaning.Bridge (5.2s)
+✔ [6604/6676] Built Nineteen.Meaning.Facts (4.8s)
+✔ [6606/6676] Built Nineteen.Certificates.Twins (6.6s)
+✔ [6608/6676] Built Nineteen.Cells.Groups (10s)
+✔ [6610/6676] Built Nineteen.Checker.LoadFacts (4.3s)
+✔ [6612/6676] Built Nineteen.LastStep.Certificate (49s)
+✔ [6613/6676] Built Nineteen.Certificates.Grids3 (37s)
+✔ [6616/6676] Built Nineteen.Certificates.Grids2 (65s)
+✔ [6618/6676] Built Nineteen.Certificates.Grids1 (65s)
+✔ [6620/6676] Built Nineteen.LastStep.Five (16s)
+✔ [6622/6676] Built Nineteen.Certificates.Facts1 (96s)
+✔ [6624/6676] Built Nineteen.Certificates.Facts2 (19s)
+✔ [6626/6676] Built Nineteen.Certificates.Stages2 (45s)
+✔ [6627/6676] Built Nineteen.Certificates.Stages1 (48s)
+✔ [6630/6676] Built Nineteen.Certificates.Stages3 (48s)
+✔ [6631/6676] Built Nineteen.Certificates.Groups4 (67s)
+✔ [6634/6676] Built Nineteen.Certificates.Hard2 (13s)
+✔ [6635/6676] Built Nineteen.Certificates.Groups1 (68s)
+✔ [6637/6676] Built Nineteen.Certificates.Groups2 (71s)
+✔ [6638/6676] Built Nineteen.Certificates.Groups3 (83s)
+✔ [6639/6676] Built Nineteen.Certificates.Hard1 (50s)
+✔ [6640/6676] Built Nineteen.Certificates.Hard10 (55s)
+✔ [6641/6676] Built Nineteen.Certificates.Hard14 (90s)
+✔ [6646/6676] Built Nineteen.Certificates.Hard8 (78s)
+✔ [6650/6676] Built Nineteen.Certificates.Hard6 (36s)
+✔ [6652/6676] Built Nineteen.Certificates.Hard9 (83s)
+✔ [6654/6676] Built Nineteen.Certificates.Hard3 (46s)
+✔ [6656/6676] Built Nineteen.Certificates.Hard15 (55s)
+✔ [6658/6676] Built Nineteen.Certificates.Hard11 (62s)
+✔ [6660/6676] Built Nineteen.Certificates.Hard7 (59s)
+✔ [6662/6676] Built Nineteen.Certificates.Hard4 (49s)
+✔ [6664/6676] Built Nineteen.Certificates.Hard12 (35s)
+✔ [6666/6676] Built Nineteen.Certificates.Hard5 (4.7s)
+✔ [6668/6676] Built Nineteen.Certificates.Hard13 (119s)
+✔ [6670/6676] Built Nineteen.Certificates.Impossible (4.6s)
+✔ [6672/6676] Built Nineteen.Main (3.5s)
+✔ [6674/6676] Built Nineteen (3.8s)
+Build completed successfully (6676 jobs).
+real 617.03
+user 1251.92
+sys 144.60
+kleddamag-19 build + leanchecker PASS
+=== 5. Reclaim disk space (.lake + elan) ===
