@@ -60321,9 +60321,13 @@ issues:
     asa20261224/squares-k2-minus-9 at 34762ab8fe3381e00acc0c5625812952dcd6c756 (MIT), with
     Claude Opus 5.6 disclosed as the author of the mathematics and code. It continues
     #1399, which it implies for k ≥ 34. Every count is above 1024, where the record holds
-    no case; main holds only lower bounds below k for k² − 9 and the grid above. Triage is
-    pending: nothing is retained, built or registered.
-  read_through: '2026-12-25T19:49:35Z'
+    no case; main holds only lower bounds below k for k² − 9 and the grid above. A comment
+    of 26 December extends the theorem to every k ≥ 32 at
+    fe374ed5898eb224bfd5237345328c46210ced64, with the new single sides s(1015) = 32, at a
+    count of the published partition, and s(1080) = 33, and adds a computer-assisted limit
+    of single covering measures. Triage is pending: nothing is retained, built or
+    registered.
+  read_through: '2026-12-26T05:45:42Z'
   results:
   - key: exact-family-k2-minus-9-k34-onwards-lean
     claim: >-
@@ -60340,6 +60344,42 @@ issues:
       the credit, the scope of a family whose every count is above 1024, its relation to
       #1399, which waits on the owner at triage (think-bqrb), and the order against
       Karakuş's earlier statement for k ≥ 4030 are the owner's (think-o9hf).
+    queued: true
+    bead: think-o9hf
+  - key: exact-family-k2-minus-9-k32-onwards-lean
+    claim: >-
+      s(k² − 9) = k for every integer k ≥ 32, the theorems SqCover.main and
+      SqCover.main_range now stated from k = 32 with the same names and definitions, so
+      that s(1015) = 32 and s(1080) = 33 are new single sides, by two further measures on
+      the k by k container (certificates/cover_k32.txt and cover_k33.txt, with k² less the
+      mass 9.000179555… and 9.000501288…), the five measures of the first version
+      unchanged; the main theorem now rests on 158 native_decide evaluations, nanoda 0.4.31
+      accepting it with them as additional axioms, and the C program in exact integers is
+      stated to leave no open box for the two new measures.
+    source: https://github.com/jlevy/squares/issues/1450#issuecomment-8085842285
+    not_registered: >-
+      Triage is pending. The source is pinned at the comment's commit and not retained, and
+      nothing has been built or run here. The owner's questions are those of the first
+      result, and the scope now includes 1015, a count of the published partition up to
+      1024, where #1402 and #1421 claim lower bounds below 32 (think-o9hf, think-kyu0,
+      think-pryh).
+    queued: true
+    bead: think-o9hf
+  - key: single-measure-cover-limits
+    claim: >-
+      For (k, c) = (5, 5), (7, 6), (9, 7) and (10, 7), with (4, 4) as a test, no
+      nonnegative measure on the open k by k container that gives every closed unit square
+      at least 1 has total mass below k² − c, so that no single such measure can prove s(k²
+      − c) = k there, the open cases n = 74 and n = 93 among them: by weighted families of
+      unit squares that cover no point with total weight above 1, checked in integers by
+      limits/verify_packing.c (LIMIT.md). It is not in Lean, and it is stated to say
+      nothing about the value of s(n) itself.
+    source: https://github.com/jlevy/squares/issues/1450#issuecomment-8085842285
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and nothing has been run
+      here. It bounds a method, not s(n). Whether it is registered before its checker is
+      audited (think-6vw5), its relation to Evan Daniel's earlier limit at side 4, and the
+      credit are the owner's (think-o9hf).
     queued: true
     bead: think-o9hf
   beads: [think-o9hf]
@@ -60509,6 +60549,85 @@ issues:
     unedited. It says triage is pending and gives the reason this entry records for the one
     result, not registered and queued on think-o9hf, with the owner's questions in words
     and the wait on #1399 (think-bqrb).
+
+    Added on 27 December 2026 (lane-r-1227, under think-sy2r and coord-1225): the author's
+    comment of 05:45:42Z on 26 December (issuecomment-8085842285), the issue's only
+    comment besides the acknowledgement, read in as two results; read_through moves to it.
+    Its pin, asa20261224/squares-k2-minus-9 at fe374ed5898eb224bfd5237345328c46210ced64
+    (05:44:02Z on 26 December, "Statement and proof document for every k >= 32; limits of
+    the method; checksums"), is the head by `git ls-remote` at 01:59Z on 27 December, 11
+    commits past 34762ab, all authored by asa20261224 between 05:38:37Z and 05:44:02Z
+    (dated at +09:00), none with a co-author trailer. They add 67 files and change 10: they
+    add certificates/cover_k32.txt and cover_k33.txt with their copies under
+    lean/certificates/, 38 files under lean/SqCover/K32 and K33, Main32.lean and
+    Main33.lean, LIMIT.md, limits/ (verify_packing.c of 163 lines, test_packing.py, the
+    families for K = 4, 5, 7, 9 and 10 and their logs), the C logs for k = 32 and 33 and
+    two agreement logs; and change PROOF.md, README.md, SHA256SUMS, Main.lean,
+    lean/axioms.txt, lean/build.log, the nanoda input and log, lean/README.md and
+    exact/agree.py. exact/verify_exact.c is unchanged, and so are the five certificates of
+    the first version, as the comment says. The tree holds 271 files, 14,582,384 bytes; all
+    270 lines of SHA256SUMS hold against a copy of the pin, and a grep of the 200 Lean files
+    finds no sorry or admit and no axiom declaration. lean/axioms.txt has isLeast_of_tests
+    and isLeast_large on propext, Classical.choice and Quot.sound alone, and main on those
+    three and 158 computations, among them massOK for T32 at 1015 and T33 at 1080. Read:
+    the comment, LIMIT.md, PROOF.md's tables, lean/axioms.txt, lean/build.log and the
+    closing lines of the new C and limits logs. Nothing retained, built or run.
+
+    The comment, as stated and not checked. SqCover.main (k : ℕ) (hk : 32 ≤ k) and
+    main_range now hold from 32, with the same names and definitions. k² less the mass is
+    1358981608/150994944 = 9.000179555681… at k = 32 and 1359030188/150994944 =
+    9.000501288308… at k = 33; each new side takes 17 Lean searches, 6.1 and 6.8 hours added
+    up; the C program computes 2,502,377,950 and 2,314,260,669 bounds with no open box, in
+    3,612 s and 5,366 s by its logs; and the tests against exact rationals (10,000 boxes
+    each, no violation) and the comparison of the two checkers on 12 changed certificates
+    were repeated for the two new ones. The second result, in LIMIT.md: for (K, c) = (4, 4),
+    (5, 5), (7, 6), (9, 7) and (10, 7), every cover of the open K by K container has mass at
+    least K² − c, by families of unit squares each spread uniformly over a small box, with
+    their coverage at most 1 checked by branch and bound in integers (7,771 to 53,382
+    families, 179,524 to 4,598,496 cells, 412 s to 3,850 s by the logs), the duality lemma
+    proved by hand, and limits/test_packing.py sampling the coverage in double precision and
+    damaging each file five ways. "This part is not in Lean." Its K = 4 line is weaker than
+    Evan Daniel's limit at side 4 (no weighted cover of [0, 4]² below 12.2688, in the
+    retained evand-square-packing packet), which LIMIT.md credits as the idea; it likens its
+    averaging to Karakuş's dual averaging and found no such statement for K ≥ 5. The
+    method, lineage and suggested credit are as in the issue, and the comment repeats that
+    nothing is peer reviewed, the compiler is trusted for the evaluations and nobody else
+    has rerun the checkers.
+
+    What changes against main, as facts. The theorem now reaches 1015 = 32² − 9, a count of
+    the published partition (325 to 1024), open on main with both lower lanes Hosono's
+    T-180 at 31.906703133320 and the grid above; and 1080 = 33² − 9, beyond 1024. By
+    main_range the new counts are 1015, 1016, 1080 and 1081, of which 1016 and 1081 are k²
+    − 8 and #1399's (think-bqrb). At 1015 it bears on two open lower bounds: #1402's s(1015)
+    > 31.945913 (Tessera868, 23 December, think-kyu0), and #1421's s(1015) > 31.962850 with
+    its general bound s(k² − 9) > k − 1/(2(k − 19.10)) for k ≥ 30 (de Winter, 24 December,
+    think-pryh, conditional on #1399's covering inequality). The equality would be stronger
+    than both and contradicts neither, each being below 32; both were reported earlier, and
+    the report-order rule decides upper bounds, not this. For k = 32 and 33 it is likewise
+    stronger than the rows of T-458 and T-462 at d = 9, whose registered counts, 832 to 953,
+    it does not reach. Karakuş's held statement from k ≥ 4030 still stands at his head
+    5debee2 (docs/grid-deficiency.md and docs/verification.md, by `git grep`), so the order
+    question there is unchanged (think-c2ve). The second result states no value of s(n);
+    the register's kind for a limit of a method is method-limit (T-003, T-058).
+
+    Pricing, from the source's figures: the Lake times of the 128 searches in lean/build.log
+    now sum to 187,563 s, 52.1 hours, 46,147 s of them for k = 32 and 33; the C program for
+    k = 32 and 33, 8,978 s of wall with OpenMP on a thread count not given; limits/, 8,076 s
+    of wall for its five runs. A Lean replay is of the order of 40 to 55 CPU-hours, which
+    this pass, with no compute cap set, does not start.
+
+    A reply is owed: the comment was read in on 27 December, after the acknowledgement of
+    25 December, so the next follow-up, drafted from main once the pull request that
+    carries this note merges, gives the two new results. check_requests --report does not
+    count it due, because replies_due returns nothing for an issue whose triage is pending
+    once it has a reply, so this note and think-o9hf carry it.
+
+    Open for the owner in think-o9hf, added to the questions above and not decided: the
+    scope of a family whose first count, 1015, is now inside the published partition, with
+    1016 and 1081 #1399's; what is recorded at 1015 against #1402's and #1421's earlier,
+    smaller bounds (think-kyu0, think-pryh); the replay, now 158 evaluations; and the
+    limit of single measures, whether and how it is registered and before or after
+    verify_packing.c is audited (think-6vw5), with Daniel's earlier limit at side 4.
 - number: 1453
   title: 'Larger lower bound for 315: s(315) > 17.936279'
   author: JoostdeWinter
