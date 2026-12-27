@@ -1,0 +1,40 @@
+=== #1454 compile check.cpp & cross.cpp with UBSan trap ===
+=== #1454 run UBSan check.cpp on all 8 witnesses ===
+PASS n 52 side 7597885180/1000000000 margin 48 regions 26613 boxes 805615 depth 39
+real 1.27
+user 3.09
+sys 0.02
+PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1176784 depth 36
+real 2.43
+user 8.85
+sys 0.07
+PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 774528 depth 33
+real 2.57
+user 7.40
+sys 0.05
+PASS n 56 side 7861214800/1000000000 margin 52 regions 236088 boxes 1270812 depth 36
+real 3.31
+user 12.04
+sys 0.11
+PASS n 73 side 8892846780/1000000000 margin 44 regions 334026 boxes 1843642 depth 33
+real 9.20
+user 20.34
+sys 0.14
+PASS n 88 side 9726043640/1000000000 margin 56 regions 405273 boxes 2751331 depth 37
+real 364.62
+user 25.12
+sys 0.24
+PASS n 89 side 9777536500/1000000000 margin 65 regions 409845 boxes 1867977 depth 52
+real 5.82
+user 16.70
+sys 0.43
+PASS n 90 side 9825452820/1000000000 margin 62 regions 410682 boxes 2293300 depth 60
+real 4.17
+user 17.65
+sys 0.37
+=== #1454 run damaged controls on BOTH check_1454_ubsan and cross_1454_ubsan ===
+control t_high: check_rc=-6 (Assertion failed: (Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N&&(!i||Y[i]>Y[i-) | cross_shard0_rc=-6 (Assertion failed: (Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N), function main)
+control light_line: check_rc=1 (UNDECIDED region 67966
+UNDECIDED region 67967
+UNDECIDED region 67968
+U) | cross_shard0_rc=1 (UNDECIDED 47 96 0 1.5 2.50933 2.98023e-08 nodes 73)
