@@ -1,0 +1,58 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1467",
+  "author": "Ender Bailey",
+  "source_key": "[Bailey issue 1467 n72 2026-12-26]",
+  "report_evidence": "E-bailey-1467-n72-report",
+  "receipt_format": "bailey-1467-exact-certification-v1",
+  "witness_prefix": "W-bailey-1467-n",
+  "claim_limitations": "Complete issue-1467 rational centre/half-angle certificate n072/n072.cert.json at ender-bailey/square-packing-results@50b18cdae2e1aac9221c0ec362d213eafeb172c5, converted exactly. Certifies this feasible upper-bound construction, not novelty, KKT, local minimality or global optimality.",
+  "read_on": "2026-12-27",
+  "read_at_main": "8df48af792d2f0117776513e3a7d5136853d36e7",
+  "certificates": [
+    {
+      "n": 72,
+      "path": "n072/n072.cert.json",
+      "format": "bailey-cert-json",
+      "offered": "8.999562863581",
+      "first_committed": "2026-12-26T19:08:33Z"
+    }
+  ],
+  "requested": [
+    72
+  ],
+  "replayed": [
+    72
+  ],
+  "houses": [
+    {
+      "n": 72,
+      "reader": "grid",
+      "source_key": "[Kingbird]",
+      "holders": "trivial grid",
+      "reported_value": "9.0",
+      "verified_value": "9",
+      "evidence": [
+        "E-basic-grid-upper"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Ender Bailey’s packing of 72 squares below the grid (issue 1467)",
+    "headline": "Bailey’s packing of 72 squares below the 9 × 9 grid, shrunk from de Winter’s 90",
+    "significance": 3,
+    "source_checks": "Issue #1467 reports that the author's exact checker and this repository's independent checker both accept n072/n072.cert.json and its Witness/v2 copy n072/n072_witness.yaml, and comment 8105166119 adds a Lean 4 statement, Packings.N072.packs, of the bound at side 8999562863581/10^12 against Michael Lingzhi Li's Sq26.Packs, retained and not built. No source program ran here.",
+    "credit": "Credit Ender Bailey, after Joost de Winter and jazivxt: the source says it made the packing by shrinking de Winter's packing of 90 squares (T-338), which improves jazivxt's (T-303). The issue says that Claude Opus 5.6 (Anthropic) did the search, the checks and the text in a project of Ender Bailey. MIT licensed.",
+    "next_rung": "V4 and C4 need a second accepted adversarial review by a distinct reviewer family and a retained human oversight record; V5 needs a proof-assistant formalization reviewed by human experts, toward which the retained Lean statement is a start once built (think-u0z9).",
+    "bead": "think-307l",
+    "bibliography": {
+      "authors": [
+        "Bailey"
+      ],
+      "lineage": "independent",
+      "credit": "Bailey after de Winter, jazivxt",
+      "note": "ender-bailey/square-packing-results at 50b18cdae2e1 (n072/ unchanged since 7780952 of 26 December 2026, the commit jlevy/squares#1467 names; lean/ added at 50b18cd that day; MIT, with Joost de Winter's MIT licence for the parts adapted from his work; import bead think-307l): an exact rational packing of 72 unit squares at side 89995628635800467964949993500516855554773/10^40, claiming s(72) <= 8.999562863581 below the 9 x 9 grid, made by shrinking Joost de Winter's packing of 90 (T-338, which improves jazivxt's, T-303). Retained in web/bailey-1467-n72-upper-2026-12-26/."
+    }
+  }
+}

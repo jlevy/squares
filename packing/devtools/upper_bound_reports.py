@@ -1119,6 +1119,43 @@ def ono_json(raw: bytes, n: int, options: Mapping[str, str]) -> legacy.Certifica
     return _certificate(n, side, rows)
 
 
+#: The ``format`` label `bailey_cert_json` reads, as Ender Bailey's certificates state it.
+BAILEY_FORMAT = "square-packing-certificate/1"
+
+
+def bailey_cert_json(raw: bytes, n: int, options: Mapping[str, str]) -> legacy.Certificate:
+    """Ender Bailey's ``square-packing-certificate/1`` JSON (#1467): ``{x, y, t}`` squares.
+
+    The object holds exactly ``format``, which is `BAILEY_FORMAT`, ``n``, ``side`` and
+    ``squares``, and may hold ``meta``, an object of strings that is the source's prose,
+    read and not believed. Each square is exactly ``x``, ``y`` and ``t``, rational strings:
+    its centre in ``[0, S]^2`` and ``t = tan(theta/2)``, as in Evan Daniel's format, so its
+    basis is ``((1 - t^2) / (1 + t^2), 2t / (1 + t^2))`` and its corners are exactly
+    rational. JSON numbers are refused, so no float is read.
+    """
+    _no_options(options, "bailey-cert-json")
+    value = _json(raw)
+    squares = _squares(value, n)
+    required = {"format", "n", "side", "squares"}
+    meta: object = value.get("meta", {})
+    _require(
+        required <= set(value) <= required | {"meta"}
+        and value["format"] == BAILEY_FORMAT
+        and type(meta) is dict
+        and all(type(item) is str for item in cast("dict[str, object]", meta).values()),
+        f"n={n}: not a {BAILEY_FORMAT} object of only the known fields",
+    )
+    rows: list[tuple[Fraction, Fraction, Fraction]] = []
+    for index, square in enumerate(squares, start=1):
+        _require(
+            type(square) is dict and set(square) == {"x", "y", "t"},
+            f"n={n} square {index}: exactly x, y and t",
+        )
+        x, y, t = (_literal(square[key], f"n={n} square {index}") for key in ("x", "y", "t"))
+        rows.append((x, y, t))
+    return _certificate(n, _literal(value["side"], f"n={n} side"), rows)
+
+
 def sqcert(raw: bytes, n: int, options: Mapping[str, str]) -> legacy.Certificate:
     """Daniil Ostashev's ``.sqcert`` (#501): ``n N``, ``s S``, then ``x y t`` per square.
 
@@ -1478,6 +1515,7 @@ ADAPTERS: dict[str, Adapter] = {
     "center-direction-json": center_direction_json,
     "centred-json": centred_json,
     "ono-json": ono_json,
+    "bailey-cert-json": bailey_cert_json,
     "decimal-dilation": decimal_dilation,
     "sqcert": sqcert,
     "calle-txt": calle_txt,
