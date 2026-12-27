@@ -63707,3 +63707,172 @@ issues:
     the new weights are the owner's (think-lk13). It lists the issue's request on credit
     and priority under what is still queued, as the owner's question with nothing
     decided.
+- number: 1470
+  title: 'Q-022, strictness for all multipliers on a positive lower density set: registration request'
+  author: arccat-114
+  opened: '2026-12-27'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    YiMing Zhang reports four claims about the strict tiling inequality s(q²n) < q s(n) at
+    multipliers q ≥ 2, toward Q-022 and G-008: strictness for every q ≥ 2 at once on a set
+    of counts with nonintegral optimum of positive lower density; every exceptional
+    multiplier is O(k^{1/12}) when s(n) is nonintegral, for n in the block (k − 1)² < n <
+    k²; intervals of density h on which strictness holds for every q ≥ 2; and, with
+    integral optima allowed, the block's exceptional multipliers are exactly the q with q² <
+    D(qk), the largest of order k^{3/13}, with a limsup formula. The proof is the issue
+    body, from inputs in Hakkush-07/square-packing at 5debee2 and Alex Gerko's preprint
+    2611.01452v1, with OpenAI Codex disclosed. The issue and the cited files are retained
+    (think-sb7j); nothing is checked or registered.
+  read_through: '2026-12-27T04:52:50Z'
+  results:
+  - key: simultaneous-strictness-positive-lower-density
+    claim: >-
+      The set of counts n with nonintegral optimum for which s(q²n) < q s(n) holds
+      simultaneously for every integer q ≥ 2 has positive lower natural density. By the
+      issue, at least |I|/R³: the counts m = r²n, for r the largest exceptional multiplier
+      at n, where the fractional part of √n lies in a closed interval I inside [1/3, 2/3]
+      missing the fractions p/r with r ≤ R, and R is an absolute bound on the exceptional
+      multipliers at such n.
+    source: body
+    not_registered: >-
+      Reported as stated and not checked here. The argument is the issue body, retained
+      with the cited inputs in packing/resources/web/zhang-1470-q022-multipliers-2026-12-26/.
+      By the issue it uses only the global bound W(u) ≪ u^{3/5}, which the record holds (A-006
+      and A-007, T-499 and T-500), and the matching lower bound at fractional parts in [1/4,
+      3/4], which A-013's uniformWaste_three_fifths gives (Karakuş, review_audited) and
+      which Gerko's Corollary 2, not held in the record, also states. It settles no count
+      and does not settle Q-022: it gives a set of positive lower density on which Daniel's
+      conjecture holds for every q. Whether a proof given in an issue body is reviewed,
+      where a positive lower density would be recorded (a general-theorems row, Q-022's
+      current state, or both), and the credit are the owner's (think-sb7j).
+    queued: true
+    bead: think-sb7j
+  - key: nonintegral-exceptional-multipliers-k-one-twelfth
+    claim: >-
+      For nonintegral s(n), with n in the block (k − 1)² < n < k², every exceptional
+      multiplier q, one with s(q²n) = q s(n), satisfies q = O(k^{1/12}).
+    source: body
+    not_registered: >-
+      Reported as stated and not checked here. It rests on Karakuş's uniform additive gap
+      at η = 1 (A-046, pending intake on think-c2ve; its lower half cites Gerko's Theorem
+      3(a)), the phase bound (A-013, held), the below-integer bound W(k − δ) ≫ k^{3/8}
+      (A-033, pending intake on think-s786), and Gerko's Proposition 37, which the record
+      does not hold, through the issue's left-limit inequality (1). Under Daniel's
+      hypothesis it would narrow Q-022 and change G-008's note, which leaves open every q
+      with 2 ≤ q < K(n): the open multipliers would be O(k^{1/12}). It settles neither.
+      Whether it is reviewed before A-046 and A-033 are, and how it would be recorded, are
+      the owner's (think-sb7j).
+    queued: true
+    bead: think-sb7j
+  - key: uniform-strict-intervals-density-h
+    claim: >-
+      There is an absolute h > 0 such that for every q ≥ 2, putting a = k − 1 + ⌈q/2⌉/q,
+      every integer in [(a − h)², a²] has nonintegral optimum and satisfies s(q²n) < q s(n)
+      for all sufficiently large k, the cutoff uniform in q; all even multipliers share the
+      same interval, q = 2 included, and for each fixed multiplier these intervals give a
+      set of natural density h.
+    source: body
+    not_registered: >-
+      Reported as stated and not checked here. It rests on the global bound and the phase
+      bound, which the record holds (A-006, A-007, A-013), and on Gerko's Proposition 37,
+      which it does not, through the issue's inequality (1). By the issue, for each fixed q
+      its examples lie below G-008's cutoff ⌈1/(s(n) − √n)⌉, so it would add to G-008's
+      note and narrow Q-022 under Daniel's hypothesis, at q = 2 among others; it settles
+      neither. How it would be recorded is the owner's (think-sb7j).
+    queued: true
+    bead: think-sb7j
+  - key: block-union-deficiency-limsup
+    claim: >-
+      For all sufficiently large k, the union of the exceptional multiplier sets over all
+      nonsquare counts in the block (k − 1)² < n < k², with q = 1 included, is exactly {q :
+      q² < D(qk)}, where D(m) is the minimum deletion count permitting strict compression
+      of an m by m grid, and every such multiplier is witnessed by n = k² − 1; in
+      particular each fixed q ≥ 2 gives infinitely many equality cases when integral optima
+      are allowed. The largest exceptional multiplier L(k) in the block has order k^{3/13},
+      with limsup L(k)/k^{3/13} = (limsup D(m)/m^{3/8})^{8/13}.
+    source: body
+    not_registered: >-
+      Reported as stated and not checked here. It rests on the second claim's window, on
+      D(m) ≍ m^{3/8}, whose lower half is Karakuş's A-014 and upper half Ryu's A-022 and
+      A-023 and Hosono's A-024 (all review_audited; the Lean Θ(k^{3/8}) at 5debee2 is
+      think-kp2d's and unreviewed), and on G-007's step D(t + 1) ≤ D(t) + 2. Its equality
+      cases bear on Q-022's wording, which says every non-square n: the record already
+      holds one, s(32) = 6 = 2 s(8) (T-051 and T-084, both V3/C3), and this claim would
+      give infinitely many for each fixed q. The limsup formula ties L(k) to the ratio of
+      Q-010. It settles no count. How the set equality and the limsup formula would be
+      recorded is the owner's (think-sb7j).
+    queued: true
+    bead: think-sb7j
+  asks:
+  - what: >-
+      Keep the nonintegral-optimum hypothesis of Daniel's original question in Q-022, the
+      small-multiplier question
+    state: queued
+    source: body
+    bead: think-sb7j
+    note: >-
+      As facts: Q-022 states s(q²n) < q s(n) for every non-square n and every q ≥ 2 and is
+      attributed to Daniel's problems.html §4, whose statement and Lean
+      TilingsNeverOptimal assume that s(n) is not an integer; T-084 (s(8) = 3) and T-051
+      (s(32) = 6) give equality at n = 8, q = 2, as Daniel's page says. Whether and how
+      Q-022 is reworded is the owner's, and nothing is decided here.
+  beads: [think-sb7j]
+  answer_bead: think-sb7j
+  replies: []
+  close_when: >-
+    The record gives each claim's disposition and the answer to the ask on Q-022's
+    wording, and a reply records both on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-sb7j, lane-z-1227,
+    under think-sy2r and coord-1225). The issue had no comment and no label when read at
+    07:30Z, and this lane added the intake label at 07:39:58Z. No case label applies: the
+    claims are about every n. The account arccat-114 (user id 214633032, author
+    association NONE) gives the credit name YiMing Zhang; #1470 is the only issue the
+    account has opened here. Pull request 1471 cross-referenced the issue as opened after
+    the sweep of 27 December.
+
+    The source is the issue body: it says "The certificate is the argument in this issue.
+    There is no separate numerical search or machine certificate." The issue as fetched
+    is retained in packing/resources/web/zhang-1470-q022-multipliers-2026-12-26/
+    (acquisition/issue-1470.json; the body's SHA-256 is
+    7705beb02a428f0fc30916c487337c0c695030836c6454b5aefe0a6e5c11d1d5, never edited), with
+    the four cited files of Hakkush-07/square-packing at
+    5debee2a3b81029fbfd02e76bcaa2fa7701f902f, the commit every link of the issue to that
+    repository names and its head by `git ls-remote` at 07:36:06Z: docs/adding-squares.md
+    lines 92 to 115, docs/wasted-space.md lines 96 to 106,
+    SquarePacking/WastedSpace/BelowInteger.lean lines 126 to 128 and
+    docs/grid-deficiency.md lines 143 to 153. The packet is named for that commit's date,
+    26 December. Gerko's preprint, https://hexagonmath.org/pdf/2611.01452v1 (CC BY 4.0, 53
+    pages, contributed by Alex Gerko, its text stated to be primarily AI-generated), is
+    pinned there by SHA-256
+    598b4abe7ec4fd6a437a4623bb5a97b2a979b374b512df21837dcdc0b69effed and not retained; the
+    record held no copy of it and cites it nowhere. No source program ran and nothing was
+    built.
+
+    The inputs, as facts. Held in the record: the global bound W(u) = O(u^{3/5}) (A-006,
+    A-007), the phase bound uniformWaste_three_fifths and W(k + 1/2) ≫ k^{3/5} (A-013), the
+    deficiency's lower half c*(k) ≫ k^{3/8} (A-014) and upper half O(k^{3/8}) (A-022, A-023,
+    A-024), and G-007's c*(k + 1) ≤ c*(k) + 2. Pending intake, not reviewed: the uniform
+    additive gap s(k² + m) = √(k² + m) + Θ(k^{-2/5}) (A-046, think-c2ve) and the uniform
+    below-integer bound W(k − δ) ≫ k^{3/8} (A-033, think-s786). Not held: Gerko's
+    Proposition 37, W(K − δ) ≤ C max{√K, K^{3/5}δ^{2/5}} with C = 270624 for K ≥ 64^5, and
+    his Corollary 2 and Theorem 3(a). The first claim uses only held inputs, the third
+    held inputs and Proposition 37, and the second and fourth all of them.
+
+    Q-022's wording, as facts. Q-022 drops the hypothesis s(n) ∉ Z of the conjecture it
+    attributes to Daniel, and as worded the record's own T-051 and T-084 refute it at n =
+    8, q = 2. G-008 is consistent with them, since K(8) = 6.
+
+    The AI statements, as given: the issue says it used OpenAI Codex "for the argument,
+    source checks and independent informal reviews. The reviews share the same model and
+    published inputs." The cited repository's README says ChatGPT assisted with the
+    arguments and Codex with the Lean formalization. The issue makes no claim of priority.
+
+    Open for the owner in think-sb7j, not decided: whether the project reviews a proof
+    given in an issue body; whether claims resting on A-046 and A-033 are reviewed or
+    registered before those rows are; whether Gerko's preprint is imported; how the
+    first claim's positive lower density and the fourth claim's set equality and limsup
+    formula would be recorded; the credit, YiMing Zhang after Daniel, Karakuş, Ryu and
+    Gerko, with OpenAI Codex disclosed; and the ask on Q-022's wording.
