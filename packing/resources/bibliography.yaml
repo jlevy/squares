@@ -8516,7 +8516,8 @@ sources:
       ender-bailey/square-packing-results at 50b18cdae2e1 (n072/ unchanged since 7780952 of
       26 December 2026, the commit jlevy/squares#1467 names; lean/ added at 50b18cd that
       day; MIT, with Joost de Winter's MIT licence for the parts adapted from his work; import
-      bead think-307l): an exact rational packing of 72 unit squares, 33 of them tilted, at
+      bead think-307l): an exact rational packing of 72 unit squares, 33 of them turned, 32 by
+      more than a degree and one by under 10^-3 degrees, at
       side 89995628635800467964949993500516855554773/10^40, claiming s(72) <=
       8.999562863581 below the 9 x 9 grid, made by shrinking Joost de Winter's packing of 90
       (n90/ of JoostdeWinter/square-packing, which improves jazivxt's, T-303), with a Lean

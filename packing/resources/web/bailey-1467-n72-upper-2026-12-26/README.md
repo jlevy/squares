@@ -1,6 +1,7 @@
 # Ender Bailey’s Packing of 72 Squares Below the Grid (Issue #1467)
 
-Ender Bailey’s exact rational packing of 72 unit squares, 33 of them tilted, from
+Ender Bailey’s exact rational packing of 72 unit squares, 33 of them turned, 32 by more
+than a degree and one by under 10^-3 degrees, from
 [ender-bailey/square-packing-results](https://github.com/ender-bailey/square-packing-results/tree/50b18cdae2e1aac9221c0ec362d213eafeb172c5)
 at commit `50b18cdae2e1aac9221c0ec362d213eafeb172c5` (26 December 2026, MIT licence),
 reported in [jlevy/squares#1467](https://github.com/jlevy/squares/issues/1467) (import

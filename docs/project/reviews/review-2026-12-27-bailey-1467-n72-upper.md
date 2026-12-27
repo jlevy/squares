@@ -435,7 +435,7 @@ None is blocking.
   floating-point balance of contact forces and the Lean proof.
 - **F14 (note, accounts):** `JoostdeWinter` and `JoostdeWinter641` both commented; the
   second only asked that the issue be reopened.
-  Recorded, not decided (owner decision 17).
+  Recorded, not decided (think-zp5u, think-9g32).
 - **F15 (note, blindness):** two breaches before the first freeze.
   `tbd show think-ej2q` printed the import bead’s notes, which summarize the replay
   (both routes accept, 2,556 pairs, wall clearance 0, least gap about
@@ -507,8 +507,8 @@ This review decides none of these.
 
 1. **Credit.** Whether the record credits “Ender Bailey using Claude Opus 5.6” as the
    issue asks, and how it carries the lineage the issue asks be kept: de Winter’s 90
-   (`T-338`), jazivxt’s `T-303` and de Winter’s 157. Owner decisions 20 and 22 raise the
-   same kind of credit line for other issues.
+   (`T-338`), jazivxt’s `T-303` and de Winter’s 157. The owner’s open questions on
+   think-o9hf and think-yvvo raise the same kind of credit line for other issues.
 2. **Kind.** Whether the 72 is a new arrangement or one derived from `T-338`’s 90. The
    measurement is under [Lineage Across Counts](#lineage-across-counts).
 3. **The witness the import keeps.** Whether the record admits the source’s witness with

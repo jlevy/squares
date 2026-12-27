@@ -80713,8 +80713,8 @@ evidence:
       note: >-
         docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md verified
         statement fidelity via blind Mathlib bridge R1357.claim_of_checks, independently
-        certified Ellsworth’s packing in Q(t) at exact L_*, scanned all 121 Lean files for
-        0 escape tokens, rebuilt all 86/86 proof modules on standard axioms only, confirmed
+        certified Ellsworth’s packing in Q(t) at exact L_*, scanned all 122 Lean files for
+        escape tokens with one benign hit (the English word “initialize” in a comment), rebuilt all 86/86 proof modules on standard axioms only, confirmed
         C output digests on all 6 computational modules, and recomputed 9/27 decide +native
         evaluations (returning true), leaving 18/27 (~11 to 15 CPU-h estimated) unbuilt on
         23 December; no open-source licence was present (F4) until the author added the MIT
@@ -80754,8 +80754,9 @@ evidence:
         statement bridge R1357.claim_of_checks showing the 27 Boolean evaluations imply
         unrestricted optimality and uniqueness of Ellsworth’s packing at
         L_* = (7 + 6t - t^2)/(1 + 2t - t^2), independent exact Q(t) upper-bound check of
-        all 28 squares and 378 pairs, independent 9,094-class enumeration, 0-escape-token
-        scan across all 121 Lean files, C-emission digest parity on 6 computational modules,
+        all 28 squares and 378 pairs, independent 9,094-class enumeration, an escape-token
+        scan across all 122 Lean files (one benign hit, in a comment), C-emission digest
+        parity on 6 computational modules,
         and local recomputation of 9/27 decide +native evaluations returning true.
       scope: >-
         Statement fidelity, upper bound, covering lemma, 9,094-class census, search

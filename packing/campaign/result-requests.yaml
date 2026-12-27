@@ -62718,8 +62718,9 @@ issues:
     not_registered: >-
       Triage is pending. The source is not retained and nothing has been built or run here.
       The record holds the value as T-436 (Strydom) and Fitzharding's earlier Lean proof as
-      T-194; the kind of this second Lean proof beside them, its rung, its replay (about 870
-      CPU-seconds of build by the source) and the credit are the owner's (think-qvw8).
+      T-194. A second certificate of a held value checked by a proof assistant is a
+      formalization entry, as T-154 is at 17; its rung, its replay (about 870 CPU-seconds of
+      build by the source) and the credit are the owner's (think-qvw8).
     queued: true
     bead: think-qvw8
   beads: [think-qvw8]
@@ -62790,9 +62791,12 @@ issues:
     Retention is about 15.8 MB.
 
     Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
-    in think-qvw8, not decided: the kind beside T-194 and T-436; the rung; the credit,
+    in think-qvw8, not decided: the rung; the credit,
     Overbeck after Wainwright, with Fitzharding's and Strydom's proofs before it, for work the
-    issue says AI agents did; and whether the replay and retention go ahead. The
+    issue says AI agents did; and whether the replay and retention go ahead. The kind is the
+    runbook's (result-import.md, the table's row for a second certificate of a held value):
+    a formalization entry, as T-154 is at 17 beside T-153, so it is not left open (coord-1225,
+    27 December 2026, after review A2 of pull request 1469). The
     acknowledgement is drafted on think-qvw8 and follows the merge of the pull request that
     carries this entry (stage 7).
 - number: 1466
@@ -62852,8 +62856,9 @@ issues:
     source: body
     not_registered: >-
       Superseded by the author's own s(42) ≥ 6.95 in the comment of 22:40:00Z on 26
-      December, before anything was reviewed or run here, so it is folded into that result
-      and gets no replay of its own.
+      December, before anything was reviewed or run here, so under the runbook's rule of 13
+      December 2026 for a source's own supersession before stage 4 it is folded into that
+      result and gets no replay of its own.
     queued: false
   beads: [think-qnhe]
   answer_bead: think-qnhe
