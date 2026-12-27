@@ -5,7 +5,8 @@ title: "Import Joost de Winter's pointer: public Kaggle packings by others at 17
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 5
+assignee: coord-1225
 delegate: lane-af-1227
 labels:
   - result-import
@@ -14,14 +15,14 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T18:05:14.751Z
-updated_at: 2026-12-27T18:31:49.493Z
+updated_at: 2026-12-27T18:57:41.904Z
 started_at: 2026-12-27T18:05:17.181Z
 ---
 Stage 1 of jlevy/squares#1473 (opened 08:47:01Z, 27 December 2026, and its comment of 11:42:52Z), in the course of #1460 (think-4600). It names held #1432 at five counts; PR 1437's items are not touched.
 
 ## Notes
 
-2026-12-27 (lane-af-1227, under think-sy2r): stage 1 of jlevy/squares#1473 and its comment of 11:42:52Z (issuecomment-8119474810) is entered in packing/campaign/result-requests.yaml with triage pending, in the form of the pointers #1362, #1422 and #1460, on local branch lane-af-1227 at d02d97ed9e (not pushed; base 155fb71192, PR 1475's head), with the no-public-change record packing/release-records/no-public-change/2026-12-27-lane-af-1227-triage-1472-1474.yaml, which needs the coordinator's compare_paper_renders measurement. Intake label added at 18:14:52Z. #1432, which the issue names at 501, 688, 689, 912 and 976, is named in prose only; no entry for #1432, #1434, #1435 or #1279 was added or edited (draft PR 1437).
+2026-12-27 (lane-af-1227, under think-sy2r): stage 1 of jlevy/squares#1473 and its comment of 11:42:52Z (issuecomment-8119474810) is entered in packing/campaign/result-requests.yaml with triage pending, after the pointers #1362, #1422 and #1460 but with one result for each of the 17 counts where each of those records its pointer as one result (review A6 of the slice, fixed in the record at 8d1df62641), on local branch lane-af-1227 at d02d97ed9e (not pushed; base 155fb71192, PR 1475's head), with the no-public-change record packing/release-records/no-public-change/2026-12-27-lane-af-1227-triage-1472-1474.yaml, which needs the coordinator's compare_paper_renders measurement. Intake label added at 18:14:52Z. #1432, which the issue names at 501, 688, 689, 912 and 976, is named in prose only; no entry for #1432, #1434, #1435 or #1279 was added or edited (draft PR 1437).
 Sources, pinned by digest, nothing retained: goodpjw2008's register version 304 (SHA-256 d483c9a2...aa86; submission.csv 869f5a15...a2f, per_n.csv 60398005...71f) and version 306 (a458a977...3da3; submission.csv df687183...cf, per_n.csv 7ed29237...a8), and jindata's version 111 (513278a4...ac15; submission.csv 98a962df...c7, per_n_sources.csv 03696046...a4), each downloaded once through the Kaggle API's download endpoint and read as a zip with the standard library; the metadata endpoint answered 429, so licences and version dates were not read from it. Seventeen results, n501- to n999-public-packing, queued on this bead. per_n.csv at version 304 rounds up to the issue's figure at the 16 counts but 688; version 306 gives the comment's 547 and a 688 5.95e-8 below the table's, and shorter sides than 304 at 857, 912, 962 and 976; jindata's per_n_sources.csv gives the standing side at 688, not the issue's. Standing sides less the stated ones 0.001041 to 0.010847, all rounding to the issue's figures; at 688 the standing packing is Göbel's 14 + 9√2. Earlier reports this file holds: #1458 at 547 (not checked), #1418 at 794 and 919 (PR 1423), #1395 at 999 (PR 1396) and #1278 at 999, #1369, #1362 and #1278 at 912, #1362 at 853 (PR 1392); pointers without sides here: #1279 at ten counts, #1422 at 808, 853, 962, 977. No packing checked, no side computed from submission.csv, no ledger run.
 Owner questions, as the entry's notes give them: whether and how a pointer to others' public packings with no certificate enters the partition, with #1279 (think-224f), #1362, #1422 (think-dil7) and #1460 (think-4600); credit by per_n.csv's credit lines, at 688 by the comment's correction, at 547 whether #1458 is credited; licences (CC BY 4.0 by the issue) and retention; which dataset version is pinned at each count (version 306 shorter at 547, 688, 857, 912, 962, 976); the order against the earlier reports at each count and the Kaggle scores; whether the record makes the exact certificates itself.
 Pricing: no certificate offered. The kaggle-csv adapter of devtools.upper_bound_reports and main's two exact routes over 5,583,363 pairs, of the order of an hour of CPU; measure_identity minutes more; the 17 counts' rows about 0.7 MB of 79 MB of submission.csv. Not done here.
