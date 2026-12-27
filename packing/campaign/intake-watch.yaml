@@ -5682,3 +5682,20 @@ repositories:
       raised lower bounds between n = 102 and n = 1000 that jlevy/squares#1461 reports; no
       packet retains it, and think-rgn5 imports it once the owner's questions in its entry
       are answered.
+  # The intake pass of 27 December 2026 (lane-t-1227, under the epic think-sy2r): the
+  # repository of #1466 and #1467, read past the pin of #1467's packet.
+  - url: https://github.com/ender-bailey/square-packing-results
+    read_through: e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07
+    read_on: '2026-12-27'
+    bead: think-h7gv
+    note: >-
+      The packet bailey-1467-n72-upper-2026-12-26 pins 50b18cdae2e1 (#1467's packing of
+      72 and its Lean statement, think-307l). The five commits past it, to the head
+      e4e32a3 of 01:52:40Z on 27 December 2026, add packings of 1,130, 1,198, 1,268,
+      1,340, 1,341, 1,415 and 1,416 squares that the README says lie below the grid's
+      side, with a correction of 01:45:06Z crediting Hiroaki Hosono's packings and
+      dropping 1,196 and 1,197, and Evan Daniel's licence; no issue reports them, and
+      think-h7gv owns their import. n072/, lean/ and the earlier licences are unchanged.
+      The bounds for 41 and 42 in commits 7780952 and 2f6a42e are #1466's (think-qnhe).
+      Read by `git log` and `git diff --stat` from 50b18cd to e4e32a3; nothing past the
+      pin was retained, checked or run.

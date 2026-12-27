@@ -82030,3 +82030,98 @@ evidence:
     limitations: Historical 2023 record packings for n = 55 and n = 69 attributed to D. W. Cantrell
       in Kingbird; superseded.
     source_reviewed: '2026-12-24'
+
+  - id: E-bailey-1467-n72-report
+    claim: upper-bound
+    scope:
+      n_values: [72]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Bailey issue 1467 n72 2026-12-26]'
+    certificate: packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072.cert.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Ender Bailey's report in jlevy/squares#1467 (26 December 2026) of an exact rational
+      packing of 72 unit squares at side 89995628635800467964949993500516855554773/10^40,
+      n072/n072.cert.json with its Witness/v2 copy n072/n072_witness.yaml at
+      ender-bailey/square-packing-results@50b18cdae2e1aac9221c0ec362d213eafeb172c5 (MIT),
+      unchanged from 7780952, the commit the issue names. The issue reports that the
+      author's exact checker and this repository's independent checker both accept it,
+      claims an upper bound and no optimality, and says that Claude Opus 5.6 (Anthropic)
+      did the search, the checks and the text in a project of Ender Bailey. The author's
+      programs are pinned by digest and were not run here; the replay is
+      E-bailey-1467-n72-exact-feasibility.
+    source_reviewed: '2026-12-27'
+
+  - id: E-bailey-1467-n72-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [72]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Bailey issue 1467 n72 2026-12-26]'
+    certificate: packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072.cert.json
+    replay: >-
+      With CPython 3.14.7 on 27 December 2026, under python -I and in about 8 seconds of
+      wall time, packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
+      read the retained n072/n072.cert.json exactly through upper_bound_reports' bounded
+      literal reader and admitted its side against the issue's 8.999562863581. Through
+      evand_arrangement_reports.run_case in GMP rationals, both maintained exact routes
+      (sqpack.witness.exact_verify and devtools.check_rational_witness_independent)
+      accepted it over all 2,556 unordered pairs, agreeing exactly on the least wall
+      clearance, 0, and the least pair gap, about 6.76e-41, and refused a duplicated square
+      and a square moved outside the container. upper_bound_sharp_controls.control_rows
+      decided all eleven rows of the six maintained sharp controls, at exact contact and
+      1e-30 past it, as expected on both routes (receipts/sharp-controls.json). The
+      independent route accepted the source's Witness/v2 copy as retained, whose side and
+      squares are the certificate's. The #1318 review's clean-room r1318_exact.py, at its
+      frozen SHA-256 41bc8cff6ec1eda4b107881ce3ea68dec14ecd058e2b1b0e6208ee8ac5f55e03, found
+      the certificate valid in its integer pin form (receipts/n072.pin), its two pair
+      predicates agreeing on every pair with no touching pair, 20 corner contacts with a
+      wall and the 12-place ceiling 8.999562863581. Every verdict is in
+      receipts/exact-replay.json. No source program ran.
+    replay_status: passed
+    verifiers:
+      - V-sqpack-verify
+      - V-check-rational-witness-independent
+    independence:
+      read:
+        - certificate-format
+        - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: Maintained verification routes, driven by the import lane lane-t-1227 (think-307l)
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The maintained routes and the frozen r1318_exact.py predate issue 1467, run no
+          source program and share no code with the source; the source's disclosed Claude
+          Opus 5.6 work and this replay belong to the same system family. The replay
+          program was written by the import lane, not by a review.
+      coverage:
+        extent: full
+        unit: >-
+          The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both
+          maintained exact routes, and the clean-room verifier on its pin form.
+        checked: 1
+        of: 1
+    limitations: >-
+      Machine-replayed here at V3/C3, review pending (think-ej2q): decides finite packing
+      feasibility at the exact side 89995628635800467964949993500516855554773/10^40 only,
+      and establishes no local minimality, priority or global optimality. The Lean
+      statement in the packet's lean/ was not built (think-u0z9).
+    source_reviewed: '2026-12-27'

@@ -11051,7 +11051,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-27'
   status: live
 - path: cases/720.html
   canonical: cases/720.html
@@ -40109,6 +40109,35 @@ urls:
     - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/lean/SqPack/H248c0/Table.dat
     - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/receipts/SUMMARY.txt
     - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s248/receipts/AXIOMS.txt
+- path: result/t-532.html
+  canonical: result/t-532.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 72
+    established: null
+    attribution:
+      source_keys:
+      - '[Bailey issue 1467 n72 2026-12-26]'
+      published: '2026-12-26'
+    builds_on: null
+    evidence:
+    - E-bailey-1467-n72-report
+    - E-bailey-1467-n72-exact-feasibility
+    artifacts:
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/README.md
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072.cert.json
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072_witness.yaml
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/sources.json
 - path: results.html
   canonical: results.html
   kind: page

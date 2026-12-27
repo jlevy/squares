@@ -59113,11 +59113,13 @@ issues:
     Karimi accepted that credit, set out what he claims as new and asked whether three
     materials would do for registration, and de Winter agreed to the note's inclusion.
     That evening Karimi pointed, for information, to a Zenodo preprint on seven unit
-    squares in a golden rectangle, which is outside the record's scope and asks nothing.
+    squares in a golden rectangle, which is outside the record's scope and asks nothing;
+    on 26 December he asked whether it could be recorded as an out-of-scope result with a
+    note on its implication for s(7), or where else.
     Main holds s(5) and the local rigidity of Göbel's packing at fixed side, and says
     global uniqueness is not established. Triage is pending: both PDFs were refused, and
     nothing is retained, checked or registered.
-  read_through: '2026-12-26T01:11:11Z'
+  read_through: '2026-12-26T19:32:52Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: >-
@@ -59161,7 +59163,9 @@ issues:
       Outside the record's scope, which is s(n), the least side of a square that holds n
       unit squares: this container is a rectangle. Read for a square of side H, which
       lies inside that rectangle, it would give only s(7) > 2.449, below the s(7) = 3
-      the record holds (T-086), so nothing is queued and nothing was checked.
+      the record holds (T-086), so it does not raise the record's lower bound on s(7).
+      It is recorded here, out of scope, with that implication; nothing is queued and
+      nothing was checked.
     queued: false
   beads: [think-52j2]
   answer_bead: think-52j2
@@ -59348,6 +59352,51 @@ issues:
     The project's follow-up of 26 December 2026 (01:11:11Z, issuecomment-8080976941), owed for Karimi's comment of 22:36:06Z as the paragraph above says, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
     9c71cc828f, the merge of pull request 1456, was verified (check_published_site,
     11,066 of 11,066); read_through moves to it, and that follow-up is no longer owed. As posted, its text was `check_requests --draft 1440` as rendered on main at 9c71cc828f, unedited. It reports the body's claim and de Winter's one-page proof (issuecomment-8044767420), both queued on think-52j2 with their questions the owner's, and the third result, read in from Karimi's comment of 25 December, issuecomment-8078084701, the golden-rectangle bound, as outside the record's scope with the reason. Review A2 of pull request 1457 found that neither reply had answered Karimi's question of 12:05:31Z on 25 December, whether his three materials would be sufficient for registration, which the note above from review B3 of pull request 1445 says a reply answers. The follow-up was edited at 01:36Z on 26 December, with a visible note, to add one paragraph answering it: that is not decided here; whether and how the claims are registered, with their kind, novelty and credit, is the owner's question (think-52j2), and nothing has been decided. Nothing else in it changed, and no reply is owed for the question now.
+
+    Karimi's comment of 26 December 2026 (19:32:52Z, issuecomment-8101477560), the issue's
+    tenth, read at 01:58:10Z on 27 December (think-52j2, lane-t-1227, under think-sy2r);
+    read_through moves to it. It answers the follow-up of 01:11:11Z, which reported the
+    golden-rectangle statement as outside the record's scope. On the result: "I am not
+    claiming a complete proof. What I have is a certified interval of width 10^{-3} for
+    the relevant quantity, together with exact rational certificates and reproducible
+    code", with the remaining gap "estimated to take about three years" of computation at
+    his resources. He accepts that "it is not an s(n) result in the strict sense", and
+    says "the result has a direct implication for the lower bound on s(7): it gives a
+    certified bound that improves the current recorded lower bound". He asks "whether this
+    can be recorded as an out-of-scope result with implications for s(7), similar in
+    spirit to the treatment suggested for #1228, rather than as a main s(n) result", and
+    "for guidance on the correct format and venue": "1. Is it appropriate to record this
+    as an out-of-scope result with a note on its implication for s(7)? 2. If not, what
+    precise ask or format would make it actionable for this project? 3. If this tracker
+    is not the right place, where would you recommend recording such rectangle-based
+    certified bounds?" He says "I am not asking you to verify the mathematics or to
+    endorse the result", and invites anyone with the computing resources to close the
+    gap with him. Its pointer to the materials reads "[insert Zenodo DOI / GitHub link]",
+    a placeholder left unfilled; the DOI of his comment of 25 December is
+    10.5281/zenodo.25641875. It gives his ORCID again, carries no attachment, states no
+    side and reports no new result.
+
+    Against the record, as facts. The record holds s(7) = 3 (packing/frontier/n-007.md,
+    T-086), so its lower bound on s(7) is 3. A square of side H lies inside the golden
+    rectangle of height H, so the certified H > 2.449 gives only s(7) > 2.449, which
+    raises no bound the record holds; the comment's statement that it improves the
+    recorded lower bound is not what the record says. On his first question, the record
+    already does what it asks: the statement is entered under results as
+    seven-squares-golden-rectangle, with queued false, and its not_registered gives the
+    implication for s(7), as #1228's entry does with its rectangle theorem
+    (half-integer-rectangles); this read adds to it that the record's lower bound is not
+    raised. His second and third questions, whether a result outside the scope of s(n)
+    could be recorded in some other form here, what ask would make it actionable, and
+    where else such bounds could go, are not this pass's to answer: they are the owner's,
+    put on think-52j2 and not decided. Nothing is entered as an ask, as with his question
+    of 25 December, since a reply answers it. No claim, triage, pricing or bead changes,
+    and nothing was fetched.
+
+    Reading the comment into this entry owes the issue a follow-up after the pull request
+    that carries it merges (stage 7), drafted on think-52j2 and rendered from main with
+    `check_requests --draft 1440`. `check_requests --report` lists none due, since
+    replies_due returns nothing for an issue whose triage is pending once it has a reply,
+    so this note and think-52j2 carry it. Nothing was posted.
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -62903,6 +62952,153 @@ issues:
     marks and lines, Mira Cult's overlap rule and Kim's earlier use of 45 marks named, and
     the programs, searches and text by Claude Opus 5.6; and retention of the source and its
     licences.
+- number: 1467
+  title: 's(72) ≤ 8.999562863581, below the grid: registration request'
+  author: ender-bailey
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Ender Bailey reports an exact rational packing of 72 unit squares, 33 of them tilted,
+    at side 89995628635800467964949993500516855554773/10^40, below the 9 x 9 grid that the
+    record holds at 72, made by shrinking Joost de Winter's packing of 90 (T-338's). It is
+    in n072/ of ender-bailey/square-packing-results (MIT), unchanged from the commit the
+    issue names to the pin 50b18cdae2e1, which adds a Lean statement of the bound at its
+    12-place ceiling. Claude Opus 5.6 is disclosed as having done the search, the checks and
+    the text. Both files are retained, and both of this repository's exact routes, the
+    maintained sharp controls and the #1318 review's clean-room verifier accept the
+    packing, so it is registered as T-532 at V3/C3 with its review pending (think-ej2q)
+    and the case keeps the grid until the review is accepted. The Lean project was not
+    built.
+  read_through: '2026-12-26T22:40:34Z'
+  results:
+  - key: n72-upper-bound
+    claim: >-
+      s(72) ≤ 8.999562863581, rounded up at 12 places, by an exact rational packing of side
+      89995628635800467964949993500516855554773/10^40 (n072/n072.cert.json, with the same
+      packing as Witness/v2 in n072/n072_witness.yaml), below the side 9 of the plain grid,
+      made by shrinking Joost de Winter's packing of 90 squares, which improves jazivxt's
+      (T-303), and stated as an upper bound and not as optimal
+    source: body
+    register:
+    - T-532
+  - key: n72-lean-statement
+    claim: >-
+      A Lean 4 proof, Packings.N072.packs, that 72 unit squares fit in a square of side
+      8999562863581/10^12, checked in Lean's kernel with only the axioms propext,
+      Classical.choice and Quot.sound, without native_decide or sorry, against Michael
+      Lingzhi Li's definition Sq26.Packs (MIT).
+    source: https://github.com/jlevy/squares/issues/1467#issuecomment-8105166119
+    not_registered: >-
+      Retained and not built here. A formal proof of the same bound at its 12-place ceiling
+      would be evidence for that bound rather than a result of its own; its build check is
+      queued (think-u0z9).
+    queued: true
+    bead: think-u0z9
+  beads: [think-307l, think-ej2q, think-u0z9, think-l4w2]
+  answer_bead: think-307l
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body and its four comments, the
+    latest of 22:40:34Z (think-307l, lane-t-1227, under think-sy2r); the issue had no label
+    when read at 01:57:48Z, and this lane added the intake label at 02:17:51Z. No case label
+    exists for n = 72, and none was made. The account ender-bailey (user id 280516493,
+    author association NONE) is Ender Bailey, by the issue's credit line and the source's
+    LICENSE; #1466, his issue of three seconds earlier on s(41) and s(42), is think-qnhe's.
+    He closed this issue at 21:15:56Z and reopened it at 22:36:55Z, after a comment by
+    JoostdeWinter641 at 22:09:01Z asked "Did you close this issue by accident?".
+
+    The issue, as stated and not checked. The claim and its certificate are those above:
+    "This is an upper bound and not a claim that the packing is optimal." On checking:
+    "Both checkers are exact and tested all 2,556 pairs", the author's own and this
+    repository's check_rational_witness_independent.py, which "accepts the witness file
+    and rejects a damaged copy"; "No code. Both read the same coordinates." Not done: "A
+    balance of contact forces, in floating point only, suggests that this arrangement
+    cannot shrink to first order. A different arrangement may be shorter." Lineage and
+    credit: "The packing was made by shrinking Joost de Winter's packing of 90 squares
+    (JoostdeWinter/square-packing, `n90`, MIT licence, copyright 2026 Joost de Winter).
+    That one improves T-303 by jazivxt, which was built from a crop of de Winter's packing
+    of 157. Please keep this credit." Credit name: "Ender Bailey using Claude Opus 5.6". AI
+    assistance: "Claude Opus 5.6 (Anthropic) did the search, the checks and this text, in a
+    project of Ender Bailey. De Winter's search for the 90 used GPT-6.1 Sol Max and Claude
+    Fable 5.2."
+
+    The comments. Joost de Winter (20:12:40Z) congratulates the author and says "Claude
+    Opus 5.6 checked your coordinates for me with a separately written exact program: all
+    72 squares are inside, and none of the 2,556 pairs overlap"; no program or receipt is
+    attached. Ender Bailey (21:15:52Z): "A very cool find indeed!" JoostdeWinter641
+    (22:09:01Z) asks whether the close was an accident; who that account is stays the
+    owner's question of #1365 and #1449, and this read decides nothing on it. Ender Bailey
+    (22:40:34Z) adds the Lean statement at 50b18cd, the result n72-lean-statement: its
+    trusted base is Lean's kernel with the three axioms and Sq26.Packs, "Nobody outside our
+    project has reviewed the Lean files", it credits Michael Lingzhi Li's definition (MIT)
+    and notes chelokot's Square Packing Archive, "The proof was written by Claude Opus 5.6
+    in a project of Ender Bailey."
+
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
+    02:01:16Z on 27 December 2026. The issue names
+    7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z, "Bounds for 41 and 42 unit
+    squares, a packing of 72, and the programs to check them"); the comment names
+    50b18cdae2e1aac9221c0ec362d213eafeb172c5 (22:04:46Z, "Prove the packing of 72 unit
+    squares in Lean"), which is the pin; the head when read was
+    e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z on 27 December), by `git
+    ls-remote` at 02:18:52Z. Every commit is Ender Bailey's, with no Co-Authored-By
+    trailer. n072/ has the same Git blobs at all three. The packet
+    packing/resources/web/bailey-1467-n72-upper-2026-12-26/ retains the two licences, the
+    root README, n072.cert.json (27,612 bytes), n072_witness.yaml (136,029) and lean/ but
+    packing_to_lean.py (five files), and pins the picture and the author's two programs by
+    digest (bibliography key [Bailey issue 1467 n72 2026-12-26]). The commits past the pin
+    add packings of 1,130 to 1,416 squares, which no issue reports (think-h7gv).
+
+    Against the record, as facts at 8df48af792. packing/frontier/n-072.md holds the 9 x 9
+    grid in both upper lanes (W-known-best-n072, E-kingbird-upper-register and
+    E-basic-grid-upper), T-440's 8.83300629 in both lower lanes, and conjectured_optimum
+    integer. Q-013 of open-questions.yaml asks for the last k with s(k^2 - k) = k among
+    {4, 7, 8, 9}, and names s(72) < 9, k = 9, as the leading packing target on the upper
+    side; the packing answers it at k = 9 if it stands. It gives nothing at another count:
+    s(71) is already 8.94407155757031 or less, and a packing of 72 bounds no larger count.
+    At 90 the house is T-338's (jazivxt, improved and refined by Joost de Winter,
+    9.9940387665828706), the packing the source says it shrinks; T-303 and T-304 are that
+    lineage's earlier steps. Kind: a new packing at 72 by its source's account; whether it
+    is a new arrangement or T-338's with 18 squares removed and the rest moved is what the
+    review's identity measurement decides (think-ej2q).
+
+    The replay, as facts (27 December 2026, about 8 seconds of wall time in all, under
+    `python -I`): packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
+    read n072.cert.json exactly and held its side to the issue's 8.999562863581. Both
+    maintained exact routes, sqpack.witness.exact_verify and
+    devtools.check_rational_witness_independent, in GMP rationals, accepted it over all
+    2,556 pairs, agreeing exactly on the least wall clearance, 0, and the least pair gap,
+    about 6.76e-41, and refused a duplicated square and a square moved outside. All eleven
+    rows of the six maintained sharp controls, at exact contact and 1e-30 past it, came out
+    as expected on both routes (receipts/sharp-controls.json). The independent route
+    accepted the source's witness as retained, whose side and 72 squares are the
+    certificate's as sets of corners. The #1318 review's r1318_exact.py, at its frozen
+    digest and on the certificate in its integer pin form, found it valid, with its two pair
+    predicates agreeing on every pair, no touching pair, 20 corner contacts with a wall and
+    the 12-place ceiling 8.999562863581. Receipts: receipts/exact-replay.json. No source
+    program ran and the Lean project was not built. upper_bound_reports has no adapter for
+    the source's format, so its certify and sharp-controls commands could not run on the
+    packet (think-l4w2).
+
+    Stage 3 (27 December 2026, lane-t-1227): registered as T-532 (V3/C3, S3 drafted) with
+    E-bailey-1467-n72-report, E-bailey-1467-n72-exact-feasibility and the coverage entry
+    bailey-1467-n72-upper-2026-12-26. It is pending adoption: both upper lanes of
+    packing/frontier/n-072.md keep the grid until the stage 4 review is accepted
+    (think-ej2q), as the house rule requires of an adoption. The id was taken last, after
+    main's T-531, and is provisional until it merges.
+
+    Pricing: the review is seconds of compute (think-ej2q); the Lean build is unpriced and
+    needs a Mathlib cache (think-u0z9). Adoption waits on an accepted review; the lane's
+    estimate of what it and the regularization would take at 72 is on think-307l. Credit
+    follows the source and the attribution policy, as T-460's does: Ender Bailey, after
+    Joost de Winter and jazivxt, with the model's part in the source's words. The owner's
+    open credit questions on #1450 and #1455 ask a like question there, and think-307l
+    records that their answer may bear on this one; nothing is decided here. The Lean
+    statement is a reported formal proof of the same bound at its ceiling, recorded as
+    evidence for it once built, by stage 3's rule for formal proofs.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design

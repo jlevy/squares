@@ -1,0 +1,19 @@
+name = "packings"
+version = "0.1.0"
+defaultTargets = ["PackingCheck", "N072"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "sq26_lean"
+git = "https://github.com/MichaelLLi/packing-26-unit-squares"
+rev = "eb9815785e40585624ef3a09f673246af86a99d4"
+subDir = "lean"
+
+[[lean_lib]]
+name = "PackingCheck"
+
+[[lean_lib]]
+name = "N072"
