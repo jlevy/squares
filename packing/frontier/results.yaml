@@ -71229,13 +71229,12 @@ results:
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
       - packing/resources/web/bailey-1467-review-2026-12-27/out/controls-n0072.json
     notes: >-
-      Pending adoption. The stage 4 review of this certificate was accepted on 27 December
-      (think-ej2q), so the house rule adopts it and stage 5 regularizes it; until that
-      change the case record keeps the 9 × 9 grid in both upper lanes. Since think-l4w2,
+      Adopted as `W-known-best-n072` on 27 December 2026 (replacing the 9 × 9 grid,
+      think-307l), with strong-generator regularization in the regularized atlas layer:
+      grid-slack’s view, admitted at row 10 and selected over the vendored regularizer’s.
       upper_bound_reports reads the source’s own certificate through its bailey-cert-json
-      adapter, and its sharp controls reproduce the retained receipt; the adoption at 72 is
-      staged for the pass’s next pull request (think-307l).
-      MIT licensed; the source’s Claude Opus 5.6 work is disclosed in its words above.
+      adapter (think-l4w2), and its sharp controls reproduce the retained receipt.
+      MIT licensed; the source’s AI use is disclosed in its words above.
     next_rung: >-
       None for V3/C3. V4 and C4
       need a second accepted adversarial review by a distinct reviewer family and a
