@@ -200,10 +200,10 @@ results, it is a statement about what this repository has itself examined.
 | `E-friedman-ds7-table2-opaque-lower` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
 | `E-n017-maciver-reported-lower` | 0 | lower-bound | reported | - | elsewhere | not-reviewed | previously-published | unknown | not recorded | *none held* |
 | `E-green26-reported-lower` | 0 | lower-bound | reported | - | - | defect-found | previously-published | unknown | not recorded | - |
-| `E-kingbird-upper-register` | 143 | upper-bound | reported | - | - | - | previously-published | producer’s code | not recorded | - |
+| `E-kingbird-upper-register` | 142 | upper-bound | reported | - | - | - | previously-published | producer’s code | not recorded | - |
 | `E-kingbird-grid-completeness` | 93 | upper-bound | reported | - | - | - | previously-published | producer’s code | not recorded | - |
 | `E-unitsquare-release1-report` | 0 | upper-bound | reported | - | - | - | previously-published | producer’s code | not recorded | *none held* |
-| `E-basic-grid-upper` | 172 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | common-knowledge | independent | not recorded | `V-check-basic-bounds` |
+| `E-basic-grid-upper` | 171 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | common-knowledge | independent | not recorded | `V-check-basic-bounds` |
 | `E-basic-area-lower` | 18 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | common-knowledge | independent | not recorded | `V-check-basic-bounds` |
 | `E-nagamochi-lower` | 26 | lower-bound | reported | - | elsewhere | defect-found | previously-published | no code | not recorded | - |
 | `E-karakus-strip-lower` | 16 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
@@ -1385,8 +1385,8 @@ results, it is a statement about what this repository has itself examined.
 | `E-arslanov-2021-k2-minus-k-upper` | 0 | upper-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
 | `E-brendberg-2023-n68-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
 | `E-cantrell-2023-records-upper` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
-| `E-bailey-1467-n72-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
-| `E-bailey-1467-n72-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | `V-sqpack-verify`, `V-check-rational-witness-independent` |
+| `E-bailey-1467-n72-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-bailey-1467-n72-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | `V-sqpack-verify`, `V-check-rational-witness-independent` |
 
 ## What the register rests on
 
@@ -1452,7 +1452,7 @@ The `n` column is what each covers and `cases` is how many frontier records cite
 | evidence | cases | whose work | read here |
 | --- | ---: | --- | --- |
 | `E-de-winter-1325-lower-replay` | 180 | here | - |
-| `E-basic-grid-upper` | 172 | here | - |
+| `E-basic-grid-upper` | 171 | here | - |
 | `E-regularized-bounds-2026-10-12-exact-decision` | 45 | here | - |
 | `E-evand-exact-ceilings-2026-10-05-exact-replay` | 25 | here | - |
 | `E-evand-exact-ceilings-2026-10-05-source-replay` | 25 | here | - |

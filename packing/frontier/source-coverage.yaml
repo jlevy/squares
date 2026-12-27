@@ -17510,6 +17510,12 @@ selected_overrides:
   evidence: E-pingyou-574-algebraic-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-10-23 (T-174).
+- n: 72
+  source_id: bailey-1467-n72-upper-2026-12-26
+  value: '8.9995628635800468'
+  evidence: E-bailey-1467-n72-report
+  reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
+    a replay here and an accepted review, adopted on 2026-12-27 (T-532).
 - n: 84
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '9.69793479901492131'

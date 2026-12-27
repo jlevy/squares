@@ -159,9 +159,11 @@ VERIFIER_TABLE = re.compile(
 #: intake's staging paragraph, grid sentence and packing section at 183 (T-220), and lane
 #: L104's pass of 11 November 2026 the grid sentence and packing section at 157 (T-293) and
 #: the packing section's opening at 132 (T-292), review F14 of #958, and lane L170's pass of
-#: 15 November 2026 the grid sentence and packing section at 90 (T-303), as at 157. Only
-#: their owned parts are the writer's.
-HAND_MARKED = frozenset({90, 132, 155, 157, 183, 258, 263, 302, 308})
+#: 15 November 2026 the grid sentence and packing section at 90 (T-303), as at 157, and the
+#: pass of 27 December 2026 (think-307l) the intake's staging paragraph, the interval
+#: sentence and the packing section at 72 (T-532), as at 90. Only their owned parts are
+#: the writer's.
+HAND_MARKED = frozenset({72, 90, 132, 155, 157, 183, 258, 263, 302, 308})
 #: The first pass whose writer also marks the closing sentence of a T-155 view's section as
 #: history (`_regularized_certificate`); earlier passes' records read as they wrote them.
 VIEW_SECTION_FROM = "2026-10-19"
@@ -4599,6 +4601,52 @@ RESULTS: dict[str, Prose] = {
         ),
         retained="the exact fact derived from it",
     ),
+    "T-532": Prose(
+        author="Ender Bailey",
+        reported=(
+            "on [jlevy/squares#1467](https://github.com/jlevy/squares/issues/1467), "
+            "pinned at [ender-bailey/square-packing-results]"
+            "(https://github.com/ender-bailey/square-packing-results/tree/"
+            "50b18cdae2e1aac9221c0ec362d213eafeb172c5/n072)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1467’s AI assistance paragraph reads: “Claude Opus 5.6 (Anthropic) did "
+            "the search, the checks and this text, in a project of Ender Bailey. De "
+            "Winter’s search for the 90 used GPT-6.1 Sol Max and Claude Fable 5.2.”"
+        ),
+        routes=(
+            "The issue reports that the independent rational corner checker accepts the "
+            "source’s witness, which it does here too. Both maintained routes read the same "
+            "exact rational certificate and share rational arithmetic and the "
+            "separating-axis method; the 27 December Stage 4 review’s clean-room verifier "
+            "(`r1318_exact.py`) shares no code with either route or the source."
+        ),
+        lineage=(
+            "The source says it made the packing by shrinking Joost de Winter’s packing of "
+            "90 squares (T-338), which improves jazivxt’s (T-303), built from a crop of de "
+            "Winter’s packing of 157 squares. Against the grid, measured by "
+            "`devtools.measure_identity`, no symmetry pairs the two one to one (45 squares "
+            "moved beyond 0.1), 32 squares are tilted by 23.50 to 29.59 degrees, all one "
+            "way, and one is turned by under $10^{-3}$ degrees; `devtools.contraction_margin` "
+            "reports `within_margin: false`. Against T-338’s 90, the review’s retained "
+            "cross-count programs find 64 of the 72 squares, and 27 of the 32 tilted ones, "
+            "within 0.1 of a square of the 90 under one reflection of the box, against 44 "
+            "and none for the grid. Whether that makes it a new arrangement or one derived "
+            "from the 90 is not decided here. The credit stays as registered: Ender Bailey, "
+            "after Joost de Winter and jazivxt. MIT licensed."
+        ),
+        third_route=(
+            ", and the 27 December Stage 4 review’s clean-room verifier (`r1318_exact.py`) "
+            "decided all 2,556 pairs on the certificate’s integer pin form and on the "
+            "source’s witness by separating axes and exact polygon clipping (0 "
+            "disagreements), with 9/9 controls as expected"
+        ),
+        diversity=(
+            "by a Claude agent (lane-v-1227), sharing a system family with the AI "
+            "assistance the producer discloses (finding F12)"
+        ),
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -5461,6 +5509,19 @@ CREDITS: dict[int, Credit] = {
         (XU,),
         (COUZO, PINGYOU),
         "PingYou Ltd’s refinement of Francisco Couzo’s refinement of Ryan Xu’s packing",
+    ),
+    # T-532 (adopted in the pass of 27 December 2026, think-307l, the first adoption at 72),
+    # Ender Bailey's issue 1467: the first packing of 72 squares below the 9 x 9 grid, which
+    # the source says it made by shrinking Joost de Winter's packing of 90 (T-338, which
+    # improves jazivxt's T-303). The credit is T-532's as registered, Bailey after de Winter
+    # and jazivxt, in the form of 90's T-303 (its finder after de Winter's 157): whether the
+    # 72 is a new arrangement or T-338's 90 with 18 squares removed is the owner's question
+    # (Q2 of the 27 December review), which this credit does not decide.
+    72: Credit(
+        ("Ender Bailey",),
+        (),
+        "Ender Bailey’s packing, made by shrinking Joost de Winter’s packing of 90, the "
+        "first below the 9 × 9 grid",
     ),
     # T-303 (adopted in the pass of 15 November 2026, the first adoption at 90), jazivxt's
     # issue 989, posted by the account dpre4ai: a window of shifted copies of a crop of Joost

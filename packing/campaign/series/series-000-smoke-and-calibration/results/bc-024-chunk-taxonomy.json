@@ -3,9 +3,9 @@
     "by_source": {
       "exact-grid": 44,
       "kingbird-derived-facts": 56,
-      "packet-derived-facts": 18
+      "packet-derived-facts": 20
     },
-    "components": 118,
+    "components": 120,
     "detail": [
       {
         "is_the_whole_record": true,
@@ -616,6 +616,22 @@
         "walls_touched": 2
       },
       {
+        "is_the_whole_record": false,
+        "n": 72,
+        "size": 20,
+        "source": "packet-derived-facts",
+        "tilted": false,
+        "walls_touched": 2
+      },
+      {
+        "is_the_whole_record": false,
+        "n": 72,
+        "size": 6,
+        "source": "packet-derived-facts",
+        "tilted": false,
+        "walls_touched": 2
+      },
+      {
         "is_the_whole_record": true,
         "n": 73,
         "size": 73,
@@ -962,6 +978,7 @@
       "16": 2,
       "18": 5,
       "19": 2,
+      "20": 1,
       "21": 7,
       "22": 2,
       "23": 1,
@@ -985,7 +1002,7 @@
       "57": 1,
       "58": 1,
       "59": 1,
-      "6": 10,
+      "6": 11,
       "60": 1,
       "61": 1,
       "62": 1,
@@ -1013,7 +1030,7 @@
     "tilted": 2,
     "walls_touched": {
       "0": 2,
-      "2": 72,
+      "2": 74,
       "4": 44
     },
     "whole_record": 44
@@ -1024,10 +1041,11 @@
       "3": 23,
       "4": 6,
       "5": 3,
+      "7": 1,
       "8": 1
     },
     "bar": {
-      "2": 85,
+      "2": 92,
       "3": 17,
       "4": 1,
       "5": 1,
@@ -1046,6 +1064,7 @@
       "16": 2,
       "18": 5,
       "19": 2,
+      "20": 1,
       "21": 7,
       "22": 2,
       "23": 1,
@@ -1069,7 +1088,7 @@
       "57": 1,
       "58": 1,
       "59": 1,
-      "6": 10,
+      "6": 11,
       "60": 1,
       "61": 1,
       "62": 1,
@@ -1109,23 +1128,22 @@
       "56": 1,
       "6": 1,
       "64": 1,
-      "72": 1,
       "81": 1,
       "9": 2
     },
     "singleton": {
-      "1": 303
+      "1": 328
     }
   },
   "strata": {
     "exact-grid": {
-      "components": 63,
-      "records": 63,
+      "components": 62,
+      "records": 62,
       "shapes": {
         "L": 1,
         "bar": 1,
         "other-polyomino": 44,
-        "rectangle": 16,
+        "rectangle": 15,
         "singleton": 1
       },
       "tilted_components": 0
@@ -1143,16 +1161,16 @@
       "tilted_components": 181
     },
     "packet-derived-facts": {
-      "components": 213,
-      "records": 8,
+      "components": 248,
+      "records": 9,
       "shapes": {
-        "L": 7,
-        "bar": 40,
-        "other-polyomino": 18,
+        "L": 8,
+        "bar": 47,
+        "other-polyomino": 20,
         "rectangle": 1,
-        "singleton": 147
+        "singleton": 172
       },
-      "tilted_components": 151
+      "tilted_components": 178
     }
   },
   "subject": {
@@ -1190,6 +1208,7 @@
     69,
     70,
     71,
+    72,
     82,
     83,
     84,
@@ -1203,27 +1222,27 @@
   "wall_seating_by_shape": {
     "L": {
       "0": 4,
-      "2": 28,
+      "2": 29,
       "4": 1
     },
     "bar": {
-      "0": 95,
-      "1": 5,
-      "2": 7,
+      "0": 100,
+      "1": 6,
+      "2": 8,
       "3": 1
     },
     "other-polyomino": {
       "0": 2,
-      "2": 72,
+      "2": 74,
       "4": 44
     },
     "rectangle": {
       "0": 9,
-      "3": 7,
+      "3": 6,
       "4": 9
     },
     "singleton": {
-      "0": 219,
+      "0": 244,
       "1": 45,
       "2": 38,
       "4": 1

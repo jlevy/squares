@@ -962,7 +962,8 @@ def test_the_atlas_marks_each_perfect_square_and_nothing_else_on_a_tile(
         30,
         42,
         56,
-        72,
+        # 72 left the grid for a packet house on 27 December 2026 (think-307l, T-532).
+        73,
         # 90 left the grid for a packet house on 15 November 2026 (think-i8y9, T-303).
         91,
         111,

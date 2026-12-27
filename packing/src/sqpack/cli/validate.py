@@ -408,10 +408,15 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: n=1..200 to 70 separating counts (515 squares) and 182 translating counts (2461 squares)
 #: and n=1..324 to 129 separating counts (2075 squares) and 302 translating counts (7682
 #: squares).
+#: T-532 (issue #1467, 27 December 2026, think-307l) moved 72 from the 9 x 9 grid to Ender
+#: Bailey's packing, a new house below the grid: separating and translating squares 2 and 7
+#: against the grid's 0 and 9, so 72 joins the records with a square that separates:
+#: n=1..100 has 30 such records, 114 separating squares and 582 translating ones; n=1..200
+#: 71, 517 and 2459; and n=1..324 130, 2077 and 7680.
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
-    "n=1..100": (29, 112, 86, 584),
-    "n=1..200": (70, 515, 182, 2461),
-    "n=1..324": (129, 2075, 302, 7682),
+    "n=1..100": (30, 114, 86, 582),
+    "n=1..200": (71, 517, 182, 2459),
+    "n=1..324": (130, 2077, 302, 7680),
 }
 # T-409 (15 December 2026, #1243) replaced T-354 at 308 and has 65 movable squares, and
 # T-423 (15 December 2026, #1260) proved Ellsworth's n = 28 packing locally rigid, so no
