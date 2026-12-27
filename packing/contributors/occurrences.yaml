@@ -16378,6 +16378,18 @@ occurrences:
   evidence: []
   note: Identity review pending.
 - origin:
+    path: packing/frontier/results.yaml
+    record_key: T-533
+    field: /builds_on/credit/0
+  expected_text: Daniel
+  start: 0
+  end: 6
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
     path: packing/frontier/n-005.md
     record_key: '5'
     field: /reported_upper_bound/found_by/0
@@ -39103,6 +39115,78 @@ occurrences:
   start: 41
   end: 45
   label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[squares project regularized n72 2026-12-27]'
+    field: /authors/0
+  expected_text: Levy
+  start: 0
+  end: 4
+  label: Levy
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[squares project regularized n72 2026-12-27]'
+    field: /credit
+  expected_text: Levy after Bailey, de Winter, jazivxt, Daniel
+  start: 0
+  end: 4
+  label: Levy
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[squares project regularized n72 2026-12-27]'
+    field: /credit
+  expected_text: Levy after Bailey, de Winter, jazivxt, Daniel
+  start: 11
+  end: 17
+  label: Bailey
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[squares project regularized n72 2026-12-27]'
+    field: /credit
+  expected_text: Levy after Bailey, de Winter, jazivxt, Daniel
+  start: 19
+  end: 28
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[squares project regularized n72 2026-12-27]'
+    field: /credit
+  expected_text: Levy after Bailey, de Winter, jazivxt, Daniel
+  start: 30
+  end: 37
+  label: jazivxt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[squares project regularized n72 2026-12-27]'
+    field: /credit
+  expected_text: Levy after Bailey, de Winter, jazivxt, Daniel
+  start: 39
+  end: 45
+  label: Daniel
   role: prerequisite
   disposition: unresolved
   evidence: []
