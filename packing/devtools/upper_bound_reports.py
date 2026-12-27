@@ -1861,9 +1861,11 @@ def _de_winter_997_followup_side(n: int) -> Fraction:
 
 PROJECT_N127_KEY = "[squares project regularized n127 2026-11-23]"
 PROJECT_N305_KEY = "[squares project regularized n305 2026-11-23]"
+PROJECT_N72_KEY = "[squares project regularized n72 2026-12-27]"
 PROJECT_CANDIDATE_BATCHES = {
     PROJECT_N127_KEY: "think-4z8z-2026-11-23",
     PROJECT_N305_KEY: "think-huum-2026-11-23",
+    PROJECT_N72_KEY: "think-vaoh-2026-12-27",
 }
 
 

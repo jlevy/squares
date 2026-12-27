@@ -68529,6 +68529,7 @@ evidence:
     claim: derived-structure
     scope:
       n_values:
+      - 72
       - 127
       - 305
     assurance: reported
@@ -82127,3 +82128,60 @@ evidence:
       and establishes no local minimality, priority or global optimality. The Lean
       statement in the packet's lean/ was not built (think-u0z9).
     source_reviewed: '2026-12-27'
+
+  - id: E-squares-project-regularized-n72-report
+    claim: upper-bound
+    scope:
+      n_values: [72]
+    source_key: '[squares project regularized n72 2026-12-27]'
+    certificate: packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert
+    source_reviewed: '2026-12-27'
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: generator
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The project's adoption run of 27 December 2026 (adopt-2026-12-27-n72-evand, think-307l)
+      supplies a native rational packing at side
+      1799912572716001991838837223701/200000000000000000000000000000, the regularizer's view
+      at the side of its certified KKT solve of T-532's witness, held at row 3 of the decision
+      table. The separate replay decides feasibility.
+  - id: E-squares-project-regularized-n72-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [72]
+    source_key: '[squares project regularized n72 2026-12-27]'
+    certificate: packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert
+    source_reviewed: '2026-12-27'
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    replay: >-
+      From packing, on 27 December 2026 with CPython 3.14.7, python -m
+      devtools.register_candidates think-vaoh-2026-12-27 certify --jobs-dir EXTERNAL_SCRATCH
+      --workers 1, controls --n 72 and check --replay. The positive and both full-certificate
+      mutants ran on both maintained exact routes: the positive was accepted over all 2,556
+      unordered pairs, with the least wall clearance 1/(2*10^20) and the least pair gap about
+      1.0e-20 on both routes, and the duplicated square and the square moved outside the box
+      were refused. The six sharp controls (receipts/sharp-controls-n072.json) came out as
+      expected on both routes. The generator run's report also records the separate exact
+      half-angle area decision. About 27 CPU-seconds in all.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    - V-check-half-angle-area
+    independence:
+      coverage:
+        extent: full
+        unit: all walls and unordered square pairs in the retained packing
+        checked: 1
+        of: 1
+    independence_record: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
+    limitations: >-
+      Exact finite feasibility establishes the stated upper bound. It leaves contact-system
+      minimality and optimality open.

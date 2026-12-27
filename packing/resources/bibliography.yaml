@@ -6329,6 +6329,21 @@ sources:
       is Tomáš Kodaj’s, improved by JoeGun and Joost de Winter. Both maintained
       rational routes and the half-angle area checker accepted the certificate
       for finite feasibility.
+  - key: '[squares project regularized n72 2026-12-27]'
+    authors: [Levy]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-27'
+    credit: Levy after Bailey, de Winter, jazivxt, Daniel
+    short_credit: Levy after Bailey et al.
+    lineage: builds-on-project
+    note: >-
+      The Squares Project’s exact regularization (T-533) of Ender Bailey’s T-532 packing
+      of 72 squares, made by shrinking Joost de Winter’s packing of 90, which improves
+      jazivxt’s: Evan Daniel’s vendored MIT solver took T-532’s witness to a certified KKT
+      local minimum, and his regularizer’s view at that side is the certificate. Both
+      maintained rational routes and the half-angle area checker accepted it for finite
+      feasibility.
   - key: '[Özden s264 upper bound 2026-11-23]'
     authors:
     - Özden

@@ -14191,6 +14191,29 @@ sources:
     T-342 records the finite upper bound from the exact-solver restart using Evan Daniel’s
     MIT-licensed tools. The rational side lies below T-336’s first-contact side, and the
     batch retains the certificate and native checks.
+- id: squares-project-regularized-n72-2026-12-27
+  title: The Squares Project’s verified regularization of Ender Bailey’s 72-square packing
+  role: first-party-release
+  url: https://github.com/jlevy/squares/tree/main/packing/cases/register_candidates/think-vaoh-2026-12-27
+  local: cases/register_candidates/think-vaoh-2026-12-27/
+  source_key: '[squares project regularized n72 2026-12-27]'
+  scope: {n_values: [72]}
+  reviewed: '2026-12-27'
+  source_date: '2026-12-27'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - cases/register_candidates/think-vaoh-2026-12-27/README.md
+  evidence:
+  - E-squares-project-regularized-n72-report
+  - E-squares-project-regularized-n72-exact-feasibility
+  notes: >-
+    T-533 records the finite upper bound from the regularized view at the side of Evan
+    Daniel’s certified KKT solve of T-532’s witness, made with his MIT-licensed solver and
+    regularizer in the adoption run of 27 December 2026 (think-307l). The rational side
+    lies 3.684e-14 below T-532 and below T-532’s first-contact side; the batch retains the
+    certificate and native checks.
 - id: ozden-s264-upper-bound-2026-11-23
   title: Doğa Özden’s 264-square packing, submitted in issue 1099
   role: source-repository

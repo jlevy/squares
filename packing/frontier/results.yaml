@@ -71242,6 +71242,115 @@ results:
       human experts, toward which the retained Lean statement is a start once built
       (think-u0z9).
 
+  - id: T-533
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    established: '2026-12-27'
+    headline: "Exact regularization at 72 squares, 3.684e-14 below Bailey’s T-532"
+    claim: >-
+      The retained rational centre and half-angle certificate proves
+      s(72) <= 1799912572716001991838837223701/200000000000000000000000000000.
+      That side is 8.99956286358000995919… and rounds up to 8.9995628635800100 at 16 places
+      and to 8.999562863581 at 12, the 12-place print of T-532’s side too. It is
+      3.684e-14 below T-532, Ender Bailey’s packing (jlevy/squares#1467), the case’s
+      house best packing from 27 December 2026 until this result. Shrunk until its squares
+      first touch, T-532 gains only 6.281246e-40 (devtools.contraction_margin), so this
+      side lies about 5.86e25 times that margin below it, and under the owner’s option D
+      of 17 November 2026 (think-b0w5) it is a new result, not a restatement. The next
+      count’s verified upper bound, the 9 × 9 grid’s 9 at 73, lies above it, and no
+      earlier certificate states this side, so the bound is new.
+
+      It is T-532’s packing re-solved. The adoption run of 27 December 2026
+      (adopt-2026-12-27-n72-evand, think-307l) solved T-532’s witness with Evan Daniel’s
+      exact solver to a certified KKT local minimum, strict modulo 15 exact flat motions,
+      at 8.99956286358000995910…, and this certificate is his regularizer’s view at that
+      minimum, about 9.0e-20 above it, which the selection held at row 3 of the decision
+      table. The 72 centres pair one to one with T-532’s under the identity, with 2 moves
+      beyond 0.001 and a largest move of 0.2656313; the square T-532 turns by under 1e-3
+      degrees is axis-aligned here, and the 32 tilted squares keep their angles within
+      1e-4 degrees.
+
+      Both maintained exact routes accept it over all 2,556 pairs and refuse its two
+      full-certificate mutants, reproduced with the producer’s code, and the six sharp
+      controls come out as expected on both routes. Ender Bailey’s packing keeps its
+      credit, after Joost de Winter and jazivxt, as T-532 gives it. The Squares Project
+      made this regularization using Evan Daniel’s exact solver and conservative
+      coincidence regularizer (MIT).
+    scope:
+      n_values: [72]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 1
+      rationale: >-
+        A re-solve of T-532’s own packing to its KKT point, 3.684e-14 below it and inside its
+        12-place print, so less than one unit at the previous display precision, as T-341
+        (7.06e-19 below T-330, S1) is; T-286 and the re-solves of issue 1009 (T-315, T-316,
+        T-321, T-325 and T-326) are S1 alike. Its 5.86e25 share of T-532’s contraction
+        margin is large only because T-532 is already at first contact (6.281e-40), so it is
+        not the measure #1020’s 4.29 (S2) is. No new arrangement, technique, lower bound or
+        optimum.
+      scored: '2026-12-27'
+      by: >-
+        the import lane lane-ac-1227 (think-vaoh), a draft that the stage 4 review of 27
+        December 2026 (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md)
+        keeps
+    novelty: apparently-novel
+    builds_on:
+      credit:
+      - Daniel
+      source_keys:
+      - '[Daniel regularizer 2026-10-11]'
+    regularizations:
+    - n: 72
+      of: T-532
+      by: project
+      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
+      modifications: []
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/cases/register_candidates/think-vaoh-2026-12-27/measure/identity-n072.json
+        one_to_one: true
+        moved: 2
+        max_move: 0.2656313
+        max_turn_deg: 0.000484059
+    evidence:
+    - E-squares-project-regularized-n72-report
+    - E-squares-project-regularized-n72-exact-feasibility
+    - E-squares-project-axis-regularizer-method
+    artifacts:
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/README.md
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/exact-certification-n072.json.xz
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/sharp-controls-n072.json
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/measure/contraction-n072.json
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/measure/identity-n072.json
+    - packing/cases/regularized_drawings/think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/report.json.gz
+    - docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
+    controls:
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/exact-certification-n072.json.xz
+    - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/sharp-controls-n072.json
+    next_rung: V4 and C4 require a second distinct adversarial review and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md
+      kind: confirming
+      reviewer: >-
+        AI agent (Claude), a tbd-strong sub-agent at that tier's configured reasoning
+        setting: the import lane lane-ac-1227 (think-vaoh) itself, not a separate blind
+        lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: >-
+        Certificate-to-bound argument from the native format, the replay and sharp-control
+        receipts, the exact comparison with T-532 after contraction to first contact under
+        option D, monotonicity against 73, the identity with T-532 and the credit.
+      verdict: accepted
+      covers:
+      - T-533
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
