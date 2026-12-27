@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane S of 27 December 2026 (lane-s-1227, under think-sy2r): enters issues 1462
+  and 1463 in packing/campaign/result-requests.yaml with triage pending, FFMeat's Lean 4
+  reports of s(40) = 4 + 2√2 (Göbel's packing) and of s(29) as the side of the known
+  packing, each with its result queued on its import bead (think-ccbc, think-cptn).
+  Registers no result, changes no other entry's triage state, rung, register field or
+  claim status, and modifies no paper content or layout. The survey's render reads this
+  file for its counts; the measurement with devtools.compare_paper_renders against main
+  at 8df48af792 is left to the coordinator. The paper keeps its current version (v0.2.7).

@@ -52823,7 +52823,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-25T19:49:35Z'
+  read_through: '2026-12-26T10:24:48Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52844,6 +52844,28 @@ issues:
     - T-465
     validation:
     - think-94pq
+  - key: review-answers-v1-1-2026-12-26
+    claim: >-
+      The author's comment of 26 December 2026 answers the four questions of the stage 4
+      review: tag v1.0 marks the reviewed revision d0f86062 and the MIT licence was added in
+      c3952fcc; version 1.1 (88a67e21, tag v1.1) removes the memory limits from the Lean
+      check, Global.AllMasks having needed 4.9 GB on Linux; lean/candidates.py, now in the
+      repository, writes ContactData.lean and DualData.lean from the contact rows in stress.py
+      and the multipliers in proof/stress.json; and the row numbers in proof/stress.json start
+      at 0 and follow the order of contactHints. It states that the Lean proof files are those
+      of the reviewed revision, that the full check of version 1.1 passed on Linux with all 27
+      evaluations returning true and the same 30 axioms, and that both C++ programs reproduced
+      the published ledgers.
+    source: https://github.com/jlevy/squares/issues/1357#issuecomment-8090726845
+    not_registered: >-
+      No new bound or value: answers to the review's questions and a second complete build by
+      the author, both about T-465, whose stage 4 review on main read the proof and, with its
+      addendum of 24 December, replayed all 27 evaluations, each returning true. Read here
+      from the repository, running nothing: tag v1.0 is d0f86062, tag v1.1 is 88a67e21, and
+      no Lean file differs between them. Whether the second build and the answers become an
+      evidence update on T-465 is think-94pq's.
+    queued: true
+    bead: think-94pq
   beads:
   - think-94pq
   - think-9s5t
@@ -52903,6 +52925,10 @@ issues:
       position: current
     corrects:
     - https://github.com/jlevy/squares/issues/1357#issuecomment-8058792573
+    outdated:
+    - 'that replaying the remaining 18 of the 27 decide +native evaluations was still queued for
+      T-465; the addendum of 24 December 2026 to the stage 4 review (#1409) reports all 18
+      replayed, each returning true, as the author''s comment of 26 December points out'
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53111,7 +53137,56 @@ issues:
     FFMeat has since added an MIT licence at c3952fcc, which the record gives as T-465''s
     licence, and no rung, status or bound moves. The reply as recorded is the edited one.
     The final reply''s statement of the step is marked outdated, and this follow-up names
-    that reply in corrects.'
+    that reply in corrects.
+
+    The author''s comment of 26 December 2026 (10:24:48Z, issuecomment-8090726845), the first
+    since the follow-up of 25 December, read on 27 December 2026 by lane-s-1227 (under
+    think-sy2r); read_through moves to it, and it is mapped as review-answers-v1-1-2026-12-26,
+    queued on think-94pq. As it states: it answers the four questions for the author of the
+    stage 4 review. 1: "Tag `v1.0` marks the reviewed revision `d0f86062`. The MIT licence was
+    added in `c3952fcc`." 2: "Version 1.1 (`88a67e21`, tag `v1.1`) removes the memory limits
+    from the Lean check. `Global.AllMasks` needed 4.9 GB on Linux." 3: "`lean/candidates.py`
+    is now in the repository. It writes `ContactData.lean` and `DualData.lean` from the
+    contact rows in `stress.py` and the multipliers in `proof/stress.json`." 4: "Yes. The row
+    numbers in `proof/stress.json` start at 0 and follow the order of `contactHints`." Then:
+    "The Lean proof files are the same as in the reviewed revision. The full check of version
+    1.1 passed on Linux: all 27 evaluations returned `true`, and the final theorem has the
+    same 30 axioms. Both C++ programs reproduced the published ledgers." And: "The review
+    addendum of 24 December reports that the remaining 18 evaluations also returned `true`.
+    The comment of 25 December still lists them as queued." It reports no new result and
+    asks for nothing.
+
+    Checked against the repository, from a bare clone made at 02:00Z on 27 December, running
+    nothing. The head, by `git ls-remote` at 02:00:35Z, is
+    88a67e21ef5fb26ed8111cec418ac49975413746 (10:24:22Z on 26 December 2026, "Version 1.1: no
+    memory or job limits, candidates.py, second full run on Linux", with a Co-Authored-By
+    trailer naming Claude Opus 5.6), one commit past c3952fcc; tags v1.0 and v1.1 are
+    lightweight tags on d0f86062 and 88a67e21. From c3952fcc it changes 13 files, 283 lines
+    added and 164 removed: it adds lean/candidates.py (119 lines, "This script has no proof
+    authority"); removes -M2200 and -M3800 from lean/check.py and lean/finite.py and the cap
+    of four jobs from verify.py and audit/run.py; updates the source fingerprint in
+    audit/audit_release.py; replaces results/lean-full.txt with a full run on Linux x86-64
+    (Lean 4.36.0 at 611c117b, Mathlib fc4f59e5; "PASS. full rebuild of 116 modules. Replayed
+    114 modules. Native evaluations 27 elapsed 44869.34 seconds") and updates
+    results/README.md, verification.json, artifacts.json and SHA256SUMS; and deletes
+    results/wall-time.txt. By `git diff --name-only` no .lean file differs from the pin
+    d0f86062 to 88a67e21, and proof/ and solver/ are the same trees. The new results/README.md
+    says the six generated C files of this build equal those of the first build on another
+    processor and system, and that both C++ programs ran completely on Linux with GCC 13.3.0,
+    their ledgers byte for byte the published ones.
+
+    As facts against main at 8df48af792. The review document''s Questions for the Author are
+    the four the comment answers. The author''s last point holds: the follow-up of 25 December
+    lists "Replaying the remaining 18/27 decide +native evaluations (~11 to 15 CPU-h)" among
+    what is still queued, rendered from T-465''s next_rung, which still says so, while the
+    review''s addendum of 24 December (#1409) reports all 18 replayed and returning true;
+    the 24 December note above records the same staleness in T-465''s text. That statement is
+    marked outdated on the follow-up. No rung, status, bound or credit moves, and nothing of
+    the source is retained. A follow-up is owed after the merge of the pull request that
+    carries this note (stage 7): it is drafted on think-94pq, should not repeat the 18 as
+    queued, and is posted only once main says the same; whether T-465''s next_rung, claim and
+    evidence entries change, and whether the second build becomes an evidence update, are
+    think-94pq''s and the owner''s, and this note decides neither.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -61036,3 +61111,472 @@ issues:
     source is pinned and not retained, nothing has been checked here, and the order of the 759 against #1418's (think-d0nk), the order against Kaggle scores without public coordinates, credit for packings built on
     public ones, the kind, the licences and retention, and the path into the n = 325 to
     1024 partition are the owner's (think-yvvo).
+- number: 1462
+  title: "s(40) = 4 + 2√2, Lean 4 proof of optimality of Göbel's packing: registration request"
+  author: FFMeat
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    FFMeat reports s(40) = 4 + 2√2 = 6.8284271247..., that Frits Göbel's 1979 packing of 40
+    unit squares is optimal, as the Lean 4 theorem Packing40.squares_in_squares_40 in
+    FFMeat/packing-40-unit-squares at bdbb40757e1f20e85f843e656bbfe03a88526cbf (tag v1.0,
+    MIT), by a cover of 45 marks, an integer search proved sound in Lean and a local theorem
+    for ten squares near Göbel's packing. The theorem rests on the three standard axioms and
+    2,646 native_decide evaluations, which the issue says trust the Lean compiler; it reports
+    two complete runs of the 2,641 search modules, the second of 217 processor hours, claims
+    neither uniqueness nor an outside review, asks to keep Göbel's credit, and says AI systems
+    produced the argument, code, checks and text under FFMeat's direction. Triage is
+    pending: nothing is retained, built or registered.
+  read_through: '2026-12-26T11:18:17Z'
+  results:
+  - key: n40-exact-value
+    claim: >-
+      s(40) = 4 + 2√2 = 6.8284271247...: Frits Göbel's 1979 packing of 40 unit squares is
+      optimal, for arbitrary real rotations and translations with disjoint interiors and
+      contact allowed, stated as the Lean 4 theorem Packing40.squares_in_squares_40 :
+      IsLeast {L : ℝ | Fits L} (4+2*Real.sqrt 2), with Fits defined over Mathlib alone.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built or run here.
+      The kind and rung of a Lean proof resting on 2,646 compiled evaluations, its replay
+      (the 2,641 search modules, at 217 to 255 processor hours by the source) and the credit
+      are the owner's (think-ccbc).
+    queued: true
+    bead: think-ccbc
+  beads: [think-ccbc]
+  answer_bead: think-ccbc
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-ccbc, lane-s-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the intake label at 02:05:35Z. No case label exists for 40, and none was
+    made. The account FFMeat (user id 46135782, author association NONE) gives the credit
+    name FFMeat, as on #1357.
+
+    The pin is the issue's: https://github.com/FFMeat/packing-40-unit-squares at
+    bdbb40757e1f20e85f843e656bbfe03a88526cbf, tag v1.0, the repository's only commit
+    (11:17:54Z on 26 December 2026, "Version 1.0", no co-author trailer), 23 seconds before
+    the issue, and the head by `git ls-remote` at 02:00:33Z on 27 December. The tree holds 130
+    files, 8,350,824 bytes, under the MIT licence ("Copyright (c) 2026 FFMeat"): PROOF.md,
+    README.md, THIRD_PARTY.md, check.py, kernel.py and generate.py at the root; lean/ (103
+    Lean files, lean/groups/groups.txt of 841,629 bytes, the lakefile and manifest); and
+    results/ (axioms.txt, sources.sha256, modules.sha256, the run logs and modules.tar.xz,
+    6,557,216 bytes, the 2,641 compiled search modules, which generate.py writes from
+    groups.txt and the tree does not hold as sources). Checked from a bare clone, running
+    nothing of the source: the 12 lines of results/sources.sha256 hold against the blobs,
+    and its own SHA-256 is 350fa165807269040a38d34017416d8e70e997514b310c475ac0e4e7dc2786e2,
+    as results/README.md says; a word search of the 103 Lean files finds no sorry, admit or
+    axiom declaration, and native_decide only in lean/Known/K0 to K3. Nothing retained,
+    built or run.
+
+    The issue and repository, as stated and not checked. Lean 4.36.0 (lean-toolchain
+    leanprover/lean4:v4.36.0) with Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; no
+    sorry and no declared axiom; Packing40.squares_in_squares_40 depends on propext,
+    Classical.choice, Quot.sound and 2,646 native_decide evaluations (results/axioms.txt,
+    2,649 lines): 2,641 of the large search, 4 of the known packing and 1 that no case is
+    missing, so "the Lean compiler and what it relies on are therefore trusted for the
+    finite part". The argument: 45 marks in a board of side 6.82843, five unassigned, 1,221,759
+    sets or 306,131 classes up to the two reflections; groups of marks that cannot all be
+    assigned exclude all but four sets, which belong to Göbel's packing, where ten squares
+    confined to small boxes force the side to be at least 4 + 2√2. Runs: the large search
+    computed twice, the first on 25 December (255 processor hours on Linux, 43 modules on a
+    Mac), the second from the sources on Linux (25 December 23:37 to 26 December 12:22, 217
+    processor hours, 12 to 20 processes), started with a separate script and not by
+    `check.py full`, which was tested to its end with the second run's files in place of the
+    search; the compiled files byte-identical. leanchecker accepts all 2,812 modules under the
+    theorem and nanoda the theorem with 36,408 declarations, both taking the evaluations as
+    axioms. `check.py quick` checks everything but the large search in 5 to 14 minutes.
+    Stated as shared: one Lean version and one program for both runs. Stated as not done:
+    `check.py full` has not computed the whole search itself, and nobody outside the project
+    has reviewed or repeated the proof. Uniqueness is not claimed. Lineage: Göbel for the
+    packing; marks and classes after Michael Lingzhi Li (26) and wlo2 (27, 31); positions over
+    angle intervals after Migael Strydom (19); width estimates and pair tests adapted from
+    Joost de Winter (20); groups of marks as in T-465 (28) and Poojan Vachharajani's proof
+    for 38 (T-466, #1375), read before the search began; Yubin Kim's covers for 41 and 42
+    (T-468, #1373) used as a check of the counting. The Lean namespace of the shared search
+    modules is Sq29.
+
+    What the record holds at 40, as facts on main at 8df48af792. The case is open. The
+    verified upper bound is 4 + 2√2 (T-472, V3/C3, Göbel's Q(√2) packings decided exactly;
+    E-n040-gobel-upper), and the reported one the catalogue's 6.82842712474619. Both lower
+    lanes are 6736242977/1000000000 = 6.736242977 (T-440, V3/C3, de Winter, #1325), above
+    T-133, T-145, T-157, T-201 and the density entries T-044, T-045, T-046, T-068, T-074,
+    T-372, T-375 and T-403. T-013 (V3/C3) finds
+    seven first-order flexes of Göbel's packing, each refused at second order, and leaves its
+    rigidity undetermined; the claim states nothing on uniqueness or rigidity. #533 (wand125's
+    two lower-bound checkers at 40) is open. No other report claims an exact value at 40,
+    and the report-order rule, written for upper bounds, does not order exact values. If
+    registered and confirmed, the claim would raise both lower lanes at 40 to the upper
+    bound and move the case to proved, and by monotonicity the verified lower bound at 41,
+    21262232997/3125000000 = 6.80391455904 (T-440), would rise to 4 + 2√2, still below T-468's
+    reported 6.85 there.
+
+    Pricing, from the source's figures. The 2,641 search modules: 217 processor hours in the
+    second run and 255 in the first, 220 to 260 by the README, so a full replay is far above
+    the owner's 40 CPU-hour item cap and needs the owner's budget. Cheaper: `check.py quick`
+    (5 to 14 minutes on one process, with Mathlib from its cache, about 11 GB), which
+    compiles everything but the large search and proves the theorem conditional on it;
+    `check.py sample N`, 3 to 8 minutes a module; kernel.py's leanchecker and nanoda pass,
+    2,402 s by its log; and, here without Lean, the 45 marks, the class counts by Burnside's
+    lemma and the packing at 4 + 2√2, as #1357's review did at 28. No Lean project was built
+    for this entry. Retention is about 8.4 MB.
+
+    Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
+    in think-ccbc, not decided: the kind (an optimality entry for a value the record does not
+    hold, with T-465, T-466 and T-530 as precedents registered as reported); the rung of a
+    Lean proof resting on 2,646 compiled evaluations, which think-94pq holds open for T-465;
+    the replay budget, or a sample; the credit, FFMeat after Göbel as the issue asks, for work
+    the issue says AI systems did under FFMeat's direction; and retention. The acknowledgement
+    is drafted on think-ccbc and follows the merge of the pull request that carries this
+    entry (stage 7).
+- number: 1463
+  title: 's(29) = 5.93383346267692…, Lean 4 proof that the known packing is optimal: registration request'
+  author: FFMeat
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    FFMeat reports that s(29) is the side of the known packing of 29 unit squares, Thomas
+    Schadt's as David Ellsworth improved it with PingYou Ltd's exact certificate, given by its
+    exact contact equations, with 5.9338334626759 < s(29) < 5.9338334626779, as the Lean 4
+    theorems squares_in_squares_29 and Sq29.least_side in FFMeat/packing-29-unit-squares at
+    73578bccf90aaee3b79cbd8427e9f5647119f8a5 (tag v1.0, MIT), by a cover of 33 marks, 20,535
+    classes, pair searches and exact contact-force inequalities, with certificates of 853 MB
+    attached to the release. The theorem rests on the three standard axioms and 1,184
+    native_decide evaluations, which the issue says trust the Lean compiler; it reports two
+    runs of the 1,180 large ones, the second of about 215 processor hours on three machines,
+    claims neither uniqueness nor an outside review, and says AI systems produced the
+    argument, code, checks and text under FFMeat's direction. Triage is pending: nothing is
+    retained, built or registered.
+  read_through: '2026-12-26T12:02:03Z'
+  results:
+  - key: n29-exact-value
+    claim: >-
+      s(29) is the side s of the known packing of 29 unit squares, given by its exact contact
+      equations, with 5.9338334626759 < s < 5.9338334626779, for arbitrary real rotations and
+      translations with disjoint interiors and contact allowed: stated over Mathlib alone as
+      the Lean 4 theorem squares_in_squares_29, that there is such an s for which 29 unit
+      squares fit in the square of side L exactly when s ≤ L, and as Sq29.least_side, that s
+      is the side of the known packing.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built or run here.
+      The kind and rung of a Lean proof resting on 1,184 compiled evaluations, how it stands
+      beside the record's open questions at 29 on the exact side's polynomial (T-246, #816),
+      its replay (the 1,180 large evaluations, at about 215 processor hours by the source,
+      with the 853 MB of release certificates) and the credit are the owner's (think-cptn).
+    queued: true
+    bead: think-cptn
+  beads: [think-cptn]
+  answer_bead: think-cptn
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-cptn, lane-s-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the labels intake and n-29 at 02:05:36Z. The account FFMeat (user id
+    46135782, author association NONE) gives the credit name FFMeat, as on #1357.
+
+    The pin is the issue's: https://github.com/FFMeat/packing-29-unit-squares at
+    73578bccf90aaee3b79cbd8427e9f5647119f8a5, tag v1.0, the repository's only commit
+    (11:58:56Z on 26 December 2026, "Version 1.0", no co-author trailer), 3 minutes before the
+    issue, and the head by `git ls-remote` at 02:00:34Z on 27 December. The tree holds 1,429
+    files, 4,783,600 bytes, under the MIT licence ("Copyright (c) 2026 FFMeat"): PROOF.md,
+    README.md, THIRD_PARTY.md and check.py at the root, figures/, lean/ (1,404 Lean files)
+    and results/ (axioms.txt, quick.txt, times.txt, files.sha256, modules.sha256,
+    release.sha256 and compare.lean). The certificates are not in Git: the release v1.0
+    attaches nine certificate archives, 853,378,583 bytes in all, with modules.tar.zst
+    (1,431,062,799 bytes) and final-theorem-export.txt.zst (631,526,435 bytes), which a
+    check does not need; their sizes were read by HEAD requests and nothing was downloaded,
+    and results/release.sha256 gives their digests. Checked from a bare clone, running
+    nothing of the source: all 1,428 lines of results/files.sha256 hold against the blobs,
+    and they list every file but itself; a word search of the 1,404 Lean files finds no
+    sorry, admit or axiom declaration, native_decide in 1,184 files (313 under
+    lean/full/Ord, 589 under Split, 278 under Whole and four others), and `unsafe` only in
+    results/compare.lean, a program for comparing compiled modules that the proof does not
+    import. Nothing retained, built or run.
+
+    The issue and repository, as stated and not checked. Lean 4.36.0 with Mathlib
+    fc4f59e577feb1a4956671bc04ac18aaaf8cd842; no sorry and no declared axiom;
+    squares_in_squares_29 depends on propext, Classical.choice, Quot.sound and 1,184
+    native_decide evaluations (results/axioms.txt), so "the Lean compiler and what it relies
+    on are therefore trusted for the finite part". The argument: 33 marks in a board of side
+    5.9338335, four unassigned, 40,920 classes or 20,535 up to mirror images; 20,249 closed
+    by an integer search over pairs of squares; the other 286 divided by a tree, 124 of them
+    with exact contact-force inequalities proposed by floating-point optimization and checked
+    exactly in Lean; boxes around the known packing, where a local theorem gives no smaller
+    side. Runs: all 1,180 large evaluations twice, the first on 24 and 25 December on a cloud
+    computer and Colab machines, the second on 26 December from the public folder on three
+    new machines, 214 processor hours with 13 more for 55 run on two, the 1,398 compiled
+    modules agreeing but for the package name and source paths; `check.py full` passed on the
+    machine that gathered the results but has not run on one machine end to end. leanchecker
+    accepted all compiled modules of the first run and nanoda the final theorem with 47,344
+    declarations, both taking the evaluations as axioms. `check.py quick` checks everything
+    but the large evaluations in 6 to 9 minutes with 8 processors. Stated as shared: one Lean
+    version and the same functions for both runs. Stated as not done: nobody outside the
+    project has reviewed or repeated the proof. Uniqueness is not claimed; the README says the
+    packing is not unique. The README prints s = 5.93383346267692918968946061635201913843...,
+    which agrees in every printed place with T-246's σ; the issue says the connection with
+    T-246's polynomial of degree 7213 "is neither used nor proved". Lineage: the packing by
+    Schadt, Ellsworth and PingYou Ltd (#622); covers after Stromquist, Friedman's survey and
+    Wolfram Bentz's 33-point set; classes of unassigned marks after Michael Lingzhi Li (26)
+    and wlo2 (27, 31); angle-dependent bounds after Migael Strydom (19) and Joost de Winter
+    (20); linear contact checks after Gold14526 (#1260, #1314); Yubin Kim's cover of the same
+    type (T-468, #1373) named as independent; some general Lean modules from FFMeat's proof
+    for 28 (#1357).
+
+    What the record holds at 29, as facts on main at 8df48af792. The case is open. The
+    verified and reported upper bound is T-195's exact rational side (V3/C3, PingYou Ltd,
+    #622), printed 5.9338334626769292, 1.57e-36 below T-155's, with T-009 and the upper-bound
+    history T-507, T-509, T-511, T-523 and T-525. The reported lower bound is 589/100 =
+    5.89 (T-468, V0/C1, Yubin Kim, #1373) and the verified one 5849/1000 = 5.849 (T-461,
+    V3/C3, de Winter, #1363). T-246 (exact-side, V0/C0, Evan Daniel) reports the side's
+    degree-7213 minimal polynomial; #816, the owner's tracker of its validation (open,
+    think-10m1), and #545 (open, think-6gti) hold it, and whether s(29) <= S* is registered
+    and T-246 re-kinded, with the deterministic identities funded, is the owner's question
+    there. The claim does not concern that polynomial, so it settles neither half of
+    that question. No other report claims an exact value at 29, and the report-order rule,
+    written for upper bounds, does not order exact values. If registered and confirmed, the
+    claim would raise both lower lanes at 29 to the side of the known packing and move the
+    case to proved, and by monotonicity the verified lower bound at 30, 21011063/3564000 =
+    5.895359988776, would rise to it.
+
+    Pricing, from the source's figures. The 1,180 large evaluations: about 215 processor
+    hours (214 plus 13 for the duplicates of the second run), so a full replay is far above
+    the owner's 40 CPU-hour item cap and needs the owner's budget, with the 853 MB of release
+    certificates fetched by digest (OR-18 keeps them out of Git). Cheaper: `check.py quick`
+    (6 to 9 minutes with 8 processors, 20 with 2, with Mathlib from its cache, about 11 GB),
+    which proves the theorem conditional on the large evaluations; `check.py sample --hours
+    H`; nanoda on the release's export in about a minute and a half and 4.5 GB by the
+    README; and, here without Lean, the 33 marks, the 20,535 classes and the packing at its
+    exact side. No Lean project was built for this entry. Retention is about 4.8 MB of tree.
+
+    Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
+    in think-cptn, not decided: the kind (an optimality entry for a value the record does not
+    hold, and how it stands beside T-246 and #816's question); the rung of a Lean proof
+    resting on 1,184 compiled evaluations, whose second run was divided among three
+    machines, as the open question of #1114's two-machine producer build is put; the replay
+    budget, or a sample; the credit, FFMeat after Schadt, Ellsworth and PingYou Ltd as the
+    issue asks, for work the issue says AI systems did under FFMeat's direction; and
+    retention, including whether the release certificates are pinned by digest. The
+    acknowledgement is drafted on think-cptn and follows the merge of the pull request that
+    carries this entry (stage 7).
+- number: 1464
+  title: 's(17) = Bidwell’s side and a characterization of all optimal packings in Lean 4: registration request'
+  author: Kleddamag
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Marc Leonard Overbeck (Kleddamag) reports two Lean 4 theorems at n = 17 in
+    Kleddamag/seventeen-squares-lean at a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (MIT): `goal`,
+    that the least side is Bidwell's 1998 side, about 4.67553009360455, and `allBest`, a
+    characterization of every packing at that side, by a 21-cell cover, 74 excluded groups and
+    certificates checked in exact integer arithmetic without native_decide, on the three
+    standard axioms; he asks for registration as an additional formalization, beside T-417
+    and T-418, with no priority claim. Held: the record's intake at n = 17 is under the
+    owner's standing hold of 13 October 2026 (think-x4v4), so nothing is imported, retained,
+    built, checked or registered.
+  read_through: '2026-12-26T17:11:10Z'
+  results:
+  - key: n17-optimality-lean
+    claim: >-
+      The least side of a square holding 17 independently rotated closed unit squares with
+      disjoint interiors, contact allowed, is John Bidwell's 1998 side, about
+      4.67553009360455, given by two equations and isolating intervals for the half-angle
+      tangents, stated as the Lean 4 theorem `goal` (Seventeen/Statement.lean).
+    source: body
+    not_registered: >-
+      Held: the record's intake at n = 17 is suspended by the owner's standing hold of 13
+      October 2026 (think-x4v4), so nothing is retained, built, checked or registered here
+      until the owner lifts it. When it resumes, the kind, beside T-417 and the earlier Lean
+      proof T-154, the rung, the replay (about 780 CPU-seconds of build by the source) and the
+      credit are the owner's (think-pprr).
+    queued: true
+    bead: think-pprr
+    blocked_on:
+    - think-x4v4
+  - key: n17-all-optimal-packings-lean
+    claim: >-
+      Every packing of 17 unit squares at that side, in both directions and up to the eight
+      symmetries of the box and relabelling: thirteen squares fixed, three that slide and one
+      that translates and rotates, with the inequalities of Choice.Ok giving exactly the
+      feasible combinations, stated as the Lean 4 theorem `allBest`
+      (Seventeen/AllBest.lean).
+    source: body
+    not_registered: >-
+      Held with the n = 17 intake (think-x4v4), as above. When it resumes, how it is
+      recorded beside T-418, whose closed six-ball it formalizes without the homeomorphism,
+      is the owner's (think-pprr).
+    queued: true
+    bead: think-pprr
+    blocked_on:
+    - think-x4v4
+  beads: [think-pprr]
+  answer_bead: think-pprr
+  replies: []
+  blocked:
+    type: standing-hold
+    reason: >-
+      Under the n = 17 intake hold the owner set on 13 October 2026, pending Overbeck's
+      proof that s(17) = L (T-153); it resumes only when the owner lifts it (think-x4v4).
+  close_when: The n = 17 intake resumes, the record gives the disposition, and a reply records it on 
+    GitHub.
+  notes: >-
+    Entered on 27 December 2026 from the issue body (think-pprr, lane-s-1227, under
+    think-sy2r) and held, as the record holds every n = 17 report since the owner's hold of
+    13 October 2026 (think-x4v4, paused; #358, #367, #375, #400, #405, #413, #494, #495,
+    #523 and #557 wait on it): its two results are queued on think-pprr, paused with the
+    hold, and nothing of the source is imported, retained, built, checked or validated
+    here. The issue had no comment and no label when read at 01:57Z, and this lane added
+    the labels n-17 and intake at 02:05:37Z; the `blocked:standing-hold` label this entry's
+    block names is added after the merge of the pull request that carries it. The account
+    Kleddamag (user id 134142271, author association NONE) gives the credit name Marc
+    Leonard Overbeck, the name the record credits for T-153 (#557).
+
+    The pin is the issue's, read only to pin: https://github.com/Kleddamag/seventeen-squares-lean
+    at a10c84f6794ab8b398bc09aa08c7849a20bdb4a2 (10:15:08Z on 23 December 2026, "Prove what
+    all the best packings of 17 squares look like"), the head by `git ls-remote` at 02:00:34Z
+    on 27 December, after 36c8e2b65376e88b0880924a015621b8b7d07c9c (06:11:53Z, "A short Lean 4
+    proof that Bidwell's packing of 17 unit squares is optimal"), the first public revision;
+    each carries a Co-Authored-By trailer naming Claude Opus 5.6. The tree holds 149 files,
+    8,771,490 bytes, among them paper.pdf, check.sh, files.txt (naming 53 Lean files and 86
+    data files) and lean-toolchain (leanprover/lean4:v4.36.0). Nothing else was read.
+
+    The issue, as stated and not checked. Lean 4.36.0 with Mathlib
+    fc4f59e577feb1a4956671bc04ac18aaaf8cd842; Seventeen.lean checks the statements and
+    guards the axiom lists of goal and allBest against propext, Classical.choice and
+    Quot.sound; the certificate checks use exact integer arithmetic with a soundness proof
+    and do not use native_decide; the README reports a clean build and leanchecker run on 23
+    December, about 780 CPU-seconds of project build on an M4 Pro, and nanoda accepting
+    allBest with its Mathlib dependencies and goal on the first public revision. Stated as
+    not done: the homeomorphism to a closed six-ball in T-418, the PDF for allBest, human
+    review and an independent replay on this pin. Credit: Bidwell for the packing; DrTorkal
+    the proof strategy, coordinates and family description (#1253); Fitzharding's sq17-lean
+    the basic definitions; FFMeat's notes on 28 the checker design; and the issue says Claude
+    agents wrote the proof, programs and repository text and ChatGPT prepared the
+    registration.
+
+    What the record holds at 17, as facts on main at 8df48af792, which the hold leaves as
+    they are. The case is proved on both lanes. T-417 (optimality, V3/C3, DrTorkal, #1253)
+    and T-418 (uniqueness, V3/C3: the optimal packings form a closed six-ball modulo
+    D_4 x S_17), with T-419 and T-420; T-154 (formalization, V3/C1, Fitzharding, #565); T-153
+    (optimality, V0/C1, Overbeck's candidate of October, #557); T-065 (the exact upper bound,
+    Bidwell's degree-18 side). The issue names T-153 and T-154 as separate from this one.
+
+    For the owner when the hold lifts, not decided here (think-pprr): whether the hold covers
+    this report; the kind, a formalization beside T-417 and T-154, and how allBest stands
+    beside T-418; the rung; the credit; and the replay, about 780 CPU-seconds by the source.
+    The acknowledgement, which says the report is held, is drafted on think-pprr and follows
+    the merge of the pull request that carries this entry (stage 7).
+- number: 1465
+  title: 's(19) = 3 + 4√2/3 in Lean 4 without native_decide: registration request'
+  author: Kleddamag
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Marc Leonard Overbeck (Kleddamag) reports s(19) = 3 + 4√2/3, Robert Wainwright's 1979
+    packing optimal, as the Lean 4 theorem `goal` in Kleddamag/nineteen-squares-lean at
+    0903f2fdf2b1464f74a7b4130f057431fe030f11 (MIT, with one Apache-2.0 table), by a 24-cell
+    cover, 196 excluded groups and certificates checked in Lean's kernel in exact integer
+    arithmetic, without native_decide, on the three standard axioms; he asks for registration
+    as an additional formalization beside T-194 and T-436, with no priority claim. The record
+    holds the value as T-436, so the claim moves no bound. Triage is pending: nothing is
+    retained, built or registered.
+  read_through: '2026-12-26T17:11:17Z'
+  results:
+  - key: n19-lean-kernel-checked
+    claim: >-
+      s(19) = 3 + 4√2/3: the least side admitting nineteen independently rotated closed unit
+      squares with disjoint interiors, contact allowed and the optimum attained, stated as the
+      Lean 4 theorem `goal` (Nineteen/Statement.lean), with its finite certificates checked
+      in Lean's kernel and no native_decide, and Own.goal_iff giving the same for squares
+      defined as isometric images of boxes.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is not retained and nothing has been built or run here.
+      The record holds the value as T-436 (Strydom) and Fitzharding's earlier Lean proof as
+      T-194; the kind of this second Lean proof beside them, its rung, its replay (about 870
+      CPU-seconds of build by the source) and the credit are the owner's (think-qvw8).
+    queued: true
+    bead: think-qvw8
+  beads: [think-qvw8]
+  answer_bead: think-qvw8
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-qvw8, lane-s-1227,
+    under think-sy2r); the issue had no comment and no label when read at 01:57Z, and this
+    lane added the intake label at 02:05:38Z. No case label exists for 19, and none was
+    made. The account Kleddamag (user id 134142271, author association NONE) gives the
+    credit name Marc Leonard Overbeck, the name the record credits for T-153 (#557).
+
+    The pin is the issue's: https://github.com/Kleddamag/nineteen-squares-lean at
+    0903f2fdf2b1464f74a7b4130f057431fe030f11, the repository's only commit (18:15:32Z on 23
+    December 2026, "A short Lean 4 proof that Wainwright's packing of 19 unit squares is
+    optimal", with a Co-Authored-By trailer naming Claude Opus 5.6), the head by `git
+    ls-remote` at 02:00:34Z on 27 December. The tree holds 202 files, 15,848,664 bytes:
+    LICENSES.md (MIT, "Copyright (c) 2026 Marc Leonard Overbeck", except the coordinate
+    table adapted from Migael Strydom's s19-square-packing v1.1 under Apache-2.0), README.md,
+    check.sh, files.txt, the lakefile, manifest and lean-toolchain (leanprover/lean4:v4.36.0),
+    Nineteen.lean, 61 Lean files under Nineteen/ and 131 certificate files under data/.
+    Checked from a bare clone, running nothing of the source: all 201 lines of files.txt hold
+    in SHA-256 and size against the blobs, and they list every file but files.txt itself; a
+    word search of the 62 Lean files finds no sorry, admit, axiom declaration,
+    native_decide, implemented_by, extern or unsafe; Nineteen.lean ends with #guard_msgs
+    fixing the axioms of goal and Own.goal_iff at propext, Classical.choice and Quot.sound.
+    Nothing retained, built or run.
+
+    The issue and README, as stated and not checked. Lean 4.36.0 with Mathlib
+    fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The argument: 24 cells, two centres never in
+    one, so five stay empty, 42,504 choices; 196 groups of 9 to 19 cells that cannot all be
+    occupied leave, up to the box's eight symmetries, five choices around Wainwright's
+    packing; one certificate localizes fifteen squares in all five; and the last step uses the
+    packing and its reflection together to show that a smaller box forces an overlap. About
+    700,000 certificate steps, checked by one rule proved sound in Checker/Sound.lean. A
+    clean build and leanchecker run on 23 December, about 870 CPU-seconds of project build on
+    an M4 Pro, 5 minutes with four processes and at most 4.8 GB a process, with Mathlib from
+    its cache. nanoda (34,472 declarations, 7 minutes, 7.4 GB) and con-leche (32,923, 74
+    minutes, 3 GB) accepted an export of goal from an earlier version a few hours before the
+    pin, after which only the certificate loaders changed; that version is not in the public
+    history, which has one commit. Stated as not done: those checks on this pin, a
+    classification of all optimizers, a prose proof and human review. Credit: Wainwright for
+    the packing; Fitzharding's proof (#640) first, with his definitions for 17; Strydom's
+    v1.1 (#1329) the coordinate table and two contact chains of the last step; DrTorkal's
+    excluded-group method (#1253); the 24-cell cover, groups, certificates and reflection
+    argument new; the checker from #1464's repository; and the issue says Claude agents wrote
+    the proof, programs and repository text and ChatGPT prepared the registration.
+
+    What the record holds at 19, as facts on main at 8df48af792. The case is proved on both
+    lanes. T-436 (optimality, V3/C3, Migael Strydom, #1329) is the verified lower lane at 3 +
+    4√2/3; T-194 (optimality, V0/C1, Oscar Fitzharding's Lean proof with 4,320 native_decide
+    facts, #640) is the first report and holds the reported lower lane; T-473 is the exact
+    upper bound (Wainwright, over Q(√2)), with T-501 and T-502; T-445, T-372, T-233, T-100,
+    T-103 and earlier entries are lower bounds below it. #523 (E. Summins) asks for a
+    simple-square climb at 17 and 19 over the window below the record side, queued on
+    think-j891 and waiting on think-x4v4 and think-kok7; the owner's answer to that request
+    is open, and this claim neither runs nor replaces it. Since the record holds the value, the
+    runbook's table gives a second certificate checked by a proof assistant a formalization
+    entry; T-154 at 17 is the precedent.
+
+    Pricing, from the source's figures. About 870 CPU-seconds of project build and a
+    leanchecker pass, with Mathlib from its cache (about 11 GB of disk, fetched over the
+    network), or hours to build Mathlib itself: minutes, so a stage 4 replay fits a pass, as
+    the runbook allows for one priced at minutes; a second kernel on this pin is not done by
+    the source. Here without Lean: files.txt is checked above, and the 24 cells, the 42,504
+    choices and their orbits could be counted. No Lean project was built for this entry.
+    Retention is about 15.8 MB.
+
+    Why stages 2 and 3 were not taken here: this lane's slice is triage. Open for the owner
+    in think-qvw8, not decided: the kind beside T-194 and T-436; the rung; the credit,
+    Overbeck after Wainwright, with Fitzharding's and Strydom's proofs before it, for work the
+    issue says AI agents did; and whether the replay and retention go ahead. The
+    acknowledgement is drafted on think-qvw8 and follows the merge of the pull request that
+    carries this entry (stage 7).

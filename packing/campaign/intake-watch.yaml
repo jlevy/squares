@@ -5576,3 +5576,29 @@ repositories:
       docs pages, verification/Axioms.lean, the grid-deficiency README and the statements of
       the new and changed Lean modules. Not imported, nothing retained, nothing checked,
       nothing run.
+  # The intake pass of 27 December 2026, lane S (lane-s-1227, under the epic think-sy2r):
+  # FFMeat's comment of 26 December on issue 1357 and the read of
+  # FFMeat/packing-28-unit-squares through its version 1.1.
+  - url: https://github.com/FFMeat/packing-28-unit-squares
+    read_through: 88a67e21ef5fb26ed8111cec418ac49975413746
+    read_on: '2026-12-27'
+    bead: think-94pq
+    note: >-
+      One commit past the c3952fc read: the head 88a67e2 (10:24:22Z on 26 December 2026,
+      "Version 1.1: no memory or job limits, candidates.py, second full run on Linux"), tag
+      v1.1, with a Co-Authored-By trailer naming Claude Opus 5.6; tag v1.0 is the pin
+      d0f86062. It changes 13 files, 283 lines added and 164 removed: it adds
+      lean/candidates.py, the hint generator the review of issue 1357 found missing (its
+      F12); removes the memory limits from lean/check.py and lean/finite.py and the cap of
+      four jobs from verify.py and audit/run.py; and replaces results/lean-full.txt and
+      results/README.md with the author's second full build, on Linux (27 evaluations, 116
+      modules, 44,869.34 s), with SHA256SUMS, verification.json and artifacts.json updated
+      and results/wall-time.txt removed. No .lean file differs from the pin, and proof/ and
+      solver/ are the same trees. The author's comment on jlevy/squares#1357 26 seconds
+      later (8090726845) describes it; the entry for #1357 maps it as
+      review-answers-v1-1-2026-12-26, an evidence update for T-465 queued on think-94pq,
+      which owns this commit until a packet pins it or the bead decides it needs none. Read
+      from a bare clone by `git ls-remote` at 02:00:35Z on 27 December, `git log`, `git
+      diff --stat` and `git diff --name-status` from c3952fc and from d0f86062, `git
+      rev-parse` of the trees and `git show` of the changed scripts, results/README.md and
+      the ends of results/lean-full.txt; nothing retained, nothing run.
