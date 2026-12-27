@@ -5544,3 +5544,35 @@ repositories:
       in result-import.md (the census --reconcile step) and four no-public-change records. It
       registers no result, and main reports none of its own from outside the project. Nothing
       to import. Read by `git log` and `git diff --stat` from 7e7cd0de4d to 9c71cc828f.
+  # The intake pass of 27 December 2026, lane U (lane-u-1227, under the epic think-sy2r):
+  # the read of Hakkush-07/square-packing past eded2dc.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 5debee2a3b81029fbfd02e76bcaa2fa7701f902f
+    read_on: '2026-12-27'
+    bead: think-kp2d
+    note: >-
+      One commit past the eded2dc read: the head 5debee2 (13:47:40Z on 26 December 2026,
+      "reorganization"), 141 files, 7,295 lines added and 2,170 removed. It splits
+      results/square-packing.md into four pages under docs/ (square-packing.md,
+      finite-square-packing.md, grid-deficiency.md and adding-squares.md), moves the other
+      results pages to docs/, adds docs/notation.md, projects.md, references.md and
+      CITATION.cff, renames notation in the papers, and splits Lean modules without changing
+      their theorems. Most of the text restates what think-c2ve, think-unl7, think-s786,
+      think-6vw5, think-qpaz and think-shig hold. Three claims are new, and think-kp2d owns
+      them: c*(k) <= min{k - 4, ceil(25 k^(3/8)) - 2} for every k >= 24, from a rational
+      certificate of 556 tiles below side 24 and the corner envelope of e00f2f5; a Lean
+      D(k) <= 18000 k^(3/8) for k >= 10^32 with c*(k) = Theta(k^(3/8))
+      (SquarePacking/Deficiency/Asymptotics.lean); and the limit points of D(k)/k^(3/8) a
+      closed interval with no hypothesis. The six certificates in
+      verification/external/grid-deficiency/data/, at 344, 382, 465, 510, 556 and 604,
+      regularize the project's own atlas drawings under CC BY 4.0 and claim only that each
+      count fits below 19, 20, 22, 23, 24 or 25, bounds above the standing sides in the hosted
+      witness partition, so none is below the register. The c*(k) table's rows from k = 32 cite
+      asa.jp's squares-k2-minus-9 at fe374ed, a revision later than #1450's pin (think-o9hf).
+      New cube theorems (s3(k^3 - 9), s3(k^3 - 10) and s3(k^3 - 11), and an unconditional
+      cubic O(k^(11/8))) are outside the 2D record. Read from a clone made without a
+      checkout, by `git ls-remote` (01:59:28Z on 27 December), `git log`, `git diff --stat`
+      and `--name-status`, `git ls-tree -l` and `git show` of the README, CITATION.cff, the
+      docs pages, verification/Axioms.lean, the grid-deficiency README and the statements of
+      the new and changed Lean modules. Not imported, nothing retained, nothing checked,
+      nothing run.
