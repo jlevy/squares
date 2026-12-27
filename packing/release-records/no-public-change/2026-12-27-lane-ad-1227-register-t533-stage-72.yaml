@@ -5,9 +5,13 @@ components:
   - paper:square-packing-methods-survey
 paths:
   - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
   - packing/devtools/register_candidates.py
   - packing/devtools/select_houses.py
   - packing/devtools/upper_bound_reports.py
+  - packing/frontier/n-088.md
+  - packing/frontier/n-126.md
+  - packing/frontier/n-267.md
   - packing/frontier/results.yaml
   - packing/frontier/source-coverage.yaml
 outputs:
@@ -48,5 +52,13 @@ reason: >-
   page and the case page at 72, change with it, and it gains result/t-533.html. The
   branch's later commit 76eb9538fb, after the measurement, changes only
   packing/frontier/n-072.md, RESULTS.md, VERIFIERS.md and a test, none of them a declared
-  input of any paper, so check_release_impact names no further candidate. No PDF is
-  printed, and every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
+  input of any paper, so check_release_impact names no further candidate. The fixes of
+  reviews A3, A8, A9 and B3 to B7 of PR 1475 (lane AE) then reword T-533's claim and
+  significance rationale, issue 1467's entry and the batch README, and change the staged
+  adoption sentence of packing/devtools/adopt_houses.py to say which confirmation it
+  means, which rewrites that sentence at 72, 88, 126, 266, 267 and 301. Measured against
+  0393a10929 with the same tool and browser, swapping in 0393a10929's copies of the
+  eleven files that change, the test and this record aside, all four papers are
+  byte-identical across the three renders (55, 43, 43 and 43 files), so the dispositions
+  stand. No PDF is printed, and every paper keeps its version: v0.4.36, v0.1.11, v0.1.4
+  and v0.2.7.

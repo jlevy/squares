@@ -63548,9 +63548,11 @@ issues:
     8.999562863581 at 12, the same 12-place print as T-532, by
     devtools.register_candidates (batch think-vaoh-2026-12-27, the T-341 path), whose
     certificate is the run's regularize.cert, retained under
-    packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes and the
-    half-angle area check accept it on the replay, at V3/C3, S1; the confirming review is
-    the import lane's own, not blind
+    packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes accept it on
+    the replay, and the producing run's report records the half-angle area check accepting
+    it (outputs.solved.routes.half_angle in its report.json.gz under
+    packing/cases/regularized_drawings/think-307l-2026-12-27/), at V3/C3, S1; the confirming
+    review is the import lane's own, not blind
     (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md). T-532 shrunk
     to first contact gains 6.281e-40, so by option D the gain is new, and 73's ceiling is the
     grid, so it does not follow by monotonicity. It is one to one with T-532 under the

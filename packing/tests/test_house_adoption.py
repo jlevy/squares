@@ -6044,10 +6044,12 @@ def test_a_rational_side_reader_stages_without_fabricating_a_writer(
     assert adopt.plan(selected) == []
     monkeypatch.setattr(adopt, "_staged_house", lambda _n: (staged, selected[7].house))
     monkeypatch.setattr(adopt, "_review", lambda _: ("docs/review.md", "21 November 2026"))
+    monkeypatch.setattr(adopt, "_confirmed_how", lambda _: "independently re-implemented")
     sentence = adopt.staged_sentences(
         7, Fraction(4), named=set(), below="this house", keeps="this house"
     )
     assert "rational certificate" in sentence[0]
+    assert "is confirmed here, independently re-implemented, and accepted" in sentence[0]
     monkeypatch.setattr(
         select,
         "PENDING_ADOPTION",

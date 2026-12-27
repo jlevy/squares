@@ -17,10 +17,10 @@ prior states holds one state a count, so T-532 stays the house until then.
 | File | What | SHA-256 |
 | --- | --- | --- |
 | [`certificates/n-072.cert`](certificates/n-072.cert) | the run’s `n-072/regularize.cert`, Evan Daniel’s `n S` / `x y t` format | `7a26fd33d0892ef0024fcc32ac170d2403c974a8541537c8cf2e13748d609aaf` |
-| [`receipts/exact-certification-n072.json.xz`](receipts/exact-certification-n072.json.xz) | the positive and the two full-certificate mutants on both maintained exact routes |  |
-| [`receipts/sharp-controls-n072.json`](receipts/sharp-controls-n072.json) | the six sharp controls at exact contact and $10^{-30}$ past it, both routes |  |
-| [`measure/contraction-n072.json`](measure/contraction-n072.json) | T-532 shrunk to first contact, against this certificate (option D) |  |
-| [`measure/identity-n072.json`](measure/identity-n072.json) | this certificate against T-532, pose by pose |  |
+| [`receipts/exact-certification-n072.json.xz`](receipts/exact-certification-n072.json.xz) | the positive and the two full-certificate mutants on both maintained exact routes | `b2aa4db5d055a9d02a88ea3f664c97c8ea9b370ceced5fc54964f5de6a9ae95d` |
+| [`receipts/sharp-controls-n072.json`](receipts/sharp-controls-n072.json) | the six sharp controls at exact contact and $10^{-30}$ past it, both routes | `0244a7e1411f4538c025d69f8756d6551031536c8934079ca0104c7c1e5fa782` |
+| [`measure/contraction-n072.json`](measure/contraction-n072.json) | T-532 shrunk to first contact, against this certificate (option D) | `1dc9e4709367968a25dccbf7331e62ac6964b4b8af4bc7a787d76194ebfe894e` |
+| [`measure/identity-n072.json`](measure/identity-n072.json) | this certificate against T-532, pose by pose | `ce03e6cac84bfadfe913b250178122adca285e17ffd15e239ab11c03bc752701` |
 
 The run is `adopt-2026-12-27-n72-evand`, retained with its report under
 [`cases/regularized_drawings/think-307l-2026-12-27/`](../../regularized_drawings/think-307l-2026-12-27/README.md).

@@ -71254,7 +71254,8 @@ results:
       That side is 8.99956286358000995919… and rounds up to 8.9995628635800100 at 16 places
       and to 8.999562863581 at 12, the 12-place print of T-532’s side too. It is
       3.684e-14 below T-532, Ender Bailey’s packing (jlevy/squares#1467), the case’s
-      house best packing from 27 December 2026 until this result.
+      house best packing from 27 December 2026 until this result’s adoption, staged for 28
+      December 2026.
 
       Shrunk until its squares first touch, T-532 gains only 6.281246e-40
       (devtools.contraction_margin), so this side lies about 5.86e25 times that margin
@@ -71291,8 +71292,11 @@ results:
         (7.06e-19 below T-330, S1) is; T-286 and the re-solves of issue 1009 (T-315, T-316,
         T-321, T-325 and T-326) are S1 alike. Its 5.86e25 share of T-532’s contraction
         margin is large only because T-532 is already at first contact (6.281e-40), so it is
-        not the measure #1020’s 4.29 (S2) is. No new arrangement, technique, lower bound or
-        optimum.
+        not the measure #1020’s 4.29 is (T-330, S1 in the register, read S2 by its stage 4
+        reviews). The S1/S2 rule for re-solves beyond the predecessor’s contraction margin
+        is the owner’s open question (think-mu3t); until it is written the register keeps
+        such re-solves at S1, as it keeps T-330. No new arrangement, technique, lower bound
+        or optimum.
       scored: '2026-12-27'
       by: >-
         the import lane lane-ac-1227 (think-vaoh), a draft that the stage 4 review of 27
