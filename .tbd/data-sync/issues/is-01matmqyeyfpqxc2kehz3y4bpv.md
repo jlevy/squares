@@ -3,10 +3,10 @@ type: is
 id: is-01matmqyeyfpqxc2kehz3y4bpv
 title: "upper_bound_reports: adapter for square-packing-certificate/1 JSON and schemaless corners Witness/v2 (#1467's packet)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
-delegate: lane-w-1227
+version: 8
+delegate: coord-1225
 labels:
   - intake
 dependencies: []
@@ -14,8 +14,12 @@ parent_id: is-01matm188rhb8xxt3hdkydxmzv
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:19:44.990Z
-updated_at: 2026-12-27T05:29:03.738Z
+updated_at: 2026-12-27T07:04:42.239Z
 started_at: 2026-12-27T03:48:26.739Z
+closed_at: 2026-12-27T07:04:42.238Z
+close_reason: "Lane W's reader merged in pull request 1469 (738ae7d8c2, 27 December 2026): the bailey-cert-json adapter in devtools/upper_bound_reports.py reads #1467's own certificate, select_houses reads T-532's exact side at 72 and stages its adoption under think-307l, and the packet carries its exact-certification receipt and claim record, so check, check-claims, register-plan and sharp-controls --check pass. Reviewed in rounds A to E of that pull request. The bead's second part, a reader for the source's corners witness, moved to think-fqr1; think-b9nb tracks the Witness/v2 adapters' RecursionError found in review D2."
+resolution: null
+duplicate_of: null
 ---
 Tool gap found by lane-t-1227 on 27 December 2026 under think-307l (#1467): devtools.upper_bound_reports has no adapter for the certificate format "square-packing-certificate/1" (a JSON object with format, n, side, squares of {x, y, t} rational strings with t = tan(theta/2), centres in [0, S]^2, and an optional meta object of strings), and its witness-corners adapter refuses ender-bailey/square-packing-results' corners Witness/v2 n072/n072_witness.yaml, whose softschema header names no schema file (CORNER_SCHEMAS) and whose witness has no claim block (so `sqpack witness verify` refuses it at schema validation as published). So `upper_bound_reports PACKET certify`, `sharp-controls`, `check-claims` and `register-plan` cannot run on the packet bailey-1467-n72-upper-2026-12-26, and an adoption at 72 cannot rebuild the house's exact side through upper_bound_reports.HOUSES.
 
