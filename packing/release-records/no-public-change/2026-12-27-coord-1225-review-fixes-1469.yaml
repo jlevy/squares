@@ -33,14 +33,15 @@ reason: >-
   ReportErrors in place of a FileNotFoundError for a packet with no claim record and of a
   RecursionError for deeply nested certificate JSON in
   packing/devtools/upper_bound_reports.py, and text corrections to the not_registered
-  fields of issues 1465 and 1467. No case record's lanes, no house witness and no drawing
+  fields and notes of issues 1465 and 1467, after reviews C and D. No case record's lanes, no house witness and no drawing
   change, and no paper's methods, n = 11 bound or layout. Measured by the coordinator on
-  the pass's tree at e1ded181d2, after review C's fixes, and before them at
-  39d2a16503 against main at 8df48af792: devtools.compare_paper_renders rendered each paper
+  the pass's tree at 491f986087, after review D's, at e1ded181d2, after review C's, and
+  before them at 39d2a16503, each against main at 8df48af792: devtools.compare_paper_renders rendered each paper
   into empty site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM),
-  twice from this tree and once with 8df48af792's copies of the pass's changed inputs
-  swapped in, the tests aside: twenty at 39d2a16503, and twenty-one at e1ded181d2 with the
-  suite-file cost record. Both runs found the same. paper:n11-optimality-review,
+  twice from this tree and once with 8df48af792's copies swapped in of every file the pass
+  changed that exists at 8df48af792, the tests aside: twenty at 39d2a16503, and twenty-one
+  at e1ded181d2 and 491f986087, the suite-file cost record added. The three runs found the
+  same, and a diff of the explainer's Markdown and HTML at each shows only the count. paper:n11-optimality-review,
   paper:n11-threshold-bound-review and paper:square-packing-methods-survey are
   byte-identical across the three renders, 43 files each; paper:n11-lower-bounds-explainer
   is deterministic across its 55 files and differs from the baseline only in
