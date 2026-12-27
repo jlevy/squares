@@ -22,5 +22,6 @@ reason: >-
   which carries review A's fixes to this PR (pull request 1471), and once with main's
   copies of result-requests.yaml and intake-watch.yaml swapped in, the math passes in
   /usr/bin/google-chrome (SQPACK_CHROMIUM), 43 files byte-identical across the three
-  renders. The other three papers, rendered in the same run, are byte-identical too (55,
-  43 and 43 files). No PDF was printed, and the survey keeps its version (v0.2.7).
+  renders. The other three papers are byte-identical too (55, 43 and 43 files): at lane
+  X's head, and again at 1bc0ec75ff, where review B of pull request 1471 rendered all
+  four. No PDF was printed, and the survey keeps its version (v0.2.7).
