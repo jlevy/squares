@@ -5,7 +5,7 @@ title: "Register the regularized view at 72: s(72) <= 17999125727160019918388372
 kind: task
 status: in_progress
 priority: 2
-version: 6
+version: 7
 assignee: lane-ad-1227
 delegate: lane-ac-1227
 labels:
@@ -16,7 +16,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T14:17:20.584Z
-updated_at: 2026-12-27T18:24:20.944Z
+updated_at: 2026-12-27T19:30:21.354Z
 started_at: 2026-12-27T14:51:26.572Z
 ---
 Found by the adoption of T-532 at 72 (think-307l, lane-y-1227, 27 December 2026): the evand driver's KKT solve of the new house (run adopt-2026-12-27-n72-evand, row 3 of the selection) verifies exactly on both maintained routes at side 1799912572716001991838837223701/(2*10^29), 3.684e-14 below T-532's 89995628635800467964949993500516855554773/10^40, about 5.9e25 times the house's contraction margin (6.281246e-40), so under the owner's option D of 17 November 2026 (think-b0w5) it is a new result, not a restatement (docs/project/guides/regularization-process.md, Register Candidates). Raised as A1 and B1 by the senior and correctness reviews of the pass's next pull request. To do: stage 3 registration as a batch result through register_regularized_bounds (T-155 and T-156 the precedents), crediting Bailey's packing and the regularizer, with the next count's ceiling read for monotonicity; stage 4 review; then adoption as the house at 72 by the house rule. Its 12-place display is unchanged (8.999562863581); its 16-place display would be 8.9995628635800100. The solved view and exact witness are retained beside the evand receipt in the pull request that opens this bead.
@@ -46,3 +46,14 @@ test_overview: 493 passed, no setup errors, on the staging tree. So the 7 setup 
 Measurement: compare_paper_renders at 2f9e09a857 against 4c4183d3ec, 14 changed non-test inputs swapped in: three papers byte-identical (43 files each); the explainer deterministic (55 files) and different only in its register totals, 532 to 533 results and 34 to 35 apparently new. Compute: about 49 CPU-minutes, over the 20 asked; test_overview alone took 14 and the two records runs 11.
 
 Review A7 of PR 1475 (27 December 2026, coord-1225): the drafted adoption (stash and local branch lane-ac-adopt-1228 at 6e66b805f2) and its strong drawing runs on T-533's witness exist only in this session's container, which does not outlive the session, and this session pushes to its one PR branch only. Nothing of them is cited as evidence: the claim that T-533's witness draws no better than T-532's selected view is not made until the adoption commits its runs. If the container is gone on 28 December, the adoption is rebuilt from the runbook's adoption steps on main, not restored. The steps are: take 72 off select_houses.PENDING_ADOPTION and adopt T-533 at 72 (ADOPTED, Prose and Credit in adopt_houses); drop LATER_PENDING_REPORTS[(72, T-532)] and test_house_adoption's staging expectations; run the strong drawing runs on T-533's witness and commit their evidence under packing/cases/regularized_drawings/; then adopt_houses --refresh --n 72, the atlas and witness regeneration, custody, the landings stamp, the source coverage and URL registry, and the #1467 entry and READMEs. The drafted commit's 29 files are the checklist (atlas manifest, poster credits, regularized index and view, the two n-072 SVGs, result-requests, the bc-024 chunk taxonomy, the think-307l README, adopt_houses.py, default_drawings.py, house custody, upper_bound_houses.py, INVENTORY, RESULTS, STATUS, landings, n-072.md, results.yaml, source-coverage, known-best sources.json, site-urls, test_house_adoption and witnesses/known-best/n-072.yaml). Run test_overview on it.
+
+Stage 4 review (27 December 2026, review C3 of PR 1475, coord-1225). The review is docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, run separately at the strongest tier and maximum reasoning, source-only, with programs of its own. It accepts T-533 with minor changes; its programs are under packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/. Its findings, as dispositioned in 1902fde3a9 (lane AH) and checked by review C:
+- F1, F2, F3, F5, F9, F10, F11 and F12 are fixed in 1902fde3a9; F4 by lane AE's rewording in 4b836253b2.
+- F6 is unchanged: the retry rung is not recorded, by the generator's design. Its question Q3 is the owner's, on think-jjb4.
+- F7 is fixed for T-533 only: V-check-half-angle-area is dropped from its feasibility entry. T-341's entry still lists it, and Q4 is the owner's, on think-uvpi.
+- F8 needs no change.
+Q1 (list the review as adversarial) and Q2 (register its verifier with an independent evidence entry) were taken by the coordinator on T-341's precedent, whose source-only review is listed as adversarial; the owner may reverse either. Q5 (is "axis" meant in E-squares-project-axis-regularizer-method) is on think-c2es.
+
+Drafted passage for the reply on #1467 after the adoption of 28 December, to share the review with the author: "The project's re-solve of your packing, registered as T-533 and adopted as the house at 72 on 28 December, was reviewed separately, source-only and with its own programs, before adoption: [the stage 4 review](https://github.com/jlevy/squares/blob/main/docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md) accepts it with minor changes, now fixed. The packing keeps your credit; the regularization is the project's, with Evan Daniel's method." Render the reply with check_requests --draft 1467 on main after that merge and add this passage only if the draft does not already name the review.
+
+Review C8 corrects the A7 checklist above: the drafted commit changes 29 tracked files, and the list names 24. The other five are docs/project/research/research-2026-08-22-packing-11-unit-squares.md, docs/project/site-urls.md, packing/atlas/known-best/composite-figure.json, packing/atlas/known-best/default-drawings.json and packing/atlas/known-best/flip-regularization.json, all regenerated by their tools. The third parent's 11 untracked files are the strong drawing runs, under packing/cases/regularized_drawings/think-vaoh-2026-12-27/.
