@@ -17473,6 +17473,7 @@ sources:
   represented_by:
   - frontier/results.yaml
   - resources/web/bailey-1467-n72-upper-2026-12-26/README.md
+  - resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/claims.json
   - resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
   evidence:
   - E-bailey-1467-n72-report

@@ -71219,6 +71219,8 @@ results:
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072_witness.yaml
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-certification.json.xz
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/claims.json
       - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/sources.json
       - packing/resources/web/bailey-1467-review-2026-12-27/README.md
       - docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md

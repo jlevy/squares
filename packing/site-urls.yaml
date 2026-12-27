@@ -40137,9 +40137,39 @@ urls:
     - packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072_witness.yaml
     - packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
     - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-certification.json.xz
+    - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/claims.json
     - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/sources.json
     - packing/resources/web/bailey-1467-review-2026-12-27/README.md
     - docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md
+  amendments:
+  - date: '2026-12-27'
+    reason: Add the packet's exact certification receipt and frozen claim record to T-532's artifacts
+      at its adoption as the house at 72 (think-307l, review D4 of pull request 1469); scope, attribution
+      (Bailey after de Winter, jazivxt), evidence and the exact side are unchanged.
+    previous:
+      kind: upper-bound
+      scope:
+        n_values:
+        - 72
+      established: null
+      attribution:
+        source_keys:
+        - '[Bailey issue 1467 n72 2026-12-26]'
+        published: '2026-12-26'
+      builds_on: null
+      evidence:
+      - E-bailey-1467-n72-report
+      - E-bailey-1467-n72-exact-feasibility
+      artifacts:
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/README.md
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072.cert.json
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072_witness.yaml
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/receipts/exact-replay.json
+      - packing/resources/web/bailey-1467-n72-upper-2026-12-26/acquisition/sources.json
+      - packing/resources/web/bailey-1467-review-2026-12-27/README.md
+      - docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md
 - path: results.html
   canonical: results.html
   kind: page
