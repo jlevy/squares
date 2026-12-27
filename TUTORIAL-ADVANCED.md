@@ -1980,12 +1980,13 @@ deciding non-integer plateaus, algebraic degree growth along $s(n) \notin \mathb
 bounded-orientation waste $W_m(x)$ (where $m \ge 2$ already gives
 $W_2(k + r) = O(k^{2/3})$ for fixed $0 < r < 1$, via a band whose single tilt shrinks
 like $k^{-1/3}$, leaving $m = 1$ and the sharp exponent per fixed $m$ open), small-`q`
-tiling strictness $s(q^2 n) < q\thinspace s(n)$ below the unconditional threshold
-$q \ge \lceil 1/(s(n) - \sqrt{n})\rceil$ for non-square $n$, and plateau-optimality with
-free motion; and closing the `V4/C4` oversight gap across all 2025–2026 asymptotic
-theorems (separately from journal refereeing).
-See [Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html),
-Evan Daniel’s
+tiling strictness $s(q^2 n) < q\thinspace s(n)$ for $s(n) \notin \mathbb{Z}$, below the
+threshold $q \ge \lceil 1/(s(n) - \sqrt{n})\rceil$ from which it holds unconditionally
+for non-square $n$, and plateau-optimality with free motion; and closing the `V4/C4`
+oversight gap across all 2025–2026 asymptotic theorems (separately from journal
+refereeing). See
+[Asymptotic Frontier on squaremath.org](https://squaremath.org/asymptotics.html), Evan
+Daniel’s
 [Open Problems and Conjectures](https://evand.github.io/square-packing/problems.html),
 and
 [`Sqpack/Conjectures.lean`](https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean).

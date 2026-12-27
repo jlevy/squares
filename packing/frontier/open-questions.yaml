@@ -543,20 +543,23 @@ questions:
 
   - id: Q-022
     actor: structural
-    title: Tilings of non-square optima are never optimal (small q < K(n))
-    statement: "s(q^2 n) < q\\,s(n) \\text{ for every non-square } n \\text{ and every } q \\ge 2 \\text{ (unconditionally proved for } q \\ge \\lceil 1/(s(n) - \\sqrt{n})\\rceil\\text{; open for small } q\\text{).}"
-    table_bound: "n \\text{ non-square} \\implies s(q^2 n) < q\\,s(n) \\ (2 \\le q < \\lceil 1/(s(n)-\\sqrt{n})\\rceil \\text{ open})"
-    popover_prose: "For every non-square n, strict sub-multiplicativity s(q^2 n) < q s(n) holds unconditionally for every q >= ceil(1 / (s(n) - sqrt(n))); the open question is whether it holds for the finitely many smaller q >= 2 (especially q = 2)."
+    title: Tilings of non-integer optima are never optimal (small q < K(n))
+    statement: "s(n) \\notin \\mathbb{Z} \\implies s(q^2 n) < q\\,s(n) \\text{ for every } q \\ge 2 \\text{ (proved for every non-square } n \\text{ and } q \\ge \\lceil 1/(s(n) - \\sqrt{n})\\rceil\\text{; open for small } q\\text{).}"
+    table_bound: "s(n) \\notin \\mathbb{Z} \\implies s(q^2 n) < q\\,s(n) \\ (2 \\le q < \\lceil 1/(s(n)-\\sqrt{n})\\rceil \\text{ open})"
+    popover_prose: "Daniel's conjecture: if s(n) is not an integer, then s(q^2 n) < q s(n) for every q >= 2. For every non-square n, strictness holds unconditionally for every q >= ceil(1 / (s(n) - sqrt(n))) (G-008), so the open question is the finitely many smaller q >= 2 (especially q = 2). The hypothesis cannot be widened to every non-square n: an integral optimum can give equality, as s(32) = 6 = 2 s(8) (T-051, T-084)."
     status: open_conjecture
     scope: all_n
     attributed_to: Evan Daniel (problems.html §4, 2026-10-07)
     current_state: >
-      Unconditionally proved with an explicit threshold K(n) = ceil(1 / (s(n) - sqrt(n))) for
-      every non-square n (weaker than s(n) not in Z) with no waste hypothesis: for any integer
+      The conjecture assumes s(n) not in Z, as Daniel's statement and the Lean
+      TilingsNeverOptimal do, and needs to: an integral optimum can give equality, as at
+      n = 8, q = 2, where s(32) = 6 = 2 s(8) (T-051, T-084), below K(8) = 6. Unconditionally
+      proved with an explicit threshold K(n) = ceil(1 / (s(n) - sqrt(n))) for every non-square
+      n (weaker than s(n) not in Z) with no waste hypothesis: for any integer
       q >= 1 / (s(n) - sqrt(n)), s(q^2 n) <= ceil(q sqrt(n)) < q sqrt(n) + 1 <= q s(n) (G-008).
-      Only the finitely many q with 2 <= q < K(n) remain open, especially q = 2; empirically
-      supported across all non-integer records with 4n <= 323 and tested by Daniel at n = 241,
-      273, 307 (s(4n) strictly beats 2 s(n)).
+      For s(n) not in Z only the finitely many q with 2 <= q < K(n) remain open, especially
+      q = 2; empirically supported across all non-integer records with 4n <= 323 and tested
+      by Daniel at n = 241, 273, 307 (s(4n) strictly beats 2 s(n)).
     lean_conjecture:
       symbol: TilingsNeverOptimal
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
