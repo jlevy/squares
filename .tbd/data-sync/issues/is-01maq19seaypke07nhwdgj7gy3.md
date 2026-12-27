@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(281) > 278171/16384 = 16.978210, s(315) > 7346
 kind: task
 status: in_progress
 priority: 2
-version: 11
+version: 12
 delegate: coord-1225
 labels:
   - result-import
@@ -16,7 +16,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-25T16:42:14.858Z
-updated_at: 2026-12-27T01:57:56.234Z
+updated_at: 2026-12-27T02:40:40.409Z
 started_at: 2026-12-25T17:05:41.039Z
 ---
 A result in a watched repository with no issue, found by the post-merge sweep of 25 December 2026 (main f259be8078) and opened by lane-k-1225b under think-sy2r: the runbook's disposition for it is an import bead and then a packet at the head (Intake Sources, watched repositories; stage 0). Nothing on GitHub reports it; nothing is retained, checked or run.
@@ -609,3 +609,5 @@ index 991181640d..2a178169e0 100644
 2026-12-25 21:21Z (coord-1225), after review C4 and C5 of PR 1452: the ls-remote read in the note above was by 20:58:48Z, as #1453's entry says (20:58Z); this replaces 20:59Z. The title now names #1453 at 315. When stage 3 is redone, the held patch above changes where it says the folder came with no issue: the evidence limitations and the notes and prose of n-281, n-315 and n-316 name #1453 for 315, and the packet README's 'No issue reports the folder' and its Request row, the bibliography note ('no issue, import bead think-jpdt') and packing/resources/README.md's entry are updated to name it. Those files are on main as of PR 1451 and are left unchanged by PR 1452, whose change is records only.
 
 2026-12-27 01:57Z (coord-1225, daily pass): claim renewed by the coordinator of the intake pass, which continues; #1453's registration waits on the owner's question whether a result resting on a coverage checker outside Lean is registered before that checker is audited (think-6vw5). Nothing else changed.
+
+2026-12-27 02:40Z (coord-1225, daily pass): T-532 is now taken by #1467's packing of 72 (lane-t-1227, ae21137787), merged into claude/determined-rubin-yjfy2a for this pass's pull request. This bead's held stage 3 commit, which also calls its entry T-532, takes the next free id when it lands, T-533 or later as main then stands. Nothing else changed.

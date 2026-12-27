@@ -5,7 +5,7 @@ title: "Stage 4 review of Ender Bailey's packing of 72 (#1467): blind dual-route
 kind: task
 status: in_progress
 priority: 1
-version: 2
+version: 4
 delegate: lane-v-1227
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01matm188rhb8xxt3hdkydxmzv
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:19:38.502Z
-updated_at: 2026-12-27T02:39:57.027Z
+updated_at: 2026-12-27T03:08:51.399Z
 started_at: 2026-12-27T02:39:57.026Z
 ---
 Stage 4 review of Ender Bailey's packing of 72 unit squares (jlevy/squares#1467), under the import bead think-307l and the epic think-sy2r. Created by lane-t-1227 on 27 December 2026 for the coordinator to dispatch; this lane may not start sub-agents.
@@ -31,3 +31,17 @@ The house rule adopts a packing only once its register entry stands at V3/C3 wit
 - Depends on: think-307l's retained packet (lane-t-1227's commits on branch lane-t-1227).
 - Done when: a review document under docs/project/reviews/ with its receipts packet, merged, accepted, and cited by the register entry, which then lets the adoption run (think-307l's adoption estimate).
 - Machine note: any machine; shares with a gate.
+
+## Notes
+
+2026-12-27 03:08Z (lane-v-1227, under think-sy2r, coord-1225): blind stage 4 review done on branch lane-v-1227 (not pushed). Verdict: ACCEPTED.
+
+Commits: 00320377eb (plan, controls, issue text frozen), 88a8e789b6 (driver v1467_run.py and v1467_measure.sh frozen), ee6f50b5ab (receipts and findings frozen, before the import lane's replay or T-532 was read), bf226f633a (review docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md and packet README), 3a1005e947 (T-532 reviews entry, artifacts, controls, composition/notes/next_rung no longer "pending"; deferral kept and re-owned; RESULTS.md; release record), feeba2d873 (T-532's unpublished site-urls.yaml row gains the same two artifacts, so site_urls --check passes).
+
+Numbers: S = 89995628635800467964949993500516855554773/10^40; 9 - S = 4371364199532035050006499483144445227/10^40; ceil12 8.999562863581 exact. Route 1 (sqpack exact_verify GMP) on an admitted copy of the witness and on a centre-basis copy, Route 2 (r1318_exact.py, digest 41bc8cff...5e03) on the pin form, the admitted copy and the centre-basis copy: all valid, 2,556 pairs, 0 touching, wall clearance 0 (20 corner coordinates on walls), least gap 6.762402e-41 (squares 2 and 14), exact agreement. Pin and witness: same corners in file order. Witness as submitted: loader refuses (no claim block; square id 0); check_rational_witness_independent accepts it as submitted. Controls 9/9 (K0,K1,K2,K4,K5 + contact and 1e-60 rows). Option D vs W-known-best-n072: within_margin false (grid margin 0); own margin 6.281e-40. Identity vs grid: no symmetry pairs, 45 moved beyond 0.1. measure_identity refuses T-338's 90 (other count); r1395_parent/r1418_parent_tilted: 64/72 within 0.1 under flip-x, 27/32 tilted found (grid calibration 44, 0). Kind not decided.
+
+Import-lane comparison: no disagreement on any number (pin byte-identical, SHA-256 393f70e3...9306). Wording: "33 of them tilted" (32 beyond 1 degree, one by ~4.8e-4 degrees); replay's "corner order differs" is relative to evand_exact_certificates.corner_squares (the witness is in pose_corners order); T-532 claim says the sharp controls "accept the certificate".
+
+Checks: packing-validate --records 54/54 (exit 0), check_results --certificates, check_requests, check_bead_tree, check_certificate_citations, check_release_impact --baseline-ref origin/main, site_urls --check, pytest test_contributor_occurrences/test_bound_citations/test_certificate_citations 170 passed.
+
+Left for the coordinator: compare_paper_renders for packing/release-records/no-public-change/2026-12-27-lane-v-1227-review-1467.yaml; #1467's intake summary and notes still say the review is pending and that the identity measurement decides the kind (it does not; kind is the owner's); T-532 significance by: still "draft" (S3 left as drafted; review's view S3, consistent with T-303). think-l4w2: the schema also refuses integer square id 0, which first_id does not cover. Owner questions in the review: credit, kind, the admitted witness form, JoostdeWinter641 (decision 17), S4. Blindness breaches recorded (tbd show printed think-307l's notes; a grep printed fragments of the intake entry).
