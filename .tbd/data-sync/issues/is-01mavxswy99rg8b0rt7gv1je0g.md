@@ -5,7 +5,7 @@ title: "Register the regularized view at 72: s(72) <= 17999125727160019918388372
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 assignee: lane-ad-1227
 delegate: lane-ac-1227
 labels:
@@ -16,7 +16,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T14:17:20.584Z
-updated_at: 2026-12-27T15:48:45.825Z
+updated_at: 2026-12-27T16:25:45.663Z
 started_at: 2026-12-27T14:51:26.572Z
 ---
 Found by the adoption of T-532 at 72 (think-307l, lane-y-1227, 27 December 2026): the evand driver's KKT solve of the new house (run adopt-2026-12-27-n72-evand, row 3 of the selection) verifies exactly on both maintained routes at side 1799912572716001991838837223701/(2*10^29), 3.684e-14 below T-532's 89995628635800467964949993500516855554773/10^40, about 5.9e25 times the house's contraction margin (6.281246e-40), so under the owner's option D of 17 November 2026 (think-b0w5) it is a new result, not a restatement (docs/project/guides/regularization-process.md, Register Candidates). Raised as A1 and B1 by the senior and correctness reviews of the pass's next pull request. To do: stage 3 registration as a batch result through register_regularized_bounds (T-155 and T-156 the precedents), crediting Bailey's packing and the regularizer, with the next count's ceiling read for monotonicity; stage 4 review; then adoption as the house at 72 by the house rule. Its 12-place display is unchanged (8.999562863581); its 16-place display would be 8.9995628635800100. The solved view and exact witness are retained beside the evand receipt in the pull request that opens this bead.
@@ -30,3 +30,17 @@ Registered (commit 90f83d1b31): T-533, s(72) <= 1799912572716001991838837223701/
 Review C5: the retained run file packing/cases/regularized_drawings/think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/view-solved.yaml.gz keeps the driver's default witness id W-known-best-n072-regularized and a schema path that resolves only inside a run directory. Its bytes are unchanged because the digests bind them. The registered witness has its own id, W-register-candidate-1227-n072 (witness_prefix W-register-candidate-1227-n).
 
 Adoption NOT committed. It is written in the worktree, saved as scratchpad/lane-ac/adoption-uncommitted.patch with adoption-untracked.tgz. It covers ADOPTED[72] = T-533, Prose/Credit, n-072.md, the atlas, the strong runs on T-533's witness (decided no better, SETTLED 72, evidence under cases/regularized_drawings/think-vaoh-2026-12-27/), custody, landings, the generated views, and the #1467, T-532 and think-307l README notes. Blocker: one day's prior-state archive holds one state per count (adopt_houses.retain_history), so a second move at 72 on 27 December fails test_house_adoption::test_the_writer_rebuilds_every_adopted_record_from_its_prior_state (n=72 priority_notes). The precedent for 268 and 260 (ADOPTED_NEXT_DAY) is to stage the count, or to move it the next UTC day. Owner or coordinator to choose. Also unresolved: 7 test_overview setup errors in that run, not diagnosed. Not done: the 4c4183d3ec merge, the release record and the re-pin. Compute is about 36 CPU-minutes, over the 30 cap, mostly the affected-test runs.
+
+2026-12-27, lane-ad-1227 (worktree /home/user/wt-ac, branch lane-ac-1227; not pushed, no PR). Finished lane AC's slice by staging, as 825c2570fe staged 268 and 270.
+
+Adoption preserved, set aside: lane AC's uncommitted adoption of T-533 at 72 is the stash "think-vaoh adoption of T-533 at 72, for 28 December" and the local branch lane-ac-adopt-1228 at 6e66b805f2 (the stash commit; parent 90f83d1b31, untracked files in its third parent 5f9c8dc65a). Verified: `git diff --binary 90f83d1b31 lane-ac-adopt-1228` equals the worktree diff, and the third parent's 11 files equal adoption-untracked.tgz byte for byte. Restore with `git stash apply lane-ac-adopt-1228`. Lane AC's adoption-uncommitted.patch is a text diff that omits the binary n-072-regularized.yaml.gz change; adoption-uncommitted.binary.patch beside it is complete.
+
+Commits on lane-ac-1227 after 90f83d1b31: 9342bbf646 stages 72 (select_houses.PENDING_ADOPTION[72] = Pending(T-533, DECEMBER_28_BEAD = think-vaoh, NEXT_PULL_REQUEST), the comment block, #1467's requests entry, T-533's next rung and its claim split under 800 characters, n-072.md through adopt_houses --refresh --n 72 for the writer's staged sentence, the think-vaoh and think-307l READMEs, INVENTORY.md and the URL registry, and test_house_adoption's expectations); 2f9e09a857 merges 4c4183d3ec; 2ab3f6c590 the release record 2026-12-27-lane-ad-1227-register-t533-stage-72.yaml; 76eb9538fb n-072.md cites T-533's two evidence entries and packet with a "Pending house adoption, 27 December 2026" paragraph (check_certificate_citations), LATER_PENDING_REPORTS[(72, T-532)], VERIFIERS.md and RESULTS.md; 94fcf33175 the record names 76eb9538fb; d2344ce6fb re-pins DATA_REVISION to 76eb9538.
+
+The adoption of 28 December takes 72 off PENDING_ADOPTION, drops LATER_PENDING_REPORTS[(72, T-532)] and the test's staging expectations, moves the pending paragraph into history, and rebases or reapplies lane-ac-adopt-1228 (conflicts expected in n-072.md, results.yaml, result-requests.yaml and the think-307l README).
+
+Checks at d2344ce6fb: packing-validate --records passes 54 of 54; check_results, check_requests, release_pin --check, upper_bound_houses check --n 72, regularized_drawings --check, default_drawings --check and --check-state --base-ref origin/main, flip_regularization --check, select_houses --check (72 staged, T-533 under think-vaoh) and adopt_houses --check (82 at their houses) pass; check_release_impact --baseline-ref origin/main and release_records check pass. Tests: test_register_candidates, test_first_party_house_writer, test_house_adoption, test_first_party_house_selection, test_bead_tree, test_check_requests, test_check_standing, test_recent_results, test_result_status, test_upper_bound_reports_1467 pass (the three adoption tests that failed on the staging re-run pass after the fixes).
+
+test_overview: 493 passed, no setup errors, on the staging tree. So the 7 setup errors lane AC saw came with the uncommitted adoption, not with this container; not run at 88d96ead31 to save compute. The 28 December adopter should run test_overview on the adoption.
+
+Measurement: compare_paper_renders at 2f9e09a857 against 4c4183d3ec, 14 changed non-test inputs swapped in: three papers byte-identical (43 files each); the explainer deterministic (55 files) and different only in its register totals, 532 to 533 results and 34 to 35 apparently new. Compute: about 49 CPU-minutes, over the 20 asked; test_overview alone took 14 and the two records runs 11.
