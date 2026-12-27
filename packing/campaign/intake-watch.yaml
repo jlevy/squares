@@ -5602,3 +5602,22 @@ repositories:
       diff --stat` and `git diff --name-status` from c3952fc and from d0f86062, `git
       rev-parse` of the trees and `git show` of the changed scripts, results/README.md and
       the ends of results/lean-full.txt; nothing retained, nothing run.
+  # The daily intake pass of 27 December 2026 (coord-1225, under the epic think-sy2r): the
+  # read of main after #1338.
+  - url: https://github.com/jlevy/squares
+    read_through: 8df48af792d2f0117776513e3a7d5136853d36e7
+    read_on: '2026-12-27'
+    note: >-
+      Main through #1338: the 92 commits past the 9c71cc82 read. One is #1457, merged at
+      02:00:17Z on 26 December, the records of this pass's stage 7 for #1456. The rest are the
+      owner's five merges of 18:17:11Z to 18:17:14Z on 26 December: #1274, the plan for
+      asymptotics, general theorems and a dual-frontier survey; #1335, which enriches
+      packing/frontier/asymptotic-waste-bounds.yaml and adds general-theorems.yaml and
+      open-questions.yaml with their schemas; #1336, the asymptotics.html page and its
+      figures; #1337, the research survey, tutorials and learning documents; and #1338, which
+      credits asymptotic and general theorems on contributor profiles. Together 93 files past
+      #1457, most of them under packing/devtools and packing/tests, with five no-public-change
+      records. None changes results.yaml, evidence.yaml or result-requests.yaml, and none
+      reports a result from outside the project. Nothing to import; the new registers are what
+      today's lanes map new asymptotic and general claims against. Read by `git log` and `git
+      diff --stat` from 9c71cc828f to 8df48af792.
