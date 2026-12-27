@@ -1266,10 +1266,12 @@ def frontier_markdown(
             "carry claim-only Kaggle reports falling back to canonical grid "
             f"witnesses—and verified universal lower bounds through $n = {available_math}$). "
             f"For $n$ from {len(cases) + 1} to {available_max_n:,} the lower bounds leave out "
-            "five registered theorems that are stronger at some counts, "
+            "10 registered theorems that are stronger at some counts, "
             "[T-395](result/t-395.html), [T-441](result/t-441.html), "
-            "[T-454](result/t-454.html), "
-            "[T-458](result/t-458.html) and [T-462](result/t-462.html), so the gaps shown "
+            "[T-454](result/t-454.html), [T-458](result/t-458.html), "
+            "[T-462](result/t-462.html), [T-540](result/t-540.html), "
+            "[T-541](result/t-541.html), [T-542](result/t-542.html), "
+            "[T-543](result/t-543.html) and [T-544](result/t-544.html), so the gaps shown "
             "there can be larger than the known ones."
         )
     else:

@@ -331,19 +331,27 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The three newest S5 items lead the box: Poojan Vachharajani's reported Lean 4 proofs
-    # of s(43) = 7 and s(248) = 16 (T-530/T-531 at V0/C0, 25 December), then the first two
-    # of 23 December, Joost de Winter's audited s(30) = 6 proof T-464 at V3/C2 and FFMeat's
-    # reported Lean 4 s(28) proof T-465 at V0/C1. Earlier S5 items, the same author's
-    # s(38) and infinite-family proofs T-466/T-467 among them, stay in the archive.
+    # The three newest S5 items lead the box: Wave 6 PR 1's confirmed Lean 4 milestones
+    # at n = 17, 19, and 28 (T-465, T-534..T-539, 27 December), Poojan Vachharajani's
+    # reported Lean 4 proofs of s(43) = 7 and s(248) = 16 (T-530/T-531 at V0/C0, 25
+    # December), and Joost de Winter's audited s(30) = 6 proof T-464 at V3/C2 (23
+    # December). Earlier S5 items, including FFMeat's initial s(28) report T-465 and
+    # Vachharajani's s(38) and infinite-family proofs T-466/T-467, stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
+        "wave6-pr1-lean-formalizations-t465-t537-t538",
         "vachharajani-t530-t531-s43-s248-lean",
         "de-winter-t464-s30-audited",
-        "ffmeat-t465-s28-lean-reported",
     ]
+    w6pr1 = cards["wave6-pr1-lean-formalizations-t465-t537-t538"]
+    assert 'datetime="2026-12-27"' in w6pr1
+    assert "T-465" in w6pr1
+    assert "T-537" in w6pr1
+    assert "T-538" in w6pr1
+    assert "V3/C2" in w6pr1
+    assert "V3/C3" in w6pr1
     s43 = cards["vachharajani-t530-t531-s43-s248-lean"]
     assert 'datetime="2026-12-25"' in s43
     assert "T-530" in s43
@@ -353,7 +361,7 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     assert 'datetime="2026-12-23"' in s30
     assert "T-464" in s30
     assert "V3/C2" in s30
-    s28 = cards["ffmeat-t465-s28-lean-reported"]
+    s28 = archive_cards["ffmeat-t465-s28-lean-reported"]
     assert 'datetime="2026-12-23"' in s28
     assert "T-465" in s28
     assert "V0/C1" in s28

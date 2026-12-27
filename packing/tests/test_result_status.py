@@ -672,6 +672,9 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         # Wave 4 Stage 5 (20 December 2026): T-382 promoted to V3/C3 (#1132 / #1355)
         # closes n = 31 at s(31) = 6, superseding T-379.
         "T-379",
+        # Wave 6 PR 2 (27 December 2026): T-552 (#1463) and T-553 (#1468) supersede
+        # T-468 on all three of its reported counts (n = 29, 41, 42).
+        "T-468",
         # Historical literature backfill (24 December 2026, think-pz9e): superseded
         # pre-project finite-case lower and upper bounds.
         "T-483",
@@ -877,11 +880,15 @@ def test_a_superseding_report_is_named_as_one() -> None:
     record = records.results["T-044"]
     (mark,) = view.supersessions(record, view.standing(record, records), records)
     assert "T-440" in mark.by
-    # Li's reported optimality claim at n = 26 (T-384, V0/C1) and Yubin Kim's reported
-    # lower bounds at n = 29, 41, 42 (T-468, V0/C1) hold their cases' reported lanes.
-    assert mark.reported == frozenset({"T-384", "T-468"})
+    # Li's reported optimality claim at n = 26 (T-384, V0/C1), Karakus's reported
+    # lower bound at n = 40 (T-551, V0/C0), FFMeat's reported optimality claim at
+    # n = 29 (T-552, V0/C0), and Bailey's reported lower bounds at n = 41, 42
+    # (T-553, V0/C0) hold their cases' reported lanes.
+    assert mark.reported == frozenset({"T-384", "T-551", "T-552", "T-553"})
     assert "T-384 (reported)" in mark.words()
-    assert "T-468 (reported)" in mark.words()
+    assert "T-551 (reported)" in mark.words()
+    assert "T-552 (reported)" in mark.words()
+    assert "T-553 (reported)" in mark.words()
     assert "T-440 (reported)" not in mark.words()
     reported = {**records.results["T-440"], "confirmation": "C1"}
     before = dataclasses.replace(records, results={**records.results, "T-440": reported})
@@ -889,7 +896,7 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert mark.reported == {
         result for result in mark.by if before.results[result]["confirmation"] in ("C0", "C1")
     }
-    assert mark.reported == {"T-440", "T-384", "T-468"}
+    assert mark.reported == {"T-440", "T-384", "T-551", "T-552", "T-553"}
     assert "T-440 (reported)" in mark.words()
     assert "T-391 (reported)" not in mark.words()
     other = records.results["T-037"]
