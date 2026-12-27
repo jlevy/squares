@@ -1,0 +1,18 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issues 1461, 1466 and 1468 in packing/campaign/result-requests.yaml with triage
+  pending (lane-r-1227, under think-sy2r): Joost de Winter's lower bounds at 673 counts
+  from 102 to 1000, Ender Bailey's s(42) ≥ 6.95 and s(41) ≥ 6.90 with the earlier s(42) ≥
+  6.94 folded, and Jacob Budnitz's further certificate of s(354) = 19 with his question of
+  credit and priority, each with its import and answer bead (think-rgn5, think-qnhe,
+  think-lk13), and moves last_reviewed to 27 December. Registers no result, changes no
+  other triage state, rung, register field or claim status, and modifies no paper content
+  or layout. The paper keeps its current version (v0.2.7). The survey's render reads this
+  file for its counts, and the change has not yet been measured with
+  compare_paper_renders.

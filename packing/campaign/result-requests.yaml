@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-25'
+last_reviewed: '2026-12-27'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -61036,3 +61036,480 @@ issues:
     source is pinned and not retained, nothing has been checked here, and the order of the 759 against #1418's (think-d0nk), the order against Kaggle scores without public coordinates, credit for packings built on
     public ones, the kind, the licences and retention, and the path into the n = 325 to
     1024 partition are the owner's (think-yvvo).
+- number: 1461
+  title: 673 raised lower bounds between n = 102 and n = 1000
+  author: JoostdeWinter
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports lower bounds s(n) ≥ L at 673 counts from 102 to 1000, each
+    above the best public value he found on 26 December 2026, by weights on small cells and
+    on lines, 62 of them patterns that repeat along the walls and give 513 of the bounds by
+    whole periods, checked by one exact integer program, in the folder
+    lower_bounds_dec26_walls of JoostdeWinter/square-packing at
+    d195a28736859a7d4ecf3ee71029f51f2d2808e1 (MIT), with Claude Opus 5.6 named for the
+    work. Triage is pending: nothing is retained, run or registered.
+  read_through: '2026-12-26T10:01:25Z'
+  results:
+  - key: lower-bounds-673-counts-102-to-1000
+    claim: >-
+      s(n) ≥ L at 673 counts, 147 from 102 to 315 and 526 from 327 to 1000, with the sides
+      bounds.csv gives (from s(102) ≥ 10.40785 to s(1000) ≥ 31.7224), for unit squares
+      rotated freely: on a board of side L a nonnegative weight on small cells and on
+      horizontal and vertical segments is claimed to give every closed unit square in the
+      board, at any position and angle, at least T, with a total below nT, so that by the
+      scaling step of PROOF.md n unit squares fit in no smaller board. 62 of the weights
+      repeat with period 1 along the walls, so one check on a base board is claimed to cover
+      every board longer by whole periods; they give 513 of the bounds and are stated to
+      apply beyond n = 1000 as well. The other 160 counts, from 102 to 411, have boards of
+      their own. verify.py checks the digests, the patterns and the totals in exact integers
+      and covers all positions and angles on 222 boards with src/check.cpp.
+    source: body
+    not_registered: >-
+      Triage is pending. The folder is pinned and not retained, and no program in it has
+      been run here. Its one checker, src/check.cpp, extends the checker of #1454, which has
+      not been audited here, and whether a result resting on a coverage checker outside Lean
+      is registered before that checker is audited is the owner's question (think-6vw5). The
+      kind and scope of one entry for 673 counts, 526 of them beyond 324, the relation to the
+      earlier bounds at the same counts, among them the unregistered rows of #1290, and the
+      credit are the owner's too (think-rgn5).
+    queued: true
+    bead: think-rgn5
+  beads: [think-rgn5]
+  answer_bead: think-rgn5
+  replies: []
+  close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-rgn5, lane-r-1227,
+    under think-sy2r and coord-1225). The issue had no comment when read at 01:57Z, and
+    this lane added the intake label at 02:09Z. No case label exists for these counts, and
+    none was made. The account JoostdeWinter (user id 31475448, author association NONE)
+    gives the credit name Joost de Winter.
+
+    The pin. The issue links the folder at tree/main of
+    https://github.com/JoostdeWinter/square-packing, whose head by `git ls-remote` at
+    01:59Z on 27 December 2026 was d195a28736859a7d4ecf3ee71029f51f2d2808e1 (10:00:06Z on
+    26 December, "Add 673 lower bounds between n = 102 and n = 1000", no co-author
+    trailer), the folder's only commit, 79 seconds before the issue was opened. It adds 232
+    files and nothing outside the folder, 4,841,072 bytes: LICENSE (MIT, Joost de Winter),
+    PROOF.md, README.md, SHA256SUMS, bounds.csv (673 rows), verify.py (133 lines),
+    src/check.cpp (401 lines), tests/damage.py, tests/larger_board.py, tests/probe.cpp and
+    222 witness files of 4,725,018 bytes. All 231 lines of SHA256SUMS hold against a copy
+    of the pin (`sha256sum -c`). Read: the README, PROOF.md and bounds.csv. Nothing
+    retained, built or run.
+
+    What the folder claims, as stated and not checked. Each bound reads s(n) ≥ L, not a
+    strict bound. bounds.csv gives n, the side, the earlier bound, the gain, the side of the
+    checked board and m, the number of added periods, the side being their sum; each board's
+    first line gives its side in units of 10⁻⁹, so each printed side, of at most five
+    decimals, is exact. 511 counts use a pattern with m from 1 to 15, and 162 use a checked
+    board as it is (m = 0), the 160 own boards from 102 to 411 and two base boards at 443
+    and 444. PROOF.md states the counting argument with the scaling step; the lemma that a
+    pattern periodic between depth c and L₀ − c, with L₀ ≥ 2c + 1 + √2, serves every board
+    L₀ + m, with the total C_m = C₀ + 2mS + m²Q checked in integers against nT; the
+    reduction to centres in a quarter and slopes in [0, 1]; boxes, interpolation and the
+    error terms for lines and for area, with a separate treatment of slopes below 2⁻²⁰;
+    and arithmetic in 64- and 128-bit integers, the error term E computed in floating
+    point and enlarged. The README gives the run of verify.py as 14 minutes on two cores and
+    27 minutes of processor time, and names tests/damage.py, which refuses damaged
+    patterns, tests/larger_board.py, which builds a longer board and checks it directly,
+    and tests/probe.cpp, which compares the program's bounds with the weight in random
+    squares. The search used floating point and is stated to have no role in the proof.
+    There is no second checker. The issue's per-k table agrees with the README's; its 22
+    ranges hold 716 counts, of which 43 have no new bound (101, 226 to 228, 257, 290 to
+    294, 325, 326, 362, 363, 401 to 403, 442, 445, 485, 530, 531, 577 to 579, 626 to 628,
+    677, 678, 730, 731, 785, 786, 842 to 844, 901 to 903 and 962 to 964). The statement that
+    the patterns apply beyond 1000 names no count and no bound, so nothing beyond 1000 is
+    entered.
+
+    Against main at 8df48af792, as facts. Up to 324, `devtools.lower_bound_claims` on the
+    147 claims, transcribed from bounds.csv into a scratch input and not retained, finds
+    every one above both lower lanes of its case record and above the monotone floor: 147
+    new. Both lanes there are de Winter's own, T-440 at 138 counts, T-457 at 8 and T-441
+    at 1; the gains over the stronger lane run from 0.00073842 to 0.03733123, median
+    0.01465918. The issue's earlier bound is that lane at 146 counts; at 315 it is #1453's
+    s(315) > 73467/4096 = 17.936279296875 (de Winter, registration held on think-jpdt),
+    which the claim s(315) ≥ 17.94652 exceeds. From 327 to 1000, where
+    `devtools.lower_bound_claims` reads no case record, by a scratch comparison with the
+    lanes of `devtools.assemble_n1024_lower_bounds` on main: all 526 counts are open,
+    both lanes there are Hosono's closed form T-180, and every claim is above it, by
+    0.0551 to 0.1545, median 0.0846. The issue's earlier bound is above T-180 at all 526.
+    Register entries scoped to these counts and not shown there: T-454 (de Winter) at 88
+    of its 100 counts, where the earlier bound is T-454's at all 88 and every claim exceeds
+    it, by 0.0003 to 0.0358, median 0.0140; T-441 (de Winter) at 352, 391 and 432; T-458
+    (de Winter) at 891 and 952; and T-462 (cyanseek) at 832, 891 and 952. At 775, 832,
+    891, 951 and 952 the earlier bound is #1421's (de Winter, triage pending on
+    think-pryh): 27.96, 28.96, 29.96, 30.9478 and 30.96 against 27.936310, 28.948510,
+    29.954990, 30.918410 and 30.959440. No other open report states a bound at these
+    counts: the exact values claimed at k² − 8 (#1399, #1405, #1416, #1424, #1444 and
+    #1447) are at counts outside the 673, and #1450's family starts at 1015. By the
+    triage table this is one new entry whose scope covers the counts it raises, and each
+    earlier entry keeps its claim.
+
+    Against #1290 and #1434, as facts. #1290 (de Winter, closed on 20 December) states a
+    bound at every one of the 673 counts in lower_bounds_dec16/best.csv, unchanged since
+    9547af0; its rows beyond 324 were closed without a replay and are not registered. Each
+    claim here is above #1290's row at its count: by 0.00491 to 0.05990, median 0.0319, at
+    the 526 counts beyond 324, where the issue's earlier bound is #1290's row at 428. #1434
+    (de Winter, 24 December, not in this record; draft pull request 1437 carries it, and
+    this lane did not touch it) asks for #1290's rows at 457 counts from 442 to 1000 to be
+    registered. This issue raises 433 of those 457 counts above #1290's row; the other 24
+    (442, 445, 485, 530, 531, 577 to 579, 626, 627, 677, 678, 730, 785, 786, 842 to 844,
+    901 to 903 and 962 to 964) have no bound here. Of this issue's 526 counts beyond 324,
+    93 are outside #1434's list: the 88 of T-454's scope and #1421's five.
+
+    The programs. verify.py drives src/check.cpp, which the README says takes the estimates
+    for the lines and the structure of the program from lower_bounds_dec22_lines (#1454)
+    and lower_bounds_dec18 (#1325). Against lower_bounds_dec22_lines/src/check.cpp at the
+    same commit (299 lines), `diff` gives 140 lines added and 38 removed, the area density
+    being new here. #1454's checker has not been audited or run here, and its registration
+    is held on think-md5c for the owner's question of think-6vw5; this one is in the same
+    position.
+
+    Credit as stated: the README, "Claude Opus 5.6 (Anthropic) did the work under the
+    direction of Joost de Winter"; the issue, "Joost de Winter. Claude Opus 5.6 (Anthropic)
+    did the work. The extension by whole periods comes from #1290 and the estimates for
+    lines from #1325 and #1454"; the README adds Poojan Vachharajani's periodic sections
+    of #1261 and Hosono, Karakuş and the project's contributors for the weighted sets.
+
+    Pricing, from the folder's figures: verify.py, 27 minutes of processor time for all
+    673 counts, about 0.45 CPU-hours, with the damage and larger-board tests; a computation
+    in CPU-minutes, not run at triage. A clean-room recomputation of the totals C_m < nT is
+    a W7 slice with no tool yet, and no first-party checker here decides the coverage of a
+    mixed area and line measure at every angle. Retention is about 4.8 MB.
+
+    Why stages 2 and 3 were not taken here: the registration of #1454 by the same author,
+    with the checker this one extends, waits on think-6vw5, and so does this; and the scope
+    beyond 324 and the relation to #1290's rows, which #1434 asks to register, are the
+    owner's.
+
+    Open for the owner in think-rgn5, not decided: whether these bounds are registered
+    before src/check.cpp is audited (think-6vw5); the kind and scope of one entry for 673
+    counts, 526 beyond 324, against T-440, T-441, T-454, T-457, T-458 and T-462, which keep
+    their claims; what is recorded of #1290's unregistered rows at the 433 counts of
+    #1434's list that this raises, with #1434 carried by pull request 1437; the order at
+    315 against #1453 (think-jpdt) and at 775, 832, 891, 951 and 952 against #1421
+    (think-pryh), both the same author's; the credit, with Claude Opus 5.6 named for the
+    work; and retention of the folder and its licence.
+- number: 1466
+  title: 's(42) ≥ 6.94 and s(41) ≥ 6.90: computer-assisted lower bounds: registration request'
+  author: ender-bailey
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Ender Bailey reports s(42) ≥ 6.94 and s(41) ≥ 6.90, and in a comment three hours later
+    s(42) ≥ 6.95, by 45 marks with three and four of them unused, 3,611 and 37,526 cases
+    each closed by two programs that share no code, one in C++ with integers rounded
+    outwards and one in Python with Numba in floating point with a safety margin, in
+    ender-bailey/square-packing-results at 7780952924a220e965e23cc7fabf70193699a4f8 and
+    2f6a42edcf2ed01d38cdf53ca69198f3494ab9f8 (MIT), with Claude Opus 5.6 disclosed as
+    having written the programs, run them and written the text. Triage is pending: nothing
+    is retained, run or registered.
+  read_through: '2026-12-26T22:40:00Z'
+  results:
+  - key: s42-lower-bound-6.95
+    claim: >-
+      s(42) ≥ 6.95 for unit squares rotated freely: 45 marks are placed so that every unit
+      square in the container contains one, each square owns the mark nearest its centre,
+      so three marks are unused, and each of the 3,611 cases up to reflection is closed at
+      side 6.95 by check43/look42.cc, in integers rounded outwards (334,505 steps, 10.6
+      CPU-hours), and by scripts/finer_marks.py, in floating point with a safety margin
+      (202,476 steps, 20.9 CPU-hours), with the outcomes in results/n042-side-6.95.csv.
+    source: https://github.com/jlevy/squares/issues/1466#issuecomment-8105152090
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and no program has been
+      run here. Whether a result resting on search programs outside Lean is registered
+      before they are audited is the owner's question (think-6vw5); the replay, about 31
+      CPU-hours for both programs by the source's figures, whether a floating-point second
+      program counts as a second check, the relation to Yubin Kim's earlier bound at 42 by
+      45 marks (T-468) and the credit are the owner's too (think-qnhe).
+    queued: true
+    bead: think-qnhe
+  - key: s41-lower-bound-6.90
+    claim: >-
+      s(41) ≥ 6.90 for unit squares rotated freely, by the same 45 marks with four unused:
+      each of the 37,526 cases up to reflection is closed at side 6.90 by check43 (58
+      CPU-hours) and by src/marks (90 CPU-hours), with the outcomes in
+      results/n041-side-6.90.csv.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and no program has been
+      run here. The owner's questions are those of the bound at 42, with a replay of about
+      148 CPU-hours for both programs by the source's figures, and Yubin Kim's earlier bound
+      at 41 (T-468) (think-6vw5, think-qnhe).
+    queued: true
+    bead: think-qnhe
+  - key: s42-lower-bound-6.94
+    claim: >-
+      s(42) ≥ 6.94, the issue's first bound at 42, by the same cases closed at side 6.94 by
+      check43 (26 CPU-hours) and by src/marks (35 CPU-hours).
+    source: body
+    not_registered: >-
+      Superseded by the author's own s(42) ≥ 6.95 in the comment of 22:40:00Z on 26
+      December, before anything was reviewed or run here, so it is folded into that result
+      and gets no replay of its own.
+    queued: false
+  beads: [think-qnhe]
+  answer_bead: think-qnhe
+  replies: []
+  close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body and the author's comment of
+    22:40:00Z on 26 December (issuecomment-8105152090) (think-qnhe, lane-r-1227, under
+    think-sy2r and coord-1225). The issue had that one comment when read at 01:57Z, and
+    this lane added the intake label at 02:09Z. No case label exists for 41 or 42, and
+    none was made. The account ender-bailey (user id 280516493, author association NONE)
+    gives the credit name "Ender Bailey using Claude Opus 5.6". The same account opened
+    #1467 three seconds after this issue, on the packing of 72 at the same commit, which
+    this entry does not take in.
+
+    The pins. The body names 7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z on 26
+    December, "Bounds for 41 and 42 unit squares, a packing of 72, and the programs to
+    check them", with a Co-Authored-By trailer naming Claude Opus 5.6), the repository's
+    first commit: 29 files, 2,386,231 bytes, with no checksum file. The comment names
+    2f6a42edcf2ed01d38cdf53ca69198f3494ab9f8 (21:19:34Z, "Raise the bound for 42 unit
+    squares to 6.95", the same trailer), which adds check43/look42.cc (797 lines) and
+    results/n042-side-6.95.csv and changes the README, .gitignore and
+    results/check_tables.py: 31 files, 2,547,281 bytes. The head by `git ls-remote` at
+    01:59Z on 27 December 2026 was e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z), six
+    commits past 2f6a42e, which add a Lean check of the packing of 72, packings of 1,130,
+    1,198, 1,268, 1,340, 1,341, 1,415 and 1,416 squares and credit changes, and touch
+    nothing under check43/, src/marks/, scripts/ or results/; neither the issue nor the
+    comment reports them, and this entry does not take them in. The repository is not a
+    watched one. LICENSE is MIT in Ender Bailey's name, and LICENSE.de-Winter is Joost de
+    Winter's MIT notice for the adapted parts. Read: the README and src/marks/PROOF.md at
+    both pins, the headers of check43.cc and look42.cc, and the column sums of the 6.95
+    table. Nothing retained, built or run.
+
+    What the source claims, as stated and not checked. PROOF.md states the argument for 43
+    squares, "`check-marks 6.95` shows that 43 unit squares do not fit in a square of side
+    below 6.95", and that with --squares 42 three marks are unused (14,190 triples in 3,611
+    cases) and with 41 four (148,995 sets in 37,526 cases); the scaling step that separates
+    the squares; owners by the mark nearest the centre in the sides' larger distance; 64
+    angle bins with a convex polygon of possible centres per tile and bin; the line rule
+    that seven separate tiles cannot each cut length 1 from a line shorter than 7; the pair
+    rule between grid angles; and a rounding argument with every rule weakened by 10⁻⁸ for
+    the floating-point program. check43/cover43.py is stated to prove the mark claim in
+    exact arithmetic, results/check_tables.py that no case is missing, and
+    check43/controls43.py that the known packings of 37 to 41 squares are not refuted. The
+    tables record outcomes, "To check a case, run it again." Shared by the two programs, as
+    stated: the marks, the cases and the two rules, so that "an error in that argument
+    would affect both", and the author of the second had read the first. Not done, as
+    stated: no outside review, no formal proof, a rounding argument and not exact
+    arithmetic for the second program, the compilers and computers trusted. The sums of the
+    6.95 table's CPU columns, 37,994 and 75,195 seconds, agree with the 10.6 and 20.9
+    CPU-hours the comment states.
+
+    The programs, as facts. check43.cc (674 lines) and look42.cc name as their source
+    s31_chords_dec20/check.cc of JoostdeWinter/square-packing at 8ae6f7c, whose blob there,
+    ff7d566, is the 619-line check.cc at a51d037 that the stage 4 review of #1355 audited
+    (T-459); against it check43.cc has 142 lines added and 87 removed by `diff`, and
+    look42.cc is check43.cc with another choice of splits by its header. The issue credits
+    the code to de Winter's #1330. src/marks and scripts/finer_marks.py are new. Neither
+    program has been audited or run here.
+
+    Against main at 8df48af792, as facts. At 42 the verified lower lane is 55/8 = 6.875
+    (T-438, Karakuş) and the reported lane 69/10 = 6.9 (T-468, Yubin Kim, V0/C1, from
+    #1373), and the upper bound is 7 on both lanes; s(42) ≥ 6.95 is above both lower
+    lanes, by 0.075 and 0.05, and below 7. At 41 the verified lower lane is
+    21262232997/3125000000 = 6.80391455904 (T-440) and the reported lane 137/20 = 6.85
+    (T-468), and the upper bound 6.92669309446881; s(41) ≥ 6.90 is above both lower lanes,
+    by 0.0961 and 0.05, and below the packing. T-468 reports Kim's strict bounds by 45-mark
+    covers with three and four marks omitted, in the same 3,611 and 37,526 classes, and
+    stays at V0/C1 for its licence; #1373 is held for the owner and this lane did not touch
+    it. At 43, s(43) ≥ 6.95 follows by monotonicity, as PROOF.md states it; there the
+    verified lane is 6.94363044577 (T-441) and the reported lane 7 (T-530), so it is above
+    the one and below the other, and by the triage table the parent's scope would cover
+    it. No other open report states a lower bound at 41 or 42.
+
+    The update. The comment raises 42 from 6.94 to 6.95 three hours after the issue,
+    before any stage 4. By the runbook's rule for a same-author supersession before stage
+    4, the 6.94 bound is folded into the 6.95 one and gets no replay of its own; the 6.94
+    tables stay in the repository.
+
+    Pricing, from the source's figures: at 42, 10.6 CPU-hours for look42.cc and 20.9 for
+    finer_marks.py; at 41, 58 for check43 and 90 for src/marks. Each is a computation in
+    CPU-hours, which this pass, with no compute cap set, does not start. Cheap: cover43.py
+    and the mark claim, check_tables.py, the controls, and a reading of both programs and
+    PROOF.md. No maintained tool here decides a mark case.
+
+    Why stages 2 and 3 were not taken here: the programs are outside Lean and unaudited
+    (think-6vw5), the replay is measured in CPU-hours, and the relation to T-468, whose
+    issue is held for the owner, and the credit are the owner's.
+
+    Open for the owner in think-qnhe, not decided: whether these bounds are registered
+    before the programs are audited (think-6vw5); the replay plan, about 31 CPU-hours at 42
+    and 148 at 41, and whether a floating-point second program that shares the argument
+    counts as a second check; the relation to T-468's bounds at 41 and 42 by the same
+    45-mark case structure, whose issue is held; the credit, "Ender Bailey using Claude
+    Opus 5.6", with de Winter's line search and code, Wolfram Bentz's marks, wlo2's unused
+    marks and lines, Mira Cult's overlap rule and Kim's earlier use of 45 marks named, and
+    the programs, searches and text by Claude Opus 5.6; and retention of the source and its
+    licences.
+- number: 1468
+  title: s(354) = 19 — historical attribution and certificate registration request
+  author: budnitzjacob-design
+  opened: '2026-12-26'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Jacob Budnitz asks for his certificate of s(354) ≥ 19, a measure on line segments of
+    the side-19 board checked by two exact integer programs adapted from Joost de Winter's
+    of 18 December, to be reviewed and added to the history of n = 354, and asks whether
+    that history should credit him with the earliest documented certificate, its commit
+    being dated 00:16:58Z on 19 December 2026, before the commits behind T-442 and T-444.
+    The source is budnitzjacob-design/portfolio at
+    df5bb6e5c61c2cc5902334332bb1736ff25d170e, with OpenAI Codex disclosed. The record
+    holds s(354) = 19 as T-442 (de Winter) and T-444 (Vachharajani). Triage is pending:
+    nothing is retained, run or registered.
+  read_through: '2026-12-26T22:39:21Z'
+  results:
+  - key: n354-line-charge-certificate
+    claim: >-
+      s(354) = 19, the upper bound from the 19 by 19 grid less seven cells and the lower
+      bound by a nonnegative measure on the horizontal and vertical segments of length 1/10
+      of the side-19 board (charges/354/lines.txt and its transpose), of total mass
+      353,807,050,660 in units of 10⁻⁹, under which every closed unit square in the board is
+      claimed to receive at least 999,461,168, so that 354 squares would need 2,202,812 more
+      than the board holds; checked by src/charges.cpp (56,700 roots, 6,254,806 nodes) and
+      by src/replay.cpp through lineproof.py --cross (259,200 roots, 13,032,472 nodes), in
+      exact integers, with the geometric reduction a written argument and no Lean proof.
+    source: body
+    not_registered: >-
+      Triage is pending. The source is pinned and not retained, and no program has been run
+      here. The record holds s(354) = 19 as T-442 (Joost de Winter, from #1330) and its Lean
+      formalization T-444 (Poojan Vachharajani, from #1331), and this is a further
+      certificate of that value. Its kind, whether it is registered before the checkers are
+      audited at the limits raised here (think-6vw5), the credit and priority the issue
+      asks about, and the licence of the new weights are the owner's (think-lk13).
+    queued: true
+    bead: think-lk13
+  asks:
+  - what: >-
+      Credit Jacob Budnitz in the history of n = 354 with the earliest documented
+      certificate of s(354) ≥ 19, or, while priority is unresolved, give it a dated entry
+      with priority marked pending review, keeping T-442 and T-444
+    state: queued
+    source: body
+    bead: think-lk13
+    note: >-
+      Credit and priority between this certificate and the reports of #1330 and #1331 are
+      the owner's question, and nothing is decided here.
+  beads: [think-lk13]
+  answer_bead: think-lk13
+  replies: []
+  close_when: >-
+    The record gives the certificate's disposition and the answer on credit and priority,
+    and a reply records both on GitHub.
+  notes: >-
+    Entered at triage on 27 December 2026 from the issue body (think-lk13, lane-r-1227,
+    under think-sy2r and coord-1225). The issue had no comment when read at 01:57Z, and
+    this lane added the intake label at 02:09Z. No case label exists for 354, and none was
+    made. The account budnitzjacob-design (user id 274722845, author association NONE)
+    gives the credit name Jacob Budnitz with https://jacobbudnitz.com/mathematics/square-354;
+    #1468 is the only issue the account has opened here, and nothing in this repository
+    named the account, the repository or the name before it.
+
+    The pin is the issue's: https://github.com/budnitzjacob-design/portfolio at
+    df5bb6e5c61c2cc5902334332bb1736ff25d170e ("Prove 354 unit squares require side 19
+    with exact line charges"), authored and committed 2026-12-18T19:16:58-05:00, that is
+    00:16:58Z on 19 December 2026, by Jacob Budnitz under a local machine address. It is an
+    ancestor of the head fb296cab7ff1ffe2f063d5d9fb42a88380213426 (00:44:38Z on 27
+    December) by `git ls-remote` at 01:59Z, and no later commit changes
+    manuscripts/square-354.pdf, manuscripts/sources/square-354.zip or
+    mathematics/square-354/index.html. The commit changes 12 files of the author's site;
+    the result is the paper (74,784 bytes, SHA-256
+    710988c49e51049df99da1900b48901575e78ed3a7269660932d13cf3d0a81b9) and the source ZIP
+    (136,044 bytes, SHA-256
+    644c71a630967256e4ad1109f215e9104aac1ae77799b59a28d2a8222554d2df), of 30 members:
+    README.md, LICENSE, credits/, src/charges.cpp, src/replay.cpp, charge.py,
+    lineproof.py, charges.csv, charges/354/ (lines.txt, points.txt, selectors.txt),
+    CHARGES.md, SOURCES.md, square.tex, mass.tikz, twitter.tex and replay.txt. The ZIP's
+    LICENSE is the MIT licence in Joost de Winter's name, credits/ holds the notices of the
+    upstream work, and the repository has no licence file at its root; no licence is
+    stated for the new weights. The digests that charges.csv gives for the three
+    certificate files hold. Read: the issue, the paper, README.md, replay.txt,
+    charges.csv, credits/PROVENANCE.md and SOURCES.md. Nothing retained, built or run.
+
+    What the source claims, as stated and not checked. The paper, "354 unit squares
+    require side 19" by Jacob Budnitz, "Compute sponsored by Luminal", dated December 18,
+    2026 (and so is tools/math_publication_dates.json's entry for square-354), gives
+    Theorem 1, s(354) = 19: the grid for the upper bound, and for the lower the scaling of
+    centres by 19/L with the closed squares kept disjoint, and Lemma 2 (computer-assisted),
+    that the measure has total mass 353,807,050,660 and gives every closed unit square in
+    [0, 19]² at least 999,461,168. The weights start from de Winter's array for 317
+    squares, reflected onto the larger board, with the central weights varied under
+    linear constraints from trial squares and unresolved boxes, the cost falling by
+    91,097,660. The check follows de Winter's chord bounds, with both programs checking
+    nonnegativity, the two axial symmetries and the total, and both runs also passing with
+    undefined-behaviour checks (replay.txt). It cites de Winter's table, s(354) >
+    18.963459707 (#1290), and his line certificates for 15 ≤ k ≤ 18 (#1325, T-439), and
+    neither #1330 nor #1331. The issue adds that both checks passed again from the pin in
+    5.65 s and 11.27 s, that both use the same measure and reduction with different
+    subdivisions, and that it makes no Lean claim. AI use, as stated: Jacob Budnitz
+    directed the investigation and set the verification standards; OpenAI Codex selected
+    the case, adapted and optimized the weights, ran the checks, reviewed prior work and
+    drafted the paper and the request.
+
+    The programs, as facts. src/charges.cpp, src/replay.cpp and charge.py differ from
+    those of lower_bounds_dec18 of JoostdeWinter/square-packing at 294c1eb0da only by a
+    comment line, "Adaptation for Budnitz: extend compile-time board and count limits to 20
+    and 393; no changes to coverage logic", and the limits (side ≤ 20 and at most 393
+    tiles where it was 18 and 324, and k ≤ 20 in charge.py's scale check);
+    lineproof.py, CHARGES.md and SOURCES.md are byte-identical. The dec18 charges.cpp and
+    replay.cpp are those the stage 4 review of #1325 audited in full and ran on T-439's
+    four exact values, by their SHA-256 prefixes 05bfeb3964cb32e4 and 7c71319bac3b57ff
+    there. The certificate is not de Winter's: charges/354/lines.txt (SHA-256
+    afe52e1a35c6…) differs from data/354/lines.txt (293d4c392b4e…) in
+    SquareMath-Integer-Proofs.zip of lower_bounds_dec19 at 8a1b4c4, the certificate behind
+    T-442 at 354; the selectors file is the same.
+
+    The record at 354, as facts. s(354) = 19 is T-442 (de Winter, kind optimality,
+    V3/C3, registered and published on 19 December 2026, from #1330), the case k = 19 of
+    s(k² − 7) = k for 19 ≤ k ≤ 33 by per-side line-charge certificates; and T-444
+    (Vachharajani, kind formalization, V0/C1, registered on 19 December, from #1331), a
+    Lean 4 proof of s(354) = 19, s(393) = 20 and s(434) = 21 at tag v1.3.0 of
+    pj-mathematician/square-packing-proofs. Both lanes of the published partition at 354
+    are T-442 and credit Joost de Winter. By the triage table a second certificate of a
+    value the record holds is a new simplification entry, or a formalization entry where a
+    proof assistant checked it; this one is not in a proof assistant.
+
+    The chronology, as facts. Budnitz's commit: 00:16:58Z on 19 December, a date the
+    committing machine sets; the repository's activity log, which would date the push, is
+    refused to this session, so when it became public is not known here, and the issue
+    says the timestamps "alone do not establish the first public release or discovery".
+    Vachharajani's 9f4b7a506a837d799104075f7ef4fee029b1aa19 ("k2minus7-cells (v1.2.0):
+    s(354) = 19, …") is dated 06:10:13Z on 19 December and is an ancestor of the v1.3.0
+    commit e544dcb (09:16:13Z) that T-444 pins. De Winter's
+    8a1b4c47b2d8bd736dc5dadb55a1b1f123b43673, which T-442 rests on, is dated 09:19:45Z.
+    #1330 was opened at 09:46:23Z and #1331 at 09:47:11Z on 19 December; this issue at
+    22:39:21Z on 26 December is the first time the certificate reached this repository.
+    The report-order rule decides upper bounds and does not order exact values; the credit
+    rules of epistemics.md state a parallel result's date beside the record's and read the
+    credit from the source.
+
+    Pricing, from the source's figures: the two checks take seconds (5.65 s and 11.27 s
+    with 8 jobs by the issue; replay.txt gives 12.79 s to 22.12 s), with a C++17 compiler.
+    Cheap: the replay, a reading of the diff of the three changed files against the
+    audited dec18 programs, and of the paper's argument. Retention is about 211 KB.
+
+    Why stages 2 and 3 were not taken here: the kind of a further certificate of a
+    registered value, the credit and priority the issue asks about, and the licence of the
+    new weights are the owner's, and whether the review of #1325 covers its checkers at
+    the raised limits bears on think-6vw5.
+
+    Open for the owner in think-lk13, not decided: whether and how the certificate is
+    registered, a simplification entry by the triage table or otherwise, and before or
+    after a replay and a review of the limits change; whether the audit of #1325 covers
+    charges.cpp and replay.cpp with their limits raised (think-6vw5); credit and priority
+    at 354, the commit dated 00:16:58Z on 19 December against Vachharajani's of 06:10:13Z
+    and de Winter's of 09:19:45Z, none of them dating a public release, with the reports
+    here on 19 and 26 December; whether a dated entry with priority marked pending review
+    is made; the credit line, with OpenAI Codex named for the case, the weights, the checks
+    and the paper and de Winter for the method and the programs; and retention, with no
+    licence stated for the new weights.
