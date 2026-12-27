@@ -63566,7 +63566,11 @@ issues:
     it (outputs.solved.routes.half_angle in its report.json.gz under
     packing/cases/regularized_drawings/think-307l-2026-12-27/), at V3/C3, S1; the confirming
     review is the import lane's own, not blind
-    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md). T-532 shrunk
+    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md), and its
+    stage 4 review, separately prompted, source-only and at maximum reasoning, accepts it
+    with minor changes and is listed first in T-533's reviews as adversarial
+    (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, its
+    programs under the batch's stage4-review/). T-532 shrunk
     to first contact gains 6.281e-40, so by option D the gain is new, and 73's ceiling is the
     grid, so it does not follow by monotonicity. It is one to one with T-532 under the
     identity, moving two squares beyond 1e-3, so the packing keeps Ender Bailey's credit and
