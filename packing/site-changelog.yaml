@@ -4700,6 +4700,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1481
+  title: "Daily intake pass of 28 December 2026: T-533 adopted at 72, the sweep's reads and #1467's comment"
+  merged_at: '2026-12-28T04:50:27Z'
+  base_ref: main
+  merge_commit: 19f942ef8506a6e9e063124382d05477d7ae1e67
 - number: 1478
   title: 'Wave 6 PR 2: register T-540..T-555 (beyond-horizon V3/C2 and A3 C/Lean)'
   merged_at: '2026-12-28T00:07:50Z'
@@ -5718,6 +5723,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1481
   - 1478
   - 1477
   - 1475
@@ -6038,6 +6044,11 @@ coverage:
     reason: 'S1: Registers T-533 at V3/C3, S1, the project’s exact re-solve of Bailey’s T-532 at 72,
       3.684e-14 below it and the same at 12 places, with its stage 4 review, and stages 72 for its
       adoption of 28 December 2026, which PR 1481 makes; it adopts nothing.'
+  - pull_request: 1481
+    reason: 'S1: Adopts T-533, the project’s regularization of Bailey’s packing at 72, as the house,
+      3.684e-14 below T-532, so the case page and its drawing follow; T-532 stays retained as an
+      earlier house. Also the sweep’s reads of three watched repositories and of main, and the
+      mapping of #1467’s new comment. S1, as T-533 is: its side prints as T-532’s does at 12 places.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'

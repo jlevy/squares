@@ -1,0 +1,19 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 of the daily intake pass of 28 December 2026 (coord-1225, think-vaoh under
+  think-sy2r), after pull request 1481 merged: packing/campaign/result-requests.yaml records
+  the follow-up reply on issue 1467 (issuecomment-8139957897), moves the issue's
+  read_through to it, adds a note, and corrects the entry's summary, which said the Lean
+  project was not built, to name T-536; no other entry changes. The survey links to this
+  file and states nothing it holds. Measured on the branch's tree against origin/main at
+  19f942ef85 with devtools.compare_paper_renders, swapping in main's copy of the file,
+  with the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM): the survey is
+  byte-identical across the three renders (43 files), so the disposition stands. The site
+  deploys continuously from main and needs no disposition (think-wdqo). No PDF is printed,
+  and the survey keeps its version, v0.2.7.
