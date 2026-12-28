@@ -2034,19 +2034,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-294.svg"
     },
     {
-      "attribution": "Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter, https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n295.cert at attachment-sha256:19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/4d6eee8452be668e85e58aa1da9be3ebe4be094e/n295_dec25/n295.yaml at 4d6eee8452be668e85e58aa1da9be3ebe4be094e",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         295
       ],
       "n": 295,
-      "path": "resources/web/geiserx-exact-1037-2026-11-22/source/rational/n295.cert.gz",
-      "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-22",
+      "path": "resources/web/de-winter-1449-n295-upper-2026-12-25/facts/alg-n-295.yaml.gz",
+      "raw_asset_retained": false,
+      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
+      "retrieved": "2026-12-27",
       "source_n": 295,
-      "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n295.cert"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/4d6eee8452be668e85e58aa1da9be3ebe4be094e/n295_dec25/n295.yaml"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -2168,19 +2168,19 @@
       "url": "https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip"
     },
     {
-      "attribution": "Joost de Winter (enclosure) after Evan Daniel, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#304/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
+      "attribution": "Jeoffrey Dewever (Nevska), https://github.com/user-attachments/files/36821104/Nevska-Seven-Refined.zip#Nevska-Seven-Refined/witnesses/n304.yaml at Nevska-Seven-Refined.zip, issue 1443 attachment 36821104",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "CC-BY-4.0",
       "listed_n": [
         304
       ],
       "n": 304,
-      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/304/candidate.json.gz",
-      "raw_asset_retained": true,
-      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
-      "retrieved": "2026-11-21",
+      "path": "resources/web/nevska-1443-n304-upper-2026-12-24/facts/n-304.yaml.gz",
+      "raw_asset_retained": false,
+      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
+      "retrieved": "2026-12-27",
       "source_n": 304,
-      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#304/candidate.json.gz"
+      "url": "https://github.com/user-attachments/files/36821104/Nevska-Seven-Refined.zip#Nevska-Seven-Refined/witnesses/n304.yaml"
     },
     {
       "attribution": "Joost de Winter, regularized by the Squares Project with Evan Daniel's solver, https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-huum-2026-11-23/certificates/n-305.cert at think-huum-2026-11-23",

@@ -1838,6 +1838,13 @@ def _de_winter_1063_side(n: int) -> Fraction:
     return de_winter_1063_source.side(n)
 
 
+def _nevska_1443_side(n: int) -> Fraction:
+    """Read only issue 1443's Nevska n = 304 certificate exact side; create no receipt."""
+    from devtools import nevska_1443_source  # noqa: PLC0415
+
+    return nevska_1443_source.side(n)
+
+
 def _geiserx_1040_side(n: int) -> Fraction:
     """Read the exact side of the digest-bound issue 1040 attachment."""
     from devtools import upper_bound_houses as houses  # noqa: PLC0415 -- reader cycle
@@ -1886,6 +1893,7 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     "[de Winter n232 rational certificate 2026-11-21]": _de_winter_n232_side,
     "[de Winter rational enclosures 1063 2026-11-21]": _de_winter_1063_side,
     "[de Winter issue 997 follow-up 2026-11-21]": _de_winter_997_followup_side,
+    "[Nevska issue 1443 n304 2026-12-24]": _nevska_1443_side,
     "grid": grid_side,
     "[evand exact optima 2026-10-05]": _evand_optima,
     "[Rehwaldt n68 refinement 2026-10-07]": lambda n: Fraction(
@@ -2208,6 +2216,8 @@ def import_packet(reader: str) -> Path | None:
         return packet_path(n228.PACKET_NAME)
     if reader == n179.SOURCE_KEY:
         return packet_path(n179.PACKET_NAME)
+    if reader == "[de Winter issue 1449 n295 2026-12-25]":
+        return packet_path("de-winter-1449-n295-upper-2026-12-25")
     function = HOUSES.get(reader)
     if isinstance(function, functools.partial) and function.func is import_side:
         return packet_path(str(function.args[0]))

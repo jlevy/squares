@@ -2521,11 +2521,13 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # consolidated PosterCredits/v1 registry, resolving Mishapolk -> Polkovskyi via
     # packing/contributors/people/mykhailo-polkovskyi.md.
     # The adoption of 27 December 2026 (think-307l) draws 72 from Ender Bailey's issue 1467
-    # packet (T-532), so his name joins it: 34.
+    # packet (T-532), so his name joins it: 34. The adoption of 28 December 2026 (Wave 6
+    # PR 4, #1443) draws 304 from Jeoffrey Dewever (Nevska)'s packet (T-575), so Dewever
+    # joins it: 35.
     expected_canonical = {
         "Polkovskyi" if name == "Mishapolk" else name for name in expected_names
     }
-    assert len(expected_canonical) == 34
+    assert len(expected_canonical) == 35
     # The adoption of 19 October draws from five more, Evan Daniel's packets at 155, 183
     # (T-220, think-jh4w), 229, 236 and 271, with no new name, and every source it
     # re-housed still holds another count. The adoption of 20 October draws from three
@@ -2639,7 +2641,10 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # The adoption of 27 December 2026 (T-532, #1467 at n = 72, think-307l) adds one keyed
     # source entry ([Bailey issue 1467 n72 2026-12-26]) where the grid had none: net +1
     # source (45 -> 46).
-    assert len(expected_sources) == 46
+    # The adoption of 28 December 2026 (Wave 6 PR 4: T-574 #1449 at n = 295, T-575 #1443
+    # at n = 304) adds two keyed source entries while T-370 and T-369 keep other houses:
+    # net +2 sources (46 -> 48).
+    assert len(expected_sources) == 48
     assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_canonical
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None
@@ -2664,12 +2669,13 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
         "Ellsworth",
         "Hajba",
         "Schadt",
-        "Bailey",
         "Chang",
         "Chaoweeraprasit",
         "Couzo",
         "Daniel",
         "de Winter",
+        "Dewever",
+        "Bailey",
         "Fernández Rubio",
         "Gupta",
         "jazivxt",
@@ -2852,8 +2858,9 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (210, ["jazivxt", "Sergio Fernández Rubio"], ["Joost de Winter"]),
         (259, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (263, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
-        (295, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (295, ["Joost de Winter"], []),
         (297, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (304, ["Jeoffrey Dewever"], []),
         (147, ["Roberto Ono"], ["Mishapolk"]),
         (228, [], ["Joost de Winter"]),
         (127, ["Joost de Winter"], []),
@@ -5065,14 +5072,14 @@ def test_print_information_shares_content_style_and_measured_block_gaps(data_dat
                     "svg:g/svg:text[@data-feature='packing-credit-line']", SVG
                 )
             )
-            # 34 names since Bailey joined at 72 on 27 December 2026 (T-532, think-307l).
+            # 35 names since Dewever joined at 304 on 28 December 2026 (T-575, #1443).
             assert (
                 len(
                     packing_text.removeprefix("Best packings due to ")
                     .removesuffix(".")
                     .split(", ")
                 )
-                == 34
+                == 35
             )
         else:
             # Minimal 1..100 diagram drops problem statement and long credit paragraphs.

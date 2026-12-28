@@ -672,6 +672,14 @@ def evand_exact_and_local_side(n: int) -> Side:
     return exact_sides.algebraic(coefficients, (low, high))
 
 
+@cache
+def _de_winter_1449_side(n: int) -> Side:
+    """The exact Q(sqrt(2)) side of issue 1449 at n = 295."""
+    packet = reports.packet_path("de-winter-1449-n295-upper-2026-12-25")
+    witness = algebraic_reports.read_facts(packet, {n})[n]
+    return exact_sides.of_field_element(algebraic_reports.side_of(witness))
+
+
 #: Sources whose packets state only algebraic sides, in a form `upper_bound_reports` has
 #: no reader for, each with the reader of its exact side at a count. An eligible entry
 #: whose source has no reader here or there is unread, and `--check` fails where it states
@@ -681,6 +689,7 @@ ALGEBRAIC_READERS: dict[str, Callable[[int], Side]] = {
     n228_algebraic_report.SOURCE_KEY: n228_algebraic_report.exact_side,
     "[Daniel exact current records 2026-10-16]": evand_exact_side,
     "[Daniel exact and local reports 2026]": evand_exact_and_local_side,
+    "[de Winter issue 1449 n295 2026-12-25]": _de_winter_1449_side,
 }
 
 

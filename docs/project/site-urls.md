@@ -915,7 +915,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/292.html | cases/292.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/293.html | cases/293.html | record | overview | 2026-10-03 | 2026-12-24 | live |
 | cases/294.html | cases/294.html | record | overview | 2026-10-03 | 2026-12-24 | live |
-| cases/295.html | cases/295.html | record | overview | 2026-10-03 | 2026-12-27 | live |
+| cases/295.html | cases/295.html | record | overview | 2026-10-03 | 2026-12-28 | live |
 | cases/296.html | cases/296.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/297.html | cases/297.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/298.html | cases/298.html | record | overview | 2026-10-03 | 2026-12-27 | live |
@@ -926,7 +926,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/301.html | cases/301.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/302.html | cases/302.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/303.html | cases/303.html | record | overview | 2026-10-03 | 2026-12-27 | live |
-| cases/304.html | cases/304.html | record | overview | 2026-10-03 | 2026-12-27 | live |
+| cases/304.html | cases/304.html | record | overview | 2026-10-03 | 2026-12-28 | live |
 | cases/305.html | cases/305.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/306.html | cases/306.html | record | overview | 2026-10-03 | 2026-12-27 | live |
 | cases/307.html | cases/307.html | record | overview | 2026-10-03 | 2026-12-27 | live |
@@ -2427,6 +2427,8 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-571.html | result/t-571.html | result | overview | 2026-12-27 | 2026-12-27 | live |
 | result/t-572.html | result/t-572.html | result | overview | 2026-12-27 | 2026-12-27 | live |
 | result/t-573.html | result/t-573.html | result | overview | 2026-12-27 | 2026-12-27 | live |
+| result/t-574.html | result/t-574.html | result | overview | 2026-12-28 | 2026-12-28 | live |
+| result/t-575.html | result/t-575.html | result | overview | 2026-12-28 | 2026-12-28 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |
@@ -2502,9 +2504,10 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/271.html | 350,000 | Full house history through Wave 2A's adoption of T-432 (#1277, 19 December 2026); prepared HTML measures 307,613 bytes locally, past the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 350,000 as a measured choice, leaving 42,387 bytes of headroom for one more adoption; its timing was not re-measured. |
 | cases/28.html | 360,000 | Complete n=28 lower-bound, rigidity, and near-axis history; prepared HTML measures 327,066 bytes locally on 19 December 2026 once T-440 (#1325) and T-446..T-448 (#1314) join n = 28, past the 300,000 record ceiling. The ceiling moves to 360,000 as a measured choice, leaving 32,934 bytes of headroom; its timing was not re-measured. |
 | cases/29.html | 385,000 | Complete n=29 upper-bound and lower-bound verification history; prepared HTML measures 313,019 bytes locally on 23 December 2026 once T-461 (#1363) raises s(29) > 5849/1000 = 5.849, past the 300,000 record ceiling. The ceiling moves to 340,000 as a measured choice, leaving 26,981 bytes of headroom; its timing was not re-measured. |
+| cases/295.html | 340,000 | Full house history through Wave 6 PR 4's exact Q(sqrt(2)) adoption of T-574 (#1449, 28 December 2026); prepared HTML measures 291,872 bytes locally, leaving 8,128 bytes below the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB, so the ceiling moves to 340,000 as a measured choice leaving 48,128 bytes of headroom for one more adoption; timing was not re-measured. |
 | cases/299.html | 340,000 | A section for each packing that has been the house, each listing every other side; prepared HTML measures 300,415 bytes locally on 7 December 2026 after T-369's adoption (#1063, think-3iqa), past the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 as a measured choice, 39,585 above the page, for one more adoption. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
 | cases/303.html | 435,000 | A section for each packing that has been the house, each listing every other side; prepared HTML measures 307,154 bytes in hosted run 42586831248 on 9 November 2026, past the 300,000 record ceiling, once T-278 (#930) is registered beside T-272's house section, before any adoption, and 326,923 bytes locally after T-278's adoption that day (think-463r). An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moved to 360,000 as a measured choice, 33,077 above the page, for one more adoption at the larger growth. On 15 December 2026, once Wave 2B adopts T-401 (#1223) and registers T-402 at n = 303, hosted CI on PR #1256 measures 397,448 bytes, past 360,000, so the ceiling moves to 435,000 as a measured choice, leaving 37,552 bytes for one more adoption. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
-| cases/304.html | 350,000 | Full house history plus the T-395 (#1228) half-integer lower-bound intake section; prepared HTML measures 303,720 bytes locally on 13 December 2026, past the 300,000 record ceiling. The ceiling moves to 350,000 as a measured choice, leaving 46,280 bytes of headroom; its timing was not re-measured. |
+| cases/304.html | 410,000 | Full house history plus the T-395 (#1228) half-integer lower-bound intake section and Wave 6 PR 4's adoption of T-575 (#1443, 28 December 2026); prepared HTML measured 303,720 bytes on 13 December 2026 (ceiling 350,000) and 367,531 bytes locally on 28 December 2026 after T-575 joined n = 304. The ceiling moves to 410,000 as a measured choice leaving 42,469 bytes of headroom for one more adoption; timing was not re-measured. |
 | cases/305.html | 320,000 | Measured 300,234 bytes locally on 24 December 2026 after the T-477..T-529 historical literature backfill (think-pz9e); ceiling set to 320,000 (19,766 bytes headroom, well below the two-megabyte hard limit). |
 | cases/307.html | 345,000 | Full house history plus the T-403 (#1246) lower-bound section and typeset general bound; prepared HTML measures 302,473 bytes locally on 15 December 2026, past the 300,000 record ceiling. The ceiling moves to 345,000 as a measured choice, leaving 42,527 bytes of headroom for one more adoption; its timing was not re-measured. |
 | cases/308.html | 340,000 | Full house history through Wave 2A's adoption of T-434 (#1277, 19 December 2026); prepared HTML measures 296,353 bytes locally, leaving only 3,647 bytes below the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 as a measured choice, leaving 43,647 bytes of headroom for one more adoption; its timing was not re-measured. |

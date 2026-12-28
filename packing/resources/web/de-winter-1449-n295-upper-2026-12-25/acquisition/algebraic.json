@@ -1,0 +1,25 @@
+{
+  "format": "algebraic-witness-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1449",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter issue 1449 n295 2026-12-25]",
+  "receipt_format": "de-winter-1449-algebraic-route1-v1",
+  "witness_prefix": "W-de-winter-1449-alg-n",
+  "claim_limitations": "Complete exact Q(sqrt(2)) configuration of issue 1449 at 4d6eee8452be668e85e58aa1da9be3ebe4be094e, derived from n295_dec25/n295.yaml bound to the SHA-256 its manifest pins (zero third-party source bytes retained in Git under OR-18). Decided here on sqpack exact_verify over Q(sqrt(2)), beside the independent clean-room Q(sqrt(2)) verification in docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md. Finite construction feasibility only; no priority, local minimality, rigidity or global optimality claim.",
+  "read_on": "2026-12-28",
+  "read_at_main": "cd7d18918c877cb7a30e1f86de7d469c5cbd3515",
+  "witnesses": [
+    {
+      "n": 295,
+      "path": "n295_dec25/n295.yaml",
+      "form": "witness-v2-yaml-unreplayed",
+      "fact": "facts/alg-n-295.yaml",
+      "degree": 2,
+      "first_committed": "2026-12-25T13:46:23Z"
+    }
+  ],
+  "replayed": [
+    295
+  ],
+  "pending": []
+}

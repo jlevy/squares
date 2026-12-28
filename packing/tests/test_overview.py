@@ -1183,8 +1183,8 @@ def test_one_tile_a_case_is_drawn_from_its_regularized_view_where_it_has_one() -
         "Packing as published, turned to its canonical pose, John Bidwell 1998, [Kingbird]",
     )
 
-    # On 7 December 2026 (think-3iqa), T-369 re-housed 304 and settled it on the axis
-    # tool's same-side view, replacing T-273's author-regularized view.
+    # On 28 December 2026 (Wave 6 PR 4, #1443), T-575 re-housed 304 and settled it on
+    # Evan Daniel's same-side regularized view (replacing T-369's view).
     assert titles[304][1].startswith("Regularized drawing at the published side,")
     assert titles[304][1].endswith(f". {credit_line(304)}")
     assert titles[88][1].startswith("Regularized drawing at the published side,")
