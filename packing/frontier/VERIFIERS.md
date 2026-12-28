@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **460** programs: **102** external and **358** first-party; **330** decide claims and **130** check premises.
-- **1010** of **1437** evidence entries name the programs that verified them: 520 independently re-implemented, 388 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
+- **461** programs: **102** external and **359** first-party; **331** decide claims and **130** check premises.
+- **1012** of **1441** evidence entries name the programs that verified them: 522 independently re-implemented, 388 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,7 +92,7 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 199 | 229 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 201 | 231 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 169 | 200 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
@@ -491,7 +491,8 @@ second implementation agrees.
 | [`V-asa-verify-exact-c-replay`](#v-asa-verify-exact-c-replay) | asa.jp exact/verify_exact.c (replayed on #1416 s(476) and #1405 s(521)) | asa.jp | external | decides | 2 | 2 |
 | [`V-de-winter-1421-strip-audit`](#v-de-winter-1421-strip-audit) | Stage 4 clean-room strip-contraction audit (r1421_check.py, r1421_slabs.py, r1421_tiles.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-tessera-1402-contraction-audit`](#v-tessera-1402-contraction-audit) | Stage 4 audit and local replay of Tessera_Contraction_Proofs.zip exact Python scripts | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-r1318-exact-cleanroom`](#v-r1318-exact-cleanroom) | Clean-room exact-rational packing verifier r1318_exact.py | Squares Project (Levy) | first-party | decides | 18 | 18 |
+| [`V-r1318-exact-cleanroom`](#v-r1318-exact-cleanroom) | Clean-room exact-rational packing verifier r1318_exact.py | Squares Project (Levy) | first-party | decides | 19 | 19 |
+| [`V-check-algebraic-witness-independent`](#v-check-algebraic-witness-independent) | Independent exact algebraic witness verifier check_algebraic_witness_independent.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -1871,6 +1872,8 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1459-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-571 |
 | `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
 | `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
+| `E-de-winter-1449-n295-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | T-574 |
+| `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
 
 ### `V-check-rational-witness-independent`
 
@@ -8840,6 +8843,22 @@ Clean-room exact rational unit-square packing feasibility verifier using Python 
 | `E-de-winter-1459-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-571 |
 | `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
 | `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
+| `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
+
+### `V-check-algebraic-witness-independent`
+
+**Independent exact algebraic witness verifier check_algebraic_witness_independent.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Maintained independent exact algebraic-number-field unit-square packing verifier (square-free Sturm root isolation, exact interval bisection, and exact separating-axis pair verification sharing no code with sqpack.witness.exact_verify), used as Route 2 alongside V-sqpack-verify on algebraic house certifications including #1449 (T-574).
+
+- Source: [`packing/devtools/check_algebraic_witness_independent.py`](../../packing/devtools/check_algebraic_witness_independent.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md`](../../docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Independent maintained algebraic witness verifier in packing/devtools/.), with its own prompt and code; authorship in common with the producer’s: none, Independent algebraic witness implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1449-n295-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | T-574 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

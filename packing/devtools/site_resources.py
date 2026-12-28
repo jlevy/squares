@@ -1356,8 +1356,17 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Issue #1443: Nevska exact rational upper bounds",
         "Nevska (Jeoffrey Dewever)",
         (
-            "Six beyond-horizon exact rational packings across n = 334..992 verified "
-            "at V3/C3 (T-567; in-horizon n = 304 adopted separately)."
+            "Six beyond-horizon exact rational packings across n = 334..992 (T-567) "
+            "and in-horizon n = 304 house packing (T-575), verified at V3/C3."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1449",
+        "Issue #1449: exact Q(sqrt(2)) packing at n = 295",
+        "Joost de Winter",
+        (
+            "Exact Q(sqrt(2)) upper bound s(295) <= (17 + 13*sqrt(2))/2 adopted as "
+            "house at V3/C3 (T-574)."
         ),
     ),
 )

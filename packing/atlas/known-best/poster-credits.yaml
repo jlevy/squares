@@ -358,6 +358,23 @@ poster_credits:
             - "[Kingbird]"
           note: "Catalogue improver on n = 54; improvement year is not recorded."
 
+    - label: "Dewever"
+      entity_kind: "person"
+      aliases:
+        - "Jeoffrey Dewever"
+        - "Nevska"
+        - "nevska"
+      credits:
+        - category: "packings"
+          first_date: "2026-12-24"
+          horizon_min_n: 304
+          sources:
+            - "[Nevska issue 1443 n304 2026-12-24]"
+            - "T-575"
+            - "[Nevska issue 1443 2026-12-24]"
+            - "T-567"
+          note: "Exact rational house packing at n = 304 (T-575) and beyond-horizon packings across n = 334..992 (T-567), published under the Kaggle handle Nevska."
+
     - label: "DrTorkal"
       contributor_id: "drtorkal"
       entity_kind: "handle"

@@ -248,13 +248,15 @@ ALGEBRAIC_ADOPTED = {
     70: "T-174", 153: "T-174", 207: "T-174",
     102: "T-193", 123: "T-193", 258: "T-193", 302: "T-193",
 }  # fmt: skip
-CURRENT_ALGEBRAIC_ADOPTED = {**ALGEBRAIC_ADOPTED, 179: "T-339"}
+CURRENT_ALGEBRAIC_ADOPTED = {**ALGEBRAIC_ADOPTED, 179: "T-339", 295: "T-574"}
 #: The algebraic houses a later pass moved to a rational one, with the house and the day:
 #: 295's T-193, 22(1 + sqrt 2)/3, adopted on 23 October 2026, which the pass of 18 November
-#: 2026 replaced with T-324, 6.12e-3 below it. Its derived number-field fact stays in the
-#: packet (`upper_bound_houses.FIELD_COUNTS`), so the earlier pass still replays.
-#: T-193's n259 form likewise remains as history after T-337 took the house.
-ALGEBRAIC_MOVED = {259: ("T-337", "2026-11-21"), 295: ("T-370", "2026-12-07")}
+#: 2026 replaced with T-324, 6.12e-3 below it, then T-370 on 7 December 2026, and then
+#: T-574 on 28 December 2026 (exact Q(sqrt 2), (17 + 13 sqrt 2)/2). T-193's derived
+#: number-field fact stays in the packet (`upper_bound_houses.FIELD_COUNTS`), so the
+#: earlier pass still replays. T-193's n259 form likewise remains as history after T-337
+#: took the house.
+ALGEBRAIC_MOVED = {259: ("T-337", "2026-11-21"), 295: ("T-574", "2026-12-28")}
 
 
 def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted(
@@ -873,21 +875,23 @@ def test_a_refresh_brings_a_lane_to_the_writers_text_of_the_same_side() -> None:
     path = select.case_path(295)
     committed = path.read_text(encoding="utf-8")
     side = houses.side(295)
-    assert isinstance(side, Fraction)
+    assert isinstance(side, select.exact_sides.Algebraic)
+    assert side.degree == 2
     literal = adopt.exact_form(side)
+    assert literal == "(17+13*sqrt(2))/2"
     assert committed.count(f"exact_form: {literal}\n") == 2
-    # T-371 (#1061, think-l9fk) and T-403 (#1246, Wave 3B) added post-adoption layers
-    # after T-370's adoption pass; test `refreshed` on the record as its adoption pass
-    # wrote it (`replayed_text`), while confirming the committed file still holds the side.
     adopted = adopt.replayed_text(move)
     assert adopt.refreshed(move, adopted) == adopted
-    unreduced = f"{side.numerator * 2}/{side.denominator * 2}"
-    assert adopt.form_side(unreduced) == side
-    restated = adopted.replace(f"exact_form: {literal}\n", f"exact_form: {unreduced}\n")
+    root_form = (
+        "root(4s^2-68s-49, 17.6923881554251178172109767073630375107028, "
+        "17.6923881554251178172109767073630375107029)"
+    )
+    assert adopt.form_side(root_form) == side
+    restated = adopted.replace(f"exact_form: {literal}\n", f"exact_form: {root_form}\n")
     assert adopt.refreshed(move, restated) == adopted
     # A lane that differs in more than its form is not this refresh's to rewrite.
-    moved = restated.replace("    - E-geiserx-1037-original-report\n", "    - E-elsewhere\n", 1)
-    assert f"exact_form: {unreduced}" in adopt.refreshed(move, moved)
+    moved = restated.replace("    - E-de-winter-1449-n295-report\n", "    - E-elsewhere\n", 1)
+    assert f"exact_form: {root_form}" in adopt.refreshed(move, moved)
     # T-193's side at 295, of degree two, reads the same in its root and closed forms.
     t193 = select.evand_exact_side(295)
     assert isinstance(t193, select.exact_sides.Algebraic)
@@ -1957,7 +1961,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         268: "T-331",
         293: "T-271",
         303: "T-401",
-        304: "T-369",
+        304: "T-575",
         155: "T-404",
         183: "T-220",
         206: "T-405",
@@ -1992,7 +1996,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         210: "T-398",
         272: "T-369",
         292: "T-407",
-        295: "T-370",
+        295: "T-574",
         209: "T-347",
         234: "T-349",
         240: "T-350",
@@ -2309,6 +2313,8 @@ def test_each_pass_keeps_the_records_it_moved_as_that_pass_read_them(
             if day == "2026-12-19" and n in {127, 211, 232}:
                 allowed_sr.add("2026-12-15")
             if day == "2026-12-23" and n == 110:
+                allowed_sr.add("2026-12-19")
+            if day == "2026-12-28" and n in {295, 304}:
                 allowed_sr.add("2026-12-19")
             assert packing["source_reviewed"] in allowed_sr
             assert f"**House adoption, {adopt.words(earlier[-1])}.**" in archives[day][n]
@@ -3985,7 +3991,7 @@ T388_LOWER_ADOPTED: frozenset[int] = frozenset(
         *range(267, 273),
         *range(302, 309),
     }
-    - {155, 210, 211, 271, 303, 306, 308}
+    - {155, 210, 211, 271, 303, 304, 306, 308}
 )
 T388_PARAGRAPH_RE = re.compile(
     r"\*\*Joost de Winter’s `#1060` conditional lower bound, 10 December 2026\.\*\*.*?"
@@ -4071,8 +4077,7 @@ WAVE2A_PRIOR_SR: dict[int, str] = {
     270: "2026-12-07",
     302: "2026-10-23",
     # 303 was re-adopted on 14 December 2026 (T-401), so Wave 2A is already in
-    # its prior archive.
-    304: "2026-12-07",
+    # its prior archive; 304 was re-adopted on 28 December 2026 (T-575).
 }
 WAVE2A_T395_PARAGRAPH_RE = re.compile(
     r"\*\*External intake and Stage 4 review, 13 December 2026 "
@@ -4263,13 +4268,13 @@ T403_PRIOR_SR: dict[int, str] = {
     272: "2026-12-07",
     273: "2026-12-07",
     293: "2026-11-05",
-    295: "2026-12-07",
+    # 295 was re-adopted on 28 December 2026 (T-574), so T-403 is already in its prior archive.
     297: "2026-12-07",
     298: "2026-12-11",
     299: "2026-12-07",
     302: "2026-12-13",
     303: "2026-12-14",
-    304: "2026-12-13",
+    # 304 was re-adopted on 28 December 2026 (T-575), so T-403 is already in its prior archive.
     305: "2026-11-23",
     307: "2026-12-07",
 }
@@ -4289,8 +4294,9 @@ WAVE2B_RESOURCE = {
 WAVE2A_RE_ADOPTED_DEC19 = frozenset({127, 211, 232, 271, 306, 308})
 #: The counts whose last pass came after Wave 2B's lower adoption of 19 December 2026, so
 #: that T-440 is already in the prior archive the writer is replayed from: 110, re-adopted
-#: on 23 December 2026 (T-460), and 72, first adopted on 27 December 2026 (T-532).
-ADOPTED_AFTER_WAVE2B = frozenset({72, 110})
+#: on 23 December 2026 (T-460), 72, first adopted on 27 December 2026 (T-532), and 295
+#: (T-574) and 304 (T-575), re-adopted on 28 December 2026.
+ADOPTED_AFTER_WAVE2B = frozenset({72, 110, 295, 304})
 WAVE2B_PARAGRAPH_RE = re.compile(
     r"\*\*Lower bound raised, 19 December 2026 \(T-440, #1325\)\.\*\*.*?"
     r"review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds\.md\)\."

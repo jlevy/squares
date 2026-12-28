@@ -468,9 +468,10 @@ def test_an_exact_solve_of_the_house_is_called_one_and_an_owed_regularization_is
         assert own["generator"] == expected_gen, n
         assert own["side"] == "same", n
         assert fields[n]["note"].startswith("Regularized by the Squares Project"), n
-    # 295 and 259 left T-193 for rational houses. Their source's historical exact
-    # solve remains in the register, while the project view follows the new house.
-    for n, result in ((259, "T-337"), (295, "T-370")):
+    # 295 and 259 left T-193 for later houses (T-574 algebraic at 295, T-337 rational
+    # at 259). Their source's historical exact solve remains in the register, while the
+    # project view follows the new house.
+    for n, result in ((259, "T-337"), (295, "T-574")):
         (own,) = fields[n]["items"]
         assert own["by"] == "project", n
         assert own["of"] == result, n

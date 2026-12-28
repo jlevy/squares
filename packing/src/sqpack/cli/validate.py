@@ -417,10 +417,13 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: against the grid's 0 and 9, so 72 joins the records with a square that separates:
 #: n=1..100 has 30 such records, 114 separating squares and 582 translating ones; n=1..200
 #: 71, 517 and 2459; and n=1..324 130, 2077 and 7680.
+#: T-574 (#1449 at n = 295) and T-575 (#1443 at n = 304, 28 December 2026, Wave 6 PR 4)
+#: replaced T-370 and T-369, moving n=1..324 to 130 separating counts (1896 squares) and
+#: 302 translating counts (7399 squares).
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..100": (30, 114, 86, 582),
     "n=1..200": (71, 517, 182, 2459),
-    "n=1..324": (130, 2077, 302, 7680),
+    "n=1..324": (130, 1896, 302, 7399),
 }
 # T-409 (15 December 2026, #1243) replaced T-354 at 308 and has 65 movable squares, and
 # T-423 (15 December 2026, #1260) proved Ellsworth's n = 28 packing locally rigid, so no
