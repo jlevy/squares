@@ -125,7 +125,8 @@ def test_retained_census_reports_source_stratified_coverage() -> None:
     assert partitioned_non_grid["outside_registered_budget"] == 2
     # The selected n84 house has a retained not-established outcome; its earlier
     # search-limit outcome describes the old source geometry.
-    # n90's new house has a not-established outcome too (T-303), and so has n72's (T-532).
+    # n90's new house has a not-established outcome too (T-303), and so has n72's (T-533,
+    # as T-532's had).
     assert partitioned_non_grid["not_established"] == 26
     assert partitioned_non_grid["search_limit"] == 7
     assert [
