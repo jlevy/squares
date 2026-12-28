@@ -1533,14 +1533,15 @@ def test_a_capture_whose_transcription_fails_writes_nothing(tmp_path: Path) -> N
     assert sweep.newest_capture(tmp_path) is None
 
 
-# Only the hang case gets the short timeout. With 0.2 s on every case, a loaded runner
-# could take longer than that to spawn `false`, and the failing case was refused as a
-# hang (think-0coc).
+# Only the hang case gets the short timeout. The clock starts once the transcriber is
+# running, so with 0.2 s on every case a stalled runner could hold `false` past it between
+# exec and exit, and the failing case was refused as a hang (think-0coc). The missing case
+# fails in the spawn, before any clock starts. 10 s stays under the 12 s per-test threshold.
 @pytest.mark.parametrize(
     ("command", "timeout", "says"),
     [
-        (("no-such-transcriber-on-path",), 60, "is not installed"),
-        (("false",), 60, "exited 1"),
+        (("no-such-transcriber-on-path",), 10, "is not installed"),
+        (("false",), 10, "exited 1"),
         ((sys.executable, "-c", "import time; time.sleep(5)"), 0.2, "took longer than"),
     ],
 )
