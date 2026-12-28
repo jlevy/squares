@@ -8,7 +8,7 @@ repository: https://github.com/jlevy/squares
 entries:
 - id: wave6-pr2-beyond-horizon-and-a3-registrations
   date: '2026-12-28'
-  title: 'Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, $s(521) = 23$, and A3 Reported Registrations (T-540 to T-555)'
+  title: 'Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, and $s(521) = 23$ (T-540 to T-555)'
   significance:
     score: 5
     rationale: >-
@@ -61,25 +61,11 @@ entries:
   - T-554
   - T-555
   summary: >-
-    Five Stage-4-verified beyond-horizon results reached confirmed status at `V3/C2`, led
-    by `asa.jp`’s infinite optimality family $s(k^2 - 8) = k$ for every $k \ge 24$
-    (`T-540`, `S5`), Joost de Winter’s $s(476) = 22$ (`T-541`, `S5`), Tessera’s
-    $s(521) = 23$ (`T-542`, `S5`), and eleven raised lower bounds (`T-543`, `T-544`). Under
-    owner decision A3 (`think-752p`), eleven additional C and Lean reports (`T-545` to
-    `T-555`) are registered immediately at `V0/C0` or `V0/C1` while their local replay
-    beads remain open.
-  details: >-
-    **Confirmed beyond-horizon milestones (`V3/C2`).** `T-540` (`#1399`) records the
-    complete 54/54 `native_decide` Lean 4.37.1 replay and `nanoda` kernel check for
-    $s(k^2 - 8) = k$ ($k \ge 24$, disclosing compiler trust). `T-541` (`#1416`,
-    $s(476) = 22$) and `T-542` (`#1405`, $s(521) = 23$) record complete local replays of
-    `asa.jp`’s audited `verify_exact.c` across all 11 and 12 columns respectively.
-    `T-543` (`#1421`) and `T-544` (`#1402`) register audited strip-contraction and
-    unconditional $C^1$ contraction lower bounds through $n = 1015$. **Reported C and Lean
-    registrations (`V0/C0` and `V0/C1`).** `T-545` to `T-555` record the reported Lean 4
-    and C certificates from `#1424`, `#1444` (`s521/`), `#1447`, `#1450`, `#1461`, `#1462`,
-    `#1463`, `#1466`, `#1468`, and upstream `asa20261224/squares-k2-minus-10` (read-only
-    audited at `V0/C1`), leaving verified frontier lanes unchanged until local replays land.
+    Five Stage-4-verified beyond-horizon milestones reached confirmed status at `V3/C2`:
+    `asa.jp`’s infinite optimality family (`T-540`), Joost de Winter’s 476-square proof
+    (`T-541`), Tessera’s 521-square proof (`T-542`), and eleven raised lower bounds
+    (`T-543`, `T-544`). Eleven further C and Lean reports (`T-545` to `T-555`) are
+    registered at `V0/C0` or `V0/C1` under decision A3 pending local replays.
 - id: wave6-pr1-lean-formalizations-t465-t537-t538
   date: '2026-12-27'
   title: 'Confirmed Lean 4 Milestones at $n = 17$, $n = 19$, and $n = 28$ (T-465, T-537, T-538)'

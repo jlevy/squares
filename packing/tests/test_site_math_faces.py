@@ -256,14 +256,11 @@ def test_the_overviews_sans_surfaces_set_sans_math_and_its_math_headline_serif(
 
 
 def test_the_results_table_sets_sans_math(results: Walk) -> None:
-    """The complete results table uses native MathML with the surrounding sans text face
-    (mirroring `frontier.html`), and any serif math in sans text stays restricted to
-    all-math popover headlines."""
+    """The results table's cells and its row popovers are sans text with sans math, and
+    the only serif math in sans text is a popover headline that is mathematics alone."""
     wrong, rows = results
     assert wrong == []
-    native = rows[("table cell", SANS_TEXT, SANS_TEXT)]
-    assert native["count"] > 0
-    assert native["backend"] == "native-mathml"
+    assert rows[("table cell", SANS_TEXT, SANS_MATH)]["count"] > 0
     serif = {key[0]: row for key, row in rows.items() if key[1:] == (SANS_TEXT, SERIF_MATH)}
     assert set(serif) <= {"popover headline"}
     assert all(row["count"] == row["alone"] for row in serif.values())

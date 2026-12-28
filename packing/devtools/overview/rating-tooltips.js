@@ -6,7 +6,9 @@
   }
   const place = position;
   const selector =
-    ".site-atlas-badge[title], .site-significance[title], button[data-news-score][title], .site-chip.site-rung-fill[title], .site-star[title], .badge-item[title]";
+    ".site-atlas-badge[title], .site-significance, button[data-news-score][title], .site-chip.site-rung-fill, .site-star[title], .badge-item[title]";
+  /** @type {WeakMap<Element, Record<string, string>>} */
+  const meaningsCache = new WeakMap();
   /** @type {{ trigger: HTMLElement; tooltip: HTMLElement } | null} */
   let active = null;
   let pendingShow = 0;
@@ -161,10 +163,37 @@
     }, 200);
   }
 
+  /** @param {HTMLElement} trigger @param {string} rung */
+  function sharedMeaning(trigger, rung) {
+    if (!rung) {
+      return "";
+    }
+    const host = trigger.closest("[data-site-rung-meanings]");
+    if (!host) {
+      return "";
+    }
+    let table = meaningsCache.get(host);
+    if (!table) {
+      /** @type {Record<string, string>} */
+      let loaded = {};
+      try {
+        const parsed = JSON.parse(host.getAttribute("data-site-rung-meanings") || "{}");
+        if (parsed && typeof parsed === "object") {
+          loaded = parsed;
+        }
+      } catch {
+        loaded = {};
+      }
+      meaningsCache.set(host, loaded);
+      table = loaded;
+    }
+    const value = table[rung];
+    return typeof value === "string" ? value.trim() : "";
+  }
+
   /** @param {HTMLElement} trigger */
   function prepare(trigger) {
-    const meaning = trigger.getAttribute("title")?.trim();
-    if (!meaning) {
+    if (trigger.dataset.siteTooltip) {
       return;
     }
     const rung =
@@ -173,6 +202,10 @@
         : trigger.classList.contains("site-rung-fill")
           ? trigger.textContent?.trim() || ""
           : "";
+    const meaning = trigger.getAttribute("title")?.trim() || sharedMeaning(trigger, rung);
+    if (!meaning) {
+      return;
+    }
     const scale = { S: "Significance", V: "Verification", C: "Confirmation" }[
       /** @type {"S" | "V" | "C"} */ (rung.charAt(0))
     ];

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import html
+import json
 import mimetypes
 import re
 from collections.abc import Iterator
@@ -41,6 +43,10 @@ MARKS = "".join(
     for glyph, style, meaning in PROPERTY_MEANINGS
 )
 RATINGS = overview_sections.verification_block()
+SHARED_MEANINGS = html.escape(
+    json.dumps(overview_sections.rung_meanings(), separators=(",", ":"), ensure_ascii=False),
+    quote=True,
+)
 BODY = (
     f'<h1>Rating explanations</h1><p id="properties">{MARKS}</p>{RATINGS}'
     '<p><a id="fetch-case" href="cases/11.html" data-case="11">Open case 11</a></p>'
@@ -327,5 +333,46 @@ def test_source_titles_and_meanings_survive_without_javascript(
         )
         assert page.locator('#properties [title="optimal packing"]').count() == 1
         assert page.locator(".site-rating-tooltip").count() == 0
+    finally:
+        page.close()
+
+
+def test_untitled_table_rungs_resolve_meanings_from_shared_table_map(
+    browser: Any, payloads: dict[str, bytes]
+) -> None:
+    """Result-table V/C/S chips omit repeated `title` attributes and resolve the same
+    rubric tooltips from the enclosing table's `data-site-rung-meanings` map."""
+    shared_body = (
+        "<h1>Shared table meanings</h1>"
+        f'<table id="shared-table" data-site-rung-meanings="{SHARED_MEANINGS}"><tbody><tr>'
+        f"<td>{overview_sections.significance_mark(4)}</td>"
+        '<td><span class="site-chip site-rung-fill" data-rung="V" data-level="3">V3</span> '
+        '<span class="site-chip site-rung-fill" data-rung="C" data-level="2">C2</span></td>'
+        "</tr></tbody></table>"
+    )
+    shared = render_overview.kpress_page(
+        shared_body,
+        name="shared.html",
+        current="results",
+        title="Shared meanings",
+        description="Shared table rung meanings.",
+        toc=False,
+        prepare_math=False,
+    )
+    served = {**payloads, "shared.html": shared.html.encode("utf-8")}
+    page = browser.new_page(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
+    _serve(page, served)
+    try:
+        page.goto(f"{ORIGIN}shared.html", wait_until="load")
+        meanings = overview_sections.rung_meanings()
+        for label, selector in (
+            ("S4", '#shared-table .site-significance[data-level="4"]'),
+            ("V3", '#shared-table .site-rung-fill[data-rung="V"][data-level="3"]'),
+            ("C2", '#shared-table .site-rung-fill[data-rung="C"][data-level="2"]'),
+        ):
+            page.locator(selector).focus()
+            seen = _assert_tooltip(page, selector)
+            assert seen["text"].endswith(meanings[label])
+            assert label in seen["name"]
     finally:
         page.close()

@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 import html
 import html.parser
+import json
 import math
 import re
 import struct
@@ -2550,8 +2551,8 @@ def test_every_rung_chip_in_the_diagram_is_titled_with_the_rubrics_meaning(
 ) -> None:
     """The diagram's wording is `epistemics.md`'s, not a second hand-written copy: every
     `S`, `V` and `C` chip in the ladder diagram carries its rung's full meaning as its
-    title, the 2026-09-30 meanings included. Table chips carry the same meanings
-    for their tooltip explanations."""
+    title, the 2026-09-30 meanings included. Table chips read the same meanings from the
+    table's shared `data-site-rung-meanings` map rather than repeating `title` per row."""
     meanings = overview_sections.rung_meanings()
     titled = {
         cell["label"]: html.unescape(cell["title"] or "")
@@ -2563,13 +2564,16 @@ def test_every_rung_chip_in_the_diagram_is_titled_with_the_rubrics_meaning(
     assert titled["V3"].startswith("Checkable: a published or audited proof")
     assert titled["C5"].startswith("Formal confirmation: replayed here, open")
     table = results.split('id="all-results"', 1)[1]
+    shared = re.search(r'data-site-rung-meanings="([^"]+)"', table)
+    assert shared
+    assert json.loads(html.unescape(shared.group(1))) == meanings
     chips = re.findall(r'<span class="site-chip site-rung-fill"([^>]*)>([VC]\d)</span>', table)
     assert chips
     assert any(label == "V3" for _, label in chips)
     for attributes, label in chips:
         assert f'data-rung="{label[0]}"' in attributes
         assert f'data-level="{label[1:]}"' in attributes
-        assert f'title="{html.escape(meanings[label], quote=True)}"' in attributes
+        assert "title=" not in attributes
 
 
 def test_the_ladder_diagram_is_its_own_component_on_the_shared_tokens() -> None:
@@ -3671,9 +3675,7 @@ def test_each_results_row_shows_its_rungs_significance_first(
     for result in overview.results:
         chips = overview_sections.ladder_chips(result)
         level = overview_sections.significance(result)
-        mark = overview_sections.significance_mark(
-            level, overview_sections.rung_meanings()[f"S{level}"]
-        )
+        mark = overview_sections.significance_mark(level)
         rows = [_row(results, result.id)]
         if result.id in recent:
             rows.append(_recent_row(table, result.id))
@@ -5256,9 +5258,7 @@ def test_a_recent_result_keeps_neutral_dates_and_its_significance_marks(
     recent = overview_sections.recent_table(overview)
     for result in overview.results:
         level = overview_sections.significance(result)
-        mark = overview_sections.significance_mark(
-            level, overview_sections.rung_meanings()[f"S{level}"]
-        )
+        mark = overview_sections.significance_mark(level)
         for row in _result_rows(table, recent, result.id):
             assert f'<td class="site-col-s" data-value="{level}">{mark}</td>' in row
             assert "site-star" not in row
@@ -6561,12 +6561,13 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: (`T-477..T-529`, 529 total) takes `results.html` to 1,875,017 bytes; the measured
 #: ceiling moves to 1,950,000 bytes (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
 #: leaving room through 540 results.
-#: On 28 December 2026 (Wave 6 PR 3, think-752p), switching `results.html`'s complete
-#: table cells (`site-col-result`) to validated native MathML (mirroring `frontier.html`)
-#: reduces the 573-result page (`T-556..T-573`) from 2,024,975 to 1,608,537 bytes (P90
-#: row 3,223 bytes); the measured ceiling tightens to 1,800,000 bytes (matching
-#: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 630 results.
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_800_000}
+#: On 28 December 2026 (Wave 6 PR 3, think-752p), deduplicating the 17 static V/C/S
+#: rubric tooltip strings from every table row into one `data-site-rung-meanings` map
+#: read by `rating-tooltips.js` (keeping prepared KaTeX in both tables) reduces the
+#: 573-result page (`T-556..T-573`) from 2,024,975 to 1,897,831 bytes (P90 row 4,723
+#: bytes); the measured ceiling tightens to 1,950,000 bytes (matching
+#: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 583 results.
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_950_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6590,7 +6591,7 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_800_00
 #: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured; on 24
 #: December 2026 (`think-pz9e`), at 1,950,000 bytes, 529 results (1,875,017 bytes) and 11
 #: more through 540.
-RESULTS_ROOM_THROUGH = 630
+RESULTS_ROOM_THROUGH = 583
 
 
 def test_no_page_carries_a_result_overview(

@@ -28,7 +28,6 @@ import bisect
 import html
 import json
 import re
-import xml.etree.ElementTree as ET
 from collections import Counter
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -151,14 +150,12 @@ def breakable_quotients(tex: str) -> str:
     return _QUOTIENT.sub(spaced, tex)
 
 
-def math_html(tex: str, *, display: bool = False, native: str | None = None) -> str:
+def math_html(tex: str, *, display: bool = False) -> str:
     """kpress's own math markup for `tex`, for math inside a raw HTML block.
 
     kpress sets `$…$` as math only in Markdown text; inside an HTML block it stays
     literal. This is the span its Markdown renderer emits: TeX that the page's KaTeX
-    scripts enhance, with server-rendered MathML as the no-script fallback. When
-    `native` names a native-table surface (such as `"results"`), emit validated
-    semantic MathML directly, mirroring `render_frontier_page.math_html`.
+    scripts enhance, with server-rendered MathML as the no-script fallback.
     """
     from kpress.format.markdown import (  # noqa: PLC0415
         _render_math,  # pyright: ignore[reportPrivateUsage]
@@ -169,33 +166,10 @@ def math_html(tex: str, *, display: bool = False, native: str | None = None) -> 
     )
     # MathML's padded numeric entities and their UTF-8 characters have identical XML
     # semantics. Keep XML delimiters escaped; neither attributes nor math state change.
-    rendered = re.sub(
+    return re.sub(
         r"&#(?:x[0-9a-fA-F]+|[0-9]+);",
         lambda match: html.escape(html.unescape(match[0]), quote=True),
         rendered,
-    )
-    if native is None:
-        return rendered
-    roots = re.findall(r"<math\b[^>]*>.*?</math>", rendered, re.DOTALL)
-    if 'data-kpress-math-error="true"' in rendered or len(roots) != 1:
-        raise ValueError(f"{native} table mathematics has missing, ambiguous or errored MathML")
-    try:
-        semantic = ET.fromstring(roots[0])
-    except ET.ParseError as error:
-        raise ValueError(f"{native} table mathematics has malformed MathML") from error
-    ns = "{http://www.w3.org/1998/Math/MathML}"
-    tokens = {f"{ns}{tag}" for tag in ("mi", "mn", "mo", "mtext", "ms")}
-    if (
-        semantic.tag != f"{ns}math"
-        or semantic.find(f".//{ns}merror") is not None
-        or not any(
-            node.tag in tokens and "".join(node.itertext()).strip() for node in semantic.iter()
-        )
-    ):
-        raise ValueError(f"{native} table mathematics has invalid or empty semantic MathML")
-    return (
-        f'<span class="kpress-math kpress-math-inline" '
-        f'data-site-native-math="{html.escape(native, quote=True)}">' + roots[0] + "</span>"
     )
 
 
@@ -204,41 +178,41 @@ def math_html(tex: str, *, display: bool = False, native: str | None = None) -> 
 _CODE_SPAN = re.compile(r"`([^`\n]+)`")
 
 
-def _prose_html(text: str, *, native: str | None = None) -> str:
+def _prose_html(text: str) -> str:
     """Escape plain register prose, setting each ASCII mathematical run as inline math
     and each Markdown link to a web address (`register_prose.LINK`) as a link."""
     parts: list[str] = []
     last = 0
     for link in LINK.finditer(text):
-        parts.append(_math_html(text[last : link.start()], native=native))
+        parts.append(_math_html(text[last : link.start()]))
         href = html.escape(link.group(2), quote=True)
-        parts.append(f'<a href="{href}">{_math_html(link.group(1), native=native)}</a>')
+        parts.append(f'<a href="{href}">{_math_html(link.group(1))}</a>')
         last = link.end()
-    parts.append(_math_html(text[last:], native=native))
+    parts.append(_math_html(text[last:]))
     return "".join(parts)
 
 
-def _math_html(text: str, *, native: str | None = None) -> str:
+def _math_html(text: str) -> str:
     """Escape a run of register prose, setting each ASCII mathematical run as math."""
     parts: list[str] = []
     last = 0
     for match in MATH.finditer(text):
         parts.append(html.escape(text[last : match.start()], quote=False))
-        parts.append(math_html(breakable_quotients(prose_tex(match.group(0))), native=native))
+        parts.append(math_html(breakable_quotients(prose_tex(match.group(0)))))
         last = match.end()
     parts.append(html.escape(text[last:], quote=False))
     return "".join(parts)
 
 
-def _code_span_html(content: str, *, native: str | None = None) -> str:
+def _code_span_html(content: str) -> str:
     """A code span as math when `migrate_math` reads it as mathematics, else as code."""
     classified = classify(content)
     if classified.kind == "math" and classified.latex:
-        return math_html(breakable_quotients(classified.latex), native=native)
+        return math_html(breakable_quotients(classified.latex))
     return f"<code>{html.escape(content, quote=False)}</code>"
 
 
-def tex_bounds(text: str, *, native: str | None = None) -> str:
+def tex_bounds(text: str) -> str:
     """Escape register prose for HTML and set each mathematical run in it as inline math.
 
     A code span is judged by `devtools.migrate_math.classify`, the rule the reader
@@ -249,10 +223,10 @@ def tex_bounds(text: str, *, native: str | None = None) -> str:
     parts: list[str] = []
     last = 0
     for match in _CODE_SPAN.finditer(text):
-        parts.append(_prose_html(text[last : match.start()], native=native))
-        parts.append(_code_span_html(match.group(1), native=native))
+        parts.append(_prose_html(text[last : match.start()]))
+        parts.append(_code_span_html(match.group(1)))
         last = match.end()
-    parts.append(_prose_html(text[last:], native=native))
+    parts.append(_prose_html(text[last:]))
     return "".join(parts)
 
 
