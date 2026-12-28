@@ -5,9 +5,9 @@ title: "Register the regularized view at 72: s(72) <= 17999125727160019918388372
 kind: task
 status: in_progress
 priority: 2
-version: 8
-assignee: lane-ad-1227
-delegate: lane-ac-1227
+version: 11
+assignee: coord-1225
+delegate: coord-1225
 labels:
   - result-import
   - intake
@@ -16,7 +16,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T14:17:20.584Z
-updated_at: 2026-12-27T20:00:31.419Z
+updated_at: 2026-12-28T01:56:47.838Z
 started_at: 2026-12-27T14:51:26.572Z
 ---
 Found by the adoption of T-532 at 72 (think-307l, lane-y-1227, 27 December 2026): the evand driver's KKT solve of the new house (run adopt-2026-12-27-n72-evand, row 3 of the selection) verifies exactly on both maintained routes at side 1799912572716001991838837223701/(2*10^29), 3.684e-14 below T-532's 89995628635800467964949993500516855554773/10^40, about 5.9e25 times the house's contraction margin (6.281246e-40), so under the owner's option D of 17 November 2026 (think-b0w5) it is a new result, not a restatement (docs/project/guides/regularization-process.md, Register Candidates). Raised as A1 and B1 by the senior and correctness reviews of the pass's next pull request. To do: stage 3 registration as a batch result through register_regularized_bounds (T-155 and T-156 the precedents), crediting Bailey's packing and the regularizer, with the next count's ceiling read for monotonicity; stage 4 review; then adoption as the house at 72 by the house rule. Its 12-place display is unchanged (8.999562863581); its 16-place display would be 8.9995628635800100. The solved view and exact witness are retained beside the evand receipt in the pull request that opens this bead.
@@ -63,3 +63,7 @@ Review D of PR 1475 (27 December 2026, coord-1225): three tree fixes ride with t
 - D6: packing/frontier/evidence.yaml about line 82242, write "less CPU and wall times and absolute paths"; about line 82236 and verifiers.yaml about line 16652, write "main at 0405d388ba and the head at 0393a10929".
 - D7: rewrap the 143-character line in packing/frontier/verifiers.yaml at about line 16595.
 evidence.yaml and verifiers.yaml are data for the pin: re-pin last, alone.
+
+28 December 2026, 02:00Z (coord-1225, daily pass). Two things bear on the adoption and its reply:
+- Wave 6's PR 1480 (open since 01:47Z) adopts 295 and 304 into packing/devtools/house-adoption-prior-state-2026-12-28.json.xz and states that staged 72 (T-533) remains untouched for this bead. The adoption at 72 is built after PR 1480 merges, on top of it, so that 72's prior state joins the same day's archive without a conflict in that file or the generated house files.
+- #1467 comment 8132217214 (Fivebee2, a third party, 22:37Z on 27 December): "It's still showing as the grid on the website". At about 01:55Z on 28 December, every page checked showed Bailey's T-532 packing at 72, not the grid: cases/72.html, the atlas and home page tiles, atlas/regularized/n-72.svg and atlas/house/n-72.svg (cache-control max-age=600). Not reproduced. The reply after the adoption answers it: say what the pages show, ask which page shows a grid, and mention a forced refresh, alongside the T-533 passage drafted above. Coordinate with Wave 6's stage 7 replies on #1467 (T-536, the Lean result), so the two replies do not cross.
