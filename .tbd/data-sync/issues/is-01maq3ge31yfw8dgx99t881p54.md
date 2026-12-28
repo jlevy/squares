@@ -3,17 +3,22 @@ type: is
 id: is-01maq3ge31yfw8dgx99t881p54
 title: "Validation: replay de Winter's three lower bounds at 281, 315 and 316 (three_lower_bounds_dec25 at 4d6eee8; #1453 at 315, no issue for 281 and 316), guided mode, about 0.32 CPU-hours by the source; runnable, not run"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: null
 labels:
   - validation
   - intake
 dependencies: []
 parent_id: is-01maq19seaypke07nhwdgj7gy3
+review: null
 created_at: 2026-12-25T17:20:49.761Z
-updated_at: 2026-12-25T21:21:45.461Z
+updated_at: 2026-12-28T04:22:56.126Z
+closed_at: 2026-12-28T04:22:56.126Z
+close_reason: "Completed in Wave 6 (PRs #1476-#1480, Stage 7 ledger PR #1482; live deploy 06f89ccb1a verified 11398/11398)"
+resolution: null
+duplicate_of: null
 ---
 Stage 4 replay of Joost de Winter's three lower bounds, three_lower_bounds_dec25/ of JoostdeWinter/square-packing at 4d6eee8452be (no issue), retained in packing/resources/web/de-winter-three-lower-bounds-2026-12-25/ and registered as reported under the import bead think-jpdt (epic think-sy2r). The entry's unfinished_confirmations name this bead.
 

@@ -3,9 +3,9 @@ type: is
 id: is-01mawav79anvqjdv1d5vvbqmkc
 title: "Owner decision: an exception to the October hold, so #1464's two Lean theorems can be reviewed"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: lane-ag-1227
 labels:
   - result-import
@@ -13,9 +13,14 @@ dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-27T18:05:15.433Z
-updated_at: 2026-12-27T18:50:49.125Z
+updated_at: 2026-12-28T04:22:55.761Z
 started_at: 2026-12-27T18:05:17.619Z
+closed_at: 2026-12-28T04:22:55.761Z
+close_reason: "Completed in Wave 6 (PRs #1476-#1480, Stage 7 ledger PR #1482; live deploy 06f89ccb1a verified 11398/11398)"
+resolution: null
+duplicate_of: null
 ---
 Kleddamag asks on jlevy/squares#1464 (issuecomment-8115559694, 08:10:07Z, 27 December 2026) for an exception to the October hold so the two Lean theorems of seventeen-squares-lean (a10c84f) can be reviewed, separately from #557's computation, as an additional formalization beside the existing results. The decision is the owner's.
 

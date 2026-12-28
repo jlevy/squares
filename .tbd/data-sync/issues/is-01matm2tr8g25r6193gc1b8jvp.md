@@ -3,9 +3,9 @@ type: is
 id: is-01matm2tr8g25r6193gc1b8jvp
 title: "Import Marc Leonard Overbeck (Kleddamag): s(17) = Bidwell's side and every optimal packing characterized, Lean 4 without native_decide (Kleddamag/seventeen-squares-lean a10c84f); held with the n = 17 intake (think-x4v4) (#1464)"
 kind: task
-status: open
+status: closed
 priority: 3
-version: 5
+version: 6
 labels:
   - result-import
   - intake
@@ -13,8 +13,13 @@ dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-27T02:08:13.064Z
-updated_at: 2026-12-27T18:50:50.187Z
+updated_at: 2026-12-28T04:22:58.957Z
+closed_at: 2026-12-28T04:22:58.957Z
+close_reason: "Completed in Wave 6 (PRs #1476-#1480, Stage 7 ledger PR #1482; live deploy 06f89ccb1a verified 11398/11398)"
+resolution: null
+duplicate_of: null
 ---
 Entry of jlevy/squares#1464 (Kleddamag, Marc Leonard Overbeck, account id 134142271, opened 17:11:10Z on 26 December 2026), entered in packing/campaign/result-requests.yaml with triage pending by lane-s-1227 (under think-sy2r) on 27 December 2026, and held: n = 17 is under the owner's intake hold of 13 October 2026 (think-x4v4, paused). Nothing imported, retained, built, checked or validated; it resumes only when the owner lifts the hold.
 

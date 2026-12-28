@@ -3,16 +3,21 @@ type: is
 id: is-01matmqxtkewcrtmgvffjt7fm8
 title: "Build check of #1467's Lean statement Packings.N072.packs (s(72) at side 8999562863581/10^12, Sq26.Packs)"
 kind: task
-status: open
+status: closed
 priority: 3
-version: 3
+version: 4
 labels:
   - intake
   - validation
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+review: null
 created_at: 2026-12-27T02:19:44.338Z
-updated_at: 2026-12-27T17:51:34.775Z
+updated_at: 2026-12-28T04:22:59.705Z
+closed_at: 2026-12-28T04:22:59.705Z
+close_reason: "Completed in Wave 6 (PRs #1476-#1480, Stage 7 ledger PR #1482; live deploy 06f89ccb1a verified 11398/11398)"
+resolution: null
+duplicate_of: null
 ---
 Build check of the Lean statement of #1467's bound, Packings.N072.packs (lean/N072.lean and lean/PackingCheck.lean at ender-bailey/square-packing-results@50b18cdae2e1aac9221c0ec362d213eafeb172c5, retained in packing/resources/web/bailey-1467-n72-upper-2026-12-26/source/lean/), under the import bead think-307l. Created by lane-t-1227 on 27 December 2026. The author's comment 8105166119 reports that the theorem holds at side 8999562863581/10^12 against Michael Lingzhi Li's Sq26.Packs definition (MichaelLLi/packing-26-unit-squares at eb9815785e40585624ef3a09f673246af86a99d4, subDir lean), that the trusted base is the kernel with propext, Classical.choice and Quot.sound and Sq26.Packs, with no native_decide and no sorry, and that "Nobody outside our project has reviewed the Lean files". Nothing was built here, by the brief of this pass.
 

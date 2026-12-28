@@ -3,9 +3,9 @@ type: is
 id: is-01majeegr8wtx4e399wgmznddz
 title: Stage-4 review of issue 1399 (s(k^2-8) = k for k >= 24, Lean 4)
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: lane-r1399
 labels:
   - intake
@@ -13,9 +13,14 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-23T21:55:49.128Z
-updated_at: 2026-12-24T03:36:10.987Z
+updated_at: 2026-12-28T04:23:00.069Z
 started_at: 2026-12-23T21:55:55.299Z
+closed_at: 2026-12-28T04:23:00.069Z
+close_reason: "Completed in Wave 6 (PRs #1476-#1480, Stage 7 ledger PR #1482; live deploy 06f89ccb1a verified 11398/11398)"
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

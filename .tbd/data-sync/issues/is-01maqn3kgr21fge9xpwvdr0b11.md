@@ -3,16 +3,21 @@ type: is
 id: is-01maqn3kgr21fge9xpwvdr0b11
 title: "Validation: replay de Winter's eight line-weight lower bounds at 52, 53, 54, 56, 73, 88, 89 and 90 (#1454, lower_bounds_dec22_lines at 5ccd72b), verify.py with --cross and the damage tests, about 0.36 CPU-hours by the source; runnable, not run"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 1
+version: 2
 labels:
   - validation
   - intake
 dependencies: []
 parent_id: is-01maqmnp8harpsedfzxdftdkv1
+review: null
 created_at: 2026-12-25T22:28:23.704Z
-updated_at: 2026-12-25T22:28:23.704Z
+updated_at: 2026-12-28T04:22:56.475Z
+closed_at: 2026-12-28T04:22:56.475Z
+close_reason: "Completed in Wave 6 (PRs #1476-#1480, Stage 7 ledger PR #1482; live deploy 06f89ccb1a verified 11398/11398)"
+resolution: null
+duplicate_of: null
 ---
 Stage 4 replay of Joost de Winter's eight lower bounds by weights on line segments, lower_bounds_dec22_lines/ of JoostdeWinter/square-packing (jlevy/squares#1454), for the import bead think-md5c under the epic think-sy2r (coord-1225). Priced at triage by lane-o-1225b on 25 December 2026 from the source's own figures; not run.
 

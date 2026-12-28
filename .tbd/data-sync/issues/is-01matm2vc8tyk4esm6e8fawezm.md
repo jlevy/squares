@@ -3,9 +3,9 @@ type: is
 id: is-01matm2vc8tyk4esm6e8fawezm
 title: "Import Marc Leonard Overbeck (Kleddamag): s(19) = 3 + 4√2/3, Lean 4 without native_decide (Kleddamag/nineteen-squares-lean 0903f2f), beside T-194 and T-436; kind, rung, credit and replay (about 870 CPU-seconds) for the owner (#1465)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: coord-1225
 labels:
   - result-import
@@ -14,9 +14,14 @@ dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-27T02:08:13.704Z
-updated_at: 2026-12-27T05:29:05.216Z
+updated_at: 2026-12-28T04:22:59.335Z
 started_at: 2026-12-27T02:08:15.378Z
+closed_at: 2026-12-28T04:22:59.335Z
+close_reason: "Completed in Wave 6 (PRs #1476-#1480, Stage 7 ledger PR #1482; live deploy 06f89ccb1a verified 11398/11398)"
+resolution: null
+duplicate_of: null
 ---
 Triage (stage 1) of jlevy/squares#1465 (Kleddamag, Marc Leonard Overbeck, account id 134142271, opened 17:11:17Z on 26 December 2026), entered in packing/campaign/result-requests.yaml with triage pending by lane-s-1227 (under think-sy2r) on 27 December 2026. Nothing retained, built or run; no Lean project was built.
 
