@@ -724,8 +724,18 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "results.html": (
-        2_000_000,
+        1_800_000,
         (
+            "On 28 December 2026 (Wave 6 PR 3, think-752p), switching the complete "
+            "results table's cells (`site-col-result`) to validated native MathML "
+            "(mirroring `frontier.html`'s `data-site-native-math`) while keeping "
+            "prepared KaTeX on the homepage preview and popovers reduces the 573-result "
+            "page (with T-556..T-573) from 2,024,975 to 1,608,537 source bytes "
+            "(-416,438 bytes, -20.6%) at a 90th-percentile row of 3,223 bytes. The "
+            "measured ceiling tightens from 2,000,000 to 1,800,000 bytes (200,000 "
+            "below HARD_HTML_LIMIT), leaving 191,463 bytes of headroom (59 rows at "
+            "3,223 bytes, room through 630 results) and 391,463 bytes (~121 rows) to "
+            "the global hard limit; timing was not re-measured. "
             "On 27 December 2026 (PR #1478), Wave 6 PR 2 registers T-540..T-555 (555 "
             "results total), taking results.html to 1,969,757 bytes in hosted CI, past "
             "the 1,950,000 ceiling. The ceiling moves to 2,000,000 (HARD_HTML_LIMIT) as "

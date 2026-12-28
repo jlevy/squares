@@ -41475,6 +41475,541 @@ urls:
     - E-asa-k2m10-lean-report
     artifacts:
     - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+- path: result/t-556.html
+  canonical: result/t-556.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 533
+      - 544
+      - 549
+      - 581
+      - 789
+      - 847
+      - 902
+      - 907
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1318 upper bounds 2026-12-17]'
+      published: '2026-12-17'
+    builds_on: null
+    evidence:
+    - E-de-winter-1318-upper-report
+    - E-de-winter-1318-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/figures.json
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/custody.json
+- path: result/t-557.html
+  canonical: result/t-557.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 548
+      - 693
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1359 upper bounds 2026-12-21]'
+      published: '2026-12-21'
+    builds_on: null
+    evidence:
+    - E-de-winter-1359-upper-report
+    - E-de-winter-1359-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0548.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0693.json
+- path: result/t-558.html
+  canonical: result/t-558.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 593
+      - 735
+      - 924
+      - 925
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1365 upper bounds 2026-12-22]'
+      published: '2026-12-22'
+    builds_on: null
+    evidence:
+    - E-de-winter-1365-upper-report
+    - E-de-winter-1365-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0593.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0925.json
+- path: result/t-559.html
+  canonical: result/t-559.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 464
+      - 509
+      - 817
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1366 upper bounds 2026-12-22]'
+      published: '2026-12-22'
+    builds_on: null
+    evidence:
+    - E-de-winter-1366-upper-report
+    - E-de-winter-1366-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0464.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0817.json
+- path: result/t-560.html
+  canonical: result/t-560.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 861
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1367 n861 2026-12-22]'
+      published: '2026-12-22'
+    builds_on: null
+    evidence:
+    - E-de-winter-1367-n861-report
+    - E-de-winter-1367-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0861.json
+- path: result/t-561.html
+  canonical: result/t-561.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 461
+      - 636
+      - 653
+      - 762
+      - 799
+      - 801
+      - 806
+      - 812
+      - 860
+      - 866
+      - 904
+      - 911
+      - 912
+      - 923
+      - 986
+    established: null
+    attribution:
+      source_keys:
+      - '[prvsiyan issue 1369 upper bounds 2026-12-22]'
+      published: '2026-12-22'
+    builds_on: null
+    evidence:
+    - E-prvsiyan-1369-upper-report
+    - E-prvsiyan-1369-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0461.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0986.json
+- path: result/t-562.html
+  canonical: result/t-562.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 862
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1370 n862 2026-12-22]'
+      published: '2026-12-22'
+    builds_on: null
+    evidence:
+    - E-de-winter-1370-n862-report
+    - E-de-winter-1370-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0862.json
+- path: result/t-563.html
+  canonical: result/t-563.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 932
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1371 n932 2026-12-22]'
+      published: '2026-12-22'
+    builds_on: null
+    evidence:
+    - E-de-winter-1371-n932-report
+    - E-de-winter-1371-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0932.json
+- path: result/t-564.html
+  canonical: result/t-564.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 603
+      - 654
+      - 707
+      - 762
+      - 819
+    established: null
+    attribution:
+      source_keys:
+      - '[prvsiyan issue 1390 upper bounds 2026-12-23]'
+      published: '2026-12-23'
+    builds_on: null
+    evidence:
+    - E-prvsiyan-1390-upper-report
+    - E-prvsiyan-1390-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-cubres-1390-upper-bounds-five-counts.md
+    - packing/resources/web/cubres-1390-review-2026-12-23/out/summary.json
+- path: result/t-565.html
+  canonical: result/t-565.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 371
+      - 411
+      - 417
+      - 461
+      - 462
+      - 542
+      - 605
+      - 644
+      - 761
+      - 868
+      - 903
+      - 989
+      - 999
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1395 upper bounds 2026-12-23]'
+      published: '2026-12-23'
+    builds_on: null
+    evidence:
+    - E-de-winter-1395-upper-report
+    - E-de-winter-1395-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md
+    - packing/resources/web/de-winter-1395-review-2026-12-23/out/summary.json
+- path: result/t-566.html
+  canonical: result/t-566.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 370
+      - 405
+      - 409
+      - 461
+      - 553
+      - 582
+      - 635
+      - 640
+      - 643
+      - 736
+      - 759
+      - 794
+      - 918
+      - 919
+      - 970
+      - 975
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1418 upper bounds 2026-12-24]'
+      published: '2026-12-24'
+    builds_on: null
+    evidence:
+    - E-de-winter-1418-upper-report
+    - E-de-winter-1418-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+    - packing/resources/web/de-winter-1418-review-2026-12-24/out/summary.json
+- path: result/t-567.html
+  canonical: result/t-567.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 334
+      - 648
+      - 755
+      - 757
+      - 929
+      - 992
+    established: null
+    attribution:
+      source_keys:
+      - '[Dewever issue 1443 upper bounds 2026-12-24]'
+      published: '2026-12-24'
+    builds_on: null
+    evidence:
+    - E-dewever-1443-upper-report
+    - E-dewever-1443-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+- path: result/t-568.html
+  canonical: result/t-568.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 341
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1448 n341 2026-12-25]'
+      published: '2026-12-25'
+    builds_on: null
+    evidence:
+    - E-de-winter-1448-n341-report
+    - E-de-winter-1448-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+- path: result/t-569.html
+  canonical: result/t-569.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 704
+      - 759
+      - 966
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1455 upper bounds 2026-12-25]'
+      published: '2026-12-25'
+    builds_on: null
+    evidence:
+    - E-de-winter-1455-upper-report
+    - E-de-winter-1455-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+- path: result/t-570.html
+  canonical: result/t-570.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 378
+      - 412
+      - 413
+      - 547
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1458 upper bounds 2026-12-26]'
+      published: '2026-12-26'
+    builds_on: null
+    evidence:
+    - E-de-winter-1458-upper-report
+    - E-de-winter-1458-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+- path: result/t-571.html
+  canonical: result/t-571.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 457
+      - 553
+      - 602
+      - 653
+      - 802
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1459 upper bounds 2026-12-26]'
+      published: '2026-12-26'
+    builds_on: null
+    evidence:
+    - E-de-winter-1459-upper-report
+    - E-de-winter-1459-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+- path: result/t-572.html
+  canonical: result/t-572.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 412
+      - 591
+      - 654
+      - 746
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1472 upper bounds 2026-12-27]'
+      published: '2026-12-27'
+    builds_on: null
+    evidence:
+    - E-de-winter-1472-upper-report
+    - E-de-winter-1472-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+- path: result/t-573.html
+  canonical: result/t-573.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-27'
+  lastmod: '2026-12-27'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 460
+      - 984
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1474 upper bounds 2026-12-27]'
+      published: '2026-12-27'
+    builds_on: null
+    evidence:
+    - E-de-winter-1474-upper-report
+    - E-de-winter-1474-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
 - path: results.html
   canonical: results.html
   kind: page

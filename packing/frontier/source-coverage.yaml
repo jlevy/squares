@@ -18650,6 +18650,463 @@ sources:
   - E-asa-k2m10-lean-report
   notes: 'T-555 (V0/C1, S4): read-only statement and cover mass-deficit audit completed in Wave 6 PR 0;
     full local replay tracked on think-fzru.'
+- id: de-winter-1318-upper-bounds-2026-12-17
+  title: Joost de Winter’s eight exact rational upper bounds 533..907 (issue 1318)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/3448143e457743a5b486c3044a58e2d1711e08dc/kaggle_level_dec17
+  local: resources/web/de-winter-1318-review-2026-12-17/
+  source_key: '[de Winter issue 1318 upper bounds 2026-12-17]'
+  scope:
+    n_values:
+    - 533
+    - 544
+    - 549
+    - 581
+    - 789
+    - 847
+    - 902
+    - 907
+  reviewed: '2026-12-27'
+  source_date: '2026-12-17'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+  evidence:
+  - E-de-winter-1318-upper-report
+  - E-de-winter-1318-exact-feasibility
+  notes: 'T-556 (V3/C3, S2, jlevy/squares#1318): 8 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1359-upper-bounds-2026-12-21
+  title: Joost de Winter’s exact rational upper bounds at n = 548 and 693 (issue 1359)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c2621e8b51b328610b5322ca800105b0b1b5cdc6/kaggle_level_dec21
+  local: resources/web/upper-bounds-1359-1372-review-2026-12-23/
+  source_key: '[de Winter issue 1359 upper bounds 2026-12-21]'
+  scope:
+    n_values:
+    - 548
+    - 693
+  reviewed: '2026-12-27'
+  source_date: '2026-12-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-de-winter-1359-upper-report
+  - E-de-winter-1359-exact-feasibility
+  notes: 'T-557 (V3/C3, S2, jlevy/squares#1359): 2 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1365-upper-bounds-2026-12-22
+  title: Joost de Winter’s four exact rational upper bounds 593..925 (issue 1365)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c2621e8b51b328610b5322ca800105b0b1b5cdc6/kaggle_level_dec22
+  local: resources/web/upper-bounds-1359-1372-review-2026-12-23/
+  source_key: '[de Winter issue 1365 upper bounds 2026-12-22]'
+  scope:
+    n_values:
+    - 593
+    - 735
+    - 924
+    - 925
+  reviewed: '2026-12-27'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-de-winter-1365-upper-report
+  - E-de-winter-1365-exact-feasibility
+  notes: 'T-558 (V3/C3, S2, jlevy/squares#1365): 4 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1366-upper-bounds-2026-12-22
+  title: Joost de Winter’s three exact rational upper bounds 464, 509, 817 (issue 1366)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c2621e8b51b328610b5322ca800105b0b1b5cdc6/n464_n509_n817
+  local: resources/web/upper-bounds-1359-1372-review-2026-12-23/
+  source_key: '[de Winter issue 1366 upper bounds 2026-12-22]'
+  scope:
+    n_values:
+    - 464
+    - 509
+    - 817
+  reviewed: '2026-12-27'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-de-winter-1366-upper-report
+  - E-de-winter-1366-exact-feasibility
+  notes: 'T-559 (V3/C3, S2, jlevy/squares#1366): 3 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1367-n861-2026-12-22
+  title: Joost de Winter’s exact rational upper bound at n = 861 (issue 1367)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c2621e8b51b328610b5322ca800105b0b1b5cdc6/n861
+  local: resources/web/upper-bounds-1359-1372-review-2026-12-23/
+  source_key: '[de Winter issue 1367 n861 2026-12-22]'
+  scope:
+    n_values:
+    - 861
+  reviewed: '2026-12-27'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-de-winter-1367-n861-report
+  - E-de-winter-1367-exact-feasibility
+  notes: 'T-560 (V3/C3, S2, jlevy/squares#1367): 1 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: prvsiyan-1369-upper-bounds-2026-12-22
+  title: prvsiyan’s fifteen exact rational upper bounds 461..986 (issue 1369)
+  role: first-party-release
+  url: https://github.com/cubres/unit-square-certificates/tree/d0551b8ae0ff71aa44204c25301cb3b13e2f30d6
+  local: resources/web/upper-bounds-1359-1372-review-2026-12-23/
+  source_key: '[prvsiyan issue 1369 upper bounds 2026-12-22]'
+  scope:
+    n_values:
+    - 461
+    - 636
+    - 653
+    - 762
+    - 799
+    - 801
+    - 806
+    - 812
+    - 860
+    - 866
+    - 904
+    - 911
+    - 912
+    - 923
+    - 986
+  reviewed: '2026-12-27'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-prvsiyan-1369-upper-report
+  - E-prvsiyan-1369-exact-feasibility
+  notes: 'T-561 (V3/C3, S2, jlevy/squares#1369): 15 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1370-n862-2026-12-22
+  title: Joost de Winter’s exact rational upper bound at n = 862 (issue 1370)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c2621e8b51b328610b5322ca800105b0b1b5cdc6/n862
+  local: resources/web/upper-bounds-1359-1372-review-2026-12-23/
+  source_key: '[de Winter issue 1370 n862 2026-12-22]'
+  scope:
+    n_values:
+    - 862
+  reviewed: '2026-12-27'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-de-winter-1370-n862-report
+  - E-de-winter-1370-exact-feasibility
+  notes: 'T-562 (V3/C3, S2, jlevy/squares#1370): 1 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1371-n932-2026-12-22
+  title: Joost de Winter’s exact rational upper bound at n = 932 (issue 1371)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c2621e8b51b328610b5322ca800105b0b1b5cdc6/n932
+  local: resources/web/upper-bounds-1359-1372-review-2026-12-23/
+  source_key: '[de Winter issue 1371 n932 2026-12-22]'
+  scope:
+    n_values:
+    - 932
+  reviewed: '2026-12-27'
+  source_date: '2026-12-22'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+  evidence:
+  - E-de-winter-1371-n932-report
+  - E-de-winter-1371-exact-feasibility
+  notes: 'T-563 (V3/C3, S2, jlevy/squares#1371): 1 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: prvsiyan-1390-upper-bounds-2026-12-23
+  title: prvsiyan’s five exact rational upper bounds 603..819 (issue 1390)
+  role: first-party-release
+  url: https://github.com/cubres/unit-square-certificates/tree/2142d6b4a4af13b909e199b91038d0f0ec356d8f/batches/2026-12-23-astra
+  local: resources/web/cubres-1390-review-2026-12-23/
+  source_key: '[prvsiyan issue 1390 upper bounds 2026-12-23]'
+  scope:
+    n_values:
+    - 603
+    - 654
+    - 707
+    - 762
+    - 819
+  reviewed: '2026-12-27'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-cubres-1390-upper-bounds-five-counts.md
+  evidence:
+  - E-prvsiyan-1390-upper-report
+  - E-prvsiyan-1390-exact-feasibility
+  notes: 'T-564 (V3/C3, S2, jlevy/squares#1390): 5 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1395-upper-bounds-2026-12-23
+  title: Joost de Winter’s fourteen exact rational upper bounds 342..999 (issue 1395)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/8ae6f7c627e5500e59639b306dc732707f4129f7/fourteen_packings_dec23
+  local: resources/web/de-winter-1395-review-2026-12-23/
+  source_key: '[de Winter issue 1395 upper bounds 2026-12-23]'
+  scope:
+    n_values:
+    - 342
+    - 371
+    - 411
+    - 417
+    - 461
+    - 462
+    - 542
+    - 605
+    - 644
+    - 761
+    - 868
+    - 903
+    - 989
+    - 999
+  reviewed: '2026-12-27'
+  source_date: '2026-12-23'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md
+  evidence:
+  - E-de-winter-1395-upper-report
+  - E-de-winter-1395-exact-feasibility
+  notes: 'T-565 (V3/C3, S2, jlevy/squares#1395): 14 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1418-upper-bounds-2026-12-24
+  title: Joost de Winter’s seventeen exact rational upper bounds 342..975 (issue 1418)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/91e42d4063328cdf33bc66b3e1a76f2c9587a198/seventeen_packings_dec24
+  local: resources/web/de-winter-1418-review-2026-12-24/
+  source_key: '[de Winter issue 1418 upper bounds 2026-12-24]'
+  scope:
+    n_values:
+    - 342
+    - 370
+    - 405
+    - 409
+    - 461
+    - 553
+    - 582
+    - 635
+    - 640
+    - 643
+    - 736
+    - 759
+    - 794
+    - 918
+    - 919
+    - 970
+    - 975
+  reviewed: '2026-12-27'
+  source_date: '2026-12-24'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+  evidence:
+  - E-de-winter-1418-upper-report
+  - E-de-winter-1418-exact-feasibility
+  notes: 'T-566 (V3/C3, S2, jlevy/squares#1418): 17 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: dewever-1443-upper-bounds-2026-12-24
+  title: Nevska (Jeoffrey Dewever)’s six beyond-horizon upper bounds 334..992 (issue 1443)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1443
+  local: resources/web/upper-bounds-1443-1474-review-2026-12-27/
+  source_key: '[Dewever issue 1443 upper bounds 2026-12-24]'
+  scope:
+    n_values:
+    - 334
+    - 648
+    - 755
+    - 757
+    - 929
+    - 992
+  reviewed: '2026-12-27'
+  source_date: '2026-12-24'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+  evidence:
+  - E-dewever-1443-upper-report
+  - E-dewever-1443-exact-feasibility
+  notes: 'T-567 (V3/C3, S2, jlevy/squares#1443): 6 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1448-n341-2026-12-25
+  title: Joost de Winter’s exact rational upper bound at n = 341 (issue 1448)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/5aa5dddecc7109969c993d0b68827dca4df4d244/n341
+  local: resources/web/upper-bounds-1443-1474-review-2026-12-27/
+  source_key: '[de Winter issue 1448 n341 2026-12-25]'
+  scope:
+    n_values:
+    - 341
+  reviewed: '2026-12-27'
+  source_date: '2026-12-25'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+  evidence:
+  - E-de-winter-1448-n341-report
+  - E-de-winter-1448-exact-feasibility
+  notes: 'T-568 (V3/C3, S2, jlevy/squares#1448): 1 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1455-upper-bounds-2026-12-25
+  title: Joost de Winter’s three exact rational upper bounds 704, 759, 966 (issue 1455)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/5aa5dddecc7109969c993d0b68827dca4df4d244/n704_n759_n966
+  local: resources/web/upper-bounds-1443-1474-review-2026-12-27/
+  source_key: '[de Winter issue 1455 upper bounds 2026-12-25]'
+  scope:
+    n_values:
+    - 704
+    - 759
+    - 966
+  reviewed: '2026-12-27'
+  source_date: '2026-12-25'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+  evidence:
+  - E-de-winter-1455-upper-report
+  - E-de-winter-1455-exact-feasibility
+  notes: 'T-569 (V3/C3, S2, jlevy/squares#1455): 3 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1458-upper-bounds-2026-12-26
+  title: Joost de Winter’s four exact rational upper bounds 378..547 (issue 1458)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/5aa5dddecc7109969c993d0b68827dca4df4d244/n412_n413_n547
+  local: resources/web/upper-bounds-1443-1474-review-2026-12-27/
+  source_key: '[de Winter issue 1458 upper bounds 2026-12-26]'
+  scope:
+    n_values:
+    - 378
+    - 412
+    - 413
+    - 547
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+  evidence:
+  - E-de-winter-1458-upper-report
+  - E-de-winter-1458-exact-feasibility
+  notes: 'T-570 (V3/C3, S2, jlevy/squares#1458): 4 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1459-upper-bounds-2026-12-26
+  title: Joost de Winter’s six exact rational upper bounds 342..802 (issue 1459)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/5aa5dddecc7109969c993d0b68827dca4df4d244/kaggle_level_dec26
+  local: resources/web/upper-bounds-1443-1474-review-2026-12-27/
+  source_key: '[de Winter issue 1459 upper bounds 2026-12-26]'
+  scope:
+    n_values:
+    - 342
+    - 457
+    - 553
+    - 602
+    - 653
+    - 802
+  reviewed: '2026-12-27'
+  source_date: '2026-12-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+  evidence:
+  - E-de-winter-1459-upper-report
+  - E-de-winter-1459-exact-feasibility
+  notes: 'T-571 (V3/C3, S2, jlevy/squares#1459): 6 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1472-upper-bounds-2026-12-27
+  title: Joost de Winter’s four exact rational upper bounds 412..746 (issue 1472)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/5aa5dddecc7109969c993d0b68827dca4df4d244/n412_n591_n654_n746
+  local: resources/web/upper-bounds-1443-1474-review-2026-12-27/
+  source_key: '[de Winter issue 1472 upper bounds 2026-12-27]'
+  scope:
+    n_values:
+    - 412
+    - 591
+    - 654
+    - 746
+  reviewed: '2026-12-27'
+  source_date: '2026-12-27'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+  evidence:
+  - E-de-winter-1472-upper-report
+  - E-de-winter-1472-exact-feasibility
+  notes: 'T-572 (V3/C3, S2, jlevy/squares#1472): 4 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
+- id: de-winter-1474-upper-bounds-2026-12-27
+  title: Joost de Winter’s exact rational upper bounds at n = 460 and 984 (issue 1474)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/5aa5dddecc7109969c993d0b68827dca4df4d244/n460_n984
+  local: resources/web/upper-bounds-1443-1474-review-2026-12-27/
+  source_key: '[de Winter issue 1474 upper bounds 2026-12-27]'
+  scope:
+    n_values:
+    - 460
+    - 984
+  reviewed: '2026-12-27'
+  source_date: '2026-12-27'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+  evidence:
+  - E-de-winter-1474-upper-report
+  - E-de-winter-1474-exact-feasibility
+  notes: 'T-573 (V3/C3, S2, jlevy/squares#1474): 2 beyond-horizon exact rational upper bound(s) verified
+    on two independent routes.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

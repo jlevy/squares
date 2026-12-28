@@ -1095,11 +1095,12 @@ def case_list(result: Result) -> str:
     return " ".join(f'<span class="site-n-value">{_esc(value)}</span>' for value in values)
 
 
-def result_text(result: Result) -> str:
+def result_text(result: Result, *, native: bool = False) -> str:
     """A result's summary as its Result cell sets it, in both tables of results: the
     register's headline, its math typeset. It links to the canonical result page
     (`result/t-nnn.html`)."""
-    return f'<a href="{result_fragment(result.id)}">{tex_bounds(result.summary)}</a>'
+    body = tex_bounds(result.summary, native="results" if native else None)
+    return f'<a href="{result_fragment(result.id)}">{body}</a>'
 
 
 def credit_cell(credit: str, markup: str = "") -> str:
@@ -1134,6 +1135,7 @@ def result_cells(
     *,
     replacement_dates: Mapping[str, str],
     arrival_date: date | None = None,
+    native_math: bool = False,
 ) -> str:
     """A result's cells, one for each column of `result_head`, the same on both tables:
     its date (`date_cell`), with a tooltip for a recent result; its significance
@@ -1154,7 +1156,7 @@ def result_cells(
     return (
         f'<td class="site-col-date" data-value="{_esc(dated)}">{date_markup}</td>'
         f"{significance_cell(result)}"
-        f'<td class="site-col-result">{result_text(result)}</td>'
+        f'<td class="site-col-result">{result_text(result, native=native_math)}</td>'
         f'<td class="{case_cell_class(result)}" data-value="{result.first_n}">'
         f"{case_list(result)}</td>"
         f'<td class="site-col-credit" data-value="{_esc(result.credit)}">'
@@ -1196,6 +1198,7 @@ def result_table_row(
         detail,
         replacement_dates=replacement_dates,
         arrival_date=arrival_date,
+        native_math=here,
     )
     row = (
         f'<tr {key}="{_esc(result.id.lower())}" {result_facets(result)} '

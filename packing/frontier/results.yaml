@@ -73311,6 +73311,1051 @@ results:
     next_rung: Completing a full local Lean 4.37.1 replay of all 248 native_decide evaluations would promote
       T-555 to V3/C2.
 
+
+  - id: T-556
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves eight exact rational upper bounds (`n = 533..907`)
+    claim: 'de Winter establishes 8 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(533) <= 23.583382363902, s(544) <= 23.794129545300, s(549) <= 23.889507234608,
+      s(581) <= 24.593774881787, s(789) <= 28.583388862841, s(847) <= 29.591769348431, s(902) <= 30.514078774062,
+      s(907) <= 30.598801627958.
+
+
+      Covers both Pass 1 (544, 581, 902) and Pass 2 (533, 549, 789, 847, 907) of JoostdeWinter/square-packing
+      (kaggle_level_dec17/, MIT licence, jlevy/squares#1318; GPT-6.3 Astra and Claude Opus 5.5 disclosed;
+      upstream public layouts in SOURCES.md). Stage 4 (docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md)
+      verified all 8/8 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 533
+      - 544
+      - 549
+      - 581
+      - 789
+      - 847
+      - 902
+      - 907
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1318 across
+        8 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1318 upper bounds 2026-12-17]'
+      published: '2026-12-17'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-0d11)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-19'
+      scope: Dual-route exact rational verification and negative controls for all 8 packing(s) of jlevy/squares#1318.
+      verdict: accepted
+      covers:
+      - T-556
+    evidence:
+    - E-de-winter-1318-upper-report
+    - E-de-winter-1318-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/figures.json
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/custody.json
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/controls-n0544.json
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/controls-n0581.json
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/controls-n0902.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1318 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-557
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves exact rational upper bounds at `n = 548` and `n = 693`
+    claim: 'de Winter establishes 2 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(548) <= 23.870793243329, s(693) <= 26.792544383367.
+
+
+      From JoostdeWinter/square-packing (kaggle_level_dec21/, MIT licence, jlevy/squares#1359; refining
+      Union Register v234 packings by Malyshev Danil, dennis6886, jazivxt, JoeGun, venkateshwar jambula,
+      and goodpjw2008). Stage 4 (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) verified
+      all 2/2 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py)
+      with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 548
+      - 693
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1359 across
+        2 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1359 upper bounds 2026-12-21]'
+      published: '2026-12-21'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-zgzp)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 2 packing(s) of jlevy/squares#1359.
+      verdict: accepted
+      covers:
+      - T-557
+    evidence:
+    - E-de-winter-1359-upper-report
+    - E-de-winter-1359-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0548.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0693.json
+    controls:
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/selftest.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0548.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0693.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1359 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-558
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves four exact rational upper bounds (`n = 593, 735, 924, 925`)
+    claim: 'de Winter establishes 4 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(593) <= 24.815407554092, s(735) <= 27.596043116632, s(924) <= 30.841618468929,
+      s(925) <= 30.854303993129.
+
+
+      From JoostdeWinter/square-packing (kaggle_level_dec22/, MIT licence, jlevy/squares#1365, credited
+      to Joost de Winter under owner decision A2; refining public packings by prvsiyan, JoeGun, goodpjw2008,
+      and cosmorin). Stage 4 (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) verified
+      all 4/4 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py)
+      with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 593
+      - 735
+      - 924
+      - 925
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1365 across
+        4 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1365 upper bounds 2026-12-22]'
+      published: '2026-12-22'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-zgzp)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 4 packing(s) of jlevy/squares#1365.
+      verdict: accepted
+      covers:
+      - T-558
+    evidence:
+    - E-de-winter-1365-upper-report
+    - E-de-winter-1365-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0593.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0925.json
+    controls:
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/selftest.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0593.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0735.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0924.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0925.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1365 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-559
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves three exact rational upper bounds (`n = 464, 509, 817`)
+    claim: 'de Winter establishes 3 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(464) <= 21.976800836198, s(509) <= 22.985368650718, s(817) <= 28.983614747965.
+
+
+      From JoostdeWinter/square-packing (n464_n509_n817/, MIT licence, jlevy/squares#1366, credited to Joost
+      de Winter under A2; 464/509 pinwheels after Evan Daniel; 817 after prvsiyan, JoeGun, avazaku, and
+      Ross Wade). Stage 4 (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) verified
+      all 3/3 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py)
+      with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 464
+      - 509
+      - 817
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1366 across
+        3 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1366 upper bounds 2026-12-22]'
+      published: '2026-12-22'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-zgzp)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 3 packing(s) of jlevy/squares#1366.
+      verdict: accepted
+      covers:
+      - T-559
+    evidence:
+    - E-de-winter-1366-upper-report
+    - E-de-winter-1366-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0464.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0817.json
+    controls:
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/selftest.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0464.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0509.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0817.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1366 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-560
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves exact rational upper bound `s(861) ≤ 29.795414630711`
+    claim: 'de Winter establishes 1 exact rational upper bound for unrestricted unit-square packing (12-place
+      rational ceilings): s(861) <= 29.795414630711.
+
+
+      From JoostdeWinter/square-packing (n861/, MIT licence, jlevy/squares#1367; after cosmorin and jazivxt).
+      Stage 4 (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) verified all 1/1 packings
+      independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py) with
+      all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 861
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1367 across
+        1 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1367 n861 2026-12-22]'
+      published: '2026-12-22'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-zgzp)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 1 packing(s) of jlevy/squares#1367.
+      verdict: accepted
+      covers:
+      - T-560
+    evidence:
+    - E-de-winter-1367-n861-report
+    - E-de-winter-1367-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0861.json
+    controls:
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/selftest.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0861.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1367 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-561
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: prvsiyan proves fifteen exact rational upper bounds (`n = 461..986`)
+    claim: 'prvsiyan establishes 15 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(461) <= 21.930562608129, s(636) <= 25.727251868562, s(653) <= 25.978486112956,
+      s(762) <= 27.996091747009, s(799) <= 28.753897829464, s(801) <= 28.778968181870, s(806) <= 28.841212606012,
+      s(812) <= 28.917539686330, s(860) <= 29.788369482698, s(866) <= 29.866004552863, s(904) <= 30.550277584101,
+      s(911) <= 30.661172113762, s(912) <= 30.687510516320, s(923) <= 30.829085339785, s(986) <= 31.841110341743.
+
+
+      From cubres/unit-square-certificates (Apache-2.0, jlevy/squares#1369; credited to prvsiyan, refining
+      jazivxt, akibshaikh07, and avazaku). Stage 4 (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md)
+      verified all 15/15 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 461
+      - 636
+      - 653
+      - 762
+      - 799
+      - 801
+      - 806
+      - 812
+      - 860
+      - 866
+      - 904
+      - 911
+      - 912
+      - 923
+      - 986
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1369 across
+        15 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[prvsiyan issue 1369 upper bounds 2026-12-22]'
+      published: '2026-12-22'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-zgzp)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 15 packing(s) of jlevy/squares#1369.
+      verdict: accepted
+      covers:
+      - T-561
+    evidence:
+    - E-prvsiyan-1369-upper-report
+    - E-prvsiyan-1369-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0461.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0986.json
+    controls:
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/selftest.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0461.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0986.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1369 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-562
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves exact rational upper bound `s(862) ≤ 29.812086455883`
+    claim: 'de Winter establishes 1 exact rational upper bound for unrestricted unit-square packing (12-place
+      rational ceilings): s(862) <= 29.812086455883.
+
+
+      From JoostdeWinter/square-packing (n862/, MIT licence, jlevy/squares#1370; after Alessandro Daldossi).
+      Stage 4 (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) verified all 1/1 packings
+      independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py) with
+      all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 862
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1370 across
+        1 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1370 n862 2026-12-22]'
+      published: '2026-12-22'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-zgzp)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 1 packing(s) of jlevy/squares#1370.
+      verdict: accepted
+      covers:
+      - T-562
+    evidence:
+    - E-de-winter-1370-n862-report
+    - E-de-winter-1370-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0862.json
+    controls:
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/selftest.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0862.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1370 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-563
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves exact rational upper bound `s(932) ≤ 30.932447667953`
+    claim: 'de Winter establishes 1 exact rational upper bound for unrestricted unit-square packing (12-place
+      rational ceilings): s(932) <= 30.932447667953.
+
+
+      From JoostdeWinter/square-packing (n932/, MIT licence, jlevy/squares#1371; after akibshaikh07). Stage
+      4 (docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md) verified all 1/1 packings
+      independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py) with
+      all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 932
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1371 across
+        1 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1371 n932 2026-12-22]'
+      published: '2026-12-22'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-zgzp)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 1 packing(s) of jlevy/squares#1371.
+      verdict: accepted
+      covers:
+      - T-563
+    evidence:
+    - E-de-winter-1371-n932-report
+    - E-de-winter-1371-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0932.json
+    controls:
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/selftest.json
+    - packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/controls-n0932.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1371 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-564
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: prvsiyan proves five exact rational upper bounds (`n = 603..819`)
+    claim: 'prvsiyan establishes 5 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(603) <= 24.981007542938, s(654) <= 25.986122340960, s(707) <= 26.991645109444,
+      s(762) <= 27.995594884205, s(819) <= 28.999827218612.
+
+
+      From cubres/unit-square-certificates (batches/2026-12-23-astra/, MIT batch over Apache-2.0 starting
+      packings, jlevy/squares#1390; credited to prvsiyan after jazivxt; GPT-6.3 Astra disclosed). Stage
+      4 (docs/project/reviews/review-2026-12-23-cubres-1390-upper-bounds-five-counts.md) verified all 5/5
+      packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py)
+      with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 603
+      - 654
+      - 707
+      - 762
+      - 819
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1390 across
+        5 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[prvsiyan issue 1390 upper bounds 2026-12-23]'
+      published: '2026-12-23'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-cubres-1390-upper-bounds-five-counts.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-2st4)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 5 packing(s) of jlevy/squares#1390.
+      verdict: accepted
+      covers:
+      - T-564
+    evidence:
+    - E-prvsiyan-1390-upper-report
+    - E-prvsiyan-1390-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-cubres-1390-upper-bounds-five-counts.md
+    - packing/resources/web/cubres-1390-review-2026-12-23/out/summary.json
+    controls:
+    - packing/resources/web/cubres-1390-review-2026-12-23/out/selftest.json
+    - packing/resources/web/cubres-1390-review-2026-12-23/out/controls-n0603.json
+    - packing/resources/web/cubres-1390-review-2026-12-23/out/controls-n0819.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1390 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-565
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves fourteen exact rational upper bounds (`n = 342..999`)
+    claim: 'de Winter establishes 14 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(342) <= 18.964037704964, s(371) <= 19.773882395792, s(411) <= 20.774170851754,
+      s(417) <= 20.893937590489, s(461) <= 21.928531958759, s(462) <= 21.945792127433, s(542) <= 23.775215989681,
+      s(605) <= 24.999659985713, s(644) <= 25.840013067589, s(761) <= 27.989020776184, s(868) <= 29.890822455157,
+      s(903) <= 30.531702460814, s(989) <= 31.874982822594, s(999) <= 31.992688923495.
+
+
+      From JoostdeWinter/square-packing (fourteen_packings_dec23/, MIT licence with upstream CC BY 4.0 /
+      Apache-2.0 notices in credits.csv, jlevy/squares#1395; GPT-6.3 Astra and Claude Opus 5.6 disclosed).
+      Stage 4 (docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md) verified
+      all 14/14 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 342
+      - 371
+      - 411
+      - 417
+      - 461
+      - 462
+      - 542
+      - 605
+      - 644
+      - 761
+      - 868
+      - 903
+      - 989
+      - 999
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1395 across
+        14 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1395 upper bounds 2026-12-23]'
+      published: '2026-12-23'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-2gxj)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: Dual-route exact rational verification and negative controls for all 14 packing(s) of jlevy/squares#1395.
+      verdict: accepted
+      covers:
+      - T-565
+    evidence:
+    - E-de-winter-1395-upper-report
+    - E-de-winter-1395-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md
+    - packing/resources/web/de-winter-1395-review-2026-12-23/out/summary.json
+    controls:
+    - packing/resources/web/de-winter-1395-review-2026-12-23/out/selftest.json
+    - packing/resources/web/de-winter-1395-review-2026-12-23/out/controls-n0342.json
+    - packing/resources/web/de-winter-1395-review-2026-12-23/out/controls-n0999.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1395 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-566
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves seventeen exact rational upper bounds (`n = 342..975`)
+    claim: 'de Winter establishes 17 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(342) <= 18.962243983265, s(370) <= 19.752844576020, s(405) <= 20.631306590447,
+      s(409) <= 20.738057206721, s(461) <= 21.927120788306, s(553) <= 23.957949945649, s(582) <= 24.626691599796,
+      s(635) <= 25.699799606300, s(640) <= 25.780790716786, s(643) <= 25.826270266611, s(736) <= 27.626691599702,
+      s(759) <= 27.965809428794, s(794) <= 28.671404250907, s(918) <= 30.771144338627, s(919) <= 30.782312773527,
+      s(970) <= 31.633924391608, s(975) <= 31.701723298754.
+
+
+      From JoostdeWinter/square-packing (seventeen_packings_dec24/, MIT licence with upstream CC BY 4.0,
+      CC BY-SA 4.0, and Apache-2.0 notices recorded under F19 in the Stage 4 review, jlevy/squares#1418;
+      GPT-6.3 Astra and Claude Opus 5.6 disclosed). Stage 4 (docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md)
+      verified all 17/17 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 342
+      - 370
+      - 405
+      - 409
+      - 461
+      - 553
+      - 582
+      - 635
+      - 640
+      - 643
+      - 736
+      - 759
+      - 794
+      - 918
+      - 919
+      - 970
+      - 975
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1418 across
+        17 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1418 upper bounds 2026-12-24]'
+      published: '2026-12-24'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane (think-1zns)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-24'
+      scope: Dual-route exact rational verification and negative controls for all 17 packing(s) of jlevy/squares#1418.
+      verdict: accepted
+      covers:
+      - T-566
+    evidence:
+    - E-de-winter-1418-upper-report
+    - E-de-winter-1418-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+    - packing/resources/web/de-winter-1418-review-2026-12-24/out/summary.json
+    controls:
+    - packing/resources/web/de-winter-1418-review-2026-12-24/out/selftest.json
+    - packing/resources/web/de-winter-1418-review-2026-12-24/out/controls-n0342.json
+    - packing/resources/web/de-winter-1418-review-2026-12-24/out/controls-n0975.json
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1418 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-567
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: Nevska (Dewever) proves six beyond-horizon exact upper bounds (`n = 334..992`)
+    claim: 'Nevska (Jeoffrey Dewever) establishes 6 exact rational upper bounds for unrestricted unit-square
+      packing (12-place rational ceilings): s(334) <= 18.784042342659, s(648) <= 25.899637347304, s(755)
+      <= 27.907306470285, s(757) <= 27.931770954393, s(929) <= 30.900110760235, s(992) <= 31.909461731573.
+
+
+      From Nevska-Seven-Refined.zip (upstream nevska/squares-in-squares-explorer-files v22/v23, CC BY 4.0
+      / Apache-2.0, jlevy/squares#1443; submitted with n = 757 refined by Joost de Winter with GPT-6.3 Astra;
+      in-horizon n = 304 is adopted separately). Stage 4 (docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md)
+      verified all 6/6 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 334
+      - 648
+      - 755
+      - 757
+      - 929
+      - 992
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1443 across
+        6 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Dewever issue 1443 upper bounds 2026-12-24]'
+      published: '2026-12-24'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification and negative controls for all 6 packing(s) of jlevy/squares#1443.
+      verdict: accepted
+      covers:
+      - T-567
+    evidence:
+    - E-dewever-1443-upper-report
+    - E-dewever-1443-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1443 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-568
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves exact rational upper bound `s(341) ≤ 18.936435544052`
+    claim: 'de Winter establishes 1 exact rational upper bound for unrestricted unit-square packing (12-place
+      rational ceilings): s(341) <= 18.936435544052.
+
+
+      From JoostdeWinter/square-packing (n341/, MIT licence, jlevy/squares#1448; starts from Nevska’s n
+      = 304 packing plus a row of 37 squares; Claude Opus 5.6 disclosed). Stage 4 (docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md)
+      verified all 1/1 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 341
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1448 across
+        1 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1448 n341 2026-12-25]'
+      published: '2026-12-25'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification and negative controls for all 1 packing(s) of jlevy/squares#1448.
+      verdict: accepted
+      covers:
+      - T-568
+    evidence:
+    - E-de-winter-1448-n341-report
+    - E-de-winter-1448-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1448 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-569
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves three exact rational upper bounds (`n = 704, 759, 966`)
+    claim: 'de Winter establishes 3 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(704) <= 26.954730210327, s(759) <= 27.964510886106, s(966) <= 31.562661445573.
+
+
+      From JoostdeWinter/square-packing (n704_n759_n966/ updated 26 December 2026, MIT licence, jlevy/squares#1455;
+      refining prvsiyan, JoeGun, emanuelemiranda, and samanyu1808; Claude Opus 5.6 disclosed). Stage 4 (docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md)
+      verified all 3/3 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 704
+      - 759
+      - 966
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1455 across
+        3 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1455 upper bounds 2026-12-25]'
+      published: '2026-12-25'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification and negative controls for all 3 packing(s) of jlevy/squares#1455.
+      verdict: accepted
+      covers:
+      - T-569
+    evidence:
+    - E-de-winter-1455-upper-report
+    - E-de-winter-1455-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1455 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-570
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves four exact rational upper bounds (`n = 378, 412, 413, 547`)
+    claim: 'de Winter establishes 4 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(378) <= 19.919205982213, s(412) <= 20.793383094244, s(413) <= 20.813406576193,
+      s(547) <= 23.855274835657.
+
+
+      From JoostdeWinter/square-packing (n378/ and n412_n413_n547/, MIT licence, jlevy/squares#1458; two
+      tilted bands in an L; Claude Opus 5.6 disclosed). Stage 4 (docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md)
+      verified all 4/4 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 378
+      - 412
+      - 413
+      - 547
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1458 across
+        4 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1458 upper bounds 2026-12-26]'
+      published: '2026-12-26'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification and negative controls for all 4 packing(s) of jlevy/squares#1458.
+      verdict: accepted
+      covers:
+      - T-570
+    evidence:
+    - E-de-winter-1458-upper-report
+    - E-de-winter-1458-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1458 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-571
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves six exact rational upper bounds (`n = 342..802`)
+    claim: 'de Winter establishes 6 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(342) <= 18.962240682144, s(457) <= 21.854274404573, s(553) <= 23.957096285922,
+      s(602) <= 24.964324311014, s(653) <= 25.973730679394, s(802) <= 28.787912603866.
+
+
+      From JoostdeWinter/square-packing (kaggle_level_dec26/, MIT licence, jlevy/squares#1459; upstream
+      prvsiyan, akibshaikh07, and Union Register). Stage 4 (docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md)
+      verified all 6/6 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py) with all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 342
+      - 457
+      - 553
+      - 602
+      - 653
+      - 802
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1459 across
+        6 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1459 upper bounds 2026-12-26]'
+      published: '2026-12-26'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification and negative controls for all 6 packing(s) of jlevy/squares#1459.
+      verdict: accepted
+      covers:
+      - T-571
+    evidence:
+    - E-de-winter-1459-upper-report
+    - E-de-winter-1459-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1459 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-572
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves four exact rational upper bounds (`n = 412, 591, 654, 746`)
+    claim: 'de Winter establishes 4 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(412) <= 20.793111958969, s(591) <= 24.788663281588, s(654) <= 25.986104279277,
+      s(746) <= 27.781828985531.
+
+
+      From JoostdeWinter/square-packing (n412_n591_n654_n746/, MIT licence, jlevy/squares#1472; 412 refines
+      #1458; 591/654/746 refine Union Register v302 packings; GPT-6.3 Astra and Claude Opus 5.6 disclosed).
+      Stage 4 (docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md) verified all 4/4 packings
+      independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py) with
+      all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 412
+      - 591
+      - 654
+      - 746
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1472 across
+        4 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1472 upper bounds 2026-12-27]'
+      published: '2026-12-27'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification and negative controls for all 4 packing(s) of jlevy/squares#1472.
+      verdict: accepted
+      covers:
+      - T-572
+    evidence:
+    - E-de-winter-1472-upper-report
+    - E-de-winter-1472-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1472 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-573
+    kind: upper-bound
+    registered: '2026-12-27'
+    landed: '2026-12-28'
+    headline: de Winter proves exact rational upper bounds at `n = 460` and `n = 984`
+    claim: 'de Winter establishes 2 exact rational upper bounds for unrestricted unit-square packing (12-place
+      rational ceilings): s(460) <= 21.911600046159, s(984) <= 31.820292861801.
+
+
+      From JoostdeWinter/square-packing (n460_n984/, MIT licence, jlevy/squares#1474; 460 refines Alessandro
+      Daldossi & team; 984 refines jazivxt via Union Register v302; GPT-6.3 Astra and Claude Opus 5.6 disclosed).
+      Stage 4 (docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md) verified all 2/2 packings
+      independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py) with
+      all negative controls rejected, establishing V3/C3.'
+    scope:
+      n_values:
+      - 460
+      - 984
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bound(s) from jlevy/squares#1474 across
+        2 count(s) in n = 325..1024.'
+      scored: '2026-12-27'
+      by: Wave 6 PR 3 Stage 5 registration (think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1474 upper bounds 2026-12-27]'
+      published: '2026-12-27'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification and negative controls for all 2 packing(s) of jlevy/squares#1474.
+      verdict: accepted
+      covers:
+      - T-573
+    evidence:
+    - E-de-winter-1474-upper-report
+    - E-de-winter-1474-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    controls:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1474 (think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:

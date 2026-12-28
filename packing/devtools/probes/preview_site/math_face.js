@@ -33,10 +33,12 @@
   };
   const found = [];
   for (const math of document.querySelectorAll(
-    '.kpress-math[data-kpress-math-rendered], .kpress-math[data-site-native-math="frontier"]',
+    '.kpress-math[data-kpress-math-rendered], .kpress-math[data-site-native-math="frontier"], .kpress-math[data-site-native-math="results"]',
   )) {
     const host = math.parentElement;
-    if (math.getAttribute("data-site-native-math") === "frontier") {
+    const nativeSurface = math.getAttribute("data-site-native-math");
+    if (nativeSurface === "frontier" || nativeSurface === "results") {
+      const tableSelector = nativeSurface === "frontier" ? ".site-frontier td" : ".site-results td";
       const roots = [...math.children].filter(
         (node) =>
           node.namespaceURI === "http://www.w3.org/1998/Math/MathML" && node.localName === "math",
@@ -51,13 +53,13 @@
           getComputedStyle(node).visibility !== "hidden"
         );
       });
-      if (!host || !math.closest(".site-frontier td") || roots.length !== 1 || !token) {
-        found.push("native frontier math has no visible mathematical token");
+      if (!host || !math.closest(tableSelector) || roots.length !== 1 || !token) {
+        found.push(`native ${nativeSurface} math has no visible mathematical token`);
       } else if (
         first(getComputedStyle(token).fontFamily) !== first(getComputedStyle(host).fontFamily)
       ) {
         found.push(
-          `native frontier math differs from surrounding text in #${math.closest("[id]")?.id ?? ""}`,
+          `native ${nativeSurface} math differs from surrounding text in #${math.closest("[id]")?.id ?? ""}`,
         );
       }
       continue;

@@ -63,9 +63,9 @@ function formula(face, family, { headline = false, words = "", id = "host" } = {
 }
 
 /**
- * An explicitly marked frontier cell with a real MathML root and a visible token.
+ * An explicitly marked table cell with a real MathML root and a visible token.
  * @param {string} family
- * @param {{ id?: string, tokenFamily?: string, visibility?: string, missing?: boolean, insideTable?: boolean }} [options]
+ * @param {{ id?: string, tokenFamily?: string, visibility?: string, missing?: boolean, insideTable?: boolean, surface?: "frontier" | "results" }} [options]
  */
 function nativeFormula(
   family,
@@ -75,6 +75,7 @@ function nativeFormula(
     visibility = "visible",
     missing = false,
     insideTable = true,
+    surface = "frontier",
   } = {},
 ) {
   const token = {
@@ -94,8 +95,9 @@ function nativeFormula(
       return missing ? [] : [token];
     },
   };
-  const host = Object.assign(new Element("frontier-value"), { fontFamily: family });
-  return Object.assign(new Element("kpress-math", { "data-site-native-math": "frontier" }), {
+  const host = Object.assign(new Element(`${surface}-value`), { fontFamily: family });
+  const expectedSelector = surface === "frontier" ? ".site-frontier td" : ".site-results td";
+  return Object.assign(new Element("kpress-math", { "data-site-native-math": surface }), {
     parentElement: host,
     children: [root],
     /** @param {string} selector */
@@ -103,7 +105,7 @@ function nativeFormula(
       if (selector === "[id]") {
         return { id };
       }
-      assert.equal(selector, ".site-frontier td");
+      assert.equal(selector, expectedSelector);
       return insideTable ? host : null;
     },
   });
@@ -180,4 +182,16 @@ void test("native frontier math needs a visible token inside a frontier table ce
       "native frontier math has no visible mathematical token",
     ]);
   }
+});
+
+void test("native results math checks its visible token face inside a results table cell", () => {
+  assert.deepEqual(report([nativeFormula(SANS, { surface: "results", id: "t-556" })]), []);
+  assert.deepEqual(
+    report([nativeFormula(SANS, { surface: "results", tokenFamily: SERIF, id: "t-556" })]),
+    ["native results math differs from surrounding text in #t-556"],
+  );
+  assert.deepEqual(
+    report([nativeFormula(SANS, { surface: "results", insideTable: false, id: "t-556" })]),
+    ["native results math has no visible mathematical token"],
+  );
 });

@@ -9,6 +9,22 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-28"></a>
+
+### 2026-12-28
+
+<a id="changelog-entry-wave6-pr2-beyond-horizon-and-a3-registrations"></a>
+
+#### Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, $s(521) = 23$, and A3 Reported Registrations (T-540 to T-555)
+
+Significance S5: Registers five Stage-4-verified beyond-horizon milestones at V3/C2 — asa.jp’s full 54/54 compiled-evaluation Lean 4 replay for s(k squared minus 8) = k (k at least 24, T-540, S5), Joost de Winter’s complete 11-column C replay for s(476) = 22 (T-541, S5), Tessera’s complete 12-column Apple Clang UBSan replay for s(521) = 23 (T-542, S5), de Winter’s seven strip-contraction lower bounds (T-543, S4), and Tessera’s four unconditional contraction lower bounds (T-544, S3) — alongside eleven un-audited C/Lean reports registered immediately at V0/C0 or V0/C1 under owner decision A3 (T-545 to T-555).
+
+Five Stage-4-verified beyond-horizon results reached confirmed status at `V3/C2`, led by `asa.jp`’s infinite optimality family $s(k^2 - 8) = k$ for every $k \ge 24$ (`T-540`, `S5`), Joost de Winter’s $s(476) = 22$ (`T-541`, `S5`), Tessera’s $s(521) = 23$ (`T-542`, `S5`), and eleven raised lower bounds (`T-543`, `T-544`). Under owner decision A3 (`think-752p`), eleven additional C and Lean reports (`T-545` to `T-555`) are registered immediately at `V0/C0` or `V0/C1` while their local replay beads remain open.
+
+**Confirmed beyond-horizon milestones (`V3/C2`).** `T-540` (`#1399`) records the complete 54/54 `native_decide` Lean 4.37.1 replay and `nanoda` kernel check for $s(k^2 - 8) = k$ ($k \ge 24$, disclosing compiler trust). `T-541` (`#1416`, $s(476) = 22$) and `T-542` (`#1405`, $s(521) = 23$) record complete local replays of `asa.jp`’s audited `verify_exact.c` across all 11 and 12 columns respectively. `T-543` (`#1421`) and `T-544` (`#1402`) register audited strip-contraction and unconditional $C^1$ contraction lower bounds through $n = 1015$. **Reported C and Lean registrations (`V0/C0` and `V0/C1`).** `T-545` to `T-555` record the reported Lean 4 and C certificates from `#1424`, `#1444` (`s521/`), `#1447`, `#1450`, `#1461`, `#1462`, `#1463`, `#1466`, `#1468`, and upstream `asa20261224/squares-k2-minus-10` (read-only audited at `V0/C1`), leaving verified frontier lanes unchanged until local replays land.
+
+Issues, PRs and supporting records: [Issue \#1399](https://github.com/jlevy/squares/issues/1399) · [Issue \#1402](https://github.com/jlevy/squares/issues/1402) · [Issue \#1405](https://github.com/jlevy/squares/issues/1405) · [Issue \#1416](https://github.com/jlevy/squares/issues/1416) · [Issue \#1421](https://github.com/jlevy/squares/issues/1421) · [Issue \#1424](https://github.com/jlevy/squares/issues/1424) · [Issue \#1444](https://github.com/jlevy/squares/issues/1444) · [Issue \#1447](https://github.com/jlevy/squares/issues/1447) · [Issue \#1450](https://github.com/jlevy/squares/issues/1450) · [Issue \#1461](https://github.com/jlevy/squares/issues/1461) · [Issue \#1462](https://github.com/jlevy/squares/issues/1462) · [Issue \#1463](https://github.com/jlevy/squares/issues/1463) · [Issue \#1466](https://github.com/jlevy/squares/issues/1466) · [Issue \#1468](https://github.com/jlevy/squares/issues/1468) · [PR \#1478](https://github.com/jlevy/squares/pull/1478).
+
 <a id="changelog-date-2026-12-27"></a>
 
 ### 2026-12-27

@@ -6561,11 +6561,12 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: (`T-477..T-529`, 529 total) takes `results.html` to 1,875,017 bytes; the measured
 #: ceiling moves to 1,950,000 bytes (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
 #: leaving room through 540 results.
-#: On 27 December 2026 (Wave 6 PR 2, PR #1478), registering `T-540..T-555` (555
-#: total) takes `results.html` to 1,969,757 bytes; the measured ceiling moves to
-#: 2,000,000 bytes (matching `site_urls.PAGE_BUDGET_EXCEPTIONS` and `HARD_HTML_LIMIT`),
-#: with room through 555 results.
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_000}
+#: On 28 December 2026 (Wave 6 PR 3, think-752p), switching `results.html`'s complete
+#: table cells (`site-col-result`) to validated native MathML (mirroring `frontier.html`)
+#: reduces the 573-result page (`T-556..T-573`) from 2,024,975 to 1,608,537 bytes (P90
+#: row 3,223 bytes); the measured ceiling tightens to 1,800,000 bytes (matching
+#: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 630 results.
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_800_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6589,7 +6590,7 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_00
 #: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured; on 24
 #: December 2026 (`think-pz9e`), at 1,950,000 bytes, 529 results (1,875,017 bytes) and 11
 #: more through 540.
-RESULTS_ROOM_THROUGH = 555
+RESULTS_ROOM_THROUGH = 630
 
 
 def test_no_page_carries_a_result_overview(

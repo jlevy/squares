@@ -2406,7 +2406,7 @@ repositories:
       code. All committed coordinate banks remain unchanged, including the n109 rows;
       neither newly claimed score has a corresponding updated bank in this tree.
       No new certificate or per-count result to import. Checked on 2026-12-07:
-      repository returned HTTP 404 (deleted or made private since the 2026-11-21
+      repository returned HTTP 404 (deleted or made private since the 2026-11-21 Re-checked on 2026-12-27: still HTTP 404 (not found); T-335 retains the n = 109 packing.
       read); T-335 already retains the n = 109 packing.
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: dad9c3fd3443bcb9f8950bc302445bdf1e3fbbcc
@@ -2606,17 +2606,6 @@ repositories:
       T-245 without native_decide), s(10) = 3 + sqrt(2)/2 (repairing Stromquist 2003
       Step 4), and s(5) = 2 + sqrt(2)/2. No LICENSE file declared (pin by commit/digest
       only; do not copy source verbatim). Held on think-8n5b until intake lands.
-  - url: https://github.com/ArabesE/unit-square-packing-palomar
-    read_through: 67a53665dd04ffe0e9756e151dd235ce71fefb92
-    read_on: '2026-12-07'
-    bead: think-8n5b
-    note: >-
-      Repository for issue #1143 (Huilong Bian / ArabesE, Apache-2.0): Lean 4.35 Palomar
-      port (registered commit b92c5a59, PALOMAR-2026-11-29-000043) proving W(L) >=
-      c_delta L^(5/9) for bounded-away-from-integer sides. Retained whole (101 files,
-      511,926 bytes) in packing/resources/web/arabese-five-ninths-lean-2026-11-29/ and
-      recorded at V3/C1 (S3) in packing/frontier/asymptotic-waste-bounds.yaml; local Lean
-      4.35.0 replay pending for C3.
   - url: https://github.com/Hakkush-07/square-packing
     read_through: 56e7e0f37158f4ea6fb0d35c1437c653e3aaf4e7
     read_on: '2026-12-07'
@@ -2637,43 +2626,6 @@ repositories:
       1113/200, 279/50, 28/5; pins 62c2534d and replay-complete 00d2fe1a). Subsequent
       commits 45333fbf (manuscript PDF/TeX) and 23f8aac3 (reading disclaimer) add
       exposition only. Held on think-ie0h until a packet pins it.
-  - url: https://github.com/wlo2/s31-lower-bound-5978
-    read_through: e637aa6afdc1a645b2c850655fce5752f63303c4
-    read_on: '2026-12-07'
-    note: >-
-      Open-issue repository for #1112 (s(31) >= 2989/500 = 5.978 Format M certificate).
-      Head matches #1112's pin; zero newer commits. Held on think-cmzb until a packet
-      pins it.
-  - url: https://github.com/wlo2/s27-exact-proof
-    read_through: 679c718d91e3c7b2df69f1d180cf96c46df082ab
-    read_on: '2026-12-07'
-    note: >-
-      Repository for #1130 (s(27) = 5 + sqrt(2)/2 exact value, tag claim-2026-12-03),
-      now retained and pinned in packing/resources/web/wlo2-s27-exact-proof-2026-12-02/
-      (T-367, PR #1157). Zero newer commits; nothing else to import.
-  - url: https://github.com/wlo2/s31-exact-proof
-    read_through: c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9
-    read_on: '2026-12-07'
-    bead: think-t2ex
-    note: >-
-      Open-issue repository for #1132 (s(31) = 6 exact value, tag claim-2026-12-03). Head
-      matches #1132's pin; zero newer commits. Held on think-t2ex until a packet pins it.
-  - url: https://github.com/zengxiaohan33/n18-at-least-four-tilted
-    read_through: a0b24b275c08f97933ad5fca8af9ec82302e640a
-    read_on: '2026-12-07'
-    bead: think-3huz
-    note: >-
-      Open-issue repository for #1131 (n = 18 at side 4.82288 requires at least four
-      tilted squares). Head matches #1131's pin; zero newer commits. Held on think-3huz
-      until a packet pins it.
-  - url: https://github.com/zengxiaohan33/n18-bc-transverse-exclusion
-    read_through: ac1d077c530503332dbf0d5f7151b00cf8d03992
-    read_on: '2026-12-07'
-    bead: think-ofho
-    note: >-
-      Open-issue repository for #1133 (n = 18 restricted case at side 4.82287 with
-      transverse B/C separation). Head matches #1133's pin; zero newer commits. Held on
-      think-ofho until a packet pins it.
   # Doc-only upstream watch read-throughs verified on 7 December 2026.
   - url: https://github.com/GeiserX/squares-in-squares
     read_through: 18e7f06bf12e5a919c81939848589f4cb00616fe
@@ -2778,18 +2730,6 @@ repositories:
       entries for n = 1..10000), and KAGGLE.md. Screening, exact verification, and
       attribution across n = 325..1000 completed under think-7j3r and published to GCS
       under think-k1yw; nothing further to import into Git.
-  - url: https://github.com/Mishapolk/square-packing-records
-    read_through: b637e6cf59c23781c813e8442bfdccb5aa5f3954
-    read_on: '2026-12-09'
-    note: >-
-      Refreshed from the stale 31 October read (52aa267) through head b637e6c (16
-      November 2026, MIT license), whose 13 n <= 324 certificates are already pinned by
-      mishapolk-issue1009-2026-11-16 (T-314 to T-326). The tree holds certificates/
-      (5,622 .cert files across 0000-0999/ to 9000-9999/, including 532 in 0000-0999/
-      and 139 top-level entries), certified_bounds.json (10,000 entries, n = 1..10000),
-      and upper_bounds.json (10,000 entries, n = 1..10000). Screening, exact
-      verification, and attribution across n = 325..1000 completed under think-7j3r and
-      published to GCS under think-k1yw; nothing further to import into Git.
   - url: https://github.com/GeiserX/squares-in-squares
     read_through: 71e8a1c9323d369bdf30489bb4615ab087426bfc
     read_on: '2026-12-09'
@@ -2802,16 +2742,6 @@ repositories:
       Screening, polishing, exact certification on both maintained routes, and attribution
       across n = 325..1000 completed under think-7j3r and published to GCS under
       think-k1yw; nothing further to import into Git.
-  - url: https://github.com/mohsensbu-jpg/square_packing_records_karimi
-    read_through: ad8b094be0785ed47fd90f5b965bc84c077d5bb1
-    read_on: '2026-12-09'
-    note: >-
-      Added watch read for the repository's sole commit ad8b094 (31 October 2026,
-      already pinned and retained whole by karimi-records-2026-10-31). Holds
-      filled_records.csv (5,134 rows, n = 1182..9946), karimi_filled_end_v2.zip (4,571
-      rows, n = 1184..9946), and karimi_two_strip_records_v3_lite.zip (5,308 rows,
-      n = 1182..9944). Every row lies strictly above n = 1024; nothing to import for
-      the n = 325..1024 coverage expansion (think-0w2v).
   - url: https://github.com/evand/square-packing
     read_through: 06d9a4590005b3d9a75f71d902584cd2862e57b0
     read_on: '2026-12-09'
@@ -3905,21 +3835,6 @@ repositories:
       document with its packet and register nothing. Main retains it. Nothing to
       import.
   # The triage of issue 1297 on 16 December 2026, lane t1297 (think-w8vj).
-  - url: https://github.com/wand125/square-packing
-    read_through: e2c24cabb4c599878e75315a4e96ab9d556e2cb8
-    read_on: '2026-12-16'
-    note: >-
-      One commit past the 3f2ad72 read, e2c24ca (13:35:54Z on 16 December), the head:
-      "Add a Lean proof of optimality and all eight layouts for eleven squares". It adds
-      lean/n11-four-sections/ (163 files, 2,155,436 bytes: 114 Lean proof modules and
-      seven audit inputs under Kit/, a toolchain file naming Lean v4.29.0-rc8 with a
-      Mathlib lockfile, PROOF.md, REPLAY.md and REFERENCES.md, build and axiom tables
-      under evidence/, three Python examples and seven figures) and changes no other
-      file, so no file a packet retains changes. It is the source of jlevy/squares#1297,
-      which result-requests.yaml enters with triage pending: a Lean 4 formalization of
-      the eleven-square optimum (T-060) and of its eight optimal layouts (T-112).
-      think-bx26 holds the import and the owner's questions and think-ngva the stage 4
-      review. Not imported, nothing retained, nothing checked, nothing run.
   - url: https://github.com/jlevy/squares
     read_through: fd7daf2538bc1482f9cff8bb99dedff2696f12db
     read_on: '2026-12-16'
@@ -5721,3 +5636,39 @@ repositories:
       result it registers is this pass's import of #1467, and main reports none of its own
       from outside the project. Nothing to import. Read by `git log` and `git diff --stat`
       from 8df48af792 to 738ae7d8c2.
+  - url: https://github.com/asa20261224/squares-k2-minus-10
+    read_through: 8c7ba6929034e6f7e2b7a4ccb26fbc0fff3c0fff
+    read_on: '2026-12-27'
+    bead: think-fzru
+    note: 'Discovered in Wave 6 upstream watch sweep (27 December 2026, MIT licence, credit asa.jp; Claude
+      Opus 5.6 disclosed): Lean 4.37.1 proof of s(k^2 - 10) = k for every k >= 42 (n = 1,754 first; 248
+      native_decide theorems, cover_c10.txt exact mass deficit 83902855/8388608 > 10, workflow run 52019529546
+      green). Audited read-only in Wave 6 PR 0 and registered at V0/C1 as T-555; full local Lean replay
+      tracked on think-fzru.'
+  - url: https://github.com/ender-bailey/square-packing-results
+    read_through: 7c9f40c7bd9d94930def65e8afa2bb2fc8dc979e
+    read_on: '2026-12-27'
+    bead: think-h7gv
+    note: 'Four commits past e4e32a3 on 27 December 2026: 27f45385 adds n1492/ and n1571/ packings below
+      the grid (think-h7gv); 4cc37b88 + edd788ed add lean-42/ (s(42) > 6.94; Marks soundness built cleanly
+      in Wave 6 PR 0; full replay on think-qnhe); 7c9f40c7 adds lean-general/ (40 files, general near-grid
+      Lean theory; built cleanly in Wave 6 PR 0).'
+  - url: https://github.com/hol-light-family/SquarePacking
+    read_through: 0275201223098017a20e6f944511032c23210d08
+    read_on: '2026-12-27'
+    bead: think-8n5b
+    note: 'One commit past 3f2174f0 on 27 December 2026 (09:39:07Z, ''Create .gitattributes''): adds .gitattributes
+      (1 line) with zero proof or bound changes.'
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 5aa5dddecc7109969c993d0b68827dca4df4d244
+    read_on: '2026-12-27'
+    note: 'Two commits past d195a28 on 27 December 2026: 31bfabea adds n412_n591_n654_n746/ (#1472, Stage
+      4 verified V3/C3 and registered as T-572) and 5aa5ddde adds n460_n984/ (#1474, Stage 4 verified V3/C3
+      and registered as T-573). Earlier folders verified and registered across Wave 6 PRs 1-3 (lower_bounds_dec26_walls/
+      at T-550 on think-rgn5).'
+  - url: https://github.com/jlevy/squares
+    read_through: cd7d18918c877cb7a30e1f86de7d469c5cbd3515
+    read_on: '2026-12-27'
+    note: 'Main through cd7d18918c (Wave 6 PRs 0, 1, and 2 merged past 738ae7d8): includes #1471, #1475
+      (T-533 staged), #1476 (Wave 6 PR 0 Stage 4 reviews), #1477 (Wave 6 PR 1: T-465 V3/C2, T-534..T-539),
+      and Wave 6 PR 2 (T-540..T-555). Nothing external to import.'

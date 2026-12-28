@@ -884,6 +884,14 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "(T-552, V0/C0, #1463)."
         ),
     ),
+    (
+        "https://github.com/cubres/unit-square-certificates",
+        "prvsiyan (filed by cubres)",
+        (
+            "Exact rational unit-square packing certificates across n = 461..986 "
+            "(T-561, T-564, V3/C3, #1369, #1390)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.
@@ -1342,6 +1350,15 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Issue #1468: line-charge certificate s(354) = 19",
         "Jacob Budnitz",
         ("Reported line-segment covering certificate proving s(354) = 19 (T-554, V0/C0)."),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1443",
+        "Issue #1443: Nevska exact rational upper bounds",
+        "Nevska (Jeoffrey Dewever)",
+        (
+            "Six beyond-horizon exact rational packings across n = 334..992 verified "
+            "at V3/C3 (T-567; in-horizon n = 304 adopted separately)."
+        ),
     ),
 )
 
