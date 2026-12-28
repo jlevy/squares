@@ -240,19 +240,19 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds twenty-two S5 articles, so the box opens on S5 and shows the three
-    # newest: Poojan Vachharajani's reported Lean 4 proofs of s(43) = 7 and s(248) = 16
-    # (T-530/T-531 at V0/C0, 25 December), then the first two 23 December S5 items, Joost
-    # de Winter's audited s(30) = 6 proof T-464 at V3/C2 and FFMeat's reported Lean 4
-    # s(28) proof T-465 at V0/C1.
+    # Today News holds twenty-three S5 articles, so the box opens on S5 and shows the three
+    # newest: Wave 6 PR 1's confirmed Lean 4 milestones at n = 17, 19, and 28 (T-465,
+    # T-534..T-539, 27 December), Poojan Vachharajani's reported Lean 4 proofs of s(43) = 7
+    # and s(248) = 16 (T-530/T-531 at V0/C0, 25 December), and Joost de Winter's audited
+    # s(30) = 6 proof T-464 at V3/C2 (23 December).
     assert levels == (5,)
-    assert selected[0]["id"] == "vachharajani-t530-t531-s43-s248-lean"
-    assert selected[1]["id"] == "de-winter-t464-s30-audited"
-    assert selected[2]["id"] == "ffmeat-t465-s28-lean-reported"
+    assert selected[0]["id"] == "wave6-pr1-lean-formalizations-t465-t537-t538"
+    assert selected[1]["id"] == "vachharajani-t530-t531-s43-s248-lean"
+    assert selected[2]["id"] == "de-winter-t464-s30-audited"
     assert [entry.get("result_ids") for entry in selected] == [
+        ["T-465", "T-534", "T-535", "T-536", "T-537", "T-538", "T-539"],
         ["T-530", "T-531"],
         ["T-464"],
-        ["T-465"],
     ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])

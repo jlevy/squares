@@ -844,6 +844,46 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "and coordinate-free Euclidean isometry equivalence (T-538, V3/C3, #1465)."
         ),
     ),
+    (
+        "https://github.com/asa20261224/squares-k2-minus-8",
+        "asa.jp",
+        (
+            "Lean 4.37.1 proof of s(k^2 - 8) = k for every k >= 24 and exact C checker "
+            "(T-540, V3/C2, #1399)."
+        ),
+    ),
+    (
+        "https://github.com/asa20261224/squares-k2-minus-9",
+        "asa.jp",
+        (
+            "Reported Lean 4.37.1 proof of s(k^2 - 9) = k for k >= 32 and single-measure "
+            "cover limits (T-548, T-549, V0/C0, #1450)."
+        ),
+    ),
+    (
+        "https://github.com/asa20261224/squares-k2-minus-10",
+        "asa.jp",
+        (
+            "Reported Lean 4.37.1 proof of s(k^2 - 10) = k for every k >= 42 "
+            "(T-555, V0/C1, think-fzru)."
+        ),
+    ),
+    (
+        "https://github.com/FFMeat/packing-40-unit-squares",
+        "FFMeat",
+        (
+            "Reported Lean 4 optimality proof for Göbel's 40-square packing "
+            "s(40) = 4 + 2√2 (T-551, V0/C0, #1462)."
+        ),
+    ),
+    (
+        "https://github.com/FFMeat/packing-29-unit-squares",
+        "FFMeat",
+        (
+            "Reported Lean 4 optimality proof for the known 29-square packing "
+            "(T-552, V0/C0, #1463)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.
@@ -1269,6 +1309,39 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             "Symmetric 1D line-segment measure lower bounds raising n = 52, 53, 54, 56, 73, "
             "88, 89, and 90 (T-534, V3/C3)."
         ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1402",
+        "Issue #1402: contraction bounds 1012..1015",
+        "Tessera",
+        (
+            "Four strict lower bounds at n = 1012..1015 and sharper k >= 42 contraction "
+            "budgets unconditional on #1399 (T-544, V3/C2)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1405",
+        "Issue #1405: exact value s(521) = 23",
+        "Tessera",
+        (
+            "Finite area-and-line covering certificate proving s(521) = 23, replayed across "
+            "all 12 columns under Apple Clang UBSan (T-542, V3/C2)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1461",
+        "Issue #1461: 673 lower bounds 102..1000",
+        "Joost de Winter",
+        (
+            "Reported 673 raised lower bounds across n = 102..1000 via periodic wall-segment "
+            "measures (T-550, V0/C0)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1468",
+        "Issue #1468: line-charge certificate s(354) = 19",
+        "Jacob Budnitz",
+        ("Reported line-segment covering certificate proving s(354) = 19 (T-554, V0/C0)."),
     ),
 )
 

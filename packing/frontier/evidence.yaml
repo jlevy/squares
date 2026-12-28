@@ -82627,3 +82627,1208 @@ evidence:
         unit: Complete line-by-line audit of Karimi’s 12-page preprint (Theorem 2, Proposition 4, Lemmas
           5-6, Theorem 7) and the 1-page elementary inscribed-square proof Squares-1440.2.pdf covering all
           radii r > 0.
+  - id: E-asa-1399-k2m8-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 568
+      - 617
+      - 668
+      - 721
+      - 776
+      - 833
+      - 892
+      - 953
+      - 1016
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[asa.jp k2m8 Lean 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/asa-1399-review-2026-12-23/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: asa.jp's report in jlevy/squares#1399 (asa20261224/squares-k2-minus-8@c3938276, MIT) of
+      SqCover.main proving s(k^2 - 8) = k for k >= 24; full local replay is in E-asa-1399-k2m8-lean-full-replay.
+  - id: E-asa-1399-k2m8-lean-full-replay
+    claim: exact-value
+    scope:
+      n_values:
+      - 568
+      - 617
+      - 668
+      - 721
+      - 776
+      - 833
+      - 892
+      - 953
+      - 1016
+    assurance: verified
+    method: proof-assistant-checked
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[asa.jp k2m8 Lean 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/summary.json
+    build_receipt: packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/build-main.log
+    axioms_receipt: packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/axioms.log
+    replay: 'Replayed in PR #1413 (docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+      and 2026-12-24 addendum): blind statement bridge R1399Bridge.lean proved equivalence to project packing
+      predicate; nanoda re-checked all 39,035 kernel declarations of isLeast_of_tests and isLeast_large
+      on standard axioms only; clean-room Python verified exact masses and upright inequalities; and all
+      54/54 native_decide evaluations (14 tests + 40 searches, 19,817.1 CPU-s) returned true with every
+      negative control rejected.'
+    replay_status: passed
+    verifiers:
+    - V-asa-1399-lean-replay
+    independence_record: docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+    independence:
+      coverage:
+        extent: full
+        unit: All 54/54 native_decide evaluations (14 tests + 40 searches across k=24, k=25, and k>=26 pattern)
+          plus nanoda kernel re-check of 39,035 declarations and blind statement bridge.
+        checked: 54
+        of: 54
+    limitations: All 54 compiled native_decide evaluations returned true here, but Lean's kernel imports
+      them as axioms rather than kernel-reducing them, trusting Lean 4.37.1's compiler and runtime; under
+      owner decision A3 (think-752p), T-540 is held at V3/C2 rather than C3.
+  - id: E-de-winter-1416-s476-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 476
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s476 exact 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1416-review-2026-12-24/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's report in jlevy/squares#1416 (s476_proof/ at 97b89e9a, MIT) of s(476)
+      = 22; full single-process local C replay is in E-de-winter-1416-s476-replay.
+  - id: E-de-winter-1416-s476-replay
+    claim: exact-value
+    scope:
+      n_values:
+      - 476
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter s476 exact 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-complete.log
+    replay: 'Replayed in PR #1419 (docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md):
+      verified SHA-256 of cover_k22.txt and byte-parity of verify_exact.c with asa.jp''s audited pin; recomputed
+      exact total mass 36798468062413/77309411328 = 475.98950025... < 476 and all upright squares clean-room;
+      ran unmodified verify_exact.c in one process across all 11 start columns (1,163 CPU-s, 538,222,840
+      bounds, 237,279,648 accepted, 0 open, min 482 ticks, PROVED: s(476)=22) and refused 5/5 planted side-22
+      negative controls.'
+    replay_status: passed
+    verifiers:
+    - V-asa-verify-exact-c-replay
+    independence_record: docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
+    independence:
+      coverage:
+        extent: full
+        unit: Complete 11-column single-process replay of unmodified verify_exact.c (538,222,840 bounds,
+          0 open) plus clean-room exact mass, upright check, and 5/5 planted negative controls.
+        checked: 11
+        of: 11
+    limitations: Reproduced in full with the audited C checker verify_exact.c; held at V3/C2 because soundness
+      rests on the hand audit of verify_exact.c (with its documented M2 second-order remainder limit) without
+      an independent re-implementation or replayed Lean formalization.
+  - id: E-tessera-1405-s521-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 521
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Tessera s521 exact 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/tessera-1405-review-2026-12-24/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Tessera's report in jlevy/squares#1405 (Tessera_s521_exact_certificate.zip, MIT) of s(521)
+      = 23; full 12-column Apple Clang UBSan local replay is in E-tessera-1405-s521-replay.
+  - id: E-tessera-1405-s521-replay
+    claim: exact-value
+    scope:
+      n_values:
+      - 521
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Tessera s521 exact 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/tessera-1405-review-2026-12-24/replay-2026-12-27/verify-exact-columns-0-11.log
+    replay: 'Replayed on 27 December 2026 (docs/project/reviews/review-2026-12-27-tessera-1405-s521-replay-addendum.md):
+      fetched both GitHub attachment archives, verified 25/25 SHA256SUMS and byte-parity of verify_exact.c
+      (b6b4fd2e...), checked exact mass 40277894071985/77309411328 = 520.99600010... < 521 and all 81,796
+      upright limits clean-room, replayed unmodified verify_exact.c across all 12 columns 0..11 under Apple
+      Clang -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error (312.0 s wall, 457,914,638
+      bounds, 197,590,909 accepted, 245,714 special, 0 open, min 12,071 ticks), and verified 6/6 negative
+      controls refused or yielding c=7.'
+    replay_status: passed
+    verifiers:
+    - V-asa-verify-exact-c-replay
+    independence_record: docs/project/reviews/review-2026-12-27-tessera-1405-s521-replay-addendum.md
+    independence:
+      coverage:
+        extent: full
+        unit: Complete 12-column (0..11) Apple Clang UBSan replay of unmodified verify_exact.c on side23-cover.txt
+          (457,914,638 bounds, 0 open) plus clean-room upright check and 6/6 negative controls.
+        checked: 12
+        of: 12
+    limitations: Reproduced bit-for-bit across all 12 columns on arm64 Apple Clang UBSan; held at V3/C2
+      because soundness rests on the 2026-12-24 hand audit of verify_exact.c (with its documented M2 second-order
+      remainder limit) without a replayed proof-assistant formalization.
+  - id: E-de-winter-1421-strip-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 775
+      - 832
+      - 891
+      - 951
+      - 952
+      - 1014
+      - 1015
+    assurance: reported
+    reported_method: proof-audited
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter strip contraction 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1421-review-2026-12-24/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's strip-contraction report in jlevy/squares#1421 (seven_lower_bounds_dec24/@2236f8f6,
+      MIT); Stage 4 audit and exact arithmetic replay are in E-de-winter-1421-strip-proof.
+  - id: E-de-winter-1421-strip-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 775
+      - 832
+      - 891
+      - 951
+      - 952
+      - 1014
+      - 1015
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[de Winter strip contraction 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1421-review-2026-12-24/out/bounds.json
+    replay: 'Audited in PR #1431 (docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md):
+      verified 36/36 SHA256SUMS and blob identity of cover_c8.txt with T-540 (#1399); re-derived pages 2-9
+      of Strip-Contraction.pdf supplying ten unstated steps; recomputed all 7 finite margins and 26,294
+      general-bound pairs in clean-room exact rational arithmetic (r1421_check.py, r1421_slabs.py, r1421_tiles.py);
+      audited and ran the producer''s 196-entry turn-cost interval program and sampled 992,947 poses with
+      zero violations.'
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1421-strip-audit
+    independence_record: docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md
+    independence:
+      coverage:
+        extent: full
+        unit: All 7 finite strict lower bounds (775, 832, 891, 951, 952, 1014, 1015) and both general affine
+          bounds (26,294 pairs checked) audited and recomputed cleanly given T-540's k >= 26 cover.
+        checked: 7
+        of: 7
+    proof:
+      source: docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md
+      theorem: 'Given asa.jp''s k >= 26 covering measure (T-540, #1399), s(775) > 27.936310, s(832) > 28.948510,
+        s(891) > 29.954990, s(951) > 30.918410, s(952) > 30.959440, s(1014) > 31.925360, s(1015) > 31.962850,
+        and for positive integers j: s(k^2 - 8 - j) > k - j/(2(k - 19.10)) (k >= 30, 6j <= k - 20) and s(k^2
+        - 8 - j) > k - j/(2(k - 18.69)) (k >= 32, 5j <= k - 19).'
+      scope: Unrestricted unit-square packing conditional on T-540's verified V3/C2 covering inequality
+        for k >= 26.
+      pinpoints: Strip-Contraction.pdf pp. 2-9 audited in review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md;
+        clean-room receipts in packing/resources/web/de-winter-1421-review-2026-12-24/out/.
+      assumptions:
+      - Depends on T-540 (#1399, V3/C2) covering inequality for asa.jp's k >= 26 table cover_c8.txt.
+      - Strip-Contraction.pdf is a prose geometric proof plus an audited 196-entry turn-cost interval table,
+        capping confirmation at C2.
+      audit_record: docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md
+    limitations: Prose strip-contraction proof plus producer's audited 196-entry turn-cost table conditional
+      on T-540 (V3/C2); stands at V3/C2.
+  - id: E-tessera-1402-contraction-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 1012
+      - 1013
+      - 1014
+      - 1015
+    assurance: reported
+    reported_method: proof-audited
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[Tessera contraction 1012-1015 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/tessera-1402-review-2026-12-27/scripts-replay.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Tessera's report in jlevy/squares#1402 (Tessera_Contraction_Proofs.zip, MIT); Stage 4 audit
+      and replay of all 8 exact scripts are in E-tessera-1402-contraction-proof.
+  - id: E-tessera-1402-contraction-proof
+    claim: lower-bound
+    scope:
+      n_values:
+      - 1012
+      - 1013
+      - 1014
+      - 1015
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Tessera contraction 1012-1015 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/tessera-1402-review-2026-12-27/scripts-replay.log
+    replay: 'Audited on 27 December 2026 (docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md):
+      fetched Tessera_Contraction_Proofs.zip (32/32 SHA256SUMS OK), audited TECHNICAL_NOTE.md, WIDE_CONTRACTION.md,
+      and MATCHED_ANGLE.md line by line against T-443/T-458/T-462 (cross-checked board aggregates sigma,
+      A, V, S, G0 identically against cyanseek-1379), and ran all 8 exact Fraction Python scripts under
+      CPython 3.14.7 with 10/10 negative controls rejected.'
+    replay_status: passed
+    verifiers:
+    - V-tessera-1402-contraction-audit
+    independence_record: docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md
+    independence:
+      coverage:
+        extent: full
+        unit: All 4 finite strict lower bounds (1012, 1013, 1014, 1015), uniform k >= 42 budget dominance,
+          8/8 exact Python scripts, and 10/10 negative controls.
+        checked: 4
+        of: 4
+    proof:
+      source: docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md
+      theorem: 'Built unconditionally on T-443, T-458, and T-462 (independent of #1399): s(1012) > 31.863002,
+        s(1013) > 31.890696, s(1014) > 31.918333, s(1015) > 31.945913, and the unmodified T-458/T-462 budget
+        with w = 8, beta = 0.0061 strictly dominates w = 4, beta = 0.0103 for all k >= 42 and 0 < x <= 0.015(1.0061k
+        - 29.44).'
+      scope: Unrestricted unit-square packing combining T-443 (V3/C3) with audited C^1 contraction modifications
+        (V3/C2).
+      pinpoints: docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md; scripts-replay.log.
+      assumptions:
+      - Inherits T-458's audited prose C^1 contraction framework (V3/C2) without a proof-assistant formalization,
+        capping confirmation at C2.
+      audit_record: docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md
+    limitations: Audited written real-analysis modifications paired with 8/8 exact Python scripts; stands
+      at V3/C2 (twin of T-458 and T-462).
+  - id: E-n521-vachharajani-1444-s521-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 521
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/square-packing-proofs/s521/lean/SqPack/Astra521/Head.lean
+    replay_status: not-attempted
+    verifiers: []
+    limitations: 'pj-mathematician/square-packing-proofs at f086496 (tag v1.5.1, s521/, Apache-2.0, jlevy/squares#1444)
+      reports Astra521.isOptimal_521 : SqPack.IsOptimal 521 23 using 1,537 native_decide evaluations (461
+      CPU-h recorded). Nothing has been built or read locally yet; held at V0/C0 pending review/replay.'
+  - id: E-karakus-1424-k2m8-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 353
+      - 392
+      - 433
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş k2m8 19-21 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1424 (Hakkush-07/square-packing@182e923753df); un-audited and
+      un-replayed locally under A3 (think-6vw5).
+  - id: E-karakus-1447-k2m8-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 281
+      - 316
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş k2m8 17-18 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1447 (Hakkush-07/square-packing@eded2dcbab72); un-audited and
+      un-replayed locally under A3 (think-qpaz).
+  - id: E-asa-1450-k2m9-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 1015
+      - 1080
+      - 1147
+      - 1216
+      - 1287
+      - 1360
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[asa.jp k2m9 Lean 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1450 (asa20261224/squares-k2-minus-9, MIT, 158 native_decide
+      evaluations); un-audited and un-replayed locally under A3 (think-o9hf).
+  - id: E-asa-1450-cover-limits-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 20
+      - 43
+      - 74
+      - 93
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[asa.jp k2m9 Lean 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1450 (LIMIT.md and limits/verify_packing.c); un-audited and un-replayed
+      locally under A3 (think-o9hf).
+  - id: E-de-winter-1461-673-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 258
+      - 259
+      - 260
+      - 261
+      - 262
+      - 263
+      - 264
+      - 265
+      - 266
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 273
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 280
+      - 295
+      - 296
+      - 297
+      - 298
+      - 299
+      - 300
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+      - 314
+      - 315
+      - 327
+      - 328
+      - 329
+      - 330
+      - 331
+      - 332
+      - 333
+      - 334
+      - 335
+      - 336
+      - 337
+      - 338
+      - 339
+      - 340
+      - 341
+      - 342
+      - 343
+      - 344
+      - 345
+      - 346
+      - 347
+      - 348
+      - 349
+      - 350
+      - 351
+      - 352
+      - 364
+      - 365
+      - 366
+      - 367
+      - 368
+      - 369
+      - 370
+      - 371
+      - 372
+      - 373
+      - 374
+      - 375
+      - 376
+      - 377
+      - 378
+      - 379
+      - 380
+      - 381
+      - 382
+      - 383
+      - 384
+      - 385
+      - 386
+      - 387
+      - 388
+      - 389
+      - 390
+      - 391
+      - 404
+      - 405
+      - 406
+      - 407
+      - 408
+      - 409
+      - 410
+      - 411
+      - 412
+      - 413
+      - 414
+      - 415
+      - 416
+      - 417
+      - 418
+      - 419
+      - 420
+      - 421
+      - 422
+      - 423
+      - 424
+      - 425
+      - 426
+      - 427
+      - 428
+      - 429
+      - 430
+      - 431
+      - 432
+      - 443
+      - 444
+      - 446
+      - 447
+      - 448
+      - 449
+      - 450
+      - 451
+      - 452
+      - 453
+      - 454
+      - 455
+      - 456
+      - 457
+      - 458
+      - 459
+      - 460
+      - 461
+      - 462
+      - 463
+      - 464
+      - 465
+      - 466
+      - 467
+      - 468
+      - 469
+      - 470
+      - 471
+      - 472
+      - 473
+      - 474
+      - 475
+      - 486
+      - 487
+      - 488
+      - 489
+      - 490
+      - 491
+      - 492
+      - 493
+      - 494
+      - 495
+      - 496
+      - 497
+      - 498
+      - 499
+      - 500
+      - 501
+      - 502
+      - 503
+      - 504
+      - 505
+      - 506
+      - 507
+      - 508
+      - 509
+      - 510
+      - 511
+      - 512
+      - 513
+      - 514
+      - 515
+      - 516
+      - 517
+      - 518
+      - 519
+      - 520
+      - 532
+      - 533
+      - 534
+      - 535
+      - 536
+      - 537
+      - 538
+      - 539
+      - 540
+      - 541
+      - 542
+      - 543
+      - 544
+      - 545
+      - 546
+      - 547
+      - 548
+      - 549
+      - 550
+      - 551
+      - 552
+      - 553
+      - 554
+      - 555
+      - 556
+      - 557
+      - 558
+      - 559
+      - 560
+      - 561
+      - 562
+      - 563
+      - 564
+      - 565
+      - 566
+      - 567
+      - 580
+      - 581
+      - 582
+      - 583
+      - 584
+      - 585
+      - 586
+      - 587
+      - 588
+      - 589
+      - 590
+      - 591
+      - 592
+      - 593
+      - 594
+      - 595
+      - 596
+      - 597
+      - 598
+      - 599
+      - 600
+      - 601
+      - 602
+      - 603
+      - 604
+      - 605
+      - 606
+      - 607
+      - 608
+      - 609
+      - 610
+      - 611
+      - 612
+      - 613
+      - 614
+      - 615
+      - 616
+      - 629
+      - 630
+      - 631
+      - 632
+      - 633
+      - 634
+      - 635
+      - 636
+      - 637
+      - 638
+      - 639
+      - 640
+      - 641
+      - 642
+      - 643
+      - 644
+      - 645
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 652
+      - 653
+      - 654
+      - 655
+      - 656
+      - 657
+      - 658
+      - 659
+      - 660
+      - 661
+      - 662
+      - 663
+      - 664
+      - 665
+      - 666
+      - 667
+      - 679
+      - 680
+      - 681
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 689
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 695
+      - 696
+      - 697
+      - 698
+      - 699
+      - 700
+      - 701
+      - 702
+      - 703
+      - 704
+      - 705
+      - 706
+      - 707
+      - 708
+      - 709
+      - 710
+      - 711
+      - 712
+      - 713
+      - 714
+      - 715
+      - 716
+      - 717
+      - 718
+      - 719
+      - 720
+      - 732
+      - 733
+      - 734
+      - 735
+      - 736
+      - 737
+      - 738
+      - 739
+      - 740
+      - 741
+      - 742
+      - 743
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 749
+      - 750
+      - 751
+      - 752
+      - 753
+      - 754
+      - 755
+      - 756
+      - 757
+      - 758
+      - 759
+      - 760
+      - 761
+      - 762
+      - 763
+      - 764
+      - 765
+      - 766
+      - 767
+      - 768
+      - 769
+      - 770
+      - 771
+      - 772
+      - 773
+      - 774
+      - 775
+      - 787
+      - 788
+      - 789
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 796
+      - 797
+      - 798
+      - 799
+      - 800
+      - 801
+      - 802
+      - 803
+      - 804
+      - 805
+      - 806
+      - 807
+      - 808
+      - 809
+      - 810
+      - 811
+      - 812
+      - 813
+      - 814
+      - 815
+      - 816
+      - 817
+      - 818
+      - 819
+      - 820
+      - 821
+      - 822
+      - 823
+      - 824
+      - 825
+      - 826
+      - 827
+      - 828
+      - 829
+      - 830
+      - 831
+      - 832
+      - 845
+      - 846
+      - 847
+      - 848
+      - 849
+      - 850
+      - 851
+      - 852
+      - 853
+      - 854
+      - 855
+      - 856
+      - 857
+      - 858
+      - 859
+      - 860
+      - 861
+      - 862
+      - 863
+      - 864
+      - 865
+      - 866
+      - 867
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 874
+      - 875
+      - 876
+      - 877
+      - 878
+      - 879
+      - 880
+      - 881
+      - 882
+      - 883
+      - 884
+      - 885
+      - 886
+      - 887
+      - 888
+      - 889
+      - 890
+      - 891
+      - 904
+      - 905
+      - 906
+      - 907
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 913
+      - 914
+      - 915
+      - 916
+      - 917
+      - 918
+      - 919
+      - 920
+      - 921
+      - 922
+      - 923
+      - 924
+      - 925
+      - 926
+      - 927
+      - 928
+      - 929
+      - 930
+      - 931
+      - 932
+      - 933
+      - 934
+      - 935
+      - 936
+      - 937
+      - 938
+      - 939
+      - 940
+      - 941
+      - 942
+      - 943
+      - 944
+      - 945
+      - 946
+      - 947
+      - 948
+      - 949
+      - 950
+      - 951
+      - 952
+      - 965
+      - 966
+      - 967
+      - 968
+      - 969
+      - 970
+      - 971
+      - 972
+      - 973
+      - 974
+      - 975
+      - 976
+      - 977
+      - 978
+      - 979
+      - 980
+      - 981
+      - 982
+      - 983
+      - 984
+      - 985
+      - 986
+      - 987
+      - 988
+      - 989
+      - 990
+      - 991
+      - 992
+      - 993
+      - 994
+      - 995
+      - 996
+      - 997
+      - 998
+      - 999
+      - 1000
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter 673 lower bounds 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1461 (lower_bounds_dec26_walls/, MIT, 673 counts from 102 to
+      1000); un-audited and un-replayed locally under A3 (think-rgn5).
+  - id: E-ffmeat-1462-s40-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 40
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[FFMeat s40 exact Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1462 (FFMeat/packing-40-unit-squares@bdbb40757e1f, MIT); un-audited
+      and un-replayed locally under A3 (think-ccbc).
+  - id: E-ffmeat-1463-s29-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 29
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[FFMeat s29 exact Lean 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1463 (FFMeat/packing-29-unit-squares@73578bcc, MIT); un-audited
+      and un-replayed locally under A3 (think-cptn).
+  - id: E-bailey-1466-s41-s42-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 41
+      - 42
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Bailey s41 s42 lower 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1466 (ender-bailey/square-packing-results, MIT); Marks checker
+      soundness in lean-42 built cleanly in Wave 6 PR 0, full 85+ CPU-h case runs remain un-replayed under
+      A3 (think-qnhe).
+  - id: E-budnitz-1468-s354-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 354
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Budnitz s354 line charge 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in jlevy/squares#1468 (charges/354/lines.txt); un-audited and un-replayed locally
+      under A3 (think-lk13).
+  - id: E-asa-k2m10-lean-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 1754
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[asa.jp k2m10 Lean 2026-12-27]'
+    source_reviewed: '2026-12-27'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-27'
+      reviewed_by: Antigravity Wave 6 Stage 4 Lean Statement Auditor (think-fzru, think-752p)
+      note: 'Read-only upstream audit in docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md:
+        confirmed zero sorry/axiom across Lean 4.37.1 files (248 native_decide theorems), verified cover_c10.txt
+        exact mass deficit 83902855/8388608 = 10.001999736... > 10 and all 20/20 strip equalities and (C1)
+        inequalities in clean-room Python, and recorded GitHub Actions run 52019529546 (conclusion=success,
+        2026-12-27). No local Lean replay has run yet.'
+    limitations: Read-only statement and cover mass-deficit audit completed in Wave 6 PR 0 (C1); full local
+      Lean 4.37.1 replay remains open on think-fzru.

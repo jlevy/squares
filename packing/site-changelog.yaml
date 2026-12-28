@@ -6,6 +6,64 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: wave6-pr1-lean-formalizations-t465-t537-t538
+  date: '2026-12-27'
+  title: 'Confirmed Lean 4 Milestones at $n = 17$, $n = 19$, and $n = 28$ (T-465, T-537, T-538)'
+  significance:
+    score: 5
+    rationale: >-
+      Promotes FFMeat’s complete 27/27 compiled-evaluation replay of Ellsworth’s n = 28
+      optimality and uniqueness proof to V3/C2 (T-465, S5) under owner decision A3, and
+      registers Marc Leonard Overbeck’s kernel-checked Lean 4.36.0 formalizations without
+      compiled evaluations for s(17) optimality plus the 6-DOF allBest family (T-537,
+      V3/C3, S4) and s(19) = 3 + (4/3) sqrt(2) (T-538, V3/C3, S4), alongside eleven
+      raised verified lower bounds (T-534, T-535), Ender Bailey’s n = 72 Lean
+      formalization (T-536), and Mohsen Karimi’s n = 5 global uniqueness proof (T-539).
+  topics:
+  - optimality
+  - formalization
+  - lower-bound
+  categories:
+  - records
+  pull_requests:
+  - 1477
+  issues:
+  - 1357
+  - 1440
+  - 1453
+  - 1454
+  - 1464
+  - 1465
+  - 1467
+  result_ids:
+  - T-465
+  - T-534
+  - T-535
+  - T-536
+  - T-537
+  - T-538
+  - T-539
+  summary: >-
+    Three high-significance Lean 4 milestones reached confirmed status: FFMeat’s full
+    27/27 `decide +native` replay for $s(28)$ optimality and uniqueness (`T-465`,
+    `V3/C2`, `S5`) and [Marc Leonard Overbeck](packing/contributors/people/marc-leonard-overbeck.md)’s
+    kernel-checked Lean 4 formalizations without `native_decide` for $s(17)$ and `allBest`
+    (`T-537`, `V3/C3`, `S4`) and $s(19) = 3 + 4\sqrt{2}/3$ (`T-538`, `V3/C3`, `S4`),
+    joined by eleven raised lower bounds (`T-534`, `T-535`), Ender Bailey’s $n = 72$
+    Lean formalization (`T-536`), and Mohsen Karimi’s $n = 5$ global uniqueness proof
+    (`T-539`).
+  details: >-
+    **Kernel-checked Lean 4 without `native_decide` (`V3/C3`).** Both `Kleddamag/seventeen-squares-lean`
+    (`T-537`, reviewed under narrow owner exception `think-v5er` without reopening `#557`)
+    and `Kleddamag/nineteen-squares-lean` (`T-538`), together with Ender Bailey’s
+    `Packings.N072.packs` (`T-536`), passed isolated Lean 4.36.0 builds and standalone
+    `leanchecker` runs on standard axioms only. **Compiled `decide +native` replay
+    (`V3/C2`).** With all 27/27 `decide +native` evaluations replayed in PR `#1409`,
+    `T-465` moves to `V3/C2` disclosing Lean 4.36.0 compiler trust while keeping $n = 28$
+    open on the `C3` verified lane. **Lower bounds and uniqueness.** Joost de Winter
+    raised eleven open verified lower bounds across $n = 52..90$ (`T-534`) and
+    $n = 281, 315, 316$ (`T-535`), and Mohsen Karimi’s audited analytic proof (`T-539`,
+    `V3/C2`) establishes global uniqueness of Göbel’s five-square packing.
 - id: vachharajani-t530-t531-s43-s248-lean
   date: '2026-12-25'
   title: 'Reported Lean 4 Proofs of $s(43) = 7$ and $s(248) = 16$ (T-530, T-531)'
@@ -5558,6 +5616,11 @@ deliveries:
   merged_at: '2026-09-30T17:41:19Z'
   base_ref: main
   merge_commit: d44ec04086cffd5498fd69e54ee58415365910c7
+- number: 1477
+  title: 'Wave 6 PR 1: promote T-465 to V3/C2 and register T-534..T-539'
+  merged_at: '2026-12-27T23:05:50Z'
+  base_ref: main
+  merge_commit: ae6c8fae0088e746cc86383973db392ab2d51f9d
 stacks:
 - id: 632
   pull_requests: [627, 628, 631]
@@ -5585,6 +5648,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1477
   - 1445
   - 1386
   - 1384

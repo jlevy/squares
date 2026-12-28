@@ -71778,6 +71778,1539 @@ results:
     notes: 'Registered in Wave 6 PR 1 for jlevy/squares#1440 (think-52j2, think-752p). The separate golden-rectangle
       note on #1440 remains out of scope for unit-square-in-square packing.'
 
+
+  - id: T-540
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: asa.jp proves `s(k² − 8) = k` for every `k ≥ 24` in Lean 4
+    claim: 'asa.jp proves the infinite exact family s(k^2 - 8) = k for every integer k >= 24 (and hence
+      s(n) = k for k^2 - 8 <= n <= k^2, first at s(568) = 24, s(617) = 25, and s(668) = 26) in Lean 4.37.1
+      as theorems SqCover.main and SqCover.main_range (23 December 2026, asa20261224/squares-k2-minus-8,
+      MIT licence, jlevy/squares#1399; Claude Opus 5.6 disclosed), using finite area-and-line measure certificates
+      for k = 24 and k = 25 and one periodic pattern certificate for all k >= 26.
+
+
+      The blind Stage 4 review (PR #1413) proved Lean equivalence between SqCover.Packs and this project''s
+      unrestricted packing predicate, verified all 39,035 kernel declarations of isLeast_of_tests and isLeast_large
+      in Lean and in nanoda on standard axioms only, checked exact masses and upright inequalities clean-room,
+      and replayed all 54/54 compiled native_decide evaluations (14 tests and 40 searches, 19,817.1 CPU-seconds)
+      to true with every negative control rejected. Under owner decision A3 (think-752p), T-540 stands at
+      V3/C2, reproduced with the producer’s code while disclosing Lean 4.37.1 compiler and runtime trust
+      for the 54 compiled native_decide axioms.'
+    scope:
+      n_values:
+      - 568
+      - 617
+      - 668
+      - 721
+      - 776
+      - 833
+      - 892
+      - 953
+      - 1016
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 5
+      rationale: 'S5: establishes the infinite optimality family s(k^2 - 8) = k for every k >= 24 (first
+        at n = 568), extending exact deficit-eight coverage to infinity with all 54/54 native_decide evaluations
+        replayed locally.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration (think-bqrb, think-v1dc, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[asa.jp k2m8 Lean 2026-12-23]'
+      published: '2026-12-23'
+    composition: Reproduced with the producer’s code across all 39,035 kernel-checked declarations (re-verified
+      by nanoda) and all 54/54 native_decide evaluations (E-asa-1399-k2m8-lean-full-replay). Because Lean’s
+      kernel treats compiled native_decide evaluations as axioms, soundness trusts Lean 4.37.1’s compiler
+      and runtime alongside its kernel; under owner decision A3 (think-752p), confirmation stands at C2
+      rather than C3 until kernel reduction or an independent re-implementation covers the 54 evaluations.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+      kind: formalization
+      formalization_of: E-asa-1399-k2m8-lean-full-replay
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane lane-r1399 (think-v1dc)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-24'
+      scope: 'Blind Lean statement bridge, nanoda kernel check, clean-room mass/upright audit, and complete
+        54/54 native_decide replay (PR #1413).'
+      verdict: accepted
+      covers:
+      - T-540
+    evidence:
+    - E-asa-1399-k2m8-lean-report
+    - E-asa-1399-k2m8-lean-full-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md
+    - packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/summary.json
+    - packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/axioms.log
+    controls:
+    - packing/resources/web/asa-1399-review-2026-12-23/out/controls-k24.json
+    - packing/resources/web/asa-1399-review-2026-12-23/out/controls-k25.json
+    - packing/resources/web/asa-1399-review-2026-12-23/out/controls-pattern-k27.json
+    unfinished_confirmations:
+    - what: Kernel-checked reduction eliminating the 54 native_decide compiler axioms, or an independent
+        re-implementation of the covering search, to reach C3.
+      rung: C3
+      link: think-bqrb
+    notes: Registered in Wave 6 PR 2 for jlevy/squares#1399 under owner decision A3 (think-bqrb, think-752p).
+    next_rung: Eliminating Lean compiler trust on the 54 native_decide evaluations (via kernel reduction
+      or an independent re-implementation) would reach V3/C3; a distinct-family adversarial review and human
+      oversight record would reach V4/C4.
+  - id: T-541
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: de Winter proves `s(476) = 22` via audited finite covering certificate
+    claim: 'Joost de Winter proves the exact optimality s(476) = 22 (the case k = 22 of s(k^2 - 8) = k,
+      met by the 22 x 22 grid with eight cells removed) via a finite area-and-line covering measure of total
+      mass 36798468062413/77309411328 = 475.98950025… < 476 (24 December 2026, JoostdeWinter/square-packing,
+      s476_proof/, MIT licence, jlevy/squares#1416; GPT-6.3 Astra and Claude Opus 5.6 disclosed), checked
+      by asa.jp’s unmodified exact integer C program verify_exact.c.
+
+
+      The blind Stage 4 review (PR #1419) verified exact mass and every upright square clean-room, replayed
+      unmodified verify_exact.c in one process across all 11 start columns (1,163 CPU-s, 538,222,840 bounds
+      evaluated, 237,279,648 accepted boxes, 0 open, smallest bound 482 ticks, matching both upstream logs),
+      and refused 5/5 planted side-22 negative controls. Because soundness rests on the hand audit of verify_exact.c
+      (without an independent re-implementation or replayed proof-assistant formalization), T-541 stands
+      at V3/C2, reproduced with the producer’s code.'
+    scope:
+      n_values:
+      - 476
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 5
+      rationale: 'S5: settles the open exact optimality case s(476) = 22 (k = 22 of s(k^2 - 8) = k) with
+        a complete single-process local C replay and 5/5 controls.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration (think-5gtf, think-6mvt, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s476 exact 2026-12-24]'
+      published: '2026-12-24'
+    composition: Reproduced with the producer’s code in a complete 11-column local run of unmodified verify_exact.c
+      (E-de-winter-1416-s476-replay). Held at V3/C2 rather than C3 because soundness rests on the 2026-12-24
+      hand audit of verify_exact.c (including its documented M2 second-order remainder differential blind
+      spot) without a replayed Lean proof or independent re-implementation.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane lane-r1416 (think-6mvt)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-24'
+      scope: 'Clean-room mass and upright audit, complete 11-column single-process replay of verify_exact.c,
+        and 5/5 planted negative controls (PR #1419).'
+      verdict: accepted
+      covers:
+      - T-541
+    evidence:
+    - E-de-winter-1416-s476-report
+    - E-de-winter-1416-s476-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md
+    - packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-complete.log
+    controls:
+    - packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-asymmetric.log
+    - packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-zero-corner-col0.log
+    - packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-mass-477-col0.log
+    unfinished_confirmations:
+    - what: Independent re-implementation or kernel-checked Lean replay of the s(476) = 22 covering certificate
+        to reach C3.
+      rung: C3
+      link: think-5gtf
+    notes: Registered in Wave 6 PR 2 for jlevy/squares#1416 (think-5gtf, think-752p).
+    next_rung: An independent re-implementation of the covering verifier or a kernel-checked Lean replay
+      would reach V3/C3; a distinct-family review and human oversight record would reach V4/C4.
+  - id: T-542
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: Tessera proves `s(521) = 23` via audited finite covering certificate
+    claim: 'Tessera proves the exact optimality s(521) = 23 (the case k = 23 of s(k^2 - 8) = k, met by the
+      23 x 23 grid with eight cells removed) via a finite area-and-line covering measure of total mass 40277894071985/77309411328
+      = 520.99600010… < 521 (23 December 2026, jlevy/squares#1405, MIT licence on code/certificates and
+      CC BY 4.0 on text; OpenAI ChatGPT Dot disclosed), checked by asa.jp’s unmodified exact integer C program
+      verify_exact.c.
+
+
+      Following the 2026-12-24 code audit of verify_exact.c, Wave 6 fetched both GitHub attachment archives
+      locally, verified every manifest entry and byte-parity of verify_exact.c, checked exact mass and all
+      81,796 upright limits clean-room, replayed unmodified verify_exact.c across all 12 columns (0..11)
+      on arm64 Apple Clang with fatal signed-overflow/shift UBSan (312.0 s wall, 457,914,638 bounds, 197,590,909
+      accepted, 245,714 special, 0 open, min 12,071 ticks, bit-identical to upstream), and verified 6/6
+      negative controls. Stands at V3/C2, reproduced with the producer’s code.'
+    scope:
+      n_values:
+      - 521
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 5
+      rationale: 'S5: settles the open exact optimality case s(521) = 23 (k = 23 of s(k^2 - 8) = k), bridging
+        k = 22 (#1416) to k >= 24 (#1399) with a complete 12-column Apple Clang UBSan replay.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration (think-quz9, think-85jv, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Tessera s521 exact 2026-12-23]'
+      published: '2026-12-23'
+    composition: Reproduced with the producer’s code across all 12 columns of unmodified verify_exact.c
+      under arm64 Apple Clang UBSan (E-tessera-1405-s521-replay). Held at V3/C2 rather than C3 because soundness
+      rests on the 2026-12-24 hand audit of verify_exact.c (with its documented M2 second-order remainder
+      limit) without a replayed Lean formalization.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), Stage 4 review lane lane-r1405 (think-85jv)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-24'
+      scope: Line-by-line soundness audit of verify_exact.c against PROOF.md.
+      verdict: accepted
+      covers:
+      - T-542
+    - path: docs/project/reviews/review-2026-12-27-tessera-1405-s521-replay-addendum.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Replay Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Local fetch of both archives, clean-room upright check, complete 12-column Apple Clang UBSan
+        replay, and 6/6 negative controls.
+      verdict: accepted
+      covers:
+      - T-542
+    evidence:
+    - E-tessera-1405-s521-report
+    - E-tessera-1405-s521-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-24-tessera-1405-s521-exact.md
+    - docs/project/reviews/review-2026-12-27-tessera-1405-s521-replay-addendum.md
+    - packing/resources/web/tessera-1405-review-2026-12-24/replay-2026-12-27/verify-exact-columns-0-11.log
+    controls:
+    - packing/resources/web/tessera-1405-review-2026-12-24/replay-2026-12-27/negative-controls.log
+    unfinished_confirmations:
+    - what: 'Independent re-implementation or replayed Lean formalization (such as T-545 / #1444) to reach
+        C3.'
+      rung: C3
+      link: think-quz9
+    notes: Registered in Wave 6 PR 2 for jlevy/squares#1405 (think-quz9, think-752p); unblocks T-545 (#1444
+      s521 Lean formalization).
+    next_rung: Replaying a proof-assistant formalization without compiler axioms or an independent covering
+      verifier would reach V3/C3; a human oversight record would reach V4/C4.
+  - id: T-543
+    kind: lower-bound
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: de Winter raises seven strict lower bounds (`775..1015`) via strip contraction
+    claim: 'Joost de Winter proves seven strict unrestricted lower bounds and two general affine bounds
+      for s(k^2 - 8 - j) via strip contraction on asa.jp’s k >= 26 covering measure (T-540, #1399) (24 December
+      2026, JoostdeWinter/square-packing, seven_lower_bounds_dec24/, MIT licence, jlevy/squares#1421; GPT-6.3
+      Astra and Claude Opus 5.6 disclosed): s(775) > 27.936310, s(832) > 28.948510, s(891) > 29.954990,
+      s(951) > 30.918410, s(952) > 30.959440, s(1014) > 31.925360, and s(1015) > 31.962850, plus s(k^2 -
+      8 - j) > k - j/(2(k - 19.10)) for k >= 30, 6j <= k - 20 and s(k^2 - 8 - j) > k - j/(2(k - 18.69))
+      for k >= 32, 5j <= k - 19.
+
+
+      The blind Stage 4 review (PR #1431) audited Strip-Contraction.pdf pp. 2-9 (supplying ten unstated
+      steps), recomputed all seven finite margins and 26,294 general-bound pairs in clean-room exact rational
+      arithmetic, audited and ran the producer’s 196-entry turn-cost interval program, and sampled 992,947
+      poses with zero violations. Now unblocked by T-540, T-543 stands at V3/C2.'
+    scope:
+      n_values:
+      - 775
+      - 832
+      - 891
+      - 951
+      - 952
+      - 1014
+      - 1015
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 4
+      rationale: 'S4: establishes two general deficit-9+ strip-contraction families built on T-540 and raises
+        seven beyond-horizon lower bounds between 775 and 1015 cleanly above T-462.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration (think-pryh, think-djhy, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter strip contraction 2026-12-24]'
+      published: '2026-12-24'
+    composition: Derived from T-540 (#1399, V3/C2) via the audited strip-contraction proof and 196-entry
+      turn-cost table (E-de-winter-1421-strip-proof, proof-audited). Both the base measure T-540 and the
+      prose geometric reduction sit at V3/C2, so T-543 stands at V3/C2.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md
+      kind: adversarial
+      reviewer: Claude Fable 5.2 (Anthropic), blind Stage 4 review lane lane-r1421 (think-djhy)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-24'
+      scope: 'Line-by-line audit of Strip-Contraction.pdf, clean-room recomputation of all 7 bounds and
+        26,294 general pairs, and 992,947-pose turn-cost sampling (PR #1431).'
+      verdict: accepted
+      covers:
+      - T-543
+    evidence:
+    - E-de-winter-1421-strip-report
+    - E-de-winter-1421-strip-proof
+    artifacts:
+    - docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md
+    - packing/resources/web/de-winter-1421-review-2026-12-24/out/bounds.json
+    - packing/resources/web/de-winter-1421-review-2026-12-24/out/general.json
+    unfinished_confirmations:
+    - what: Proof-assistant formalization (or direct shrunk-board exact certificates) together with C3 promotion
+        of T-540 to reach C3.
+      rung: C3
+      link: think-pryh
+    notes: Registered in Wave 6 PR 2 for jlevy/squares#1421 (think-pryh, think-752p) once T-540 landed.
+    next_rung: Formalizing the strip-contraction reduction and promoting base measure T-540 to C3 would
+      reach V3/C3.
+  - id: T-544
+    kind: lower-bound
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: Tessera proves four strict lower bounds (`1012..1015`) and sharper `k ≥ 42` budgets
+    claim: 'Tessera proves four strict unrestricted lower bounds and sharper uniform contraction budgets
+      built unconditionally on T-443, T-458, and T-462 without depending on #1399 (23 December 2026, jlevy/squares#1402,
+      MIT licence; OpenAI ChatGPT Dot and GPT-6.2 Astra disclosed): s(1012) > 31.863002, s(1013) > 31.890696,
+      s(1014) > 31.918333, and s(1015) > 31.945913 (providing the only strong lower bounds at n = 1012 and
+      n = 1013, and beating T-462 at 1014 and 1015), together with uniform budget dominance of w = 8, beta
+      = 0.0061 over w = 4, beta = 0.0103 for all k >= 42 and 0 < x <= 0.015(1.0061k - 29.44).
+
+
+      Stage 4 fetched Tessera_Contraction_Proofs.zip locally, audited the exact trapezoid integral, widened
+      inset a_0 = 10.75 (repairing T-458’s F1 prose slip), and matched-angle cancellation line by line,
+      cross-checked board aggregates against T-462 with zero discrepancy, and replayed all eight exact rational
+      Python scripts with 10/10 negative controls rejected. Stands at V3/C2.'
+    scope:
+      n_values:
+      - 1012
+      - 1013
+      - 1014
+      - 1015
+    verification: V3
+    confirmation: C2
+    significance:
+      score: 3
+      rationale: 'S3: delivers the only strong contraction lower bounds at n = 1012 and n = 1013 (gains
+        +0.0065 and +0.0175 above T-180), improves T-462 at 1014-1015 without depending on #1399, and sharpens
+        uniform k >= 42 budgets.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration (think-kyu0, think-35ta, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Tessera contraction 1012-1015 2026-12-23]'
+      published: '2026-12-23'
+    composition: Combines T-443 (V3/C3) with audited C^1 contraction modifications (E-tessera-1402-contraction-proof,
+      proof-audited) and 8/8 exact Fraction script replays; inherits V3/C2 from the prose real-analysis
+      contraction framework (twin of T-458 and T-462).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Archive and Proof Auditor (think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Line-by-line audit of TECHNICAL_NOTE.md, WIDE_CONTRACTION.md, MATCHED_ANGLE.md, board-aggregate
+        cross-check, and replay of all 8 exact Python scripts.
+      verdict: accepted
+      covers:
+      - T-544
+    evidence:
+    - E-tessera-1402-contraction-report
+    - E-tessera-1402-contraction-proof
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md
+    - packing/resources/web/tessera-1402-review-2026-12-27/scripts-replay.log
+    unfinished_confirmations:
+    - what: Proof-assistant formalization of the C^1 contraction inequalities to reach C3.
+      rung: C3
+      link: think-kyu0
+    notes: Registered in Wave 6 PR 2 for jlevy/squares#1402 (settling both lower-bounds-1012-to-1015 and
+      uniform-contraction-budgets; think-kyu0, think-752p).
+    next_rung: Formalizing the C^1 contraction framework in a proof assistant would reach V3/C3.
+  - id: T-545
+    kind: formalization
+    proves_kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: Vachharajani reports a Lean 4 formalization of `s(521) = 23`
+    claim: 'Poojan Vachharajani reports a Lean 4 (4.36.0) formalization Astra521.isOptimal_521 : SqPack.IsOptimal
+      521 23 proving s(521) = 23 (the case k = 23 of s(k^2 - 8) = k, first reported by Tessera in #1405
+      / T-542) (24 December 2026, pj-mathematician/square-packing-proofs release v1.5.1, s521/, Apache-2.0,
+      jlevy/squares#1444; Claude Opus 5.6, Claude Fable 5.2, and GPT-6.2 Astra disclosed), using a covering
+      table of mass 2604939959/5000000 = 520.98799180 < 521 checked by 1,537 compiled native_decide evaluations
+      (461 CPU-hours recorded).
+
+
+      Nothing here has built any module or read the proof; T-545 registers at V0/C0 beside T-542.'
+    scope:
+      n_values:
+      - 521
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: 'S4: reported Lean 4 formalization of the exact value s(521) = 23 (T-542), matching the
+        S4 formalization tier once replayed.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-6r7x, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Vachharajani s43 s248 s521 Lean 2026-12-24]'
+      published: '2026-12-24'
+    evidence:
+    - E-n521-vachharajani-1444-s521-lean-report
+    artifacts:
+    - packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
+    unfinished_confirmations:
+    - what: Stage 4 statement audit and Lean 4.36.0 replay of s521/ (1,537 native_decide evaluations, ~461
+        CPU-h) to reach V3/C2.
+      rung: C2
+      link: think-6r7x
+    notes: 'Registered at V0/C0 in Wave 6 PR 2 under owner decision A3 once T-542 settled #1405 (think-6r7x,
+      think-752p).'
+    next_rung: Auditing the statement bridge and replaying all 1,537 native_decide evaluations locally would
+      promote T-545 to V3/C2 (disclosing Lean compiler trust).
+  - id: T-546
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: Karakuş reports exact values `s(353) = 19`, `s(392) = 20`, and `s(433) = 21`
+    claim: 'Hakan Karakuş reports three exact optimality values — s(353) = 19, s(392) = 20, and s(433) =
+      21 (the cases k = 19, 20, 21 of s(k^2 - 8) = k, closing the gap down to k = 19 alongside #1416, #1405,
+      and #1399) (24 December 2026, Hakkush-07/square-packing, verification/external/eight-deletions/, jlevy/squares#1424;
+      ChatGPT and Codex disclosed) — via cell-and-segment covering certificates of mass 352.999350477, 391.999435054,
+      and 432.998700010 checked by a new exact-integer C verifier with an external Lean deduction.
+
+
+      Nothing here has audited the C verifier or replayed the certificates; registered immediately at V0/C0
+      under owner decision A3 pending Stage 4 review and replay.'
+    scope:
+      n_values:
+      - 353
+      - 392
+      - 433
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles three central deficit-eight cases s(353) = 19, s(392) = 20, and
+        s(433) = 21, extending s(k^2 - 8) = k down to k = 19.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-6vw5, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş k2m8 19-21 2026-12-24]'
+      published: '2026-12-24'
+    evidence:
+    - E-karakus-1424-k2m8-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of the C verifier and complete local replay of all three covering certificates
+        (think-6vw5).
+      rung: C2
+      link: think-6vw5
+    notes: Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (think-6vw5, think-752p);
+      full audit and replay remain queued.
+    next_rung: Line-by-line C verifier audit and full local replay of all three certificates with controls
+      would promote T-546 to V3/C2 or V3/C3.
+  - id: T-547
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: Karakuş reports exact values `s(281) = 17` and `s(316) = 18`
+    claim: 'Hakan Karakuş reports two exact optimality values — s(281) = 17 and s(316) = 18 (the cases k
+      = 17 and k = 18 of s(k^2 - 8) = k, bridging #1444 at k = 16 to #1424 at k = 19) (25 December 2026,
+      Hakkush-07/square-packing, verification/external/eight-deletions/selectors/, jlevy/squares#1447; ChatGPT
+      and Codex disclosed) — via directional-selector certificates of mass 280378745800/997920000 = 280.963149150
+      < 281 and 315326047760/997920000 = 315.983293009 < 316 checked by a C++ subdivision verifier with
+      a conditional Lean deduction.
+
+
+      Nothing here has audited the C++ verifier or replayed either certificate; registered immediately at
+      V0/C0 under owner decision A3 while n = 281 and n = 316 stay open on the verified lane (T-535).'
+    scope:
+      n_values:
+      - 281
+      - 316
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles in-horizon cases s(281) = 17 and s(316) = 18 and completes s(k^2
+        - 8) = k for every k >= 16 alongside T-531, T-546, T-541, T-542, and T-540.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-qpaz, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş k2m8 17-18 2026-12-25]'
+      published: '2026-12-25'
+    evidence:
+    - E-karakus-1447-k2m8-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of the C++ directional-selector verifier and full local replay for n = 281 and
+        n = 316 (think-qpaz).
+      rung: C2
+      link: think-qpaz
+    notes: Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (think-qpaz, think-752p);
+      n-281.md and n-316.md remain open on the verified lane at T-535.
+    next_rung: Auditing the C++ verifier and completing full local replays with controls would promote T-547
+      to V3/C2 or V3/C3.
+  - id: T-548
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: asa.jp reports Lean 4 proof of `s(k² − 9) = k` for every `k ≥ 32`
+    claim: 'asa.jp reports a Lean 4.37.1 proof (SqCover.main and SqCover.main_range) establishing the infinite
+      exact family s(k^2 - 9) = k for every integer k >= 32 (extending the initial k >= 34 release down
+      to s(1015) = 32 and s(1080) = 33, alongside s(1147) = 34, s(1216) = 35, s(1287) = 36, s(1360) = 37,
+      and one 18-row pattern for all k >= 38) (25 December 2026, asa20261224/squares-k2-minus-9, MIT licence,
+      jlevy/squares#1450), using seven covering measures checked by 158 compiled native_decide evaluations
+      (with nanoda checking the conditional theorem) and a separate exact-integer C program.
+
+
+      Nothing here has built or audited the repository; registered immediately at V0/C0 under owner decision
+      A3 pending Stage 4 review and local replay.'
+    scope:
+      n_values:
+      - 1015
+      - 1080
+      - 1147
+      - 1216
+      - 1287
+      - 1360
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, establishes the infinite deficit-nine optimality family s(k^2 - 9) =
+        k for every k >= 32 (first inside n <= 1024 at s(1015) = 32).'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-o9hf, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[asa.jp k2m9 Lean 2026-12-25]'
+      published: '2026-12-25'
+    evidence:
+    - E-asa-1450-k2m9-lean-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Stage 4 statement audit and complete local Lean 4.37.1 replay of all 158 native_decide evaluations
+        (think-o9hf).
+      rung: C2
+      link: think-o9hf
+    notes: 'Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (settling both k >= 34
+      and k >= 32 keys of #1450; think-o9hf, think-752p).'
+    next_rung: Statement audit and complete local Lean 4.37.1 replay of all 158 native_decide evaluations
+      would promote T-548 to V3/C2.
+  - id: T-549
+    kind: method-limit
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: asa.jp reports single-measure cover obstructions at `n = 20, 43, 74, 93`
+    claim: 'asa.jp reports exact-integer dual packing witnesses (25 December 2026, asa20261224/squares-k2-minus-9,
+      LIMIT.md and limits/verify_packing.c, MIT licence, jlevy/squares#1450) showing that for (k, c) = (5,
+      5), (7, 6), (9, 7), and (10, 7) (corresponding to n = 20, 43, 74, and 93, with (4, 4) as a test),
+      no single nonnegative measure on the open k x k container giving every closed unit square weight at
+      least 1 has total mass below k^2 - c.
+
+
+      This obstructs single-measure proofs of s(k^2 - c) = k at those four counts without bounding s(n)
+      itself; registered at V0/C0 under A3 pending local audit and replay.'
+    scope:
+      n_values:
+      - 20
+      - 43
+      - 74
+      - 93
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: 'S3: sharp LP-duality method limit showing single-measure covers cannot settle n = 43,
+        74, or 93 (explaining why mark-search methods were required at n = 43).'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-o9hf, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[asa.jp k2m9 Lean 2026-12-25]'
+      published: '2026-12-25'
+    evidence:
+    - E-asa-1450-cover-limits-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Local audit and replay of limits/verify_packing.c on all four dual witnesses (think-o9hf).
+      rung: C3
+      link: think-o9hf
+    notes: 'Registered immediately at V0/C0 in Wave 6 PR 2 under A3 (settling #1450 single-measure-cover-limits;
+      think-o9hf, think-752p).'
+    next_rung: Auditing and replaying limits/verify_packing.c (or checking the dual fractional packings
+      clean-room) would promote T-549 to V3/C3.
+  - id: T-550
+    kind: lower-bound
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: de Winter reports 673 raised lower bounds from `n = 102` to `n = 1000`
+    claim: 'Joost de Winter reports 673 raised weak unrestricted lower bounds across n = 102..1000 (147
+      counts in 102..315 and 526 counts in 327..1000, from s(102) >= 10.40785 to s(1000) >= 31.7224) (26
+      December 2026, JoostdeWinter/square-packing, lower_bounds_dec26_walls/, MIT licence, jlevy/squares#1461),
+      using nonnegative cell-and-segment weights including 62 periodic wall patterns covering 513 counts
+      and 160 bespoke boards checked by one exact-integer program.
+
+
+      Nothing here has audited PROOF.md or replayed verify.py; registered immediately at V0/C0 under owner
+      decision A3 while verified frontier lower lanes remain unchanged.'
+    scope:
+      n_values:
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 258
+      - 259
+      - 260
+      - 261
+      - 262
+      - 263
+      - 264
+      - 265
+      - 266
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 273
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 280
+      - 295
+      - 296
+      - 297
+      - 298
+      - 299
+      - 300
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+      - 314
+      - 315
+      - 327
+      - 328
+      - 329
+      - 330
+      - 331
+      - 332
+      - 333
+      - 334
+      - 335
+      - 336
+      - 337
+      - 338
+      - 339
+      - 340
+      - 341
+      - 342
+      - 343
+      - 344
+      - 345
+      - 346
+      - 347
+      - 348
+      - 349
+      - 350
+      - 351
+      - 352
+      - 364
+      - 365
+      - 366
+      - 367
+      - 368
+      - 369
+      - 370
+      - 371
+      - 372
+      - 373
+      - 374
+      - 375
+      - 376
+      - 377
+      - 378
+      - 379
+      - 380
+      - 381
+      - 382
+      - 383
+      - 384
+      - 385
+      - 386
+      - 387
+      - 388
+      - 389
+      - 390
+      - 391
+      - 404
+      - 405
+      - 406
+      - 407
+      - 408
+      - 409
+      - 410
+      - 411
+      - 412
+      - 413
+      - 414
+      - 415
+      - 416
+      - 417
+      - 418
+      - 419
+      - 420
+      - 421
+      - 422
+      - 423
+      - 424
+      - 425
+      - 426
+      - 427
+      - 428
+      - 429
+      - 430
+      - 431
+      - 432
+      - 443
+      - 444
+      - 446
+      - 447
+      - 448
+      - 449
+      - 450
+      - 451
+      - 452
+      - 453
+      - 454
+      - 455
+      - 456
+      - 457
+      - 458
+      - 459
+      - 460
+      - 461
+      - 462
+      - 463
+      - 464
+      - 465
+      - 466
+      - 467
+      - 468
+      - 469
+      - 470
+      - 471
+      - 472
+      - 473
+      - 474
+      - 475
+      - 486
+      - 487
+      - 488
+      - 489
+      - 490
+      - 491
+      - 492
+      - 493
+      - 494
+      - 495
+      - 496
+      - 497
+      - 498
+      - 499
+      - 500
+      - 501
+      - 502
+      - 503
+      - 504
+      - 505
+      - 506
+      - 507
+      - 508
+      - 509
+      - 510
+      - 511
+      - 512
+      - 513
+      - 514
+      - 515
+      - 516
+      - 517
+      - 518
+      - 519
+      - 520
+      - 532
+      - 533
+      - 534
+      - 535
+      - 536
+      - 537
+      - 538
+      - 539
+      - 540
+      - 541
+      - 542
+      - 543
+      - 544
+      - 545
+      - 546
+      - 547
+      - 548
+      - 549
+      - 550
+      - 551
+      - 552
+      - 553
+      - 554
+      - 555
+      - 556
+      - 557
+      - 558
+      - 559
+      - 560
+      - 561
+      - 562
+      - 563
+      - 564
+      - 565
+      - 566
+      - 567
+      - 580
+      - 581
+      - 582
+      - 583
+      - 584
+      - 585
+      - 586
+      - 587
+      - 588
+      - 589
+      - 590
+      - 591
+      - 592
+      - 593
+      - 594
+      - 595
+      - 596
+      - 597
+      - 598
+      - 599
+      - 600
+      - 601
+      - 602
+      - 603
+      - 604
+      - 605
+      - 606
+      - 607
+      - 608
+      - 609
+      - 610
+      - 611
+      - 612
+      - 613
+      - 614
+      - 615
+      - 616
+      - 629
+      - 630
+      - 631
+      - 632
+      - 633
+      - 634
+      - 635
+      - 636
+      - 637
+      - 638
+      - 639
+      - 640
+      - 641
+      - 642
+      - 643
+      - 644
+      - 645
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 652
+      - 653
+      - 654
+      - 655
+      - 656
+      - 657
+      - 658
+      - 659
+      - 660
+      - 661
+      - 662
+      - 663
+      - 664
+      - 665
+      - 666
+      - 667
+      - 679
+      - 680
+      - 681
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 689
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 695
+      - 696
+      - 697
+      - 698
+      - 699
+      - 700
+      - 701
+      - 702
+      - 703
+      - 704
+      - 705
+      - 706
+      - 707
+      - 708
+      - 709
+      - 710
+      - 711
+      - 712
+      - 713
+      - 714
+      - 715
+      - 716
+      - 717
+      - 718
+      - 719
+      - 720
+      - 732
+      - 733
+      - 734
+      - 735
+      - 736
+      - 737
+      - 738
+      - 739
+      - 740
+      - 741
+      - 742
+      - 743
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 749
+      - 750
+      - 751
+      - 752
+      - 753
+      - 754
+      - 755
+      - 756
+      - 757
+      - 758
+      - 759
+      - 760
+      - 761
+      - 762
+      - 763
+      - 764
+      - 765
+      - 766
+      - 767
+      - 768
+      - 769
+      - 770
+      - 771
+      - 772
+      - 773
+      - 774
+      - 775
+      - 787
+      - 788
+      - 789
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 796
+      - 797
+      - 798
+      - 799
+      - 800
+      - 801
+      - 802
+      - 803
+      - 804
+      - 805
+      - 806
+      - 807
+      - 808
+      - 809
+      - 810
+      - 811
+      - 812
+      - 813
+      - 814
+      - 815
+      - 816
+      - 817
+      - 818
+      - 819
+      - 820
+      - 821
+      - 822
+      - 823
+      - 824
+      - 825
+      - 826
+      - 827
+      - 828
+      - 829
+      - 830
+      - 831
+      - 832
+      - 845
+      - 846
+      - 847
+      - 848
+      - 849
+      - 850
+      - 851
+      - 852
+      - 853
+      - 854
+      - 855
+      - 856
+      - 857
+      - 858
+      - 859
+      - 860
+      - 861
+      - 862
+      - 863
+      - 864
+      - 865
+      - 866
+      - 867
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 874
+      - 875
+      - 876
+      - 877
+      - 878
+      - 879
+      - 880
+      - 881
+      - 882
+      - 883
+      - 884
+      - 885
+      - 886
+      - 887
+      - 888
+      - 889
+      - 890
+      - 891
+      - 904
+      - 905
+      - 906
+      - 907
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 913
+      - 914
+      - 915
+      - 916
+      - 917
+      - 918
+      - 919
+      - 920
+      - 921
+      - 922
+      - 923
+      - 924
+      - 925
+      - 926
+      - 927
+      - 928
+      - 929
+      - 930
+      - 931
+      - 932
+      - 933
+      - 934
+      - 935
+      - 936
+      - 937
+      - 938
+      - 939
+      - 940
+      - 941
+      - 942
+      - 943
+      - 944
+      - 945
+      - 946
+      - 947
+      - 948
+      - 949
+      - 950
+      - 951
+      - 952
+      - 965
+      - 966
+      - 967
+      - 968
+      - 969
+      - 970
+      - 971
+      - 972
+      - 973
+      - 974
+      - 975
+      - 976
+      - 977
+      - 978
+      - 979
+      - 980
+      - 981
+      - 982
+      - 983
+      - 984
+      - 985
+      - 986
+      - 987
+      - 988
+      - 989
+      - 990
+      - 991
+      - 992
+      - 993
+      - 994
+      - 995
+      - 996
+      - 997
+      - 998
+      - 999
+      - 1000
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: 'S4: bulk advance raising 673 open lower bounds from n = 102 through n = 1000 using periodic
+        wall-segment measures once verified.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-rgn5, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter 673 lower bounds 2026-12-26]'
+      published: '2026-12-26'
+    evidence:
+    - E-de-winter-1461-673-lower-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of PROOF.md and the exact-integer checker plus full local replay across all 673
+        counts (think-rgn5).
+      rung: C3
+      link: think-rgn5
+    notes: Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (think-rgn5, think-752p);
+      in-horizon case records stay at their verified bounds until replay.
+    next_rung: Auditing the wall-periodicity proof and replaying verify.py locally with controls would promote
+      T-550 to V3/C3.
+  - id: T-551
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: FFMeat reports a Lean 4 optimality proof that `s(40) = 4 + 2√2`
+    claim: 'FFMeat reports a Lean 4 optimality proof (Packing40.squares_in_squares_40 : IsLeast {L : R |
+      Fits L} (4 + 2*sqrt(2))) establishing that Frits Göbel’s 1979 packing of 40 unit squares is optimal,
+      with exact value s(40) = 4 + 2*sqrt(2) = 6.8284271247… (26 December 2026, FFMeat/packing-40-unit-squares,
+      tag v1.0, MIT licence, jlevy/squares#1462), combining a 45-mark cover, an integer search proved sound
+      in Lean, and a local theorem for ten squares.
+
+
+      Nothing here has built any module or read the proof; registered immediately at V0/C0 under owner decision
+      A3 while n = 40 stays open on the verified lane.'
+    scope:
+      n_values:
+      - 40
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the classic open Göbel case s(40) = 4 + 2*sqrt(2) in Lean 4.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-ccbc, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[FFMeat s40 exact Lean 2026-12-26]'
+      published: '2026-12-26'
+    evidence:
+    - E-ffmeat-1462-s40-lean-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Stage 4 statement audit, escape-token scan, and full local Lean 4 replay (think-ccbc).
+      rung: C2
+      link: think-ccbc
+    notes: Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (think-ccbc, think-752p);
+      n-040.md stays open on the verified lane.
+    next_rung: Statement audit and full local Lean build would promote T-551 to V3/C2 (if native_decide)
+      or V3/C3 (if kernel-only).
+  - id: T-552
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: FFMeat reports a Lean 4 optimality proof that `s(29) = 5.93383346267692…`
+    claim: 'FFMeat reports a Lean 4 optimality proof (squares_in_squares_29 and Sq29.least_side) establishing
+      that the known Schadt–Ellsworth–PingYou 29-square packing is optimal, with s(29) = 5.93383346267692…
+      defined by its exact contact equations and bracketed by 5.9338334626759 < s(29) < 5.9338334626779
+      (26 December 2026, FFMeat/packing-29-unit-squares, MIT licence, jlevy/squares#1463).
+
+
+      Nothing here has built any module or read the proof; registered immediately at V0/C0 under owner decision
+      A3 while n = 29 stays open on the verified lane.'
+    scope:
+      n_values:
+      - 29
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the central small open case s(29) = 5.93383346267692… in Lean
+        4.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-cptn, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[FFMeat s29 exact Lean 2026-12-26]'
+      published: '2026-12-26'
+    evidence:
+    - E-ffmeat-1463-s29-lean-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Stage 4 statement audit, escape-token scan, and full local Lean 4 replay (think-cptn).
+      rung: C2
+      link: think-cptn
+    notes: Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (think-cptn, think-752p);
+      n-029.md stays open on the verified lane.
+    next_rung: Statement audit and full local Lean build would promote T-552 to V3/C2 (if native_decide)
+      or V3/C3 (if kernel-only).
+  - id: T-553
+    kind: lower-bound
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: Bailey reports computer-assisted lower bounds `s(42) ≥ 6.95` and `s(41) ≥ 6.90`
+    claim: 'Ender Bailey reports computer-assisted lower bounds s(42) >= 6.95 (improving his initial 6.94
+      bound on the same issue) and s(41) >= 6.90 (26 December 2026, ender-bailey/square-packing-results,
+      MIT licence, jlevy/squares#1466) using 45 marks with three and four unused, closing 3,611 and 37,526
+      reflection classes via dual C++ outward-rounded integer (check43/look42.cc) and Python/Numba checkers,
+      alongside a companion Lean 4.36.0 soundness library (lean-42).
+
+
+      Wave 6 PR 0 built the Marks soundness library cleanly under Lean 4.36.0, while the full multi-CPU-hour
+      case searches (10.6 to 90 CPU-hours) remain un-replayed; registered immediately at V0/C0 under owner
+      decision A3.'
+    scope:
+      n_values:
+      - 41
+      - 42
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: 'S3: if verified, raises both n = 41 and n = 42 well above T-440/T-468 toward side 7, with
+        kernel-checked Marks soundness already built locally.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-qnhe, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Bailey s41 s42 lower 2026-12-26]'
+      published: '2026-12-26'
+    evidence:
+    - E-bailey-1466-s41-s42-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Full local replay of check43/look42.cc (and/or lean-42 Cases.N42.Side ~85 CPU-h) across n =
+        41 and n = 42 (think-qnhe).
+      rung: C3
+      link: think-qnhe
+    notes: 'Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (settling all three keys
+      of #1466; think-qnhe, think-752p).'
+    next_rung: Auditing and replaying check43/look42.cc locally (or completing lean-42) would promote T-553
+      to V3/C2 or V3/C3.
+  - id: T-554
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: Budnitz reports a line-charge certificate for `s(354) = 19`
+    claim: 'Jacob Budnitz reports a line-segment covering measure certificate proving s(354) = 19 (upper
+      bound from the 19 x 19 grid less seven cells; lower bound from horizontal and vertical length-1/10
+      segments of total mass 353,807,050,660 in units of 10^-9 with minimum square weight 999,461,168, checked
+      by src/charges.cpp and src/replay.cpp) (26 December 2026, jlevy/squares#1468, submitted with an attribution
+      request alongside earlier s(354) = 19 reports).
+
+
+      Nothing here has audited the C++ programs or replayed the certificate; registered immediately at V0/C0
+      under owner decision A3 pending Stage 4 review and replay.'
+    scope:
+      n_values:
+      - 354
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 2
+      rationale: 'S2: additional independent line-segment certificate for s(354) = 19 (already settled by
+        T-441/T-442), tracked for verification and attribution review.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-lk13, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Budnitz s354 line charge 2026-12-26]'
+      published: '2026-12-26'
+    evidence:
+    - E-budnitz-1468-s354-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit and local replay of src/charges.cpp and src/replay.cpp on charges/354/lines.txt
+        plus attribution timeline review (think-lk13).
+      rung: C3
+      link: think-lk13
+    notes: Registered immediately at V0/C0 in Wave 6 PR 2 under owner decision A3 (think-lk13, think-752p).
+    next_rung: Auditing and replaying the two C++ checkers locally would promote T-554 to V3/C3.
+  - id: T-555
+    kind: optimality
+    registered: '2026-12-27'
+    landed: '2026-12-27'
+    headline: asa.jp reports Lean 4 proof of `s(k² − 10) = k` for every `k ≥ 42`
+    claim: 'asa.jp reports a Lean 4 (4.37.1) proof (SqCover.main : for all k >= 42, IsLeast {L | Packs (k^2
+      - 10) L} k) establishing the infinite deficit-ten exact family s(k^2 - 10) = k for every integer k
+      >= 42 (first at s(1754) = 42, proving c*(k) >= 10 for k >= 42) (27 December 2026, upstream repository
+      asa20261224/squares-k2-minus-10, MIT licence, tracked on think-fzru), using cover_c10.txt checked
+      by 248 compiled native_decide theorems with zero sorry or user axiom.
+
+
+      Wave 6 PR 0 audited the Lean statements read-only, verified in clean-room Python that cover_c10.txt
+      has exact mass deficit 83902855/8388608 = 10.001999736… > 10 with all 20/20 strip row equalities and
+      (C1) inequalities satisfied, and noted passing upstream GitHub Actions run 52019529546. Because no
+      local Lean replay has run here yet, T-555 stands at V0/C1 under owner decision A3.'
+    scope:
+      n_values:
+      - 1754
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 4
+      rationale: 'S4: first deficit-ten infinite exact family s(k^2 - 10) = k for all k >= 42 (n = 1,754
+        first), audited read-only at V0/C1 pending full local Lean replay.'
+      scored: '2026-12-27'
+      by: Wave 6 Stage 5 registration under A3 (think-fzru, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[asa.jp k2m10 Lean 2026-12-27]'
+      published: '2026-12-27'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Lean Statement Auditor (think-fzru, think-752p)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Read-only Lean 4.37.1 statement and escape-token audit plus clean-room Python mass-deficit
+        and 20/20 strip-inequality check of cover_c10.txt.
+      verdict: accepted
+      covers:
+      - T-555
+    evidence:
+    - E-asa-k2m10-lean-report
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md
+    unfinished_confirmations:
+    - what: Full local Lean 4.37.1 build and replay of all 248 native_decide evaluations for asa20261224/squares-k2-minus-10
+        (think-fzru).
+      rung: C2
+      link: think-fzru
+    notes: Registered at V0/C1 in Wave 6 PR 2 from upstream discovery sweep under owner decision A3 (think-fzru,
+      think-752p).
+    next_rung: Completing a full local Lean 4.37.1 replay of all 248 native_decide evaluations would promote
+      T-555 to V3/C2.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:

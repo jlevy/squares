@@ -16973,10 +16973,10 @@ occurrences:
     path: packing/frontier/n-029.md
     record_key: '29'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Yubin Kim
+  expected_text: FFMeat
   start: 0
-  end: 9
-  label: Yubin Kim
+  end: 6
+  label: FFMeat
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17214,10 +17214,10 @@ occurrences:
     path: packing/frontier/n-040.md
     record_key: '40'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: FFMeat
   start: 0
-  end: 9
-  label: de Winter
+  end: 6
+  label: FFMeat
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17242,10 +17242,10 @@ occurrences:
     path: packing/frontier/n-041.md
     record_key: '41'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Yubin Kim
+  expected_text: Bailey
   start: 0
-  end: 9
-  label: Yubin Kim
+  end: 6
+  label: Bailey
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17254,10 +17254,10 @@ occurrences:
     path: packing/frontier/n-042.md
     record_key: '42'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Yubin Kim
+  expected_text: Bailey
   start: 0
-  end: 9
-  label: Yubin Kim
+  end: 6
+  label: Bailey
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -22769,10 +22769,10 @@ occurrences:
     path: packing/frontier/n-281.md
     record_key: '281'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -23625,10 +23625,10 @@ occurrences:
     path: packing/frontier/n-316.md
     record_key: '316'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -39271,6 +39271,522 @@ occurrences:
   start: 0
   end: 13
   label: Mohsen Karimi
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[asa.jp k2m8 Lean 2026-12-23]'
+    field: /authors/0
+  expected_text: asa.jp
+  start: 0
+  end: 6
+  label: asa.jp
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[asa.jp k2m8 Lean 2026-12-23]'
+    field: /credit
+  expected_text: asa.jp
+  start: 0
+  end: 6
+  label: asa.jp
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s476 exact 2026-12-24]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s476 exact 2026-12-24]'
+    field: /credit
+  expected_text: de Winter after asa.jp, Vachharajani
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s476 exact 2026-12-24]'
+    field: /credit
+  expected_text: de Winter after asa.jp, Vachharajani
+  start: 16
+  end: 22
+  label: asa.jp
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s476 exact 2026-12-24]'
+    field: /credit
+  expected_text: de Winter after asa.jp, Vachharajani
+  start: 24
+  end: 36
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera s521 exact 2026-12-23]'
+    field: /authors/0
+  expected_text: Tessera
+  start: 0
+  end: 7
+  label: Tessera
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera s521 exact 2026-12-23]'
+    field: /credit
+  expected_text: Tessera after asa.jp, Vachharajani
+  start: 0
+  end: 7
+  label: Tessera
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera s521 exact 2026-12-23]'
+    field: /credit
+  expected_text: Tessera after asa.jp, Vachharajani
+  start: 14
+  end: 20
+  label: asa.jp
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera s521 exact 2026-12-23]'
+    field: /credit
+  expected_text: Tessera after asa.jp, Vachharajani
+  start: 22
+  end: 34
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter strip contraction 2026-12-24]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter strip contraction 2026-12-24]'
+    field: /credit
+  expected_text: de Winter after asa.jp
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter strip contraction 2026-12-24]'
+    field: /credit
+  expected_text: de Winter after asa.jp
+  start: 16
+  end: 22
+  label: asa.jp
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera contraction 1012-1015 2026-12-23]'
+    field: /authors/0
+  expected_text: Tessera
+  start: 0
+  end: 7
+  label: Tessera
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera contraction 1012-1015 2026-12-23]'
+    field: /credit
+  expected_text: Tessera after Vachharajani, de Winter
+  start: 0
+  end: 7
+  label: Tessera
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera contraction 1012-1015 2026-12-23]'
+    field: /credit
+  expected_text: Tessera after Vachharajani, de Winter
+  start: 14
+  end: 26
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Tessera contraction 1012-1015 2026-12-23]'
+    field: /credit
+  expected_text: Tessera after Vachharajani, de Winter
+  start: 28
+  end: 37
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m8 19-21 2026-12-24]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m8 19-21 2026-12-24]'
+    field: /credit
+  expected_text: Karakus after de Winter, asa.jp
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m8 19-21 2026-12-24]'
+    field: /credit
+  expected_text: Karakus after de Winter, asa.jp
+  start: 14
+  end: 23
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m8 19-21 2026-12-24]'
+    field: /credit
+  expected_text: Karakus after de Winter, asa.jp
+  start: 25
+  end: 31
+  label: asa.jp
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m8 17-18 2026-12-25]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m8 17-18 2026-12-25]'
+    field: /credit
+  expected_text: Karakus after Vachharajani
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş k2m8 17-18 2026-12-25]'
+    field: /credit
+  expected_text: Karakus after Vachharajani
+  start: 14
+  end: 26
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[asa.jp k2m9 Lean 2026-12-25]'
+    field: /authors/0
+  expected_text: asa.jp
+  start: 0
+  end: 6
+  label: asa.jp
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[asa.jp k2m9 Lean 2026-12-25]'
+    field: /credit
+  expected_text: asa.jp
+  start: 0
+  end: 6
+  label: asa.jp
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter 673 lower bounds 2026-12-26]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter 673 lower bounds 2026-12-26]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s40 exact Lean 2026-12-26]'
+    field: /authors/0
+  expected_text: FFMeat
+  start: 0
+  end: 6
+  label: FFMeat
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s40 exact Lean 2026-12-26]'
+    field: /credit
+  expected_text: FFMeat after Gobel
+  start: 0
+  end: 6
+  label: FFMeat
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s40 exact Lean 2026-12-26]'
+    field: /credit
+  expected_text: FFMeat after Gobel
+  start: 13
+  end: 18
+  label: Gobel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s29 exact Lean 2026-12-26]'
+    field: /authors/0
+  expected_text: FFMeat
+  start: 0
+  end: 6
+  label: FFMeat
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s29 exact Lean 2026-12-26]'
+    field: /credit
+  expected_text: FFMeat after Schadt, Ellsworth, PingYou
+  start: 0
+  end: 6
+  label: FFMeat
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s29 exact Lean 2026-12-26]'
+    field: /credit
+  expected_text: FFMeat after Schadt, Ellsworth, PingYou
+  start: 13
+  end: 19
+  label: Schadt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s29 exact Lean 2026-12-26]'
+    field: /credit
+  expected_text: FFMeat after Schadt, Ellsworth, PingYou
+  start: 21
+  end: 30
+  label: Ellsworth
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s29 exact Lean 2026-12-26]'
+    field: /credit
+  expected_text: FFMeat after Schadt, Ellsworth, PingYou
+  start: 32
+  end: 39
+  label: PingYou
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey s41 s42 lower 2026-12-26]'
+    field: /authors/0
+  expected_text: Bailey
+  start: 0
+  end: 6
+  label: Bailey
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bailey s41 s42 lower 2026-12-26]'
+    field: /credit
+  expected_text: Ender Bailey
+  start: 0
+  end: 12
+  label: Ender Bailey
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Budnitz s354 line charge 2026-12-26]'
+    field: /authors/0
+  expected_text: Budnitz
+  start: 0
+  end: 7
+  label: Budnitz
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Budnitz s354 line charge 2026-12-26]'
+    field: /credit
+  expected_text: Budnitz after de Winter
+  start: 0
+  end: 7
+  label: Budnitz
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Budnitz s354 line charge 2026-12-26]'
+    field: /credit
+  expected_text: Budnitz after de Winter
+  start: 14
+  end: 23
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[asa.jp k2m10 Lean 2026-12-27]'
+    field: /authors/0
+  expected_text: asa.jp
+  start: 0
+  end: 6
+  label: asa.jp
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[asa.jp k2m10 Lean 2026-12-27]'
+    field: /credit
+  expected_text: asa.jp
+  start: 0
+  end: 6
+  label: asa.jp
   role: credited-contributor
   disposition: unresolved
   evidence: []

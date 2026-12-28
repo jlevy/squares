@@ -179,13 +179,23 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/211.html": (
-        345_000,
+        375_000,
         (
             "Full house history plus the T-403 (#1246) lower-bound section and typeset "
             "general bound; prepared HTML measures 303,255 bytes locally on 15 December "
-            "2026, past the 300,000 record ceiling. The ceiling moves to 345,000 as a "
-            "measured choice, leaving 41,745 bytes of headroom for one more adoption; its "
-            "timing was not re-measured."
+            "2026 (ceiling 345,000), and 345,261 bytes in hosted CI on 27 December 2026 "
+            "(PR #1478) after Wave 6 PR 2 adds T-550 across 673 counts. The ceiling moves "
+            "to 375,000 as a measured choice leaving 29,739 bytes of headroom; its timing "
+            "was not re-measured."
+        ),
+    ),
+    "cases/261.html": (
+        350_000,
+        (
+            "Full house history plus Wave 6 PR 2's T-550 cross-count listing; prepared "
+            "HTML measures 300,531 bytes in hosted CI on 27 December 2026 (PR #1478), "
+            "past the 300,000 record ceiling. The ceiling moves to 350,000 as a measured "
+            "choice leaving 49,469 bytes of headroom; its timing was not re-measured."
         ),
     ),
     "cases/307.html": (
@@ -643,9 +653,84 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "Timing has not been re-measured for the split."
         ),
     ),
-    "results.html": (
-        1_950_000,
+    "result/t-020.html": (
+        350_000,
         (
+            "Broad lower-bound scope history and prepared exact bounds measure 300,542 "
+            "bytes in hosted CI on 27 December 2026 (PR #1478) once T-550 joins its "
+            "counts, past the 300,000 default result ceiling; the ceiling moves to "
+            "350,000 as a measured choice leaving 49,458 bytes of headroom. Byte "
+            "measurement only; timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-044.html": (
+        350_000,
+        (
+            "Broad lower-bound scope history and prepared exact bounds measure 307,335 "
+            "bytes in hosted CI on 27 December 2026 (PR #1478) once Wave 6 PR 2 joins "
+            "its counts, past the 300,000 default result ceiling; the ceiling moves to "
+            "350,000 as a measured choice leaving 42,665 bytes of headroom. Byte "
+            "measurement only; timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-125.html": (
+        350_000,
+        (
+            "Broad scope history and prepared exact bounds measure 301,820 bytes in "
+            "hosted CI on 27 December 2026 (PR #1478) once Wave 6 PR 2 joins its counts, "
+            "past the 300,000 default result ceiling; the ceiling moves to 350,000 as a "
+            "measured choice leaving 48,180 bytes of headroom. Byte measurement only; "
+            "timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-373.html": (
+        350_000,
+        (
+            "Broad lower-bound scope history and prepared exact bounds measure 302,715 "
+            "bytes in hosted CI on 27 December 2026 (PR #1478) once Wave 6 PR 2 joins "
+            "its counts, past the 300,000 default result ceiling; the ceiling moves to "
+            "350,000 as a measured choice leaving 47,285 bytes of headroom. Byte "
+            "measurement only; timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-468.html": (
+        350_000,
+        (
+            "Lower-bound scope history across n = 29, 41, 42 measures 304,568 bytes in "
+            "hosted CI on 27 December 2026 (PR #1478) once Wave 6 PR 2 registers T-552 "
+            "and T-553 on those counts, past the 300,000 default result ceiling; the "
+            "ceiling moves to 350,000 as a measured choice leaving 45,432 bytes of "
+            "headroom. Byte measurement only; timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-520.html": (
+        350_000,
+        (
+            "Broad lower-bound scope history measures 302,011 bytes in hosted CI on 27 "
+            "December 2026 (PR #1478) once Wave 6 PR 2 joins its counts, past the "
+            "300,000 default result ceiling; the ceiling moves to 350,000 as a measured "
+            "choice leaving 47,989 bytes of headroom. Byte measurement only; timing is "
+            "owed under think-v4me."
+        ),
+    ),
+    "result/t-550.html": (
+        600_000,
+        (
+            "Broad 673-count reported lower-bound scope history (n = 11..1024, #1461) "
+            "measures 513,157 bytes in hosted CI on 27 December 2026 (PR #1478), past "
+            "the 300,000 default result ceiling; the ceiling moves to 600,000 as a "
+            "measured choice leaving 86,843 bytes of headroom. Byte measurement only; "
+            "timing is owed under think-v4me."
+        ),
+    ),
+    "results.html": (
+        2_000_000,
+        (
+            "On 27 December 2026 (PR #1478), Wave 6 PR 2 registers T-540..T-555 (555 "
+            "results total), taking results.html to 1,969,757 bytes in hosted CI, past "
+            "the 1,950,000 ceiling. The ceiling moves to 2,000,000 (HARD_HTML_LIMIT) as "
+            "a measured choice leaving 30,243 bytes of headroom; timing was not "
+            "re-measured. "
             "On 13 December 2026 (think-v1qe) replacing the 391 per-row result popovers "
             "on results.html with one shared result popover (`pop-result`, mirroring "
             "`frontier.html`'s case popover) while keeping KPress/KaTeX sans math in "
