@@ -5672,3 +5672,123 @@ repositories:
     note: 'Main through cd7d18918c (Wave 6 PRs 0, 1, and 2 merged past 738ae7d8): includes #1471, #1475
       (T-533 staged), #1476 (Wave 6 PR 0 Stage 4 reviews), #1477 (Wave 6 PR 1: T-465 V3/C2, T-534..T-539),
       and Wave 6 PR 2 (T-540..T-555). Nothing external to import.'
+  # The daily intake pass of 28 December 2026, lane AK (lane-ak-1228, coord-1225, under the
+  # epic think-sy2r): four watched repositories the sweep left without an owner, and the
+  # read of main after #1479. Each head is the one `git ls-remote` gave at 01:59Z on 28
+  # December; each was read from a bare clone made without a checkout, and nothing was
+  # retained, built or run.
+  - url: https://github.com/asa20261224/squares-k2-minus-9
+    read_through: fe374ed5898eb224bfd5237345328c46210ced64
+    read_on: '2026-12-28'
+    bead: think-o9hf
+    note: >-
+      The first read of this repository here. The head fe374ed (05:44:02Z on 26 December
+      2026, "Statement and proof document for every k >= 32; limits of the method;
+      checksums") is 11 commits past 34762ab, the pin of jlevy/squares#1450, all authored
+      by asa20261224 between 05:38:37Z and 05:44:02Z with no co-author trailer: 77 files
+      changed, 154,678 lines added and 408 removed, 271 files at the head. It is the pin of
+      the author's comment issuecomment-8085842285 on #1450, whose entry maps its two
+      claims as exact-family-k2-minus-9-k32-onwards-lean (s(k^2 - 9) = k for every k >=
+      32, so s(1015) = 32 and s(1080) = 33, in Lean 4 with 158 native_decide evaluations)
+      and single-measure-cover-limits (no single covering measure below K^2 - c at (K, c) =
+      (5, 5), (7, 6), (9, 7) and (10, 7), by the C checker limits/verify_packing.c). Main
+      registers both as T-548 and T-549 at V0/C0, claimed and not verified, under owner
+      decision A3 (Wave 6 PR 2). The record lacks no claim of this head, but no packet
+      retains it: the register cites the repository with no revision, and
+      packing/resources/web/wave6-a3-reported-2026-12-27/ retains no bytes of it. So
+      think-o9hf, the import of #1450 and its replay, owns this commit until a packet pins
+      it. Read by `git log` and `git diff --shortstat` from 34762ab and `git ls-tree` of the
+      head.
+  - url: https://github.com/cubres/unit-square-certificates
+    read_through: 2142d6b4a4af13b909e199b91038d0f0ec356d8f
+    read_on: '2026-12-28'
+    note: >-
+      The first read of this repository here, which the register and the site's other
+      projects now name. The head is 2142d6b (13:57:22Z on 23 December 2026, "Add exact
+      certificates for five Astra arrangements (603, 654, 707, 762, 819)"), the
+      repository's second commit, after d0551b8, the pin of #1369; its message carries a
+      Co-Authored-By trailer naming Claude Code. The
+      register's source for jlevy/squares#1390 pins it with the path
+      batches/2026-12-23-astra/, the 20 files T-564 registers from. The commit also
+      changes two paths at the root that no packet retains. README.md drops "15" from its
+      title and adds a section on the batch: credit to prvsiyan, the arrangements found
+      with GPT-6.3 Astra, jazivxt's starting packings (Apache 2.0), the batch's MIT
+      licence, that shorter public packings and shorter Kaggle sides exist at all five
+      counts, and "No record is claimed". SHA256SUMS adds the batch's 20 lines and changes
+      README.md's digest. Neither states a side, so neither holds a claim to import. The
+      certificate sides, by the header line of each .pin file, are the exact sides the
+      stage 4 review of #1390 decided, and their 12-place ceilings are the bounds T-564
+      registers at V3/C3: 24.981007542938 at 603, 25.986122340960 at 654,
+      26.991645109444 at 707, 27.995594884205 at 762 and 28.999827218612 at 819. No case
+      record exists above 324, so the record's verified upper bound at each count is the
+      least of the register's V3 bounds there and the published partition's witness
+      (corpus/n-325-1024/witnesses/v1). T-564 is that least bound at 603, 707, 762 and
+      819. At 762 it is 0.000496862804 below T-561's 27.996091747009 (#1369). At 654,
+      T-572 (#1472, de Winter) is 25.986104279277, 1.806168e-5 below T-564's side. Against
+      the partition's witnesses, which no adoption has moved, T-564's sides are lower by
+      0.000469546225, 0.001369592359, 0.003480035989, 0.004405115795 and 0.000172781389.
+      Nothing to import. Read by `git log`, `git show --stat`, `git diff` of the two root
+      files from d0551b8, `git show` of the batch's README and NOTICE and the first line
+      of each certificate, and its logs/integer.log.
+  - url: https://github.com/FFMeat/packing-29-unit-squares
+    read_through: 73578bccf90aaee3b79cbd8427e9f5647119f8a5
+    read_on: '2026-12-28'
+    bead: think-cptn
+    note: >-
+      The first read of this repository here. The head 73578bc (11:58:56Z on 26 December
+      2026, "Version 1.0", tag v1.0, no co-author trailer) is its only commit and the pin
+      of jlevy/squares#1463. Its README claims that 29 unit squares, moved and turned
+      freely with disjoint interiors, fit in the square of side L exactly when L >= s =
+      5.93383346267692918968946061635201913843..., the side of Thomas Schadt's packing as
+      David Ellsworth improved it, with 5.9338334626759 < s < 5.9338334626779. The proof is
+      the Lean 4 theorems squares_in_squares_29 and Sq29.least_side: 33 marks, 20,535
+      classes, pair searches and contact-force balances, resting on the three standard
+      axioms and 1,184 native_decide evaluations, with 853 MB of certificates in the
+      release and about 215 processor hours for a full check. It claims neither uniqueness
+      nor an outside review. #1463's entry maps this claim as n29-exact-value, and main
+      registers it as T-552 at V0/C0, claimed and not verified. No packet retains it: the
+      register cites the repository with no revision. So think-cptn, the import of #1463
+      and its replay, owns this commit until a packet pins it. FFMeat's s(28) work is a
+      separate repository and T-465 (think-94pq). Read by `git log`, `git ls-tree` and
+      `git show` of the README.
+  - url: https://github.com/TheSnakeFang/squarepack-certs
+    read_through: be93eb1668b8ec025ff08e1630abc9b4ad623a56
+    read_on: '2026-12-28'
+    bead: think-0fa1
+    note: >-
+      The head is still be93eb1 (17:56:52Z on 10 November 2026), the commit of the read of
+      11 November above, which names this bead, and of lane-l-1225b's re-read of 25
+      December; there is nothing past it to read. 11e1833 and be93eb1, by Kevin Fang, add
+      wedge/ and change only .gitignore, ATTRIBUTION.md, CHANGELOG.md, MANIFEST.sha256 and
+      README.md at the root. wedge/README.md still calls the note "claimed, not verified":
+      its proofs were written by Claude under Fang's direction, reviewed only by language
+      models, tested by floating-point simulation, and no certificate can be checked by a
+      program. It claims Theorem 1.5, W >= 7e-6 sqrt(L R) for a straight ceiling of slope at
+      most 1 rising by R >= 1, which it calls Conjecture 1 of Bui's arXiv:2508.04603 with a
+      constant, and nothing for the waste of a square or for c*(k). think-0fa1's triage of
+      21 November is to retain the note as a narrowly scoped reported result at V0/C0, its
+      proof review queued, and its note of 25 December places that entry beside the
+      asymptotic waste records that cite Bui. Its stage 2 packet of wedge/ at be93eb1 has
+      not been made, and think-0fa1 owns it. That bead's claim is
+      held by codex-intake-1119-01a1fb, whose session is gone. Whether a pass may release
+      another session's claim is owner decision 15 of pull request 1445, so this read
+      releases nothing. Read by `git log`, `git diff --stat` and `--name-only` from 3cea0f4
+      and `git show` of wedge/README.md.
+  - url: https://github.com/jlevy/squares
+    read_through: cd97d3b5ae725b7129d7432d97dcbe4823e68be6
+    read_on: '2026-12-28'
+    note: >-
+      Main through #1479: the 4 commits past the cd7d18918c read, all of 28 December 2026.
+      21fd0418cb (00:25:55Z) is Wave 6 PR 3 (think-752p). 25903c23d4 (00:25:56Z) re-pins
+      DATA_REVISION to it. c53584241f (00:58:30Z) fixes the pull request's CI. cd97d3b5ae
+      (01:12:55Z) merges #1479. Together they change 27 files, 7,454 lines added and 3,288
+      removed. They register T-556 to T-573, eighteen V3/C3 exact upper bounds above 324
+      from #1318, #1359, #1365 to #1367, #1369 to #1371, #1390, #1395, #1418, #1443,
+      #1448, #1455, #1458, #1459, #1472 and #1474, with their evidence, coverage and
+      bibliography entries and census spans. They enter #1472 to #1474 in
+      result-requests.yaml, remove nine reads from this list and add five (the read of main
+      through cd7d18918c among them), and add one no-public-change record and the site's
+      changes (results.html in native MathML, rating tooltips, site URLs and News). Each
+      result registered is an import of a report by others, and main reports none of its
+      own from outside the project. Nothing to import. Read by `git log` and `git diff
+      --stat` from cd7d18918c to cd97d3b5ae.

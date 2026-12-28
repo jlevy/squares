@@ -62472,7 +62472,7 @@ issues:
     the adoption of the same day makes it the house at 72 and regularizes it (think-307l). The project''s
     regularization of it, 3.684e-14 smaller, is registered the same day as T-533 and staged for the adoption
     of 28 December, the packing keeping Bailey''s credit (think-vaoh). The Lean project was not built.'
-  read_through: '2026-12-27T17:29:48Z'
+  read_through: '2026-12-27T22:37:14Z'
   results:
   - key: n72-upper-bound
     claim: s(72) ≤ 8.999562863581, rounded up at 12 places, by an exact rational packing of side 89995628635800467964949993500516855554773/10^40
@@ -62689,7 +62689,23 @@ issues:
 
 
     2026-12-27 (Wave 6 PR 1, think-752p): built lean/N072.lean under Lean 4.36.0 and ran leanchecker N072
-    (standard axioms only, zero native_decide); registered as T-536 (V3/C3, S3).'
+    (standard axioms only, zero native_decide); registered as T-536 (V3/C3, S3).
+
+    Added on 28 December 2026 (lane-ak-1228, under think-sy2r and coord-1225): the comment
+    of 22:37:14Z on 27 December (issuecomment-8132217214) by Fivebee2, a third party
+    (author association NONE), read that day; read_through moves to it. It reads in full:
+    "It''s still showing as the grid on the website". It is a question about the site and
+    reports no result: it names no page, count or side and attaches nothing, so no result
+    is mapped from it, and no ask is entered, since an ask is the author''s alone. Against
+    the record, as facts: main has held T-532, Bailey''s packing, as the house at 72 since
+    the merge of pull request 1471, as the follow-up reply of 17:29:48Z says, and
+    think-vaoh''s notes record that at about 01:55Z on 28 December every page checked
+    showed T-532''s packing at 72 and not the grid (cases/72.html, the atlas and home page
+    tiles, atlas/regularized/n-72.svg and atlas/house/n-72.svg, served with cache-control
+    max-age=600), so the report was not reproduced. No reply is drafted here: the reply
+    after the adoption of 28 December (think-vaoh) answers it, saying what the pages show
+    and asking which page shows a grid. No result, rung, bead or reply of this entry
+    changes.'
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design
