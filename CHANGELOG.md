@@ -9,6 +9,20 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-28"></a>
+
+### 2026-12-28
+
+<a id="changelog-entry-wave6-pr2-beyond-horizon-and-a3-registrations"></a>
+
+#### Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, and $s(521) = 23$ (T-540 to T-555)
+
+Significance S5: Registers five Stage-4-verified beyond-horizon milestones at V3/C2 — asa.jp’s full 54/54 compiled-evaluation Lean 4 replay for s(k squared minus 8) = k (k at least 24, T-540, S5), Joost de Winter’s complete 11-column C replay for s(476) = 22 (T-541, S5), Tessera’s complete 12-column Apple Clang UBSan replay for s(521) = 23 (T-542, S5), de Winter’s seven strip-contraction lower bounds (T-543, S4), and Tessera’s four unconditional contraction lower bounds (T-544, S3) — alongside eleven un-audited C/Lean reports registered immediately at V0/C0 or V0/C1 under owner decision A3 (T-545 to T-555).
+
+Five Stage-4-verified beyond-horizon milestones reached confirmed status at `V3/C2`: `asa.jp`’s infinite optimality family (`T-540`), Joost de Winter’s 476-square proof (`T-541`), Tessera’s 521-square proof (`T-542`), and eleven raised lower bounds (`T-543`, `T-544`). Eleven further C and Lean reports (`T-545` to `T-555`) are registered at `V0/C0` or `V0/C1` under decision A3 pending local replays.
+
+Issues, PRs and supporting records: [Issue \#1399](https://github.com/jlevy/squares/issues/1399) · [Issue \#1402](https://github.com/jlevy/squares/issues/1402) · [Issue \#1405](https://github.com/jlevy/squares/issues/1405) · [Issue \#1416](https://github.com/jlevy/squares/issues/1416) · [Issue \#1421](https://github.com/jlevy/squares/issues/1421) · [Issue \#1424](https://github.com/jlevy/squares/issues/1424) · [Issue \#1444](https://github.com/jlevy/squares/issues/1444) · [Issue \#1447](https://github.com/jlevy/squares/issues/1447) · [Issue \#1450](https://github.com/jlevy/squares/issues/1450) · [Issue \#1461](https://github.com/jlevy/squares/issues/1461) · [Issue \#1462](https://github.com/jlevy/squares/issues/1462) · [Issue \#1463](https://github.com/jlevy/squares/issues/1463) · [Issue \#1466](https://github.com/jlevy/squares/issues/1466) · [Issue \#1468](https://github.com/jlevy/squares/issues/1468) · [PR \#1478](https://github.com/jlevy/squares/pull/1478).
+
 <a id="changelog-date-2026-12-27"></a>
 
 ### 2026-12-27

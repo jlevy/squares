@@ -120,14 +120,13 @@ def _fill(rung: str) -> str:
     return f'data-rung="{_esc(rung[0])}" data-level="{_esc(rung[1:])}"'
 
 
-def _rung(label: str) -> str:
-    """A rung chip as a table prints it. The rung's full meaning is the title of the
-    diagram's chip (`_ladder_cell`), where the rubric is explained once."""
-    meaning = rung_meanings()[label]
-    return (
-        f'<span class="site-chip site-rung-fill" title="{_esc(meaning)}" '
-        f"{_fill(label)}>{_esc(label)}</span>"
-    )
+def _rung(label: str, *, titled: bool = True) -> str:
+    """A rung chip as a table or popover prints it. The rung's full meaning is the title
+    of the diagram's chip (`_ladder_cell`), where the rubric is explained once; table rows
+    omit the repeated `title` attribute and let `rating-tooltips.js` read the table's
+    shared `data-site-rung-meanings` map."""
+    title = f' title="{_esc(rung_meanings()[label])}"' if titled else ""
+    return f'<span class="site-chip site-rung-fill"{title} {_fill(label)}>{_esc(label)}</span>'
 
 
 #: The significance ladder's top rung, the most bars its mark draws.
@@ -1276,11 +1275,13 @@ def table_of_results(overview: Overview, defaults: FilterDefaults, *, here: bool
         if popover:
             popovers.append(popover)
     panels = result_popover() if here and results else "".join(popovers)
+    meanings = json.dumps(rung_meanings(), separators=(",", ":"), ensure_ascii=False)
     return (
         '<div class="site-wide">'
         + (result_filters(overview, results, defaults) if here else "")
         + '<div class="site-table-wrap">'
-        '<table class="kpress-table site-table site-results" data-site-table>'
+        '<table class="kpress-table site-table site-results" data-site-table '
+        f'data-site-rung-meanings="{_esc(meanings)}">'
         f"{result_head()}"
         f"<tbody>{''.join(body)}</tbody></table></div>"
         f"{notices}{panels}</div>"
@@ -2144,10 +2145,11 @@ def significance(result: Result) -> int:
 
 def significance_cell(result: Result) -> str:
     """A result's significance cell, the second of its row in both tables of results:
-    its mark (`significance_mark`), titled with the rubric's meaning. The column is
-    narrow and sorts on the level."""
+    its mark (`significance_mark`), whose tooltip `rating-tooltips.js` resolves from the
+    table's shared `data-site-rung-meanings` map. The column is narrow and sorts on the
+    level."""
     level = significance(result)
-    mark = significance_mark(level, rung_meanings()[f"S{level}"])
+    mark = significance_mark(level)
     return f'<td class="site-col-s" data-value="{level}">{mark}</td>'
 
 
@@ -2159,10 +2161,12 @@ def result_rungs(result: Result) -> tuple[str, str, str]:
     return (f"S{significance(result)}", record["verification"], record["confirmation"])
 
 
-def ladder_chips(result: Result) -> str:
+def ladder_chips(result: Result, *, titled: bool = False) -> str:
     """A result's verification and confirmation chips, V and C, a space apart, as a
-    table's rungs cell sets them, its significance having a column of its own."""
-    return " ".join(_rung(rung) for rung in result_rungs(result)[1:])
+    table's rungs cell sets them, its significance having a column of its own. Pass
+    `titled=True` outside a shared-meanings table (popovers, result fragments and case
+    records) so each chip keeps its own `title` attribute."""
+    return " ".join(_rung(rung, titled=titled) for rung in result_rungs(result)[1:])
 
 
 def rung_chips(result: Result) -> str:
@@ -2172,7 +2176,10 @@ def rung_chips(result: Result) -> str:
     overview and a case record; a table's row sets the significance in a column of its
     own."""
     level = significance(result)
-    return f"{significance_mark(level, rung_meanings()[f'S{level}'])} {ladder_chips(result)}"
+    return (
+        f"{significance_mark(level, rung_meanings()[f'S{level}'])} "
+        f"{ladder_chips(result, titled=True)}"
+    )
 
 
 def superseder_link(other: str, reported: Collection[str]) -> str:

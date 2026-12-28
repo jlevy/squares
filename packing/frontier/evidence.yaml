@@ -83832,3 +83832,1332 @@ evidence:
         2026-12-27). No local Lean replay has run yet.'
     limitations: Read-only statement and cover mass-deficit audit completed in Wave 6 PR 0 (C1); full local
       Lean 4.37.1 replay remains open on think-fzru.
+  - id: E-de-winter-1318-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 533
+      - 544
+      - 549
+      - 581
+      - 789
+      - 847
+      - 902
+      - 907
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1318 upper bounds 2026-12-17]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1318-review-2026-12-17/out/figures.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1318; dual-route exact rational verification is in E-de-winter-1318-exact-feasibility.
+  - id: E-de-winter-1318-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 533
+      - 544
+      - 549
+      - 581
+      - 789
+      - 847
+      - 902
+      - 907
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1318 upper bounds 2026-12-17]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1318-review-2026-12-17/out/figures.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md:
+      all 8/8 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 8/8 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 8
+        of: 8
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1359-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 548
+      - 693
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1359 upper bounds 2026-12-21]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0548.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1359; dual-route exact rational verification is in E-de-winter-1359-exact-feasibility.
+  - id: E-de-winter-1359-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 548
+      - 693
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1359 upper bounds 2026-12-21]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0548.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md:
+      all 2/2 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 2
+        of: 2
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1365-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 593
+      - 735
+      - 924
+      - 925
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1365 upper bounds 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0593.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1365; dual-route exact rational verification is in E-de-winter-1365-exact-feasibility.
+  - id: E-de-winter-1365-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 593
+      - 735
+      - 924
+      - 925
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1365 upper bounds 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0593.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md:
+      all 4/4 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 4
+        of: 4
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1366-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 464
+      - 509
+      - 817
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1366 upper bounds 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0464.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1366; dual-route exact rational verification is in E-de-winter-1366-exact-feasibility.
+  - id: E-de-winter-1366-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 464
+      - 509
+      - 817
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1366 upper bounds 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0464.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md:
+      all 3/3 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 3
+        of: 3
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1367-n861-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 861
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1367 n861 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0861.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1367; dual-route exact rational verification is in E-de-winter-1367-exact-feasibility.
+  - id: E-de-winter-1367-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 861
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1367 n861 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0861.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md:
+      all 1/1 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 1
+        of: 1
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-prvsiyan-1369-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 461
+      - 636
+      - 653
+      - 762
+      - 799
+      - 801
+      - 806
+      - 812
+      - 860
+      - 866
+      - 904
+      - 911
+      - 912
+      - 923
+      - 986
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[prvsiyan issue 1369 upper bounds 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0461.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1369; dual-route exact rational verification is in E-prvsiyan-1369-exact-feasibility.
+  - id: E-prvsiyan-1369-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 461
+      - 636
+      - 653
+      - 762
+      - 799
+      - 801
+      - 806
+      - 812
+      - 860
+      - 866
+      - 904
+      - 911
+      - 912
+      - 923
+      - 986
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[prvsiyan issue 1369 upper bounds 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0461.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md:
+      all 15/15 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 15/15 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 15
+        of: 15
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1370-n862-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 862
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1370 n862 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0862.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1370; dual-route exact rational verification is in E-de-winter-1370-exact-feasibility.
+  - id: E-de-winter-1370-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 862
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1370 n862 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0862.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md:
+      all 1/1 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 1
+        of: 1
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1371-n932-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 932
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1371 n932 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0932.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1371; dual-route exact rational verification is in E-de-winter-1371-exact-feasibility.
+  - id: E-de-winter-1371-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 932
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1371 n932 2026-12-22]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1359-1372-review-2026-12-23/out/route1-sqpack-n0932.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md:
+      all 1/1 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-upper-bounds-1359-to-1372.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 1
+        of: 1
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-prvsiyan-1390-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 603
+      - 654
+      - 707
+      - 762
+      - 819
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[prvsiyan issue 1390 upper bounds 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/cubres-1390-review-2026-12-23/out/summary.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1390; dual-route exact rational verification is in E-prvsiyan-1390-exact-feasibility.
+  - id: E-prvsiyan-1390-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 603
+      - 654
+      - 707
+      - 762
+      - 819
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[prvsiyan issue 1390 upper bounds 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/cubres-1390-review-2026-12-23/out/summary.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-cubres-1390-upper-bounds-five-counts.md:
+      all 5/5 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-cubres-1390-upper-bounds-five-counts.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 5/5 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 5
+        of: 5
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1395-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 371
+      - 411
+      - 417
+      - 461
+      - 462
+      - 542
+      - 605
+      - 644
+      - 761
+      - 868
+      - 903
+      - 989
+      - 999
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1395 upper bounds 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1395-review-2026-12-23/out/summary.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1395; dual-route exact rational verification is in E-de-winter-1395-exact-feasibility.
+  - id: E-de-winter-1395-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 371
+      - 411
+      - 417
+      - 461
+      - 462
+      - 542
+      - 605
+      - 644
+      - 761
+      - 868
+      - 903
+      - 989
+      - 999
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1395 upper bounds 2026-12-23]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1395-review-2026-12-23/out/summary.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md:
+      all 14/14 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1395-upper-bounds-14-counts.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 14/14 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 14
+        of: 14
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1418-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 370
+      - 405
+      - 409
+      - 461
+      - 553
+      - 582
+      - 635
+      - 640
+      - 643
+      - 736
+      - 759
+      - 794
+      - 918
+      - 919
+      - 970
+      - 975
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1418 upper bounds 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1418-review-2026-12-24/out/summary.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1418; dual-route exact rational verification is in E-de-winter-1418-exact-feasibility.
+  - id: E-de-winter-1418-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 370
+      - 405
+      - 409
+      - 461
+      - 553
+      - 582
+      - 635
+      - 640
+      - 643
+      - 736
+      - 759
+      - 794
+      - 918
+      - 919
+      - 970
+      - 975
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1418 upper bounds 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/de-winter-1418-review-2026-12-24/out/summary.json
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md:
+      all 17/17 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-24-de-winter-1418-upper-bounds-17-counts.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 17/17 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 17
+        of: 17
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18. Upstream F19 CC BY-SA 4.0 / Apache-2.0 notices apply
+      per the Stage 4 review.
+  - id: E-dewever-1443-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 334
+      - 648
+      - 755
+      - 757
+      - 929
+      - 992
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Dewever issue 1443 upper bounds 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1443; dual-route exact rational verification is in E-dewever-1443-exact-feasibility.
+  - id: E-dewever-1443-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 334
+      - 648
+      - 755
+      - 757
+      - 929
+      - 992
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Dewever issue 1443 upper bounds 2026-12-24]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md:
+      all 6/6 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 6
+        of: 6
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1448-n341-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 341
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1448 n341 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1448; dual-route exact rational verification is in E-de-winter-1448-exact-feasibility.
+  - id: E-de-winter-1448-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 341
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1448 n341 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md:
+      all 1/1 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 1
+        of: 1
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1455-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 704
+      - 759
+      - 966
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1455 upper bounds 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1455; dual-route exact rational verification is in E-de-winter-1455-exact-feasibility.
+  - id: E-de-winter-1455-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 704
+      - 759
+      - 966
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1455 upper bounds 2026-12-25]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md:
+      all 3/3 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 3
+        of: 3
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1458-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 378
+      - 412
+      - 413
+      - 547
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1458 upper bounds 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1458; dual-route exact rational verification is in E-de-winter-1458-exact-feasibility.
+  - id: E-de-winter-1458-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 378
+      - 412
+      - 413
+      - 547
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1458 upper bounds 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md:
+      all 4/4 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 4
+        of: 4
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1459-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 457
+      - 553
+      - 602
+      - 653
+      - 802
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1459 upper bounds 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1459; dual-route exact rational verification is in E-de-winter-1459-exact-feasibility.
+  - id: E-de-winter-1459-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 342
+      - 457
+      - 553
+      - 602
+      - 653
+      - 802
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1459 upper bounds 2026-12-26]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md:
+      all 6/6 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 6
+        of: 6
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1472-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 412
+      - 591
+      - 654
+      - 746
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1472 upper bounds 2026-12-27]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1472; dual-route exact rational verification is in E-de-winter-1472-exact-feasibility.
+  - id: E-de-winter-1472-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 412
+      - 591
+      - 654
+      - 746
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1472 upper bounds 2026-12-27]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md:
+      all 4/4 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 4
+        of: 4
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.
+  - id: E-de-winter-1474-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 460
+      - 984
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1474 upper bounds 2026-12-27]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Author's report in jlevy/squares#1474; dual-route exact rational verification is in E-de-winter-1474-exact-feasibility.
+  - id: E-de-winter-1474-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 460
+      - 984
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1474 upper bounds 2026-12-27]'
+    source_reviewed: '2026-12-27'
+    certificate: packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+    replay: 'Dual-route exact rational verification in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md:
+      all 2/2 packings passed Route 1 (sqpack.witness.exact_verify) and independent Route 2 (r1318_exact.py
+      clean-room Fraction verifier) with exact agreement on every side ceiling and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay external under OR-18.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Blind Stage 4 dual-route verification using sqpack.witness.exact_verify (Route 1) and clean-room
+          r1318_exact.py (Route 2).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py)
+          with negative controls.
+        checked: 2
+        of: 2
+    limitations: Exact rational feasibility proved on two independent routes; bulk beyond-horizon coordinate
+      witnesses stay pinned externally under OR-18.

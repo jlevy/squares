@@ -2957,6 +2957,42 @@ review.
 
 - **[asa.jp k2m10 Lean 2026-12-27]** — asa.jp (asa20261224), asa20261224/squares-k2-minus-10@8c7ba69290 (MIT licence, think-fzru): Lean 4.37.1 proof of s(k^2 - 10) = k for every integer k >= 42 (n = 1,754 first; 248 native_decide evaluations, exact mass deficit 83902855/8388608 > 10), audited read-only in Wave 6 PR 0.
 
+- **[de Winter issue 1318 upper bounds 2026-12-17]** — Joost de Winter, JoostdeWinter/square-packing (kaggle_level_dec17/, MIT licence, Pass 1 @94b9193c and Pass 2 @3448143e, jlevy/squares#1318; GPT-6.3 Astra and Claude Opus 5.5 disclosed): eight exact rational packings at n = 533, 544, 549, 581, 789, 847, 902, and 907, dual-route verified at V3/C3 in PR #1341.
+
+- **[de Winter issue 1359 upper bounds 2026-12-21]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (kaggle_level_dec21/, MIT licence, jlevy/squares#1359; upstream Union Register v234): two exact rational packings at n = 548 and n = 693, dual-route verified at V3/C3.
+
+- **[de Winter issue 1365 upper bounds 2026-12-22]** — Joost de Winter (submitted via JoostdeWinter641, merged into Joost de Winter under owner decision A2), JoostdeWinter/square-packing@c2621e8b (kaggle_level_dec22/, MIT licence, jlevy/squares#1365): four exact rational packings at n = 593, 735, 924, 925.
+
+- **[de Winter issue 1366 upper bounds 2026-12-22]** — Joost de Winter (submitted via JoostdeWinter641, merged under owner decision A2), JoostdeWinter/square-packing@c2621e8b (n464_n509_n817/, MIT licence, jlevy/squares#1366): three exact rational packings at n = 464, 509, and 817.
+
+- **[de Winter issue 1367 n861 2026-12-22]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (n861/, MIT licence, jlevy/squares#1367; after cosmorin and jazivxt): exact rational packing at n = 861.
+
+- **[prvsiyan issue 1369 upper bounds 2026-12-22]** — prvsiyan (filed by cubres), cubres/unit-square-certificates@d0551b8a (Apache-2.0, jlevy/squares#1369; upstream jazivxt, akibshaikh07, avazaku): fifteen exact rational packings across n = 461..986, dual-route verified at V3/C3.
+
+- **[de Winter issue 1370 n862 2026-12-22]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (n862/, MIT licence, jlevy/squares#1370; after Alessandro Daldossi): exact rational packing at n = 862.
+
+- **[de Winter issue 1371 n932 2026-12-22]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (n932/, MIT licence, jlevy/squares#1371; after akibshaikh07): exact rational packing at n = 932.
+
+- **[prvsiyan issue 1390 upper bounds 2026-12-23]** — prvsiyan (filed by cubres), cubres/unit-square-certificates@2142d6b4 (batches/2026-12-23-astra/, MIT batch over Apache-2.0 starting packings, jlevy/squares#1390; GPT-6.3 Astra disclosed): five exact rational packings at n = 603, 654, 707, 762, and 819.
+
+- **[de Winter issue 1395 upper bounds 2026-12-23]** — Joost de Winter, JoostdeWinter/square-packing@8ae6f7c6 (fourteen_packings_dec23/, MIT licence with upstream CC BY 4.0 / Apache-2.0 notices, jlevy/squares#1395; GPT-6.3 Astra and Claude Opus 5.6 disclosed): fourteen exact rational packings across n = 342..999.
+
+- **[de Winter issue 1418 upper bounds 2026-12-24]** — Joost de Winter, JoostdeWinter/square-packing@91e42d40 (seventeen_packings_dec24/, MIT licence with upstream CC BY 4.0 / CC BY-SA 4.0 / Apache-2.0 notices per F19, jlevy/squares#1418; GPT-6.3 Astra and Claude Opus 5.6 disclosed): seventeen exact rational packings across n = 342..975.
+
+- **[Dewever issue 1443 upper bounds 2026-12-24]** — Jeoffrey Dewever (Nevska; submitted and n = 757 refined by Joost de Winter with GPT-6.3 Astra, Nevska-Seven-Refined.zip, CC BY 4.0 / Apache-2.0, jlevy/squares#1443): six beyond-horizon exact rational packings at n = 334, 648, 755, 757, 929, and 992 (in-horizon n = 304 is adopted separately in Wave 6 PR 4).
+
+- **[de Winter issue 1448 n341 2026-12-25]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n341/, MIT licence, jlevy/squares#1448; Claude Opus 5.6 disclosed; starts from Nevska’s n = 304 + row of 37): exact rational packing at n = 341.
+
+- **[de Winter issue 1455 upper bounds 2026-12-25]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n704_n759_n966/, updated 26 December 2026 at bf0abe9, MIT licence, jlevy/squares#1455; Claude Opus 5.6 disclosed): three exact rational packings at n = 704, 759, and 966.
+
+- **[de Winter issue 1458 upper bounds 2026-12-26]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n378/ and n412_n413_n547/, MIT licence, jlevy/squares#1458; Claude Opus 5.6 disclosed): four exact rational packings at n = 378, 412, 413, and 547.
+
+- **[de Winter issue 1459 upper bounds 2026-12-26]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (kaggle_level_dec26/, MIT licence, jlevy/squares#1459; upstream prvsiyan, akibshaikh07, Union Register): six exact rational packings at n = 342, 457, 553, 602, 653, and 802.
+
+- **[de Winter issue 1472 upper bounds 2026-12-27]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n412_n591_n654_n746/, MIT licence, jlevy/squares#1472; GPT-6.3 Astra and Claude Opus 5.6 disclosed): four exact rational packings at n = 412, 591, 654, and 746.
+
+- **[de Winter issue 1474 upper bounds 2026-12-27]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n460_n984/, MIT licence, jlevy/squares#1474; GPT-6.3 Astra and Claude Opus 5.6 disclosed): two exact rational packings at n = 460 and n = 984.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

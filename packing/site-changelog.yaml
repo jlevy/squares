@@ -6,6 +6,66 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: wave6-pr2-beyond-horizon-and-a3-registrations
+  date: '2026-12-28'
+  title: 'Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, and $s(521) = 23$ (T-540 to T-555)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers five Stage-4-verified beyond-horizon milestones at V3/C2 — asa.jp’s full
+      54/54 compiled-evaluation Lean 4 replay for s(k squared minus 8) = k (k at least 24,
+      T-540, S5), Joost de Winter’s complete 11-column C replay for s(476) = 22 (T-541,
+      S5), Tessera’s complete 12-column Apple Clang UBSan replay for s(521) = 23 (T-542,
+      S5), de Winter’s seven strip-contraction lower bounds (T-543, S4), and Tessera’s
+      four unconditional contraction lower bounds (T-544, S3) — alongside eleven
+      un-audited C/Lean reports registered immediately at V0/C0 or V0/C1 under owner
+      decision A3 (T-545 to T-555).
+  topics:
+  - optimality
+  - formalization
+  - lower-bound
+  categories:
+  - records
+  pull_requests:
+  - 1478
+  issues:
+  - 1399
+  - 1402
+  - 1405
+  - 1416
+  - 1421
+  - 1424
+  - 1444
+  - 1447
+  - 1450
+  - 1461
+  - 1462
+  - 1463
+  - 1466
+  - 1468
+  result_ids:
+  - T-540
+  - T-541
+  - T-542
+  - T-543
+  - T-544
+  - T-545
+  - T-546
+  - T-547
+  - T-548
+  - T-549
+  - T-550
+  - T-551
+  - T-552
+  - T-553
+  - T-554
+  - T-555
+  summary: >-
+    Five Stage-4-verified beyond-horizon milestones reached confirmed status at `V3/C2`:
+    `asa.jp`’s infinite optimality family (`T-540`), Joost de Winter’s 476-square proof
+    (`T-541`), Tessera’s 521-square proof (`T-542`), and eleven raised lower bounds
+    (`T-543`, `T-544`). Eleven further C and Lean reports (`T-545` to `T-555`) are
+    registered at `V0/C0` or `V0/C1` under decision A3 pending local replays.
 - id: wave6-pr1-lean-formalizations-t465-t537-t538
   date: '2026-12-27'
   title: 'Confirmed Lean 4 Milestones at $n = 17$, $n = 19$, and $n = 28$ (T-465, T-537, T-538)'
@@ -4640,6 +4700,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1478
+  title: 'Wave 6 PR 2: register T-540..T-555 (beyond-horizon V3/C2 and A3 C/Lean)'
+  merged_at: '2026-12-28T00:07:50Z'
+  base_ref: main
+  merge_commit: cd7d18918c877cb7a30e1f86de7d469c5cbd3515
 - number: 1445
   title: 'intake: pass of 2026-12-25 — T-530 and T-531 (s(43) = 7, s(248) = 16, reported), nine new issues, follow-ups and closes'
   merged_at: '2026-12-25T16:17:34Z'
@@ -5648,6 +5713,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1478
   - 1477
   - 1445
   - 1386

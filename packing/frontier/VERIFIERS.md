@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **459** programs: **102** external and **357** first-party; **329** decide claims and **130** check premises.
-- **992** of **1401** evidence entries name the programs that verified them: 502 independently re-implemented, 388 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
+- **460** programs: **102** external and **358** first-party; **330** decide claims and **130** check premises.
+- **1010** of **1437** evidence entries name the programs that verified them: 520 independently re-implemented, 388 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,7 +92,7 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 181 | 211 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 199 | 229 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 169 | 200 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
@@ -491,6 +491,7 @@ second implementation agrees.
 | [`V-asa-verify-exact-c-replay`](#v-asa-verify-exact-c-replay) | asa.jp exact/verify_exact.c (replayed on #1416 s(476) and #1405 s(521)) | asa.jp | external | decides | 2 | 2 |
 | [`V-de-winter-1421-strip-audit`](#v-de-winter-1421-strip-audit) | Stage 4 clean-room strip-contraction audit (r1421_check.py, r1421_slabs.py, r1421_tiles.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-tessera-1402-contraction-audit`](#v-tessera-1402-contraction-audit) | Stage 4 audit and local replay of Tessera_Contraction_Proofs.zip exact Python scripts | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-r1318-exact-cleanroom`](#v-r1318-exact-cleanroom) | Clean-room exact-rational packing verifier r1318_exact.py | Squares Project (Levy) | first-party | decides | 18 | 18 |
 
 ## By Program
 
@@ -1852,6 +1853,24 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-n026-stromquist-memo3-exact-upper` | replayed here | independently re-implemented, clean-room | full: all 325 square pairs and 104 wall inequalities for n = 26 | T-505 |
 | `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
 | `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
+| `E-de-winter-1318-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-556 |
+| `E-de-winter-1359-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-557 |
+| `E-de-winter-1365-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-558 |
+| `E-de-winter-1366-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-559 |
+| `E-de-winter-1367-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-560 |
+| `E-prvsiyan-1369-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 15 of 15: All 15/15 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-561 |
+| `E-de-winter-1370-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-562 |
+| `E-de-winter-1371-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-563 |
+| `E-prvsiyan-1390-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 5 of 5: All 5/5 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-564 |
+| `E-de-winter-1395-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 14 of 14: All 14/14 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-565 |
+| `E-de-winter-1418-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 17 of 17: All 17/17 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-566 |
+| `E-dewever-1443-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-567 |
+| `E-de-winter-1448-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-568 |
+| `E-de-winter-1455-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-569 |
+| `E-de-winter-1458-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-570 |
+| `E-de-winter-1459-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-571 |
+| `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
+| `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
 
 ### `V-check-rational-witness-independent`
 
@@ -8789,6 +8808,38 @@ Line-by-line mathematical audit of TECHNICAL_NOTE.md, WIDE_CONTRACTION.md, and M
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-tessera-1402-contraction-proof` | audited here | not applicable | full, 4 of 4: All 4 finite strict lower bounds (1012, 1013, 1014, 1015), uniform k >= 42 budget dominance, 8/8 exact Python scripts, and 10/10 negative controls. | T-544 |
+
+### `V-r1318-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier r1318_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact rational unit-square packing feasibility verifier using Python Fraction arithmetic (unit-norm basis, exact box containment, and exact separating-axis pairwise disjointness with 13/13 built-in negative self-tests), run as Route 2 alongside V-sqpack-verify across all Stage 4 upper-bound reviews (#1318 through #1474).
+
+- Source: [`packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py`](../../packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py), [`packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_run.py`](../../packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_run.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md`](../../docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Blind Stage 4 review lane for #1318 (think-0d11), reused unchanged across #1359..#1474.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room Fraction implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1318-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-556 |
+| `E-de-winter-1359-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-557 |
+| `E-de-winter-1365-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-558 |
+| `E-de-winter-1366-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-559 |
+| `E-de-winter-1367-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-560 |
+| `E-prvsiyan-1369-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 15 of 15: All 15/15 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-561 |
+| `E-de-winter-1370-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-562 |
+| `E-de-winter-1371-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-563 |
+| `E-prvsiyan-1390-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 5 of 5: All 5/5 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-564 |
+| `E-de-winter-1395-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 14 of 14: All 14/14 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-565 |
+| `E-de-winter-1418-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 17 of 17: All 17/17 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-566 |
+| `E-dewever-1443-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-567 |
+| `E-de-winter-1448-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-568 |
+| `E-de-winter-1455-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-569 |
+| `E-de-winter-1458-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-570 |
+| `E-de-winter-1459-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-571 |
+| `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
+| `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

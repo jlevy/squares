@@ -16910,3 +16910,35 @@ verifiers:
         separate_prompt: true
         separate_code: true
         note: Producer used OpenAI ChatGPT Dot and GPT-6.2 Astra; Wave 6 Stage 4 audit ran on Gemini.
+  - id: V-r1318-exact-cleanroom
+    program: Clean-room exact-rational packing verifier r1318_exact.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: 'Clean-room exact rational unit-square packing feasibility verifier using Python Fraction arithmetic
+      (unit-norm basis, exact box containment, and exact separating-axis pairwise disjointness with 13/13
+      built-in negative self-tests), run as Route 2 alongside V-sqpack-verify across all Stage 4 upper-bound
+      reviews (#1318 through #1474).'
+    source:
+    - packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py
+    - packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_run.py
+    independence_record: docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: 'Blind Stage 4 review lane for #1318 (think-0d11), reused unchanged across #1359..#1474.'
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Independent clean-room Fraction implementation sharing no code with producer scripts or sqpack.witness.exact_verify.

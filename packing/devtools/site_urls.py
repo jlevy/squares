@@ -724,8 +724,19 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "results.html": (
-        2_000_000,
+        1_950_000,
         (
+            "On 28 December 2026 (Wave 6 PR 3, think-752p), moving the 17 static V/C/S "
+            "rubric tooltip strings out of every result row's repeated `title` "
+            "attributes into one table-level `data-site-rung-meanings` map read by "
+            "`rating-tooltips.js` (while keeping prepared KaTeX sans math in both tables "
+            "and keeping `title` on the rating ladder and popovers) reduces the "
+            "573-result page (with T-556..T-573) from 2,024,975 to 1,897,831 source "
+            "bytes (-127,144 bytes, -6.3%) at a 90th-percentile row of 4,723 bytes. The "
+            "measured ceiling tightens from 2,000,000 to 1,950,000 bytes (50,000 below "
+            "HARD_HTML_LIMIT), leaving 52,169 bytes of headroom (10+ rows at 4,723 "
+            "bytes, room through 583 results) and 102,169 bytes (21 rows, through 594) "
+            "to the global hard limit; timing was not re-measured. "
             "On 27 December 2026 (PR #1478), Wave 6 PR 2 registers T-540..T-555 (555 "
             "results total), taking results.html to 1,969,757 bytes in hosted CI, past "
             "the 1,950,000 ceiling. The ceiling moves to 2,000,000 (HARD_HTML_LIMIT) as "
