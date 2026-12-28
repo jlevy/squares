@@ -5,7 +5,7 @@ title: "Register the regularized view at 72: s(72) <= 17999125727160019918388372
 kind: task
 status: in_progress
 priority: 2
-version: 12
+version: 13
 assignee: coord-1225
 delegate: coord-1225
 labels:
@@ -16,7 +16,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T14:17:20.584Z
-updated_at: 2026-12-28T03:48:31.531Z
+updated_at: 2026-12-28T04:49:39.771Z
 started_at: 2026-12-27T14:51:26.572Z
 ---
 Found by the adoption of T-532 at 72 (think-307l, lane-y-1227, 27 December 2026): the evand driver's KKT solve of the new house (run adopt-2026-12-27-n72-evand, row 3 of the selection) verifies exactly on both maintained routes at side 1799912572716001991838837223701/(2*10^29), 3.684e-14 below T-532's 89995628635800467964949993500516855554773/10^40, about 5.9e25 times the house's contraction margin (6.281246e-40), so under the owner's option D of 17 November 2026 (think-b0w5) it is a new result, not a restatement (docs/project/guides/regularization-process.md, Register Candidates). Raised as A1 and B1 by the senior and correctness reviews of the pass's next pull request. To do: stage 3 registration as a batch result through register_regularized_bounds (T-155 and T-156 the precedents), crediting Bailey's packing and the regularizer, with the next count's ceiling read for monotonicity; stage 4 review; then adoption as the house at 72 by the house rule. Its 12-place display is unchanged (8.999562863581); its 16-place display would be 8.9995628635800100. The solved view and exact witness are retained beside the evand receipt in the pull request that opens this bead.
@@ -78,3 +78,10 @@ SCREEN_FINDINGS in sqpack.cli.validate, 72's rigidity block (assess_frontier_rig
 BC-024 taxonomy and composite-figure.json. The sweeps job's sparse checkout also needed
 T-533's two packets (B2). The precedent to copy for a later adoption is T-532's 02531a7abc
 plus 9b2f486779, not the drafted commit's file list.
+
+28 December 2026, 04:49Z (coord-1225, reviews C1 and D4 of PR 1481): add to the list above one
+prose view no gate reads, the chunk evidence profile's paragraph in
+packing/atlas/known-best/README.md (fully covered cases and the tolerance-sensitive ns),
+fixed at 03b3331645 to ten cases and (68, 71 and 88). T-532's adoption commit 02531a7abc
+edited the same paragraph; a later adoption that moves a non-grid house should re-read it
+against chunk-evidence-profile.json.
