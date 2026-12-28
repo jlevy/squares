@@ -5673,7 +5673,7 @@ repositories:
       (T-533 staged), #1476 (Wave 6 PR 0 Stage 4 reviews), #1477 (Wave 6 PR 1: T-465 V3/C2, T-534..T-539),
       and Wave 6 PR 2 (T-540..T-555). Nothing external to import.'
   # The daily intake pass of 28 December 2026, lane AK (lane-ak-1228, coord-1225, under the
-  # epic think-sy2r): four watched repositories the sweep left without an owner, and the
+  # epic think-sy2r): three watched repositories the sweep left without an owner, and the
   # read of main after #1479. Each head is the one `git ls-remote` gave at 01:59Z on 28
   # December; each was read from a bare clone made without a checkout, and nothing was
   # retained, built or run.
@@ -5713,8 +5713,12 @@ repositories:
       changes two paths at the root that no packet retains. README.md drops "15" from its
       title and adds a section on the batch: credit to prvsiyan, the arrangements found
       with GPT-6.3 Astra, jazivxt's starting packings (Apache 2.0), the batch's MIT
-      licence, that shorter public packings and shorter Kaggle sides exist at all five
-      counts, and "No record is claimed". SHA256SUMS adds the batch's 20 lines and changes
+      licence, the sentence "Shorter public-coordinate packings were later available for all
+      five counts, and inversion's Kaggle table lists still shorter sides without public
+      coordinates", and "No record is claimed". That sentence is the author's pointer: it
+      names no source, side or coordinates, and the register holds a shorter bound at only
+      one of the five counts, 654 (T-572); shorter public Kaggle packings enter by #1432,
+      at triage pending. SHA256SUMS adds the batch's 20 lines and changes
       README.md's digest. Neither states a side, so neither holds a claim to import. The
       certificate sides, by the header line of each .pin file, are the exact sides the
       stage 4 review of #1390 decided, and their 12-place ceilings are the bounds T-564
@@ -5751,29 +5755,6 @@ repositories:
       and its replay, owns this commit until a packet pins it. FFMeat's s(28) work is a
       separate repository and T-465 (think-94pq). Read by `git log`, `git ls-tree` and
       `git show` of the README.
-  - url: https://github.com/TheSnakeFang/squarepack-certs
-    read_through: be93eb1668b8ec025ff08e1630abc9b4ad623a56
-    read_on: '2026-12-28'
-    bead: think-0fa1
-    note: >-
-      The head is still be93eb1 (17:56:52Z on 10 November 2026), the commit of the read of
-      11 November above, which names this bead, and of lane-l-1225b's re-read of 25
-      December; there is nothing past it to read. 11e1833 and be93eb1, by Kevin Fang, add
-      wedge/ and change only .gitignore, ATTRIBUTION.md, CHANGELOG.md, MANIFEST.sha256 and
-      README.md at the root. wedge/README.md still calls the note "claimed, not verified":
-      its proofs were written by Claude under Fang's direction, reviewed only by language
-      models, tested by floating-point simulation, and no certificate can be checked by a
-      program. It claims Theorem 1.5, W >= 7e-6 sqrt(L R) for a straight ceiling of slope at
-      most 1 rising by R >= 1, which it calls Conjecture 1 of Bui's arXiv:2508.04603 with a
-      constant, and nothing for the waste of a square or for c*(k). think-0fa1's triage of
-      21 November is to retain the note as a narrowly scoped reported result at V0/C0, its
-      proof review queued, and its note of 25 December places that entry beside the
-      asymptotic waste records that cite Bui. Its stage 2 packet of wedge/ at be93eb1 has
-      not been made, and think-0fa1 owns it. That bead's claim is
-      held by codex-intake-1119-01a1fb, whose session is gone. Whether a pass may release
-      another session's claim is owner decision 15 of pull request 1445, so this read
-      releases nothing. Read by `git log`, `git diff --stat` and `--name-only` from 3cea0f4
-      and `git show` of wedge/README.md.
   - url: https://github.com/jlevy/squares
     read_through: cd97d3b5ae725b7129d7432d97dcbe4823e68be6
     read_on: '2026-12-28'
@@ -5785,10 +5766,11 @@ repositories:
       removed. They register T-556 to T-573, eighteen V3/C3 exact upper bounds above 324
       from #1318, #1359, #1365 to #1367, #1369 to #1371, #1390, #1395, #1418, #1443,
       #1448, #1455, #1458, #1459, #1472 and #1474, with their evidence, coverage and
-      bibliography entries and census spans. They enter #1472 to #1474 in
+      bibliography entries and census spans. They enter #1432, #1434, #1435 and #1472 to #1474 in
       result-requests.yaml, remove nine reads from this list and add five (the read of main
       through cd7d18918c among them), and add one no-public-change record and the site's
       changes (results.html in native MathML, rating tooltips, site URLs and News). Each
-      result registered is an import of a report by others, and main reports none of its
-      own from outside the project. Nothing to import. Read by `git log` and `git diff
+      result registered is an import of a report by others that the record already maps;
+      none of the four commits carries a report from outside the project that the record
+      lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd7d18918c to cd97d3b5ae.
