@@ -1096,7 +1096,10 @@ FIELD_COUNTS: dict[str, tuple[int, ...]] = {
 
 
 def _sources() -> dict[str, Source]:
-    from devtools import de_winter_1063_source  # noqa: PLC0415 -- source factory uses Source
+    from devtools import (  # noqa: PLC0415 -- source factory uses Source
+        de_winter_1063_source,
+        nevska_1443_source,
+    )
 
     sources = [
         # 127 (T-341's only house) moved to T-430 on 19 December 2026.
@@ -1319,6 +1322,12 @@ def _sources() -> dict[str, Source]:
         # made by shrinking Joost de Winter's packing of 90 (T-338): the first packing below
         # the grid at 72.
         packet_source("T-532", "bailey-1467-n72-upper-2026-12-26"),
+        # Wave 6 PR 4 (28 December 2026, think-9g32 / think-764l): Joost de Winter's
+        # issue 1449 exact Q(sqrt(2)) packing at 295 (T-574, beating T-370) and
+        # Nevska / Jeoffrey Dewever's issue 1443 exact rational packing at 304
+        # (T-575, beating T-369, GMP native backend).
+        field_source("T-574", "de-winter-1449-n295-upper-2026-12-25", (295,)),
+        nevska_1443_source.house_source("T-575"),
         # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
         # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
         # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
@@ -1581,13 +1590,13 @@ ADOPTED: dict[int, str] = {
     273: "T-353",
     292: "T-407",
     293: "T-271",
-    295: "T-370",
+    295: "T-574",
     297: "T-370",
     298: "T-390",
     299: "T-369",
     302: "T-193",
     303: "T-401",
-    304: "T-369",
+    304: "T-575",
     305: "T-342",
     306: "T-433",
     307: "T-369",
@@ -1882,6 +1891,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-12-19": frozenset({127, 211, 232, 271, 306, 308}),
     "2026-12-23": frozenset({110}),
     "2026-12-27": frozenset({72}),
+    "2026-12-28": frozenset({295, 304}),
 }
 
 

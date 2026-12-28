@@ -59133,10 +59133,11 @@ issues:
     claim: In-horizon exact rational upper bound s(304) <= 17.918005472826 (60-digit exact fraction) from
       Nevska-Seven-Refined.zip, beating T-369 (17.920944093341).
     source: body
-    not_registered: Stage 4 dual-route verified (including Option D receipt) in review-2026-12-27-upper-bounds-1443-to-1474.md;
-      in-horizon house adoption and regularization land in Wave 6 PR 4 (think-764l).
-    queued: true
-    bead: think-764l
+    register:
+    - T-575
+    evidence:
+    - E-nevska-1443-n304-report
+    - E-nevska-1443-n304-exact-feasibility
   - key: n757-refinement
     claim: s(757) ≤ 27.931770954392655199, rounded up, by a refinement of Nevska's packing (27.931770954394278143)
       by GPT 6.3 Astra that changes which squares touch in a tilted strip and adjusts the centres and
@@ -59242,7 +59243,11 @@ issues:
 
     2026-12-27 (Wave 6 PR 3, think-752p): downloaded Nevska-Seven-Refined.zip (SHA-256 77573fbaf6a2aefc4a1c77a38e4ec315abf0e9124e57584cc70436a76d9d394a)
     and registered all 6 beyond-horizon counts (334, 648, 755, 757, 929, 992) as T-567 at V3/C3 (S2).
-    In-horizon n = 304 stays queued for house adoption and regularization in Wave 6 PR 4.'
+    In-horizon n = 304 stays queued for house adoption and regularization in Wave 6 PR 4.
+
+
+    2026-12-28 (Wave 6 PR 4, think-764l, think-752p): registered in-horizon n = 304 as T-575 (V3/C3, S3,
+    GMP Route 1 + clean-room Route 2 + Option D) and adopted + regularized as house at n = 304.'
 - number: 1444
   title: 's(43) = 7, s(248) = 16 and s(521) = 23 in Lean 4 (v1.5.1): registration request'
   author: pj-mathematician
@@ -59926,44 +59931,37 @@ issues:
   opened: '2026-12-25'
   state: open
   kind: result-report
-  triage: pending
-  summary: >-
-    The account JoostdeWinter641 reports an exact packing of 295 squares at side (17 +
-    13√2)/2 = 17.692388155425…, 139 squares upright and 156 at 45 degrees, found by Claude
-    Opus 5.6 under Joost de Winter's direction from no packing of 295, with a Witness/v2
-    file, its checker and the search programs in n295_dec25/ of JoostdeWinter/square-packing
-    at 4d6eee8452be668e85e58aa1da9be3ebe4be094e. It is 0.005655 below main's side, T-370's
-    17.6980429293570371, and ties a Kaggle per-puzzle score that, by the issue, came first
-    and has no public coordinates. Triage is pending: nothing is retained, checked or
-    registered.
+  triage: done
+  summary: 'The account JoostdeWinter641 reports an exact packing of 295 squares at side (17 + 13√2)/2
+    = 17.692388155425…, 139 squares upright and 156 at 45 degrees, found by Claude Opus 5.6 under Joost
+    de Winter''s direction from no packing of 295, with a Witness/v2 file, its checker and the search
+    programs in n295_dec25/ of JoostdeWinter/square-packing at 4d6eee8452be668e85e58aa1da9be3ebe4be094e.
+    It is 0.005655 below main''s side, T-370''s 17.6980429293570371, and ties a Kaggle per-puzzle score
+    that, by the issue, came first and has no public coordinates. Triage is pending: nothing is retained,
+    checked or registered.'
   read_through: '2026-12-25T22:14:43Z'
   results:
   - key: n295-upper-bound-q-sqrt2
-    claim: >-
-      s(295) ≤ (17 + 13√2)/2 = 17.692388155425117…, printed rounded up at 12 places as
-      17.692388155426, by an exact packing with every coordinate a + b√2 for rational a
-      and b, 139 squares parallel to the box and 156 at 45 degrees, all 43,365 pairs
-      accepted by the folder's checker and by devtools.check_algebraic_witness_independent
-      (as stated); stated as 0.005655 below the SquareMath value of 25 December 2026 and as
-      a tie with the Kaggle per-puzzle leaderboard's 17.692388155425.
+    claim: s(295) ≤ (17 + 13√2)/2 = 17.692388155425117…, printed rounded up at 12 places as 17.692388155426,
+      by an exact packing with every coordinate a + b√2 for rational a and b, 139 squares parallel to
+      the box and 156 at 45 degrees, all 43,365 pairs accepted by the folder's checker and by devtools.check_algebraic_witness_independent
+      (as stated); stated as 0.005655 below the SquareMath value of 25 December 2026 and as a tie with
+      the Kaggle per-puzzle leaderboard's 17.692388155425.
     source: body
-    not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing has been
-      checked here. How a Kaggle score the issue says came first without public
-      coordinates counts in the report order (think-oz4f, #1418's think-d0nk), and whether
-      JoostdeWinter641 and JoostdeWinter are recorded as one author (think-zp5u,
-      think-bpb5, think-3gdu), are the owner's (think-9g32).
-    queued: true
-    bead: think-9g32
+    register:
+    - T-574
+    evidence:
+    - E-de-winter-1449-n295-report
+    - E-de-winter-1449-n295-exact-feasibility
   asks:
   - what: Record JoostdeWinter641 and JoostdeWinter as one author, Joost de Winter
     state: queued
     source: https://github.com/jlevy/squares/issues/1449#issuecomment-8075074426
     bead: think-9g32
-    note: >-
-      Whether the two accounts are recorded as one author is the owner's question; nothing
-      is decided here.
-  beads: [think-9g32]
+    note: Whether the two accounts are recorded as one author is the owner's question; nothing is decided
+      here.
+  beads:
+  - think-9g32
   answer_bead: think-9g32
   replies:
   - url: https://github.com/jlevy/squares/issues/1449#issuecomment-8074990902
@@ -59972,138 +59970,134 @@ issues:
     kind: acknowledgement
     reported:
     - result: n295-upper-bound-q-sqrt2
-    beads: [think-oz4f, think-d0nk, think-zp5u, think-bpb5, think-3gdu, think-9g32]
+    beads:
+    - think-oz4f
+    - think-d0nk
+    - think-zp5u
+    - think-bpb5
+    - think-3gdu
+    - think-9g32
   - url: https://github.com/jlevy/squares/issues/1449#issuecomment-8077693313
     date: '2026-12-25'
     by: jlevy
     kind: follow-up
     reported:
     - result: n295-upper-bound-q-sqrt2
-    beads: [think-oz4f, think-d0nk, think-zp5u, think-bpb5, think-3gdu, think-9g32]
+    beads:
+    - think-oz4f
+    - think-d0nk
+    - think-zp5u
+    - think-bpb5
+    - think-3gdu
+    - think-9g32
   close_when: The intake record gives the disposition and a reply records it on GitHub.
-  notes: >-
-    Entered at triage on 25 December 2026 from the issue body (think-9g32, lane-k-1225b,
-    under think-sy2r); the issue had no comment and no label when read at 16:40Z, and this
-    lane added the intake label at 16:40Z. No case label exists for 295, and none was made.
-    The account JoostdeWinter641 (user id 142662415, author association NONE) opened #1365
-    and #1366 too; the commit it links is by Joost de Winter (31475448, the account
-    JoostdeWinter), and on #1365 at 07:48:36Z that account wrote "Yes, both accounts are
-    mine". Whether the two are recorded as one author is decision 17 of the owner's list on
-    pull request 1451 and is not decided here.
+  notes: 'Entered at triage on 25 December 2026 from the issue body (think-9g32, lane-k-1225b, under think-sy2r);
+    the issue had no comment and no label when read at 16:40Z, and this lane added the intake label at
+    16:40Z. No case label exists for 295, and none was made. The account JoostdeWinter641 (user id 142662415,
+    author association NONE) opened #1365 and #1366 too; the commit it links is by Joost de Winter (31475448,
+    the account JoostdeWinter), and on #1365 at 07:48:36Z that account wrote "Yes, both accounts are mine".
+    Whether the two are recorded as one author is decision 17 of the owner''s list on pull request 1451
+    and is not decided here.
 
-    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at
-    16:33Z. The issue links https://github.com/JoostdeWinter/square-packing/tree/main/n295_dec25,
-    a branch and no commit, so the pin is this lane's: the head,
-    4d6eee8452be668e85e58aa1da9be3ebe4be094e (13:46:23Z on 25 December 2026, "Add an exact
-    packing of 295 squares", with a Co-Authored-By trailer naming Claude Opus 5.6), by `git
-    ls-remote`, 17 minutes before the issue and the one commit that holds the folder. It
-    changes 10 files, 6,692 lines added and 1 removed: the folder's nine and the root
-    README, which says the folder "replaces the packing of 16 November in n295" (side
-    17.699693441716, #1007's, T-313). By `git ls-tree -l`, n295_dec25/ is 161,958 bytes:
-    README.md (2,132), SHA256SUMS (637), n295.png (82,973), n295.yaml (39,704),
-    n295_exact.json (19,518), search/search.cpp (13,791), search/squeeze.cpp (676),
-    verification.log (553) and verify.py (1,974). All eight SHA256SUMS lines match the
-    blobs by `git cat-file`. The Witness/v2 file is W-dewinter-n295, n = 295, side [17/2,
-    13/2] over the root of x² − 2 in [1, 2], method exact-algebraic, "Upper bound only. No
-    statement on optimality." The folder has no licence file; the repository's LICENSE is
-    MIT, and its README releases files under MIT "except where a folder names another
-    licence". Read: README.md, SHA256SUMS, verification.log, verify.py and the headers of
-    n295.yaml and n295_exact.json; the search programs not opened. Nothing retained,
-    nothing run.
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at 16:33Z. The issue
+    links https://github.com/JoostdeWinter/square-packing/tree/main/n295_dec25, a branch and no commit,
+    so the pin is this lane''s: the head, 4d6eee8452be668e85e58aa1da9be3ebe4be094e (13:46:23Z on 25 December
+    2026, "Add an exact packing of 295 squares", with a Co-Authored-By trailer naming Claude Opus 5.6),
+    by `git ls-remote`, 17 minutes before the issue and the one commit that holds the folder. It changes
+    10 files, 6,692 lines added and 1 removed: the folder''s nine and the root README, which says the
+    folder "replaces the packing of 16 November in n295" (side 17.699693441716, #1007''s, T-313). By `git
+    ls-tree -l`, n295_dec25/ is 161,958 bytes: README.md (2,132), SHA256SUMS (637), n295.png (82,973),
+    n295.yaml (39,704), n295_exact.json (19,518), search/search.cpp (13,791), search/squeeze.cpp (676),
+    verification.log (553) and verify.py (1,974). All eight SHA256SUMS lines match the blobs by `git cat-file`.
+    The Witness/v2 file is W-dewinter-n295, n = 295, side [17/2, 13/2] over the root of x² − 2 in [1,
+    2], method exact-algebraic, "Upper bound only. No statement on optimality." The folder has no licence
+    file; the repository''s LICENSE is MIT, and its README releases files under MIT "except where a folder
+    names another licence". Read: README.md, SHA256SUMS, verification.log, verify.py and the headers of
+    n295.yaml and n295_exact.json; the search programs not opened. Nothing retained, nothing run.
 
-    The issue, as stated and not checked. Its table: SquareMath, 25 December 2026,
-    17.698042929357, shorter by 0.005655; Kaggle per-puzzle leaderboard, 25 December 2026,
-    17.692388155425, "tie". "Kaggle teams reached this score first. I found no public
-    coordinates for it." The construction: "A block of 45-degree squares, 13 rows wide,
-    lies between four corners of straight squares. The corners of the block are cut off,
-    its outer rows are shifted, and straight squares fill the space along the walls. No
-    packing of 295 squares was used as a starting point. The public packings of 203 and 368
-    squares served to test the search, and the shape of the 203-square packing suggested
-    cutting the corners of the block." AI use: "Claude Opus 5.6 wrote the search, found
-    the packing and prepared the folder, under my direction." The folder README adds that
-    the search built layouts of 294 squares, added one square at any angle and shrank the
-    box, and that at the smallest side a linear program with all angles fixed at 0 and 45
-    degrees gave the exact coordinates; "No optimality or priority claim is made."
-    verification.log records verify.py ("43365 pairs checked, 918 touching") and
-    `python3 -m devtools.check_algebraic_witness_independent n295.yaml` at jlevy/squares
-    c8d397bd, "VERIFIED: 295 squares, 1206 pairs decided exactly, 42159 separated by the
-    sweep", minimum pair gap 0.
+    The issue, as stated and not checked. Its table: SquareMath, 25 December 2026, 17.698042929357, shorter
+    by 0.005655; Kaggle per-puzzle leaderboard, 25 December 2026, 17.692388155425, "tie". "Kaggle teams
+    reached this score first. I found no public coordinates for it." The construction: "A block of 45-degree
+    squares, 13 rows wide, lies between four corners of straight squares. The corners of the block are
+    cut off, its outer rows are shifted, and straight squares fill the space along the walls. No packing
+    of 295 squares was used as a starting point. The public packings of 203 and 368 squares served to
+    test the search, and the shape of the 203-square packing suggested cutting the corners of the block."
+    AI use: "Claude Opus 5.6 wrote the search, found the packing and prepared the folder, under my direction."
+    The folder README adds that the search built layouts of 294 squares, added one square at any angle
+    and shrank the box, and that at the smallest side a linear program with all angles fixed at 0 and
+    45 degrees gave the exact coordinates; "No optimality or priority claim is made." verification.log
+    records verify.py ("43365 pairs checked, 918 touching") and `python3 -m devtools.check_algebraic_witness_independent
+    n295.yaml` at jlevy/squares c8d397bd, "VERIFIED: 295 squares, 1206 pairs decided exactly, 42159 separated
+    by the sweep", minimum pair gap 0.
 
-    What main holds at 295, as facts at f259be8078. 295 is in the corpus and open:
-    packing/frontier/n-295.md has both upper lanes at
-    553063841542407407713002634126943154245598172199431219026070886235005022643269/31250000000000000000000000000000000000000000000000000000000000000000000000000
-    = 17.6980429293570371 (T-370, V3/C3: Sergio Fernández Rubio's (GeiserX) packing with
-    de Winter's exact certificate, #1037, the house W-known-best-n295) and both lower lanes
-    at 434129473/25000000 = 17.36517892 (T-440). The claim's exact side is 0.005654773932
-    below T-370's by this lane's arithmetic, the issue's 0.005655; the issue's SquareMath
-    value is T-370's side rounded to 12 places. Earlier sides held at 295: T-324
-    (Polkovskyi, #1009) 17.6981150187, 0.005726863274 above the claim; T-313 (de Winter,
-    #1007) 17.699693441716, 0.007305286291 above; T-193's (22 + 22√2)/3, 0.011844635311
-    above. The Kaggle print is 1.18e-13 below the claim's exact side, so the tie is within
-    its twelfth place; the leaderboard was not fetched.
+    What main holds at 295, as facts at f259be8078. 295 is in the corpus and open: packing/frontier/n-295.md
+    has both upper lanes at 553063841542407407713002634126943154245598172199431219026070886235005022643269/31250000000000000000000000000000000000000000000000000000000000000000000000000
+    = 17.6980429293570371 (T-370, V3/C3: Sergio Fernández Rubio''s (GeiserX) packing with de Winter''s
+    exact certificate, #1037, the house W-known-best-n295) and both lower lanes at 434129473/25000000
+    = 17.36517892 (T-440). The claim''s exact side is 0.005654773932 below T-370''s by this lane''s arithmetic,
+    the issue''s 0.005655; the issue''s SquareMath value is T-370''s side rounded to 12 places. Earlier
+    sides held at 295: T-324 (Polkovskyi, #1009) 17.6981150187, 0.005726863274 above the claim; T-313
+    (de Winter, #1007) 17.699693441716, 0.007305286291 above; T-193''s (22 + 22√2)/3, 0.011844635311 above.
+    The Kaggle print is 1.18e-13 below the claim''s exact side, so the tie is within its twelfth place;
+    the leaderboard was not fetched.
 
-    The report-order ledger at 295, as facts. The start is T-370's side on both lanes. The
-    one other open issue that names 295 is #593 (Polkovskyi, triage done), whose side there,
-    17.7042327907360288, 0.011844635 above this claim, the record keeps as trailing an
-    earlier report (other-70); no other entry of this file holds an open report at 295,
-    and of the 114 open issues and pull requests read at 16:35Z only #593 and this issue
-    name the count.
-    So no other report stands between the start and this claim, which is below every
-    member of the standing side; what is left is the Kaggle score, which the issue calls a
-    tie reached first and for which no coordinates are public. How such a score counts is
-    decision 21 of the owner's list on pull request 1451 (think-oz4f), the question #1418
-    (think-d0nk) and #1448 left open at their counts. By the issue the arrangement starts
-    from no packing of 295, so it is not a re-certification of main's packing;
-    devtools.measure_identity was not run.
+    The report-order ledger at 295, as facts. The start is T-370''s side on both lanes. The one other
+    open issue that names 295 is #593 (Polkovskyi, triage done), whose side there, 17.7042327907360288,
+    0.011844635 above this claim, the record keeps as trailing an earlier report (other-70); no other
+    entry of this file holds an open report at 295, and of the 114 open issues and pull requests read
+    at 16:35Z only #593 and this issue name the count. So no other report stands between the start and
+    this claim, which is below every member of the standing side; what is left is the Kaggle score, which
+    the issue calls a tie reached first and for which no coordinates are public. How such a score counts
+    is decision 21 of the owner''s list on pull request 1451 (think-oz4f), the question #1418 (think-d0nk)
+    and #1448 left open at their counts. By the issue the arrangement starts from no packing of 295, so
+    it is not a re-certification of main''s packing; devtools.measure_identity was not run.
 
-    Pricing: one Witness/v2 file of 295 squares and 43,365 pairs over Q(√2) on main's two
-    exact routes for a number field (packing-witness verify, through sqpack.field, and
-    devtools.check_algebraic_witness_independent), seconds by the source's log, and the
-    folder's own verify.py in exact a + b√2 arithmetic. Retention is about 0.16 MB. Inside
-    the corpus a validated side below the house is adopted under the house rule, and its
-    regularization runs in the pull request that adopts it (stage 5). The exact check is
-    cheap and was not run at triage.
+    Pricing: one Witness/v2 file of 295 squares and 43,365 pairs over Q(√2) on main''s two exact routes
+    for a number field (packing-witness verify, through sqpack.field, and devtools.check_algebraic_witness_independent),
+    seconds by the source''s log, and the folder''s own verify.py in exact a + b√2 arithmetic. Retention
+    is about 0.16 MB. Inside the corpus a validated side below the house is adopted under the house rule,
+    and its regularization runs in the pull request that adopts it (stage 5). The exact check is cheap
+    and was not run at triage.
 
-    Open for the owner in think-9g32, not decided: the order at 295 against the Kaggle
-    score (decision 21); the author, JoostdeWinter641 or Joost de Winter as one profile
-    (decision 17); the credit, Joost de Winter for the packing with Claude Opus 5.6
-    disclosed as its finder and the public 203 and 368 packings named as test inputs; and
-    the licence, MIT by the repository's LICENSE.
+    Open for the owner in think-9g32, not decided: the order at 295 against the Kaggle score (decision
+    21); the author, JoostdeWinter641 or Joost de Winter as one profile (decision 17); the credit, Joost
+    de Winter for the packing with Claude Opus 5.6 disclosed as its finder and the public 203 and 368
+    packings named as test inputs; and the licence, MIT by the repository''s LICENSE.
 
-    The project's acknowledgement of 25 December 2026 (19:49:34Z,
-    issuecomment-8074990902), its first reply on the issue, posted from the jlevy account by
-    coord-1225 (think-sy2r) after the deploy of cc75b65483 was verified. Its text is
-    `check_requests --draft 1449` as rendered on main at cc75b65483, unedited. It says
-    triage is pending and gives the reason this entry records for the one result, not
-    registered and queued on think-9g32, with the owner's questions on the report order and
-    on one author in words.
+    The project''s acknowledgement of 25 December 2026 (19:49:34Z, issuecomment-8074990902), its first
+    reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of cc75b65483
+    was verified. Its text is `check_requests --draft 1449` as rendered on main at cc75b65483, unedited.
+    It says triage is pending and gives the reason this entry records for the one result, not registered
+    and queued on think-9g32, with the owner''s questions on the report order and on one author in words.
 
-    The author's comment of 19:54:02Z (issuecomment-8075074426), the issue's second, after
-    the acknowledgement, read on 25 December 2026 by 19:58Z by coord-1225; read_through
-    moves to it. It says: "JoostdeWinter641 and JoostdeWinter are both my accounts. Please
-    record them as one author, Joost de Winter." With the JoostdeWinter account's "Yes,
-    both accounts are mine" on #1365 at 07:48:36Z, each account has now said so from
-    itself. It reports no result and changes no claim. Unlike that comment on #1365, which
-    answered the project's question from an account other than the issue's, this one is
-    the issue author's own request, so it is entered under asks, queued on think-9g32,
-    which holds the question for this entry; think-3gdu (#1438) holds how a person's
-    statement of identity enters the contributor records. Whether the two accounts are
-    recorded as one author stays decision 17 of the owner's list on pull request 1451
-    (think-zp5u, think-bpb5, think-3gdu, think-9g32) and is not decided here. Reading the
-    comment into this entry, and queuing the request, owes the issue a follow-up after pull
-    request 1452 merges (stage 7), drafted from main with `check_requests --draft 1449`.
-    `check_requests --report` lists none due, because replies_due returns nothing for an
-    issue whose triage is pending once it has a reply, so this note and think-9g32 carry
-    it.
+    The author''s comment of 19:54:02Z (issuecomment-8075074426), the issue''s second, after the acknowledgement,
+    read on 25 December 2026 by 19:58Z by coord-1225; read_through moves to it. It says: "JoostdeWinter641
+    and JoostdeWinter are both my accounts. Please record them as one author, Joost de Winter." With the
+    JoostdeWinter account''s "Yes, both accounts are mine" on #1365 at 07:48:36Z, each account has now
+    said so from itself. It reports no result and changes no claim. Unlike that comment on #1365, which
+    answered the project''s question from an account other than the issue''s, this one is the issue author''s
+    own request, so it is entered under asks, queued on think-9g32, which holds the question for this
+    entry; think-3gdu (#1438) holds how a person''s statement of identity enters the contributor records.
+    Whether the two accounts are recorded as one author stays decision 17 of the owner''s list on pull
+    request 1451 (think-zp5u, think-bpb5, think-3gdu, think-9g32) and is not decided here. Reading the
+    comment into this entry, and queuing the request, owes the issue a follow-up after pull request 1452
+    merges (stage 7), drafted from main with `check_requests --draft 1449`. `check_requests --report`
+    lists none due, because replies_due returns nothing for an issue whose triage is pending once it has
+    a reply, so this note and think-9g32 carry it.
 
-    The project's follow-up of 25 December 2026 (22:14:43Z, issuecomment-8077693313),
-    owed for the author's comment and the queued ask as the paragraph above says, posted
-    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 7e7cd0de4d was
-    verified (check_published_site, 11,066 of 11,066); read_through moves to it. Its
-    text is `check_requests --draft 1449` as rendered on main at 7e7cd0de4d, unedited.
-    It restates the one result as not registered and queued on think-9g32 with the
-    owner's questions in words, and lists the author's request under what is still
-    queued, as the owner's question with nothing decided.
+    The project''s follow-up of 25 December 2026 (22:14:43Z, issuecomment-8077693313), owed for the author''s
+    comment and the queued ask as the paragraph above says, posted from the jlevy account by coord-1225
+    (think-sy2r) after the deploy of 7e7cd0de4d was verified (check_published_site, 11,066 of 11,066);
+    read_through moves to it. Its text is `check_requests --draft 1449` as rendered on main at 7e7cd0de4d,
+    unedited. It restates the one result as not registered and queued on think-9g32 with the owner''s
+    questions in words, and lists the author''s request under what is still queued, as the owner''s question
+    with nothing decided.
+
+
+    2026-12-28 (Wave 6 PR 4, think-9g32, think-752p): verified on three exact Q(sqrt(2)) routes with 3/3
+    controls, registered as T-574 (V3/C3, S3), and adopted + regularized as house at n = 295 under owner
+    decision A2 (JoostdeWinter641 merged with Joost de Winter; unverified Kaggle scores without public
+    coordinates do not block registration).'
 - number: 1450
   title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
   author: asa20261224

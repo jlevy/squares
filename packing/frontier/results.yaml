@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-27'
+last_reviewed: '2026-12-28'
 results:
   - id: T-001
     kind: lower-bound
@@ -74356,6 +74356,128 @@ results:
     notes: Registered at V3/C3 in Wave 6 PR 3 for jlevy/squares#1474 (think-752p).
     next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
 
+
+  - id: T-574
+    kind: upper-bound
+    registered: '2026-12-28'
+    landed: '2026-12-28'
+    headline: de Winter proves exact `Q(√2)` upper bound `s(295) ≤ (17 + 13√2)/2 = 17.692388…`
+    claim: 'Joost de Winter (submitted via JoostdeWinter641, merged with Joost de Winter under owner decision
+      A2; Claude Opus 5.6 disclosed; JoostdeWinter/square-packing, n295_dec25/, MIT licence, jlevy/squares#1449)
+      establishes the exact Q(sqrt(2)) upper bound s(295) <= (17 + 13*sqrt(2))/2 (minimal polynomial 4s^2
+      - 68s - 49 = 0, decimal 17.6923881554251178..., 12-place ceiling 17.692388155426) via 139 axis-parallel
+      and 156 45-degree-tilted unit squares with coordinates in (1/4)Z[sqrt(2)], beating standing house
+      T-370 (17.6980429293570371) by 5.654774e-3.
+
+
+      Independently verified across all 43,365 unordered pairs on Route 1 (sqpack.witness.exact_verify,
+      3/3 standard controls in algebraic-route1-n295.json.xz) and Route 2 (devtools.check_algebraic_witness_independent,
+      1,206 pairs decided exactly and 42,159 separated by sweep), plus the audited source checker n295_dec25/verify.py,
+      with 3/3 planted negative controls refused on both maintained routes (review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md).
+      Notes an earlier unverified Kaggle per-puzzle leaderboard score at 17.692388155425 without public
+      coordinates; claims feasibility only (no priority or optimality claim).'
+    scope:
+      n_values:
+      - 295
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: 'S3: new in-horizon exact Q(sqrt(2)) house best packing at n = 295 beating T-370 by 5.655e-3,
+        dual-route verified at V3/C3.'
+      scored: '2026-12-28'
+      by: Wave 6 PR 4 Stage 5 registration and house adoption (think-9g32, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1449 n295 2026-12-25]'
+      published: '2026-12-25'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-9g32)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Three-route exact Q(sqrt(2)) verification and 3/3 planted negative controls for jlevy/squares#1449.
+      verdict: accepted
+      covers:
+      - T-574
+    evidence:
+    - E-de-winter-1449-n295-report
+    - E-de-winter-1449-n295-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md
+    - packing/resources/web/de-winter-1449-n295-upper-2026-12-25/README.md
+    - packing/resources/web/de-winter-1449-n295-upper-2026-12-25/facts/alg-n-295.yaml.gz
+    - packing/resources/web/de-winter-1449-n295-upper-2026-12-25/receipts/algebraic-route1-n295.json.xz
+    controls:
+    - packing/resources/web/de-winter-1449-n295-upper-2026-12-25/receipts/algebraic-route1-n295.json.xz
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route2-r1318-exact-and-1449-controls.log
+    notes: Adopted and regularized as house at n = 295 in Wave 6 PR 4 (think-9g32, think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-575
+    kind: upper-bound
+    registered: '2026-12-28'
+    landed: '2026-12-28'
+    headline: Nevska (Dewever) proves exact rational upper bound `s(304) ≤ 17.9180054728258519…`
+    claim: 'Nevska (Jeoffrey Dewever; submitted by Joost de Winter in Nevska-Seven-Refined.zip, upstream
+      Kaggle dataset nevska/squares-in-squares-explorer-files v22, CC BY 4.0 / Apache-2.0, jlevy/squares#1443)
+      establishes the exact 60-digit rational upper bound s(304) <= 17918005472825851901037404909740017218454391992834236051331483/1000000000000000000000000000000000000000000000000000000000000
+      (decimal 17.9180054728258519…, 16-place ceiling 17.9180054728258520, 12-place ceiling 17.918005472826),
+      beating standing house T-369
+      (17.92094409334024207) by 2.938621e-3.
+
+
+      Independently verified across all 46,056 unordered pairs on Route 1 (sqpack.witness.exact_verify with
+      rational_backend=''gmp'', gmpy2 2.3.1, 3/3 standard controls in native-exact-gmp.json.xz) and Route
+      2 (clean-room r1318_exact.py --pin, 0 Method A/B disagreements, 13/13 self-tests passing). Option-D
+      contraction_margin and measure_identity (option-d-n304.json) confirm standing T-369 is at exact contact
+      (lambda_star = 1, margin = 0) and T-575 is a distinct arrangement (largest move 0.920949, 48 tilts
+      reversed beyond 1 degree).'
+    scope:
+      n_values:
+      - 304
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: 'S3: new in-horizon exact rational house best packing at n = 304 beating T-369 by 2.939e-3,
+        dual-route verified at V3/C3.'
+      scored: '2026-12-28'
+      by: Wave 6 PR 4 Stage 5 registration and house adoption (think-764l, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Nevska issue 1443 n304 2026-12-24]'
+      published: '2026-12-24'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+      kind: adversarial
+      reviewer: Antigravity Wave 6 Stage 4 Upper-Bound Auditor (think-764l)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-27'
+      scope: Dual-route exact rational verification (sqpack GMP + r1318_exact.py) and Option D comparison
+        for jlevy/squares#1443 n = 304.
+      verdict: accepted
+      covers:
+      - T-575
+    evidence:
+    - E-nevska-1443-n304-report
+    - E-nevska-1443-n304-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/nevska-1443-n304-upper-2026-12-24/README.md
+    - packing/resources/web/nevska-1443-n304-upper-2026-12-24/facts/n-304.yaml.gz
+    - packing/resources/web/nevska-1443-n304-upper-2026-12-24/receipts/native-exact-gmp.json.xz
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/option-d-n304.json
+    controls:
+    - packing/resources/web/nevska-1443-n304-upper-2026-12-24/receipts/native-exact-gmp.json.xz
+    - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
+    notes: Adopted and regularized as house at n = 304 in Wave 6 PR 4 (think-764l, think-752p).
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -75587,7 +75709,7 @@ regularized_drawings:
         one_to_one: false
       view: packing/atlas/known-best/regularized/n-293-regularized.yaml.gz
     - n: 295
-      of: T-370
+      of: T-574
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -75596,9 +75718,9 @@ regularized_drawings:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 213
-        max_move: 0.2433632
-        max_turn_deg: 0.353675
+        moved: 20
+        max_move: 0.1464466
+        max_turn_deg: 4.05142e-52
       view: packing/atlas/known-best/regularized/n-295-regularized.yaml.gz
     - n: 297
       of: T-370
@@ -75686,18 +75808,19 @@ regularized_drawings:
         max_turn_deg: 0.169018
       view: packing/atlas/known-best/regularized/n-303-regularized.yaml.gz
     - n: 304
-      of: T-369
+      of: T-575
       by: project
-      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
+      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
+      changes: {straightened: 2, re_angled: 16}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 65
-        max_move: 0.4038693
-        max_turn_deg: 0.320958
+        moved: 80
+        max_move: 0.3461307
+        max_turn_deg: 4.51878
       view: packing/atlas/known-best/regularized/n-304-regularized.yaml.gz
     - n: 305
       of: T-342

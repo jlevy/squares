@@ -16942,3 +16942,34 @@ verifiers:
         separate_prompt: true
         separate_code: true
         note: Independent clean-room Fraction implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+  - id: V-check-algebraic-witness-independent
+    program: Independent exact algebraic witness verifier check_algebraic_witness_independent.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: 'Maintained independent exact algebraic-number-field unit-square packing verifier (square-free
+      Sturm root isolation, exact interval bisection, and exact separating-axis pair verification sharing
+      no code with sqpack.witness.exact_verify), used as Route 2 alongside V-sqpack-verify on algebraic
+      house certifications including #1449 (T-574).'
+    source:
+    - packing/devtools/check_algebraic_witness_independent.py
+    independence_record: docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Independent maintained algebraic witness verifier in packing/devtools/.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Independent algebraic witness implementation sharing no code with producer scripts or sqpack.witness.exact_verify.

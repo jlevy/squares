@@ -1,0 +1,11 @@
+{
+  "format": "algebraic-witness-claims-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1449",
+  "source": "https://github.com/JoostdeWinter/square-packing",
+  "revision": "4d6eee8452be668e85e58aa1da9be3ebe4be094e",
+  "read_on": "2026-12-28",
+  "read_at_main": "cd7d18918c877cb7a30e1f86de7d469c5cbd3515",
+  "results": [
+    {"n": 295, "certificate": "n295_dec25/n295.yaml", "degree": 2, "minimal_polynomial": ["1", "0", "-2"], "side": ["17/2", "13/2"], "side_decimal": "17.6923881554251178172109767073630375107028", "first_committed": "2026-12-25T13:46:23Z", "replayed": true, "case": {"verified_value": "17.6980429293570371", "verified_exact_form": "553063841542407407713002634126943154245598172199431219026070886235005022643269/31250000000000000000000000000000000000000000000000000000000000000000000000000", "verified_relation": "below", "reported_value": "17.6980429293570371", "reported_exact_form": "553063841542407407713002634126943154245598172199431219026070886235005022643269/31250000000000000000000000000000000000000000000000000000000000000000000000000", "reported_source_key": "[GeiserX issue 1037 2026-11-18]", "reported_relation": "below"}, "pending": [], "below_every_other": true}
+  ]
+}

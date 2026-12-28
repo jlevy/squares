@@ -169,13 +169,26 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "headroom; its timing was not re-measured."
         ),
     ),
+    "cases/295.html": (
+        340_000,
+        (
+            "Full house history through Wave 6 PR 4's exact Q(sqrt(2)) adoption of T-574 "
+            "(#1449, 28 December 2026); prepared HTML measures 291,872 bytes locally, "
+            "leaving 8,128 bytes below the 300,000 record ceiling. An adoption grows a "
+            "case page by 27 to 33 KB, so the ceiling moves to 340,000 as a measured "
+            "choice leaving 48,128 bytes of headroom for one more adoption; timing was "
+            "not re-measured."
+        ),
+    ),
     "cases/304.html": (
-        350_000,
+        410_000,
         (
             "Full house history plus the T-395 (#1228) half-integer lower-bound intake "
-            "section; prepared HTML measures 303,720 bytes locally on 13 December 2026, "
-            "past the 300,000 record ceiling. The ceiling moves to 350,000 as a measured "
-            "choice, leaving 46,280 bytes of headroom; its timing was not re-measured."
+            "section and Wave 6 PR 4's adoption of T-575 (#1443, 28 December 2026); "
+            "prepared HTML measured 303,720 bytes on 13 December 2026 (ceiling 350,000) "
+            "and 367,531 bytes locally on 28 December 2026 after T-575 joined n = 304. "
+            "The ceiling moves to 410,000 as a measured choice leaving 42,469 bytes of "
+            "headroom for one more adoption; timing was not re-measured."
         ),
     ),
     "cases/211.html": (

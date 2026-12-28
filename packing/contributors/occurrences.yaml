@@ -22971,10 +22971,10 @@ occurrences:
     path: packing/frontier/n-295.md
     record_key: '295'
     field: /reported_upper_bound/found_by/0
-  expected_text: Sergio Fernández Rubio
+  expected_text: Joost de Winter
   start: 0
-  end: 22
-  label: Sergio Fernández Rubio
+  end: 15
+  label: Joost de Winter
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -22988,18 +22988,6 @@ occurrences:
   end: 9
   label: de Winter
   role: lower-bound-prover
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/frontier/n-295.md
-    record_key: '295'
-    field: /reported_upper_bound/improved_by/0
-  expected_text: Joost de Winter
-  start: 0
-  end: 15
-  label: Joost de Winter
-  role: construction-improver
   disposition: unresolved
   evidence: []
   note: Identity review pending.
@@ -23313,20 +23301,14 @@ occurrences:
     path: packing/frontier/n-304.md
     record_key: '304'
     field: /reported_upper_bound/found_by/0
-  expected_text: Evan Daniel
+  expected_text: Jeoffrey Dewever
   start: 0
-  end: 11
-  label: Evan Daniel
+  end: 16
+  label: Jeoffrey Dewever
   role: construction-finder
-  disposition: resolved
-  evidence:
-  - repository-license
-  - bibliography
-  note: 'Reviewed packing/frontier/n-304.md /reported_upper_bound/found_by/0: the
-    case''s credit after the house adoption of 5 November 2026 names Evan Daniel as
-    construction finder, as the adopted result''s register entry (issue 914) and its
-    stage 4 review credit him; the label is the source''s.'
-  contributor_id: evan-daniel
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-304.md
     record_key: '304'
@@ -40219,6 +40201,54 @@ occurrences:
   start: 0
   end: 9
   label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1449 n295 2026-12-25]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1449 n295 2026-12-25]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Nevska issue 1443 n304 2026-12-24]'
+    field: /authors/0
+  expected_text: Dewever
+  start: 0
+  end: 7
+  label: Dewever
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Nevska issue 1443 n304 2026-12-24]'
+    field: /credit
+  expected_text: Nevska (Jeoffrey Dewever)
+  start: 0
+  end: 25
+  label: Nevska (Jeoffrey Dewever)
   role: credited-contributor
   disposition: unresolved
   evidence: []

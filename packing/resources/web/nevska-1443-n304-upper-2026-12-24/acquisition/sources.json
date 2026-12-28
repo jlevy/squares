@@ -1,0 +1,35 @@
+{
+  "format": "issue-attachment-sources-v1",
+  "id": "nevska-1443-n304-upper-2026-12-24",
+  "issue": "https://github.com/jlevy/squares/issues/1443",
+  "author": "Jeoffrey Dewever (Nevska)",
+  "submitted_by": "Joost de Winter",
+  "upstream_dataset": {
+    "source": "nevska/squares-in-squares-explorer-files (Kaggle dataset v22)",
+    "file": "nevska_packings_rational.csv",
+    "sha256": "72f1065107f5ef5aaa683de567585ad76356a4eb09c4dfc4e67b29901b5a1745",
+    "license": "CC-BY-4.0 (upstream dual Apache-2.0 OR CC-BY-4.0)"
+  },
+  "attachment": {
+    "name": "Nevska-Seven-Refined.zip",
+    "url": "https://github.com/user-attachments/files/36821104/Nevska-Seven-Refined.zip",
+    "bytes": 710595,
+    "sha256": "77573fbaf6a2aefc4a1c77a38e4ec315abf0e9124e57584cc70436a76d9d394a",
+    "retrieved_at_utc": "2026-12-27T13:34Z"
+  },
+  "members": [
+    {
+      "path": "Nevska-Seven-Refined/witnesses/n304.yaml",
+      "bytes": 153074,
+      "sha256": "a363d461ab07a85d1675fb2aa0680b06151198f007a68254f2e5e80262d1da07",
+      "role": "Exact rational Witness/v2 center-basis certificate for n = 304; derived into first-party facts/n-304.yaml.gz under OR-18."
+    },
+    {
+      "path": "Nevska-Seven-Refined/certificates/n304.pin",
+      "bytes": 46727,
+      "sha256": "474b508de8d02fdb21a18a547c28c8f71b97a88440f435551c4a457bb672becd",
+      "role": "Exact integer half-angle encoding of the identical n = 304 packing; pinned by digest only under OR-18."
+    }
+  ],
+  "notes": "Under OR-18, zero third-party source bytes are retained in Git. The exact rational n = 304 packing is stored as first-party derived fact facts/n-304.yaml.gz and verified on sqpack with rational_backend='gmp' plus independent clean-room Route 2 (r1318_exact.py) and Option D in docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md."
+}

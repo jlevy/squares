@@ -7275,7 +7275,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-27'
+  lastmod: '2026-12-28'
   status: live
 - path: cases/296.html
   canonical: cases/296.html
@@ -7363,7 +7363,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-27'
+  lastmod: '2026-12-28'
   status: live
 - path: cases/305.html
   canonical: cases/305.html
@@ -42010,6 +42010,61 @@ urls:
     artifacts:
     - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
     - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/route1-sqpack-verify.log
+- path: result/t-574.html
+  canonical: result/t-574.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-28'
+  lastmod: '2026-12-28'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 295
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1449 n295 2026-12-25]'
+      published: '2026-12-25'
+    builds_on: null
+    evidence:
+    - E-de-winter-1449-n295-report
+    - E-de-winter-1449-n295-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md
+    - packing/resources/web/de-winter-1449-n295-upper-2026-12-25/README.md
+    - packing/resources/web/de-winter-1449-n295-upper-2026-12-25/facts/alg-n-295.yaml.gz
+    - packing/resources/web/de-winter-1449-n295-upper-2026-12-25/receipts/algebraic-route1-n295.json.xz
+- path: result/t-575.html
+  canonical: result/t-575.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-28'
+  lastmod: '2026-12-28'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 304
+    established: null
+    attribution:
+      source_keys:
+      - '[Nevska issue 1443 n304 2026-12-24]'
+      published: '2026-12-24'
+    builds_on: null
+    evidence:
+    - E-nevska-1443-n304-report
+    - E-nevska-1443-n304-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-27-upper-bounds-1443-to-1474.md
+    - packing/resources/web/nevska-1443-n304-upper-2026-12-24/README.md
+    - packing/resources/web/nevska-1443-n304-upper-2026-12-24/facts/n-304.yaml.gz
+    - packing/resources/web/nevska-1443-n304-upper-2026-12-24/receipts/native-exact-gmp.json.xz
+    - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/option-d-n304.json
 - path: results.html
   canonical: results.html
   kind: page

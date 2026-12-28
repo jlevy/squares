@@ -2993,6 +2993,9 @@ review.
 
 - **[de Winter issue 1474 upper bounds 2026-12-27]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n460_n984/, MIT licence, jlevy/squares#1474; GPT-6.3 Astra and Claude Opus 5.6 disclosed): two exact rational packings at n = 460 and n = 984.
 
+- **[de Winter issue 1449 n295 2026-12-25]** — Joost de Winter (submitted via JoostdeWinter641, merged with Joost de Winter under owner decision A2; Claude Opus 5.6 disclosed), JoostdeWinter/square-packing@4d6eee84 (n295_dec25/, MIT licence, jlevy/squares#1449): exact Q(sqrt(2)) packing of 295 unit squares at side (17 + 13*sqrt(2))/2 = 17.6923881554251178..., beating T-370 by 5.654774e-3.
+- **[Nevska issue 1443 n304 2026-12-24]** — Jeoffrey Dewever (Nevska; submitted by Joost de Winter in Nevska-Seven-Refined.zip, upstream Kaggle dataset nevska/squares-in-squares-explorer-files v22, CC BY 4.0 / Apache-2.0, jlevy/squares#1443): exact 60-digit rational packing of 304 unit squares at side 17.9180054728258519... (12-place ceiling 17.918005472826), beating T-369 by 2.938621e-3.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

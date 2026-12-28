@@ -42,11 +42,14 @@ from sqpack.witness import load_witness
 #: (T-309, think-0y9m), whose turned squares keep the binary64 pose's many slightly
 #: different angles, carries 131, above Özden's 103 at n = 237. Since 18 November 2026
 #: Mykhailo Polkovskyi's n = 295 (T-324, think-i38n) carried 165, above JoeGun's 131.
-#: Since 7 December 2026 GeiserX / de Winter's n = 295 (T-370, #1037) carries 181.
+#: Since 7 December 2026 GeiserX / de Winter's n = 295 (T-370, #1037) carried 181.
+#: Since 28 December 2026 Joost de Winter's exact Q(sqrt(2)) n = 295 (T-574, #1449) has
+#: only 2 angle classes (0 and 45 deg), returning the corpus maximum to Özden's n = 237
+#: (T-295) at 103.
 GOLDEN_MAX_ANGLE_CLASSES: dict[str, tuple[int, int]] = {
     "n=1..100": (14, 69),
     "n=1..200": (67, 182),
-    "n=1..324": (181, 295),
+    "n=1..324": (103, 237),
 }
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = ROOT / "atlas"
