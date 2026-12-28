@@ -4661,7 +4661,7 @@ RESULTS: dict[str, Prose] = {
             "The producing run used these project checkers, and a separate replay checked "
             "the retained certificate again on both of them."
         ),
-        confirmation="reproduced with the producer’s code",
+        confirmation="independently re-implemented",
         lineage=(
             "The input was Ender Bailey’s T-532 packing, which the source says he made by "
             "shrinking Joost de Winter’s packing of 90 squares (T-338), which improves "
