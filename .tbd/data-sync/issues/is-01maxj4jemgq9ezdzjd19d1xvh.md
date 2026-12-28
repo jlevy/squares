@@ -3,14 +3,18 @@ type: is
 id: is-01maxj4jemgq9ezdzjd19d1xvh
 title: "test_a_transcriber_that_is_missing_fails_or_hangs: the 0.2 s timeout also bounds the 'false' case's spawn, which fails on a loaded runner"
 kind: bug
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: coord-1225
 labels:
   - intake
 dependencies: []
+hold: null
+hold_until: null
 created_at: 2026-12-28T05:31:56.244Z
-updated_at: 2026-12-28T05:31:56.244Z
+updated_at: 2026-12-28T05:37:08.800Z
+started_at: 2026-12-28T05:37:08.799Z
 ---
 `packing/tests/test_intake_sweep.py::test_a_transcriber_that_is_missing_fails_or_hangs_is_a_typed_refusal`
 sets `capture_kingbird_catalogue.TRANSCRIBE_TIMEOUT_SECONDS` to 0.2 for all three of
