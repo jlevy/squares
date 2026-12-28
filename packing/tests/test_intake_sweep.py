@@ -1533,19 +1533,26 @@ def test_a_capture_whose_transcription_fails_writes_nothing(tmp_path: Path) -> N
     assert sweep.newest_capture(tmp_path) is None
 
 
+# Only the hang case gets the short timeout. With 0.2 s on every case, a loaded runner
+# could take longer than that to spawn `false`, and the failing case was refused as a
+# hang (think-0coc).
 @pytest.mark.parametrize(
-    ("command", "says"),
+    ("command", "timeout", "says"),
     [
-        (("no-such-transcriber-on-path",), "is not installed"),
-        (("false",), "exited 1"),
-        ((sys.executable, "-c", "import time; time.sleep(5)"), "took longer than"),
+        (("no-such-transcriber-on-path",), 60, "is not installed"),
+        (("false",), 60, "exited 1"),
+        ((sys.executable, "-c", "import time; time.sleep(5)"), 0.2, "took longer than"),
     ],
 )
 def test_a_transcriber_that_is_missing_fails_or_hangs_is_a_typed_refusal(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, command: tuple[str, ...], says: str
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    command: tuple[str, ...],
+    timeout: float,
+    says: str,
 ) -> None:
     monkeypatch.setattr(capture_tool, "TRANSCRIBER", command)
-    monkeypatch.setattr(capture_tool, "TRANSCRIBE_TIMEOUT_SECONDS", 0.2)
+    monkeypatch.setattr(capture_tool, "TRANSCRIBE_TIMEOUT_SECONDS", timeout)
     page = tmp_path / "page.html"
     page.write_bytes(b"<html>page</html>")
     with pytest.raises(capture_tool.TranscriptionError, match=says):
