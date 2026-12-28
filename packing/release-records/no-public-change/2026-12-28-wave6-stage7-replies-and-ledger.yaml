@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Wave 6 Stage 7 ledger closeout (think-752p): records the 47 posted GitHub Stage 7
+  replies and 41 answered issue closes in packing/campaign/result-requests.yaml after
+  verifying the live deployment of 06f89ccb1a (11,398/11,398 checks passed), marks
+  #1449's author-merge ask done (completed in PR #1476), and records #1440's validation
+  bead (think-52j2) and #1467's 27 December comment response. Changes no paper methods,
+  bounds, or prose; square-packing-methods-survey retains v0.2.7.

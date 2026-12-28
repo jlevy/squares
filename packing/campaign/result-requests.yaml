@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-27'
+last_reviewed: '2026-12-28'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -50030,7 +50030,7 @@ issues:
     to the original authors. The sides were computed in floating point from the published coordinates,
     so by the issue''s own words each layout still needs an exact certificate before registration; it
     offers none.'
-  read_through: '2026-12-24T12:51:45Z'
+  read_through: '2026-12-28T02:59:24Z'
   results:
   - key: kaggle-183-public-packings
     claim: Public packings in two Kaggle datasets have sides below the SquareMath values of 16 December
@@ -50053,6 +50053,14 @@ issues:
     kind: follow-up
     reported:
     - result: kaggle-183-public-packings
+  - url: https://github.com/jlevy/squares/issues/1279#issuecomment-8137344674
+    date: '2026-12-28'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: kaggle-183-public-packings
+    beads:
+    - think-224f
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 16 December 2026 from the issue body; it had no comment. The sources as
     the issue gives them, with no dataset version and no licence stated: https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings
@@ -51659,7 +51667,8 @@ issues:
   title: Smaller certified upper bounds for n = 544, 581 and 902
   author: JoostdeWinter
   opened: '2026-12-17'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Joost de Winter reports exactly certified packings at n = 544, 581 and 902, each with a side
@@ -51671,7 +51680,7 @@ issues:
     902 starts from a public Kaggle layout, most of its gain over SquareMath already public. It says Kaggle
     leaderboard entrants reached the same scores earlier, within 2E-10, with coordinates that are not
     public, makes no priority claim over them, and says GPT-6.3 Astra did the work.
-  read_through: '2026-12-19T15:51:48Z'
+  read_through: '2026-12-28T02:59:26Z'
   results:
   - key: n544-upper
     claim: s(544) <= 23.794129545300 (rounded upward at 12 places), stated as 0.00157518 below the SquareMath
@@ -51779,6 +51788,83 @@ issues:
     - result: n544-upper
     - result: n581-upper
     - result: n902-upper
+  - url: https://github.com/jlevy/squares/issues/1318#issuecomment-8137345220
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n544-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n544-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
+    - result: n581-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n581-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
+    - result: n902-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n902-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
+    - result: n533-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n533-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
+    - result: n549-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n549-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
+    - result: n789-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n789-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
+    - result: n847-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n847-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
+    - result: n907-upper
+      id: T-556
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n907-upper
+      id: E-de-winter-1318-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 17 December 2026 from the issue body (think-tomy); it had no comment. The
     issue links the folder at the repository''s main branch and names no commit, release or digest. The
@@ -52857,7 +52943,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-27T07:02:39Z'
+  read_through: '2026-12-28T02:59:29Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -52986,6 +53072,38 @@ issues:
     - think-94pq
     corrects:
     - https://github.com/jlevy/squares/issues/1357#issuecomment-8074991262
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8137346339
+    date: '2026-12-28'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: n28-exact-value
+      id: E-n028-ffmeat-1357-lean-full-replay
+      status: confirmed
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: n28-uniqueness-and-stability
+      id: E-n028-ffmeat-1357-lean-full-replay
+      status: confirmed
+    - result: review-answers-v1-1-2026-12-26
+      id: T-465
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: review-answers-v1-1-2026-12-26
+      id: E-n028-ffmeat-1357-lean-full-replay
+      status: confirmed
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53355,7 +53473,8 @@ issues:
   title: 's(548) ≤ 23.870793243329 and s(693) ≤ 26.792544383367: smaller certified upper bounds'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Joost de Winter reports exactly certified packings at n = 548 and 693, each below the SquareMath
@@ -53365,7 +53484,7 @@ issues:
     a local numerical search added the last 7.7e-8 and 5.6e-7. It says Kaggle leaderboard entrants reached
     the same scores earlier, within 2e-12, with coordinates that are not public, makes no priority claim
     over them, and says GPT-6.3 Astra did the work.
-  read_through: '2026-12-23T15:43:28Z'
+  read_through: '2026-12-28T02:59:31Z'
   results:
   - key: n548-upper
     claim: s(548) <= 23.870793243329 (rounded up at 12 places), stated as 0.00065315 below the SquareMath
@@ -53409,6 +53528,29 @@ issues:
       status: reviewed
     beads:
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1359#issuecomment-8137346908
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n548-upper
+      id: T-557
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n548-upper
+      id: E-de-winter-1359-exact-feasibility
+      status: confirmed
+    - result: n693-upper
+      id: T-557
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n693-upper
+      id: E-de-winter-1359-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue links the folder at the repository''s main branch and names no commit. JoostdeWinter/square-packing
@@ -54092,7 +54234,8 @@ issues:
     smaller certified upper bounds'
   author: JoostdeWinter641
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account JoostdeWinter641 reports exactly certified packings at n = 593, 735, 924 and 925,
@@ -54103,7 +54246,7 @@ issues:
     by the issue. It says all four sides are level with the Kaggle per-puzzle leaderboard of 21 December
     2026 within 3e-11, where others reached them earlier with coordinates that are not public, makes no
     priority claim over them, and says Claude Opus 5.6 did the work.'
-  read_through: '2026-12-25T22:14:43Z'
+  read_through: '2026-12-28T02:59:34Z'
   results:
   - key: n593-upper
     claim: s(593) <= 24.815407554092 (rounded up at 12 places), stated as 0.00214987 below the SquareMath
@@ -54185,6 +54328,47 @@ issues:
     - result: n925-upper
     beads:
     - think-zp5u
+  - url: https://github.com/jlevy/squares/issues/1365#issuecomment-8137347932
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n593-upper
+      id: T-558
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n593-upper
+      id: E-de-winter-1365-exact-feasibility
+      status: confirmed
+    - result: n735-upper
+      id: T-558
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n735-upper
+      id: E-de-winter-1365-exact-feasibility
+      status: confirmed
+    - result: n924-upper
+      id: T-558
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n924-upper
+      id: E-de-winter-1365-exact-feasibility
+      status: confirmed
+    - result: n925-upper
+      id: T-558
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n925-upper
+      id: E-de-winter-1365-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue was opened by the GitHub account JoostdeWinter641 (user id 142662415), not by JoostdeWinter
@@ -54368,7 +54552,8 @@ issues:
     upper bounds'
   author: JoostdeWinter641
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account JoostdeWinter641 reports exactly certified packings at n = 464, 509 and 817, each
@@ -54378,7 +54563,7 @@ issues:
     the issue asks to keep. It says all three sides are level with the Kaggle per-puzzle leaderboard of
     21 December 2026 within 1e-10, where others reached them earlier with coordinates that are not public,
     makes no priority or optimality claim, and says GPT-6.3 Astra and Claude Opus 5.6 did the work.'
-  read_through: '2026-12-23T15:43:32Z'
+  read_through: '2026-12-28T02:59:37Z'
   results:
   - key: n464-upper
     claim: s(464) <= 21.976800836198 (rounded up at 12 places), stated as 0.00304157 below the SquareMath
@@ -54435,6 +54620,38 @@ issues:
       status: reviewed
     beads:
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1366#issuecomment-8137348816
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n464-upper
+      id: T-559
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n464-upper
+      id: E-de-winter-1366-exact-feasibility
+      status: confirmed
+    - result: n509-upper
+      id: T-559
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n509-upper
+      id: E-de-winter-1366-exact-feasibility
+      status: confirmed
+    - result: n817-upper
+      id: T-559
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n817-upper
+      id: E-de-winter-1366-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue was opened by the GitHub account JoostdeWinter641 (user id 142662415), not by JoostdeWinter
@@ -54565,7 +54782,8 @@ issues:
   title: 's(861) ≤ 29.795414630711: smaller certified upper bound'
   author: JoostdeWinter
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports an exactly certified packing of 861 squares, below the SquareMath
@@ -54575,7 +54793,7 @@ issues:
     the side is level with the Kaggle per-puzzle leaderboard, where Max Gridnev reached the score earlier,
     at all 12 printed decimals of the board of 21 December 2026, with coordinates that are not public,
     makes no priority or optimality claim, and says Claude Opus 5.6 did the work.'
-  read_through: '2026-12-23T15:43:34Z'
+  read_through: '2026-12-28T02:59:40Z'
   results:
   - key: n861-upper
     claim: s(861) <= 29.795414630711 (rounded up at 12 places), stated as 0.00071625 below the SquareMath
@@ -54604,6 +54822,20 @@ issues:
       status: reviewed
     beads:
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1367#issuecomment-8137349702
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n861-upper
+      id: T-560
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n861-upper
+      id: E-de-winter-1367-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue links the folder at the repository''s main branch and names no commit. JoostdeWinter/square-packing
@@ -54902,7 +55134,8 @@ issues:
   title: 's(n) verified upper bounds at 15 counts from refined public packings: registration request'
   author: cubres
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: The account cubres requests registration, with the credit name prvsiyan (Kaggle), of smaller
@@ -54915,7 +55148,7 @@ issues:
     score without public coordinates; and that Claude did the search and the certificates under human
     direction, part of the linear-programming code being by GPT-6.3 Astra. It claims no optimality and
     no priority.
-  read_through: '2026-12-23T15:43:36Z'
+  read_through: '2026-12-28T02:59:43Z'
   results:
   - key: upper-bounds-15-counts
     claim: 'Upper bounds at 15 counts, each side rounded up at 12 places: s(461) <= 21.930562608129, s(636)
@@ -54947,6 +55180,20 @@ issues:
       status: reviewed
     beads:
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1369#issuecomment-8137350712
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: upper-bounds-15-counts
+      id: T-561
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: upper-bounds-15-counts
+      id: E-prvsiyan-1369-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue was opened by the account cubres and gives the credit name prvsiyan (Kaggle); it
@@ -55125,7 +55372,8 @@ issues:
   title: 's(862) ≤ 29.812086455883: smaller certified upper bound'
   author: JoostdeWinter
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Joost de Winter reports an exactly certified packing of 862 squares, below the SquareMath value
@@ -55136,7 +55384,7 @@ issues:
     is level with the Kaggle per-puzzle leaderboard, where Kaggle teams reached the score earlier (29.812086455884
     on the board of 22 December 2026), with coordinates that are not public, makes no priority or optimality
     claim, and says Claude Opus 5.6 did the work.
-  read_through: '2026-12-23T15:43:38Z'
+  read_through: '2026-12-28T02:59:46Z'
   results:
   - key: n862-upper
     claim: s(862) <= 29.812086455883 (rounded up at 12 places), stated as 0.00998879 below the SquareMath
@@ -55166,6 +55414,20 @@ issues:
       status: reviewed
     beads:
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1370#issuecomment-8137351665
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n862-upper
+      id: T-562
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n862-upper
+      id: E-de-winter-1370-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue links the folder at the repository''s main branch and names no commit. JoostdeWinter/square-packing
@@ -55278,7 +55540,8 @@ issues:
   title: 's(932) ≤ 30.932447667953: smaller certified upper bound'
   author: JoostdeWinter
   opened: '2026-12-22'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Joost de Winter reports an exactly certified packing of 932 squares, below the SquareMath value
@@ -55289,7 +55552,7 @@ issues:
     with the Kaggle per-puzzle leaderboard, where Kaggle teams reached the score earlier (30.932447667954
     on the board of 22 December 2026), with coordinates that are not public, makes no priority or optimality
     claim, and says Claude Opus 5.6 did the work.
-  read_through: '2026-12-23T15:43:40Z'
+  read_through: '2026-12-28T02:59:49Z'
   results:
   - key: n932-upper
     claim: s(932) <= 30.932447667953 (rounded up at 12 places), stated as 0.00201387 below the SquareMath
@@ -55319,6 +55582,20 @@ issues:
       status: reviewed
     beads:
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1371#issuecomment-8137352696
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n932-upper
+      id: T-563
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n932-upper
+      id: E-de-winter-1371-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The issue links the folder at the repository''s main branch and names no commit. JoostdeWinter/square-packing
@@ -55514,7 +55791,8 @@ issues:
     lower bounds — registration request'
   author: ybkim95
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Yubin Kim (ybkim95) requests registration of three strict computer-assisted lower bounds,
@@ -55525,7 +55803,7 @@ issues:
     audit, feasibility controls and a Lean 4 file for the cover lemmas and the reduction. It builds on
     #1132, #1357 and #1363, says no independent human review has been performed, asks for the credit Yubin
     Kim (MIT), and says the work was developed with AI assistance (Antigravity / Gemini) under his direction.'
-  read_through: '2026-12-23T17:00:57Z'
+  read_through: '2026-12-28T02:59:52Z'
   results:
   - key: n29-lower-589-over-100
     claim: s(29) > 589/100 = 5.890, by an exact rational zero-gap alternating mark cover in a box dilated
@@ -55580,6 +55858,32 @@ issues:
       id: T-468
       verification: V0
       confirmation: C1
+  - url: https://github.com/jlevy/squares/issues/1373#issuecomment-8137353684
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n29-lower-589-over-100
+      id: T-468
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: superseded
+    - result: n41-lower-137-over-20
+      id: T-468
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: superseded
+    - result: n42-lower-69-over-10
+      id: T-468
+      verification: V0
+      confirmation: C1
+      status: reviewed
+      position: superseded
+    beads:
+    - think-l75h
+    - think-t99g
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: Yubin Kim (MIT), with the page https://ybkim95.github.io/. The
@@ -56423,7 +56727,8 @@ issues:
   title: 's(n) upper bounds at five counts from Astra arrangements: registration request'
   author: cubres
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account cubres requests registration of five exact upper bounds, at 603, 654, 707, 762
@@ -56436,7 +56741,7 @@ issues:
     that no record is claimed; and that the repository''s integer checker and this project''s packing-witness
     verify at 43b63f08 passed all five certificates over 1,269,517 pairs. Feasibility is claimed and optimality
     is not. The batch is offered under MIT, with the Apache 2.0 terms of the starting packings kept.'
-  read_through: '2026-12-23T16:01:07Z'
+  read_through: '2026-12-28T02:59:55Z'
   results:
   - key: upper-bounds-five-counts-astra
     claim: 'Upper bounds at five counts, each side rounded up at 12 places: s(603) <= 24.981007542938,
@@ -56475,6 +56780,20 @@ issues:
       status: reviewed
     beads:
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1390#issuecomment-8137354576
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: upper-bounds-five-counts-astra
+      id: T-564
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: upper-bounds-five-counts-astra
+      id: E-prvsiyan-1390-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-yzpv, lane-t1385); it had no
     comment. The issue was opened by the account cubres and gives the credit name prvsiyan (Kaggle), as
@@ -56657,7 +56976,8 @@ issues:
   title: Smaller certified upper bounds for 14 counts between 342 and 999
   author: JoostdeWinter
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Joost de Winter reports fourteen exactly certified packings, at 342, 371, 411, 417, 461, 462,
@@ -56668,7 +56988,7 @@ issues:
     He says Kaggle teams have shorter sides at all 14 counts without public coordinates, makes no priority
     or optimality claim, and says GPT-6.3 Astra did the work and Claude Opus 5.6 checked the certificates
     and prepared the folder.
-  read_through: '2026-12-23T17:01:31Z'
+  read_through: '2026-12-28T02:59:58Z'
   results:
   - key: upper-bounds-fourteen-counts
     claim: 'Upper bounds at 14 counts, each side rounded up at 12 places: s(342) <= 18.964037704964, s(371)
@@ -56695,6 +57015,20 @@ issues:
     kind: acknowledgement
     reported:
     - result: upper-bounds-fourteen-counts
+  - url: https://github.com/jlevy/squares/issues/1395#issuecomment-8137355612
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: upper-bounds-fourteen-counts
+      id: T-565
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: upper-bounds-fourteen-counts
+      id: E-de-winter-1395-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body and its one comment (think-a5ew, lane-t1385).
     The issue links https://github.com/JoostdeWinter/square-packing/tree/main/fourteen_packings_dec23,
@@ -56873,7 +57207,8 @@ issues:
   title: 's(k² − 8) = k for every integer k ≥ 24 (Lean 4): registration request'
   author: asa20261224
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account asa20261224 (credit name "asa.jp") reports s(k² − 8) = k for every integer k ≥
@@ -56884,7 +57219,7 @@ issues:
     retained or registered; the stage 4 review merged in pull request 1406 found no defect, and its addendum,
     merged in pull request 1413, replayed all 54 evaluations. Main holds only lower bounds below k for
     this family (T-458, T-462) and the grid at each count, so the claim contradicts nothing on main.'
-  read_through: '2026-12-26T01:11:16Z'
+  read_through: '2026-12-28T03:00:01Z'
   results:
   - key: exact-family-k2-minus-8-k24-onwards-lean
     claim: s(k² − 8) = k for every integer k ≥ 24, and so s(n) = k for every n with k² − 8 ≤ n ≤ k² (s(568)
@@ -56928,6 +57263,22 @@ issues:
     - think-bqrb
     corrects:
     - https://github.com/jlevy/squares/issues/1399#issuecomment-8071323486
+  - url: https://github.com/jlevy/squares/issues/1399#issuecomment-8137356590
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-family-k2-minus-8-k24-onwards-lean
+      id: T-540
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: exact-family-k2-minus-8-k24-onwards-lean
+      id: E-asa-1399-k2m8-lean-full-replay
+      status: confirmed
+    beads:
+    - think-bqrb
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-ddr6, lane-t1385); the issue
     had no comment and no label when read at 22:00Z, and this lane added the intake label. The reporter
@@ -57114,7 +57465,8 @@ issues:
     request'
   author: Tessera868
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account Tessera868 (credit name "Tessera, after Poojan Vachharajani, Joost de Winter,
@@ -57123,7 +57475,7 @@ issues:
     T-462, with exact rational checks in Python, OpenAI ChatGPT Dot and GPT-6.2 Astra disclosed. The material
     is one GitHub attachment, a zip with a stated SHA-256, and no repository or commit; this session could
     not fetch it. Triage is pending: nothing is retained, checked or registered.'
-  read_through: '2026-12-25T16:39:15Z'
+  read_through: '2026-12-28T03:00:05Z'
   results:
   - key: lower-bounds-1012-to-1015
     claim: Strict lower bounds s(1012) > 31.863002, s(1013) > 31.890696, s(1014) > 31.918333 and s(1015)
@@ -57163,6 +57515,31 @@ issues:
     reported:
     - result: lower-bounds-1012-to-1015
     - result: uniform-contraction-budgets
+    beads:
+    - think-kyu0
+  - url: https://github.com/jlevy/squares/issues/1402#issuecomment-8137357668
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: lower-bounds-1012-to-1015
+      id: T-544
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: lower-bounds-1012-to-1015
+      id: E-tessera-1402-contraction-proof
+      status: confirmed
+    - result: uniform-contraction-budgets
+      id: T-544
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: uniform-contraction-budgets
+      id: E-tessera-1402-contraction-proof
+      status: confirmed
     beads:
     - think-kyu0
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -57286,7 +57663,8 @@ issues:
   title: 'Exact value s(521) = 23 via a finite covering certificate: registration request'
   author: Tessera868
   opened: '2026-12-23'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account Tessera868 (credit name "Tessera, with the finite witness representation, checker,
@@ -57297,7 +57675,7 @@ issues:
     session could not fetch them. Triage is pending: nothing is retained or registered, and the claim
     is not checked, its witness unread; the stage 4 review merged in pull request 1411 audited the checker
     it names and found no defect. Main holds 22.9589 ≤ s(521) ≤ 23.'
-  read_through: '2026-12-26T01:11:19Z'
+  read_through: '2026-12-28T03:00:08Z'
   results:
   - key: n521-exact-value
     claim: 's(521) = 23 for unrestricted packing: the 23 by 23 grid above, and below a symmetric rational
@@ -57339,6 +57717,22 @@ issues:
     - think-quz9
     corrects:
     - https://github.com/jlevy/squares/issues/1405#issuecomment-8071325417
+  - url: https://github.com/jlevy/squares/issues/1405#issuecomment-8137358749
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n521-exact-value
+      id: T-542
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: n521-exact-value
+      id: E-tessera-1405-s521-replay
+      status: confirmed
+    beads:
+    - think-quz9
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body and its one comment, the reporter''s
     own of 23:07:19Z (issuecomment-8012381595), which read_through is; the issue had no label when read
@@ -57637,7 +58031,8 @@ issues:
   title: Exact value s(476) = 22, the case k = 22 of s(k² − 8) = k
   author: JoostdeWinter
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports s(476) = 22, the case k = 22 of s(k² − 8) = k, by a table for side
@@ -57647,7 +58042,7 @@ issues:
     two named files exist at the pin with the stated SHA-256 values. Triage is pending: nothing is retained
     or registered; the stage 4 review merged in pull request 1419 ran the unmodified checker over the
     whole table to PROVED. Main holds 21.957 ≤ s(476) ≤ 22.'
-  read_through: '2026-12-26T01:11:22Z'
+  read_through: '2026-12-28T03:00:11Z'
   results:
   - key: n476-exact-value
     claim: 's(476) = 22 for freely rotated unit squares: the 22 by 22 grid without eight squares above,
@@ -57689,6 +58084,22 @@ issues:
     - think-5gtf
     corrects:
     - https://github.com/jlevy/squares/issues/1416#issuecomment-8071326441
+  - url: https://github.com/jlevy/squares/issues/1416#issuecomment-8137359800
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n476-exact-value
+      id: T-541
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: n476-exact-value
+      id: E-de-winter-1416-s476-replay
+      status: confirmed
+    beads:
+    - think-5gtf
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 24 December 2026 from the issue body (think-c1a0, lane-t1385); the issue
     had no comment and no label when read at 08:57Z, and this lane added the intake label. The reporter
@@ -57846,7 +58257,8 @@ issues:
   title: Smaller certified upper bounds for 17 counts between 342 and 975
   author: JoostdeWinter
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports seventeen exactly certified packings, at 342, 370, 405, 409, 461,
@@ -57856,7 +58268,7 @@ issues:
     per count with two offline checkers; GPT-6.3 Astra and Claude Opus 5.6 are disclosed. Every claim
     is below the standing side. Triage is pending: nothing is retained or registered; the stage 4 review
     merged in pull request 1423 verified all seventeen packings exactly.'
-  read_through: '2026-12-26T01:11:14Z'
+  read_through: '2026-12-28T03:00:15Z'
   results:
   - key: upper-bounds-seventeen-counts
     claim: 'Upper bounds at 17 counts, each side rounded up at 12 places: s(342) <= 18.962243983265, s(370)
@@ -57900,6 +58312,20 @@ issues:
     - think-d0nk
     corrects:
     - https://github.com/jlevy/squares/issues/1418#issuecomment-8071327436
+  - url: https://github.com/jlevy/squares/issues/1418#issuecomment-8137360941
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: upper-bounds-seventeen-counts
+      id: T-566
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: upper-bounds-seventeen-counts
+      id: E-de-winter-1418-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 24 December 2026 from the issue body (think-1lj1, lane-t1385); the issue
     had no comment and no label when read at 09:56Z, and this lane added the intake label. The issue links
@@ -58101,7 +58527,8 @@ issues:
   title: Larger lower bounds for seven counts between 775 and 1015
   author: JoostdeWinter
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports strict lower bounds at seven counts, 775, 832, 891, 951, 952, 1014
@@ -58112,7 +58539,7 @@ issues:
     which main has reviewed and replayed and not registered. Triage is pending: nothing is retained or
     registered; the stage 4 review merged in pull request 1431 found no defect, given the covering inequality
     of #1399.'
-  read_through: '2026-12-26T01:11:24Z'
+  read_through: '2026-12-28T03:00:19Z'
   results:
   - key: lower-bounds-seven-counts-strip-contraction
     claim: Strict lower bounds s(775) > 27.936310, s(832) > 28.948510, s(891) > 29.954990, s(951) > 30.918410,
@@ -58157,6 +58584,22 @@ issues:
     - think-pryh
     corrects:
     - https://github.com/jlevy/squares/issues/1421#issuecomment-8071328479
+  - url: https://github.com/jlevy/squares/issues/1421#issuecomment-8137362271
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: lower-bounds-seven-counts-strip-contraction
+      id: T-543
+      verification: V3
+      confirmation: C2
+      status: confirmed
+      position: current
+    - result: lower-bounds-seven-counts-strip-contraction
+      id: E-de-winter-1421-strip-proof
+      status: confirmed
+    beads:
+    - think-pryh
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 24 December 2026 from the issue body (think-usv6, lane-t1385); the issue
     had no comment and no label when read at 10:56Z, and this lane added the intake label. The issue links
@@ -58385,7 +58828,8 @@ issues:
   title: 'Exact value: s(k^2-8)=k for k = 19, 20, 21'
   author: Hakkush-07
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Hakan Karakuş reports three exact values, s(353) = 19, s(392) = 20 and s(433) = 21, the cases
@@ -58395,7 +58839,7 @@ issues:
     of Hakkush-07/square-packing at 182e923753df4b49286f67a5726b23400e8812ce; ChatGPT and Codex are disclosed.
     Main holds 18.971, 19.975 and 20.974 as lower bounds and the grid as upper bound, and no exact value
     at these counts. Triage is pending: nothing is retained, checked or registered.'
-  read_through: '2026-12-25T16:39:34Z'
+  read_through: '2026-12-28T03:00:22Z'
   results:
   - key: exact-s353-s392-s433
     claim: 's(353) = 19, s(392) = 20 and s(433) = 21, the cases k = 19, 20 and 21 of s(k² − 8) = k: lower
@@ -58420,6 +58864,19 @@ issues:
     kind: acknowledgement
     reported:
     - result: exact-s353-s392-s433
+    beads:
+    - think-6vw5
+  - url: https://github.com/jlevy/squares/issues/1424#issuecomment-8137363239
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-s353-s392-s433
+      id: T-546
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
     beads:
     - think-6vw5
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -58530,7 +58987,8 @@ issues:
   title: Five issues are waiting for zip files that the intake could not download
   author: JoostdeWinter
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: other
   triage: done
   summary: 'Joost de Winter lists six GitHub attachments of five other issues, #1279, #1402, #1405 (two
@@ -58540,7 +58998,7 @@ issues:
     in future. A comment of 25 December adds the attachment of #1443 to the list and asks that the files
     be downloaded by hand and passed to the intake. It reports no result of its own. Triage is pending
     and nothing is fetched.'
-  read_through: '2026-12-25T16:39:37Z'
+  read_through: '2026-12-28T03:00:31Z'
   results: []
   asks:
   - what: 'Read the six attachments the body lists, as the files of #1358 and #1362 were read, or download
@@ -58562,6 +59020,11 @@ issues:
     date: '2026-12-25'
     by: jlevy
     kind: acknowledgement
+    reported: []
+  - url: https://github.com/jlevy/squares/issues/1436#issuecomment-8137366419
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
     reported: []
   close_when: 'Each of the seven files, the body''s six and the one of #1443 its comment adds, is obtained
     or its disposition is recorded on its own issue, and a reply on GitHub says where contributors should
@@ -58803,7 +59266,8 @@ issues:
     request'
   author: mohsensbu-jpg
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Mohsen Karimi reports, in a preprint of 14 December 2026 (preprints.org 202612.1460, not peer-reviewed),
@@ -58819,7 +59283,7 @@ issues:
     a note on its implication for s(7), or where else. Main holds s(5) and the local rigidity of Göbel''s
     packing at fixed side, and says global uniqueness is not established. Triage is pending: both PDFs
     were refused, and nothing is retained, checked or registered.'
-  read_through: '2026-12-27T07:02:42Z'
+  read_through: '2026-12-28T03:00:34Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: 'Up to the symmetries of the container, the only optimal packing of five unit squares is Göbel''s:
@@ -58886,6 +59350,30 @@ issues:
     reported:
     - result: n5-uniqueness-and-alternative-proof
     - result: n5-one-page-proof-and-disk-theorem-all-radii
+    - result: seven-squares-golden-rectangle
+    beads:
+    - think-52j2
+  - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8137367354
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n5-uniqueness-and-alternative-proof
+      id: T-539
+      verification: V3
+      confirmation: C2
+      status: confirmed
+    - result: n5-uniqueness-and-alternative-proof
+      id: E-karimi-1440-n5-proof-audit
+      status: confirmed
+    - result: n5-one-page-proof-and-disk-theorem-all-radii
+      id: T-539
+      verification: V3
+      confirmation: C2
+      status: confirmed
+    - result: n5-one-page-proof-and-disk-theorem-all-radii
+      id: E-karimi-1440-n5-proof-audit
+      status: confirmed
     - result: seven-squares-golden-rectangle
     beads:
     - think-52j2
@@ -59108,7 +59596,8 @@ issues:
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports seven upper bounds, at 304, 334, 648, 755, 757, 929 and 992, from
@@ -59117,7 +59606,7 @@ issues:
     each below the standing side on main, with exact certificates and two verifiers in an attached archive.
     He asks that Nevska be credited and the 757 refinement recorded separately. The attachment answered
     HTTP 403. Triage is pending: nothing is retained, checked or registered.'
-  read_through: '2026-12-25T16:39:49Z'
+  read_through: '2026-12-28T03:00:37Z'
   results:
   - key: nevska-six-public-packings
     claim: 'Exact rational upper bounds from Nevska-Seven-Refined.zip at five beyond-horizon counts: s(334)
@@ -59161,6 +59650,38 @@ issues:
     - result: n757-refinement
     beads:
     - think-764l
+  - url: https://github.com/jlevy/squares/issues/1443#issuecomment-8137368325
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: nevska-six-public-packings
+      id: T-567
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: nevska-six-public-packings
+      id: E-dewever-1443-exact-feasibility
+      status: confirmed
+    - result: nevska-n304
+      id: T-575
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: nevska-n304
+      id: E-nevska-1443-n304-exact-feasibility
+      status: confirmed
+    - result: n757-refinement
+      id: T-567
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n757-refinement
+      id: E-dewever-1443-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225); the issue
     had no comment and no label when read at 06:30Z (it shows an update at 21:12:48Z on 24 December with
@@ -59252,7 +59773,8 @@ issues:
   title: 's(43) = 7, s(248) = 16 and s(521) = 23 in Lean 4 (v1.5.1): registration request'
   author: pj-mathematician
   opened: '2026-12-24'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Poojan Vachharajani reports three Lean 4 theorems, s(43) = 7, s(248) = 16 (the case k = 16
@@ -59263,7 +59785,7 @@ issues:
     Main holds no exact value at the three counts. The release is retained at its pin; s(43) = 7 and s(248)
     = 16 are registered as reported, T-530 and T-531 at V0/C0, with their replays held; s(521) = 23, which
     #1405 reported first, waits on the owner for its order and kind.'
-  read_through: '2026-12-25T16:39:52Z'
+  read_through: '2026-12-28T03:00:40Z'
   results:
   - key: n43-exact-value-lean
     claim: 's(43) = 7, the Lean theorem SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7: 45 marks
@@ -59324,6 +59846,33 @@ issues:
     - result: n521-exact-value-lean
     beads:
     - think-quz9
+    - think-6r7x
+  - url: https://github.com/jlevy/squares/issues/1444#issuecomment-8137369430
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n43-exact-value-lean
+      id: T-530
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n248-exact-value-lean
+      id: T-531
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n521-exact-value-lean
+      id: T-545
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: second certificate
+    beads:
+    - think-smw7
+    - think-3xb4
     - think-6r7x
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-yf63, lane-a-1225); the issue
@@ -59620,7 +60169,8 @@ issues:
   title: 'Exact value: s(k^2-8)=k for k=17, 18'
   author: Hakkush-07
   opened: '2026-12-25'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Hakan Karakuş reports two exact values, s(281) = 17 and s(316) = 18, the cases k = 17 and
@@ -59630,7 +60180,7 @@ issues:
     of Hakkush-07/square-packing at eded2dcbab72b6fbb4a9354e29db55b1489490a9; ChatGPT and Codex are disclosed.
     Main holds 16.97 and 17.975 as lower bounds and the grid as upper bound, and no exact value at either
     count. Triage is pending: nothing is retained, checked or registered.'
-  read_through: '2026-12-25T16:39:58Z'
+  read_through: '2026-12-28T03:00:43Z'
   results:
   - key: exact-s281-s316
     claim: 's(281) = 17 and s(316) = 18, the cases k = 17 and 18 of s(k² − 8) = k: lower bounds equal
@@ -59657,6 +60207,19 @@ issues:
     - result: exact-s281-s316
     beads:
     - think-6vw5
+    - think-qpaz
+  - url: https://github.com/jlevy/squares/issues/1447#issuecomment-8137370619
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-s281-s316
+      id: T-547
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
     - think-qpaz
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-qpaz, lane-i-1225, under think-sy2r);
@@ -59805,7 +60368,8 @@ issues:
   title: 's(341) ≤ 18.936435544052: smaller certified upper bound'
   author: JoostdeWinter
   opened: '2026-12-25'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports a certified packing of 341 squares with side 18.936435544052, rounded
@@ -59814,7 +60378,7 @@ issues:
     and two integer checkers in n341/ of JoostdeWinter/square-packing. It ties within 4e-12 a Kaggle per-puzzle
     score whose coordinates are not public and which, by the issue, came first. Triage is pending: nothing
     is retained, checked or registered.'
-  read_through: '2026-12-25T16:40:01Z'
+  read_through: '2026-12-28T03:00:47Z'
   results:
   - key: n341-upper-bound
     claim: 's(341) ≤ 18.936435544052, rounded up at 12 places, by an exact rational packing of side 591763610751613/31250000000000
@@ -59839,6 +60403,20 @@ issues:
     - result: n341-upper-bound
     beads:
     - think-oz4f
+  - url: https://github.com/jlevy/squares/issues/1448#issuecomment-8137371760
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n341-upper-bound
+      id: T-568
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n341-upper-bound
+      id: E-de-winter-1448-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-oz4f, lane-i-1225, under think-sy2r);
     the issue had no comment and no label when read at 10:40Z, and this lane added the intake label. No
@@ -59929,7 +60507,8 @@ issues:
   title: 's(295) ≤ (17 + 13√2)/2 = 17.692388155426: smaller exact upper bound'
   author: JoostdeWinter641
   opened: '2026-12-25'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account JoostdeWinter641 reports an exact packing of 295 squares at side (17 + 13√2)/2
@@ -59939,7 +60518,7 @@ issues:
     It is 0.005655 below main''s side, T-370''s 17.6980429293570371, and ties a Kaggle per-puzzle score
     that, by the issue, came first and has no public coordinates. Triage is pending: nothing is retained,
     checked or registered.'
-  read_through: '2026-12-25T22:14:43Z'
+  read_through: '2026-12-28T03:00:50Z'
   results:
   - key: n295-upper-bound-q-sqrt2
     claim: s(295) ≤ (17 + 13√2)/2 = 17.692388155425117…, printed rounded up at 12 places as 17.692388155426,
@@ -59955,7 +60534,7 @@ issues:
     - E-de-winter-1449-n295-exact-feasibility
   asks:
   - what: Record JoostdeWinter641 and JoostdeWinter as one author, Joost de Winter
-    state: queued
+    state: done
     source: https://github.com/jlevy/squares/issues/1449#issuecomment-8075074426
     bead: think-9g32
     note: Whether the two accounts are recorded as one author is the owner's question; nothing is decided
@@ -59990,6 +60569,20 @@ issues:
     - think-bpb5
     - think-3gdu
     - think-9g32
+  - url: https://github.com/jlevy/squares/issues/1449#issuecomment-8137372946
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n295-upper-bound-q-sqrt2
+      id: T-574
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n295-upper-bound-q-sqrt2
+      id: E-de-winter-1449-n295-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-9g32, lane-k-1225b, under think-sy2r);
     the issue had no comment and no label when read at 16:40Z, and this lane added the intake label at
@@ -60102,7 +60695,8 @@ issues:
   title: 's(k² − 9) = k for every integer k ≥ 34 (Lean 4): registration request'
   author: asa20261224
   opened: '2026-12-25'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'The account asa20261224 (credit name "asa.jp") reports s(k² − 9) = k for every integer k ≥
@@ -60115,7 +60709,7 @@ issues:
     to every k ≥ 32 at fe374ed5898eb224bfd5237345328c46210ced64, with the new single sides s(1015) = 32,
     at a count of the published partition, and s(1080) = 33, and adds a computer-assisted limit of single
     covering measures. Triage is pending: nothing is retained, built or registered.'
-  read_through: '2026-12-27T07:02:44Z'
+  read_through: '2026-12-28T03:00:53Z'
   results:
   - key: exact-family-k2-minus-9-k34-onwards-lean
     claim: s(k² − 9) = k for every integer k ≥ 34, and so s(n) = k for every n with k² − 9 ≤ n ≤ k² (s(1147)
@@ -60186,6 +60780,30 @@ issues:
     - think-kyu0
     - think-pryh
     - think-6vw5
+  - url: https://github.com/jlevy/squares/issues/1450#issuecomment-8137373947
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: exact-family-k2-minus-9-k34-onwards-lean
+      id: T-548
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: exact-family-k2-minus-9-k32-onwards-lean
+      id: T-548
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: single-measure-cover-limits
+      id: T-549
+      verification: V0
+      confirmation: C0
+      status: recorded
+    beads:
+    - think-o9hf
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-o9hf, lane-k-1225b, under think-sy2r);
     the issue had no comment and no label when read at 16:40Z, and this lane added the intake label at
@@ -60406,7 +61024,8 @@ issues:
   title: 'Larger lower bound for 315: s(315) > 17.936279'
   author: JoostdeWinter
   opened: '2026-12-25'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Joost de Winter reports s(315) > 73467/4096 = 17.936279296875, a strict lower bound for every
@@ -60414,7 +61033,7 @@ issues:
     C program in integer arithmetic, in proofs/s315 of the folder three_lower_bounds_dec25 of JoostdeWinter/square-packing,
     with Gemini Neon, GPT-6.3 Astra and Claude Opus 5.6 disclosed. The folder is retained at 4d6eee8 (pull
     request 1451, think-jpdt); the bound is not registered.
-  read_through: '2026-12-25T22:14:44Z'
+  read_through: '2026-12-28T03:00:57Z'
   results:
   - key: s315-lower-bound
     claim: 's(315) > 73467/4096 = 17.936279296875, valid for all rotations: no 315 unit squares fit in
@@ -60443,6 +61062,20 @@ issues:
     - think-6vw5
     - think-jpdt
     - think-tx37
+  - url: https://github.com/jlevy/squares/issues/1453#issuecomment-8137375025
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: s315-lower-bound
+      id: T-535
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: s315-lower-bound
+      id: E-de-winter-1453-lower-replay
+      status: confirmed
   close_when: The record registers the bound or says why not, and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-jpdt, coord-1225, under think-sy2r);
     the issue had no comment and no label when read at 20:58Z, and this pass added the intake label at
@@ -60497,7 +61130,8 @@ issues:
   title: 'Eight raised lower bounds: n = 52, 53, 54, 56, 73, 88, 89 and 90'
   author: JoostdeWinter
   opened: '2026-12-25'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Joost de Winter reports s(n) ≥ L at n = 52, 53, 54, 56, 73, 88, 89 and 90, above T-440's bounds
@@ -60505,7 +61139,7 @@ issues:
     integer program and optionally by a second one, in the folder lower_bounds_dec22_lines of JoostdeWinter/square-packing,
     with Claude Opus 5.6 named for the work and GPT-6.3 Astra for the method and the second program. The
     bounds are not registered.
-  read_through: '2026-12-26T01:11:06Z'
+  read_through: '2026-12-28T03:00:59Z'
   results:
   - key: lower-bounds-52-to-90
     claim: 's(52) ≥ 7.59788518, s(53) ≥ 7.67599426, s(54) ≥ 7.73856132, s(56) ≥ 7.8612148, s(73) ≥ 8.89284678,
@@ -60537,6 +61171,20 @@ issues:
     - think-6vw5
     - think-md5c
     - think-0u6g
+  - url: https://github.com/jlevy/squares/issues/1454#issuecomment-8137375992
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: lower-bounds-52-to-90
+      id: T-534
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: lower-bounds-52-to-90
+      id: E-de-winter-1454-lower-replay
+      status: confirmed
   close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-md5c, lane-o-1225b, under think-sy2r
     and coord-1225). The issue had no comment when read at 22:29:41Z, and coord-1225 added the intake
@@ -60617,7 +61265,8 @@ issues:
   title: Smaller certified upper bounds for 704, 759 and 966
   author: JoostdeWinter
   opened: '2026-12-25'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports exact rational packings of 704, 759 and 966 squares, each with a side
@@ -60631,7 +61280,7 @@ issues:
     December replaces the three packings with shorter ones in the same folder at a later commit, bf0abe9,
     states s(704) ≤ 26.954730210327, s(759) ≤ 27.964510886106 and s(966) ≤ 31.562661445573, says jazivxt''s
     public packing of 704 of the same day has the same side to within 1e-11, and corrects the Kaggle teams.'
-  read_through: '2026-12-27T07:02:47Z'
+  read_through: '2026-12-28T03:01:02Z'
   results:
   - key: n704-upper-bound
     claim: s(704) ≤ 26.955486382570, rounded up at 12 places, by an exact rational packing of side 269554863825697452091/10^19
@@ -60699,6 +61348,38 @@ issues:
     beads:
     - think-yvvo
     - think-d0nk
+  - url: https://github.com/jlevy/squares/issues/1455#issuecomment-8137377020
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n704-upper-bound
+      id: T-569
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n704-upper-bound
+      id: E-de-winter-1455-exact-feasibility
+      status: confirmed
+    - result: n759-upper-bound
+      id: T-569
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n759-upper-bound
+      id: E-de-winter-1455-exact-feasibility
+      status: confirmed
+    - result: n966-upper-bound
+      id: T-569
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n966-upper-bound
+      id: E-de-winter-1455-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 25 December 2026 from the issue body (think-yvvo, lane-p-1225b, under think-sy2r);
     the issue had no comment when read at 22:38Z, and coord-1225 had added the intake label at 22:37:16Z.
@@ -60945,7 +61626,8 @@ issues:
   title: Smaller certified upper bounds for 378, 412, 413 and 547
   author: JoostdeWinter
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports exact rational packings of 378, 412, 413 and 547 squares, each with
@@ -60957,7 +61639,7 @@ issues:
     packings, and it says no public packing served as a starting point. The Kaggle per-puzzle leaderboard
     lists a shorter side at all four counts, whose coordinates the author did not find. Triage is pending:
     nothing is retained, checked or registered.'
-  read_through: '2026-12-27T07:02:50Z'
+  read_through: '2026-12-28T03:01:06Z'
   results:
   - key: n378-upper-bound
     claim: s(378) ≤ 19.919205982213, rounded up at 12 places, by an exact rational packing of side 1991920598221286908825/10^20
@@ -61026,6 +61708,47 @@ issues:
     - result: n547-upper-bound
     beads:
     - think-1img
+  - url: https://github.com/jlevy/squares/issues/1458#issuecomment-8137378052
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n378-upper-bound
+      id: T-570
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n378-upper-bound
+      id: E-de-winter-1458-exact-feasibility
+      status: confirmed
+    - result: n412-upper-bound
+      id: T-570
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n412-upper-bound
+      id: E-de-winter-1458-exact-feasibility
+      status: confirmed
+    - result: n413-upper-bound
+      id: T-570
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n413-upper-bound
+      id: E-de-winter-1458-exact-feasibility
+      status: confirmed
+    - result: n547-upper-bound
+      id: T-570
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n547-upper-bound
+      id: E-de-winter-1458-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 27 December 2026 from the issue body (think-1img, lane-q-1227, under think-sy2r);
     the issue had no comment and no label when read at 01:57Z, and this lane added the intake label at
@@ -61164,7 +61887,8 @@ issues:
   title: Smaller certified upper bounds for 342, 457, 553, 602, 653 and 802
   author: JoostdeWinter
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports exact rational packings of 342, 457, 553, 602, 653 and 802 squares,
@@ -61177,7 +61901,7 @@ issues:
     with layers of squares removed. Claude Opus 5.6 is disclosed as having found 342, 553, 602 and 653,
     and GPT-6.3 Astra 457 and 802, with a solver containing code by Evan Daniel. Triage is pending: nothing
     is retained, checked or registered.'
-  read_through: '2026-12-27T07:02:52Z'
+  read_through: '2026-12-28T03:01:09Z'
   results:
   - key: n342-upper-bound
     claim: 's(342) ≤ 18.962240682144, rounded up at 12 places, by an exact rational packing of side 189622406821435109518/10^19
@@ -61270,6 +61994,65 @@ issues:
     - result: n802-upper-bound
     beads:
     - think-hrj5
+  - url: https://github.com/jlevy/squares/issues/1459#issuecomment-8137379100
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n342-upper-bound
+      id: T-571
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n342-upper-bound
+      id: E-de-winter-1459-exact-feasibility
+      status: confirmed
+    - result: n457-upper-bound
+      id: T-571
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n457-upper-bound
+      id: E-de-winter-1459-exact-feasibility
+      status: confirmed
+    - result: n553-upper-bound
+      id: T-571
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n553-upper-bound
+      id: E-de-winter-1459-exact-feasibility
+      status: confirmed
+    - result: n602-upper-bound
+      id: T-571
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n602-upper-bound
+      id: E-de-winter-1459-exact-feasibility
+      status: confirmed
+    - result: n653-upper-bound
+      id: T-571
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n653-upper-bound
+      id: E-de-winter-1459-exact-feasibility
+      status: confirmed
+    - result: n802-upper-bound
+      id: T-571
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n802-upper-bound
+      id: E-de-winter-1459-exact-feasibility
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 27 December 2026 from the issue body (think-hrj5, lane-q-1227, under think-sy2r);
     the issue had no comment and no label when read at 01:57Z, and this lane added the intake label at
@@ -61633,7 +62416,8 @@ issues:
   title: 673 raised lower bounds between n = 102 and n = 1000
   author: JoostdeWinter
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Joost de Winter reports lower bounds s(n) ≥ L at 673 counts from 102 to 1000, each above the
@@ -61641,7 +62425,7 @@ issues:
     patterns that repeat along the walls and give 513 of the bounds by whole periods, checked by one exact
     integer program, in the folder lower_bounds_dec26_walls of JoostdeWinter/square-packing at d195a28736859a7d4ecf3ee71029f51f2d2808e1
     (MIT), with Claude Opus 5.6 named for the work. Triage is pending: nothing is retained, run or registered.'
-  read_through: '2026-12-27T07:02:58Z'
+  read_through: '2026-12-28T03:01:11Z'
   results:
   - key: lower-bounds-673-counts-102-to-1000
     claim: 's(n) ≥ L at 673 counts, 147 from 102 to 315 and 526 from 327 to 1000, with the sides bounds.csv
@@ -61673,6 +62457,19 @@ issues:
     - result: lower-bounds-673-counts-102-to-1000
     beads:
     - think-6vw5
+    - think-rgn5
+  - url: https://github.com/jlevy/squares/issues/1461#issuecomment-8137380055
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: lower-bounds-673-counts-102-to-1000
+      id: T-550
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: pending adoption
+    beads:
     - think-rgn5
   close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
   notes: 'Entered at triage on 27 December 2026 from the issue body (think-rgn5, lane-r-1227, under think-sy2r
@@ -61790,7 +62587,8 @@ issues:
   title: 's(40) = 4 + 2√2, Lean 4 proof of optimality of Göbel''s packing: registration request'
   author: FFMeat
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'FFMeat reports s(40) = 4 + 2√2 = 6.8284271247..., that Frits Göbel''s 1979 packing of 40 unit
@@ -61802,7 +62600,7 @@ issues:
     claims neither uniqueness nor an outside review, asks to keep Göbel''s credit, and says AI systems
     produced the argument, code, checks and text under FFMeat''s direction. Triage is pending: nothing
     is retained, built or registered.'
-  read_through: '2026-12-27T07:03:00Z'
+  read_through: '2026-12-28T03:01:14Z'
   results:
   - key: n40-exact-value
     claim: 's(40) = 4 + 2√2 = 6.8284271247...: Frits Göbel''s 1979 packing of 40 unit squares is optimal,
@@ -61826,6 +62624,19 @@ issues:
     kind: acknowledgement
     reported:
     - result: n40-exact-value
+    beads:
+    - think-ccbc
+  - url: https://github.com/jlevy/squares/issues/1462#issuecomment-8137380975
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n40-exact-value
+      id: T-551
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
     beads:
     - think-ccbc
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -61916,7 +62727,8 @@ issues:
   title: 's(29) = 5.93383346267692…, Lean 4 proof that the known packing is optimal: registration request'
   author: FFMeat
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'FFMeat reports that s(29) is the side of the known packing of 29 unit squares, Thomas Schadt''s
@@ -61929,7 +62741,7 @@ issues:
     ones, the second of about 215 processor hours on three machines, claims neither uniqueness nor an
     outside review, and says AI systems produced the argument, code, checks and text under FFMeat''s direction.
     Triage is pending: nothing is retained, built or registered.'
-  read_through: '2026-12-27T07:03:03Z'
+  read_through: '2026-12-28T03:01:17Z'
   results:
   - key: n29-exact-value
     claim: 's(29) is the side s of the known packing of 29 unit squares, given by its exact contact equations,
@@ -61954,6 +62766,19 @@ issues:
     kind: acknowledgement
     reported:
     - result: n29-exact-value
+    beads:
+    - think-cptn
+  - url: https://github.com/jlevy/squares/issues/1463#issuecomment-8137381936
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n29-exact-value
+      id: T-552
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
     beads:
     - think-cptn
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -62054,7 +62879,8 @@ issues:
     request'
   author: Kleddamag
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Marc Leonard Overbeck (Kleddamag) reports two Lean 4 theorems at n = 17 in Kleddamag/seventeen-squares-lean
@@ -62064,7 +62890,7 @@ issues:
     on the three standard axioms; he asks for registration as an additional formalization, beside T-417
     and T-418, with no priority claim. Held: the record''s intake at n = 17 is under the owner''s standing
     hold of 13 October 2026 (think-x4v4), so nothing is imported, retained, built, checked or registered.'
-  read_through: '2026-12-27T08:10:07Z'
+  read_through: '2026-12-28T03:01:20Z'
   results:
   - key: n17-optimality-lean
     claim: The least side of a square holding 17 independently rotated closed unit squares with disjoint
@@ -62101,6 +62927,29 @@ issues:
     beads:
     - think-x4v4
     - think-pprr
+  - url: https://github.com/jlevy/squares/issues/1464#issuecomment-8137382904
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n17-optimality-lean
+      id: T-537
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: second certificate
+    - result: n17-optimality-lean
+      id: E-kleddamag-1464-n17-lean-replay
+      status: confirmed
+    - result: n17-all-optimal-packings-lean
+      id: T-537
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: second certificate
+    - result: n17-all-optimal-packings-lean
+      id: E-kleddamag-1464-n17-lean-replay
+      status: confirmed
   close_when: The n = 17 intake resumes, the record gives the disposition, and a reply records it on GitHub.
   notes: 'Entered on 27 December 2026 from the issue body (think-pprr, lane-s-1227, under think-sy2r)
     and held, as the record holds every n = 17 report since the owner''s hold of 13 October 2026 (think-x4v4,
@@ -62168,7 +63017,8 @@ issues:
   title: 's(19) = 3 + 4√2/3 in Lean 4 without native_decide: registration request'
   author: Kleddamag
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Marc Leonard Overbeck (Kleddamag) reports s(19) = 3 + 4√2/3, Robert Wainwright''s 1979 packing
@@ -62178,7 +63028,7 @@ issues:
     he asks for registration as an additional formalization beside T-194 and T-436, with no priority claim.
     The record holds the value as T-436, so the claim moves no bound. Triage is pending: nothing is retained,
     built or registered.'
-  read_through: '2026-12-27T07:03:08Z'
+  read_through: '2026-12-28T03:01:24Z'
   results:
   - key: n19-lean-kernel-checked
     claim: 's(19) = 3 + 4√2/3: the least side admitting nineteen independently rotated closed unit squares
@@ -62203,6 +63053,20 @@ issues:
     - result: n19-lean-kernel-checked
     beads:
     - think-qvw8
+  - url: https://github.com/jlevy/squares/issues/1465#issuecomment-8137384204
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n19-lean-kernel-checked
+      id: T-538
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: second certificate
+    - result: n19-lean-kernel-checked
+      id: E-kleddamag-1465-n19-lean-replay
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 27 December 2026 from the issue body (think-qvw8, lane-s-1227, under think-sy2r);
     the issue had no comment and no label when read at 01:57Z, and this lane added the intake label at
@@ -62292,7 +63156,8 @@ issues:
   title: 's(42) ≥ 6.94 and s(41) ≥ 6.90: computer-assisted lower bounds: registration request'
   author: ender-bailey
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Ender Bailey reports s(42) ≥ 6.94 and s(41) ≥ 6.90, and in a comment three hours later s(42)
@@ -62301,7 +63166,7 @@ issues:
     in floating point with a safety margin, in ender-bailey/square-packing-results at 7780952924a220e965e23cc7fabf70193699a4f8
     and 2f6a42edcf2ed01d38cdf53ca69198f3494ab9f8 (MIT), with Claude Opus 5.6 disclosed as having written
     the programs, run them and written the text. Triage is pending: nothing is retained, run or registered.'
-  read_through: '2026-12-27T07:03:11Z'
+  read_through: '2026-12-28T03:01:27Z'
   results:
   - key: s42-lower-bound-6.95
     claim: 's(42) ≥ 6.95 for unit squares rotated freely: 45 marks are placed so that every unit square
@@ -62351,6 +63216,31 @@ issues:
     - result: s42-lower-bound-6.94
     beads:
     - think-6vw5
+    - think-qnhe
+  - url: https://github.com/jlevy/squares/issues/1466#issuecomment-8137385226
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: s42-lower-bound-6.95
+      id: T-553
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: s41-lower-bound-6.90
+      id: T-553
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: s42-lower-bound-6.94
+      id: T-553
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
     - think-qnhe
   close_when: The record registers the bounds or says why not, and a reply records it on GitHub.
   notes: 'Entered at triage on 27 December 2026 from the issue body and the author''s comment of 22:40:00Z
@@ -62452,7 +63342,8 @@ issues:
   title: 's(72) ≤ 8.999562863581, below the grid: registration request'
   author: ender-bailey
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Ender Bailey reports an exact rational packing of 72 unit squares, 33 of them turned, at side
@@ -62467,7 +63358,7 @@ issues:
     regularization of it, 3.684e-14 smaller, is registered the same day as T-533, and the adoption of
     28 December moves the house to it, the packing keeping Bailey''s credit (think-vaoh). The Lean project
     was not built.'
-  read_through: '2026-12-27T22:37:14Z'
+  read_through: '2026-12-28T03:01:30Z'
   results:
   - key: n72-upper-bound
     claim: s(72) ≤ 8.999562863581, rounded up at 12 places, by an exact rational packing of side 89995628635800467964949993500516855554773/10^40
@@ -62523,205 +63414,55 @@ issues:
     - result: n72-lean-statement
     beads:
     - think-u0z9
+  - url: https://github.com/jlevy/squares/issues/1467#issuecomment-8137386099
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n72-upper-bound
+      id: T-532
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n72-lean-statement
+      id: T-536
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n72-lean-statement
+      id: E-bailey-1467-n72-lean-replay
+      status: confirmed
   close_when: The intake record gives the disposition and a reply records it on GitHub.
-  notes: 'Entered at triage on 27 December 2026 from the issue body and its four comments, the latest
-    of 22:40:34Z (think-307l, lane-t-1227, under think-sy2r); the issue had no label when read at 01:57:48Z,
-    and this lane added the intake label at 02:17:51Z. No case label exists for n = 72, and none was made.
-    The account ender-bailey (user id 280516493, author association NONE) is Ender Bailey, by the issue''s
-    credit line and the source''s LICENSE; #1466, his issue of three seconds earlier on s(41) and s(42),
-    is think-qnhe''s. He closed this issue at 21:15:56Z and reopened it at 22:36:55Z, after a comment
-    by JoostdeWinter641 at 22:09:01Z asked "Did you close this issue by accident?".
+  notes: |
+    Entered at triage on 27 December 2026 from the issue body and its four comments, the latest of 22:40:34Z (think-307l, lane-t-1227, under think-sy2r); the issue had no label when read at 01:57:48Z, and this lane added the intake label at 02:17:51Z. No case label exists for n = 72, and none was made. The account ender-bailey (user id 280516493, author association NONE) is Ender Bailey, by the issue's credit line and the source's LICENSE; #1466, his issue of three seconds earlier on s(41) and s(42), is think-qnhe's. He closed this issue at 21:15:56Z and reopened it at 22:36:55Z, after a comment by JoostdeWinter641 at 22:09:01Z asked "Did you close this issue by accident?".
+    The issue, as stated and not checked. The claim and its certificate are those above: "This is an upper bound and not a claim that the packing is optimal." On checking: "Both checkers are exact and tested all 2,556 pairs", the author's own and this repository's check_rational_witness_independent.py, which "accepts the witness file and rejects a damaged copy"; "No code. Both read the same coordinates." Not done: "A balance of contact forces, in floating point only, suggests that this arrangement cannot shrink to first order. A different arrangement may be shorter." Lineage and credit: "The packing was made by shrinking Joost de Winter's packing of 90 squares (JoostdeWinter/square-packing, `n90`, MIT licence, copyright 2026 Joost de Winter). That one improves T-303 by jazivxt, which was built from a crop of de Winter's packing of 157. Please keep this credit." Credit name: "Ender Bailey using Claude Opus 5.6". AI assistance: "Claude Opus 5.6 (Anthropic) did the search, the checks and this text, in a project of Ender Bailey. De Winter's search for the 90 used GPT-6.1 Sol Max and Claude Fable 5.2."
+    The comments. Joost de Winter (20:12:40Z) congratulates the author and says "Claude Opus 5.6 checked your coordinates for me with a separately written exact program: all 72 squares are inside, and none of the 2,556 pairs overlap"; no program or receipt is attached. Ender Bailey (21:15:52Z): "A very cool find indeed!" JoostdeWinter641 (22:09:01Z) asks whether the close was an accident; who that account is stays the owner's question of #1365 and #1449, and this read decides nothing on it. Ender Bailey (22:40:34Z) adds the Lean statement at 50b18cd, the result n72-lean-statement: its trusted base is Lean's kernel with the three axioms and Sq26.Packs, "Nobody outside our project has reviewed the Lean files", it credits Michael Lingzhi Li's definition (MIT) and notes chelokot's Square Packing Archive, "The proof was written by Claude Opus 5.6 in a project of Ender Bailey."
+    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at 02:01:16Z on 27 December 2026. The issue names 7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z, "Bounds for 41 and 42 unit squares, a packing of 72, and the programs to check them"); the comment names 50b18cdae2e1aac9221c0ec362d213eafeb172c5 (22:04:46Z, "Prove the packing of 72 unit squares in Lean"), which is the pin; the head when read was e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z on 27 December), by `git ls-remote` at 02:18:52Z. Every commit is Ender Bailey's, with no Co-Authored-By trailer. n072/ has the same Git blobs at all three. The packet packing/resources/web/bailey-1467-n72-upper-2026-12-26/ retains the two licences, the root README, n072.cert.json (27,612 bytes), n072_witness.yaml (136,029) and lean/ but packing_to_lean.py (five files), and pins the picture and the author's two programs by digest (bibliography key [Bailey issue 1467 n72 2026-12-26]). The commits past the pin add packings of 1,130 to 1,416 squares, which no issue reports (think-h7gv).
+    Against the record, as facts at 8df48af792. packing/frontier/n-072.md holds the 9 x 9 grid in both upper lanes (W-known-best-n072, E-kingbird-upper-register and E-basic-grid-upper), T-440's 8.83300629 in both lower lanes, and conjectured_optimum integer. Q-013 of open-questions.yaml asks for the last k with s(k^2 - k) = k among {4, 7, 8, 9}, and names s(72) < 9, k = 9, as the leading packing target on the upper side; the packing answers it at k = 9 if it stands. It gives nothing at another count: s(71) is already 8.94407155757032 or less, and a packing of 72 bounds no larger count. At 90 the house is T-338's (jazivxt, improved and refined by Joost de Winter, 9.9940387665828706), the packing the source says it shrinks; T-303 and T-304 are that lineage's earlier steps. Kind: a new packing at 72 by its source's account; whether it is a new arrangement or T-338's with 18 squares removed and the rest moved is what the review's identity measurement decides (think-ej2q).
+    The replay, as facts (27 December 2026, about 8 seconds of wall time in all, under `python -I`): packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py read n072.cert.json exactly and held its side to the issue's 8.999562863581. Both maintained exact routes, sqpack.witness.exact_verify and devtools.check_rational_witness_independent, in GMP rationals, accepted it over all 2,556 pairs, agreeing exactly on the least wall clearance, 0, and the least pair gap, about 6.76e-41, and refused a duplicated square and a square moved outside. All eleven rows of the six maintained sharp controls, at exact contact and 1e-30 past it, came out as expected on both routes (receipts/sharp-controls.json). The independent route accepted the source's witness as retained, whose side and 72 squares are the certificate's as sets of corners. The #1318 review's r1318_exact.py, at its frozen digest and on the certificate in its integer pin form, found it valid, with its two pair predicates agreeing on every pair, no touching pair, 20 corner contacts with a wall and the 12-place ceiling 8.999562863581. Receipts: receipts/exact-replay.json. No source program ran and the Lean project was not built. upper_bound_reports has no adapter for the source's format, so its certify and sharp-controls commands could not run on the packet (think-l4w2).
+    Stage 3 (27 December 2026, lane-t-1227): registered as T-532 (V3/C3, S3 drafted) with E-bailey-1467-n72-report, E-bailey-1467-n72-exact-feasibility and the coverage entry bailey-1467-n72-upper-2026-12-26. It is pending adoption: both upper lanes of packing/frontier/n-072.md keep the grid until the stage 4 review is accepted (think-ej2q), as the house rule requires of an adoption. The id was taken last, after main's T-531, and is provisional until it merges.
+    Pricing: the review is seconds of compute (think-ej2q); the Lean build is unpriced and needs a Mathlib cache (think-u0z9). Adoption waits on an accepted review; the lane's estimate of what it and the regularization would take at 72 is on think-307l. Credit follows the source and the attribution policy, as T-460's does: Ender Bailey, after Joost de Winter and jazivxt, with the model's part in the source's words. The owner's open credit questions on #1450 and #1455 ask a like question there, and think-307l records that their answer may bear on this one; nothing is decided here. The Lean statement is a reported formal proof of the same bound at its ceiling, recorded as evidence for it once built, by stage 3's rule for formal proofs.
+    Stage 4 (27 December 2026, lane-v-1227, think-ej2q): the blind review docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md accepts the certificate. Both exact routes agree exactly on the side, the least wall clearance 0 and the least pair gap, about 6.76e-41, and nine controls behave as planned on both routes. T-532 cites it. Of the 33 turned squares, 32 are turned by more than a degree and one by under 10^-3 degrees. The review's identity measurement finds 64 of the 72 squares, and 27 of the 32 tilted ones, within 0.1 of a square of T-338's packing of 90 under one reflection of the box. That informs the kind question and does not decide it, though the paragraph above said it would; the kind and the credit line stay the owner's (think-307l). Adoption is the next change, after think-l4w2's adapter.
+    Reader (27 December 2026, lane-w-1227, think-l4w2): devtools.upper_bound_reports reads the source's own n072/n072.cert.json through the bailey-cert-json adapter, which the packet's acquisition/report.json names, and its sharp-controls --check reproduces the retained receipt apart from the measured time. select_houses reads T-532's exact side at 72, 89995628635800467964949993500516855554773/10^40, and stages its adoption for the pass's next pull request under think-307l, as the house rule allows; the case record says so and keeps the grid until then. A reader for the source's corners witness is not written: this repository's loader refuses the witness for its missing claim block and its ids from 0, and its softschema line names no schema file (review F3). The packet's exact-certification receipt and frozen claim record were written on 27 December 2026 (certify, about 4 s, and check-claims --write, after review C1 of pull request 1469), so check, check-claims and register-plan pass on it.
+    The project's first reply of 27 December 2026, which reports the import (07:03:13Z, issuecomment-8114428542), posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge of pull request 1469, was verified (check_published_site, 11,085 of 11,085); read_through moves to it. Its text is `check_requests --draft 1467` as rendered on main at 738ae7d8c2, unedited. It gives the packing of 72 as T-532, confirmed at V3/C3, re-verified here by an independent implementation, and pending adoption on the frontier, the first reply to name it; and the Lean statement of the comment of 22:40:34Z as retained and not built, a formalization entry by the runbook's table whose registration beside T-532, rung once its build is checked, and credit are the owner's (think-u0z9). It links the stage 4 review and the case record for 72.
+    Adoption (27 December 2026, lane-y-1227, think-307l): T-532 is adopted as the house witness W-known-best-n072, in both upper lanes of packing/frontier/n-072.md, in place of the 9 x 9 grid, which the case held as its house until then; select_houses no longer stages 72. Its regularized view is grid-slack's at half a degree (regularize_grid_slack/3: 1 light, 2 uneven, 0 near-axis), admitted at row 10 and chosen over the vendored regularizer's, which ties the axis view; the receipts are in packing/cases/regularized_drawings/think-307l-2026-12-27/. The vendored regularizer's KKT solve, held at row 3, gives a rational view at side 1799912572716001991838837223701/(2 x 10^29), which both exact routes accept, 3.684e-14 below T-532's side and far beyond its contraction margin, so under option D (think-b0w5) it is a smaller packing and a new result. It is retained with those receipts and queued for registration on think-vaoh, and is not registered here; T-532 stays the house until then. Q-013 now lists k = 9 as proved false, by T-532. The credit line stays as registered, and whether the packing is a new arrangement or T-338's with 18 squares removed stays the owner's question; the Lean statement stays queued (think-u0z9). The acknowledgement above names T-532 as pending adoption, so a follow-up reply is owed once this is on main.
+    Registration of the smaller packing (27 December 2026, lane-ac-1227 and lane-ad-1227, think-vaoh): the row 3 view is registered as T-533, s(72) <= 1799912572716001991838837223701/(2 x 10^29), 8.9995628635800100 at 16 places and 8.999562863581 at 12, the same 12-place print as T-532, by devtools.register_candidates (batch think-vaoh-2026-12-27, the T-341 path), whose certificate is the run's regularize.cert, retained under packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes accept it on the replay, and the producing run's report records the half-angle area check accepting it (outputs.solved.routes.half_angle in its report.json.gz under packing/cases/regularized_drawings/think-307l-2026-12-27/), at V3/C3, S1; the confirming review is the import lane's own, not blind (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md), and its stage 4 review, separately prompted, source-only and at maximum reasoning, accepts it with minor changes and is listed first in T-533's reviews as adversarial (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, its programs under the batch's stage4-review/). T-532 shrunk to first contact gains 6.281e-40, so by option D the gain is new, and 73's ceiling is the grid, so it does not follow by monotonicity. It is one to one with T-532 under the identity, moving two squares beyond 1e-3, so the packing keeps Ender Bailey's credit and the regularization is the project's, with Evan Daniel's method (MIT); the bibliography key is [squares project regularized n72 2026-12-27]. The house at 72 moves to it by the house rule in the pass's next pull request, the adoption of 28 December 2026 (think-vaoh), staged in select_houses.PENDING_ADOPTION: the adoption of 27 December moved 72 to T-532, and a day's archive holds one prior state a count. T-532 stays the house until then. The follow-up reply owed above should name the house the frontier holds when it is posted.
+    The follow-up reply of 27 December 2026 (17:29:48Z, issuecomment-8126249820), posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 0405d388ba, the merge of pull request 1471, was verified (check_published_site, 11,086 of 11,086); read_through moves to it. Its text is `check_requests --draft 1467` as rendered on main at 0405d388ba, unedited. It corrects the first reply's position for T-532 from pending adoption to current, the house at 72 since that merge, and keeps the Lean statement as retained and not built (think-u0z9). It does not name the smaller packing registered beside T-532, which was not on main when it was posted; the reply after the adoption of 28 December 2026 names it. think-307l closed with this reply, after its two open children, the Lean build check and the witness reader (think-u0z9, think-fqr1), moved under think-sy2r; the answer bead moves to think-vaoh, which owns that adoption and the reply after it.
 
-    The issue, as stated and not checked. The claim and its certificate are those above: "This is an upper
-    bound and not a claim that the packing is optimal." On checking: "Both checkers are exact and tested
-    all 2,556 pairs", the author''s own and this repository''s check_rational_witness_independent.py,
-    which "accepts the witness file and rejects a damaged copy"; "No code. Both read the same coordinates."
-    Not done: "A balance of contact forces, in floating point only, suggests that this arrangement cannot
-    shrink to first order. A different arrangement may be shorter." Lineage and credit: "The packing was
-    made by shrinking Joost de Winter''s packing of 90 squares (JoostdeWinter/square-packing, `n90`, MIT
-    licence, copyright 2026 Joost de Winter). That one improves T-303 by jazivxt, which was built from
-    a crop of de Winter''s packing of 157. Please keep this credit." Credit name: "Ender Bailey using
-    Claude Opus 5.6". AI assistance: "Claude Opus 5.6 (Anthropic) did the search, the checks and this
-    text, in a project of Ender Bailey. De Winter''s search for the 90 used GPT-6.1 Sol Max and Claude
-    Fable 5.2."
+    2026-12-27 (Wave 6 PR 1, think-752p): built lean/N072.lean under Lean 4.36.0 and ran leanchecker N072 (standard axioms only, zero native_decide); registered as T-536 (V3/C3, S3).
 
-    The comments. Joost de Winter (20:12:40Z) congratulates the author and says "Claude Opus 5.6 checked
-    your coordinates for me with a separately written exact program: all 72 squares are inside, and none
-    of the 2,556 pairs overlap"; no program or receipt is attached. Ender Bailey (21:15:52Z): "A very
-    cool find indeed!" JoostdeWinter641 (22:09:01Z) asks whether the close was an accident; who that account
-    is stays the owner''s question of #1365 and #1449, and this read decides nothing on it. Ender Bailey
-    (22:40:34Z) adds the Lean statement at 50b18cd, the result n72-lean-statement: its trusted base is
-    Lean''s kernel with the three axioms and Sq26.Packs, "Nobody outside our project has reviewed the
-    Lean files", it credits Michael Lingzhi Li''s definition (MIT) and notes chelokot''s Square Packing
-    Archive, "The proof was written by Claude Opus 5.6 in a project of Ender Bailey."
+    Added on 28 December 2026 (lane-ak-1228, under think-sy2r and coord-1225): the comment of 22:37:14Z on 27 December (issuecomment-8132217214) by Fivebee2, a third party (author association NONE), read that day; read_through moves to it. It reads in full: "It's still showing as the grid on the website". It is a question about the site and reports no result: it names no page, count or side and attaches nothing, so no result is mapped from it, and no ask is entered, since an ask is the author's alone. Against the record, as facts: main has held T-532, Bailey's packing, as the house at 72 since the merge of pull request 1471, as the follow-up reply of 17:29:48Z says, and think-vaoh's notes record that at about 01:55Z on 28 December every page checked showed T-532's packing at 72 and not the grid (cases/72.html, the atlas and home page tiles, atlas/regularized/n-72.svg and atlas/house/n-72.svg, served with cache-control max-age=600), so the report was not reproduced. No reply was drafted for it here: Wave 6's stage 7 reply of 03:01:30Z on 28 December (issuecomment-8137386099, think-752p, below) answered it, naming the pages that serve Bailey's packing, advising a hard refresh and noting that the posters stay the dated edition of 14 December until the next poster cut, and it closed the issue. No result, rung, bead or reply of this entry changes.
 
-    The pin, as facts, from a clone made without a checkout (`--filter=blob:none`) at 02:01:16Z on 27
-    December 2026. The issue names 7780952924a220e965e23cc7fabf70193699a4f8 (19:08:33Z, "Bounds for 41
-    and 42 unit squares, a packing of 72, and the programs to check them"); the comment names 50b18cdae2e1aac9221c0ec362d213eafeb172c5
-    (22:04:46Z, "Prove the packing of 72 unit squares in Lean"), which is the pin; the head when read
-    was e4e32a3b50491c4c97e8a3d0a6e12cda2799ec07 (01:52:40Z on 27 December), by `git ls-remote` at 02:18:52Z.
-    Every commit is Ender Bailey''s, with no Co-Authored-By trailer. n072/ has the same Git blobs at all
-    three. The packet packing/resources/web/bailey-1467-n72-upper-2026-12-26/ retains the two licences,
-    the root README, n072.cert.json (27,612 bytes), n072_witness.yaml (136,029) and lean/ but packing_to_lean.py
-    (five files), and pins the picture and the author''s two programs by digest (bibliography key [Bailey
-    issue 1467 n72 2026-12-26]). The commits past the pin add packings of 1,130 to 1,416 squares, which
-    no issue reports (think-h7gv).
+    2026-12-28 (Stage 7, think-752p): read Fivebee2's comment of 2026-12-27T22:37:14Z (issuecomment-8132217214) and confirmed live n = 72 case/atlas/frontier/workbench views serve Bailey's tilted packing.
 
-    Against the record, as facts at 8df48af792. packing/frontier/n-072.md holds the 9 x 9 grid in both
-    upper lanes (W-known-best-n072, E-kingbird-upper-register and E-basic-grid-upper), T-440''s 8.83300629
-    in both lower lanes, and conjectured_optimum integer. Q-013 of open-questions.yaml asks for the last
-    k with s(k^2 - k) = k among {4, 7, 8, 9}, and names s(72) < 9, k = 9, as the leading packing target
-    on the upper side; the packing answers it at k = 9 if it stands. It gives nothing at another count:
-    s(71) is already 8.94407155757032 or less, and a packing of 72 bounds no larger count. At 90 the house
-    is T-338''s (jazivxt, improved and refined by Joost de Winter, 9.9940387665828706), the packing the
-    source says it shrinks; T-303 and T-304 are that lineage''s earlier steps. Kind: a new packing at
-    72 by its source''s account; whether it is a new arrangement or T-338''s with 18 squares removed and
-    the rest moved is what the review''s identity measurement decides (think-ej2q).
-
-    The replay, as facts (27 December 2026, about 8 seconds of wall time in all, under `python -I`): packing/resources/web/bailey-1467-n72-upper-2026-12-26/replay/r1467_replay.py
-    read n072.cert.json exactly and held its side to the issue''s 8.999562863581. Both maintained exact
-    routes, sqpack.witness.exact_verify and devtools.check_rational_witness_independent, in GMP rationals,
-    accepted it over all 2,556 pairs, agreeing exactly on the least wall clearance, 0, and the least pair
-    gap, about 6.76e-41, and refused a duplicated square and a square moved outside. All eleven rows of
-    the six maintained sharp controls, at exact contact and 1e-30 past it, came out as expected on both
-    routes (receipts/sharp-controls.json). The independent route accepted the source''s witness as retained,
-    whose side and 72 squares are the certificate''s as sets of corners. The #1318 review''s r1318_exact.py,
-    at its frozen digest and on the certificate in its integer pin form, found it valid, with its two
-    pair predicates agreeing on every pair, no touching pair, 20 corner contacts with a wall and the 12-place
-    ceiling 8.999562863581. Receipts: receipts/exact-replay.json. No source program ran and the Lean project
-    was not built. upper_bound_reports has no adapter for the source''s format, so its certify and sharp-controls
-    commands could not run on the packet (think-l4w2).
-
-    Stage 3 (27 December 2026, lane-t-1227): registered as T-532 (V3/C3, S3 drafted) with E-bailey-1467-n72-report,
-    E-bailey-1467-n72-exact-feasibility and the coverage entry bailey-1467-n72-upper-2026-12-26. It is
-    pending adoption: both upper lanes of packing/frontier/n-072.md keep the grid until the stage 4 review
-    is accepted (think-ej2q), as the house rule requires of an adoption. The id was taken last, after
-    main''s T-531, and is provisional until it merges.
-
-    Pricing: the review is seconds of compute (think-ej2q); the Lean build is unpriced and needs a Mathlib
-    cache (think-u0z9). Adoption waits on an accepted review; the lane''s estimate of what it and the
-    regularization would take at 72 is on think-307l. Credit follows the source and the attribution policy,
-    as T-460''s does: Ender Bailey, after Joost de Winter and jazivxt, with the model''s part in the source''s
-    words. The owner''s open credit questions on #1450 and #1455 ask a like question there, and think-307l
-    records that their answer may bear on this one; nothing is decided here. The Lean statement is a reported
-    formal proof of the same bound at its ceiling, recorded as evidence for it once built, by stage 3''s
-    rule for formal proofs.
-
-    Stage 4 (27 December 2026, lane-v-1227, think-ej2q): the blind review docs/project/reviews/review-2026-12-27-bailey-1467-n72-upper.md
-    accepts the certificate. Both exact routes agree exactly on the side, the least wall clearance 0 and
-    the least pair gap, about 6.76e-41, and nine controls behave as planned on both routes. T-532 cites
-    it. Of the 33 turned squares, 32 are turned by more than a degree and one by under 10^-3 degrees.
-    The review''s identity measurement finds 64 of the 72 squares, and 27 of the 32 tilted ones, within
-    0.1 of a square of T-338''s packing of 90 under one reflection of the box. That informs the kind question
-    and does not decide it, though the paragraph above said it would; the kind and the credit line stay
-    the owner''s (think-307l). Adoption is the next change, after think-l4w2''s adapter.
-
-    Reader (27 December 2026, lane-w-1227, think-l4w2): devtools.upper_bound_reports reads the source''s
-    own n072/n072.cert.json through the bailey-cert-json adapter, which the packet''s acquisition/report.json
-    names, and its sharp-controls --check reproduces the retained receipt apart from the measured time.
-    select_houses reads T-532''s exact side at 72, 89995628635800467964949993500516855554773/10^40, and
-    stages its adoption for the pass''s next pull request under think-307l, as the house rule allows;
-    the case record says so and keeps the grid until then. A reader for the source''s corners witness
-    is not written: this repository''s loader refuses the witness for its missing claim block and its
-    ids from 0, and its softschema line names no schema file (review F3). The packet''s exact-certification
-    receipt and frozen claim record were written on 27 December 2026 (certify, about 4 s, and check-claims
-    --write, after review C1 of pull request 1469), so check, check-claims and register-plan pass on it.
-
-    The project''s first reply of 27 December 2026, which reports the import (07:03:13Z, issuecomment-8114428542),
-    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of 738ae7d8c2, the merge
-    of pull request 1469, was verified (check_published_site, 11,085 of 11,085); read_through moves to
-    it. Its text is `check_requests --draft 1467` as rendered on main at 738ae7d8c2, unedited. It gives
-    the packing of 72 as T-532, confirmed at V3/C3, re-verified here by an independent implementation,
-    and pending adoption on the frontier, the first reply to name it; and the Lean statement of the comment
-    of 22:40:34Z as retained and not built, a formalization entry by the runbook''s table whose registration
-    beside T-532, rung once its build is checked, and credit are the owner''s (think-u0z9). It links the
-    stage 4 review and the case record for 72.
-
-    Adoption (27 December 2026, lane-y-1227, think-307l): T-532 is adopted as the house witness W-known-best-n072,
-    in both upper lanes of packing/frontier/n-072.md, in place of the 9 x 9 grid, which the case held
-    as its house until then; select_houses no longer stages 72. Its regularized view is grid-slack''s
-    at half a degree (regularize_grid_slack/3: 1 light, 2 uneven, 0 near-axis), admitted at row 10 and
-    chosen over the vendored regularizer''s, which ties the axis view; the receipts are in packing/cases/regularized_drawings/think-307l-2026-12-27/.
-    The vendored regularizer''s KKT solve, held at row 3, gives a rational view at side 1799912572716001991838837223701/(2
-    x 10^29), which both exact routes accept, 3.684e-14 below T-532''s side and far beyond its contraction
-    margin, so under option D (think-b0w5) it is a smaller packing and a new result. It is retained with
-    those receipts and queued for registration on think-vaoh, and is not registered here; T-532 stays
-    the house until then. Q-013 now lists k = 9 as proved false, by T-532. The credit line stays as registered,
-    and whether the packing is a new arrangement or T-338''s with 18 squares removed stays the owner''s
-    question; the Lean statement stays queued (think-u0z9). The acknowledgement above names T-532 as pending
-    adoption, so a follow-up reply is owed once this is on main.
-
-    Registration of the smaller packing (27 December 2026, lane-ac-1227 and lane-ad-1227, think-vaoh):
-    the row 3 view is registered as T-533, s(72) <= 1799912572716001991838837223701/(2 x 10^29), 8.9995628635800100
-    at 16 places and 8.999562863581 at 12, the same 12-place print as T-532, by devtools.register_candidates
-    (batch think-vaoh-2026-12-27, the T-341 path), whose certificate is the run''s regularize.cert, retained
-    under packing/cases/register_candidates/think-vaoh-2026-12-27/. Both exact routes accept it on the
-    replay, and the producing run''s report records the half-angle area check accepting it (outputs.solved.routes.half_angle
-    in its report.json.gz under packing/cases/regularized_drawings/think-307l-2026-12-27/), at V3/C3,
-    S1; the confirming review is the import lane''s own, not blind (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72.md),
-    and its stage 4 review, separately prompted, source-only and at maximum reasoning, accepts it with
-    minor changes and is listed first in T-533''s reviews as adversarial (docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md,
-    its programs under the batch''s stage4-review/). T-532 shrunk to first contact gains 6.281e-40, so
-    by option D the gain is new, and 73''s ceiling is the grid, so it does not follow by monotonicity.
-    It is one to one with T-532 under the identity, moving two squares beyond 1e-3, so the packing keeps
-    Ender Bailey''s credit and the regularization is the project''s, with Evan Daniel''s method (MIT);
-    the bibliography key is [squares project regularized n72 2026-12-27]. The house at 72 moves to it
-    by the house rule in the pass''s next pull request, the adoption of 28 December 2026 (think-vaoh),
-    staged in select_houses.PENDING_ADOPTION: the adoption of 27 December moved 72 to T-532, and a day''s
-    archive holds one prior state a count. T-532 stays the house until then. The follow-up reply owed
-    above should name the house the frontier holds when it is posted.
-
-    The follow-up reply of 27 December 2026 (17:29:48Z, issuecomment-8126249820), posted from the jlevy
-    account by coord-1225 (think-sy2r) after the deploy of 0405d388ba, the merge of pull request 1471,
-    was verified (check_published_site, 11,086 of 11,086); read_through moves to it. Its text is `check_requests
-    --draft 1467` as rendered on main at 0405d388ba, unedited. It corrects the first reply''s position
-    for T-532 from pending adoption to current, the house at 72 since that merge, and keeps the Lean statement
-    as retained and not built (think-u0z9). It does not name the smaller packing registered beside T-532,
-    which was not on main when it was posted; the reply after the adoption of 28 December 2026 names it.
-    think-307l closed with this reply, after its two open children, the Lean build check and the witness
-    reader (think-u0z9, think-fqr1), moved under think-sy2r; the answer bead moves to think-vaoh, which
-    owns that adoption and the reply after it.
-
-
-    2026-12-27 (Wave 6 PR 1, think-752p): built lean/N072.lean under Lean 4.36.0 and ran leanchecker N072
-    (standard axioms only, zero native_decide); registered as T-536 (V3/C3, S3).
-
-    Added on 28 December 2026 (lane-ak-1228, under think-sy2r and coord-1225): the comment
-    of 22:37:14Z on 27 December (issuecomment-8132217214) by Fivebee2, a third party
-    (author association NONE), read that day; read_through moves to it. It reads in full:
-    "It''s still showing as the grid on the website". It is a question about the site and
-    reports no result: it names no page, count or side and attaches nothing, so no result
-    is mapped from it, and no ask is entered, since an ask is the author''s alone. Against
-    the record, as facts: main has held T-532, Bailey''s packing, as the house at 72 since
-    the merge of pull request 1471, as the follow-up reply of 17:29:48Z says, and
-    think-vaoh''s notes record that at about 01:55Z on 28 December every page checked
-    showed T-532''s packing at 72 and not the grid (cases/72.html, the atlas and home page
-    tiles, atlas/regularized/n-72.svg and atlas/house/n-72.svg, served with cache-control
-    max-age=600), so the report was not reproduced. No reply is drafted here: the reply
-    after the adoption of 28 December (think-vaoh) answers it, saying what the pages show
-    and asking which page shows a grid. No result, rung, bead or reply of this entry
-    changes.
-
-    Adoption of the smaller packing (28 December 2026, lane-al-1228, think-vaoh, under
-    think-sy2r and coord-1225): the house at 72 moves from T-532 to T-533, the witness
-    W-known-best-n072 and both upper lanes of packing/frontier/n-072.md at
-    1799912572716001991838837223701/(2 x 10^29), with T-532 kept as an earlier house and
-    its certificate retained and verified; select_houses no longer stages 72, and T-532''s
-    prior record joins the archive of 28 December 2026 beside 295 and 304. The packing
-    keeps Ender Bailey''s credit and the regularization is the project''s, with Evan
-    Daniel''s method (MIT). Both strong generators, run on 27 December on the witness the
-    adoption writes byte for byte, decide it no better
-    (packing/cases/regularized_drawings/think-vaoh-2026-12-27/), so the house drawing is
-    drawn, one uneven square more than grid-slack''s lapsed view of T-532 (think-6efc).
-    The Lean statement (T-536) stays as Wave 6 registered it, a proof of the 12-place
-    ceiling that both T-532 and T-533 print. The reply after this merge names T-533 as the
-    house and T-532 as the packing it regularizes, links the stage 4 review, and answers
-    the comment of 22:37:14Z.'
+    Adoption of the smaller packing (28 December 2026, lane-al-1228, think-vaoh, under think-sy2r and coord-1225): the house at 72 moves from T-532 to T-533, the witness W-known-best-n072 and both upper lanes of packing/frontier/n-072.md at 1799912572716001991838837223701/(2 x 10^29), with T-532 kept as an earlier house and its certificate retained and verified; select_houses no longer stages 72, and T-532's prior record joins the archive of 28 December 2026 beside 295 and 304. The packing keeps Ender Bailey's credit and the regularization is the project's, with Evan Daniel's method (MIT). Both strong generators, run on 27 December on the witness the adoption writes byte for byte, decide it no better (packing/cases/regularized_drawings/think-vaoh-2026-12-27/), so the house drawing is drawn, one uneven square more than grid-slack's lapsed view of T-532 (think-6efc). The Lean statement (T-536) stays as Wave 6 registered it, a proof of the 12-place ceiling that both T-532 and T-533 print. The follow-up reply after this merge, on the closed issue, names T-533 as the house and T-532 as the packing it regularizes, correcting the 03:01:30Z reply's "current" for T-532, and links T-533's stage 4 review; it does not answer the comment of 22:37:14Z again.
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design
   opened: '2026-12-26'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: 'Jacob Budnitz asks for his certificate of s(354) ≥ 19, a measure on line segments of the side-19
@@ -62731,7 +63472,7 @@ issues:
     the commits behind T-442 and T-444. The source is budnitzjacob-design/portfolio at df5bb6e5c61c2cc5902334332bb1736ff25d170e,
     with OpenAI Codex disclosed. The record holds s(354) = 19 as T-442 (de Winter) and T-444 (Vachharajani).
     Triage is pending: nothing is retained, run or registered.'
-  read_through: '2026-12-27T07:03:16Z'
+  read_through: '2026-12-28T03:01:33Z'
   results:
   - key: n354-line-charge-certificate
     claim: s(354) = 19, the upper bound from the 19 by 19 grid less seven cells and the lower bound by
@@ -62767,6 +63508,19 @@ issues:
     - result: n354-line-charge-certificate
     beads:
     - think-6vw5
+    - think-lk13
+  - url: https://github.com/jlevy/squares/issues/1468#issuecomment-8137386968
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n354-line-charge-certificate
+      id: T-554
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
     - think-lk13
   close_when: The record gives the certificate's disposition and the answer on credit and priority, and
     a reply records both on GitHub.
@@ -63053,7 +63807,7 @@ issues:
   triage: pending
   summary: Points to 34 shorter public Kaggle packings (goodpjw2008 Union Register v275, CC BY 4.0) across
     n = 338..978 with Squares-34.zip attached.
-  read_through: '2026-12-24T12:20:23Z'
+  read_through: '2026-12-28T03:00:25Z'
   results:
   - key: kaggle-34-public-packings
     claim: 34 exact rational packings across n = 338..978 from goodpjw2008 Union Register v275 (CC BY
@@ -63067,7 +63821,15 @@ issues:
   beads:
   - think-5f97
   answer_bead: think-5f97
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1432#issuecomment-8137364376
+    date: '2026-12-28'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: kaggle-34-public-packings
+    beads:
+    - think-5f97
   close_when: Batch Stage 4 verification of Squares-34.zip finishes and registered IDs are replied.
   notes: Entered in Wave 6 PR 3 (think-5f97, think-752p) after downloading Squares-34.zip locally.
 - number: 1434
@@ -63079,7 +63841,7 @@ issues:
   triage: pending
   summary: 'Notes that 457 raised lower bounds from #1290 (JoostdeWinter/square-packing lower_bounds_dec16/,
     n = 442..1000) remain unregistered.'
-  read_through: '2026-12-24T12:51:09Z'
+  read_through: '2026-12-28T03:00:28Z'
   results:
   - key: lower-bounds-457-counts-from-1290
     claim: '457 raised lower bounds across n = 442..1000 from lower_bounds_dec16/ (310 shared certificates;
@@ -63093,7 +63855,16 @@ issues:
   - think-7q1w
   - think-nbqv
   answer_bead: think-7q1w
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1434#issuecomment-8137365255
+    date: '2026-12-28'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: lower-bounds-457-counts-from-1290
+    beads:
+    - think-7q1w
+    - think-nbqv
   close_when: 'The 457 lower bounds are verified and registered (or superseded by #1461 replay) and the
     author is answered.'
   notes: Entered in Wave 6 PR 3 reusing existing beads think-7q1w and think-nbqv (think-752p).
@@ -63108,7 +63879,7 @@ issues:
   summary: Reports that case pages for n = 325..1024 omit registered exact values (T-426, T-442, T-443)
     and lower bounds (T-395, T-441, T-454, T-458, T-462) because assemble_n1024_lower_bounds does not
     read results.yaml.
-  read_through: '2026-12-24T12:51:30Z'
+  read_through: '2026-12-28T03:00:29Z'
   results: []
   asks:
   - what: Update case pages 325 to 1024 from the register so registered exact values (T-426, T-442, T-443)
@@ -63119,7 +63890,14 @@ issues:
   beads:
   - think-6k5p
   answer_bead: think-6k5p
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1435#issuecomment-8137365798
+    date: '2026-12-28'
+    by: jlevy
+    kind: acknowledgement
+    reported: []
+    beads:
+    - think-6k5p
   close_when: assemble_n1024_lower_bounds reads results.yaml so case pages 325..1024 reflect registered
     bounds (think-6k5p) and the author is answered.
   notes: Entered in Wave 6 PR 3 reusing existing bug bead think-6k5p (think-752p).
@@ -63127,12 +63905,13 @@ issues:
   title: Upper bounds at 412, 591, 654, and 746
   author: JoostdeWinter
   opened: '2026-12-27'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Four exact rational packings in JoostdeWinter/square-packing (n412_n591_n654_n746/, MIT) at
     n = 412, 591, 654, and 746.
-  read_through: '2026-12-27T08:36:53Z'
+  read_through: '2026-12-28T03:01:35Z'
   results:
   - key: n412-upper-bound
     claim: Exact rational upper bound s(412) <= 20.793111958969 (n412_n591_n654_n746/, MIT).
@@ -63169,7 +63948,48 @@ issues:
   beads:
   - think-nwng
   answer_bead: think-nwng
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1472#issuecomment-8137387947
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n412-upper-bound
+      id: T-572
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n412-upper-bound
+      id: E-de-winter-1472-exact-feasibility
+      status: confirmed
+    - result: n591-upper-bound
+      id: T-572
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n591-upper-bound
+      id: E-de-winter-1472-exact-feasibility
+      status: confirmed
+    - result: n654-upper-bound
+      id: T-572
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n654-upper-bound
+      id: E-de-winter-1472-exact-feasibility
+      status: confirmed
+    - result: n746-upper-bound
+      id: T-572
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n746-upper-bound
+      id: E-de-winter-1472-exact-feasibility
+      status: confirmed
   close_when: Stage 7 reply posts T-572 (V3/C3, S2) and closes the issue.
   notes: Entered and registered at V3/C3 (T-572) in Wave 6 PR 3 from review-2026-12-27-upper-bounds-1443-to-1474.md
     (think-nwng, think-752p).
@@ -63182,7 +64002,7 @@ issues:
   triage: pending
   summary: Points to 17 shorter public Kaggle packings (goodpjw2008 Union Register v304/v306 and jindata
     v111, CC BY 4.0) across n = 501..999 with credit update on 688 and tighter 547 in comment.
-  read_through: '2026-12-27T11:42:52Z'
+  read_through: '2026-12-28T03:01:39Z'
   results:
   - key: kaggle-17-public-packings
     claim: 17 shorter public Kaggle packings (501, 547, 637, 687, 688, 689, 743, 794, 808, 853, 857, 912,
@@ -63196,19 +64016,28 @@ issues:
   beads:
   - think-5ubf
   answer_bead: think-5ubf
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1473#issuecomment-8137388979
+    date: '2026-12-28'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: kaggle-17-public-packings
+    beads:
+    - think-5ubf
   close_when: Packings are acquired, certified, and registered (or pointer disposition answered) on think-5ubf.
   notes: Entered in Wave 6 PR 3 reusing existing bead think-5ubf (think-752p).
 - number: 1474
   title: Upper bounds at 460 and 984
   author: JoostdeWinter
   opened: '2026-12-27'
-  state: open
+  state: closed
+  closed: '2026-12-28'
   kind: result-report
   triage: done
   summary: Two exact rational packings in JoostdeWinter/square-packing (n460_n984/, MIT) at n = 460 and
     n = 984.
-  read_through: '2026-12-27T15:25:19Z'
+  read_through: '2026-12-28T03:01:40Z'
   results:
   - key: n460-upper-bound
     claim: Exact rational upper bound s(460) <= 21.911600046159 (n460_n984/, MIT).
@@ -63229,7 +64058,30 @@ issues:
   beads:
   - think-ms09
   answer_bead: think-ms09
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1474#issuecomment-8137389566
+    date: '2026-12-28'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n460-upper-bound
+      id: T-573
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n460-upper-bound
+      id: E-de-winter-1474-exact-feasibility
+      status: confirmed
+    - result: n984-upper-bound
+      id: T-573
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: n984-upper-bound
+      id: E-de-winter-1474-exact-feasibility
+      status: confirmed
   close_when: Stage 7 reply posts T-573 (V3/C3, S2) and closes the issue.
   notes: Entered and registered at V3/C3 (T-573) in Wave 6 PR 3 from review-2026-12-27-upper-bounds-1443-to-1474.md
     (think-ms09, think-752p).
