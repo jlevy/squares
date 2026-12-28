@@ -3,9 +3,9 @@ type: is
 id: is-01mavxswy99rg8b0rt7gv1je0g
 title: "Register the regularized view at 72: s(72) <= 1799912572716001991838837223701/(2*10^29), 3.684e-14 below T-532, Ender Bailey's packing regularized by the project with Evan Daniel's driver"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 14
+version: 15
 assignee: coord-1225
 delegate: coord-1225
 labels:
@@ -16,8 +16,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T14:17:20.584Z
-updated_at: 2026-12-28T05:13:05.583Z
+updated_at: 2026-12-28T06:57:16.334Z
 started_at: 2026-12-27T14:51:26.572Z
+closed_at: 2026-12-28T06:57:16.334Z
+close_reason: "Done. Registered as T-533 at V3/C3, S1 (PR 1475), with its stage 4 review (accept with minor changes); adopted as the house at 72 on 28 December 2026 (PR 1481, merged as 19f942ef85), the packing keeping Bailey's credit; deploy 8895067647 checked live (check_published_site 11,398 of 11,398; the case page cites T-533 and the case page and homepage atlas draw it); the follow-up reply on #1467 (issuecomment-8139957897) and PR 1481's coverage recorded by PR 1483 (53dbcf5fe7). The drawing's loss on uneven squares is think-6efc's."
+resolution: null
+duplicate_of: null
 ---
 Found by the adoption of T-532 at 72 (think-307l, lane-y-1227, 27 December 2026): the evand driver's KKT solve of the new house (run adopt-2026-12-27-n72-evand, row 3 of the selection) verifies exactly on both maintained routes at side 1799912572716001991838837223701/(2*10^29), 3.684e-14 below T-532's 89995628635800467964949993500516855554773/10^40, about 5.9e25 times the house's contraction margin (6.281246e-40), so under the owner's option D of 17 November 2026 (think-b0w5) it is a new result, not a restatement (docs/project/guides/regularization-process.md, Register Candidates). Raised as A1 and B1 by the senior and correctness reviews of the pass's next pull request. To do: stage 3 registration as a batch result through register_regularized_bounds (T-155 and T-156 the precedents), crediting Bailey's packing and the regularizer, with the next count's ceiling read for monotonicity; stage 4 review; then adoption as the house at 72 by the house rule. Its 12-place display is unchanged (8.999562863581); its 16-place display would be 8.9995628635800100. The solved view and exact witness are retained beside the evand receipt in the pull request that opens this bead.
 
