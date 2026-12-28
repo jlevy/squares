@@ -420,10 +420,14 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: T-574 (#1449 at n = 295) and T-575 (#1443 at n = 304, 28 December 2026, Wave 6 PR 4)
 #: replaced T-370 and T-369, moving n=1..324 to 130 separating counts (1896 squares) and
 #: 302 translating counts (7399 squares).
+#: T-533 (think-vaoh, 28 December 2026) replaced T-532 at 72 with the project's
+#: regularization of it: separating and translating squares 1 and 4 against T-532's 2
+#: and 7, so n=1..100 has 113 separating squares and 579 translating ones, n=1..200 516
+#: and 2456, and n=1..324 1895 and 7396, with the counts of records unchanged.
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
-    "n=1..100": (30, 114, 86, 582),
-    "n=1..200": (71, 517, 182, 2459),
-    "n=1..324": (130, 1896, 302, 7399),
+    "n=1..100": (30, 113, 86, 579),
+    "n=1..200": (71, 516, 182, 2456),
+    "n=1..324": (130, 1895, 302, 7396),
 }
 # T-409 (15 December 2026, #1243) replaced T-354 at 308 and has 65 movable squares, and
 # T-423 (15 December 2026, #1260) proved Ellsworth's n = 28 packing locally rigid, so no

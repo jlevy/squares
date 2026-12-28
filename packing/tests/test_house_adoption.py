@@ -348,7 +348,7 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     assert 263 in held_counts
     assert houses.ADOPTED[263] == "T-344"
     assert held_counts | {70, 153, 207} | set(T193_BELOW_T186) | t193 | set(OVERTAKEN) == (
-        (set(select.PENDING_ADOPTION) - {72, 106, 127, 152, 177, 308})
+        (set(select.PENDING_ADOPTION) - {106, 127, 152, 177, 308})
         | previous_t174
         | set(OVERTAKEN)
         | set(ALGEBRAIC_ADOPTED)
@@ -1780,8 +1780,8 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     issue 763's. The same pass validated Evan Daniel's 268 (T-242) and staged it for its next
     pull request, and the adoption of 26 October 2026 (think-3anz) took it off
     (`ADOPTED_NEXT_DAY`). The adoption of 27 December 2026 moved 72 to T-532, and the
-    project's regularization of it, T-533, registered the same day, is staged for the
-    adoption of 28 December 2026 under its own bead (think-vaoh)."""
+    project's regularization of it, T-533, registered the same day, was staged for the
+    adoption of 28 December 2026 under its own bead (think-vaoh), which took it off."""
     for n, (result, day) in ADOPTED_NEXT_DAY.items():
         assert n in houses.LATER_PASSES[day]
         assert (houses.ADOPTED[n], houses.adopted_on(n)) == MOVED_AFTER_NEXT_DAY.get(
@@ -1797,8 +1797,6 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
             if algebraic
             else ("think-3iqa", select.NEXT_PULL_REQUEST)
             if pending.house == "T-369"
-            else (select.DECEMBER_28_BEAD, select.NEXT_PULL_REQUEST)
-            if pending.house == "T-533"
             else (select.ADOPTION_BEAD, select.NEXT_PULL_REQUEST)
         )
         assert (pending.bead, pending.why) == expected, n
@@ -1841,14 +1839,13 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # Ender Bailey's 72 (T-532), staged for the pass's next pull request under think-307l
     # once its reader landed (think-l4w2), and the adoption of the same day under
     # think-307l took it off. The project's regularization of T-532, registered the same
-    # day as T-533 (think-vaoh), is smaller, and 72 is staged again for it, for the
-    # adoption of 28 December 2026, since one day's archive holds one prior state a count.
-    assert sorted(select.PENDING_ADOPTION) == [72, 88, 106, 126, 152, 177, 266, 267, 301]
-    assert select.PENDING_ADOPTION[72] == select.Pending(
-        house="T-533", bead="think-vaoh", why=select.NEXT_PULL_REQUEST
-    )
-    assert (houses.ADOPTED[72], houses.adopted_on(72)) == ("T-532", "2026-12-27")
+    # day as T-533 (think-vaoh), is smaller, and 72 was staged again for it, since one
+    # day's archive holds one prior state a count; the adoption of 28 December 2026
+    # (think-vaoh) took it off.
+    assert sorted(select.PENDING_ADOPTION) == [88, 106, 126, 152, 177, 266, 267, 301]
+    assert (houses.ADOPTED[72], houses.adopted_on(72)) == ("T-533", "2026-12-28")
     assert 72 in houses.LATER_PASSES["2026-12-27"]
+    assert 72 in houses.LATER_PASSES["2026-12-28"]
 
 
 def test_the_retained_integration_diagnostic_keeps_its_executed_bytes() -> None:
@@ -2005,7 +2002,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         298: "T-390",
         211: "T-435",
         110: "T-460",
-        72: "T-532",
+        72: "T-533",
     }
     before = {
         **houses.ADOPTED,
@@ -2063,7 +2060,8 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
     # 147 and 90 on 15 November 2026 (T-302, T-303) and 262 on 18 November 2026 (T-319),
     # after this receipt was retained, as was 109 on 21 November 2026 (T-335),
     # 202 on 22 November 2026 (T-344), 234 on 7 December 2026 (T-349), 298 on
-    # 11 December 2026 (T-390), and 72 on 27 December 2026 (T-532).
+    # 11 December 2026 (T-390), and 72 on 27 December 2026 (T-532, then T-533 on 28
+    # December 2026).
     for n in (72, 90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 298, 299):
         del before[n]
     assert "183" not in historical["houses"]
@@ -2624,7 +2622,9 @@ def _fine_net_lower_projection(
 #: 2026 (#704), retired when T-223 was adopted at 204 on 20 October and at 260 on 21
 #: October 2026 (#706). A registration that states no bound is entered the same way and
 #: stays until a later pass at its count: T-246, Evan Daniel's degree-7213 minimal
-#: polynomial of the s(29) record side, an exact side, at 29 after T-195's pass.
+#: polynomial of the s(29) record side, an exact side, at 29 after T-195's pass. T-533's,
+#: at 72 after T-532's pass of 27 December 2026, retired when T-533 was adopted there on
+#: 28 December 2026 (think-vaoh).
 LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, str], ...]] = {
     (29, "T-195"): (
         (
@@ -2954,19 +2954,6 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "Since 15 December 2026 the register also holds [`T-416`]",
         ),
     ),
-    # T-533, the project's regularization of T-532, registered the day 72 moved to T-532
-    # and staged for the adoption of 28 December 2026 (think-vaoh).
-    (72, "T-532"): (
-        (
-            (
-                "E-squares-project-regularized-n72-report",
-                "E-squares-project-regularized-n72-exact-feasibility",
-                "E-squares-project-regularized-n72-review-exact-feasibility",
-            ),
-            "[squares project regularized n72 2026-12-27]",
-            "**Pending house adoption, 27 December 2026.**",
-        ),
-    ),
 }
 
 #: History a registration after an adopted count's last pass rewrote in the record's body,
@@ -3023,15 +3010,12 @@ def _later_rewrite_projection(key: tuple[int, str], body: str) -> str:
 #: (E-fang-excess-pieces-exact-replay) at 241 and 273, beside the sibling replay of his
 #: inventory that those records already cite, so that a case record cites it. T-046's
 #: census entries of 26 October (think-buaj) are cited at each count they cover, four of
-#: them adopted houses.
+#: them adopted houses. T-536's Lean evidence at 72, cited after T-532's pass of 27
+#: December 2026 (Wave 6 PR 1), is prior state since T-533's adoption of 28 December 2026.
 LATER_CITATIONS: dict[tuple[int, str], tuple[str, ...]] = {
     (29, "T-195"): ("E-n029-wand125-rect-579-sqverify-fast-replay",),
     (68, "T-174"): ("E-n068-wand125-rect-8495-sqverify-fast-replay",),
     (70, "T-174"): ("E-n070-wand125-rect-862-sqverify-fast-replay",),
-    (72, "T-532"): (
-        "E-bailey-1467-n72-lean-report",
-        "E-bailey-1467-n72-lean-replay",
-    ),
     (86, "T-174"): ("E-n086-wand125-rect-9355-sqverify-fast-replay",),
     (241, "T-182"): ("E-fang-excess-pieces-exact-replay",),
     (273, "T-174"): ("E-fang-excess-pieces-exact-replay",),
@@ -4294,8 +4278,8 @@ WAVE2B_RESOURCE = {
 WAVE2A_RE_ADOPTED_DEC19 = frozenset({127, 211, 232, 271, 306, 308})
 #: The counts whose last pass came after Wave 2B's lower adoption of 19 December 2026, so
 #: that T-440 is already in the prior archive the writer is replayed from: 110, re-adopted
-#: on 23 December 2026 (T-460), 72, first adopted on 27 December 2026 (T-532), and 295
-#: (T-574) and 304 (T-575), re-adopted on 28 December 2026.
+#: on 23 December 2026 (T-460), 72, first adopted on 27 December 2026 (T-532), and 72
+#: (T-533), 295 (T-574) and 304 (T-575), re-adopted on 28 December 2026.
 ADOPTED_AFTER_WAVE2B = frozenset({72, 110, 295, 304})
 WAVE2B_PARAGRAPH_RE = re.compile(
     r"\*\*Lower bound raised, 19 December 2026 \(T-440, #1325\)\.\*\*.*?"

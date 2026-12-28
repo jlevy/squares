@@ -1,0 +1,146 @@
+{
+ "format": "evand-regularization-receipt-v1",
+ "generated_by": "python -m devtools.regularize_evand run",
+ "policy": "docs/project/policies/regularization-policy.md",
+ "finished": "2026-12-27T15:22:55Z",
+ "run_directory": "adopt-2026-12-27-n72-t533-evand",
+ "generator": {
+  "name": "evand-regularize",
+  "source_url": "https://github.com/evand/square-packing",
+  "pin": "675a5ea",
+  "source_commit": "675a5eaa8712542daac8b4515b0f69ad7044df44",
+  "patches": [],
+  "interpreter": "CPython 3.14.7"
+ },
+ "parameters": {
+  "timeout": 600.0,
+  "regularize_timeout": 600.0,
+  "variant": "conservative",
+  "orient": "0",
+  "from_stage": "input",
+  "same_mode": "relax",
+  "frame": "kkt",
+  "style": "coincide",
+  "dps": 80,
+  "eps": "1e-20",
+  "workers": 2,
+  "counts": [
+   72
+  ]
+ },
+ "counts": [
+  {
+   "n": 72,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "8.9995628635800099591041904898689222560768429880991844315559622565",
+   "s_W": "8.999562863580009959194186118505",
+   "U": "8.9995628635800100",
+   "level": 1,
+   "moved": 2,
+   "groups": [
+    9,
+    7
+   ],
+   "symmetry": [],
+   "view": "same",
+   "s_V": "8.999562863580009959194186118505",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "6.280276e-19",
+   "house": [
+    [
+     23,
+     10,
+     11,
+     10,
+     18
+    ],
+    [
+     23,
+     10,
+     11,
+     10,
+     18
+    ]
+   ],
+   "stage": [
+    [
+     20,
+     12,
+     12,
+     10,
+     18
+    ],
+    [
+     20,
+     12,
+     12,
+     10,
+     18
+    ]
+   ],
+   "row": 10,
+   "decision": "no-change",
+   "index_record": "unchanged",
+   "refusal": null,
+   "after_registration": null,
+   "solved_row": 5,
+   "seconds": {
+    "input": 0.007,
+    "solve": 2.83,
+    "regularize": 2.43,
+    "import": 1.186,
+    "same": 5.322,
+    "measure": 0.165
+   },
+   "cost": {
+    "cpu_seconds": 12.07,
+    "wall_seconds": 11.98
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  }
+ ],
+ "candidates": [],
+ "review_queue": [],
+ "index_records": {
+  "regularized": [],
+  "refused": [],
+  "unchanged": [
+   72
+  ]
+ },
+ "solve_outputs": {
+  "72": {
+   "input.txt": "9da451c0398d0926b2da804203f6967d5a9eabf44f3af73c268b80eb98c11890",
+   "solve/witness.exact.txt": "407d57b99e9a81ae1d6238c3a087c2cf754fb9f66965dd10bf7381b6205d7c93",
+   "solve/witness.contacts.json": "4523fe625d431d86e51007fc7a252c5029a04622b496799ac403b63822354263",
+   "regularize.cert": "7a26fd33d0892ef0024fcc32ac170d2403c974a8541537c8cf2e13748d609aaf"
+  }
+ },
+ "cost": {
+  "wall_seconds": 12.45,
+  "cpu_seconds": 12.09,
+  "driver_cpu_seconds": 0.02,
+  "count_cpu_seconds": 12.07,
+  "workers": 2,
+  "counts": 1,
+  "measured_by": "resource.getrusage: each count's worker RUSAGE_SELF plus RUSAGE_CHILDREN (its solve and shim), summed, plus the driver's RUSAGE_SELF"
+ },
+ "previous_runs": []
+}

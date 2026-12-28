@@ -1,0 +1,42 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The daily intake pass of 28 December 2026 (coord-1225, think-vaoh under think-sy2r),
+  after lane AL's adoption of T-533 at 72 (a005b5877b), for the inputs the pass
+  changed since then. packing/atlas/known-best/bound-citations.json now cites T-533 for
+  72's upper bound in place of T-532. SCREEN_FINDINGS in packing/src/sqpack/cli/validate.py
+  follows the translation escape screen's re-screen of 72 (1 separating and 4 translating
+  squares against T-532's 2 and 7). packing/atlas/known-best/composite-figure.json quotes
+  72's rewritten rigidity scope. packing/devtools/adopt_houses.py gives T-533 the
+  confirmation label the register derives, "independently re-implemented" (review B5 of
+  PR 1481). The same pass regenerates the chunk, family and contact-shade views, the
+  BC-024 taxonomy and the screen itself, which are no paper input. No n = 11 bound, paper
+  method, paper prose or layout changes. Measured on the pass's tree at c82b6ab13a against
+  a005b5877b with devtools.compare_paper_renders, swapping in a005b5877b's copies of the
+  four paths above, with the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM): all
+  four papers are byte-identical across the three renders (55, 43, 43 and 43 files), so
+  the disposition stands. Lane AL's record of the same date covers origin/main to
+  a005b5877b. After the merge of main at cd0fcf9cd0 (PR 1482),
+  packing/campaign/result-requests.yaml differs from main only in issue 1467's summary and
+  notes; measured at a4977c8830 against cd0fcf9cd0 the same way, swapping in main's copy, the
+  survey is byte-identical across the three renders (43 files). The site deploys continuously from main and needs no disposition
+  (think-wdqo). No PDF is printed, and the papers keep their versions, v0.4.36, v0.1.11,
+  v0.1.4 and v0.2.7.

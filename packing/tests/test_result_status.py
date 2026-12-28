@@ -675,6 +675,9 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         # Wave 6 PR 2 (27 December 2026): T-552 (#1463) and T-553 (#1468) supersede
         # T-468 on all three of its reported counts (n = 29, 41, 42).
         "T-468",
+        # The adoption of 28 December 2026 (think-vaoh) took 72, the only house of Ender
+        # Bailey's T-532, to the project's regularization of it (T-533), which supersedes it.
+        "T-532",
         # Historical literature backfill (24 December 2026, think-pz9e): superseded
         # pre-project finite-case lower and upper bounds.
         "T-483",

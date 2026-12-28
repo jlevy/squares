@@ -400,19 +400,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-71.svg"
     },
     {
-      "attribution": "Ender Bailey, https://github.com/ender-bailey/square-packing-results/blob/50b18cdae2e1aac9221c0ec362d213eafeb172c5/n072/n072.cert.json at 50b18cdae2e1aac9221c0ec362d213eafeb172c5",
+      "attribution": "Ender Bailey, regularized by the Squares Project with Evan Daniel's regularizer, https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert at think-vaoh-2026-12-27",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "CC-BY-4.0",
       "listed_n": [
         72
       ],
       "n": 72,
-      "path": "resources/web/bailey-1467-n72-upper-2026-12-26/source/n072/n072.cert.json",
+      "path": "cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retention_policy": "Complete project-generated certificate retained losslessly.",
       "retrieved": "2026-12-27",
       "source_n": 72,
-      "url": "https://github.com/ender-bailey/square-packing-results/blob/50b18cdae2e1aac9221c0ec362d213eafeb172c5/n072/n072.cert.json"
+      "url": "https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",

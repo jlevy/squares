@@ -4705,6 +4705,11 @@ deliveries:
   merged_at: '2026-12-28T00:07:50Z'
   base_ref: main
   merge_commit: cd7d18918c877cb7a30e1f86de7d469c5cbd3515
+- number: 1475
+  title: "Register T-533, the project's regularization of T-532 at 72 (3.684e-14 below), and stage 72 for its adoption of 28 December"
+  merged_at: '2026-12-27T20:07:10Z'
+  base_ref: main
+  merge_commit: 2b48a9d3c51b9a7bd89470f05e8d6b14a7c5f61c
 - number: 1445
   title: 'intake: pass of 2026-12-25 — T-530 and T-531 (s(43) = 7, s(248) = 16, reported), nine new issues, follow-ups and closes'
   merged_at: '2026-12-25T16:17:34Z'
@@ -5715,6 +5720,7 @@ coverage:
   pull_requests:
   - 1478
   - 1477
+  - 1475
   - 1445
   - 1386
   - 1384
@@ -6028,6 +6034,10 @@ coverage:
     reason: 'S1: A fix to a just-shipped interaction and a page title: the following Atlas pans by
       hand again at the end of its journey, and the homepage is titled The Squares Project. No new
       capability.'
+  - pull_request: 1475
+    reason: 'S1: Registers T-533 at V3/C3, S1, the project’s exact re-solve of Bailey’s T-532 at 72,
+      3.684e-14 below it and the same at 12 places, with its stage 4 review, and stages 72 for its
+      adoption of 28 December 2026, which PR 1481 makes; it adopts nothing.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'

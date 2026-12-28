@@ -1104,6 +1104,9 @@ def _sources() -> dict[str, Source]:
     sources = [
         # 127 (T-341's only house) moved to T-430 on 19 December 2026.
         project_candidate_source("T-342", reports.PROJECT_N305_KEY),
+        # The project's regularization of T-532's packing at 72 (think-vaoh), registered on
+        # 27 December 2026 and adopted on 28 December 2026.
+        project_candidate_source("T-533", reports.PROJECT_N72_KEY),
         # 232 (T-340's only house) moved to T-431 on 19 December 2026.
         de_winter_1063_source.house_source("T-369"),
         packet_source("T-134", "couzo-exact-certificates-2026-10-09"),
@@ -1317,11 +1320,8 @@ def _sources() -> dict[str, Source]:
         # The pass of 23 December 2026 (Wave 5A) moved 110 from T-174 to Joost de Winter's
         # issue 1372 bent-band packing (T-460); T-174 retains its remaining houses.
         packet_source("T-460", "de-winter-1372-n110-upper-2026-12-22"),
-        # The pass of 27 December 2026 (think-307l) moved 72, first adopted here, from the
-        # 9 x 9 grid to Ender Bailey's issue 1467 packing (T-532), which the source says it
-        # made by shrinking Joost de Winter's packing of 90 (T-338): the first packing below
-        # the grid at 72.
-        packet_source("T-532", "bailey-1467-n72-upper-2026-12-26"),
+        # 72 (T-532's only house, adopted on 27 December 2026) moved to T-533 on 28 December
+        # 2026.
         # Wave 6 PR 4 (28 December 2026, think-9g32 / think-764l): Joost de Winter's
         # issue 1449 exact Q(sqrt(2)) packing at 295 (T-574, beating T-370) and
         # Nevska / Jeoffrey Dewever's issue 1443 exact rational packing at 304
@@ -1517,12 +1517,15 @@ def _sources() -> dict[str, Source]:
 #: The pass of 27 December 2026 (think-307l) adopted Ender Bailey's issue 1467 (T-532) at 72,
 #: first adopted here, from the 9 x 9 grid, which no pass had adopted before: the first
 #: packing below the grid at 72, which the source says it made by shrinking Joost de
-#: Winter's packing of 90 (T-338), Bailey its finder after de Winter and jazivxt.
+#: Winter's packing of 90 (T-338), Bailey its finder after de Winter and jazivxt. The
+#: pass of 28 December 2026 (think-vaoh) moved 72 to T-533, the project's regularization
+#: of T-532's packing with Evan Daniel's solver and regularizer, 3.684e-14 below it and new
+#: under option D; Bailey keeps the packing's credit, and T-532 keeps no house here.
 ADOPTED: dict[int, str] = {
     29: "T-195",
     68: "T-174",
     70: "T-174",
-    72: "T-532",
+    72: "T-533",
     84: "T-174",
     86: "T-174",
     90: "T-338",
@@ -1891,7 +1894,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-12-19": frozenset({127, 211, 232, 271, 306, 308}),
     "2026-12-23": frozenset({110}),
     "2026-12-27": frozenset({72}),
-    "2026-12-28": frozenset({295, 304}),
+    "2026-12-28": frozenset({72, 295, 304}),
 }
 
 

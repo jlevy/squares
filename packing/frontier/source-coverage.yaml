@@ -19176,11 +19176,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-10-23 (T-174).
 - n: 72
-  source_id: bailey-1467-n72-upper-2026-12-26
-  value: '8.9995628635800468'
-  evidence: E-bailey-1467-n72-report
+  source_id: squares-project-regularized-n72-2026-12-27
+  value: '8.9995628635800100'
+  evidence: E-squares-project-regularized-n72-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-12-27 (T-532).
+    a replay here and an accepted review, adopted on 2026-12-28 (T-533).
 - n: 84
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '9.69793479901492131'
@@ -22796,6 +22796,12 @@ superseded_reports:
   reason: The house from 2026-12-07 until 2026-12-28; its certificate stays retained and verified,
     and T-575's exact side is smaller.
   superseded_by: nevska-1443-n304-upper-2026-12-24
+- n: 72
+  source_id: bailey-1467-n72-upper-2026-12-26
+  value: '8.9995628635800468'
+  reason: The house from 2026-12-27 until 2026-12-28; its certificate stays retained and verified,
+    and T-533's exact side is smaller.
+  superseded_by: squares-project-regularized-n72-2026-12-27
 beyond_horizon_claims:
 - n: 327
   source_id: couzo-extended-range-reports-2026-10-08

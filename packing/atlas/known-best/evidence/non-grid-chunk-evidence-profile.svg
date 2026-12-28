@@ -14,11 +14,11 @@
   </metadata>
   <rect width="1500" height="1120" fill="#ffffff" />
   <text x="40" y="44" fill="#17202a" font-size="27" font-weight="700" text-anchor="start">Non-grid contact-assembly profile · n = 1…100 calibration</text>
-  <text x="40" y="73" fill="#5c6673" font-size="16" font-weight="400" text-anchor="start">1,937/2,022 squares in 186 same-angle contact components · 27/38 cases within C≤6, F≤3</text>
+  <text x="40" y="73" fill="#5c6673" font-size="16" font-weight="400" text-anchor="start">1,938/2,022 squares in 186 same-angle contact components · 27/38 cases within C≤6, F≤3</text>
   <text x="1460" y="44" fill="#d95f02" font-size="14" font-weight="700" text-anchor="end">DESCRIPTIVE · NO VERDICT</text>
   <rect x="40" y="92" width="700" height="66" rx="12" fill="#f7f8fa" stroke="#1faa8e" stroke-width="2" />
   <text x="56" y="118" fill="#1faa8e" font-size="16" font-weight="700" text-anchor="start">Broad contact assembly</text>
-  <text x="56" y="143" fill="#17202a" font-size="14" font-weight="400" text-anchor="start">9 fully covered · 29 at least 90% · 35 at least 75% · 37 at least 50%</text>
+  <text x="56" y="143" fill="#17202a" font-size="14" font-weight="400" text-anchor="start">10 fully covered · 29 at least 90% · 35 at least 75% · 37 at least 50%</text>
   <rect x="760" y="92" width="700" height="66" rx="12" fill="#f7f8fa" stroke="#d95f02" stroke-width="2" />
   <text x="776" y="118" fill="#d95f02" font-size="16" font-weight="700" text-anchor="start">Narrow bars / Ls / rectangles</text>
   <text x="776" y="143" fill="#17202a" font-size="14" font-weight="400" text-anchor="start">3 inside budget · 2 outside · 26 absent · 7 search-capped</text>
@@ -401,17 +401,17 @@
   <text x="1290" y="632" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">30</text>
   <text x="1342" y="632" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
   <text x="1426" y="632" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
-  <rect x="760" y="653" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#d95f02" stroke-width="1.5" />
+  <rect x="760" y="653" width="700" height="40" rx="7" fill="#f7f8fa" stroke="#e1e5ea" stroke-width="1" />
   <circle cx="836" cy="673" r="5" fill="#c3c45f" />
   <text x="772" y="678" fill="#17202a" font-size="14" font-weight="700" text-anchor="start">72</text>
   <text x="844" y="677" fill="#5c6673" font-size="11" font-weight="400" text-anchor="start">P</text>
   <rect x="864" y="665" width="198" height="15" rx="7.5" fill="#e5e9ee" />
-  <rect x="864" y="665" width="195.250" height="15" rx="7.5" fill="#c3c45f" />
-  <text x="1070" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">71/72</text>
+  <rect x="864" y="665" width="198.000" height="15" rx="7.5" fill="#c3c45f" />
+  <text x="1070" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">72/72</text>
   <text x="1152" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">10</text>
-  <text x="1198" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">1</text>
+  <text x="1198" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">0</text>
   <text x="1240" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">20</text>
-  <text x="1290" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">39</text>
+  <text x="1290" y="678" fill="#17202a" font-size="12" font-weight="400" text-anchor="start">40</text>
   <text x="1342" y="678" fill="#d95f02" font-size="11" font-weight="400" text-anchor="start">none</text>
   <text x="1426" y="678" fill="#d95f02" font-size="11" font-weight="700" text-anchor="start">no</text>
   <rect x="760" y="699" width="700" height="40" rx="7" fill="#ffffff" stroke="#e1e5ea" stroke-width="1" />

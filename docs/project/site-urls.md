@@ -1387,7 +1387,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/717.html | cases/717.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/718.html | cases/718.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/719.html | cases/719.html | record | overview | 2026-12-14 | 2026-12-14 | live |
-| cases/72.html | cases/72.html | record | overview | 2026-10-03 | 2026-12-27 | live |
+| cases/72.html | cases/72.html | record | overview | 2026-10-03 | 2026-12-28 | live |
 | cases/720.html | cases/720.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/721.html | cases/721.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/722.html | cases/722.html | record | overview | 2026-12-14 | 2026-12-14 | live |

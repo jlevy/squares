@@ -235,9 +235,8 @@ For `verifiers.yaml`, for the three registered programs:
 
 ## Digests
 
-SHA-256 of the programs that produced the receipts in `../out/`, the two shell runners
-under the names they ran by and kept as text under `../frozen/`, then of the files
-written after the review:
+SHA-256 of the programs that produced the receipts in `../out/`, and of the two shell
+runners under the names they ran by and kept as text under `../frozen/`:
 
 | Program | SHA-256 |
 | --- | --- |
@@ -252,9 +251,6 @@ written after the review:
 | `s4n72_project.sh`, kept as `../frozen/s4n72_project.sh.txt` | `534b2b26bc8f5ea913e2a1b415799999b8a128170d1b20a6bc7e2de80a7d1a7d` |
 | `s4n72_receipts.py` as it ran | `e57cd326cd51dc8c99c51478ef7b9bf3474b3c421ec4d8d039e5f4da87a55990` |
 | `s4n72_run_all.sh`, kept as `../frozen/s4n72_run_all.sh.txt` | `aad304ab17b8aa703c9479a8222fb71f6c4cf528a052a95ec81b356f355ac43f` |
-| `s4n72_project.py`, the port (after the review) | `b60e83d282767ed23e1d0459267ff8565d8b76e715105bf5cf65816fbfde31f5` |
-| `s4n72_run_all.py`, the port (after the review) | `6e46024abb660a85e53c37ce1fcd1d0731c99c5ec41de6c4a59f68de68b94f80` |
-| `s4n72_receipts.py` as kept, its docstring naming the port (after the review) | `ab9d1f4c929dd312963e058f529dc379f6b5f2b012a32ef295b0f427defc56cf` |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

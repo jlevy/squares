@@ -97,8 +97,10 @@ def test_retained_census_reports_source_stratified_coverage() -> None:
     # 13 contact chunks with 3 free squares, still outside the budget, so the total gains 9.
     # Ender Bailey's packing at 72 (T-532, 27 December 2026) joins the non-grid records, 71
     # of its 72 squares structured in 10 contact chunks with 1 free square, outside the
-    # budget.
-    assert (non_grid["structured_squares"], non_grid["total_squares"]) == (1937, 2022)
+    # budget. The project's regularization of it (T-533, 28 December 2026) structures all
+    # 72 in 10 contact chunks with no free square, still outside the budget, so the total
+    # gains 1.
+    assert (non_grid["structured_squares"], non_grid["total_squares"]) == (1938, 2022)
     assert non_grid["within_six_chunks_and_three_free"] == 27
 
     # The relaxed sweep structures three more squares and merges two angle classes
@@ -123,7 +125,8 @@ def test_retained_census_reports_source_stratified_coverage() -> None:
     assert partitioned_non_grid["outside_registered_budget"] == 2
     # The selected n84 house has a retained not-established outcome; its earlier
     # search-limit outcome describes the old source geometry.
-    # n90's new house has a not-established outcome too (T-303), and so has n72's (T-532).
+    # n90's new house has a not-established outcome too (T-303), and so has n72's (T-533,
+    # as T-532's had).
     assert partitioned_non_grid["not_established"] == 26
     assert partitioned_non_grid["search_limit"] == 7
     assert [

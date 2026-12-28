@@ -8,8 +8,8 @@
         "at_least_75_percent": 35,
         "at_least_90_percent": 29
       },
-      "fully_structured_cases": 9,
-      "internal_slide_dof": 956,
+      "fully_structured_cases": 10,
+      "internal_slide_dof": 957,
       "narrow_partition_status_counts": {
         "established": 3,
         "not-established": 26,
@@ -17,14 +17,13 @@
         "outside-registered-budget": 2
       },
       "sensitivity_comparison": {
-        "changed_case_count": 4,
+        "changed_case_count": 3,
         "changed_ns": [
           68,
           71,
-          72,
           88
         ],
-        "primary_structured_square_count": 1937,
+        "primary_structured_square_count": 1938,
         "sensitivity_structured_square_count": 1943,
         "within_budget_flip_ns": []
       },
@@ -43,22 +42,21 @@
         },
         {
           "case_count": 9,
-          "fully_structured_cases": 1,
+          "fully_structured_cases": 2,
           "sensitivity_changed_ns": [
             68,
-            72,
             88
           ],
           "source_kind": "packet-derived-facts",
           "square_count": 638,
-          "structured_fraction": "0.94670846395",
-          "structured_square_count": 604,
+          "structured_fraction": "0.948275862069",
+          "structured_square_count": 605,
           "within_six_components_and_three_free_cases": 5
         }
       ],
       "square_count": 2022,
-      "structured_fraction": "0.957962413452",
-      "structured_square_count": 1937,
+      "structured_fraction": "0.958456973294",
+      "structured_square_count": 1938,
       "within_six_components_and_three_free_cases": 27
     },
     "cases": [
@@ -883,21 +881,21 @@
           "status": "not-established"
         },
         "primary": {
-          "angle_class_count": 8,
+          "angle_class_count": 7,
           "contact_component_count": 10,
-          "contact_edge_count": 87,
-          "free_square_count": 1,
-          "internal_slide_dof": 39,
+          "contact_edge_count": 88,
+          "free_square_count": 0,
+          "internal_slide_dof": 40,
           "largest_component_size": 20,
-          "structured_fraction": "0.986111111111",
-          "structured_square_count": 71,
-          "wall_seated_square_count": 26,
+          "structured_fraction": "1",
+          "structured_square_count": 72,
+          "wall_seated_square_count": 28,
           "within_six_components_and_three_free": false
         },
         "sensitivity_delta": {
           "contact_component_count": 0,
-          "free_square_count": -1,
-          "structured_square_count": 1,
+          "free_square_count": 0,
+          "structured_square_count": 0,
           "within_budget_changed": false
         },
         "source_kind": "packet-derived-facts",

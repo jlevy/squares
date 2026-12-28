@@ -1189,10 +1189,10 @@ census into 38 source-stratified rows.
 Its [`house-rendered overview`](evidence/non-grid-chunk-evidence-profile.svg) shows
 contact coverage, component count, free squares, largest component, internal slide
 degrees, the narrow partition disposition, and the broad-budget flag for every case.
-Nine cases are fully covered, 29 cover at least 90 percent, 35 cover at least 75
-percent, and 37 cover at least half; $n = 5$ is the lone zero-contact outlier.
-Orange row outlines identify the only registered-to-regularized changes ($n = 68$, $71$,
-$72$ and $88$) instead of hiding tolerance sensitivity in an aggregate.
+Ten cases are fully covered, 29 cover at least 90 percent, 35 cover at least 75 percent,
+and 37 cover at least half; $n = 5$ is the lone zero-contact outlier.
+Orange row outlines identify the only registered-to-regularized changes ($n = 68$, $71$
+and $88$) instead of hiding tolerance sensitivity in an aggregate.
 
 [`contact-assembly-grammar.yaml`](contact-assembly-grammar.yaml) records the proposed
 revision as a versioned, schema-checked draft.

@@ -16592,10 +16592,11 @@ verifiers:
       ran. s4n72_margin.py and s4n72_novelty.py, kept beside it, check premises of the
       result's novelty and decide nothing about the bound; each is registered, as
       V-squares-project-n72-review-margin and V-squares-project-n72-review-novelty.
-      s4n72_identity.py and s4n72_kkt.py measure and decide nothing; s4n72_corners.py, s4n72_runmod.py, s4n72_project.py, s4n72_receipts.py and
-      s4n72_run_all.py convert, run the project's checkers, compare receipts and drive
-      the run, the two runners being Python ports, made after the review, of the shell
-      runners it ran, whose text is kept as stage4-review/frozen/s4n72_project.sh.txt and
+      s4n72_identity.py and s4n72_kkt.py measure and decide nothing; s4n72_corners.py,
+      s4n72_runmod.py, s4n72_project.py, s4n72_receipts.py and s4n72_run_all.py convert, run
+      the project's checkers, compare receipts and drive the run, the two runners being
+      Python ports, made after the review, of the shell runners it ran, whose text is kept
+      as stage4-review/frozen/s4n72_project.sh.txt and
       stage4-review/frozen/s4n72_run_all.sh.txt. None of those is registered.
 
   - id: V-squares-project-n72-review-margin
@@ -16649,11 +16650,11 @@ verifiers:
     role: premises
     summary: >-
       The stage 4 review's clean-room scan of the record for T-533's novelty at 72
-      (think-vaoh), on main and the pull request's head, read as data: every blob of both
-      trees streamed through git cat-file --batch, .gz and .xz decompressed, and searched
-      for the side's numerator, its decimal to 21 places and its 16- and 14-place
-      ceilings; every case record's front matter read with PyYAML's safe loader and each
-      verified and reported upper bound compared with the side, exactly for integers,
+      (think-vaoh), on main at 0405d388ba and the head at 0393a10929, read as data: every
+      blob of both trees streamed through git cat-file --batch, .gz and .xz decompressed,
+      and searched for the side's numerator, its decimal to 21 places and its 16- and
+      14-place ceilings; every case record's front matter read with PyYAML's safe loader and
+      each verified and reported upper bound compared with the side, exactly for integers,
       fractions and decimals, by its stated isolating interval for a root form and at 60
       digits for a closed form in square roots; and the register entries at 72 and the
       upper-bound, optimality and exact-side entries at 73 to 81 listed. It checks the

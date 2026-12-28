@@ -161,8 +161,9 @@ VERIFIER_TABLE = re.compile(
 #: the packing section's opening at 132 (T-292), review F14 of #958, and lane L170's pass of
 #: 15 November 2026 the grid sentence and packing section at 90 (T-303), as at 157, and the
 #: pass of 27 December 2026 (think-307l) the intake's staging paragraph, the interval
-#: sentence and the packing section at 72 (T-532), as at 90. Only their owned parts are
-#: the writer's.
+#: sentence and the packing section at 72 (T-532), as at 90, and the pass of 28 December
+#: 2026 (think-vaoh) the staging paragraph, the interval sentence and the packing section
+#: there again, for T-533. Only their owned parts are the writer's.
 HAND_MARKED = frozenset({72, 90, 132, 155, 157, 183, 258, 263, 302, 308})
 #: The first pass whose writer also marks the closing sentence of a T-155 view's section as
 #: history (`_regularized_certificate`); earlier passes' records read as they wrote them.
@@ -4647,6 +4648,37 @@ RESULTS: dict[str, Prose] = {
             "assistance the producer discloses (finding F12)"
         ),
     ),
+    "T-533": Prose(
+        author="Joshua Levy",
+        reported="in this project’s intake pass of 27 December 2026 (think-vaoh)",
+        producer_route=True,
+        ai=(
+            "A Claude agent of the pass (lane-y-1227) ran Evan Daniel’s vendored solver and "
+            "regularizer on T-532’s witness, and another (lane-ac-1227) replayed the "
+            "retained certificate."
+        ),
+        routes=(
+            "The producing run used these project checkers, and a separate replay checked "
+            "the retained certificate again on both of them."
+        ),
+        confirmation="independently re-implemented",
+        lineage=(
+            "The input was Ender Bailey’s T-532 packing, which the source says he made by "
+            "shrinking Joost de Winter’s packing of 90 squares (T-338), which improves "
+            "jazivxt’s (T-303). Evan Daniel’s solver took T-532’s witness to a KKT local "
+            "minimum, as the run’s report records it, and his regularizer’s view at that "
+            "side is this certificate, one to one with T-532 under the identity with two "
+            "squares moved beyond 0.001. The new side is about 3.684e-14 below T-532, far "
+            "beyond its 6.281e-40 contraction margin, so it is new under option D "
+            "(think-b0w5)."
+        ),
+        third_route=(
+            ", and the 27 December stage 4 review’s clean-room programs decided it again by "
+            "two exact methods of their own over every wall and all 2,556 pairs, with its "
+            "eight controls as planned"
+        ),
+        retained="the rational half-angle certificate",
+    ),
     "T-574": Prose(
         author="Joost de Winter",
         reported=(
@@ -5583,11 +5615,15 @@ CREDITS: dict[int, Credit] = {
     # and jazivxt, in the form of 90's T-303 (its finder after de Winter's 157): whether the
     # 72 is a new arrangement or T-338's 90 with 18 squares removed is the owner's question
     # (Q2 of the 27 December review), which this credit does not decide.
+    # The pass of 28 December 2026 (think-vaoh) moved the house to T-533, the project's
+    # regularization of that packing with Evan Daniel's solver and regularizer, one to one
+    # with T-532 under the identity: Bailey keeps the packing, and the regularization is
+    # the project's, in the form of T-342's at 305.
     72: Credit(
         ("Ender Bailey",),
         (),
-        "Ender Bailey’s packing, made by shrinking Joost de Winter’s packing of 90, the "
-        "first below the 9 × 9 grid",
+        "Joshua Levy’s regularization of Ender Bailey’s packing, made by shrinking Joost "
+        "de Winter’s packing of 90, using Evan Daniel’s method",
     ),
     # T-303 (adopted in the pass of 15 November 2026, the first adoption at 90), jazivxt's
     # issue 989, posted by the account dpre4ai: a window of shifted copies of a crop of Joost
