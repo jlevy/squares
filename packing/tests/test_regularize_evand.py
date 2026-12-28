@@ -2444,11 +2444,11 @@ def test_the_index_records_a_view_without_the_pairing() -> None:
 
 
 def test_author_view_keeps_its_source_geometry_and_credit() -> None:
-    # T-369 (#1063, 7 December 2026) re-housed n = 304 onto a tighter rational packing,
-    # now regularized by regularize_grid_slack/3, superseding T-273's evand-author view in
+    # T-575 (#1443, 28 December 2026) re-housed n = 304 onto Nevska's tighter rational
+    # packing, regularized by evand-regularize, superseding T-369's and T-273's views in
     # the live index; the retained source certificate and source_problems guard remain.
     entry = next(item for item in drawings.regularized_entries() if item["n"] == author.N)
-    assert entry["generator"] == "regularize_grid_slack/3"
+    assert entry["generator"] == "evand-regularize"
     certificate, _report, provenance, _text = author.retained_source(author.REPO)
     view = author.evand.basis_witness(certificate)
     view["certificate"] = {"credit": axis.EVAND_AUTHOR_CREDIT, "generated": provenance}
