@@ -4700,6 +4700,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1483
+  title: "Stage 7 for PR 1481: the #1467 follow-up reply and PR 1481's changelog coverage"
+  merged_at: '2026-12-28T05:55:16Z'
+  base_ref: main
+  merge_commit: 53dbcf5fe7f60368b6ae5e52dace51a920e408f3
 - number: 1481
   title: "Daily intake pass of 28 December 2026: T-533 adopted at 72, the sweep's reads and #1467's comment"
   merged_at: '2026-12-28T04:50:27Z'
@@ -5723,6 +5728,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1483
   - 1481
   - 1478
   - 1477
@@ -6049,6 +6055,9 @@ coverage:
       3.684e-14 below T-532, so the case page and its drawing follow; T-532 stays retained as an
       earlier house. Also the sweep’s reads of three watched repositories and of main, and the
       mapping of #1467’s new comment. S1, as T-533 is: its side prints as T-532’s does at 12 places.'
+  - pull_request: 1483
+    reason: 'S1: Records the follow-up reply on #1467 after PR 1481’s deploy and corrects the issue’s
+      summary to name T-536, and records PR 1481’s coverage; no page a reader sees changes.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'
