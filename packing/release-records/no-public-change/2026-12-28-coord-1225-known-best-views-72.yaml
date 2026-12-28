@@ -1,0 +1,23 @@
+components:
+  - paper:n11-lower-bounds-explainer
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+reason: >-
+  The daily intake pass of 28 December 2026 (coord-1225, think-vaoh under think-sy2r):
+  after T-533's adoption at 72, the known-best views that read the house there follow it.
+  packing/atlas/known-best/bound-citations.json now cites T-533 for 72's upper bound in
+  place of T-532, and SCREEN_FINDINGS in packing/src/sqpack/cli/validate.py follows the
+  translation escape screen's re-screen of 72 (1 separating and 4 translating squares
+  against T-532's 2 and 7). The same commit regenerates the chunk, family and
+  contact-shade views and the screen itself, which are no paper input. No n = 11 bound,
+  paper method, paper prose or layout changes. Measured on the pass's tree at 519c087cf6
+  against a005b5877b with devtools.compare_paper_renders, swapping in a005b5877b's copies
+  of the two paths above, with the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM): all four papers are byte-identical across the three renders (55, 43,
+  43 and 43 files), so the disposition stands. The site deploys continuously from main and
+  needs no disposition (think-wdqo). No PDF is printed, and the explainer keeps its
+  version, v0.4.36.
