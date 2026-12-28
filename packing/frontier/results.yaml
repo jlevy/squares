@@ -71232,6 +71232,11 @@ results:
       upper_bound_reports reads the source’s own certificate through its bailey-cert-json
       adapter (think-l4w2), and its sharp controls reproduce the retained receipt.
       MIT licensed; the source’s AI use is disclosed in its words above.
+
+      On 28 December 2026 the house at 72 moved to T-533 (think-vaoh), the project’s
+      regularization of this packing, 3.684e-14 below its side and new under option D.
+      T-533’s regularizations item leaves the packing with Ender Bailey, and this
+      certificate stays retained and verified as history.
     next_rung: >-
       None for V3/C3. V4 and C4
       need a second accepted adversarial review by a distinct reviewer family and a
@@ -71251,8 +71256,8 @@ results:
       That side is 8.99956286358000995919… and rounds up to 8.9995628635800100 at 16 places
       and to 8.999562863581 at 12, the 12-place print of T-532’s side too. It is
       3.684e-14 below T-532, Ender Bailey’s packing (jlevy/squares#1467), the case’s
-      house best packing from 27 December 2026 until this result’s adoption, staged for 28
-      December 2026.
+      house best packing from 27 December 2026 until this result’s adoption on 28 December
+      2026.
 
       Shrunk until its squares first touch, T-532 gains only 6.281246e-40
       (devtools.contraction_margin), so this side lies about 5.86e25 times that margin
@@ -71349,11 +71354,23 @@ results:
     - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/exact-certification-n072.json.xz
     - packing/cases/register_candidates/think-vaoh-2026-12-27/receipts/sharp-controls-n072.json
     - packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/out/controls-regularized.json
+    notes: >-
+      Adopted as `W-known-best-n072` on 28 December 2026 under the house rule (think-vaoh),
+      replacing T-532, which the adoption of 27 December 2026 (think-307l) had made the
+      house; it was staged for a day because one day’s archive holds one prior state a
+      count. Both strong generators ran on the new witness
+      (packing/cases/regularized_drawings/think-vaoh-2026-12-27/): the driver solves it to
+      its own KKT point and grid-slack changes nothing visible at 0.5, 1 and 5 degrees, so
+      72 is settled decided no better and the house drawing is drawn, one uneven square
+      more than grid-slack’s lapsed view of T-532 (think-6efc).
+
+      The retained run files of the row 3 view under think-307l keep the driver’s default
+      witness id, W-known-best-n072-regularized, and a schema path that resolves only
+      inside a run directory, and their digests bind those bytes (review C5 of #1475); the
+      registered certificate is the run’s regularize.cert, and its witness here is
+      W-register-candidate-1227-n072.
     next_rung: >-
-      The house rule’s adoption at 72 in the pass’s next pull request, on 28 December 2026
-      (think-vaoh), staged in select_houses.PENDING_ADOPTION because the adoption of 27
-      December (think-307l) moved 72 to T-532 and a day’s archive holds one prior state a
-      count. V4 and C4 require a second accepted adversarial review, by a reviewer distinct
+      V4 and C4 require a second accepted adversarial review, by a reviewer distinct
       from the stage 4 review’s (another model family, or a separately prompted lane with no
       shared context), and a retained human oversight record; the import lane’s confirming
       review counts toward neither.
@@ -74610,18 +74627,17 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-071-regularized.yaml.gz
     - n: 72
-      of: T-532
+      of: T-533
       by: project
-      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: regularize_axis_components/2
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 2
-        max_move: 0.2656313
-        max_turn_deg: 0.000484059
+        moved: 0
+        max_move: 5.522681e-20
+        max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-072-regularized.yaml.gz
     - n: 83
       of: T-155

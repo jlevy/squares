@@ -9,10 +9,12 @@ certified KKT local minimum, and the regularizer’s view at that side is this
 certificate. The selection held it at row 3 of the regularization policy’s decision
 table, as a register candidate
 ([Register Candidates](../../../../docs/project/guides/regularization-process.md#register-candidates)).
-The house rule adopts it at 72 in the pass’s next pull request, the adoption of 28
-December 2026 (think-vaoh), and `select_houses.PENDING_ADOPTION` stages the count until
+The house rule adopted it at 72 in the pass’s next pull request, the adoption of 28
+December 2026 (think-vaoh), and `select_houses.PENDING_ADOPTION` staged the count until
 then: the adoption of 27 December moved 72 to T-532 (think-307l), and a day’s archive of
-prior states holds one state a count, so T-532 stays the house until then.
+prior states holds one state a count, so T-532 stayed the house for that day.
+Both strong generators decided the new witness no better, so its house drawing is drawn
+([the runs](../../regularized_drawings/think-vaoh-2026-12-27/README.md)).
 
 | File | What |
 | --- | --- |

@@ -1885,12 +1885,12 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"89995628635800467964949993500516855554773/10000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"1799912572716001991838837223701/200000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(72) ≥ 8.833006","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"8.83300629"},
         "n": 72,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"8.9995628635800468","source_url":"https://github.com/ender-bailey/square-packing-results/blob/50b18cdae2e1aac9221c0ec362d213eafeb172c5/n072/n072.cert.json","witness_id":"W-known-best-n072","witness_path":"packing/witnesses/known-best/n-072.yaml"},
+          "assessed_geometry": {"reported_side":"8.9995628635800100","source_url":"https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert","witness_id":"W-known-best-n072","witness_path":"packing/witnesses/known-best/n-072.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
@@ -1907,7 +1907,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(72) ≤ 8.999563","provenance":"frontier","relation":"upper-bound","value":"8.9995628635800468"}
+        "side": {"display":"s(72) ≤ 8.999563","provenance":"frontier","relation":"upper-bound","value":"8.9995628635800100"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],

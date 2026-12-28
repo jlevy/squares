@@ -77,7 +77,7 @@
     {"n":69,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-069.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[0.96432,0.814836,0.949047,0.81392]},
     {"n":70,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-070.svg","rotate":0,"flip":true,"decided_by":"quadrants","quadrants":[0.969961,0.822911,0.935124,0.822085]},
     {"n":71,"drawn":"view","rendering":"packing/atlas/known-best/regularized/rendering/n-071.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,0.832409,0.897964,0.819786]},
-    {"n":72,"drawn":"view","rendering":"packing/atlas/known-best/regularized/rendering/n-072.svg","rotate":90,"flip":true,"decided_by":"quadrants","quadrants":[0.93904,0.881412,0.872725,0.862724]},
+    {"n":72,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-072.svg","rotate":90,"flip":true,"decided_by":"quadrants","quadrants":[0.93904,0.881412,0.872725,0.862724]},
     {"n":73,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-073.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.82716,0.777778]},
     {"n":74,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-074.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.876543,0.777778]},
     {"n":75,"drawn":"house","rendering":"packing/atlas/known-best/rendering/n-075.svg","rotate":0,"flip":false,"decided_by":"quadrants","quadrants":[1.0,1.0,0.925926,0.777778]},

@@ -236,16 +236,14 @@ class Pending:
 #: think-307l. The adoption of 27 December 2026 (think-307l) took 72 off once it adopted
 #: T-532 there, the first packing of 72 squares below the grid. The project's regularization
 #: of T-532 there (T-533), registered the same day (think-vaoh), is 3.684e-14 smaller; one
-#: day's archive holds one prior state a count, so 72 is staged for the pass's next pull
-#: request, the adoption of 28 December 2026 (think-vaoh).
-#: The bead that owns the adoption of 28 December 2026 at 72.
-DECEMBER_28_BEAD = "think-vaoh"
+#: day's archive holds one prior state a count, so 72 was staged for the pass's next pull
+#: request, and the adoption of 28 December 2026 (think-vaoh) took it off once it adopted
+#: T-533 there.
 PENDING_ADOPTION: dict[int, Pending] = {
     **{
         n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
         for n in (88, 126, 266, 267, 301)
     },
-    72: Pending(house="T-533", bead=DECEMBER_28_BEAD, why=NEXT_PULL_REQUEST),
     106: Pending(house="T-121", bead=WRITER_BEAD, why=NO_WRITER),
     152: Pending(house="T-122", bead=WRITER_BEAD, why=NO_WRITER),
     177: Pending(house="T-123", bead=WRITER_BEAD, why=NO_WRITER),

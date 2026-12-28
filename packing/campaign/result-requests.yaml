@@ -62464,8 +62464,9 @@ issues:
     #1318 review''s clean-room verifier accept the packing, with the maintained sharp controls as expected.
     It is registered as T-532 at V3/C3, and the stage 4 review of 27 December accepts it (think-ej2q);
     the adoption of the same day makes it the house at 72 and regularizes it (think-307l). The project''s
-    regularization of it, 3.684e-14 smaller, is registered the same day as T-533 and staged for the adoption
-    of 28 December, the packing keeping Bailey''s credit (think-vaoh). The Lean project was not built.'
+    regularization of it, 3.684e-14 smaller, is registered the same day as T-533, and the adoption of
+    28 December moves the house to it, the packing keeping Bailey''s credit (think-vaoh). The Lean project
+    was not built.'
   read_through: '2026-12-27T22:37:14Z'
   results:
   - key: n72-upper-bound
@@ -62699,7 +62700,23 @@ issues:
     max-age=600), so the report was not reproduced. No reply is drafted here: the reply
     after the adoption of 28 December (think-vaoh) answers it, saying what the pages show
     and asking which page shows a grid. No result, rung, bead or reply of this entry
-    changes.'
+    changes.
+
+    Adoption of the smaller packing (28 December 2026, lane-al-1228, think-vaoh, under
+    think-sy2r and coord-1225): the house at 72 moves from T-532 to T-533, the witness
+    W-known-best-n072 and both upper lanes of packing/frontier/n-072.md at
+    1799912572716001991838837223701/(2 x 10^29), with T-532 kept as an earlier house and
+    its certificate retained and verified; select_houses no longer stages 72, and T-532''s
+    prior record joins the archive of 28 December 2026 beside 295 and 304. The packing
+    keeps Ender Bailey''s credit and the regularization is the project''s, with Evan
+    Daniel''s method (MIT). Both strong generators, run on 27 December on the witness the
+    adoption writes byte for byte, decide it no better
+    (packing/cases/regularized_drawings/think-vaoh-2026-12-27/), so the house drawing is
+    drawn, one uneven square more than grid-slack''s lapsed view of T-532 (think-6efc).
+    The Lean statement (T-536) stays as Wave 6 registered it, a proof of the 12-place
+    ceiling that both T-532 and T-533 print. The reply after this merge names T-533 as the
+    house and T-532 as the packing it regularizes, links the stage 4 review, and answers
+    the comment of 22:37:14Z.'
 - number: 1468
   title: s(354) = 19 — historical attribution and certificate registration request
   author: budnitzjacob-design

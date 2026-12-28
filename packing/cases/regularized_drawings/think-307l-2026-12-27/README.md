@@ -48,7 +48,7 @@ shared sides (house and stage), against the axis tool’s view of the new witnes
 
 | n | View drawn | Goals before → after | Shared sides before → after | Evan Daniel’s driver |
 | ---: | --- | --- | --- | --- |
-| 72 | grid-slack’s half-degree view, admitted at row 10 | 1, 3, 0, 7, 7 → 1, 2, 0, 7, 7 | 134, 138 → 134, 138 | certified KKT local minimum 3.684 × 10⁻¹⁴ below the side, held at row 3, registered as T-533 and staged for the adoption of 28 December (think-vaoh) |
+| 72 | grid-slack’s half-degree view, admitted at row 10 | 1, 3, 0, 7, 7 → 1, 2, 0, 7, 7 | 134, 138 → 134, 138 | certified KKT local minimum 3.684 × 10⁻¹⁴ below the side, held at row 3, registered as T-533 and adopted as the house on 28 December (think-vaoh) |
 
 - **The views.** Grid-slack’s three runs each drew the same view, admitted at row 10,
   one to one with the witness (2 squares moved, the largest by 0.266), with one uneven
@@ -65,10 +65,11 @@ shared sides (house and stage), against the axis tool’s view of the new witnes
   All three sides print 8.999562863581 at 12 places.
   Under the owner’s option D of 17 November 2026 (think-b0w5) it is a new result, a
   packing of 72 smaller than the house, not a restatement of it.
-  This pass registers nothing: its registration, a stage 3 import of its own and a stage
-  4 review, crediting Ender Bailey’s packing as regularized by the project with Evan
-  Daniel’s driver, is think-vaoh, and T-532 stays the house until then.
-  The view and the exact solve’s witness are retained beside the receipt (below).
+  These runs registered nothing; the registration followed the same day on think-vaoh,
+  as T-533, crediting Ender Bailey’s packing as regularized by the project with Evan
+  Daniel’s driver, and the house rule adopted it at 72 in place of T-532 on 28 December
+  2026 ([its packet](../../register_candidates/think-vaoh-2026-12-27/README.md)). The
+  view and the exact solve’s witness are retained beside the receipt (below).
 - The record’s comparison with main (`default_drawings --compare` against
   `origin/main`’s record): the grid was regular as published, its house drawing (no
   uneven or near-axis square, 279 full shared sides); the new witness draws grid-slack’s
@@ -78,9 +79,10 @@ shared sides (house and stage), against the axis tool’s view of the new witnes
   generator has run on the new witness, so no run is owed in this pull request; the
   drawing follow-up is think-6efc. It closes when 72’s default drawing meets those goals
   against the grid, or when an owner decision or a settlement says why it cannot.
-  The registration of the smaller packing (T-533, think-vaoh) moves the house again in
-  the adoption of 28 December 2026, and that house’s regularization decides the drawing
-  anew.
+  The registration of the smaller packing (T-533, think-vaoh) moved the house again in
+  the adoption of 28 December 2026, and both strong generators decided that witness no
+  better ([its runs](../think-vaoh-2026-12-27/README.md)), so grid-slack’s view drawn
+  here lapsed with T-532’s witness.
 - The flip record decides the new picture’s pose (`flip_regularization --n 72`): a
   mirror left-right, by quadrants.
 
@@ -93,8 +95,10 @@ shared sides (house and stage), against the axis tool’s view of the new witnes
 | `selection-adopt-2026-12-27-n72.json.gz`, `.md` | the selection’s report and table |
 
 The row 3 candidate’s two files are the run’s own, unchanged, kept for its registration
-(think-vaoh); the view is stored by `gzip -9n`. Their SHA-256 digests, the view’s of its
-uncompressed bytes, are:
+(think-vaoh, T-533, whose certificate is the run’s `regularize.cert`); they keep the
+driver’s default witness id, `W-known-best-n072-regularized`, and a schema path that
+resolves only inside a run directory (review C5 of #1475). The view is stored by
+`gzip -9n`. Their SHA-256 digests, the view’s of its uncompressed bytes, are:
 
 | File | SHA-256 |
 | --- | --- |
