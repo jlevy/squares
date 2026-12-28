@@ -82233,14 +82233,15 @@ evidence:
       square 1e-60 through a wall and a basis 1e-60 off unit length refused.
       s4n72_margin.py recomputed T-532's contraction margin exactly, 6.281245921993632e-40
       with squares 2 and 14 (counted from 0) touching first, and found the side below T-532
-      shrunk to first contact (within_margin false). s4n72_novelty.py read main and the
-      head as data and found the side stated on main only in the producing run's files and
-      the requests entry that queues it, no larger count's verified upper bound at or
-      below it (the least is 9, at 73) and no smaller count's above it. Receipts in the
-      packet's stage4-review/out/; about 30 CPU-seconds for the verify and margin steps
-      and 32 for the scan. A second run of s4n72_run_all.sh from the packet's own copies
-      on 27 December 2026 (think-vaoh) reproduced every receipt in out/, less CPU times and
-      file paths, and one run of its port, s4n72_run_all.py, the same day did too.
+      shrunk to first contact (within_margin false). s4n72_novelty.py read main at
+      0405d388ba and the head at 0393a10929 as data and found the side stated on main only
+      in the producing run's files and the requests entry that queues it, no larger count's
+      verified upper bound at or below it (the least is 9, at 73) and no smaller count's
+      above it. Receipts in the packet's stage4-review/out/; about 30 CPU-seconds for the
+      verify and margin steps and 32 for the scan. A second run of s4n72_run_all.sh from the
+      packet's own copies on 27 December 2026 (think-vaoh) reproduced every receipt in out/,
+      less CPU and wall times and absolute paths, and one run of its port, s4n72_run_all.py,
+      the same day did too.
     replay_status: passed
     verifiers:
     - V-squares-project-n72-review-exact
