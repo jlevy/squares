@@ -6037,7 +6037,7 @@ coverage:
   - pull_request: 1475
     reason: 'S1: Registers T-533 at V3/C3, S1, the project’s exact re-solve of Bailey’s T-532 at 72,
       3.684e-14 below it and the same at 12 places, with its stage 4 review, and stages 72 for its
-      adoption of 28 December 2026. The house moves in a later PR; no reader-facing development.'
+      adoption of 28 December 2026, which PR 1481 makes; it adopts nothing.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'
