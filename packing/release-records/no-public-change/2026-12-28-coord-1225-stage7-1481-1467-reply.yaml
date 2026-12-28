@@ -9,7 +9,8 @@ reason: >-
   Stage 7 of the daily intake pass of 28 December 2026 (coord-1225, think-vaoh under
   think-sy2r), after pull request 1481 merged: packing/campaign/result-requests.yaml records
   the follow-up reply on issue 1467 (issuecomment-8139957897), moves the issue's
-  read_through to it, and adds a note; no other entry changes. The survey links to this
+  read_through to it, adds a note, and corrects the entry's summary, which said the Lean
+  project was not built, to name T-536; no other entry changes. The survey links to this
   file and states nothing it holds. Measured on the branch's tree against origin/main at
   19f942ef85 with devtools.compare_paper_renders, swapping in main's copy of the file,
   with the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM): the survey is

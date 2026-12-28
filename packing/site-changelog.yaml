@@ -6046,9 +6046,9 @@ coverage:
       adoption of 28 December 2026, which PR 1481 makes; it adopts nothing.'
   - pull_request: 1481
     reason: 'S1: Adopts T-533, the project’s regularization of Bailey’s packing at 72, as the house,
-      3.684e-14 below T-532 and the same at 12 places, so the case page and its drawing follow; T-532
-      stays retained as an earlier house. Also the sweep’s reads of four watched repositories and
-      #1467’s new comment. The bound at 72 prints the same at 12 places, so S1.'
+      3.684e-14 below T-532, so the case page and its drawing follow; T-532 stays retained as an
+      earlier house. Also the sweep’s reads of three watched repositories and of main, and the
+      mapping of #1467’s new comment. S1, as T-533 is: its side prints as T-532’s does at 12 places.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'
