@@ -76397,8 +76397,11 @@ results:
       largest verified lower bound at 891, and T-550's s(891) >= 29.96 (V0/C0), the largest
       reported one. G-007's border step takes s(891) = 30 down only to s(834) =
       29, which T-442 and T-443 hold at V3/C3, and up only to s(952) <= 31, which the grid
-      gives. By the source's logs asa.jp's unmodified k^2 - 10 checker also accepts the
-      table.
+      gives.
+
+      asa.jp's unmodified k^2 - 10 checker was also run on the table, but its logs are
+      partial runs, not its acceptance: each start column is covered once with no open
+      box, and no invocation reached the checker's own verdict (packet README).
     next_rung: >-
       Auditing verify.c's changes and replaying side30.txt with controls would promote T-586
       to V3/C3; an independent checker of the cell-and-segment format would add a second
@@ -76496,8 +76499,11 @@ results:
       G-007's border step takes s(1671) = 41 down only to s(1592) = 40, the
       case k = 40 of T-540 (V3/C2), and up only to s(1754) <= 42, which the grid gives.
       Below it, T-543's general strip-contraction bound gives s(1671) > 40.955177 (V3/C2)
-      and T-584's s(1671) >= 40.938978 (V0/C0). By the source's logs asa.jp's unmodified
-      k^2 - 10 checker also accepts the table.
+      and T-584's s(1671) >= 40.938978 (V0/C0).
+
+      asa.jp's unmodified k^2 - 10 checker was also run on the table, but its logs are
+      partial runs, not its acceptance: each start column is covered once with no open
+      box, and no invocation reached the checker's own verdict (packet README).
     next_rung: >-
       Auditing verify.c's changes and replaying side41.txt with controls would promote T-587
       to V3/C3; an independent checker of the cell-and-segment format would add a second
