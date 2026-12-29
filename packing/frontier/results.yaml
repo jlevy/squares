@@ -76369,8 +76369,9 @@ results:
         cpu_hours_high: 0.36
         basis: >-
           The source's receipts of 512.33 CPU-s on the AVX-512 path and 785.02 CPU-s on the
-          scalar path (s891_s1671_proof/README.md and logs/), one path or both, not measured
-          here.
+          scalar path, one path or both, not measured here. Both CPU figures are the claim of
+          s891_s1671_proof/README.md, the AVX-512 one also of Proof.pdf page 5; logs/side30.log
+          and logs/scalar30.log give only wall seconds, 490 and 840.
         priced: '2026-12-29'
     - what: >-
         A second route beside C3, the maintained independent checker of asa.jp's
@@ -76385,12 +76386,22 @@ results:
     notes: >-
       Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner
       decision A3 (think-tqpp, think-6uza); beyond the case corpus, so no case record
-      changes. The source's derived statements are not registered apart: s(n) = 30 for 891
-      <= n <= 900 by monotonicity (G-006), and the family for every k >= 30, which rests on
-      T-579 and T-548 at V0/C0. G-007's border step takes s(891) = 30 down only to s(834) =
+      changes.
+
+
+      The source's derived statements are not registered apart: s(n) = 30 for 891 <= n <=
+      900 by monotonicity (G-006), and the family for every k >= 30, which rests on T-579
+      and T-548 at V0/C0. Of that range only 891 is new: s(892) = 30, the case k = 30
+      of T-540's s(k^2 - 8) = k (V3/C2), already gave s(n) = 30 for 892 <= n <= 900 by G-006
+      and the grid. Below it the record holds T-543's s(891) > 29.954990 (V3/C2), the
+      largest verified lower bound at 891, and T-550's s(891) >= 29.96 (V0/C0), the largest
+      reported one. G-007's border step takes s(891) = 30 down only to s(834) =
       29, which T-442 and T-443 hold at V3/C3, and up only to s(952) <= 31, which the grid
-      gives. By the source's logs asa.jp's unmodified k^2 - 10 checker also accepts the
-      table.
+      gives.
+
+      asa.jp's unmodified k^2 - 10 checker was also run on the table, but its logs are
+      partial runs, not its acceptance: each start column is covered once with no open
+      box, and no invocation reached the checker's own verdict (packet README).
     next_rung: >-
       Auditing verify.c's changes and replaying side30.txt with controls would promote T-586
       to V3/C3; an independent checker of the cell-and-segment format would add a second
@@ -76457,8 +76468,9 @@ results:
         cpu_hours_high: 1.1
         basis: >-
           The source's receipts of 1,656.73 CPU-s on the AVX-512 path and 2,309.17 CPU-s on
-          the scalar path (s891_s1671_proof/README.md and logs/), one path or both, not
-          measured here.
+          the scalar path, one path or both, not measured here. Both CPU figures are the claim
+          of s891_s1671_proof/README.md, the AVX-512 one also of Proof.pdf page 5;
+          logs/side41.log and logs/scalar41.log give only wall seconds, 1,901 and 2,935.
         priced: '2026-12-29'
     - what: >-
         A second route beside C3, the maintained independent checker of asa.jp's
@@ -76481,11 +76493,17 @@ results:
 
       The source's derived statements are not registered apart: s(n) = 41 for 1671 <= n
       <= 1681 by monotonicity (G-006), and the family for every k >= 41, which rests on
-      T-555 at V0/C1. G-007's border step takes s(1671) = 41 down only to s(1592) = 40, the
+      T-555 at V0/C1. Of that range only 1671 is new: s(1672) = 41 is the case k = 41 of
+      T-548's s(k^2 - 9) = k (V0/C0), and s(1673) = 41, the case k = 41 of T-540's s(k^2 -
+      8) = k (V3/C2), already gave s(n) = 41 for 1673 <= n <= 1681 by G-006 and the grid.
+      G-007's border step takes s(1671) = 41 down only to s(1592) = 40, the
       case k = 40 of T-540 (V3/C2), and up only to s(1754) <= 42, which the grid gives.
       Below it, T-543's general strip-contraction bound gives s(1671) > 40.955177 (V3/C2)
-      and T-584's s(1671) >= 40.938978 (V0/C0). By the source's logs asa.jp's unmodified
-      k^2 - 10 checker also accepts the table.
+      and T-584's s(1671) >= 40.938978 (V0/C0).
+
+      asa.jp's unmodified k^2 - 10 checker was also run on the table, but its logs are
+      partial runs, not its acceptance: each start column is covered once with no open
+      box, and no invocation reached the checker's own verdict (packet README).
     next_rung: >-
       Auditing verify.c's changes and replaying side41.txt with controls would promote T-587
       to V3/C3; an independent checker of the cell-and-segment format would add a second

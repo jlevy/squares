@@ -4733,6 +4733,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1497
+  title: "Stage 7 for PR 1495: the thirteen replies, five closes and PR 1495's News item"
+  merged_at: '2026-12-29T10:20:24Z'
+  base_ref: main
+  merge_commit: 745fbc471c0e8c5271c38b91d5fc8af348d6df74
 - number: 1495
   title: 'Intake pass of 29 December: register T-576 to T-585 (#1485 to #1494), triage #1487, three comments'
   merged_at: '2026-12-29T07:56:18Z'
@@ -5771,6 +5776,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1497
   - 1495
   - 1484
   - 1483
@@ -6106,6 +6112,9 @@ coverage:
   - pull_request: 1484
     reason: 'S1: Fixes a timing-sensitive test of the catalogue transcriber and records PR 1483’s
       coverage; no page a reader sees changes.'
+  - pull_request: 1497
+    reason: 'S1: Records the thirteen replies and five closes of PR 1495’s stage 7 and carries PR
+      1495’s News item, which is its own coverage; no result or record value changes.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'

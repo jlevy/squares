@@ -1,7 +1,7 @@
 {
   "format": "external-source-acquisition-v1",
   "retrieved_at_utc": "2026-12-29T08:46Z",
-  "git_scope": "A bare clone of JoostdeWinter/square-packing made at 2026-12-29T08:46Z, checked out at 1dd41886ad8a6249396958e79bc7ecb7f724f611 (committed 2026-12-29T07:33:53Z, 'Add candidate proofs that 891 and 1671 unit squares need sides 30 and 41', with a Co-Authored-By trailer naming Claude Opus 5.6), the head and main by git ls-remote at 08:46Z and the only commit that touches s891_s1671_proof/, found by git log with that path. jlevy/squares#1496 links tree/main/s891_s1671_proof and names no commit, so the pin is this packet's. The scope is the root LICENSE and the folder s891_s1671_proof/. Proof.pdf is pinned by digest only; the root LICENSE, rigorous/CORE-PROOF.md, both copies of LICENSE-asa.txt and replay.cmd are pinned identical to the copies the packet de-winter-s952-exact-2026-12-28 retains; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "git_scope": "A bare clone of JoostdeWinter/square-packing made at 2026-12-29T08:46Z, checked out at 1dd41886ad8a6249396958e79bc7ecb7f724f611 (committed 2026-12-29T07:33:53Z, 'Add candidate proofs that 891 and 1671 unit squares need sides 30 and 41', with a Co-Authored-By trailer naming Claude Opus 5.6), the head and main by git ls-remote at 08:46Z and the only commit that touches s891_s1671_proof/, found by git log with that path. jlevy/squares#1496 links tree/main/s891_s1671_proof and names no commit, so the pin is this packet's. The scope is the root LICENSE and the folder s891_s1671_proof/. The root LICENSE, rigorous/CORE-PROOF.md, both copies of LICENSE-asa.txt and replay.cmd are pinned identical to the copies the packet de-winter-s952-exact-2026-12-28 retains; everything else is retained byte-identical. Proof.pdf, first pinned by digest only, was retained at 2026-12-29T11:15Z from a blobless sparse clone checked out at the same commit (git ls-remote then gave head 2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4, which leaves s891_s1671_proof/ unchanged), with the SHA-256 the manifest had recorded (finding A4 of review A of jlevy/squares#1499). No source program was built or run in writing this packet.",
   "sources": [
     {
       "id": "joostdewinter-square-packing",
@@ -18,8 +18,8 @@
       ],
       "subtree_file_count": 33,
       "subtree_total_bytes": 4523099,
-      "retained_file_count": 27,
-      "retained_total_bytes": 3889134,
+      "retained_file_count": 28,
+      "retained_total_bytes": 4480435,
       "compressed": [],
       "pinned_only": [
         {
@@ -28,12 +28,6 @@
           "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
           "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
           "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
-        },
-        {
-          "path": "s891_s1671_proof/Proof.pdf",
-          "bytes": 591301,
-          "sha256": "19f738198a821596a9c3f44e3f05bd2551ccd4cf8ba87377b4c469d00a40436f",
-          "reason": "A 591,301-byte PDF rendering of the five-page proof note, not retained (no source text of it is published); README.md, Changes.md and the four notes under extend/ are retained."
         },
         {
           "path": "s891_s1671_proof/replay.cmd",
