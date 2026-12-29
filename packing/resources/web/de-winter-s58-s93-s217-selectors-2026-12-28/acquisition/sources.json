@@ -1,0 +1,61 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-29T02:05Z",
+  "git_scope": "A bare clone of JoostdeWinter/square-packing made at 2026-12-29T02:05Z (git ls-remote: head and main 591f56ddbdb416f62257b5b25cbd105a5f668aa9), checked out sparsely at c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (committed 2026-12-28T08:30:34Z, 'Update the readme files of the proofs for 58, 93 and 217'), the commit jlevy/squares#1485 and #1486 name. The scope is the folders s58_proof/ and s93_s217_proof/, which are unchanged at the head. The three subdivision trees and the PDF copy of PROOF.md are pinned by digest only; everything else in the scope is retained byte-identical. No source program was built or run in writing this packet.",
+  "sources": [
+    {
+      "id": "joostdewinter-square-packing",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "c1e86ec56c124257a32ed5da6a04dd1cafee2b07",
+      "source_commit": "c1e86ec56c124257a32ed5da6a04dd1cafee2b07",
+      "committed_utc": "2026-12-28T08:30:34Z",
+      "git_tree": "936eda4290cfa916fa71a55452b0560c88e43efc",
+      "archived_path": "packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/square-packing",
+      "subtree_manifest": "packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "s58_proof",
+        "s93_s217_proof"
+      ],
+      "subtree_file_count": 27,
+      "subtree_total_bytes": 9255778,
+      "retained_file_count": 23,
+      "retained_total_bytes": 1015885,
+      "compressed": [
+        "square-packing/s93_s217_proof/data217.txt.gz",
+        "square-packing/s93_s217_proof/data93.txt.gz"
+      ],
+      "pinned_only": [
+        {
+          "path": "s58_proof/PROOF.pdf",
+          "bytes": 103577,
+          "sha256": "28f9430b756c02dbb2d410417fcf735501d398cc421560382afe18e34de2d718",
+          "reason": "A PDF rendering of PROOF.md, 'twice the same text' by the README; PROOF.md is retained."
+        },
+        {
+          "path": "s58_proof/tree58.bin",
+          "bytes": 977506,
+          "sha256": "0b8e38aabe8e1251ac9b5143d8e489d72b4c353dee726687508a3849b590a7f7",
+          "reason": "Binary subdivision trees (977,506, 3,401,781 and 3,757,029 bytes) read only by the source's verify.cpp, which needs no trust in them (a wrong tree fails the check); pinned by digest under OR-18, to be fetched at the pin for a replay (think-x5cg)."
+        },
+        {
+          "path": "s93_s217_proof/tree217.bin",
+          "bytes": 3757029,
+          "sha256": "3de334e26222b9854f5d74da5910adb4001fda484495090d6c98c71944642bd8",
+          "reason": "Binary subdivision trees (977,506, 3,401,781 and 3,757,029 bytes) read only by the source's verify.cpp, which needs no trust in them (a wrong tree fails the check); pinned by digest under OR-18, to be fetched at the pin for a replay (think-x5cg)."
+        },
+        {
+          "path": "s93_s217_proof/tree93.bin",
+          "bytes": 3401781,
+          "sha256": "53db8650c343cf9b6f4f38e080eab60d2e1f55569558e7b672bcb99b6414d608",
+          "reason": "Binary subdivision trees (977,506, 3,401,781 and 3,757,029 bytes) read only by the source's verify.cpp, which needs no trust in them (a wrong tree fails the check); pinned by digest under OR-18, to be fetched at the pin for a replay (think-x5cg)."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by s58_proof/LICENSE and s93_s217_proof/LICENSE (the same blob as the root LICENSE). The author submitted both folders to jlevy/squares in #1485 and #1486.",
+      "claims": [
+        "s58_proof/README.md and PROOF.md: s(58) = 8 for freely rotated unit squares with contact allowed. The 8 x 8 grid less six squares gives the upper bound. For the lower bound, data58.txt (843 rows) puts weight on directional selectors, a point (X, h) on a piece [a, b] of a line with a shift given by its values at 14 vectors, extended by the 8 symmetries of the board, of total weight M = 57.876430 (rounded up); two disjoint tiles never claim one selector (Lemma 1), and every tilted closed unit square in (0, 8)^2 claims at least 0.998015276, so 58 squares would claim 57.884886 > M. verify.cpp (360 lines, int64 and int128) covers all positions and angles with 8,453 starting boxes refined by tree58.bin to 1,959,237 boxes, 0 failed, 18 s on one core. With other reports, s(k^2 - 6) = k for every k >= 6.",
+        "s93_s217_proof/README.md: s(93) = 10 (k = 10 of s(k^2 - 7) = k) by data93.txt, 5,227 rows, M = 92.896720 < 93 x 0.998902 = 92.897886, 6,825,024 boxes, 293 s on one core; and s(217) = 15 (k = 15 of s(k^2 - 8) = k) by data217.txt, 7,462 rows, M = 216.507803 < 217 x 0.997851638 = 216.533805, 7,524,164 boxes, 202 s; both checked by s58_proof/verify.cpp. With other reports, s(k^2 - 7) = k for every k >= 10 and s(k^2 - 8) = k for every k >= 15.",
+        "Both READMEs: Joost de Winter; Claude Opus 5.6 (Anthropic) did the work (the free selectors, the search, the check and the text). No Lean proof, and no person has reviewed the argument yet. No commit of the two folders carries a Co-Authored-By trailer."
+      ]
+    }
+  ]
+}

@@ -178,7 +178,9 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
     # 300,415 bytes locally, so their ceilings move to 405,000, 355,000, and 340,000 to
     # match `site_urls`. T-390's adoption (#1198, think-79k7, 11 December 2026) took 264
     # to 319,341 bytes locally (319,191 in hosted CI), so its ceiling moves to 360,000 to
-    # match `site_urls`.
+    # match `site_urls`. The intake pass of 29 December 2026 (PR #1495, T-576..T-585)
+    # took 156 to 306,690 bytes in hosted CI, past 300,000, so its ceiling moves to
+    # 350,000 to match `site_urls`.
     exceptions = {
         "cases/11.html": 500_000,
         "cases/17.html": 650_000,
@@ -189,6 +191,7 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
         "cases/28.html": 360_000,
         "cases/29.html": 385_000,
         "cases/127.html": 340_000,
+        "cases/156.html": 350_000,
         "cases/204.html": 505_000,
         "cases/211.html": 375_000,
         "cases/232.html": 365_000,

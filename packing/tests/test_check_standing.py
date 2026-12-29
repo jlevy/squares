@@ -552,7 +552,9 @@ def test_the_command_fails_on_a_mismatch(
     assert check_standing.main(["--cases"]) == 1
     printed = capsys.readouterr()
     assert "FAIL  T-438 is superseded, yet at n = 93" in printed.err
-    assert "n = 93 lower 399/40: verified equal, reported equal" in printed.out
+    # T-438's 399/40 is still the verified bound at n = 93, but T-577 (#1486, 29
+    # December 2026) reports s(93) = 10, so the reported lane beats it.
+    assert "n = 93 lower 399/40: verified equal, reported beaten" in printed.out
     assert "n = 17 lower 116511/25000: verified beaten, reported beaten" in printed.out
 
 

@@ -1,0 +1,136 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref,microtype}
+\definecolor{ink}{HTML}{142734}
+\definecolor{accent}{HTML}{006656}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={The minimum side for 952 unit squares is 31}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{14pt}
+\newcommand{\head}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\topline}[1]{{\sffamily\small\bfseries\color{accent} SQUARE PACKING \hfill #1}\par\vspace{2pt}{\color{accent}\hrule height .9pt}\vspace{8pt}}
+\newcommand{\ttl}[1]{{\LARGE\bfseries\color{ink}#1\par}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\begin{document}
+\topline{CANDIDATE PROOF \quad / \quad 28 DECEMBER 2026}
+\ttl{The minimum side for 952 unit squares is 31}
+Let $s(n)$ be the least side of a square containing $n$ closed unit squares with disjoint interiors. Rotations are unrestricted, and contacts with other squares and with the container are allowed.
+
+\head{Theorem}
+We claim $s(952)=31$. It follows that $s(n)=31$ for $952\le n\le961$.
+
+\head{The counting argument}
+A $31\times31$ grid gives the upper bound. For the other direction it suffices to exclude 952 squares in any container of side $s<31$. Assume such a packing exists. Enlarge it by a factor $1<\lambda<31/s$ and place the enlarged container strictly inside $D=(0,31)^2$. In each tile of side $\lambda$ take the concentric unit square with the same orientation. The new closed squares lie in the interiors of the enlarged tiles, so they are pairwise disjoint as sets.
+
+The certificate is a finite nonnegative measure $\mu$ on $D$. It has the two properties
+\[
+\boxed{\displaystyle
+\mu(D)=\frac{2299914148327}{2415919104}=952-\frac{40838681}{2415919104}<952
+}\qquad
+\mu(Q)\ge1
+\]
+for every closed unit square $Q\subset D$. Summing over the disjoint squares gives $952\le\mu(D)$, a contradiction. Monotonicity in $n$ finishes the proof once the two properties are checked.
+
+\head{The weight table and its total mass}
+Subdivide each unit of length into $q=24$ cells. The table gives an area density on each small cell, plus a length density on each length-$1/q$ segment of each internal line $x=j$ or $y=j$, $1\le j\le30$. Area boundaries have zero area and line endpoints have zero length. There are no point atoms. The table uses denominator $d=2^{24}$ for both types of density.
+
+Reflection in either midline and exchange of coordinates preserve the measure. The file stores a symmetric $372\times372$ area array and a $15\times372$ line array for vertical lines in the lower left quarter. Let $A$ and $L$ be their integer sums. Summing the file gives
+\[
+ A=1{,}622{,}766{,}381{,}175,\qquad L=14{,}107{,}245{,}149.
+\]
+The total mass is
+\[
+                 \mu(D)=\frac{4A+8qL}{q^2d}.
+\]
+Each area cell occurs four times in the full board. Each listed line segment occurs eight times when both directions are included. The remaining task is to verify the inequality for every placement.
+
+\vfill
+{\small\color{ink}\textbf{Status.} The argument combines mathematical estimates with an exact integer check. The side-31 case awaits independent review and has no Lean formalization.}
+\newpage
+\topline{THE CONTINUOUS COVERING TEST \hfill 02}
+\ttl{Covering every position and angle}
+After reflecting the board, the centre is in its lower left quarter. Exchanging coordinates there changes the sign of the angle modulo a right angle. Thus it suffices to check $0<\theta\le\pi/4$. For an upright tile inside $D$, rotate it about its centre by a sequence of positive angles tending to zero. The rotated tiles eventually lie in every neighbourhood of the original closed tile. Continuity from above of the finite measure gives the same lower bound for the upright tile. This also covers a face lying exactly on a weighted line.
+
+\head{A complete rectangular search domain}
+Use cells as length units. Let $(x,y)$ be the lower left corner of the bounding box, $u=\tan(\theta/2)$, $C=q\cos\theta$, $S=q\sin\theta$. The vertices in positive order are
+\[
+(x,y+C),\quad (x+S,y),\quad(x+S+C,y+S),\quad(x+C,y+S+C).
+\]
+We cover $0\le x,y\le16q$ and $0\le u\le \sqrt2-1$. The upper endpoint for $u$ is rounded up on the $2^{-50}$ grid. The starting widths are one cell in each position and $1/64$ in $u$, clipping the last angle interval. This gives
+\[
+                    (16\cdot24)^2\cdot27=3{,}981{,}312
+\]
+starting boxes. A box can be discarded geometrically only if its centres lie beyond the required quarter. The test uses a lower bound on $(C+S)/2$ added to the lower coordinate endpoint. On the required angular range $C+S$ is nondecreasing. All other boxes must pass a lower bound or split into two children covering the parent.
+
+\head{Mass on a box}
+Write $g$ for area density minus one. In cell units the excess $q^2(\mu(Q)-1)$ is $\int_Q g\dd A$ plus the sum of line integrals of $q$ times the line densities. Denote the area term by $F$. For half-widths $h_x,h_y,h_\theta$ about the reference position, a valid lower bound is
+\[
+ F(p)\ge F(p_0)+G\cdot(p-p_0)-h_xV_x-h_yV_y-h_\theta V_\theta.
+\]
+Here $G$ is the gradient at the reference position and $V$ bounds the integrated changes of its components along the segment to $p$, in $(x,y,\theta)$ coordinates. One may take $h_\theta=2h_u/(1+u_{\min}^2)$. The code integrates a horizontal primitive around the four edges to get $F(p_0)$ and uses edge integrals for $G$.
+
+For small angles the checker couples the endpoints on consecutive parallel lines. A second bound combines the first-order line contributions with $G$ before minimizing and subtracts Taylor remainders. Either bound suffices. Section 5 of the enclosed source proof [1] gives these formulas. The file \code{extend/CHECK24.md} gives their side-31 scaling, a correction to the small-angle switch and the rounding allowances.
+\newpage
+\topline{BOUNDING THE AREA ERROR \hfill 03}
+\ttl{Averaging over the motion of an edge}
+The main acceleration is to bound the error integrated along the displacement. Parameterize a reference edge by $t\in[0,1]$ as $(x_0+d_xt,y_0+d_yt)$. Let $\lambda\in[0,1]$ interpolate from the reference placement to the tested placement. Set $\epsilon=2^{-48}$ cell and
+\[
+ m=\epsilon\lceil qh_\theta/\epsilon\rceil+8\epsilon,\qquad
+ r_x=h_x+m,\qquad r_y=h_y+m.
+\]
+If either radius is at least one, subdivide. Each vertex coordinate relative to the bounding box is one of $0,S,C,C+S$, with angular derivative at most $q$ in absolute value. The same bound holds along an edge. At parameter $\lambda$ the displacement in $x$ from the reference cell assignment is at most $\lambda(r_x-8\epsilon)+8\epsilon$, including rounding.
+
+\head{One crossing}
+For a vertical cell boundary $x=k$, let $t_*$ be the clipped reference crossing time. The two edges traverse $x$ in the same direction. At each fixed $\lambda$, the parameters whose side of $k$ changes therefore form one interval, between the two clipped crossing times. Its length is at most the displacement bound divided by $|d_x|$. Integrating in $\lambda$ bounds its average length by
+\[
+           W_x=\min\!\left(1,\frac{r_x+8\epsilon}{2|d_x|}\right).
+\]
+All affected parameters are within $D_x=\min(1,r_x/|d_x|)$ of $t_*$. Multiply $W_x$ by the largest jump of $g$ across $k$ in the rows reachable within $r_y+|d_y|D_x+1024\epsilon$ of the computed ordinate. For horizontal boundaries exchange coordinates. Changing the column first and the row second accounts for diagonal moves. The sum $J_i$ on edge $i$ bounds the integral of the absolute density change over $(t,\lambda)$.
+
+\head{The angular term}
+With edges numbered in the order on page 2, the angular coefficients are $A_i-q^2t$, where
+\[
+ (A_1,A_2,A_3,A_4)=(S^2,SC,C^2,q^2-SC).
+\]
+For the angular jump sum, weight each crossing by the maximum absolute coefficient over its interval, with the angular and arithmetic allowances in \code{extend/Crossing.md}. A separate term bounds the coefficient change on the original density. The same file gives the complete gradient estimates, including the fallback near zero tilt. The original pointwise jump estimate of [1] also holds after averaging. Taking the smaller of two valid bounds for the same term preserves validity.
+
+\vfill
+{\small\color{ink}The mathematical argument uses the inequalities in the two accompanying technical notes and [1, Sections 2 and 5]. These are part of the proof.}
+\newpage
+\topline{CHECKING THE CERTIFICATE \hfill 04}
+\ttl{Reproduction and scope}
+\head{The exact calculation}
+The checker uses signed integer arithmetic, with 128-bit intermediates, arithmetic right shifts and overflow traps. Its tick is $1/(576\cdot 2^{44})$ of mass. It subtracts $2^{20}$ ticks to cover errors outside the explicitly directed roundings. A box passes the mass test only with a strictly positive residual lower bound. 
+
+The checker reads the final table once. It starts with the entire domain on page 2 and subdivides until every box passes or is excluded by symmetry. It evaluates some bounds while choosing where to split, so the count of evaluations includes trial splits.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Full replay\\
+\midrule
+Starting boxes & 3,981,312\\
+Bound evaluations & 493,135,696\\
+Terminal boxes with a positive lower bound & 154,583,528\\
+Terminal boxes outside the required quarter & 650,626\\
+Unresolved boxes & 0\\
+Smallest accepted lower bound, in ticks & 87,006\\
+\bottomrule
+\end{tabular}
+\end{center}
+All bounds passed after rounding allowances. The resulting covering inequality and the mass on page 1 exclude a packing of 952 unit squares in any square of side less than 31.
+
+\head{Running the check}
+In the folder of the proof, run \code{python replay.py --threads 8}. This requires Python 3.9 or later and 64-bit GCC with OpenMP and signed 128-bit integer support. The script checks the exact total and compiles \code{verify31.c}. It recomputes coverage from \code{table.txt}. A crash, incomplete run or unresolved box is inconclusive.
+
+A full replay with nine threads on Linux took 495 seconds elapsed and 1,923 CPU seconds. The command \code{python replay.py --mass-only} checks the input and total mass alone. The README gives a direct C command.
+
+\head{Context and credit}
+{[1]} asa.jp, \href{https://github.com/asa20261224/squares-k2-minus-9}{\emph{Squares, $k^2-9$}}, December 2026. The original theorem covers $k\ge32$. Section 6.3 reports a numerical bound of $8.974$ on the deficit at side 31 on a $1/12$ mesh. Here the mesh is $1/24$ and the certified deficit exceeds nine. Together the results give $s(k^2-9)=k$ for every integer $k\ge31$.
+
+Under the direction of Joost de Winter, GPT-6.3 Astra searched for the side-31 weights, adapted the verifier and prepared the argument. The covering method, starting table for side 32 and base C checker come from [1]. The search also used code from de Winter's \href{https://github.com/JoostdeWinter/square-packing/tree/main/s58_proof}{\emph{58-square project}}. The README gives the full credits.
+\end{document}

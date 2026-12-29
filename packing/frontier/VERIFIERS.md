@@ -26,7 +26,7 @@ second implementation agrees.
 ## The Short Version
 
 - **461** programs: **102** external and **359** first-party; **331** decide claims and **130** check premises.
-- **1012** of **1441** evidence entries name the programs that verified them: 522 independently re-implemented, 388 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
+- **1014** of **1453** evidence entries name the programs that verified them: 522 independently re-implemented, 388 reproduced with the producer’s code, 70 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 201 | 231 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 169 | 200 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 203 | 233 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 171 | 202 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -200,10 +200,10 @@ second implementation agrees.
 | [`V-squish-upper-bound-packets`](#v-squish-upper-bound-packets) | devtools.squish_upper_bound_packets | Squares Project (Levy) | first-party | premises | 2 | 2 |
 | [`V-squish-followup-packets`](#v-squish-followup-packets) | devtools.squish_followup_packets | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-squish-second-update-confirmation`](#v-squish-second-update-confirmation) | devtools.squish_second_update_confirmation | Squares Project (Levy) | first-party | premises | 1 | 1 |
-| [`V-evand-arrangement-receipts`](#v-evand-arrangement-receipts) | devtools.evand_arrangement_reports | Squares Project (Levy) | first-party | premises | 127 | 144 |
+| [`V-evand-arrangement-receipts`](#v-evand-arrangement-receipts) | devtools.evand_arrangement_reports | Squares Project (Levy) | first-party | premises | 129 | 146 |
 | [`V-algebraic-witness-reports`](#v-algebraic-witness-reports) | devtools.algebraic_witness_reports | Squares Project (Levy) | first-party | premises | 4 | 4 |
 | [`V-build-field-configuration`](#v-build-field-configuration) | devtools.build_field_configuration | Squares Project (Levy) | first-party | premises | 0 | 0 |
-| [`V-upper-bound-reports`](#v-upper-bound-reports) | devtools.upper_bound_reports | Squares Project (Levy) | first-party | premises | 122 | 139 |
+| [`V-upper-bound-reports`](#v-upper-bound-reports) | devtools.upper_bound_reports | Squares Project (Levy) | first-party | premises | 124 | 141 |
 | [`V-rehwaldt-n68-verify`](#v-rehwaldt-n68-verify) | verify.py | Seth Rehwaldt | external | decides | 1 | 1 |
 | [`V-rehwaldt-n68-independent-support-check`](#v-rehwaldt-n68-independent-support-check) | independent_support_check.py | Seth Rehwaldt | external | decides | 1 | 1 |
 | [`V-refinement-custody`](#v-refinement-custody) | devtools.refinement_custody | Squares Project (Levy) | first-party | premises | 2 | 2 |
@@ -1874,6 +1874,8 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
 | `E-de-winter-1449-n295-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | T-574 |
 | `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 
 ### `V-check-rational-witness-independent`
 
@@ -2057,6 +2059,8 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
 | `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
 | `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -4121,6 +4125,8 @@ Binds all three complete source certificates and all nine full deciding inputs/n
 | `E-ozden-1038-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: the witness at n = 228 that T-334 cites, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | T-334 |
 | `E-de-winter-1012-n109-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: de Winter’s restatement certificate at 109, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | - |
 | `E-samanyu-n109-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The one canonical n109 fact: 109 squares, every wall and all 5,886 pairs, on both maintained routes. | T-335 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 
 ### `V-algebraic-witness-reports`
 
@@ -4285,6 +4291,8 @@ Imports a report of rational upper-bound certificates by another author from its
 | `E-ozden-1038-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: the witness at n = 228 that T-334 cites, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | T-334 |
 | `E-de-winter-1012-n109-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: de Winter’s restatement certificate at 109, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | - |
 | `E-samanyu-n109-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The one canonical n109 fact: 109 squares, every wall and all 5,886 pairs, on both maintained routes. | T-335 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 
 ### `V-rehwaldt-n68-verify`
 

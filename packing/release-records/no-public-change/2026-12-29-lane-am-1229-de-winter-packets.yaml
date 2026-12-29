@@ -1,0 +1,21 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The daily intake pass of 29 December 2026, lane AM (lane-am-1229, under think-sy2r):
+  enters jlevy/squares#1485, #1486 and #1490 in packing/campaign/result-requests.yaml at
+  triage pending, their results not registered and their sources retained in the packets
+  de-winter-s58-s93-s217-selectors-2026-12-28 and de-winter-s952-exact-2026-12-28 under
+  packing/resources/web/, with two bibliography keys and their census spans. The same
+  commits record in packing/campaign/intake-watch.yaml, which is no paper input, the read
+  of JoostdeWinter/square-packing through 591f56ddbd. Registers no result, changes no
+  other entry, rung, register field or claim status, and modifies no paper content or
+  layout. Measured on the lane's tree against origin/main ac303ae4af with
+  devtools.compare_paper_renders, swapping in ac303ae4af's result-requests.yaml, with the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM): the survey is byte-identical
+  across the three renders (43 files), so the disposition stands. No PDF is printed, and
+  the survey keeps its version, v0.2.7.

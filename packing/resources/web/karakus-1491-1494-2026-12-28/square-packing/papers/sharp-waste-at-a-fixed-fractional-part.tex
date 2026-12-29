@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{squarepacking}
+\paperdetails[Sharp waste]{Sharp waste at a fixed fractional part}
+  {The lower bound for freely rotated unit squares and the cost of a fourth orientation}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Sp}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/SharpWaste/#1.lean}{#2}}
+\newcommand{\SW}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/#1.lean}{#2}}
+\newcommand{\Wj}[1]{\withangles{W}{#1}}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How much area must remain uncovered when the side of the container
+exceeds an integer by a fixed amount $r$? We obtain the coefficient
+$\frac{10}{3}(12\sqrt2(1-r))^{2/5}$ of the wasted area on the
+$L^{3/5}$ scale. The factor $1-r$ comes from the direction of phase
+transport. The constant comes from matching the costs of reaching a
+large tilt and returning from it, using the same holes in both
+coordinate directions. Four orientations attain the coefficient.
+Three have a strictly larger lower limit.
+\end{abstract}
+
+\section{The cost of a fractional part}
+
+A packing consists of unit squares in $[0,L]^2$ with pairwise disjoint
+interiors. Tiles may translate and rotate. Its waste is $\E=L^2-n$
+for $n$ tiles. Write $P(L)$ for the largest possible $n$ and put
+$W(L)=L^2-P(L)$. A parenthesized superscript limits the number of
+orientations, counted modulo a quarter turn. The list of angles is free
+to change from one packing to the next.
+
+\begin{theorem}\label{main}
+Let $L=k+r$ with $k$ a positive integer and $0<r<1$ fixed. As
+$k\to\infty$,
+\[
+  \frac{W(L)}{L^{3/5}},\quad \frac{\Wj4(L)}{L^{3/5}}
+      \longrightarrow F(r),\qquad
+  F(r)=\frac{10}{3}\bigl(12\sqrt2(1-r)\bigr)^{2/5}.
+\]
+More generally, for $r_k\in[r/2,r]$ and $L_k=k+r_k$,
+$\liminf_k W(L_k)/L_k^{3/5}\ge F(r)$.
+\end{theorem}
+
+At a half-integer the coefficient lies strictly between
+$7.84052681683115$ and $7.84052681683116$.
+The return to zero waste at the next integer is visible in $F$.
+At the left end the limit of $F$ is positive even though $W(k)=0$.
+This discrepancy leads to a second scale near the grid \cite{transition}.
+
+The construction in \cite{walls} uses an upright grid and three
+tilted directions. It gives the upper bound
+$\Wj4(L)\le F(r)L^{3/5}+O(L^{11/20})$. We concentrate on the
+lower bound. We take the geometric estimates from the Lean proofs
+in \cite{library}. We state the combined input precisely, explain the
+geometric argument for it, and give the deduction of the constant.
+The links within the text point to the proofs of the estimates.
+
+\section{A finite test with six costs}\label{finite}
+
+Set $E=L^{3/5}$ and $w=\E/E$. There are three costs in each
+coordinate direction. $B$ measures variation up to a cutoff in
+long moving strips, $T$ measures variation above that cutoff, and
+$N$ pays for the returns on shorter strips. All six are divided by
+$E$. A column will use $B_v,T_h,N_v$ and a row will use $B_h,T_v,N_h$.
+The crossing of the subscripts on $T$ is important. From a point of
+a column one follows paths to the left and right to detect a peak.
+
+For $a>0$ define
+\[
+ D(a)=2\sqrt{2a},\qquad p(a)=\frac{D(a)}{16}=\frac{a}{2D(a)},
+ \qquad \omega(s)=s^2p(s).
+\]
+The two formulas for $p$ will account for two different parts of
+the argument.
+
+\begin{lemma}[Directional tests, {\cite{library}}]\label{tests}
+Fix $0<r<1$ and $s>0$. Along any sequence of boards in the
+second assertion of Theorem~\ref{main}, for sufficiently large $k$
+every packing with $w\le F(r)$ admits six costs with $B_v,B_h\ge0$
+and
+\begin{align}
+ B_v+B_h+T_v+T_h+N_v+N_h&\le 2w+s, \label{budget}\\
+ 4(1-r)&\le a\,p(a)(T+N)+\omega(s),
+       \qquad a=B/2+s. \label{direction}
+\end{align}
+Equation~\eqref{direction} holds for both triples
+$(B,T,N)=(B_v,T_h,N_v)$ and $(B_h,T_v,N_h)$.
+\end{lemma}
+
+The formal statement is \Sp{Spans/Asymptotic}{\texttt{DirectionTests}}.
+The proof goes from \Sp{Spans/AllSpans}{matched tests} to
+\Sp{Spans/Matching}{simultaneous windows}, then to
+\Sp{Spans/Application}{families on the board} and
+\Sp{Spans/Board}{the six costs}. Sections~\ref{phase}--\ref{span}
+describe these inputs. First we see how much their constants matter.
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{tests}]
+Since $a\ge s$, the error $\omega(s)/(a p(a))$ is at most $s$.
+For either triple we have
+\[
+ B+T+N\ \ge\ 2a+\frac{16\sqrt2(1-r)}{a^{3/2}}-3s.
+\]
+Let $a_*=(12\sqrt2(1-r))^{2/5}$. The derivative of the expression
+before $-3s$ is $2-24\sqrt2(1-r)a^{-5/2}$. It changes sign once,
+at $a_*$. At this point the two summands are $2a_*$ and $4a_*/3$.
+Thus $B+T+N\ge F(r)-3s$. Adding the two estimates and using
+\eqref{budget} gives
+\[
+                 w\ge F(r)-\tfrac72s.
+\]
+The same conclusion holds trivially for a packing with $w>F(r)$.
+Take the lower limit and then let $s$ decrease to zero. Finally
+$W\le\Wj4$ and the upper bound in \cite{walls} prove both limits at
+fixed $r$.
+\end{proof}
+
+The slack $s$ lets us divide even if $B=0$. Neither a convergent
+choice of the six costs nor a uniform rate in $r$ is needed. For a
+purely algebraic check, put $x=\sqrt a$ and $y=\sqrt{a_*}$. The excess
+above the minimum times $3x^3$ is exactly
+\[
+       (x-y)^2(6x^3+12x^2y+8xy^2+4y^3).
+\]
+This also gives uniqueness. The \Sp{Spans/Minimum}{calculation in Lean}
+bounds the half-integer value by taking fifth powers.
+
+\section{Why the next integer enters}\label{phase}
+
+Give every tile the signed angle closest to zero modulo $\pi/2$,
+using a fixed convention at the diagonal. Its inclination is the
+absolute value. Consider a family of parallel rows of angle $\theta$.
+In coordinates aligned with the rows, the normal coordinate modulo
+one is a phase. Moving along a normal through one unit of vertical
+height advances that coordinate by $\sec\theta$. Subtracting the
+upright advance leaves $\sec\theta-1\ge0$. After subtracting the
+integer part of the board height, the exit test has the form
+\[
+              \operatorname{dist}(r_k+J,\mathbb Z)\le u,
+              \qquad J\ge0 .
+\]
+Here $J$ represents accumulated excess and $u$ represents error.
+If $u<r_k$, the selected integer must be positive. Hence
+$J\ge 1-r_k-u\ge1-r-u$. In particular the required excesses at
+$r=1/4$ and $3/4$ differ by a factor of three.
+
+\paragraph{Passing to straight sections.}
+On an actual packing the angle changes and a path can cross holes.
+The proof continues the exterior by upright tiles, caps the angle
+and smooths the field. It compares the transported phase with the
+exterior phase at each end. The error of replacing a moving path by
+a straight section is paid by transverse variation of its speed.
+The leading term of $\sec\theta-1$ is $\theta^2/2$.
+The following quantitative form of the
+\SW{SharpWaste}{straight-line estimate} illustrates the loss.
+
+Fix $r_k=r$, take $\E\le M E$, let $u=L^{-1/20}$ and let $f$ be
+the inclination capped at $u^6$, extended by zero off the open
+tiles. Except on a set of column positions of length
+$O_M(L^{19/20})$,
+\begin{equation}\label{straight}
+                 \int_{\mathbb R} f(x,y)^2\,dy>2(1-r)-3u .
+\end{equation}
+The estimate also holds for the smoothed signed field with cap $u$,
+on the same columns. There is a corresponding row assertion.
+For variable offsets the \Sp{Spans/LineLower}{selection estimate}
+uses $r_k\ge r/2$ to separate zero from the selected integer and
+$r_k\le r$ to keep the bound $2(1-r)$.
+
+\paragraph{Two angular scales.}
+Write $d=L^{-2/5}$, $e=L^{-1/5}$ and $R=L^{4/5}$. A profile
+of height $d$ on length $R$ can supply order-one energy since
+$d^2R=1$. A larger tilt of order $e$ on a transverse path has a
+different role, because $eR=E$ and $e^2=d$. A shift of size
+$\lambda/d$ changes the phase by order $\lambda$ at the first
+scale. It tests the larger tilt along the transverse path.
+The argument selects the column and the paths together. An
+arbitrary energy-rich column need not have the required cap on
+its profile.
+
+\section{Paying for variation just once}\label{charging}
+
+A moving strip is the region between two trajectories of the
+regularized field. The walls keep their order. On a cross section
+average the signed angle against a transverse weight of mass $m$.
+Compare this mean with a reference slope and take the absolute
+difference. The reference is zero on long strips. A restarted strip
+can keep one nonzero reference during its lifetime. Interpolate the
+profile across the selected staggered rows described below, subtract
+an allowance for the error in the strip, and take the positive part.
+
+For a scalar profile $V$ on an interval let $\Var V$ denote total
+variation. Extension by zero includes the two endpoint jumps when
+applicable. The identity
+\[
+ \Var V=\Var\min(V,\mu)+\Var(V-\mu)_+
+\]
+follows first on each increment, since both truncations are
+nondecreasing functions of $V$. Refining two partitions to their
+union proves equality of the suprema. For long strips the two
+terms, weighted by $m$, give the bulk and peak costs $B$ and $T$
+after normalization. Restarted profiles use a contraction of the
+comparison with the reference slope. Their cost gives $N$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+ \fill[softblue] (0,0)--(5,0)--(5,1.22)--(0,0.12)--cycle;
+ \draw[ink,thick] (0,0)--(5,0) (0,.12)--(5,1.22);
+ \draw[dashed,ink!55] (0,-.4)--(0,.12) (5,-.4)--(5,1.22);
+ \draw[<->] (0,-.26)--node[below]{$w$}(5,-.26);
+ \draw[flowgreen,densely dashed] (0,.12)--(5,.12);
+ \node[ink] at (3.82,.515) {$\frac12 w^2|d_0|$};
+ \node at (2.5,1.56) {One contact};
+ \begin{scope}[xshift=7cm]
+  \fill[softblue] (0,0) rectangle (5,.27);
+  \draw[ink,thick] (0,0)--(5,0) (0,.27)--(5,.27);
+  \draw[ink] (0,.27)--(0,1) (1.85,.27)--(1.85,1) (5,.27)--(5,1)
+    (0,0)--(0,-.8) (5,0)--(5,-.8);
+  \node at (.925,.66) {$q$};
+  \node at (3.425,.66) {$p$};
+  \node at (2.5,-.39) {$p+q=1$};
+  \node at (2.5,1.56) {A staggered row};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left, the triangular part of an affine gap, where $d_0$ is
+the difference of slopes. Right, splitting the contact gives a sum of
+squared lengths below one. The two partial contacts must be used together.}
+\label{contact}
+\end{figure}
+
+\paragraph{The factor two.}
+Two faces bound a nonnegative affine gap on a common interval of
+length $w$. Its endpoint values differ by $w|d_0|$, so the trapezoid
+under the gap has area at least $w^2|d_0|/2$. For small angles the
+difference of tangents is at least the difference of angles in
+absolute value. In the limit of a full contact this gives the factor
+two in \eqref{budget}.
+
+For a split into lengths $p,q$ with $p+q=1$, using the two triangles
+separately would leave a factor $p^2+q^2$ (Figure~\ref{contact}).
+The \Sp{Charging/Stage}{simultaneous variation estimate} uses
+both faces of the staggered row. On trimmed contacts the gap is
+affine and its average equals its midpoint value. The difference
+of the two weighted midpoint sums records the change of slope.
+Terms in the common lower face cancel. Summation by parts puts
+the errors of the fit on the increments of the transverse weights.
+Across such a slab the interpolated profile pays just the difference
+between the two end averages.
+
+Away from these slabs a smoothed jump is integrated on a normal
+line. Its integral recovers the original jump. The contact selection
+makes the two calculations disjoint and prevents the same piece of
+uncovered area from paying for both normals. This simultaneous
+estimate is stronger than applying two independent upper bounds for
+the two families.
+
+\paragraph{Fitting the strips.}
+For clarity write $L=X^{30}$. The long strips have nominal width
+$X^2$. They can leave $O(X^{23})$ width uncovered on a section.
+Restarting the remaining strips when their local costs become too
+large gives shorter lifetimes. At a reset one has to pay for
+endpoints as well as variation in the interior. The \Sp{Spans/JointSections}{section estimate} uses disjointness within
+each direction. With height bounded by a fixed multiple of $e$,
+the integral of the restarted comparison on one section is
+$O(X^{23}e)=O(X^{17})=o(E)$. This small section bound is used
+when integrating by parts below. The thresholds and constants in
+these estimates are fixed before $X$ increases.
+
+With the cutoff $\mu=X^{-7}$ and the endpoint losses included,
+the weighted sum of the variations is at most
+$(2+u)\E+o(E)$, where the excess $u>0$ can be prescribed.
+Since $w$ is bounded, this gives \eqref{budget}. The
+\Sp{Spans/Accounts}{cost decomposition} assigns the low and return
+terms along a line and the peak term across it.
+
+\section{One line and two spans}\label{span}
+
+Take a vertical sample. Let $a=B_v/2+s$. A nonnegative profile
+starting and ending at zero has maximum at most half its variation.
+Averaging the resulting bound over the vertical strips leaves a
+positive proportion of columns for which the first tilt, in units
+of $d$, can be capped at $a$. The margin $s$ absorbs the replacement
+of the strip mean by the field on a straight line. Intersect this
+choice with the energy estimate \eqref{straight}, the two displacement
+tests, and the bounds for exceptional heights. This is the
+\Sp{Spans/ComparisonPairs}{common sample lemma}. The excess above
+the cap is controlled in integral. We only need the cap on the
+retained heights.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+ \fill[softblue] (0,0) rectangle (11,3.45);
+ \draw[ink] (0,0) rectangle (11,3.45);
+ \draw[ink,dashed] (4.65,0)--(4.65,3.45);
+ \node[above] at (4.65,3.45) {selected column};
+ \draw[flowgreen,very thick,->] (4.65,1.05) .. controls (3.1,.98) and (1.8,1.72) .. (0,1.18);
+ \draw[flowgreen,very thick,->] (4.65,1.05) .. controls (6.1,1.1) and (8.4,.24) .. (11,1.22);
+ \draw[gaporange,very thick,->] (4.65,2.15) .. controls (3.2,2.38) and (1.6,2.06) .. (0,2.47);
+ \draw[gaporange,very thick,->] (4.65,2.15) .. controls (6.4,2.09) and (8.8,1.94) .. (11,2.55);
+ \fill[ink] (4.65,1.05) circle (2pt) (4.65,2.15) circle (2pt);
+ \draw[ink,<->] (4.29,1.14)--node[left,fill=softblue,inner sep=2pt]{$h$}(4.29,2.13);
+ \node at (2.2,.41) {left span};
+ \node at (8,.4) {right span};
+ \node[ink] at (7.65,2.97) {two transported paths};
+\end{tikzpicture}
+\caption{Testing from one column. The diagram represents one comparison
+on a span. The displacement has magnitude $h$ and its sign depends on
+the tilt and direction of travel. The same set of starting heights
+serves both spans.}
+\label{paths}
+\end{figure}
+
+Let $z$ denote the nonnegative scaled tilt on these heights, so
+$0\le z\le a$. With height measure $dy/R$, let $M$ be its first
+moment. The retained second moment is at least $2(1-r)-\ell$,
+where $\ell$ accounts for all exclusions. Since $d^2R=1$ and
+$z^2\le az$, we have
+\begin{equation}\label{energy}
+                        2(1-r)\le aM+\ell .
+\end{equation}
+
+\paragraph{Comparing the phases.}
+On one span put $h=\lambda/d$ with $\lambda$ small. Start two
+nearly horizontal paths at heights separated by $h$ as in
+Figure~\ref{paths}. Switch the sign of the displacement to test
+the positive change of phase. Write $g_1,g_2$ for the magnitudes
+seen along them. The transported phase difference at the remote
+edge is zero modulo one. At the sample it records $\lambda z$
+up to a small error. Consequently the difference between the two
+integrals of $\sec g_i-1$ records the same quantity modulo one,
+after orienting the comparison. If $\lambda a<1/4$, a nonzero
+integer requires a change bounded below by a fixed constant.
+The \Sp{Spans/Estimate}{phase estimate} pays for those heights
+from the integral of the absolute difference. Thus one can work
+with a real difference on the remaining heights.
+
+\paragraph{Reaching a peak.}
+Let $P$ and $N$ be the normalized peak and return costs on this
+span. Here $P$ without an argument is a variation cost. Let $m$ be
+the peak of the second long profile, in units of $e$. Its integral
+against $dy/R$ costs at most $P/2$ up to endpoint and approximation
+errors, since $eR=E$. For a parameter $D>0$ multiply the phase
+difference by $\psi=(1-m/D)_+$. The part of $M$ dropped this way
+is at most
+\[
+       \int z(1-\psi)\,\frac{dy}{R}
+       \ \le\ \frac aD\int m\,\frac{dy}{R}.
+\]
+The coefficient of $P$ is therefore $a/(2D)$. The retained part
+is bounded by a weighted integral of $(\sec g_2-\sec g_1)_+$,
+divided by $\lambda R$.
+
+\paragraph{Returning from a peak.}
+For $0\le x,y\le b\le1/2$ the identity for $\cos x-\cos y$ gives
+\[
+ (\sec y-\sec x)_+
+ \le \bigl((x+y)/2+2b^3\bigr)|y-x|.
+\]
+Indeed the numerator is at most $(x+y)|y-x|/2$ in absolute
+value, and $\sec^2 b\le1+2b^2$ in this range. At a jump from a
+small tilt to a large one, the leading multiplier after division
+by $e$ is $g_2/(2e)$. If $g_2/e\le m$, the peak weight replaces
+this multiplier by at most
+\[
+                     \tfrac12 m(1-m/D)_+\le D/8.
+\]
+For an imperfect profile the additional cost is at most
+$(g_2/e-m)_+/2$ in the multiplier. This is why one estimates
+profile discrepancy on the actual pairs of points.
+
+The \Sp{Spans/PackingReturn}{return estimate} bounds the integrated
+positive jump of inclination, divided by $hE$, by $N/2$ plus
+errors. The normalization agrees with the phase comparison because
+$heE=\lambda R$. To see the half, for an excursion extended by
+zero the integral of its positive derivative equals half its total
+variation, including endpoint jumps. In the packing the two signs
+of the tilt prescribe opposite shifts. Two disjoint masks select
+the signs on the \emph{same} variation measure. With a mask, the
+signed part no longer vanishes exactly. Integration by parts
+bounds it by the variation of the mask times the section bound
+for the restarted field, together with the errors from motion of
+the walls. Counting two full return measures here would change
+the coefficient.
+
+\paragraph{Combining the estimates.}
+Here is the numerical form of the
+\Sp{Spans/Estimate}{finite span calculation}. Write $J$ for the
+normalized positive jump, $H$ for the remaining weighted secant
+term, and $m_1$ for the integral of the peak. With $D=D(a)$ the
+bounds have the form
+\begin{align*}
+ M&\le (a/D)m_1+H+u, & m_1&\le P/2+v,\\
+ H&\le(D/8+f/2)J+Z, & J&\le N/2+w_0 .
+\end{align*}
+Here $f$ is the small-angle threshold in units of $e$. The term
+$Z$ covers small differences, comparisons in which both angles
+are large, and errors in replacing the angle by the profile.
+The first of these costs a small multiplier times the total
+difference. For the second one needs the
+\SW{SharpWaste/SeparatedPairs}{separated-pair estimate} with
+both marginals bounded. Applying the estimates above gives
+\[
+ M\le \frac{a}{2D}P+\frac{D}{16}N+\eta,\qquad
+ \eta=u+\frac aD v+(D/8+f/2)w_0+fN/4+Z .
+\]
+The choice $D=2\sqrt{2a}$ equalizes the two prices. The
+\Sp{Spans/FiniteEnergy}{finite error bounds} and the
+\Sp{Spans/AllSpans}{simultaneous choice} give
+$\ell+a\eta\le\omega(s)/2$. More precisely, fix the energy loss
+tolerance first, then the bounds for the angle band. Choose a
+small shift fraction and the separated-pair accuracy before
+taking the board large. The normalized costs are bounded by
+\eqref{budget}. The error estimates are uniform over this bounded
+range for fixed $s$.
+
+Substituting in \eqref{energy} gives
+$2(1-r)\le a p(a)(P+N)+\omega(s)/2$.
+The peak and return costs on the two spans together are bounded
+by $T_h+N_v$. The \Sp{Spans/TwoSpans}{two-span estimate} thus
+gives \eqref{direction} for the column. Interchanging the axes
+gives the other inequality on the same budget. This explains
+the two occurrences of $1/2$ and the crossing of directions in
+Lemma~\ref{tests}.
+
+\section{What a fourth orientation buys}\label{gap}
+
+The construction using three orientations in \cite{walls} raises
+the upper coefficient by a factor $(32/27)^{1/5}$. The strict
+lower bound uses additional geometry. We give the reduction to
+a width comparison here.
+
+\begin{theorem}\label{four}
+For $0<r<1$ fixed and $L=k+r$,
+\[
+  1<\liminf_k\frac{\Wj3(L)}{W(L)}
+    \le\limsup_k\frac{\Wj3(L)}{W(L)}
+    \le (32/27)^{1/5}.
+\]
+Consequently $\withangles{P}{4}(L)-\withangles{P}{3}(L)
+=\Theta_r(L^{3/5})$.
+\end{theorem}
+
+\paragraph{The geometric input for strictness.}
+Suppose a sequence of packings with at most three orientations
+has $\E/E\to F(r)$. Equality in the two optimizations would force
+both bulk parameters to approach $a_*$, by the strict minimum in
+Section~\ref{finite}. The \Sp{ThreeAngles/HighTilt}{largest
+inclination} multiplied by $L^{1/5}$ would approach $\sqrt{2a_*}$.
+The proof follows the intervals occupied by these tiles along
+moving sections, recording observations in blocks of scaled
+duration $b$. Within a block the final interval is pulled back
+to the initial coordinates. Its difference from the initial
+interval gives the newly occupied set.
+
+Put $S=2(1-r)/a_*^2$. The \Sp{Gap/Strict}{common sample theorem}
+in the formal proof selects the parameters of
+\Sp{Gap/HistorySequence}{the measured grid} in the following
+order. Fix $b$ to be the reciprocal of a sufficiently large
+integer. Fix the tolerances for the low phase and the return
+tests, then the fine time step and the stride. Choose the clock
+accuracy last, before taking a sufficiently large board.
+The two relevant estimates for the same sum $U$ of widths of
+eligible window starts are
+\begin{equation}\label{width}
+  \frac{S}{64}\,L^{4/5}\ \le U\le C(a_*,S)b\,L^{4/5}.
+\end{equation}
+We describe the two inputs because the independence of $C$ from
+$b$ is decisive.
+
+\begin{itemize}
+\item The \Sp{Gap/RegularBlocks}{retained blocks} have count $m$
+with $a_* S L^{2/5}/2\le bm\le 2a_* S L^{2/5}$.
+Each supplies \Sp{Gap/MeshDelay}{new width} at least
+$bL^{2/5}/(16a_*)$. This gives $SL^{4/5}/32$ before exclusions.
+The \Sp{Gap/TestTotal}{total loss} at the walls, the cut and
+exceptional labels, including the margins of the averaging
+windows, is at most $(7b^3+864Sb)L^{4/5}$. It is at most
+$SL^{4/5}/64$ for $b$ small enough.
+\item For a start in the remaining set, points in opposite
+quarters of its window enter at separated times. The
+\Sp{Gap/DirectWidth}{phase separation} forces a sum of two
+mean phase distances of at least $b^2/12288$. The two
+integrals together cost at most a constant times $b^3L^{4/5}$.
+The \Sp{Gap/TestedWidth}{upper estimate} gives
+$C=12288(52+2040S+156/a_*+2\pi(11+540S))$.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+Choose $b$ with $Cb<S/64$. The two inequalities in \eqref{width}
+are incompatible. The \Sp{Gap/MeshConflict}{finite contradiction}
+rules out the hypothesized sequence. If the lower limit of the
+ratio were one, three-orientation maximizers along a subsequence
+would give just such a sequence by Theorem~\ref{main}. The
+upper limit follows by dividing the construction bound by the
+unrestricted asymptotic. Finally the gain in tiles is
+$\Wj3(L)-\Wj4(L)$. The first term has a strictly larger lower
+limiting coefficient than the limit of the second, and both are
+$O_r(L^{3/5})$.
+\end{proof}
+
+There is a related conclusion for packings with any number of
+angles. Take $c>0$ so small that eventually
+$\Wj3(L)>(F(r)+2c)L^{3/5}$. A packing of waste at most
+$(F(r)+c)L^{3/5}$ must have at least $cL^{3/5}$ tiles outside
+every triple of orientations. Otherwise deleting these tiles
+would violate the three-orientation bound. In a packing with
+at most four orientations this gives a lower bound for each
+of the four populations.
+
+The results give neither the size of the strict gap nor a limit
+for the three-orientation coefficient. The constant $S/64$ in
+\eqref{width} bounds widths under the equality hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{walls} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/a-four-orientation-upper-bound-for-square-packing.pdf}{A four-orientation upper bound for square packing},
+working manuscript, 2026.
+\bibitem{transition} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-first-extra-square-and-the-waste-transition.pdf}{The first extra square and the waste transition},
+working manuscript, 2026.
+\bibitem{library} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/tree/main/SquarePacking/WastedSpace/SharpWaste}{Square Packing, Lean proofs of the sharp waste bounds},
+2026. See also the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace.lean}{fixed-fraction limits}
+and \Sp{Gap/Strict}{three-orientation gap}.
+\end{thebibliography}
+\end{document}

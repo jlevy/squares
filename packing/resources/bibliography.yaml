@@ -9122,6 +9122,134 @@ sources:
       Kaggle dataset nevska/squares-in-squares-explorer-files v22, CC BY 4.0 / Apache-2.0, jlevy/squares#1443):
       exact 60-digit rational packing of 304 unit squares at side 17.9180054728258519... (12-place ceiling
       17.918005472826), beating T-369 by 2.938621e-3.'
+  - key: '[de Winter selectors 58 93 217 2026-12-28]'
+    authors:
+    - de Winter
+    credit: de Winter after Karakus, Vachharajani
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Joost de Winter, JoostdeWinter/square-packing@c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (s58_proof/
+      and s93_s217_proof/, MIT licence, jlevy/squares#1485 and #1486; Claude Opus 5.6 disclosed): directional-selector
+      tables with free shifts proving s(58) = 8, s(93) = 10 and s(217) = 15, checked by verify.cpp in integer
+      arithmetic; reported, un-audited here.'
+  - key: '[de Winter s952 exact 2026-12-28]'
+    authors:
+    - de Winter
+    credit: de Winter after asa.jp
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Joost de Winter, JoostdeWinter/square-packing@591f56ddbdb416f62257b5b25cbd105a5f668aa9 (s952_proof/,
+      MIT licence, jlevy/squares#1490; GPT-6.3 Astra and Claude Opus 5.6 disclosed): cell-and-segment covering
+      table proving s(952) = 31, checked by verify31.c, a modified copy of asa.jp''s exact C checker; reported,
+      un-audited here.'
+  - key: '[de Winter s41 exact 2026-12-28]'
+    authors:
+    - de Winter
+    credit: de Winter after Schadt, Ellsworth, FFMeat
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: >-
+      JoostdeWinter/square-packing at 8acb498597456e5b0737f10d877e762ef8a56e73 (s41_proof/, MIT,
+      jlevy/squares#1489, import bead think-pwx9; packet de-winter-1489-s41-exact-2026-12-28):
+      a candidate computer-assisted proof that s(41) = 6.92669309446880223158..., the side of
+      Thomas Schadt's packing as David Ellsworth refined and optimized it, 7 - s(41) a root of
+      an irreducible polynomial of degree 42, by 45 marks with four left empty in 37,526
+      classes, 37,489 ordinary classes excluded on side 6.9267 and 37 exceptional ones below
+      the exact side, after FFMeat's mark proofs for 29 and 40. The folder states that AI
+      models did all of it under Joost de Winter's direction: Claude Opus 5.6, Gemini Neon and
+      GPT-6.3 Astra, which completed it.
+  - key: '[goodpjw2008 Union Register v324 2026-12-28]'
+    authors:
+    - goodpjw2008
+    credit: goodpjw2008
+    year: 2026
+    venue: Kaggle
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'goodpjw2008, Kaggle dataset Squares in Squares Union and Register Packings, version 324 of 28 December
+      2026 (https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/324,
+      CC BY 4.0; upstream, as the latest improvements by #1488''s table, penguin069, lucifer19, JoeGun, akibshaikh07,
+      jazivxt and seddiktrk), submission.csv: public packings that per_n.csv credits count by count to the
+      authors whose files had the layout first and to each later improvement, goodpjw2008''s own hopper and
+      contact polish among them; pointed to in jlevy/squares#1488 by Joost de Winter, who asks no credit.
+      17 counts from 362 to 970 registered as T-581. The credit wording per count is open for the owner (think-pu2m).'
+  - key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+    authors:
+    - Miranda
+    credit: Emanuele Miranda
+    year: 2026
+    venue: Kaggle
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Emanuele Miranda, Kaggle dataset Squares in Squares: Verified Packings, version 4 of 28 December
+      2026 (https://www.kaggle.com/datasets/emanuelemiranda/squares-in-squares-verified-packings/versions/4,
+      CC BY 4.0), packings.csv: packings from his own search, started from public layouts whose authors his
+      notebooks credit; pointed to in jlevy/squares#1488 by Joost de Winter, who asks no credit. Six counts
+      from 588 to 990 registered as T-582.'
+  - key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+    authors:
+    - FFMeat
+    credit: FFMeat after Gobel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'FFMeat, FFMeat/packing-40-unit-squares@a0a9abc0cca1f5ccff784ab66a209b49f76a90b5 (tag v1.1, uniqueness/,
+      MIT licence, comment of 28 December 2026 on jlevy/squares#1462; AI systems produced the argument,
+      code, checks and text under FFMeat''s direction): reported Lean 4 theorem CheckForty.minimum_and_uniqueness,
+      that Göbel''s packing is the only packing of 40 unit squares in a square of side 4 + 2*sqrt(2), up
+      to numbering.'
+  - key: '[Karakuş sharp waste Lean 2026-12-28]'
+    authors:
+    - Karakuş
+    credit: Karakus after McClenagan, Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (SquarePacking/WastedSpace/Row.lean, papers/sharp-waste-at-a-fixed-fractional-part, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1491; ChatGPT and Codex disclosed): reported Lean 4.36.0 proof that W(k + r) = 2 min{kr, A(1 - r)^(2/5) k^(3/5)} + o(k^(3/5)) uniformly in 0 <= r <= 1, A = 10/3^(3/5), with its consequences.'
+  - key: '[Karakuş orientations Lean 2026-12-28]'
+    authors:
+    - Karakuş
+    credit: Karakus after McClenagan, Ryu, Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (SquarePacking/WastedSpace/NonintegerOptima/ and the orientation modules, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1492; ChatGPT and Codex disclosed): reported Lean 4.36.0 proofs that for large n two orientations suffice for an optimum iff s(n) is an integer and large noninteger optima need three inclinations, with sharp orders by orientation count and W(L) <= 1800 L^(3/5) for every L > 0.'
+  - key: '[Karakuş first extra square Lean 2026-12-28]'
+    authors:
+    - Karakuş
+    credit: Karakus after Daniel, McClenagan
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (GridThreshold.lean, OrientationThreshold.lean, Finite/UniformGap.lean, Transition.lean, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1493; ChatGPT and Codex disclosed): reported Lean 4.36.0 proofs that s(k^2 + 1) - k = Theta(k^(-2/5)) with both bounds unconditional, the exact grid count on [k, k + c k^(-2/5)), s(k^2 + m) - k = Theta(k^(-2/5) + m/k), and the coefficient A for m = o(k).'
+  - key: '[Karakuş simple lower bound 2026-12-28]'
+    authors:
+    - Karakuş
+    credit: Karakus after de Winter, Hosono
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (papers/a-simple-lower-bound-for-square-packing, CC BY 4.0, jlevy/squares#1494; ChatGPT and Codex disclosed): reported s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)} for every n >= 36, dominating Hosono''s T-180, with a finite step on de Winter''s 21.1936 cover.'
+  - key: '[Karakuş 229 lower bounds 2026-12-28]'
+    authors:
+    - Karakuş
+    credit: Karakus after de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (verification/external/interpolation/, Apache-2.0, with Joost de Winter''s MIT witnesses of #1461, jlevy/squares#1494; ChatGPT and Codex disclosed): reported 229 weak lower bounds from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893 by whole-period extension and tapered interpolation of de Winter''s periodic covers.'
 
 credited_names:
   Joshua Levy: Levy
@@ -9214,3 +9342,4 @@ credited_names:
   prvsiyan: prvsiyan
   Jeoffrey Dewever: Dewever
   Nevska: Dewever
+  Emanuele Miranda: Miranda

@@ -1,0 +1,19 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Adds the triage entry for #1487 (David R. MacIver's Lean proofs and exact witnesses at 27
+  counts) to packing/campaign/result-requests.yaml: triage done, read through the issue's
+  opening at 13:28:26Z on 28 December 2026, two result keys held unregistered and queued on
+  think-r6gt, the beads think-r6gt and think-d306, and an owner-decision block (lane-ao-1229,
+  under think-sy2r). Registers no result, changes no other entry, no rung, register field,
+  claim status or reply, and modifies no paper content or layout. Measured on the lane's tree,
+  with the file as this commit holds it, against origin/main ac303ae4af with
+  compare_paper_renders, swapping in ac303ae4af's result-requests.yaml: all four papers are
+  byte-identical across the three renders (55, 43, 43 and 43 files), with the math passes in
+  /usr/bin/google-chrome (SQPACK_CHROMIUM), so the disposition stands. No PDF is printed, and
+  the survey keeps its version, v0.2.7.

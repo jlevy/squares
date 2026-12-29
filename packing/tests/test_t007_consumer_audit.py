@@ -227,7 +227,10 @@ def test_case_rows_carry_each_kind_of_support_separately() -> None:
         ["T-086"],
     ]
     assert n62["support"]["registered_reported"]["reaches_nagamochi"] is True
+    # Since 29 December 2026 de Winter's reported s(58) = 8 (T-576, #1485) carries to
+    # n = 62 by monotonicity as well, ahead of the reported covers at 59 to 61.
     assert [s["results"] for s in n62["support"]["registered_reported"]["sources"]] == [
+        ["T-576"],
         ["T-066"],
         ["T-062"],
         ["T-063"],

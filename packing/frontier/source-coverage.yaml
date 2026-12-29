@@ -19151,6 +19151,421 @@ sources:
   - E-nevska-1443-n304-exact-feasibility
   notes: 'T-575 (V3/C3, S3, jlevy/squares#1443): dedicated in-corpus entry for n = 304 adopted as house
     on 2026-12-28 (no claims_record).'
+- id: de-winter-1485-1486-selectors-2026-12-28
+  title: Joost de Winter’s directional-selector proofs of s(58) = 8, s(93) = 10 and s(217) = 15 (issues
+    1485 and 1486)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c1e86ec56c124257a32ed5da6a04dd1cafee2b07
+  local: resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/
+  source_key: '[de Winter selectors 58 93 217 2026-12-28]'
+  scope:
+    n_values:
+    - 58
+    - 93
+    - 217
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-058.md
+  - frontier/n-093.md
+  - frontier/n-217.md
+  - resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+  evidence:
+  - E-de-winter-1485-s58-report
+  - E-de-winter-1486-s93-report
+  - E-de-winter-1486-s217-report
+  notes: 'T-576, T-577 and T-578 (V0/C0, S5): registered immediately under owner decision A3 pending
+    the local audit, replay and independent checker of think-x5cg.'
+- id: de-winter-1490-s952-exact-2026-12-28
+  title: Joost de Winter’s cell-and-segment proof of s(952) = 31 (issue 1490)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/591f56ddbdb416f62257b5b25cbd105a5f668aa9/s952_proof
+  local: resources/web/de-winter-s952-exact-2026-12-28/
+  source_key: '[de Winter s952 exact 2026-12-28]'
+  scope:
+    n_values:
+    - 952
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-s952-exact-2026-12-28/README.md
+  evidence:
+  - E-de-winter-1490-s952-report
+  notes: 'T-579 (V0/C0, S5): registered immediately under owner decision A3 pending the local audit of
+    verify31.c, its replay and the independent checker of think-6y7b.'
+- id: de-winter-1489-s41-exact-2026-12-28
+  title: Joost de Winter’s candidate computer-assisted proof that s(41) = 6.92669309446880… (issue 1489)
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/8acb498597456e5b0737f10d877e762ef8a56e73/s41_proof
+  local: resources/web/de-winter-1489-s41-exact-2026-12-28/
+  source_key: '[de Winter s41 exact 2026-12-28]'
+  scope:
+    n_values:
+    - 41
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-041.md
+  evidence:
+  - E-de-winter-1489-s41-report
+  notes: 'T-580 (V0/C0, jlevy/squares#1489): registered as reported under owner decision A3, the review
+    (think-sqlc) and the replay of about 1 CPU-hour (think-rojb) pending; the packet retains 33 files
+    and pins 849 by digest.'
+- id: kaggle-1488-goodpjw2008-v324-2026-12-28
+  title: goodpjw2008’s Union and Register Packings, Kaggle dataset version 324, at 17 counts (issue 1488)
+  role: source-repository
+  url: https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/324
+  local: resources/web/kaggle-1488-review-2026-12-29/
+  source_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+  scope:
+    n_values:
+    - 362
+    - 366
+    - 530
+    - 539
+    - 542
+    - 577
+    - 578
+    - 627
+    - 786
+    - 795
+    - 816
+    - 842
+    - 852
+    - 859
+    - 901
+    - 919
+    - 970
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-kaggle-1488-goodpjw2008-v324-upper-report
+  - E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+  notes: 'T-581 (V3/C3, S2, jlevy/squares#1488): 17 beyond-horizon exact rational upper bounds read from
+    the public rows and decided on both maintained routes; the source files are pinned by digest, not retained.'
+- id: kaggle-1488-miranda-v4-2026-12-28
+  title: Emanuele Miranda’s Verified Packings, Kaggle dataset version 4, at six counts (issue 1488)
+  role: source-repository
+  url: https://www.kaggle.com/datasets/emanuelemiranda/squares-in-squares-verified-packings/versions/4
+  local: resources/web/kaggle-1488-review-2026-12-29/
+  source_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+  scope:
+    n_values:
+    - 588
+    - 696
+    - 794
+    - 962
+    - 987
+    - 990
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-kaggle-1488-miranda-v4-upper-report
+  - E-kaggle-1488-miranda-v4-exact-feasibility
+  notes: 'T-582 (V3/C3, S2, jlevy/squares#1488): 6 beyond-horizon exact rational upper bounds read from
+    the public rows and decided on both maintained routes; the source files are pinned by digest, not retained.'
+- id: ffmeat-1462-s40-uniqueness-lean-2026-12-28
+  title: FFMeat’s reported Lean 4 proof that Göbel’s packing of 40 is the only one at its side (issue 1462,
+    version 1.1)
+  role: source-repository
+  url: https://github.com/FFMeat/packing-40-unit-squares/tree/a0a9abc0cca1f5ccff784ab66a209b49f76a90b5
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+  scope:
+    n_values:
+    - 40
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-ffmeat-1462-s40-uniqueness-lean-report
+  notes: 'T-583 (V0/C0, S3): registered under A3 pending a statement audit and local Lean replay (think-ccbc).'
+- id: karakus-1494-simple-bound-2026-12-28
+  title: Hakan Karakuş’s reported general lower bound s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)} for n >= 36 (issue 1494)
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  local: resources/web/karakus-1491-1494-2026-12-28/
+  source_key: '[Karakuş simple lower bound 2026-12-28]'
+  scope:
+    n_min: 36
+    n_max: 1024
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-karakus-1494-simple-bound-report
+  notes: 'T-584 (V0/C0, S3, jlevy/squares#1494): registered immediately under A3 pending review (think-t61q)
+    and a clean-room finite-step recomputation (think-qhng); compared with the record in resources/web/karakus-1494-1446-intake-2026-12-29/.'
+- id: karakus-1494-229-lower-2026-12-28
+  title: Hakan Karakuş’s reported 229 lower bounds from 315 to 1014 by tapered interpolation (issue 1494)
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/67b915fc4a47e7d2af7c763e2f30c10cb22c62d8/verification/external/interpolation
+  local: resources/web/karakus-1491-1494-2026-12-28/
+  source_key: '[Karakuş 229 lower bounds 2026-12-28]'
+  scope:
+    n_values:
+    - 315
+    - 332
+    - 335
+    - 347
+    - 349
+    - 350
+    - 368
+    - 373
+    - 376
+    - 377
+    - 387
+    - 388
+    - 415
+    - 418
+    - 420
+    - 425
+    - 427
+    - 429
+    - 431
+    - 443
+    - 445
+    - 447
+    - 448
+    - 450
+    - 452
+    - 453
+    - 457
+    - 461
+    - 463
+    - 464
+    - 467
+    - 468
+    - 473
+    - 489
+    - 493
+    - 495
+    - 496
+    - 501
+    - 503
+    - 506
+    - 508
+    - 509
+    - 512
+    - 515
+    - 516
+    - 517
+    - 520
+    - 531
+    - 536
+    - 537
+    - 538
+    - 544
+    - 547
+    - 548
+    - 549
+    - 553
+    - 555
+    - 558
+    - 560
+    - 561
+    - 563
+    - 564
+    - 567
+    - 579
+    - 580
+    - 581
+    - 582
+    - 583
+    - 587
+    - 588
+    - 592
+    - 596
+    - 598
+    - 599
+    - 604
+    - 612
+    - 615
+    - 634
+    - 636
+    - 642
+    - 646
+    - 647
+    - 648
+    - 649
+    - 650
+    - 651
+    - 653
+    - 655
+    - 657
+    - 658
+    - 661
+    - 662
+    - 666
+    - 679
+    - 680
+    - 682
+    - 683
+    - 684
+    - 685
+    - 686
+    - 687
+    - 688
+    - 690
+    - 691
+    - 692
+    - 693
+    - 694
+    - 698
+    - 699
+    - 703
+    - 704
+    - 706
+    - 707
+    - 709
+    - 711
+    - 712
+    - 713
+    - 714
+    - 717
+    - 718
+    - 719
+    - 733
+    - 744
+    - 745
+    - 746
+    - 747
+    - 748
+    - 753
+    - 758
+    - 759
+    - 760
+    - 762
+    - 764
+    - 765
+    - 766
+    - 770
+    - 771
+    - 772
+    - 773
+    - 787
+    - 790
+    - 791
+    - 792
+    - 793
+    - 794
+    - 795
+    - 797
+    - 798
+    - 799
+    - 801
+    - 802
+    - 803
+    - 804
+    - 810
+    - 811
+    - 812
+    - 813
+    - 817
+    - 820
+    - 822
+    - 824
+    - 828
+    - 829
+    - 844
+    - 845
+    - 846
+    - 847
+    - 851
+    - 854
+    - 855
+    - 858
+    - 860
+    - 861
+    - 862
+    - 868
+    - 869
+    - 870
+    - 871
+    - 872
+    - 873
+    - 876
+    - 877
+    - 879
+    - 880
+    - 882
+    - 883
+    - 884
+    - 885
+    - 888
+    - 903
+    - 905
+    - 908
+    - 909
+    - 910
+    - 911
+    - 912
+    - 920
+    - 921
+    - 924
+    - 929
+    - 930
+    - 933
+    - 934
+    - 935
+    - 939
+    - 940
+    - 965
+    - 968
+    - 969
+    - 971
+    - 973
+    - 974
+    - 975
+    - 977
+    - 979
+    - 986
+    - 987
+    - 989
+    - 991
+    - 999
+    - 1000
+    - 1003
+    - 1004
+    - 1005
+    - 1006
+    - 1009
+    - 1010
+    - 1011
+    - 1014
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-karakus-1494-229-lower-report
+  notes: 'T-585 (V0/C0, S4, jlevy/squares#1494): registered immediately under A3 pending review (think-t61q)
+    and clean-room recomputation (think-qhng); in-horizon n-315.md stays at its lanes until a replay.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

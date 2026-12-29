@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-28'
+last_reviewed: '2026-12-29'
 results:
   - id: T-001
     kind: lower-bound
@@ -74494,6 +74494,1820 @@ results:
     - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
     notes: Adopted and regularized as house at n = 304 in Wave 6 PR 4 (think-764l, think-752p).
     next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-576
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(58) = 8`
+    claim: 'Joost de Winter reports the exact optimality value s(58) = 8, the case k = 8 of s(k^2 - 6)
+      = k (28 December 2026, JoostdeWinter/square-packing, s58_proof/, MIT licence, jlevy/squares#1485;
+      Claude Opus 5.6 disclosed as doing the work), by a table of 843 rows of weights on directional selectors
+      whose every piece of every line has its own shift, of total weight 57.876430 against 58 x 0.998015276
+      = 57.884886, with every tilted unit square in the open 8 x 8 board claiming at least 0.998015276,
+      decided by verify.cpp in integer arithmetic over 1,959,237 boxes.
+
+
+      Nothing here has audited PROOF.md or verify.cpp or replayed the table; registered immediately at
+      V0/C0 under owner decision A3 while n = 58 stays open on the verified lane at T-441 (159607/20000).'
+    scope:
+      n_values:
+      - 58
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the in-horizon case s(58) = 8, the case k = 8 of s(k^2 - 6) =
+        k, which the source names as the last of that family it found open.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-v6py, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1485-s58-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of PROOF.md against verify.cpp and a local replay of data58.txt with the source's
+        program and controls (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.005
+        cpu_hours_high: 0.07
+        basis: The source's receipt of 18 s on one core and 222 s with overflow traps (s58_proof/README.md),
+          not measured here.
+        priced: '2026-12-29'
+    - what: A second route beside C3, a maintained independent checker of directional-selector tables, a W7 slice (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.5
+        basis: Estimated, not measured, at 58 for a plainer bound than the source's corner bound.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-v6py, think-x5cg); n-058.md stays open on the verified lane at T-441.
+    next_rung: Auditing PROOF.md and verify.cpp and replaying data58.txt with controls would promote T-576
+      to V3/C3; an independent checker of selector tables would add a second route.
+  - id: T-577
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(93) = 10`
+    claim: 'Joost de Winter reports the exact optimality value s(93) = 10, the case k = 10 of s(k^2 - 7)
+      = k (28 December 2026, JoostdeWinter/square-packing, s93_s217_proof/, MIT licence, jlevy/squares#1486;
+      Claude Opus 5.6 disclosed as doing the work), by the argument and program of T-576 with a directional-selector
+      table of 5,227 rows of total weight 92.896720 against 93 x 0.998902 = 92.897886, decided over 6,825,024
+      boxes.
+
+
+      Nothing here has audited the argument or replayed the table; registered immediately at V0/C0 under
+      owner decision A3 while n = 93 stays open on the verified lane at T-438 (399/40). T-549 reports that
+      no single covering measure on the 10 x 10 board has mass below 93; a selector table is not such a
+      measure, and the audit checks the two claims against each other (think-x5cg).'
+    scope:
+      n_values:
+      - 93
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the in-horizon case s(93) = 10, the case k = 10 of s(k^2 - 7)
+        = k.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-pae0, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1486-s93-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of the argument, a local replay of data93.txt with the source's program and controls,
+        and the consistency control against T-549 at (k, c) = (10, 7) (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.08
+        cpu_hours_high: 1.0
+        basis: The source's receipt of 293 s on one core (s93_s217_proof/README.md), and with overflow traps
+          scaled by the ratio measured at 58 (222 s to 18 s), not measured here.
+        priced: '2026-12-29'
+    - what: A second route beside C3, a maintained independent checker of directional-selector tables, a W7 slice (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 1
+        cpu_hours_high: 10
+        basis: Estimated, not measured, for a plainer bound than the source's corner bound, which needs
+          more boxes.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-pae0, think-x5cg); n-093.md stays open on the verified lane at T-438.
+    next_rung: Auditing the argument and replaying data93.txt with controls would promote T-577 to V3/C3;
+      an independent checker of selector tables would add a second route.
+  - id: T-578
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(217) = 15`
+    claim: 'Joost de Winter reports the exact optimality value s(217) = 15, the case k = 15 of s(k^2 - 8)
+      = k (28 December 2026, JoostdeWinter/square-packing, s93_s217_proof/, MIT licence, jlevy/squares#1486;
+      Claude Opus 5.6 disclosed as doing the work), by the argument and program of T-576 with a directional-selector
+      table of 7,462 rows of total weight 216.507803 against 217 x 0.997851638 = 216.533805, decided over
+      7,524,164 boxes.
+
+
+      Nothing here has audited the argument or replayed the table; registered immediately at V0/C0 under
+      owner decision A3 while n = 217 stays open on the verified lane at T-441 (374/25).'
+    scope:
+      n_values:
+      - 217
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the in-horizon case s(217) = 15, the case k = 15 of s(k^2 - 8)
+        = k, below T-531 and T-547.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-pae0, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1486-s217-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of the argument and a local replay of data217.txt with the source's program and
+        controls (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.06
+        cpu_hours_high: 0.7
+        basis: The source's receipt of 202 s on one core (s93_s217_proof/README.md), and with overflow traps
+          scaled by the ratio measured at 58 (222 s to 18 s), not measured here.
+        priced: '2026-12-29'
+    - what: A second route beside C3, a maintained independent checker of directional-selector tables, a W7 slice (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 1
+        cpu_hours_high: 10
+        basis: Estimated, not measured, for a plainer bound than the source's corner bound, which needs
+          more boxes.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-pae0, think-x5cg); n-217.md stays open on the verified lane at T-441.
+    next_rung: Auditing the argument and replaying data217.txt with controls would promote T-578 to V3/C3;
+      an independent checker of selector tables would add a second route.
+  - id: T-579
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(952) = 31`
+    claim: 'Joost de Winter reports the exact optimality value s(952) = 31, the case k = 31 of s(k^2 - 9)
+      = k (28 December 2026, JoostdeWinter/square-packing, s952_proof/, MIT licence, jlevy/squares#1490;
+      GPT-6.3 Astra disclosed as doing the work under his direction and Claude Opus 5.6 as repeating the
+      run, with asa.jp credited for the covering method, the side-32 table and the base checker), by a table
+      of nonnegative weights on cells of side 1/24 and on segments of the lines x = j and y = j of total
+      mass 2299914148327/2415919104 = 951.98310 < 952, giving every closed unit square in the open 31
+      x 31 square mass at least 1, decided over 3,981,312 starting boxes by verify31.c, a modified copy
+      of asa.jp''s exact checker. With T-548 the source states s(k^2 - 9) = k for every k >= 31.
+
+
+      Nothing here has audited verify31.c, whose changes the audits of asa.jp''s checker do not cover,
+      or replayed the table; registered immediately at V0/C0 under owner decision A3 beside T-543 (s(952)
+      > 30.959440).'
+    scope:
+      n_values:
+      - 952
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles s(952) = 31 and, with T-548, extends the deficit-nine family
+        s(k^2 - 9) = k to every k >= 31.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-4qxq, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s952 exact 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1490-s952-report
+    artifacts:
+    - packing/resources/web/de-winter-s952-exact-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of verify31.c's changes to asa.jp's verify_exact.c, of extend/Crossing.md and extend/CHECK24.md,
+        and a local replay of table.txt with the source's program and controls (think-6y7b).
+      rung: C3
+      link: think-6y7b
+      estimated_cost:
+        cpu_hours: 0.37
+        cpu_hours_high: 0.53
+        basis: The source's receipts of 1,347 s on one core and 1,923.18 CPU-s on nine threads (s952_proof/README.md
+          and logs/full.log), not measured here.
+        priced: '2026-12-29'
+    - what: A second route beside C3, a maintained independent checker of asa.jp's cell-and-segment format, a W7 slice (think-6y7b).
+      rung: C3
+      link: think-6y7b
+      estimated_cost:
+        cpu_hours: 1
+        cpu_hours_high: 10
+        basis: Estimated, not measured, at side 31.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-4qxq, think-6y7b); beyond the case corpus, so no case record changes.
+    next_rung: Auditing verify31.c's changes and replaying table.txt with controls would promote T-579 to
+      V3/C3; an independent checker of the cell-and-segment format would add a second route.
+  - id: T-580
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports a computer-assisted proof that `s(41) = 6.92669309446880…`
+    claim: >-
+      Joost de Winter reports a candidate computer-assisted proof (28 December 2026,
+      JoostdeWinter/square-packing, s41_proof/, MIT licence, jlevy/squares#1489) that
+      s(41) = 6.92669309446880223158…, the side of Thomas Schadt's packing as David
+      Ellsworth refined and optimized it, where 7 - s(41) is the root in (0.073306, 0.073307)
+      of an irreducible integer polynomial of degree 42.
+
+
+      The lower half: 45 fixed marks such that every unit square on the board contains one,
+      so 41 squares leave four empty, in 37,526 classes; 37,489 ordinary classes excluded on
+      side 6.9267 by one checker in single precision with a stated rounding allowance, and
+      37 exceptional ones below the exact side by a second set of programs, 28 of them on the
+      marks and the marks turned by 90 degrees (1,268 pairs), with exact arithmetic in the
+      last four regions. The folder says AI models (Claude Opus 5.6, Gemini Neon and GPT-6.3
+      Astra) did all of it under his direction and
+      that no person has reviewed it.
+
+
+      Nothing here has read the argument or run any program of the source; registered at
+      V0/C0 under owner decision A3, as T-551 and T-552 were, while n = 41 stays open on the
+      verified lane. Checked here at triage: the source's polynomial, under s = 7 - z, is the
+      minimal polynomial the case record holds for the packing's side, with one root in the
+      stated interval, and the 45 marks give 37,526 classes.
+    scope:
+      n_values:
+      - 41
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the open case s(41) exactly, the known packing optimal; a draft
+        score for the review to confirm.'
+      scored: '2026-12-29'
+      by: lane-an-1229 triage (think-pwx9, coord-1225)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s41 exact 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1489-s41-report
+    artifacts:
+    - packing/resources/web/de-winter-1489-s41-exact-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 review of the argument, the ordinary checker and its rounding allowance, and the exceptional
+        reduction (think-sqlc).
+      rung: C1
+      link: think-sqlc
+    - what: Replay of s41_proof's three parts with the producer's code from a hosted copy, with the cover
+        checked exactly at radius 0.494301 and the classes the trees treat counted apart (think-rojb).
+      rung: C3
+      link: think-rojb
+      estimated_cost:
+        cpu_hours: 1.0
+        cpu_hours_high: 1.3
+        basis: The source's README, 28 December 2026 (273 s on 16 processes; 1,720 s on 2 processes),
+          before compilation and the tests.
+        priced: '2026-12-29'
+    notes: Registered as reported at V0/C0 under owner decision A3 (think-pwx9, coord-1225); n-041.md
+      stays open on the verified lane.
+    next_rung: The review (think-sqlc) with no blocking finding and a complete replay with the producer's
+      code (think-rojb) would promote T-580 to V3/C3; a second program for the 37 exceptional classes
+      would give an independent route.
+  - id: T-581
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Seventeen public Kaggle packings in goodpjw2008’s Union Register, exactly certified (`n = 362..970`)
+    claim: 'Public Kaggle packings establish 17 exact rational upper bounds for unrestricted unit-square packing
+      (12-place ceilings): s(362) <= 19.533036155629, s(366) <= 19.643970812864, s(530) <= 23.518345773449,
+      s(539) <= 23.724326275902, s(542) <= 23.774567863014, s(577) <= 24.517854225903, s(578) <= 24.533038239618,
+      s(627) <= 25.533038239619, s(786) <= 28.520824790727, s(795) <= 28.686933607283, s(816) <= 28.972357757341,
+      s(842) <= 29.502132933725, s(852) <= 29.677233672633, s(859) <= 29.780018592921, s(901) <= 30.502132933725,
+      s(919) <= 30.781260796035, s(970) <= 31.633769104357.
+
+
+      The coordinates are those of goodpjw2008’s Kaggle dataset Squares in Squares Union and Register Packings,
+      version 324 of 28 December 2026 (submission.csv, CC BY 4.0), which credits each count’s layout and
+      its later improvements, its own hopper and contact polish among them, in per_n.csv; by the table of
+      jlevy/squares#1488 the latest are by penguin069, lucifer19, JoeGun, akibshaikh07, jazivxt, seddiktrk
+      and goodpjw2008. Joost de Winter pointed to them in #1488 and asks no credit; the issue says Claude
+      Opus 5.6 made its comparison and its certificates, which were not read here.
+
+
+      This repository reads the published binary64 centres and radian angles through the kaggle-csv adapter
+      (rational rotations by outward half-angle tangents, the minimum corner translated to zero, the exact
+      larger span as the side), without contraction or optimization, and both maintained exact routes accept
+      every packing, each ceiling equal to the one #1488 prints. Each side is below the standing published
+      witness of the n = 325 to 1024 partition and below every earlier report at its count, T-565 at 542
+      and T-566 at 919 and 970 among them.'
+    scope:
+      n_values:
+      - 362
+      - 366
+      - 530
+      - 539
+      - 542
+      - 577
+      - 578
+      - 627
+      - 786
+      - 795
+      - 816
+      - 842
+      - 852
+      - 859
+      - 901
+      - 919
+      - 970
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bounds from public Kaggle packings pointed
+        to in jlevy/squares#1488 across 17 counts in n = 325..1024.'
+      scored: '2026-12-29'
+      by: lane-ap-1229 Stage 3 registration under owner decision A2 (think-pu2m, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[goodpjw2008 Union Register v324 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-kaggle-1488-goodpjw2008-v324-upper-report
+    - E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+    artifacts:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    controls:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n362.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n366.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n530.jsonl
+    notes: Registered at V3/C3 by lane-ap-1229 under owner decision A2 for jlevy/squares#1488 (think-pu2m,
+      think-sy2r). Adoption into the partition, with its regularization, is priced on think-m4ot; the per-count
+      credit lines, which per_n.csv gives in full, and the partition bump on think-31o1 are open.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-582
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Emanuele Miranda’s six public Kaggle packings, exactly certified (`n = 588..990`)
+    claim: 'Emanuele Miranda’s public Kaggle packings establish 6 exact rational upper bounds for unrestricted
+      unit-square packing (12-place ceilings): s(588) <= 24.750232924958, s(696) <= 26.840852823021, s(794)
+      <= 28.669934866713, s(962) <= 31.491423560192, s(987) <= 31.854477989113, s(990) <= 31.888759544718.
+
+
+      The coordinates are those of his Kaggle dataset Squares in Squares: Verified Packings, version 4 of
+      28 December 2026 (packings.csv, CC BY 4.0), which says they come from his own search, started from
+      public layouts whose authors his notebooks credit. Joost de Winter pointed to them in jlevy/squares#1488
+      and asks no credit; the issue says Claude Opus 5.6 made its comparison and its certificates, which
+      were not read here.
+
+
+      This repository reads the published binary64 centres and radian angles through the kaggle-csv adapter
+      (rational rotations by outward half-angle tangents, the minimum corner translated to zero, the exact
+      larger span as the side), without contraction or optimization, and both maintained exact routes accept
+      every packing, each ceiling equal to the one #1488 prints. Each side is below the standing published
+      witness of the n = 325 to 1024 partition and below every earlier report at its count, T-566 at 794
+      among them.'
+    scope:
+      n_values:
+      - 588
+      - 696
+      - 794
+      - 962
+      - 987
+      - 990
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bounds from public Kaggle packings pointed
+        to in jlevy/squares#1488 across 6 counts in n = 325..1024.'
+      scored: '2026-12-29'
+      by: lane-ap-1229 Stage 3 registration under owner decision A2 (think-pu2m, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Miranda Kaggle verified packings v4 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-kaggle-1488-miranda-v4-upper-report
+    - E-kaggle-1488-miranda-v4-exact-feasibility
+    artifacts:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    controls:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n362.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n366.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n530.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n588.jsonl
+    notes: Registered at V3/C3 by lane-ap-1229 under owner decision A2 for jlevy/squares#1488 (think-pu2m,
+      think-sy2r). The controls are those of the same adapter and routes on T-581's rows at 362, 366 and
+      530 and of the duplicate-square control at 588. Adoption into the partition, with its regularization,
+      is priced on think-m4ot; the partition bump on think-31o1 is open.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-583
+    kind: uniqueness
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: FFMeat reports a Lean 4 proof that Göbel’s packing is the only packing of 40 at its side
+    claim: 'FFMeat reports a Lean 4 proof (CheckForty.minimum_and_uniqueness, version 1.1 of FFMeat/packing-40-unit-squares,
+      28 December 2026, MIT licence, jlevy/squares#1462) that any 40 unit squares with disjoint interiors
+      in a square of side 4 + 2*sqrt(2) are the 40 squares of Frits Göbel’s 1979 packing, equal tile by
+      tile up to numbering, together with the least side that T-551 registers. The uniqueness part reuses
+      the search of version 1.0 with no new computation and depends on the same 2,649 axioms, 2,646 of
+      them from native_decide. The source says AI systems produced the argument, the code, the checks and
+      the text under FFMeat’s direction, and that no one outside the project has reviewed the proof.
+
+
+      Nothing here has built any module or replayed the proof; registered at V0/C0 under owner decision
+      A3, as T-551 is. Uniqueness at a fixed side implies that the packing is rigid; the verified rigidity
+      lane at 40 stays undetermined (T-013) until a replay here settles this.'
+    scope:
+      n_values:
+      - 40
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: 'S3: if replayed, settles that Göbel’s packing of 40 is the only optimal one, and with
+        it the rigidity that the verified lane leaves undetermined.'
+      scored: '2026-12-29'
+      by: lane-ap-1229 Stage 3 registration under owner decision A3 (think-ccbc, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[FFMeat s40 uniqueness Lean 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-ffmeat-1462-s40-uniqueness-lean-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Statement audit of CheckForty.minimum_and_uniqueness and a local Lean 4 replay of uniqueness/
+        on the version 1.0 search, then T-551's full search (think-ccbc).
+      rung: C2
+      link: think-ccbc
+    notes: Registered at V0/C0 by lane-ap-1229 under owner decision A3 from FFMeat's comment of 28 December
+      2026 on the closed jlevy/squares#1462 (think-ccbc, think-sy2r); n-040.md is unchanged, its rigidity
+      lane verified and undetermined.
+    next_rung: A statement audit and a local build of uniqueness/ (minutes, on the version 1.0 search taken
+      as compiled) would be a diagnostic, not a replay; the full search replay of T-551 (217 to 255
+      processor hours) is what V3/C2 needs, as for T-551.
+  - id: T-584
+    kind: lower-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`
+    claim: |
+      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, CC BY 4.0 paper, Apache-2.0 code and Lean, issue 1494; ChatGPT for the mathematical arguments and Codex for the Lean formalization, computations and the issue disclosed) reports that for every n >= 36, with k = floor(sqrt n) and m = n - k^2, s(n) >= B(n) = min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)}; equivalently W(k + r) >= min{5, 8r} for every integer k >= 6 and 0 <= r < 1. B(n) is at least Hosono's T-180 at every nonsquare n >= 49, with equality exactly when (k + 1)^2 - n is 1, 2 or 3, and it gives s(n) = k + 1 for the last five counts below (k + 1)^2.
+
+      The proof (papers/a-simple-lower-bound-for-square-packing.tex, three pages) combines the grid theorem for 6 <= k <= 9, de Winter's T-454 and earlier bounds s(n)^2 > n + 49/8 for 10 <= k <= 20, s(K^2 - 6) = K, the unregistered five-unit bound (waste above 5 for k >= 610) and a perimeter estimate from the unregistered growing area correction, which leave 423 pairs 21 <= k < 120, 2 <= m < k/3, (k - 8)(2k - 8) < 464m; de Winter's 21.1936 periodic cover of #1461 (T-550, V0/C0), extended by whole periods and by tapered interpolation, excludes all 423. SquarePacking/Finite/Simple.lean line 100 states the bound in Lean conditional on these explicit inputs.
+
+      Here, B(n) was evaluated exactly at every nonsquare 36 <= n <= 1024 against the record's lower bounds (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): it is at least the T-180 floor at all 950 nonsquares from 49 to 1024 (875 strict, 75 ties at gaps 1, 2 and 3, as stated), and it exceeds every lower bound the record holds at 30 counts from 442 to 1013, all beyond the case corpus, from s(442) >= 21.0293863659 (4 + sqrt 290) to s(1013) >= 31.9061122670 (sqrt 1018), rounded down.
+
+      The record there is read with its families and closed under monotonicity and under G-007's verified border step s(n) >= s(n + 2 floor s(n) + 1) - 1 (T-365, T-396). B(n) is larger than every bound stated for each count and every universal floor at ten more counts beyond the corpus, but the record already holds more there: at 721, 776 and 1016 asa.jp's family s(k^2 - 8) = k for k >= 24 (T-540), at 445 and 1001 T-550's bounds at 444 and 1000, carried up, and at 531, 578, 579, 627 and 678 T-454's bounds at 628 and 731, carried down by the border step.
+
+      The scope is the 962 nonsquare counts from 37 to 1023, the record's horizon: at a perfect square B(k^2) = k is the area bound. Nothing here has read the proof or run the source's programs; T-584 stands at V0/C0.
+    scope:
+      n_values:
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 63
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 76
+      - 77
+      - 78
+      - 79
+      - 80
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 93
+      - 94
+      - 95
+      - 96
+      - 97
+      - 98
+      - 99
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 116
+      - 117
+      - 118
+      - 119
+      - 120
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 139
+      - 140
+      - 141
+      - 142
+      - 143
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 162
+      - 163
+      - 164
+      - 165
+      - 166
+      - 167
+      - 168
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 189
+      - 190
+      - 191
+      - 192
+      - 193
+      - 194
+      - 195
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 218
+      - 219
+      - 220
+      - 221
+      - 222
+      - 223
+      - 224
+      - 226
+      - 227
+      - 228
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 248
+      - 249
+      - 250
+      - 251
+      - 252
+      - 253
+      - 254
+      - 255
+      - 257
+      - 258
+      - 259
+      - 260
+      - 261
+      - 262
+      - 263
+      - 264
+      - 265
+      - 266
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 273
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 284
+      - 285
+      - 286
+      - 287
+      - 288
+      - 290
+      - 291
+      - 292
+      - 293
+      - 294
+      - 295
+      - 296
+      - 297
+      - 298
+      - 299
+      - 300
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+      - 319
+      - 320
+      - 321
+      - 322
+      - 323
+      - 325
+      - 326
+      - 327
+      - 328
+      - 329
+      - 330
+      - 331
+      - 332
+      - 333
+      - 334
+      - 335
+      - 336
+      - 337
+      - 338
+      - 339
+      - 340
+      - 341
+      - 342
+      - 343
+      - 344
+      - 345
+      - 346
+      - 347
+      - 348
+      - 349
+      - 350
+      - 351
+      - 352
+      - 353
+      - 354
+      - 355
+      - 356
+      - 357
+      - 358
+      - 359
+      - 360
+      - 362
+      - 363
+      - 364
+      - 365
+      - 366
+      - 367
+      - 368
+      - 369
+      - 370
+      - 371
+      - 372
+      - 373
+      - 374
+      - 375
+      - 376
+      - 377
+      - 378
+      - 379
+      - 380
+      - 381
+      - 382
+      - 383
+      - 384
+      - 385
+      - 386
+      - 387
+      - 388
+      - 389
+      - 390
+      - 391
+      - 392
+      - 393
+      - 394
+      - 395
+      - 396
+      - 397
+      - 398
+      - 399
+      - 401
+      - 402
+      - 403
+      - 404
+      - 405
+      - 406
+      - 407
+      - 408
+      - 409
+      - 410
+      - 411
+      - 412
+      - 413
+      - 414
+      - 415
+      - 416
+      - 417
+      - 418
+      - 419
+      - 420
+      - 421
+      - 422
+      - 423
+      - 424
+      - 425
+      - 426
+      - 427
+      - 428
+      - 429
+      - 430
+      - 431
+      - 432
+      - 433
+      - 434
+      - 435
+      - 436
+      - 437
+      - 438
+      - 439
+      - 440
+      - 442
+      - 443
+      - 444
+      - 445
+      - 446
+      - 447
+      - 448
+      - 449
+      - 450
+      - 451
+      - 452
+      - 453
+      - 454
+      - 455
+      - 456
+      - 457
+      - 458
+      - 459
+      - 460
+      - 461
+      - 462
+      - 463
+      - 464
+      - 465
+      - 466
+      - 467
+      - 468
+      - 469
+      - 470
+      - 471
+      - 472
+      - 473
+      - 474
+      - 475
+      - 476
+      - 477
+      - 478
+      - 479
+      - 480
+      - 481
+      - 482
+      - 483
+      - 485
+      - 486
+      - 487
+      - 488
+      - 489
+      - 490
+      - 491
+      - 492
+      - 493
+      - 494
+      - 495
+      - 496
+      - 497
+      - 498
+      - 499
+      - 500
+      - 501
+      - 502
+      - 503
+      - 504
+      - 505
+      - 506
+      - 507
+      - 508
+      - 509
+      - 510
+      - 511
+      - 512
+      - 513
+      - 514
+      - 515
+      - 516
+      - 517
+      - 518
+      - 519
+      - 520
+      - 521
+      - 522
+      - 523
+      - 524
+      - 525
+      - 526
+      - 527
+      - 528
+      - 530
+      - 531
+      - 532
+      - 533
+      - 534
+      - 535
+      - 536
+      - 537
+      - 538
+      - 539
+      - 540
+      - 541
+      - 542
+      - 543
+      - 544
+      - 545
+      - 546
+      - 547
+      - 548
+      - 549
+      - 550
+      - 551
+      - 552
+      - 553
+      - 554
+      - 555
+      - 556
+      - 557
+      - 558
+      - 559
+      - 560
+      - 561
+      - 562
+      - 563
+      - 564
+      - 565
+      - 566
+      - 567
+      - 568
+      - 569
+      - 570
+      - 571
+      - 572
+      - 573
+      - 574
+      - 575
+      - 577
+      - 578
+      - 579
+      - 580
+      - 581
+      - 582
+      - 583
+      - 584
+      - 585
+      - 586
+      - 587
+      - 588
+      - 589
+      - 590
+      - 591
+      - 592
+      - 593
+      - 594
+      - 595
+      - 596
+      - 597
+      - 598
+      - 599
+      - 600
+      - 601
+      - 602
+      - 603
+      - 604
+      - 605
+      - 606
+      - 607
+      - 608
+      - 609
+      - 610
+      - 611
+      - 612
+      - 613
+      - 614
+      - 615
+      - 616
+      - 617
+      - 618
+      - 619
+      - 620
+      - 621
+      - 622
+      - 623
+      - 624
+      - 626
+      - 627
+      - 628
+      - 629
+      - 630
+      - 631
+      - 632
+      - 633
+      - 634
+      - 635
+      - 636
+      - 637
+      - 638
+      - 639
+      - 640
+      - 641
+      - 642
+      - 643
+      - 644
+      - 645
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 652
+      - 653
+      - 654
+      - 655
+      - 656
+      - 657
+      - 658
+      - 659
+      - 660
+      - 661
+      - 662
+      - 663
+      - 664
+      - 665
+      - 666
+      - 667
+      - 668
+      - 669
+      - 670
+      - 671
+      - 672
+      - 673
+      - 674
+      - 675
+      - 677
+      - 678
+      - 679
+      - 680
+      - 681
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 689
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 695
+      - 696
+      - 697
+      - 698
+      - 699
+      - 700
+      - 701
+      - 702
+      - 703
+      - 704
+      - 705
+      - 706
+      - 707
+      - 708
+      - 709
+      - 710
+      - 711
+      - 712
+      - 713
+      - 714
+      - 715
+      - 716
+      - 717
+      - 718
+      - 719
+      - 720
+      - 721
+      - 722
+      - 723
+      - 724
+      - 725
+      - 726
+      - 727
+      - 728
+      - 730
+      - 731
+      - 732
+      - 733
+      - 734
+      - 735
+      - 736
+      - 737
+      - 738
+      - 739
+      - 740
+      - 741
+      - 742
+      - 743
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 749
+      - 750
+      - 751
+      - 752
+      - 753
+      - 754
+      - 755
+      - 756
+      - 757
+      - 758
+      - 759
+      - 760
+      - 761
+      - 762
+      - 763
+      - 764
+      - 765
+      - 766
+      - 767
+      - 768
+      - 769
+      - 770
+      - 771
+      - 772
+      - 773
+      - 774
+      - 775
+      - 776
+      - 777
+      - 778
+      - 779
+      - 780
+      - 781
+      - 782
+      - 783
+      - 785
+      - 786
+      - 787
+      - 788
+      - 789
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 796
+      - 797
+      - 798
+      - 799
+      - 800
+      - 801
+      - 802
+      - 803
+      - 804
+      - 805
+      - 806
+      - 807
+      - 808
+      - 809
+      - 810
+      - 811
+      - 812
+      - 813
+      - 814
+      - 815
+      - 816
+      - 817
+      - 818
+      - 819
+      - 820
+      - 821
+      - 822
+      - 823
+      - 824
+      - 825
+      - 826
+      - 827
+      - 828
+      - 829
+      - 830
+      - 831
+      - 832
+      - 833
+      - 834
+      - 835
+      - 836
+      - 837
+      - 838
+      - 839
+      - 840
+      - 842
+      - 843
+      - 844
+      - 845
+      - 846
+      - 847
+      - 848
+      - 849
+      - 850
+      - 851
+      - 852
+      - 853
+      - 854
+      - 855
+      - 856
+      - 857
+      - 858
+      - 859
+      - 860
+      - 861
+      - 862
+      - 863
+      - 864
+      - 865
+      - 866
+      - 867
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 874
+      - 875
+      - 876
+      - 877
+      - 878
+      - 879
+      - 880
+      - 881
+      - 882
+      - 883
+      - 884
+      - 885
+      - 886
+      - 887
+      - 888
+      - 889
+      - 890
+      - 891
+      - 892
+      - 893
+      - 894
+      - 895
+      - 896
+      - 897
+      - 898
+      - 899
+      - 901
+      - 902
+      - 903
+      - 904
+      - 905
+      - 906
+      - 907
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 913
+      - 914
+      - 915
+      - 916
+      - 917
+      - 918
+      - 919
+      - 920
+      - 921
+      - 922
+      - 923
+      - 924
+      - 925
+      - 926
+      - 927
+      - 928
+      - 929
+      - 930
+      - 931
+      - 932
+      - 933
+      - 934
+      - 935
+      - 936
+      - 937
+      - 938
+      - 939
+      - 940
+      - 941
+      - 942
+      - 943
+      - 944
+      - 945
+      - 946
+      - 947
+      - 948
+      - 949
+      - 950
+      - 951
+      - 952
+      - 953
+      - 954
+      - 955
+      - 956
+      - 957
+      - 958
+      - 959
+      - 960
+      - 962
+      - 963
+      - 964
+      - 965
+      - 966
+      - 967
+      - 968
+      - 969
+      - 970
+      - 971
+      - 972
+      - 973
+      - 974
+      - 975
+      - 976
+      - 977
+      - 978
+      - 979
+      - 980
+      - 981
+      - 982
+      - 983
+      - 984
+      - 985
+      - 986
+      - 987
+      - 988
+      - 989
+      - 990
+      - 991
+      - 992
+      - 993
+      - 994
+      - 995
+      - 996
+      - 997
+      - 998
+      - 999
+      - 1000
+      - 1001
+      - 1002
+      - 1003
+      - 1004
+      - 1005
+      - 1006
+      - 1007
+      - 1008
+      - 1009
+      - 1010
+      - 1011
+      - 1012
+      - 1013
+      - 1014
+      - 1015
+      - 1016
+      - 1017
+      - 1018
+      - 1019
+      - 1020
+      - 1021
+      - 1022
+      - 1023
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: >-
+        S3: a closed-form lower bound for every n >= 36 that dominates T-180 on its whole
+        domain and, if correct, raises the record's lower bound at 30 counts beyond the
+        case corpus; its finite step rests on reported and unregistered inputs.
+      scored: '2026-12-29'
+      by: lane-aq-1229 registration for #1494 (V0/C0 under owner decision A3), for the stage 4 review (think-t61q) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş simple lower bound 2026-12-28]'
+      published: '2026-12-28'
+    composition: >-
+      One cited entry, the source's report (E-karakus-1494-simple-bound-report). V0
+      because no replay of the finite step is retained and the proof's inputs include
+      T-550 at V0 and two unregistered papers; C0 because no review has read it. The
+      comparison with the record made here is arithmetic on the stated formula, not a
+      check of the proof.
+    evidence:
+    - E-karakus-1494-simple-bound-report
+    artifacts:
+    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/a-simple-lower-bound-for-square-packing.tex
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/Simple.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/Simple/Comparison.lean
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/README.md
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 mathematical review of the three-page proof and its inputs, the five-unit
+        bound, the perimeter estimate and tapered interpolation among them (think-t61q).
+      rung: C1
+      link: think-t61q
+    - what: >-
+        Clean-room exact recomputation of the 423-pair finite step from de Winter's 21.1936
+        cover (think-qhng).
+      rung: C3
+      link: think-qhng
+      estimated_cost:
+        cpu_hours: 0.5
+        basis: >-
+          The source's simple.py is pure Python over one small witness; the cost of the
+          clean-room check is its implementation and review, not compute.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1494 (Hakan Karakuş, packet
+      karakus-1491-1494-2026-12-28) at V0/C0 with S3 drafted, under owner decision A3, by lane-aq-1229
+      (think-p7to, think-sy2r). The scope is the counts the record holds that the theorem
+      covers. In the case corpus B(n) raises no lane, so no case record changes. The 30
+      counts beyond the corpus where it exceeds the record's lower bound are listed in
+      packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json;
+      the 325..1024 partition derives its floors without reading results.yaml
+      (think-6k5p) and is not changed.
+    next_rung: >-
+      A stage 4 review of the proof and its inputs would lift T-584 to C1; a clean-room
+      recomputation of the finite step, with its inputs replayed, would advance it toward
+      V3/C3.
+  - id: T-585
+    kind: lower-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Karakuş reports 229 raised lower bounds from `n = 315` to `n = 1014`
+    claim: |
+      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, verification/external/interpolation/, Apache-2.0 code with Joost de Winter's MIT witnesses, issue 1494; ChatGPT for the mathematical arguments and Codex for the computations and the issue disclosed) reports 229 weak unrestricted lower bounds, one count in the case corpus and 228 in 325..1014, from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893, the largest gain s(680) >= 26.1933690604 over de Winter's 26.17, each rounded down to ten places. Each extends one of de Winter's 62 periodic covers of #1461 (59 used) by whole periods and reduces the density deep inside the board; 228 then shorten the board by tapered interpolation (papers/tapered-interpolation.tex) and one, s(924) >= 30.5108, needs no shortening.
+
+      The source's calculator bound.py computes them in exact rationals. Here each of the 229 values was compared exactly with the largest lower bound the record holds at its count (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): all 229 exceed it, at 217 over the value the issue names and at 12 over a smaller one, the issue having compared with #1290's unregistered values and #1461's whole-period extension; at 579 the value it names, T-454's s(628) > 25.174 less 1, is the record's by G-007's border step. Nothing here has run the calculator or checked a cover; T-585 stands at V0/C0.
+    scope:
+      n_values:
+      - 315
+      - 332
+      - 335
+      - 347
+      - 349
+      - 350
+      - 368
+      - 373
+      - 376
+      - 377
+      - 387
+      - 388
+      - 415
+      - 418
+      - 420
+      - 425
+      - 427
+      - 429
+      - 431
+      - 443
+      - 445
+      - 447
+      - 448
+      - 450
+      - 452
+      - 453
+      - 457
+      - 461
+      - 463
+      - 464
+      - 467
+      - 468
+      - 473
+      - 489
+      - 493
+      - 495
+      - 496
+      - 501
+      - 503
+      - 506
+      - 508
+      - 509
+      - 512
+      - 515
+      - 516
+      - 517
+      - 520
+      - 531
+      - 536
+      - 537
+      - 538
+      - 544
+      - 547
+      - 548
+      - 549
+      - 553
+      - 555
+      - 558
+      - 560
+      - 561
+      - 563
+      - 564
+      - 567
+      - 579
+      - 580
+      - 581
+      - 582
+      - 583
+      - 587
+      - 588
+      - 592
+      - 596
+      - 598
+      - 599
+      - 604
+      - 612
+      - 615
+      - 634
+      - 636
+      - 642
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 653
+      - 655
+      - 657
+      - 658
+      - 661
+      - 662
+      - 666
+      - 679
+      - 680
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 698
+      - 699
+      - 703
+      - 704
+      - 706
+      - 707
+      - 709
+      - 711
+      - 712
+      - 713
+      - 714
+      - 717
+      - 718
+      - 719
+      - 733
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 753
+      - 758
+      - 759
+      - 760
+      - 762
+      - 764
+      - 765
+      - 766
+      - 770
+      - 771
+      - 772
+      - 773
+      - 787
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 797
+      - 798
+      - 799
+      - 801
+      - 802
+      - 803
+      - 804
+      - 810
+      - 811
+      - 812
+      - 813
+      - 817
+      - 820
+      - 822
+      - 824
+      - 828
+      - 829
+      - 844
+      - 845
+      - 846
+      - 847
+      - 851
+      - 854
+      - 855
+      - 858
+      - 860
+      - 861
+      - 862
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 876
+      - 877
+      - 879
+      - 880
+      - 882
+      - 883
+      - 884
+      - 885
+      - 888
+      - 903
+      - 905
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 920
+      - 921
+      - 924
+      - 929
+      - 930
+      - 933
+      - 934
+      - 935
+      - 939
+      - 940
+      - 965
+      - 968
+      - 969
+      - 971
+      - 973
+      - 974
+      - 975
+      - 977
+      - 979
+      - 986
+      - 987
+      - 989
+      - 991
+      - 999
+      - 1000
+      - 1003
+      - 1004
+      - 1005
+      - 1006
+      - 1009
+      - 1010
+      - 1011
+      - 1014
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: >-
+        S4: a bulk advance raising 229 open lower bounds from 315 to 1014 over every bound
+        the record holds there, by a method that extends de Winter's covers; it raises the
+        reported lane at n = 315 once adopted.
+      scored: '2026-12-29'
+      by: lane-aq-1229 registration for #1494 (V0/C0 under owner decision A3), for the stage 4 review (think-t61q) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş 229 lower bounds 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-karakus-1494-229-lower-report
+    artifacts:
+    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/bound.py
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/tapered-interpolation.tex
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/README.md
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 review of tapered interpolation and the density reduction (think-t61q).
+      rung: C1
+      link: think-t61q
+    - what: >-
+        Clean-room exact recomputation of the 229 values from de Winter's 62 witnesses,
+        with negative controls (think-qhng).
+      rung: C3
+      link: think-qhng
+      estimated_cost:
+        cpu_hours: 0.5
+        basis: >-
+          The source's bound.py is pure Python over 62 small witnesses; the cost of the
+          clean-room check is its implementation and review, not compute.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1494 (Hakan Karakuş, packet
+      karakus-1491-1494-2026-12-28) at V0/C0 with S4 drafted, under owner decision A3, by lane-aq-1229
+      (think-p7to, think-sy2r). As for T-550, whose covers it extends, the in-horizon case
+      record packing/frontier/n-315.md stays at its lanes (T-535, 73467/4096) until a
+      replay; T-585 is pending adoption there. The values rest on T-550 (V0/C0) for the
+      covers' soundness.
+    next_rung: >-
+      A stage 4 review of the method would lift T-585 to C1; a clean-room recomputation of
+      the 229 values with T-550's covers replayed would advance it toward V3/C3.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

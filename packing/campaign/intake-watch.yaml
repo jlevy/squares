@@ -5007,6 +5007,23 @@ repositories:
       preprint list (index.html) and mirror-decagon.pdf of the previous read are
       unchanged. Nothing to import, and no bead: no read of this repository in this
       file names one.
+  # The daily intake pass of 29 December 2026, lane AN (lane-an-1229, coord-1225, under the
+  # epic think-sy2r): the next read of joostdewinter.github.io, kept beside the one above.
+  - url: https://github.com/JoostdeWinter/joostdewinter.github.io
+    read_through: 3f198ac332e134872adac866c344a885be9dd15b
+    read_on: '2026-12-29'
+    note: >-
+      One commit past the 3eb1b22 read: the head 3f198ac (22:28:51Z on 28 December 2026,
+      "Update homepage"), authored by Joost de Winter with a Co-Authored-By trailer naming
+      Claude Opus 5.6, the head by `git ls-remote` at 02:12:59Z on 29 December. It changes
+      one file, index.html, one line added and two removed: a line of the educational
+      background is shortened, and the list item linking to a search of the author's
+      contributions to the OEIS is removed. The link to his profile on this project's
+      site stays. No changed line names a packing, a count, a side, a credit, Kaggle or
+      an issue, and no page or attachment that the record cites changes, so the commit
+      bears on no entry of result-requests.yaml and holds no result. Read from a bare
+      clone made without a checkout by `git log` and `git show`; nothing retained, built
+      or run. Nothing to import, and no bead.
   - url: https://github.com/jlevy/squares
     read_through: c8d397bdcb7d69a1c3d1474d3cb7aa0188217b57
     read_on: '2026-12-24'
@@ -5774,3 +5791,93 @@ repositories:
       none of the four commits carries a report from outside the project that the record
       lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd7d18918c to cd97d3b5ae.
+  # The daily intake pass of 29 December 2026, lane AM (lane-am-1229, coord-1225, under the
+  # epic think-sy2r): JoostdeWinter/square-packing at 591f56ddbdb4, six commits of 28
+  # December past the 5aa5ddde read, by `git ls-remote` at 02:05Z on 29 December, read from
+  # a bare clone by `git log`, `git show --stat`, `git diff` and `git ls-tree`; nothing
+  # built or run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 591f56ddbdb416f62257b5b25cbd105a5f668aa9
+    read_on: '2026-12-29'
+    bead: think-pwx9
+    note: >-
+      Six commits of 28 December past the 5aa5ddde read, each authored and committed by
+      Joost de Winter. ce10ef4 (06:41:26Z, "Add proofs of s(58) = 8, s(93) = 10 and s(217)
+      = 15", 28 files, 15,086 lines added) adds s58_proof/ and s93_s217_proof/; 3b869ec
+      (08:15:10Z) corrects Step 5 and clarifies Steps 4, 6 and 7 of s58_proof/PROOF.md;
+      fa7d921 (08:26:09Z) changes one sentence of s58_proof/README.md and a comment of
+      search/find_tree.cpp; c1e86ec (08:30:34Z) updates both READMEs. c1e86ec is the pin
+      of jlevy/squares#1485 and #1486, and the packet
+      de-winter-s58-s93-s217-selectors-2026-12-28 retains both folders at it (think-v6py,
+      think-pae0). 8acb498 (20:30:00Z, "Add a candidate proof of the exact side for 41
+      unit squares", 883 files, 54,348 lines added, eight Windows executables under
+      s41_proof/windows/ among them) adds s41_proof/, the candidate proof that s(41) =
+      6.926693094468802…, by 45 marks, which jlevy/squares#1489 reports; no packet
+      retains it, and think-pwx9, the import of #1489, owns it until one does. 591f56d
+      (21:41:15Z, "Add a candidate proof that 952 unit squares need side 31", the only one
+      of the six with a Co-Authored-By trailer, naming Claude Opus 5.6), the head, adds
+      s952_proof/, the proof of s(952) = 31 that jlevy/squares#1490 reports, which the
+      packet de-winter-s952-exact-2026-12-28 retains at that commit (think-4qxq). The root
+      README.md lines of ce10ef4 (ten), 8acb498 (four) and 591f56d (two) describe the
+      three folders and hold nothing to import of their own.
+  # The intake pass of 29 December 2026, lane lane-ap-1229 (think-sy2r).
+  - url: https://github.com/Mira-Cult/math
+    read_through: 6883e5d9a37eda94e4286991b659ff60e75d199d
+    read_on: '2026-12-29'
+    bead: think-x05n
+    note: >-
+      28 commits past the 85b6380 read, which is an ancestor of the head, all by
+      mira-aegis between 20:40:44 on 26 December and 16:10:13 on 28 December 2026 (UTC
+      -08:00); the head 6883e5d is "Calibrate lambda-successor intrinsic reflection and
+      prove actual paid finite gate crossing". By `git diff --stat` they change 977 files,
+      149,589 lines added and 2,697 removed, 964 of them new: Lean sources under lean/
+      (graded clocks, Laver embedding periods, guarded sequents, PRA logic and others),
+      notes under notes/logic/ (the Laver table portfolio and the arithmetic clock
+      calibration), two lines of README.md and ten of lean/README.md. That is logic and
+      proof theory, with nothing for this record; the two file names that mention a square
+      (a Diagram/Square.lean lemma on renaming squares, and SquareGraph.lean) are logic
+      too. Nothing under notes/geometry/ changes: its tree is cbd0229 at both commits, and
+      that of notes/geometry/unit-square-packing-18/ is e312d2e, the source of T-383 and of
+      the seven-tilt layout whose import think-x05n owns. No bound changes. Read from a
+      blobless clone made without a checkout, by `git log`, `git diff --stat` and `git
+      ls-tree`. Not imported, nothing retained, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: ac303ae4aff3e0636fd167351096d3ccdecbae0a
+    read_on: '2026-12-29'
+    note: >-
+      Main through #1484: the 40 commits past the cd97d3b5ae read (9 by Joshua Levy, 31 by
+      Claude), whose first-parent history is five merges of 28 December 2026. #1480
+      (06f89ccb1a, 02:38:39Z) is Wave 6 PR 4, the adoption and regularization of T-574 at
+      295 and T-575 at 304. #1482 (cd0fcf9cd0, 04:22:35Z) records Wave 6's stage 7 replies
+      and issue dispositions. #1481 (19f942ef85, 04:50:27Z) adopts T-533 as the house at
+      72 (think-vaoh) and re-pins DATA_REVISION. #1483 (53dbcf5fe7, 05:55:15Z) records the
+      follow-up reply on #1467, and #1484 (ac303ae4af, 06:54:50Z) raises a transcriber
+      test's timeout (think-0coc). Together they change 135 files, 11,822 lines added and
+      7,550 removed. The register gains T-574 and T-575, imports of reports by others
+      that the record already maps; none of the commits carries a report from outside the
+      project that the record lacks. Nothing to import. Read by `git log` and `git diff
+      --stat` from cd97d3b5ae to ac303ae4af.
+  # The intake pass of 29 December 2026, lane AQ (lane-aq-1229, under the epic think-sy2r):
+  # the read of Hakkush-07/square-packing past 5debee2.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+    read_on: '2026-12-29'
+    bead: think-mbrl
+    note: >-
+      One commit past the 5debee2 read: the head 67b915f (22:39:27Z on 28 December 2026,
+      "wasted space leading order term and many more important findings"), 1,488 files,
+      155,791 lines added and 2,709 removed; 1,418 files are new, 976 of them under
+      SquarePacking/WastedSpace/SharpWaste/. Four issues of the same night pin it, and the
+      packet karakus-1491-1494-2026-12-28 retains what they cite: #1491 (sharp leading
+      term of W, pending intake A-047), #1492 (orientations at large optima, A-048), #1493
+      (one extra square, A-032) and #1494 (the general lower bound and 229 counts,
+      registered as T-584 and T-585); and #1446's comment of 29 December pins it for the
+      Göbel cutoff 586 and the 688-square certificate, read into #1446's entry. What no
+      issue reports
+      is held on think-mbrl for the owner: fixed-deletion thresholds K(d) of order d^(8/3),
+      bounded savings for square covering measures, s^(2)(N) < sqrt N + 1/2 for N >= 1948
+      (verification/external/goebel/half-unit/), and two papers that #1494's proof uses
+      as inputs, five units above the area bound and a k^(3/8) area correction; plus
+      revisions of seven earlier papers. Read by `git log`, `git diff --stat` from 5debee2
+      to 67b915f, the abstracts of the new papers and the statements the issues link;
+      nothing of the source ran.

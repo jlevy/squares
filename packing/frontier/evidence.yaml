@@ -85291,3 +85291,560 @@ evidence:
         of: 1
     limitations: Finite construction feasibility only; establishes exact 60-digit rational upper bound at
       n = 304 with no optimality claim.
+  - id: E-de-winter-1485-s58-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 58
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter selectors 58 93 217 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's report in jlevy/squares#1485 (s58_proof/ at c1e86ec5, MIT; Claude Opus
+      5.6 disclosed) of s(58) = 8 by an 843-row directional-selector table and verify.cpp over 1,959,237
+      boxes; un-audited and un-replayed locally under A3 (think-x5cg).
+  - id: E-de-winter-1486-s93-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 93
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter selectors 58 93 217 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's report in jlevy/squares#1486 (s93_s217_proof/ at c1e86ec5, MIT; Claude
+      Opus 5.6 disclosed) of s(93) = 10 by a 5,227-row directional-selector table and s58_proof/verify.cpp
+      over 6,825,024 boxes; un-audited and un-replayed locally under A3 (think-x5cg).
+  - id: E-de-winter-1486-s217-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 217
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter selectors 58 93 217 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's report in jlevy/squares#1486 (s93_s217_proof/ at c1e86ec5, MIT; Claude
+      Opus 5.6 disclosed) of s(217) = 15 by a 7,462-row directional-selector table and s58_proof/verify.cpp
+      over 7,524,164 boxes; un-audited and un-replayed locally under A3 (think-x5cg).
+  - id: E-de-winter-1490-s952-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 952
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s952 exact 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s952-exact-2026-12-28/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Joost de Winter's report in jlevy/squares#1490 (s952_proof/ at 591f56dd, MIT; GPT-6.3
+      Astra and Claude Opus 5.6 disclosed) of s(952) = 31 by a cell-and-segment table of mass 2299914148327/2415919104
+      and verify31.c, a modified copy of asa.jp's verify_exact.c whose changes the audits of 24 December
+      2026 do not cover; un-audited and un-replayed locally under A3 (think-6y7b).
+  - id: E-de-winter-1489-s41-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 41
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s41 exact 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Reported in jlevy/squares#1489 (JoostdeWinter/square-packing@8acb4985, s41_proof/, MIT;
+      packet packing/resources/web/de-winter-1489-s41-exact-2026-12-28/, which retains the
+      prose, the scripts and the ordinary checker and pins the other 849 files by digest).
+      The lower half is a case analysis: a 45-mark cover checked in floating point, 37,489
+      ordinary classes closed in single precision with a stated rounding allowance by one
+      program in the package (a second, by another model, is stated and not included), and
+      37 exceptional classes closed by the GPT archive's programs alone, with exact
+      arithmetic in the last steps. Nothing of it is read, audited or replayed here: the
+      review is think-sqlc and the replay, about 1 CPU-hour by the source, think-rojb.
+      Checked at triage, by programs written here (the packet's checks/): the record's
+      minimal polynomial at 41 under s = 7 - z equals the source's coefficients.txt, with one
+      root in (0.073306, 0.073307) and degree 42; the marks give 37,526 classes.
+  - id: E-kaggle-1488-goodpjw2008-v324-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 362
+      - 366
+      - 530
+      - 539
+      - 542
+      - 577
+      - 578
+      - 627
+      - 786
+      - 795
+      - 816
+      - 842
+      - 852
+      - 859
+      - 901
+      - 919
+      - 970
+    assurance: reported
+    reported_method: numerical-f64
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: goodpjw2008's Kaggle dataset Squares in Squares Union and Register Packings, version 324
+      (submission.csv, CC BY 4.0), publishes binary64 centres and radian angles, checked there with the competition's
+      float metric; pointed to in jlevy/squares#1488, whose exact certificates were not read here. The exact
+      decision is E-kaggle-1488-goodpjw2008-v324-exact-feasibility.
+  - id: E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 362
+      - 366
+      - 530
+      - 539
+      - 542
+      - 577
+      - 578
+      - 627
+      - 786
+      - 795
+      - 816
+      - 842
+      - 852
+      - 859
+      - 901
+      - 919
+      - 970
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+    - The kaggle-csv reader in devtools.upper_bound_reports, which writes the rational fact both routes decide.
+    - The rational half-angle and basis representation in devtools.evand_exact_certificates.
+    - CPython fractions.Fraction arithmetic.
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    replay: 'The packet''s out/summary.json and out/runs/ record, for each of the 17 counts, the
+      rows read from the pinned file by digest, the 12-place ceiling of the exact side (equal to the one
+      #1488 prints) and the positive job accepted on sqpack.witness.exact_verify (GMP) and on devtools.check_rational_witness_independent
+      with no failure; the duplicate-square and outside-container controls at 362 and 366, the duplicate-square
+      control at 530 and 588, are refused on both routes. programs/kaggle_exact.py is the driver and README.md
+      gives the command.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    - V-evand-arrangement-receipts
+    - V-upper-bound-reports
+    independence_record: packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    independence:
+      coverage:
+        extent: full
+        unit: 'Each of the 17 canonical facts: every square, wall and pair, on both maintained routes.'
+        checked: 17
+        of: 17
+    limitations: This repository generates each rational fact from the source's binary64 rows, without
+      contraction or optimization; the fact, not the float score, is the bound. The conversion and replay
+      pipeline is recorded as shared components and no clean-room claim is made. The source files are
+      pinned by SHA-256 and not retained (OR-18). Finite feasibility only.
+  - id: E-kaggle-1488-miranda-v4-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 588
+      - 696
+      - 794
+      - 962
+      - 987
+      - 990
+    assurance: reported
+    reported_method: numerical-f64
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: 'Emanuele Miranda''s Kaggle dataset Squares in Squares: Verified Packings, version 4 (packings.csv,
+      CC BY 4.0), publishes binary64 centres and radian angles, checked there with the competition''s float
+      metric; pointed to in jlevy/squares#1488, whose exact certificates were not read here. The exact decision
+      is E-kaggle-1488-miranda-v4-exact-feasibility.'
+  - id: E-kaggle-1488-miranda-v4-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 588
+      - 696
+      - 794
+      - 962
+      - 987
+      - 990
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+    - The kaggle-csv reader in devtools.upper_bound_reports, which writes the rational fact both routes decide.
+    - The rational half-angle and basis representation in devtools.evand_exact_certificates.
+    - CPython fractions.Fraction arithmetic.
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    replay: 'The packet''s out/summary.json and out/runs/ record, for each of the 6 counts, the
+      rows read from the pinned file by digest, the 12-place ceiling of the exact side (equal to the one
+      #1488 prints) and the positive job accepted on sqpack.witness.exact_verify (GMP) and on devtools.check_rational_witness_independent
+      with no failure; the duplicate-square and outside-container controls at 362 and 366, the duplicate-square
+      control at 530 and 588, are refused on both routes. programs/kaggle_exact.py is the driver and README.md
+      gives the command.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    - V-evand-arrangement-receipts
+    - V-upper-bound-reports
+    independence_record: packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    independence:
+      coverage:
+        extent: full
+        unit: 'Each of the 6 canonical facts: every square, wall and pair, on both maintained routes.'
+        checked: 6
+        of: 6
+    limitations: This repository generates each rational fact from the source's binary64 rows, without
+      contraction or optimization; the fact, not the float score, is the bound. The conversion and replay
+      pipeline is recorded as shared components and no clean-room claim is made. The source files are
+      pinned by SHA-256 and not retained (OR-18). Finite feasibility only.
+  - id: E-ffmeat-1462-s40-uniqueness-lean-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 40
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in FFMeat's comment of 28 December 2026 on jlevy/squares#1462 (FFMeat/packing-40-unit-squares@a0a9abc0cca1,
+      tag v1.1, uniqueness/, MIT); un-audited and un-replayed locally under A3 (think-ccbc). It rests on
+      the version 1.0 search of E-ffmeat-1462-s40-lean-report.
+  - id: E-karakus-1494-simple-bound-report
+    claim: lower-bound
+    scope:
+      n_min: 36
+      n_max: 1024
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş simple lower bound 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Reported in jlevy/squares#1494 (Hakkush-07/square-packing at 67b915fc4a47,
+      papers/a-simple-lower-bound-for-square-packing.tex, CC BY 4.0): a three-page proof
+      whose finite step (423 pairs) is computed by verification/external/interpolation/simple.py
+      in exact rationals from de Winter's 21.1936 cover (T-550), and whose inputs include
+      two unregistered papers; Lean states it conditional on those inputs
+      (SquarePacking/Finite/Simple.lean). Nothing here has run the source's programs or
+      read the proof (think-t61q, think-qhng).
+  - id: E-karakus-1494-229-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 315
+      - 332
+      - 335
+      - 347
+      - 349
+      - 350
+      - 368
+      - 373
+      - 376
+      - 377
+      - 387
+      - 388
+      - 415
+      - 418
+      - 420
+      - 425
+      - 427
+      - 429
+      - 431
+      - 443
+      - 445
+      - 447
+      - 448
+      - 450
+      - 452
+      - 453
+      - 457
+      - 461
+      - 463
+      - 464
+      - 467
+      - 468
+      - 473
+      - 489
+      - 493
+      - 495
+      - 496
+      - 501
+      - 503
+      - 506
+      - 508
+      - 509
+      - 512
+      - 515
+      - 516
+      - 517
+      - 520
+      - 531
+      - 536
+      - 537
+      - 538
+      - 544
+      - 547
+      - 548
+      - 549
+      - 553
+      - 555
+      - 558
+      - 560
+      - 561
+      - 563
+      - 564
+      - 567
+      - 579
+      - 580
+      - 581
+      - 582
+      - 583
+      - 587
+      - 588
+      - 592
+      - 596
+      - 598
+      - 599
+      - 604
+      - 612
+      - 615
+      - 634
+      - 636
+      - 642
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 653
+      - 655
+      - 657
+      - 658
+      - 661
+      - 662
+      - 666
+      - 679
+      - 680
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 698
+      - 699
+      - 703
+      - 704
+      - 706
+      - 707
+      - 709
+      - 711
+      - 712
+      - 713
+      - 714
+      - 717
+      - 718
+      - 719
+      - 733
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 753
+      - 758
+      - 759
+      - 760
+      - 762
+      - 764
+      - 765
+      - 766
+      - 770
+      - 771
+      - 772
+      - 773
+      - 787
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 797
+      - 798
+      - 799
+      - 801
+      - 802
+      - 803
+      - 804
+      - 810
+      - 811
+      - 812
+      - 813
+      - 817
+      - 820
+      - 822
+      - 824
+      - 828
+      - 829
+      - 844
+      - 845
+      - 846
+      - 847
+      - 851
+      - 854
+      - 855
+      - 858
+      - 860
+      - 861
+      - 862
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 876
+      - 877
+      - 879
+      - 880
+      - 882
+      - 883
+      - 884
+      - 885
+      - 888
+      - 903
+      - 905
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 920
+      - 921
+      - 924
+      - 929
+      - 930
+      - 933
+      - 934
+      - 935
+      - 939
+      - 940
+      - 965
+      - 968
+      - 969
+      - 971
+      - 973
+      - 974
+      - 975
+      - 977
+      - 979
+      - 986
+      - 987
+      - 989
+      - 991
+      - 999
+      - 1000
+      - 1003
+      - 1004
+      - 1005
+      - 1006
+      - 1009
+      - 1010
+      - 1011
+      - 1014
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş 229 lower bounds 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Reported in jlevy/squares#1494 (Hakkush-07/square-packing at 67b915fc4a47,
+      verification/external/interpolation/bound.py, Apache-2.0, over de Winter's 62 MIT
+      witnesses of #1461 unchanged from d195a287): 229 values computed in exact rationals
+      and rounded down to ten places. Nothing here has run the calculator or checked a
+      cover (think-t61q, think-qhng).

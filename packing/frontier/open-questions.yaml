@@ -170,8 +170,11 @@ questions:
     attributed_to: Squares Project (2026)
     current_state: >
       Both upper and lower bounds now match at order k^{3/5} for every fixed r in (0, 1),
-      leaving existence of the limit and the profile in r completely open.
-    related_ids: [A-006, A-007, A-013]
+      leaving existence of the limit and the profile in r open on the reviewed record. In
+      pending intake, Hakan Karakuş's jlevy/squares#1491 (A-047, 28 December 2026) reports
+      a Lean proof that the limit exists and equals 2A(1 - r)^{2/5} with A = 10/3^{3/5},
+      uniformly in r; it awaits Stage 4 review (think-5u5y) and a build.
+    related_ids: [A-006, A-007, A-013, A-047]
 
   - id: Q-007
     actor: W
@@ -391,8 +394,11 @@ questions:
       bound to delta_k asymp k^{-2/5} and exact grid optimality on [k, k + c k^{-2/5}), and
       his 24 Dec commit e00f2f5c (A-046, think-c2ve) further reports the uniform estimate
       s(k^2 + m) = k + m/(2k) + Theta(k^{-2/5}) for 1 <= m <= k; both await intake and Stage 4
-      review.
-    related_ids: [A-028, A-029, A-031, A-032, A-043, A-046]
+      review. On 28 December 2026 his jlevy/squares#1493 restated A-032 at 67b915fc4a47 with
+      both bounds unconditional, delta_k = Theta(k^{-2/5}), as a proposed answer, and #1491
+      (A-047) the sharp delta_k ~ A k^{-2/5}; the separate review that finding F5 asks is
+      think-hd1g.
+    related_ids: [A-028, A-029, A-031, A-032, A-043, A-046, A-047]
     review_artifacts: [docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md]
 
   - id: Q-016

@@ -178,16 +178,23 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # T-547 (n = 281, 316) register as reported (V0/C0), keeping all four open on the
     # verified lane: reported-open falls by 2 in n = 1..100 and 1..200 and by 4 in
     # n = 1..324 and 1..1024.
-    "n=1..100": (43, 35, 0),
-    "n=1..200": (111, 103, 0),
-    "n=1..324": (203, 192, 0),
+    # 2026-12-29 (intake lane AN, A3): T-580 (n = 41, de Winter #1489) registers as
+    # reported (V0/C0), keeping n = 41 open on the verified lane: reported-open falls by
+    # 1 in every corpus.
+    # 2026-12-29 (intake lane AM, A3): T-576 (n = 58), T-577 (n = 93) and T-578 (n = 217)
+    # register as reported (V0/C0), keeping all three open on the verified lane:
+    # reported-open falls by 2 in n = 1..100 and 1..200 and by 3 in n = 1..324 and
+    # 1..1024 (T-579 at n = 952 is outside the case records).
+    "n=1..100": (43, 32, 0),
+    "n=1..200": (111, 100, 0),
+    "n=1..324": (203, 188, 0),
     # Readiness tripwire for n = 1..1024: n = 1..324 (203, 196, 0) plus the 700
     # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal V3/C3
     # exact families close 8 * 14 = 112 counts in both verified and reported lanes
     # (k^2, T-084, T-086, T-064, T-427 for c = 4..6, T-442/T-443 for c = 7 -> 588
     # open in each lane, with T-180/T-456 V3/C3 supplying every open floor), and
     # 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (791, 780, 0),
+    "n=1..1024": (791, 776, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the
