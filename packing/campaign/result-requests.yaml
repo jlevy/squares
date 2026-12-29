@@ -65274,7 +65274,8 @@ issues:
   title: 's(891) = 30 and s(1671) = 41: registration request'
   author: JoostdeWinter
   opened: '2026-12-29'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -65292,7 +65293,7 @@ issues:
     T-587. Retained in de-winter-s891-s1671-exact-2026-12-29 and
     registered at V0/C0 under owner decision A3 as T-586 and T-587; nothing here has
     audited or run them.
-  read_through: '2026-12-29T07:36:07Z'
+  read_through: '2026-12-29T13:58:59Z'
   results:
   - key: n891-exact-value-cell-segment-table
     claim: >-
@@ -65332,7 +65333,27 @@ issues:
   - think-tqpp
   - think-6uza
   answer_bead: think-tqpp
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1496#issuecomment-8187921526
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n891-exact-value-cell-segment-table
+      id: T-586
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n1671-exact-value-cell-segment-table
+      id: T-587
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-6uza
+    - think-6y7b
   close_when: The record registers both results or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-tqpp, lane-ar-1229,
@@ -65347,6 +65368,22 @@ issues:
     triage (the packet's checks/) recompute both totals exactly from the tables, check
     the transcripts against the prose, and measure verify.c's changes: 370 lines against
     verify31.c, 548 against the checker the #1405 and #1416 reviews audited.
+
+    The project's final comment of 29 December 2026 (13:58:59Z, issuecomment-8187921526),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    6cc935fb86, the merge of pull request 1499 (Pages deployment 8932261179, live at
+    13:48:39Z; check_published_site 11,488 of 11,488); read_through moves to it. The issue
+    was closed as completed at the same second, and the entry's state follows. think-tqpp,
+    the answer bead, closes only once the pull request that records this close has merged;
+    think-6uza stays open for the read, the replay and the independent checker. Its text
+    started from the reply drafted at triage and from `check_requests --draft 1496` as
+    rendered on main at 6cc935fb86, and was edited by hand to the house style and checked
+    against main: it keeps the lower bounds held at 891 (T-543 at V3/C2, T-550 at V0/C0)
+    and says 891 has no case record and 1671 no earlier entry; it says only 891 and 1671
+    are new counts, 892 to 900 standing on T-540 and 1672 to 1681 on T-548 and T-540; it
+    says asa.jp's unmodified checker printed no PROVED; it thanks the author for the answer
+    on #1490 and takes its five-part list as the review's scope; and it names #1498, whose
+    verify.c matches this folder's in the 557 lines before main, as getting its own reply.
 - number: 1498
   title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
   author: JoostdeWinter
