@@ -5,7 +5,7 @@ title: "Import the pointer of #1488: 23 shorter public Kaggle packings as exact 
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-ap-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.010Z
-updated_at: 2026-12-29T03:22:08.832Z
+updated_at: 2026-12-29T08:44:20.616Z
 started_at: 2026-12-29T02:00:14.207Z
 ---
 JoostdeWinter's archive of exact rational Witness/v2 files for 23 public Kaggle packings by other people, each at least 0.0003 below the record of 28 December 2026; credit belongs to the Kaggle authors.
@@ -38,3 +38,5 @@ Registered on lane-ap-1229 under owner decision A2 (think-752p): T-581 (17 goodp
 Open for the owner, not decided: (1) the credit at each of the 17 goodpjw2008 counts, which per_n.csv gives as a chain from the layout's first author through later improvements to goodpjw2008's hopper and polish, and names beside handles where it gives them (Penguin (penguin069), JoeGun (jonathan1506), Akib Shaikh (akibshaikh07), Sargis Khachatryan (avazaku) and others); whether the bibliography credit should list them rather than the dataset's author; (2) Miranda's lineage from public layouts his notebooks credit (notebooks not read); (3) what CC BY 4.0 lets the record retain (rows or derived facts); (4) the order of this batch against the queued pointers #1279, #1358, #1362, #1422, #1432, #1473 for the partition bump; (5) whether to fetch and import the 818 packing from a repository without a licence file (T-335 precedent at 109 on the owner's word); (6) whether a review record is wanted before the reply. Ack drafted at /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1488.md, not posted; it follows the merge (stage 7). Labels (intake) are the coordinator's.
 
 2026-12-29 (coord-1225, integration): ids renumbered so the register stays contiguous after the lanes merged: T-600 is now T-581, T-601 is now T-582. The ids above are the integrated ones.
+
+2026-12-29 (coord-1225, stage 7 of PR 1495, for lane-ap-1229, which has ended): the acknowledgement was posted at 08:40:46Z (issuecomment-8179766073) after the verified deploy of dcbc2b22db, as result-import.md's stage 7 has a reply follow the merge; it waits on no review record, so item (6) is settled for this reply. It names items (1) to (5) as the owner's and open. The issue stays open.
