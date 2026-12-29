@@ -5792,19 +5792,20 @@ repositories:
       lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd7d18918c to cd97d3b5ae.
   # The daily intake pass of 29 December 2026 (coord-1225, under the epic think-sy2r):
-  # JoostdeWinter/square-packing at 07982abaf876, ten commits past the 5aa5ddde read, in
-  # three reads. Lane AM (lane-am-1229) read the six of 28 December through 591f56ddbdb4,
+  # JoostdeWinter/square-packing at 8323c89818e0, twelve commits past the 5aa5ddde read, in
+  # four reads. Lane AM (lane-am-1229) read the six of 28 December through 591f56ddbdb4,
   # the head by `git ls-remote` at 02:05Z on 29 December. Lane AS (lane-as-1229) read the
   # first two of 29 December through 2b8a0ac8d28a, the head by `git ls-remote` at 10:55Z
   # and 11:23Z. Lane AV (lane-av-1229) read the next two through 07982abaf876, the head by
-  # `git ls-remote` at 14:27Z; at 16:02Z the head was 79b8acae1f6a (16:00:27Z), one commit
-  # further, left to the next read. Each read from a bare clone by `git log`, `git show
-  # --stat`, `git diff` and `git ls-tree`; nothing built or run.
+  # `git ls-remote` at 14:27Z. Lane AX (lane-ax-1229) read the last two through
+  # 8323c89818e0, the head by `git ls-remote` at 17:16:20Z. Each read from a bare or
+  # blobless clone by `git log`, `git show --stat`, `git diff` and `git ls-tree`;
+  # nothing built or run.
   - url: https://github.com/JoostdeWinter/square-packing
-    read_through: 07982abaf876930b0223a467ea08da125f794533
+    read_through: 8323c89818e0e86e75db62065306ac96e7745492
     read_on: '2026-12-29'
     note: >-
-      Ten commits past the 5aa5ddde read, six of 28 December and four of 29 December,
+      Twelve commits past the 5aa5ddde read, six of 28 December and six of 29 December,
       each authored and committed by Joost de Winter. ce10ef4 (06:41:26Z, "Add proofs of
       s(58) = 8, s(93) = 10 and s(217) = 15", 28 files, 15,086 lines added) adds
       s58_proof/ and s93_s217_proof/; 3b869ec (08:15:10Z) corrects Step 5 and clarifies
@@ -5821,7 +5822,7 @@ repositories:
       need side 31", the only one of 28 December with a Co-Authored-By trailer, naming
       Claude Opus 5.6) adds s952_proof/, the proof of s(952) = 31 that
       jlevy/squares#1490 reports, which the packet de-winter-s952-exact-2026-12-28
-      retains at that commit (think-4qxq). The four commits of 29 December follow, and
+      retains at that commit (think-4qxq). The six commits of 29 December follow, and
       nothing else, each with a Co-Authored-By trailer naming Claude Opus 5.6. 1dd4188
       (07:33:53Z, "Add candidate proofs that 891 and 1671 unit squares need sides 30 and
       41", 33 files, 3,529 lines added) adds s891_s1671_proof/, the proofs of s(891) =
@@ -5837,13 +5838,28 @@ repositories:
       at that commit (think-r58e), and s1590_proof/, the proof of s(1590) = 40 that
       jlevy/squares#1500 reports. 07982ab (13:26:50Z, "Correct a link in the folder on
       s(1590) = 40") changes one link of s1590_proof/README.md, and the packet
-      de-winter-s1590-exact-2026-12-29 retains that folder at it (think-9c2z). The root
+      de-winter-s1590-exact-2026-12-29 retains that folder at it (think-9c2z). 79b8aca
+      (16:00:27Z, "Add a second check of 21 of the 37 exceptional cases for 41 squares",
+      6 files, 88 lines added and 5 removed) adds s41_proof/second_check/ and changes
+      s41_proof/README.md, ARGUMENT.md and SHA256SUMS to say that 21 of the 37
+      exceptional cases are checked again by the ordinary-case checker on a board of side
+      6.9266931 and the other 16 and the exact side rest on gpt/ alone; the packet
+      de-winter-1489-s41-second-check-2026-12-29 retains those six files at it, for
+      jlevy/squares#1489 (think-cokq). 8323c89 (17:01:11Z, "Add the sources of the proof
+      notes on 775, 832, 891 and 1671 squares", 25 files, 1,071 lines added and 4
+      removed, eight TrueType fonts among them) adds pdf_sources/, the Python and
+      ReportLab scripts of SquareMath-775-832.pdf and of Proof.pdf, which the author's
+      comment on jlevy/squares#1498 of 17:05:21Z links, and adds one sentence linking it
+      to s775_s832_proof/README.md and s891_s1671_proof/README.md, with their
+      SHA256SUMS; the packet de-winter-pdf-sources-2026-12-29 retains the folder but its
+      fonts, pinned by digest, and the four changed files at it (think-cokq). The root
       README.md lines of ce10ef4 (ten), 8acb498 (four), 591f56d (two), 1dd4188 (two),
       2b8a0ac (two) and c94cd76 (four) describe the eight folders and hold nothing to
-      import of their own. Every folder the ten commits add is retained, so the read
-      names no bead. The read through 1dd4188 that lane AR (lane-ar-1229) entered for
-      #1496 is removed, since this read covers that commit and every one before it, and
-      so is the read through 2b8a0ac that lane AS entered for #1498, for the same reason.
+      import of their own; 79b8aca and 8323c89 change no root file. Every folder the
+      twelve commits add is retained, so the read names no bead. The read through
+      1dd4188 that lane AR (lane-ar-1229) entered for #1496 is removed, since this read
+      covers that commit and every one before it, and so is the read through 2b8a0ac that
+      lane AS entered for #1498, for the same reason.
   # The intake pass of 29 December 2026, lane lane-ap-1229 (think-sy2r).
   - url: https://github.com/Mira-Cult/math
     read_through: 6883e5d9a37eda94e4286991b659ff60e75d199d
