@@ -241,10 +241,11 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
     # Today News holds twenty-five S5 articles, so the box opens on S5 and shows the three
-    # newest: the intake pass of 29 December's reported proofs by Joost de Winter and Hakan
-    # Karakuş's lower bounds (T-576..T-585), Wave 6 PR 2's beyond-horizon V3/C2 milestones
-    # and A3 reports (T-540..T-555, 28 December), and Wave 6 PR 1's confirmed Lean 4
-    # milestones at n = 17, 19, and 28 (T-465, T-534..T-539, 27 December).
+    # newest: the intake pass of 29 December (T-576..T-585, 29 December), with Joost de
+    # Winter's reported proofs, Hakan Karakuş's lower bounds, FFMeat's uniqueness proof at
+    # 40 and 23 Kaggle packings verified at V3/C3; Wave 6 PR 2's beyond-horizon V3/C2
+    # milestones and A3 reports (T-540..T-555, 28 December); and Wave 6 PR 1's confirmed
+    # Lean 4 milestones at n = 17, 19, and 28 (T-465, T-534..T-539, 27 December).
     assert levels == (5,)
     assert selected[0]["id"] == "intake-2026-12-29-de-winter-karakus-reported"
     assert selected[1]["id"] == "wave6-pr2-beyond-horizon-and-a3-registrations"

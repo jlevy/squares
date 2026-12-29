@@ -1830,8 +1830,10 @@ own score, with the result in its `result_ids`. S3 News stays optional, as
    day as the record requires, and render with `python -m devtools.render_changelog`.
    When the new item becomes the newest at its level, update and run
    `tests/test_news_highlights.py` and `tests/test_changelog_publication.py`, which pin
-   the homepage box by id; the records tier does not run them, and hosted CI does
-   (deriving the lead from the record instead is `think-2umh`).
+   the homepage box by id, and run `tests/test_home_recent.py`, which holds the box
+   under its byte ceiling (a heavy card is shortened, not the ceiling raised; PR 1497’s
+   title lost its five math spans so); the records tier does not run them, and hosted CI
+   does (deriving the lead from the record instead is `think-2umh`).
 3. **The gate is the backstop.** The records tier’s “synopsis agrees with the artifacts”
    step, which pull-request CI runs, passes `--announcement-base` to
    `devtools.render_changelog`. A result registered or raised on the branch under test

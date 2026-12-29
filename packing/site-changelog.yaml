@@ -12,11 +12,12 @@ entries:
   significance:
     score: 5
     rationale: >-
-      Registers as reported, under owner decision A3, Joost de Winter's computer-assisted
+      Registers as reported, under owner decision A3, Joost de Winter’s computer-assisted
       proofs of s(58) = 8, s(93) = 10, s(217) = 15 and s(952) = 31 (T-576 to T-579, S5)
-      and that the known packing of 41 is optimal (T-580, S5), with Hakan Karakuş's 229
-      raised lower bounds (T-585, S4) and general lower bound (T-584, S3), FFMeat's
-      uniqueness proof at 40 (T-583, S3) and 23 verified Kaggle packings (T-581, T-582).
+      and that the known packing of 41 is optimal (T-580, S5), with Hakan Karakuş’s 229
+      raised lower bounds (T-585, S4) and general lower bound (T-584, S3) and FFMeat’s
+      uniqueness proof at 40 (T-583, S3). It also registers 23 Kaggle packings verified
+      exactly at V3/C3 under owner decision A2 (T-581, T-582).
   topics: [optimality, lower-bound, upper-bound, uniqueness, formalization]
   categories: [records]
   pull_requests: [1495]
@@ -34,7 +35,7 @@ entries:
     target: https://squaremath.org/result/t-580.html
   - label: The exact value at 952 (T-579)
     target: https://squaremath.org/result/t-579.html
-  - label: Karakuş's 229 lower bounds (T-585)
+  - label: Karakuş’s 229 lower bounds (T-585)
     target: https://squaremath.org/result/t-585.html
   - label: The retained selector tables at 58, 93 and 217
     target: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
