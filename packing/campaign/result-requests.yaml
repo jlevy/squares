@@ -64105,3 +64105,76 @@ issues:
   close_when: Stage 7 reply posts T-573 (V3/C3, S2) and closes the issue.
   notes: Entered and registered at V3/C3 (T-573) in Wave 6 PR 3 from review-2026-12-27-upper-bounds-1443-to-1474.md
     (think-ms09, think-752p).
+- number: 1487
+  title: 'Lean 4 upper-bound proofs and exact witnesses tightening 27 verified upper bounds: registration
+    request'
+  author: DRMacIver
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    David R. MacIver reports Lean 4 proofs, kernel-checked by decide +kernel with no native_decide,
+    of SquareFeasible n W at 27 counts, with a Witness/v2 centre-basis file for each, in
+    DRMacIver/square-packing-upper-bounds at 4add6d4e60047b15b34e3f9ad703fd23d1597bd2 (MIT; the
+    coordinates CC BY 4.0). Each W lies below the verified ceiling at ac303ae4af and none below the
+    reported lane. No new packing is claimed: W is the catalogue's exact side at 17 counts, and
+    the padded ceiling tightened by 4.4e-37 to 1.48e-19 at 10. Triaged on 29 December 2026
+    (think-r6gt): every file is a packing at its side on both maintained exact routes, after an
+    adapter replaced a claim block the project's schema refuses. The register action waits on the
+    owner; nothing is retained or registered.
+  read_through: '2026-12-28T13:28:26Z'
+  results:
+  - key: exact-sides
+    claim: >-
+      s(n) <= the catalogue's exact side at 17 counts: 53/7, 95/7, 102/7 and 643/41 at n = 50, 171,
+      198 and 230; k + sqrt(2)/2 at 104, 125, 149, 174, 201, 231 and 296; k + 5 sqrt(2)/2 at 170
+      and 257; k + 11 sqrt(2)/2 at 150, 203, 233 and 265. Each is proved by a Lean theorem
+      (SquarePacking.Cases.NNNN.feasible) and a rational or Q(sqrt 2) Witness/v2 file, 1.07e-19 to
+      1.77e-19 below the verified ceiling, 1.43e-36 at 50 and 7.23e-15 at 150.
+    source: body
+    not_registered: >-
+      Each ties the reported lane's exact form. The report-order rule does not record a tie, and
+      whether closing the verified gap the case blockers name is a key reason is the owner's
+      question O1 on think-r6gt. Both exact routes accepted all 17 files in triage; the Lean
+      build is think-d306.
+    queued: true
+    bead: think-r6gt
+  - key: tightened-rationals
+    claim: >-
+      s(n) <= an exact rational W at 10 counts, each below the padded verified ceiling: 28, 39, 55,
+      107, 151 and 205 by 5.82e-20 to 1.48e-19, and 41, 53, 71 and 235 by 4.4e-37 to 4.5e-36. Each
+      is proved by a Lean theorem and a rational Witness/v2 file. At 53, 107 and 151, W lies above
+      the reported closed form; at the other seven, the reported lane is a print that W lies
+      within one unit of.
+    source: body
+    not_registered: >-
+      Held with the release for the owner (O2, O3 on think-r6gt). The rules as read in triage
+      would record 28, 39, 41, 55, 71 and 235, once validated, under the house rule's standing key
+      reason. 107 and 205 lie within their house's contraction margin, so they are restatements
+      under option D (think-b0w5). 53, 107 and 151 lie above the reported closed form.
+    queued: true
+    bead: think-r6gt
+  beads:
+  - think-r6gt
+  - think-d306
+  answer_bead: think-r6gt
+  replies: []
+  blocked:
+    type: owner-decision
+    reason: >-
+      Whether exact certificates at the catalogue's exact side are recorded and adopted, and which
+      of the 27 counts register (O1 to O3, think-r6gt)
+  close_when: >-
+    The owner has decided O1 to O3, the import that follows has registered or left out each count,
+    and a reply records it.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-r6gt, lane-ao-1229, under
+    think-sy2r). The issue had no comment and no label when read at 02:05Z; a result report owes
+    the intake label, which the coordinator adds. The account DRMacIver is David R. MacIver, as the
+    credit line, LICENSE and commit author say. The issue says the work was "Almost exclusively done
+    by AI" and that the author has not verified the results himself; it names no model. Triage
+    measured: both maintained exact routes accept all 27 files and refuse the gross and sharp
+    controls; each Lean side equals its file's side; each beats_verified_upper bound equals the
+    record's verified exact form; and no printed 14-place verified value would change. In this
+    pass #1489 claims s(41) = L* below #1487's 41 side, and #1487 came first.
