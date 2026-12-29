@@ -64887,7 +64887,7 @@ issues:
     s(952) > 30.959440 (T-543) and s(952) >= 30.96 (T-550). Retained in
     de-winter-s952-exact-2026-12-28 and registered at V0/C0 under owner decision A3 as
     T-579; nothing here has audited or run it.
-  read_through: '2026-12-29T08:40:42Z'
+  read_through: '2026-12-29T10:06:10Z'
   results:
   - key: n952-exact-value-cell-segment-table
     claim: >-
@@ -64956,6 +64956,30 @@ issues:
     intake and reply, and a question, for information, on whether #1496's sharper estimates
     along the edges are verify31.c's crossings() estimate or a further change to it. It
     states T-579 at V0/C0, recorded and current, and names think-6y7b and think-o9hf.
+
+    The author's comment of 29 December 2026 (10:06:10Z, issuecomment-8181884983), on the
+    closed issue, was read into this entry that day by lane-ar-1229 in the round 1 review
+    fixes of pull request 1499 (think-tqpp); read_through moves to it. It answers that
+    question: #1496's checker is a further change to verify31.c, so one review does not
+    cover both, and a review of verify31.c covers only the shared idea, averaging the
+    change in density while an edge moves across a grid line. It names five parts as new
+    in #1496: (1) crossings() bounds how far each crossing can move by the lesser of
+    verify31.c's global bound and a bound from the local angular derivative, with new
+    rounding rules for its smaller integers; (2) prepare() uses the cancellation of part of
+    the smooth variation by opposite edges and averages that term over the motion, which
+    gives a factor of 1/2; (3) in the first tilt interval, up to about 1.8 degrees, where
+    verify31.c used only the original pointwise estimate, the new sharp() estimate, or
+    crossings() where the tilt is large enough; (4) one-sided curvature bounds for the
+    remainder terms of the line endpoints; and (5) the optional AVX-512 path's use of the
+    sign of a density jump, which the scalar build leaves out, whose logs, it says, prove
+    both cases too. The other differences, it says, concern speed, the choice of
+    subdivisions and the input for other board sizes, and the arguments are in
+    extend/AllTilts.md, SmallTilt.md and Arithmetic.md of s891_s1671_proof/. The review of
+    these five parts is owed by think-6uza, #1496's validation bead, and not by
+    think-6y7b. The comment records its own AI use: "GPT-6.3 Astra drafted this
+    comparison, and Claude Opus 5.6 checked it against both source files and corrected it,
+    under my direction." It reports no result and changes nothing the record states of
+    T-579.
 - number: 1491
   title: Leading order behavior of wasted space
   author: Hakkush-07
@@ -65246,3 +65270,80 @@ issues:
     second route. It states T-584 at V0/C0, recorded and superseded, and T-585 at V0/C0,
     recorded and pending adoption, and names think-t61q, think-qhng, think-mbrl and
     think-hxer.
+- number: 1496
+  title: 's(891) = 30 and s(1671) = 41: registration request'
+  author: JoostdeWinter
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(891) = 30, the case k = 30 of s(k² − 9) = k, and s(1671) =
+    41, the case k = 41 of s(k² − 10) = k, each by a table of nonnegative weights on cells
+    of side 1/24 and on segments of the lines x = j and y = j in the open K by K square, of
+    total weight 890.982109 and 1670.986264, giving every closed unit square weight at
+    least 1, decided over 3,499,200 and 6,858,432 starting boxes by verify.c, an
+    adaptation of asa.jp's exact checker by way of #1490's verify31.c, in folder
+    s891_s1671_proof of JoostdeWinter/square-packing (pinned here at
+    1dd41886ad8a6249396958e79bc7ecb7f724f611, MIT). GPT-6.3 Astra is disclosed as doing
+    the work, and Claude Opus 5.6 as repeating both full checks and searching with a
+    separate program for squares with weight below 1. Main holds s(891) > 29.954990
+    (T-543, V3/C2) and s(891) ≥ 29.96 (T-550, V0/C0); no entry's scope held 1671 before
+    T-587. Retained in de-winter-s891-s1671-exact-2026-12-29 and
+    registered at V0/C0 under owner decision A3 as T-586 and T-587; nothing here has
+    audited or run them.
+  read_through: '2026-12-29T07:36:07Z'
+  results:
+  - key: n891-exact-value-cell-segment-table
+    claim: >-
+      s(891) = 30: removing 9 squares from the 30 × 30 grid gives the packing; a table
+      (side30.txt) of nonnegative weights on cells of side 1/24 and on segments of the lines
+      x = j and y = j inside the open 30 × 30 square gives every closed unit square in it,
+      in every position and direction, weight at least 1, with total weight 890.982109
+      (61227824286507/68719476736), so 891 unit squares do not fit in a square of side below
+      30. The program covers all positions and angles with 3,499,200 starting boxes in
+      integers, leaving none open (9 minutes of processor time). This gives s(n) = 30 for
+      891 <= n <= 900, and with #1490 and asa.jp's result for k >= 32, s(k² − 9) = k for
+      every k >= 30.
+    source: body
+    register:
+    - T-586
+    evidence:
+    - E-de-winter-1496-s891-report
+    validation:
+    - think-6uza
+  - key: n1671-exact-value-cell-segment-table
+    claim: >-
+      s(1671) = 41: removing 10 squares from the 41 × 41 grid gives the packing; a table
+      (side41.txt) of the same kind inside the open 41 × 41 square gives every closed unit
+      square in it weight at least 1, with total weight 1670.986264
+      (344487905059219/206158430208), so 1671 unit squares do not fit in a square of side
+      below 41. The program covers all positions and angles with 6,858,432 starting boxes,
+      leaving none open (28 minutes of processor time). This gives s(n) = 41 for 1671 <= n
+      <= 1681, and with asa.jp's result for k >= 42, s(k² − 10) = k for every k >= 41.
+    source: body
+    register:
+    - T-587
+    evidence:
+    - E-de-winter-1496-s1671-report
+    validation:
+    - think-6uza
+  beads:
+  - think-tqpp
+  - think-6uza
+  answer_bead: think-tqpp
+  replies: []
+  close_when: The record registers both results or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-tqpp, lane-ar-1229,
+    under think-sy2r and coord-1225); the issue had no comment when read at 08:45Z and at
+    09:03Z, and the intake label. It links tree/main/s891_s1671_proof, a branch and no
+    commit; the pin is this lane's, 1dd4188 (07:33:53Z on 29 December 2026, with a
+    Co-Authored-By trailer naming Claude Opus 5.6), the head by git ls-remote at 08:46Z
+    and the only commit that touches the folder. All 31 lines of the folder's SHA256SUMS
+    hold. upstream/verify_exact.c is exact/verify_exact.c of
+    asa20261224/squares-k2-minus-10 at 8c7ba69, byte for byte, and rigorous/CORE-PROOF.md
+    is the copy of asa.jp's PROOF.md that #1490's packet retains. Programs written at
+    triage (the packet's checks/) recompute both totals exactly from the tables, check
+    the transcripts against the prose, and measure verify.c's changes: 370 lines against
+    verify31.c, 548 against the checker the #1405 and #1416 reviews audited.

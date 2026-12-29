@@ -85848,3 +85848,47 @@ evidence:
       witnesses of #1461 unchanged from d195a287): 229 values computed in exact rationals
       and rounded down to ten places. Nothing here has run the calculator or checked a
       cover (think-t61q, think-qhng).
+  - id: E-de-winter-1496-s891-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 891
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s891 s1671 exact 2026-12-29]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter's report in jlevy/squares#1496 (s891_s1671_proof/ at 1dd41886, MIT;
+      GPT-6.3 Astra and Claude Opus 5.6 disclosed) of s(891) = 30 by a cell-and-segment
+      table of mass 61227824286507/68719476736, recomputed exactly here, and verify.c, an
+      adaptation of asa.jp's verify_exact.c by way of verify31.c whose changes no audit here
+      covers; un-audited and un-replayed locally under A3 (think-6uza).
+  - id: E-de-winter-1496-s1671-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 1671
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s891 s1671 exact 2026-12-29]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter's report in jlevy/squares#1496 (s891_s1671_proof/ at 1dd41886, MIT;
+      GPT-6.3 Astra and Claude Opus 5.6 disclosed) of s(1671) = 41 by a cell-and-segment
+      table of mass 344487905059219/206158430208, recomputed exactly here, and verify.c, an
+      adaptation of asa.jp's verify_exact.c by way of verify31.c whose changes no audit here
+      covers; un-audited and un-replayed locally under A3 (think-6uza).

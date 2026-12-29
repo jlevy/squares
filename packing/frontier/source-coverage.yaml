@@ -19566,6 +19566,28 @@ sources:
   - E-karakus-1494-229-lower-report
   notes: 'T-585 (V0/C0, S4, jlevy/squares#1494): registered immediately under A3 pending review (think-t61q)
     and clean-room recomputation (think-qhng); in-horizon n-315.md stays at its lanes until a replay.'
+- id: de-winter-1496-s891-s1671-exact-2026-12-29
+  title: Joost de Winter’s cell-and-segment proofs of s(891) = 30 and s(1671) = 41 (issue 1496)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/1dd41886ad8a6249396958e79bc7ecb7f724f611/s891_s1671_proof
+  local: resources/web/de-winter-s891-s1671-exact-2026-12-29/
+  source_key: '[de Winter s891 s1671 exact 2026-12-29]'
+  scope:
+    n_values:
+    - 891
+    - 1671
+  reviewed: '2026-12-29'
+  source_date: '2026-12-29'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md
+  evidence:
+  - E-de-winter-1496-s891-report
+  - E-de-winter-1496-s1671-report
+  notes: 'T-586 (V0/C0, S5) and T-587 (V0/C0, S4): registered immediately under owner decision A3 pending
+    the local audit of verify.c, its replay and the independent checker of think-6uza.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

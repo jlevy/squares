@@ -5881,3 +5881,19 @@ repositories:
       revisions of seven earlier papers. Read by `git log`, `git diff --stat` from 5debee2
       to 67b915f, the abstracts of the new papers and the statements the issues link;
       nothing of the source ran.
+  # The intake pass of 29 December 2026, lane AR (lane-ar-1229, coord-1225, under the epic
+  # think-sy2r): JoostdeWinter/square-packing at 1dd41886ad8a, one commit past the 591f56d
+  # read, by `git ls-remote` at 08:46Z on 29 December, read from a bare clone by `git log`,
+  # `git show --stat` and `git ls-tree`; nothing built or run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 1dd41886ad8a6249396958e79bc7ecb7f724f611
+    read_on: '2026-12-29'
+    note: >-
+      One commit past the 591f56d read, authored and committed by Joost de Winter: 1dd4188
+      (07:33:53Z on 29 December 2026, "Add candidate proofs that 891 and 1671 unit squares
+      need sides 30 and 41", with a Co-Authored-By trailer naming Claude Opus 5.6), the
+      head, 33 files and 3,529 lines added. It adds s891_s1671_proof/, the proofs of s(891)
+      = 30 and s(1671) = 41 that jlevy/squares#1496 reports, which the packet
+      de-winter-s891-s1671-exact-2026-12-29 retains at that commit (think-tqpp). The root
+      README.md's two added lines describe the folder and hold nothing to import of their
+      own.

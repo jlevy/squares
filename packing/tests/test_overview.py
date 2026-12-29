@@ -6567,7 +6567,11 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: 573-result page (`T-556..T-573`) from 2,024,975 to 1,897,831 bytes (P90 row 4,723
 #: bytes); the measured ceiling tightens to 1,950,000 bytes (matching
 #: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 583 results.
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_950_000}
+#: On 29 December 2026 (#1496, think-tqpp), T-586 and T-587 take the 587-result page to
+#: 1,955,316 bytes (P90 row 4,761 bytes), past 1,950,000; the measured ceiling moves to
+#: 2,000,000 bytes, `HARD_HTML_LIMIT` (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
+#: leaving room through 596 results. The table's lightening is think-onf6.
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6575,8 +6579,9 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_950_00
 #: left), then, at 1,300,000 bytes, 229 on 22 October and 9 more (4,654 + 263 bytes
 #: each, in the 48,385 bytes left). A fixed count, so the room does not slide up with
 #: every registration (#514's review B, finding B1). The intake that passes the count
-#: re-measures the page, its timing included, and either lightens the table or moves
-#: the ceiling as a measured choice (`think-v1qe`): at 1,500,000 bytes, 250 on 26 October
+#: re-measures the page, its timing included, and lightens the table (`think-onf6`);
+#: while the ceiling stood below `HARD_HTML_LIMIT` it could instead move the ceiling as
+#: a measured choice (`think-v1qe`): at 1,500,000 bytes, 250 on 26 October
 #: and 17 more (4,674 bytes each, in the 81,702 bytes left), timing not re-measured; at
 #: 1,600,000 bytes, 273 on 5 November and 18 more (4,661 bytes each, in the 88,606 bytes
 #: left), timing not re-measured; at 1,512,211 bytes on 6 November the margin at 291 is
@@ -6590,8 +6595,15 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_950_00
 #: (`think-v1qe`), at 1,700,000 bytes, 391 results (1,325,724 bytes) and 82 more (4,503
 #: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured; on 24
 #: December 2026 (`think-pz9e`), at 1,950,000 bytes, 529 results (1,875,017 bytes) and 11
-#: more through 540.
-RESULTS_ROOM_THROUGH = 583
+#: more through 540; on 29 December 2026 (#1496, think-tqpp), at 2,000,000 bytes
+#: (`HARD_HTML_LIMIT`), 587 results (1,955,316 bytes) and 9 more through 596 (4,761 +
+#: 0 bytes each, the seven days' arrivals costing the page nothing since they moved to
+#: their own page, in the 44,684 bytes left, 1,835 to spare), timing not re-measured; no
+#: later intake can move it again, and the table's lightening is think-onf6. The test
+#: asserts the count itself since 29 December 2026: review A of PR 1499 (finding A2)
+#: found that main held 585 results against a room count of 583 while it stayed green,
+#: because the projection adds no rows once the register passes the count.
+RESULTS_ROOM_THROUGH = 596
 
 
 def test_no_page_carries_a_result_overview(
@@ -6631,13 +6643,21 @@ def test_no_page_carries_a_result_overview(
 def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     """The archive keeps its existing ceiling through `RESULTS_ROOM_THROUGH` results,
     at the current 90th-percentile row cost. Recent arrivals live on their own page, so
-    they no longer consume archive runway. The target remains a fixed result count."""
+    they no longer consume archive runway. The target remains a fixed result count, and
+    the test fails once the register passes it."""
     table = results[results.index("site-table site-results") : results.index("</table>")]
     found = re.findall(r'<tr id="t-\d+".*?</tr>', table, re.DOTALL)
     rows = sorted(len(row.encode()) for row in found)
     row = rows[int(len(rows) * 0.9)]
     size = len(results.encode("utf-8"))
-    more = max(0, RESULTS_ROOM_THROUGH - len(found))
+    assert len(found) <= RESULTS_ROOM_THROUGH, (
+        f"results.html holds {len(found)} results, past RESULTS_ROOM_THROUGH = "
+        f"{RESULTS_ROOM_THROUGH}: the intake that passes the count re-measures the page, "
+        "its timing included, and lightens the table (think-onf6) before it moves the "
+        "count, as the comment above RESULTS_ROOM_THROUGH says; the ceiling is "
+        "HARD_HTML_LIMIT and does not move"
+    )
+    more = RESULTS_ROOM_THROUGH - len(found)
     projected = size + more * row
     print(
         f"results.html: {size:,} bytes at {len(found)} results + {more} x {row:,} "

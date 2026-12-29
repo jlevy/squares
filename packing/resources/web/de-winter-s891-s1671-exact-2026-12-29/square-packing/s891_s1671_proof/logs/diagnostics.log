@@ -1,0 +1,13 @@
+Both reference runs parsed. Wrong mode and six altered transcripts rejected.
+Both reference runs parsed. Wrong mode and six altered transcripts rejected.
+Side 30
+Exact mass confirmed. Python and C both rejected nine malformed tables.
+Side 41
+Exact mass confirmed. Python and C both rejected nine malformed tables.
+Side 30
+12,500 rational points checked by vertical integration.
+Available lower bounds by method [12500, 8438] minimum gaps in ticks [1048566, 1048586]
+Side 41
+12,500 rational points checked by vertical integration.
+Available lower bounds by method [12500, 8403] minimum gaps in ticks [1048568, 1048579]
+Diagnostics passed. Run replay.py for the full covering test.

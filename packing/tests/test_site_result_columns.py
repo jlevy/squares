@@ -552,17 +552,12 @@ def test_every_kind_and_standing_chip_is_one_size(
     standing = [chip for chip in chips if chip["chip"] == "standing"]
     kinds = [chip for chip in chips if chip["chip"] == "kind"]
     rungs = [chip for chip in chips if chip["chip"] == "rung"]
-    assert "confirmed" in {chip["text"] for chip in standing}
-    if name == render_overview.RESULTS_PAGE:
-        assert "superseded" in {chip["text"] for chip in standing}
-    else:
-        assert "superseded" not in {chip["text"] for chip in standing}
-    gone = {"current best", "reported", "not a bound", "second certificate"}
-    assert not gone & {chip["text"] for chip in standing}
-    assert kinds
-    if name == render_overview.RESULTS_PAGE:
-        assert {chip["text"] for chip in kinds} >= {"Lower bound", "Optimality"}
-    else:
+    # The homepage's chips are those of the rows it shows, the newest `RECENT_LIMIT`
+    # eligible results, so what it must draw is read from the record, not pinned: on 29
+    # December 2026 T-586 and T-587 moved the last confirmed rows (T-537, T-538) to 13th
+    # and 14th, and a pinned "confirmed" failed on a correct page (PR 1499).
+    selected: list[overview_data.Result] = []
+    if name != render_overview.RESULTS_PAGE:
         overview = site_renders.overview()
         reference = overview_sections.reference_date(overview)
         selected = [
@@ -572,6 +567,18 @@ def test_every_kind_and_standing_chip_is_one_size(
                 result, overview_sections.RECENT_DEFAULTS, reference
             )
         ][: overview_sections.RECENT_LIMIT]
+    if name == render_overview.RESULTS_PAGE:
+        assert "confirmed" in {chip["text"] for chip in standing}
+        assert "superseded" in {chip["text"] for chip in standing}
+    else:
+        assert {chip["text"] for chip in standing} >= {result.status for result in selected}
+        assert "superseded" not in {chip["text"] for chip in standing}
+    gone = {"current best", "reported", "not a bound", "second certificate"}
+    assert not gone & {chip["text"] for chip in standing}
+    assert kinds
+    if name == render_overview.RESULTS_PAGE:
+        assert {chip["text"] for chip in kinds} >= {"Lower bound", "Optimality"}
+    else:
         assert {chip["text"] for chip in kinds} == {
             overview_sections.topic_label(str(result.record["kind"])) for result in selected
         }

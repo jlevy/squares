@@ -1,0 +1,13 @@
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column  0 done: bounds 281137012, accepted boxes 125547515, special 22454, open 0, 715 s
+start column  1 done: bounds 713625317, accepted boxes 324885052, special 46999, open 0, 1863 s
+start column  2 done: bounds 1123814648, accepted boxes 515684327, special 70328, open 0, 2892 s
+start column  3 done: bounds 1564333812, accepted boxes 721187330, special 94820, open 0, 4084 s
+start column  4 done: bounds 2031847726, accepted boxes 938102393, special 121956, open 0, 5258 s
+start column  5 done: bounds 2481577877, accepted boxes 1147237656, special 151025, open 0, 6351 s
+start column  6 done: bounds 2931051090, accepted boxes 1356031255, special 181038, open 0, 7479 s
+start column  7 done: bounds 3346088629, accepted boxes 1548250023, special 212703, open 0, 8553 s
+start column  8 done: bounds 3749362161, accepted boxes 1734313742, special 245431, open 0, 9231 s
+start column  9 done: bounds 4184575341, accepted boxes 1936104975, special 279311, open 0, 10044 s
+start column 10 done: bounds 4634325445, accepted boxes 2144503248, special 314985, open 0, 10707 s
+start column 11 done: bounds 5101508112, accepted boxes 2361658443, special 352256, open 0, 11422 s
