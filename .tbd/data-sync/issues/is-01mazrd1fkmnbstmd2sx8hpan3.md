@@ -3,15 +3,19 @@ type: is
 id: is-01mazrd1fkmnbstmd2sx8hpan3
 title: "Import Joost de Winter: s(58) = 8 by a directional-selector table with per-piece shifts (#1485)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-am-1229
 labels:
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-29T01:59:54.099Z
-updated_at: 2026-12-29T01:59:54.099Z
+updated_at: 2026-12-29T02:00:12.325Z
+started_at: 2026-12-29T02:00:12.325Z
 ---
 JoostdeWinter's computer-assisted proof that s(58) = 8, the last open case of s(k^2-6) = k (k >= 6), folder s58_proof of JoostdeWinter/square-packing.
 

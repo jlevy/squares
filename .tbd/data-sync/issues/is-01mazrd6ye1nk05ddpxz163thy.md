@@ -3,15 +3,19 @@ type: is
 id: is-01mazrd6ye1nk05ddpxz163thy
 title: "Import Hakan Karakus: a lower bound for s(n) at every n >= 36 that dominates T-180, and 229 individual improvements (#1494)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-aq-1229
 labels:
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-29T01:59:59.694Z
-updated_at: 2026-12-29T01:59:59.694Z
+updated_at: 2026-12-29T02:00:16.079Z
+started_at: 2026-12-29T02:00:16.079Z
 ---
 Hakkush-07's three-term general lower bound and 229 improvements from the periodic covers of #1461, at source revision 67b915fc4a47.
 

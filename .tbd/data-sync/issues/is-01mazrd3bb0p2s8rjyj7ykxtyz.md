@@ -3,15 +3,19 @@ type: is
 id: is-01mazrd3bb0p2s8rjyj7ykxtyz
 title: "Import the pointer of #1488: 23 shorter public Kaggle packings as exact Witness/v2 files (JoostdeWinter, no credit requested)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-ap-1229
 labels:
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-29T01:59:56.010Z
-updated_at: 2026-12-29T01:59:56.010Z
+updated_at: 2026-12-29T02:00:14.207Z
+started_at: 2026-12-29T02:00:14.207Z
 ---
 JoostdeWinter's archive of exact rational Witness/v2 files for 23 public Kaggle packings by other people, each at least 0.0003 below the record of 28 December 2026; credit belongs to the Kaggle authors.
 

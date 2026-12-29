@@ -3,15 +3,19 @@ type: is
 id: is-01mazrd3y53bbbp0sgztwx9793
 title: "Import Joost de Winter: s(41) = 6.92669309446880... exactly, the known packing optimal, by 45 marks and 37,526 cases (#1489)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-an-1229
 labels:
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-29T01:59:56.612Z
-updated_at: 2026-12-29T01:59:56.612Z
+updated_at: 2026-12-29T02:00:13.440Z
+started_at: 2026-12-29T02:00:13.440Z
 ---
 JoostdeWinter's candidate computer-assisted proof that the best known packing of 41 is optimal, 7 - L* a root of an irreducible degree-42 polynomial; folder s41_proof.
 
