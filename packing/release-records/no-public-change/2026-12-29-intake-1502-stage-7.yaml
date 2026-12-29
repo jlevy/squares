@@ -1,0 +1,34 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 for pull request 1502, lane AS's intake of jlevy/squares#1498, merged as
+  695291a0c0, carried on lane-av-1229 by lane AW (think-mpqw, under think-sy2r and
+  coord-1225). In packing/campaign/result-requests.yaml, #1498's entry moves to closed on
+  29 December 2026, records the final reply (issuecomment-8192362846) with T-588 and T-589
+  at V0/C0, recorded and current, moves read_through to it, and adds three paragraphs of
+  notes; no other entry, register field, rung, status, claim, case lane, house, drawing or
+  n = 11 bound changes, and no paper's methods or layout. The same branch adds the News
+  item, delivery and coverage of pull request 1502 to packing/site-changelog.yaml and
+  CHANGELOG.md, which are no paper's input. On the tree at ef827c6874,
+  devtools.compare_paper_renders --baseline origin/main (695291a0c0) --path
+  packing/campaign/result-requests.yaml rendered each paper into empty site directories,
+  the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and
+  once with main's copy of the path swapped in: all four papers are byte-identical across
+  the three, the explainer's 55 files and 43 for each of the others. The register count
+  the explainer reads follows packing/frontier/results.yaml, which this record does not
+  cover and 2026-12-29-intake-1500-1501-merge measures. No PDF was printed; each prints
+  from that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
