@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(41) = 6.92669309446880... exactly, the known p
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-an-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.612Z
-updated_at: 2026-12-29T02:16:19.323Z
+updated_at: 2026-12-29T02:16:34.049Z
 started_at: 2026-12-29T02:00:13.440Z
 ---
 JoostdeWinter's candidate computer-assisted proof that the best known packing of 41 is optimal, 7 - L* a root of an irreducible degree-42 polynomial; folder s41_proof.
@@ -51,7 +51,7 @@ Relation to think-qnhe (#1466, Bailey) and T-468 (#1373, Kim), as the coordinato
 Price of the validation.
 - Decided here now, independently: the polynomial identity, root isolation and degree; the class count. Seconds.
 - Decidable here at small cost (W7 slices): (a) the 45-mark cover at radius 0.494301 on side 6.9267 exactly, by adapting the exact cover checker programs/rlb_cover.py of packing/resources/web/lower-bounds-1363-1373-review-2026-12-23/ (which decides "a mark strictly inside", radius < 1/2, not the radius the ordinary checker uses as a premise), about an hour of work and seconds of CPU; (b) an independent count of the classes the 14,177 trees treat (cases.py's job), seconds; (c) the exact algebraic packing over Q(z) by a first-party check, minutes; T-155 already proves the upper bound to within 1.75e-36.
-- The producer's-code replay (C2 at most, reproduced with the producer's code): run.py's three parts from a retained copy, after reading every program: about 1 CPU-hour by the source's figures (laptop 273 s on 16 processes, at most 73 CPU-minutes; cloud Xeon 1,610 s ordinary and 110 s exceptional on 2 processes, about 57 CPU-minutes), plus compilation and the 5-minute --tests suite; needs x86-64 Linux, g++, AVX2 and FMA. Held: a pass with no cap set runs only replays priced at minutes, and this pass runs no source program as delivered. Validation bead think-rojb (parent think-sy2r, labels intake and validation), claimed by lane-an-1229.
+- The producer's-code replay (reproduced with the producer's code; with the review, the route to V3/C3 that T-382's replay took): run.py's three parts from a retained copy, after reading every program: about 1 CPU-hour by the source's figures (laptop 273 s on 16 processes, at most 73 CPU-minutes; cloud Xeon 1,610 s ordinary and 110 s exceptional on 2 processes, about 57 CPU-minutes), plus compilation and the 5-minute --tests suite; needs x86-64 Linux, g++, AVX2 and FMA. Held: a pass with no cap set runs only replays priced at minutes, and this pass runs no source program as delivered. Validation bead think-rojb (parent think-sy2r, labels intake and validation), claimed by lane-an-1229.
 - Not decidable here without new work: an independent re-implementation of the ordinary exclusions at side 6.9267, 6.9e-6 above L* (the review engine rlb_exclude.cpp closed Kim's classes at 6.85; whether any generic engine closes these is unknown), unpriced; and the exceptional part, for which no second program exists anywhere, so its correctness rests on the review and the producer's code.
 - A separate mathematical review (stage 4's review lane, tbd-strong-max): the ownership lemma and the cover premise; cover.py's floating-point argument; the ordinary checker's lemmas 1 and 2, polygon cutting and the single-precision rounding allowance (ARGUMENT.md 2 to 5); whether the replacement checker has a defect like the edge screen the GPT archive found in its predecessor; the two-grid pairing reduction (AUDIT.md, census.py, 1,268 orbits) and the double-precision geometry of joint.cc, hull.cpp and sweep.cc; the 777 rational combinations, the common enclosure and the exact rigidity argument of PROOF.md; the algebraic degree. Review bead think-sqlc (parent think-sy2r, labels intake and review), unclaimed.
 - Size: 52.5 MB, of which 26.9 MB are files under 200 KB (mostly gpt/S41-Exact-Hard/data/), so OR-18 keeps the bulk out of Git: a hosted data release is owed before a replay here.
