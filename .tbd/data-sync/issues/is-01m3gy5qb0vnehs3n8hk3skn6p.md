@@ -5,14 +5,14 @@ title: "Explainer PDF: one KaTeX glyph's baseline moves between page loads, past
 kind: bug
 status: in_progress
 priority: 1
-version: 6
+version: 7
 delegate: ci-followups
 labels: []
 dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-09-27T08:02:16.543Z
-updated_at: 2026-11-15T07:25:05.477Z
+updated_at: 2026-12-29T22:10:33.773Z
 started_at: 2026-10-23T04:52:09.582Z
 ---
 PR 235 pull_request run 36126482461 (attempt 1, head de282a855, records-only) failed the Pages `pdf` job at `render_explainer_pdf --check-artifact`: `849931 then 849931 bytes, normalised; length delta 0 ... first difference at byte 514532, in object 144`, inside a FlateDecode stream. The unchanged rerun (attempt 2) passed, and `pages-required` then refused the partial rerun as unmeasurable, by design. D-509 records it; it recurs D-490 (think-ptit, think-a5qp).
@@ -35,3 +35,5 @@ Follow-on first-attempt outcome: disposition-only head 4f00b6f70e41a934ccada5438
 
 
 2026-11-15 coordinator: a hosted occurrence. PR #993 (records only; compare_paper_renders byte-identical to main) at head 39c8a8ab9, Certificate page run 43688482102, pdf job 132734291961: render_n11_lower_bounds_explainer_pdf --check-artifact refused, "No fresh page load reproduced the stored artifact, in 2 drawn" (899,277 and 899,281 normalised bytes). Failed closed as designed; the PR waits for a genuine new run (no rerun, no empty commit).
+
+2026-12-29 (coord-1225): a hosted occurrence. PR 1504 (records only; compare_paper_renders byte-identical to main for every path it changes) at head d66df5fbcf, Certificate page run 52623851278, pdf job 162846161643: render_n11_lower_bounds_explainer_pdf --check-artifact refused, "explainer PDF does not reproduce itself: 905596 then 905597 bytes, normalised; length delta 1", first difference at byte 548017 in object 219 (/Length 5812 against 5817); page load 2 agreed with no earlier load. The same job passed on the branch's four previous heads (81e84ea84b, ae3e34b406, 31ab103fd7, 9ebd44495b). Failed closed as designed; no rerun (refused here with HTTP 403 in any case, and pages-required refuses copied jobs) and no empty commit: the PR waits for a genuine new run.
