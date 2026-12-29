@@ -149,11 +149,12 @@ They decide the premises below and nothing about the covering.
 - [`checks/transcripts.py`](checks/transcripts.py) ([output](checks/transcripts.txt)):
   each of the ten run logs (all but `logs/diagnostics.log`, which has no column rows)
   covers its start columns once with no open box and states the deficit $K^2$ less the
-  exact total. The receipt prints each invocation’s last line, and the endings described
-  above are read from it, not asserted. The four full runs end in their PROVED lines,
-  the AVX-512 totals agree with `Proof.pdf` page 5, the upstream checker’s runs together
-  cover each column once with the stated combined counts, and the starting boxes are
-  $(24\lceil K/2 \rceil)^2 \cdot 27$.
+  exact total; the four full runs end in their PROVED lines; the two AVX-512 runs’
+  totals agree with `Proof.pdf` page 5; and the upstream checker’s runs together cover
+  each column once with the stated combined counts. The receipt also lists the first 40
+  characters of each upstream invocation’s last line, and the endings described above
+  are read from the logs, not asserted. It prints the starting boxes,
+  $(24\lceil K/2 \rceil)^2 \cdot 27$, from the formula, compared with nothing.
 - [`checks/checker_diffs.py`](checks/checker_diffs.py)
   ([output](checks/checker-diffs.txt)): the lines GNU `diff` removes and adds between
   the checkers, the measure of the #1490 intake, whose 307 it reproduces. `verify.c` (645
