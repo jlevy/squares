@@ -5,7 +5,7 @@ title: "Validate de Winter's s(891) = 30 and s(1671) = 41 (#1496) and s(775) = 2
 kind: task
 status: open
 priority: 2
-version: 11
+version: 12
 delegate: coord-1225
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T08:58:24.756Z
-updated_at: 2026-12-29T15:59:11.556Z
+updated_at: 2026-12-29T17:54:13.762Z
 started_at: 2026-12-29T11:14:57.718Z
 ---
 Validation of Joost de Winter's s(891) = 30 and s(1671) = 41 (jlevy/squares#1496, import bead think-tqpp), two cell-and-segment covering tables decided by verify.c, an adaptation of asa.jp's exact checker by way of verify31.c of #1490, at JoostdeWinter/square-packing 1dd41886ad8a6249396958e79bc7ecb7f724f611, s891_s1671_proof/. Opened by lane-ar-1229 in the intake pass of 29 December 2026 (epic think-sy2r). Since PR 1502's review round 1 (review A, A4) it also owns the validation of his s(775) = 28 and s(832) = 29 (jlevy/squares#1498, import bead think-mpqw), side28.txt and side29.txt decided by a further verify.c at 2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4, s775_s832_proof/, whose lines 46 to 602 are lines 42 to 598 of #1496's verify.c byte for byte (557 lines, 34,809 bytes); T-588 and T-589 are registered on PR 1502. Since lane AT's registration (lane-at-1229, import bead think-9c2z) it also owns his s(1590) = 40 (jlevy/squares#1500, T-590, V0/C0, S4), side40.txt decided by a verify.c at 07982abaf876930b0223a467ea08da125f794533, s1590_proof/, whose lines 42 to 598 are #1496's byte for byte. The register entries this serves list it under `unfinished_confirmations`.
@@ -49,3 +49,5 @@ think-6y7b's W7 consumer list does not yet name T-586 or T-587. It should, so th
 2026-12-29 (coord-1225, PR 1502 round 1, review A's A4): retitled, and the Validation block extended from T-586 and T-587 to T-588 and T-589 (#1498, side28.txt and side29.txt at 2b8a0ac): the claim, the audit of the three changes in main, the replay against side28.log, side29.log, scalar28.log and scalar29.log, the controls at four sides, the cost for four tables (3,681 CPU-s, 1.02 CPU-hours, on the AVX-512 path; 8,832, 2.45, on both, from the two READMEs), Done when naming all four entries, and the machine note. The earlier note's "two statements" in main are three changes (review B, B5), and the attribution line it calls a header line is the table's last line. think-6y7b's W7 consumer list now names T-586 to T-589 as well as T-579 (same round).
 
 2026-12-29 (coord-1225, from lane AT's report on think-9c2z): the Validation block extended to T-590, s(1590) = 40 (#1500), side40.txt and #1500's verify.c at 07982ab, registered on lane-at-1229 and integrated by lane AV for the next intake PR. Its checker adds two statements in main to #1496's (`a != 40` and `c != 10`). The logged run used a more permissive input guard (Changes.md), so no log of the packaged program exists and the replay here would be the first. The cost for five tables is 1.4 to 3.3 CPU-hours by the source's figures. Retitle when T-590 is on main.
+
+2026-12-29 (coord-1225, from lane AX, lane-ax-1229): pdf_sources/ at 8323c89 (packet de-winter-pdf-sources-2026-12-29) gives the scripts for both notes: note.py and refs.py (originals) for SquareMath-775-832.pdf, and make_proof.py (written afterwards) for Proof.pdf. Nothing has been built here. A rebuild of each PDF from them, in a sandbox with ReportLab pinned and the fonts fetched by digest, would test the author's statement that they reproduce the published PDFs.

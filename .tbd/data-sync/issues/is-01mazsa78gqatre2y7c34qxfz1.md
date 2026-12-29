@@ -5,7 +5,7 @@ title: "Validate #1489 (de Winter, s(41) = L* = 6.92669309446880...): producer's
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-an-1229
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:15:50.288Z
-updated_at: 2026-12-29T02:16:11.279Z
+updated_at: 2026-12-29T17:54:12.936Z
 started_at: 2026-12-29T02:16:11.279Z
 ---
 Replay and independent checks of jlevy/squares#1489, Joost de Winter's candidate computer-assisted proof that s(41) = L* = 6.92669309446880223158..., the known packing optimal (import bead think-pwx9, review bead named below).
@@ -29,3 +29,7 @@ Replay and independent checks of jlevy/squares#1489, Joost de Winter's candidate
 - Depends on: the review bead's reading of the programs; the hosted data release; an owner's cap for a replay measured in CPU-hours.
 - Done when: the receipts are committed in the import packet, an evidence entry records the replay with its verifiers registered in packing/frontier/verifiers.yaml and their relationship_to_generator, and the register entry's unfinished_confirmations lose this item.
 - Machine note: x86-64 Linux, g++, AVX2 and FMA (the exceptional programs); CPU-bound and parallel, so not beside a gate.
+
+## Notes
+
+2026-12-29 (coord-1225, from lane AX, lane-ax-1229): The replay can include second_check/check.py on the 21 trees, with second_check/trees.txt as retained (hosted data still needed for the rest). By the README it is a separate program run from the ordinary checker's sources.

@@ -5,7 +5,7 @@ title: "Validate de Winter's directional-selector tables: s(58) = 8 (#1485), s(9
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-am-1229
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:15:16.948Z
-updated_at: 2026-12-29T02:53:44.328Z
+updated_at: 2026-12-29T17:54:11.182Z
 started_at: 2026-12-29T02:15:24.234Z
 ---
 Validation of Joost de Winter's three directional-selector tables, s(58) = 8 (jlevy/squares#1485, import bead think-v6py) and s(93) = 10 and s(217) = 15 (jlevy/squares#1486, import bead think-pae0), all decided by one program, s58_proof/verify.cpp, at JoostdeWinter/square-packing c1e86ec56c124257a32ed5da6a04dd1cafee2b07. Opened by lane-am-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entries this serves list it under `unfinished_confirmations`.
@@ -33,3 +33,5 @@ Validation of Joost de Winter's three directional-selector tables, s(58) = 8 (jl
 ## Notes
 
 2026-12-29 (lane-am-1229, commits 0445769382 and 15c416aed7 on branch lane-am-1229, not pushed): T-576, T-577 and T-578 list this bead under unfinished_confirmations (C2 replay, C3 W7 checker); packet packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/ retains the tables and verify.cpp at c1e86ec, with the three trees pinned by digest (fetch them at the pin for the replay). Nothing run yet.
+
+2026-12-29 (coord-1225, from lane AX, lane-ax-1229): #1485: 3b869ec changes PROOF.md, PROOF.pdf, READMEs and SHA256SUMS only. verify.cpp, data58.txt and tree58.bin keep one blob from 3b869ec^ to 8323c89. Read and not run, verify.cpp's three corrections (lines 118, 119-121, 143) subtract c*delta^2/8 with PROOF.md's c. The review should read the new Step 5 (g(t) - c(t - m)^2/2) against those lines. #1486: the author reports T-549's reconciliation (177 unshifted rows max 0.9953; 3,743 of the 5,050 shifted rows above 1, max 1.160 at row 2064) using asa.jp's packing_k10.txt, which is NOT retained here. The row counts and row 2064 were checked here (checks/rows93.py). The consistency control (recomputing those totals) stays on this bead and needs packing_k10.txt from asa20261224/squares-k2-minus-9 retained first.
