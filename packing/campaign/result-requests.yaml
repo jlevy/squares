@@ -64121,7 +64121,7 @@ issues:
     1,959,237 boxes by verify.cpp in integer arithmetic, in folder s58_proof of
     JoostdeWinter/square-packing at c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (MIT), with
     Claude Opus 5.6 disclosed as doing the work. Main holds 7.98035 <= s(58) <= 8 (T-441).
-    Triage is pending: nothing is retained, run or registered.
+    Retained here; nothing is run or registered.
   read_through: '2026-12-28T08:31:28Z'
   results:
   - key: n58-exact-value-selector-table
@@ -64137,8 +64137,8 @@ issues:
       seconds on one core. With other reports, s(k² − 6) = k for every k >= 6.
     source: body
     not_registered: >-
-      Triage is pending (think-v6py): the source is pinned and not yet retained, and nothing
-      has been read or run here; the review, the replay and an independent checker are
+      Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and not yet registered
+      (think-v6py); nothing has been read or run here; the review, the replay and an independent checker are
       priced on think-x5cg.
     queued: true
     bead: think-v6py
@@ -64168,8 +64168,8 @@ issues:
     216.533805), decided by s58_proof/verify.cpp over 6,825,024 and 7,524,164 boxes, in
     folder s93_s217_proof of JoostdeWinter/square-packing at
     c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (MIT), with Claude Opus 5.6 disclosed. Main
-    holds 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Triage is
-    pending: nothing is retained, run or registered.
+    holds 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained here;
+    nothing is run or registered.
   read_through: '2026-12-28T08:31:45Z'
   results:
   - key: n93-exact-value-selector-table
@@ -64182,8 +64182,8 @@ issues:
       reports, s(k² − 7) = k for every k >= 10.
     source: body
     not_registered: >-
-      Triage is pending (think-pae0): the source is pinned and not yet retained, and nothing
-      has been read or run here; the review, the replay and an independent checker are
+      Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and not yet registered
+      (think-pae0); nothing has been read or run here; the review, the replay and an independent checker are
       priced on think-x5cg.
     queued: true
     bead: think-pae0
@@ -64197,8 +64197,8 @@ issues:
       With other reports, s(k² − 8) = k for every k >= 15.
     source: body
     not_registered: >-
-      Triage is pending (think-pae0): the source is pinned and not yet retained, and nothing
-      has been read or run here; the review, the replay and an independent checker are
+      Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and not yet registered
+      (think-pae0); nothing has been read or run here; the review, the replay and an independent checker are
       priced on think-x5cg.
     queued: true
     bead: think-pae0
@@ -64232,8 +64232,8 @@ issues:
     JoostdeWinter/square-packing (pinned here at 591f56ddbdb416f62257b5b25cbd105a5f668aa9,
     MIT); with asa.jp's #1450 it gives s(k² − 9) = k for every k >= 31. GPT-6.3 Astra is
     disclosed as doing the work, and Claude Opus 5.6 as repeating the run. Main holds
-    s(952) > 30.959440 (T-543) and s(952) >= 30.96 (T-550). Triage is pending: nothing is
-    retained, run or registered.
+    s(952) > 30.959440 (T-543) and s(952) >= 30.96 (T-550). Retained here; nothing is
+    run or registered.
   read_through: '2026-12-28T21:50:11Z'
   results:
   - key: n952-exact-value-cell-segment-table
@@ -64249,8 +64249,8 @@ issues:
       s(n) = 31 for 952 <= n <= 961.
     source: body
     not_registered: >-
-      Triage is pending (think-4qxq): the source is pinned and not yet retained, and nothing
-      has been read or run here; the review, the replay and an independent checker are
+      Retained in de-winter-s952-exact-2026-12-28 and not yet registered (think-4qxq);
+      nothing has been read or run here; the review, the replay and an independent checker are
       priced on think-6y7b.
     queued: true
     bead: think-4qxq

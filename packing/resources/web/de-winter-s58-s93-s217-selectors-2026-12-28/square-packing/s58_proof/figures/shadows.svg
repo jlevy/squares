@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 430" width="725" height="430" font-family="Arial, Helvetica, sans-serif">
+<rect width="725" height="430" fill="#ffffff"/>
+<line x1="128.9" y1="144.1" x2="173.0" y2="351.8" stroke="#0050c8" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="274.1" y1="199.9" x2="300.7" y2="324.7" stroke="#0050c8" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="267.3" y1="121.0" x2="310.2" y2="322.7" stroke="#e07000" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="421.7" y1="102.0" x2="461.8" y2="290.5" stroke="#e07000" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="297.4" y1="286.0" x2="240.2" y2="17.0" stroke="#404040" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 8"/>
+<line x1="54.1" y1="377.1" x2="651.2" y2="250.2" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>
+<polygon points="666.3,247.0 649.6,242.7 652.8,257.7" fill="#000000"/>
+<line x1="173.0" y1="351.8" x2="300.7" y2="324.7" stroke="#0050c8" stroke-width="12" stroke-linecap="round"/>
+<line x1="310.2" y1="322.7" x2="461.8" y2="290.5" stroke="#e07000" stroke-width="12" stroke-linecap="round"/>
+<polygon points="173.6,244.6 274.1,199.9 229.4,99.4 128.9,144.1" fill="#cfe0ff" stroke="#0050c8" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="354.0,188.7 421.7,102.0 335.0,34.3 267.3,121.0" fill="#ffe3c4" stroke="#e07000" stroke-width="4" stroke-linejoin="round"/>
+<text x="201.5" y="182.0" font-size="30" fill="#0050c8" text-anchor="middle">A</text>
+<text x="344.5" y="121.5" font-size="30" fill="#e07000" text-anchor="middle">B</text>
+<circle cx="259.8" cy="333.4" r="9" fill="#d00020" stroke="#ffffff" stroke-width="2.5"/>
+<text x="259.8" y="371.4" font-size="22" fill="#d00020" text-anchor="middle">q(v)</text>
+<text x="226.8" y="390.3" font-size="20" fill="#0050c8" text-anchor="end">shadow of A</text>
+<text x="366.0" y="354.6" font-size="20" fill="#e07000" text-anchor="start">shadow of B</text>
+<text x="669.2" y="242.2" font-size="24" fill="#000000" text-anchor="middle" font-style="italic">v</text>
+<text x="228.2" y="31.0" font-size="20" fill="#404040" text-anchor="end">line between A and B</text>
+</svg>
