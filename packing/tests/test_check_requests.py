@@ -2143,7 +2143,9 @@ def test_the_live_record_blocks_each_issue_the_review_of_26_october_lists() -> N
     left later on 27 December under the owner's narrow exception A4 (think-v5er, think-752p)
     without reopening #557 or lifting think-x4v4 for other n = 17 issues. #1278 joined
     them on 29 December, waiting on the owner's decisions before the joint upload its
-    author asked about on 28 December (think-31o1, think-8f45). Each carries its type,
+    author asked about on 28 December (think-31o1, think-8f45), and #1487 joined them the
+    same day, its 27 tightened verified ceilings held for the owner's rulings on exact
+    restatements, report order and credit (think-r6gt). Each carries its type,
     and the label taxonomy names every type the record uses."""
     by_type: dict[str, set[int]] = {}
     for entry in check_requests.load_record()["issues"]:
@@ -2151,7 +2153,7 @@ def test_the_live_record_blocks_each_issue_the_review_of_26_october_lists() -> N
             assert entry["state"] == "open", entry["number"]
             by_type.setdefault(entry["blocked"]["type"], set()).add(entry["number"])
     assert {kind: len(numbers) for kind, numbers in by_type.items()} == {
-        "owner-decision": 21,
+        "owner-decision": 22,
         "owner-reply": 2,
         "standing-hold": 9,
         "author": 1,
