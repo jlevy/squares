@@ -5,7 +5,7 @@ title: "Validate de Winter's s(952) = 31 (#1490), verify31.c and table.txt at 59
 kind: task
 status: open
 priority: 2
-version: 8
+version: 10
 delegate: coord-1225
 labels:
   - intake
@@ -15,14 +15,14 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:15:18.029Z
-updated_at: 2026-12-29T13:01:59.714Z
+updated_at: 2026-12-29T14:51:38.836Z
 started_at: 2026-12-29T02:15:24.953Z
 ---
 Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead think-4qxq), a cell-and-segment covering table decided by verify31.c, an adaptation of asa.jp's exact checker, at JoostdeWinter/square-packing 591f56ddbdb416f62257b5b25cbd105a5f668aa9, s952_proof/. Opened by lane-am-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entry this serves lists it under `unfinished_confirmations`.
 
 ## Validation
 - Claim: s(952) = 31: table.txt (FINITE 31 24 16777216; 138,384 area and 5,580 line coefficients, nonnegative integers over 2^24) has total mass 2299914148327/2415919104 < 952 and gives every closed unit square in (0, 31)^2 mass at least 1, decided by verify31.c (465 lines, integer only, OpenMP) over 3,981,312 starting boxes, with the argument in SquareMath-952-Exact.tex, rigorous/CORE-PROOF.md (asa.jp's PROOF.md, byte-identical), extend/CHECK24.md and extend/Crossing.md. Retained in packing/resources/web/de-winter-s952-exact-2026-12-28/.
-- Run: (1) Stage 4 review: audit the diff of verify31.c against asa.jp's exact/verify_exact.c at asa20261224/squares-k2-minus-9 fe374ed (307 changed lines: q = 24, the crossings() estimate and the W term, SLACK 2^20 ticks, paired-line constants 6u, first_tilt), prove or refute Crossing.md's integrated bound for the density change along a moving edge and CHECK24.md's allowances (281,088 ticks under 2^20) and final half-angle interval; the unchanged parts rest on the 24 December audit of asa.jp's checker (reviews of #1405 and #1416), whose version against fe374ed's should be confirmed. (2) Replay with the source's code after the audit: `gcc -O3 -march=native -fopenmp -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error verify31.c -o verify31` and `./verify31 table.txt`, comparing the 16 column lines and the counts of logs/full.log (493,135,696 bounds, 154,583,528 accepted, 650,626 special, 0 open, minimum 87,006 ticks); exact mass by an independent reader. (3) Controls: a table with one heavy weight lowered and one with mass at least 952 must fail; a check that the start boxes cover the whole quarter domain. (4) W7 slice for C3: a maintained independent checker of asa.jp's FINITE cell-and-segment format, consumers T-579 and T-541, T-542, T-546 and T-550: exact mass, the mass of a closed unit square from its intersection with cells and segments, a rigorous bound over boxes of (x, y, angle) by its own method and subdivision, and the controls of (3).
+- Run: (1) Stage 4 review: audit the diff of verify31.c against asa.jp's exact/verify_exact.c at asa20261224/squares-k2-minus-9 fe374ed (307 changed lines: q = 24, the crossings() estimate and the W term, SLACK 2^20 ticks, paired-line constants 6u, first_tilt), prove or refute Crossing.md's integrated bound for the density change along a moving edge and CHECK24.md's allowances (281,088 ticks under 2^20) and final half-angle interval; the unchanged parts rest on the 24 December audit of asa.jp's checker (reviews of #1405 and #1416), whose version against fe374ed's should be confirmed. (2) Replay with the source's code after the audit: `gcc -O3 -march=native -fopenmp -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error verify31.c -o verify31` and `./verify31 table.txt`, comparing the 16 column lines and the counts of logs/full.log (493,135,696 bounds, 154,583,528 accepted, 650,626 special, 0 open, minimum 87,006 ticks); exact mass by an independent reader. (3) Controls: a table with one heavy weight lowered and one with mass at least 952 must fail; a check that the start boxes cover the whole quarter domain. (4) W7 slice for C3: a maintained independent checker of asa.jp's FINITE cell-and-segment format, consumers T-579, T-586, T-587, T-588 and T-589 (de Winter's s(891), s(1671), s(775) and s(832), whose tables use d = 2^32 and, at sides 30 and 28, an even side; think-6uza (4) waits on this checker) and T-541, T-542, T-546 and T-550: exact mass, the mass of a closed unit square from its intersection with cells and segments, a rigorous bound over boxes of (x, y, angle) by its own method and subdivision, and the controls of (3).
 - Cost: (2) 1,347 CPU-s on one core (Claude Opus 5.6's run) and 1,923 CPU-s on nine threads (the source's second run), so 0.37 to 0.53 CPU-hour by the source's receipts; (1) reasoning, no CPU; (4) one to two working days to write and test and an estimated 1 to 10 CPU-hours to run at side 31; estimates, not measured.
 - Budget status: (1) and (2) runnable with no compute cap set (under one CPU-hour); (4) gated on a W7 session.
 - Possible subset under the cap: (1), (2) and (3) together.
@@ -38,3 +38,5 @@ Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead thi
 
 2026-12-29 (coord-1225, review A of PR 1499, finding A9; appended only, the bead is lane-am-1229's): "Done when" says the review raises T-579 to V3/C2 "reproduced with the producer's code". The register's next_rung for T-579, T-586 and T-587 is V3/C3, and epistemics.md gives C3 for a passing machine replay of exact, certificate-bearing evidence, which the weight tables decided in integers are. The holder should correct "Done when" to V3/C3. #1498 (think-mpqw) may add T-588 and T-589 to slice (4)'s consumers, if its PR registers them.
 2026-12-29 (coord-1225): lane-am-1229 finished with PR 1495's merge, so this bead went back to the coordinator (delegate coord-1225, open) when its "Done when" was corrected to V3/C3 after reviews A (A9) and C (C3) of PR 1499.
+
+2026-12-29 (coord-1225, PR 1502 round 1, review A's A4): the W7 consumer list in (4) now names T-586 and T-587 (#1496, on main since PR 1499) and T-588 and T-589 (#1498, registered on PR 1502), whose validation think-6uza owns. The checker must read d = 2^32 and an even side (30 and 28) to serve them.

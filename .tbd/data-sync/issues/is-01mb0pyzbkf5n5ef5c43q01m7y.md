@@ -1,20 +1,21 @@
 ---
 type: is
 id: is-01mb0pyzbkf5n5ef5c43q01m7y
-title: "Intake of #1498: s(775) = 28 and s(832) = 29 (de Winter, the #1496 checker), so s(k^2 - 9) = k for every k >= 28"
+title: "Import de Winter: s(775) = 28 and s(832) = 29 by cell-and-segment weight tables and the #1496 checker (#1498)"
 kind: task
 status: in_progress
 priority: 1
-version: 3
+version: 7
 delegate: lane-as-1229
 labels:
   - intake
+  - result-import
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T10:53:59.027Z
-updated_at: 2026-12-29T12:02:50.726Z
+updated_at: 2026-12-29T14:51:54.752Z
 started_at: 2026-12-29T10:54:06.429Z
 ---
 Issue #1498 by JoostdeWinter, opened 2026-12-29T09:59:52Z: two exact values by cell-and-segment weight tables of side 1/24 (totals 774.966427 at side 28 and 831.925000 at side 29; 3,048,192 and 3,499,200 starting boxes, 0 unresolved), checked by a verify.c the author says is identical in its mathematical part to #1496's (from '#include <stdint.h>' to the line before '#ifndef NO_MAIN'). Files: JoostdeWinter/square-packing tree/main/s775_s832_proof. Builds on PR 1499 (T-586, T-587, #1496); stages 1-3 (triage, packet, registration as reported under owner decision A3) on a branch from PR 1499's head, opened as its own PR once PR 1499 merges. The audit of verify.c is shared with think-6uza.
@@ -42,3 +43,37 @@ Validation at c5e82133b8. packing-validate --records: 54 of 54, exit 0 (a first 
 Drafts (not posted): /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1498.md, news-1498-t588-t589.yaml, announcement-1498.md.
 
 Owed elsewhere: think-6uza needs a note (not written here, as briefed) that #1498's identity claim holds over the 557-line range, that main adds two statements to read, and that the replay of side28.txt and side29.txt is owed at 0.19 to 0.46 and 0.23 to 0.53 CPU-hours by the source's README. Open for the owner: registration before audit under A3; S5 for both; the family statement for k >= 28, resting on V0 parts; credit "de Winter after asa.jp".
+
+2026-12-29 (coord-1225, PR 1502 round 1, review A's A3): the #1498 final reply as drafted for stage 7, kept here so it survives the session (result-import.md, stage 7: an agent drafts it in the issue's answer bead while that pull request is open). It carries review B's B4 correction to the #1496 reply and an informational question, and is posted only after PR 1502 merges and its deploy is verified.
+
+```markdown
+Where this request stands in the record on `main`. This is the final comment on the issue.
+
+**Received.** The issue links the folder on a branch and names no commit, so the pin here is the commit that adds the folder, `2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4` (09:48Z on 29 December), the head of JoostdeWinter/square-packing when it was read and the only commit that touches `s775_s832_proof/`. All 39 lines of the folder's `SHA256SUMS` pass. Both total masses were recomputed here from the tables in exact arithmetic, by code written here that rebuilds the whole board from each quarter and line table: 479297586320905/618475290624 = 775 − 20763912695/618475290624 for side 28, and 128631264080093/154618822656 = 832 − 11596369699/154618822656 for side 29, the values your README and `SquareMath-775-832.pdf` state, with the sums A, L and Z that page 2 of the PDF gives. The same code finds #1496's `side30.txt` and #1490's `table.txt` at the masses T-586 and T-579 record, and refuses nine altered tables, among them one with a negative entry and one whose attribution line is missing. The ten logs of full runs agree with `README.md`, `Replay.md` and `reference.py`: 3,048,192 and 3,499,200 starting boxes, every start column once, no open box, and every column's counts as `reference.py` records them. The two logs of asa.jp's unmodified checker cover one start column each, as `Replay.md` says. The logs hold wall-clock seconds; the processor seconds are the README's. The folder is retained in [`packing/resources/web/de-winter-s775-s832-exact-2026-12-29/`](https://github.com/jlevy/squares/blob/main/packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md), `SquareMath-775-832.pdf` included. Nothing of the source has been built or run here.
+
+**The checker.** What the issue says for reviewers holds: lines 46 to 602 of `verify.c`, from `#include <stdint.h>` to the line before `#ifndef NO_MAIN`, are lines 42 to 598 of #1496's `verify.c`, byte for byte (557 lines). Outside that range the ordinary build makes three changes to #1496's in `main`: it accepts sides 28 and 29 where #1496's accepts 30 and 41, it requires the table's deficit below k², rounded down, to be exactly 9, and it requires the table's last line to be `# GPT-6.3 Astra`. The guided build, behind `Q24_GUIDED`, adds `guidance.h` and its calls, which the proof does not need. So the review that #1496's checker is owed covers the mathematical part of both, and these three changes are all it adds for 775 and 832.
+
+**Registered.**
+
+- [T-588](https://squaremath.org/result/t-588.html): s(775) = 28, from `side28.txt`, decided by `verify.c` over 3,048,192 starting boxes. It is registered as reported, at **V0/C0**: nothing here has yet read the argument or replayed the check. 775 is beyond the case records, which end at 324, so no case record changes, and the lower bounds already held at 775 stay as they are: s(775) > 27.936310 (T-543) and s(775) ≥ 27.96 (T-550).
+- [T-589](https://squaremath.org/result/t-589.html): s(832) = 29, from `side29.txt`, decided by `verify.c` over 3,499,200 starting boxes, also at **V0/C0**. The lower bounds held at 832 stay too: s(832) > 28.948510 (T-543) and s(832) ≥ 28.96 (T-550).
+
+The statement s(k² − 9) = k for every k ≥ 28 would rest on T-588 and T-589 with T-586 (#1496), T-579 (#1490) and asa.jp's k ≥ 32 (T-548), all registered as reported and none yet replayed. It is not registered as a result of its own. Neither are s(n) = 28 for 775 ≤ n ≤ 784 and s(n) = 29 for 832 ≤ n ≤ 841: s(776) = 28 and s(833) = 29, the cases k = 28 and 29 of asa.jp's s(k² − 8) = k (T-540, verified here without a machine certificate), already give every count from 776 to 784 and from 833 to 841 by monotonicity, so those ranges add only 775 and 832.
+
+**What remains, and which bead owns it** (`think-6uza`):
+
+- The read of `verify.c` that #1496's T-586 and T-587 are owed, which covers this checker's mathematical part, together with the three changes above. It takes in `extend/SmallTilt.md`, `extend/AllTilts.md`, `extend/Arithmetic.md` and `extend/CHECK24.md`.
+- Then a replay of `verify.c` on both tables with overflow traps, on the AVX-512 path, the scalar path or both: about 12 and 14 minutes of processor time by your README, or 16 and 18 on the scalar path. It is compared with the column lines and counts of `logs/`, with controls: a table with one heavy weight lowered and a table of mass n or more must fail.
+- For an independent confirmation, a checker of cell-and-segment tables written here. It is the one `think-6y7b` owes for T-579, so one checker would serve all five tables.
+
+**A correction to the #1496 reply.** It gave `verify.c`'s changes as "370 lines of `diff` output" against `verify31.c` and 548 against asa.jp's checker of 24 December. Those are the lines GNU `diff` removes and adds (95 + 275 and 142 + 406), not lines of its output, which are 457 and 653. Its paragraph on #1498 also named only two of the three changes in `main`; the third is the attribution-line read above.
+
+**A question, for information only.** The two PDFs this folder and #1496's hold are retained here as published, and their source text is not in the repository. If you are willing to publish the TeX (or other source) of the proof notes, the archive would keep it beside them; nothing here waits on it.
+
+**On `main`.** [`packing/frontier/RESULTS.md`](https://github.com/jlevy/squares/blob/main/packing/frontier/RESULTS.md).
+
+Nothing you asked for is queued, so this issue is closed with this comment. Closing it confirms nothing above that is still open: T-588 and T-589 stand at the rungs given, what remains of their validation is owned by `think-6uza`, and a follow-up will be posted on this issue whenever an id, a rung, a status or a position above changes.
+
+---
+_Generated by [Claude Code](https://claude.ai/code)_
+```
