@@ -5,7 +5,7 @@ title: "Import Joost de Winter: eleven upper bounds at n = 343, 421, 556, 707, 7
 kind: task
 status: in_progress
 priority: 2
-version: 12
+version: 13
 delegate: lane-q-1227
 labels:
   - result-import
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T08:12:49.290Z
-updated_at: 2026-12-29T18:50:32.818Z
+updated_at: 2026-12-29T23:48:24.473Z
 started_at: 2026-12-27T02:01:54.247Z
 ---
 Found by the triage of issue 1277 (lane t1277, think-1clz) on 16 December 2026: two commits to JoostdeWinter/square-packing after the commit issue 1277 names. 5a3ea6fedc9654e5c555988eacdc36cfb4372d87 (07:58:30Z) adds folder n735_n912_n973_n978 (10 files); 3304698149e9a57634f2a26427b17673f7948b18 (08:08:02Z, "Remove n = 304 and n = 973, which tie earlier public packings") renames it n735_n912_n978 and deletes witnesses/n0973.yaml (it also removes 304 from under325_dec16, which is issue 1277's and think-1ltd's). No issue on jlevy/squares reported these as of 08:12Z on 16 December; if one is filed, this bead is its import bead and takes its number.
@@ -104,3 +104,5 @@ the eight counts. The requests entry's `blocked` (owner-decision) now names only
 and the ask "Use the credits of the comment of 23 December" stays queued here.
 Two of the record's earlier owner questions stay here as well: report order at 735, 912
 and 978, and whether any earlier version is ever recorded. The register records neither.
+
+2026-12-29 (coord-1225): #1278's entry: review G of PR 1504 (G1) found the block named only the credit line. Lane BH (f9c6cb745a) widened it to every question still open here: the credit line at the eight counts, the kind of each of the eight results, the licence and retention of the Kaggle-derived inputs, and report order at 735, 912 and 978 with whether any earlier version is recorded. The earlier note that the block names only the credit line is superseded. The reply draft (ay-reply-1278.md) lists the same.
