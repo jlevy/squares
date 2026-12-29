@@ -5857,3 +5857,27 @@ repositories:
       that the record already maps; none of the commits carries a report from outside the
       project that the record lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd97d3b5ae to ac303ae4af.
+  # The intake pass of 29 December 2026, lane AQ (lane-aq-1229, under the epic think-sy2r):
+  # the read of Hakkush-07/square-packing past 5debee2.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+    read_on: '2026-12-29'
+    bead: think-mbrl
+    note: >-
+      One commit past the 5debee2 read: the head 67b915f (22:39:27Z on 28 December 2026,
+      "wasted space leading order term and many more important findings"), 1,488 files,
+      155,791 lines added and 2,709 removed; 1,418 files are new, 976 of them under
+      SquarePacking/WastedSpace/SharpWaste/. Four issues of the same night pin it, and the
+      packet karakus-1491-1494-2026-12-28 retains what they cite: #1491 (sharp leading
+      term of W, pending intake A-047), #1492 (orientations at large optima, A-048), #1493
+      (one extra square, A-032) and #1494 (the general lower bound and 229 counts,
+      registered as T-584 and T-585); and #1446's comment of 29 December pins it for the
+      Göbel cutoff 586 and the 688-square certificate, read into #1446's entry. What no
+      issue reports
+      is held on think-mbrl for the owner: fixed-deletion thresholds K(d) of order d^(8/3),
+      bounded savings for square covering measures, s^(2)(N) < sqrt N + 1/2 for N >= 1948
+      (verification/external/goebel/half-unit/), and two papers that #1494's proof uses
+      as inputs, five units above the area bound and a k^(3/8) area correction; plus
+      revisions of seven earlier papers. Read by `git log`, `git diff --stat` from 5debee2
+      to 67b915f, the abstracts of the new papers and the statements the issues link;
+      nothing of the source ran.

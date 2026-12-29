@@ -1,0 +1,21 @@
+# Route 1: packing-witness verify (sqpack.witness.exact_verify), lane-aq-1229, 2026-12-29T02:33:10Z
+# witness: pin_to_witness.py output from resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/goebel/data/n688.pin, SHA-256 94ba04ec929259db264b5cdd35ab9fed15bad477c3245c6f589b1634cbf7e773
+{
+  "coordinate_provenance": "verified",
+  "failures": [],
+  "field_certificate": {
+    "field": "Q",
+    "preconditions": "degree-one rational field"
+  },
+  "id": "W-karakus-1446-n688",
+  "limitations": "Verifies witness feasibility and its upper bound, not global optimality.",
+  "method": "exact-algebraic",
+  "minimum_best_pair_gap": "9749936943623607511769044656563219110590098324186591/1000000000000000011703407621698033510236100000000000000000000",
+  "minimum_containment_clearance": "739897166624290337344731345134432905217/62500000000000000012614897160956868192900000000000000000000",
+  "n": 688,
+  "operation": "verify",
+  "pairs_tested": 236328,
+  "side": "2672688784323165700301/100000000000000000000",
+  "verification_passed": true
+}
+# exit 0 wall 54.214754992 s

@@ -1,0 +1,218 @@
+"""Compare jlevy/squares#1494 with the lower bounds the record holds, exactly.
+
+Written by lane-aq-1229 on 29 December 2026. It imports no program of the source. It
+reads the record of the worktree it runs in and decides three things:
+
+1. Each of the issue's 229 proposed sides against the largest lower bound the record
+   holds at its count.
+2. The general bound B(n) = min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)}, k = floor
+   sqrt n, m = n - k^2, against the same, at every nonsquare 36 <= n <= 1024, decided
+   exactly: B(n) > v is k + 1 > v, n + 5 > v^2 and (k - 4)^2 + m > (v - 4)^2 for v > 4.
+3. B(n) against Hosono's closed form T-180 at every nonsquare 49 <= n <= 1024, on the
+   80-digit decimals of `devtools.assemble_n1024_lower_bounds` (a tie is a difference
+   below 1e-25, and the smallest strict difference is reported).
+
+The record's lower bound at a count is the largest of: every `s(n) >= v` and `s(n) > v`
+that a result's headline or claim states (`devtools.check_standing.stated_bounds`); T-550's
+per-count values, which its claim does not state, from de Winter's bounds.csv at d195a287;
+T-454's, from his Public-comparison.csv at 370c42de; the corollary s(n)^2 > n + 49/8 of
+T-440 and T-454 for 10 <= k <= 20 and n <= (k + 1)^2 - 7; the verified and reported lower
+lanes of the case records n <= 324; and, for every count, the universal floors and lanes
+that `devtools.assemble_n1024_lower_bounds` derives (T-083, T-180 and the exact families).
+
+Usage, from packing/ of a checkout:
+  PYTHONPATH=. .venv/bin/python -I PROGRAM . ROWS_JSON T550_CSV T454_CSV OUT_JSON
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import sys
+from decimal import Decimal, getcontext
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+getcontext().prec = 80
+GUARD = Decimal("1e-25")
+
+
+def main() -> int:
+    packing = Path(sys.argv[1]).resolve()
+    sys.path[:0] = [str(packing), str(packing / "src")]
+    from devtools import assemble_n1024_lower_bounds as asm  # noqa: PLC0415
+    from devtools import check_standing  # noqa: PLC0415
+    from sqpack.yamlio import safe_load  # noqa: PLC0415
+
+    rows = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    results = safe_load((packing / "frontier/results.yaml").read_text(encoding="utf-8"))
+    stated: dict[int, list[tuple[Fraction, str]]] = {}
+    for record in results["results"]:
+        scope = record.get("scope") or {}
+        if scope.get("asymptotic"):
+            continue
+        try:
+            bounds = check_standing.stated_bounds(record)
+        except (KeyError, ValueError, TypeError):
+            continue
+        for (n, direction), value in bounds.items():
+            if direction == "lower":
+                stated.setdefault(n, []).append((value.value - value.slack, record["id"]))
+    with Path(sys.argv[3]).open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            stated.setdefault(int(row["n"]), []).append(
+                (Fraction(row["side"]), "T-550 (bounds.csv, d195a287)")
+            )
+    with Path(sys.argv[4]).open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            stated.setdefault(int(row["n"]), []).append(
+                (Fraction(row["lower_bound"]), "T-454 (Public-comparison.csv, 370c42de)")
+            )
+    intervals = asm.audit.load_t180_intervals(
+        packing
+        / "resources/web/wand125-closed-form-2026-10-14/square-packing/problems"
+        / "closed-form/intervals.json.gz"
+    )
+
+    def case_lanes(n: int) -> list[tuple[Fraction, str]]:
+        path = packing / f"frontier/n-{n:03d}.md"
+        if not path.exists():
+            return []
+        front = safe_load(path.read_text(encoding="utf-8").split("---\n", 2)[1])
+        found: list[tuple[Fraction, str]] = []
+
+        def walk(node: Any) -> None:
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    if key in {"verified_lower_bound", "reported_lower_bound"} and isinstance(
+                        value, dict
+                    ):
+                        text = value.get("exact_form") or value.get("value")
+                        if text is not None:
+                            try:
+                                found.append((Fraction(str(text)), f"n-{n:03d}.md {key}"))
+                            except ValueError:
+                                found.append((Fraction(str(value["value"])), key))
+                    else:
+                        walk(value)
+
+        walk(front)
+        return found
+
+    def corollary(n: int) -> list[tuple[Fraction, str]]:
+        k = math.isqrt(n)
+        if 10 <= k <= 20 and k * k < n <= (k + 1) ** 2 - 7:
+            root = (Decimal(8 * n + 49) / 8).sqrt() - GUARD
+            return [(Fraction(root), "T-440/T-454 s(n)^2 > n + 49/8")]
+        return []
+
+    floors: dict[int, dict[str, Any]] = {}
+
+    def candidates(n: int) -> list[tuple[Fraction, str]]:
+        entry = floors.setdefault(n, asm.assemble_lower_bound_entry(n, intervals))
+        found = list(stated.get(n, [])) + corollary(n) + case_lanes(n)
+        for key, label in (("t180_decimal_30", "T-180 floor"), ("t083_decimal_30", "T-083")):
+            if entry.get(key):
+                found.append((Fraction(Decimal(entry[key])), label))
+        for lane in ("verified_lower_bound", "reported_lower_bound"):
+            value = (entry.get(lane) or {}).get("value")
+            if value is not None:
+                source = (entry.get(f"{lane}_source") or {}).get("theorem_id")
+                found.append((Fraction(str(value)), f"assembly {lane} ({source})"))
+        return found
+
+    def b_exceeds(n: int, v: Fraction, *, strict: bool) -> bool:
+        k = math.isqrt(n)
+        m = n - k * k
+        terms = [(Fraction(k + 1), v), (Fraction(n + 5), v * v if v > 0 else Fraction(-1))]
+        if v > 4:
+            terms.append((Fraction((k - 4) ** 2 + m), (v - 4) ** 2))
+        return all(a > b if strict else a >= b for a, b in terms)
+
+    def b_decimal(n: int) -> Decimal:
+        k = math.isqrt(n)
+        m = n - k * k
+        return min(Decimal(k + 1), Decimal(n + 5).sqrt(), 4 + Decimal((k - 4) ** 2 + m).sqrt())
+
+    report_rows = []
+    for row in rows:
+        n = row["n"]
+        best = max(candidates(n), key=lambda c: c[0])
+        proposed = Fraction(row["proposed"])
+        verdict = "improves" if proposed > best[0] else "ties" if proposed == best[0] else "below"
+        report_rows.append(
+            {
+                "n": n,
+                "proposed": row["proposed"],
+                "issue_previous": f"{row['prev_rel']} {row['prev']}",
+                "issue_source": row["source"],
+                "record_best": f"{float(best[0]):.12f}",
+                "record_best_from": best[1],
+                "issue_previous_is_record_best": Fraction(row["prev"]) == best[0],
+                "verdict": verdict,
+                "b_n": f"{b_decimal(n):.12f}",
+                "b_n_exceeds_record": b_exceeds(n, best[0], strict=True),
+            }
+        )
+
+    general: dict[str, Any] = {"exceeds": [], "ties": 0, "below": 0}
+    hosono: dict[str, Any] = {"strict": 0, "ties_by_gap": {}, "below": [], "least_margin": None}
+    for n in range(36, 1025):
+        k = math.isqrt(n)
+        if k * k == n:
+            continue
+        best = max(candidates(n), key=lambda c: c[0])
+        if b_exceeds(n, best[0], strict=True):
+            general["exceeds"].append(
+                {"n": n, "b_n": f"{b_decimal(n):.12f}", "record": f"{float(best[0]):.12f}",
+                 "from": best[1]}
+            )
+        elif b_exceeds(n, best[0], strict=False):
+            general["ties"] += 1
+        else:
+            general["below"] += 1
+        t180 = floors[n].get("t180_decimal_30")
+        if n >= 49 and t180:
+            margin = b_decimal(n) - Decimal(t180)
+            if margin > GUARD:
+                hosono["strict"] += 1
+                if hosono["least_margin"] is None or margin < Decimal(hosono["least_margin"][1]):
+                    hosono["least_margin"] = [n, f"{margin:.3e}"]
+            elif abs(margin) <= GUARD:
+                gap = str((k + 1) ** 2 - n)
+                hosono["ties_by_gap"][gap] = hosono["ties_by_gap"].get(gap, 0) + 1
+            else:
+                hosono["below"].append(n)
+
+    summary = {
+        "rows": len(report_rows),
+        "verdicts": {
+            v: sum(1 for r in report_rows if r["verdict"] == v) for v in ("improves", "ties", "below")
+        },
+        "issue_previous_is_record_best": sum(
+            1 for r in report_rows if r["issue_previous_is_record_best"]
+        ),
+        "rows_where_b_n_exceeds_record": [r["n"] for r in report_rows if r["b_n_exceeds_record"]],
+        "general_bound_nonsquares_36_1024": {
+            "exceeds_record": len(general["exceeds"]),
+            "ties_record": general["ties"],
+            "below_record": general["below"],
+        },
+        "against_t180_nonsquares_49_1024": hosono,
+    }
+    Path(sys.argv[5]).write_text(
+        json.dumps(
+            {"summary": summary, "general_exceeds": general["exceeds"], "rows": report_rows},
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    sys.stdout.write(json.dumps(summary, indent=1) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

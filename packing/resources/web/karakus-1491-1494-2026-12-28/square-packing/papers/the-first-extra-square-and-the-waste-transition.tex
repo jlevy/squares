@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{squarepacking}
+\paperdetails[The first extra square]{The first extra square and the waste transition}
+  {The grid plateau, the waste across a whole row and the least side for a given count}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Wfour}{\withangles{W}{4}}
+\newcommand{\sfour}{\withangles{s}{4}}
+\newcommand{\prooflink}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/#1.lean}{#2}}
+\newcommand{\Tr}[2]{\prooflink{Transition/#1}{#2}}
+\allowdisplaybreaks[2]
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The least side for $k^2+1$ unit squares exceeds $k$ by
+$(A+o(1))k^{-2/5}$, where
+$A=\frac{10}{3}3^{2/5}$. We explain why the limiting waste alone
+does not settle this question. Below the transition, a packing
+competitive with the grid must leave almost all its holes in
+narrow periodic strips. A single extra tile requires a positive
+amount of waste elsewhere on the same scale. We derive a uniform
+formula across the interval from $k$ to $k+1$ and invert it for
+every tile count.
+\end{abstract}
+
+\section{The two scales}
+
+Pack unit squares with pairwise disjoint interiors in $[0,L]^2$.
+Translations and rotations are free. Let $P(L)$ be the maximum
+tile count, $W(L)=L^2-P(L)$ the minimum waste, and $s(n)$ the
+least side admitting $n$ tiles. A parenthesized superscript limits
+the number of orientations modulo a quarter turn. Write
+\[
+ L=k+r,\quad 0\le r\le1,\quad E=k^{3/5},\quad c_k=r k^{2/5},
+ \qquad A=\frac{10}{3}3^{2/5}=5.1728185797\ldots .
+\]
+The integer $k$ tends to infinity. The offset $r$ may vary with $k$.
+
+\begin{theorem}\label{main}
+If $c_k\to c<\infty$, then
+\[
+          \frac{W(k+r)}{E},\quad\frac{\Wfour(k+r)}{E}
+                  \longrightarrow 2\min(c,A).
+\]
+For every fixed $0\le b<A$, eventually $P(k+r)=k^2$ throughout
+$0\le r\le b k^{-2/5}$. In particular,
+\[
+                   s(k^2+1)-k\sim A k^{-2/5}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{row}
+Uniformly for $0\le r\le1$,
+\[
+ \frac{W(k+r)}{k^{3/5}}
+      =2\min\{r k^{2/5},A(1-r)^{2/5}\}+o(1).
+\]
+The same formula holds for $\Wfour$.
+\end{theorem}
+
+\begin{theorem}\label{inverse}
+Put $\rho(n)=\lceil\sqrt n\rceil-\sqrt n$, including $\rho(n)=0$
+at a perfect square. Then
+\[
+        s(n)=\sqrt n+A\rho(n)^{2/5}n^{-1/5}+o(n^{-1/5})
+\]
+as $n\to\infty$, and the same expansion holds for $\sfour(n)$.
+\end{theorem}
+
+The two alternatives in Theorem~\ref{row} have simple witnesses.
+The grid wastes $2kr+r^2$. The four-orientation construction
+\cite{construction} gives, uniformly,
+\begin{equation}\label{upper}
+ \frac{\Wfour(k+r)}{E}\le 2A(1-r)^{2/5}+O(k^{-1/20}).
+\end{equation}
+At a fixed offset $0<r<1$ the second coefficient is sharp
+\cite{sharp}. The issue near zero is whether one can improve on
+both alternatives by mixing grid-like rows with highly tilted ones.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,x=1cm,y=1cm]
+ \foreach \x in {0,7.25}{
+  \begin{scope}[xshift=\x cm]
+   \draw[ink!32,dashed] (0,3.2)--(5.6,3.2);
+   \draw[ink,->] (0,0)--(0,3.75);
+   \draw[ink,->] (0,0)--(5.96,0);
+   \node[left] at (0,3.2) {$2A$};
+   \node[below left] at (0,0) {$0$};
+  \end{scope}}
+ \draw[ink!43,dashed] (2.8,0)--(2.8,3.2);
+ \draw[flowgreen,very thick] (0,0)--(2.8,3.2)--(5.6,3.2);
+ \fill[flowgreen] (2.8,3.2) circle (2pt);
+ \node[below] at (2.8,0) {$A$};
+ \node[below] at (5.6,0) {$2A$};
+ \node[flowgreen,rotate=48] at (1.08,1.72) {$2c$};
+ \node at (2.8,-.89) {Scaled shift $c=rk^{2/5}$};
+ \begin{scope}[xshift=7.25cm]
+  \draw[gaporange,very thick] plot[domain=0:1,samples=100,variable=\t]
+    ({5.6*(1-\t^5)},{3.2*\t^2});
+  \filldraw[draw=gaporange,fill=white,thick] (0,3.2) circle (2.35pt);
+  \fill[gaporange] (0,0) circle (2pt) (5.6,0) circle (2pt);
+  \draw[ink!43,dashed] (2.8,0)--(2.8,{3.2*0.5^0.4});
+  \fill[gaporange] (2.8,{3.2*0.5^0.4}) circle (2pt);
+  \node[below] at (2.8,0) {$1/2$};
+  \node[below] at (5.6,0) {$1$};
+  \node[gaporange] at (1.44,1.50) {$2A(1-r)^{2/5}$};
+  \node at (2.8,-.89) {Fixed offset $r$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two limits of $W(k+r)/k^{3/5}$. On the left $r$ shrinks
+with $k$. On the right $r$ is held fixed. The height $2A$ at the
+end of the rising segment is the right limit at zero on the other
+scale. The value at the grid itself is zero.}
+\label{profiles}
+\end{figure}
+
+The proofs below use geometric estimates from the Lean development
+\cite{library}. We give the mathematical form of each input and
+explain the parts of the construction that allow their simultaneous
+use. The arguments from those estimates to the limits are included.
+In particular, a limiting value of $2c$ permits an improvement of
+$o(E)$ tiles. An exact count needs a further step.
+
+\section{Reserving holes for lines of small tilt}\label{slits}
+
+For a packing of $n$ tiles let $\E=L^2-n$ and $w=\E/E$.
+Let $\alpha$ be the inclination in radians from the nearest
+coordinate axis, set equal to zero off the open tiles. Call a
+horizontal or vertical line \emph{wrapped} if the integral of
+$\alpha^2$ on its intersection with the board is at least one.
+Write $p_h,p_v$ for the fractions of wrapped lines, measured by
+length of their transverse coordinates divided by $L$.
+
+We use Daniel's periodic slits \cite{daniel}, as in the earlier
+proof of the order of the first increment \cite{grid}. Write $\{x\}$ for the fractional part of $x$ and put
+\[
+  \mathcal S_r=\{(x,y)\in[0,L]^2:\{x\}<r\ \text{or}\ \{y\}<r\}.
+\]
+Let $Y$ be the uncovered area outside $\mathcal S_r$. Some holes
+inside $\mathcal S_r$ will be reserved for the unwrapped lines.
+
+\begin{lemma}[Joint estimate, {\cite{library}}]\label{joint}
+Fix $M\ge1$ and $\varepsilon>0$. For all sufficiently large $k$,
+if $0\le c_k\le M$ and $w\le3M$, there is a measurable set of
+holes $S\subseteq\mathcal S_r$ with $\sigma=|S|/E$ such that
+\begin{align}
+ c_k(2-p_h-p_v)&\le\sigma+\varepsilon,\label{slit}\\
+ \sigma+A(p_h^{3/5}+p_v^{3/5})&\le w+\varepsilon.\label{angular}
+\end{align}
+In particular $Y/E\le w-\sigma$.
+\end{lemma}
+
+The \Tr{ClearedSlits}{slit estimate} and the
+\Tr{GeometricSelection}{simultaneous angular selection} supply
+the inputs of the \Tr{Stability}{bounded estimate}. We describe
+how the set is chosen and derive the exponent in
+\eqref{angular} from the span inequality.
+
+\subsection{Why the two slit families count only once}
+
+For $0\le r\le1/2$ define the mean-zero signal
+\[
+  \phi(x)=1-\frac{\mathbf1_{\{\{x\}\ge r\}}}{1-r}.
+\]
+Then $\int_0^{k+r}\phi=r$. For horizontal and vertical masks
+$a(y),b(x)$ in $[0,1]$ use the \Tr{SlitTest}{single test}
+\[
+  H(x,y)=1-(1-a(y)\phi(x))(1-b(x)\phi(y)).
+\]
+Each factor in the product is nonnegative, hence $H\le1$.
+Outside the active slits both factors are at least one, so
+$H\le0$. In particular, a crossing of two slits contributes
+at most one unit per unit area. Direct integration gives
+\[
+  \int_{[0,L]^2}H
+     =r\left(\int_0^L a+\int_0^L b\right)
+        -\left(\int_0^L a\phi\right)\left(\int_0^L b\phi\right).
+\]
+For a mask of Lipschitz constant $1/D$, subtract its left endpoint
+value on each complete unit interval. As $\int_0^1|\phi|=2r$,
+each of the last factors is at most $2kr/D+r$ in absolute value.
+For $D=k^{2/3}$ and $c_k\le M$ the product is $o(E)$.
+
+To pass from the integral over the board to holes one must
+bound the contribution of the tiles. Two ingredients of the
+\Tr{Slits}{localized estimate} matter here. First the
+\Tr{LineMasks}{masks} follow the straight-section phase comparison.
+Writing $J$ for the smoothed excess advance, the phase selects
+values near zero or at least $1-r$. A mask decreases to zero
+near the set $J\ge1/2$. The comparison with physical energy and
+the mask transition discard $O_M(k^{14/15})$ width, whose cost
+after multiplication by $r$ is $o(E)$. Second the weighted tile
+estimate freezes the two masks locally. The freezing error at
+inclination $\alpha$ is at most $36(\alpha^2+r^2)/D$.
+The \Tr{WallMasks}{wall-based reserve} uses both masks on the
+same board.
+
+It is useful to put aside only holes far from steep tiles.
+The clearance test keeps tiles of inclination at least
+$k^{-29/120}$ out of a neighborhood of radius $100k^{3/40}$
+about a reserved point. The extra loss divided by the waste
+scale is bounded by a constant times
+\[
+           r(100k^{3/40}+6)^2 k^{29/120}=O_M(k^{-1/120}).
+\]
+The result is \eqref{slit}. The reserve is allowed to be smaller
+than the set of all uncovered points in the slits.
+
+\subsection{The angular price of a wrapped fraction}
+
+For each direction, let $p$ be its wrapped fraction. The
+\Tr{Criterion}{span inputs} consist of a nonnegative bulk cost
+$B$ and a nonnegative transverse and return cost $T$. They
+satisfy
+\begin{equation}\label{span}
+        t>0,\quad B<2pt\quad\Longrightarrow\quad
+                  T\ge\frac{16\sqrt2}{t^{3/2}}.
+\end{equation}
+The two pairs of costs on the same sample satisfy
+\[
+           B_h+T_h+B_v+T_v\le2(w-\sigma+\varepsilon).
+\]
+These are the combined costs for each direction. In
+\cite{sharp} the transverse and return parts were written separately.
+
+Why is the reserve subtracted? In the comparison with the
+fixed-offset proof, low variation is charged only on windows
+with a wrapped entry. The parallel mask vanishes on their
+enlargements. On the remaining windows the comparison profiles
+are cut down by $L^{-7/30}$ after capping. This threshold is
+larger than $k^{-29/120}$ by a factor tending to infinity.
+The clearance condition makes the trimmed profile vanish near
+a protected slit. Contacts on which there is variation can
+therefore avoid the protected part of the reserve. On transverse
+crossings the lost fraction of a retained gap of width at least
+$u$ is bounded by $4r/u$, with $u>0$ fixed before increasing $k$.
+The \Tr{SlitWindows}{protection lemma} and the
+\Tr{ContactBudget}{common estimate} implement both exclusions.
+Bounding the same variation by $2w$ alone would miss the
+competition between the two mechanisms.
+
+If $p>0$, set $t_0=B/(2p)$. Equation~\eqref{span} excludes
+$t_0=0$ by finiteness of $T$. Let $t$ decrease to $t_0$ and
+put $z=p^{2/5}t_0$. Then
+\[
+ B+T\ge 2pt_0+\frac{16\sqrt2}{t_0^{3/2}}
+   =p^{3/5}\left(2z+\frac{16\sqrt2}{z^{3/2}}\right)
+   \ge 2A p^{3/5}.
+\]
+The last minimization is the one in \cite{sharp} with $1-r$
+replaced by one. For $p=0$ nonnegativity gives the result.
+Applying this to both directions proves \eqref{angular}.
+
+\section{From asymptotic waste to an exact grid}\label{exact}
+
+Put $p=p_h+p_v$. Since $x^{3/5}\ge x$ on $[0,1]$, the two
+bounds in Lemma~\ref{joint} imply
+\begin{equation}\label{linear}
+       w+2\varepsilon\ge c_k(2-p)+Ap
+                         \ge 2\min(c_k,A).
+\end{equation}
+For a maximizing packing at bounded $c_k$, the grid ensures
+$w\le2c_k+r^2/E$, so the lemma applies with a fixed $M$.
+Taking limits in \eqref{linear} and using the grid and
+\eqref{upper} proves the two waste limits in Theorem~\ref{main}.
+
+To distinguish one extra tile, keep track of waste outside the slits. Suppose $c_k<A$ and
+$w\le2c_k+\varepsilon$. Write $y=w-\sigma$. Then
+\[
+       y\le c_k p+2\varepsilon,\qquad Ap\le y+\varepsilon .
+\]
+Multiplying the first inequality by $A$ and using the second gives
+\begin{equation}\label{stability}
+        (A-c_k)\frac{Y}{E}\le(A-c_k)y\le(2A+c_k)\varepsilon.
+\end{equation}
+For $c_k\le b<A$ this forces arbitrarily small normalized waste
+outside the slits, uniformly for packings competitive with the grid.
+
+\begin{lemma}[Waste outside the slits, {\cite{library}}]\label{off}
+There exists $\eta>0$ such that if $k\ge1$, $0<r\le\eta$ and
+$kr^3\le\eta$, then every packing with $n>k^2$ has
+$r^{3/2}Y\ge\eta$.
+\end{lemma}
+
+This \prooflink{TiltScales/OffSlit}{off-slit estimate} is the
+additional geometric input. Its proof localizes the signed
+periodic test for an extra tile and uses an angular energy bound
+away from the slits. The distinction between $Y$ and the total
+waste is essential in \eqref{stability}.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+If $r=0$, area suffices. For $0<c_k\le b<A$, a packing with
+$n>k^2$ has $\E\le 2kr+r^2-1\le2kr$ for large $k$.
+Moreover $r\le b k^{-2/5}$ and $kr^3\le b^3 k^{-1/5}$ tend to
+zero uniformly. By Lemma~\ref{off},
+\[
+                    \frac YE\ge\frac{\eta}{c_k^{3/2}}
+                          \ge\frac{\eta}{A^{3/2}}.
+\]
+Choose $\varepsilon$ small enough that
+$(2A+b)\varepsilon/(A-b)<\eta/A^{3/2}$. This contradicts
+\eqref{stability}. Hence the grid is exact up to $b k^{-2/5}$.
+
+Conversely take $r=c k^{-2/5}$ with $c>A$. The waste limit
+gives $P(k+r)-k^2=(2c-2A+o(1))E$. In fact four orientations
+already achieve this gain to leading order. Let $b$ increase to
+$A$ and $c$ decrease to $A$ to obtain the first extra side.
+\end{proof}
+
+At $r=A k^{-2/5}$ the two leading costs agree. The exact count
+there remains open.
+
+\section{The whole interval}\label{whole}
+
+Write $F(r)=2A(1-r)^{2/5}$. A useful strengthening of the lower
+bound is that \emph{every} packing with $n>k^2$ satisfies
+\begin{equation}\label{extra}
+                w\ge F(r)-o(1)
+\end{equation}
+uniformly for $0\le r\le1$. This includes the case where
+the grid has smaller waste than the right side predicts for
+a packing with an extra tile.
+
+\begin{proof}[Proof of \eqref{extra} and Theorem~\ref{row}]
+If \eqref{extra} fails by a fixed amount, there is a sequence
+with bounded $w$ witnessing the failure. Pass to a subsequence
+with $r\to v$. At $v=1$ nonnegativity suffices. If $0<v<1$,
+choose $v<a<\min(2v,1)$. Eventually $a/2\le r\le a$, and
+the \prooflink{Row/Interior}{fixed-threshold estimate}
+of \cite{sharp} gives $\liminf w\ge F(a)$. Let $a$ decrease to
+$v$. This use of an interval of offsets avoids interchanging
+a pointwise limit with a varying parameter.
+
+It remains to handle $v=0$. Pass again to a subsequence so that
+$c_k$ has a finite or infinite limit. A finite limit must be at
+least $A$ by the exact count in Theorem~\ref{main}. Then
+\eqref{linear} gives $\liminf w\ge2A$.
+
+Suppose $c_k\to\infty$. For either direction let $U$ be the set
+of unwrapped lines. The \Tr{UnwrappedBound}{line estimate} gives
+an absolute constant $C$ such that, for small positive $r,\tau$,
+\[
+            r|U|\le C\bigl(\E+r(\E/\tau+\tau\E^2)\bigr).
+\]
+With $\tau=k^{-1/3}$ the terms inside the inner parentheses are
+$O(k^{14/15})$ and $O(k^{13/15})$. Dividing by $rL$ gives
+\[
+                |U|/L=O(1/c_k+k^{-1/15})=o(1).
+\]
+Thus both wrapped fractions tend to one. In this range the
+\Tr{Beyond}{angular estimate with empty reserve} applies as
+$r\to0$, without a bound on $c_k$. Its lower bound
+$w\ge A(p_h+p_v)-o(1)$ again yields $\liminf w\ge2A$.
+
+This proves \eqref{extra}. A packing with $n\le k^2$ wastes
+at least $2kr+r^2$. Taking the lesser of these two bounds,
+and the lesser of the grid and \eqref{upper} on the other side,
+proves the uniform formula for both orientation budgets.
+\end{proof}
+
+In particular the set of possible limits of normalized waste is
+the closed interval $[0,2A]$. For any $b$ in that interval take
+$r=(b/2)k^{-2/5}$. The upper end occurs even though no single
+fixed offset gives that value.
+
+\section{From waste to side length}\label{sides}
+
+\begin{proof}[Proof of Theorem~\ref{inverse}]
+Set $X=\sqrt n$ and $\rho=\lceil X\rceil-X$. The
+\prooflink{FourAngles/Trial}{trial side} in \cite{construction}
+gives, for $X\ge32\cdot512^{20}$,
+\[
+     s(n)\le\sfour(n)\le X+
+     A\frac{\rho^{2/5}}{X^{2/5}}+
+     14500\frac{\rho^{9/20}}{X^{9/20}}+
+     \frac{65}{X^{1/2}} .
+\]
+Indeed, if the trial side reaches the next integer the grid
+suffices. Otherwise the shortfall there is at most $\rho$,
+so the construction covers the required count. Both error
+terms are $o(X^{-2/5})$ uniformly in $\rho$.
+
+At a square the grid is exact. Otherwise write $k<X<k+1$ and
+$L=s(n)=k+r$, with $0<r\le1$. The preceding upper estimate gives
+$g=L-X=O(k^{-2/5})$. Apply \eqref{extra} to a packing at $L$.
+Since $L+X\le2(k+1)$,
+\[
+       2A(1-r)^{2/5}-o(1)
+       \le\frac{(L+X)g}{k^{3/5}}
+       \le2(1+1/k)k^{2/5}g .
+\]
+Now $\rho=1-r+g$. Subadditivity gives
+$\rho^{2/5}\le(1-r)^{2/5}+g^{2/5}$, and the last term tends
+uniformly to zero. As $X\ge k$, this yields
+$X^{2/5}g\ge A\rho^{2/5}-o(1)$. The same lower bound follows
+for the four-orientation problem by restriction.
+\end{proof}
+
+\subsection{Which step is largest?}
+
+For $1\le m=o(k)$ we have $\sqrt{k^2+m}-k=o(1)$, whence
+$\rho(k^2+m)\to1$. Thus
+\[
+       s(k^2+m)-\sqrt{k^2+m}\sim A k^{-2/5}.
+\]
+In particular, if $m/k^{3/5}\to b<\infty$, rationalizing the
+square root gives $k^{2/5}(s(k^2+m)-k)\to A+b/2$.
+
+For $k^2<n<(k+1)^2$ the ceiling of the area side is the same
+at $n$ and $n+1$, even on the last step. Hence the correction
+$A\rho^{2/5}n^{-1/5}$ decreases and
+\[
+  0\le s(n+1)-s(n)
+     \le \frac{1}{2k}+o(k^{-2/5})=o(k^{-2/5})
+\]
+uniformly. The first jump, of size $(A+o(1))k^{-2/5}$, is
+therefore eventually the unique largest in the row.
+
+\subsection{The first grid after which a target always holds}
+
+For $0<\alpha<2$ write $C_\alpha=A(1-\alpha/2)^{2/5}$.
+The area side for $k^2+\lfloor\alpha k\rfloor$ tiles equals
+$k+\alpha/2+O(k^{-1})$. Theorem~\ref{inverse} gives
+\[
+  s(k^2+\lfloor\alpha k\rfloor)-k-\alpha/2
+              =(C_\alpha+o(1))k^{-2/5}.
+\]
+Let $K=K_\alpha(d)$ be the least starting integer such that
+the left side is strictly below $d>0$ at every $k\ge K$.
+It exists and tends to infinity as $d\downarrow0$, since the
+left side tends to zero through positive values. The inequality
+holds at $K$ and fails at $K-1$. Consequently
+\[
+  C_\alpha+o(1)<dK^{2/5},\qquad
+  d(K-1)^{2/5}\le C_\alpha+o(1).
+\]
+We obtain $K_\alpha(d)\sim A^{5/2}(1-\alpha/2)d^{-5/2}$.
+This \prooflink{Row/StartingGrid}{last failure argument} needs
+no monotonicity in $k$.
+
+\section{When the correction itself tends to zero}\label{relative}
+
+In Theorem~\ref{inverse} the additive error can exceed the
+displayed correction when $\rho\to0$. The following refinement
+uses a construction whose number of orientations may grow.
+We state it for unrestricted packings.
+
+\begin{theorem}[Relative bounds, {\cite{library}}]\label{refined}
+Let $0\le r<1$ vary with $k$ and $\Delta=1-r$. Suppose
+$\Delta k^{3/7}\to\infty$. Write $G=2kr+r^2$ and $D=F(r)E$.
+For every $\varepsilon>0$, eventually
+\[
+      \min\{G,(1-\varepsilon)D\}\le W(k+r)
+           \le\min\{G,(1+\varepsilon)D\}.
+\]
+\end{theorem}
+
+The \prooflink{BelowInteger/Relative}{relative estimates} keep
+the grid term exact, including at $r=0$. For $r\le1/2$ the
+angular coefficient stays bounded below, so \eqref{extra} and
+\eqref{upper} suffice. For $r\ge1/2$ the following changes in
+the geometric estimates account for the range of the theorem.
+
+\paragraph{Lower bound.}
+Put $Q=2\Delta$ and $L=Qx^{30}$. Then
+\[
+        Qx^9=(QL^{3/7})^{7/10}\to\infty,\qquad
+        F(1/2)Qx^{18}=F(r)L^{3/5}.
+\]
+The squared tilt required along a typical line now scales with
+$Q$. The \prooflink{BelowInteger/ComparisonPairs}{common sample}
+retains at least $(1-10\sigma)Q$ on the selected lines for
+arbitrarily small fixed $\sigma>0$. The two directions still
+charge against a single waste budget. Dividing each
+\prooflink{BelowInteger/SpanEnergy}{span estimate} by $Q$
+recovers the half-integer comparison of \cite{sharp} on the
+scale $Qx^{18}$. This gives the
+\prooflink{BelowInteger/Extra}{lower bound for an extra tile}.
+The alternative $n\le k^2$ costs at least $G$.
+
+\paragraph{Upper bound.}
+Take $t=(12\sqrt2\Delta/L)^{1/10}$. Two bands of stacks with
+slope $t^4$ surround an upright grid. At each of their four
+ends a chain of blocks adjusts the tilt, with the last block
+clipped at the boundary. The
+\prooflink{BelowInteger/Construction}{block estimates} allow
+independent rounding in the two bands. In particular
+\[
+          (t^3/\Delta)^{10}=\frac{(12\sqrt2)^3}{\Delta^7 L^3}
+                        \longrightarrow0 .
+\]
+This is the rounding condition behind the exponent $3/7$.
+In units of $Lt^4$, the \prooflink{BelowInteger/Upper}{total
+cost} is at most $2+o(1)$ for the stacks and $4/3+o(1)$
+for their ends. Multiplication by $Lt^4$ gives
+$(1+o(1))F(r)L^{3/5}$. The grid remains available.
+
+\begin{corollary}\label{deletions}
+For nonsquare counts with $X=\sqrt n=k+a$, $0<a<1$, assume
+$\rho=1-a$ satisfies $\rho k^{3/7}\to\infty$. Then
+\[
+              s(n)-X\sim A\rho^{2/5}k^{-2/5}.
+\]
+In particular, if $1\le m\le2j-2$ and $m/j^{4/7}\to\infty$,
+\[
+  s(j^2-m)-\sqrt{j^2-m}
+        \sim \frac{10}{3}\left(\frac32\right)^{2/5}m^{2/5}j^{-4/5}.
+\]
+\end{corollary}
+
+\begin{proof}
+Put $h=A\rho^{2/5}k^{-2/5}$. Since $\rho^3 k^2\to\infty$,
+$h/\rho\to0$. For fixed $0<e<1$ consider the trial sides
+$L_\pm=X+(1\pm e)h$. Both have integer part $k$ eventually,
+and their shortfalls from $k+1$ are asymptotic to $\rho$.
+Consequently
+\[
+    F(L_\pm-k)E\sim2kh,\qquad
+    L_\pm^2-n\sim(1\pm e)2kh.
+\]
+At either trial the grid waste $L_\pm^2-k^2$ strictly exceeds
+$L_\pm^2-n$. Take $\varepsilon=e/2$ in Theorem~\ref{refined}.
+At $L_-$ both terms of the lower bound exceed the available
+waste. At $L_+$ the angular upper bound is below it. Thus
+$L_-<s(n)\le L_+$. Let $e$ decrease to zero.
+
+For the deletion statement $k=j-1$ and
+$\rho=m/(j+\sqrt{j^2-m})\sim m/(2j)$. Substituting gives
+the stated constant and range.
+\end{proof}
+
+The condition on $m$ comes from the estimates. The behavior
+at $m\asymp j^{4/7}$ remains open.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{construction} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/a-four-orientation-upper-bound-for-square-packing.pdf}{A four-orientation upper bound for square packing},
+working manuscript, 2026.
+\bibitem{sharp} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/sharp-waste-at-a-fixed-fractional-part.pdf}{Sharp waste at a fixed fractional part},
+working manuscript, 2026.
+\bibitem{daniel} E.~Daniel,
+\href{https://github.com/evand/square-packing/blob/dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532/notes/above-integer-lower-bounds-2026-12-13.md}{Lower bounds just above an integer},
+research note, 13 December 2026.
+\bibitem{grid} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/one-more-square-above-a-grid.pdf}{One more square above a grid},
+working manuscript, 2026.
+\bibitem{library} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/tree/main/SquarePacking/WastedSpace/Transition}{Square Packing, Lean proofs of the transition},
+2026. See also the
+\prooflink{Row}{uniform inverse laws},
+\prooflink{BelowInteger/Side}{relative side estimate}
+and \prooflink{BelowInteger/Deletions}{deletions}.
+\end{thebibliography}
+\end{document}

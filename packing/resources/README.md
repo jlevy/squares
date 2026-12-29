@@ -3160,6 +3160,43 @@ review.
   CheckForty.minimum_and_uniqueness, that Göbel’s packing is the only packing of 40 unit
   squares at side 4 + 2*sqrt(2), up to numbering (`T-583`, `V0/C0`, bead `think-ccbc`).
 
+- **[Karakuş sharp waste Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (SquarePacking/WastedSpace/Row.lean, papers/sharp-waste-at-a-fixed-fractional-part,
+  Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1491; ChatGPT and Codex
+  disclosed): reported Lean 4.36.0 proof that W(k + r) = 2 min{kr, A(1 - r)^(2/5)
+  k^(3/5)} + o(k^(3/5)) uniformly in 0 <= r <= 1, A = 10/3^(3/5), with its consequences.
+
+- **[Karakuş orientations Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (SquarePacking/WastedSpace/NonintegerOptima/ and the orientation modules, Apache-2.0
+  Lean and CC BY 4.0 papers, jlevy/squares#1492; ChatGPT and Codex disclosed): reported
+  Lean 4.36.0 proofs that for large n two orientations suffice for an optimum iff s(n)
+  is an integer and large noninteger optima need three inclinations, with sharp orders
+  by orientation count and W(L) <= 1800 L^(3/5) for every L > 0.
+
+- **[Karakuş first extra square Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (GridThreshold.lean, OrientationThreshold.lean, Finite/UniformGap.lean,
+  Transition.lean, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1493; ChatGPT and
+  Codex disclosed): reported Lean 4.36.0 proofs that s(k^2 + 1) - k = Theta(k^(-2/5))
+  with both bounds unconditional, the exact grid count on [k, k + c k^(-2/5)), s(k^2 +
+  m) - k = Theta(k^(-2/5) + m/k), and the coefficient A for m = o(k).
+
+- **[Karakuş simple lower bound 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (papers/a-simple-lower-bound-for-square-packing, CC BY 4.0, jlevy/squares#1494;
+  ChatGPT and Codex disclosed): reported s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k -
+  4)^2 + m)} for every n >= 36, dominating Hosono’s T-180, with a finite step on de
+  Winter’s 21.1936 cover.
+
+- **[Karakuş 229 lower bounds 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (verification/external/interpolation/, Apache-2.0, with Joost de Winter’s MIT
+  witnesses of #1461, jlevy/squares#1494; ChatGPT and Codex disclosed): reported 229
+  weak lower bounds from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893 by
+  whole-period extension and tapered interpolation of de Winter’s periodic covers.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

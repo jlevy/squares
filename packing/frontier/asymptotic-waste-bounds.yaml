@@ -1731,7 +1731,7 @@ pending_intake:
     source_ref: "Hakkush-07/square-packing@8be3389 (GridThreshold.lean; issue #1245 comment 1); later pin 6e51f3b4 (OrientationThreshold.lean)"
     bead: think-unl7
     issue: 1245
-    status_note: "Not yet reviewed or registered. At 8be3389 the upper bound assumes the O(x^{3/5}) waste estimate; the unconditional upper claim is in the later commit 6e51f3b4 (A-045)."
+    status_note: "Not yet reviewed. At 8be3389 the upper bound assumes the O(x^{3/5}) waste estimate; the unconditional upper claim is in the later commit 6e51f3b4 (A-045). On 28 December 2026 jlevy/squares#1493 reported both bounds unconditionally at 67b915fc4a47 (GridThreshold.lean, OrientationThreshold.lean, Finite/UniformGap.lean, Transition.lean), with s(k^2 + m) - sqrt(k^2 + m) = (A + o(1)) k^{-2/5} for m = o(k), as its answer to Q-015; retained on 29 December 2026 and not yet reviewed, the separate review that finding F5 of the 14 December review asks."
 
   - id: A-045
     actor: W
@@ -1742,7 +1742,7 @@ pending_intake:
     date: "2026-12-22"
     source_ref: "Hakkush-07/square-packing@6e51f3b4fa4dfd233ae5b3d99cdba45ed1c8ac5a (Orientations.lean, OrientationThreshold.lean)"
     bead: think-c2ve
-    status_note: "Not yet imported, reviewed or registered. If it holds, it supplies explicit constants for W_2(L) = O(L^{2/3}), W_3(L) = O(L^{3/5}), and the sharp unrestricted 3/5 exponent (Q-005, Q-021)."
+    status_note: "Not yet imported or reviewed. If it holds, it supplies explicit constants for W_2(L) = O(L^{2/3}), W_3(L) = O(L^{3/5}), and the sharp unrestricted 3/5 exponent (Q-005, Q-021). jlevy/squares#1492 restates these modules at the later pin 67b915fc4a47 with W_2(L) <= 5 L^{2/3} for every L >= 0 (A-048)."
 
   - id: A-046
     actor: c_star
@@ -1754,6 +1754,30 @@ pending_intake:
     source_ref: "Hakkush-07/square-packing@e00f2f5c7b7fa3924c8d628f318e2586b1ad5581"
     bead: think-c2ve
     status_note: "Read only from the commit log and diff summary on 24 December 2026; nothing imported, checked or run."
+
+  - id: A-047
+    actor: W
+    short_label: "Karakuş: sharp leading term of W between consecutive integers (pending review)"
+    claim: "Lean 4.36.0 claim that W(k + r) = 2 min{kr, A(1 - r)^{2/5} k^{3/5}} + o(k^{3/5}) uniformly for 0 <= r <= 1 with A = 10/3^{3/5} = 5.1728..., so W(k + r)/k^{3/5} -> 2A(1 - r)^{2/5} for fixed 0 < r < 1 (7.8405... at r = 1/2), the limit points of W(L)/L^{3/5} are exactly [0, 2A], s(k^2 + 1) - k ~ A k^{-2/5}, s(n) = sqrt n + A rho(n)^{2/5} n^{-1/5} + o(n^{-1/5}), and four orientations attain the sharp coefficient where three do not (SquarePacking/WastedSpace/Row.lean, SquarePacking/WastedSpace.lean)."
+    authors: [Hakan Karakuş]
+    contributors: [hakan-karakus]
+    date: "2026-12-28"
+    source_ref: "Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (jlevy/squares#1491)"
+    bead: think-5u5y
+    issue: 1491
+    status_note: "Retained on 29 December 2026; not yet reviewed or registered, and its Lean library not yet built here. If it holds, it answers Q-006."
+
+  - id: A-048
+    actor: W
+    short_label: "Karakuş: orientations needed at large optima and sharp orders by orientation count (pending review)"
+    claim: "Lean 4.36.0 claims that for all large n two orientations suffice for an optimum iff s(n) is an integer and every large noninteger optimum needs three distinct inclinations; that W^{(j)}(k + r) has order k^{2/3}, k^{3/5}, k^{3/5} and s^{(j)}(k^2 + 1) - k order k^{-1/3}, k^{-2/5}, k^{-2/5} for j = 2, 3, >= 4, strict-compression deletions order k^{1/2}, k^{2/5}, k^{3/8}, and W^{(1)}(k + r) = Theta_r(k); and W^{(2)}(L) <= 5 L^{2/3} for L >= 0 and W(L) <= W^{(3)}(L) <= 1800 L^{3/5} for L >= 2000^5, hence W(L) <= 1800 L^{3/5} for every L > 0 (SquarePacking/WastedSpace/NonintegerOptima/ and the orientation modules)."
+    authors: [Hakan Karakuş]
+    contributors: [hakan-karakus]
+    date: "2026-12-28"
+    source_ref: "Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (jlevy/squares#1492)"
+    bead: think-9mpy
+    issue: 1492
+    status_note: "Retained on 29 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Restates A-045's modules at a later pin; if it holds, it bears on Q-005 and Q-021."
 
   - id: A-033
     actor: W

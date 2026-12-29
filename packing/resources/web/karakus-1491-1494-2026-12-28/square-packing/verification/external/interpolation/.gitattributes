@@ -1,0 +1,3 @@
+# Preserve the bytes covered by the upstream SHA256SUMS, including CRLF witnesses.
+winter/** -text
+winter/witnesses/*.txt whitespace=cr-at-eol

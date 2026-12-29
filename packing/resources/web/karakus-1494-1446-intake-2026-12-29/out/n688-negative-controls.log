@@ -1,0 +1,20 @@
+# control side, 2026-12-29T02:34:40Z; witness SHA-256 b8448950adec6ea15b2f14bdb1d5c43263db4cc48af1b2a7d686859a06e4a6d6
+## Route 1
+{"id": "W-karakus-1446-n688-control-side", "verification_passed": false, "failures": [["container", "square 609 violates x<=s"]]}
+# route 1 exit 1
+## Route 2
+VERIFICATION FAILED: 688 squares, 236328 pairs
+  exact side: 2672688784323165600301/100000000000000000000
+  minimum pair gap: 9749936943623607511769044656563219110590098324186591/1000000000000000011703407621698033510236100000000000000000000
+  FAILURE: container penetration -62499260102833375722277552429611733759994783/62500000000000000012614897160956868192900000000000000000000
+# route 2 exit 1
+# control duplicate, 2026-12-29T02:36:59Z; witness SHA-256 d1d58a53cc4cd5eb216d52a8e4f0b45daa6228a2db41c64e29941f0307255fbe
+## Route 1
+{"id": "W-karakus-1446-n688-control-duplicate", "verification_passed": false, "failures": [["overlap", "squares 0 and 1 overlap"]]}
+# route 1 exit 1
+## Route 2
+VERIFICATION FAILED: 688 squares, 236328 pairs
+  exact side: 2672688784323165700301/100000000000000000000
+  minimum pair gap: -1
+  FAILURE: 1 overlapping pairs; worst exact gap -1
+# route 2 exit 1

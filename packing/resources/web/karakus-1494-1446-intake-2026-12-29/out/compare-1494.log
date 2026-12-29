@@ -1,0 +1,41 @@
+{
+ "rows": 229,
+ "verdicts": {
+  "improves": 229,
+  "ties": 0,
+  "below": 0
+ },
+ "issue_previous_is_record_best": 216,
+ "rows_where_b_n_exceeds_record": [
+  445,
+  531,
+  579,
+  844,
+  903,
+  1003,
+  1004,
+  1005,
+  1006,
+  1009,
+  1010,
+  1011
+ ],
+ "general_bound_nonsquares_36_1024": {
+  "exceeds_record": 40,
+  "ties_record": 130,
+  "below_record": 792
+ },
+ "against_t180_nonsquares_49_1024": {
+  "strict": 875,
+  "ties_by_gap": {
+   "3": 25,
+   "2": 25,
+   "1": 25
+  },
+  "below": [],
+  "least_margin": [
+   962,
+   "3.635e-4"
+  ]
+ }
+}
