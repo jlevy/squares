@@ -5,14 +5,14 @@ title: "Import Joost de Winter: light refinements of public Kaggle layouts at n 
 kind: task
 status: open
 priority: 2
-version: 3
+version: 4
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T08:37:03.334Z
-updated_at: 2026-12-29T18:50:31.788Z
+updated_at: 2026-12-29T22:24:42.126Z
 ---
 Issue 1281 (account JoostdeWinter, opened 2026-12-16T08:23:30Z, no comments at triage): "Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light refinements at 805, 911 and 980". Found by the sweep of lane t1278 (think-1mx0) at about 08:40Z; it was not in that lane's brief. Entered in result-requests.yaml with triage pending. Nothing fetched, checked or run.
 
@@ -44,3 +44,5 @@ Kind per count is not decided here.
 The review's receipts and Route 2 program are outside Git, so T-597 names only
 V-sqpack-verify as a verifier and the review's Controls table as its control record.
 The requests entry is recorded closed.
+
+2026-12-29 (coord-1225, lane BG, lane-bc-1229 63f7ef1738, slice 3, not yet on main): #1281's entry stays open with blocked: owner-decision naming the kind of each of T-597's three results (this bead), in place of lane AY's recorded close; the label blocked:owner-decision goes on #1281 after slice 3 merges. The reply draft (ay-reply-1281.md) says the issue stays open for that decision.

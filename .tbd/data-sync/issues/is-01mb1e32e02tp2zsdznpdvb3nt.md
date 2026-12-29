@@ -5,7 +5,7 @@ title: "Register the nine checked packings #1269 asks for (#1269, #1270, #1271, 
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-ay-1229
 labels:
   - result-import
@@ -13,7 +13,7 @@ dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-29T17:38:10.496Z
-updated_at: 2026-12-29T18:50:33.882Z
+updated_at: 2026-12-29T22:24:42.907Z
 started_at: 2026-12-29T17:38:15.575Z
 ---
 Joost de Winter's comment on #1269 (issuecomment-8183202001, 29 December 2026 10:58:19Z, to the owner) asks that the packings of nine issues, #1269, #1270, #1271, #1278, #1281, #1302, #1332, #1358 and #1362, which passed the project's exact checks between 15 and 23 December and wait for the batched n = 325..1024 partition upload (think-31o1), be registered as #1318 (T-556), #1367 (T-560) and #1395 (T-565) were on 28 December. Where a shorter packing is already registered (636, T-561; 707, T-564) the entry is recorded as superseded, and for #1278 the counts 735, 912 and 978 are left out as the author asked on 26 December.
@@ -42,3 +42,5 @@ Eight issues are recorded closed in result-requests.yaml (closed 2026-12-29), wi
 GitHub closing and the replies left to the coordinator after merge.
 #1278 stays open, blocked only on the credit line (think-8f45).
 Reply drafts are in /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ay-reply-<N>.md.
+
+2026-12-29 (coord-1225, lane BG, lane-bc-1229 63f7ef1738, slice 3): the eight entries lane AY recorded closed (#1269, #1270, #1271, #1281, #1302, #1332, #1358, #1362) are open again, as the convention leaves closes to stage 7: after slice 3 merges, stage 7 posts the nine replies, closes #1269, #1270, #1271, #1332, #1358 and #1362 on GitHub, labels #1281 and #1302 blocked:owner-decision, and a follow-up records the closes and replies. Slice 3 also carries lane BC's results.html lightening (think-onf6) and lane BE's four source cards; it is merged with PR 1504's head and opens after PR 1504 merges.

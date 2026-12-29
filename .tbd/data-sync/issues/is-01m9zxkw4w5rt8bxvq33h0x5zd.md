@@ -5,7 +5,7 @@ title: "Import Joost de Winter: upper bound at n = 373, side 19.800019930720 (12
 kind: task
 status: open
 priority: 2
-version: 4
+version: 5
 labels:
   - result-import
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: blocked
 hold_until: null
 created_at: 2026-12-16T17:15:19.068Z
-updated_at: 2026-12-29T18:50:30.705Z
+updated_at: 2026-12-29T22:24:41.334Z
 ---
 Import bead for jlevy/squares issue 1302 (JoostdeWinter, opened 2026-12-16T16:57:20Z, no comment when read), entered in packing/campaign/result-requests.yaml with triage pending by lane-t1302 on branch claude/intake-2026-12-16-triage-1302. Stage 4 blind review: think-zym8 (lane-r1302, branch claude/intake-2026-12-16-review-1302).
 
@@ -60,3 +60,5 @@ finder's statement and how the dataset and its 498-square packing's finder are c
 report order at 373.
 If the owner wants #1302 held for these, the coordinator should reopen the record entry
 with `blocked: owner-decision` before posting.
+
+2026-12-29 (coord-1225, lane BG, lane-bc-1229 63f7ef1738, slice 3, not yet on main): #1302's entry stays open with blocked: owner-decision naming this bead's four decisions (the credit line, the dataset's licence and retention, the kind under the exact-sides rule, report order at 373), in place of lane AY's recorded close; the label goes on #1302 after slice 3 merges. The reply draft (ay-reply-1302.md) lists them under Still open.
