@@ -65708,7 +65708,8 @@ issues:
   title: 's(1590) = 40: 1590 unit squares do not fit in a square with side below 40'
   author: JoostdeWinter
   opened: '2026-12-29'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -65729,7 +65730,7 @@ issues:
     k = 40 of T-548's reported s(k² − 9) = k (V0/C0, registered cases to 1360). Retained in
     de-winter-s1590-exact-2026-12-29 and registered at V0/C0 under owner decision A3 as
     T-590; nothing here has audited or run it.
-  read_through: '2026-12-29T13:36:52Z'
+  read_through: '2026-12-29T19:37:31Z'
   results:
   - key: n1590-exact-value-cell-segment-table
     claim: >-
@@ -65753,7 +65754,21 @@ issues:
   - think-9c2z
   - think-6uza
   answer_bead: think-9c2z
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1500#issuecomment-8197537149
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n1590-exact-value-cell-segment-table
+      id: T-590
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-6uza
+    - think-6y7b
   close_when: The record registers the result or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-9c2z, lane-at-1229,
@@ -65774,11 +65789,27 @@ issues:
     bounds at 1590. Changes.md
     says the logged run used a more permissive input guard for a range of sides than the
     packaged checker.
+
+    The project's final comment of 29 December 2026 (19:37:31Z, issuecomment-8197537149),
+    posted from the jlevy account after the deploy of e73b9c946a, the merge of pull
+    request 1503 (Pages deployment 8939997066, success 19:22:28Z; `check_published_site
+    --commit e73b9c946a` 11,525 of 11,525; t-590.html answers 200 at V0/C0);
+    read_through moves to it. The issue was closed as completed at 19:37:32Z, and the
+    entry's state follows. think-9c2z, the answer bead, closes only once the pull request
+    that records this close has merged; think-6uza stays open for the read, the replay and
+    the independent checker, which is the one think-6y7b owes for T-579.
+
+    The comment states T-590 at V0/C0, recorded and current, and names think-6uza and
+    think-6y7b. It asks nothing. It adds that the 21-minute repetition on one core the
+    README describes has no log in the folder, and that by Changes.md no log there is of
+    the packaged verify.c; and that s(k² − 10) = k for every k ≥ 40, which would rest on
+    T-590 with T-587 and T-555, is not registered as a result of its own.
 - number: 1501
   title: 'A square of side up to √(k² + 6) holds at most k² unit squares, for k = 6 to 31'
   author: JoostdeWinter
   opened: '2026-12-29'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -65797,7 +65828,7 @@ issues:
     de-winter-five-units-2026-12-29 and registered at V0/C0 under owner decision A3 as
     T-591 (rows 21 to 31) and T-592; nothing here has audited the engine or run the
     source's programs.
-  read_through: '2026-12-29T13:38:03Z'
+  read_through: '2026-12-29T19:37:33Z'
   results:
   - key: five-units-rows-21-to-31
     claim: >-
@@ -65865,7 +65896,29 @@ issues:
   - think-r58e
   - think-cq12
   answer_bead: think-r58e
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1501#issuecomment-8197537845
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: five-units-rows-21-to-31
+      id: T-591
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: lower-bounds-22-counts-442-to-965
+      id: T-592
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: five-units-rows-6-to-20
+    - result: capacity-k-plus-one-tenth
+    - result: fifteen-period-extensions-1001-to-1013
+    beads:
+    - think-cq12
   close_when: The import reply names T-591 and T-592 at V0/C0 and the bead that owns their review and replay.
   notes: >-
     Entered and registered on 29 December 2026 from the issue body (think-r58e,
@@ -65882,3 +65935,25 @@ issues:
     record before #1501 leaves 24 without the strict form, the issue's 24 less 627, 678
     and 731 (T-454) plus 1002, 1008 and 1013, where family.csv extends #1461's covers by 15
     whole periods beyond T-550's scope.
+
+    The project's final comment of 29 December 2026 (19:37:33Z, issuecomment-8197537845),
+    posted from the jlevy account after the deploy of e73b9c946a, the merge of pull
+    request 1503 (Pages deployment 8939997066, success 19:22:28Z; `check_published_site
+    --commit e73b9c946a` 11,525 of 11,525; t-591.html and t-592.html answer 200 at
+    V0/C0); read_through moves to it. The issue was closed as completed at 19:37:34Z, and
+    the entry's state follows. think-r58e, the answer bead, closes only once the pull
+    request that records this close has merged; think-cq12 stays open for the read of the
+    area engine, the replay of the 19 tables, the independent confirmation by the clean
+    room of #1246's review, and the totals of the three covers family.csv extends to
+    1002, 1008 and 1013.
+
+    The comment states T-591 and T-592 at V0/C0, recorded and current, names think-cq12,
+    and says why rows 6 to 20, P(k + 0.10) = k² and the 15-period extensions add nothing
+    registered. Two decisions it names are the owner's: whether T-591's registered scope
+    takes in rows 6 to 20, and whether to register the extensions' sides at 1001, 1002,
+    1007, 1008, 1012 and 1013, which exceed the record's lower bounds. It puts two
+    questions for information only, and says nothing waits on either, so neither is
+    recorded under awaiting_author: whether the 15-period extensions at 1001 to 1015 are
+    part of what #1461 claims or new here, and whether the logs of the one-core
+    repetition the README describes (no table above 158 seconds, 24 minutes in all),
+    which are not among the folder's 19, can be added for the replay to compare with.
