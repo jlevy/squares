@@ -8,7 +8,7 @@ repository: https://github.com/jlevy/squares
 entries:
 - id: intake-2026-12-29-de-winter-karakus-reported
   date: '2026-12-29'
-  title: 'Reported $s(58) = 8$, $s(93) = 10$, $s(217) = 15$, $s(952) = 31$ and $s(41)$ exactly, with 229 raised lower bounds and 23 verified packings'
+  title: 'Reported exact values at 41, 58, 93, 217 and 952, with 229 raised lower bounds and 23 verified packings (T-576 to T-585)'
   significance:
     score: 5
     rationale: >-

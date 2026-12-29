@@ -15,7 +15,7 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 <a id="changelog-entry-intake-2026-12-29-de-winter-karakus-reported"></a>
 
-#### Reported $s(58) = 8$, $s(93) = 10$, $s(217) = 15$, $s(952) = 31$ and $s(41)$ exactly, with 229 raised lower bounds and 23 verified packings
+#### Reported exact values at 41, 58, 93, 217 and 952, with 229 raised lower bounds and 23 verified packings (T-576 to T-585)
 
 Significance S5: Registers as reported, under owner decision A3, Joost de Winter&\#x27;s computer-assisted proofs of s(58) = 8, s(93) = 10, s(217) = 15 and s(952) = 31 (T-576 to T-579, S5) and that the known packing of 41 is optimal (T-580, S5), with Hakan Karakuş&\#x27;s 229 raised lower bounds (T-585, S4) and general lower bound (T-584, S3), FFMeat&\#x27;s uniqueness proof at 40 (T-583, S3) and 23 verified Kaggle packings (T-581, T-582).
 
