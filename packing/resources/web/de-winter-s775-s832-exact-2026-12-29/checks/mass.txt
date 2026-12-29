@@ -1,0 +1,66 @@
+side28.txt: sha256 e75bb066eeea3dc27119079b2a1f11595f9a8d3015998d59895d58fc1ad287b2, 1107845 bytes
+  header FINITE 28 24 4294967296 (d = 2^32); 336 x 336 area entries (101692 nonzero) and 14 line rows of 336; all unsigned, at most 16 d, quarter symmetric; ends in '# GPT-6.3 Astra'
+  A = 324451461035713, L = 3343274680350, Z = 234627473817
+  mass, rebuilt board = 479297586320905/618475290624 = 774.966427256
+  closed form (4A + 4q(2L - Z))/(q^2 d) equal: True
+  n - mass = 20763912695/618475290624 = 0.033572744150; K^2 - mass = 9.0335727441; mass < n: True
+  stated A = 324451461035713: agrees
+  stated L = 3343274680350: agrees
+  stated Z = 234627473817: agrees
+  stated mass = 479297586320905/618475290624: agrees
+  control, an asymmetric quarter: refused
+  control, another side in the header: refused
+  control, one trailing entry: refused
+  control, a signed entry: refused
+  control, another denominator, 2^31: refused
+  control, no attribution line: refused
+  control, another attribution line: refused
+  control, an entry after the attribution line: refused
+  control, the corner cell at 16 d, so mass >= n: refused
+  verdict: PASS
+side29.txt: sha256 1fbc0a08591959715f6fad3688b308f946ff9c4f2c2ef9f180b1f74f7215c129, 1169577 bytes
+  header FINITE 29 24 4294967296 (d = 2^32); 348 x 348 area entries (105574 nonzero) and 14 line rows of 348; all unsigned, at most 16 d, quarter symmetric; ends in '# GPT-6.3 Astra'
+  A = 351788420223188, L = 3390346585358, Z = 0
+  mass, rebuilt board = 128631264080093/154618822656 = 831.925000272
+  closed form (4A + 4q(2L - Z))/(q^2 d) equal: True
+  n - mass = 11596369699/154618822656 = 0.074999728363; K^2 - mass = 9.0749997284; mass < n: True
+  stated A = 351788420223188: agrees
+  stated L = 3390346585358: agrees
+  stated Z = 0: agrees
+  stated mass = 128631264080093/154618822656: agrees
+  control, an asymmetric quarter: refused
+  control, another side in the header: refused
+  control, one trailing entry: refused
+  control, a signed entry: refused
+  control, another denominator, 2^31: refused
+  control, no attribution line: refused
+  control, another attribution line: refused
+  control, an entry after the attribution line: refused
+  control, the corner cell at 16 d, so mass >= n: refused
+  verdict: PASS
+side30.txt: sha256 157217db95fe15d0d05eed024745e13d73785e5885e965e9ff1ecd8378007c62, 1279380 bytes
+  header FINITE 30 24 4294967296 (d = 2^32); 360 x 360 area entries (115623 nonzero) and 15 line rows of 360; all unsigned, at most 16 d, quarter symmetric
+  A = 384185956635747, L = 3593989227242, Z = 235292540200
+  mass, rebuilt board = 61227824286507/68719476736 = 890.982108635
+  closed form (4A + 4q(2L - Z))/(q^2 d) equal: True
+  n - mass = 1229485269/68719476736 = 0.017891365409; K^2 - mass = 9.0178913654; mass < n: True
+  stated mass = 61227824286507/68719476736: agrees
+  control, an asymmetric quarter: refused
+  control, another side in the header: refused
+  control, one trailing entry: refused
+  control, a signed entry: refused
+  control, the corner cell at 16 d, so mass >= n: refused
+  verdict: PASS
+table.txt: sha256 4ae9de134b18e24e439d5539912ad70dafdadec46cc9497f26b674fd027accb6, 1051244 bytes
+  header FINITE 31 24 16777216 (d = 2^24); 372 x 372 area entries (120390 nonzero) and 15 line rows of 372; all unsigned, at most 16 d, quarter symmetric
+  A = 1622766381175, L = 14107245149, Z = 0
+  mass, rebuilt board = 2299914148327/2415919104 = 951.983096006
+  closed form (4A + 4q(2L - Z))/(q^2 d) equal: True
+  n - mass = 40838681/2415919104 = 0.016903993570; K^2 - mass = 9.0169039936; mass < n: True
+  stated mass = 2299914148327/2415919104: agrees
+  control, an asymmetric quarter: refused
+  control, another side in the header: refused
+  control, one trailing entry: refused
+  control, a signed entry: refused
+  control, the corner cell at 16 d, so mass >= n: refused
+  verdict: PASS

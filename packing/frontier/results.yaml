@@ -76510,6 +76510,242 @@ results:
       Auditing verify.c's changes and replaying side41.txt with controls would promote T-587
       to V3/C3; an independent checker of the cell-and-segment format would add a second
       route.
+  - id: T-588
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(775) = 28`
+    claim: >-
+      Joost de Winter reports the exact optimality value s(775) = 28, the case k = 28 of
+      s(k^2 - 9) = k (29 December 2026, JoostdeWinter/square-packing, s775_s832_proof/, MIT
+      licence, jlevy/squares#1498), by a table of nonnegative weights on cells of side 1/24
+      and on segments of the lines x = j and y = j of total mass
+      479297586320905/618475290624 = 774.96643 < 775, giving every closed unit square in the
+      open 28 x 28 square mass at least 1, decided over 3,048,192 starting boxes by verify.c,
+      whose part from #include <stdint.h> to #ifndef NO_MAIN equals that of T-586's checker
+      byte for byte. With T-589, T-586, T-579 and T-548 the source states s(k^2 - 9) = k for
+      every k >= 28.
+
+
+      GPT-6.3 Astra is disclosed as performing the numerical search, producing the two
+      tables, adapting the verifier and preparing the proof under his direction, and Claude
+      Opus 5.6 as repeating both full checks with the same counts, computing the masses with
+      separate code and testing the checker with a separately written program, with asa.jp
+      credited for the covering method, the reference checker and the original starting
+      data, and the two tables, their complete checks and the optional faster replay stated
+      as new.
+
+
+      Checked here in exact arithmetic from the retained table: its format and its mass, and
+      the checker's identity with T-586's over the range the issue names. Nothing here has
+      audited verify.c, whose changes against verify31.c and asa.jp's checker no audit
+      covers, or replayed the table; registered immediately at V0/C0 under owner decision A3
+      beside T-543 (s(775) > 27.936310) and T-550 (s(775) >= 27.96).
+    scope:
+      n_values:
+      - 775
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: >-
+        S5: if verified, settles s(775) = 28 and, with T-589, T-586, T-579 and T-548,
+        extends the deficit-nine family s(k^2 - 9) = k to every k >= 28, one case below
+        T-589, as T-586 extended it to k >= 30; scored as T-586 is, since T-548, the family
+        it extends, is S5.
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-mpqw, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s775 s832 exact 2026-12-29]'
+      published: '2026-12-29'
+    evidence:
+    - E-de-winter-1498-s775-report
+    artifacts:
+    - packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md
+    - packing/resources/web/de-winter-s775-s832-exact-2026-12-29/checks/mass.txt
+    - packing/resources/web/de-winter-s775-s832-exact-2026-12-29/checks/checker-diffs.txt
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 audit of verify.c, which repeats T-586's checker byte for byte from #include
+        <stdint.h> to #ifndef NO_MAIN and differs outside that range in the sides it accepts,
+        the deficit's floor and the read of the table's attribution line, so the audit of
+        T-586's changes against verify31.c and asa.jp's verify_exact.c with
+        extend/SmallTilt.md, AllTilts.md, Arithmetic.md and CHECK24.md, and a local replay of
+        side28.txt with the source's ordinary build and controls (think-6uza).
+      rung: C3
+      link: think-6uza
+      estimated_cost:
+        cpu_hours: 0.19
+        cpu_hours_high: 0.46
+        basis: >-
+          The source's statements of 694.91 CPU-s on the AVX-512 path and 951.94 CPU-s on the
+          scalar path (s775_s832_proof/README.md, user and system time over four threads; its
+          logs hold only wall-clock seconds, 206 and 263), one path or both, not measured
+          here.
+        priced: '2026-12-29'
+    - what: >-
+        A second route beside C3, the maintained independent checker of asa.jp's
+        cell-and-segment format that think-6y7b owes for T-579, a W7 slice (think-6uza).
+      rung: C3
+      link: think-6uza
+      estimated_cost:
+        cpu_hours: 0.8
+        cpu_hours_high: 8.2
+        basis: >-
+          Estimated, not measured: think-6y7b's 1 to 10 CPU-hours at side 31, scaled by the
+          board's area to side 28.
+        priced: '2026-12-29'
+    notes: >-
+      Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner
+      decision A3 (think-mpqw, think-6uza); beyond the case corpus, so no case record
+      changes. The record's lower bounds at 775 were G-001's 27.854158..., T-180's
+      27.892290... (V3/C3), T-584's sqrt 780 = 27.928480... (V0/C0), T-543's 27.936310
+      (V3/C2) and T-550's 27.96 (V0/C0, from its source's bounds.csv), and no register entry
+      held an exact value there.
+
+
+      The source's derived statements are not registered apart: s(n) = 28 for 775 <= n <=
+      784 by monotonicity (G-006), and the family for every k >= 28, which rests on T-589,
+      T-586, T-579 and T-548, all at V0/C0. Of that range only 775 is new: s(776) = 28, the
+      case k = 28 of T-540's s(k^2 - 8) = k (V3/C2), already gave s(n) = 28 for 776 <= n <=
+      784 by G-006 and the grid. 777 is also in T-442's and T-443's scopes (V3/C3), and 778
+      to 783 are the k = 28 cases of the general statements of T-426 and T-427 (778), T-298
+      (779), T-081 (780), T-064 (781), T-086 (782) and T-084 (783), whose registered scopes
+      end at n <= 324.
+
+
+      G-007's border step takes s(775) = 28 down only to s(k^2 + 46) >= k + 1 for 23 <= k <=
+      26, at 575, 622, 671 and 722, which T-540's s(568), s(617), s(668) and s(721) give
+      with G-006, as the deficit-one, -three, -five and -seven statements also do (T-084,
+      T-064, T-298, and T-442 and T-443); it does not reach s(720) = 27, the next case down,
+      and takes it up only to s(832) <= 29, which the grid gives.
+
+
+      asa.jp's unmodified k^2 - 10 checker was run on the last start column of each board
+      only (column 13 of side 28, column 14 of side 29), which it accepted with no open box;
+      the folder holds no run of the other columns, and `Replay.md` says these runs
+      establish neither equality.
+    next_rung: >-
+      Auditing verify.c's changes, which T-586's audit covers but for the three changes in
+      `main` (the sides accepted, the deficit test and the attribution-line read), and
+      replaying side28.txt with controls would promote T-588 to V3/C3; an independent
+      checker of the cell-and-segment format would add a second route.
+  - id: T-589
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(832) = 29`
+    claim: >-
+      Joost de Winter reports the exact optimality value s(832) = 29, the case k = 29 of
+      s(k^2 - 9) = k (29 December 2026, JoostdeWinter/square-packing, s775_s832_proof/, MIT
+      licence, jlevy/squares#1498), by a table of nonnegative weights on cells of side 1/24
+      and on segments of the lines x = j and y = j of total mass
+      128631264080093/154618822656 = 831.92500 < 832, giving every closed unit square in the
+      open 29 x 29 square mass at least 1, decided over 3,499,200 starting boxes by verify.c,
+      the checker of T-588. With T-588, T-586, T-579 and T-548 the source states
+      s(k^2 - 9) = k for every k >= 28.
+
+
+      GPT-6.3 Astra is disclosed as performing the numerical search, producing the two
+      tables, adapting the verifier and preparing the proof under his direction, and Claude
+      Opus 5.6 as repeating both full checks with the same counts, computing the masses with
+      separate code and testing the checker with a separately written program, with asa.jp
+      credited for the covering method, the reference checker and the original starting
+      data, and the two tables, their complete checks and the optional faster replay stated
+      as new.
+
+
+      Checked here in exact arithmetic from the retained table: its format and its mass, and
+      the checker's identity with T-586's over the range the issue names. Nothing here has
+      audited verify.c or replayed the table; registered immediately at V0/C0 under owner
+      decision A3 beside T-543 (s(832) > 28.948510) and T-550 (s(832) >= 28.96).
+    scope:
+      n_values:
+      - 832
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: >-
+        S5: if verified, settles s(832) = 29 and, with T-586, T-579 and T-548, extends the
+        deficit-nine family s(k^2 - 9) = k to every k >= 29, and with T-588 to every k >= 28,
+        as T-586 extended it to k >= 30; scored as T-586 is, since T-548, the family it
+        extends, is S5.
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-mpqw, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s775 s832 exact 2026-12-29]'
+      published: '2026-12-29'
+    evidence:
+    - E-de-winter-1498-s832-report
+    artifacts:
+    - packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md
+    - packing/resources/web/de-winter-s775-s832-exact-2026-12-29/checks/mass.txt
+    - packing/resources/web/de-winter-s775-s832-exact-2026-12-29/checks/checker-diffs.txt
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 audit of verify.c, as for T-588, and a local replay of side29.txt with the
+        source's ordinary build and controls (think-6uza).
+      rung: C3
+      link: think-6uza
+      estimated_cost:
+        cpu_hours: 0.23
+        cpu_hours_high: 0.53
+        basis: >-
+          The source's statements of 817.40 CPU-s on the AVX-512 path (four threads) and
+          1,104.53 CPU-s on the scalar path (three threads) (s775_s832_proof/README.md, user
+          and system time over the threads; its logs hold only wall-clock seconds, 264 and
+          406), one path or both, not measured here.
+        priced: '2026-12-29'
+    - what: >-
+        A second route beside C3, the maintained independent checker of asa.jp's
+        cell-and-segment format that think-6y7b owes for T-579, a W7 slice (think-6uza).
+      rung: C3
+      link: think-6uza
+      estimated_cost:
+        cpu_hours: 0.9
+        cpu_hours_high: 8.8
+        basis: >-
+          Estimated, not measured: think-6y7b's 1 to 10 CPU-hours at side 31, scaled by the
+          board's area to side 29.
+        priced: '2026-12-29'
+    notes: >-
+      Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner
+      decision A3 (think-mpqw, think-6uza); beyond the case corpus, so no case record
+      changes. The record's lower bounds at 832 were G-001's 28.859301..., T-180's
+      28.896296... (V3/C3), T-584's sqrt 837 = 28.930952... (V0/C0), T-462's 28.9340142
+      (V3/C2), T-543's 28.948510 (V3/C2) and T-550's 28.96 (V0/C0, from its source's
+      bounds.csv), and no register entry held an exact value there.
+
+
+      The source's derived statements are not registered apart: s(n) = 29 for 832 <= n <=
+      841 by monotonicity (G-006), and the family for every k >= 29, which rests on T-586,
+      T-579 and T-548, all at V0/C0. Of that range only 832 is new: s(833) = 29, the case k
+      = 29 of T-540's s(k^2 - 8) = k (V3/C2), already gave s(n) = 29 for 833 <= n <= 841 by
+      G-006 and the grid. 834 is also in T-442's and T-443's scopes (V3/C3), and 835 to 840
+      are the k = 29 cases of the general statements of T-426 and T-427 (835), T-298 (836),
+      T-081 (837), T-064 (838), T-086 (839) and T-084 (840), whose registered scopes end at
+      n <= 324.
+
+
+      G-007's border step takes s(832) = 29 down only to s(k^2 + 48) >= k + 1 for 24 <= k <=
+      27, at 624, 673, 724 and 777, which T-540's s(617), s(668), s(721) and s(776) give
+      with G-006, as the deficit-one, -three, -five and -seven statements also do (T-084,
+      T-064, T-298, and T-442 and T-443), and up only to s(891) <= 30, which the grid gives.
+
+
+      asa.jp's unmodified k^2 - 10 checker was run on the last start column of each board
+      only (column 13 of side 28, column 14 of side 29), which it accepted with no open box;
+      the folder holds no run of the other columns, and `Replay.md` says these runs
+      establish neither equality.
+    next_rung: >-
+      Auditing verify.c's changes, as for T-588, and replaying side29.txt with controls would
+      promote T-589 to V3/C3; an independent checker of the cell-and-segment format would add
+      a second route.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

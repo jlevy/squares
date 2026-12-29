@@ -6,6 +6,37 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: intake-2026-12-29-de-winter-s891-s1671
+  date: '2026-12-29'
+  title: 'Reported exact values at 891 and 1671 (T-586, T-587)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and
+      checker, of s(891) = 30 (T-586, S5), which with T-579 and T-548 would give
+      s(k² − 9) = k for every k ≥ 30, and of s(1671) = 41 (T-587, S4), which with T-555
+      would give s(k² − 10) = k for every k ≥ 41. Both are unaudited, at V0/C0 under
+      owner decision A3.
+  topics: [optimality]
+  categories: [records]
+  pull_requests: [1499]
+  issues: [1496]
+  result_ids: [T-586, T-587]
+  summary: >-
+    Two reported proofs by [Joost de Winter](packing/contributors/people/joost-de-winter.md),
+    $s(891) = 30$ (`T-586`) and $s(1671) = 41$ (`T-587`). Each puts weight tables on cells
+    of side 1/24 and on grid-line segments, with exact mass below 891 and 1671, and is
+    checked by an adaptation of asa.jp’s exact checker. With `T-579`, `T-548` and `T-555`
+    they would extend $s(k^2 - 9) = k$ to every $k \ge 30$ and $s(k^2 - 10) = k$ to every
+    $k \ge 41$. Both are registered at `V0/C0` under decision A3; the audit and replay are
+    pending (`think-6uza`).
+  references:
+  - label: The exact value at 891 (T-586)
+    target: https://squaremath.org/result/t-586.html
+  - label: The exact value at 1671 (T-587)
+    target: https://squaremath.org/result/t-587.html
+  - label: The retained tables and checker at 891 and 1671
+    target: packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md
 - id: intake-2026-12-29-de-winter-karakus-reported
   date: '2026-12-29'
   title: 'Reported exact values at 41, 58, 93, 217 and 952, with 229 raised lower bounds and 23 verified packings (T-576 to T-585)'
@@ -4733,6 +4764,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1499
+  title: "Intake of #1496: register de Winter's s(891) = 30 and s(1671) = 41 as T-586 and T-587"
+  merged_at: '2026-12-29T13:37:15Z'
+  base_ref: main
+  merge_commit: 6cc935fb86e48cd28c7283a719caebcd56587584
 - number: 1497
   title: "Stage 7 for PR 1495: the thirteen replies, five closes and PR 1495's News item"
   merged_at: '2026-12-29T10:20:24Z'
@@ -5776,6 +5812,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1499
   - 1497
   - 1495
   - 1484

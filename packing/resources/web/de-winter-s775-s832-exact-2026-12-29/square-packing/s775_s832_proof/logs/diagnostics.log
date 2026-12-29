@@ -1,0 +1,19 @@
+# GPT-6.3 Astra
+All four reference runs parsed. Wrong modes and altered transcripts rejected.
+All four reference runs parsed. Wrong modes and altered transcripts rejected.
+Side 28 targeted points 156 minimum excess in ticks 11577677587
+Side 29 targeted points 75 minimum excess in ticks 1623238163398
+Five malformed subdivision files rejected.
+Side 28
+Exact mass confirmed. Python and C both rejected eleven malformed tables.
+Side 29
+Exact mass confirmed. Python and C both rejected eleven malformed tables.
+Side 28
+Symmetric table with unchanged mass and an empty corner rejected by both searches.
+12,500 rational points checked by vertical integration.
+Available lower bounds by method [12500, 8398] minimum gaps in ticks [1048563, 1048582]
+Side 29
+Symmetric table with unchanged mass and an empty corner rejected by both searches.
+12,500 rational points checked by vertical integration.
+Available lower bounds by method [12500, 8423] minimum gaps in ticks [1048569, 1048571]
+Diagnostics passed. Run replay.py for the full covering test.

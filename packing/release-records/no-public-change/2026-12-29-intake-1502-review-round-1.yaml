@@ -1,0 +1,47 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The round 1 review fixes of pull request 1502, lane AS's intake of jlevy/squares#1498
+  (lane-as-1229, think-mpqw, under think-sy2r and coord-1225). They change prose only, and
+  no rung, status, claim, case lane, house, drawing or n = 11 bound, and no paper's methods
+  or layout: in packing/frontier/results.yaml, T-588's and T-589's notes name T-540 with
+  G-006 for the neighbours and the border step's targets (finding B2 of review B), describe
+  the upstream checker's runs on the last start column of each board (B3), and T-588's
+  next_rung names the three changes in main (B5); in packing/campaign/result-requests.yaml,
+  #1496's notes say why its final comment puts no informational question and end with the
+  rungs it states (A3 of review A), and #1498's notes take B3's wording, both split into
+  paragraphs by topic; and packing/resources/bibliography.yaml's notes of the #1490, #1496
+  and #1498 keys say "reported to prove" (B7). On the tree at f15fe72644, whose
+  results.yaml and result-requests.yaml are those of 5a3ba8c988, the last data commit,
+  devtools.compare_paper_renders --baseline origin/main (6cc935fb86), once for each of
+  results.yaml, result-requests.yaml and bibliography.yaml, rendered each paper into empty
+  site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
+  from this tree and once with main's copy of the path swapped in. With result-requests.yaml
+  or bibliography.yaml swapped, all four papers are byte-identical across the three, the
+  explainer's 55 files and 43 for each of the others. With results.yaml swapped, the
+  optimality review, the threshold-bound review and the methods survey are byte-identical
+  across the three, and the explainer's 55 files are deterministic and differ from the
+  baseline only in its Markdown and HTML. Rendered again from this tree and with main's
+  results.yaml, result-requests.yaml, source-coverage.yaml and bibliography.yaml swapped
+  in, by the tool's own render and baseline_inputs, and diffed, the one difference in each
+  is the register count the explainer reads ("one of N results the framework has
+  registered so far"), 589 here and 587 on main, at one line each, as
+  2026-12-29-intake-1498-merge-main records. So the change is the live register count,
+  which follows the site's data and is not a revision of the paper. No PDF was printed;
+  each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and
+  v0.2.7.

@@ -85892,3 +85892,51 @@ evidence:
       table of mass 344487905059219/206158430208, recomputed exactly here, and verify.c, an
       adaptation of asa.jp's verify_exact.c by way of verify31.c whose changes no audit here
       covers; un-audited and un-replayed locally under A3 (think-6uza).
+  - id: E-de-winter-1498-s775-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 775
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s775 s832 exact 2026-12-29]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter's report in jlevy/squares#1498 (s775_s832_proof/ at 2b8a0ac8, MIT;
+      GPT-6.3 Astra and Claude Opus 5.6 disclosed) of s(775) = 28 by a cell-and-segment
+      table of mass 479297586320905/618475290624, recomputed exactly here, and verify.c,
+      whose lines from #include <stdint.h> to #ifndef NO_MAIN equal those of T-586's
+      checker byte for byte, as compared here; that checker's changes against asa.jp's
+      verify_exact.c no audit here covers; un-audited and un-replayed locally under A3
+      (think-6uza).
+  - id: E-de-winter-1498-s832-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 832
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s775 s832 exact 2026-12-29]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter's report in jlevy/squares#1498 (s775_s832_proof/ at 2b8a0ac8, MIT;
+      GPT-6.3 Astra and Claude Opus 5.6 disclosed) of s(832) = 29 by a cell-and-segment
+      table of mass 128631264080093/154618822656, recomputed exactly here, and verify.c,
+      whose lines from #include <stdint.h> to #ifndef NO_MAIN equal those of T-586's
+      checker byte for byte, as compared here; that checker's changes against asa.jp's
+      verify_exact.c no audit here covers; un-audited and un-replayed locally under A3
+      (think-6uza).

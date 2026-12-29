@@ -5791,35 +5791,49 @@ repositories:
       none of the four commits carries a report from outside the project that the record
       lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd7d18918c to cd97d3b5ae.
-  # The daily intake pass of 29 December 2026, lane AM (lane-am-1229, coord-1225, under the
-  # epic think-sy2r): JoostdeWinter/square-packing at 591f56ddbdb4, six commits of 28
-  # December past the 5aa5ddde read, by `git ls-remote` at 02:05Z on 29 December, read from
-  # a bare clone by `git log`, `git show --stat`, `git diff` and `git ls-tree`; nothing
-  # built or run.
+  # The daily intake pass of 29 December 2026 (coord-1225, under the epic think-sy2r):
+  # JoostdeWinter/square-packing at 2b8a0ac8d28a, eight commits past the 5aa5ddde read, in
+  # two reads. Lane AM (lane-am-1229) read the six of 28 December through 591f56ddbdb4, the
+  # head by `git ls-remote` at 02:05Z on 29 December. Lane AS (lane-as-1229) read the two
+  # of 29 December through 2b8a0ac8d28a, the head by `git ls-remote` at 10:55Z and 11:23Z.
+  # Each read from a bare clone by `git log`, `git show --stat`, `git diff` and `git
+  # ls-tree`; nothing built or run.
   - url: https://github.com/JoostdeWinter/square-packing
-    read_through: 591f56ddbdb416f62257b5b25cbd105a5f668aa9
+    read_through: 2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4
     read_on: '2026-12-29'
-    bead: think-pwx9
     note: >-
-      Six commits of 28 December past the 5aa5ddde read, each authored and committed by
-      Joost de Winter. ce10ef4 (06:41:26Z, "Add proofs of s(58) = 8, s(93) = 10 and s(217)
-      = 15", 28 files, 15,086 lines added) adds s58_proof/ and s93_s217_proof/; 3b869ec
-      (08:15:10Z) corrects Step 5 and clarifies Steps 4, 6 and 7 of s58_proof/PROOF.md;
-      fa7d921 (08:26:09Z) changes one sentence of s58_proof/README.md and a comment of
-      search/find_tree.cpp; c1e86ec (08:30:34Z) updates both READMEs. c1e86ec is the pin
-      of jlevy/squares#1485 and #1486, and the packet
-      de-winter-s58-s93-s217-selectors-2026-12-28 retains both folders at it (think-v6py,
-      think-pae0). 8acb498 (20:30:00Z, "Add a candidate proof of the exact side for 41
-      unit squares", 883 files, 54,348 lines added, eight Windows executables under
-      s41_proof/windows/ among them) adds s41_proof/, the candidate proof that s(41) =
-      6.926693094468802…, by 45 marks, which jlevy/squares#1489 reports; no packet
-      retains it, and think-pwx9, the import of #1489, owns it until one does. 591f56d
-      (21:41:15Z, "Add a candidate proof that 952 unit squares need side 31", the only one
-      of the six with a Co-Authored-By trailer, naming Claude Opus 5.6), the head, adds
-      s952_proof/, the proof of s(952) = 31 that jlevy/squares#1490 reports, which the
-      packet de-winter-s952-exact-2026-12-28 retains at that commit (think-4qxq). The root
-      README.md lines of ce10ef4 (ten), 8acb498 (four) and 591f56d (two) describe the
-      three folders and hold nothing to import of their own.
+      Eight commits past the 5aa5ddde read, six of 28 December and two of 29 December,
+      each authored and committed by Joost de Winter. ce10ef4 (06:41:26Z, "Add proofs of
+      s(58) = 8, s(93) = 10 and s(217) = 15", 28 files, 15,086 lines added) adds
+      s58_proof/ and s93_s217_proof/; 3b869ec (08:15:10Z) corrects Step 5 and clarifies
+      Steps 4, 6 and 7 of s58_proof/PROOF.md; fa7d921 (08:26:09Z) changes one sentence
+      of s58_proof/README.md and a comment of search/find_tree.cpp; c1e86ec (08:30:34Z)
+      updates both READMEs. c1e86ec is the pin of jlevy/squares#1485 and #1486, and the
+      packet de-winter-s58-s93-s217-selectors-2026-12-28 retains both folders at it
+      (think-v6py, think-pae0). 8acb498 (20:30:00Z, "Add a candidate proof of the exact
+      side for 41 unit squares", 883 files, 54,348 lines added, eight Windows
+      executables under s41_proof/windows/ among them) adds s41_proof/, the candidate
+      proof that s(41) = 6.926693094468802…, by 45 marks, which jlevy/squares#1489
+      reports and the packet de-winter-1489-s41-exact-2026-12-28 retains at that commit
+      (think-pwx9). 591f56d (21:41:15Z, "Add a candidate proof that 952 unit squares
+      need side 31", the only one of 28 December with a Co-Authored-By trailer, naming
+      Claude Opus 5.6) adds s952_proof/, the proof of s(952) = 31 that
+      jlevy/squares#1490 reports, which the packet de-winter-s952-exact-2026-12-28
+      retains at that commit (think-4qxq). The two commits of 29 December follow, and
+      nothing else, each with a Co-Authored-By trailer naming Claude Opus 5.6. 1dd4188
+      (07:33:53Z, "Add candidate proofs that 891 and 1671 unit squares need sides 30 and
+      41", 33 files, 3,529 lines added) adds s891_s1671_proof/, the proofs of s(891) =
+      30 and s(1671) = 41 that jlevy/squares#1496 reports, which the packet
+      de-winter-s891-s1671-exact-2026-12-29 retains at that commit (think-tqpp). 2b8a0ac
+      (09:48:23Z, "Add proofs of s(775) = 28 and s(832) = 29", 41 files, 4,550 lines
+      added), the head, adds s775_s832_proof/, the proofs of s(775) = 28 and s(832) = 29
+      that jlevy/squares#1498 reports, which the packet
+      de-winter-s775-s832-exact-2026-12-29 retains at that commit (think-mpqw). The root
+      README.md lines of ce10ef4 (ten), 8acb498 (four), 591f56d (two), 1dd4188 (two) and
+      2b8a0ac (two) describe the five folders and hold nothing to import of their own.
+      Every folder the eight commits add is retained, so the read names no bead. The
+      read through 1dd4188 that lane AR (lane-ar-1229) entered for #1496 is removed,
+      since this read covers that commit and every one before it.
   # The intake pass of 29 December 2026, lane lane-ap-1229 (think-sy2r).
   - url: https://github.com/Mira-Cult/math
     read_through: 6883e5d9a37eda94e4286991b659ff60e75d199d
@@ -5881,19 +5895,3 @@ repositories:
       revisions of seven earlier papers. Read by `git log`, `git diff --stat` from 5debee2
       to 67b915f, the abstracts of the new papers and the statements the issues link;
       nothing of the source ran.
-  # The intake pass of 29 December 2026, lane AR (lane-ar-1229, coord-1225, under the epic
-  # think-sy2r): JoostdeWinter/square-packing at 1dd41886ad8a, one commit past the 591f56d
-  # read, by `git ls-remote` at 08:46Z on 29 December, read from a bare clone by `git log`,
-  # `git show --stat` and `git ls-tree`; nothing built or run.
-  - url: https://github.com/JoostdeWinter/square-packing
-    read_through: 1dd41886ad8a6249396958e79bc7ecb7f724f611
-    read_on: '2026-12-29'
-    note: >-
-      One commit past the 591f56d read, authored and committed by Joost de Winter: 1dd4188
-      (07:33:53Z on 29 December 2026, "Add candidate proofs that 891 and 1671 unit squares
-      need sides 30 and 41", with a Co-Authored-By trailer naming Claude Opus 5.6), the
-      head, 33 files and 3,529 lines added. It adds s891_s1671_proof/, the proofs of s(891)
-      = 30 and s(1671) = 41 that jlevy/squares#1496 reports, which the packet
-      de-winter-s891-s1671-exact-2026-12-29 retains at that commit (think-tqpp). The root
-      README.md's two added lines describe the folder and hold nothing to import of their
-      own.

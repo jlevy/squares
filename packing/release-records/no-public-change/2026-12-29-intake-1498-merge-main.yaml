@@ -1,0 +1,42 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The pull request for lane AS's intake of jlevy/squares#1498 (lane-as-1229, think-mpqw,
+  under think-sy2r), after main took PR 1499 at 6cc935fb86. The branch's two earlier
+  records were measured against be2af2aa34, PR 1499's head then; this record re-measures
+  every paper input the branch changes against main. Since those records, the branch has
+  merged main at 6cc935fb86 and its stage 7 for PR 1499 has moved #1496's entry in
+  packing/campaign/result-requests.yaml to closed with its final reply; no rung, status,
+  claim, case lane, house, drawing or n = 11 bound changes, and no paper's methods or
+  layout. On the tree at 4871623c40, devtools.compare_paper_renders --baseline origin/main
+  (6cc935fb86), once for each of the three paths above, rendered each paper into empty
+  site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
+  from this tree and once with main's copy of the path swapped in. With
+  result-requests.yaml or source-coverage.yaml swapped, all four papers are byte-identical
+  across the three, the explainer's 55 files and 43 for each of the others. With
+  results.yaml swapped, the optimality review, the threshold-bound review and the methods
+  survey are byte-identical across the three, and the explainer's 55 files are
+  deterministic and differ from the baseline only in its Markdown and HTML. Rendered again
+  from this tree and with all three of main's paths swapped in, by the tool's own render
+  and baseline_inputs, and diffed, the one difference in each is the register count the
+  explainer reads ("one of N results the framework has registered so far"), 589 here and
+  587 on main, at one line each. So the change is the live register count, which follows
+  the site's data and is not a revision of the paper, as
+  2026-12-29-lane-as-1229-register-t588-t589 says. No PDF was printed; each prints from
+  that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
