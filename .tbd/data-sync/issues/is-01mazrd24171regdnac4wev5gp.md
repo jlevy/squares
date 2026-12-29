@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(93) = 10 and s(217) = 15 by directional-select
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.753Z
-updated_at: 2026-12-29T02:53:27.196Z
+updated_at: 2026-12-29T10:00:53.516Z
 started_at: 2026-12-29T02:00:12.696Z
 ---
 JoostdeWinter's computer-assisted proofs of s(93) = 10 (k = 10 of s(k^2-7) = k) and s(217) = 15 (k = 15 of s(k^2-8) = k), with the program of #1485.
@@ -45,3 +45,5 @@ Registered immediately at V0/C0 under owner decision A3 of 27 December (think-75
 - Packet: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/ (shared with think-v6py), at c1e86ec56c124257a32ed5da6a04dd1cafee2b07; data93.txt and data217.txt retained as gzip, tree93.bin and tree217.bin pinned by digest (OR-18). acquire_source --check: PACKET_MATCHES_ITS_CONTRACT.
 - Record: T-577 (s(93) = 10) and T-578 (s(217) = 15), optimality, V0/C0, S5, landed 2026-12-29; evidence E-de-winter-1486-s93-report and E-de-winter-1486-s217-report; n-093.md and n-217.md reported lanes to 10 and 15 (verified lanes T-438 and T-441 unchanged); requests entry #1486 at triage done. unfinished_confirmations: C2 on think-x5cg (0.08 to 1.0 and 0.06 to 0.7 CPU-h), C3 on think-x5cg (1 to 10 CPU-h estimated). T-577's claim names the T-549 consistency control at (k, c) = (10, 7).
 - Ack draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1486.md (names T-577 and T-578 at V0/C0).
+
+2026-12-29 (coord-1225, review A of PR 1497, finding A3): the owner items above are carried on the open bead think-ko1d, which holds them once this answer bead closes after PR 1497 merges.

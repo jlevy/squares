@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(41) = 6.92669309446880... exactly, the known p
 kind: task
 status: in_progress
 priority: 2
-version: 6
+version: 7
 delegate: lane-an-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.612Z
-updated_at: 2026-12-29T03:22:06.581Z
+updated_at: 2026-12-29T10:00:54.293Z
 started_at: 2026-12-29T02:00:13.440Z
 ---
 JoostdeWinter's candidate computer-assisted proof that the best known packing of 41 is optimal, 7 - L* a root of an irreducible degree-42 polynomial; folder s41_proof.
@@ -73,3 +73,5 @@ Validation: check_results fails only on id contiguity (T-576 to T-583 belong to 
 packing-validate --records and --edit: the only red steps are the id gap above, and for --edit, before npm ci in the worktree, the browser floor's missing node_modules; release impact passes with the record. Tests: test_acquire_source, test_retained_data, test_check_requests, test_intake_sweep (316 passed, 1 skipped, after the blocked-count update), and the count tests of test_validation_cli and test_n1024_validation_readiness (15 passed).
 
 2026-12-29 (coord-1225, integration): ids renumbered so the register stays contiguous after the lanes merged: T-584 is now T-580. The ids above are the integrated ones.
+
+2026-12-29 (coord-1225, review A of PR 1497, finding A3): the owner items above are carried on the open bead think-ko1d, which holds them once this answer bead closes after PR 1497 merges.

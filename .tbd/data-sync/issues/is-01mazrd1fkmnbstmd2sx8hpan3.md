@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(58) = 8 by a directional-selector table with p
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.099Z
-updated_at: 2026-12-29T02:53:24.890Z
+updated_at: 2026-12-29T10:00:52.763Z
 started_at: 2026-12-29T02:00:12.325Z
 ---
 JoostdeWinter's computer-assisted proof that s(58) = 8, the last open case of s(k^2-6) = k (k >= 6), folder s58_proof of JoostdeWinter/square-packing.
@@ -45,3 +45,5 @@ Registered immediately at V0/C0 under owner decision A3 of 27 December (think-75
 - Packet: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/ (shared with think-pae0), by devtools.acquire_source at c1e86ec56c124257a32ed5da6a04dd1cafee2b07, git tree 936eda4290cf; 27 files in the manifest, 23 retained (1,015,885 bytes; data93.txt and data217.txt as deterministic gzip), pinned only: tree58.bin, tree93.bin, tree217.bin (OR-18; a wrong tree fails the check) and s58_proof/PROOF.pdf. acquire_source --check: PACKET_MATCHES_ITS_CONTRACT. check_added_blobs --base origin/main --staged: PASS, 1,855,767 bytes as a thin pack.
 - Record: T-576 (s(58) = 8, optimality, V0/C0, S5, landed 2026-12-29), evidence E-de-winter-1485-s58-report, bibliography key [de Winter selectors 58 93 217 2026-12-28] (credit "de Winter after Karakus, Vachharajani", provisional, owner's), source-coverage de-winter-1485-1486-selectors-2026-12-28, n-058.md reported lane to 8 (reported_status proved, status open, verified lane T-441 unchanged), requests entry #1485 at triage done, watch read of JoostdeWinter/square-packing through 591f56d. unfinished_confirmations: C2 on think-x5cg (0.005 to 0.07 CPU-h by the source's receipts), C3 on think-x5cg (W7 checker, about 0.5 CPU-h estimated).
 - Ack draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1485.md (names T-576 at V0/C0).
+
+2026-12-29 (coord-1225, review A of PR 1497, finding A3): the owner items above are carried on the open bead think-ko1d, which holds them once this answer bead closes after PR 1497 merges.

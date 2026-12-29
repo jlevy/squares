@@ -5,7 +5,7 @@ title: "Import Hakan Karakus: two orientations suffice for a large optimum exact
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-aq-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:58.463Z
-updated_at: 2026-12-29T03:14:07.627Z
+updated_at: 2026-12-29T10:00:49.684Z
 started_at: 2026-12-29T02:00:15.354Z
 ---
 Hakkush-07's results on the number of orientations and inclinations an optimal packing needs, for all sufficiently large n.
@@ -36,3 +36,5 @@ Owner decisions (held): (a) as think-63jp (a): register modern asymptotic theore
 Acknowledgement draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1492.md (not posted).
 
 Correction, lane-aq-1229, 2026-12-29 (after the first records run). The ids above are superseded. check_source_coverage refuses a recent source a register entry cites without a finite coverage entry, and results.yaml, evidence.yaml and source-coverage.yaml hold finite scopes only (think-kqi1's two-register contract: A-rows hold theorem-wide statements, T-rows their finite projections). So the three asymptotic theorems are not registered: #1491 is pending intake A-047, #1492 is A-048, #1493 is A-032 (whose status note names the new revision); their evidence entries are withdrawn and result-requests.yaml marks each result not_registered, queued on its item bead (think-63jp, think-xmo2, think-6jqc). #1494's two finite results are registered as T-612 (general bound B(n), scoped to the 962 nonsquares 37..1023, formerly drafted as T-615) and T-613 (229 lower bounds, formerly T-616), V0/C0, evidence E-karakus-1494-simple-bound-report and E-karakus-1494-229-lower-report. Owner decision added: whether modern asymptotic theorems such as these get results.yaml entries at all (it needs think-kqi1's universal-scope design and a coverage representation for asymptotic sources). Lane head 21b4341dc4 plus the disposition commit; T-614, T-615 and T-616 are unused.
+
+2026-12-29 (coord-1225, integration of PR 1495, merged to main as dcbc2b22db): the ids above are the lanes'. On main, T-612 (general bound B(n)) is T-584 and T-613 (the 229 lower bounds) is T-585; T-612 to T-616 are not on main, and #1491 to #1493 are pending intake as A-047, A-048 and A-032, not registered.
