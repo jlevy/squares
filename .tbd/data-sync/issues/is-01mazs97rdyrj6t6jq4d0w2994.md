@@ -5,7 +5,7 @@ title: "Validate de Winter's s(952) = 31 (#1490), verify31.c and table.txt at 59
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-am-1229
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:15:18.029Z
-updated_at: 2026-12-29T02:15:24.953Z
+updated_at: 2026-12-29T02:53:45.996Z
 started_at: 2026-12-29T02:15:24.953Z
 ---
 Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead think-4qxq), a cell-and-segment covering table decided by verify31.c, an adaptation of asa.jp's exact checker, at JoostdeWinter/square-packing 591f56ddbdb416f62257b5b25cbd105a5f668aa9, s952_proof/. Opened by lane-am-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entry this serves lists it under `unfinished_confirmations`.
@@ -29,3 +29,7 @@ Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead thi
 - Depends on: none for (1) to (3); (4) is its own slice.
 - Done when: a review record under docs/project/reviews/ with receipts raises T-579 to V3/C2 (reproduced with the producer's code) or records a defect; the W7 checker's receipts raise it to C3.
 - Machine note: OpenMP over 16 start columns; about 22 minutes on one core, 8 minutes on nine threads; keep the overflow traps on; do not share the machine with a gate.
+
+## Notes
+
+2026-12-29 (lane-am-1229, commits 0445769382 and 15c416aed7 on branch lane-am-1229, not pushed): T-579 lists this bead under unfinished_confirmations (C2 replay, C3 W7 checker); packet packing/resources/web/de-winter-s952-exact-2026-12-28/ retains table.txt, verify31.c and the notes at 591f56d. Nothing run yet.

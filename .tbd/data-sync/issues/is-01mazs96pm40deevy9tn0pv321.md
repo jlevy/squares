@@ -5,7 +5,7 @@ title: "Validate de Winter's directional-selector tables: s(58) = 8 (#1485), s(9
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-am-1229
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:15:16.948Z
-updated_at: 2026-12-29T02:15:24.234Z
+updated_at: 2026-12-29T02:53:44.328Z
 started_at: 2026-12-29T02:15:24.234Z
 ---
 Validation of Joost de Winter's three directional-selector tables, s(58) = 8 (jlevy/squares#1485, import bead think-v6py) and s(93) = 10 and s(217) = 15 (jlevy/squares#1486, import bead think-pae0), all decided by one program, s58_proof/verify.cpp, at JoostdeWinter/square-packing c1e86ec56c124257a32ed5da6a04dd1cafee2b07. Opened by lane-am-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entries this serves list it under `unfinished_confirmations`.
@@ -29,3 +29,7 @@ Validation of Joost de Winter's three directional-selector tables, s(58) = 8 (jl
 - Depends on: none for (1) to (3); (4) is its own slice.
 - Done when: a review record under docs/project/reviews/ with receipts in a review packet raises T-576, T-577 and T-578 to V3/C2 (reproduced with the producer's code) or records a defect; the W7 checker's receipts raise them to C3.
 - Machine note: verify.cpp is multithreaded; one core is enough for 58, and 93 and 217 take about five minutes each on one core; the trap builds should not share the machine with a gate.
+
+## Notes
+
+2026-12-29 (lane-am-1229, commits 0445769382 and 15c416aed7 on branch lane-am-1229, not pushed): T-576, T-577 and T-578 list this bead under unfinished_confirmations (C2 replay, C3 W7 checker); packet packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/ retains the tables and verify.cpp at c1e86ec, with the three trees pinned by digest (fetch them at the pin for the replay). Nothing run yet.
