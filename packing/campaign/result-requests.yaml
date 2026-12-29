@@ -65489,8 +65489,8 @@ issues:
     wall-clock seconds; the CPU seconds are the README's), and confirm the issue's claim
     about the checker: lines 46 to 602 of verify.c equal lines 42 to 598 of #1496's
     verify.c byte for byte, and outside them the ordinary build differs in the sides it
-    accepts, the deficit's floor required to be 9 and the read of the tables' attribution
-    line, with an optional guided build besides.
+    accepts, the greatest integer strictly below the deficit, required to be 9, and the
+    read of the tables' attribution line, with an optional guided build besides.
 
     asa.jp's unmodified checker was run on the last start column of each board only
     (column 13 of side 28, column 14 of side 29), which it accepted with no open box; the
@@ -65532,9 +65532,13 @@ issues:
     s1590_proof of JoostdeWinter/square-packing (pinned here at
     07982abaf876930b0223a467ea08da125f794533, MIT). GPT-6.3 Astra is disclosed as doing
     the new work, and Claude Opus 5.6 as repeating the full check with the same counts and
-    testing the table with a separately written program. Main holds s(1590) >
-    39.953073 (T-543's general bound, V3/C2) and no exact value at 1590; every count from
-    1591 to 1600 is already exact in the record. Retained in
+    testing the table with a separately written program. No entry's scope held 1590
+    before T-590; the largest bound the general statements give there is s(1590) >
+    39.953073, the case k = 40, j = 2 of T-543's bound for s(k² − 8 − j) (V3/C2), whose
+    registered scope ends at 1015. No entry's scope holds any count from 1591 to 1600:
+    s(1592) = 40 is the case k = 40 of T-540's s(k² − 8) = k (V3/C2, registered cases to
+    1016), which with G-006 and the grid gives 1592 to 1600, and s(1591) = 40 the case
+    k = 40 of T-548's reported s(k² − 9) = k (V0/C0, registered cases to 1360). Retained in
     de-winter-s1590-exact-2026-12-29 and registered at V0/C0 under owner decision A3 as
     T-590; nothing here has audited or run it.
   read_through: '2026-12-29T13:36:52Z'
@@ -65577,8 +65581,9 @@ issues:
     prose (its rows hold whole wall-clock seconds, its shell timing real 39m1.588s and
     user 47m1.626s with sys 0m11.703s), confirm the issue's claim about the checker:
     lines 42 to 598 of verify.c equal those of #1496's verify.c byte for byte, and
-    outside them the two differ in two statements of main, the side 40 and the deficit's
-    floor required to be 10, and evaluate the record's lower bounds at 1590. Changes.md
+    outside them the two differ in two statements of main, the side 40 and the greatest
+    integer strictly below the deficit, required to be 10, and evaluate the record's lower
+    bounds at 1590. Changes.md
     says the logged run used a more permissive input guard for a range of sides than the
     packaged checker.
 - number: 1501

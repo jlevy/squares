@@ -69,7 +69,7 @@ and requires every such square to have mass at least 1:
 
 | $K$ | $n$ | Total mass | $n$ less the mass | Starting boxes | Unresolved |
 | ---: | ---: | --- | ---: | ---: | ---: |
-| 40 | 1590 | $54631577338267/34359738368 = 1589.988164437\ldots$ | $406666853/34359738368 = 0.011835563142$ | 6,220,800 | 0 |
+| 40 | 1590 | $54631577338267/34359738368 = 1589.988164436\ldots$ | $406666853/34359738368 = 0.011835563142$ | 6,220,800 | 0 |
 
 So 1590 squares do not fit below side 40. `verify.c` decides the covering in integer
 arithmetic over $480^2$ pairs of unit coordinate intervals and 27 intervals of width 1/64
@@ -85,6 +85,9 @@ column loop started), 2,341 at the last, and after the run it holds a shell’s 
 The log does not say how many threads ran.
 The issue gives “20 to 50 minutes of processor time” for the replay, and the README’s
 21-minute single-core repeat has no log here.
+The log is not the launcher’s output: it has no `M =` line and no `PASS.` line, which
+`replay.py` prints, and ends in a shell’s timing, so the flags its program was built
+with, the overflow and shift traps included, are not recorded.
 
 `Changes.md` says the run of `search-replay.log` “used a more permissive input guard for
 a range of sides”, while the packaged `verify.c` restricts the side and the deficit, with
@@ -163,11 +166,12 @@ source. They decide the premises below and nothing about the covering.
   reports each as a prefix the check must refuse, and refused, and exits 1 if it does
   not refuse both. Outside the range, against #1496’s checker GNU `diff` counts 2 lines removed and 2
   added, both in `main`, and the header comment is the same; with comments stripped the
-  two statements are the side, 40 in place of 30 or 41, and the deficit’s floor, required
-  to equal 10 in place of at least 9 or 10. Against #1498’s it counts 32 removed and 7
-  added (12 changed lines in the header comment, 27 in `main`); the ordinary builds
-  differ in the side, 40 in place of 28 or 29, and the floor, 10 in place of 9, with no
-  read of an attribution line, and this checker has no guided build.
+  two statements are the side, 40 in place of 30 or 41, and the greatest integer
+  strictly below the deficit, required to equal 10 in place of at least 9 or 10. Against
+  #1498’s it counts 32 removed and 7 added (12 changed lines in the header comment, 27
+  in `main`); the ordinary builds differ in the side, 40 in place of 28 or 29, and that
+  integer, 10 in place of 9, with no read of an attribution line, and this checker has
+  no guided build.
 - [`checks/neighbours.py`](checks/neighbours.py) ([output](checks/neighbours.txt)): the
   lower bounds the record’s general entries state at 1590, evaluated from their stated
   formulas and from T-180’s certified lines as retained in the packet

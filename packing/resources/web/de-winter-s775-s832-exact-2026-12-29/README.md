@@ -100,11 +100,12 @@ and 102.60 wall-seconds, the same counts) and of an optional guided build.
 `Changes.md` says the geometric bounds, the arithmetic constants, the subdivision and
 the acceptance test of the #1496 checker are unchanged, from a copy with SHA-256
 `d14e0de2…`, which is the `verify.c` the #1496 packet retains.
-New are the two tables, the restriction to $K = 28$ or 29 with the deficit’s floor
-equal to 9, the attribution line, and the guided build: compiled with `-DQ24_GUIDED` it
-reads recorded subdivision directions through `guidance.h` and sends every terminal box
-to the ordinary test. The directions are not in the folder, the launcher uses them only
-when a folder `splits/` exists, and no claim here rests on them.
+New are the two tables, the restriction to $K = 28$ or 29 with the greatest integer
+strictly below the deficit equal to 9, the attribution line, and the guided build:
+compiled with `-DQ24_GUIDED` it reads recorded subdivision directions through
+`guidance.h` and sends every terminal box to the ordinary test. The directions are not
+in the folder, the launcher uses them only when a folder `splits/` exists, and no claim
+here rests on them.
 asa.jp’s unmodified $k^2 - 10$ checker was run on the last start column of each board
 only (column 13 of side 28, column 14 of side 29; `logs/upstream28.log`,
 `logs/upstream29.log`), which it accepted with no open box; the folder holds no run of
@@ -171,9 +172,10 @@ source. They decide the premises below and nothing about the covering.
   range GNU `diff` counts 7 lines removed and 32 added (12 changed lines in the header
   comment, 27 in `main`). With comments stripped, the ordinary build makes three
   changes in `main`: the sides accepted (28 and 29 in place of 30 and 41), the deficit
-  test (the deficit’s floor required to equal 9 in place of at least 9 or 10) and the
-  attribution-line read. The guided build adds `#include "guidance.h"` and five more
-  statement runs that read the directions and call `guided_search`.
+  test (the greatest integer strictly below the deficit required to equal 9 in place
+  of at least 9 or 10) and the attribution-line read. The guided build adds
+  `#include "guidance.h"` and five more statement runs that read the directions and
+  call `guided_search`.
 
 Run from `packing/` as
 `.venv/bin/python -I resources/web/de-winter-s775-s832-exact-2026-12-29/checks/mass.py TABLE K N ...`,

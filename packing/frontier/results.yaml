@@ -76569,11 +76569,12 @@ results:
     unfinished_confirmations:
     - what: >-
         Stage 4 audit of verify.c, which repeats T-586's checker byte for byte from #include
-        <stdint.h> to #ifndef NO_MAIN and differs outside that range in the sides it accepts,
-        the deficit's floor and the read of the table's attribution line, so the audit of
-        T-586's changes against verify31.c and asa.jp's verify_exact.c with
-        extend/SmallTilt.md, AllTilts.md, Arithmetic.md and CHECK24.md, and a local replay of
-        side28.txt with the source's ordinary build and controls (think-6uza).
+        <stdint.h> to #ifndef NO_MAIN and differs outside that range in the sides it
+        accepts, the greatest integer strictly below the deficit and the read of the table's
+        attribution line, so the audit of T-586's changes against verify31.c and asa.jp's
+        verify_exact.c with extend/SmallTilt.md, AllTilts.md, Arithmetic.md and CHECK24.md,
+        and a local replay of side28.txt with the source's ordinary build and controls
+        (think-6uza).
       rung: C3
       link: think-6uza
       estimated_cost:
@@ -76775,7 +76776,8 @@ results:
       Checked here in exact arithmetic from the retained table: its format and its mass, and
       the checker's identity with T-586's over the range the issue names. Nothing here has
       audited verify.c or replayed the table; registered immediately at V0/C0 under owner
-      decision A3 beside T-543 (s(1590) > 39.953073).
+      decision A3 beside T-543's general bound, which gives s(1590) > 39.953073 beyond its
+      registered scope (to 1015).
     scope:
       n_values:
       - 1590
@@ -76806,11 +76808,11 @@ results:
     - what: >-
         Stage 4 audit of verify.c, which repeats T-586's checker byte for byte from #include
         <stdint.h> to #ifndef NO_MAIN and differs outside that range in two statements of
-        main, the side it accepts and the deficit's floor, so the audit of T-586's changes
-        against verify31.c and asa.jp's verify_exact.c with extend/SmallTilt.md,
-        AllTilts.md, Arithmetic.md and CHECK24.md, and a local replay of side40.txt with the
-        source's packaged program and controls, which no log records, since the logged run
-        used a more permissive input guard (think-6uza).
+        main, the side it accepts and the greatest integer strictly below the deficit, so
+        the audit of T-586's changes against verify31.c and asa.jp's verify_exact.c with
+        extend/SmallTilt.md, AllTilts.md, Arithmetic.md and CHECK24.md, and a local replay
+        of side40.txt with the source's packaged program and controls, which no retained
+        log records, since the logged run used a more permissive input guard (think-6uza).
       rung: C3
       link: think-6uza
       estimated_cost:
