@@ -26,7 +26,7 @@ those of the same checker for #1496. What code written here checked is under
 | Retrieved | 2026-12-29T10:55Z: a bare clone and a checkout of the pin |
 | Licence | MIT, copyright (c) 2026 Joost de Winter, the root `LICENSE`; the folder has none of its own. `verify.c` adapts asa.jp’s checker and keeps asa.jp’s MIT notice, which `rigorous/LICENSE-asa.txt` repeats |
 | Pinned subtree | 41 files, 3,026,249 bytes, each by SHA-256 in [`acquisition/upstream-subtree.sha256`](acquisition/upstream-subtree.sha256) |
-| Retained here | 39 files, 2,509,735 bytes as published, byte-identical under [`square-packing/`](square-packing/) |
+| Retained here | 40 files, 3,025,177 bytes as published, byte-identical under [`square-packing/`](square-packing/) |
 | Request | [#1498](https://github.com/jlevy/squares/issues/1498), opened by the author at 09:59:52Z on 2026-12-29 |
 
 Every one of the 39 lines of the folder’s `SHA256SUMS` passes, and it lists every file
@@ -114,17 +114,18 @@ $s(k^2 - 9) = k$ for every $k \ge 28$.
 
 ## What Is Retained
 
-Of the 41 files in the manifest, 39 are retained byte-identical at their upstream paths:
-the README, `Changes.md`, `Replay.md`, `Search.md`, `SHA256SUMS`, the four notes under
-`extend/`, `rigorous/CORE-PROOF.md` and `rigorous/LICENSE-asa.txt`, the fourteen logs,
-`replay.py`, `replay.cmd` and `reference.py`, the two tables, `verify.c`, `guidance.h`
-and the seven files under `tests/`. Two are **pinned by digest only**:
-
-- `s775_s832_proof/SquareMath-775-832.pdf` (515,442 bytes, five pages), the proof note
-  that the source’s README says to start with. No source text of it is published.
-- The root `LICENSE`, byte-identical to the copy the packet
-  [`de-winter-s952-exact-2026-12-28`](../de-winter-s952-exact-2026-12-28/) retains; its
-  basis, the MIT licence stated above, is this packet’s too.
+Of the 41 files in the manifest, 40 are retained byte-identical at their upstream paths:
+the README, `SquareMath-775-832.pdf`, `Changes.md`, `Replay.md`, `Search.md`,
+`SHA256SUMS`, the four notes under `extend/`, `rigorous/CORE-PROOF.md` and
+`rigorous/LICENSE-asa.txt`, the fourteen logs, `replay.py`, `replay.cmd` and
+`reference.py`, the two tables, `verify.c`, `guidance.h` and the seven files under
+`tests/`. The PDF (515,442 bytes, five pages) is the proof note that the source’s README
+says to start with, and no source text of it is published, so it is retained, as
+#1496’s `Proof.pdf` is (finding A4 of review A of PR 1499). It was first pinned by digest
+only and was fetched at the pin at 14:18Z with the digest the manifest had recorded. One
+is **pinned by digest only**: the root `LICENSE`, byte-identical to the copy the packet
+[`de-winter-s952-exact-2026-12-28`](../de-winter-s952-exact-2026-12-28/) retains; its
+basis, the MIT licence stated above, is this packet’s too.
 
 ## Checks Made Here
 
