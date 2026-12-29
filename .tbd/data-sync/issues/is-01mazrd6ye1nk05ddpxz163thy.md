@@ -5,7 +5,7 @@ title: "Import Hakan Karakus: a lower bound for s(n) at every n >= 36 that domin
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-aq-1229
 labels:
   - intake
@@ -14,9 +14,25 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:59.694Z
-updated_at: 2026-12-29T02:00:16.079Z
+updated_at: 2026-12-29T02:54:04.885Z
 started_at: 2026-12-29T02:00:16.079Z
 ---
 Hakkush-07's three-term general lower bound and 229 improvements from the periodic covers of #1461, at source revision 67b915fc4a47.
 
 Issue: https://github.com/jlevy/squares/issues/1494, opened 28 December 2026 (UTC; #1494 on 29 December). Stage 1 owed (packing/campaign/result-import.md, Stage 1: Triage): pin the source, list every claim, map each to the register, price the validation, and draft the acknowledgement; then stages 2 and 3 where the validation fits the pass cap (no CPU-hour replay) and needs no owner decision.
+
+## Notes
+
+lane-aq-1229, 2026-12-29 (29 December intake pass, think-sy2r). Stage 1 to 3 for jlevy/squares#1494 (opened 2026-12-29T00:08:34Z, no comment, no label when read).
+
+Source pinned: Hakkush-07/square-packing 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (committed 2026-12-28T22:39:27Z, "wasted space leading order term and many more important findings", the head when fetched at 02:09Z; one commit past the 5debee2 read on think-kp2d). Retained as packing/resources/web/karakus-1491-1494-2026-12-28/ by devtools.acquire_source (136 files, 3,387,498 bytes; 14 PDFs pinned by digest; the rest of the 2,904-file tree pinned by the commit). Licences: Apache-2.0 Lean and code, CC BY 4.0 papers and docs; de Winter's interpolation witnesses MIT. AI disclosure: ChatGPT for the arguments, Codex for the Lean formalization (and per issue, computations and the issue text). Producer CI run 52400983798 not readable from this session (HTTP 403); not used. Nothing of the source ran.
+
+Claims, each mapped: (1) B(n) = min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)} <= s(n) for every n >= 36 (paper a-simple-lower-bound-for-square-packing; dominates Hosono T-180; uses de Winter's 21.1936 cover for 442 <= n <= 446 per the paper, the five-unit and k^{3/8} papers of the same commit, and a 423-pair finite step); (2) 229 weak lower bounds from s(315) to s(1014) by whole-period extension and tapered interpolation of de Winter's #1461 covers (T-550). Who else holds each value: T-180 (Hosono), T-440/T-454 (corollaries), T-543 (1014), T-550 (de Winter, 673 counts), #1290's unregistered values (de Winter), case lanes.
+
+Checked here (exact, retained in packing/resources/web/karakus-1494-1446-intake-2026-12-29/, programs/compare_1494.py, 4.0 s): 229 of 229 proposed values exceed the record's best lower bound at their count; 216 equal the issue's "previous"; the other 13 (445, 531, 579, 844, 903, 1003 to 1006, 1009 to 1011, 1014) exceed a record value smaller than the issue's previous (#1290 unregistered values, T-454's s(628) > 25.174, #1461's whole-period extension). B(n) against T-180's floor over the 950 nonsquares 49..1024: 875 strict (least margin 3.635e-4 at 962), 75 ties, 25 each at (k + 1)^2 - n = 1, 2, 3; none below, as the issue states. B(n) against the record over nonsquares 36..1024: exceeds at 40 counts (442 to 1016, all beyond the case corpus), ties 130, below 792. de Winter's 62 witnesses as vendored match his SHA256SUMS at d195a287 (64 matched, 0 mismatched).
+
+Registered: T-615 (lower-bound, scope the 962 nonsquares 37..1023 within the record horizon, V0/C0, S3 drafted), T-616 (lower-bound, n_values the 229 counts, V0/C0, S4 drafted), evidence E-karakus-1494-simple-bound-report and E-karakus-1494-229-lower-report, coverage karakus-1494-simple-bound-2026-12-28 and karakus-1494-229-lower-2026-12-28, bibliography '[Karakuş simple lower bound 2026-12-28]' (credit "Karakus after de Winter, Hosono") and '[Karakuş 229 lower bounds 2026-12-28]' (credit "Karakus after de Winter"). Case records unchanged (n-315.md stays at T-535's lanes), as T-550 did. Requests entry #1494 at triage done. Review bead think-t61q; validation think-qhng (clean-room recomputation of the 423 pairs and the 229 values, about 0.5 CPU-hour, claimed by lane-aq-1229 and not run in this pass).
+
+Owner decisions (held): (a) credit for T-616, Karakuş after de Winter or joint, since the values are de Winter's covers extended; (b) whether T-615's scope should run past 1024 (the theorem holds for all n >= 36); (c) the two input papers on think-mbrl, imported or read; (d) case adoption after a replay.
+
+Acknowledgement draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1494.md (not posted).
