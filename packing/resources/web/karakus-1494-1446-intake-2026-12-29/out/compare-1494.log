@@ -5,10 +5,8 @@
   "ties": 0,
   "below": 0
  },
- "issue_previous_is_record_best": 216,
+ "issue_previous_is_record_best": 217,
  "rows_where_b_n_exceeds_record": [
-  531,
-  579,
   844,
   903,
   1003,
@@ -20,9 +18,9 @@
   1011
  ],
  "general_bound_nonsquares_36_1024": {
-  "exceeds_record": 35,
+  "exceeds_record": 30,
   "ties_record": 130,
-  "below_record": 797
+  "below_record": 802
  },
  "against_t180_nonsquares_49_1024": {
   "strict": 875,

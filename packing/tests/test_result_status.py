@@ -708,7 +708,7 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         # Karakuş's general lower bound B(n) (T-584, #1494, 29 December 2026) reads as
         # superseded from registration because the standing view reads only the corpus
         # counts of a scope that includes any, and at each of them, 37 to 324, the record
-        # holds an equal or stronger lower bound. Its 35 strict improvements, 442 to 1013,
+        # holds an equal or stronger lower bound. Its 30 strict improvements, 442 to 1013,
         # lie beyond the corpus, which the view does not read for such a scope; whether a
         # straddling scope should read as current best there is think-9shf.
         "T-584",

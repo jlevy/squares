@@ -64830,11 +64830,12 @@ issues:
     Entered and registered on 29 December 2026 by lane-aq-1229 (think-p7to, under
     think-sy2r); no comment and no label when read. Same packet as #1491; the lane's
     comparison is in packing/resources/web/karakus-1494-1446-intake-2026-12-29/. Exactly:
-    all 229 values exceed the record's lower bound at their counts (at 216 over the
-    value the issue names, at 13 over a smaller one); B(n) ≥ the T-180 floor at all 950
+    all 229 values exceed the record's lower bound at their counts (at 217 over the
+    value the issue names, at 12 over a smaller one); B(n) ≥ the T-180 floor at all 950
     nonsquares 49..1024 (875 strict, 75 ties at gaps 1, 2, 3), and B(n) exceeds the
-    record's lower bound at 35 counts from 442 to 1013, beyond the case corpus (T-540's
+    record's lower bound at 30 counts from 442 to 1013, beyond the case corpus (T-540's
     s(k^2 - 8) = k holds more at 721, 776 and 1016, review B of PR 1495; T-550's bounds
-    at 444 and 1000 hold more at 445 and 1001 by monotonicity, review C). The
+    at 444 and 1000 hold more at 445 and 1001 by monotonicity, review C; T-454's at 628
+    and 731 hold more at 531, 578, 579, 627 and 678 by G-007's border step, review D). The
     proof rests on T-550 (V0/C0) and two unregistered papers of the same commit
     (think-mbrl). n-315.md is unchanged until a replay, as for T-550.

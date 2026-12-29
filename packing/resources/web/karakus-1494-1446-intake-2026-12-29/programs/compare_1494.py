@@ -28,8 +28,17 @@ nondecreasing, a lower bound held at a smaller count holds at every larger one, 
 record at n is the largest of those values over every count up to n, as
 `devtools.lower_bound_claims`'s monotone floor reads it; the first two runs compared each
 count only with what was stated there, so T-550's bounds at 444 and 1000 went unread at
-445 and 1001 (review C of PR 1495, finding C1). This is the corrected program, re-run the
-same day.
+445 and 1001 (review C of PR 1495, finding C1). The record also transfers lower bounds by
+G-007's verified border step (T-365, T-396): s(n) + 1 >= s(n + 2 floor s(n) + 1), and since
+floor s(n) >= floor v for a lower bound v at n, s(n) >= v' - 1 for any lower bound v' held
+at n + 2 floor v + 1; repeated, this is the t-layer form. And it holds Karakuş's mid-row
+family s(k^2 + k - 5) > k + 1/2 for k >= 6 (T-395, G-003), which no per-count reader sees.
+The third run read neither, so T-454's bounds at 628 and 731 went unread at 531, 578, 579,
+627 and 678 (review D of PR 1495, finding D1). The record is now the closure of the
+per-count values under monotonicity and the border step, iterated to a fixpoint. G-008's
+s(n) >= s(q^2 n) / q needs a bound at q^2 n >= 1,768, beyond the horizon, and El Moumni's
+G-004 is literature with no registered result, so neither is read. This is the corrected
+program, re-run the same day.
 
 Usage, from packing/ of a checkout:
   PYTHONPATH=. .venv/bin/python -I PROGRAM . ROWS_JSON T550_CSV T454_CSV OUT_JSON
@@ -133,11 +142,17 @@ def main() -> int:
             return [(Fraction(root), "T-440/T-454 s(n)^2 > n + 49/8")]
         return []
 
+    def mid_row(n: int) -> list[tuple[Fraction, str]]:
+        k = math.isqrt(n)
+        if k >= 6 and n == k * k + k - 5:
+            return [(Fraction(2 * k + 1, 2), "T-395 s(k^2 + k - 5) > k + 1/2")]
+        return []
+
     floors: dict[int, dict[str, Any]] = {}
 
     def candidates(n: int) -> list[tuple[Fraction, str]]:
         entry = floors.setdefault(n, asm.assemble_lower_bound_entry(n, intervals))
-        found = list(stated.get(n, [])) + corollary(n) + family(n) + case_lanes(n)
+        found = list(stated.get(n, [])) + corollary(n) + family(n) + mid_row(n) + case_lanes(n)
         for key, label in (("t180_decimal_30", "T-180 floor"), ("t083_decimal_30", "T-083")):
             if entry.get(key):
                 found.append((Fraction(Decimal(entry[key])), label))
@@ -148,21 +163,45 @@ def main() -> int:
                 found.append((Fraction(str(value)), f"assembly {lane} ({source})"))
         return found
 
-    #: The record at each count with the monotone carry: (value, its source, the count
-    #: that holds it). A tie keeps the count's own source.
-    held: dict[int, tuple[Fraction, str, int]] = {}
-    running: tuple[Fraction, str, int] = (Fraction(0), "", 0)
+    #: The record at each count: (value, how it is held). Each count's own largest value,
+    #: then closed under monotonicity (G-006) and G-007's border step to a fixpoint; a
+    #: transfer replaces a value only when it is strictly larger.
+    held: dict[int, tuple[Fraction, str]] = {}
     for count in range(2, 1025):
-        here = max(candidates(count), key=lambda c: c[0])
-        if here[0] >= running[0]:
-            running = (here[0], here[1], count)
-        held[count] = running
+        held[count] = max(candidates(count), key=lambda c: c[0])
+    own = dict(held)
+
+    def named(count: int) -> str:
+        value, how = held[count]
+        return how if (value, how) != own[count] else f"{how} at n = {count}"
+
+    #: How a value carried down by the border step is named: "less t" after its source,
+    #: one for each step, which is G-007's t-layer form.
+    border_note = " by G-007's border step (T-365, T-396)"
+    #: How a value carried up is named, once however many counts it crosses.
+    carry_note = ", carried up (G-006)"
+    changed = True
+    while changed:
+        changed = False
+        for count in range(3, 1025):
+            if held[count - 1][0] > held[count][0]:
+                below = named(count - 1)
+                carried = below if below.endswith(carry_note) else f"{below}{carry_note}"
+                held[count] = (held[count - 1][0], carried)
+                changed = True
+        for count in range(2, 1025):
+            value = held[count][0]
+            target = count + 2 * math.floor(value) + 1
+            if target <= 1024 and held[target][0] - 1 > value:
+                source, steps = named(target), 1
+                if border_note in source:
+                    source, _, tail = source.partition(", less ")
+                    steps += int(tail.split(" ", 1)[0])
+                held[count] = (held[target][0] - 1, f"{source}, less {steps}{border_note}")
+                changed = True
 
     def record(n: int) -> tuple[Fraction, str]:
-        value, source, at = held[n]
-        if at == n:
-            return value, source
-        return value, f"{source} at n = {at}, carried up (s is nondecreasing)"
+        return held[n]
 
     def b_exceeds(n: int, v: Fraction, *, strict: bool) -> bool:
         k = math.isqrt(n)

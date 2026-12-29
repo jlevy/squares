@@ -47,17 +47,18 @@ JoostdeWinter/square-packing (MIT): `lower_bounds_dec26_walls/bounds.csv` at
 [out/compare-1494.log](out/compare-1494.log):
 
 - All 229 proposed values exceed the record’s lower bound at their counts.
-  At 216 the issue’s “previous bound” is the record’s; at the other 13 the record holds
-  less (T-180 at 445, 531, 579, 844, 903, 1003 to 1006 and 1009 to 1011, T-543 at 1014),
-  because the issue compares with #1290’s unregistered values (445, 531, 844, 903), a
-  consequence of T-454’s $s(628) > 25.174$ (579) and #1461’s whole-period extension (the
-  rest).
+  At 217 the issue’s “previous bound” is the record’s, at 579 by G-007’s border step from
+  T-454’s $s(628) > 25.174$. At the other 12 the record holds less, because the issue
+  compares with #1290’s unregistered values (445, 531, 844, 903) and #1461’s whole-period
+  extension (the rest): there the record is T-550 carried up from 444 at 445 and from
+  1000 at 1003, T-454 at 731 less 4 by the border step at 531, T-180 at 844, 903, 1004 to
+  1006 and 1009 to 1011, and T-543 at 1014.
 - $B(n)$ is at least the T-180 floor at all 950 nonsquares from 49 to 1024: 875 strict
   (the least margin $3.6 \times 10^{-4}$, at 962) and 75 ties, 25 each at
   $(k+1)^2 - n = 1, 2, 3$, as the issue states.
-- $B(n)$, decided exactly, exceeds the record’s lower bound at 35 nonsquares from 442 to
-  1013, all beyond the case corpus, of which 11 are rows of the table; it ties at 130
-  and is below at 797. The issue’s “gives no improvement” is against the earlier bounds
+- $B(n)$, decided exactly, exceeds the record’s lower bound at 30 nonsquares from 442 to
+  1013, all beyond the case corpus, of which 9 are rows of the table; it ties at 130
+  and is below at 802. The issue’s “gives no improvement” is against the earlier bounds
   it found, including #1290’s.
 
 The first run of 29 December reported 40 counts, to 1016, and 792 below: the program
@@ -74,6 +75,15 @@ count holds at every larger one. T-550’s $s(444) \ge 21.2148$ and $s(1000) \ge
 already exceed $B(445)$ and $B(1001)$. Review C of PR 1495 found it (finding C1). The
 program now carries the record up the counts, as `devtools.lower_bound_claims`’s monotone
 floor does; the 229 rows still all improve, 216 of them over the value the issue names.
+
+The third run reported 35 counts and 797 below: it carried the record up the counts but
+not down by G-007’s verified border step $s(n) \ge s(n + 2\lfloor s(n)\rfloor + 1) - 1$
+(T-365, T-396), through which T-454’s $s(628) > 25.174$ and $s(731) > 27.145$ already
+exceed $B(n)$ at 531, 578, 579, 627 and 678. It also did not read Karakuş’s own mid-row
+family $s(k^2 + k - 5) > k + \tfrac12$ (T-395), which turns out to hold no more anywhere.
+Review D of PR 1495 found the first (finding D1). The record is now closed under both
+transfers to a fixpoint; G-008’s $s(n) \ge s(q^2 n)/q$ needs a bound at $q^2 n \ge 1768$,
+beyond the horizon. All 229 rows still improve, 217 of them over the value the issue names.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

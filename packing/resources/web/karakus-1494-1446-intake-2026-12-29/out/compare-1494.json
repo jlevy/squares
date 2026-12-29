@@ -6,10 +6,8 @@
    "ties": 0,
    "below": 0
   },
-  "issue_previous_is_record_best": 216,
+  "issue_previous_is_record_best": 217,
   "rows_where_b_n_exceeds_record": [
-   531,
-   579,
    844,
    903,
    1003,
@@ -21,9 +19,9 @@
    1011
   ],
   "general_bound_nonsquares_36_1024": {
-   "exceeds_record": 35,
+   "exceeds_record": 30,
    "ties_record": 130,
-   "below_record": 797
+   "below_record": 802
   },
   "against_t180_nonsquares_49_1024": {
    "strict": 875,
@@ -59,27 +57,9 @@
    "from": "T-180 floor"
   },
   {
-   "n": 531,
-   "b_n": "23.052558883258",
-   "record": "23.050212389289",
-   "from": "T-180 floor"
-  },
-  {
    "n": 577,
    "b_n": "24.024984394501",
    "record": "24.024145972989",
-   "from": "T-180 floor"
-  },
-  {
-   "n": 578,
-   "b_n": "24.049937655763",
-   "record": "24.048491979906",
-   "from": "T-180 floor"
-  },
-  {
-   "n": 579,
-   "b_n": "24.074859899885",
-   "record": "24.071791145104",
    "from": "T-180 floor"
   },
   {
@@ -89,21 +69,9 @@
    "from": "T-180 floor"
   },
   {
-   "n": 627,
-   "b_n": "25.047565179849",
-   "record": "25.046241594138",
-   "from": "T-180 floor"
-  },
-  {
    "n": 677,
    "b_n": "26.022715545545",
    "record": "26.022001951590",
-   "from": "T-180 floor"
-  },
-  {
-   "n": 678,
-   "b_n": "26.045407685049",
-   "record": "26.044190618579",
    "from": "T-180 floor"
   },
   {
@@ -182,13 +150,13 @@
    "n": 1002,
    "b_n": "31.733263305245",
    "record": "31.722400000000",
-   "from": "T-550 at n = 1000, carried up (s is nondecreasing)"
+   "from": "T-550 at n = 1000, carried up (G-006)"
   },
   {
    "n": 1003,
    "b_n": "31.749015732775",
    "record": "31.722400000000",
-   "from": "T-550 at n = 1000, carried up (s is nondecreasing)"
+   "from": "T-550 at n = 1000, carried up (G-006)"
   },
   {
    "n": 1004,
@@ -498,7 +466,7 @@
    "issue_previous": "> 21.21735262",
    "issue_source": "1290",
    "record_best": "21.214800000000",
-   "record_best_from": "T-550 (bounds.csv, d195a287) at n = 444, carried up (s is nondecreasing)",
+   "record_best_from": "T-550 (bounds.csv, d195a287) at n = 444, carried up (G-006)",
    "issue_previous_is_record_best": false,
    "verdict": "improves",
    "b_n": "21.117242768624",
@@ -821,12 +789,12 @@
    "proposed": "23.1547251194",
    "issue_previous": "> 23.151424",
    "issue_source": "1290",
-   "record_best": "23.050212389289",
-   "record_best_from": "T-180 floor",
+   "record_best": "23.145000000000",
+   "record_best_from": "T-454 (Public-comparison.csv, 370c42de) at n = 731, less 4 by G-007's border step (T-365, T-396)",
    "issue_previous_is_record_best": false,
    "verdict": "improves",
    "b_n": "23.052558883258",
-   "b_n_exceeds_record": true
+   "b_n_exceeds_record": false
   },
   {
    "n": 536,
@@ -1013,12 +981,12 @@
    "proposed": "24.1749525855",
    "issue_previous": "> 24.174",
    "issue_source": "1344 (628)",
-   "record_best": "24.071791145104",
-   "record_best_from": "T-180 floor",
-   "issue_previous_is_record_best": false,
+   "record_best": "24.174000000000",
+   "record_best_from": "T-454 (Public-comparison.csv, 370c42de) at n = 628, less 1 by G-007's border step (T-365, T-396)",
+   "issue_previous_is_record_best": true,
    "verdict": "improves",
    "b_n": "24.074859899885",
-   "b_n_exceeds_record": true
+   "b_n_exceeds_record": false
   },
   {
    "n": 580,
@@ -2910,7 +2878,7 @@
    "issue_previous": "\u2265 31.7758",
    "issue_source": "1461 (+15)",
    "record_best": "31.722400000000",
-   "record_best_from": "T-550 at n = 1000, carried up (s is nondecreasing)",
+   "record_best_from": "T-550 at n = 1000, carried up (G-006)",
    "issue_previous_is_record_best": false,
    "verdict": "improves",
    "b_n": "31.749015732775",
