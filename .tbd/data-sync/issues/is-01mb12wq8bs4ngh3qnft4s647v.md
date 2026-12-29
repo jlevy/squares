@@ -5,7 +5,7 @@ title: "Intake of #1500: s(1590) = 40 (de Winter, the #1496 checker), so s(k^2 -
 kind: task
 status: in_progress
 priority: 1
-version: 5
+version: 6
 delegate: lane-at-1229
 labels:
   - intake
@@ -14,7 +14,27 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T14:22:28.106Z
-updated_at: 2026-12-29T14:22:44.084Z
+updated_at: 2026-12-29T14:44:15.280Z
 started_at: 2026-12-29T14:22:43.688Z
 ---
 Issue #1500 by JoostdeWinter, opened 2026-12-29T13:36:52Z: s(1590) = 40, by a cell-and-segment weight table of side 1/24 on the 40 x 40 board (total weight 1589.988 < 1590), checked by a verify.c the author says is identical in its mathematical part to #1496's. With T-587 (s(1671) = 41) and T-555 (asa.jp, k >= 42) it would give s(k^2 - 10) = k for every k >= 40. Files: JoostdeWinter/square-packing tree/main/s1590_proof, added by c94cd76 (13:25:37Z) with a link fix in 07982ab (13:26:50Z). Stages 1-3 (triage, packet, registration as reported under owner decision A3) on a branch from PR 1502's head, opened as its own PR once PR 1502 merges. The audit of verify.c is shared with think-6uza.
+
+## Notes
+
+Stage 1 (triage), lane-at-1229, 2026-12-29 14:45Z.
+
+Pin: JoostdeWinter/square-packing 07982abaf876930b0223a467ea08da125f794533 (tree 49295c0a7b), committed 13:26:50Z, head and main by git ls-remote at 14:27Z. git log -- s1590_proof gives two commits: c94cd7679b (13:25:37Z) adds s1590_proof/ with five_units_dec29/ (#1501, lane AU) and two root README paragraphs; 07982ab changes one link in s1590_proof/README.md (#1450 -> asa.jp's k^2-10 repository, "(T-555)"). The issue links tree/main and names no commit; the pin is this lane's. No comment and no label on #1500 at 14:27Z and 14:40Z; read_through is created_at, 13:36:52Z.
+
+Claim map (every claim the folder makes):
+1. s(1590) = 40 (k = 40 of s(k^2-10) = k), by side40.txt (FINITE 40 24 2^32) of mass 54631577338267/34359738368 = 1590 - 406666853/34359738368 and verify.c over 6,220,800 starting boxes, 0 unresolved. NEW: register T-590, optimality, V0/C0 under A3. No register entry holds 1590; the record's lower bounds there: G-001/T-083 39.885911, T-180 a(1590) = 39.913203, T-584 sqrt 1595 = 39.937451 (V0/C0), T-458 > 39.942943, T-462 > 39.943118 (row) / 39.943178 (inequality), T-543 > 39.952153 (k>=30 row) and > 39.953074 (k>=32 row, the largest, V3/C2), T-395 with G-006 > 39.500301. T-550's range ends at 1000; no case record (corpus <= 324).
+2. s(n) = 40 for 1590 <= n <= 1600 by monotonicity: consequence, not registered apart. Only 1590 is new: 1591 T-548 (k>=32, V0/C0), 1592 T-540 (V3/C2), 1593 T-443 (V3/C3), 1594 T-427 (V3/C3), 1595 T-298 (V0/C1) and T-427 by monotonicity, 1596 T-081 (V0/C1) and T-427, 1597 T-064, 1598 T-086, 1599 T-084, 1600 area; T-540 with G-006 and the grid alone gives 1592..1600.
+3. s(k^2 - 10) = k for every k >= 40, with T-587 (k = 41, V0/C0) and T-555 (k >= 42, V0/C1): would follow; not registered apart, as T-587 did for k >= 41.
+4. The checker's identity with #1496's: checked here (below).
+5. Claude Opus 5.6's floating-point search (lowest mass 1 + 2.00e-5 in 18,092 searches) and 21-minute single-core repeat: supporting, not part of the proof, no log.
+G-006/G-007: the border step from s(1590) = 40 goes down to s(1513) = 39 (T-540), s(1438) = 38 (T-427), s(1365) = 37 (T-081; T-427 by monotonicity), s(1294) = 36 (T-086), s(1225) = 35 (area) and stops; up only to s(1671) <= 41, which the grid gives. Nothing new.
+
+Checked at triage (packet checks/, run with -I on retained files; no source program run): mass.py rebuilds the board and finds the stated total exactly, < 1590, d = 2^32, all entries unsigned in [0, 16d], quarter symmetric; controls #1496 (41, 30), #1498 (28, 29), #1490 (31) give their recorded totals; nine altered copies refused. transcripts.py: search-replay.log's deficit line and c = 10, columns 0..19 once each, 0 open, the README's totals (476,948,018 bounds, 241,358,891 accepted, min 24,376 ticks), PROVED line; rows in whole wall-clock seconds (2,341 at the last), shell timing real 39m1.588s, user 47m1.626s, sys 0m11.703s; six altered logs fail; replay.py's two digests hold. checker_diffs.py: lines 42..598 of verify.c equal #1496's lines 42..598 and #1498's 46..602 byte for byte; outside, against #1496 two statements of main (side 40; deficit floor == 10), header comment identical; against #1498 32 removed + 7 added lines, the same two statements plus no attribution-line read and no guided build. Changes.md: the logged run used a more permissive input guard than the packaged checker.
+
+Validation price: stage 4 is think-6uza's audit of #1496's checker plus the two statements, and a replay of side40.txt with the source's packaged program: 0.35 to 0.83 CPU-h by the source's statements (README's 21-min repeat; log's 2,833 CPU-s; issue's 20 to 50 min), not measured. Second route: think-6y7b's independent checker, 1.7 to 16.6 CPU-h by area scaling from side 31. Nothing here decides the covering without the source's code; the mass and the format are decided.
+
+Acknowledgement: drafted as the import reply (this PR registers T-590), not posted.
