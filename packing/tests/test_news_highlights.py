@@ -804,9 +804,12 @@ def test_activity_chart_primary_credit_names_and_bar_ordering() -> None:
     assert len(oct5) == 17
     assert oct5[:4] == ["Hosono", "Ryu", "Levy", "Chaoweeraprasit"]
 
-    # Week 2026-12-14 leads with its S5 breakthroughs in chronological order.
+    # Week 2026-12-14 leads with its S5 breakthroughs in chronological order. Its S2
+    # upper bounds registered on 29 December under A2 (T-595, Chilton and Dvorkin, of
+    # 15 December; T-597 and T-600, goodpjw2008, of 19 and 20 December) come last,
+    # with Park's case exclusion of 18 December between them.
     dec14 = week_credits(date(2026, 12, 14))
-    assert len(dec14) == 9
+    assert len(dec14) == 12
     assert dec14[:6] == [
         "DrTorkal",
         "Vachharajani",
@@ -815,7 +818,7 @@ def test_activity_chart_primary_credit_names_and_bar_ordering() -> None:
         "Bystrov",
         "Strydom",
     ]
-    assert dec14[6:] == ["Gold14526", "Hosono", "Park"]
+    assert dec14[6:] == ["Gold14526", "Hosono", "Chilton", "Dvorkin", "Park", "goodpjw2008"]
 
 
 def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:
