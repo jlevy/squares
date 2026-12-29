@@ -5,14 +5,18 @@ title: "Validate de Winter's s(891) = 30 and s(1671) = 41 (#1496), verify.c and 
 kind: task
 status: open
 priority: 2
-version: 2
+version: 5
+delegate: coord-1225
 labels:
   - intake
   - validation
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-29T08:58:24.756Z
-updated_at: 2026-12-29T09:34:02.689Z
+updated_at: 2026-12-29T11:14:59.234Z
+started_at: 2026-12-29T11:14:57.718Z
 ---
 Validation of Joost de Winter's s(891) = 30 and s(1671) = 41 (jlevy/squares#1496, import bead think-tqpp), two cell-and-segment covering tables decided by verify.c, an adaptation of asa.jp's exact checker by way of verify31.c of #1490, at JoostdeWinter/square-packing 1dd41886ad8a6249396958e79bc7ecb7f724f611, s891_s1671_proof/. Opened by lane-ar-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entries this serves list it under `unfinished_confirmations`.
 
@@ -23,7 +27,7 @@ Validation of Joost de Winter's s(891) = 30 and s(1671) = 41 (jlevy/squares#1496
 - Budget status: no compute cap is set for this pass; (2) and (3) are priced at minutes by the source and gated on (1); (4) gated on a W7 session.
 - Possible subset under the cap: (1), (2) on one path, and (3).
 - Depends on: none for (1) to (3); (4) is think-6y7b's W7 slice.
-- Done when: a review record under docs/project/reviews/ with receipts raises the two entries to V3/C2 (reproduced with the producer's code) or records a defect; the W7 checker's receipts raise them to C3.
+- Done when: a review record under docs/project/reviews/ with receipts raises the two entries to V3/C3, the next_rung T-586 and T-587 give (epistemics.md: C3 is a passing machine replay of exact, certificate-bearing evidence, which the weight tables decided in integers are) or records a defect; the W7 checker's receipts raise them to C3.
 - Machine note: OpenMP over 15 and 21 start columns; about 9 and 28 CPU-minutes on the AVX-512 path, 13 and 38 on the scalar one; keep the overflow traps on; do not share the machine with a gate.
 
 ## One read for #1490 and #1496
@@ -38,3 +42,5 @@ Registered on branch lane-ar-1229 (commit 5f87cc30d6, not yet on main) as T-586,
 - Second route, C3, the W7 checker: T-586 at 1 to 10 CPU-h, as think-6y7b estimates for side 31. T-587 at 2 to 18 CPU-h, the same estimate scaled by board area, (41/31)^2 = 1.75. Both are estimates, not measurements.
 
 think-6y7b's W7 consumer list does not yet name T-586 or T-587. It should, so that one checker serves T-579, T-586 and T-587.
+
+2026-12-29 (coord-1225, PR 1499 round 1): (a) Review A, finding A9: "Done when" said V3/C2; the entries' next_rung is V3/C3, and C3 is right for a passing replay of the exact tables, so the description now says so. (b) Scope, review B's B8: on #1490 (comment 8181884983, 10:06:10Z) the author answered the project's question. #1496's verify.c is a further change to verify31.c, so one review does not cover both, and the comment names five new parts: (1) crossings() with a local angular-derivative bound and new rounding rules; (2) prepare() using the partial cancellation of opposite edges, averaged over the motion (factor 1/2); (3) the sharp() estimate in the first tilt interval, to about 1.8 degrees, where verify31.c used the pointwise estimate; (4) one-sided curvature bounds for the line endpoints' remainder terms; (5) the optional AVX-512 path's use of a density jump's sign, which the scalar build leaves out (its logs prove both cases). The arguments are in s891_s1671_proof/extend/ (AllTilts.md, SmallTilt.md, Arithmetic.md). The audit reviews verify31.c's shared idea once (for T-579) and then these five parts. (c) Review A, finding A3: #1498 (think-mpqw, lane-as-1229) reports s(775) = 28 and s(832) = 29 with a verify.c whose mathematical part, from '#include <stdint.h>' to the line before '#ifndef NO_MAIN', the author says is identical to #1496's; lane AS checks that claim. If it holds, this audit and its replay cover the T-588 and T-589 that #1498's PR proposes, at about 10 minutes of one core each by the source, and the family s(k^2 - 9) = k would extend to k >= 28.

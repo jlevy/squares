@@ -5,7 +5,7 @@ title: "Validate de Winter's s(952) = 31 (#1490), verify31.c and table.txt at 59
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-am-1229
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:15:18.029Z
-updated_at: 2026-12-29T09:53:32.344Z
+updated_at: 2026-12-29T11:15:00.234Z
 started_at: 2026-12-29T02:15:24.953Z
 ---
 Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead think-4qxq), a cell-and-segment covering table decided by verify31.c, an adaptation of asa.jp's exact checker, at JoostdeWinter/square-packing 591f56ddbdb416f62257b5b25cbd105a5f668aa9, s952_proof/. Opened by lane-am-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entry this serves lists it under `unfinished_confirmations`.
@@ -35,3 +35,5 @@ Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead thi
 2026-12-29 (lane-am-1229, commits 0445769382 and 15c416aed7 on branch lane-am-1229, not pushed): T-579 lists this bead under unfinished_confirmations (C2 replay, C3 W7 checker); packet packing/resources/web/de-winter-s952-exact-2026-12-28/ retains table.txt, verify31.c and the notes at 591f56d. Nothing run yet.
 
 2026-12-29 (lane-ar-1229, appended at coord-1225's request; the bead stays claimed by lane-am-1229): the W7 slice (4) gains two consumers, T-586 (s(891) = 30) and T-587 (s(1671) = 41), registered for #1496 on branch lane-ar-1229 at 5f87cc30d6, not yet on main. Their validation bead is think-6uza, which names this slice for its C3 second route. Consumers of (4) are now T-579, T-541, T-542, T-546, T-550, T-586 and T-587. To serve the #1496 tables the checker must also read d = 2^32 (side30.txt, side41.txt; table.txt uses 2^24) and an even side, K = 30, where the central line x = 15 is counted once in each direction. Its run is estimated at 1 to 10 CPU-hours at side 30 and 2 to 18 at side 41, by board area from this bead's side-31 estimate; not measured. Packet: packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/ (pin 1dd41886ad8a).
+
+2026-12-29 (coord-1225, review A of PR 1499, finding A9; appended only, the bead is lane-am-1229's): "Done when" says the review raises T-579 to V3/C2 "reproduced with the producer's code". The register's next_rung for T-579, T-586 and T-587 is V3/C3, and epistemics.md gives C3 for a passing machine replay of exact, certificate-bearing evidence, which the weight tables decided in integers are. The holder should correct "Done when" to V3/C3. #1498 (think-mpqw) may add T-588 and T-589 to slice (4)'s consumers, if its PR registers them.
