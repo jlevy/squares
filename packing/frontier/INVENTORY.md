@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1458** evidence records. **832** are formal; **790** of those were established here. **29** are samples, counted separately.
-- **616** rest on an argument made elsewhere, of which **14** have been read by nobody here.
+- **1460** evidence records. **832** are formal; **790** of those were established here. **29** are samples, counted separately.
+- **618** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **22** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1481,13 +1481,15 @@ results, it is a statement about what this repository has itself examined.
 | `E-de-winter-1498-s775-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1498-s832-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1500-s1590-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1501-five-units-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1501-22-lower-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 589, verified 857
-- **method**: exact-algebraic 517, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 589
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1389
-- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 97, same-implementation 739, shared-components 70, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 591, verified 857
+- **method**: exact-algebraic 517, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 591
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1391
+- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 97, same-implementation 741, shared-components 70, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

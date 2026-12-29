@@ -1,0 +1,51 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "joostdewinter-square-packing",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "c94cd7679ba1e71d93152e3f64fc8ed097516d4b",
+  "source_commit": "c94cd7679ba1e71d93152e3f64fc8ed097516d4b",
+  "retrieved_at_utc": "2026-12-29T14:27Z",
+  "git_scope": "A full clone of JoostdeWinter/square-packing made at 2026-12-29T14:27Z, checked out at c94cd7679ba1e71d93152e3f64fc8ed097516d4b (committed 2026-12-29T13:25:37Z, 'Add proofs on unused area up to side 32 and of s(1590) = 40', with a Co-Authored-By trailer), the only commit that touches five_units_dec29/, found by git log with that path. The head and main by git ls-remote at 14:27Z was 07982abaf876930b0223a467ea08da125f794533, which changes only s1590_proof/README.md and leaves five_units_dec29/ unchanged. jlevy/squares#1501 links tree/main/five_units_dec29 and names no commit, so the pin is this packet's. The scope is the root LICENSE and the folder five_units_dec29/. The root LICENSE, the 62 historical periodic tables, three baseline CSV files and engine/periodic/src/check.cpp are pinned identical to copies other packets retain; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "archived_dir": "square-packing",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by the root LICENSE (the folder has none of its own). The folder keeps the notices of the work it copies: baseline/LICENSE-Karakus.txt (Apache-2.0, Hakan Karakus's calculator data), baseline/SQUARES_PROJECT_LICENSE.txt and engine/ref/upstream/licenses/SQUARES_PROJECT_LICENSE.txt (the Squares Project's data, which the README says are included under CC BY 4.0), engine/ref/upstream/LICENSE-CC-BY-4.0, engine/ref/upstream/licenses/HOSONO_LICENSE.txt, and MIT notices for de Winter's engines (engine/LICENSE-de-Winter.txt, engine/periodic/LICENSE). The historical tables are de Winter's MIT witnesses of jlevy/squares#1461 as Karakus's calculator distributes them. The author submitted the folder to jlevy/squares in #1501.",
+  "claims": [
+    "five_units_dec29/PROOF.md and README.md: for every integer 6 <= k <= 31 and k^2 < n < (k + 1)^2, s(n)^2 >= min{(k + 1)^2, n + 5}; more precisely, if s(n) < k + 1 then s(n)^2 > n + 5. Hence P(sqrt(k^2 + 6)) = k^2 for 6 <= k <= 31, and the same capacity holds throughout [k, sqrt(k^2 + 6)]. Hakan Karakus's Five units above the area bound, Corollary 2, gives the capacity statement for 6 <= k <= 20 and k >= 610; his finite tests leave 24 cases in rows 21 to 31, five of which (578 and 843 from #1290, 731 from #1344 with transfers to 678 and 627) clear the threshold with earlier reported results; 19 new strict lower bounds settle the rest. family.csv records one justification per nonsquare from 37 to 1023 (ledger.py rebuilds it): in rows 21 to 31 the last eight entries of each row from #1416, #1405 and #1399, 453 from #1461's periodic covers with whole periods and the border rule, twelve from #1290 (578, 843), #1344 (627, 678, 731) and #1494 (531, 679, 680, 845, 846, 908, 971), and the 19 new checks.",
+    "five_units_dec29/PROOF.md, improvements.csv and the issue: 19 area tables (area/A-<n>-<L>.txt, header n V N S D with S = 10^9 and D = 10^10, reflected integer knots and folded nonnegative densities in units of 1/D) of total mass below n give s(n) > L at 442, 485, 530, 577, 578, 626, 730, 785, 786, 787, 842, 843, 844, 901, 903, 962, 963, 964 and 965 (L = 21.149, 22.1474, 23.141, 24.1352, 24.1559, 25.1298, 27.1202, 28.116, 28.1337, 28.1473, 29.112, 29.1292, 29.1424, 30.1083, 30.1375, 31.1, 31.117, 31.13, 31.145), and by one border step s(531) > 23.1559, s(677) > 26.1202 and s(902) > 30.117: 22 raised lower bounds up to 1,000. A computer check with the geometric engine of #1290 (engine/accelerated/check.cpp, unchanged) over 84 angle roots and up to four centre windows per table, 6,132 roots in all, shows that every unit square on each board covers mass at least 1. The table for 962 alone gives P(k + 0.10) = k^2 for 1 <= k <= 31 by 31 - k border steps. There is no Lean proof. The issue: 'GPT-6.3 Astra did the new work under my direction. Claude Opus 5.6 repeated the check of all 19 tables with the same counts, and tested the tables with a separately written program.' PROOF.md: 'GPT-6.3 Astra (OpenAI) carried out the search, the checks and the draft under Joost de Winter's direction.'"
+  ],
+  "scope": [
+    "LICENSE",
+    "five_units_dec29"
+  ],
+  "pinned_only": [
+    {
+      "match": "LICENSE",
+      "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
+    },
+    {
+      "match": "five_units_dec29/historical/*.txt",
+      "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses"
+    },
+    {
+      "match": "five_units_dec29/baseline/1344.csv",
+      "reason": "De Winter's lower_bounds_dec19_area/Public-comparison.csv at 370c42de (T-454's values), retained by the packet karakus-1494-1446-intake-2026-12-29 with the same bytes.",
+      "identical_to": "packing/resources/web/karakus-1494-1446-intake-2026-12-29/inputs/de-winter-370c42de-lower_bounds_dec19_area-Public-comparison.csv"
+    },
+    {
+      "match": "five_units_dec29/baseline/1461.csv",
+      "reason": "De Winter's lower_bounds_dec26_walls/bounds.csv at d195a287 (T-550's values), retained by the packet karakus-1494-1446-intake-2026-12-29 with the same bytes.",
+      "identical_to": "packing/resources/web/karakus-1494-1446-intake-2026-12-29/inputs/de-winter-d195a287-lower_bounds_dec26_walls-bounds.csv"
+    },
+    {
+      "match": "five_units_dec29/baseline/1454.csv",
+      "reason": "De Winter's lower_bounds_dec22_lines/bounds.csv, retained by the packet de-winter-eight-lower-bounds-2026-12-25 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/bounds.csv"
+    },
+    {
+      "match": "five_units_dec29/engine/periodic/src/check.cpp",
+      "reason": "De Winter's lower_bounds_dec26_walls/src/check.cpp of jlevy/squares#1461, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/src/check.cpp"
+    }
+  ]
+}

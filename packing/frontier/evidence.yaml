@@ -85964,3 +85964,71 @@ evidence:
       checker byte for byte, as compared here; that checker's changes against asa.jp's
       verify_exact.c no audit here covers, and the logged run used another input guard;
       un-audited and un-replayed locally under A3 (think-6uza).
+  - id: E-de-winter-1501-five-units-report
+    claim: lower-bound
+    scope:
+      n_min: 442
+      n_max: 1023
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter five units 2026-12-29]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-five-units-2026-12-29/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter's report in jlevy/squares#1501 (five_units_dec29/ at c94cd767, MIT;
+      GPT-6.3 Astra and Claude Opus 5.6 disclosed) of s(n)^2 >= min{(k + 1)^2, n + 5} for
+      6 <= k <= 31, of which rows 21 to 31 are registered: PROOF.md's case split, one
+      justification per count in family.csv, compared here exactly with the register, rests
+      on earlier reported bounds, on the 19 area tables of E-de-winter-1501-22-lower-report,
+      and at 1002, 1008 and 1013 on whole-period extensions of #1461's covers that no entry
+      holds; rows 6 to 20 rest on Karakuş's unregistered Five units above the area bound
+      (think-mbrl). Un-audited and un-replayed locally under A3 (think-cq12).
+  - id: E-de-winter-1501-22-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 442
+      - 485
+      - 530
+      - 531
+      - 577
+      - 578
+      - 626
+      - 677
+      - 730
+      - 785
+      - 786
+      - 787
+      - 842
+      - 843
+      - 844
+      - 901
+      - 902
+      - 903
+      - 962
+      - 963
+      - 964
+      - 965
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter 22 lower bounds 2026-12-29]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-five-units-2026-12-29/README.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Joost de Winter's report in jlevy/squares#1501 (five_units_dec29/area/ at c94cd767,
+      MIT; GPT-6.3 Astra and Claude Opus 5.6 disclosed) of 19 area tables whose totals,
+      each below n, were recomputed exactly here, decided by #1290's geometric engine,
+      byte-identical to the copy #1290 released, whose source no review here has read, and
+      three border steps; un-audited and un-replayed locally under A3 (think-cq12).

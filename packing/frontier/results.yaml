@@ -76865,6 +76865,760 @@ results:
       controls would promote T-590 to V3/C3; an independent checker of the cell-and-segment
       format would add a second route.
 
+  - id: T-591
+    kind: lower-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports `s(n)² ≥ min{(k + 1)², n + 5}` for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`
+    claim: |
+      Joost de Winter (29 December 2026, JoostdeWinter/square-packing, five_units_dec29/, MIT licence, issue 1501; GPT-6.3 Astra disclosed as doing the new work under his direction, and Claude Opus 5.6 as repeating the check of all 19 tables and testing them with a separately written program) reports that for every integer 6 <= k <= 31 and k^2 < n < (k + 1)^2, s(n)^2 >= min{(k + 1)^2, n + 5}, and that if s(n) < k + 1 then s(n)^2 > n + 5; so a square of side sqrt(k^2 + 6) holds exactly k^2 unit squares, P(sqrt(k^2 + 6)) = k^2, for 6 <= k <= 31. For 6 <= k <= 20 it cites Hakan Karakuş's unregistered Five units above the area bound, Corollary 2; this entry is the rows 21 <= k <= 31, the 572 nonsquares from 442 to 1023.
+
+      PROOF.md and family.csv, which ledger.py rebuilds, settle each of the 572 counts by one earlier reported bound or new table: the last eight counts of each row by s(K^2 - 8) = K (T-540 for K >= 24, T-541 and T-542 for K = 22 and 23), 453 by de Winter's periodic covers of #1461 extended by whole periods with the border rule, twelve by earlier individual bounds (#1290's at 578 and 843, T-454's at 627, 678 and 731 with G-007's border step, T-585's at 531, 679, 680, 845, 846, 908 and 971), and 19 by the area tables of T-592.
+
+      The capacity statement needs only s(k^2 + 1) > sqrt(k^2 + 6) at the eleven counts k^2 + 1, from s(442) > 21.1423745 (sqrt 447) to s(962) > 31.0966236 (sqrt 967), rounded down, which T-592 gives at 442, 485, 530, 577, 626, 730, 785, 842, 901 and 962 and, by one border step from 730, at 677.
+
+      Here all 572 counts were compared exactly with the record (packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt). T-584's formula alone leaves 301 of them below min{k + 1, sqrt(n + 5)}, not the 24 the issue counts, which are what Karakuş's finite tests leave. The record before #1501 leaves 24 without the strict form: T-592's 19 counts; 578 and 843, where #1290's values are unregistered and T-592's tables settle both; and 1002, 1008 and 1013, where family.csv extends #1461's covers 16.7614, 16.857 and 16.933 by 15 whole periods to sides 31.7614, 31.857 and 31.933, beyond T-550's scope, which ends at 1000; there the weak form holds by T-584's sqrt(n + 5).
+
+      Every side family.csv cites settles its count. So the record with T-592 would give the weak statement in rows 21 to 31, and the strict one once the three extensions are checked; the statement rests on T-540, T-541 and T-542 (V3/C2), T-454 (V3/C3), T-550 and T-585 (V0/C0) and T-592's tables. Nothing here has read the area engine or run the source's programs; T-591 stands at V0/C0.
+    scope:
+      n_values:
+      - 442
+      - 443
+      - 444
+      - 445
+      - 446
+      - 447
+      - 448
+      - 449
+      - 450
+      - 451
+      - 452
+      - 453
+      - 454
+      - 455
+      - 456
+      - 457
+      - 458
+      - 459
+      - 460
+      - 461
+      - 462
+      - 463
+      - 464
+      - 465
+      - 466
+      - 467
+      - 468
+      - 469
+      - 470
+      - 471
+      - 472
+      - 473
+      - 474
+      - 475
+      - 476
+      - 477
+      - 478
+      - 479
+      - 480
+      - 481
+      - 482
+      - 483
+      - 485
+      - 486
+      - 487
+      - 488
+      - 489
+      - 490
+      - 491
+      - 492
+      - 493
+      - 494
+      - 495
+      - 496
+      - 497
+      - 498
+      - 499
+      - 500
+      - 501
+      - 502
+      - 503
+      - 504
+      - 505
+      - 506
+      - 507
+      - 508
+      - 509
+      - 510
+      - 511
+      - 512
+      - 513
+      - 514
+      - 515
+      - 516
+      - 517
+      - 518
+      - 519
+      - 520
+      - 521
+      - 522
+      - 523
+      - 524
+      - 525
+      - 526
+      - 527
+      - 528
+      - 530
+      - 531
+      - 532
+      - 533
+      - 534
+      - 535
+      - 536
+      - 537
+      - 538
+      - 539
+      - 540
+      - 541
+      - 542
+      - 543
+      - 544
+      - 545
+      - 546
+      - 547
+      - 548
+      - 549
+      - 550
+      - 551
+      - 552
+      - 553
+      - 554
+      - 555
+      - 556
+      - 557
+      - 558
+      - 559
+      - 560
+      - 561
+      - 562
+      - 563
+      - 564
+      - 565
+      - 566
+      - 567
+      - 568
+      - 569
+      - 570
+      - 571
+      - 572
+      - 573
+      - 574
+      - 575
+      - 577
+      - 578
+      - 579
+      - 580
+      - 581
+      - 582
+      - 583
+      - 584
+      - 585
+      - 586
+      - 587
+      - 588
+      - 589
+      - 590
+      - 591
+      - 592
+      - 593
+      - 594
+      - 595
+      - 596
+      - 597
+      - 598
+      - 599
+      - 600
+      - 601
+      - 602
+      - 603
+      - 604
+      - 605
+      - 606
+      - 607
+      - 608
+      - 609
+      - 610
+      - 611
+      - 612
+      - 613
+      - 614
+      - 615
+      - 616
+      - 617
+      - 618
+      - 619
+      - 620
+      - 621
+      - 622
+      - 623
+      - 624
+      - 626
+      - 627
+      - 628
+      - 629
+      - 630
+      - 631
+      - 632
+      - 633
+      - 634
+      - 635
+      - 636
+      - 637
+      - 638
+      - 639
+      - 640
+      - 641
+      - 642
+      - 643
+      - 644
+      - 645
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 652
+      - 653
+      - 654
+      - 655
+      - 656
+      - 657
+      - 658
+      - 659
+      - 660
+      - 661
+      - 662
+      - 663
+      - 664
+      - 665
+      - 666
+      - 667
+      - 668
+      - 669
+      - 670
+      - 671
+      - 672
+      - 673
+      - 674
+      - 675
+      - 677
+      - 678
+      - 679
+      - 680
+      - 681
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 689
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 695
+      - 696
+      - 697
+      - 698
+      - 699
+      - 700
+      - 701
+      - 702
+      - 703
+      - 704
+      - 705
+      - 706
+      - 707
+      - 708
+      - 709
+      - 710
+      - 711
+      - 712
+      - 713
+      - 714
+      - 715
+      - 716
+      - 717
+      - 718
+      - 719
+      - 720
+      - 721
+      - 722
+      - 723
+      - 724
+      - 725
+      - 726
+      - 727
+      - 728
+      - 730
+      - 731
+      - 732
+      - 733
+      - 734
+      - 735
+      - 736
+      - 737
+      - 738
+      - 739
+      - 740
+      - 741
+      - 742
+      - 743
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 749
+      - 750
+      - 751
+      - 752
+      - 753
+      - 754
+      - 755
+      - 756
+      - 757
+      - 758
+      - 759
+      - 760
+      - 761
+      - 762
+      - 763
+      - 764
+      - 765
+      - 766
+      - 767
+      - 768
+      - 769
+      - 770
+      - 771
+      - 772
+      - 773
+      - 774
+      - 775
+      - 776
+      - 777
+      - 778
+      - 779
+      - 780
+      - 781
+      - 782
+      - 783
+      - 785
+      - 786
+      - 787
+      - 788
+      - 789
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 796
+      - 797
+      - 798
+      - 799
+      - 800
+      - 801
+      - 802
+      - 803
+      - 804
+      - 805
+      - 806
+      - 807
+      - 808
+      - 809
+      - 810
+      - 811
+      - 812
+      - 813
+      - 814
+      - 815
+      - 816
+      - 817
+      - 818
+      - 819
+      - 820
+      - 821
+      - 822
+      - 823
+      - 824
+      - 825
+      - 826
+      - 827
+      - 828
+      - 829
+      - 830
+      - 831
+      - 832
+      - 833
+      - 834
+      - 835
+      - 836
+      - 837
+      - 838
+      - 839
+      - 840
+      - 842
+      - 843
+      - 844
+      - 845
+      - 846
+      - 847
+      - 848
+      - 849
+      - 850
+      - 851
+      - 852
+      - 853
+      - 854
+      - 855
+      - 856
+      - 857
+      - 858
+      - 859
+      - 860
+      - 861
+      - 862
+      - 863
+      - 864
+      - 865
+      - 866
+      - 867
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 874
+      - 875
+      - 876
+      - 877
+      - 878
+      - 879
+      - 880
+      - 881
+      - 882
+      - 883
+      - 884
+      - 885
+      - 886
+      - 887
+      - 888
+      - 889
+      - 890
+      - 891
+      - 892
+      - 893
+      - 894
+      - 895
+      - 896
+      - 897
+      - 898
+      - 899
+      - 901
+      - 902
+      - 903
+      - 904
+      - 905
+      - 906
+      - 907
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 913
+      - 914
+      - 915
+      - 916
+      - 917
+      - 918
+      - 919
+      - 920
+      - 921
+      - 922
+      - 923
+      - 924
+      - 925
+      - 926
+      - 927
+      - 928
+      - 929
+      - 930
+      - 931
+      - 932
+      - 933
+      - 934
+      - 935
+      - 936
+      - 937
+      - 938
+      - 939
+      - 940
+      - 941
+      - 942
+      - 943
+      - 944
+      - 945
+      - 946
+      - 947
+      - 948
+      - 949
+      - 950
+      - 951
+      - 952
+      - 953
+      - 954
+      - 955
+      - 956
+      - 957
+      - 958
+      - 959
+      - 960
+      - 962
+      - 963
+      - 964
+      - 965
+      - 966
+      - 967
+      - 968
+      - 969
+      - 970
+      - 971
+      - 972
+      - 973
+      - 974
+      - 975
+      - 976
+      - 977
+      - 978
+      - 979
+      - 980
+      - 981
+      - 982
+      - 983
+      - 984
+      - 985
+      - 986
+      - 987
+      - 988
+      - 989
+      - 990
+      - 991
+      - 992
+      - 993
+      - 994
+      - 995
+      - 996
+      - 997
+      - 998
+      - 999
+      - 1000
+      - 1001
+      - 1002
+      - 1003
+      - 1004
+      - 1005
+      - 1006
+      - 1007
+      - 1008
+      - 1009
+      - 1010
+      - 1011
+      - 1012
+      - 1013
+      - 1014
+      - 1015
+      - 1016
+      - 1017
+      - 1018
+      - 1019
+      - 1020
+      - 1021
+      - 1022
+      - 1023
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: >-
+        S3: the five-unit capacity P(sqrt(k^2 + 6)) = k^2 in rows 21 to 31, a bound family
+        over 572 counts beyond the case corpus that, with Karakuş's unregistered Corollary 2,
+        would give it for every 6 <= k <= 31; its new content is T-592's 19 tables, and its
+        case split rests on reported inputs.
+      scored: '2026-12-29'
+      by: lane-au-1229 registration for #1501 (V0/C0 under owner decision A3), for the stage 4 review (think-cq12) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter five units 2026-12-29]'
+      published: '2026-12-29'
+    composition: >-
+      One cited entry, the source's report (E-de-winter-1501-five-units-report), whose case
+      split was read here against the register. V0 because no replay of T-592's tables is
+      retained, the split rests on T-550 and T-585, both at V0, and three of its counts
+      rest on whole-period extensions no entry holds; C0 because no review has read
+      PROOF.md or the area engine. The comparison made here is exact arithmetic on
+      family.csv, prices.csv and the register, not a check of any cover or table.
+    evidence:
+    - E-de-winter-1501-five-units-report
+    artifacts:
+    - packing/resources/web/de-winter-five-units-2026-12-29/README.md
+    - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/PROOF.md
+    - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/family.csv
+    - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/prices.csv
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.json
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 review of PROOF.md's case split and of the area engine of #1290 that T-592
+        rests on, with the totals of #1461's covers 16.7614, 16.857 and 16.933 that
+        family.csv extends to 1002, 1008 and 1013 (think-cq12).
+      rung: C1
+      link: think-cq12
+    - what: >-
+        Replay of T-592's 19 tables with controls and an independent decision of them,
+        with T-550's covers replayed for the 453 counts that rest on them (think-cq12).
+      rung: C3
+      link: think-cq12
+      estimated_cost:
+        cpu_hours: 9
+        cpu_hours_high: 60
+        basis: >-
+          Estimated, not measured: T-592's price for its tables; the case split itself is
+          arithmetic, under two seconds here, and T-550's replay is think-rgn5's.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1501 (Joost de Winter, packet
+      de-winter-five-units-2026-12-29) at V0/C0 with S3 drafted, under owner decision A3, by
+      lane-au-1229 (think-r58e, think-sy2r). The scope is rows 21 to 31; rows 6 to 20 rest
+      on Karakuş's unregistered paper, which think-mbrl owns. All 572 counts lie beyond the
+      case corpus, so no case record changes, and the 325..1024 partition derives its
+      floors without reading results.yaml (think-6k5p). family.csv's 15-period extensions
+      at 1001 to 1015 are not claimed by the issue as results; at 1001, 1002, 1007, 1008,
+      1012 and 1013 their sides exceed the record's lower bound, which is left to the owner.
+    next_rung: >-
+      A stage 4 review of the case split and the area engine would lift T-591 to C1; a
+      replay of T-592's tables and of the covers the split cites, with controls, would
+      advance it toward V3/C3.
+  - id: T-592
+    kind: lower-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports 22 raised lower bounds from `n = 442` to `n = 965`
+    claim: |
+      Joost de Winter (29 December 2026, JoostdeWinter/square-packing, five_units_dec29/, MIT licence, issue 1501; GPT-6.3 Astra disclosed as doing the new work under his direction, and Claude Opus 5.6 as repeating the check of all 19 tables and testing them with a separately written program) reports 22 strict unrestricted lower bounds, all beyond the case corpus.
+
+      Nineteen area tables, nonnegative integer densities on the cells of a reflected knot grid, each of total mass below n and giving every unit square on its board mass at least 1, give s(442) > 21.149, s(485) > 22.1474, s(530) > 23.141, s(577) > 24.1352, s(578) > 24.1559, s(626) > 25.1298, s(730) > 27.1202, s(785) > 28.116, s(786) > 28.1337, s(787) > 28.1473, s(842) > 29.112, s(843) > 29.1292, s(844) > 29.1424, s(901) > 30.1083, s(903) > 30.1375, s(962) > 31.1, s(963) > 31.117, s(964) > 31.13 and s(965) > 31.145, and one border step (G-007) from 578, 730 and 963 gives s(531) > 23.1559, s(677) > 26.1202 and s(902) > 30.117.
+
+      The covering is decided by de Winter's geometric engine of #1290, unchanged (engine/accelerated/check.cpp), over 84 angle roots in each of one or four centre windows per table, 6,132 roots in all.
+
+      Here (packing/resources/web/de-winter-five-units-2026-12-29/checks/) every total was rebuilt exactly over the whole board, each below n by 1.0214e-6 to 1.0471e-6 and equal to the source's prices.csv and logs, with two of #1290's grids as controls and 114 altered tables refused; the 19 logs show every root resolved; and the 14 engine files are byte-identical to those of #1290 and #1461.
+
+      Each of the 22 values exceeds the largest lower bound the record holds at its count, by 0.0012 at 531 to 0.1196 at 485: T-584's B(n) at 15 counts, T-585's at 531, 787, 844, 903 and 965, and T-454's 27.145 at 731 less 3 by the border step at 578; at the other 17 the issue compares with #1290's values, which are unregistered. Under G-006 and G-007 the 19 tables raise no count beyond these 22. Nothing here has read the area engine or run the source's programs; T-592 stands at V0/C0.
+    scope:
+      n_values:
+      - 442
+      - 485
+      - 530
+      - 531
+      - 577
+      - 578
+      - 626
+      - 677
+      - 730
+      - 785
+      - 786
+      - 787
+      - 842
+      - 843
+      - 844
+      - 901
+      - 902
+      - 903
+      - 962
+      - 963
+      - 964
+      - 965
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: >-
+        S3: 22 raised lower bounds from 442 to 965, beyond the case corpus, each over every
+        bound the record holds at its count, by tables of a reported area method; the
+        tables are the new content of T-591's five-unit statement in rows 21 to 31.
+      scored: '2026-12-29'
+      by: lane-au-1229 registration for #1501 (V0/C0 under owner decision A3), for the stage 4 review (think-cq12) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter 22 lower bounds 2026-12-29]'
+      published: '2026-12-29'
+    evidence:
+    - E-de-winter-1501-22-lower-report
+    artifacts:
+    - packing/resources/web/de-winter-five-units-2026-12-29/README.md
+    - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/PROOF.md
+    - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/improvements.csv
+    - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/prices.csv
+    - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/check.py
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/mass.txt
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/transcripts.txt
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/checker-diffs.txt
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 review of the area engine of #1290 as compiled (accelerated/check.cpp with
+        split.cpp, spatial.h and group.h, 1,200 lines), which no review here has read, and
+        of proofcheck.py's centre windows and angle roots (think-cq12).
+      rung: C1
+      link: think-cq12
+    - what: >-
+        Replay of the 19 tables with controls and an independent decision of them, for
+        which the clean room of the #1246 review reads this format, as the #1290 review's
+        adapter r1290_grid_cleanroom.py used it (think-cq12).
+      rung: C3
+      link: think-cq12
+      estimated_cost:
+        cpu_hours: 9
+        cpu_hours_high: 60
+        basis: >-
+          Estimated, not measured: the source's replay is about 25 CPU-minutes by the
+          issue, and its logs hold 80 wall-minutes of runs, twelve on two threads, so under
+          3 CPU-hours; the clean room took 524 s on #1290's grid G326 (109 cells a side),
+          and scaled by the square of the cell count, 127 to 187 here, the 19 tables would
+          take about 6.5 CPU-hours. The high end allows the decision to cost several times
+          that at these sides.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1501 (Joost de Winter, packet
+      de-winter-five-units-2026-12-29) at V0/C0 with S3 drafted, under owner decision A3, by
+      lane-au-1229 (think-r58e, think-sy2r). All 22 counts lie beyond the case corpus, so no
+      case record changes, and the 325..1024 partition derives its floors without reading
+      results.yaml (think-6k5p). The tables at 578 and 843 also exceed #1290's unregistered
+      values there, which #1434 asks to register. The source's derived P(k + 0.10) = k^2 for
+      1 <= k <= 31, from the table at 962 by border steps, adds nothing the record lacks.
+    next_rung: >-
+      A stage 4 review of the area engine would lift T-592 to C1; a replay of the 19 tables
+      with controls and an independent decision would advance it toward V3/C3.
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
