@@ -64346,7 +64346,9 @@ issues:
     the padded ceiling tightened by 4.4e-37 to 1.48e-19 at 10. Triaged on 29 December 2026
     (think-r6gt): every file is a packing at its side on both maintained exact routes, after an
     adapter replaced a claim block the project's schema refuses. The register action waits on the
-    owner; nothing is retained or registered.
+    owner; nothing is retained or registered, the receipts of those exact-route runs included,
+    which stayed in the lane's scratch: stage 2 reruns both routes on retained files once the
+    owner has decided (think-d306).
   read_through: '2026-12-28T13:28:26Z'
   results:
   - key: exact-sides
@@ -64831,6 +64833,7 @@ issues:
     all 229 values exceed the record's lower bound at their counts (at 216 over the
     value the issue names, at 13 over a smaller one); B(n) ≥ the T-180 floor at all 950
     nonsquares 49..1024 (875 strict, 75 ties at gaps 1, 2, 3), and B(n) exceeds the
-    record's lower bound at 40 counts from 442 to 1016, beyond the case corpus. The
+    record's lower bound at 37 counts from 442 to 1013, beyond the case corpus (T-540's
+    s(k^2 - 8) = k holds more at 721, 776 and 1016; review B of PR 1495). The
     proof rests on T-550 (V0/C0) and two unregistered papers of the same commit
     (think-mbrl). n-315.md is unchanged until a replay, as for T-550.

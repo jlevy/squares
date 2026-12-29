@@ -214,7 +214,10 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     assert without["T-539"] == "uniqueness"
     # T-549, from 2026-12-27 (Wave 6 PR 2, #1450): asa.jp single-measure cover limits.
     assert without["T-549"] == "method-limit"
-    assert len(without) == 52
+    # T-583, from 2026-12-29 (#1462): FFMeat's reported Lean proof that Göbel's packing of
+    # 40 is the only one at its side, claiming uniqueness rather than a new bound.
+    assert without["T-583"] == "uniqueness"
+    assert len(without) == 53
 
 
 def test_standing_agrees_with_the_recent_rows(

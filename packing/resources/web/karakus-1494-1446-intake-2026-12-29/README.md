@@ -55,10 +55,18 @@ JoostdeWinter/square-packing (MIT): `lower_bounds_dec26_walls/bounds.csv` at
 - $B(n)$ is at least the T-180 floor at all 950 nonsquares from 49 to 1024: 875 strict
   (the least margin $3.6 \times 10^{-4}$, at 962) and 75 ties, 25 each at
   $(k+1)^2 - n = 1, 2, 3$, as the issue states.
-- $B(n)$, decided exactly, exceeds the record’s lower bound at 40 nonsquares from 442 to
-  1016, all beyond the case corpus, of which 12 are rows of the table; it ties at 130
-  and is below at 792. The issue’s “gives no improvement” is against the earlier bounds
+- $B(n)$, decided exactly, exceeds the record’s lower bound at 37 nonsquares from 442 to
+  1013, all beyond the case corpus, of which 12 are rows of the table; it ties at 130
+  and is below at 795. The issue’s “gives no improvement” is against the earlier bounds
   it found, including #1290’s.
+
+The first run of 29 December reported 40 counts, to 1016, and 792 below: the program
+took the exact families from `devtools.assemble_n1024_lower_bounds`, which stops at
+$s(k^2 - 7) = k$, so it missed asa.jp’s $s(k^2 - 8) = k$ for $k \ge 24$ (T-540) at 721,
+776 and 1016, where $B(n)$ is below $k$. Review B of PR 1495 found it (finding B1). The
+program now adds the register’s families past $k^2 - 7$ (T-540, and the reported T-548
+and T-555) and leaves out T-584 and T-585 themselves, so the record it reads is the
+record as it stood before them; the rows’ verdicts did not change.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

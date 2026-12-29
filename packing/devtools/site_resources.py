@@ -941,8 +941,9 @@ CATALOGUE_SITES: tuple[tuple[str, str, str, str], ...] = (
 #: source-coverage register's three sources off GitHub that are not a catalogue,
 #: UnitSquare's release and Wang and Li's and Fang's Zenodo records, and the two posts behind
 #: Burns's and Massaccesi's n = 17 bound, whose key the register credits with T-015 and
-#: T-016 and the case records cite. A test holds every source the coverage register
-#: reviews to a card, here or in `OTHER_PROJECTS`, and every address here and in
+#: T-016 and the case records cite, among others; the two Kaggle datasets of #1488
+#: (T-581, T-582) are cited at the versions read. A test holds every source the coverage
+#: register reviews to a card, here or in `OTHER_PROJECTS`, and every address here and in
 #: `CATALOGUE_SITES` to one the record cites.
 OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
     (
@@ -1367,6 +1368,25 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         (
             "Exact Q(sqrt(2)) upper bound s(295) <= (17 + 13*sqrt(2))/2 adopted as "
             "house at V3/C3 (T-574)."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/324",
+        "Squares in Squares Union and Register Packings, Kaggle version 324",
+        "goodpjw2008",
+        (
+            "Public packings credited count by count to the authors whose files had the "
+            "layout first; 17 beyond-horizon exact upper bounds from 362 to 970, verified "
+            "here at V3/C3 (T-581)."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/emanuelemiranda/squares-in-squares-verified-packings/versions/4",
+        "Squares in Squares: Verified Packings, Kaggle version 4",
+        "Emanuele Miranda",
+        (
+            "Packings from his own search, started from public layouts; six beyond-horizon "
+            "exact upper bounds from 588 to 990, verified here at V3/C3 (T-582)."
         ),
     ),
 )

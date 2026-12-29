@@ -22,9 +22,9 @@
    1011
   ],
   "general_bound_nonsquares_36_1024": {
-   "exceeds_record": 40,
+   "exceeds_record": 37,
    "ties_record": 130,
-   "below_record": 792
+   "below_record": 795
   },
   "against_t180_nonsquares_49_1024": {
    "strict": 875,
@@ -114,21 +114,9 @@
    "from": "T-180 floor"
   },
   {
-   "n": 721,
-   "b_n": "26.944387170615",
-   "record": "26.908049072622",
-   "from": "T-180 floor"
-  },
-  {
    "n": 730,
    "b_n": "27.021728866443",
    "record": "27.021066592456",
-   "from": "T-180 floor"
-  },
-  {
-   "n": 776,
-   "b_n": "27.946377224964",
-   "record": "27.911598784943",
    "from": "T-180 floor"
   },
   {
@@ -274,12 +262,6 @@
    "b_n": "31.906112267088",
    "record": "31.890696000000",
    "from": "T-544"
-  },
-  {
-   "n": 1016,
-   "b_n": "31.953090617341",
-   "record": "31.923420505606",
-   "from": "T-180 floor"
   }
  ],
  "rows": [

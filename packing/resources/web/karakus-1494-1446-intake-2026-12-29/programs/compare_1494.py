@@ -17,8 +17,14 @@ that a result's headline or claim states (`devtools.check_standing.stated_bounds
 per-count values, which its claim does not state, from de Winter's bounds.csv at d195a287;
 T-454's, from his Public-comparison.csv at 370c42de; the corollary s(n)^2 > n + 49/8 of
 T-440 and T-454 for 10 <= k <= 20 and n <= (k + 1)^2 - 7; the verified and reported lower
-lanes of the case records n <= 324; and, for every count, the universal floors and lanes
-that `devtools.assemble_n1024_lower_bounds` derives (T-083, T-180 and the exact families).
+lanes of the case records n <= 324; for every count, the universal floors and lanes
+that `devtools.assemble_n1024_lower_bounds` derives (T-083, T-180 and the exact families
+s(k^2 - d) = k for d <= 7); and the exact families past d = 7 that the register holds and
+the assembly does not, s(k^2 - 8) = k for k >= 24 (T-540), s(k^2 - 9) = k for k >= 32
+(T-548, reported) and s(k^2 - 10) = k for k >= 42 (T-555, reported), each giving
+s(n) >= k at n = k^2 - d. The first run of 29 December omitted those three, so T-540
+went unread at 721, 776 and 1016 (review B of PR 1495, finding B1); this is the
+corrected program, re-run the same day.
 
 Usage, from packing/ of a checkout:
   PYTHONPATH=. .venv/bin/python -I PROGRAM . ROWS_JSON T550_CSV T454_CSV OUT_JSON
@@ -37,6 +43,10 @@ from typing import Any
 
 getcontext().prec = 80
 GUARD = Decimal("1e-25")
+#: The results this program's comparison registered (PR 1495): "the record" is the record
+#: without them, as it stood on main when the lane first ran, so a value of #1494 is
+#: never compared with itself.
+UNDER_COMPARISON = frozenset({"T-584", "T-585"})
 
 
 def main() -> int:
@@ -51,7 +61,7 @@ def main() -> int:
     stated: dict[int, list[tuple[Fraction, str]]] = {}
     for record in results["results"]:
         scope = record.get("scope") or {}
-        if scope.get("asymptotic"):
+        if scope.get("asymptotic") or record["id"] in UNDER_COMPARISON:
             continue
         try:
             bounds = check_standing.stated_bounds(record)
@@ -101,6 +111,16 @@ def main() -> int:
         walk(front)
         return found
 
+    #: Exact families past the assembly's deficit 7: deficit -> (least k, result id).
+    families = {8: (24, "T-540"), 9: (32, "T-548 (reported)"), 10: (42, "T-555 (reported)")}
+
+    def family(n: int) -> list[tuple[Fraction, str]]:
+        k = math.isqrt(n - 1) + 1
+        least = families.get(k * k - n)
+        if least is not None and k >= least[0]:
+            return [(Fraction(k), f"{least[1]} s(k^2 - {k * k - n}) = k")]
+        return []
+
     def corollary(n: int) -> list[tuple[Fraction, str]]:
         k = math.isqrt(n)
         if 10 <= k <= 20 and k * k < n <= (k + 1) ** 2 - 7:
@@ -112,7 +132,7 @@ def main() -> int:
 
     def candidates(n: int) -> list[tuple[Fraction, str]]:
         entry = floors.setdefault(n, asm.assemble_lower_bound_entry(n, intervals))
-        found = list(stated.get(n, [])) + corollary(n) + case_lanes(n)
+        found = list(stated.get(n, [])) + corollary(n) + family(n) + case_lanes(n)
         for key, label in (("t180_decimal_30", "T-180 floor"), ("t083_decimal_30", "T-083")):
             if entry.get(key):
                 found.append((Fraction(Decimal(entry[key])), label))

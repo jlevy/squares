@@ -21,9 +21,9 @@
   1011
  ],
  "general_bound_nonsquares_36_1024": {
-  "exceeds_record": 40,
+  "exceeds_record": 37,
   "ties_record": 130,
-  "below_record": 792
+  "below_record": 795
  },
  "against_t180_nonsquares_49_1024": {
   "strict": 875,

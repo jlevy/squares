@@ -705,6 +705,12 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-519",
         "T-523",
         "T-529",
+        # Karakuş's general lower bound B(n) (T-584, #1494, 29 December 2026) states a
+        # formula, not a value per count, and every count it shares with the case corpus,
+        # 37 to 324, holds a stronger lower bound, so it is superseded from registration,
+        # as the T-180 floor is; its 37 strict improvements, 442 to 1013, are all beyond
+        # the corpus, where no case lane exists to hold them.
+        "T-584",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets
@@ -884,14 +890,16 @@ def test_a_superseding_report_is_named_as_one() -> None:
     (mark,) = view.supersessions(record, view.standing(record, records), records)
     assert "T-440" in mark.by
     # Li's reported optimality claim at n = 26 (T-384, V0/C1), Karakus's reported
-    # lower bound at n = 40 (T-551, V0/C0), FFMeat's reported optimality claim at
-    # n = 29 (T-552, V0/C0), and Bailey's reported lower bounds at n = 41, 42
-    # (T-553, V0/C0) hold their cases' reported lanes.
-    assert mark.reported == frozenset({"T-384", "T-551", "T-552", "T-553"})
+    # lower bound at n = 40 (T-551, V0/C0) and FFMeat's reported optimality claim at
+    # n = 29 (T-552, V0/C0) hold their cases' reported lanes. Bailey's reported lower
+    # bounds at n = 41, 42 (T-553, V0/C0) held 41's until de Winter's reported exact
+    # s(41) (T-580, V0/C0, #1489) took it on 29 December 2026; 42 is no count of T-044.
+    assert mark.reported == frozenset({"T-384", "T-551", "T-552", "T-580"})
     assert "T-384 (reported)" in mark.words()
     assert "T-551 (reported)" in mark.words()
     assert "T-552 (reported)" in mark.words()
-    assert "T-553 (reported)" in mark.words()
+    assert "T-580 (reported)" in mark.words()
+    assert "T-553" not in mark.by
     assert "T-440 (reported)" not in mark.words()
     reported = {**records.results["T-440"], "confirmation": "C1"}
     before = dataclasses.replace(records, results={**records.results, "T-440": reported})
@@ -899,7 +907,7 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert mark.reported == {
         result for result in mark.by if before.results[result]["confirmation"] in ("C0", "C1")
     }
-    assert mark.reported == {"T-440", "T-384", "T-551", "T-552", "T-553"}
+    assert mark.reported == {"T-440", "T-384", "T-551", "T-552", "T-580"}
     assert "T-440 (reported)" in mark.words()
     assert "T-391 (reported)" not in mark.words()
     other = records.results["T-037"]
